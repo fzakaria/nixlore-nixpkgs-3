@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.pycrypto: deprecate in favor of pycryptodome
-Date: Fri, 27 Jan 2017 20:46:05 +0000
-Message-ID: <21671.c275770194@nixpkgs.nixlore.dev>
-In-Reply-To: <21671@nixpkgs.nixlore.dev>
-References: <21671@nixpkgs.nixlore.dev>
+Subject: Re: Termite broken
+Date: Sat, 28 Jan 2017 00:09:31 +0000
+Message-ID: <22026.c275808036@nixpkgs.nixlore.dev>
+In-Reply-To: <22026@nixpkgs.nixlore.dev>
+References: <22026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671#issuecomment-275770194
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22026#issuecomment-275808036
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig some test for python-axolotl also break with pycryptodome (which is used by the gajim omemo plugin).
+@globin I fixed the errors you found during compilation and submitted a PR to upstream VTE. As the changes may take a while to propagate down into vte-ng, I added them as patches to the vte-ng package, which is now used to compile termite.
