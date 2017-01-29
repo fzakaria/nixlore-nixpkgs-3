@@ -1,24 +1,34 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [wip] Proposal/fetchpypi generalized fetching from pypi
-Date: Sun, 29 Jan 2017 19:36:08 +0000
-Message-ID: <22257.rc98361018@nixpkgs.nixlore.dev>
-In-Reply-To: <22257.rc98357134@nixpkgs.nixlore.dev>
-References: <22257@nixpkgs.nixlore.dev> <22257.rc98357134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] bashdb: init at 4.4-0.92
+Date: Sun, 29 Jan 2017 19:36:12 +0000
+Message-ID: <22275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22257#discussion_r98361018
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22275
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -37,6 +37,20 @@ let
->  
->    graphiteVersion = "0.9.15";
->  
-> +  fetchPypiMirror = ({ name ? null , pname ? null, version ? null, kind, ext, sha256}:
-> +    let
-> +      _name = if name == null then "${pname}-${version}" else name;
+###### Motivation for this change
+To introduce the Bash script debugger.
 
-i dont follow
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22275
+base-commit: c1c0cf3de704df474fc3820adb11ba2f63a9f8bb
