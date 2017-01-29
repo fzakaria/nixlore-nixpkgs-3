@@ -1,47 +1,39 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] colord-kde: 2016-02-24 -> 0.5.0
-Date: Sun, 29 Jan 2017 13:39:33 +0000
-Message-ID: <22263.patch.41b2a376a3af@nixpkgs.nixlore.dev>
-In-Reply-To: <22263@nixpkgs.nixlore.dev>
-References: <22263@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] usb-modeswitch: 2.2.1 -> 2.5.0 and nixos module
+Date: Sun, 29 Jan 2017 13:48:50 +0000
+Message-ID: <22264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22263/commits/41b2a376a3af7bc2afe5342c462a760f7e223101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22264
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/colord-kde/0.5.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/colord-kde/0.5.nix b/pkgs/tools/misc/colord-kde/0.5.nix
-index 9df8ace38f66..0c8e9d6bceef 100644
---- a/pkgs/tools/misc/colord-kde/0.5.nix
-+++ b/pkgs/tools/misc/colord-kde/0.5.nix
-@@ -1,16 +1,17 @@
--{ stdenv, lib, fetchgit
-+{ stdenv, lib, fetchurl
- , extra-cmake-modules, ki18n
- , kconfig, kconfigwidgets, kcoreaddons, kdbusaddons, kiconthemes, kcmutils
- , kio, knotifications, plasma-framework, kwidgetsaddons, kwindowsystem
- , kitemviews, lcms2, libXrandr, qtx11extras
- }:
- 
--stdenv.mkDerivation {
--  name = "colord-kde-0.5.0.20160224";
--  src = fetchgit {
--    url = "git://anongit.kde.org/colord-kde";
--    rev = "3729d1348c57902b74283bc8280ffb5561b221db";
--    sha256 = "03ww8nskgxl38dwkbb39by18gxvrcm6w2zg9s7q05i76rpl6kkkw";
-+stdenv.mkDerivation rec {
-+  name = "colord-kde-${version}";
-+  version = "0.5.0";
-+
-+  src = fetchurl {
-+    url = "http://download.kde.org/stable/colord-kde/${version}/src/${name}.tar.xz";
-+    sha256 = "0brdnpflm95vf4l41clrqxwvjrdwhs859n7401wxcykkmw4m0m3c";
-   };
- 
-   nativeBuildInputs = [ extra-cmake-modules ki18n ];
+We were carrying v2.2.1 and not v2.3.0 due to the update only touching the version and not the sha256 sum.
+
+Additionally, we add a nixos module for setting up udev to use the rules.
+
+Unfortunately, I no longer have the hardware that made me write the module, so I cannot actually test if it works. I thought it would be better to get things into nixpkgs instead of lingering around here...
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22264
+base-commit: 6fd27c7c3855425dd1194f3662453d7905ae6201
