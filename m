@@ -1,27 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Meta refactor
-Date: Sun, 29 Jan 2017 21:25:00 +0000
-Message-ID: <22277.rc98363655@nixpkgs.nixlore.dev>
-In-Reply-To: <22277.rc98362973@nixpkgs.nixlore.dev>
-References: <22277@nixpkgs.nixlore.dev> <22277.rc98362973@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tetex: mark as broken, migrate packages to texlive
+Date: Sun, 29 Jan 2017 21:38:50 +0000
+Message-ID: <22279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#discussion_r98363655
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22279
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -244,37 +164,20 @@ let
-> [...]
-> -      # should be made available to Nix expressions using the
-> -      # derivation (e.g., in assertions).
-> -      passthru);
-> +        } else { }));
-> +    in
-> +
-> +      lib.addPassthru
-> +        (derivation
+Partial fix for #21770: migrate ne and enblend-enfuse to texlive.
 
-Oh, hah. This seems so obvious in hindsight.
+###### Motivation for this change
+`tetex` is unsupported, and the download links don't work anymore. 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22279
+base-commit: 3684b6b52c3181092498069d45747f34d71625b0
