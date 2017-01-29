@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: create a fetchpypi function thats using blake2b for the crypto hash (python)
-Date: Sun, 29 Jan 2017 11:10:52 +0000
-Message-ID: <21637.c275907239@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jan 2017 11:11:08 +0000
+Message-ID: <21637.c275907250@nixpkgs.nixlore.dev>
 In-Reply-To: <21637@nixpkgs.nixlore.dev>
 References: <21637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21637#issuecomment-275907239
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21637#issuecomment-275907250
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since `fetchpypi` and `fetchurl` are both fixed output drvs, the implementation should not matter for the output.
+@LnL7 most pypi servers have some form of simple redirect as far as i recall, perhaps you can get by with a sinmple fetchurl wrapper as well
+
+an pip using function would be still nice as building block for complex setups
