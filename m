@@ -1,35 +1,36 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nscd failing to start with defaults in NixOS 16.09
-Date: Sun, 29 Jan 2017 15:23:04 +0000
-Message-ID: <22267@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ihaskell: remove service configuration.
+Date: Sun, 29 Jan 2017 15:28:29 +0000
+Message-ID: <22268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22267
-X-GitHub-Login: nixy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22268
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-It looks like the default configuration for nscd is broken, causing the service to timeout at launch. I am not familiar with nscd's configuration and I don't really need it, but disabling the service to workaround this doesn't seem great.
+IHaskell is not yet GHC 8 compatible. See  #22047 for more details.
 
-Anyone familiar with nscd's configuration that might have some insights into why it is failing?
 
-### Steps to reproduce
+###### Things done
 
-Deploy NixOS 16.09
-Run nscd as a command
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-nix-env (Nix) 1.11.6
-
-"16.09.1589.4281374"
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22267
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22268
+base-commit: e324c02aa5f90664d1dcb73017b2501ffbaaf1fb
