@@ -1,41 +1,33 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "Ronny Pfannschmidt" <opensource@ronnypfannschmidt.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [experiment, wip] proposal - use wheels in pythonpath for bootstrapped pip
-Date: Sun, 29 Jan 2017 16:52:00 +0000
-Message-ID: <22273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] fetchurl: add pypi.io base url under new name
+Date: Sun, 29 Jan 2017 16:52:01 +0000
+Message-ID: <22273.patch.fcda7d468272@nixpkgs.nixlore.dev>
+In-Reply-To: <22273@nixpkgs.nixlore.dev>
+References: <22273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22273/commits/fcda7d468272a1ef86b1a93284ad8410d70cc92f
 X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-this is an experiment to clean up the python path of the bootstrapped pip
-
-i accidentally started it, and it shows many python packages have implicit setup requirements
-that just arent listed
-
-rebase to master upcoming
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchurl/mirrors.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22273
-base-commit: 92cb10a2536b50bac1d38a5a3f312560b7072453
+diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
+index 5ae5eb105e79..99ab5d9051bb 100644
+--- a/pkgs/build-support/fetchurl/mirrors.nix
++++ b/pkgs/build-support/fetchurl/mirrors.nix
+@@ -386,6 +386,10 @@ rec {
+   ];
+ 
+   # Python PyPI mirrors
++  
++  pypiio = [
++    https://pypi.io/packages/
++  ];
+   pypi = [
+     https://pypi.io/packages/source/
+   ];
