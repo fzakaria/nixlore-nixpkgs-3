@@ -1,27 +1,15 @@
-From: "canndrew" <canndrew@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] trezord: init at 1.2.0
-Date: Sun, 29 Jan 2017 15:09:05 +0000
-Message-ID: <22054.rc98354956@nixpkgs.nixlore.dev>
-In-Reply-To: <22054.rc97377494@nixpkgs.nixlore.dev>
-References: <22054@nixpkgs.nixlore.dev> <22054.rc97377494@nixpkgs.nixlore.dev>
+Subject: Re: ihaskell fails to build
+Date: Sun, 29 Jan 2017 15:29:33 +0000
+Message-ID: <22047.c275921111@nixpkgs.nixlore.dev>
+In-Reply-To: <22047@nixpkgs.nixlore.dev>
+References: <22047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22054#discussion_r98354956
-X-GitHub-Login: canndrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22047#issuecomment-275921111
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +let
-> +  version = "1.2.0";
-> +in
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "trezord-${version}";
-> +
-> +  src = fetchgit {
-
-Ah yes, the repo does have submodules in it. That's what's causing it.
+I've created a pull request.
