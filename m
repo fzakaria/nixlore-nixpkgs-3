@@ -1,53 +1,36 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pyhepmc: init at 0.5.0
-Date: Sun, 29 Jan 2017 21:15:07 +0000
-Message-ID: <22278.patch.d4150a264f8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] sherpa: 2.2.1 -> 2.2.2
+Date: Sun, 29 Jan 2017 21:15:08 +0000
+Message-ID: <22278.patch.d045f7abe023@nixpkgs.nixlore.dev>
 In-Reply-To: <22278@nixpkgs.nixlore.dev>
 References: <22278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22278/commits/d4150a264f8a8f9899f330221c0f007952e798f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22278/commits/d045f7abe0231a919b5c91d1d4d8b599e470467d
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/applications/science/physics/sherpa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index a0141729e30f..a313f0728dca 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4901,6 +4901,30 @@ in {
-     };
+diff --git a/pkgs/applications/science/physics/sherpa/default.nix b/pkgs/applications/science/physics/sherpa/default.nix
+index e815ddfc1c2f..1d1305cd8e9e 100644
+--- a/pkgs/applications/science/physics/sherpa/default.nix
++++ b/pkgs/applications/science/physics/sherpa/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sherpa-${version}";
+-  version = "2.2.1";
++  version = "2.2.2";
+ 
+   src = fetchurl {
+     url = "http://www.hepforge.org/archive/sherpa/SHERPA-MC-${version}.tar.gz";
+-    sha256 = "13vkz6w8kqyv8sgy3mxnlps5ykml5rnlj50vjj0pp9rgbl5y8ali";
++    sha256 = "1v5y12a9d07ckvwq2xpanbbwzczay9pyl8q1n3f53xafb8bkdk9f";
    };
  
-+  pyhepmc = buildPythonPackage rec {
-+    name = "pyhepmc-${version}";
-+    version = "0.5.0";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/p/pyhepmc/${name}.tar.gz";
-+      sha256 = "1rbi8gqgclfvaibv9kzhfis11gw101x8amc93qf9y08ny4jfyr1d";
-+    };
-+
-+    disable = isPy3k;
-+
-+    buildInputs = with pkgs; [ swig hepmc ];
-+    preBuild = ''
-+      export export HEPMCPATH="${pkgs.hepmc}"
-+    '';
-+
-+    meta = {
-+      description = "A simple wrapper on the main classes of the HepMC event simulation representation, making it possible to create, read and manipulate HepMC events from Python code";
-+      license     = licenses.gpl2;
-+      maintainers = with maintainers; [ veprbl ];
-+      platforms   = platforms.all;
-+    };
-+  };
-+
-   pytest = self.pytest_29;
- 
-   pytest_27 = buildPythonPackage rec {
+   buildInputs = [ gfortran sqlite lhapdf rivet ];
