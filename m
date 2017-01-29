@@ -1,15 +1,15 @@
-From: "kquick" <kquick@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Use_Brick_0.17_because_0.16_is_not_compatible_w?= =?utf-8?q?ith_vty=5F5=5F15_specified=E2=80=A6?=
-Date: Sun, 29 Jan 2017 22:01:18 +0000
-Message-ID: <22243.closed.1485727278@nixpkgs.nixlore.dev>
-In-Reply-To: <22243@nixpkgs.nixlore.dev>
-References: <22243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bashdb: init at 4.4-0.92
+Date: Sun, 29 Jan 2017 22:05:04 +0000
+Message-ID: <22275.merged.1485727504@nixpkgs.nixlore.dev>
+In-Reply-To: <22275@nixpkgs.nixlore.dev>
+References: <22275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22243
-X-GitHub-Login: kquick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22275
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2eb8163fae5c4255ad8e507c8d58b9ab454eecac.
