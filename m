@@ -1,37 +1,37 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] fastnlo: fix typo in meta s/descritption/description/
-Date: Sun, 29 Jan 2017 21:15:05 +0000
-Message-ID: <22278.patch.9579cbabf09f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mcgrid: enable applgrid interface
+Date: Sun, 29 Jan 2017 21:15:06 +0000
+Message-ID: <22278.patch.be869002990f@nixpkgs.nixlore.dev>
 In-Reply-To: <22278@nixpkgs.nixlore.dev>
 References: <22278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22278/commits/9579cbabf09f434238481f685314363a52aa1124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22278/commits/be869002990fda35aaf526aedf66ed2c430abf4a
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physics/fastnlo/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/physics/mcgrid/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/physics/fastnlo/default.nix b/pkgs/development/libraries/physics/fastnlo/default.nix
-index 307bf1b27db3..36fd3e15fa1c 100644
---- a/pkgs/development/libraries/physics/fastnlo/default.nix
-+++ b/pkgs/development/libraries/physics/fastnlo/default.nix
-@@ -20,10 +20,10 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/physics/mcgrid/default.nix b/pkgs/development/libraries/physics/mcgrid/default.nix
+index aabe132e73b3..a2fa989a40c8 100644
+--- a/pkgs/development/libraries/physics/mcgrid/default.nix
++++ b/pkgs/development/libraries/physics/mcgrid/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fastnlo, rivet, pkgconfig, sherpa }:
++{ stdenv, fetchurl, applgrid, fastnlo, rivet, pkgconfig, sherpa }:
  
-   meta = {
--    descritption = "A computer code to create and evaluate fast interpolation tables of pre-computed coefficients in perturbation theory for observables in hadron-induced processes";
--    license      = stdenv.lib.licenses.gpl3;
--    homepage     = http://fastnlo.hepforge.org;
--    platforms    = stdenv.lib.platforms.unix;
-+    description = "A computer code to create and evaluate fast interpolation tables of pre-computed coefficients in perturbation theory for observables in hadron-induced processes";
-+    license     = stdenv.lib.licenses.gpl3;
-+    homepage    = http://fastnlo.hepforge.org;
-+    platforms   = stdenv.lib.platforms.unix;
-     maintainers = with stdenv.lib.maintainers; [ veprbl ];
+ stdenv.mkDerivation rec {
+   name = "mcgrid-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1mw82x7zqbdchnd6shj3dirsav5i2cndp2hjwb8a8xdh4xh9zvfy";
    };
- }
+ 
+-  buildInputs = [ fastnlo rivet ];
++  buildInputs = [ applgrid fastnlo rivet ];
+   propagatedNativeBuildInputs = [ pkgconfig ];
+ 
+   preConfigure = ''
