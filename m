@@ -1,32 +1,35 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xterm 327 italic text crash
-Date: Sun, 29 Jan 2017 16:05:47 +0000
-Message-ID: <22271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-hub: 0.10 -> 0.11.0
+Date: Sun, 29 Jan 2017 16:08:39 +0000
+Message-ID: <22272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22271
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22272
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-https://github.com/NixOS/nixpkgs/issues/17170 was reported by me some time ago.
+To fix [CVE-2016-7793](http://cve.circl.lu/cve/CVE-2016-7793) and [CVE-2016-7794](http://cve.circl.lu/cve/CVE-2016-7794).
 
-The point there was that xterm crashed for me if _italic_ text was shown. For example when editing markdown files in vim. 497156a6ba broke that again.
+Should also be cherry-picked to stable.
 
-### Steps to reproduce
+###### Things done
 
-Build xterm _after_ 497156a6ba (latest unstable), fire up `vim /tmp/test.md` and type `some _text_`. xterm crashes instantly when "t" is typed, which should be italic. Other ways to produce this crash are possible, of course...
-
-Now `git revert 497156a6ba`, build xterm again and retry: Issue gone.
-
-## Technical details
-
-* System: 17.03pre99626.f1ba2c8 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.03pre99626.f1ba2c8"
+- [X Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22271
+GitHub: https://github.com/NixOS/nixpkgs/pull/22272
+base-commit: fe6c4eb8e661ca054c479938a90be8eb89bd111f
