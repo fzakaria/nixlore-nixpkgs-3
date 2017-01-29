@@ -1,15 +1,15 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: 0.4.5 -> 0.5.2
-Date: Sun, 29 Jan 2017 07:47:53 +0000
-Message-ID: <22168.c275899439@nixpkgs.nixlore.dev>
-In-Reply-To: <22168@nixpkgs.nixlore.dev>
-References: <22168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
+Date: Sun, 29 Jan 2017 08:09:51 +0000
+Message-ID: <22241.c275900225@nixpkgs.nixlore.dev>
+In-Reply-To: <22241@nixpkgs.nixlore.dev>
+References: <22241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22168#issuecomment-275899439
-X-GitHub-Login: phryneas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-275900225
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very cool, thanks ^^
+BTW, do you know anything about support for xorg-server-1.19.x?
