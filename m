@@ -1,20 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create a fetchpypi function thats using blake2b for the crypto hash (python)
-Date: Sun, 29 Jan 2017 12:04:53 +0000
-Message-ID: <21637.c275909590@nixpkgs.nixlore.dev>
-In-Reply-To: <21637@nixpkgs.nixlore.dev>
-References: <21637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] trezord: init at 1.2.0
+Date: Sun, 29 Jan 2017 14:18:19 +0000
+Message-ID: <22054.rc98353919@nixpkgs.nixlore.dev>
+In-Reply-To: <22054.rc97377494@nixpkgs.nixlore.dev>
+References: <22054@nixpkgs.nixlore.dev> <22054.rc97377494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21637#issuecomment-275909590
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22054#discussion_r98353919
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ronny Pfannschmidt <notifications@github.com> writes:
+> diff --git a/pkgs/servers/trezord/default.nix b/pkgs/servers/trezord/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +let
+> +  version = "1.2.0";
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "trezord-${version}";
+> +
+> +  src = fetchgit {
 
-> im closing this one as unsustainable since sha256 are available as well as name based redirects
-
-Also, name-based redirects I believe are intended as a stop-gap
-migration strategy.
+`fetchgit` should only be necessary if you need submodules. Can you elaborate on the build error?
