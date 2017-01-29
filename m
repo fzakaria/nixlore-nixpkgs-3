@@ -1,30 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bashdb: init at 4.4-0.92
-Date: Sun, 29 Jan 2017 20:08:16 +0000
-Message-ID: <22275.rc98361759@nixpkgs.nixlore.dev>
-In-Reply-To: <22275.patch.7415f2ddb720@nixpkgs.nixlore.dev>
-References: <22275@nixpkgs.nixlore.dev> <22275.patch.7415f2ddb720@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purple-hangouts-hg: 2016-10-01 -> 2016-12-22
+Date: Sun, 29 Jan 2017 20:10:58 +0000
+Message-ID: <22276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22275#discussion_r98361759
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22276
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/bashdb/default.nix b/pkgs/development/tools/misc/bashdb/default.nix
-> @@ -1,10 +1,15 @@
->  { stdenv, fetchurl }:
->  
-> +let
-> +  basename = "bashdb-4.4-0.92";
+###### Motivation for this change
+Upstream bugfixes, corrected pixmap install location.
 
-If you make the attrset passed to `mkDerivation` recursive, you can inline this, as in
-```
-stdenv.mkDerivation rec {
-  name = "...";
-   src = {
-     url = ".../${name}.tar.bz2";
-   }
-}
-```
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22276
+base-commit: c1c0cf3de704df474fc3820adb11ba2f63a9f8bb
