@@ -1,27 +1,35 @@
-From: "nhooyr" <nhooyr@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: packageOverrides in ~/.nixpkgs/config.nix overwrites /etc/nixos/configuration.nix
-Date: Sun, 29 Jan 2017 12:50:22 +0000
-Message-ID: <22259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundler: 1.13.7 -> 1.14.3
+Date: Sun, 29 Jan 2017 13:07:33 +0000
+Message-ID: <22260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22259
-X-GitHub-Login: nhooyr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22260
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-If I as a user, set a packageOverrides in my ~/.nixpkgs/config.nix, it will fully overwrite the packageOverrides in /etc/nixos/configuration.nix.
+###### Motivation for this change
 
-So say I overrode package go in /etc/nixos/configuration.nix. Then I overrode package neovim as a user in ~/.nixpkgs/config.nix. Now if I do `nix-env -i go` as the user, I will not get my overridden package from /etc/nixos/configuration.nix, I will get the regular package.
+Performance improvements - running nicely here.
 
-Is there any way to make it so the packageOverrides in ~/.nixpkgs/config.nix merges with the packageOverrides in /etc/nixos/configuration.nix?
+###### Things done
 
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...) 17.03pre99759.f66d782 (Gorilla)
-* Nix version: (run `nix-env --version`) nix-env (Nix) 1.11.6
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) "17.03pre99759.f66d782"
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22259
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22260
+base-commit: 5e7221e65b52a0ad9d3b7c03efd2e374ee109ce1
