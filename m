@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Intercal: a little fix
-Date: Sun, 29 Jan 2017 03:25:22 +0000
-Message-ID: <22244.c275891280@nixpkgs.nixlore.dev>
-In-Reply-To: <22244@nixpkgs.nixlore.dev>
-References: <22244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Enable Vulkan for nvidia driver
+Date: Sun, 29 Jan 2017 03:48:35 +0000
+Message-ID: <22247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22244#issuecomment-275891280
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22247
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this includes an accidental file.
+Adds a missing file and fixes some symlink names
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22247
+base-commit: 58dcda6b8c78366b73c39b6fcc2cbd0f13eefe06
