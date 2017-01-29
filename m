@@ -1,31 +1,15 @@
-From: "Ronny Pfannschmidt" <opensource@ronnypfannschmidt.de>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fetchpypi: add forgotten .tgz extension
-Date: Sun, 29 Jan 2017 11:31:50 +0000
-Message-ID: <22257.patch.df6185bf7aa8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [wip] Proposal/fetchpypi generalized fetching from pypi
+Date: Sun, 29 Jan 2017 11:31:53 +0000
+Message-ID: <22257.c275908137@nixpkgs.nixlore.dev>
 In-Reply-To: <22257@nixpkgs.nixlore.dev>
 References: <22257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22257/commits/df6185bf7aa83cb1c5f8f0c9b313e291d05eb743
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22257#issuecomment-275908137
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed36cfcd7f74..ae725532c5d4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -55,7 +55,7 @@ let
-         urls = concatMap (ext: mkurls { inherit name kind ext;}) exts;
-    });
- 
--  fetchSource = args: fetchPypiMirror (args // { kind = "source"; exts=[".tar.gz" ".zip"]; });
-+  fetchSource = args: fetchPypiMirror (args // { kind = "source"; exts=[".tar.gz" ".zip" ".tgz"]; });
-   fetchWheel = args: fetchPypiMirror (args // rec { kind ="py${_firstChar python.majorVersion}"; exts = ["-${kind}-none-any.whl"];});
-   fetchUniversalWheel = args: fetchPypiMirror (args // rec { kind = "py2.py3"; exts = ["-${kind}-none-any.whl"];});
- in {
+@RonnyPfannschmidt, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @peti, @cmfwyp and @FRidh to be potential reviewers.
