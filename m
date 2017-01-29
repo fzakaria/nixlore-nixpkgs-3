@@ -1,21 +1,21 @@
 From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: _module in json for options
-Date: Sun, 29 Jan 2017 12:34:44 +0000
-Message-ID: <22258@nixpkgs.nixlore.dev>
+Subject: packageOverrides in ~/.nixpkgs/config.nix overwrites /etc/nixos/configuration.nix
+Date: Sun, 29 Jan 2017 12:50:22 +0000
+Message-ID: <22259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22259
 X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-I generated a json file from a nix expression for some options for a service (my program accepts a JSON configuration file). https://gist.github.com/nhooyr/dee280772f1e12e05d1ec8f6fe0e360f. JSON, then the nix expression and then the module. what's with all the _module stuff for array sets?
+If I as a user, set a packageOverrides in my ~/.nixpkgs/config.nix, it will fully overwrite the packageOverrides in /etc/nixos/configuration.nix.
 
-### Steps to reproduce
-1. create a module with an option that is an array of sets
-2. take the nix expression for the options for that module and turn it into JSON
+So say I overrode package go in /etc/nixos/configuration.nix. Then I overrode package neovim as a user in ~/.nixpkgs/config.nix. Now if I do `nix-env -i go` as the user, I will not get my overridden package from /etc/nixos/configuration.nix, I will get the regular package.
+
+Is there any way to make it so the packageOverrides in ~/.nixpkgs/config.nix merges with the packageOverrides in /etc/nixos/configuration.nix?
 
 ## Technical details
 
@@ -24,4 +24,4 @@ I generated a json file from a nix expression for some options for a service (my
 * Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) "17.03pre99759.f66d782"
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22258
+GitHub: https://github.com/NixOS/nixpkgs/issues/22259
