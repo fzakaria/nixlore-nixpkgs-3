@@ -1,15 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: Update sha512 hash
-Date: Sun, 29 Jan 2017 14:44:57 +0000
-Message-ID: <22248.c275918137@nixpkgs.nixlore.dev>
-In-Reply-To: <22248@nixpkgs.nixlore.dev>
-References: <22248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: update hashes for 51.0.1
+Date: Sun, 29 Jan 2017 14:45:10 +0000
+Message-ID: <22266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22248#issuecomment-275918137
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22266
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd be good to know a bit more than "changed for some reason" before merging this, imo.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22266
+base-commit: 2fdfb123a07babe0d19a223546a0ab09eb619416
