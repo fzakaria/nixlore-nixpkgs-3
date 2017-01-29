@@ -1,15 +1,17 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ihaskell fails to build
-Date: Sun, 29 Jan 2017 15:29:33 +0000
-Message-ID: <22047.c275921111@nixpkgs.nixlore.dev>
-In-Reply-To: <22047@nixpkgs.nixlore.dev>
-References: <22047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] trezord: init at 1.2.0
+Date: Sun, 29 Jan 2017 16:42:31 +0000
+Message-ID: <22054.r18996644@nixpkgs.nixlore.dev>
+In-Reply-To: <22054@nixpkgs.nixlore.dev>
+References: <22054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22047#issuecomment-275921111
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22054#pullrequestreview-18996644
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've created a pull request.
+Approved.
+
+Reviewed-by: jb55 <jb55@users.noreply.github.com>
