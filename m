@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: create fetchpypi function that generates name based urls for the prefetch sheme
-Date: Sun, 29 Jan 2017 10:49:46 +0000
-Message-ID: <22256.c275906350@nixpkgs.nixlore.dev>
-In-Reply-To: <22256@nixpkgs.nixlore.dev>
-References: <22256@nixpkgs.nixlore.dev>
+Subject: Re: Cannot set up Thunderbird with Gmail on one NixOS machine (but can on another one)
+Date: Sun, 29 Jan 2017 10:53:02 +0000
+Message-ID: <22229.c275906496@nixpkgs.nixlore.dev>
+In-Reply-To: <22229@nixpkgs.nixlore.dev>
+References: <22229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22256#issuecomment-275906350
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22229#issuecomment-275906496
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can we retrieve a wheel given name a version? As far as I know you have to know the hash to build up an url.
+I am closing this. I disabled GNOME Keyring integration plugin in Thunderbird in the shared account, and it started working.
+
+Sorry about the confusion.
