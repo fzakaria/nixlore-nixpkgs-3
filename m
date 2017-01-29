@@ -1,15 +1,38 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bundler: 1.13.7 -> 1.14.3
-Date: Sun, 29 Jan 2017 22:42:18 +0000
-Message-ID: <22260.merged.1485729738@nixpkgs.nixlore.dev>
-In-Reply-To: <22260@nixpkgs.nixlore.dev>
-References: <22260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wmutils-opt: init at v1.0
+Date: Sun, 29 Jan 2017 23:14:43 +0000
+Message-ID: <22281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22260
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22281
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b8b0dd52e728e2c68a1fbc36307d21cd3c902b.
+Hello!
+
+###### Motivation for this change
+wmutils-opt has some nice helpers that complement wmutils-core, but there was no package for that yet,
+so I did it.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I hope that this is an acceptable PR. I have only used Nix for a few hours, so I am quite inexperienced.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22281
+base-commit: 1a45ddeb2d5a8802c34659d99ad9ae8e19c73641
