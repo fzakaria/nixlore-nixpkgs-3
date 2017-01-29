@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [wip] Proposal/fetchpypi generalized fetching from pypi
-Date: Sun, 29 Jan 2017 11:31:53 +0000
-Message-ID: <22257.c275908137@nixpkgs.nixlore.dev>
-In-Reply-To: <22257@nixpkgs.nixlore.dev>
-References: <22257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: from 0.15.9 to 0.16.2
+Date: Sun, 29 Jan 2017 12:13:11 +0000
+Message-ID: <22224.r18991714@nixpkgs.nixlore.dev>
+In-Reply-To: <22224@nixpkgs.nixlore.dev>
+References: <22224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22257#issuecomment-275908137
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22224#pullrequestreview-18991714
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RonnyPfannschmidt, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @peti, @cmfwyp and @FRidh to be potential reviewers.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
