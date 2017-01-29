@@ -1,27 +1,16 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Sun, 29 Jan 2017 17:46:49 +0000
-Message-ID: <16654.rc98358481@nixpkgs.nixlore.dev>
-In-Reply-To: <16654.patch.fb6d13c01aa2@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev> <16654.patch.fb6d13c01aa2@nixpkgs.nixlore.dev>
+Date: Sun, 29 Jan 2017 17:49:38 +0000
+Message-ID: <16654.c275931831@nixpkgs.nixlore.dev>
+In-Reply-To: <16654@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#discussion_r98358481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-275931831
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/wrappers/wrapper.c b/nixos/modules/security/wrappers/wrapper.c
-> @@ -0,0 +1,220 @@
-> [...]
-> +
-> +    // Assert we have room for the zero byte, this ensures the path
-> +    // isn't being truncated because it's too big for the buffer.
-> +    //
-> +    // A better way to handle this might be to use something like the
-> +    // whereami library (https://github.com/gpakosz/whereami) or a
-> +    // loop that resizes the buffer and re-reads the link if the
-> +    // contents are being truncated.
-
-Not even sure that it is better to be able to resize the buffer: given that you really expect to run from `/var/setuid-wrappers/`, multiple-kilobytes path is already a reason to fail.
+[bad idea mode on] 
+you can also set capability manipulation capability on the `.real` file (without execute permissions) to tell the wrapper not to drop this capability.
