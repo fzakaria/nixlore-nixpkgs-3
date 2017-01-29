@@ -1,37 +1,53 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] mcgrid: enable applgrid interface
-Date: Sun, 29 Jan 2017 21:15:06 +0000
-Message-ID: <22278.patch.be869002990f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pyhepmc: init at 0.5.0
+Date: Sun, 29 Jan 2017 21:15:07 +0000
+Message-ID: <22278.patch.d4150a264f8a@nixpkgs.nixlore.dev>
 In-Reply-To: <22278@nixpkgs.nixlore.dev>
 References: <22278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22278/commits/be869002990fda35aaf526aedf66ed2c430abf4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22278/commits/d4150a264f8a8f9899f330221c0f007952e798f8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/physics/mcgrid/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-diff --git a/pkgs/development/libraries/physics/mcgrid/default.nix b/pkgs/development/libraries/physics/mcgrid/default.nix
-index aabe132e73b3..a2fa989a40c8 100644
---- a/pkgs/development/libraries/physics/mcgrid/default.nix
-+++ b/pkgs/development/libraries/physics/mcgrid/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, fastnlo, rivet, pkgconfig, sherpa }:
-+{ stdenv, fetchurl, applgrid, fastnlo, rivet, pkgconfig, sherpa }:
- 
- stdenv.mkDerivation rec {
-   name = "mcgrid-${version}";
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     sha256 = "1mw82x7zqbdchnd6shj3dirsav5i2cndp2hjwb8a8xdh4xh9zvfy";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a0141729e30f..a313f0728dca 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4901,6 +4901,30 @@ in {
+     };
    };
  
--  buildInputs = [ fastnlo rivet ];
-+  buildInputs = [ applgrid fastnlo rivet ];
-   propagatedNativeBuildInputs = [ pkgconfig ];
++  pyhepmc = buildPythonPackage rec {
++    name = "pyhepmc-${version}";
++    version = "0.5.0";
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/p/pyhepmc/${name}.tar.gz";
++      sha256 = "1rbi8gqgclfvaibv9kzhfis11gw101x8amc93qf9y08ny4jfyr1d";
++    };
++
++    disable = isPy3k;
++
++    buildInputs = with pkgs; [ swig hepmc ];
++    preBuild = ''
++      export export HEPMCPATH="${pkgs.hepmc}"
++    '';
++
++    meta = {
++      description = "A simple wrapper on the main classes of the HepMC event simulation representation, making it possible to create, read and manipulate HepMC events from Python code";
++      license     = licenses.gpl2;
++      maintainers = with maintainers; [ veprbl ];
++      platforms   = platforms.all;
++    };
++  };
++
+   pytest = self.pytest_29;
  
-   preConfigure = ''
+   pytest_27 = buildPythonPackage rec {
