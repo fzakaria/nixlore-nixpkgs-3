@@ -1,13 +1,13 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wmutils-opt: init at v1.0
-Date: Mon, 30 Jan 2017 20:30:46 +0000
-Message-ID: <22281.rc98533640@nixpkgs.nixlore.dev>
-In-Reply-To: <22281.patch.f6e2772cd303@nixpkgs.nixlore.dev>
-References: <22281@nixpkgs.nixlore.dev> <22281.patch.f6e2772cd303@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2017 20:31:40 +0000
+Message-ID: <22281.rc98533832@nixpkgs.nixlore.dev>
+In-Reply-To: <22281.rc98533640@nixpkgs.nixlore.dev>
+References: <22281@nixpkgs.nixlore.dev> <22281.rc98533640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22281#discussion_r98533640
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22281#discussion_r98533832
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.isc;
 > +    maintainers = with stdenv.lib.maintainers; [ vifino ];
 
-You have already done `with stdenv.lib;`, so you could do `with maintainers;` here.
+Okay.
