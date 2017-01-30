@@ -1,23 +1,19 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] siji: init at 2016-05-14
-Date: Mon, 30 Jan 2017 01:41:12 +0000
-Message-ID: <22283.rc98371406@nixpkgs.nixlore.dev>
-In-Reply-To: <22283.patch.0ecde73b9119@nixpkgs.nixlore.dev>
-References: <22283@nixpkgs.nixlore.dev> <22283.patch.0ecde73b9119@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2017 01:44:08 +0000
+Message-ID: <22283.r19009832@nixpkgs.nixlore.dev>
+In-Reply-To: <22283@nixpkgs.nixlore.dev>
+References: <22283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22283#discussion_r98371406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22283#pullrequestreview-19009832
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/siji/default.nix b/pkgs/data/fonts/siji/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchgit }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "siji-${date}";
-> +  date = "2016-05-14";
+Approved.
 
-The [commit](https://github.com/stark/siji/commit/95369afac3e661cb6d3329ade5219992c88688c1) was done on May 13, so better change to `2016-05-13`.
+Minor issues. Also, builds fine on my NixOS machine with sandboxing.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
