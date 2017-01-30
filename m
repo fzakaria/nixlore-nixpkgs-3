@@ -1,15 +1,27 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flow: 0.37.1 -> 0.37.4
-Date: Mon, 30 Jan 2017 09:33:41 +0000
-Message-ID: <22289.c276016021@nixpkgs.nixlore.dev>
-In-Reply-To: <22289@nixpkgs.nixlore.dev>
-References: <22289@nixpkgs.nixlore.dev>
+Subject: X11 input broke
+Date: Mon, 30 Jan 2017 09:34:15 +0000
+Message-ID: <22290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22289#issuecomment-276016021
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22290
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And yes, doesn't build on macOS. :( fsevents, my bane.
+## Issue description
+between 8a104aa..63f609b1 (current master) my x11-input broke, no easy way to log in/examine (behind a corporate firewall...) 
+
+### Steps to reproduce
+nixos-rebuild boot; reboot
+
+
+## Technical details
+
+* System: (NixOS: 8a104aa)
+* Nix version: (1.11.6)
+* Nixpkgs version: (17.03.git.63f609b1a4)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22290
