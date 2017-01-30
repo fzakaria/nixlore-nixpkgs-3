@@ -1,17 +1,21 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
-Date: Mon, 30 Jan 2017 16:51:48 +0000
-Message-ID: <22284.c276117489@nixpkgs.nixlore.dev>
-In-Reply-To: <22284@nixpkgs.nixlore.dev>
-References: <22284@nixpkgs.nixlore.dev>
+Subject: Hydra: 100% CPU and RAM consumption in evaluator
+Date: Mon, 30 Jan 2017 16:58:42 +0000
+Message-ID: <22296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-276117489
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22296
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood Thanks for the link!
+## Issue description
 
-I think that we can leave the patch as is but instead of prepending things to `XDG_DATA_DIRS` redefine the macro to point to `/run/opengl-driver{,32}`. This way we get the best of both worlds. Thoughts?
+There seems to be an issue with how the `pkgs.nginxModules` attribute is defined in `nixpkgs`, and it is causing the Hydra evaluator to consume 100% CPU and memory.  
+
+The details of this issue can be seen in this mail thread:
+https://www.mail-archive.com/nix-dev@lists.science.uu.nl/msg30502.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22296
