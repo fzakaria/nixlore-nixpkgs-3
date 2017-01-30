@@ -1,34 +1,37 @@
-From: "alistairbill" <alistairbill@users.noreply.github.com>
+From: "Alistair Bill" <alistair.bill@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neofetch: 3.0 -> 3.0.1
-Date: Mon, 30 Jan 2017 16:14:05 +0000
-Message-ID: <22295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neofetch: 3.0 -> 3.0.1
+Date: Mon, 30 Jan 2017 16:14:06 +0000
+Message-ID: <22295.patch.d6a7182493ae@nixpkgs.nixlore.dev>
+In-Reply-To: <22295@nixpkgs.nixlore.dev>
+References: <22295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22295/commits/d6a7182493aeba5f0a60ccde60929520ad055cd3
 X-GitHub-Login: alistairbill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/neofetch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22295
-base-commit: b8fec2384e9cfe168710e319914ee5be28307270
+diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
+index 92a2f589b301..2ecaae6a33f4 100644
+--- a/pkgs/tools/misc/neofetch/default.nix
++++ b/pkgs/tools/misc/neofetch/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "neofetch-${version}";
+-  version = "3.0";
++  version = "3.0.1";
+   src = fetchFromGitHub {
+     owner = "dylanaraps";
+     repo = "neofetch";
+     rev = version;
+-    sha256 = "0z8sqbspf6j7yqy7wbd8ba3pfn836b0y8kmgkcyvswgjkcyh8m68";
++    sha256 = "0ccdgyn9m7vbrmjlsxdwv7cagsdg8hy8x4n1mx334pkqvl820jjn";
+   };
+ 
+   patchPhase = ''
