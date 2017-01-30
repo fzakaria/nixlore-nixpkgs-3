@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nhooyr" <nhooyr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yank 0.7.1 -> 0.8.0
-Date: Mon, 30 Jan 2017 07:02:55 +0000
-Message-ID: <22286.merged.1485759775@nixpkgs.nixlore.dev>
-In-Reply-To: <22286@nixpkgs.nixlore.dev>
-References: <22286@nixpkgs.nixlore.dev>
+Subject: Re: packageOverrides in ~/.nixpkgs/config.nix overwrites /etc/nixos/configuration.nix
+Date: Mon, 30 Jan 2017 07:18:43 +0000
+Message-ID: <22259.c275994241@nixpkgs.nixlore.dev>
+In-Reply-To: <22259@nixpkgs.nixlore.dev>
+References: <22259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22286
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22259#issuecomment-275994241
+X-GitHub-Login: nhooyr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b596cd5731e087f99b902c3deeac448bada59023.
+Why symlink? If it is used by configuration.nix, shouldn't apply globally? Did you mean you are importing it in `~/.nixpkgs/config.nix`?
+
+As for merging, what is wrong with handling collisions like: any packages defined in `~/.nixpkgs/config.nix` take precedence over the ones `configuration.nix`? What would not be satisfactory about that?
