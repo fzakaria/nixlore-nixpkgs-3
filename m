@@ -1,40 +1,39 @@
-From: "Desmond O. Chang" <dochang@gmail.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yank 0.7.1 -> 0.8.0
-Date: Mon, 30 Jan 2017 05:29:39 +0000
-Message-ID: <22286.patch.42d3f6743996@nixpkgs.nixlore.dev>
-In-Reply-To: <22286@nixpkgs.nixlore.dev>
-References: <22286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] telegram-purple: 2016-03-17 -> 1.3.0
+Date: Mon, 30 Jan 2017 05:59:40 +0000
+Message-ID: <22287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22286/commits/42d3f67439965f7facf80932b91e43376de78d13
-X-GitHub-Login: dochang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22287
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yank/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/yank/default.nix b/pkgs/tools/misc/yank/default.nix
-index 6cae19473402..1ceab4f18cf0 100644
---- a/pkgs/tools/misc/yank/default.nix
-+++ b/pkgs/tools/misc/yank/default.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation rec {
-     owner = "mptre";
-     repo = "yank";
-     rev = "v${meta.version}";
--    sha256 = "1m8pnarm8n5x6ylbzxv8j9amylrllw166arrj4cx9f2jp2zbzcic";
-+    sha256 = "0d1vvmz6wg1m2byd22bxikywnm2970kyfsm46fhagxardsxbp6hj";
-     inherit name;
-   };
- 
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     '';
-     downloadPage = "https://github.com/mptre/yank/releases";
-     license = licenses.mit;
--    version = "0.7.1";
-+    version = "0.8.0";
-     maintainers = [ maintainers.dochang ];
-     platforms = platforms.unix;
-   };
+`commit.h` generation is based on https://github.com/majn/telegram-purple/blob/766335c34d7bc68cde2a51e45a10f4f02ac3bc2e/commit.h.gen
+
+1.3.0 is the latest release, and although there were further commits they did not touch source code.
+
+Tested with `pidgin-with-plugins`.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22287
+base-commit: 89bae819362458fc30be187ed6fb4ed729c3818b
