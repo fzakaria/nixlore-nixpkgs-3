@@ -1,17 +1,16 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "plchldr" <plchldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
-Date: Mon, 30 Jan 2017 16:48:48 +0000
-Message-ID: <22284.c276116597@nixpkgs.nixlore.dev>
-In-Reply-To: <22284@nixpkgs.nixlore.dev>
-References: <22284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
+Date: Mon, 30 Jan 2017 16:49:30 +0000
+Message-ID: <22241.c276116790@nixpkgs.nixlore.dev>
+In-Reply-To: <22241@nixpkgs.nixlore.dev>
+References: <22241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-276116597
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-276116790
+X-GitHub-Login: plchldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Ok, now I understand. I was thinking you were patching it for to the mesa path in /nix/store, not the driverLink.  Here's our discussion from when this was first added:
-
-https://github.com/NixOS/nixpkgs/pull/19936
+[http://pastebin.com/aS3gLxnm](http://pastebin.com/aS3gLxnm)
+The monitor shows slowly changing colors, which I've only seen after messing around with CRU (EDID overrides) on Windows.
