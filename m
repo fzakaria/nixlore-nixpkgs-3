@@ -1,17 +1,27 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: Format the config file
-Date: Mon, 30 Jan 2017 17:05:07 +0000
-Message-ID: <22209.c276121534@nixpkgs.nixlore.dev>
-In-Reply-To: <22209@nixpkgs.nixlore.dev>
-References: <22209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Nikola CMS: init at 7.8.3
+Date: Mon, 30 Jan 2017 17:05:46 +0000
+Message-ID: <22147.rc98488839@nixpkgs.nixlore.dev>
+In-Reply-To: <22147.patch.5b752476ef98@nixpkgs.nixlore.dev>
+References: <22147@nixpkgs.nixlore.dev> <22147.patch.5b752476ef98@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22209#issuecomment-276121534
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147#discussion_r98488839
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like that should be done in the formatter, not with sed scripts. I like my config files to have *some* blank lines, and think the current output is probably better than removing all of them.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -12673,6 +12694,21 @@ in {
+> [...]
+>    };
+>  
+> +  husl = buildPythonPackage rec {
+> +    pname    = "husl";
+> +    name    = "${pname}-${version}";
+> +    version = "4.0.3";
+> +
+> +    # ImportError: No module named tests
 
-But in reality, I'm unlikely to write any code to fix that. The config file is readable now.
+ok...and how come? Should the test runner be invoked differently, or are tests simply missing? Just stating there was an importerror is not sufficient.
