@@ -1,15 +1,15 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ring-gtk: cmake can't find libebook from evolution-data-server-3.20.5
-Date: Mon, 30 Jan 2017 14:08:07 +0000
-Message-ID: <22188.c276070862@nixpkgs.nixlore.dev>
-In-Reply-To: <22188@nixpkgs.nixlore.dev>
-References: <22188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] os-prober: 1.65 -> 1.71
+Date: Mon, 30 Jan 2017 14:09:51 +0000
+Message-ID: <22294.merged.1485785391@nixpkgs.nixlore.dev>
+In-Reply-To: <22294@nixpkgs.nixlore.dev>
+References: <22294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22188#issuecomment-276070862
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22294
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mikefaille could you share the `dring` and `lrc` packages as well? I'd like to try these locally.
+Merged into master as 97c3fd54a662b1f495531e47afc9d036653ba791.
