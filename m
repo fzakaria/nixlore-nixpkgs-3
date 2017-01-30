@@ -1,37 +1,17 @@
-From: "Alistair Bill" <alistair.bill@gmail.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neofetch: 3.0 -> 3.0.1
-Date: Mon, 30 Jan 2017 16:14:06 +0000
-Message-ID: <22295.patch.d6a7182493ae@nixpkgs.nixlore.dev>
-In-Reply-To: <22295@nixpkgs.nixlore.dev>
-References: <22295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
+Date: Mon, 30 Jan 2017 16:22:15 +0000
+Message-ID: <22284.c276108691@nixpkgs.nixlore.dev>
+In-Reply-To: <22284@nixpkgs.nixlore.dev>
+References: <22284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22295/commits/d6a7182493aeba5f0a60ccde60929520ad055cd3
-X-GitHub-Login: alistairbill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-276108691
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/neofetch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@corngood What do you mean by "other"? If you talk about non-Nix we can add more paths but right now I think it'll still search in `/usr/share/vulkan/icd.d`.
 
-diff --git a/pkgs/tools/misc/neofetch/default.nix b/pkgs/tools/misc/neofetch/default.nix
-index 92a2f589b301..2ecaae6a33f4 100644
---- a/pkgs/tools/misc/neofetch/default.nix
-+++ b/pkgs/tools/misc/neofetch/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "neofetch-${version}";
--  version = "3.0";
-+  version = "3.0.1";
-   src = fetchFromGitHub {
-     owner = "dylanaraps";
-     repo = "neofetch";
-     rev = version;
--    sha256 = "0z8sqbspf6j7yqy7wbd8ba3pfn836b0y8kmgkcyvswgjkcyh8m68";
-+    sha256 = "0ccdgyn9m7vbrmjlsxdwv7cagsdg8hy8x4n1mx334pkqvl820jjn";
-   };
- 
-   patchPhase = ''
+Adding drivers in the user's profile would be difficult to implement for multilib (we have `/run/opengl-driver-32` for this, but we don't have separate 32-bit profiles). Same problem with layers.
