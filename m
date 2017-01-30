@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: 1.5.3 -> 2.0.0
-Date: Mon, 30 Jan 2017 17:19:17 +0000
-Message-ID: <22003.merged.1485796757@nixpkgs.nixlore.dev>
-In-Reply-To: <22003@nixpkgs.nixlore.dev>
-References: <22003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] pam: Support Google Authenticator for OTPs
+Date: Mon, 30 Jan 2017 17:58:23 +0000
+Message-ID: <21930.c276138346@nixpkgs.nixlore.dev>
+In-Reply-To: <21930@nixpkgs.nixlore.dev>
+References: <21930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22003
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21930#issuecomment-276138346
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4f739fa2f42519da5f126c49b5dce3509b13580.
+I did some reading on PAM and will definitely look over what you come up with and test locally, but I'd recommend adding some new NixOS tests as well.
