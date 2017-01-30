@@ -1,24 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
-Date: Mon, 30 Jan 2017 13:00:16 +0000
-Message-ID: <22284.c276056679@nixpkgs.nixlore.dev>
-In-Reply-To: <22284@nixpkgs.nixlore.dev>
-References: <22284@nixpkgs.nixlore.dev>
+Subject: Re: Ring-gtk: cmake can't find libebook from evolution-data-server-3.20.5
+Date: Mon, 30 Jan 2017 14:08:07 +0000
+Message-ID: <22188.c276070862@nixpkgs.nixlore.dev>
+In-Reply-To: <22188@nixpkgs.nixlore.dev>
+References: <22188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-276056679
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22188#issuecomment-276070862
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been working on graphics (including Vulkan) support lately. Do we really need those patches? I'm not sure if there are any benefits from using `XDG_DATA_DIRS` for this instead of just patching loader to use `mesa.driverLink`, i.e.;
-
-```
-  NIX_CFLAGS_COMPILE = [
-    "-UEXTRASYSCONFDIR"
-    ''-DEXTRASYSCONFDIR="${mesa_noglu.driverLink}/share"''
-  ];
-```
-
-EDIT: This is about `vulkan-loader` patches, not `glslang`.
+@mikefaille could you share the `dring` and `lrc` packages as well? I'd like to try these locally.
