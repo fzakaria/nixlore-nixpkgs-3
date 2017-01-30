@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] Add a script that "diffs" nix environment generations
-Date: Mon, 30 Jan 2017 15:55:59 +0000
-Message-ID: <22156.c276100679@nixpkgs.nixlore.dev>
-In-Reply-To: <22156@nixpkgs.nixlore.dev>
-References: <22156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
+Date: Mon, 30 Jan 2017 15:58:22 +0000
+Message-ID: <22284.c276101421@nixpkgs.nixlore.dev>
+In-Reply-To: <22284@nixpkgs.nixlore.dev>
+References: <22284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156#issuecomment-276100679
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-276101421
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, you should add more information to commit message and/or script header about what is this, what problem does it solve and basic example of a usage.
+@abbradar How would that work for other vulkan drivers?  Also using xdg paths allows layers (and drivers, theoretically) to be installed in the user's nix profile.
