@@ -1,16 +1,17 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 input broke
-Date: Mon, 30 Jan 2017 09:36:48 +0000
-Message-ID: <22290.c276016627@nixpkgs.nixlore.dev>
-In-Reply-To: <22290@nixpkgs.nixlore.dev>
-References: <22290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Meta refactor
+Date: Mon, 30 Jan 2017 09:57:39 +0000
+Message-ID: <22277.c276021169@nixpkgs.nixlore.dev>
+In-Reply-To: <22277@nixpkgs.nixlore.dev>
+References: <22277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22290#issuecomment-276016627
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#issuecomment-276021169
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-maybe this is causing it: 82bcfef109ecf5
-will look into it later.
+Does this mean that `nix-env -qa` will now show disallowed/broken packages? The intent was that they *don't* show up.
+
+Moving meta checking into a separate file is a good idea, though I'm not sure if it should be added to `lib` (since `lib` is more for generic functions rather than specific functions used in only one place).
