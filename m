@@ -1,15 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: there is about 80 gnome packages that use the wrong executable wrapper generator
-Date: Sun, 29 Jan 2017 09:47:55 +0000
-Message-ID: <16201.c275903771@nixpkgs.nixlore.dev>
-In-Reply-To: <16201@nixpkgs.nixlore.dev>
-References: <16201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add nixpkgs documentation about how to create a derivation with Vim plugins
+Date: Mon, 30 Jan 2017 09:51:23 +0000
+Message-ID: <16501.c276019753@nixpkgs.nixlore.dev>
+In-Reply-To: <16501@nixpkgs.nixlore.dev>
+References: <16501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16201#issuecomment-275903771
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16501#issuecomment-276019753
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lethalman i havent been tracking this one since a while, since there was a great amount of updates, is this still relevant for master/unstable?
+Any progress here? I think we can merge this as-is, can't we?
