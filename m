@@ -1,27 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Nikola CMS: init at 7.8.3
-Date: Mon, 30 Jan 2017 17:04:08 +0000
-Message-ID: <22147.rc98488414@nixpkgs.nixlore.dev>
-In-Reply-To: <22147.patch.5b752476ef98@nixpkgs.nixlore.dev>
-References: <22147@nixpkgs.nixlore.dev> <22147.patch.5b752476ef98@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Format the config file
+Date: Mon, 30 Jan 2017 17:05:07 +0000
+Message-ID: <22209.c276121534@nixpkgs.nixlore.dev>
+In-Reply-To: <22209@nixpkgs.nixlore.dev>
+References: <22209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22147#discussion_r98488414
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22209#issuecomment-276121534
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6481,6 +6481,28 @@ in {
-> [...]
-> +    name = "${pname}-${version}";
-> +
-> +    src = pkgs.fetchurl {
-> +      url = "mirror://pypi/d/${pname}/${name}.tar.gz";
-> +      sha256 = "0ghj3bsrc5bm30w97bn8nvf5jlabg06xs16g7284mimyr7q9z0j0";
-> +    };
-> +
-> +    propagatedBuildInputs = with self; [ cloudpickle pyinotify pytest ];
+I feel like that should be done in the formatter, not with sed scripts. I like my config files to have *some* blank lines, and think the current output is probably better than removing all of them.
 
-does it need pytest during runtime??
+But in reality, I'm unlikely to write any code to fix that. The config file is readable now.
