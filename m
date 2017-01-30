@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: packageOverrides in ~/.nixpkgs/config.nix overwrites /etc/nixos/configuration.nix
-Date: Mon, 30 Jan 2017 08:56:41 +0000
-Message-ID: <22259.c276008652@nixpkgs.nixlore.dev>
-In-Reply-To: <22259@nixpkgs.nixlore.dev>
-References: <22259@nixpkgs.nixlore.dev>
+Subject: systemd-journald-gateway http response is empty
+Date: Mon, 30 Jan 2017 08:58:10 +0000
+Message-ID: <22288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22259#issuecomment-276008652
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22288
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `nix-env` by itself knows nothing about `/etc/nixos/configuration.nix`
+## Issue description
+`systemd-journald-gateway` http response is empty when it is enable thanks to its systemd module option `services.journald.enableHttpGateway`. However, it works when it is directly launched from command line with root account.
+
+I used the `HEAD` of `nixpkgs/master`.
+
+### Steps to reproduce
+Enable `services.journald.enableHttpGateway` and `curl localhost:19531/browse`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22288
