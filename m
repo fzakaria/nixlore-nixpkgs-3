@@ -1,40 +1,36 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: =?utf-8?q?Stefan_G=C3=B6tz?= <stefan.goetz@uni-ulm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2017.01.24 -> 2017.01.29
-Date: Mon, 30 Jan 2017 20:20:54 +0000
-Message-ID: <22300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2017.01.24 -> 2017.01.29
+Date: Mon, 30 Jan 2017 20:20:55 +0000
+Message-ID: <22300.patch.218f9cb7d573@nixpkgs.nixlore.dev>
+In-Reply-To: <22300@nixpkgs.nixlore.dev>
+References: <22300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22300/commits/218f9cb7d57383ef4a79e31b820c711e06ce22fb
 X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-youtube-dl update
-most notable changes:
-* Improved parse_duration
-* Fixed initialization template
-* Document fragment_base_url and fragment's path fields
-* Fix duration per DASH segment
-* Introduce --autonumber-start option for initial value of %(autonumber)s template
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22300
-base-commit: 74881b6bbb9b763160f92ba1bf261b691da9111c
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index 68a422b97e2e..010e1310bb86 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -15,11 +15,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   name = "youtube-dl-${version}";
+-  version = "2017.01.24";
++  version = "2017.01.29";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "6691206f68b8ecf8e9f81a85c63b4c00676f66f549d37e9ea36113eda6d1e4d8";
++    sha256 = "3475380e277f3517322c355815a1d7e023a023a565b3c724247c9a9509eb3a6e";
+   };
+ 
+   buildInputs = [ makeWrapper zip ] ++ optional generateManPage pandoc;
