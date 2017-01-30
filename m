@@ -1,15 +1,15 @@
 From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Mon, 30 Jan 2017 09:49:56 +0000
-Message-ID: <16654.c276019391@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2017 09:51:43 +0000
+Message-ID: <16654.c276019823@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-276019391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-276019823
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar - I've upgraded / downgraded my test system a few times now and this is working. Do you have a checklist list (e.g. from your release manager days) that you could share?
+@ixmatus What do you think about squashing all commits? That way it's nicer to back out the change if it becomes necessary.
