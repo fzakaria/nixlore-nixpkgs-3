@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Backport Linux 4.9 to release-16.09
-Date: Mon, 30 Jan 2017 17:19:16 +0000
-Message-ID: <22274.c276125697@nixpkgs.nixlore.dev>
-In-Reply-To: <22274@nixpkgs.nixlore.dev>
-References: <22274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python*Packages.pytest: defaults to pytest_30
+Date: Mon, 30 Jan 2017 17:21:14 +0000
+Message-ID: <22280.c276126282@nixpkgs.nixlore.dev>
+In-Reply-To: <22280@nixpkgs.nixlore.dev>
+References: <22280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22274#issuecomment-276125697
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22280#issuecomment-276126282
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that commit didn't introduce `importJSON`; the expression was/is using it on 16.09 already.
+@lsix, if you want to test this, then I recommend just switching to python 3.0, and push to `python-wip` branch. A job is created at https://headcounter.org/hydra/jobset/iElectric/python-wip. You can then see which packages fail with 3.0 and set those to 2.9.
