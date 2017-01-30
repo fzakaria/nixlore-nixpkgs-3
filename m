@@ -1,31 +1,38 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS EBS AMI has a default root filesystem size that's uncomfortably small
-Date: Mon, 30 Jan 2017 11:01:28 +0000
-Message-ID: <22211.c276034271@nixpkgs.nixlore.dev>
-In-Reply-To: <22211@nixpkgs.nixlore.dev>
-References: <22211@nixpkgs.nixlore.dev>
+Subject: Unable to use breeze-plymouth
+Date: Mon, 30 Jan 2017 11:11:07 +0000
+Message-ID: <22292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22211#issuecomment-276034271
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22292
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No response yet but will keep you posted :)
-On Mon, Jan 30, 2017 at 12:00 Eelco Dolstra <notifications@github.com>
-wrote:
+## Issue description
 
-> @copumpkin <https://github.com/copumpkin> Cool, thanks! Would be great if
-> they fix this.
->
-> —
-> You are receiving this because you were mentioned.
->
->
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/22211#issuecomment-276034116>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAAKP3u252SaqSDP6w-aTC9FmT0Dnm61ks5rXcLbgaJpZM4LwIQj>
-> .
->
+Trying to use ```breeze-plymouth``` makes ```nixos-rebuild``` fail:
+
+```sh
+  output ‘/nix/store/l3xipkcs93ddcd9lsfjrknymn1z538k6-extra-utils’ is not allowed to refer to path ‘/nix/store/7mni656sr2prhx5qj1cwpgk7hkdf68lz-plymouth-0.9.2’
+```
+
+Cc: @ttuegel
+
+### Steps to reproduce
+
+```nix 
+boot.plymouth.themePackages = with pkgs; [ kde5.breeze-plymouth];
+```
+
+Then we get the error above.
+
+## Technical details
+
+* NixOS: 17.03.git.0353b9662aM (Gorilla)
+* Nix: nix-env (Nix) 1.11.6
+* nixpkgs: 17.03.git.2f06667cdaM
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22292
