@@ -1,15 +1,15 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Enable Vulkan for nvidia driver
-Date: Mon, 30 Jan 2017 06:02:36 +0000
-Message-ID: <22247.merged.1485756156@nixpkgs.nixlore.dev>
-In-Reply-To: <22247@nixpkgs.nixlore.dev>
-References: <22247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaft: init at 0.2.9
+Date: Mon, 30 Jan 2017 06:32:40 +0000
+Message-ID: <22261.c275988983@nixpkgs.nixlore.dev>
+In-Reply-To: <22261@nixpkgs.nixlore.dev>
+References: <22261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22247
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22261#issuecomment-275988983
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89bae819362458fc30be187ed6fb4ed729c3818b.
+Would be way easier if you would have pushed a commit that I can cherry-pick. But well, fixed your suggestions.
