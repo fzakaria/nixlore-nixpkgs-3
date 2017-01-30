@@ -1,13 +1,13 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wmutils-opt: init at v1.0
-Date: Mon, 30 Jan 2017 20:29:57 +0000
-Message-ID: <22281.rc98533475@nixpkgs.nixlore.dev>
-In-Reply-To: <22281.patch.f6e2772cd303@nixpkgs.nixlore.dev>
-References: <22281@nixpkgs.nixlore.dev> <22281.patch.f6e2772cd303@nixpkgs.nixlore.dev>
+Date: Mon, 30 Jan 2017 20:30:32 +0000
+Message-ID: <22281.rc98533598@nixpkgs.nixlore.dev>
+In-Reply-To: <22281.rc98533475@nixpkgs.nixlore.dev>
+References: <22281@nixpkgs.nixlore.dev> <22281.rc98533475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22281#discussion_r98533475
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22281#discussion_r98533598
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "0mfhpja2l592i2a3j2l0lg65jhsdw1b57jnv2l0759ngpl4v82zk";
 > +  }
 
-Missed semicolon.
+Dammit! So close!
