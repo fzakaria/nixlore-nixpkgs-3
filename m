@@ -1,15 +1,16 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegram-purple: 2016-03-17 -> 1.3.0
-Date: Mon, 30 Jan 2017 09:35:43 +0000
-Message-ID: <22287.merged.1485768943@nixpkgs.nixlore.dev>
-In-Reply-To: <22287@nixpkgs.nixlore.dev>
-References: <22287@nixpkgs.nixlore.dev>
+Subject: Re: X11 input broke
+Date: Mon, 30 Jan 2017 09:36:48 +0000
+Message-ID: <22290.c276016627@nixpkgs.nixlore.dev>
+In-Reply-To: <22290@nixpkgs.nixlore.dev>
+References: <22290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22287
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22290#issuecomment-276016627
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92a3ecf4a30d6f82e7ca6d97ff9feb7ef67bc1b2.
+maybe this is causing it: 82bcfef109ecf5
+will look into it later.
