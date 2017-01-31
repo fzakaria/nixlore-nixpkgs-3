@@ -1,83 +1,75 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.pep257: 0.3.2 -> 0.7.0
-Date: Tue, 31 Jan 2017 21:42:50 +0000
-Message-ID: <22325.patch.7680786f9063@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.pytest-pep257: 0.0.1 -> 0.0.5
+Date: Tue, 31 Jan 2017 21:42:51 +0000
+Message-ID: <22325.patch.9d1e20350189@nixpkgs.nixlore.dev>
 In-Reply-To: <22325@nixpkgs.nixlore.dev>
 References: <22325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22325/commits/7680786f9063af59ecf203149f7c8c330071239a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22325/commits/9d1e203501898868c9e588fc8e567ac902564f47
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pep257.nix | 23 ++++++++++++++++++++++
- pkgs/top-level/python-packages.nix         | 23 +---------------------
- 2 files changed, 24 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/pep257.nix
+ .../python-modules/pytest-pep257.nix          | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +------------------
+ 2 files changed, 20 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-pep257.nix
 
-diff --git a/pkgs/development/python-modules/pep257.nix b/pkgs/development/python-modules/pep257.nix
+diff --git a/pkgs/development/python-modules/pytest-pep257.nix b/pkgs/development/python-modules/pytest-pep257.nix
 new file mode 100644
-index 000000000000..f185019b0f7a
+index 000000000000..7ce63ebc7a6d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pep257.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchurl, pytest, mock }:
++++ b/pkgs/development/python-modules/pytest-pep257.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchurl, pytest, pep257 }:
 +buildPythonPackage rec {
-+  name = "pep257-${version}";
-+  version = "0.7.0";
++   name = "pytest-pep257-${version}";
++   version = "0.0.5";
 +
-+  src = fetchurl {
-+    url = "https://github.com/GreenSteam/pep257/archive/${version}.tar.gz";
-+    sha256 = "1ldpgil0kaf6wz5gvl9xdx35a62vc6bmgi3wbh9320dj5v2qk4wh";
-+  };
++   src = fetchurl {
++     url = "mirror://pypi/p/pytest-pep257/${name}.tar.gz";
++     sha256 = "082v3d5k4331x53za51kl8zxsndsw1pcyf1xdfpb2gjdjrhixb8w";
++   };
 +
-+  buildInputs = [ pytest mock ];
++   buildInputs = [ pytest ];
++   propagatedBuildInputs = [ pep257 ];
 +
-+  checkPhase = ''
-+    py.test
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/GreenSteam/pep257/;
-+    description = "Python docstring style checker";
-+    longDescription = "Static analysis tool for checking compliance with Python PEP 257.";
-+    lecense = licenses.mit;
-+  };
++   meta = with stdenv.lib; {
++     homepage = https://github.com/anderslime/pytest-pep257;
++     description = "py.test plugin for PEP257";
++     license = licenses.mit;
++   };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 11b24891fdb2..f25937f4b232 100644
+index f25937f4b232..2746e1eb33ef 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18419,28 +18419,7 @@ in {
+@@ -5126,24 +5126,7 @@ in {
      };
    };
  
--  pep257 = buildPythonPackage rec {
--    name = "pep257-${version}";
--    version = "0.3.2";
+-  pytestpep257 = buildPythonPackage rec {
+-     name = "pytest-pep257-${version}";
+-     version = "0.0.1";
 -
--    src = pkgs.fetchurl {
--      url = "https://github.com/GreenSteam/pep257/archive/${version}.tar.gz";
--      sha256 = "0v8aq0xzsa7clazszxl42904c3jpq69lg8a5hg754bqcqf72hfrn";
--    };
--    LC_ALL="en_US.UTF-8";
--    buildInputs = with self; [ pkgs.glibcLocales pytest_29 ];
+-     src = pkgs.fetchurl {
+-       url = "mirror://pypi/p/pytest-pep257/${name}.tar.gz";
+-       sha256 = "003vdkxpx37n0kjqpwgj3314hwk2jfz3nz58db7xh68bf8xy75lk";
+-     };
 -
--    checkPhase = ''
--      py.test
--    '';
+-     buildInputs = with self; [ pytest ];
+-     propagatedBuildInputs = with self ; [ pep257 ];
 -
--    meta = {
--      homepage = https://github.com/GreenSteam/pep257/;
--      description = "Python docstring style checker";
--      longDescription = "Static analysis tool for checking compliance with Python PEP 257.";
--      lecense = licenses.mit;
--    };
+-     meta = {
+-       homepage = https://github.com/anderslime/pytest-pep257;
+-       description = "py.test plugin for PEP257";
+-       license = licenses.mit;
+-     };
 -  };
-+  pep257 = callPackage ../development/python-modules/pep257.nix { };
++  pytest-pep257 = callPackage ../development/python-modules/pytest-pep257.nix { };
  
-   percol = buildPythonPackage rec {
-     name = "percol-${version}";
+   pytest-raisesregexp = buildPythonPackage rec {
+     name = "pytest-raisesregexp-${version}";
