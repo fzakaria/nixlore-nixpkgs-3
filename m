@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark: use cmake and move to gtk3/qt5
-Date: Tue, 31 Jan 2017 16:25:59 +0000
-Message-ID: <22317.r19357531@nixpkgs.nixlore.dev>
-In-Reply-To: <22317@nixpkgs.nixlore.dev>
-References: <22317@nixpkgs.nixlore.dev>
+Subject: Re: nix-exec broken on master, fine on release-16.09
+Date: Tue, 31 Jan 2017 16:59:01 +0000
+Message-ID: <22315.closed.1485881941@nixpkgs.nixlore.dev>
+In-Reply-To: <22315@nixpkgs.nixlore.dev>
+References: <22315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22317#pullrequestreview-19357531
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22315
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Closed.
