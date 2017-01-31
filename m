@@ -1,150 +1,112 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] portmap: remove
-Date: Tue, 31 Jan 2017 00:32:21 +0000
-Message-ID: <22303.patch.1426779072a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] rpcbind: 0.2.3 -> 0.2.4
+Date: Tue, 31 Jan 2017 00:32:22 +0000
+Message-ID: <22303.patch.314f187b0a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <22303@nixpkgs.nixlore.dev>
 References: <22303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303/commits/1426779072a5396107b63ee6b6ba3e449816535c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303/commits/314f187b0a6b1097c6329739395b3644c9a66867
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rpcbind is used instead
+Enable warm starts support, use dedicated user.
 ---
- pkgs/servers/portmap/default.nix        | 45 -------------------------
- pkgs/servers/portmap/reuse-socket.patch | 38 ---------------------
- pkgs/top-level/all-packages.nix         |  2 --
- pkgs/top-level/release-small.nix        |  2 +-
- 4 files changed, 1 insertion(+), 86 deletions(-)
- delete mode 100644 pkgs/servers/portmap/default.nix
- delete mode 100644 pkgs/servers/portmap/reuse-socket.patch
+ ...n-t-use-the-xp_auth-pointer-directly.patch | 43 -------------------
+ pkgs/servers/rpcbind/default.nix              | 19 ++++----
+ 2 files changed, 9 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
 
-diff --git a/pkgs/servers/portmap/default.nix b/pkgs/servers/portmap/default.nix
+diff --git a/pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch b/pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
 deleted file mode 100644
-index e53690ebc113..000000000000
---- a/pkgs/servers/portmap/default.nix
+index 16b763ef0dec..000000000000
+--- a/pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
 +++ /dev/null
-@@ -1,45 +0,0 @@
--{ fetchurl, stdenv, lib, tcp_wrappers
--, daemonUser ? false, daemonUID ? false, daemonGID ? false }:
+@@ -1,43 +0,0 @@
+-From 9194122389f2a56b1cd1f935e64307e2e963c2da Mon Sep 17 00:00:00 2001
+-From: Steve Dickson <steved@redhat.com>
+-Date: Mon, 2 Nov 2015 17:05:18 -0500
+-Subject: [PATCH] handle_reply: Don't use the xp_auth pointer directly
 -
--assert daemonUser -> (!daemonUID && !daemonGID);
+-In the latest libtirpc version to access the xp_auth
+-one must use the SVC_XP_AUTH macro. To be backwards
+-compatible a couple ifdefs were added to use the
+-macro when it exists.
 -
--stdenv.mkDerivation rec {
--  name = "portmap-6.0";
--  
--  src = fetchurl {
--    url = "http://neil.brown.name/portmap/${name}.tgz";
--    sha256 = "1pj13ll4mbfwjwpn3fbg03qq9im6v2i8fcpa3ffp4viykz9j1j02";
--  };
+-Upstream-Status: Backport
 -
--  patches = [ ./reuse-socket.patch ];
+-Signed-off-by: Steve Dickson <steved@redhat.com>
+-Signed-off-by: Maxin B. John <maxin.john@intel.com>
+----
+- src/rpcb_svc_com.c | 7 +++++++
+- 1 file changed, 7 insertions(+)
 -
--  postPatch = ''
--    substituteInPlace "Makefile" --replace "/usr/share" "" \
--      --replace "install -o root -g root" "install"
--  '';
--
--  makeFlags =
--    lib.optional (daemonUser != false) "RPCUSER=\"${daemonUser}\""
--    ++ lib.optional (daemonUID != false) "DAEMON_UID=${toString daemonUID}"
--    ++ lib.optional (daemonGID != false) "DAEMON_GID=${toString daemonGID}";
--
--  buildInputs = [ tcp_wrappers ];
--
--  installPhase = ''
--    mkdir -p "$out/sbin" "$out/man/man8"
--    make install BASEDIR=$out
--  '';
--
--  meta = {
--    description = "ONC RPC portmapper";
--    longDescription = ''
--      Portmap is part of the ONC RPC software collection implementing
--      remote procedure calls (RPCs) between computer programs.  It is
--      widely used by NFS and NIS, among others.
--    '';
--
--    homepage = http://neil.brown.name/portmap/;
--    license = "BSD";
--    platforms = stdenv.lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/servers/portmap/reuse-socket.patch b/pkgs/servers/portmap/reuse-socket.patch
-deleted file mode 100644
-index 7d1a0ca09524..000000000000
---- a/pkgs/servers/portmap/reuse-socket.patch
-+++ /dev/null
-@@ -1,38 +0,0 @@
--Set SO_REUSEADDR to ensure that portmap can restart properly.
--
--https://bugs.launchpad.net/ubuntu/+source/portmap/+bug/688550
--
--===================================================================
----- portmap-6.0.0.orig/portmap.c	2011-03-16 20:43:26.000000000 +0100
--+++ portmap-6.0.0/portmap.c	2011-03-17 07:30:17.000000000 +0100
--@@ -142,9 +142,9 @@
--   * loopback interface address.
--   */
+-diff --git a/src/rpcb_svc_com.c b/src/rpcb_svc_com.c
+-index 4ae93f1..22d6c84 100644
+---- a/src/rpcb_svc_com.c
+-+++ b/src/rpcb_svc_com.c
+-@@ -1295,10 +1295,17 @@ handle_reply(int fd, SVCXPRT *xprt)
+- 	a.rmt_localvers = fi->versnum;
 - 
--+static int on = 1;
-- #ifdef LOOPBACK_SETUNSET
-- static SVCXPRT *ludpxprt, *ltcpxprt;
---static int on = 1;
-- #ifndef INADDR_LOOPBACK
-- #define INADDR_LOOPBACK ntohl(inet_addr("127.0.0.1"))
-- #endif
--@@ -399,9 +399,7 @@
-- 		syslog(LOG_ERR, "cannot create udp socket: %m");
-- 		exit(1);
-- 	}
---#ifdef LOOPBACK_SETUNSET
-- 	setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);
---#endif
-- 
-- 	memset((char *) &addr, 0, sizeof(addr));
-- 	addr.sin_addr.s_addr = 0;
--@@ -434,9 +432,7 @@
-- 		syslog(LOG_ERR, "cannot create tcp socket: %m");
-- 		exit(1);
-- 	}
---#ifdef LOOPBACK_SETUNSET
-- 	setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &on, sizeof on);
---#endif
-- 	if (bind(sock, (struct sockaddr *)&addr, len) != 0) {
-- 		syslog(LOG_ERR, "cannot bind tcp: %m");
-- 		exit(1);
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c6566bb57101..c8dc9880740d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10464,8 +10464,6 @@ with pkgs;
- 
-   pies = callPackage ../servers/pies { };
- 
--  portmap = callPackage ../servers/portmap { };
+- 	xprt_set_caller(xprt, fi);
+-+#if defined(SVC_XP_AUTH)
+-+	SVC_XP_AUTH(xprt) = svc_auth_none;
+-+#else 
+- 	xprt->xp_auth = &svc_auth_none;
+-+#endif
+- 	svc_sendreply(xprt, (xdrproc_t) xdr_rmtcall_result, (char *) &a);
+-+#if !defined(SVC_XP_AUTH)
+- 	SVCAUTH_DESTROY(xprt->xp_auth);
+- 	xprt->xp_auth = NULL;
+-+#endif
+-+
+- done:
+- 	if (buffer)
+- 		free(buffer);
+--- 
+-2.4.0
 -
-   rpcbind = callPackage ../servers/rpcbind { };
+diff --git a/pkgs/servers/rpcbind/default.nix b/pkgs/servers/rpcbind/default.nix
+index 744763c43f11..cc5d7795e050 100644
+--- a/pkgs/servers/rpcbind/default.nix
++++ b/pkgs/servers/rpcbind/default.nix
+@@ -1,28 +1,27 @@
+-{ fetchurl, fetchpatch, stdenv, pkgconfig, libtirpc
++{ fetchurl, stdenv, pkgconfig, libtirpc
+ , useSystemd ? true, systemd }:
  
-   mariadb = callPackage ../servers/sql/mariadb {
-diff --git a/pkgs/top-level/release-small.nix b/pkgs/top-level/release-small.nix
-index 8ab27bc171d9..86fbb0bf1b81 100644
---- a/pkgs/top-level/release-small.nix
-+++ b/pkgs/top-level/release-small.nix
-@@ -127,12 +127,12 @@ with import ./release-lib.nix { inherit supportedSystems; };
-   perl = all;
-   pkgconfig = all;
-   pmccabe = linux;
--  portmap = linux;
-   procps = linux;
-   python = allBut cygwin;
-   readline = all;
-   rlwrap = all;
-   rpm = linux;
-+  rpcbind = linux;
-   rsync = linux;
-   screen = linux ++ darwin;
-   scrot = linux;
+-let version = "0.2.3";
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   name = "rpcbind-${version}";
++  version = "0.2.4";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/rpcbind/${version}/${name}.tar.bz2";
+-    sha256 = "0yyjzv4161rqxrgjcijkrawnk55rb96ha0pav48s03l2klx855wq";
++    sha256 = "0rjc867mdacag4yqvs827wqhkh27135rp9asj06ixhf71m9rljh7";
+   };
+ 
+   patches = [
+     ./sunrpc.patch
+-    ./0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
+-    (fetchpatch {
+-      url = "https://sources.debian.net/data/main/r/rpcbind/0.2.3-0.5/debian/patches/CVE-2015-7236.patch";
+-      sha256 = "1wsv5j8f5djzxr11n4027x107cam1avmx9w34g6l5d9s61j763wq";
+-    })
+   ];
+ 
+   buildInputs = [ libtirpc ]
+              ++ stdenv.lib.optional useSystemd systemd;
+ 
+-  configureFlags = stdenv.lib.optional (!useSystemd) "--with-systemdsystemunitdir=no";
++  configureFlags = [
++    "--with-systemdsystemunitdir=${if useSystemd then "$(out)/etc/systemd/system" else "no"}"
++    "--enable-warmstarts"
++    "--with-rpcuser=rpc"
++  ];
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
