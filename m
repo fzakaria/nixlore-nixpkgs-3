@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "shajra" <shajra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luaPackages.luazlib: fix on darwin
-Date: Tue, 31 Jan 2017 20:23:14 +0000
-Message-ID: <22306.c276480764@nixpkgs.nixlore.dev>
-In-Reply-To: <22306@nixpkgs.nixlore.dev>
-References: <22306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support: add `strings-replace` tool
+Date: Tue, 31 Jan 2017 20:32:05 +0000
+Message-ID: <22323.c276483071@nixpkgs.nixlore.dev>
+In-Reply-To: <22323@nixpkgs.nixlore.dev>
+References: <22323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22306#issuecomment-276480764
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22323#issuecomment-276483071
+X-GitHub-Login: shajra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the suggestion, Vladimír. Unfortunately, it seems that updating does not help: the Makefile did not apparently change between versions 0.4 and 1.1.
-
-However, removing the `-llua` from the Makefile  makes the build go through for all three lua versions (on darwin; let’s see what travis says for linux).
+@edolstra it's great to know that's there.  I have a [repository where I'm testing this out](https://github.com/shajra/example-nix).  Let me try to use `replace` instead of my `strings-replace`.  It should be fine.  I'll do that soon (today or tomorrow, hopefully).  If `replace` meets my needs, then we can close this request without merging.  There's no reason to add unneeded complexity to `nixpkgs`.  Thanks!
