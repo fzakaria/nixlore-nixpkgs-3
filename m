@@ -1,36 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] luaPackages.luazlib: 0.4 -> 1.1
-Date: Tue, 31 Jan 2017 03:25:59 +0000
-Message-ID: <22306.patch.bb61f8160ff5@nixpkgs.nixlore.dev>
-In-Reply-To: <22306@nixpkgs.nixlore.dev>
-References: <22306@nixpkgs.nixlore.dev>
+Subject: Re: ACME/LetsEncrypt is broken on unstable, works on 16.09
+Date: Tue, 31 Jan 2017 03:43:51 +0000
+Message-ID: <22181.c276267473@nixpkgs.nixlore.dev>
+In-Reply-To: <22181@nixpkgs.nixlore.dev>
+References: <22181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22306/commits/bb61f8160ff54640be5e2b0f87d53aa6b79387a3
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22181#issuecomment-276267473
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/lua-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 7d4c5718343a..badbeaafed98 100644
---- a/pkgs/top-level/lua-packages.nix
-+++ b/pkgs/top-level/lua-packages.nix
-@@ -242,11 +242,11 @@ let
- 
-   luazlib = buildLuaPackage rec {
-     name = "zlib-${version}";
--    version = "0.4";
-+    version = "1.1";
- 
-     src = fetchzip {
-       url = "https://github.com/brimworks/lua-zlib/archive/v${version}.tar.gz";
--      sha256 = "1pgxnjc0gvk25wsr69nsm60y5ad86z1nlq7mzj3ckygzkgi782dd";
-+      sha256 = "1520lk4xpf094xn2zallqgqhs0zb4w61l49knv9y8pmhkdkxzzgy";
-     };
- 
-     buildInputs = [ zlib ];
+Uhm, I have just finished setting up a server with nginx and let's encrypt with no problem whatsoever. I'm at f47757aaf03dd43cc953bdcb30feb015e94bf22a though.
