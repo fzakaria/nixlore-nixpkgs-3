@@ -1,16 +1,15 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't access shared folder in virtualbox appliance
-Date: Tue, 17 Jan 2017 11:09:20 +0000
-Message-ID: <15760.c273111078@nixpkgs.nixlore.dev>
-In-Reply-To: <15760@nixpkgs.nixlore.dev>
-References: <15760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcef: init at 51.0.2704.47-1414
+Date: Tue, 31 Jan 2017 14:19:34 +0000
+Message-ID: <15648.c276374776@nixpkgs.nixlore.dev>
+In-Reply-To: <15648@nixpkgs.nixlore.dev>
+References: <15648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15760#issuecomment-273111078
-X-GitHub-Login: jpierre03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15648#issuecomment-276374776
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok. Could @ChrisJefferson close this issue ?
-cc  @aszlig
+Any update on this?
