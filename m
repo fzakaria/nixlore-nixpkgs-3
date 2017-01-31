@@ -1,112 +1,113 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] rpcbind: 0.2.3 -> 0.2.4
-Date: Tue, 31 Jan 2017 00:32:22 +0000
-Message-ID: <22303.patch.314f187b0a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] rpcbind service: use upstream systemd unit
+Date: Tue, 31 Jan 2017 00:32:23 +0000
+Message-ID: <22303.patch.876a6d7f0384@nixpkgs.nixlore.dev>
 In-Reply-To: <22303@nixpkgs.nixlore.dev>
 References: <22303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303/commits/314f187b0a6b1097c6329739395b3644c9a66867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303/commits/876a6d7f0384e3a4637beeb9f1458b2798cf2e3a
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enable warm starts support, use dedicated user.
 ---
- ...n-t-use-the-xp_auth-pointer-directly.patch | 43 -------------------
- pkgs/servers/rpcbind/default.nix              | 19 ++++----
- 2 files changed, 9 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
+ nixos/modules/misc/ids.nix                    |  2 +
+ nixos/modules/services/networking/rpcbind.nix | 52 +++----------------
+ 2 files changed, 10 insertions(+), 44 deletions(-)
 
-diff --git a/pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch b/pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
-deleted file mode 100644
-index 16b763ef0dec..000000000000
---- a/pkgs/servers/rpcbind/0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
-+++ /dev/null
-@@ -1,43 +0,0 @@
--From 9194122389f2a56b1cd1f935e64307e2e963c2da Mon Sep 17 00:00:00 2001
--From: Steve Dickson <steved@redhat.com>
--Date: Mon, 2 Nov 2015 17:05:18 -0500
--Subject: [PATCH] handle_reply: Don't use the xp_auth pointer directly
--
--In the latest libtirpc version to access the xp_auth
--one must use the SVC_XP_AUTH macro. To be backwards
--compatible a couple ifdefs were added to use the
--macro when it exists.
--
--Upstream-Status: Backport
--
--Signed-off-by: Steve Dickson <steved@redhat.com>
--Signed-off-by: Maxin B. John <maxin.john@intel.com>
-----
-- src/rpcb_svc_com.c | 7 +++++++
-- 1 file changed, 7 insertions(+)
--
--diff --git a/src/rpcb_svc_com.c b/src/rpcb_svc_com.c
--index 4ae93f1..22d6c84 100644
----- a/src/rpcb_svc_com.c
--+++ b/src/rpcb_svc_com.c
--@@ -1295,10 +1295,17 @@ handle_reply(int fd, SVCXPRT *xprt)
-- 	a.rmt_localvers = fi->versnum;
-- 
-- 	xprt_set_caller(xprt, fi);
--+#if defined(SVC_XP_AUTH)
--+	SVC_XP_AUTH(xprt) = svc_auth_none;
--+#else 
-- 	xprt->xp_auth = &svc_auth_none;
--+#endif
-- 	svc_sendreply(xprt, (xdrproc_t) xdr_rmtcall_result, (char *) &a);
--+#if !defined(SVC_XP_AUTH)
-- 	SVCAUTH_DESTROY(xprt->xp_auth);
-- 	xprt->xp_auth = NULL;
--+#endif
--+
-- done:
-- 	if (buffer)
-- 		free(buffer);
---- 
--2.4.0
--
-diff --git a/pkgs/servers/rpcbind/default.nix b/pkgs/servers/rpcbind/default.nix
-index 744763c43f11..cc5d7795e050 100644
---- a/pkgs/servers/rpcbind/default.nix
-+++ b/pkgs/servers/rpcbind/default.nix
-@@ -1,28 +1,27 @@
--{ fetchurl, fetchpatch, stdenv, pkgconfig, libtirpc
-+{ fetchurl, stdenv, pkgconfig, libtirpc
- , useSystemd ? true, systemd }:
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index 0ed44f9d3d15..60e00ce874a8 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -286,6 +286,7 @@
+       gogs = 268;
+       pdns-recursor = 269;
+       kresd = 270;
++      rpc = 271;
  
--let version = "0.2.3";
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   name = "rpcbind-${version}";
-+  version = "0.2.4";
+       # When adding a uid, make sure it doesn't match an existing gid. And don't use uids above 399!
  
-   src = fetchurl {
-     url = "mirror://sourceforge/rpcbind/${version}/${name}.tar.bz2";
--    sha256 = "0yyjzv4161rqxrgjcijkrawnk55rb96ha0pav48s03l2klx855wq";
-+    sha256 = "0rjc867mdacag4yqvs827wqhkh27135rp9asj06ixhf71m9rljh7";
+@@ -541,6 +542,7 @@
+       couchpotato = 267;
+       gogs = 268;
+       kresd = 270;
++      #rpc = 271; # unused
+ 
+       # When adding a gid, make sure it doesn't match an existing
+       # uid. Users and groups with the same name should have equal
+diff --git a/nixos/modules/services/networking/rpcbind.nix b/nixos/modules/services/networking/rpcbind.nix
+index eef1e8e8cd88..cddcb09054e0 100644
+--- a/nixos/modules/services/networking/rpcbind.nix
++++ b/nixos/modules/services/networking/rpcbind.nix
+@@ -2,35 +2,6 @@
+ 
+ with lib;
+ 
+-let
+-
+-  netconfigFile = {
+-    target = "netconfig";
+-    source = pkgs.writeText "netconfig" ''
+-      #
+-      # The network configuration file. This file is currently only used in
+-      # conjunction with the TI-RPC code in the libtirpc library.
+-      #
+-      # Entries consist of:
+-      #
+-      #       <network_id> <semantics> <flags> <protofamily> <protoname> \
+-      #               <device> <nametoaddr_libs>
+-      #
+-      # The <device> and <nametoaddr_libs> fields are always empty in this
+-      # implementation.
+-      #
+-      udp        tpi_clts      v     inet     udp     -       -
+-      tcp        tpi_cots_ord  v     inet     tcp     -       -
+-      udp6       tpi_clts      v     inet6    udp     -       -
+-      tcp6       tpi_cots_ord  v     inet6    tcp     -       -
+-      rawip      tpi_raw       -     inet      -      -       -
+-      local      tpi_cots_ord  -     loopback  -      -       -
+-      unix       tpi_cots_ord  -     loopback  -      -       -
+-    '';
+-  };
+-
+-in
+-
+ {
+ 
+   ###### interface
+@@ -58,25 +29,18 @@ in
+   ###### implementation
+ 
+   config = mkIf config.services.rpcbind.enable {
+-
+     environment.systemPackages = [ pkgs.rpcbind ];
+ 
+-    environment.etc = [ netconfigFile ];
+-
+-    systemd.services.rpcbind =
+-      { description = "ONC RPC Directory Service";
++    systemd.packages = [ pkgs.rpcbind ];
+ 
+-        wantedBy = [ "multi-user.target" ];
+-
+-        requires = [ "basic.target" ];
+-        after = [ "basic.target" ];
+-
+-        unitConfig.DefaultDependencies = false; # don't stop during shutdown
+-
+-        serviceConfig.Type = "forking";
+-        serviceConfig.ExecStart = "@${pkgs.rpcbind}/bin/rpcbind rpcbind";
+-      };
++    systemd.services.rpcbind = {
++      wantedBy = [ "multi-user.target" ];
++    };
+ 
++    users.extraUsers.rpc = {
++      group = "nogroup";
++      uid = config.ids.uids.rpc;
++    };
    };
  
-   patches = [
-     ./sunrpc.patch
--    ./0001-handle_reply-Don-t-use-the-xp_auth-pointer-directly.patch
--    (fetchpatch {
--      url = "https://sources.debian.net/data/main/r/rpcbind/0.2.3-0.5/debian/patches/CVE-2015-7236.patch";
--      sha256 = "1wsv5j8f5djzxr11n4027x107cam1avmx9w34g6l5d9s61j763wq";
--    })
-   ];
- 
-   buildInputs = [ libtirpc ]
-              ++ stdenv.lib.optional useSystemd systemd;
- 
--  configureFlags = stdenv.lib.optional (!useSystemd) "--with-systemdsystemunitdir=no";
-+  configureFlags = [
-+    "--with-systemdsystemunitdir=${if useSystemd then "$(out)/etc/systemd/system" else "no"}"
-+    "--enable-warmstarts"
-+    "--with-rpcuser=rpc"
-+  ];
- 
-   nativeBuildInputs = [ pkgconfig ];
- 
+ }
