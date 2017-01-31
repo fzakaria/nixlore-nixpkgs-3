@@ -1,15 +1,37 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] epstool: add new pacakge at version 3.08
-Date: Tue, 31 Jan 2017 03:12:49 +0000
-Message-ID: <22282.c276263117@nixpkgs.nixlore.dev>
-In-Reply-To: <22282@nixpkgs.nixlore.dev>
-References: <22282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] luaPackages.luazlib: fix on darwin
+Date: Tue, 31 Jan 2017 03:25:57 +0000
+Message-ID: <22306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22282#issuecomment-276263117
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22306
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I don't have a Linux machine to debug this on, and obviously it builds fine on my Mac. Can someone else check this out?
+###### Motivation for this change
+
+`luaPackage.luazlib` on master does not build on Darwin. Error: `gcc: command not found`
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+It does not build with luajit (error: `ld: library not found for -llua`). This can be fixed by changing `llua` into `lluajit-5.1` in the `Makefile`; but then non-luajit builds get broken.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22306
+base-commit: 551c52f1a24e20fb66546229c4a819cfbe806504
