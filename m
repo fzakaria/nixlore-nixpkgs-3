@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python*Packages.pytest: defaults to pytest_30
-Date: Tue, 31 Jan 2017 08:48:44 +0000
-Message-ID: <22280.c276307054@nixpkgs.nixlore.dev>
-In-Reply-To: <22280@nixpkgs.nixlore.dev>
-References: <22280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor NVidia drivers
+Date: Tue, 31 Jan 2017 08:52:53 +0000
+Message-ID: <22304.c276307824@nixpkgs.nixlore.dev>
+In-Reply-To: <22304@nixpkgs.nixlore.dev>
+References: <22304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22280#issuecomment-276307054
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22304#issuecomment-276307824
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-great, thank you!
+> Unfortunately, I don't want to set a precedent that it'll build unfree :(
+
+That's completely fine, on the contrary -- I'd be surprised if you did enable this :D
