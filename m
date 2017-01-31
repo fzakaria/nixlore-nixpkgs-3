@@ -1,86 +1,132 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] tcp_wrappers: 7.6 -> 7.6.q
-Date: Tue, 31 Jan 2017 00:32:25 +0000
-Message-ID: <22303.patch.469546f46e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nfs-utils: 1.3.3 -> 2.1.1
+Date: Tue, 31 Jan 2017 00:32:26 +0000
+Message-ID: <22303.patch.58d6b4089342@nixpkgs.nixlore.dev>
 In-Reply-To: <22303@nixpkgs.nixlore.dev>
 References: <22303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303/commits/469546f46e75754f91308e472be1e733fe62a851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303/commits/58d6b40893420c23e91f381353492710ae2dbdca
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use upstream systemd units, add kerberos support.
 ---
- .../linux/tcp-wrappers/default.nix            | 41 +++++++------------
- 1 file changed, 15 insertions(+), 26 deletions(-)
+ pkgs/os-specific/linux/nfs-utils/default.nix | 78 ++++++++++++--------
+ 1 file changed, 49 insertions(+), 29 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/tcp-wrappers/default.nix b/pkgs/os-specific/linux/tcp-wrappers/default.nix
-index eb50fc0abce9..105a4cacd826 100644
---- a/pkgs/os-specific/linux/tcp-wrappers/default.nix
-+++ b/pkgs/os-specific/linux/tcp-wrappers/default.nix
-@@ -1,40 +1,30 @@
- { fetchurl, stdenv }:
+diff --git a/pkgs/os-specific/linux/nfs-utils/default.nix b/pkgs/os-specific/linux/nfs-utils/default.nix
+index 504d3790d868..81ce7babba15 100644
+--- a/pkgs/os-specific/linux/nfs-utils/default.nix
++++ b/pkgs/os-specific/linux/nfs-utils/default.nix
+@@ -1,48 +1,69 @@
+-{ fetchurl, stdenv, tcp_wrappers, utillinux, libcap, libtirpc, libevent, libnfsidmap
+-, lvm2, e2fsprogs, python, sqlite
++{ stdenv, fetchurl, lib, pkgconfig, utillinux, libcap, libtirpc, libevent, libnfsidmap
++, sqlite, kerberos, kmod, libuuid, keyutils, lvm2, systemd, coreutils, tcp_wrappers
+ }:
  
--stdenv.mkDerivation {
--  name = "tcp-wrappers-7.6";
-+stdenv.mkDerivation rec {
-+  name = "tcp-wrappers-${version}";
-+  version = "7.6.q";
+-stdenv.mkDerivation rec {
+-  name = "nfs-utils-1.3.3";
++let
++  statdPath = lib.makeBinPath [ systemd utillinux coreutils ];
++
++in stdenv.mkDerivation rec {
++  name = "nfs-utils-${version}";
++  version = "2.1.1";
  
    src = fetchurl {
--    url = mirror://debian/pool/main/t/tcp-wrappers/tcp-wrappers_7.6.dbs.orig.tar.gz;
--    sha256 = "0k68ziinx6biwar5lcb9jvv0rp6b3vmj6861n75bvrz4w1piwkdp";
-+    url = "mirror://debian/pool/main/t/tcp-wrappers/tcp-wrappers_${version}.orig.tar.gz";
-+    sha256 = "0p9ilj4v96q32klavx0phw9va21fjp8vpk11nbh6v2ppxnnxfhwm";
+     url = "mirror://sourceforge/nfs/${name}.tar.bz2";
+-    sha256 = "1svn27j5c873nixm46l111g7cgyaj5zd51ahfq8mx5v9m3vh93py";
++    sha256 = "02dvxphndpm8vpqqnl0zvij97dq9vsq2a179pzrjcv2i91ll2a0a";
    };
  
--  patches = [
--    (fetchurl {
--       url = mirror://debian/pool/main/t/tcp-wrappers/tcp-wrappers_7.6.dbs-13.diff.gz;
--       sha256 = "071ir20rh8ckhgrc0y99wgnlbqjgkprf0qwbv84lqw5i6qajbcnh";
--     })
--  ];
-+  debian = fetchurl {
-+    url = "mirror://debian/pool/main/t/tcp-wrappers/tcp-wrappers_${version}-24.debian.tar.xz";
-+    sha256 = "1kgax35rwaj5q8nf8fw60aczvxj99h2jjp7iv1f82y85yz9x0ak7";
-+  };
+-  buildInputs =
+-    [ tcp_wrappers utillinux libcap libtirpc libevent libnfsidmap
+-      lvm2 e2fsprogs python sqlite
+-    ];
++  nativeBuildInputs = [ pkgconfig ];
++
++  buildInputs = [
++    libtirpc libcap libevent libnfsidmap sqlite lvm2
++    libuuid keyutils kerberos tcp_wrappers
++  ];
++
++  enableParallelBuilding = true;
  
-   prePatch = ''
--    cd upstream/tarballs
--    tar xzvf *
--    cd tcp_wrappers_7.6
-+    tar -xaf $debian
-+    shopt -s extglob
-+    patches="$(echo debian/patches/!(series)) $patches"
-   '';
+-  # FIXME: Add the dependencies needed for NFSv4 and TI-RPC.
+   configureFlags =
+-    [ "--disable-gss"
++    [ "--enable-gss"
+       "--with-statedir=/var/lib/nfs"
+-      "--with-tirpcinclude=${libtirpc}/include/tirpc"
++      "--with-krb5=${kerberos}"
++      "--with-systemd=$(out)/etc/systemd/system"
++      "--enable-libmount-mount"
+     ]
+-    ++ stdenv.lib.optional (stdenv ? glibc) "--with-rpcgen=${stdenv.glibc.bin}/bin/rpcgen";
++    ++ lib.optional (stdenv ? glibc) "--with-rpcgen=${stdenv.glibc.bin}/bin/rpcgen";
  
--  postPatch = ''
--    for patch in debian/patches/*; do
--      echo "applying Debian patch \`$(basename $patch)'..."
--      patch --batch -p1 < $patch
--    done
--  '';
+-  patchPhase =
++  postPatch =
+     ''
+-      for i in "tests/"*.sh
+-      do
+-        sed -i "$i" -e's|/bin/bash|/bin/sh|g'
+-        chmod +x "$i"
+-      done
+-      sed -i s,/usr/sbin,$out/sbin, utils/statd/statd.c
++      patchShebangs tests
++      sed -i "s,/usr/sbin,$out/bin,g" utils/statd/statd.c
++      sed -i "s,^PATH=.*,PATH=$out/bin:${statdPath}," utils/statd/start-statd
++
++      configureFlags="--with-start-statd=$out/bin/start-statd $configureFlags"
+     '';
+ 
+-  preBuild =
++  makeFlags = [
++    "sbindir=$(out)/bin"
++    "generator_dir=$(out)/etc/systemd/system-generators"
++  ];
++
++  installFlags = [
++    "statedir=$(TMPDIR)"
++    "statdpath=$(TMPDIR)"
++  ];
++
++  postInstall =
+     ''
+-      makeFlags="sbindir=$out/sbin"
+-      installFlags="statedir=$TMPDIR statdpath=$TMPDIR" # hack to make `make install' work
++      # Not used on NixOS
++      sed -i \
++        -e "s,/sbin/modprobe,${kmod}/bin/modprobe,g" \
++        -e "s,/usr/sbin,$out/bin,g" \
++        $out/etc/systemd/system/*
+     '';
+ 
+   # One test fails on mips.
+   doCheck = !stdenv.isMips;
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Linux user-space NFS utilities";
+ 
+     longDescription = ''
+@@ -51,10 +72,9 @@ stdenv.mkDerivation rec {
+       daemons.
+     '';
+ 
+-    homepage = http://nfs.sourceforge.net/;
+-    license = stdenv.lib.licenses.gpl2;
 -
--  buildPhase = ''
--    make REAL_DAEMON_DIR="$out/sbin" linux
--  '';
-+  makeFlags = [ "REAL_DAEMON_DIR=$(out)/bin" "linux" ];
- 
-   installPhase = ''
--    mkdir -p "$out/sbin"
--    cp -v safe_finger tcpd tcpdchk tcpdmatch try-from "$out/sbin"
-+    mkdir -p "$out/bin"
-+    cp -v safe_finger tcpd tcpdchk tcpdmatch try-from "$out/bin"
- 
-     mkdir -p "$out/lib"
-     cp -v shared/lib*.so* "$out/lib"
-@@ -42,7 +32,6 @@ stdenv.mkDerivation {
-     mkdir -p "$out/include"
-     cp -v *.h "$out/include"
- 
--    mkdir -p "$out/man"
-     for i in 3 5 8;
-     do
-       mkdir -p "$out/man/man$i"
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = [ ];
++    homepage = "https://sourceforge.net/projects/nfs/";
++    license = licenses.gpl2;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ abbradar ];
+   };
+ }
