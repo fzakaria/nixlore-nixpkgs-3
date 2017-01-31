@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable tcp_wrappers where possible
-Date: Tue, 31 Jan 2017 13:03:31 +0000
-Message-ID: <22312.closed.1485867811@nixpkgs.nixlore.dev>
-In-Reply-To: <22312@nixpkgs.nixlore.dev>
-References: <22312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor NVidia drivers
+Date: Tue, 31 Jan 2017 13:38:00 +0000
+Message-ID: <22304.c276364740@nixpkgs.nixlore.dev>
+In-Reply-To: <22304@nixpkgs.nixlore.dev>
+References: <22304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22312
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22304#issuecomment-276364740
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hmm, what's the benefit of splitting this to multiple outputs then? In what situations you end up with the built system depending on only one of the outputs?
