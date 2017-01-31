@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: support building with integer-simple
-Date: Tue, 31 Jan 2017 20:07:53 +0000
-Message-ID: <22121.c276476861@nixpkgs.nixlore.dev>
-In-Reply-To: <22121@nixpkgs.nixlore.dev>
-References: <22121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor NVidia drivers
+Date: Tue, 31 Jan 2017 20:08:55 +0000
+Message-ID: <22304.c276477138@nixpkgs.nixlore.dev>
+In-Reply-To: <22304@nixpkgs.nixlore.dev>
+References: <22304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22121#issuecomment-276476861
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22304#issuecomment-276477138
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is some fine work. Thank you very much for the contribution.
-
-I've merged the patches to `haskell-updates`. This means that Hydra will test-build everything at http://hydra.nixos.org/jobset/nixpkgs/haskell-updates. I'll merge the patches to `master` in a day or two -- assuming that the changes don't break the compiler builds. :-)
+Yep, I think there are also more drivers that won't support `libglvnd` any time soon (maybe VMware/some other proprietary VMs?) so we can't drop `LD_LIBRARY_PATH` support altogether, but waiting for Mesa and some distro to make the move first seems a good idea. Then we can at least link everything to `libglvnd`.
