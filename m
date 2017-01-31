@@ -1,15 +1,17 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X11 input broke
-Date: Tue, 31 Jan 2017 08:31:49 +0000
-Message-ID: <22290.c276303965@nixpkgs.nixlore.dev>
-In-Reply-To: <22290@nixpkgs.nixlore.dev>
-References: <22290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim: make it possible to build with --enable-gui=gtk3
+Date: Tue, 31 Jan 2017 08:32:10 +0000
+Message-ID: <22309.r19262278@nixpkgs.nixlore.dev>
+In-Reply-To: <22309@nixpkgs.nixlore.dev>
+References: <22309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22290#issuecomment-276303965
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22309#pullrequestreview-19262278
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exact same issue is happening on my end, thank you for looking in to it!
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
