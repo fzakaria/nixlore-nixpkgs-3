@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collission between postgresql and python*Packages.psycopg2
-Date: Tue, 31 Jan 2017 12:17:47 +0000
-Message-ID: <22311.c276348849@nixpkgs.nixlore.dev>
-In-Reply-To: <22311@nixpkgs.nixlore.dev>
-References: <22311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaft: init at 0.2.9
+Date: Tue, 31 Jan 2017 12:21:59 +0000
+Message-ID: <22261.c276349591@nixpkgs.nixlore.dev>
+In-Reply-To: <22261@nixpkgs.nixlore.dev>
+References: <22261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22311#issuecomment-276348849
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22261#issuecomment-276349591
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's because `psycopg2` propagates `pkgs.postgresql`. I don't know what parts `psycopg2` actually needs, but I guess it only needs libraries so `pkgs.postgresql.lib` would sufficient.
-
-In any case, you will still have collisions and I don't think there is any way to prevent that aside from setting a priority.
-
-Note that you can add non-Python packages to `python.withPackages` and it will add them to that environment, no need to symlink twice.
+Squashed and rebased into master in commit 904bcb391dc41717fedeefc07c63b5f8c4e6b88a.
