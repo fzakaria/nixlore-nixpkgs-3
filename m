@@ -1,15 +1,29 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jpierre03" <jpierre03@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove myself from maintainers
-Date: Tue, 31 Jan 2017 14:06:12 +0000
-Message-ID: <22310.c276371261@nixpkgs.nixlore.dev>
-In-Reply-To: <22310@nixpkgs.nixlore.dev>
-References: <22310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-exec: patch to compile with nix-0.12pre
+Date: Tue, 31 Jan 2017 14:13:02 +0000
+Message-ID: <22316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310#issuecomment-276371261
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22316
+X-GitHub-Login: jpierre03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you have any suggestions on people you've noticed taking care of these packages / the gnome ecosystem that I could ping in the future?
+###### Motivation for this change
+
+fix #22315
+
+###### Things done
+
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22316
+base-commit: 557fd03926e174e20e3f6153fc79a652cc1452d6
