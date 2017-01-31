@@ -1,50 +1,16 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos: if gnome3 is installed, build gvim for gtk3 too
-Date: Tue, 31 Jan 2017 07:20:51 +0000
-Message-ID: <22309.patch.e01c15d433cd@nixpkgs.nixlore.dev>
-In-Reply-To: <22309@nixpkgs.nixlore.dev>
-References: <22309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tetex: mark as broken, migrate packages to texlive
+Date: Tue, 31 Jan 2017 07:35:51 +0000
+Message-ID: <22279.c276294460@nixpkgs.nixlore.dev>
+In-Reply-To: <22279@nixpkgs.nixlore.dev>
+References: <22279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22309/commits/e01c15d433cdaacca0c0525a29ce304b3832d16a
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22279#issuecomment-276294460
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index 17e84b1d9a16..21453d1917e8 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -78,7 +78,7 @@ in {
-       };
- 
-       debug = mkEnableOption "gnome-session debug messages";
--    };  
-+    };
- 
-     environment.gnome3.packageSet = mkOption {
-       default = null;
-@@ -86,7 +86,7 @@ in {
-       description = "Which GNOME 3 package set to use.";
-       apply = p: if p == null then pkgs.gnome3 else p;
-     };
--    
-+
-     environment.gnome3.excludePackages = mkOption {
-       default = [];
-       example = literalExample "[ pkgs.gnome3.totem ]";
-@@ -125,6 +125,9 @@ in {
-     services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
-     services.udev.packages = [ pkgs.gnome3.gnome_settings_daemon ];
- 
-+    # If gnome3 is installed, build vim for gtk3 too.
-+    nixpkgs.config.vim.gui = "gtk3";
-+
-     fonts.fonts = [ pkgs.dejavu_fonts pkgs.cantarell_fonts ];
- 
-     services.xserver.desktopManager.session = singleton
+I think this isn't a problem with `tetex` to `texlive.combined.schema-basic`. Look at https://groups.google.com/forum/#!topic/asciidoc/uUJz3TkOhks
+So maybe the best thing would be to drop latex-support or leave it as it is (with broken latex-backend).
