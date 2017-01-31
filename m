@@ -1,44 +1,51 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "shajra" <shajra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xfsettingsd / xfce4-power-man crashes
-Date: Tue, 31 Jan 2017 17:56:07 +0000
-Message-ID: <22322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build-support: add `strings-replace` tool
+Date: Tue, 31 Jan 2017 18:05:32 +0000
+Message-ID: <22323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22322
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22323
+X-GitHub-Login: shajra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This commit introduces a tool called "strings-replace" that allow for a simple substitution of strings as as discovered by
 
-```
-[58934.974801] xfsettingsd[4668]: segfault at 0 ip 00007fd897c7bde9 sp 00007ffdedd61290 error 4 in libupower-glib.so.3.0.1[7fd897c6b000+25000]
-```
+    strings -t d "$target" | grep e "$pattern"
 
-causing the theme to be resetted to the (ugly) default.
+Because this is a substitution of a null-terminated string into a binary, there's a fail-safe to make sure the substituted string is not longer than the original string.
 
-### Steps to reproduce
+This is my first commit to nixpkgs, and I read through all the contributors documentation.  Hopefully I didn't miss anything, but I'm happy to make changes as recommended.
 
-Try to use an alternative theme (doesn't matter which, AFAICS) in xfce4-12.
+###### Motivation for this change
 
-## Technical details
+This is similar to `nuke-refs`, only not /nix/store specific.  When attempting to make minimal closures, sometimes various build tools end up with hardcoded references to items in /nix/store.  `nuke-refs` is nice if these references are dead references.  But sometimes, you want to move these files to another derivation and swap these new locations into the binary file.
 
-* System: 17.03pre99626.f1ba2c8 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.03pre99626.f1ba2c8"
+An example of this problem is Haskell Cabal, which has a feature called "data-files".  For example, a popular Haskell monitoring library called `ekg` uses this feature to compile in references to web assets like HTML and Javascript files.
+
+We can have Cabal/GHC statically compile binaries to reduce the size of the transitive closure dramatically.  But this doesn't help with strings compiled into the data-section of a binary.
+
+This problem has been discussed in Gabriel439/haskell-nix#12 and NixOS/nixpkgs#4504.
+
+Even if Cabal/GHC were fixed such that this weren't needed for `ekg`, I think this might be a useful tool to have available.  It's a sharp knife, though, so care must be exercised when using it.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Testedcompilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-When running either of them with `--no-daemon`:
-
-```
-(xfsettingsd:6464): libupower-glib-WARNING **: Couldn't connect to proxy: Fehler beim Aufruf von StartServiceByName für org.freedesktop.UPower: GDBus.Error:org.freedesktop.DBus.Error.TimedOut: Failed to activate service 'org.freedesktop.UPower': timed out
-Segmentation fault
-```
-
-From what I find with google, this issue is known. Either way, I'm not sure how to work around.
-I tried explicitely installing the `upower` daemon and starting it... didn't help.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22322
+GitHub: https://github.com/NixOS/nixpkgs/pull/22323
+base-commit: 73f07ecb28a6ae4ac195e351335d15717fba3511
