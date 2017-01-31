@@ -1,17 +1,21 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Refactor NVidia drivers
-Date: Tue, 31 Jan 2017 08:52:53 +0000
-Message-ID: <22304.c276307824@nixpkgs.nixlore.dev>
-In-Reply-To: <22304@nixpkgs.nixlore.dev>
-References: <22304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Remove myself from maintainers
+Date: Tue, 31 Jan 2017 10:04:31 +0000
+Message-ID: <22310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22304#issuecomment-276307824
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunately, I don't want to set a precedent that it'll build unfree :(
+###### Motivation for this change
 
-That's completely fine, on the contrary -- I'd be surprised if you did enable this :D
+I'm not using NixOS/Nixpkgs anymore. This makes me sad, but I was spending way too much time fixing Nixpkgs, packaging and working around problems. Don't get me wrong, I love Nix and NixOS. Please keep going. I hope better times will come and let me come back.
+
+I hope this will remove me from hydra report logs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22310
+base-commit: 3ccc139b3db8d9417006eb9deeb75038b2fc33fa
