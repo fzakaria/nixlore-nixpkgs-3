@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
-Date: Tue, 31 Jan 2017 21:07:23 +0000
-Message-ID: <19167.c276492334@nixpkgs.nixlore.dev>
-In-Reply-To: <19167@nixpkgs.nixlore.dev>
-References: <19167@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.hsdev is broken in 16.09
+Date: Tue, 31 Jan 2017 21:35:24 +0000
+Message-ID: <19330.c276500031@nixpkgs.nixlore.dev>
+In-Reply-To: <19330@nixpkgs.nixlore.dev>
+References: <19330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#issuecomment-276492334
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19330#issuecomment-276500031
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Are you still working on this? It would be great to have these improvements in NixOS 17.03.
+This is an upstream issue that's not related to Nixpkgs.
