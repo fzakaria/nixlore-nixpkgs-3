@@ -1,28 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Disable tcp_wrappers where possible
-Date: Tue, 31 Jan 2017 10:22:37 +0000
-Message-ID: <22312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rockbox_utility: use qt5 instead of qt4
+Date: Tue, 31 Jan 2017 10:39:24 +0000
+Message-ID: <22313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22312
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22313
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-While working on https://github.com/NixOS/nixpkgs/pull/22303 I noticed that we still have tcp_wrappers support compiled for nfs-utils. Same goes for several other services:
+Stumbled over this one accidentally - let's get rid of qt4.
 
-* atftp
-* tftp-hpa
-* argus-clients
-* argus
-* sshl
 
-tcp_wrappers feels to me a faulty way to impose security as we already have kernel-space iptables which should be more resilient and also much more configurable. I would be happy to go forward and remove its support where possible to promote NixOS firewall but first I want feedback as my opinion may be with flaws. For the record, Arch Linux [removed it some time ago](https://www.archlinux.org/news/dropping-tcp_wrappers-support/) but it's not exactly known as security-conscious distro.
+###### Things done
 
-If we progress with removing tcp_wrappers, it would also be a good idea to note this in NixOS manual because most NFS setup guides describe `/etc/hosts.{allow,deny}` as the way to secure NFS servers.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22312
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22313
+base-commit: 3ccc139b3db8d9417006eb9deeb75038b2fc33fa
