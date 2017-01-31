@@ -1,37 +1,47 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] luaPackages.luazlib: fix on darwin
-Date: Tue, 31 Jan 2017 03:25:57 +0000
-Message-ID: <22306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.luazlib: fix on darwin
+Date: Tue, 31 Jan 2017 03:25:58 +0000
+Message-ID: <22306.patch.d5ff80912bfc@nixpkgs.nixlore.dev>
+In-Reply-To: <22306@nixpkgs.nixlore.dev>
+References: <22306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22306/commits/d5ff80912bfcf733b86ac2f31255105495d0a43f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`luaPackage.luazlib` on master does not build on Darwin. Error: `gcc: command not found`
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/lua-packages.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-It does not build with luajit (error: `ld: library not found for -llua`). This can be fixed by changing `llua` into `lluajit-5.1` in the `Makefile`; but then non-luajit builds get broken.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22306
-base-commit: 551c52f1a24e20fb66546229c4a819cfbe806504
+diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
+index ecf6d11547d0..7d4c5718343a 100644
+--- a/pkgs/top-level/lua-packages.nix
++++ b/pkgs/top-level/lua-packages.nix
+@@ -251,20 +251,22 @@ let
+ 
+     buildInputs = [ zlib ];
+ 
++    preConfigure = "substituteInPlace Makefile --replace gcc cc --replace '-llua' ''";
++
+     preBuild = ''
+       makeFlagsArray=(
+         ${platformString}
+         LUAPATH="$out/share/lua/${lua.luaversion}"
+         LUACPATH="$out/lib/lua/${lua.luaversion}"
+         INCDIR="-I${lua}/include"
+-        LIBDIR="-L$out/lib");
++        LIBDIR="-L${lua}/lib");
+     '';
+ 
+     preInstall = "mkdir -p $out/lib/lua/${lua.luaversion}";
+ 
+     meta = with stdenv.lib; {
+       homepage = https://github.com/brimworks/lua-zlib;
+-      hydraPlatforms = platforms.linux;
++      hydraPlatforms = platforms.unix;
+       license = licenses.mit;
+       maintainers = [ maintainers.koral ];
+     };
