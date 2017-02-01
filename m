@@ -1,67 +1,59 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/24] Python Flit: run tests by default
-Date: Wed, 01 Feb 2017 13:53:57 +0000
-Message-ID: <22345.patch.7b6b7f6b78fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/24] pythonPackages: new fetchers
+Date: Wed, 01 Feb 2017 13:53:58 +0000
+Message-ID: <22345.patch.695ff0dc09b3@nixpkgs.nixlore.dev>
 In-Reply-To: <22345@nixpkgs.nixlore.dev>
 References: <22345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/7b6b7f6b78fbb47812eef116b85e58f4c4ceb70a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/695ff0dc09b304f2e0575081c52189893c2f38bc
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python/build-python-package-flit.nix            | 13 ++++++++-----
- .../interpreters/python/build-python-package.nix    |  4 ++--
- 2 files changed, 10 insertions(+), 7 deletions(-)
+Inspired by https://github.com/NixOS/nixpkgs/pull/22257.
+It is recommend to use fetchpypi and, when fetching a wheel, to pass
+`format = "wheel"` (typically you can just `inherit format;`).
 
-diff --git a/pkgs/development/interpreters/python/build-python-package-flit.nix b/pkgs/development/interpreters/python/build-python-package-flit.nix
-index 8628c3df769e..1beff0ebd834 100644
---- a/pkgs/development/interpreters/python/build-python-package-flit.nix
-+++ b/pkgs/development/interpreters/python/build-python-package-flit.nix
-@@ -1,6 +1,7 @@
- # This function provides specific bits for building a flit-based Python package.
+The hash type is fixed (for now) because this is the hash type PyPI
+uses.
+---
+ pkgs/top-level/python-packages.nix | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 60d9a1334dc9..471323c179ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -37,9 +37,30 @@ let
  
--{ flit
-+{ python
-+, flit
- }:
+   graphiteVersion = "0.9.15";
  
- { ... } @ attrs:
-@@ -13,7 +14,9 @@ attrs // {
-     runHook postBuild
-   '';
++  fetchwheel = {pname, version, sha256, python ? "py2.py3", abi ? "none", platform ? "any"}:
++  # Fetch a wheel. By default we fetch an universal wheel.
++  # See https://www.python.org/dev/peps/pep-0427/#file-name-convention for details regarding the optional arguments.
++    let
++      url = "https://files.pythonhosted.org/packages/${python}/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}-${python}-${abi}-${platform}.whl";
++    in pkgs.fetchurl {inherit url sha256;};
++
++  fetchtarball = {pname, version, sha256}:
++  # Fetch a tarball.
++    let
++      url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${pname}-${version}.tar.gz";
++    in pkgs.fetchurl {inherit url sha256;};
++
++  fetchpypi = {format ? "setuptools", ... } @attrs:
++    let
++      fetcher = (if format == "wheel" then fetchwheel
++        else if format == "setuptools" then fetchtarball
++        else throw "Unsupported kind ${kind}");
++    in fetcher (builtins.removeAttrs attrs ["format"]);
++
+ in {
  
--  # Flit packages do not come with tests.
--  installCheckPhase = attrs.checkPhase or ":";
--  doCheck = attrs.doCheck or false;
--}
-\ No newline at end of file
-+  # Flit packages, like setuptools packages, might have tests.
-+  installCheckPhase = attrs.checkPhase or ''
-+    ${python.interpreter} -m unittest discover
-+  '';
-+  doCheck = attrs.doCheck or true;
-+}
-diff --git a/pkgs/development/interpreters/python/build-python-package.nix b/pkgs/development/interpreters/python/build-python-package.nix
-index e15405e2981d..b26bf1539cd5 100644
---- a/pkgs/development/interpreters/python/build-python-package.nix
-+++ b/pkgs/development/interpreters/python/build-python-package.nix
-@@ -12,7 +12,7 @@
+   inherit python bootstrapped-pip pythonAtLeast pythonOlder isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k mkPythonDerivation buildPythonPackage buildPythonApplication;
++  inherit fetchwheel fetchtarball fetchpypi;
  
- let
-   setuptools-specific = import ./build-python-package-setuptools.nix { inherit lib python bootstrapped-pip; };
--  flit-specific = import ./build-python-package-flit.nix { inherit flit; };
-+  flit-specific = import ./build-python-package-flit.nix { inherit python flit; };
-   wheel-specific = import ./build-python-package-wheel.nix { };
-   common = import ./build-python-package-common.nix { inherit python bootstrapped-pip; };
- in
-@@ -34,4 +34,4 @@ let
-     else if format == "other" then {}
-     else throw "Unsupported format ${format}";
+   # helpers
  
--in mkPythonDerivation ( attrs // formatspecific )
-\ No newline at end of file
-+in mkPythonDerivation ( attrs // formatspecific )
