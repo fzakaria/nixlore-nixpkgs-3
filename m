@@ -1,47 +1,32 @@
-From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul-template: 0.14.0 -> 0.18.0
-Date: Wed, 01 Feb 2017 03:38:39 +0000
-Message-ID: <22332.patch.4d5c39611c57@nixpkgs.nixlore.dev>
-In-Reply-To: <22332@nixpkgs.nixlore.dev>
-References: <22332@nixpkgs.nixlore.dev>
+Subject: patchelf fails in chromium 56 build with widevine plugin
+Date: Wed, 01 Feb 2017 03:52:50 +0000
+Message-ID: <22333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22332/commits/4d5c39611c57ea028d0869c084fe5df08cc688d2
-X-GitHub-Login: pradeepchhetri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22333
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/consul-template/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/system/consul-template/default.nix b/pkgs/tools/system/consul-template/default.nix
-index 772c7e6d34b3..ad7222a67e50 100644
---- a/pkgs/tools/system/consul-template/default.nix
-+++ b/pkgs/tools/system/consul-template/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "consul-template-${version}";
--  version = "0.14.0";
-+  version = "0.18.0";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/hashicorp/consul-template";
-@@ -11,6 +11,14 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "hashicorp";
-     repo = "consul-template";
--    sha256 = "15zsax44g3dwjmmm4fpb54mvsjvjf3b6g3ijskgipvhcy0d3j938";
-+    sha256 = "1a1r7jwv0d4l8bcjal9chvr871hmw0ljbihgjqasp6gvjg0hfbx6";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/hashicorp/consul-template/;
-+    description = "Generic template rendering and notifications with Consul";
-+    platforms = platforms.linux ++ platforms.darwin;
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ pradeepchhetri ];
-   };
- }
+When building with widevine support, the build fails with
+```
+building path(s) ‘/nix/store/bgdf5m5alk1s3zj0yh71w95064ycnbzv-chromium-binary-plugin-widevine’
+unpacking sources
+unpacking source archive /nix/store/y6isy6a9zgyf89gf5sbw800a5m6vbw8z-google-chrome-stable_56.0.2924.76-1_amd64.deb
+source root is plugins
+setting SOURCE_DATE_EPOCH to timestamp 1485314143 of file plugins/libwidevinecdmadapter.so
+patching sources
+patchelf: patchelf.cc:1046: void ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::modifyRPath(ElfFile<Elf_Ehdr, Elf_Phdr, Elf_Shdr, Elf_Addr, Elf_Off, Elf_Dyn, Elf_Sym>::RPathOp, std::__cxx11::string) [with Elf_Ehdr = Elf64_Ehdr; Elf_Phdr = Elf64_Phdr; Elf_Shdr = Elf64_Shdr; Elf_Addr = long unsigned int; Elf_Off = long unsigned int; Elf_Dyn = Elf64_Dyn; Elf_Sym = Elf64_Sym; std::__cxx11::string = std::__cxx11::basic_string<char>]: Assertion `strTabAddr == rdi(shdrDynStr.sh_addr)' failed.
+                                                                                                                                                                                                                                          /nix/store/aqafkcxpw23kk9fp2bavyczck4nnh9m1-stdenv/setup: line 882: 24780 Aborted                 patchelf --set-rpath "/nix/store/jar52969wyf10sh2wj62ipfjiw7xaq2j-gcc-5.4.0-lib/lib64:/nix/store/jar52969wyf10sh2wj62ipfjiw7xaq2j-gcc-5.4.0-lib/lib" "$sofile"
+                                                                                                                                                                                                                                          builder for ‘/nix/store/6vpbpc2dyp73ys9zsf52ms1r99qksq8b-chromium-binary-plugin-widevine.drv’ failed with exit code 134
+```
+The failure looks like an error in patchelf.
+
+cc @aszlig
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22333
