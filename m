@@ -1,21 +1,22 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
-Date: Wed, 01 Feb 2017 21:42:23 +0000
-Message-ID: <22241.c276791733@nixpkgs.nixlore.dev>
-In-Reply-To: <22241@nixpkgs.nixlore.dev>
-References: <22241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmix: init at 16.12.1
+Date: Wed, 01 Feb 2017 21:44:45 +0000
+Message-ID: <22324.rc99003357@nixpkgs.nixlore.dev>
+In-Reply-To: <22324.patch.c1250e96f3cc@nixpkgs.nixlore.dev>
+References: <22324@nixpkgs.nixlore.dev> <22324.patch.c1250e96f3cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-276791733
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#discussion_r99003357
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@plchldr There are no custom kernel configs, so it's just compiling it because it's not in the cache any more.  If we did merge this it would get cached again.
+> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+> @@ -414,6 +414,7 @@
+>    roblabla = "Robin Lambertz <robinlambertz+dev@gmail.com>";
+>    roconnor = "Russell O'Connor <roconnor@theorem.ca>";
+>    romildo = "José Romildo Malaquias <malaquias@gmail.com>";
+> +  rongcuid = "Rongcui Dong <rongcuid@outlook.com>";
 
-You mentioned trying this driver with 4.4 and it didn't work, right?
-
-I really don't know what's going on with your colours, or all the EDID errors.  I've talked to some Arch and Gentoo people about this driver, and I haven't heard of anything like that, but I'm not sure if any of them have Polaris.
-
-Do you have another display you can test?  Other than that, maybe make sure the firmware it's loading is actually symlinked to amdgpu-pro and not just the upstream one?
+It's the convention to use your github username as the attribute name.
