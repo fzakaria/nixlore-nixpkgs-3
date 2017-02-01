@@ -1,18 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DBus and Xfce
-Date: Wed, 01 Feb 2017 12:11:48 +0000
-Message-ID: <22302.c276642688@nixpkgs.nixlore.dev>
-In-Reply-To: <22302@nixpkgs.nixlore.dev>
-References: <22302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default nixos config: add firewall options.
+Date: Wed, 01 Feb 2017 12:12:04 +0000
+Message-ID: <22336.rc98881017@nixpkgs.nixlore.dev>
+In-Reply-To: <22336.patch.f81000d2df5e@nixpkgs.nixlore.dev>
+References: <22336@nixpkgs.nixlore.dev> <22336.patch.f81000d2df5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22302#issuecomment-276642688
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22336#discussion_r98881017
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My feeling in this issue is that while putting files in /etc might seemingly solve the issue, the files in /etc may not be read at all. See https://github.com/NixOS/nixpkgs/blob/29667f639c8f88b736e8607f36eb713f8b26b6e9/nixos/modules/services/system/dbus.nix#L147 and https://github.com/NixOS/nixpkgs/blob/ea42d6fe62e5e21c4d191505019931d02182ea25/pkgs/development/libraries/dbus/default.nix#L53.
-To me, this hints that it may work for some reason we do not understand. An not do what we think it does.
-For example, the services uses both https://github.com/NixOS/nixpkgs/blob/29667f639c8f88b736e8607f36eb713f8b26b6e9/nixos/modules/services/system/dbus.nix#L147 and https://github.com/NixOS/nixpkgs/blob/29667f639c8f88b736e8607f36eb713f8b26b6e9/nixos/modules/services/system/dbus.nix#L67-L80
-Why use both ? and how do they interact ?
+> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
+> @@ -588,6 +588,12 @@ sub multiLineList {
+>    # Enable the OpenSSH daemon.
+>    # services.openssh.enable = true;
+>  
+> +  # Open ports in the firewall
+
+Period missing.
