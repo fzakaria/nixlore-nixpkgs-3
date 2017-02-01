@@ -1,15 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 20
-Date: Wed, 01 Feb 2017 14:02:29 +0000
-Message-ID: <22342.c276664196@nixpkgs.nixlore.dev>
-In-Reply-To: <22342@nixpkgs.nixlore.dev>
-References: <22342@nixpkgs.nixlore.dev>
+Subject: Re: Python: collisions with backports namespace package
+Date: Wed, 01 Feb 2017 14:02:59 +0000
+Message-ID: <22319.c276664313@nixpkgs.nixlore.dev>
+In-Reply-To: <22319@nixpkgs.nixlore.dev>
+References: <22319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22342#issuecomment-276664196
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22319#issuecomment-276664313
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Systemd CVE #712501 is affecting v228 and fixed in v229. Since we use v231. We are then not impacted.
+@FRidh the issue is different - the problem is setuptools namespace packages generating namespace declaring __init__.py files - now if you merge the file tree of 2 of those, both will have a __init__.py with the same content
