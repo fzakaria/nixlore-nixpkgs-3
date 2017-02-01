@@ -1,15 +1,34 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services: ipfs: separate system units, add offline mode
-Date: Wed, 01 Feb 2017 02:41:31 +0000
-Message-ID: <22180.merged.1485916891@nixpkgs.nixlore.dev>
-In-Reply-To: <22180@nixpkgs.nixlore.dev>
-References: <22180@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad: 0.5.3 -> 0.5.4
+Date: Wed, 01 Feb 2017 03:07:43 +0000
+Message-ID: <22331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22180
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22331
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f96c3f18448550ba034a638cad324bf21d4400ba.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22331
+base-commit: 05ee54782ea783d876b7661838b1ed78fa1257e7
