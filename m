@@ -1,15 +1,18 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xclip does not work
-Date: Wed, 01 Feb 2017 10:51:35 +0000
-Message-ID: <22337.c276627890@nixpkgs.nixlore.dev>
-In-Reply-To: <22337@nixpkgs.nixlore.dev>
-References: <22337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroku: 3.43.12 -> 3.43.16
+Date: Wed, 01 Feb 2017 10:52:14 +0000
+Message-ID: <22341.c276628009@nixpkgs.nixlore.dev>
+In-Reply-To: <22341@nixpkgs.nixlore.dev>
+References: <22341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22337#issuecomment-276627890
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22341#issuecomment-276628009
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you want `xclip -selection clipboard`.
+```
+rasen@Larry ~/nixpkgs> ./result/bin/heroku
+/usr/bin/env: ‘ruby’: No such file or directory
+```
