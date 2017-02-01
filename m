@@ -1,15 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Allow specifying interface for default gateway
-Date: Wed, 01 Feb 2017 00:03:21 +0000
-Message-ID: <21875.c276533560@nixpkgs.nixlore.dev>
-In-Reply-To: <21875@nixpkgs.nixlore.dev>
-References: <21875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add networkd notify
+Date: Wed, 01 Feb 2017 06:47:14 +0000
+Message-ID: <21593.rc98836045@nixpkgs.nixlore.dev>
+In-Reply-To: <21593.rc94353365@nixpkgs.nixlore.dev>
+References: <21593@nixpkgs.nixlore.dev> <21593.rc94353365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21875#issuecomment-276533560
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21593#discussion_r98836045
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I understand what's going on better now. After some reading I have the next question about `typeMerge`: if say two types `t1` and `t2` are merged (in unspecified order), which type' `typeMerge` gets called? IIUC the operation must be commutative so if I want to support merge of different types (`coercedTo foo finalType` and `finalType`) I must define `coercedTo` logic in _all_ the other types too. Is this correct?
+> diff --git a/nixos/modules/services/desktops/networkd-notify.nix b/nixos/modules/services/desktops/networkd-notify.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +
+> +  config = mkIf config.services.networkd-notify.enable {
+> +
+> +    environment.systemPackages = [ pkgs.networkd-notify ];
+> +
+> +    systemd.services.networkd-notify = {
+> +      description = "networkd desktop notification";
+> +      wantedBy    = [ "multi-user.target" ];
+
+You need to run it as a user service:
+
+```systemd.user.services.networkd-notify``` vs ```systemd.services.networkd-notify```
+
+That also means ```multi-user.target``` is not available. With systemd 232 soon entering master, that should instead be ```graphical-session.target```.
