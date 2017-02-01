@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NFSv4 integrated security
-Date: Tue, 31 Jan 2017 10:13:26 +0000
-Message-ID: <14091.c276324536@nixpkgs.nixlore.dev>
-In-Reply-To: <14091@nixpkgs.nixlore.dev>
-References: <14091@nixpkgs.nixlore.dev>
+Subject: Re: Heroku toolbelt is broken (in an unrecoverable manner) after deleting your ~/.heroku directory
+Date: Wed, 01 Feb 2017 23:07:55 +0000
+Message-ID: <14496.c276812831@nixpkgs.nixlore.dev>
+In-Reply-To: <14496@nixpkgs.nixlore.dev>
+References: <14496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14091#issuecomment-276324536
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14496#issuecomment-276812831
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/pull/22303 I consider to disable tcp-wrappers and have users relying on NixOS firewall instead.
+Cannot reproduce.
