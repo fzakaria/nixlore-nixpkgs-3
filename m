@@ -1,15 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfsettingsd / xfce4-power-man crashes
-Date: Wed, 01 Feb 2017 06:29:05 +0000
-Message-ID: <22322.c276583070@nixpkgs.nixlore.dev>
-In-Reply-To: <22322@nixpkgs.nixlore.dev>
-References: <22322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmix: init at 16.12.1
+Date: Wed, 01 Feb 2017 06:30:27 +0000
+Message-ID: <22324.c276583224@nixpkgs.nixlore.dev>
+In-Reply-To: <22324@nixpkgs.nixlore.dev>
+References: <22324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22322#issuecomment-276583070
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#issuecomment-276583224
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From what I read in the whole chain of issues - would a reboot fix my problem?
+> KMix website says GPL2(if my memory is right),
+
+Source also mentions gpl2.
+
+> How do you test the nix file? I tried nix-build but got some problems about missing arguments.
+
+```nix-build -A kde5.kmix``` while inside the checked-out nixpkgs.
+
+> OK, I got a rejection after squashing my commits
+
+Yes, you will need to ```git push --force``` if you have squashed. If you've only been working on this from one machine, that's fine. It is indeed potentially dangerous if you are collaborating with others as you will overwrite their changes if you haven't pulled first.
