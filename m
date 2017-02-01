@@ -1,48 +1,34 @@
-From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nomad: 0.5.3 -> 0.5.4
-Date: Wed, 01 Feb 2017 03:07:44 +0000
-Message-ID: <22331.patch.93392fb66632@nixpkgs.nixlore.dev>
-In-Reply-To: <22331@nixpkgs.nixlore.dev>
-References: <22331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] consul-template: 0.14.0 -> 0.18.0
+Date: Wed, 01 Feb 2017 03:38:38 +0000
+Message-ID: <22332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22331/commits/93392fb6663218b1359d040fd6e63c991baa8681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22332
 X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/nomad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
-index b5137c478459..ae3415adef9a 100644
---- a/pkgs/applications/networking/cluster/nomad/default.nix
-+++ b/pkgs/applications/networking/cluster/nomad/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "nomad-${version}";
--  version = "0.5.3";
-+  version = "0.5.4";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/hashicorp/nomad";
-@@ -12,7 +12,7 @@ buildGoPackage rec {
-     owner = "hashicorp";
-     repo = "nomad";
-     inherit rev;
--    sha256 = "06s4irjz7k5qp895hvwv68xmr6mdq8bv91vhgh6rmx58my8jb68b";
-+    sha256 = "0x7bi6wq7kpqv3wfhk5mqikj4hsb0f6lx867xz5l9cq3i39b5gj3";
-   };
- 
-   meta = with stdenv.lib; {
-@@ -20,6 +20,6 @@ buildGoPackage rec {
-     description = "A Distributed, Highly Available, Datacenter-Aware Scheduler";
-     platforms = platforms.linux;
-     license = licenses.mpl20;
--    maintainers = with maintainers; [ rushmorem ];
-+    maintainers = with maintainers; [ rushmorem pradeepchhetri ];
-   };
- }
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22332
+base-commit: 2a63aae2996aca338e9a8491a794a010e6608b79
