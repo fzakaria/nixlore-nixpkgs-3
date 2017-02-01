@@ -1,43 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/24] pythonPackages.ipyparallel: 5.2.0 -> 6.0.0
-Date: Wed, 01 Feb 2017 13:54:03 +0000
-Message-ID: <22345.patch.f677eb6bae59@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/24] pythonPackages.ipython: 5.2.0 -> 5.2.1
+Date: Wed, 01 Feb 2017 13:54:04 +0000
+Message-ID: <22345.patch.2a6901dc28d3@nixpkgs.nixlore.dev>
 In-Reply-To: <22345@nixpkgs.nixlore.dev>
 References: <22345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/f677eb6bae5955963e78b555ca964b83838024cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/2a6901dc28d36454b3b124cc85f5c3166b823368
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3437798cf0e5..d2b3cb83f38c 100644
+index d2b3cb83f38c..e8ac9dfebf6a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12996,17 +12996,17 @@ in {
+@@ -13022,12 +13022,12 @@ in {
    };
  
-   ipyparallel = buildPythonPackage rec {
--    version = "5.2.0";
-+    version = "6.0.0";
-     name = "ipyparallel-${version}";
+   ipython = buildPythonPackage rec {
+-    version = "5.1.0";
++    version = "5.2.1";
+     name = "ipython-${version}";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/i/ipyparallel/${name}.tar.gz";
--      sha256 = "d99e760f1a136b1c402755a4ab51a8d7cb87c892cccadf641948a5e886c8a455";
-+      sha256 = "9bb5032e98a8c73ddb3da5fb8eecd93c676a5278b68799ab19257b348a0a27f6";
+       url = "mirror://pypi/i/ipython/${name}.tar.gz";
+-      sha256 = "7ef4694e1345913182126b219aaa4a0047e191af414256da6772cf249571b961";
++      sha256 = "04dafc37c8876e10e797264302e4333dbcd2854ef6d16bb57cc12ce26515bfdb";
      };
  
-     buildInputs = with self; [ nose ];
- 
--    propagatedBuildInputs = with self; [ipython_genutils decorator pyzmq ipython jupyter_client ipykernel tornado
-+    propagatedBuildInputs = with self; [ dateutil ipython_genutils decorator pyzmq ipython jupyter_client ipykernel tornado
-     ] ++ optionals (!isPy3k) [ futures ];
- 
-     # Requires access to cluster
+     prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
