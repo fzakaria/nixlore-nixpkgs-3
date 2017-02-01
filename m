@@ -1,19 +1,17 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove myself from maintainers
-Date: Wed, 01 Feb 2017 10:22:57 +0000
-Message-ID: <22310.c276622105@nixpkgs.nixlore.dev>
-In-Reply-To: <22310@nixpkgs.nixlore.dev>
-References: <22310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc: support building with integer-simple
+Date: Wed, 01 Feb 2017 10:35:00 +0000
+Message-ID: <22121.c276624558@nixpkgs.nixlore.dev>
+In-Reply-To: <22121@nixpkgs.nixlore.dev>
+References: <22121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310#issuecomment-276622105
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22121#issuecomment-276624558
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you have any suggestions on people you've noticed taking care of these packages / the gnome ecosystem that I could ping in the future?
+The jobset status looks OK. Mergeable then?
 
-sorry, I don't
-
-I will continue to read news from the community. Keep the good work going!
+(I'd like all larger rebuilds merged now to staging so it can be stabilized without too much rebuilding.)
