@@ -1,15 +1,22 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordgrinder: init at 0.6
-Date: Mon, 30 Jan 2017 09:22:03 +0000
-Message-ID: <20607.c276013749@nixpkgs.nixlore.dev>
-In-Reply-To: <20607@nixpkgs.nixlore.dev>
-References: <20607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ensure dbus detects new services
+Date: Wed, 01 Feb 2017 08:17:03 +0000
+Message-ID: <20871.c276597881@nixpkgs.nixlore.dev>
+In-Reply-To: <20871@nixpkgs.nixlore.dev>
+References: <20871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20607#issuecomment-276013749
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20871#issuecomment-276597881
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can someone give some love here? Maybe @ericsagnes ?
+I guess I'm just surprised that we didn't constrain the changes in this PR to something like:
+
+```diff
+-        "${lib.getBin pkgs.dbus}/bin/dbus-daemon --config-file=${configDir}/system.conf ${daemonArgs}"
++        "${lib.getBin pkgs.dbus}/bin/dbus-daemon --config-file=/etc/dbus-1/system.conf ${daemonArgs}"
+```
+
+It would seem that'd have the same effect.
