@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DBus and Xfce
-Date: Wed, 01 Feb 2017 15:05:35 +0000
-Message-ID: <22302.c276680694@nixpkgs.nixlore.dev>
-In-Reply-To: <22302@nixpkgs.nixlore.dev>
-References: <22302@nixpkgs.nixlore.dev>
+Subject: Re: xfsettingsd / xfce4-power-man crashes
+Date: Wed, 01 Feb 2017 15:26:07 +0000
+Message-ID: <22322.c276686583@nixpkgs.nixlore.dev>
+In-Reply-To: <22322@nixpkgs.nixlore.dev>
+References: <22322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22302#issuecomment-276680694
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22322#issuecomment-276686583
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:-) certainly don't feel bounded by that commit of mine.  I don't remember it, but I'm fairly certain my understanding of dbus was minimal at that time (and it hasn't improved much since).
+The issue was fixed for me after a reboot.
