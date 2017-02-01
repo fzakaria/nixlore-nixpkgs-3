@@ -1,25 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default nixos config: add firewall options.
-Date: Wed, 01 Feb 2017 12:12:16 +0000
-Message-ID: <22336.rc98881037@nixpkgs.nixlore.dev>
-In-Reply-To: <22336.patch.f81000d2df5e@nixpkgs.nixlore.dev>
-References: <22336@nixpkgs.nixlore.dev> <22336.patch.f81000d2df5e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dbus service: use /etc/dbus-1 for configuration
+Date: Wed, 01 Feb 2017 12:14:07 +0000
+Message-ID: <22343.c276643131@nixpkgs.nixlore.dev>
+In-Reply-To: <22343@nixpkgs.nixlore.dev>
+References: <22343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22336#discussion_r98881037
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22343#issuecomment-276643131
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-> @@ -588,6 +588,12 @@ sub multiLineList {
->    # Enable the OpenSSH daemon.
->    # services.openssh.enable = true;
->  
-> +  # Open ports in the firewall
-> +  # networking.firewall.allowedTCPPorts = [ ... ];
-> +  # networking.firewall.allowedUDPPorts = [ ... ];
-> +  # Or disable the firewall altogether
-
-Here too.
+It should be okay if done 16.09 -> 17.03 because 16.09 already had and used `/etc/dbus-1`. BTW current master would break that (it uses `/run/current-system/dbus` instead).
