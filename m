@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add alacritty
-Date: Wed, 01 Feb 2017 21:09:45 +0000
-Message-ID: <21801.c276783130@nixpkgs.nixlore.dev>
-In-Reply-To: <21801@nixpkgs.nixlore.dev>
-References: <21801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make services.xserver.xkbDir conflict free when overriden.
+Date: Wed, 01 Feb 2017 22:04:04 +0000
+Message-ID: <21888.c276797666@nixpkgs.nixlore.dev>
+In-Reply-To: <21888@nixpkgs.nixlore.dev>
+References: <21888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-276783130
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21888#issuecomment-276797666
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, `termite` is now marked broken, so I am very interested in seeing this finished :).
+@ikervagyok this got reverted in commit 24f3abdafbf
