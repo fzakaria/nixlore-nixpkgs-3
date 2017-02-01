@@ -1,29 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [wip] Proposal/fetchpypi generalized fetching from pypi
-Date: Wed, 01 Feb 2017 21:03:34 +0000
-Message-ID: <22257.rc98994136@nixpkgs.nixlore.dev>
-In-Reply-To: <22257.rc98357134@nixpkgs.nixlore.dev>
-References: <22257@nixpkgs.nixlore.dev> <22257.rc98357134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hologram: 8d86e3f -> d20d1c3
+Date: Wed, 01 Feb 2017 21:04:12 +0000
+Message-ID: <22348.rc98994261@nixpkgs.nixlore.dev>
+In-Reply-To: <22348.patch.1d85e0bbab6a@nixpkgs.nixlore.dev>
+References: <22348@nixpkgs.nixlore.dev> <22348.patch.1d85e0bbab6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22257#discussion_r98994136
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22348#discussion_r98994261
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -37,6 +37,20 @@ let
->  
->    graphiteVersion = "0.9.15";
->  
-> +  fetchPypiMirror = ({ name ? null , pname ? null, version ? null, kind, ext, sha256}:
-> +    let
-> +      _name = if name == null then "${pname}-${version}" else name;
+> diff --git a/nixos/modules/services/security/hologram-agent.nix b/nixos/modules/services/security/hologram-agent.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    boot.kernelModules = [ "dummy" ];
+> +    systemd.services.hologram-agent = {
+> +      description = "Provide EC2 instance credentials to machines outside of EC2";
+> +      after       = [ "network.target" ];
+> +      wantedBy    = [ "multi-user.target" ];
+> +      preStart = ''
+> +        /run/current-system/sw/bin/rm -fv /var/run/hologram.sock
+> +        /run/current-system/sw/bin/ip addr add 169.254.169.254/32 dev dummy0 || true
 
-I think he means
-```
-fetchPypiMirror = ({kind, ext, sha256, ...} @ args:
-  let
-    _name = args.name or "${pname}-${version}";
-```
+This feels like it should be managed by config rather than the service start. #7227
