@@ -1,36 +1,43 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/24] pythonPackages.multipledispatch: 0.4.8 -> 0.4.9
-Date: Wed, 01 Feb 2017 13:54:07 +0000
-Message-ID: <22345.patch.8fa286ecc1e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/24] pythonPackages.nbconvert: 4.2.0 -> 5.1.1
+Date: Wed, 01 Feb 2017 13:54:08 +0000
+Message-ID: <22345.patch.286a7eb59b4a@nixpkgs.nixlore.dev>
 In-Reply-To: <22345@nixpkgs.nixlore.dev>
 References: <22345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/8fa286ecc1e8f4aefcd354b77c59966333510e47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/286a7eb59b4a9b8557bcf5e258d80cd75bd5bfc2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 355c0bff84a3..8561d8d0b4b2 100644
+index 8561d8d0b4b2..892ddf17c575 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15021,11 +15021,11 @@ in {
+@@ -15481,17 +15481,17 @@ in {
+   };
  
-   multipledispatch = buildPythonPackage rec {
-     name = "multipledispatch-${version}";
--    version = "0.4.8";
-+    version = "0.4.9";
+   nbconvert = buildPythonPackage rec {
+-    version = "4.2.0";
++    version = "5.1.1";
+     name = "nbconvert-${version}";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/m/multipledispatch/${name}.tar.gz";
--      sha256 = "07d41fb3ed25e8424536e48a8566f88a0f9926ca4b6174bff6aa16c98251b92e";
-+      sha256 = "bda6abb8188d9abb429bd17ed15bc7433f77f1b05a78cfff761711ed81daa7a2";
+       url = "mirror://pypi/n/nbconvert/${name}.tar.gz";
+-      sha256 = "1ik3k1s8dnqcc6hcrzi1wwy6f5kxfz8rnyahvpy984kl49snv52m";
++      sha256 = "847731bc39829d0eb1e15a450ac98c71730e3598e53683d4d76a3f3b3fc5017d";
      };
  
-     meta = {
+     buildInputs = with self; [nose ipykernel ];
+ 
+-    propagatedBuildInputs = with self; [ entrypoints mistune jinja2 pygments traitlets jupyter_core nbformat ipykernel tornado jupyter_client];
++    propagatedBuildInputs = with self; [ entrypoints bleach mistune jinja2 pygments traitlets testpath jupyter_core nbformat ipykernel pandocfilters tornado jupyter_client];
+ 
+     checkPhase = ''
+       nosetests -v
