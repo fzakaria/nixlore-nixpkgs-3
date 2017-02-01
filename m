@@ -1,31 +1,37 @@
-From: "Alexey Shmalko" <rasen.dubi@gmail.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] heroku: fix pg:psql command
-Date: Wed, 01 Feb 2017 10:08:28 +0000
-Message-ID: <22338.patch.4feb72b99f26@nixpkgs.nixlore.dev>
-In-Reply-To: <22338@nixpkgs.nixlore.dev>
-References: <22338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-machine: 0.8.1 -> 0.9.0
+Date: Wed, 01 Feb 2017 10:08:59 +0000
+Message-ID: <22339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22338/commits/4feb72b99f266d2fa092c726a9a540c7a6e76749
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22339
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/heroku/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
 
-diff --git a/pkgs/development/tools/heroku/default.nix b/pkgs/development/tools/heroku/default.nix
-index d3f2702d9864..7f1fa64781ea 100644
---- a/pkgs/development/tools/heroku/default.nix
-+++ b/pkgs/development/tools/heroku/default.nix
-@@ -17,6 +17,8 @@ let
- 
-   fhsEnv = buildFHSUserEnv {
-     name = "heroku-fhs-env";
-+    # heroku requires psql to run `heroku pg:psql` command
-+    targetPkgs = pkgs: [ pkgs.postgresql ];
-   };
- 
-   heroku = stdenv.mkDerivation rec {
+###### Motivation for this change
+
+Update to latest stable version 👼
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22339
+base-commit: f4e67389ccf51c0d3a240f571724516ea9608926
