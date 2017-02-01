@@ -1,15 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] PostgREST: 0.3.2 -> HEAD
-Date: Wed, 01 Feb 2017 20:36:08 +0000
-Message-ID: <20884.c276774290@nixpkgs.nixlore.dev>
-In-Reply-To: <20884@nixpkgs.nixlore.dev>
-References: <20884@nixpkgs.nixlore.dev>
+Subject: Re: Remove buildFHSUserEnv from heroku
+Date: Wed, 01 Feb 2017 23:02:54 +0000
+Message-ID: <20752.c276811725@nixpkgs.nixlore.dev>
+In-Reply-To: <20752@nixpkgs.nixlore.dev>
+References: <20752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20884#issuecomment-276774290
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20752#issuecomment-276811725
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tomberek Could you post a quick status on this ?
+Fixed by #22341.
