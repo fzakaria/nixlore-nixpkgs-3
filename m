@@ -1,47 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/24] pythonPackages.pandocfilters: 1.3.0 -> 1.4.1
-Date: Wed, 01 Feb 2017 13:54:18 +0000
-Message-ID: <22345.patch.5cd9e1c8f2ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/24] pythonPackages.numexpr: 2.6.1 -> 2.6.2
+Date: Wed, 01 Feb 2017 13:54:19 +0000
+Message-ID: <22345.patch.3eadbb746c7b@nixpkgs.nixlore.dev>
 In-Reply-To: <22345@nixpkgs.nixlore.dev>
 References: <22345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/5cd9e1c8f2ca5497e24379b74497efcdd1a6414c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/3eadbb746c7b94b74cdf70e84d2a951458b6d17f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9db1ffc0d7fe..912f65c55b07 100644
+index 912f65c55b07..6e17ec536492 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30898,18 +30898,16 @@ EOF
-     };
-   };
-   pandocfilters = buildPythonPackage rec{
--    version = "1.3.0";
-+    version = "1.4.1";
-     pname = "pandocfilters";
-     name = pname + "-${version}";
+@@ -16097,12 +16097,12 @@ in {
+   numba = callPackage ../development/python-modules/numba { };
  
--    src = pkgs.fetchFromGitHub {
--      owner = "jgm";
--      repo = pname;
--      rev = version;
--      sha256 = "0ky9k800ixwiwvra0na6d6qaqcyps83mycgd8qvkrn5r80hddkzz";
-+    src = fetchpypi{
-+      inherit pname version;
-+      sha256 = "ec8bcd100d081db092c57f93462b1861bcfa1286ef126f34da5cb1d969538acd";
-     };
--
--    propagatedBuildInputs = with self; [ ];
-+    # No tests available
-+    doCheck = false;
+   numexpr = buildPythonPackage rec {
+-    version = "2.6.1";
++    version = "2.6.2";
+     name = "numexpr-${version}";
  
-     meta = {
-       description = "A python module for writing pandoc filters, with a collection of examples";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/n/numexpr/${name}.tar.gz";
+-      sha256 = "db2ee72f277b23c82d204189290ea4b792f9bd5b9d67744b045f8c2a8e929a06";
++      sha256 = "6ab8ff5c19e7f452966bf5a3220b845cf3244fe0b96544f7f9acedcc2db5c705";
+     };
+ 
+     propagatedBuildInputs = with self; [ numpy ];
