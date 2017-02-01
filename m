@@ -1,22 +1,17 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kmix: init at 16.12.1
-Date: Wed, 01 Feb 2017 21:58:19 +0000
-Message-ID: <22324.rc99006241@nixpkgs.nixlore.dev>
-In-Reply-To: <22324.rc99003357@nixpkgs.nixlore.dev>
-References: <22324@nixpkgs.nixlore.dev> <22324.rc99003357@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2017 21:58:27 +0000
+Message-ID: <22324.r19667249@nixpkgs.nixlore.dev>
+In-Reply-To: <22324@nixpkgs.nixlore.dev>
+References: <22324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#discussion_r99006241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#pullrequestreview-19667249
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-> @@ -414,6 +414,7 @@
->    roblabla = "Robin Lambertz <robinlambertz+dev@gmail.com>";
->    roconnor = "Russell O'Connor <roconnor@theorem.ca>";
->    romildo = "José Romildo Malaquias <malaquias@gmail.com>";
-> +  rongcuid = "Rongcui Dong <rongcuid@outlook.com>";
+Approved.
 
-Oh... that also works 😀
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
