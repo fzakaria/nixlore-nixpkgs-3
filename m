@@ -1,42 +1,37 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] pythonPackages.entrypoints: 0.2.1 -> 0.2.2
-Date: Wed, 01 Feb 2017 13:54:01 +0000
-Message-ID: <22345.patch.9e4271551ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] pythonPackages.ipykernel: 4.5.1 -> 4.5.2
+Date: Wed, 01 Feb 2017 13:54:02 +0000
+Message-ID: <22345.patch.27d4cd47e356@nixpkgs.nixlore.dev>
 In-Reply-To: <22345@nixpkgs.nixlore.dev>
 References: <22345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/9e4271551ed368eb70b295cc14d89c23946d82f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/27d4cd47e3565f4ff11f0067bd0ebb8b5a3fba61
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62c0733e4f3b..8f928332de30 100644
+index 8f928332de30..3437798cf0e5 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6655,13 +6655,14 @@ in {
-   });
+@@ -12966,12 +12966,12 @@ in {
+   };
  
-   entrypoints = buildPythonPackage rec {
--    name = "entrypoints";
--    version = "0.2.1";
-+    pname = "entrypoints";
-+    version = "0.2.2";
-+    name = "${pname}-${version}";
-     format = "wheel";
+   ipykernel = buildPythonPackage rec {
+-    version = "4.5.1";
++    version = "4.5.2";
+     name = "ipykernel-${version}";
  
--    src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/a5/2d/26548d66d58f7775cb332fcf3f864987c05f5e3f800b0b22b9919dacf653/entrypoints-0.2.1-py2.py3-none-any.whl";
--      sha256 = "112n36dllmls19j5k6bwcnsm6y2789lxzkjl1n9yir7gkm0dmzzw";
-+    src = fetchpypi {
-+      inherit pname version format;
-+      sha256 = "0a0685962ee5ac303f470acbb659f0f97aef5b9deb6b85d059691c706ef6e45e";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/i/ipykernel/${name}.tar.gz";
+-      sha256 = "520c855c6652651c6796a3dd8bc89d533023ac65c5ccf812908187d6f0e461da";
++      sha256 = "5a54f25f0e6c8ee74c362c23f9a95e10e74c6b7f5ef42059c861ff6f26d89462";
      };
  
-     propagatedBuildInputs = with self; [ configparser ];
+     buildInputs = with self; [ nose ] ++ optionals isPy27 [mock];
