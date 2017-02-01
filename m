@@ -1,36 +1,42 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/24] pythonPackages.cytoolz: 0.8.0 -> 0.8.2
-Date: Wed, 01 Feb 2017 13:54:00 +0000
-Message-ID: <22345.patch.1658e7a80cb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/24] pythonPackages.entrypoints: 0.2.1 -> 0.2.2
+Date: Wed, 01 Feb 2017 13:54:01 +0000
+Message-ID: <22345.patch.9e4271551ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <22345@nixpkgs.nixlore.dev>
 References: <22345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/1658e7a80cb8aaf1e3cf4efacc2b028ee98ccfcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22345/commits/9e4271551ed368eb70b295cc14d89c23946d82f0
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1feea1b6a94..62c0733e4f3b 100644
+index 62c0733e4f3b..8f928332de30 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4410,11 +4410,11 @@ in {
+@@ -6655,13 +6655,14 @@ in {
+   });
  
-   cytoolz = buildPythonPackage rec {
-     name = "cytoolz-${version}";
--    version = "0.8.0";
-+    version = "0.8.2";
+   entrypoints = buildPythonPackage rec {
+-    name = "entrypoints";
+-    version = "0.2.1";
++    pname = "entrypoints";
++    version = "0.2.2";
++    name = "${pname}-${version}";
+     format = "wheel";
  
-     src = pkgs.fetchurl{
-       url = "mirror://pypi/c/cytoolz/cytoolz-${version}.tar.gz";
--      sha256 = "2239890c8fe2da3eba82947c6a68cfa406e5a5045911c9ab3de8113462372629";
-+      sha256 = "476a2ad176de5eaef80499b7b43d4f72ba6d23df33d349088dae315e9b31c552";
+-    src = pkgs.fetchurl {
+-      url = "https://pypi.python.org/packages/a5/2d/26548d66d58f7775cb332fcf3f864987c05f5e3f800b0b22b9919dacf653/entrypoints-0.2.1-py2.py3-none-any.whl";
+-      sha256 = "112n36dllmls19j5k6bwcnsm6y2789lxzkjl1n9yir7gkm0dmzzw";
++    src = fetchpypi {
++      inherit pname version format;
++      sha256 = "0a0685962ee5ac303f470acbb659f0f97aef5b9deb6b85d059691c706ef6e45e";
      };
  
-     # Extension types
+     propagatedBuildInputs = with self; [ configparser ];
