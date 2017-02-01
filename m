@@ -1,39 +1,34 @@
-From: "fubarbaz" <fubarbaz@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xclip does not work
-Date: Wed, 01 Feb 2017 10:06:20 +0000
-Message-ID: <22337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] heroku: fix runtime behavior
+Date: Wed, 01 Feb 2017 10:08:26 +0000
+Message-ID: <22338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22337
-X-GitHub-Login: fubarbaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22338
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect 
-```
-echo hi| xclip && konsole
-```
-followed by Control-Shift-v  (default binding to paste something) while the KDE clipboard manager is running to paste hi to the now displayed terminal window. 
+###### Motivation for this change
+The new wrapper for heroku did not pass any command line arguments in, so heroku was useless. This commit fixes it.
 
-Observed result: it pastes whatever was on the clipboard before the command was executed. 
+###### Things done
 
-16.09.git.89c567c (Flounder)
-
-Relevant configuration
-
-``` 
-services.xserver.desktopManager.kde5.enable = true;
-```
-
-Solution: 
-```
-echo hi | xclip -selection clipboard.
-```
-
-Please reply to this issue if there is any desktop environment in which this doesn't work. 
-
-Thanks @puffnfresh
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22337
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22338
+base-commit: f4e67389ccf51c0d3a240f571724516ea9608926
