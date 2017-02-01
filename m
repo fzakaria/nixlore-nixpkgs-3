@@ -1,27 +1,21 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update pythonPackages.pep257
-Date: Wed, 01 Feb 2017 13:07:57 +0000
-Message-ID: <22325.rc98889066@nixpkgs.nixlore.dev>
-In-Reply-To: <22325.rc98780830@nixpkgs.nixlore.dev>
-References: <22325@nixpkgs.nixlore.dev> <22325.rc98780830@nixpkgs.nixlore.dev>
+Subject: Re: Build profiling libraries in 'haskellPackages' by default?
+Date: Wed, 01 Feb 2017 13:10:42 +0000
+Message-ID: <22340.c276653396@nixpkgs.nixlore.dev>
+In-Reply-To: <22340@nixpkgs.nixlore.dev>
+References: <22340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22325#discussion_r98889066
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22340#issuecomment-276653396
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5126,24 +5126,7 @@ in {
-> [...]
-> -
-> -     meta = {
-> -       homepage = https://github.com/anderslime/pytest-pep257;
-> -       description = "py.test plugin for PEP257";
-> -       license = licenses.mit;
-> -     };
-> -  };
-> +  pytestpep257 = callPackage ../development/python-modules/pytestpep257.nix { };
+I'm in two minds about this:
 
-Done.
+At LumiGuide we use option 1. We care about small closure sizes since some of our machines are connected to the internet through mobile links with limited bandwidth.
+
+Although option 2 would be simpler and thus more user friendly which IMHO weighs more heavily than our specific requirements.
+
+So for me it's a +0.1 for option 2 and I hope https://github.com/NixOS/nixpkgs/issues/4504 will make progress.
