@@ -1,15 +1,15 @@
-From: "plchldr" <plchldr@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
-Date: Wed, 01 Feb 2017 23:23:06 +0000
-Message-ID: <22241.c276816110@nixpkgs.nixlore.dev>
-In-Reply-To: <22241@nixpkgs.nixlore.dev>
-References: <22241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: don't search for units in current-system
+Date: Wed, 01 Feb 2017 23:28:00 +0000
+Message-ID: <22354.c276817145@nixpkgs.nixlore.dev>
+In-Reply-To: <22354@nixpkgs.nixlore.dev>
+References: <22354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-276816110
-X-GitHub-Login: plchldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22354#issuecomment-276817145
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sadly I only have this one monitor (QNIX2710). I guess the problem here is that it lacks a "scaler" and relies on the GPU doing the job, which will hopefully allow me to use Freesync soon like on Windows .. this might indeed be a problem with the monitor and not with Polaris.
+Is this really a mass rebuild? I guess it'll mostly affect a bunch of linux-specific stuff
