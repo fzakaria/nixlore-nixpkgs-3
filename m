@@ -1,17 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-template: 0.14.0 -> 0.18.0
-Date: Wed, 01 Feb 2017 08:31:39 +0000
-Message-ID: <22332.r19500135@nixpkgs.nixlore.dev>
-In-Reply-To: <22332@nixpkgs.nixlore.dev>
-References: <22332@nixpkgs.nixlore.dev>
+Subject: Re: Key repeat rate changed
+Date: Wed, 01 Feb 2017 08:34:59 +0000
+Message-ID: <22164.c276600887@nixpkgs.nixlore.dev>
+In-Reply-To: <22164@nixpkgs.nixlore.dev>
+References: <22164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22332#pullrequestreview-19500135
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22164#issuecomment-276600887
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kamilchm <kamilchm@users.noreply.github.com>
+Dunno why it would spontaneously change, but check out `services.xserver.autoRepeatDelay` and  `services.xserver.autoRepeatInterval`.
