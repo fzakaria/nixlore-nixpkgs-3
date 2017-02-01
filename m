@@ -1,34 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] heroku: fix runtime behavior
-Date: Wed, 01 Feb 2017 10:08:26 +0000
-Message-ID: <22338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] heroku: fix runtime behavior
+Date: Wed, 01 Feb 2017 10:08:27 +0000
+Message-ID: <22338.c276619119@nixpkgs.nixlore.dev>
+In-Reply-To: <22338@nixpkgs.nixlore.dev>
+References: <22338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22338
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22338#issuecomment-276619119
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The new wrapper for heroku did not pass any command line arguments in, so heroku was useless. This commit fixes it.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22338
-base-commit: f4e67389ccf51c0d3a240f571724516ea9608926
+@rasendubi, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aflatter and @peterhoeg to be potential reviewers.
