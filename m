@@ -1,12 +1,12 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] default nixos config: add firewall options.
-Date: Wed, 01 Feb 2017 12:12:04 +0000
-Message-ID: <22336.rc98881017@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2017 12:12:16 +0000
+Message-ID: <22336.rc98881037@nixpkgs.nixlore.dev>
 In-Reply-To: <22336.patch.f81000d2df5e@nixpkgs.nixlore.dev>
 References: <22336@nixpkgs.nixlore.dev> <22336.patch.f81000d2df5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22336#discussion_r98881017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22336#discussion_r98881037
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 >    # services.openssh.enable = true;
 >  
 > +  # Open ports in the firewall
+> +  # networking.firewall.allowedTCPPorts = [ ... ];
+> +  # networking.firewall.allowedUDPPorts = [ ... ];
+> +  # Or disable the firewall altogether
 
-Period missing.
+Here too.
