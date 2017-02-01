@@ -1,20 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DBus and Xfce
-Date: Wed, 01 Feb 2017 12:30:12 +0000
-Message-ID: <22302.c276645927@nixpkgs.nixlore.dev>
-In-Reply-To: <22302@nixpkgs.nixlore.dev>
-References: <22302@nixpkgs.nixlore.dev>
+Subject: Re: X11 input broke
+Date: Wed, 01 Feb 2017 12:36:29 +0000
+Message-ID: <22290.c276647064@nixpkgs.nixlore.dev>
+In-Reply-To: <22290@nixpkgs.nixlore.dev>
+References: <22290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22302#issuecomment-276645927
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22290#issuecomment-276647064
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I found it:
-```
-  <!-- Include legacy configuration location -->
-  <include ignore_missing="yes">/etc/dbus-1/session.conf</include>
-```
-in `${dbus}/share/dbus-1/session.conf`.
+This seems like a revert-first-fix-later sort of bug.
