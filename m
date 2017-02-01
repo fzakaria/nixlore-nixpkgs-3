@@ -1,13 +1,13 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rongcuid" <rongcuid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kmix: init at 16.12.1
-Date: Wed, 01 Feb 2017 01:42:32 +0000
-Message-ID: <22324.rc98814352@nixpkgs.nixlore.dev>
-In-Reply-To: <22324.patch.c1250e96f3cc@nixpkgs.nixlore.dev>
-References: <22324@nixpkgs.nixlore.dev> <22324.patch.c1250e96f3cc@nixpkgs.nixlore.dev>
+Date: Wed, 01 Feb 2017 01:47:59 +0000
+Message-ID: <22324.rc98814938@nixpkgs.nixlore.dev>
+In-Reply-To: <22324.rc98814352@nixpkgs.nixlore.dev>
+References: <22324@nixpkgs.nixlore.dev> <22324.rc98814352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#discussion_r98814352
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#discussion_r98814938
+X-GitHub-Login: rongcuid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
 > +        #maintainers = [ lib.maintainers.ttuegel ];
 
-Please add a maintainer.
+I am trying to add myself as maintainer... The instruction in `default.nix` of kde-5/applications doesn't make sense at all.
