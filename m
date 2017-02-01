@@ -1,23 +1,19 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] heroku: fix runtime behavior
-Date: Wed, 01 Feb 2017 10:22:56 +0000
-Message-ID: <22338.c276622098@nixpkgs.nixlore.dev>
-In-Reply-To: <22338@nixpkgs.nixlore.dev>
-References: <22338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Remove myself from maintainers
+Date: Wed, 01 Feb 2017 10:22:57 +0000
+Message-ID: <22310.c276622105@nixpkgs.nixlore.dev>
+In-Reply-To: <22310@nixpkgs.nixlore.dev>
+References: <22310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22338#issuecomment-276622098
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22310#issuecomment-276622105
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pg:psql` did not work as it [expects `psql` on the local machine](http://stackoverflow.com/a/30438750/2538771) and the wrapper did not find it.
+> Do you have any suggestions on people you've noticed taking care of these packages / the gnome ecosystem that I could ping in the future?
 
-```
-heroku pg:psql --app blah
----> Connecting to DATABASE_URL
-sh: psql: command not found
-```
+sorry, I don't
 
-Added a commit that includes psql in the env.
+I will continue to read news from the community. Keep the good work going!
