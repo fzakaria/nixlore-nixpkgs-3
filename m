@@ -1,17 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] NFS improvements
-Date: Tue, 31 Jan 2017 23:47:38 +0000
-Message-ID: <22303.c276530837@nixpkgs.nixlore.dev>
-In-Reply-To: <22303@nixpkgs.nixlore.dev>
-References: <22303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmix: init at 16.12.1
+Date: Wed, 01 Feb 2017 00:02:25 +0000
+Message-ID: <22324.c276533395@nixpkgs.nixlore.dev>
+In-Reply-To: <22324@nixpkgs.nixlore.dev>
+References: <22324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303#issuecomment-276530837
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22324#issuecomment-276533395
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, this is version 2 of the patchset. I have updated more packages and moved to new configuration structure that is recommended by upstream (they also removed environment variables support from their systemd services).
+Further to our exchange on the referenced issue:
 
-NFSv3 still works on my local network.
+a) change the title of the PR and commit to "kmix: init at 16.12.1"
+
+b) get rid of the commented out ```propagatedBuildInputs``` if they are not in use
+
+c) you can add ```libpulseaudio``` and ```alsaLib``` to line 5 as well as ```buildInputs``` to get support for pulse/alsa.
+
+To answer your question, if you don't specify the dependency, kmix will not know about it.
