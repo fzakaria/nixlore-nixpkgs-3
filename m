@@ -1,22 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: support building with integer-simple
-Date: Wed, 01 Feb 2017 13:54:21 +0000
-Message-ID: <22121.rc98896861@nixpkgs.nixlore.dev>
-In-Reply-To: <22121.rc98867493@nixpkgs.nixlore.dev>
-References: <22121@nixpkgs.nixlore.dev> <22121.rc98867493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [wip] Proposal/fetchpypi generalized fetching from pypi
+Date: Wed, 01 Feb 2017 13:54:55 +0000
+Message-ID: <22257.c276662450@nixpkgs.nixlore.dev>
+In-Reply-To: <22257@nixpkgs.nixlore.dev>
+References: <22257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22121#discussion_r98896861
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22257#issuecomment-276662450
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -1,6 +1,16 @@
->  { pkgs, callPackage, stdenv, buildPlatform, targetPlatform }:
->  
-> -rec {
-> +let # These are the GHC versions that support building with integer-simple.
-
-Very cool, thank you. Added to `haskell-updates` in a7fffbf808572d1afd40a10f644eb213116a3bad.
+I intend to merge https://github.com/NixOS/nixpkgs/pull/22345/commits/695ff0dc09b304f2e0575081c52189893c2f38bc
