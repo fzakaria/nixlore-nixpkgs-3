@@ -1,19 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Update R package set
-Date: Wed, 01 Feb 2017 19:08:36 +0000
-Message-ID: <22350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] Update R package set
+Date: Wed, 01 Feb 2017 19:08:42 +0000
+Message-ID: <22350.c276750203@nixpkgs.nixlore.dev>
+In-Reply-To: <22350@nixpkgs.nixlore.dev>
+References: <22350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22350
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22350#issuecomment-276750203
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re-generate the R package set to reflect a current  version of CRAN.
-
-Test builds are running at http://hydra.nixos.org/jobset/nixpkgs/r-updates. I'll merge once all significant errors are fixed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22350
-base-commit: 1d64f5f41b79e7698dfe4bb866a290643b3b60ad
+@peti, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @jefdaj and @michelk to be potential reviewers.
