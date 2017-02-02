@@ -1,15 +1,32 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cross stdenv: let build package's build deps resolve to native packages
-Date: Thu, 02 Feb 2017 21:50:01 +0000
-Message-ID: <22387.c277095285@nixpkgs.nixlore.dev>
-In-Reply-To: <22387@nixpkgs.nixlore.dev>
-References: <22387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] networking.bonds: add support for arbitrary driverOptions
+Date: Thu, 02 Feb 2017 21:53:34 +0000
+Message-ID: <22388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22387#issuecomment-277095285
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22388
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantrinkle while on one hand I'm wary of changing more things while we have no tests for cross-compiling from Darwin yet, I think this will help with your issue.
+Until now the four attributes available very selectively provided a small
+subset, while copying upstream documentation.
+
+We make driver options an arbitrary key-value set and point to kernel
+documentation, which is always up-to-date. This way every option can be set.
+The four already existing options are deprecated with a warning.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+- [x] ran & corrected vm-test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22388
+base-commit: 9f334c2732e4d8606ccb09b14893aad5c37bb9da
