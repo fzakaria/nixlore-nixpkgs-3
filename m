@@ -1,17 +1,15 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: add lts version
-Date: Thu, 02 Feb 2017 12:50:27 +0000
-Message-ID: <22358.r19775649@nixpkgs.nixlore.dev>
-In-Reply-To: <22358@nixpkgs.nixlore.dev>
-References: <22358@nixpkgs.nixlore.dev>
+Subject: Re: mpd 0.20 has a crashing bug - 0.20.4 has the fix.
+Date: Thu, 02 Feb 2017 12:52:31 +0000
+Message-ID: <22368.c276949398@nixpkgs.nixlore.dev>
+In-Reply-To: <22368@nixpkgs.nixlore.dev>
+References: <22368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22358#pullrequestreview-19775649
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22368#issuecomment-276949398
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Compilation in NixOS is ok and works with my Asterisk-Config.
+Do you want to make a pull request? We can also back port the fix to stable.
