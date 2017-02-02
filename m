@@ -1,55 +1,29 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] xpwn: bump to commit including openssl 1.1 support
-Date: Thu, 02 Feb 2017 00:58:49 +0000
-Message-ID: <22357.patch.0511b88ccb8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] socat2pre: mark as broken
+Date: Thu, 02 Feb 2017 00:58:50 +0000
+Message-ID: <22357.patch.6095f88e7e85@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/0511b88ccb8db2ea398f80be28024df144d30592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/6095f88e7e85d914c1cbf3d0184d69254a499047
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/xpwn/default.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ pkgs/tools/networking/socat/2.x.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/mobile/xpwn/default.nix b/pkgs/development/mobile/xpwn/default.nix
-index d62902e4f6e4..9ec5977d5947 100644
---- a/pkgs/development/mobile/xpwn/default.nix
-+++ b/pkgs/development/mobile/xpwn/default.nix
-@@ -1,12 +1,14 @@
--{ stdenv, fetchgit, cmake, zlib, libpng, bzip2, libusb, openssl }:
-+{ stdenv, fetchFromGitHub, cmake, zlib, libpng, bzip2, libusb, openssl }:
- 
--stdenv.mkDerivation {
--  name = "xpwn-0.5.8git";
-+stdenv.mkDerivation rec {
-+  pname = "xpwn";
-+  version = "0.5.8git";
- 
--  src = fetchgit {
--    url    = "git://github.com/dborca/xpwn.git";
--    rev    = "4534da88d4e8a32cdc9da9b5326e2cc482c95ef0";
--    sha256 = "1h1ak40fg5bym0hifpii9q2hqdp2m387cwfzb4bl6qq36xpkd6wv";
-+  src = fetchFromGitHub {
-+    owner = "planetbeing";
-+    repo = pname;
-+    rev = "ac362d4ffe4d0489a26144a1483ebf3b431da899";
-+    sha256 = "1qw9vbk463fpnvvvfgzxmn9add2p30k832s09mlycr7z1hrh3wyf";
+diff --git a/pkgs/tools/networking/socat/2.x.nix b/pkgs/tools/networking/socat/2.x.nix
+index 11af161893fb..99f0301c7c86 100644
+--- a/pkgs/tools/networking/socat/2.x.nix
++++ b/pkgs/tools/networking/socat/2.x.nix
+@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
+     platforms = platforms.unix;
+     license = licenses.gpl2;
+     maintainers = [ maintainers.eelco ];
++    broken = true;  # broken with openssl 1.1
    };
- 
-   preConfigure = ''
-@@ -18,7 +20,9 @@ stdenv.mkDerivation {
-     sed -i -e '/install/d' CMakeLists.txt
-   '';
- 
--  buildInputs = [ cmake zlib libpng bzip2 libusb openssl ];
-+  strictDeps = true;
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ zlib libpng bzip2 libusb openssl ];
- 
-   meta = with stdenv.lib; {
-     homepage    = "http://planetbeing.lighthouseapp.com/projects/15246-xpwn";
+ }
