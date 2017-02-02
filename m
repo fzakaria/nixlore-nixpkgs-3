@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jre8: minimize minimal build and add more GUI dependencies to the regular one
-Date: Wed, 01 Feb 2017 09:03:01 +0000
-Message-ID: <19167.c276605908@nixpkgs.nixlore.dev>
-In-Reply-To: <19167@nixpkgs.nixlore.dev>
-References: <19167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] DONT-MERGE kodi: 16.1 -> 17.0
+Date: Thu, 02 Feb 2017 20:04:50 +0000
+Message-ID: <19360.c277067457@nixpkgs.nixlore.dev>
+In-Reply-To: <19360@nixpkgs.nixlore.dev>
+References: <19360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19167#issuecomment-276605908
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19360#issuecomment-277067457
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar Sorry! I was going through some old PRs and got confused, thought this was still open. I checked, the GTK+ look and feel work for me :-)
+cherry-picked a70b4f7b3896b082c8547797f7e676de49d72ea3 d211d7c44009df5fd57b231cac183250b56a6cf5 62dc6830967ceb2d18630503ae9fecbabfc5ffa0
