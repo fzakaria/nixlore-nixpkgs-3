@@ -1,15 +1,35 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: add lts version
-Date: Thu, 02 Feb 2017 06:27:10 +0000
-Message-ID: <22358.c276878981@nixpkgs.nixlore.dev>
-In-Reply-To: <22358@nixpkgs.nixlore.dev>
-References: <22358@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darktable 2.2.1 -> 2.2.3
+Date: Thu, 02 Feb 2017 06:51:29 +0000
+Message-ID: <22363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22358#issuecomment-276878981
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22363
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can check this out in a few hours...
+###### Motivation for this change
+
+Package update.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22363
+base-commit: 7ea20c9e2752d5164e5a37f44a5dae9955d5d03f
