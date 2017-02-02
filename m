@@ -1,132 +1,52 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] opendkim: add patch for openssl 1.1
-Date: Thu, 02 Feb 2017 00:57:34 +0000
-Message-ID: <22357.patch.316fdef76931@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] eiskaltdcpp: 2.2.9 -> 2.2.10, add upstream openssl patches
+Date: Thu, 02 Feb 2017 00:57:35 +0000
+Message-ID: <22357.patch.3ffe4aa7f121@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/316fdef76931ddbe308e06b0fd31defef9f3bbf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/3ffe4aa7f121311e06533c1c61b788abcfbef5f3
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/opendkim/default.nix            |  6 +-
- .../libraries/opendkim/openssl-1.1.patch      | 81 +++++++++++++++++++
- 2 files changed, 85 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/development/libraries/opendkim/openssl-1.1.patch
+ .../networking/p2p/eiskaltdcpp/default.nix    | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/pkgs/development/libraries/opendkim/default.nix b/pkgs/development/libraries/opendkim/default.nix
-index 3d110910b159..71885ba46f10 100644
---- a/pkgs/development/libraries/opendkim/default.nix
-+++ b/pkgs/development/libraries/opendkim/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, pkgconfig, libbsd, openssl, libmilter
--, perl, makeWrapper }:
-+, autoreconfHook, perl, makeWrapper }:
- 
- stdenv.mkDerivation rec {
-   name = "opendkim-${version}";
-@@ -16,10 +16,12 @@ stdenv.mkDerivation rec {
-     "ac_cv_func_realloc_0_nonnull=yes"
+diff --git a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
+index db30da82bdb2..8becfa1b5dc8 100644
+--- a/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
++++ b/pkgs/applications/networking/p2p/eiskaltdcpp/default.nix
+@@ -39,6 +39,29 @@ stdenv.mkDerivation rec {
+     })
    ];
  
--  nativeBuildInputs = [ pkgconfig makeWrapper ];
-+  nativeBuildInputs = [ autoreconfHook pkgconfig makeWrapper ];
- 
-   buildInputs = [ libbsd openssl libmilter perl ];
- 
-+  patches = [ ./openssl-1.1.patch ];
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/eiskaltdcpp/eiskaltdcpp/commit/3b7b56bd7060b426b1f1bfded392ae6853644e2e.patch";
++      sha256 = "1rqjdsvirn3ks9w9qn893fb73mz84xm04wl13fvsvj8p42i5cjas";
++    })
++    (fetchpatch {
++      url = "https://github.com/eiskaltdcpp/eiskaltdcpp/commit/bb9eb364a943fe2a67b3ea52ec6a3f9e911f07dc.patch";
++      sha256 = "1hjhf9a9j4z8v24g5qh5mcg3n0540lbn85y7kvxsh3khc5v3cywx";
++    })
++    (fetchpatch {
++      url = "https://github.com/eiskaltdcpp/eiskaltdcpp/commit/ef4426f1f9a8255e335b0862234e6cc28befef5e.patch";
++      sha256 = "13j018c499n4b5as2n39ws64yj0cf4fskxbqab309vmnjkirxv6x";
++    })
++    (fetchpatch {
++      url = "https://github.com/eiskaltdcpp/eiskaltdcpp/commit/a9c136c8707280d0eeb66be6b289d9718287c55c.patch";
++      sha256 = "0w8v4mbrzk7pmzc475ff96mzzwlh8a0p62kk7p829m5yqdwj4sc9";
++    })
++    (fetchpatch {
++      url = "https://github.com/eiskaltdcpp/eiskaltdcpp/commit/3b9c502ff5c98856d4f8fdb7ed3c6ef34448bfb7.patch";
++      sha256 = "0fjwaq0wd9a164k5ysdjy89hx0ixnxc6q7cvyn1ba28snm0pgxb8";
++    })
++  ];
 +
-   postInstall = ''
-     wrapProgram $out/sbin/opendkim-genkey \
-       --prefix PATH : ${openssl.bin}/bin
-diff --git a/pkgs/development/libraries/opendkim/openssl-1.1.patch b/pkgs/development/libraries/opendkim/openssl-1.1.patch
-new file mode 100644
-index 000000000000..c36559cf16cd
---- /dev/null
-+++ b/pkgs/development/libraries/opendkim/openssl-1.1.patch
-@@ -0,0 +1,81 @@
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -864,26 +864,28 @@
-+ 	AC_SEARCH_LIBS([ERR_peek_error], [crypto], ,
-+ 	               AC_MSG_ERROR([libcrypto not found]))
-+ 
-+-	AC_SEARCH_LIBS([SSL_library_init], [ssl], ,
-+-		[
-+-			if test x"$enable_shared" = x"yes"
-+-			then
-+-				AC_MSG_ERROR([Cannot build shared opendkim
-+-				              against static openssl libraries.
-+-				              Configure with --disable-shared
-+-				              to get this working or obtain a
-+-				              shared libssl library for
-+-				              opendkim to use.])
-+-			fi
-+-
-+-			# avoid caching issue - last result of SSL_library_init
-+-			# shouldn't be cached for this next check
-+-			unset ac_cv_search_SSL_library_init
-+-			LIBCRYPTO_LIBS="$LIBCRYPTO_LIBS -ldl"
-+-			AC_SEARCH_LIBS([SSL_library_init], [ssl], ,
-+-			               AC_MSG_ERROR([libssl not found]), [-ldl])
-+-		]
-+-	)
-++
-++	AC_LINK_IFELSE(
-++		       [AC_LANG_PROGRAM([[#include <openssl/ssl.h>]],
-++					[[SSL_library_init();]])],
-++					[od_have_ossl="yes";],
-++					[od_have_ossl="no";])
-++	if test x"$od_have_ossl" = x"no"
-++	then
-++		if test x"$enable_shared" = x"yes"
-++		then
-++			AC_MSG_ERROR([Cannot build shared opendkim
-++			              against static openssl libraries.
-++			              Configure with --disable-shared
-++			              to get this working or obtain a
-++			              shared libssl library for
-++			              opendkim to use.])
-++		fi
-++
-++		LIBCRYPTO_LIBS="$LIBCRYPTO_LIBS -ldl"
-++		AC_SEARCH_LIBS([SSL_library_init], [ssl], ,
-++		               AC_MSG_ERROR([libssl not found]), [-ldl])
-++	fi
-+ 
-+ 	AC_CHECK_DECL([SHA256_DIGEST_LENGTH],
-+                       AC_DEFINE([HAVE_SHA256], 1,
-+--- a/opendkim/opendkim-crypto.c
-++++ b/opendkim/opendkim-crypto.c
-+@@ -222,7 +222,11 @@
-+ 	{
-+ 		assert(pthread_setspecific(id_key, ptr) == 0);
-+ 
-++#if OPENSSL_VERSION_NUMBER >= 0x10100000
-++		OPENSSL_thread_stop();
-++#else
-+ 		ERR_remove_state(0);
-++#endif
-+ 
-+ 		free(ptr);
-+ 
-+@@ -392,11 +396,15 @@
-+ {
-+ 	if (crypto_init_done)
-+ 	{
-++#if OPENSSL_VERSION_NUMBER >= 0x10100000
-++		OPENSSL_thread_stop();
-++#else
-+ 		CRYPTO_cleanup_all_ex_data();
-+ 		CONF_modules_free();
-+ 		EVP_cleanup();
-+ 		ERR_free_strings();
-+ 		ERR_remove_state(0);
-++#endif
-+ 
-+ 		if (nmutexes > 0)
-+ 		{
+   cmakeFlags = ''
+     -DUSE_ASPELL=ON
+     -DUSE_QT_QML=ON
