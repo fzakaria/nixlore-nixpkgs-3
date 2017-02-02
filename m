@@ -1,25 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: add lts version
-Date: Thu, 02 Feb 2017 14:14:05 +0000
-Message-ID: <22358.rc99126890@nixpkgs.nixlore.dev>
-In-Reply-To: <22358.rc99111918@nixpkgs.nixlore.dev>
-References: <22358@nixpkgs.nixlore.dev> <22358.rc99111918@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 20
+Date: Thu, 02 Feb 2017 14:17:00 +0000
+Message-ID: <22342.c276969040@nixpkgs.nixlore.dev>
+In-Reply-To: <22342@nixpkgs.nixlore.dev>
+References: <22342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22358#discussion_r99126890
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22342#issuecomment-276969040
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
-> @@ -1,59 +1,51 @@
-> -{ stdenv, pkgs, fetchurl, fetchgit,
-> +let versions = {
-> +  stable = ./stable.nix;
-> +  lts = ./lts.nix;
-> +};
-> +in
-> +{ stdenv, pkgs,
-
-okay, I changed it to be inside one nix-file like postgresql.
+@peterhoeg (fpm), @offlinehacker (panamax), @Szczyp (rhc) the ruby gem archive-tar-minitar is vulnerable to directory traversal attacks (https://lwn.net/Alerts/713254/) can you'll take a look at your packages to see if we can apply a patch? (found via https://search.nix.gsc.io/?q=archive-tar-minitar)
