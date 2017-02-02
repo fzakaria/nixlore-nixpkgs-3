@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpd 0.20 has a crashing bug - 0.20.4 has the fix.
-Date: Thu, 02 Feb 2017 14:27:03 +0000
-Message-ID: <22368.closed.1486045623@nixpkgs.nixlore.dev>
-In-Reply-To: <22368@nixpkgs.nixlore.dev>
-References: <22368@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 20
+Date: Thu, 02 Feb 2017 14:29:14 +0000
+Message-ID: <22342.c276972275@nixpkgs.nixlore.dev>
+In-Reply-To: <22342@nixpkgs.nixlore.dev>
+References: <22342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22368
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22342#issuecomment-276972275
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> @bachp did we manage to get ansible merged for master?
+
+@grahamc, yes we did.
+
+> ruby gem archive-tar-minitar is vulnerable to directory traversal attacks
+
+I'll fork it now, apply the fix from debian and reference that as a test for fpm. Assuming that works, we can apply the same fix to the other ruby packages.
