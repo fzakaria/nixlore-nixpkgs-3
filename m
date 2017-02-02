@@ -1,62 +1,55 @@
-From: "Andreas Rammhold" <andreas@rammhold.de>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] globalplatform: stick with openssl 1.0.2
-Date: Thu, 02 Feb 2017 00:58:00 +0000
-Message-ID: <22357.patch.4543ae95a3ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] libtorrent: remove released patch
+Date: Thu, 02 Feb 2017 00:58:01 +0000
+Message-ID: <22357.patch.11961d35e719@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/4543ae95a3ba4e88425851a7126d124a3b46215a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/11961d35e719e4caebcfa8e5b2a452e1ae2f5ddc
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While upstream has patches in tree that support newer versions of
-OpenSSL those haven't been released and picking them doesn't seem to be
-trivial without risking breakage that I can not test. After talking to
-the previous maintainer of the package this also seems like the sanest
-approach for the time being.
 ---
- pkgs/development/libraries/globalplatform/default.nix         | 4 ++--
- .../libraries/globalplatform/gppcscconnectionplugin.nix       | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ .../networking/p2p/libtorrent/default.nix     | 20 +++++--------------
+ 1 file changed, 5 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/globalplatform/default.nix b/pkgs/development/libraries/globalplatform/default.nix
-index 3ef279616f75..f01fb13c3c3e 100644
---- a/pkgs/development/libraries/globalplatform/default.nix
-+++ b/pkgs/development/libraries/globalplatform/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, zlib, openssl, pcsclite }:
-+{ stdenv, fetchurl, pkgconfig, zlib, openssl_1_0_2, pcsclite }:
+diff --git a/pkgs/tools/networking/p2p/libtorrent/default.nix b/pkgs/tools/networking/p2p/libtorrent/default.nix
+index 0ee8423c2338..f750e3b1bfe1 100644
+--- a/pkgs/tools/networking/p2p/libtorrent/default.nix
++++ b/pkgs/tools/networking/p2p/libtorrent/default.nix
+@@ -1,8 +1,8 @@
+ # NOTE: this is rakshava's version of libtorrent, used mainly by rtorrent
+ # This is NOT libtorrent-rasterbar, used by Deluge, qbitttorent, and others
+-{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig
+-, libtool, autoconf, automake, cppunit
+-, openssl, libsigcxx, zlib }:
++{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
++, cppunit, openssl, libsigcxx, zlib
++}:
  
  stdenv.mkDerivation rec {
-   name = "globalplatform-${version}";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   pname = "libtorrent";
+@@ -15,18 +15,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1h5y6ab3gs20yyprdfwcw8fh1c6czs4yrdj0kf54d2vp9qwz685r";
    };
  
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ zlib openssl pcsclite ];
-+  buildInputs = [ zlib openssl_1_0_2 pcsclite ];
+-  patches = [
+-    (fetchpatch {
+-      name = "openssl_1_1.patch";
+-      url = https://github.com/rakshasa/libtorrent/commit/7b29b6bd2547e72e22b9b7981df27092842d2a10.patch;
+-      sha256 = "0nrh2f9bvi1p0gnsck2gzkgd5dd91yk26gcrhrj2f7wh1d4m0pdd";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ libtool autoconf automake cppunit openssl libsigcxx zlib ];
+-
+-  preConfigure = "./autogen.sh";
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
++  buildInputs = [ cppunit openssl libsigcxx zlib ];
  
    meta = with stdenv.lib; {
-     homepage = https://sourceforge.net/p/globalplatform/wiki/Home/;
-diff --git a/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix b/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
-index 10df82196c2e..87addaa99919 100644
---- a/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
-+++ b/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, globalplatform, openssl, pcsclite }:
-+{ stdenv, fetchurl, pkgconfig, globalplatform, openssl_1_0_2, pcsclite }:
- 
- stdenv.mkDerivation rec {
-   name = "gppcscconnectionplugin-${version}";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ globalplatform openssl pcsclite ];
-+  buildInputs = [ globalplatform openssl_1_0_2 pcsclite ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://sourceforge.net/p/globalplatform/wiki/Home/;
+     homepage = "https://github.com/rakshasa/libtorrent";
