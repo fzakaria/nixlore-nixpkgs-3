@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keybase file system (KBFS) not working?
-Date: Thu, 02 Feb 2017 20:02:00 +0000
-Message-ID: <22375.c277066664@nixpkgs.nixlore.dev>
-In-Reply-To: <22375@nixpkgs.nixlore.dev>
-References: <22375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: don't search for units in current-system
+Date: Thu, 02 Feb 2017 20:03:15 +0000
+Message-ID: <22354.c277067034@nixpkgs.nixlore.dev>
+In-Reply-To: <22354@nixpkgs.nixlore.dev>
+References: <22354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22375#issuecomment-277066664
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22354#issuecomment-277067034
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In general, installing a package has no effect on "global" things like filesystems showing up. If your user "installs" a package, that doesn't do anything to other users, for example. An installation is a symlink into your profile.
-
-To make something like keybase filesystem work in NixOS, I'd expect there to be a NixOS module for it. I don't know if there is one.
+I think the same; the dependency isn't created now.  Still, I wonder if some code in nixpkgs is relying on `/run/current-system/sw/share` being searched for dbus units.
