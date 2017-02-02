@@ -1,34 +1,15 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] virtualbox: remove upstream-info.json as it is no longer used
-Date: Thu, 02 Feb 2017 20:13:30 +0000
-Message-ID: <22383.patch.5ca3a7e56f8b@nixpkgs.nixlore.dev>
-In-Reply-To: <22383@nixpkgs.nixlore.dev>
-References: <22383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: 4.9.6 -> 4.9.7
+Date: Thu, 02 Feb 2017 20:18:14 +0000
+Message-ID: <22382.merged.1486066694@nixpkgs.nixlore.dev>
+In-Reply-To: <22382@nixpkgs.nixlore.dev>
+References: <22382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22383/commits/5ca3a7e56f8b508e513b381b4d62a0682ae94bfa
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22382
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We keep the script as it might be useful in the future.
----
- .../virtualization/virtualbox/upstream-info.json          | 8 --------
- 1 file changed, 8 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/virtualbox/upstream-info.json
-
-diff --git a/pkgs/applications/virtualization/virtualbox/upstream-info.json b/pkgs/applications/virtualization/virtualbox/upstream-info.json
-deleted file mode 100644
-index 8628751f2a18..000000000000
---- a/pkgs/applications/virtualization/virtualbox/upstream-info.json
-+++ /dev/null
-@@ -1,8 +0,0 @@
--{
--  "__NOTE": "Generated using update.py from the same directory.",
--  "extpack": "baddb7cc49224ecc1147f82d77fce2685ac39941ac9b0aac83c270dd6570ea85",
--  "extpackRev": "112924",
--  "guest": "1b206b76050dccd3ed979307230f9ddea79551e1c0aba93faee77416733cdc8a",
--  "main": "8267bb026717c6e55237eb798210767d9c703cfcdf01224d9bc26f7dac9f228a",
--  "version": "5.1.14"
--}
+Merged into master as 14a99b9e56467c962687e9549ea7bb835900dac9.
