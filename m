@@ -1,155 +1,91 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] squid: remove v3, default to v4
-Date: Thu, 02 Feb 2017 00:58:59 +0000
-Message-ID: <22357.patch.948b3e34a51e@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] teamviewer: 14.4.2269 -> 14.5.1691
+Date: Thu, 02 Feb 2017 00:59:00 +0000
+Message-ID: <22357.patch.37aad44132a7@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/948b3e34a51e3ab24deed01087985f933bbb94d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/37aad44132a7d139903d8575818bd17eeab43ac8
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1909.xml |  5 +++
- pkgs/servers/squid/4.nix                   | 39 ----------------------
- pkgs/servers/squid/default.nix             | 22 +++++-------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  1 -
- 5 files changed, 15 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/servers/squid/4.nix
+https://community.teamviewer.com/t5/Change-Logs/Linux-v14-5-1691-Full-Change-Log/m-p/69997
 
-diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
-index e29e972ab39f..37346948b289 100644
---- a/nixos/doc/manual/release-notes/rl-1909.xml
-+++ b/nixos/doc/manual/release-notes/rl-1909.xml
-@@ -279,6 +279,11 @@
-        The <option>services.mantisbt</option> module has been removed from nixpkgs due to lack of maintainer.
-      </para>
-    </listitem>
-+   <listitem>
-+     <para>
-+       Squid 3 has been removed and the <option>squid</option> derivation now refers to Squid 4.
-+     </para>
-+   </listitem>
-   </itemizedlist>
-  </section>
+Also ensured that QT is wrapped properly to avoid startup issues with
+different system-wide QT versions.
+
+(cherry picked from commit 1fc1fe7e6ad86b616c16ce09b4ba7c0c6b34905a)
+---
+ .../networking/remote/teamviewer/default.nix  | 21 ++++++++++++-------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 14 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/teamviewer/default.nix b/pkgs/applications/networking/remote/teamviewer/default.nix
+index 949c85bf9427..832a6c5e088e 100644
+--- a/pkgs/applications/networking/remote/teamviewer/default.nix
++++ b/pkgs/applications/networking/remote/teamviewer/default.nix
+@@ -1,13 +1,16 @@
+-{ stdenv, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11 }:
++{ mkDerivation, lib, fetchurl, autoPatchelfHook, makeWrapper, xdg_utils, dbus
++, qtbase, qtwebkit, qtx11extras, qtquickcontrols, glibc, libXrandr, libX11
++, wrapQtAppsHook
++}:
  
-diff --git a/pkgs/servers/squid/4.nix b/pkgs/servers/squid/4.nix
-deleted file mode 100644
-index 69a46533ba5d..000000000000
---- a/pkgs/servers/squid/4.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ stdenv, fetchurl, perl, openldap, pam, db, cyrus_sasl, libcap
--, expat, libxml2, openssl }:
--
+ 
 -stdenv.mkDerivation rec {
--  name = "squid-4.8";
--
--  src = fetchurl {
--    url = "http://www.squid-cache.org/Versions/v4/${name}.tar.xz";
--    sha256 = "0432m0ix046rkja7r7qpydgsm2kf1w393xym15nx6h9kv4jb7kbq";
--  };
--
--  buildInputs = [
--    perl openldap db cyrus_sasl expat libxml2 openssl
--  ] ++ stdenv.lib.optionals stdenv.isLinux [ libcap pam ];
--
--  prePatch = ''
--    substituteInPlace configure --replace "/usr/local/include/libxml2" "${libxml2.dev}/include/libxml2"
--  '';
--
--  configureFlags = [
--    "--enable-ipv6"
--    "--disable-strict-error-checking"
--    "--disable-arch-native"
--    "--with-openssl"
--    "--enable-ssl-crtd"
--    "--enable-storeio=ufs,aufs,diskd,rock"
--    "--enable-removal-policies=lru,heap"
--    "--enable-delay-pools"
--    "--enable-x-accelerator-vary"
--  ] ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) "--enable-linux-netfilter";
--
--  meta = with stdenv.lib; {
--    description = "A caching proxy for the Web supporting HTTP, HTTPS, FTP, and more";
--    homepage = http://www.squid-cache.org;
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [ fpletz raskin ];
--  };
--}
-diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
-index fde29dc7e80c..69a46533ba5d 100644
---- a/pkgs/servers/squid/default.nix
-+++ b/pkgs/servers/squid/default.nix
-@@ -1,26 +1,22 @@
- { stdenv, fetchurl, perl, openldap, pam, db, cyrus_sasl, libcap
--, expat, libxml2, openssl, fetchpatch }:
-+, expat, libxml2, openssl }:
- 
- stdenv.mkDerivation rec {
--  name = "squid-3.5.28";
-+  name = "squid-4.8";
++mkDerivation rec {
+   name = "teamviewer-${version}";
+-  version = "14.4.2669";
++  version = "14.5.1691";
  
    src = fetchurl {
--    url = "http://www.squid-cache.org/Versions/v3/3.5/${name}.tar.xz";
--    sha256 = "1n4f55g56b11qz4fazrnvgzx5wp6b6637c4qkbd1lrjwwqibchgx";
-+    url = "http://www.squid-cache.org/Versions/v4/${name}.tar.xz";
-+    sha256 = "0432m0ix046rkja7r7qpydgsm2kf1w393xym15nx6h9kv4jb7kbq";
+     url = "https://dl.tvcdn.de/download/linux/version_14x/teamviewer_${version}_amd64.deb";
+-    sha256 = "0vk782xpp8plbaz8cfggp0jrw7n8d5p9lv605pzmgxyq5h8z72za";
++    sha256 = "1dzvjyvcqcah6z1dvw4zvmbdn8iks9j2909slbkksavn1rp3akxc";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "3.5-CVE-2019-13345.patch";
--      url = "https://github.com/squid-cache/squid/commit/5730c2b5cb56e7639dc423dd62651c8736a54e35.patch";
--      sha256 = "0955432g9a00vwxzcrwpjzx6vywspx1cxhr7bknr7jzbzam5sxi3";
--    })
--  ];
--
-   buildInputs = [
-     perl openldap db cyrus_sasl expat libxml2 openssl
-   ] ++ stdenv.lib.optionals stdenv.isLinux [ libcap pam ];
+   unpackPhase = ''
+@@ -15,7 +18,7 @@ stdenv.mkDerivation rec {
+     tar xf data.tar.*
+   '';
  
-+  prePatch = ''
-+    substituteInPlace configure --replace "/usr/local/include/libxml2" "${libxml2.dev}/include/libxml2"
-+  '';
+-  nativeBuildInputs = [ autoPatchelfHook makeWrapper ];
++  nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapQtAppsHook ];
+   buildInputs = [ dbus qtbase qtwebkit qtx11extras libX11 ];
+   propagatedBuildInputs = [ qtquickcontrols ];
+ 
+@@ -41,13 +44,15 @@ stdenv.mkDerivation rec {
+       --replace '/lib64/ld-linux-x86-64.so.2' '${glibc.out}/lib/ld-linux-x86-64.so.2'
+     substituteInPlace $out/share/teamviewer/tv_bin/script/tvw_config \
+       --replace '/var/run/' '/run/'
+-    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
+-    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ libXrandr libX11 ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/script/teamviewer --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
++    wrapProgram $out/share/teamviewer/tv_bin/teamviewerd --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libXrandr libX11 ]}"
 +
-   configureFlags = [
-     "--enable-ipv6"
-     "--disable-strict-error-checking"
-@@ -38,6 +34,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.squid-cache.org;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ fpletz ];
-+    maintainers = with maintainers; [ fpletz raskin ];
-   };
- }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f3dbd2efd55b..eddeb007c006 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -331,6 +331,7 @@ mapAliases ({
-   spice_protocol = spice-protocol; # added 2018-02-25
-   sqlite3_analyzer = sqlite-analyzer; # added 2018-05-22
-   sqliteInteractive = sqlite-interactive;  # added 2014-12-06
-+  squid4 = squid;  # added 2019-08-22
-   sshfsFuse = sshfs-fuse; # added 2016-09
-   suil-qt5 = suil; # added 2018-05-01
-   surf-webkit2 = surf; # added 2017-04-02
++    wrapQtApp $out/bin/teamviewer
+   '';
+ 
+   dontStrip = true;
+ 
+-  meta = with stdenv.lib; {
++  meta = with lib; {
+     homepage = http://www.teamviewer.com;
+     license = licenses.unfree;
+     description = "Desktop sharing application, providing remote support and online meetings";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9f1283d419af..c401db75c3ee 100644
+index c401db75c3ee..c4023c35e841 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15154,7 +15154,6 @@ in
-   spawn_fcgi = callPackage ../servers/http/spawn-fcgi { };
+@@ -6367,7 +6367,7 @@ in
  
-   squid = callPackage ../servers/squid { };
--  squid4 = callPackage ../servers/squid/4.nix { };
+   ted = callPackage ../tools/typesetting/ted { };
  
-   sslh = callPackage ../servers/sslh { };
+-  teamviewer = libsForQt56.callPackage ../applications/networking/remote/teamviewer { };
++  teamviewer = libsForQt5.callPackage ../applications/networking/remote/teamviewer { };
+ 
+   teleconsole = callPackage ../tools/misc/teleconsole { };
  
