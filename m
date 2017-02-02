@@ -1,37 +1,62 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] git-series: use openssl 1.0.2
-Date: Thu, 02 Feb 2017 00:57:59 +0000
-Message-ID: <22357.patch.e2e07e2871f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] globalplatform: stick with openssl 1.0.2
+Date: Thu, 02 Feb 2017 00:58:00 +0000
+Message-ID: <22357.patch.4543ae95a3ba@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/e2e07e2871f69b09c785d4b89d67c02e1145ff02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/4543ae95a3ba4e88425851a7126d124a3b46215a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+While upstream has patches in tree that support newer versions of
+OpenSSL those haven't been released and picking them doesn't seem to be
+trivial without risking breakage that I can not test. After talking to
+the previous maintainer of the package this also seems like the sanest
+approach for the time being.
 ---
- pkgs/development/tools/git-series/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/globalplatform/default.nix         | 4 ++--
+ .../libraries/globalplatform/gppcscconnectionplugin.nix       | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
-index 442ae4d15ec9..70fa18ceddb5 100644
---- a/pkgs/development/tools/git-series/default.nix
-+++ b/pkgs/development/tools/git-series/default.nix
+diff --git a/pkgs/development/libraries/globalplatform/default.nix b/pkgs/development/libraries/globalplatform/default.nix
+index 3ef279616f75..f01fb13c3c3e 100644
+--- a/pkgs/development/libraries/globalplatform/default.nix
++++ b/pkgs/development/libraries/globalplatform/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, fetchpatch, rustPlatform, openssl, cmake, perl, pkgconfig, zlib }:
-+{ stdenv, fetchFromGitHub, fetchpatch, rustPlatform, openssl_1_0_2, cmake, perl, pkgconfig, zlib }:
+-{ stdenv, fetchurl, pkgconfig, zlib, openssl, pcsclite }:
++{ stdenv, fetchurl, pkgconfig, zlib, openssl_1_0_2, pcsclite }:
  
- with rustPlatform;
+ stdenv.mkDerivation rec {
+   name = "globalplatform-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
  
-@@ -27,7 +27,7 @@ buildRustPackage rec {
-   '';
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ zlib openssl pcsclite ];
++  buildInputs = [ zlib openssl_1_0_2 pcsclite ];
  
-   nativeBuildInputs = [ cmake pkgconfig perl ];
--  buildInputs = [ openssl zlib ];
-+  buildInputs = [ openssl_1_0_2 zlib ];
+   meta = with stdenv.lib; {
+     homepage = https://sourceforge.net/p/globalplatform/wiki/Home/;
+diff --git a/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix b/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
+index 10df82196c2e..87addaa99919 100644
+--- a/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
++++ b/pkgs/development/libraries/globalplatform/gppcscconnectionplugin.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, globalplatform, openssl, pcsclite }:
++{ stdenv, fetchurl, pkgconfig, globalplatform, openssl_1_0_2, pcsclite }:
  
-   postBuild = ''
-     install -D "$src/git-series.1" "$out/man/man1/git-series.1"
+ stdenv.mkDerivation rec {
+   name = "gppcscconnectionplugin-${version}";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ globalplatform openssl pcsclite ];
++  buildInputs = [ globalplatform openssl_1_0_2 pcsclite ];
+ 
+   meta = with stdenv.lib; {
+     homepage = https://sourceforge.net/p/globalplatform/wiki/Home/;
