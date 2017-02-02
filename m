@@ -1,63 +1,74 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] erlang: pin to openssl 1.0.2 for < R20
-Date: Thu, 02 Feb 2017 00:58:57 +0000
-Message-ID: <22357.patch.353323e055f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] hadoop: fix infinite recursion
+Date: Thu, 02 Feb 2017 00:58:58 +0000
+Message-ID: <22357.patch.a3251aa64469@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/353323e055f35bbd765413c262ace0e63ac8dcfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/a3251aa64469bacb764b84e335e205487cd25452
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/dns/powerdns/default.nix | 4 ++--
- pkgs/top-level/beam-packages.nix      | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ .../networking/cluster/hadoop/default.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
-index 105e9f232c16..3c63b6d8eb75 100644
---- a/pkgs/servers/dns/powerdns/default.nix
-+++ b/pkgs/servers/dns/powerdns/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+index 39d942ecbb54..376f8113b23a 100644
+--- a/pkgs/applications/networking/cluster/hadoop/default.nix
++++ b/pkgs/applications/networking/cluster/hadoop/default.nix
+@@ -3,7 +3,7 @@
+ }:
  
- stdenv.mkDerivation rec {
-   name = "powerdns-${version}";
--  version = "4.1.10";
-+  version = "4.1.13";
+ let
+-  common = { version, sha256, dependencies-sha256, tomcat, openssl ? openssl }:
++  common = { version, sha256, dependencies-sha256, tomcat, opensslPkg ? openssl }:
+     let
+       # compile the hadoop tarball from sources, it requires some patches
+       binary-distributon = stdenv.mkDerivation rec {
+@@ -35,7 +35,7 @@ let
+         };
  
-   src = fetchurl {
-     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
--    sha256 = "1iqmrg0dhf39gr2mq9d8r3s5c6yqkb5mm8grbbla5anajbgcyijs";
-+    sha256 = "09az5yp5d9wvzw8faifyzsljhmmc8ifm4j70m4n2sr83i9i9rsp7";
+         nativeBuildInputs = [ maven cmake pkgconfig ];
+-        buildInputs = [ fuse snappy zlib bzip2 openssl protobuf2_5 ];
++        buildInputs = [ fuse snappy zlib bzip2 opensslPkg protobuf2_5 ];
+         # most of the hardcoded pathes are fixed in 2.9.x and 3.0.0, this list of patched files might be reduced when 2.7.x and 2.8.x will be deprecated
+         postPatch = ''
+           for file in hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/HardLink.java \
+@@ -86,7 +86,7 @@ let
+               mv $n $out/bin.wrapped/
+               makeWrapper $out/bin.wrapped/$(basename $n) $n \
+                 --prefix PATH : "${stdenv.lib.makeBinPath [ which jre bash coreutils ]}" \
+-                --prefix JAVA_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ openssl snappy zlib bzip2 ]}" \
++                --prefix JAVA_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ opensslPkg snappy zlib bzip2 ]}" \
+                 --set JAVA_HOME "${jre}" \
+                 --set HADOOP_PREFIX "$out"
+             fi
+@@ -129,21 +129,21 @@ in {
+     sha256 = "1ahv67f3lwak3kbjvnk1gncq56z6dksbajj872iqd0awdsj3p5rf";
+     dependencies-sha256 = "1lsr9nvrynzspxqcamb10d596zlnmnfpxhkd884gdiva0frm0b1r";
+     tomcat = tomcat_6_0_48;
+-    openssl = openssl_1_0_2;
++    opensslPkg = openssl_1_0_2;
    };
- 
-   nativeBuildInputs = [ pkgconfig ];
-diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index ef43f8784ae9..df9d3dbcff5b 100644
---- a/pkgs/top-level/beam-packages.nix
-+++ b/pkgs/top-level/beam-packages.nix
-@@ -1,4 +1,4 @@
--{ callPackage, wxGTK30 }:
-+{ callPackage, wxGTK30, openssl_1_0_2 }:
- 
- rec {
-   lib = callPackage ../development/beam-modules/lib.nix {};
-@@ -16,6 +16,7 @@ rec {
-     # These are standard Erlang versions, using the generic builder.
-     erlangR18 = lib.callErlang ../development/interpreters/erlang/R18.nix {
-       wxGTK = wxGTK30;
-+      openssl = openssl_1_0_2;
-     };
-     erlangR18_odbc = erlangR18.override { odbcSupport = true; };
-     erlangR18_javac = erlangR18.override { javacSupport = true; };
-@@ -25,6 +26,7 @@ rec {
-     erlangR18_nox = erlangR18.override { wxSupport = false; };
-     erlangR19 = lib.callErlang ../development/interpreters/erlang/R19.nix {
-       wxGTK = wxGTK30;
-+      openssl = openssl_1_0_2;
-     };
-     erlangR19_odbc = erlangR19.override { odbcSupport = true; };
-     erlangR19_javac = erlangR19.override { javacSupport = true; };
+   hadoop_2_8 = common {
+     version = "2.8.4";
+     sha256 = "16c3ljhrzibkjn3y1bmjxdgf0kn60l23ay5hqpp7vpbnqx52x68w";
+     dependencies-sha256 = "1j4f461487fydgr5978nnm245ksv4xbvskfr8pbmfhcyss6b7w03";
+     tomcat = tomcat_6_0_48;
+-    openssl = openssl_1_0_2;
++    opensslPkg = openssl_1_0_2;
+   };
+   hadoop_2_9 = common {
+     version = "2.9.1";
+     sha256 = "0qgmpfbpv7f521fkjy5ldzdb4lwiblhs0hyl8qy041ws17y5x7d7";
+     dependencies-sha256 = "1d5i8jj5y746rrqb9lscycnd7acmxlkz64ydsiyqsh5cdqgy2x7x";
+     tomcat = tomcat_6_0_48;
+-    openssl = openssl_1_0_2;
++    opensslPkg = openssl_1_0_2;
+   };
+   hadoop_3_0 = common {
+     version = "3.0.3";
