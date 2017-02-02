@@ -1,61 +1,119 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] shallot: add patches to fix with openssl 1.1
-Date: Thu, 02 Feb 2017 00:58:47 +0000
-Message-ID: <22357.patch.babb9f0cc101@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] torque: 4.2.10 -> 6.1.3h2
+Date: Thu, 02 Feb 2017 00:58:48 +0000
+Message-ID: <22357.patch.5d3e36cabace@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/babb9f0cc101d8451ea3f76f1a138cee51d4f710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/5d3e36cabacec4209b6c18b8191ffb57595c8cc9
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/shallot/default.nix | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ pkgs/servers/computing/torque/default.nix | 69 +++++++++++++++--------
+ 1 file changed, 44 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/tools/misc/shallot/default.nix b/pkgs/tools/misc/shallot/default.nix
-index 6c757ca224a9..ced15038b0c1 100644
---- a/pkgs/tools/misc/shallot/default.nix
-+++ b/pkgs/tools/misc/shallot/default.nix
-@@ -1,12 +1,10 @@
--{ 
--  stdenv, fetchFromGitHub,
--  openssl
-+{ stdenv, fetchFromGitHub, fetchpatch
-+, openssl
- }:
+diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
+index 35c830dff8a5..79be0b93c70e 100644
+--- a/pkgs/servers/computing/torque/default.nix
++++ b/pkgs/servers/computing/torque/default.nix
+@@ -1,46 +1,64 @@
+-{ stdenv, fetchurl, openssl, flex, bison, pkgconfig, groff, libxml2, utillinux
+-, file, libtool, which }:
++{ stdenv, fetchFromGitHub, openssl, flex, bison, pkgconfig, groff, libxml2, utillinux
++, file, libtool, which, boost, autoreconfHook
++}:
  
--let 
-+stdenv.mkDerivation rec {
-+  pname = "shallot";
-   version = "0.0.3";
--in stdenv.mkDerivation {
--  name = "shallot-${version}";
+ stdenv.mkDerivation rec {
+-  name = "torque-4.2.10";
++  pname = "torque";
++  version = "6.1.3h2";
  
-   src = fetchFromGitHub {
-     owner = "katmagic";
-@@ -17,6 +15,21 @@ in stdenv.mkDerivation {
+-  src = fetchurl {
+-    name = "${name}.tar.gz";
+-    url = "http://www.adaptivecomputing.com/index.php?wpfb_dl=2880";
+-    sha256 = "1qpsk3bla6b6m7m0i1xpr183yj79liy3p34xhnz1grgq0776wg5l";
++  src = fetchFromGitHub {
++    owner = "adaptivecomputing";
++    repo = pname;
++    # branch 6.1.3h2, as they aren't pushing tags
++    # https://github.com/adaptivecomputing/torque/issues/467
++    rev = "458883319157cfc5c509046d09f9eb8e68e8d398";
++    sha256 = "1b56bc5j9wg87kcywzmhf7234byyrwax9v1pqsr9xmv2x7saakrr";
+   };
  
-   buildInputs = [ openssl ];
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ openssl flex bison groff libxml2 utillinux libtool
+-                  which ];
++  strictDeps = true;
++  nativeBuildInputs = [ autoreconfHook pkgconfig flex bison libxml2 ];
++  buildInputs = [
++    openssl groff libxml2 utillinux libtool
++    which boost
++  ];
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/katmagic/Shallot/commit/c913088dfaaaf249494514f20a62f2a17b5c6606.patch";
-+      sha256 = "19l1ppbxpdb0736f7plhybj08wh6rqk1lr3bxsp8jpzpnkh114b2";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/katmagic/Shallot/commit/cd6628d97b981325e700a38f408a43df426fd569.patch";
-+      sha256 = "1gaffp5wp1l5p2qdk0ix3i5fhzpx4xphl0haa6ajhqn8db7hbr9y";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/katmagic/Shallot/commit/5c7c1ccecbbad5a121c50ba7153cbbee7ee0ebf9.patch";
-+      sha256 = "1zmll4iqz39zwk8vj40n1dpvyq3403l64p2127gsjgh2l2v91s4k";
-+    })
+   enableParallelBuilding = true;
+ 
+   # added to fix build with gcc7
+-  NIX_CFLAGS_COMPILE = [ "-fpermissive" ];
++  NIX_CFLAGS_COMPILE = [
++    "-Wno-error" "-fpermissive"
 +  ];
 +
-   installPhase = ''
-     mkdir -p $out/bin
-     cp ./shallot $out/bin/
++  postPatch = ''
++    substituteInPlace Makefile.am \
++      --replace "contrib/init.d contrib/systemd" ""
++    substituteInPlace src/cmds/Makefile.am \
++      --replace "/etc/" "$out/etc/"
++  '';
+ 
+   preConfigure = ''
+-   substituteInPlace ./configure \
+-     --replace '/usr/bin/file' '${file}/bin/file'
++    substituteInPlace ./configure \
++      --replace '/usr/bin/file' '${file}/bin/file'
+ 
+-   # fix broken libxml2 detection
+-   sed -i '/xmlLib\=/c\xmlLib=xml2' ./configure
++    # fix broken libxml2 detection
++    sed -i '/xmlLib\=/c\xmlLib=xml2' ./configure
+ 
+-   for s in fifo cray_t3e dec_cluster msic_cluster sgi_origin umn_cluster; do
+-     substituteInPlace src/scheduler.cc/samples/$s/Makefile.in \
+-       --replace "schedprivdir = " "schedprivdir = $out/"
+-   done
++    for s in fifo cray_t3e dec_cluster msic_cluster sgi_origin umn_cluster; do
++      substituteInPlace src/scheduler.cc/samples/$s/Makefile.in \
++        --replace "schedprivdir = " "schedprivdir = $out/"
++    done
+ 
+-   for f in $(find ./ -name Makefile.in); do
+-     echo patching $f...
+-     sed -i $f -e '/PBS_MKDIRS/d' -e '/chmod u+s/d'
+-   done
++    for f in $(find ./ -name Makefile.in); do
++      echo patching $f...
++      sed -i $f -e '/PBS_MKDIRS/d' -e '/chmod u+s/d'
++    done
+ 
++    patchShebangs buildutils
+   '';
+ 
+   postInstall = ''
+-    mv $out/sbin/* $out/bin/
+-    rmdir $out/sbin
++    #mv $out/sbin/* $out/bin/
++    #rmdir $out/sbin
+     cp -v buildutils/pbs_mkdirs $out/bin/
+     cp -v torque.setup $out/bin/
+     chmod +x $out/bin/pbs_mkdirs $out/bin/torque.setup
+@@ -50,5 +68,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.adaptivecomputing.com/products/open-source/torque;
+     description = "Resource management system for submitting and controlling jobs on supercomputers, clusters, and grids";
+     platforms = platforms.linux;
++    license = "TORQUEv1.1";
+   };
+ }
