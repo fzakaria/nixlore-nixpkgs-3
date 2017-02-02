@@ -1,45 +1,45 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] xar: fix to work on openssl 1.1.x
-Date: Thu, 02 Feb 2017 00:57:40 +0000
-Message-ID: <22357.patch.e26a3fd2def7@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] Revert "kdeFrameworks.kdelibs4support: add patch for openssl 1.1"
+Date: Thu, 02 Feb 2017 00:57:41 +0000
+Message-ID: <22357.patch.2d5ac64f89e0@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/e26a3fd2def741d4b7c63975f4cc2e768921a726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/2d5ac64f89e0d497e0011f7d0ee2d71bd40e75a5
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 19f770218e053cd9542ecffef0eac604707fce96.
+It's no longer applicable nor needed.
 ---
- pkgs/tools/compression/xar/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ .../libraries/kde-frameworks/kdelibs4support/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/compression/xar/default.nix b/pkgs/tools/compression/xar/default.nix
-index 3421045fe4c6..a794296bfd95 100644
---- a/pkgs/tools/compression/xar/default.nix
-+++ b/pkgs/tools/compression/xar/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, libxml2, lzma, openssl, zlib, bzip2, fts }:
-+{ stdenv, fetchurl, libxml2, lzma, openssl, zlib, bzip2, fts, autoconf }:
- 
- stdenv.mkDerivation rec {
-   version = "1.6.1";
-@@ -9,7 +9,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0ghmsbs6xwg1092v7pjcibmk5wkyifwxw6ygp08gfz25d2chhipf";
-   };
- 
--  buildInputs = [ libxml2 lzma openssl zlib bzip2 fts ];
-+  buildInputs = [ libxml2 lzma openssl zlib bzip2 fts autoconf ];
-+
-+  prePatch = ''
-+    substituteInPlace configure.ac \
-+      --replace 'OpenSSL_add_all_ciphers' 'OPENSSL_init_crypto' \
-+      --replace 'openssl/evp.h' 'openssl/crypto.h'
-+  '';
-+
-+  preConfigure = "./autogen.sh";
- 
-   meta = {
-     homepage    = https://mackyle.github.io/xar/;
+diff --git a/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix b/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix
+index f03ae8255858..7e3de9d4d141 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  mkDerivation, lib, copyPathsToStore, fetchpatch,
++  mkDerivation, lib, copyPathsToStore,
+   docbook_xml_dtd_45, extra-cmake-modules, kdoctools,
+   kauth, karchive, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kcrash,
+   kdbusaddons, kded, kdesignerplugin, kemoticons, kglobalaccel, kguiaddons,
+@@ -11,12 +11,7 @@
+ mkDerivation {
+   name = "kdelibs4support";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+-  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series) ++ [
+-    (fetchpatch {
+-      url = "https://raw.githubusercontent.com/OpenMandrivaAssociation/kdelibs4support/d101a02d6812ee65542ee36d0fd0f524be5c3fc1/kdelibs4support-5.32.0-openssl-1.1.patch";
+-      sha256 = "00jiy43hxkczmih4mirbmzbgc42sv15rnnm0kaar963s58pp6fy2";
+-    })
+-  ];
++  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+   setupHook = ./setup-hook.sh;
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+   propagatedNativeBuildInputs = [ kdoctools ];
