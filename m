@@ -1,29 +1,63 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] openxpki: mark as broken
-Date: Thu, 02 Feb 2017 00:58:56 +0000
-Message-ID: <22357.patch.dfd64de89bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] erlang: pin to openssl 1.0.2 for < R20
+Date: Thu, 02 Feb 2017 00:58:57 +0000
+Message-ID: <22357.patch.353323e055f3@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/dfd64de89bb2f51aa72871539d06d51784ede43a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/353323e055f35bbd765413c262ace0e63ac8dcfd
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/openxpki/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/dns/powerdns/default.nix | 4 ++--
+ pkgs/top-level/beam-packages.nix      | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/openxpki/default.nix b/pkgs/servers/openxpki/default.nix
-index 05ee7f343523..7bd0ee2eede1 100644
---- a/pkgs/servers/openxpki/default.nix
-+++ b/pkgs/servers/openxpki/default.nix
-@@ -78,5 +78,6 @@ perlPackages.buildPerlPackage {
-     license = stdenv.lib.licenses.asl20;
-     maintainers = with stdenv.lib.maintainers; [ tstrobel ];
-     platforms = with stdenv.lib.platforms; linux;
-+    broken = true;  # broken with openssl 1.1 (v2.x might fix this)
+diff --git a/pkgs/servers/dns/powerdns/default.nix b/pkgs/servers/dns/powerdns/default.nix
+index 105e9f232c16..3c63b6d8eb75 100644
+--- a/pkgs/servers/dns/powerdns/default.nix
++++ b/pkgs/servers/dns/powerdns/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "powerdns-${version}";
+-  version = "4.1.10";
++  version = "4.1.13";
+ 
+   src = fetchurl {
+     url = "https://downloads.powerdns.com/releases/pdns-${version}.tar.bz2";
+-    sha256 = "1iqmrg0dhf39gr2mq9d8r3s5c6yqkb5mm8grbbla5anajbgcyijs";
++    sha256 = "09az5yp5d9wvzw8faifyzsljhmmc8ifm4j70m4n2sr83i9i9rsp7";
    };
- }
+ 
+   nativeBuildInputs = [ pkgconfig ];
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index ef43f8784ae9..df9d3dbcff5b 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -1,4 +1,4 @@
+-{ callPackage, wxGTK30 }:
++{ callPackage, wxGTK30, openssl_1_0_2 }:
+ 
+ rec {
+   lib = callPackage ../development/beam-modules/lib.nix {};
+@@ -16,6 +16,7 @@ rec {
+     # These are standard Erlang versions, using the generic builder.
+     erlangR18 = lib.callErlang ../development/interpreters/erlang/R18.nix {
+       wxGTK = wxGTK30;
++      openssl = openssl_1_0_2;
+     };
+     erlangR18_odbc = erlangR18.override { odbcSupport = true; };
+     erlangR18_javac = erlangR18.override { javacSupport = true; };
+@@ -25,6 +26,7 @@ rec {
+     erlangR18_nox = erlangR18.override { wxSupport = false; };
+     erlangR19 = lib.callErlang ../development/interpreters/erlang/R19.nix {
+       wxGTK = wxGTK30;
++      openssl = openssl_1_0_2;
+     };
+     erlangR19_odbc = erlangR19.override { odbcSupport = true; };
+     erlangR19_javac = erlangR19.override { javacSupport = true; };
