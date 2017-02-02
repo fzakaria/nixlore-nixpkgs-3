@@ -1,25 +1,37 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "navilan" <navilan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] asterisk: add lts version
-Date: Thu, 02 Feb 2017 12:46:16 +0000
-Message-ID: <22358.rc99111918@nixpkgs.nixlore.dev>
-In-Reply-To: <22358.patch.59fd1c802ea1@nixpkgs.nixlore.dev>
-References: <22358@nixpkgs.nixlore.dev> <22358.patch.59fd1c802ea1@nixpkgs.nixlore.dev>
+Subject: mpd 0.20 has a crashing bug - 0.20.4 has the fix.
+Date: Thu, 02 Feb 2017 12:47:29 +0000
+Message-ID: <22368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22358#discussion_r99111918
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22368
+X-GitHub-Login: navilan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
-> @@ -1,59 +1,51 @@
-> -{ stdenv, pkgs, fetchurl, fetchgit,
-> +let versions = {
-> +  stable = ./stable.nix;
-> +  lts = ./lts.nix;
-> +};
-> +in
-> +{ stdenv, pkgs,
+## Issue description
 
-I think this is unusual style. The only differences between the two versions (lts & stable) are version and hash. So it would be smarter to switch inside one nix-file, compare for example PostgreSQL https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/sql/postgresql/default.nix
+MPD 0.20 crashes with error:
+
+```
+mpd: src/filter/plugins/ChainFilterPlugin.cxx:58: void ChainFilter::Append(const char*, Filter*): Assertion `out_audio_format.IsValid()' failed.
+```
+
+### Steps to reproduce
+
+1. Ensure mpd server is running
+2. Try to play using any method
+3. mpd crashes
+
+See: 
+https://bugs.musicpd.org/view.php?id=4618
+
+## Technical details
+
+* System: NixOS: 16.09
+* Nix version: 1.11.6
+* Nixpkgs version: 17.03pre99759.f66d782
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22368
