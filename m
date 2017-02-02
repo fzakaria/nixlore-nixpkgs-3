@@ -1,15 +1,15 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: XFCE ignores choice of XMonad window manager on first attempt
-Date: Wed, 01 Feb 2017 22:27:36 +0000
-Message-ID: <18238.c276803494@nixpkgs.nixlore.dev>
-In-Reply-To: <18238@nixpkgs.nixlore.dev>
-References: <18238@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs no longer works on Mac OS <=10.9
+Date: Thu, 02 Feb 2017 22:43:55 +0000
+Message-ID: <18472.c277108844@nixpkgs.nixlore.dev>
+In-Reply-To: <18472@nixpkgs.nixlore.dev>
+References: <18472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18238#issuecomment-276803494
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18472#issuecomment-277108844
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproduced on SLiM, but only after a few reboots with the same configuration. The advice on IRC was to disable xfwm, but there currently is not an option for this.
+@copumpkin It may not always be obvious when macOS version are not supported. But when it is obvious, it may be a good idea to tag the previous commit as something like "last-macos-10.X" like in the previous comment.
