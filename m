@@ -1,119 +1,55 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] torque: 4.2.10 -> 6.1.3h2
-Date: Thu, 02 Feb 2017 00:58:48 +0000
-Message-ID: <22357.patch.5d3e36cabace@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] xpwn: bump to commit including openssl 1.1 support
+Date: Thu, 02 Feb 2017 00:58:49 +0000
+Message-ID: <22357.patch.0511b88ccb8d@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/5d3e36cabacec4209b6c18b8191ffb57595c8cc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/0511b88ccb8db2ea398f80be28024df144d30592
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/computing/torque/default.nix | 69 +++++++++++++++--------
- 1 file changed, 44 insertions(+), 25 deletions(-)
+ pkgs/development/mobile/xpwn/default.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
-index 35c830dff8a5..79be0b93c70e 100644
---- a/pkgs/servers/computing/torque/default.nix
-+++ b/pkgs/servers/computing/torque/default.nix
-@@ -1,46 +1,64 @@
--{ stdenv, fetchurl, openssl, flex, bison, pkgconfig, groff, libxml2, utillinux
--, file, libtool, which }:
-+{ stdenv, fetchFromGitHub, openssl, flex, bison, pkgconfig, groff, libxml2, utillinux
-+, file, libtool, which, boost, autoreconfHook
-+}:
+diff --git a/pkgs/development/mobile/xpwn/default.nix b/pkgs/development/mobile/xpwn/default.nix
+index d62902e4f6e4..9ec5977d5947 100644
+--- a/pkgs/development/mobile/xpwn/default.nix
++++ b/pkgs/development/mobile/xpwn/default.nix
+@@ -1,12 +1,14 @@
+-{ stdenv, fetchgit, cmake, zlib, libpng, bzip2, libusb, openssl }:
++{ stdenv, fetchFromGitHub, cmake, zlib, libpng, bzip2, libusb, openssl }:
  
- stdenv.mkDerivation rec {
--  name = "torque-4.2.10";
-+  pname = "torque";
-+  version = "6.1.3h2";
+-stdenv.mkDerivation {
+-  name = "xpwn-0.5.8git";
++stdenv.mkDerivation rec {
++  pname = "xpwn";
++  version = "0.5.8git";
  
--  src = fetchurl {
--    name = "${name}.tar.gz";
--    url = "http://www.adaptivecomputing.com/index.php?wpfb_dl=2880";
--    sha256 = "1qpsk3bla6b6m7m0i1xpr183yj79liy3p34xhnz1grgq0776wg5l";
+-  src = fetchgit {
+-    url    = "git://github.com/dborca/xpwn.git";
+-    rev    = "4534da88d4e8a32cdc9da9b5326e2cc482c95ef0";
+-    sha256 = "1h1ak40fg5bym0hifpii9q2hqdp2m387cwfzb4bl6qq36xpkd6wv";
 +  src = fetchFromGitHub {
-+    owner = "adaptivecomputing";
++    owner = "planetbeing";
 +    repo = pname;
-+    # branch 6.1.3h2, as they aren't pushing tags
-+    # https://github.com/adaptivecomputing/torque/issues/467
-+    rev = "458883319157cfc5c509046d09f9eb8e68e8d398";
-+    sha256 = "1b56bc5j9wg87kcywzmhf7234byyrwax9v1pqsr9xmv2x7saakrr";
++    rev = "ac362d4ffe4d0489a26144a1483ebf3b431da899";
++    sha256 = "1qw9vbk463fpnvvvfgzxmn9add2p30k832s09mlycr7z1hrh3wyf";
    };
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ openssl flex bison groff libxml2 utillinux libtool
--                  which ];
-+  strictDeps = true;
-+  nativeBuildInputs = [ autoreconfHook pkgconfig flex bison libxml2 ];
-+  buildInputs = [
-+    openssl groff libxml2 utillinux libtool
-+    which boost
-+  ];
- 
-   enableParallelBuilding = true;
- 
-   # added to fix build with gcc7
--  NIX_CFLAGS_COMPILE = [ "-fpermissive" ];
-+  NIX_CFLAGS_COMPILE = [
-+    "-Wno-error" "-fpermissive"
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace Makefile.am \
-+      --replace "contrib/init.d contrib/systemd" ""
-+    substituteInPlace src/cmds/Makefile.am \
-+      --replace "/etc/" "$out/etc/"
-+  '';
  
    preConfigure = ''
--   substituteInPlace ./configure \
--     --replace '/usr/bin/file' '${file}/bin/file'
-+    substituteInPlace ./configure \
-+      --replace '/usr/bin/file' '${file}/bin/file'
- 
--   # fix broken libxml2 detection
--   sed -i '/xmlLib\=/c\xmlLib=xml2' ./configure
-+    # fix broken libxml2 detection
-+    sed -i '/xmlLib\=/c\xmlLib=xml2' ./configure
- 
--   for s in fifo cray_t3e dec_cluster msic_cluster sgi_origin umn_cluster; do
--     substituteInPlace src/scheduler.cc/samples/$s/Makefile.in \
--       --replace "schedprivdir = " "schedprivdir = $out/"
--   done
-+    for s in fifo cray_t3e dec_cluster msic_cluster sgi_origin umn_cluster; do
-+      substituteInPlace src/scheduler.cc/samples/$s/Makefile.in \
-+        --replace "schedprivdir = " "schedprivdir = $out/"
-+    done
- 
--   for f in $(find ./ -name Makefile.in); do
--     echo patching $f...
--     sed -i $f -e '/PBS_MKDIRS/d' -e '/chmod u+s/d'
--   done
-+    for f in $(find ./ -name Makefile.in); do
-+      echo patching $f...
-+      sed -i $f -e '/PBS_MKDIRS/d' -e '/chmod u+s/d'
-+    done
- 
-+    patchShebangs buildutils
+@@ -18,7 +20,9 @@ stdenv.mkDerivation {
+     sed -i -e '/install/d' CMakeLists.txt
    '';
  
-   postInstall = ''
--    mv $out/sbin/* $out/bin/
--    rmdir $out/sbin
-+    #mv $out/sbin/* $out/bin/
-+    #rmdir $out/sbin
-     cp -v buildutils/pbs_mkdirs $out/bin/
-     cp -v torque.setup $out/bin/
-     chmod +x $out/bin/pbs_mkdirs $out/bin/torque.setup
-@@ -50,5 +68,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.adaptivecomputing.com/products/open-source/torque;
-     description = "Resource management system for submitting and controlling jobs on supercomputers, clusters, and grids";
-     platforms = platforms.linux;
-+    license = "TORQUEv1.1";
-   };
- }
+-  buildInputs = [ cmake zlib libpng bzip2 libusb openssl ];
++  strictDeps = true;
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ zlib libpng bzip2 libusb openssl ];
+ 
+   meta = with stdenv.lib; {
+     homepage    = "http://planetbeing.lighthouseapp.com/projects/15246-xpwn";
