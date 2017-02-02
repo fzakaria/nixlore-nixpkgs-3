@@ -1,12 +1,12 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] telegram-cli: remove
-Date: Thu, 02 Feb 2017 00:58:52 +0000
-Message-ID: <22357.patch.57353fcee6f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ssvnc: remove
+Date: Thu, 02 Feb 2017 00:58:53 +0000
+Message-ID: <22357.patch.5ed5493018b1@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/57353fcee6f9c1b628a8714135a6f572e614d185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/5ed5493018b1fc5205a4bce5fb7d966e92e2b663
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 Dead project, broken with openssl 1.1
 ---
- .../telegram/telegram-cli/default.nix         | 37 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 2 files changed, 39 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
+ .../networking/remote/ssvnc/default.nix       | 33 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 35 deletions(-)
+ delete mode 100644 pkgs/applications/networking/remote/ssvnc/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
+diff --git a/pkgs/applications/networking/remote/ssvnc/default.nix b/pkgs/applications/networking/remote/ssvnc/default.nix
 deleted file mode 100644
-index c0b1de893c73..000000000000
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-cli/default.nix
+index 99835627f879..000000000000
+--- a/pkgs/applications/networking/remote/ssvnc/default.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
--{ stdenv, fetchgit, libconfig, libevent, openssl
--, readline, zlib, lua5_2, python, pkgconfig, jansson
--, runtimeShell
--}:
+@@ -1,33 +0,0 @@
+-{ stdenv, fetchurl, imake, zlib, jdk, libX11, libXt, libXmu
+-, libXaw, libXext, libXpm, openjpeg, openssl, tk, perl }:
 -
 -stdenv.mkDerivation rec {
--  name = "telegram-cli-2016-03-23";
+-  name = "ssvnc-${version}";
+-  version = "1.0.29";
 -
--  src = fetchgit {
--    url = "https://github.com/vysheng/tg.git";
--    sha256 = "07sss5cnw2ygd7mp8f5532lmj7qm6ywqf4cjaq5g13i8igzqzwzj";
--    rev = "6547c0b21b977b327b3c5e8142963f4bc246187a";
+-  src = fetchurl {
+-    url = "mirror://sourceforge/ssvnc/${name}.src.tar.gz";
+-    sha256 = "74df32eb8eaa68b07c9693a232ebe42154617c7f3cbe1d4e68d3fe7c557d618d";
 -  };
 -
--  buildInputs = [
--    libconfig libevent openssl readline zlib
--    lua5_2 python pkgconfig jansson
--  ];
--  installPhase = ''
--    mkdir -p $out/bin
--    cp ./bin/telegram-cli $out/bin/telegram-wo-key
--    cp ./tg-server.pub $out/
--    cat > $out/bin/telegram-cli <<EOF
--    #!${runtimeShell}
--    $out/bin/telegram-wo-key -k $out/tg-server.pub "\$@"
--    EOF
--    chmod +x $out/bin/telegram-cli
+-  buildInputs = [ imake zlib jdk libX11 libXt libXmu libXaw libXext libXpm openjpeg openssl ];
+-
+-  dontUseImakeConfigure = true;
+-
+-  makeFlags = "PREFIX=$(out)";
+-
+-  hardeningDisable = [ "format" ];
+-
+-  postInstall = ''
+-    sed -i -e 's|exec wish|exec ${tk}/bin/wish|' $out/lib/ssvnc/util/ssvnc.tcl
+-    sed -i -e 's|/usr/bin/perl|${perl}/bin/perl|' $out/lib/ssvnc/util/ss_vncviewer
 -  '';
 -
 -  meta = {
--    description = "Command-line interface for Telegram messenger";
--    homepage = https://telegram.org/;
+-    description = "VNC viewer that adds encryption security to VNC connections";
+-    homepage = http://www.karlrunge.com/x11vnc/ssvnc.html;
 -    license = stdenv.lib.licenses.gpl2;
--    platforms = stdenv.lib.platforms.linux;
--    maintainers = [ stdenv.lib.maintainers.jagajaga ];
+-    maintainers = [ stdenv.lib.maintainers.edwtjo ];
+-    platforms = with stdenv.lib.platforms; linux;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f22a4f424525..1bee23e1d1a3 100644
+index 1bee23e1d1a3..9f1283d419af 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20841,8 +20841,6 @@ in
-   '';
-   tdesktop = qt5.callPackage ../applications/networking/instant-messengers/telegram/tdesktop { };
+@@ -20541,8 +20541,6 @@ in
+     ncurses = ncurses5;
+   };
  
--  telegram-cli = callPackage ../applications/networking/instant-messengers/telegram/telegram-cli { };
+-  ssvnc = callPackage ../applications/networking/remote/ssvnc { };
 -
-   telepathy-gabble = callPackage ../applications/networking/instant-messengers/telepathy/gabble { };
- 
-   telepathy-haze = callPackage ../applications/networking/instant-messengers/telepathy/haze {};
+   stupidterm = callPackage ../applications/misc/stupidterm {
+     gtk = gtk3;
+   };
