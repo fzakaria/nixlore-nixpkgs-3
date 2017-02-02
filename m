@@ -1,26 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networking.bonds: add support for arbitrary driverOptions
-Date: Thu, 02 Feb 2017 22:13:16 +0000
-Message-ID: <22388.rc99233337@nixpkgs.nixlore.dev>
-In-Reply-To: <22388.patch.d2130c5b529c@nixpkgs.nixlore.dev>
-References: <22388@nixpkgs.nixlore.dev> <22388.patch.d2130c5b529c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glusterfs: add service
+Date: Thu, 02 Feb 2017 22:15:49 +0000
+Message-ID: <22225.c277102075@nixpkgs.nixlore.dev>
+In-Reply-To: <22225@nixpkgs.nixlore.dev>
+References: <22225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22388#discussion_r99233337
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22225#issuecomment-277102075
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/network-interfaces-scripted.nix b/nixos/modules/tasks/network-interfaces-scripted.nix
-> @@ -288,10 +301,11 @@ in
->  
->                echo "Creating new bond ${n}..."
->                ip link add name "${n}" type bond \
-> -                ${optionalString (v.mode != null) "mode ${toString v.mode}"} \
-> -                ${optionalString (v.miimon != null) "miimon ${toString v.miimon}"} \
-> -                ${optionalString (v.xmit_hash_policy != null) "xmit_hash_policy ${toString v.xmit_hash_policy}"} \
-> -                ${optionalString (v.lacp_rate != null) "lacp_rate ${toString v.lacp_rate}"}
-> +              ${let opts = (mapAttrs (const toString)
+Most modules in the `network-filesystems` have the same style so I don't think I it should be changed.
 
-Weird indentation... I'd join this into something like: `ip link add name "${n}" type bond ${let ...`
+Any other concernes?
