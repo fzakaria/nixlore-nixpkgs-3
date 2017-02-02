@@ -1,67 +1,64 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] vfdecrypt: remove
-Date: Thu, 02 Feb 2017 00:58:04 +0000
-Message-ID: <22357.patch.bdfc0887de21@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] xml-security-c: 1.7.3 -> 2.0.2
+Date: Thu, 02 Feb 2017 00:58:05 +0000
+Message-ID: <22357.patch.9ff94fb740ed@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/bdfc0887de21f4f82c5d0d3f931c3fe82c25f861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/9ff94fb740edb14a747784b7898a7e830c896501
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream unmaintained, doesn't build with openssl 1.1 and no recent
-changes in nixpkgs
 ---
- pkgs/tools/misc/vfdecrypt/default.nix | 26 --------------------------
- pkgs/top-level/all-packages.nix       |  2 --
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/tools/misc/vfdecrypt/default.nix
+ pkgs/development/libraries/xml-security-c/cxx11.patch | 11 -----------
+ pkgs/development/libraries/xml-security-c/default.nix | 11 ++---------
+ 2 files changed, 2 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/libraries/xml-security-c/cxx11.patch
 
-diff --git a/pkgs/tools/misc/vfdecrypt/default.nix b/pkgs/tools/misc/vfdecrypt/default.nix
+diff --git a/pkgs/development/libraries/xml-security-c/cxx11.patch b/pkgs/development/libraries/xml-security-c/cxx11.patch
 deleted file mode 100644
-index 83b91f6203ed..000000000000
---- a/pkgs/tools/misc/vfdecrypt/default.nix
+index bc87d4c1411e..000000000000
+--- a/pkgs/development/libraries/xml-security-c/cxx11.patch
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchFromGitHub, openssl }:
+@@ -1,11 +0,0 @@
+---- xml-security-c-1.6.1/xsec/tools/checksig/InteropResolver.cpp.orig	2016-02-02 23:57:26.204655144 +0000
+-+++ xml-security-c-1.6.1/xsec/tools/checksig/InteropResolver.cpp	2016-02-02 23:57:35.796692305 +0000
+-@@ -645,7 +645,7 @@
+- 
+- 	}
+- 
+--	return false;
+-+	return NULL;
+- 
+- }
+- 
+diff --git a/pkgs/development/libraries/xml-security-c/default.nix b/pkgs/development/libraries/xml-security-c/default.nix
+index fec4bbe8efe2..35ae93e79392 100644
+--- a/pkgs/development/libraries/xml-security-c/default.nix
++++ b/pkgs/development/libraries/xml-security-c/default.nix
+@@ -2,20 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xml-security-c-${version}";
+-  version = "1.7.3";
++  version = "2.0.2";
+ 
+   src = fetchurl {
+     url = "https://www.apache.org/dist/santuario/c-library/${name}.tar.gz";
+-    sha256 = "e5226e7319d44f6fd9147a13fb853f5c711b9e75bf60ec273a0ef8a190592583";
++    sha256 = "1prh5sxzipkqglpsh53iblbr7rxi54wbijxdjiahzjmrijqa40y3";
+   };
+ 
+-  patches = [ ./cxx11.patch ];
 -
--stdenv.mkDerivation rec {
--  name = "vfdecrypt-${version}";
--  version = "unstable-2010-08-13";
--
--  src = fetchFromGitHub {
--    owner = "Tomer1510";
--    repo = "VFDecrypt";
--    rev = "4e2fa32816254907e82886b936afcae9859a876c";
--    sha256 = "0b945805f7f60bf48556c2db45c9ab26485fb05acbc6160a563d529b20cb56a3";
--  };
--
--  buildInputs = [ openssl ];
--
--  installPhase = ''
--    mkdir -p $out/bin
--    cp vfdecrypt $out/bin
+-  postPatch = ''
+-    mkdir -p xsec/yes/lib
+-    sed -i -e 's/-O2 -DNDEBUG/-DNDEBUG/g' configure
 -  '';
 -
--  meta = with stdenv.lib; {
--    description = "A cross platform dmg decryption tool";
--    license = licenses.mit;
--    inherit (src.meta) homepage;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 00929e47ce0c..9cef6254358a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6628,8 +6628,6 @@ in
- 
-   verilog = callPackage ../applications/science/electronics/verilog {};
- 
--  vfdecrypt = callPackage ../tools/misc/vfdecrypt { };
--
-   video2midi = callPackage ../tools/audio/video2midi {
-     pythonPackages = python3Packages;
-   };
+   configureFlags = [
+     "--with-openssl"
+     "--with-xerces"
