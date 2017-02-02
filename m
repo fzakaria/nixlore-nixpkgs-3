@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: collission between postgresql and python*Packages.psycopg2
-Date: Thu, 02 Feb 2017 10:09:32 +0000
-Message-ID: <22311.c276916914@nixpkgs.nixlore.dev>
-In-Reply-To: <22311@nixpkgs.nixlore.dev>
-References: <22311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Bluetooth improvements
+Date: Thu, 02 Feb 2017 10:15:19 +0000
+Message-ID: <22353.c276918214@nixpkgs.nixlore.dev>
+In-Reply-To: <22353@nixpkgs.nixlore.dev>
+References: <22353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22311#issuecomment-276916914
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22353#issuecomment-276918214
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that you can add non-Python packages to python.withPackages and it will add them to that environment, no need to symlink twice.
-
-Actually, if you would do that, you wouldn't get any collisions.
+Perhaps @edolstra would be interested to review aliases-for-systemd patch?
