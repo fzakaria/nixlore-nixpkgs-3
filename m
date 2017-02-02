@@ -1,15 +1,28 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haddock-api: fix build on GHC-8.0.2
-Date: Thu, 02 Feb 2017 13:47:44 +0000
-Message-ID: <22369.merged.1486043264@nixpkgs.nixlore.dev>
-In-Reply-To: <22369@nixpkgs.nixlore.dev>
-References: <22369@nixpkgs.nixlore.dev>
+Subject: Drop old ffmpegs
+Date: Thu, 02 Feb 2017 13:50:04 +0000
+Message-ID: <22372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22369
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22372
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 072ebacb019fcfdda8afecc88e15c733ce382d5a.
+ffmpeg 1.x and 0.x aren't maintained anymore.
+
+Things depending on 1.x:
+
+ - accousticFingerprinter
+ - baresip
+ - freerdpStable
+
+Things depending on 0.10:
+
+ - spotify
+ - ultrastardx
+ - gst_ffmpeg*
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22372
