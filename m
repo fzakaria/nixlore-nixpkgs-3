@@ -1,38 +1,37 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] golden-cheetah: 3.4 -> 3.5-DEV1903
-Date: Thu, 02 Feb 2017 00:57:58 +0000
-Message-ID: <22357.patch.6ed53a73be1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] git-series: use openssl 1.0.2
+Date: Thu, 02 Feb 2017 00:57:59 +0000
+Message-ID: <22357.patch.e2e07e2871f6@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/6ed53a73be1b9e1be08cebc0d80404086e544b6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/e2e07e2871f69b09c785d4b89d67c02e1145ff02
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version bumps allows us to use a current QT5 version.
 ---
- pkgs/applications/misc/golden-cheetah/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/git-series/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/golden-cheetah/default.nix b/pkgs/applications/misc/golden-cheetah/default.nix
-index edf16f806a6b..0715201ea152 100644
---- a/pkgs/applications/misc/golden-cheetah/default.nix
-+++ b/pkgs/applications/misc/golden-cheetah/default.nix
-@@ -15,11 +15,11 @@ let
-   };
- in stdenv.mkDerivation rec {
-   name = "golden-cheetah-${version}";
--  version = "3.4";
-+  version = "3.5-DEV1903";
-   src = fetchurl {
-     name = "${name}.tar.gz";
--    url = "https://github.com/GoldenCheetah/GoldenCheetah/archive/V${version}.tar.gz";
--    sha256 = "0fiz2pj155cd357kph50lc6rjyzwp045glfv4y68qls9j7m9ayaf";
-+    url = "https://github.com/GoldenCheetah/GoldenCheetah/archive/v${version}.tar.gz";
-+    sha256 = "1042q5yh6k4m9hiyapz10bmg5jwa6s1hy086mq0768wybiqzilb2";
-   };
-   buildInputs = [
-     qtbase qtsvg qtserialport qtwebkit qtmultimedia qttools zlib
+diff --git a/pkgs/development/tools/git-series/default.nix b/pkgs/development/tools/git-series/default.nix
+index 442ae4d15ec9..70fa18ceddb5 100644
+--- a/pkgs/development/tools/git-series/default.nix
++++ b/pkgs/development/tools/git-series/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, fetchpatch, rustPlatform, openssl, cmake, perl, pkgconfig, zlib }:
++{ stdenv, fetchFromGitHub, fetchpatch, rustPlatform, openssl_1_0_2, cmake, perl, pkgconfig, zlib }:
+ 
+ with rustPlatform;
+ 
+@@ -27,7 +27,7 @@ buildRustPackage rec {
+   '';
+ 
+   nativeBuildInputs = [ cmake pkgconfig perl ];
+-  buildInputs = [ openssl zlib ];
++  buildInputs = [ openssl_1_0_2 zlib ];
+ 
+   postBuild = ''
+     install -D "$src/git-series.1" "$out/man/man1/git-series.1"
