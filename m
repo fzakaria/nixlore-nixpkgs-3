@@ -1,34 +1,33 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] Revert "serf: build with openssl-1.0.2 again"
-Date: Thu, 02 Feb 2017 00:57:44 +0000
-Message-ID: <22357.patch.b4ef7bb49c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] openvswitch: use openssl 1.0.2 for the time being
+Date: Thu, 02 Feb 2017 00:57:45 +0000
+Message-ID: <22357.patch.2f5205c03669@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/b4ef7bb49c53a3e78a0343cbabc93b76403528d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/2f5205c036690f03963a9226f873c83f519ecc4e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 2c0b9ffeadecf924a4335a47f4608434f06d80b3.
 ---
- pkgs/top-level/all-packages.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6e23757bb432..8aeb78a98fb5 100644
+index 8aeb78a98fb5..25ca9b674d9e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13328,9 +13328,7 @@ in
+@@ -5172,7 +5172,9 @@ in
  
-   serd = callPackage ../development/libraries/serd {};
+   opentracing-cpp = callPackage ../development/libraries/opentracing-cpp { };
  
--  serf = callPackage ../development/libraries/serf {
--    openssl = openssl_1_0_2;
--  };
-+  serf = callPackage ../development/libraries/serf {};
+-  openvswitch = callPackage ../os-specific/linux/openvswitch { };
++  openvswitch = callPackage ../os-specific/linux/openvswitch {
++    openssl = openssl_1_0_2;
++  };
  
-   sfsexp = callPackage ../development/libraries/sfsexp {};
- 
+   optipng = callPackage ../tools/graphics/optipng {
+     libpng = libpng12;
