@@ -1,83 +1,44 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "eqyiel" <eqyiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cross stdenv: let build package's build deps resolve to native packages
-Date: Thu, 02 Feb 2017 21:39:55 +0000
-Message-ID: <22387.patch.5eaea6cee01e@nixpkgs.nixlore.dev>
-In-Reply-To: <22387@nixpkgs.nixlore.dev>
-References: <22387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-tweak-tool: trick autoconf into using python2
+Date: Thu, 02 Feb 2017 21:49:45 +0000
+Message-ID: <22370.c277095203@nixpkgs.nixlore.dev>
+In-Reply-To: <22370@nixpkgs.nixlore.dev>
+References: <22370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22387/commits/5eaea6cee01e9172ae65ccb6356861786a0f85cc
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22370#issuecomment-277095203
+X-GitHub-Login: eqyiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the "sliding window" principle:
-  0. Run packages:       build = native;  host = foreign; target = foreign;
-  1. Build packages:     build = native;  host = native;  target = foreign;
-  2. Vanilla packages:   build = native;  host = native;  target = native;
-  3. Vanilla packages:   build = native;  host = native;  target = native;
-  n+3. ...
+Thanks, I didn't know that you could set the Python interpreter using just a derivation attribute.
 
-Each stage's build dependencies are resolved against the previous stage,
-and the "foreigns" are shifted accordingly. Vanilla packages alone are
-built against themsevles, since there are no more "foreign"s to shift away.
-
-Before, build packages' build dependencies were resolved against
-themselves:
-  0. Run packages:       build = native;  host = foreign; target = foreign;
-  1. Build packages:     build = native;  host = native;  target = foreign;
-  2. Build packages:     build = native;  host = native;  target = foreign;
-  n+2. ...
-
-This is wrong because that principle is violated by the target
-platform staying foreign.
-
-This will change the hashes of many build packages and run packages, but
-that is OK. This is an unavoidable cost of fixing cross compiling.
-
-The cross compilation docs have been updated to reflect this fix.
----
- doc/cross-compilation.xml     | 11 ++++++-----
- pkgs/stdenv/cross/default.nix |  3 +--
- 2 files changed, 7 insertions(+), 7 deletions(-)
-
-diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
-index e93d1a98f7fd..32cf198449bb 100644
---- a/doc/cross-compilation.xml
-+++ b/doc/cross-compilation.xml
-@@ -105,14 +105,15 @@
-       This is the most important guiding principle behind cross-compilation with Nixpkgs, and will be called the <wordasword>sliding window principle</wordasword>.
-       In this manner, given the 3 platforms for one package, we can determine the three platforms for all its transitive dependencies.
-     </para>
-+    <para>
-+      Some examples will probably make this clearer.
-+      If a package is being built with a <literal>(build, host, target)</literal> platform triple of <literal>(foo, bar, bar)</literal>, then its build-time dependencies would have a triple of <literal>(foo, foo, bar)</literal>, and <emphasis>those packages'</emphasis> build-time dependencies would have triple of <literal>(foo, foo, foo)</literal>.
-+      In other words, it should take two "rounds" of following build-time dependency edges before one reaches a fixed point where, by the sliding window principle, the platform triple no longer changes.
-+      Indeed, this happens with cross compilation, where only rounds of native dependencies starting with the second necessarily coincide with native packages.
-+    </para>
-     <note><para>
-       The depending package's target platform is unconstrained by the sliding window principle, which makes sense in that one can in principle build cross compilers targeting arbitrary platforms.
-     </para></note>
--    <warning><para>
--      From the above, one would surmise that if a package is being built with a <literal>(build, host, target)</literal> platform triple of <literal>(foo, bar, bar)</literal>, then its build-time dependencies would have a triple of <literal>(foo, foo, bar)</literal>, and <emphasis>those packages'</emphasis> build-time dependencies would have triple of <literal>(foo, foo, foo)</literal>.
--      In other words, it should take two "rounds" of following build-time dependency edges before one reaches a fixed point where, by the sliding window principle, the platform triple no longer changes.
--      Unfortunately, at the moment, we do <emphasis>not</emphasis> implement this correctly, and after only one round of following build-time dependencies is the fixed point reached, with target incorrectly kept different than the others.
--    </para></warning>
-     <para>
-       How does this work in practice? Nixpkgs is now structured so that build-time dependencies are taken from from <varname>buildPackages</varname>, whereas run-time dependencies are taken from the top level attribute set.
-       For example, <varname>buildPackages.gcc</varname> should be used at build time, while <varname>gcc</varname> should be used at run time.
-diff --git a/pkgs/stdenv/cross/default.nix b/pkgs/stdenv/cross/default.nix
-index 37f403acee9e..e322d4655201 100644
---- a/pkgs/stdenv/cross/default.nix
-+++ b/pkgs/stdenv/cross/default.nix
-@@ -18,8 +18,7 @@ in bootStages ++ [
-     hostPlatform = localSystem;
-     targetPlatform = crossSystem;
-     inherit config overlays;
--    # Should be false, but we're trying to preserve hashes for now
--    selfBuild = true;
-+    selfBuild = false;
-     # It's OK to change the built-time dependencies
-     allowCustomOverrides = true;
-     stdenv = vanillaPackages.stdenv // {
+Unfortunately it doesn't work.  With `PYTHON = python.python.interpreter` (using the `python` which is let-bound), `autoconf` finds the correct Python version:
+```
+% nix-build --expr 'with import <nixpkgs> {}; callPackage ./default.nix {}' --keep-failed
+--- snip ---
+checking whether /nix/store/2sw5h60dms3ym4nasg4vldv2rn2m5swl-python-2.7.13/bin/python2.7 version is >= 2.6... yes
+checking for /nix/store/2sw5h60dms3ym4nasg4vldv2rn2m5swl-python-2.7.13/bin/python2.7 version... 2.7
+checking for /nix/store/2sw5h60dms3ym4nasg4vldv2rn2m5swl-python-2.7.13/bin/python2.7 platform... linux2
+checking for /nix/store/2sw5h60dms3ym4nasg4vldv2rn2m5swl-python-2.7.13/bin/python2.7 script directory...${prefix}/lib/python2.7/site-packages
+checking for /nix/store/2sw5h60dms3ym4nasg4vldv2rn2m5swl-python-2.7.13/bin/python2.7 extension module directory... ${exec_prefix}/lib/python2.7/site-packages
+--- snip ---
+```
+But running it throws an error:
+```
+% ./result/bin/gnome-tweak-tool
+Traceback (most recent call last):
+  File "/nix/store/pbb0q0ki4xyvmqcqydhs7f642ggza2y4-gnome-tweak-tool-3.22.0/bin/.gnome-tweak-tool-wrapped", line 79, in <module>
+    from gtweak.app import GnomeTweakTool
+  File "/nix/store/pbb0q0ki4xyvmqcqydhs7f642ggza2y4-gnome-tweak-tool-3.22.0/lib/python2.7/site-packages/gtweak/app.py", line 87
+    print "This does nothing. It is only a demonstration."
+                                                         ^
+SyntaxError: Missing parentheses in call to 'print'
+```
+...because the shebang is still pointing at Python 3:
+```
+% head -n 1 ./result/bin/.gnome-tweak-tool-wrapped
+#!/nix/store/8qn95swyn4higc63c1rlaacvwkz6iaw7-python3-3.5.2/bin/python
+```
+So I'll leave the `preConfigure` step for now if that's OK.  I've updated the PR with a comment explaining what's going on.
