@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speedcrunch: 0.11 -> 0.12.0
-Date: Thu, 02 Feb 2017 01:16:12 +0000
-Message-ID: <22361.c276836577@nixpkgs.nixlore.dev>
-In-Reply-To: <22361@nixpkgs.nixlore.dev>
-References: <22361@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 20
+Date: Thu, 02 Feb 2017 01:25:20 +0000
+Message-ID: <22342.c276838266@nixpkgs.nixlore.dev>
+In-Reply-To: <22342@nixpkgs.nixlore.dev>
+References: <22342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22361#issuecomment-276836577
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22342#issuecomment-276838266
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the history of the files in this pull request, we identified @gebner, @e-user and @nckx to be potential reviewers.
+@bachp did we manage to get ansible merged for master?
