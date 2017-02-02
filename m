@@ -1,74 +1,155 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] hadoop: fix infinite recursion
-Date: Thu, 02 Feb 2017 00:58:58 +0000
-Message-ID: <22357.patch.a3251aa64469@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] squid: remove v3, default to v4
+Date: Thu, 02 Feb 2017 00:58:59 +0000
+Message-ID: <22357.patch.948b3e34a51e@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/a3251aa64469bacb764b84e335e205487cd25452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/948b3e34a51e3ab24deed01087985f933bbb94d2
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/hadoop/default.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ nixos/doc/manual/release-notes/rl-1909.xml |  5 +++
+ pkgs/servers/squid/4.nix                   | 39 ----------------------
+ pkgs/servers/squid/default.nix             | 22 +++++-------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  1 -
+ 5 files changed, 15 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/servers/squid/4.nix
 
-diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-index 39d942ecbb54..376f8113b23a 100644
---- a/pkgs/applications/networking/cluster/hadoop/default.nix
-+++ b/pkgs/applications/networking/cluster/hadoop/default.nix
-@@ -3,7 +3,7 @@
- }:
+diff --git a/nixos/doc/manual/release-notes/rl-1909.xml b/nixos/doc/manual/release-notes/rl-1909.xml
+index e29e972ab39f..37346948b289 100644
+--- a/nixos/doc/manual/release-notes/rl-1909.xml
++++ b/nixos/doc/manual/release-notes/rl-1909.xml
+@@ -279,6 +279,11 @@
+        The <option>services.mantisbt</option> module has been removed from nixpkgs due to lack of maintainer.
+      </para>
+    </listitem>
++   <listitem>
++     <para>
++       Squid 3 has been removed and the <option>squid</option> derivation now refers to Squid 4.
++     </para>
++   </listitem>
+   </itemizedlist>
+  </section>
  
- let
--  common = { version, sha256, dependencies-sha256, tomcat, openssl ? openssl }:
-+  common = { version, sha256, dependencies-sha256, tomcat, opensslPkg ? openssl }:
-     let
-       # compile the hadoop tarball from sources, it requires some patches
-       binary-distributon = stdenv.mkDerivation rec {
-@@ -35,7 +35,7 @@ let
-         };
+diff --git a/pkgs/servers/squid/4.nix b/pkgs/servers/squid/4.nix
+deleted file mode 100644
+index 69a46533ba5d..000000000000
+--- a/pkgs/servers/squid/4.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ stdenv, fetchurl, perl, openldap, pam, db, cyrus_sasl, libcap
+-, expat, libxml2, openssl }:
+-
+-stdenv.mkDerivation rec {
+-  name = "squid-4.8";
+-
+-  src = fetchurl {
+-    url = "http://www.squid-cache.org/Versions/v4/${name}.tar.xz";
+-    sha256 = "0432m0ix046rkja7r7qpydgsm2kf1w393xym15nx6h9kv4jb7kbq";
+-  };
+-
+-  buildInputs = [
+-    perl openldap db cyrus_sasl expat libxml2 openssl
+-  ] ++ stdenv.lib.optionals stdenv.isLinux [ libcap pam ];
+-
+-  prePatch = ''
+-    substituteInPlace configure --replace "/usr/local/include/libxml2" "${libxml2.dev}/include/libxml2"
+-  '';
+-
+-  configureFlags = [
+-    "--enable-ipv6"
+-    "--disable-strict-error-checking"
+-    "--disable-arch-native"
+-    "--with-openssl"
+-    "--enable-ssl-crtd"
+-    "--enable-storeio=ufs,aufs,diskd,rock"
+-    "--enable-removal-policies=lru,heap"
+-    "--enable-delay-pools"
+-    "--enable-x-accelerator-vary"
+-  ] ++ stdenv.lib.optional (stdenv.isLinux && !stdenv.hostPlatform.isMusl) "--enable-linux-netfilter";
+-
+-  meta = with stdenv.lib; {
+-    description = "A caching proxy for the Web supporting HTTP, HTTPS, FTP, and more";
+-    homepage = http://www.squid-cache.org;
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ fpletz raskin ];
+-  };
+-}
+diff --git a/pkgs/servers/squid/default.nix b/pkgs/servers/squid/default.nix
+index fde29dc7e80c..69a46533ba5d 100644
+--- a/pkgs/servers/squid/default.nix
++++ b/pkgs/servers/squid/default.nix
+@@ -1,26 +1,22 @@
+ { stdenv, fetchurl, perl, openldap, pam, db, cyrus_sasl, libcap
+-, expat, libxml2, openssl, fetchpatch }:
++, expat, libxml2, openssl }:
  
-         nativeBuildInputs = [ maven cmake pkgconfig ];
--        buildInputs = [ fuse snappy zlib bzip2 openssl protobuf2_5 ];
-+        buildInputs = [ fuse snappy zlib bzip2 opensslPkg protobuf2_5 ];
-         # most of the hardcoded pathes are fixed in 2.9.x and 3.0.0, this list of patched files might be reduced when 2.7.x and 2.8.x will be deprecated
-         postPatch = ''
-           for file in hadoop-common-project/hadoop-common/src/main/java/org/apache/hadoop/fs/HardLink.java \
-@@ -86,7 +86,7 @@ let
-               mv $n $out/bin.wrapped/
-               makeWrapper $out/bin.wrapped/$(basename $n) $n \
-                 --prefix PATH : "${stdenv.lib.makeBinPath [ which jre bash coreutils ]}" \
--                --prefix JAVA_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ openssl snappy zlib bzip2 ]}" \
-+                --prefix JAVA_LIBRARY_PATH : "${stdenv.lib.makeLibraryPath [ opensslPkg snappy zlib bzip2 ]}" \
-                 --set JAVA_HOME "${jre}" \
-                 --set HADOOP_PREFIX "$out"
-             fi
-@@ -129,21 +129,21 @@ in {
-     sha256 = "1ahv67f3lwak3kbjvnk1gncq56z6dksbajj872iqd0awdsj3p5rf";
-     dependencies-sha256 = "1lsr9nvrynzspxqcamb10d596zlnmnfpxhkd884gdiva0frm0b1r";
-     tomcat = tomcat_6_0_48;
--    openssl = openssl_1_0_2;
-+    opensslPkg = openssl_1_0_2;
+ stdenv.mkDerivation rec {
+-  name = "squid-3.5.28";
++  name = "squid-4.8";
+ 
+   src = fetchurl {
+-    url = "http://www.squid-cache.org/Versions/v3/3.5/${name}.tar.xz";
+-    sha256 = "1n4f55g56b11qz4fazrnvgzx5wp6b6637c4qkbd1lrjwwqibchgx";
++    url = "http://www.squid-cache.org/Versions/v4/${name}.tar.xz";
++    sha256 = "0432m0ix046rkja7r7qpydgsm2kf1w393xym15nx6h9kv4jb7kbq";
    };
-   hadoop_2_8 = common {
-     version = "2.8.4";
-     sha256 = "16c3ljhrzibkjn3y1bmjxdgf0kn60l23ay5hqpp7vpbnqx52x68w";
-     dependencies-sha256 = "1j4f461487fydgr5978nnm245ksv4xbvskfr8pbmfhcyss6b7w03";
-     tomcat = tomcat_6_0_48;
--    openssl = openssl_1_0_2;
-+    opensslPkg = openssl_1_0_2;
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "3.5-CVE-2019-13345.patch";
+-      url = "https://github.com/squid-cache/squid/commit/5730c2b5cb56e7639dc423dd62651c8736a54e35.patch";
+-      sha256 = "0955432g9a00vwxzcrwpjzx6vywspx1cxhr7bknr7jzbzam5sxi3";
+-    })
+-  ];
+-
+   buildInputs = [
+     perl openldap db cyrus_sasl expat libxml2 openssl
+   ] ++ stdenv.lib.optionals stdenv.isLinux [ libcap pam ];
+ 
++  prePatch = ''
++    substituteInPlace configure --replace "/usr/local/include/libxml2" "${libxml2.dev}/include/libxml2"
++  '';
++
+   configureFlags = [
+     "--enable-ipv6"
+     "--disable-strict-error-checking"
+@@ -38,6 +34,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.squid-cache.org;
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ fpletz ];
++    maintainers = with maintainers; [ fpletz raskin ];
    };
-   hadoop_2_9 = common {
-     version = "2.9.1";
-     sha256 = "0qgmpfbpv7f521fkjy5ldzdb4lwiblhs0hyl8qy041ws17y5x7d7";
-     dependencies-sha256 = "1d5i8jj5y746rrqb9lscycnd7acmxlkz64ydsiyqsh5cdqgy2x7x";
-     tomcat = tomcat_6_0_48;
--    openssl = openssl_1_0_2;
-+    opensslPkg = openssl_1_0_2;
-   };
-   hadoop_3_0 = common {
-     version = "3.0.3";
+ }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index f3dbd2efd55b..eddeb007c006 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -331,6 +331,7 @@ mapAliases ({
+   spice_protocol = spice-protocol; # added 2018-02-25
+   sqlite3_analyzer = sqlite-analyzer; # added 2018-05-22
+   sqliteInteractive = sqlite-interactive;  # added 2014-12-06
++  squid4 = squid;  # added 2019-08-22
+   sshfsFuse = sshfs-fuse; # added 2016-09
+   suil-qt5 = suil; # added 2018-05-01
+   surf-webkit2 = surf; # added 2017-04-02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9f1283d419af..c401db75c3ee 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15154,7 +15154,6 @@ in
+   spawn_fcgi = callPackage ../servers/http/spawn-fcgi { };
+ 
+   squid = callPackage ../servers/squid { };
+-  squid4 = callPackage ../servers/squid/4.nix { };
+ 
+   sslh = callPackage ../servers/sslh { };
+ 
