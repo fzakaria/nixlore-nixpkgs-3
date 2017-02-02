@@ -1,56 +1,97 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] hadoop_2_*: build with openssl 1.0.2
-Date: Thu, 02 Feb 2017 00:58:32 +0000
-Message-ID: <22357.patch.50c1ba542ce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] altcoins.memorycoin: remove
+Date: Thu, 02 Feb 2017 00:58:33 +0000
+Message-ID: <22357.patch.806c2c42c12f@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/50c1ba542ce7af14ecfe73e79093fbb73a8d663a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/806c2c42c12f7f936ad34c2fde53cb824be871ac
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+dead project, doesn't build with openssl 1.1
 ---
- pkgs/applications/networking/cluster/hadoop/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/applications/altcoins/default.nix    |  3 --
+ pkgs/applications/altcoins/memorycoin.nix | 56 -----------------------
+ 2 files changed, 59 deletions(-)
+ delete mode 100644 pkgs/applications/altcoins/memorycoin.nix
 
-diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
-index 42c043d0007f..39d942ecbb54 100644
---- a/pkgs/applications/networking/cluster/hadoop/default.nix
-+++ b/pkgs/applications/networking/cluster/hadoop/default.nix
-@@ -1,7 +1,9 @@
--{ stdenv, fetchurl, makeWrapper, pkgconfig, which, maven, cmake, jre, bash, coreutils, glibc, protobuf2_5, fuse, snappy, zlib, bzip2, openssl }:
-+{ stdenv, fetchurl, makeWrapper, pkgconfig, which, maven, cmake, jre, bash
-+, coreutils, glibc, protobuf2_5, fuse, snappy, zlib, bzip2, openssl, openssl_1_0_2
-+}:
+diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+index 4c8fa87f28ad..49e0fd15efc2 100644
+--- a/pkgs/applications/altcoins/default.nix
++++ b/pkgs/applications/altcoins/default.nix
+@@ -60,9 +60,6 @@ rec {
  
- let
--  common = { version, sha256, dependencies-sha256, tomcat }:
-+  common = { version, sha256, dependencies-sha256, tomcat, openssl ? openssl }:
-     let
-       # compile the hadoop tarball from sources, it requires some patches
-       binary-distributon = stdenv.mkDerivation rec {
-@@ -127,18 +129,21 @@ in {
-     sha256 = "1ahv67f3lwak3kbjvnk1gncq56z6dksbajj872iqd0awdsj3p5rf";
-     dependencies-sha256 = "1lsr9nvrynzspxqcamb10d596zlnmnfpxhkd884gdiva0frm0b1r";
-     tomcat = tomcat_6_0_48;
-+    openssl = openssl_1_0_2;
-   };
-   hadoop_2_8 = common {
-     version = "2.8.4";
-     sha256 = "16c3ljhrzibkjn3y1bmjxdgf0kn60l23ay5hqpp7vpbnqx52x68w";
-     dependencies-sha256 = "1j4f461487fydgr5978nnm245ksv4xbvskfr8pbmfhcyss6b7w03";
-     tomcat = tomcat_6_0_48;
-+    openssl = openssl_1_0_2;
-   };
-   hadoop_2_9 = common {
-     version = "2.9.1";
-     sha256 = "0qgmpfbpv7f521fkjy5ldzdb4lwiblhs0hyl8qy041ws17y5x7d7";
-     dependencies-sha256 = "1d5i8jj5y746rrqb9lscycnd7acmxlkz64ydsiyqsh5cdqgy2x7x";
-     tomcat = tomcat_6_0_48;
-+    openssl = openssl_1_0_2;
-   };
-   hadoop_3_0 = common {
-     version = "3.0.3";
+   masari = callPackage ./masari.nix { boost = boost165; };
+ 
+-  memorycoin  = callPackage ./memorycoin.nix { boost = boost165; withGui = true; };
+-  memorycoind = callPackage ./memorycoin.nix { boost = boost165; withGui = false; };
+-
+   mist = callPackage ./mist.nix { };
+ 
+   namecoin  = callPackage ./namecoin.nix  { withGui = true; };
+diff --git a/pkgs/applications/altcoins/memorycoin.nix b/pkgs/applications/altcoins/memorycoin.nix
+deleted file mode 100644
+index 944c82250d47..000000000000
+--- a/pkgs/applications/altcoins/memorycoin.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{ stdenv, fetchurl, pkgconfig, openssl, db48, boost
+-, zlib, qt4, qmake4Hook, utillinux, protobuf, qrencode
+-, withGui }:
+-
+-with stdenv.lib;
+-stdenv.mkDerivation rec{
+-
+-  name = "memorycoin" + (toString (optional (!withGui) "d")) + "-" + version;
+-  version = "0.8.5";
+-
+-  src = fetchurl {
+-    url = "https://github.com/memorycoin/memorycoin/archive/v${version}.tar.gz";
+-    sha256 = "1iyh6dqrg0mirwci5br5n5qw3ghp2cs23wd8ygr56bh9ml4dr1m8";
+-  };
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ openssl db48 boost zlib utillinux protobuf ]
+-                  ++ optionals withGui [ qt4 qmake4Hook qrencode ];
+-
+-  qmakeFlags = ["USE_UPNP=-"];
+-  makeFlags = ["USE_UPNP=-"];
+-
+-  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+-                     ++ optionals withGui [ "--with-gui=qt4" ];
+-
+-  preBuild = "unset AR;"
+-             + (toString (optional (!withGui) "cd src; cp makefile.unix Makefile"));
+-
+-  installPhase =
+-    if withGui
+-    then "install -D bitcoin-qt $out/bin/memorycoin-qt"
+-    else "install -D bitcoind $out/bin/memorycoind";
+-
+-  # `make build/version.o`:
+-  # make: *** No rule to make target 'build/build.h', needed by 'build/version.o'.  Stop.
+-  enableParallelBuilding = false;
+-
+-  meta = {
+-    description = "Peer-to-peer, CPU-based electronic cash system";
+-    longDescription= ''
+-      Memorycoin is a cryptocurrency that aims to empower the
+-      economically and financially marginalized. It allows individuals
+-      to participate in the internet economy even when they live in
+-      countries where credit card companies and PayPal(R) refuse to
+-      operate. Individuals can store and transfer wealth with just a
+-      memorized pass phrase.
+-
+-      Memorycoin is based on the Bitcoin code, but with some key
+-      differences.
+-    '';
+-    homepage = http://www.bitcoin.org/;
+-    maintainers = with maintainers; [ AndersonTorres ];
+-    license = licenses.mit;
+-    platforms = [ "x86_64-linux" ];
+-  };
+-}
