@@ -1,17 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: don't search for units in current-system
-Date: Thu, 02 Feb 2017 16:31:37 +0000
-Message-ID: <22354.c277007723@nixpkgs.nixlore.dev>
-In-Reply-To: <22354@nixpkgs.nixlore.dev>
-References: <22354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hackage2nix: remove swagger2 from the list of broken packages
+Date: Thu, 02 Feb 2017 16:33:41 +0000
+Message-ID: <22379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22354#issuecomment-277007723
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22379
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus If I interpreted it properly it meant that without this flag an extra dependency (presumably between multiple outputs as it was added as part of that work) was created. I assumed that it was from `dbus.lib` to `dbus.out` but I don't see such a dependency with this patch -- and nothing else of interest. @vcunat -- if that interpretation seems wrong please correct me!
+###### Motivation for this change
+Make `hydra` build haskell packages swagger2 again
+I am assuming this would work now that #22367 is merged.
+If I later see that the package don't build in darwin or i686-linux I will update accordingly.
 
-`datadir` in Makefile was removed because it's not needed now -- it was because otherwise all data files would be installed to `/run/current-system/sw/share`, not to `$out/share`.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22379
+base-commit: ff8a21e03cfa4ec3c62ad4db1b63abd53046823a
