@@ -1,99 +1,67 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] realpine: remove
-Date: Thu, 02 Feb 2017 00:58:03 +0000
-Message-ID: <22357.patch.81c88f5d2995@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] vfdecrypt: remove
+Date: Thu, 02 Feb 2017 00:58:04 +0000
+Message-ID: <22357.patch.bdfc0887de21@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/81c88f5d29953e5d386bba63e8be730e904afd51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/bdfc0887de21f4f82c5d0d3f931c3fe82c25f861
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 upstream unmaintained, doesn't build with openssl 1.1 and no recent
-changes in nixpkgs, alpine from which this was forked seems to be
-maintained and a superior choice.
+changes in nixpkgs
 ---
- .../networking/mailreaders/alpine/default.nix |  1 -
- .../mailreaders/realpine/default.nix          | 42 -------------------
- pkgs/top-level/all-packages.nix               |  4 --
- 3 files changed, 47 deletions(-)
- delete mode 100644 pkgs/applications/networking/mailreaders/realpine/default.nix
+ pkgs/tools/misc/vfdecrypt/default.nix | 26 --------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/tools/misc/vfdecrypt/default.nix
 
-diff --git a/pkgs/applications/networking/mailreaders/alpine/default.nix b/pkgs/applications/networking/mailreaders/alpine/default.nix
-index bb62014c77a4..17a3b92e2f97 100644
---- a/pkgs/applications/networking/mailreaders/alpine/default.nix
-+++ b/pkgs/applications/networking/mailreaders/alpine/default.nix
-@@ -2,7 +2,6 @@
- , openldap
- }:
- 
--# NOTE: Please check if any changes here are applicable to ../realpine/ as well
- stdenv.mkDerivation rec {
-   name = "alpine-${version}";
-   version = "2.21";
-diff --git a/pkgs/applications/networking/mailreaders/realpine/default.nix b/pkgs/applications/networking/mailreaders/realpine/default.nix
+diff --git a/pkgs/tools/misc/vfdecrypt/default.nix b/pkgs/tools/misc/vfdecrypt/default.nix
 deleted file mode 100644
-index f53c5d61050a..000000000000
---- a/pkgs/applications/networking/mailreaders/realpine/default.nix
+index 83b91f6203ed..000000000000
+--- a/pkgs/tools/misc/vfdecrypt/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{stdenv, fetchurl, ncurses, tcl, openssl, pam, kerberos
--, openldap
--}:
--# NOTE: Please check if any changes here are applicable to ../alpine/ as well
--let
--  baseName = "re-alpine";
--  version = "2.03";
--in
--stdenv.mkDerivation {
--  name = "${baseName}-${version}";
--  inherit version;
+@@ -1,26 +0,0 @@
+-{ stdenv, fetchFromGitHub, openssl }:
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/re-alpine/re-alpine-${version}.tar.bz2";
--    sha256 = "11xspzbk9cwmklmcw6rxsan7j71ysd4m9c7qldlc59ck595k5nbh";
+-stdenv.mkDerivation rec {
+-  name = "vfdecrypt-${version}";
+-  version = "unstable-2010-08-13";
+-
+-  src = fetchFromGitHub {
+-    owner = "Tomer1510";
+-    repo = "VFDecrypt";
+-    rev = "4e2fa32816254907e82886b936afcae9859a876c";
+-    sha256 = "0b945805f7f60bf48556c2db45c9ab26485fb05acbc6160a563d529b20cb56a3";
 -  };
 -
--  buildInputs = [
--    ncurses tcl openssl pam kerberos openldap
--  ];
+-  buildInputs = [ openssl ];
 -
--  hardeningDisable = [ "format" ];
--
--  configureFlags = [
--    "--with-ssl-include-dir=${openssl.dev}/include/openssl"
--    "--with-tcl-lib=${tcl.libPrefix}"
--    "--with-passfile=.pine-passfile"
--  ];
--
--  preConfigure = ''
--    export NIX_LDFLAGS="$NIX_LDFLAGS -lgcc_s"
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp vfdecrypt $out/bin
 -  '';
 -
--  meta = {
--    description = "Console mail reader";
--    license = stdenv.lib.licenses.asl20;
--    maintainers = [stdenv.lib.maintainers.raskin];
--    platforms = stdenv.lib.platforms.linux;
--    homepage = https://sourceforge.net/projects/re-alpine/;
--    downloadPage = "https://sourceforge.net/projects/re-alpine/files/";
+-  meta = with stdenv.lib; {
+-    description = "A cross platform dmg decryption tool";
+-    license = licenses.mit;
+-    inherit (src.meta) homepage;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cff6ceab96fc..00929e47ce0c 100644
+index 00929e47ce0c..9cef6254358a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20227,10 +20227,6 @@ in
+@@ -6628,8 +6628,6 @@ in
  
-   rdup = callPackage ../tools/backup/rdup { };
+   verilog = callPackage ../applications/science/electronics/verilog {};
  
--  realpine = callPackage ../applications/networking/mailreaders/realpine {
--    tcl = tcl-8_5;
--  };
+-  vfdecrypt = callPackage ../tools/misc/vfdecrypt { };
 -
-   reaper = callPackage ../applications/audio/reaper { };
- 
-   recode = callPackage ../tools/text/recode { };
+   video2midi = callPackage ../tools/audio/video2midi {
+     pythonPackages = python3Packages;
+   };
