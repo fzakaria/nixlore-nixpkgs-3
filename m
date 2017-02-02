@@ -1,34 +1,36 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL2: 2.0.4 -> 2.0.5
-Date: Thu, 02 Feb 2017 23:43:07 +0000
-Message-ID: <22394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL2: 2.0.4 -> 2.0.5
+Date: Thu, 02 Feb 2017 23:43:08 +0000
+Message-ID: <22394.patch.d62d26251d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <22394@nixpkgs.nixlore.dev>
+References: <22394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22394/commits/d62d26251d5f5369cb35e07459934fcdaf451e29
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Point release update to SDL2, fixes a variety of things and adds minor features, like audio capture support! I have not tested every program that depends on SDL2 yet but I have tested a variety of programs and games, no issues found over 4 days of use.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/SDL2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22394
-base-commit: 6b44f3523a2598b1303e0f7b26e4439b79d00380
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+index c25b0642637c..5d818cb315c5 100644
+--- a/pkgs/development/libraries/SDL2/default.nix
++++ b/pkgs/development/libraries/SDL2/default.nix
+@@ -24,11 +24,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "SDL2-${version}";
+-  version = "2.0.4";
++  version = "2.0.5";
+ 
+   src = fetchurl {
+     url = "http://www.libsdl.org/release/${name}.tar.gz";
+-    sha256 = "0jqp46mxxbh9lhpx1ih6sp93k752j2smhpc0ad0q4cb3px0famfs";
++    sha256 = "11c75qj1qxmx67iwkvf9z4x69phk301pdn86zzr6jncnap7kh824";
+   };
+ 
+   outputs = [ "out" "dev" ];
