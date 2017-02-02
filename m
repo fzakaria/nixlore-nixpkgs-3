@@ -1,32 +1,29 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] haskellPackages.openid: mark as broken
-Date: Thu, 02 Feb 2017 00:58:55 +0000
-Message-ID: <22357.patch.a622c5332a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] openxpki: mark as broken
+Date: Thu, 02 Feb 2017 00:58:56 +0000
+Message-ID: <22357.patch.dfd64de89bb2@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/a622c5332a4556d86af6ba55adc97759b66ac78e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/dfd64de89bb2f51aa72871539d06d51784ede43a
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-broken with openssl 1.1
-https://github.com/elliottt/hsopenid/issues/15
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/openxpki/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0f4157cde28e..d920baa0dafb 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1285,4 +1285,7 @@ self: super: {
-   # QuickCheck >=2.3 && <2.13, hspec >=2.1 && <2.7
-   graphviz = dontCheck super.graphviz;
- 
-+  # https://github.com/elliottt/hsopenid/issues/15
-+  openid = markBroken super.openid;
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/servers/openxpki/default.nix b/pkgs/servers/openxpki/default.nix
+index 05ee7f343523..7bd0ee2eede1 100644
+--- a/pkgs/servers/openxpki/default.nix
++++ b/pkgs/servers/openxpki/default.nix
+@@ -78,5 +78,6 @@ perlPackages.buildPerlPackage {
+     license = stdenv.lib.licenses.asl20;
+     maintainers = with stdenv.lib.maintainers; [ tstrobel ];
+     platforms = with stdenv.lib.platforms; linux;
++    broken = true;  # broken with openssl 1.1 (v2.x might fix this)
+   };
+ }
