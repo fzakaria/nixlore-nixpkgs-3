@@ -1,129 +1,107 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] bitcoin-unlimited: 1.0.3.0 -> 1.6.0.1
-Date: Thu, 02 Feb 2017 00:58:41 +0000
-Message-ID: <22357.patch.b6998a786b88@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] esteidfirefoxplugin: remove
+Date: Thu, 02 Feb 2017 00:58:42 +0000
+Message-ID: <22357.patch.86e183984742@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/b6998a786b88352f0c49b2069d129d87c3e8da1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/86e1839847429961049589455d237f5e0ca738cc
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes openssl 1.1 compat
+id.ee has removed it and doesn't build with openssl 1.1, there seems to
+be a new plugin available
 ---
- .../bitcoin-unlimited-const-comparators.patch | 38 -------------------
- .../altcoins/bitcoin-unlimited.nix            | 23 ++++++-----
- pkgs/applications/altcoins/default.nix        |  2 +-
- 3 files changed, 12 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/altcoins/bitcoin-unlimited-const-comparators.patch
+ .../networking/browsers/firefox/wrapper.nix   |  2 -
+ .../esteidfirefoxplugin/default.nix           | 46 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 49 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/mozilla-plugins/esteidfirefoxplugin/default.nix
 
-diff --git a/pkgs/applications/altcoins/bitcoin-unlimited-const-comparators.patch b/pkgs/applications/altcoins/bitcoin-unlimited-const-comparators.patch
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index bc1678335947..c643139ef3a5 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -6,7 +6,6 @@
+ , jrePlugin, icedtea_web
+ , bluejeans, djview4, adobe-reader
+ , google_talk_plugin, fribid, gnome3/*.gnome-shell*/
+-, esteidfirefoxplugin
+ , browserpass, chrome-gnome-shell, uget-integrator, plasma-browser-integration, bukubrow
+ , tridactyl-native
+ , udev
+@@ -61,7 +60,6 @@ let
+           ++ lib.optional (cfg.enableGnomeExtensions or false) gnome3.gnome-shell
+           ++ lib.optional (cfg.enableBluejeans or false) bluejeans
+           ++ lib.optional (cfg.enableAdobeReader or false) adobe-reader
+-          ++ lib.optional (cfg.enableEsteid or false) esteidfirefoxplugin
+           ++ extraPlugins
+         );
+       nativeMessagingHosts =
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/esteidfirefoxplugin/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/esteidfirefoxplugin/default.nix
 deleted file mode 100644
-index 1b74a48a84aa..000000000000
---- a/pkgs/applications/altcoins/bitcoin-unlimited-const-comparators.patch
+index 48d06d644dda..000000000000
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/esteidfirefoxplugin/default.nix
 +++ /dev/null
-@@ -1,38 +0,0 @@
----- a/src/txmempool.h
--+++ b/src/txmempool.h
--@@ -204,7 +204,7 @@
-- class CompareTxMemPoolEntryByDescendantScore
-- {
-- public:
---    bool operator()(const CTxMemPoolEntry& a, const CTxMemPoolEntry& b)
--+    bool operator()(const CTxMemPoolEntry& a, const CTxMemPoolEntry& b) const
--     {
--         bool fUseADescendants = UseDescendantScore(a);
--         bool fUseBDescendants = UseDescendantScore(b);
--@@ -226,7 +226,7 @@
--     }
-- 
--     // Calculate which score to use for an entry (avoiding division).
---    bool UseDescendantScore(const CTxMemPoolEntry &a)
--+    bool UseDescendantScore(const CTxMemPoolEntry &a) const
--     {
--         double f1 = (double)a.GetModifiedFee() * a.GetSizeWithDescendants();
--         double f2 = (double)a.GetModFeesWithDescendants() * a.GetTxSize();
--@@ -241,7 +241,7 @@
-- class CompareTxMemPoolEntryByScore
-- {
-- public:
---    bool operator()(const CTxMemPoolEntry& a, const CTxMemPoolEntry& b)
--+    bool operator()(const CTxMemPoolEntry& a, const CTxMemPoolEntry& b) const
--     {
--         double f1 = (double)a.GetModifiedFee() * b.GetTxSize();
--         double f2 = (double)b.GetModifiedFee() * a.GetTxSize();
--@@ -255,7 +255,7 @@
-- class CompareTxMemPoolEntryByEntryTime
-- {
-- public:
---    bool operator()(const CTxMemPoolEntry& a, const CTxMemPoolEntry& b)
--+    bool operator()(const CTxMemPoolEntry& a, const CTxMemPoolEntry& b) const
--     {
--         return a.GetTime() < b.GetTime();
--     }
-diff --git a/pkgs/applications/altcoins/bitcoin-unlimited.nix b/pkgs/applications/altcoins/bitcoin-unlimited.nix
-index 13ec55bb589d..dad3101e4e0d 100644
---- a/pkgs/applications/altcoins/bitcoin-unlimited.nix
-+++ b/pkgs/applications/altcoins/bitcoin-unlimited.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, openssl, db48, boost
--, zlib, miniupnpc, qt4, utillinux, protobuf, qrencode, libevent
--, withGui
-+, zlib, miniupnpc, utillinux, protobuf, qrencode, libevent, python3
-+, withGui, wrapQtAppsHook, qtbase, qttools
- , Foundation, ApplicationServices, AppKit }:
- 
- with stdenv.lib;
-@@ -8,27 +8,26 @@ with stdenv.lib;
- stdenv.mkDerivation rec {
- 
-   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-unlimited-" + version;
--  version = "1.0.3.0";
-+  version = "1.6.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoinunlimited";
-     repo = "bitcoinunlimited";
--    rev = "v${version}";
--    sha256 = "0l02a7h502msrp4c02wgm7f3159ap8l61k4890vas99gq7ywxkcx";
-+    rev = "bucash${version}";
-+    sha256 = "0f0mnal4jf8xdj7w5m4rdlcqkrkbpxi88c006m5k45lmjmj141zr";
-   };
- 
--  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  nativeBuildInputs = [ pkgconfig autoreconfHook python3 ]
-+    ++ optionals withGui [ wrapQtAppsHook qttools ];
-   buildInputs = [ openssl db48 boost zlib
-                   miniupnpc utillinux protobuf libevent ]
--                  ++ optionals withGui [ qt4 qrencode ]
-+                  ++ optionals withGui [ qtbase qttools qrencode ]
-                   ++ optionals stdenv.isDarwin [ Foundation ApplicationServices AppKit ];
- 
--  patches = [
--    ./bitcoin-unlimited-const-comparators.patch
--  ];
+@@ -1,46 +0,0 @@
+-{ stdenv, fetchurl, gtk2, openssl, pcsclite, pkgconfig, opensc }:
 -
-   configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
--                     ++ optionals withGui [ "--with-gui=qt4" ];
-+                     ++ optionals withGui [ "--with-gui=qt5"
-+                                            "--with-qt-bindir=${qtbase.dev}/bin:${qttools.dev}/bin"
-+                                          ];
-   enableParallelBuilding = true;
+-stdenv.mkDerivation rec {
+-  version = "3.12.1.1142";
+-  name = "esteidfirefoxplugin-${version}";
+-
+-  src = fetchurl {
+-    url = "https://installer.id.ee/media/ubuntu/pool/main/e/esteidfirefoxplugin/esteidfirefoxplugin_3.12.1.1142.orig.tar.xz";
+-    sha256 = "0y7759x1xr00p5r3c5wpllcqqnnxh2zi74cmy4m9m690z3ywn0fx";
+-  };
+-
+-  unpackPhase = ''
+-    mkdir src
+-    tar xf $src -C src
+-    cd src
+-  '';
+-
+-  nativeBuildInputs = [ pkgconfig ];
+-  buildInputs = [ gtk2 openssl pcsclite opensc ];
+-
+-  buildPhase = ''
+-    sed -i "s|opensc-pkcs11.so|${opensc}/lib/pkcs11/opensc-pkcs11.so|" Makefile 
+-    make plugin
+-  '';
+-
+-  installPhase = ''
+-    plugins=$out/lib/mozilla/plugins
+-    mkdir -p $plugins
+-    cp -a npesteid-firefox-plugin.so $plugins/
+-    rp=$(patchelf --print-rpath $plugins/npesteid-firefox-plugin.so)
+-    patchelf --set-rpath "$rp:${opensc}/lib:${opensc}/lib/pkcs11" $plugins/npesteid-firefox-plugin.so
+-  '';
+-
+-  passthru.mozillaPlugin = "/lib/mozilla/plugins";
+-
+-  dontStrip = true;
+-  dontPatchELF = true;
+-
+-  meta = with stdenv.lib; {
+-    description = "Firefox ID card signing plugin";
+-    homepage = http://www.id.ee/;
+-    license = licenses.lgpl2;
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.jagajaga ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca5aa5c02458..7d91a4176c99 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5604,7 +5604,6 @@ in
  
-   meta = {
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index 49e0fd15efc2..5b5bfb897cf3 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -11,7 +11,7 @@ rec {
-   bitcoin-abc  = libsForQt5.callPackage ./bitcoin-abc.nix { boost = boost165; withGui = true; };
-   bitcoind-abc = callPackage ./bitcoin-abc.nix { boost = boost165; withGui = false; };
+   qesteidutil = libsForQt5.callPackage ../tools/security/qesteidutil { } ;
+   qdigidoc = libsForQt5.callPackage ../tools/security/qdigidoc { } ;
+-  esteidfirefoxplugin = callPackage ../applications/networking/browsers/mozilla-plugins/esteidfirefoxplugin { };
  
--  bitcoin-unlimited  = callPackage ./bitcoin-unlimited.nix {
-+  bitcoin-unlimited  = libsForQt5.callPackage ./bitcoin-unlimited.nix {
-     inherit (darwin.apple_sdk.frameworks) Foundation ApplicationServices AppKit;
-     withGui = true;
-   };
+   qgrep = callPackage ../tools/text/qgrep {};
+ 
