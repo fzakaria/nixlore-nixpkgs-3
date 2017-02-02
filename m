@@ -1,15 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: don't search for units in current-system
-Date: Thu, 02 Feb 2017 20:20:52 +0000
-Message-ID: <22354.c277071688@nixpkgs.nixlore.dev>
-In-Reply-To: <22354@nixpkgs.nixlore.dev>
-References: <22354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.8.1 -> 1.9.0
+Date: Thu, 02 Feb 2017 20:32:06 +0000
+Message-ID: <22384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22354#issuecomment-277071688
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22384
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat There is I think, and `dbus.nix` handles that by adding `config.system.path` to dbus paths.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22384
+base-commit: 9f334c2732e4d8606ccb09b14893aad5c37bb9da
