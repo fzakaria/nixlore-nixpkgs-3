@@ -1,17 +1,15 @@
 From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haddock-api: fix build on GHC-8.0.2
-Date: Thu, 02 Feb 2017 13:02:24 +0000
-Message-ID: <22369.c276951413@nixpkgs.nixlore.dev>
+Date: Thu, 02 Feb 2017 13:08:26 +0000
+Message-ID: <22369.c276952577@nixpkgs.nixlore.dev>
 In-Reply-To: <22369@nixpkgs.nixlore.dev>
 References: <22369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22369#issuecomment-276951413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22369#issuecomment-276952577
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do have a git commit here https://github.com/basvandijk/haddock/commit/f4c5e46ded05a4b8884f5ad6f3102f79ff3bb127. Is there a nix function that turns a commit into a patch?
-
-If so, we still have to patch the cabal file but we can also just jailbreak it.
+I see there's a `fetchpatch` function and that you can turn a GitHub commit into a patch by appending "`.patch`" to the commit URL. Let me see if I can get that to work.
