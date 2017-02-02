@@ -1,31 +1,35 @@
 From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Opera to Eliminate Transparency Errors
-Date: Thu, 02 Feb 2017 23:18:43 +0000
-Message-ID: <22390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opera: 41.0.2353.56 -> 42.0.2393.517
+Date: Thu, 02 Feb 2017 23:19:59 +0000
+Message-ID: <22391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22391
 X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-The current version of Opera in the tree throws security warnings because it is out of date
+#22390 
 
-### Steps to reproduce
+###### Things done
 
-Install opera, try to use a secure site that requires transparency, i.e. slack, amazon.
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-16.09.1616.59d1d6e
-* Nix version: (run `nix-env --version`)
-1.11.6
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-16.09.1616.59d1d6e
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22390
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22391
+base-commit: a14217ec6ea4afbe77ec8cb5a5201095cbc188cf
