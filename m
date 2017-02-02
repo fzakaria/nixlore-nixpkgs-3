@@ -1,55 +1,48 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] libtorrent: remove released patch
-Date: Thu, 02 Feb 2017 00:58:01 +0000
-Message-ID: <22357.patch.11961d35e719@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] radsecproxy: 1.6.9 -> 1.8.0
+Date: Thu, 02 Feb 2017 00:58:02 +0000
+Message-ID: <22357.patch.178cb02571ea@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/11961d35e719e4caebcfa8e5b2a452e1ae2f5ddc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/178cb02571eab8b4b516e1b3a4362c9a9b0feff7
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/p2p/libtorrent/default.nix     | 20 +++++--------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+ pkgs/tools/networking/radsecproxy/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/networking/p2p/libtorrent/default.nix b/pkgs/tools/networking/p2p/libtorrent/default.nix
-index 0ee8423c2338..f750e3b1bfe1 100644
---- a/pkgs/tools/networking/p2p/libtorrent/default.nix
-+++ b/pkgs/tools/networking/p2p/libtorrent/default.nix
-@@ -1,8 +1,8 @@
- # NOTE: this is rakshava's version of libtorrent, used mainly by rtorrent
- # This is NOT libtorrent-rasterbar, used by Deluge, qbitttorent, and others
--{ stdenv, fetchFromGitHub, fetchpatch, pkgconfig
--, libtool, autoconf, automake, cppunit
--, openssl, libsigcxx, zlib }:
-+{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook
-+, cppunit, openssl, libsigcxx, zlib
-+}:
+diff --git a/pkgs/tools/networking/radsecproxy/default.nix b/pkgs/tools/networking/radsecproxy/default.nix
+index 0ed1150159d2..9901194f3c62 100644
+--- a/pkgs/tools/networking/radsecproxy/default.nix
++++ b/pkgs/tools/networking/radsecproxy/default.nix
+@@ -1,15 +1,18 @@
+-{ stdenv, fetchurl, openssl }:
++{ stdenv, fetchFromGitHub, openssl, autoreconfHook, nettle }:
  
  stdenv.mkDerivation rec {
-   pname = "libtorrent";
-@@ -15,18 +15,8 @@ stdenv.mkDerivation rec {
-     sha256 = "1h5y6ab3gs20yyprdfwcw8fh1c6czs4yrdj0kf54d2vp9qwz685r";
+-  name = "radsecproxy-${version}";
+-  version = "1.6.9";
++  pname = "radsecproxy";
++  version = "1.8.0";
+ 
+-  src = fetchurl {
+-    url = "https://software.nordu.net/radsecproxy/radsecproxy-${version}.tar.xz";
+-    sha256 = "6f2c7030236c222782c9ac2c52778baa63540a1865b75a7a6d8c1280ce6ad816";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = pname;
++    rev = version;
++    sha256 = "1268lbysa82b6h0101jzs0v6ixvmy3x0d0a8hw37sy95filsjmia";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "openssl_1_1.patch";
--      url = https://github.com/rakshasa/libtorrent/commit/7b29b6bd2547e72e22b9b7981df27092842d2a10.patch;
--      sha256 = "0nrh2f9bvi1p0gnsck2gzkgd5dd91yk26gcrhrj2f7wh1d4m0pdd";
--    })
--  ];
--
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ libtool autoconf automake cppunit openssl libsigcxx zlib ];
--
--  preConfigure = "./autogen.sh";
-+  nativeBuildInputs = [ pkgconfig autoreconfHook ];
-+  buildInputs = [ cppunit openssl libsigcxx zlib ];
+-  buildInputs = [ openssl ];
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ openssl nettle ];
  
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/rakshasa/libtorrent";
+   configureFlags = [
+      "--with-ssl=${openssl.dev}"
