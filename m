@@ -1,64 +1,46 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] xml-security-c: 1.7.3 -> 2.0.2
-Date: Thu, 02 Feb 2017 00:58:05 +0000
-Message-ID: <22357.patch.9ff94fb740ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] xml-security-c: 1.6.3 -> 3.0.4
+Date: Thu, 02 Feb 2017 00:58:06 +0000
+Message-ID: <22357.patch.bb7c98c162ef@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/9ff94fb740edb14a747784b7898a7e830c896501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/bb7c98c162efcd013ad90ee4a3a9de8e36e848d1
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/xml-security-c/cxx11.patch | 11 -----------
- pkgs/development/libraries/xml-security-c/default.nix | 11 ++---------
- 2 files changed, 2 insertions(+), 20 deletions(-)
- delete mode 100644 pkgs/development/libraries/xml-security-c/cxx11.patch
+ pkgs/development/libraries/xml-tooling-c/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/xml-security-c/cxx11.patch b/pkgs/development/libraries/xml-security-c/cxx11.patch
-deleted file mode 100644
-index bc87d4c1411e..000000000000
---- a/pkgs/development/libraries/xml-security-c/cxx11.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- xml-security-c-1.6.1/xsec/tools/checksig/InteropResolver.cpp.orig	2016-02-02 23:57:26.204655144 +0000
--+++ xml-security-c-1.6.1/xsec/tools/checksig/InteropResolver.cpp	2016-02-02 23:57:35.796692305 +0000
--@@ -645,7 +645,7 @@
-- 
-- 	}
-- 
---	return false;
--+	return NULL;
-- 
-- }
-- 
-diff --git a/pkgs/development/libraries/xml-security-c/default.nix b/pkgs/development/libraries/xml-security-c/default.nix
-index fec4bbe8efe2..35ae93e79392 100644
---- a/pkgs/development/libraries/xml-security-c/default.nix
-+++ b/pkgs/development/libraries/xml-security-c/default.nix
-@@ -2,20 +2,13 @@
+diff --git a/pkgs/development/libraries/xml-tooling-c/default.nix b/pkgs/development/libraries/xml-tooling-c/default.nix
+index 8e1d71fab3fa..fbe515f6217f 100644
+--- a/pkgs/development/libraries/xml-tooling-c/default.nix
++++ b/pkgs/development/libraries/xml-tooling-c/default.nix
+@@ -1,17 +1,19 @@
+-{ stdenv, fetchgit, autoreconfHook, boost, curl, openssl, log4shib, xercesc, xml-security-c }:
++{ stdenv, fetchgit, autoreconfHook, pkgconfig
++, boost, curl, openssl, log4shib, xercesc, xml-security-c
++}:
  
  stdenv.mkDerivation rec {
-   name = "xml-security-c-${version}";
--  version = "1.7.3";
-+  version = "2.0.2";
+   name = "xml-tooling-c-${version}";
+-  version = "1.6.3";
++  version = "3.0.4";
  
-   src = fetchurl {
-     url = "https://www.apache.org/dist/santuario/c-library/${name}.tar.gz";
--    sha256 = "e5226e7319d44f6fd9147a13fb853f5c711b9e75bf60ec273a0ef8a190592583";
-+    sha256 = "1prh5sxzipkqglpsh53iblbr7rxi54wbijxdjiahzjmrijqa40y3";
+   src = fetchgit {
+     url = "https://git.shibboleth.net/git/cpp-xmltooling.git";
+     rev = version;
+-    sha256 = "09z2pp3yy3kqx22vwgxyi3s0vlpdv9camw8dpi3q8piff6zxak3q";
++    sha256 = "0frj4w70l06nva6dvdcivgm1ax69rqbjdzzbgp0sxhiqhddslbas";
    };
  
--  patches = [ ./cxx11.patch ];
--
--  postPatch = ''
--    mkdir -p xsec/yes/lib
--    sed -i -e 's/-O2 -DNDEBUG/-DNDEBUG/g' configure
--  '';
--
-   configureFlags = [
-     "--with-openssl"
-     "--with-xerces"
+   buildInputs = [ boost curl openssl log4shib xercesc xml-security-c ];
+-  nativeBuildInputs = [ autoreconfHook ];
++  nativeBuildInputs = [ autoreconfHook pkgconfig ];
+ 
+   enableParallelBuilding = true;
+ 
