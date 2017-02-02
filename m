@@ -1,30 +1,32 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] rethinkdb: mark as broken
-Date: Thu, 02 Feb 2017 00:58:54 +0000
-Message-ID: <22357.patch.2d648e219b39@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] haskellPackages.openid: mark as broken
+Date: Thu, 02 Feb 2017 00:58:55 +0000
+Message-ID: <22357.patch.a622c5332a45@nixpkgs.nixlore.dev>
 In-Reply-To: <22357@nixpkgs.nixlore.dev>
 References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/2d648e219b396fff81201fe588a565c9455a5cce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357/commits/a622c5332a4556d86af6ba55adc97759b66ac78e
 X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 broken with openssl 1.1
+https://github.com/elliottt/hsopenid/issues/15
 ---
- pkgs/servers/nosql/rethinkdb/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/servers/nosql/rethinkdb/default.nix b/pkgs/servers/nosql/rethinkdb/default.nix
-index d6ee407e3418..a1a9072f5cab 100644
---- a/pkgs/servers/nosql/rethinkdb/default.nix
-+++ b/pkgs/servers/nosql/rethinkdb/default.nix
-@@ -61,5 +61,6 @@ stdenv.mkDerivation rec {
-     license     = stdenv.lib.licenses.agpl3;
-     platforms   = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [ thoughtpolice bluescreen303 ];
-+    broken = true;  # broken with openssl 1.1
-   };
- }
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0f4157cde28e..d920baa0dafb 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1285,4 +1285,7 @@ self: super: {
+   # QuickCheck >=2.3 && <2.13, hspec >=2.1 && <2.7
+   graphviz = dontCheck super.graphviz;
+ 
++  # https://github.com/elliottt/hsopenid/issues/15
++  openid = markBroken super.openid;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
