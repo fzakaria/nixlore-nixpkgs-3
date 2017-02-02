@@ -1,15 +1,36 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: 4.7.1 -> 4.7.2 (Security fix)
-Date: Thu, 02 Feb 2017 16:06:16 +0000
-Message-ID: <22376.c276999944@nixpkgs.nixlore.dev>
-In-Reply-To: <22376@nixpkgs.nixlore.dev>
-References: <22376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] googleearth: 6.0.3.2197 -> 7.1.4.1529
+Date: Thu, 02 Feb 2017 16:09:05 +0000
+Message-ID: <22377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22376#issuecomment-276999944
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22377
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mention bot doesn't seem to work so pinging @grahamc manually.
+###### Motivation for this change
+
+this is https://github.com/NixOS/nixpkgs/pull/18115 with correct hashes
+this fixes https://github.com/NixOS/nixpkgs/issues/17956
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22377
+base-commit: 7bc17013f83934de37d2c2eaf0b61a388d312aa4
