@@ -1,21 +1,15 @@
-From: "jekor" <jekor@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: build vmhgfs-fuse
-Date: Fri, 03 Feb 2017 02:48:39 +0000
-Message-ID: <22364.c277150897@nixpkgs.nixlore.dev>
-In-Reply-To: <22364@nixpkgs.nixlore.dev>
-References: <22364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
+Date: Fri, 03 Feb 2017 03:24:16 +0000
+Message-ID: <22284.c277155135@nixpkgs.nixlore.dev>
+In-Reply-To: <22284@nixpkgs.nixlore.dev>
+References: <22284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22364#issuecomment-277150897
-X-GitHub-Login: jekor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-277155135
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right. You end up with another binary:
-
-```
-vmhgfs-fuse .host:/folder-name mount-point
-```
-
-I'm not sure how to tie that in to configuring mount points (if that's desirable).
+The vulkan-loader patch has been merged upstream; future updates to this package will no longer need it.
