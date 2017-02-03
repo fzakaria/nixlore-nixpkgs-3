@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jsoncpp: update and drop old version
-Date: Fri, 03 Feb 2017 15:44:40 +0000
-Message-ID: <22404.c277281578@nixpkgs.nixlore.dev>
-In-Reply-To: <22404@nixpkgs.nixlore.dev>
-References: <22404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] default nixos config: add firewall options.
+Date: Fri, 03 Feb 2017 15:45:13 +0000
+Message-ID: <22336.merged.1486136713@nixpkgs.nixlore.dev>
+In-Reply-To: <22336@nixpkgs.nixlore.dev>
+References: <22336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22404#issuecomment-277281578
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22336
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl Do dependent packages build on Darwin with no additional changes?
+Merged into master as 698f178d4ed1f04f58936fcfb1a0c0753ee69679.
