@@ -1,15 +1,17 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] catch: 1.5.0 -> 1.7.0
-Date: Fri, 03 Feb 2017 12:06:34 +0000
-Message-ID: <22385.c277232238@nixpkgs.nixlore.dev>
-In-Reply-To: <22385@nixpkgs.nixlore.dev>
-References: <22385@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 20
+Date: Fri, 03 Feb 2017 12:12:08 +0000
+Message-ID: <22342.c277233168@nixpkgs.nixlore.dev>
+In-Reply-To: <22342@nixpkgs.nixlore.dev>
+References: <22342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22385#issuecomment-277232238
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22342#issuecomment-277233168
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, these things happen and it wasn't intentional. I've cherry-picked the cleanup to use upstream's install target for you since I find that change reasonable and still relevant. If you do not approve please make a PR to revert fd005d0d7283dd62c69598c6bb7969b69ac9ebb8, and thanks!
+shadow: real vulnerability, new upstream is at github, updated to 4.4, d6710e3d66c09c0a7485b2079d6e0d01c14faf07, cherry-picked
+
+libXpm: real vulnerability, updated via overrides, 4675cb78cb5fbadb7aab67b125cd450322dcf3d1, cherry-picked
