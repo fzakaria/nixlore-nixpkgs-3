@@ -1,15 +1,27 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jsoncpp: update and drop old version
-Date: Fri, 03 Feb 2017 16:20:34 +0000
-Message-ID: <22404.c277291558@nixpkgs.nixlore.dev>
-In-Reply-To: <22404@nixpkgs.nixlore.dev>
-References: <22404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 0.9.0.post1 -> 0.9.3
+Date: Fri, 03 Feb 2017 16:24:54 +0000
+Message-ID: <22297.rc99370713@nixpkgs.nixlore.dev>
+In-Reply-To: <22297.patch.34b5c9a4de92@nixpkgs.nixlore.dev>
+References: <22297@nixpkgs.nixlore.dev> <22297.patch.34b5c9a4de92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22404#issuecomment-277291558
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22297#discussion_r99370713
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually platforms was set to all before the 1.7 update. I picked a darwin specific hack from that version thinking it would be enough, but apparently it's not. I'll add that preBuild line before merging then.
+> diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
+> @@ -26,14 +26,14 @@ in {
+> [...]
+> -    version = "0.9.0.post1";
+> +    version = "0.9.3";
+>  
+>      # NOTE: wheel is used due to buildbot circular dependency
+>      format = "wheel";
+>  
+>      src = fetchurl {
+> -      url = "https://pypi.python.org/packages/02/d0/fc56ee27a09498638a47dcc5637ee5412ab7a67bfb4b3ff47e041f3d7b66/${name}-py2-none-any.whl";
+
+you might want to check out the new `pythonPackages.fetchPypi` function.
