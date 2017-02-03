@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hackage2nix: remove swagger2 from the list of broken packages
-Date: Fri, 03 Feb 2017 09:24:48 +0000
-Message-ID: <22379.merged.1486113888@nixpkgs.nixlore.dev>
-In-Reply-To: <22379@nixpkgs.nixlore.dev>
-References: <22379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell-modules: split off nix-specific overrides and common ones
+Date: Fri, 03 Feb 2017 09:27:25 +0000
+Message-ID: <22378.c277202196@nixpkgs.nixlore.dev>
+In-Reply-To: <22378@nixpkgs.nixlore.dev>
+References: <22378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22379
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22378#issuecomment-277202196
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cf376ecf8588ce848e0b563a42886118cda197e.
+Merged to `haskell-updates`. Test builds are running at http://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
