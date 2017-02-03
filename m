@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glusterfs: add service
-Date: Fri, 03 Feb 2017 14:51:55 +0000
-Message-ID: <22225.c277266069@nixpkgs.nixlore.dev>
-In-Reply-To: <22225@nixpkgs.nixlore.dev>
-References: <22225@nixpkgs.nixlore.dev>
+Subject: Re: Update Opera to Eliminate Transparency Errors
+Date: Fri, 03 Feb 2017 14:54:57 +0000
+Message-ID: <22390.c277266892@nixpkgs.nixlore.dev>
+In-Reply-To: <22390@nixpkgs.nixlore.dev>
+References: <22390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22225#issuecomment-277266069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22390#issuecomment-277266892
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking more into glusterfs, I get the impression that you wouldn't ordinarily deploy it on a desktop or anywhere with direct access to the external network, so it's not that much of a concern that it runs unconstrained.
+The update has been merged.
