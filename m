@@ -1,12 +1,12 @@
 From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vim-plugins: add vim-highlightedyank
-Date: Fri, 03 Feb 2017 14:35:01 +0000
-Message-ID: <22405.patch.127c299efced@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vim-plugins: add vim-scala
+Date: Fri, 03 Feb 2017 14:35:02 +0000
+Message-ID: <22405.patch.b017334b46c7@nixpkgs.nixlore.dev>
 In-Reply-To: <22405@nixpkgs.nixlore.dev>
 References: <22405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22405/commits/127c299efcedb7e2b4e8d7240fbcf718e05eed5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22405/commits/b017334b46c7addf83c9935af4f98cdc56d14534
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,36 +18,36 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 1b6369d87d91..2ed082f04649 100644
+index 2ed082f04649..85a28e8f3eef 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -281,6 +281,17 @@ rec {
-     sourceRoot = ".";
+@@ -552,6 +552,17 @@ rec {
+ 
    };
  
-+  vim-highlightedyank = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-+    name = "vim-highlightedyank-2017-01-04";
++  vim-scala = buildVimPluginFrom2Nix { # created by nix#NixDerivation
++    name = "vim-scala-2016-08-02";
 +    src = fetchgit {
-+      url = "git://github.com/machakann/vim-highlightedyank";
-+      rev = "17327fd1072ac15a30f596a2fc0b6cef122e0640";
-+      sha256 = "08rc1br8npvkxxh3jn9hmn4yh4nlxy04c8nwyrnpndhw05kca33a";
++      url = "git://github.com/derekwyatt/vim-scala";
++      rev = "a6a350f7c632d0e640b57f9dcc7e123409a7bcd7";
++      sha256 = "108c5h02vcb3pnr3si8dhwq3mv2pj5d83mj1ljxdk9595xv8j2rp";
 +    };
 +    dependencies = [];
 +
 +  };
 +
-   alchemist-vim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
-     name = "alchemist.vim-2017-01-02";
+   vim-jade = buildVimPluginFrom2Nix { # created by nix#NixDerivation
+     name = "vim-jade-2016-10-31";
      src = fetchgit {
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 4be4c0a97228..2abf59efb664 100644
+index 2abf59efb664..82df05dc04a6 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -75,6 +75,7 @@
- "github:lokaltog/vim-easymotion"
- "github:luochen1990/rainbow"
- "github:lyokha/vim-xkbswitch"
-+"github:machakann/vim-highlightedyank"
- "github:mhinz/vim-startify"
- "github:mkasa/lushtags"
- "github:mpickering/hlint-refactor-vim"
+@@ -36,6 +36,7 @@
+ "github:ctjhoa/spacevim"
+ "github:ctrlpvim/ctrlp.vim"
+ "github:derekelkins/agda-vim"
++"github:derekwyatt/vim-scala"
+ "github:digitaltoad/vim-jade"
+ "github:dracula/vim"
+ "github:eagletmt/neco-ghc"
