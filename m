@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: 9.0 -> 10.0
-Date: Thu, 02 Feb 2017 23:55:41 +0000
-Message-ID: <22398.c277123480@nixpkgs.nixlore.dev>
-In-Reply-To: <22398@nixpkgs.nixlore.dev>
-References: <22398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogebra: 5.0.271.0 -> 5-0-320-0
+Date: Fri, 03 Feb 2017 00:13:08 +0000
+Message-ID: <22231.merged.1486080788@nixpkgs.nixlore.dev>
+In-Reply-To: <22231@nixpkgs.nixlore.dev>
+References: <22231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22398#issuecomment-277123480
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22231
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MP2E, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @matthewbauer and @wkennington to be potential reviewers.
+Merged into master as 2b961075ae93c24bc94ade0fb9728daac96567c3.
