@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: fix build and execution on PaX.
-Date: Fri, 03 Feb 2017 16:26:51 +0000
-Message-ID: <22347.merged.1486139211@nixpkgs.nixlore.dev>
-In-Reply-To: <22347@nixpkgs.nixlore.dev>
-References: <22347@nixpkgs.nixlore.dev>
+Subject: Re: Xmonad: Cannot use xmonad-contrib on NixOS.
+Date: Fri, 03 Feb 2017 16:43:33 +0000
+Message-ID: <22381.c277297714@nixpkgs.nixlore.dev>
+In-Reply-To: <22381@nixpkgs.nixlore.dev>
+References: <22381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22347
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22381#issuecomment-277297714
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cc9aaccdd7765db4ab72f9d2ae507944036fe38.
+Anyway, this should work (even with duplication of contrib/extras with option); at least it works for me. No instant idea what goes wrong; try cleaning `~/.xmonad` maybe (from object files and such)? Shouldn't be needed but who knows...
