@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.4.6 -> 0.4.8
-Date: Fri, 03 Feb 2017 11:35:13 +0000
-Message-ID: <21865.c277227081@nixpkgs.nixlore.dev>
-In-Reply-To: <21865@nixpkgs.nixlore.dev>
-References: <21865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] DNSChain: fix broken package and improve service
+Date: Fri, 03 Feb 2017 18:14:57 +0000
+Message-ID: <22041.c277320794@nixpkgs.nixlore.dev>
+In-Reply-To: <22041@nixpkgs.nixlore.dev>
+References: <22041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21865#issuecomment-277227081
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22041#issuecomment-277320794
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry to revive this after merge, but I just found out this fails to build for me with sandboxing enabled. It tries to download jsoncpp during build phase. @dbrock, maybe we're testing under different conditions? Can you verify? Thanks!
+@grahamc Would you mind investigating the issue ? This is a split PR, and this one needs to be merged before #21999. I confirm that it also works for me.
