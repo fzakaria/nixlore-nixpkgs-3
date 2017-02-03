@@ -1,22 +1,35 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Add vim plugins
-Date: Fri, 03 Feb 2017 22:01:52 +0000
-Message-ID: <22405.rc99431743@nixpkgs.nixlore.dev>
-In-Reply-To: <22405.rc99420497@nixpkgs.nixlore.dev>
-References: <22405@nixpkgs.nixlore.dev> <22405.rc99420497@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nodePackages: Add tern
+Date: Fri, 03 Feb 2017 22:03:42 +0000
+Message-ID: <22418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22405#discussion_r99431743
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22418
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -29806,6 +29806,23 @@ EOF
->      '';
->    };
->  
-> +  neovim-remote = buildPythonPackage rec {
+###### Motivation for this change
 
-Moved in #22417.  Thanks for the feedback.
+Add tern to nodePackages
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22418
+base-commit: 9e299acf873285e30008588ac3e21cda12f865fb
