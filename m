@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: 1.0.26.0 -> 1.0.39.1
-Date: Fri, 03 Feb 2017 03:26:43 +0000
-Message-ID: <22284.c277155434@nixpkgs.nixlore.dev>
-In-Reply-To: <22284@nixpkgs.nixlore.dev>
-References: <22284@nixpkgs.nixlore.dev>
+Subject: Re: Xmonad: Cannot use xmonad-contrib on NixOS.
+Date: Fri, 03 Feb 2017 04:59:52 +0000
+Message-ID: <22381.c277165148@nixpkgs.nixlore.dev>
+In-Reply-To: <22381@nixpkgs.nixlore.dev>
+References: <22381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22284#issuecomment-277155434
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22381#issuecomment-277165148
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's great.  Thanks for taking care of it.
+Doing `enableContribAndExtras` should be enough - you don't need the explicit `extraPackages` configuration.
