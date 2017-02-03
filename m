@@ -1,23 +1,15 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "jekor" <jekor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 41.0.2353.56 -> 42.0.2393.517
-Date: Fri, 03 Feb 2017 02:01:50 +0000
-Message-ID: <22391.rc99264625@nixpkgs.nixlore.dev>
-In-Reply-To: <22391.rc99257900@nixpkgs.nixlore.dev>
-References: <22391@nixpkgs.nixlore.dev> <22391.rc99257900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-vm-tools: build vmhgfs-fuse
+Date: Fri, 03 Feb 2017 02:27:29 +0000
+Message-ID: <22364.c277147958@nixpkgs.nixlore.dev>
+In-Reply-To: <22364@nixpkgs.nixlore.dev>
+References: <22364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22391#discussion_r99264625
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22364#issuecomment-277147958
+X-GitHub-Login: jekor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-> @@ -94,7 +96,7 @@ in stdenv.mkDerivation {
->      else if stdenv.system == "x86_64-linux" then
->        fetchurl {
->          url = "${mirror}/${version}/linux/opera-stable_${version}_amd64.deb";
-> -        sha256 = "1f3slbydxkk15banjbm7d8602l3vxy834ijsdqpyj0ckc5mw0g9y";
-> +        sha256 = "04yklvxprl7kcnl43fmvk1qfj5ifvivj715n26ylzcf29pvcy1mp";
-
-@joachifm oh, thank you! fixed.
+The module was not being built previously (`--without-kernel-modules` in the configure flags) and that hasn't changed, if that's what you're asking.
