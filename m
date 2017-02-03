@@ -1,15 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: pull kubernetes into PATH and 0.15.0 -> 0.16.0
-Date: Fri, 03 Feb 2017 18:57:45 +0000
-Message-ID: <22329.merged.1486148265@nixpkgs.nixlore.dev>
-In-Reply-To: <22329@nixpkgs.nixlore.dev>
-References: <22329@nixpkgs.nixlore.dev>
+Subject: /tmp has wrong permissions on install
+Date: Fri, 03 Feb 2017 18:59:42 +0000
+Message-ID: <22413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22329
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22413
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50f1d8d2fafe84d0af9f1568275b82663f9b196f.
+## Issue description
+
+My /tmp was set to be root writable only after install, which broke a lot of things. I assume that's because I had created the tmp folder myself as root before running nixos-install while creating a btrfs subvolume hierarchy for the install. 
+
+https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/nixos/modules/installer/tools/nixos-install.sh#L93 apparently creates, but if's already there I think the permission doesn't change
+
+### Steps to reproduce
+
+Run the unstable usb installer.
+Format a partition as btrfs, and create subvolumes, including /tmp as root.
+Finish installing.
+Try running things that use /tmp as user, for example lxqt's menu or pulseaudio.
+
+## Technical details
+
+* System: 17.03pre99759.f66d782 (Gorilla)  - same version installer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22413
