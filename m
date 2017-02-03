@@ -1,43 +1,36 @@
-From: "Tadas Barzdzius" <tadas@barzdzius.lt>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] racerd: 2016-08-23 -> 2016-12-24
-Date: Fri, 03 Feb 2017 13:55:17 +0000
-Message-ID: <22403.patch.5ba2afe9ba80@nixpkgs.nixlore.dev>
-In-Reply-To: <22403@nixpkgs.nixlore.dev>
-References: <22403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jsoncpp: update and drop old version
+Date: Fri, 03 Feb 2017 14:04:00 +0000
+Message-ID: <22404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22403/commits/5ba2afe9ba80342c794727d1cd20eaf84aa1ae67
-X-GitHub-Login: retrry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22404
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/racerd/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+In https://github.com/NixOS/nixpkgs/pull/16600 jsoncpp 1.6.5 was moved to jsoncpp_1_6_5 and 1.7.x was set as default, but no package was changed to keep using 1.6.5, so I guess it's safe to remove it.
+@artuuge, @ttuegel any objections?
 
-diff --git a/pkgs/development/tools/rust/racerd/default.nix b/pkgs/development/tools/rust/racerd/default.nix
-index e5d275ec1f52..95f014cc2d70 100644
---- a/pkgs/development/tools/rust/racerd/default.nix
-+++ b/pkgs/development/tools/rust/racerd/default.nix
-@@ -4,16 +4,16 @@ with rustPlatform;
- 
- buildRustPackage rec {
-   name = "racerd-${version}";
--  version = "2016-08-23";
-+  version = "2016-12-24";
-   src = fetchgit {
-     url = "git://github.com/jwilm/racerd.git";
--    rev = "5d685ed26ba812a1afe892a8c0d12eb6abbeeb3d";
--    sha256 = "1ww96nc00l8p28rnln31n92x0mp2p5jnaqh2nwc8xi3r559p1y5i";
-+    rev = "dc090ea11d550cd513416d21227d558dbfd2fcb6";
-+    sha256 = "0jfryb1b32m6bn620gd7y670cfipaswj1cppzkybm4xg6abqh07b";
-   };
- 
-   doCheck = false;
- 
--  depsSha256 = "13vkabr6bbl2nairxpn3lhqxcr3larasjk03r4hzrn7ff7sy40h2";
-+  depsSha256 = "1vv6fyisi11bcajxkq3ihpl59yh504xmnsr222zj15hmivn0jwf2";
- 
-   buildInputs = [ makeWrapper ];
- 
+I also updated it to 1.8.0, all deps seem to build just fine.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22404
+base-commit: 9e299acf873285e30008588ac3e21cda12f865fb
