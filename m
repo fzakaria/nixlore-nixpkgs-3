@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squirrel-sql: init at 3.7.1
-Date: Sat, 04 Feb 2017 07:41:32 +0000
-Message-ID: <22426.rc99461891@nixpkgs.nixlore.dev>
-In-Reply-To: <22426.rc99461400@nixpkgs.nixlore.dev>
-References: <22426@nixpkgs.nixlore.dev> <22426.rc99461400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glusterfs: add service
+Date: Sat, 04 Feb 2017 09:30:42 +0000
+Message-ID: <22225.c277431490@nixpkgs.nixlore.dev>
+In-Reply-To: <22225@nixpkgs.nixlore.dev>
+References: <22225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22426#discussion_r99461891
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22225#issuecomment-277431490
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/database/squirrel-sql/default.nix b/pkgs/development/tools/database/squirrel-sql/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +    icon = "squirrel-sql";
-> +  };
-> +
-> +  meta = {
-> +    description = "Universal SQL Client";
-> +    homepage = http://squirrel-sql.sourceforge.net/;
-> +    license = stdenv.lib.licenses.lgpl21;
-> +    platforms = [ "i686-linux" "x86_64-linux" ];
+I did some digging and I couldn't get gluster running as non root. The main reason as stated [here](http://lists.gluster.org/pipermail/gluster-users/2009-September/003075.html) is that gluster uses the underlying filesystem to store ACL etc. So it needs to be able to create and delete files as any user.
 
-unix would have been also possible.
+Further it is also required to disable the firewall or at least open a port range as gluster doesn't only use some fixed ports.
