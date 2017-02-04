@@ -1,33 +1,38 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kernelPackages.spl: 0.6.5.8 -> 0.6.5.9
-Date: Sat, 04 Feb 2017 09:34:36 +0000
-Message-ID: <22428.patch.0ca7e01bed9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxPackages.zfs: 0.6.5.8 -> 0.6.5.9
+Date: Sat, 04 Feb 2017 09:34:37 +0000
+Message-ID: <22428.patch.efd77e06c382@nixpkgs.nixlore.dev>
 In-Reply-To: <22428@nixpkgs.nixlore.dev>
 References: <22428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22428/commits/0ca7e01bed9c4afc2c1404101c352cff1fbbd368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22428/commits/efd77e06c382c811d7d6b474a46ffb358dd9fd14
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/spl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/zfs/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index f4f39451220c..8e0bb935730d 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -62,8 +62,8 @@ in
-   assert buildKernel -> kernel != null;
-   {
-     splStable = common {
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 7fda9b884d81..602031bab732 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -123,12 +123,12 @@ in
+     # to be adapted
+     zfsStable = common {
+       # comment/uncomment if breaking kernel versions are known
+-      incompatibleKernelVersion = "4.9";
++      incompatibleKernelVersion = "4.10";
+ 
 -      version = "0.6.5.8";
--      sha256 = "000yvaccqlkrq15sdz0734fp3lkmx58182cdcfpm4869i0q7rf0s";
 +      version = "0.6.5.9";
-+      sha256 = "15qpx2nhprmk14jgb7yqp9dvfb6i3hhhspi77kvian171b0a6112";
-     };
-     splUnstable = common {
-       version = "0.7.0-rc3";
+ 
+       # this package should point to the latest release.
+-      sha256 = "0qccz1832p3i80qlrrrypypspb9sy9hmpgcfx9vmhnqmkf0yri4a";
++      sha256 = "1m8q39j13k46fn0pw3adq87c20rpkg28llxgv2a90994p4127xh0";
+       extraPatches = [
+         (fetchpatch {
+           url = "https://github.com/Mic92/zfs/compare/zfs-0.6.5.8...nixos-zfs-0.6.5.8.patch";
