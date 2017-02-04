@@ -1,71 +1,35 @@
-From: "xpe" <xpe@users.noreply.github.com>
+From: "despairblue" <despairblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Scala 2.12 requires JRE 8
-Date: Sat, 04 Feb 2017 17:31:59 +0000
-Message-ID: <22439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Spotify: 1.0.47 -> 1.0.48
+Date: Sat, 04 Feb 2017 17:38:44 +0000
+Message-ID: <22440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22439
-X-GitHub-Login: xpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22440
+X-GitHub-Login: despairblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-### Underlying Cause
+The old version is not on spotify's servers anymore, thus installing spotify failed.
 
-Scala 2.12 requires a version 8 JRE or JDK. (Java 7 will not work.) The current scala package does not reflect this dependency on Java 8.
+###### Things done
 
-### Symptom
-
-Running scala fails:
-
-```sh
-% scala
-Exception in thread "main" java.lang.UnsupportedClassVersionError: scala/tools/nsc/MainGenericRunner : Unsupported major.minor version 52.0
-    at java.lang.ClassLoader.findBootstrapClass(Native Method)
-    at java.lang.ClassLoader.findBootstrapClassOrNull(ClassLoader.java:1070)
-    at java.lang.ClassLoader.loadClass(ClassLoader.java:414)
-    at java.lang.ClassLoader.loadClass(ClassLoader.java:412)
-    at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:308)
-    at java.lang.ClassLoader.loadClass(ClassLoader.java:358)
-    at sun.launcher.LauncherHelper.checkAndLoadMain(LauncherHelper.java:482)
-```
-
-The source of the problem is that JAVA_HOME (set by the Nix wrapper script) points to a version 7 JRE. See the source code is https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/scala/default.nix#L24
-
-### Steps to reproduce
-
-```sh
-nix-env -i scala
-scala
-```
-
-## My Workaround
-
-Update `~/.nixpkgs/config.nix` to include:
-
-```
-{
-  packageOverrides = pkgs: {
-    scala = pkgs.scala.override { 
-      jre = pkgs.jre8;
-    };
-  };
-}
-```
-
-After this, `scala` works.
-
-## Recommended Solution
-
-Update the scala Nix package so the above user-level customization is not required.
-
-## Technical details
-
-* System: macOS 10.12.3
-* Nix version: "nix-env (Nix) 1.11.6"
-* Nixpkgs version: "17.03pre100133.a14217e"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22439
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22440
+base-commit: 9e299acf873285e30008588ac3e21cda12f865fb
