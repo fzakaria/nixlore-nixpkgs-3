@@ -1,53 +1,24 @@
-From: "rnhmjoj" <micheleguerinirocco@me.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zimg: 2.3 -> 2.4
-Date: Sat, 04 Feb 2017 18:37:11 +0000
-Message-ID: <22445.patch.4e83364a1df7@nixpkgs.nixlore.dev>
-In-Reply-To: <22445@nixpkgs.nixlore.dev>
-References: <22445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Meta refactor
+Date: Sat, 04 Feb 2017 19:07:49 +0000
+Message-ID: <22277.c277467500@nixpkgs.nixlore.dev>
+In-Reply-To: <22277@nixpkgs.nixlore.dev>
+References: <22277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22445/commits/4e83364a1df7e854d5ad3ffc871422f1f2e5cb27
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#issuecomment-277467500
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zimg/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/development/libraries/zimg/default.nix b/pkgs/development/libraries/zimg/default.nix
-index d1d0735e46d2..7fb14de7951b 100644
---- a/pkgs/development/libraries/zimg/default.nix
-+++ b/pkgs/development/libraries/zimg/default.nix
-@@ -2,22 +2,22 @@
- 
- stdenv.mkDerivation rec{
-   name = "zimg-${version}";
--  version = "2.3";
-+  version = "2.4";
- 
-   src = fetchFromGitHub {
--    owner = "sekrit-twc";
--    repo  = "zimg";
--    rev    = "9cbe9b0de66a690bdd142bae0e656e27c1f50ade";
--    sha256 = "1qj5fr8ghgnyfjzdvgkvplicqsgyp05g3pvsdrg9yivvx32291hp";
-+    owner  = "sekrit-twc";
-+    repo   = "zimg";
-+    rev    = "v${version}";
-+    sha256 = "11pk8a5manr751jhy0xrql57jzab57lwqjxbpd8kvm9m8b51icwq";
-   };
- 
-   buildInputs = [ autoreconfHook ];
- 
-   meta = with stdenv.lib; {
-     description = "Scaling, colorspace conversion and dithering library";
--    homepage = https://github.com/sekrit-twc/zimg;
--    license  = licenses.wtfpl;
--    platforms = platforms.linux; # check upstream issue #52
-+    homepage    = https://github.com/sekrit-twc/zimg;
-+    license     = licenses.wtfpl;
-+    platforms   = platforms.linux; # check upstream issue #52
-     maintainers = with maintainers; [ rnhmjoj ];
-   };
- }
+I suppose I'll have to look at the performance again.  For `nix-env -qa` it seemed OK but eval-release shows a significant performance hit:
+```
+$ time nix-instantiate --eval --strict --show-trace ./maintainers/scripts/eval-release.nix > /dev/null
+36.16user 0.71system 0:24.42elapsed 150%CPU (0avgtext+0avgdata 2578940maxresident)k
+```
+```
+$ time nix-instantiate --eval --strict --show-trace ./maintainers/scripts/eval-release.nix > /dev/null
+46.40user 0.89system 0:32.41elapsed 145%CPU (0avgtext+0avgdata 3273876maxresident)k
+```
+(taken from the `tarball` job; similar to Hydra's evaluation)
