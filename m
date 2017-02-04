@@ -1,17 +1,34 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glusterfs: add service
-Date: Sat, 04 Feb 2017 09:30:42 +0000
-Message-ID: <22225.c277431490@nixpkgs.nixlore.dev>
-In-Reply-To: <22225@nixpkgs.nixlore.dev>
-References: <22225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zfs: 0.6.5.8 -> 0.6.5.9 (linux 4.9 support)
+Date: Sat, 04 Feb 2017 09:34:35 +0000
+Message-ID: <22428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22225#issuecomment-277431490
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22428
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some digging and I couldn't get gluster running as non root. The main reason as stated [here](http://lists.gluster.org/pipermail/gluster-users/2009-September/003075.html) is that gluster uses the underlying filesystem to store ACL etc. So it needs to be able to create and delete files as any user.
+###### Motivation for this change
 
-Further it is also required to disable the firewall or at least open a port range as gluster doesn't only use some fixed ports.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22428
+base-commit: f5db07b158459b00d037a4b6b62cae3db8e2bc13
