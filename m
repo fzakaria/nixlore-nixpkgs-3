@@ -1,34 +1,51 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce: make xfwm optional
-Date: Sat, 04 Feb 2017 12:32:56 +0000
-Message-ID: <22433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce: make xfwm optional
+Date: Sat, 04 Feb 2017 12:32:57 +0000
+Message-ID: <22433.patch.7c27554033b9@nixpkgs.nixlore.dev>
+In-Reply-To: <22433@nixpkgs.nixlore.dev>
+References: <22433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22433/commits/7c27554033b95f3a5bb9796fe457bbfbdcfcb85b
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a hack to deal with #18238. It adds an option to disable xfwm when using xfce (enabled by default). I haven't tested it thoroughly, but it is at least an effective workaround for the issue.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/x11/desktop-managers/xfce.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22433
-base-commit: 4938afdbe6258a810012c7aa5c9de8ce1f5cbf96
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 530468be5f96..37523feb4140 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -41,6 +41,12 @@ in
+           Shell commands executed just before XFCE is started.
+         '';
+       };
++
++      enableXfwm = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Enable the XFWM (default) window manager.";
++      };
+     };
+ 
+   };
+@@ -87,7 +93,6 @@ in
+         pkgs.xfce.xfce4volumed
+         pkgs.xfce.xfce4-screenshooter
+         pkgs.xfce.xfconf
+-        pkgs.xfce.xfwm4
+         # This supplies some "abstract" icons such as
+         # "utilities-terminal" and "accessories-text-editor".
+         pkgs.gnome3.defaultIconTheme
+@@ -99,6 +104,7 @@ in
+         pkgs.xfce.xfce4_appfinder
+         pkgs.xfce.tumbler       # found via dbus
+       ]
++      ++ optional cfg.enableXfwm pkgs.xfce.xfwm4
+       ++ optional config.powerManagement.enable pkgs.xfce.xfce4_power_manager
+       ++ optional config.networking.networkmanager.enable pkgs.networkmanagerapplet
+       ++ optionals (!cfg.noDesktop)
