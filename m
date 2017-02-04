@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electricsheep: 2.6.8 -> 2.7b33
-Date: Sat, 04 Feb 2017 22:08:13 +0000
-Message-ID: <22285.r20157540@nixpkgs.nixlore.dev>
-In-Reply-To: <22285@nixpkgs.nixlore.dev>
-References: <22285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Automated emacs package updates
+Date: Sat, 04 Feb 2017 22:35:41 +0000
+Message-ID: <22449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22285#pullrequestreview-20157540
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22449
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22449
+base-commit: b2343099ab9667108b8dca9d1b3efc056b6ceb4e
