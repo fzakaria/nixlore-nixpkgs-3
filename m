@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce: make xfwm optional
-Date: Sat, 04 Feb 2017 13:23:23 +0000
-Message-ID: <22433.c277445656@nixpkgs.nixlore.dev>
-In-Reply-To: <22433@nixpkgs.nixlore.dev>
-References: <22433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glusterfs: add service
+Date: Sat, 04 Feb 2017 13:32:45 +0000
+Message-ID: <22225.c277446131@nixpkgs.nixlore.dev>
+In-Reply-To: <22225@nixpkgs.nixlore.dev>
+References: <22225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22433#issuecomment-277445656
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22225#issuecomment-277446131
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW I have just added xmonad to application autostart in `xfce4-session-settings` -- then `xfce` (not `xfce+xmonad`) works good for me.
+I see. If it needs root only to perform file operations as any user, it ought to be possible to limit the capabilities somewhat at least, but, again, only bother if it's likely to be deployed on anything but a dedicated closed-off system.
