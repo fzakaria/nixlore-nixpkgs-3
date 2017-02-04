@@ -1,27 +1,40 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] illum: init at 0.4
-Date: Sat, 04 Feb 2017 17:00:18 +0000
-Message-ID: <22175.rc99470321@nixpkgs.nixlore.dev>
-In-Reply-To: <22175.rc99467419@nixpkgs.nixlore.dev>
-References: <22175@nixpkgs.nixlore.dev> <22175.rc99467419@nixpkgs.nixlore.dev>
+Subject: uptimed: No database
+Date: Sat, 04 Feb 2017 17:09:58 +0000
+Message-ID: <22437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22175#discussion_r99470321
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22437
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/illum/default.nix b/pkgs/tools/system/illum/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    rev = "48ce8631346b1c88a901a8e4fa5fa7e8ffe8e418";
-> +    sha256 = "05v3hz7n6b1mlhc6zqijblh1vpl0ja1y8y0lafw7mjdz03wxhfdb";
-> +  };
-> +
-> +  buildInputs = [ bash pkgconfig ninja libevdev libev ];
-> +
-> +  configurePhase = ''
-> +    bash ./configure
+## Issue description
 
-Hm, I see. Sounds like an impurity issue (if travis runs on ubuntu, `/bin/sh` is `dash`, I think). You could either patch the shebang of `configure` (e.g., using the `patchShebangs` helper in `preConfigure`) or leave it as is; `bash` ought to be available in the build environment without adding it to the build inputs, at any rate.
+Despite beeing installed for a few days now:
+
+```bash
+$ uprecords 
+uptimed: no useable database found.
+     #               Uptime | System                                     Boot up
+----------------------------+---------------------------------------------------
+->   1     0 days, 08:10:27 | Linux 4.9.5               Sat Feb  4 09:57:36 2017
+----------------------------+---------------------------------------------------
+NewRec     0 days, 08:10:26 | since                     Sat Feb  4 09:57:36 2017
+    up     0 days, 08:10:27 | since                     Sat Feb  4 09:57:36 2017
+  down     0 days, 00:00:00 | since                     Sat Feb  4 09:57:36 2017
+   %up              100.000 | since                     Sat Feb  4 09:57:36 2017
+```
+
+it seems like the uptimed service does not find its database properly and prints just the current uptime.
+I _guess_ this is because the database file gets recreated every boot. But that's only a shot into the blue guess.
+
+## Technical details
+
+* System: 17.03pre99626.f1ba2c8 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: "17.03pre99626.f1ba2c8"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22437
