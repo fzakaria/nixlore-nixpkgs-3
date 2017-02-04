@@ -1,27 +1,27 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] electricsheep: 2.6.8 -> 2.7b33
-Date: Sat, 04 Feb 2017 22:04:18 +0000
-Message-ID: <22285.rc99476209@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2017 22:04:24 +0000
+Message-ID: <22285.rc99476210@nixpkgs.nixlore.dev>
 In-Reply-To: <22285.patch.17d74c491214@nixpkgs.nixlore.dev>
 References: <22285@nixpkgs.nixlore.dev> <22285.patch.17d74c491214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22285#discussion_r99476209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22285#discussion_r99476210
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/screensavers/electricsheep/default.nix b/pkgs/misc/screensavers/electricsheep/default.nix
-> @@ -1,22 +1,38 @@
+> diff --git a/pkgs/tools/graphics/flam3/default.nix b/pkgs/tools/graphics/flam3/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
+> +  };
+> +
+> +  buildInputs = with pkgs; [
+> +    zlib libpng libxml2 libjpeg
 > +  ];
 > +
-> +  preBuild = ''
-> +    sed -i 's|/usr|$out|' Makefile
-> +  '';
-> +
 > +  meta = with stdenv.lib; {
-> +    description = "Electric Sheep, a distributed screen saver for evolving artificial organisms.";
+> +    description = "Cosmic recursive fractal flames.";
 
 Descriptions should not end with a period.
