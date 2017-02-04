@@ -1,38 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.zfs: 0.6.5.8 -> 0.6.5.9
-Date: Sat, 04 Feb 2017 09:34:37 +0000
-Message-ID: <22428.patch.efd77e06c382@nixpkgs.nixlore.dev>
-In-Reply-To: <22428@nixpkgs.nixlore.dev>
-References: <22428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bumblebee service: Fix type error when pmMethod = "bbswitch"
+Date: Sat, 04 Feb 2017 09:45:38 +0000
+Message-ID: <22429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22428/commits/efd77e06c382c811d7d6b474a46ffb358dd9fd14
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22429
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/zfs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+nixos-rebuild switch was broken in nixos-unstable when `hardware.bumblebee.pmMethod = "bbswitch";`
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 7fda9b884d81..602031bab732 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -123,12 +123,12 @@ in
-     # to be adapted
-     zfsStable = common {
-       # comment/uncomment if breaking kernel versions are known
--      incompatibleKernelVersion = "4.9";
-+      incompatibleKernelVersion = "4.10";
- 
--      version = "0.6.5.8";
-+      version = "0.6.5.9";
- 
-       # this package should point to the latest release.
--      sha256 = "0qccz1832p3i80qlrrrypypspb9sy9hmpgcfx9vmhnqmkf0yri4a";
-+      sha256 = "1m8q39j13k46fn0pw3adq87c20rpkg28llxgv2a90994p4127xh0";
-       extraPatches = [
-         (fetchpatch {
-           url = "https://github.com/Mic92/zfs/compare/zfs-0.6.5.8...nixos-zfs-0.6.5.8.patch";
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22429
+base-commit: f5db07b158459b00d037a4b6b62cae3db8e2bc13
