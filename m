@@ -1,34 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zfs: 0.6.5.8 -> 0.6.5.9 (linux 4.9 support)
-Date: Sat, 04 Feb 2017 09:34:35 +0000
-Message-ID: <22428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs: 0.6.5.8 -> 0.6.5.9 (linux 4.9 support)
+Date: Sat, 04 Feb 2017 09:34:36 +0000
+Message-ID: <22428.c277431656@nixpkgs.nixlore.dev>
+In-Reply-To: <22428@nixpkgs.nixlore.dev>
+References: <22428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22428
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22428#issuecomment-277431656
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22428
-base-commit: f5db07b158459b00d037a4b6b62cae3db8e2bc13
+@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @fpletz and @globin to be potential reviewers.
