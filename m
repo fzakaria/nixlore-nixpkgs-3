@@ -1,10 +1,12 @@
-From: "jgertm" <jgertm@users.noreply.github.com>
+From: "Tim Jaeger" <jger.tm@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gogs: fix error on push
-Date: Sat, 04 Feb 2017 11:20:02 +0000
-Message-ID: <22430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gogs: fix error on push
+Date: Sat, 04 Feb 2017 11:20:03 +0000
+Message-ID: <22430.patch.83241c091dae@nixpkgs.nixlore.dev>
+In-Reply-To: <22430@nixpkgs.nixlore.dev>
+References: <22430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22430/commits/83241c091daec71b1848978a4886e5f8da0f268f
 X-GitHub-Login: jgertm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Pushing to gogs only works if the `gogs` user's shell is `bash`. For error and
 solution, refer to [this SO thread](http://stackoverflow.com/a/22315659)
-
-###### Motivation for this change
-- couldn't push a repository to a gogs service I just enabled
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gogs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22430
-base-commit: d7bc73350766bdfc6aa2766fbe20858cc33dbb03
+diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
+index 09e5c4fe1ff1..ca8fc06e4835 100644
+--- a/nixos/modules/services/misc/gogs.nix
++++ b/nixos/modules/services/misc/gogs.nix
+@@ -208,6 +208,7 @@ in
+         group = "gogs";
+         home = cfg.stateDir;
+         createHome = true;
++        shell = pkgs.bash;
+       };
+       extraGroups.gogs.gid = config.ids.gids.gogs;
+     };
