@@ -1,13 +1,13 @@
-From: "dancek" <dancek@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] illum: init at 0.4
-Date: Sat, 04 Feb 2017 16:49:16 +0000
-Message-ID: <22175.rc99470112@nixpkgs.nixlore.dev>
+Date: Sat, 04 Feb 2017 17:00:18 +0000
+Message-ID: <22175.rc99470321@nixpkgs.nixlore.dev>
 In-Reply-To: <22175.rc99467419@nixpkgs.nixlore.dev>
 References: <22175@nixpkgs.nixlore.dev> <22175.rc99467419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22175#discussion_r99470112
-X-GitHub-Login: dancek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22175#discussion_r99470321
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  configurePhase = ''
 > +    bash ./configure
 
-Earlier Travis builds failed on the line `set -eu -o pipefail` of the configure script, claiming pipefail is an invalid option. Pipefail is a bash extension, been around since bash 3 (2004). Therefore I assumed Travis builds with a POSIX shell (dash or such).
-
-Is there a way to make Travis builds succeed while not explicitly running with bash?
+Hm, I see. Sounds like an impurity issue (if travis runs on ubuntu, `/bin/sh` is `dash`, I think). You could either patch the shebang of `configure` (e.g., using the `patchShebangs` helper in `preConfigure`) or leave it as is; `bash` ought to be available in the build environment without adding it to the build inputs, at any rate.
