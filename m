@@ -1,27 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: init at 3.1
-Date: Sat, 04 Feb 2017 03:23:57 +0000
-Message-ID: <22098.rc99457867@nixpkgs.nixlore.dev>
-In-Reply-To: <22098.patch.ecae31a50cf1@nixpkgs.nixlore.dev>
-References: <22098@nixpkgs.nixlore.dev> <22098.patch.ecae31a50cf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squirrel-sql: init at 3.7.1
+Date: Sat, 04 Feb 2017 03:42:27 +0000
+Message-ID: <22426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22098#discussion_r99457867
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22426
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/default.nix b/pkgs/development/compilers/swift/default.nix
-> @@ -0,0 +1,251 @@
-> [...]
-> +    cp -r ${sources.llvm} llvm
-> +    cp -r ${sources.compilerrt} compiler-rt
-> +    cp -r ${sources.cmark} cmark
-> +    cp -r ${sources.lldb} lldb
-> +    cp -r ${sources.llbuild} llbuild
-> +    cp -r ${sources.pm} swiftpm
-> +    cp -r ${sources.xctest} swift-corelibs-xctest
-> +    cp -r ${sources.foundation} swift-corelibs-foundation
+###### Motivation for this change
 
-Does the build automatically build all this stuff? I'm surprised to see these going in.
+SQuirreL SQL is a powerful SQL client, and it would be great to have it available in Nixpkgs.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22426
+base-commit: 39064f1218f130acfc1e2e7c9906156e2d5dd5ec
