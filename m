@@ -1,15 +1,19 @@
-From: "pikajude" <pikajude@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use case for wine64 vs winewow?
-Date: Sun, 05 Feb 2017 20:43:36 +0000
-Message-ID: <21913.c277547682@nixpkgs.nixlore.dev>
-In-Reply-To: <21913@nixpkgs.nixlore.dev>
-References: <21913@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.gi-pangocairo fails to build
+Date: Sun, 05 Feb 2017 22:19:52 +0000
+Message-ID: <21993.c277554620@nixpkgs.nixlore.dev>
+In-Reply-To: <21993@nixpkgs.nixlore.dev>
+References: <21993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21913#issuecomment-277547682
-X-GitHub-Login: pikajude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993#issuecomment-277554620
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But wineWow can run 64 bit apps, right? Is 64-bit only wine necessary here?
+You probably have to change the definition of `pkgConfigs` to
+
+    Set.map (over (localName . ident) ("system-"++)) (pkgs ["foo","bar"])
+
+to avoid the name collision with the Haskell packages. Then refer to the system packages as `system-pango` etc. in `txt`.
