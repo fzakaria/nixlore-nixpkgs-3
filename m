@@ -1,35 +1,40 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wp-cli: 1.0.0 -> 1.1.0
-Date: Sun, 05 Feb 2017 03:40:39 +0000
-Message-ID: <22456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wp-cli: 1.0.0 -> 1.1.0
+Date: Sun, 05 Feb 2017 03:40:40 +0000
+Message-ID: <22456.patch.fc545322526f@nixpkgs.nixlore.dev>
+In-Reply-To: <22456@nixpkgs.nixlore.dev>
+References: <22456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22456/commits/fc545322526f67771da21c9ec5978ec1cdad7412
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Works fine here.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/wp-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22456
-base-commit: f9c684e1528c6e595580f4c6cdb3d6f22ae6a2e4
+diff --git a/pkgs/development/tools/wp-cli/default.nix b/pkgs/development/tools/wp-cli/default.nix
+index 6a9d56573e2e..c52f2553e3d6 100644
+--- a/pkgs/development/tools/wp-cli/default.nix
++++ b/pkgs/development/tools/wp-cli/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, lib, fetchurl, php }:
+ 
+ let
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   bin  = "bin/wp";
+   ini  = "etc/php/wp-cli.ini";
+@@ -17,7 +17,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url    = "https://github.com/wp-cli/wp-cli/releases/download/v${version}/${name}.phar";
+-    sha256 = "06a80fz9na9arjdpmnislwr0121kkg11kxfqmac0axa9vkv9fjcp";
++    sha256 = "08b2lzc8fa9f5xldbdza6x3lg6jsp3wfwpyy187gxqw5pmqp11xc";
+   };
+ 
+   buildCommand = ''
