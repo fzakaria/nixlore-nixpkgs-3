@@ -1,48 +1,90 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bluez4: reintroduce to nixpkgs
-Date: Sun, 05 Feb 2017 12:35:58 +0000
-Message-ID: <22464.patch.e0283e11164e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] bluez service: use upstream units
+Date: Sun, 05 Feb 2017 12:35:59 +0000
+Message-ID: <22464.patch.d6e63ece7e37@nixpkgs.nixlore.dev>
 In-Reply-To: <22464@nixpkgs.nixlore.dev>
 References: <22464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22464/commits/e0283e11164e9a7b4fa651fdccc90442529164cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22464/commits/d6e63ece7e37cb5af5daeccd489d9e5df8ef27f1
 X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's still needed by KDE4. It was there, just unreferenced from all-packages.
 ---
- pkgs/os-specific/linux/bluez/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix          | 2 ++
- 2 files changed, 4 insertions(+), 2 deletions(-)
+ nixos/modules/services/hardware/bluetooth.nix | 51 ++++++-------------
+ 1 file changed, 15 insertions(+), 36 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index 9943a1de6d4b..d0a875516fa3 100644
---- a/pkgs/os-specific/linux/bluez/default.nix
-+++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -5,8 +5,8 @@ assert stdenv.isLinux;
+diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+index 2c271b328179..f6cf2d01d809 100644
+--- a/nixos/modules/services/hardware/bluetooth.nix
++++ b/nixos/modules/services/hardware/bluetooth.nix
+@@ -2,41 +2,9 @@
  
+ with lib;
  let
-   inherit (pythonPackages) python;
--  pythonpath = "${pythonPackages.dbus}/lib/${python.libPrefix}/site-packages:"
--    + "${pythonPackages.pygobject}/lib/${python.libPrefix}/site-packages";
-+  pythonpath = "${pythonPackages.dbus-python}/lib/${python.libPrefix}/site-packages:"
-+    + "${pythonPackages.pygobject2}/lib/${python.libPrefix}/site-packages";
- in stdenv.mkDerivation rec {
-   name = "bluez-4.101";
-    
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cb563c749b43..5a28aa5ea909 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10861,6 +10861,8 @@ with pkgs;
+-    bluez-bluetooth = if config.services.xserver.desktopManager.kde4.enable then pkgs.bluez else pkgs.bluez5;
+-
+-    configBluez = {
+-        description = "Bluetooth Service";
+-        serviceConfig = {
+-          Type = "dbus";
+-          BusName = "org.bluez";
+-          ExecStart = "${getBin bluez-bluetooth}/bin/bluetoothd -n";
+-        };
+-        wantedBy = [ "bluetooth.target" ];
+-    };
+-
+-    configBluez5 =  {
+-        description = "Bluetooth Service";
+-        serviceConfig = {
+-          Type = "dbus";
+-          BusName = "org.bluez";
+-          ExecStart = "${getBin bluez-bluetooth}/bin/bluetoothd -n";
+-          NotifyAccess="main";
+-          CapabilityBoundingSet="CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
+-          LimitNPROC=1;
+-        };
+-        wantedBy = [ "bluetooth.target" ];
+-    };
++  isBluez4 = config.services.xserver.desktopManager.kde4.enable;
++  bluez-bluetooth = if isBluez4 then pkgs.bluez4 else pkgs.bluez;
  
-   bluez5 = callPackage ../os-specific/linux/bluez/bluez5.nix { };
+-    obexConfig = {
+-        description = "Bluetooth OBEX service";
+-        serviceConfig = {
+-          Type = "dbus";
+-          BusName = "org.bluez.obex";
+-          ExecStart = "${getBin bluez-bluetooth}/bin/obexd";
+-        };
+-    };
+-
+-    bluezConfig = if config.services.xserver.desktopManager.kde4.enable then configBluez else configBluez5;
+ in
  
-+  bluez4 = callPackage ../os-specific/linux/bluez { };
+ {
+@@ -58,10 +26,21 @@ in
+   config = mkIf config.hardware.bluetooth.enable {
+ 
+     environment.systemPackages = [ bluez-bluetooth pkgs.openobex pkgs.obexftp ];
 +
-   # Needed for LibreOffice
-   bluez5_28 = lowPrio (callPackage ../os-specific/linux/bluez/bluez5_28.nix { });
+     services.udev.packages = [ bluez-bluetooth ];
++
+     services.dbus.packages = [ bluez-bluetooth ];
+-    systemd.services."dbus-org.bluez" = bluezConfig;
+-    systemd.services."dbus-org.bluez.obex" = obexConfig;
++
++    systemd.packages = [ bluez-bluetooth ];
++
++    systemd.services.bluetooth = {
++      wantedBy = [ "bluetooth.target" ];
++      aliases = [ "dbus-org.bluez.service" ];
++    };
++
++    systemd.user.services.obex = mkIf (!isBluez4) {
++      aliases = [ "dbus-org.bluez.obex.service" ];
++    };
+ 
+   };
  
