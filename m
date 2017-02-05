@@ -1,37 +1,34 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansicolor: init at 0.2.4
-Date: Sun, 05 Feb 2017 12:35:49 +0000
-Message-ID: <22462.rc99488180@nixpkgs.nixlore.dev>
-In-Reply-To: <22462.patch.102e4eed6f82@nixpkgs.nixlore.dev>
-References: <22462@nixpkgs.nixlore.dev> <22462.patch.102e4eed6f82@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wuzz: init at 2017-02-05
+Date: Sun, 05 Feb 2017 12:35:56 +0000
+Message-ID: <22464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22462#discussion_r99488180
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22464
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -152,6 +152,32 @@ in {
->      };
->    };
->  
-> +  ansicolor = buildPythonPackage rec {
-> +    name = "ansicolor-${version}";
-> +    version = "0.2.4";
-> +
-> +    src = pkgs.fetchurl{
+###### Motivation for this change
 
-Better to replace with `fetchFromGitHub`. 
 
-```nix
-fetchFromGitHub {
-  owner = "numerodix";
-  repo = "ansicolor";
-  rev = version;
-  sha256 = "...";
-}
-```
+###### Things done
 
-Also, the package is available on pypi, so it might be preferred.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22464
+base-commit: 1afab98842dffa30436bbf04c1c6abcee31e38e1
