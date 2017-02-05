@@ -1,19 +1,20 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Export haskellSrc2nix, hackage2nix. Prefer local builds. Name arg optional.
-Date: Sun, 05 Feb 2017 21:30:35 +0000
-Message-ID: <22471.c277551087@nixpkgs.nixlore.dev>
-In-Reply-To: <22471@nixpkgs.nixlore.dev>
-References: <22471@nixpkgs.nixlore.dev>
+Subject: Re: chromiumSuidSandbox does not work for (non-free) Chrome
+Date: Sun, 05 Feb 2017 21:39:23 +0000
+Message-ID: <22422.c277551772@nixpkgs.nixlore.dev>
+In-Reply-To: <22422@nixpkgs.nixlore.dev>
+References: <22422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22471#issuecomment-277551087
-X-GitHub-Login: k0001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22422#issuecomment-277551772
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti good points, and I agree that there are some naming issues, and we should definitely avoid name collisions. `nixFromHackage` and `nixFromCabal` maybe (c.f., `builtins.fromJSON`)?  
+I remembered that I'd already fixed exactly this problem for Unity3D. I don't have motivation to fix this for Chrome but one needs to do this:
 
-I think these functions are useful, though. I've used variants of the one currently called `haskellSrc2nix` in many of my Haskell projects, and it would be nice if it was exported here so that I don't have to redefine it over and over again. 
+1. Make `pkgs/development/tools/unity3d/unity-nosuid.c` a separate package (for reusing);
+2. Add it to `LD_PRELOAD` in Chrome Bash wrapper.
 
-I can take a stab at those changes, if you care to share  your concerns with me.
+Should be a good first bug; let's mark it as such.
