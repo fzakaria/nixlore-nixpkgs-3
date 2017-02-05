@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 2.3.1 -> 2.5.0
-Date: Sun, 05 Feb 2017 17:30:47 +0000
-Message-ID: <22447.r20173945@nixpkgs.nixlore.dev>
-In-Reply-To: <22447@nixpkgs.nixlore.dev>
-References: <22447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update docker compose
+Date: Sun, 05 Feb 2017 17:41:33 +0000
+Message-ID: <22201.c277535305@nixpkgs.nixlore.dev>
+In-Reply-To: <22201@nixpkgs.nixlore.dev>
+References: <22201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22447#pullrequestreview-20173945
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22201#issuecomment-277535305
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+@vdemeester thanks for reporting it! It seems like `requests` has been updated in the same time frame. Fixed it in ffb91cc6975127e9ddd073778b105189e52de28a
