@@ -1,19 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ianml" <ianml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freerdp: 20160909 -> 20170201 and rename freerdpStable to freerdp_legacy
-Date: Sun, 05 Feb 2017 00:17:53 +0000
-Message-ID: <22432.c277487923@nixpkgs.nixlore.dev>
-In-Reply-To: <22432@nixpkgs.nixlore.dev>
-References: <22432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emboss: 6.0.1 -> 6.6.0
+Date: Sun, 05 Feb 2017 00:19:46 +0000
+Message-ID: <22451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22432#issuecomment-277487923
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22451
+X-GitHub-Login: ianml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For example,
-```
-libweston/compositor-rdp.c: In function 'rdp_peer_context_new':
-libweston/compositor-rdp.c:621:53: error: 'RDP_PIXEL_FORMAT_B8G8R8A8' undeclared (first use in this function)
-```
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22451
+base-commit: 9a11dda5fdd55061382c8214a954ef70a0805ddb
