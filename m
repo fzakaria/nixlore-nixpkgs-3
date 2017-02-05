@@ -1,30 +1,42 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.gi-pangocairo fails to build
-Date: Sun, 05 Feb 2017 17:17:04 +0000
-Message-ID: <21993.c277533723@nixpkgs.nixlore.dev>
-In-Reply-To: <21993@nixpkgs.nixlore.dev>
-References: <21993@nixpkgs.nixlore.dev>
+Subject: Re: Proper way of creating a hook for network devices?
+Date: Sun, 05 Feb 2017 19:42:28 +0000
+Message-ID: <21920.c277543494@nixpkgs.nixlore.dev>
+In-Reply-To: <21920@nixpkgs.nixlore.dev>
+References: <21920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993#issuecomment-277533723
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21920#issuecomment-277543494
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @peti . I tried doing this:
-```haskell
-giPangoCairoPhaseOverrides :: Derivation -> Derivation
-giPangoCairoPhaseOverrides = set phaseOverrides txt
-  . over (libraryDepends . pkgconfig) (Set.union (pkgs pkgConfigs))
-  where
-    pkgConfigs = [ "pango", "cairo", "gobjectIntrospection" ]
-    gir = [ "pango.dev" ]
-    txt = unlines [ "preConfigure = ''" ++ exportGirSearchPath gir ++ "'';"
-                  , "preCompileBuildDriver = ''"
-                  , "  PKG_CONFIG_PATH+=\":${pango.dev}/lib/pkgconfig:${cairo.dev}/lib/pkgconfig\""
-                  , "  setupCompileFlags+=\" $(pkg-config --libs pangocairo cairo-gobject)\""
-                  , "'';"
-                  ]
-```
-But the problem I have is that in the resulting nix `pango` and `cairo` refer to the haskell packages, not to `pkgs.pango` and `pkgs.cairo`. Do you know how to fix that?
+Sorry for the late reply.
+
+Do you really mean that I should add my stuff to the existing 02overridedns script? I prefer not to do that since my stuff has nothing to do with DNS.
+
+Anyhow, here is how I solved it. You are very welcome to give me feedback. I suspect there is a simpler way of doing it.
+
+I added below, marked in bold text, to my configuration.nix
+
+{ config, pkgs, lib, ... }:
+
+**let
+  wwan-upScript = pkgs.writeScript "wwan-up" (builtins.readFile "/home/mikael/Scripts/ModemManager/dispatcher.d/wwan-up");
+  wwan-downScript = pkgs.writeScript "wwan-down" (builtins.readFile "/home/mikael/Scripts/ModemManager/dispatcher.d/wwan-down");
+in**
+{
+  imports =
+    [ # Include the results of the hardware scan.
+      ./hardware-configuration.nix
+    ];
+...
+  **environment.etc = with config.networking.networkmanager.basePackages; [
+    { source = wwan-upScript; target = "NetworkManager/dispatcher.d/wwan-up"; }
+    { source = wwan-downScript; target = "NetworkManager/dispatcher.d/wwan-down"; }
+  ];**
+...
+
+
+I could of course have used only one script instead of two. Maybe I will change that.
