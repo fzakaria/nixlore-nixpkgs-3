@@ -1,27 +1,37 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mwprocapture: init at 1.2.3269
-Date: Sun, 05 Feb 2017 06:27:14 +0000
-Message-ID: <22160.rc99482335@nixpkgs.nixlore.dev>
-In-Reply-To: <22160.rc99467126@nixpkgs.nixlore.dev>
-References: <22160@nixpkgs.nixlore.dev> <22160.rc99467126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gwenview: add support for TIFF images
+Date: Sun, 05 Feb 2017 06:32:51 +0000
+Message-ID: <22460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22160#discussion_r99482335
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22460
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +assert stdenv.lib.versionAtLeast kernel.version "3.2.0";
-> +
-> +# this package currently only supports x86 and x86_64, as I have no ARM device to test on
-> +assert (stdenv.system == "x86_64-linux") || (stdenv.system == "i686-linux");
-> +
-> +let
-> +  bits =
-> +  if stdenv.system == "x86_64-linux" then "64"
+###### Motivation for this change
 
-thanks for pointing that out!
+gwenview didn't do TIFF. Now it does.
+
+Cc: @ttuegel
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22460
+base-commit: 8ba043a54033b8c57609c5b7408c3b25805aa0b6
