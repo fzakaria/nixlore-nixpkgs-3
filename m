@@ -1,17 +1,40 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Export haskellSrc2nix, hackage2nix. Prefer local builds. Name arg optional.
-Date: Sun, 05 Feb 2017 21:21:23 +0000
-Message-ID: <22471.c277550459@nixpkgs.nixlore.dev>
-In-Reply-To: <22471@nixpkgs.nixlore.dev>
-References: <22471@nixpkgs.nixlore.dev>
+Subject: gfortran not using symbol versioning?
+Date: Sun, 05 Feb 2017 21:25:03 +0000
+Message-ID: <22473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22471#issuecomment-277550459
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22473
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not fond of the notion of exporting `hackage2nix` et al as-is. First of all, there is a Haskell program called `hackage2nix` which may very well get it's own package on Hackage, too, so would definitely have to think about other appropriate names for this function (and probably the other, too). Secondly, I have the impression that the architecture of those functions is not well though-out yet and I planned to make quite a few changes to them (which is why I did not expose them in the first place).
+I believe something is wrong with our gfortran builds. If you look at http://hydra.nixos.org/build/47757902/log/raw, you find:
 
-I guess we can expose those functions now and just break backwards-compatibility in the future if we want to. There's probably only a handful of people in the world who care about them, so it's not that big a deal. If we do, then we should definitely choose better names though.
+```
+...
+checking whether symbol versioning is supported... no
+...
+```
+
+However, `libblas` is compiled using `gfortran`, but appears to use symbol versioning:
+
+``` 
+$ objdump -t /nix/store/wjhhmn9f07sy7f9w4a5m0xkz13n0b13f-blas-3.5.0/lib/libblas.so | grep '@'
+0000000000000000       F *UND*	0000000000000000              _gfortran_transfer_character_write@@GFORTRAN_1.4
+0000000000000000       F *UND*	0000000000000000              _gfortran_st_write_done@@GFORTRAN_1.0
+0000000000000000       F *UND*	0000000000000000              _gfortran_string_len_trim@@GFORTRAN_1.0
+0000000000000000       F *UND*	0000000000000000              _gfortran_stop_string@@GFORTRAN_1.0
+0000000000000000  w    F *UND*	0000000000000000              __cxa_finalize@@GLIBC_2.2.5
+0000000000000000       F *UND*	0000000000000000              cabs@@GLIBC_2.2.5
+0000000000000000       F *UND*	0000000000000000              cabsf@@GLIBC_2.2.5
+0000000000000000       F *UND*	0000000000000000              _gfortran_transfer_integer_write@@GFORTRAN_1.4
+0000000000000000       F *UND*	0000000000000000              _gfortran_st_write@@GFORTRAN_1.0
+0000000000000000       F *UND*	0000000000000000              __stack_chk_fail@@GLIBC_2.4
+```
+
+Unfortunately, I don't know much about either symbol versioning or fortran. Anybody got some clues what's going wrong here?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22473
