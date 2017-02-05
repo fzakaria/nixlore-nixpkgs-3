@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aborsu" <aborsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Mk wrapper fixes
-Date: Sun, 05 Feb 2017 13:20:11 +0000
-Message-ID: <19328.c277519369@nixpkgs.nixlore.dev>
-In-Reply-To: <19328@nixpkgs.nixlore.dev>
-References: <19328@nixpkgs.nixlore.dev>
+Subject: Re: docker deamon not restarted after upgrade
+Date: Sun, 05 Feb 2017 21:44:08 +0000
+Message-ID: <19478.c277552105@nixpkgs.nixlore.dev>
+In-Reply-To: <19478@nixpkgs.nixlore.dev>
+References: <19478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19328#issuecomment-277519369
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19478#issuecomment-277552105
+X-GitHub-Login: aborsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'm sorry such MRs take so long to merge. I have missed the mention unfortunately. (There are too many many sometimes.)
+@NeQuissimus 
+Seems to me that this issue can be closed thanks to https://github.com/NixOS/nixpkgs/pull/21326
