@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wget: 1.18 -> 1.19
-Date: Sun, 05 Feb 2017 14:58:50 +0000
-Message-ID: <22416.c277524996@nixpkgs.nixlore.dev>
-In-Reply-To: <22416@nixpkgs.nixlore.dev>
-References: <22416@nixpkgs.nixlore.dev>
+Subject: Re: No in-build execution for CMake managed builds
+Date: Sun, 05 Feb 2017 15:01:43 +0000
+Message-ID: <22060.c277525161@nixpkgs.nixlore.dev>
+In-Reply-To: <22060@nixpkgs.nixlore.dev>
+References: <22060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22416#issuecomment-277524996
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22060#issuecomment-277525161
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged, but now I see this destroyed IDN support. It would now require a [different version](https://www.gnu.org/software/libidn/libidn2/manual/libidn2.html) of libidn, and we don't have that in nixpkgs yet.
+That behavior is a bit annoying, but there is a reason CMAKE_SKIP_BUILD_RPATH is set, as is explained on the comment above the line you referred. Specifically, cmake clears the rpath after the build if the SKIP option is not set, breaking all the dependencies that are set by nix.
 
-Also /cc maintainer @fpletz.  BTW, libpsl isn't detected for some reason, and there are some other libs we might like to use (zlib, pcre, uuid).
+So it's not as easy as just not setting that flag. Did you have a specific solution in mind?
