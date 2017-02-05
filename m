@@ -1,19 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: fix amazonka package suite dependencies
-Date: Sun, 05 Feb 2017 20:55:53 +0000
-Message-ID: <22143.c277548571@nixpkgs.nixlore.dev>
-In-Reply-To: <22143@nixpkgs.nixlore.dev>
-References: <22143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pstoedit,plotutils: fix for darwin and mark not broken
+Date: Sun, 05 Feb 2017 20:56:16 +0000
+Message-ID: <22196.rc99499478@nixpkgs.nixlore.dev>
+In-Reply-To: <22196.patch.a1065c782c58@nixpkgs.nixlore.dev>
+References: <22196@nixpkgs.nixlore.dev> <22196.patch.a1065c782c58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22143#issuecomment-277548571
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22196#discussion_r99499478
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "amazonka*_1_4_5" entries exist because the package set contains (a) all packages mandated in the latest version of LTS-7.x without a version suffix and (b) the latest version of every package on Hackage *with* a version suffix (unless (a) and (b) happen to be identical).
+> diff --git a/pkgs/tools/graphics/pstoedit/default.nix b/pkgs/tools/graphics/pstoedit/default.nix
+> @@ -13,13 +13,16 @@ stdenv.mkDerivation rec {
+>  
+>    outputs = [ "out" "dev" ];
+>    nativeBuildInputs = [ pkgconfig ];
+> -  buildInputs = [ zlib ghostscript imagemagick plotutils gd libjpeg libwebp ];
+> +  buildInputs = [ zlib ghostscript imagemagick plotutils gd libjpeg libwebp libiconv ]
 
-There is no easy solution for your problem, I'm afraid. You could write explicit overrides for all packages involved into `configuration-common.nix`, but doing this (and keeping it up-to-date) is obviously going to be a crazy effort.
-
-My recommendation would be to use the amazonka version that's in LTS 7.x.
+libiconv is only needed on dariwn.
