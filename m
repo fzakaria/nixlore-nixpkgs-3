@@ -1,27 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "rindeal" <rindeal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Redsocks
-Date: Sun, 05 Feb 2017 01:20:36 +0000
-Message-ID: <22356.rc99479019@nixpkgs.nixlore.dev>
-In-Reply-To: <22356.rc99478673@nixpkgs.nixlore.dev>
-References: <22356@nixpkgs.nixlore.dev> <22356.rc99478673@nixpkgs.nixlore.dev>
+Subject: Re: kdevplatform 5 fails to build on unstable
+Date: Sun, 05 Feb 2017 01:36:14 +0000
+Message-ID: <22233.c277491051@nixpkgs.nixlore.dev>
+In-Reply-To: <22233@nixpkgs.nixlore.dev>
+References: <22233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22356#discussion_r99479019
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22233#issuecomment-277491051
+X-GitHub-Login: rindeal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/redsocks.nix b/nixos/modules/services/networking/redsocks.nix
-> @@ -0,0 +1,269 @@
-> [...]
-> +
-> +      # TODO: Add support for redudp and dnstc
-> +    };
-> +  };
-> +
-> +  ##### implementation
-> +  config =
-> +    let redsocks_blocks = concatMapStrings (block:
-
-I think it's better in latest push -f, thanks!
+https://bugs.gentoo.org/show_bug.cgi?id=606158 provides a fix
