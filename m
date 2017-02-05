@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] NFS improvements
-Date: Sun, 05 Feb 2017 10:06:49 +0000
-Message-ID: <22303.c277508723@nixpkgs.nixlore.dev>
-In-Reply-To: <22303@nixpkgs.nixlore.dev>
-References: <22303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnused: 4.3 -> 4.4
+Date: Sun, 05 Feb 2017 10:15:13 +0000
+Message-ID: <22434.merged.1486289713@nixpkgs.nixlore.dev>
+In-Reply-To: <22434@nixpkgs.nixlore.dev>
+References: <22434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22303#issuecomment-277508723
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22434
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you fix stuff this fast, I don't think it matters much that you broke it in the first place ;-)  Master can sustain some short-term instabilities.
+Merged into staging as efd8dea185c9d20c9cfd7cd651742294ac94cd4d.
