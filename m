@@ -1,10 +1,12 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] callCabal2nix: take "name" parameter as a function argument
-Date: Sun, 05 Feb 2017 20:24:49 +0000
-Message-ID: <22469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] callCabal2nix: take "name" parameter as a function argument
+Date: Sun, 05 Feb 2017 20:24:50 +0000
+Message-ID: <22469.patch.1f18f6565081@nixpkgs.nixlore.dev>
+In-Reply-To: <22469@nixpkgs.nixlore.dev>
+References: <22469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22469/commits/1f18f65650817268d6dc59d9327395326c2c2f02
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,7 +29,23 @@ Here is an example that demonstrates how to use callCabal2nix.
       };
     in
       pkgs.haskellPackages.callCabal2nix "gtkhs-tools" "${src}/tools" {}
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/22469
-base-commit: c84d0dd419d827bfc62c80b925d37e4cab30b41a
+ pkgs/development/haskell-modules/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index 31b20ab19f36..b42f94a36352 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -85,10 +85,7 @@ let
+         callHackage = name: version: self.callPackage (hackage2nix name version);
+ 
+         # Creates a Haskell package from a source package by calling cabal2nix on the source.
+-        callCabal2nix = src: self.callPackage (haskellSrc2nix {
+-          inherit src;
+-          name = src.name or baseNameOf src;
+-        });
++        callCabal2nix = name: src: self.callPackage (haskellSrc2nix { inherit src name; });
+ 
+         ghcWithPackages = selectFrom: withPackages (selectFrom self);
+ 
