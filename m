@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules: split off nix-specific overrides and common ones
-Date: Sun, 05 Feb 2017 20:48:14 +0000
-Message-ID: <22378.c277547991@nixpkgs.nixlore.dev>
-In-Reply-To: <22378@nixpkgs.nixlore.dev>
-References: <22378@nixpkgs.nixlore.dev>
+Subject: Re: caddy: WARNING: File descriptor limit 1024 is too low for production servers. At least 8192 is recommended. Fix with "ulimit -n 8192".
+Date: Sun, 05 Feb 2017 20:51:59 +0000
+Message-ID: <22454.c277548254@nixpkgs.nixlore.dev>
+In-Reply-To: <22454@nixpkgs.nixlore.dev>
+References: <22454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22378#issuecomment-277547991
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22454#issuecomment-277548254
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've merged the current version of this PR into 6c290e4b989463d6090e93a14149af3847bc49b8 and 535b91842b6b84a726075254925488d0fe9c988d and re-based it on top of the current `master`. I hope I made no mistake, but IMHO things look good. I'll let http://hydra.nixos.org/jobset/nixpkgs/haskell-updates one more shot at this, and then I'll merge.
+I wonder where the balance lays of applying tuning to services by default vs. leaving it up to the user. Example, this could be easily tuned by the user via `systemd.services.caddy.serviceConfig.LimitNOFILE = 8192;` (for example.) That said, if the 8192 option really is a widely deployed default, perhaps it is appropriate to use it by default.
