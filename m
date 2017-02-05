@@ -1,90 +1,100 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] bluez service: use upstream units
-Date: Sun, 05 Feb 2017 12:35:59 +0000
-Message-ID: <22464.patch.d6e63ece7e37@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] wuzz: init at 2017-02-05
+Date: Sun, 05 Feb 2017 12:36:00 +0000
+Message-ID: <22464.patch.82a6ea9c6d9b@nixpkgs.nixlore.dev>
 In-Reply-To: <22464@nixpkgs.nixlore.dev>
 References: <22464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22464/commits/d6e63ece7e37cb5af5daeccd489d9e5df8ef27f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22464/commits/82a6ea9c6d9b26101eecec1a4c1f7f11c18a231f
 X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/bluetooth.nix | 51 ++++++-------------
- 1 file changed, 15 insertions(+), 36 deletions(-)
+ pkgs/tools/networking/wuzz/default.nix | 24 +++++++++++++++++++++
+ pkgs/tools/networking/wuzz/deps.nix    | 29 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 3 files changed, 55 insertions(+)
+ create mode 100644 pkgs/tools/networking/wuzz/default.nix
+ create mode 100644 pkgs/tools/networking/wuzz/deps.nix
 
-diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
-index 2c271b328179..f6cf2d01d809 100644
---- a/nixos/modules/services/hardware/bluetooth.nix
-+++ b/nixos/modules/services/hardware/bluetooth.nix
-@@ -2,41 +2,9 @@
- 
- with lib;
- let
--    bluez-bluetooth = if config.services.xserver.desktopManager.kde4.enable then pkgs.bluez else pkgs.bluez5;
--
--    configBluez = {
--        description = "Bluetooth Service";
--        serviceConfig = {
--          Type = "dbus";
--          BusName = "org.bluez";
--          ExecStart = "${getBin bluez-bluetooth}/bin/bluetoothd -n";
--        };
--        wantedBy = [ "bluetooth.target" ];
--    };
--
--    configBluez5 =  {
--        description = "Bluetooth Service";
--        serviceConfig = {
--          Type = "dbus";
--          BusName = "org.bluez";
--          ExecStart = "${getBin bluez-bluetooth}/bin/bluetoothd -n";
--          NotifyAccess="main";
--          CapabilityBoundingSet="CAP_NET_ADMIN CAP_NET_BIND_SERVICE";
--          LimitNPROC=1;
--        };
--        wantedBy = [ "bluetooth.target" ];
--    };
-+  isBluez4 = config.services.xserver.desktopManager.kde4.enable;
-+  bluez-bluetooth = if isBluez4 then pkgs.bluez4 else pkgs.bluez;
- 
--    obexConfig = {
--        description = "Bluetooth OBEX service";
--        serviceConfig = {
--          Type = "dbus";
--          BusName = "org.bluez.obex";
--          ExecStart = "${getBin bluez-bluetooth}/bin/obexd";
--        };
--    };
--
--    bluezConfig = if config.services.xserver.desktopManager.kde4.enable then configBluez else configBluez5;
- in
- 
- {
-@@ -58,10 +26,21 @@ in
-   config = mkIf config.hardware.bluetooth.enable {
- 
-     environment.systemPackages = [ bluez-bluetooth pkgs.openobex pkgs.obexftp ];
+diff --git a/pkgs/tools/networking/wuzz/default.nix b/pkgs/tools/networking/wuzz/default.nix
+new file mode 100644
+index 000000000000..7a6e72e0f124
+--- /dev/null
++++ b/pkgs/tools/networking/wuzz/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
 +
-     services.udev.packages = [ bluez-bluetooth ];
++buildGoPackage rec {
++  name = "wuzz-${version}";
++  version = "2017-02-05";
 +
-     services.dbus.packages = [ bluez-bluetooth ];
--    systemd.services."dbus-org.bluez" = bluezConfig;
--    systemd.services."dbus-org.bluez.obex" = obexConfig;
++  goPackagePath = "https://github.com/asciimoo/wuzz";
 +
-+    systemd.packages = [ bluez-bluetooth ];
++  src = fetchFromGitHub {
++    owner = "asciimoo";
++    repo = "wuzz";
++    rev = "45b6a64e667b3647216af68e06e253958b81b3c4";
++    sha256 = "0jjdyqh1jvfg1dg5fwwavcvkn8fkm1a44gyv35c1g5cd9gxwj8nw";
++  };
 +
-+    systemd.services.bluetooth = {
-+      wantedBy = [ "bluetooth.target" ];
-+      aliases = [ "dbus-org.bluez.service" ];
++  goDeps = ./deps.nix;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/asciimoo/wuzz;
++    description = "Interactive cli tool for HTTP inspection";
++    license = licenses.agpl3;
++    maintainers = with maintainers; [ pradeepchhetri ];
++  };
++}
+diff --git a/pkgs/tools/networking/wuzz/deps.nix b/pkgs/tools/networking/wuzz/deps.nix
+new file mode 100644
+index 000000000000..1025793cc981
+--- /dev/null
++++ b/pkgs/tools/networking/wuzz/deps.nix
+@@ -0,0 +1,29 @@
++[
++  {
++    goPackagePath = "github.com/jroimartin/gocui";
++    fetch = {
++      type = "git";
++      url = "https://github.com/jroimartin/gocui";
++      rev = "7ac95c981b8a07b624ab197b3ad5813fdfbe4864";
++      sha256 = "1xr752gpjv32mnzzy5v367maczl7sn8frn258wqrs6gqf07sdmjp";
 +    };
-+
-+    systemd.user.services.obex = mkIf (!isBluez4) {
-+      aliases = [ "dbus-org.bluez.obex.service" ];
++  }
++  {
++    goPackagePath = "github.com/nsf/termbox-go";
++    fetch = {
++      type = "git";
++      url = "https://github.com/nsf/termbox-go";
++      rev = "abe82ce5fb7a42fbd6784a5ceb71aff977e09ed8";
++      sha256 = "156i8apkga8b3272kjhapyqwspgcfkrr9kpqwc5lii43k4swghpv";
 +    };
++  }
++  {
++    goPackagePath = "github.com/mattn/go-runewidth";
++    fetch = {
++      type = "git";
++      url = "https://github.com/mattn/go-runewidth";
++      rev = "14207d285c6c197daabb5c9793d63e7af9ab2d50";
++      sha256 = "0y6yq9zd4kh7fimnc00r3h9pr2pwa5j85b3jcn5dyfamsnm2xdsv";
++    };
++  }
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a28aa5ea909..960a7e2b4495 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4448,6 +4448,8 @@ with pkgs;
  
-   };
+   wrk = callPackage ../tools/networking/wrk { };
  
++  wuzz = callPackage ../tools/networking/wuzz { };
++
+   wv = callPackage ../tools/misc/wv { };
+ 
+   wv2 = callPackage ../tools/misc/wv2 { };
