@@ -1,23 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] freerdp: 20160909 -> 20170201 and rename freerdpStable to freerdp_legacy
-Date: Sun, 05 Feb 2017 01:42:36 +0000
-Message-ID: <22432.c277491323@nixpkgs.nixlore.dev>
-In-Reply-To: <22432@nixpkgs.nixlore.dev>
-References: <22432@nixpkgs.nixlore.dev>
+Subject: Re: libnfc on macOS
+Date: Sun, 05 Feb 2017 01:57:03 +0000
+Message-ID: <22450.c277491833@nixpkgs.nixlore.dev>
+In-Reply-To: <22450@nixpkgs.nixlore.dev>
+References: <22450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22432#issuecomment-277491323
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22450#issuecomment-277491833
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should have tagged this differently admittedly. 
+On my end, I've found that with `pkgconfig` added to the build environment, the readline error manifests (whereas it builds fine otherwise); adding both `pkgconfig` & `readline` allows it to build. There's no segfault, however.
 
-We need weston 2.0 (currently only an alpha release) for support with this version. I will continue to carry this version as I don't need weston and we then can look at actually merging this when it is available.
-
-Alternatively, we remove ```freerdpStable``` from the global namespace and make it local to weston. Nobody should really be using it directly.
-
-Any thoughts?
-
-FYI, the weston 2 alpha compiles just nicely against this version.
+As a side note, FWIW, `nix-shell --pure` is much weaker than the isolation provided by the build sandbox (it just clears most of the shell environment, you can still traverse the rootfs & pick up all sorts of impurities).
