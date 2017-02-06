@@ -1,17 +1,32 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Mon, 30 Jan 2017 15:57:20 +0000
-Message-ID: <16654.c276101078@nixpkgs.nixlore.dev>
-In-Reply-To: <16654@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
+Date: Mon, 06 Feb 2017 00:40:52 +0000
+Message-ID: <16752.c277563517@nixpkgs.nixlore.dev>
+In-Reply-To: <16752@nixpkgs.nixlore.dev>
+References: <16752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-276101078
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-277563517
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While discussing with @teh, I realized if we went the route of exercising with CI to populate the binary cache that my current solution, which smooshes all the wrappers into one derivation, should instead generate individual derivations per-wrapper so we can get cache-hits for each one. As @edolstra pointed out, adding even just one wrapper to the set re-generates the entire set; but this should be simple to generate derivations per-wrapper.
+So, I think I've run into a bug related to this, and I'm not sure if it's a NixOS problem or not.
 
-@7c6f434c and @edolstra what do you think of that?
+I'm trying to build microG as part of AOSP in a FHS env, and I keep getting a license error from the Android Gradle plugin:
+
+> You have not accepted the license agreements of the following SDK components:
+>  [Android SDK Platform 24, Android SDK Build-Tools 24.0.3].
+ > Before building your project, you need to accept the license agreements and complete the installation of the missing components using the Android Studio SDK Manager.
+> Alternatively, to learn how to transfer the license agreements from one workstation to another, go to http://d.android.com/r/studio-ui/export-licenses.html
+
+I have followed the instructions in that link, but it seems like nothing I try results in the Gradle plugin picking up the license acceptances.
+
+For reference, I've installed: 
+* androidenv.platformTools
+* androidenv.androidsdk_7_0
+* androidenv.platforms.platform_24
+* androidenv.buildTools modified to use 24.0.3
+
+So yeah. Any ideas what's the cause of this?
