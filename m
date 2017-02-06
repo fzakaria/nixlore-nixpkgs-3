@@ -1,26 +1,38 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] suil: 0.8.2 -> 0.8.4
-Date: Mon, 06 Feb 2017 00:13:10 +0000
-Message-ID: <22457.rc99504835@nixpkgs.nixlore.dev>
-In-Reply-To: <22457.rc99484882@nixpkgs.nixlore.dev>
-References: <22457@nixpkgs.nixlore.dev> <22457.rc99484882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdiff3-qt5: init at 1.7.0
+Date: Mon, 06 Feb 2017 00:15:03 +0000
+Message-ID: <22477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22457#discussion_r99504835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22477
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/audio/suil/default.nix b/pkgs/development/libraries/audio/suil/default.nix
-> @@ -1,15 +1,24 @@
-> -{ stdenv, fetchurl, gtk2, lv2, pkgconfig, python, serd, sord, sratom, qt4 }:
-> +{ stdenv, lib, fetchurl, gtk2, lv2, pkgconfig, python, serd, sord, sratom
-> +, withQt4 ? true, qt4 ? null
-> +, withQt5 ? false, qt5 ? null }:
-> +
-> +# I haven't found an XOR operator in nix...
-> +assert withQt4 || withQt5;
-> +assert !(withQt4 && withQt5);
+###### Motivation for this change
 
-Our dependencies are different. It's either ```qt4``` or ```with qt5; [ qtbase qttools ]```
+Upstream hasn't made a formal release yet of the qt5 version which is why I'm
+not replacing the existing kde4 version. The ```1.7.0``` tag is the most recently released version that then carries a number of patches to work with qt5. Upstream has told me that a formal release will be coming "soon".
+
+Cc: @ttuegel 
+
+###### Things done 
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22477
+base-commit: d4917286530b95720eac05e68c7fbcc1dd651774
