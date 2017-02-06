@@ -1,15 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nkf: 2.1.3 -> 2.1.4
-Date: Mon, 06 Feb 2017 00:43:36 +0000
-Message-ID: <22475.merged.1486341816@nixpkgs.nixlore.dev>
-In-Reply-To: <22475@nixpkgs.nixlore.dev>
-References: <22475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix service: don't empty local_recipient_maps
+Date: Mon, 06 Feb 2017 00:49:16 +0000
+Message-ID: <22431.r20184032@nixpkgs.nixlore.dev>
+In-Reply-To: <22431@nixpkgs.nixlore.dev>
+References: <22431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22431#pullrequestreview-20184032
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d6f2fd297e90ecacf3292453e43e7114ae3c1a4.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
