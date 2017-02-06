@@ -1,74 +1,91 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Add documentation for XFCE
-Date: Mon, 06 Feb 2017 08:11:10 +0000
-Message-ID: <22491.patch.4b5a230d1db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] fixup! Add documentation for XFCE
+Date: Mon, 06 Feb 2017 08:11:11 +0000
+Message-ID: <22491.patch.bf56d17b2c4b@nixpkgs.nixlore.dev>
 In-Reply-To: <22491@nixpkgs.nixlore.dev>
 References: <22491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22491/commits/4b5a230d1db8cd2f0f7bc75de5f0478874ccc5a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22491/commits/bf56d17b2c4beee6e1756d2c8113fd7907b6a23d
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/configuration/xfce.xml | 49 +++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 nixos/doc/manual/configuration/xfce.xml
+ nixos/doc/manual/configuration/xfce.xml | 57 ++++++++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-new file mode 100644
-index 000000000000..12eb30db21e8
---- /dev/null
+index 12eb30db21e8..d406616bae04 100644
+--- a/nixos/doc/manual/configuration/xfce.xml
 +++ b/nixos/doc/manual/configuration/xfce.xml
-@@ -0,0 +1,49 @@
-+<chapter xmlns="http://docbook.org/ns/docbook"
-+         xmlns:xlink="http://www.w3.org/1999/xlink"
-+         xmlns:xi="http://www.w3.org/2001/XInclude"
-+         version="5.0"
-+         xml:id="sec-x11">
+@@ -2,7 +2,7 @@
+          xmlns:xlink="http://www.w3.org/1999/xlink"
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          version="5.0"
+-         xml:id="sec-x11">
++         xml:id="sec-xfce">
+ 
+     <title>XFCE Desktop Environment</title>
+ 
+@@ -46,4 +46,59 @@
+         </programlisting>
+     </para>
+ 
++    <simplesect>
++        <title>Thunar Volume Support</title>
 +
-+    <title>XFCE Desktop Environment</title>
++        <para>
++            To enable
++            <emphasis>Thunar</emphasis>
++            volume support, put
++            <programlisting>
++                services.xserver.desktopManager.xfce.enable = true;
++            </programlisting>
++            into your <emphasis>configuration.nix</emphasis>.
++        </para>
 +
-+    <para>
-+        To enable the XFCE Desktop Environment, set
-+        <programlisting>
-+            services.xserver.desktopManager = {
-+                xfce.enable = true;
-+                default = "xfce";
-+            };
-+        </programlisting>
-+    </para>
++    </simplesect>
 +
-+    <para>
-+        Optionally, <emphasis>compton</emphasis>
-+        can be enabled for nice graphical effects, some example settings:
-+        <programlisting>
-+            services.compton = {
-+              enable          = true;
-+              fade            = true;
-+              inactiveOpacity = "0.9";
-+              shadow          = true;
-+              fadeDelta       = 4;
-+            };
-+        </programlisting>
-+    </para>
++    <simplesect>
++        <title>Polkit Authentication Agent</title>
 +
-+    <para>
-+        XFCE programs are not installed automatically.
-+        To install them manually (system wide), put them into your
-+        <literal>environment.systemPackages</literal>-
-+    <para>
++        <para>
++            There is no authentication agent automatically installed alongside
++            XFCE. To allow mounting of local (non-removable) filesystems, you
++            will need to install one.
 +
-+    <para>
-+        NixOS’s default <emphasis>display manager</emphasis> (the
-+        program that provides a graphical login prompt and manages the X
-+        server) is SLiM. You can, for example, select KDE’s
-+        <command>kdm</command> instead:
-+        <programlisting>
-+            services.xserver.displayManager.kdm.enable = true;
-+        </programlisting>
-+    </para>
++            Installing <emphasis>polkit_gnome</emphasis>, a rebuild, logout and
++            login did the trick.
++        </para>
 +
-+</chapter>
++    </simplesect>
++
++    <simplesect>
++        <title>Troubleshooting</title>
++
++        <para>
++            Even after enabling udisks2, volume management might not work.
++            Thunar and/or the desktop takes time to show up.
++
++            Thunar will spit out this kind of message on start
++            (look at journalctl --user -b).
++
++            <programlisting>
++                Thunar:2410): GVFS-RemoteVolumeMonitor-WARNING **: remote volume monitor with dbus name org.gtk.Private.UDisks2VolumeMonitor is not supported
++            </programlisting>
++
++            This is caused by some needed GNOME services not running.
++            This is all fixed by enabling "Launch GNOME services on startup" in
++            the Advanced tab of the Session and Startup settings panel.
++            Alternatively, you can run this command to do the same thing.
++            <programlisting>
++                $ xfconf-query -c xfce4-session -p /compat/LaunchGNOME -s true
++            </programlisting>
++            A log-out and re-log will be needed for this to take effect.
++        </para>
++
++    </simplesect>
++
+ </chapter>
