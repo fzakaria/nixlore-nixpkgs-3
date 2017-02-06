@@ -1,17 +1,23 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document nix-store auto-optimize feature
-Date: Mon, 06 Feb 2017 16:42:34 +0000
-Message-ID: <22436.c277738930@nixpkgs.nixlore.dev>
-In-Reply-To: <22436@nixpkgs.nixlore.dev>
-References: <22436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] masscan: init at 2016-11-03
+Date: Mon, 06 Feb 2017 16:44:29 +0000
+Message-ID: <22438.rc99628290@nixpkgs.nixlore.dev>
+In-Reply-To: <22438.rc99598049@nixpkgs.nixlore.dev>
+References: <22438@nixpkgs.nixlore.dev> <22438.rc99598049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22436#issuecomment-277738930
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22438#discussion_r99628290
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither the NixOS nor the Nixpkgs manuals mention `auto-optimise-store` at all. I'd recommend copying almost the entire email into the Nixpkgs manual and linking to it from the NixOS manual with a minor heading and description. Or possibly the other way around.
+> diff --git a/pkgs/tools/security/masscan/default.nix b/pkgs/tools/security/masscan/default.nix
+> @@ -0,0 +1,35 @@
+> +{ stdenv, fetchFromGitHub, libpcap }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "masscan-${version}";
+> +  version = "2017-02-04";
 
-I'd be happy to do this if you can recommend a good spot for it.
+The last release is 3 years old and in the meantime many bugfixes and patches have been committed.
