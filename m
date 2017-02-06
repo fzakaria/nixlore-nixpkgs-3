@@ -1,27 +1,27 @@
 From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: 0.9.0.post1 -> 0.9.3
-Date: Mon, 06 Feb 2017 15:46:14 +0000
-Message-ID: <22297.rc99613565@nixpkgs.nixlore.dev>
-In-Reply-To: <22297.rc99612351@nixpkgs.nixlore.dev>
-References: <22297@nixpkgs.nixlore.dev> <22297.rc99612351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electricsheep: 2.6.8 -> 2.7b33
+Date: Mon, 06 Feb 2017 15:50:21 +0000
+Message-ID: <22285.rc99614647@nixpkgs.nixlore.dev>
+In-Reply-To: <22285.rc99612559@nixpkgs.nixlore.dev>
+References: <22285@nixpkgs.nixlore.dev> <22285.rc99612559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22297#discussion_r99613565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22285#discussion_r99614647
 X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/worker.nix b/pkgs/development/tools/build-managers/buildbot/worker.nix
-> @@ -1,18 +1,26 @@
+> diff --git a/pkgs/tools/graphics/glee/default.nix b/pkgs/tools/graphics/glee/default.nix
+> @@ -0,0 +1,34 @@
 > [...]
->    propagatedBuildInputs = with pythonPackages; [ twisted future ];
->  
-> +  postPatch = ''
-> +    ${gnused}/bin/sed -i 's|/usr/bin/tail|${coreutils}/bin/tail|' buildbot_worker/scripts/logwatcher.py
+> +  buildInputs = with pkgs; [ mesa xorg.libX11 ];
+> +
+> +  configureScript = ''
+> +    cmake
 > +  '';
 > +
-> +  postFixup = ''
-> +    makeWrapper $out/bin/.buildbot-worker-wrapped $out/bin/buildbot-worker --set PYTHONPATH "$PYTHONPATH"
+> +  preInstall = ''
+> +    sed -i 's/readme/Readme/' cmake_install.cmake
 
-looks like wrapper is not needed here.
+it looks for a file named "readme" and breaks if it cannot find it, so i change the filename it looks for to make it work.
