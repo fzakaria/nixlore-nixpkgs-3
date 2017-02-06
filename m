@@ -1,17 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iwlwifi regression: wifi dies after some uptime
-Date: Mon, 06 Feb 2017 18:01:55 +0000
-Message-ID: <22365.c277761996@nixpkgs.nixlore.dev>
-In-Reply-To: <22365@nixpkgs.nixlore.dev>
-References: <22365@nixpkgs.nixlore.dev>
+Subject: Re: Build profiling libraries in 'haskellPackages' by default?
+Date: Mon, 06 Feb 2017 18:09:30 +0000
+Message-ID: <22340.c277764314@nixpkgs.nixlore.dev>
+In-Reply-To: <22340@nixpkgs.nixlore.dev>
+References: <22340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22365#issuecomment-277761996
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22340#issuecomment-277764314
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar no
-
-I have reinstalled a fresh NixOS since I was suspecting btrfs of having corrupted some files, but that did not fix the issue. With a fresh NixOS install the issues is still there.
+`-fprof-auto-calls` seems to be useful for stack-traces, though, which maybe is something worth having by default: https://downloads.haskell.org/~ghc/latest/docs/html/users_guide/profiling.html#ghc-flag--fprof-auto-calls
