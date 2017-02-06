@@ -1,31 +1,17 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "ts468" <ts468@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fixup! Add xfce documentation
-Date: Mon, 06 Feb 2017 08:11:13 +0000
-Message-ID: <22491.patch.1e06b0c159a9@nixpkgs.nixlore.dev>
-In-Reply-To: <22491@nixpkgs.nixlore.dev>
-References: <22491@nixpkgs.nixlore.dev>
+Subject: Re: Why are there two wpa_supplicant option sets?
+Date: Mon, 06 Feb 2017 08:18:17 +0000
+Message-ID: <22401.c277611749@nixpkgs.nixlore.dev>
+In-Reply-To: <22401@nixpkgs.nixlore.dev>
+References: <22401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22491/commits/1e06b0c159a90cc0430348a60ec75cfd0d6e7575
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22401#issuecomment-277611749
+X-GitHub-Login: ts468
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/xfce.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@globin Let me know if I can help. I already had a brief look at it [1], but I'm not so sure how to handle the reported issue that wpa_supplicant does not restart on resume. On the one hand I'd like to keep the per-device activation, and therefore I think udev is the right tool, on the other hand your solution from wpa_supplicant.nix seems to work more reliably at the moment. As I said, let me know, I'm very happy to help.
 
-diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-index d406616bae04..fc0664a070aa 100644
---- a/nixos/doc/manual/configuration/xfce.xml
-+++ b/nixos/doc/manual/configuration/xfce.xml
-@@ -34,7 +34,7 @@
-         XFCE programs are not installed automatically.
-         To install them manually (system wide), put them into your
-         <literal>environment.systemPackages</literal>-
--    <para>
-+       </para>
- 
-     <para>
-         NixOS’s default <emphasis>display manager</emphasis> (the
+[1] https://github.com/ts468/nixpkgs/tree/supplicant
