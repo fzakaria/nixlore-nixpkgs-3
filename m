@@ -1,15 +1,19 @@
-From: "aherrmann" <aherrmann@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sphinx make mode fails: `SyntaxError: invalid syntax`
-Date: Mon, 06 Feb 2017 21:36:34 +0000
-Message-ID: <22501.c277821490@nixpkgs.nixlore.dev>
-In-Reply-To: <22501@nixpkgs.nixlore.dev>
-References: <22501@nixpkgs.nixlore.dev>
+Subject: Re: libnfc on macOS
+Date: Mon, 06 Feb 2017 21:39:41 +0000
+Message-ID: <22450.c277822417@nixpkgs.nixlore.dev>
+In-Reply-To: <22450@nixpkgs.nixlore.dev>
+References: <22450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22501#issuecomment-277821490
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22450#issuecomment-277822417
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should add, if you execute `sphinx-build -M html . _build` in the nix shell, that will also fail with the same error. However, if you execute `sphinx-build -b html . _build` then it will succeed.
+> `DYLD_FRAMEWORK_PATH=/System/Library/Frameworks`
+
+Yeah, this helps.
+
+I spent most of yesterday trying to debug the issue but with no luck: I did not manage to build libusb and libnfc with debug symbols (I have no idea how `-g` works on macOS; apparently it puts debug symbols into `.o` but does not copy them to the resulting binary, therefore, when the library is installed into the store, debug symbols are gone. It would be great if someone taught me how to do this properly).
