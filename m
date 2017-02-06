@@ -1,37 +1,77 @@
-From: "andsild" <andsild@users.noreply.github.com>
+From: "asildnes" <andsild@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vint: init at 0.3.11
-Date: Mon, 06 Feb 2017 15:16:17 +0000
-Message-ID: <22497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vint: init at 0.3.11
+Date: Mon, 06 Feb 2017 15:16:18 +0000
+Message-ID: <22497.patch.88b8f38e71d9@nixpkgs.nixlore.dev>
+In-Reply-To: <22497@nixpkgs.nixlore.dev>
+References: <22497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22497/commits/88b8f38e71d954f6078b962eeb4b8d98d1672d73
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New package
-
-I tested using python35 and python36: `nix-env -f $NIXPKGS --option build-use-chroot true --option use-binary-caches false -i vim-vint`, `nix-shell -I nixpkgs=. --pure -p vim-vint`, and `nix-build -A vim-vint && ./result/bin/vint`
-
-I made sure that the resulting executable worked on vimrc-files, e.g. `vint ~/.vimrc --color`
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/vim-vint/default.nix | 38 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/tools/vim-vint/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22497
-base-commit: 2d05ac72d51aa02341ea251f3dbed3772f07a159
+diff --git a/pkgs/development/tools/vim-vint/default.nix b/pkgs/development/tools/vim-vint/default.nix
+new file mode 100644
+index 000000000000..cf21804ddde2
+--- /dev/null
++++ b/pkgs/development/tools/vim-vint/default.nix
+@@ -0,0 +1,38 @@
++{ fetchFromGitHub, lib, python3Packages, stdenv }:
++
++with python3Packages;
++
++buildPythonApplication rec {
++  name = "vim-vint-${version}";
++  version = "0.3.11";
++
++  src = fetchFromGitHub {
++    owner = "kuniwak";
++    repo = "vint";
++    rev = "v${version}";
++    sha256 = "0xl166xs7sm404f1qz2s0xcry7fr1hgyvhqhyj1qj0dql9i3xx8v";
++  };
++
++  # For python 3.5 > version > 2.7 , a nested dependency (pythonPackages.hypothesis) fails.
++  disabled = ! pythonAtLeast "3.5";
++
++  # Prevent setup.py from adding dependencies in run-time and insisting on specific package versions
++  patchPhase = ''
++    substituteInPlace setup.py --replace "return requires" "return []"
++    '';
++  buildInputs = [ coverage pytest pytestcov ];
++  propagatedBuildInputs = [ ansicolor chardet pyyaml ] ;
++
++  # The acceptance tests check for stdout and location of binary files, which fails in nix-build.
++  checkPhase = ''
++    py.test -k "not acceptance"
++  '';
++
++  meta = with lib; {
++    description = "Fast and Highly Extensible Vim script Language Lint implemented by Python";
++    homepage = "https://github.com/Kuniwak/vint";
++    license = licenses.mit;
++    maintainers = with maintainers; [ andsild ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ba672c477d7..030486ca6773 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4215,6 +4215,8 @@ with pkgs;
+     inherit (gnome3) gexiv2;
+   };
+ 
++  vim-vint = callPackage ../development/tools/vim-vint { };
++
+   vit = callPackage ../applications/misc/vit { };
+ 
+   vnc2flv = callPackage ../tools/video/vnc2flv {};
