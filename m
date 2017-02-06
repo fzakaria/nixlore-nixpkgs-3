@@ -1,15 +1,15 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electricsheep: 2.6.8 -> 2.7b33
-Date: Mon, 06 Feb 2017 22:55:14 +0000
-Message-ID: <22285.c277841445@nixpkgs.nixlore.dev>
-In-Reply-To: <22285@nixpkgs.nixlore.dev>
-References: <22285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs24macport: remove
+Date: Mon, 06 Feb 2017 22:59:16 +0000
+Message-ID: <22508.c277842329@nixpkgs.nixlore.dev>
+In-Reply-To: <22508@nixpkgs.nixlore.dev>
+References: <22508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22285#issuecomment-277841445
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22508#issuecomment-277842329
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub @copumpkin this is now updated and working with `autoreconfHook` and `fetchFromGitHub`
+I don't see a issue/pr about the removal of v24, was there a discussion about it?
