@@ -1,15 +1,19 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: 0.9.0.post1 -> 0.9.3
-Date: Mon, 06 Feb 2017 15:26:35 +0000
-Message-ID: <22297.c277715918@nixpkgs.nixlore.dev>
-In-Reply-To: <22297@nixpkgs.nixlore.dev>
-References: <22297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Format the config file
+Date: Mon, 06 Feb 2017 15:38:48 +0000
+Message-ID: <22209.r20293039@nixpkgs.nixlore.dev>
+In-Reply-To: <22209@nixpkgs.nixlore.dev>
+References: <22209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22297#issuecomment-277715918
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22209#pullrequestreview-20293039
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh updated `buildbot_www` with `fetchPypi`. this is working now.
+Approved.
+
+As https://github.com/NixOS/nix/pull/580 is staled, this is a nice compromise.
+
+Reviewed-by: danbst <danbst@users.noreply.github.com>
