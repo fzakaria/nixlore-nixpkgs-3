@@ -1,24 +1,35 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "ltavard" <ltavard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add vim-elixir to vim plugins
-Date: Mon, 06 Feb 2017 14:55:18 +0000
-Message-ID: <22359.rc99600839@nixpkgs.nixlore.dev>
-In-Reply-To: <22359.patch.b4f36746941a@nixpkgs.nixlore.dev>
-References: <22359@nixpkgs.nixlore.dev> <22359.patch.b4f36746941a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Cdo: init at 1.7.2
+Date: Mon, 06 Feb 2017 15:02:35 +0000
+Message-ID: <22496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22359#discussion_r99600839
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22496
+X-GitHub-Login: ltavard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-> @@ -2049,6 +2049,16 @@ rec {
->  
->    };
->  
-> +  vim-elixir = buildVimPluginFrom2Nix {
-> +      name = "vim-elixir-2017-02-01";
-> +      src = fetchgit {
+###### Motivation for this change
+CDO is a collection of command line Operators to manipulate and analyse Climate and NWP model Data. 
+We want to deploy it on our HPC platform.
 
-Why not `fetchFromGitHub`?
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22496
+base-commit: 32e492251b2e4358a459d20ac4e8fdbc5841f112
