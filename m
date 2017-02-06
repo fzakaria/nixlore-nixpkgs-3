@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shaarli: add material theme package
-Date: Mon, 06 Feb 2017 17:36:30 +0000
-Message-ID: <22492.merged.1486402590@nixpkgs.nixlore.dev>
-In-Reply-To: <22492@nixpkgs.nixlore.dev>
-References: <22492@nixpkgs.nixlore.dev>
+Subject: Re: Build profiling libraries in 'haskellPackages' by default?
+Date: Mon, 06 Feb 2017 17:45:09 +0000
+Message-ID: <22340.c277757117@nixpkgs.nixlore.dev>
+In-Reply-To: <22340@nixpkgs.nixlore.dev>
+References: <22340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22492
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22340#issuecomment-277757117
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 442e0ab1f650e9a7dc61f0369ecc86f8bffbe79e.
+If we go with 2 plus multiple outputs, we can still get small closures
