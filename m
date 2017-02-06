@@ -1,17 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ycmd fails to work with Atom you-complete-me plugin due to wrapper script
-Date: Sun, 05 Feb 2017 21:44:24 +0000
-Message-ID: <14349.c277552130@nixpkgs.nixlore.dev>
+Date: Mon, 06 Feb 2017 03:36:03 +0000
+Message-ID: <14349.c277579637@nixpkgs.nixlore.dev>
 In-Reply-To: <14349@nixpkgs.nixlore.dev>
 References: <14349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14349#issuecomment-277552130
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14349#issuecomment-277579637
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, I have completely missed this discussion. I have written the Nix expression for ycmd, and I only use it with vim/emacs, which do call it as a normal process. That's why wrapping python scripts in bash ones worked fine.
-
-Making a wrapper script written in python seems the best solution for me. It should allow both running it as a python script and as a normal process, too.
+Is there any reason can't just prepend to `PATH` inside the python file when we modify them in `patchPythonScript`, like we currently do to touch up the PYTHONPATH? (see [here](https://github.com/NixOS/nixpkgs/blob/b080748d42d18a3a51e4afacc962d9528ae4200d/pkgs/development/interpreters/python/wrap.sh#L35) and [here](https://github.com/NixOS/nixpkgs/blob/d68aba4cfb5d7998fbd087f7bf6f5d6f9fb5416a/pkgs/development/interpreters/python/wrap-python.nix)). If there isn't a good rationale for it, we could avoid `wrapProgram` (that is, avoid the shell script indirection) and just lean on the `sed` stuff to touch up the environment within the python script itself.
