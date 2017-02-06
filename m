@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 56.0.2924.76 -> 56.0.2924.87
-Date: Mon, 06 Feb 2017 03:42:13 +0000
-Message-ID: <22482.c277580185@nixpkgs.nixlore.dev>
-In-Reply-To: <22482@nixpkgs.nixlore.dev>
-References: <22482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhc: 1.36.4 -> 1.38.7
+Date: Mon, 06 Feb 2017 03:42:53 +0000
+Message-ID: <22479.c277580240@nixpkgs.nixlore.dev>
+In-Reply-To: <22479@nixpkgs.nixlore.dev>
+References: <22479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22482#issuecomment-277580185
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22479#issuecomment-277580240
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig and @maurer to be potential reviewers.
+👍 thank you!
