@@ -1,16 +1,15 @@
-From: "aborsu" <aborsu@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker deamon not restarted after upgrade
-Date: Sun, 05 Feb 2017 21:44:08 +0000
-Message-ID: <19478.c277552105@nixpkgs.nixlore.dev>
-In-Reply-To: <19478@nixpkgs.nixlore.dev>
-References: <19478@nixpkgs.nixlore.dev>
+Subject: Re: Update facetimehd for 4.8
+Date: Mon, 06 Feb 2017 03:28:31 +0000
+Message-ID: <19410.c277578963@nixpkgs.nixlore.dev>
+In-Reply-To: <19410@nixpkgs.nixlore.dev>
+References: <19410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19478#issuecomment-277552105
-X-GitHub-Login: aborsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19410#issuecomment-277578963
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus 
-Seems to me that this issue can be closed thanks to https://github.com/NixOS/nixpkgs/pull/21326
+This was resolved a while ago.
