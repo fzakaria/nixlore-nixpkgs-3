@@ -1,19 +1,27 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: Format the config file
-Date: Mon, 06 Feb 2017 15:38:48 +0000
-Message-ID: <22209.r20293039@nixpkgs.nixlore.dev>
-In-Reply-To: <22209@nixpkgs.nixlore.dev>
-References: <22209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildbot: 0.9.0.post1 -> 0.9.3
+Date: Mon, 06 Feb 2017 15:41:36 +0000
+Message-ID: <22297.rc99612351@nixpkgs.nixlore.dev>
+In-Reply-To: <22297.patch.34b5c9a4de92@nixpkgs.nixlore.dev>
+References: <22297@nixpkgs.nixlore.dev> <22297.patch.34b5c9a4de92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22209#pullrequestreview-20293039
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22297#discussion_r99612351
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/build-managers/buildbot/worker.nix b/pkgs/development/tools/build-managers/buildbot/worker.nix
+> @@ -1,18 +1,26 @@
+> [...]
+>    propagatedBuildInputs = with pythonPackages; [ twisted future ];
+>  
+> +  postPatch = ''
+> +    ${gnused}/bin/sed -i 's|/usr/bin/tail|${coreutils}/bin/tail|' buildbot_worker/scripts/logwatcher.py
+> +  '';
+> +
+> +  postFixup = ''
+> +    makeWrapper $out/bin/.buildbot-worker-wrapped $out/bin/buildbot-worker --set PYTHONPATH "$PYTHONPATH"
 
-As https://github.com/NixOS/nix/pull/580 is staled, this is a nice compromise.
-
-Reviewed-by: danbst <danbst@users.noreply.github.com>
+why is this needed? Is the current wrapper not working?
