@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "metabar" <metabar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add RAP support to our grsecurity kernel
-Date: Mon, 06 Feb 2017 14:35:41 +0000
-Message-ID: <22494.c277699846@nixpkgs.nixlore.dev>
-In-Reply-To: <22494@nixpkgs.nixlore.dev>
-References: <22494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecopcr: init at version 0.7.0
+Date: Mon, 06 Feb 2017 14:42:34 +0000
+Message-ID: <22409.c277701974@nixpkgs.nixlore.dev>
+In-Reply-To: <22409@nixpkgs.nixlore.dev>
+References: <22409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22494#issuecomment-277699846
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22409#issuecomment-277701974
+X-GitHub-Login: metabar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is, we'll get the "deterministic type-based return check portion" of RAP, which I think was previously only available to commercial users (at least that's how I've interpreted the language in the old RAP docs, which made it sound like the free (gratis) version was somehow inferior or incomplete compared to commerical offerings).
+Thanks for the review! The nix expression was edited with the suggested changes and more, the commits were squashed, and the package version is now 0.8.0. Everything is on https://github.com/metabarcoding/nixpkgs/tree/ecopcr. Should I open a new pull request?
