@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildbot: 0.9.0.post1 -> 0.9.3
-Date: Mon, 06 Feb 2017 15:41:36 +0000
-Message-ID: <22297.rc99612351@nixpkgs.nixlore.dev>
-In-Reply-To: <22297.patch.34b5c9a4de92@nixpkgs.nixlore.dev>
-References: <22297@nixpkgs.nixlore.dev> <22297.patch.34b5c9a4de92@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electricsheep: 2.6.8 -> 2.7b33
+Date: Mon, 06 Feb 2017 15:41:44 +0000
+Message-ID: <22285.rc99612400@nixpkgs.nixlore.dev>
+In-Reply-To: <22285.patch.17d74c491214@nixpkgs.nixlore.dev>
+References: <22285@nixpkgs.nixlore.dev> <22285.patch.17d74c491214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22297#discussion_r99612351
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22285#discussion_r99612400
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/worker.nix b/pkgs/development/tools/build-managers/buildbot/worker.nix
-> @@ -1,18 +1,26 @@
+> diff --git a/pkgs/misc/screensavers/electricsheep/default.nix b/pkgs/misc/screensavers/electricsheep/default.nix
+> @@ -1,22 +1,51 @@
 > [...]
->    propagatedBuildInputs = with pythonPackages; [ twisted future ];
+> +  src = fetchgit {
+> +    inherit rev;
+> +    url = "https://github.com/scottdraves/${pname}.git";
+> +    sha256 = "1zcn6q0dl0ip85b8b4kisc5lqjb1cs0hpzlx4l5995l6mhq9kxis";
+>    };
 >  
-> +  postPatch = ''
-> +    ${gnused}/bin/sed -i 's|/usr/bin/tail|${coreutils}/bin/tail|' buildbot_worker/scripts/logwatcher.py
-> +  '';
-> +
-> +  postFixup = ''
-> +    makeWrapper $out/bin/.buildbot-worker-wrapped $out/bin/buildbot-worker --set PYTHONPATH "$PYTHONPATH"
+> -  buildInputs = [pkgconfig expat zlib libpng libjpeg xorg.xlibsWrapper xorg.libXv];
+> +  #nativeBuildInputs = [ autoreconfHook ];
 
-why is this needed? Is the current wrapper not working?
+Why commented out?
