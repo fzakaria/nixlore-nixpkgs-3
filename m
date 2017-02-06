@@ -1,27 +1,15 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shaarli: add material theme package
-Date: Mon, 06 Feb 2017 17:02:13 +0000
-Message-ID: <22492.rc99632720@nixpkgs.nixlore.dev>
-In-Reply-To: <22492.rc99573195@nixpkgs.nixlore.dev>
-References: <22492@nixpkgs.nixlore.dev> <22492.rc99573195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteta: init at 16.12.1 (kf5 version)
+Date: Mon, 06 Feb 2017 17:19:14 +0000
+Message-ID: <22478.merged.1486401554@nixpkgs.nixlore.dev>
+In-Reply-To: <22478@nixpkgs.nixlore.dev>
+References: <22478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22492#discussion_r99632720
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22478
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/web-apps/shaarli/material-theme.nix b/pkgs/servers/web-apps/shaarli/material-theme.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    sha256 = "0ivq35183r5vyzvf47sgxwdxllmvhd5w9w75xgyp3kbw2na4yrmr";
-> +  };
-> +
-> +  patchPhase = ''
-> +    for f in material/*.html
-> +    do
-> +      substituteInPlace $f \
-> +        --replace '.min.css"' '.min.css#"' \
-
-With the `#`, the template engine used by Shaarli doesn't construct an absolute URL to the resource. Obviously nginx doesn't serve `http://your.domain/nix/store/…/`, so without the `#` the CSS and JS files don't get loaded.
+Merged into master as 667a78f176c9700f1872f8855505920769579269.
