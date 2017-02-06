@@ -1,32 +1,25 @@
 From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycmd: 2016-01-12 -> 2017-02-03
-Date: Mon, 06 Feb 2017 08:43:18 +0000
-Message-ID: <22463.c277616481@nixpkgs.nixlore.dev>
-In-Reply-To: <22463@nixpkgs.nixlore.dev>
-References: <22463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ycmd: 2016-01-12 -> 2017-02-03
+Date: Mon, 06 Feb 2017 09:00:53 +0000
+Message-ID: <22490.c277620698@nixpkgs.nixlore.dev>
+In-Reply-To: <22490@nixpkgs.nixlore.dev>
+References: <22490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22463#issuecomment-277616481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22490#issuecomment-277620698
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The majority of the third_party disk util is OmniSharpServer:
+With the code as it is right now, I inject the following into `__main__.py`:
 
-```
-   26.2 MiB [##########] /OmniSharpServer
-    3.9 MiB [#         ] /JediHTTP
-    3.8 MiB [#         ] /python-future
-    1.9 MiB [          ] /requests
-    1.0 MiB [          ] /bottle
-  844.0 KiB [          ] /gocode
-  564.0 KiB [          ] /godef
-  564.0 KiB [          ] /waitress
-  380.0 KiB [          ] /argparse
-  184.0 KiB [          ] /racerd
-   28.0 KiB [          ] /frozendict
-    4.0 KiB [          ] /tern_runtime
+```python
+import os; os.environ['PATH'] = ('{0}:{1}' if os.getenv('PATH', '') != '' else '{1}').format('$program_PATH', os.getenv('PATH', ''))
 ```
 
-I almost wouldn't be opposed to vendoring some of the other deps though. In the PR I opened above, I think I'll probably just vendor JediHTTP, since it's not a legitimate python package (doesn't have a `setup.py`, and they're not likely to keep up to date with breaking changes in their deps, since they too vendor stuff...). With all that said, might make sense to use ycmd's vendored python deps too, but I've decided to stick with using our packaged versions for now.
+... where `$program_PATH` is substituted with the environment variable that the `wrapPython` hook sets up.
+
+That preserves the behavior of the wrapper script, but I don't know if it's really necessary. In fact, that puts the build-time `python` on `PATH` (as should be expected), which could can then cause problems for some people's use of ycmd -- ycmd will by default attempt to start the JediHTTP with the pthon on `PATH` which will end up being python 2, but that'll cause problems if someone want's to, say in a `shell.nix`, put python 3 on their `PATH` so they can have JediHTTP parse their python 3 project. They can always specify a specific python in their config... but IMO the `PATH` based approach should continue to work.
+
+So, I think I'm not going to try to preserve the `PATH` manipulation -- I don't think it'll cause any problems to do so in this package.
