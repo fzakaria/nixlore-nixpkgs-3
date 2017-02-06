@@ -1,64 +1,36 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "Szczyp" <Szczyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] okteta: init at 16.12.1 (kf5 version)
-Date: Mon, 06 Feb 2017 00:20:19 +0000
-Message-ID: <22478.patch.fd0814761321@nixpkgs.nixlore.dev>
-In-Reply-To: <22478@nixpkgs.nixlore.dev>
-References: <22478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rhc: 1.36.4 -> 1.38.7
+Date: Mon, 06 Feb 2017 00:27:11 +0000
+Message-ID: <22479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22478/commits/fd0814761321d7097ff7af3f802cf1498b5a5efb
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22479
+X-GitHub-Login: Szczyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/kde-5/applications/default.nix |  1 +
- pkgs/desktops/kde-5/applications/okteta.nix  | 26 ++++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/desktops/kde-5/applications/okteta.nix
+Fix: CVE-2016-10173
 
-diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
-index db255a1d5b78..739fc166c5a9 100644
---- a/pkgs/desktops/kde-5/applications/default.nix
-+++ b/pkgs/desktops/kde-5/applications/default.nix
-@@ -64,6 +64,7 @@ let
-     libkipi = callPackage ./libkipi.nix {};
-     libkomparediff2 = callPackage ./libkomparediff2.nix {};
-     marble = callPackage ./marble.nix {};
-+    okteta = callPackage ./okteta.nix {};
-     okular = callPackage ./okular.nix {};
-     print-manager = callPackage ./print-manager.nix {};
-     spectacle = callPackage ./spectacle.nix {};
-diff --git a/pkgs/desktops/kde-5/applications/okteta.nix b/pkgs/desktops/kde-5/applications/okteta.nix
-new file mode 100644
-index 000000000000..6683b9876fcb
---- /dev/null
-+++ b/pkgs/desktops/kde-5/applications/okteta.nix
-@@ -0,0 +1,26 @@
-+{
-+  kdeApp, lib, kdeWrapper,
-+  ecm, kdoctools,
-+  kconfig, kinit,
-+  kcmutils, kconfigwidgets, knewstuff, kparts, qca-qt5
-+}:
-+
-+let
-+  unwrapped =
-+    kdeApp {
-+      name = "okteta";
-+      meta = {
-+        license = with lib.licenses; [ gpl2 ];
-+        maintainers = with lib.maintainers; [ peterhoeg ];
-+      };
-+      nativeBuildInputs = [ ecm kdoctools ];
-+      propagatedBuildInputs = [
-+        kconfig kinit
-+        kcmutils kconfigwidgets knewstuff kparts qca-qt5
-+      ];
-+    };
-+
-+in kdeWrapper {
-+  inherit unwrapped;
-+  targets = [ "bin/okteta" ];
-+}
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22479
+base-commit: d4917286530b95720eac05e68c7fbcc1dd651774
