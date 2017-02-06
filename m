@@ -1,10 +1,12 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "Antoine Eiche" <lewo@abesis.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd: set r-x group permissions on /var/log/journal
-Date: Mon, 06 Feb 2017 19:52:47 +0000
-Message-ID: <22503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd: set r-x group permissions on /var/log/journal
+Date: Mon, 06 Feb 2017 19:52:48 +0000
+Message-ID: <22503.patch.1e57e2a4f8e4@nixpkgs.nixlore.dev>
+In-Reply-To: <22503@nixpkgs.nixlore.dev>
+References: <22503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22503/commits/1e57e2a4f8e4f2b249259cea56cfc854aff00219
 X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,26 +16,21 @@ This allows services such as systemd-journal-gateway to access the
 systemd journal.
 
 Closes #22288
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/systemd.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22503
-base-commit: d2465227d52de29cd7bb8a49feb0a1cb21a4bc11
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index 0ed3c083f7c4..136d0a3a3870 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -753,7 +753,8 @@ in
+ 
+         # Keep a persistent journal. Note that systemd-tmpfiles will
+         # set proper ownership/permissions.
+-        mkdir -m 0700 -p /var/log/journal
++	# FIXME: rights could be removed with systemd v233.
++        mkdir -m 0750 -p /var/log/journal
+       '';
+ 
+     users.extraUsers.systemd-network.uid = config.ids.uids.systemd-network;
