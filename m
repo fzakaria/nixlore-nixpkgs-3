@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] openafs: Refactor and introduce server module
-Date: Mon, 06 Feb 2017 23:56:30 +0000
-Message-ID: <17106.rc99715780@nixpkgs.nixlore.dev>
-In-Reply-To: <17106@nixpkgs.nixlore.dev>
-References: <17106@nixpkgs.nixlore.dev>
+Date: Tue, 07 Feb 2017 07:50:04 +0000
+Message-ID: <17106.rc99761438@nixpkgs.nixlore.dev>
+In-Reply-To: <17106.rc99715780@nixpkgs.nixlore.dev>
+References: <17106@nixpkgs.nixlore.dev> <17106.rc99715780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17106#discussion_r99715780
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17106#discussion_r99761438
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +      mkdir -p /etc/openafs/server
 > +      cp -r ${afsConfig}/* /etc/openafs/server #*/
 
-Is the comment at the end a left-over? Would it be possible to create a symlink by assigning the path of the config files to `environment.etc."openafs/server".source` instead of copying them at start up time?
+The comment is an editor hint to not mark the rest of the file as a comment. (It recongnizes /* as the start of a comment). Moved it away.
+For linking vs. copying see below.
