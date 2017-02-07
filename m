@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aske" <aske@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
-Date: Tue, 07 Feb 2017 19:56:42 +0000
-Message-ID: <22241.merged.1486497402@nixpkgs.nixlore.dev>
-In-Reply-To: <22241@nixpkgs.nixlore.dev>
-References: <22241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: make gtk3 default
+Date: Tue, 07 Feb 2017 19:58:35 +0000
+Message-ID: <22514.c278121822@nixpkgs.nixlore.dev>
+In-Reply-To: <22514@nixpkgs.nixlore.dev>
+References: <22514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22514#issuecomment-278121822
+X-GitHub-Login: aske
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 905627c7c5d25f6006ff3d757e8800958fc00e14.
+Works fine for me.
