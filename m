@@ -1,15 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs24macport: remove
-Date: Tue, 07 Feb 2017 09:05:21 +0000
-Message-ID: <22508.c277940079@nixpkgs.nixlore.dev>
-In-Reply-To: <22508@nixpkgs.nixlore.dev>
-References: <22508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add dafny; fixup Boogie
+Date: Tue, 07 Feb 2017 09:15:02 +0000
+Message-ID: <22507.rc99774646@nixpkgs.nixlore.dev>
+In-Reply-To: <22507.rc99771890@nixpkgs.nixlore.dev>
+References: <22507@nixpkgs.nixlore.dev> <22507.rc99771890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22508#issuecomment-277940079
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22507#discussion_r99774646
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expected that there would be some people that still want the old version. Note that `emacs24` still exists in the release, I expect there's a group of people that will only notice that change when they upgrade to 17.03
+> diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+> @@ -251,6 +252,50 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+> [...]
+> +        ln -s $lib $out/lib/dotnet/${baseName}/
+> +      done
+> +      # We generate our own executable scripts
+> +      rm -f $out/lib/dotnet/${baseName}/dafny{,-server}
+> +    '';
+> +
+> +    meta = {
+> +      description = "A programming language with built-in specification constructs.";
+
+Right! Fixed.
