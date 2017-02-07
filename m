@@ -1,36 +1,39 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] networkmanager_strongswan: 1.4.0 -> 1.4.1
-Date: Tue, 07 Feb 2017 18:03:42 +0000
-Message-ID: <22528.patch.725c179be3f9@nixpkgs.nixlore.dev>
-In-Reply-To: <22528@nixpkgs.nixlore.dev>
-References: <22528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spideroak: enable it to appear in the application menus
+Date: Tue, 07 Feb 2017 18:26:28 +0000
+Message-ID: <22529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22528/commits/725c179be3f92d0d92b260d928fae9000e6d8337
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22529
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/strongswan.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Put files in `$out/share` instead of `$out/usr/share`
 
-diff --git a/pkgs/tools/networking/network-manager/strongswan.nix b/pkgs/tools/networking/network-manager/strongswan.nix
-index 9e0033cca90c..9d26a84d6f2e 100644
---- a/pkgs/tools/networking/network-manager/strongswan.nix
-+++ b/pkgs/tools/networking/network-manager/strongswan.nix
-@@ -4,11 +4,11 @@
- stdenv.mkDerivation rec {
-   name    = "${pname}-${version}";
-   pname   = "NetworkManager-strongswan";
--  version = "1.4.0";
-+  version = "1.4.1";
- 
-   src = fetchurl {
-     url    = "https://download.strongswan.org/NetworkManager/${name}.tar.bz2";
--    sha256 = "0qfnylg949lkyw1nmyggz2ipgmy154ic5q5ljjcwcgi14r90ys02";
-+    sha256 = "0r5j8cr4x01d2cdy970990292n7p9v617cw103kdczw646xwcxs8";
-   };
- 
-   postPatch = ''
+###### Motivation for this change
+
+On Gnome, at least, SpiderOakONE doesn't appear in the application menus and this also stops it from being used with the standard autostart mechanism in `~/.config/autostart`.
+
+The main reason it doesn't appear is that the relevant files are in `$out/usr` instead of `$out`. However, the name of the executable is changed when the derivation creates a wrapper, so the `.desktop` file has to be changed to match.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22529
+base-commit: bfd7fe8ba5b1b3ae5015f23bcb3ccd64bb708836
