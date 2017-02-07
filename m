@@ -1,48 +1,50 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Rok Garbas" <rok@garbas.si>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] updating networkmanager and friends
-Date: Tue, 07 Feb 2017 18:03:38 +0000
-Message-ID: <22528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] networkmanager(applet): 1.4.2 -> 1.4.4
+Date: Tue, 07 Feb 2017 18:03:39 +0000
+Message-ID: <22528.patch.afa428b8f32e@nixpkgs.nixlore.dev>
+In-Reply-To: <22528@nixpkgs.nixlore.dev>
+References: <22528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22528/commits/afa428b8f32e6df61d28a38fe4fb045d9617098f
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-With the recent upgrade of openvpn, my vpn (which is setup via) networkmanager ui stopped working. 
-
-User action is needed as described [here](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=848024#59).
-
-    > openvpn 2.4 breaks backward compatibility by removing the option.
-    > There is nothing that nm-openvpn can do about it except requiring
-    > users to fix their configuration.
-    > 
-    > E.g. the Gnome plugin of nm-openvpn for nm-connection-editor has a
-    > "Server Certificate Check" combobox. Affected users have to move away
-    > from the "Verify subject partially (legacy mode)" setting.
-
-Anyway before realizing this I updated the networkmanager and friends, just in case :)
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager-applet/default.nix | 2 +-
+ pkgs/tools/networking/network-manager/default.nix        | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22528
-base-commit: bfd7fe8ba5b1b3ae5015f23bcb3ccd64bb708836
+diff --git a/pkgs/tools/networking/network-manager-applet/default.nix b/pkgs/tools/networking/network-manager-applet/default.nix
+index 0cb5c92abec8..8d62cb1bc74d 100644
+--- a/pkgs/tools/networking/network-manager-applet/default.nix
++++ b/pkgs/tools/networking/network-manager-applet/default.nix
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url    = "mirror://gnome/sources/${pname}/${networkmanager.major}/${name}.tar.xz";
+-    sha256 = "431b7b4876638c6a537c8bf9c91a9250532b3d960b22b056df554695a81e4499";
++    sha256 = "09ijxicsqf39y6h8kwbfjyljfbqkkx4vrpyfn6gfg1h9mvp4cf39";
+   };
+ 
+   configureFlags = [ "--sysconfdir=/etc" ];
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 0bd79890dc02..1ad1e54e7fb6 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
+   name    = "network-manager-${version}";
+   pname   = "NetworkManager";
+   major   = "1.4";
+-  version = "${major}.2";
++  version = "${major}.4";
+ 
+   src = fetchurl {
+     url    = "mirror://gnome/sources/${pname}/${major}/${pname}-${version}.tar.xz";
+-    sha256 = "a864e347ddf6da8dabd40e0185b8c10a655d4a94b45cbaa2b3bb4b5e8360d204";
++    sha256 = "029k2f1arx1m5hppmr778i9yg34jj68nmji3i89qs06c33rpi4w2";
+   };
+ 
+   outputs = [ "out" "dev" ];
