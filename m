@@ -1,22 +1,15 @@
-From: "andsild" <andsild@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vint: init at 0.3.11
+Subject: Re: [PATCH 0/1] emacs24macport: remove
 Date: Tue, 07 Feb 2017 09:05:21 +0000
-Message-ID: <22497.rc99773033@nixpkgs.nixlore.dev>
-In-Reply-To: <22497.rc99709614@nixpkgs.nixlore.dev>
-References: <22497@nixpkgs.nixlore.dev> <22497.rc99709614@nixpkgs.nixlore.dev>
+Message-ID: <22508.c277940079@nixpkgs.nixlore.dev>
+In-Reply-To: <22508@nixpkgs.nixlore.dev>
+References: <22508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22497#discussion_r99773033
-X-GitHub-Login: andsild
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22508#issuecomment-277940079
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -26314,6 +26314,25 @@ in {
->      };
->    };
->  
-> +  vim-vint = buildPythonPackage rec {
-
-Okay. I thought it made sense, I also saw for example pylint being in python-packages.nix. But since the resulting binary isn't strictly related to python, I see why it should be a dedicated package. I can try that :+1:
+I expected that there would be some people that still want the old version. Note that `emacs24` still exists in the release, I expect there's a group of people that will only notice that change when they upgrade to 17.03
