@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos.chrony: add extraFlags config option
-Date: Tue, 07 Feb 2017 20:51:08 +0000
-Message-ID: <22524.c278135886@nixpkgs.nixlore.dev>
-In-Reply-To: <22524@nixpkgs.nixlore.dev>
-References: <22524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd: set r-x group permissions on /var/log/journal
+Date: Tue, 07 Feb 2017 21:34:40 +0000
+Message-ID: <22503.c278147583@nixpkgs.nixlore.dev>
+In-Reply-To: <22503@nixpkgs.nixlore.dev>
+References: <22503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22524#issuecomment-278135886
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22503#issuecomment-278147583
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for your chrony improvements!
+I opened the issue https://github.com/systemd/systemd/issues/5264 to see what systemd guys think about my problem... FYI, there is also a more detailled description of this issue. 
+
+Otherwise, Archlinux `chmod 2755` the file `/var/log/journal` (see https://git.archlinux.org/svntogit/packages.git/tree/systemd/trunk/PKGBUILD#n192).
+So, maybe we could do a `chmod 750` to fix this issue? ;)
+
+@abbradar did you tryied a fresh installation of systemd >= 231? Because I didn't have this problem with systemd 217.
