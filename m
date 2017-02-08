@@ -1,17 +1,34 @@
-From: "ninegua" <ninegua@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
-Date: Wed, 08 Feb 2017 03:35:17 +0000
-Message-ID: <22241.c278220064@nixpkgs.nixlore.dev>
-In-Reply-To: <22241@nixpkgs.nixlore.dev>
-References: <22241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mlterm: 3.7.2 -> 3.8.0
+Date: Wed, 08 Feb 2017 03:36:36 +0000
+Message-ID: <22543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-278220064
-X-GitHub-Login: ninegua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22543
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood Thanks for the quick reply . This is a new computer I'm building, so this is first time I am trying to get amdgpu-pro working. I'll try the `kernelPackages` thing.
+###### Motivation for this change
 
-Meanwhile, here is [a photo](http://thev.net/download/P2070181.JPG) showing the trace, see if you can spot anything wrong.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22543
+base-commit: 9dc2cb2e84069041eb4876d1eb44f5afbac46491
