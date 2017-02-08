@@ -1,96 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
-Date: Wed, 08 Feb 2017 21:54:51 +0000
-Message-ID: <22570.c278474082@nixpkgs.nixlore.dev>
+Date: Wed, 08 Feb 2017 21:55:52 +0000
+Message-ID: <22570.c278474343@nixpkgs.nixlore.dev>
 In-Reply-To: <22570@nixpkgs.nixlore.dev>
 References: <22570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278474082
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278474343
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Python 2.7 I have the following issue left:
-```
---- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13
-+++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check
-├── lib
-│   ├── python2.7
-│   │   │   --- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13/lib/python2.7/getopt.pyc
-│   │   ├── +++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check/lib/python2.7/getopt.pyc
-│   │   │ @@ -1,8 +1,8 @@
-│   │   │ -00000000: 03f3 0d0a 258b 9b58 6300 0000 0000 0000  ....%..Xc.......
-│   │   │ +00000000: 03f3 0d0a 808b 9b58 6300 0000 0000 0000  .......Xc.......
-│   │   │  00000010: 0005 0000 0040 0000 0073 b900 0000 6400  .....@...s....d.
-│   │   │  00000020: 005a 0000 6401 0064 0200 6403 0064 0400  .Z..d..d..d..d..
-│   │   │  00000030: 6704 005a 0100 6405 0064 0600 6c02 005a  g..Z..d..d..l..Z
-│   │   │  00000040: 0200 6401 0065 0300 6601 0064 0700 8400  ..d..e..f..d....
-│   │   │  00000050: 0083 0000 595a 0400 6504 005a 0500 6700  ....YZ..e..Z..g.
-│   │   │  00000060: 0064 0800 8401 005a 0600 6700 0064 0900  .d.....Z..g..d..
-│   │   │  00000070: 8401 005a 0700 640a 0084 0000 5a08 0064  ...Z..d.....Z..d
-│   │   │   --- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13/lib/python2.7/getopt.pyo
-│   │   ├── +++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check/lib/python2.7/getopt.pyo
-│   │   │ @@ -1,8 +1,8 @@
-│   │   │ -00000000: 03f3 0d0a 258b 9b58 6300 0000 0000 0000  ....%..Xc.......
-│   │   │ +00000000: 03f3 0d0a 808b 9b58 6300 0000 0000 0000  .......Xc.......
-│   │   │  00000010: 0005 0000 0040 0000 0073 b900 0000 6400  .....@...s....d.
-│   │   │  00000020: 005a 0000 6401 0064 0200 6403 0064 0400  .Z..d..d..d..d..
-│   │   │  00000030: 6704 005a 0100 6405 0064 0600 6c02 005a  g..Z..d..d..l..Z
-│   │   │  00000040: 0200 6401 0065 0300 6601 0064 0700 8400  ..d..e..f..d....
-│   │   │  00000050: 0083 0000 595a 0400 6504 005a 0500 6700  ....YZ..e..Z..g.
-│   │   │  00000060: 0064 0800 8401 005a 0600 6700 0064 0900  .d.....Z..g..d..
-│   │   │  00000070: 8401 005a 0700 640a 0084 0000 5a08 0064  ...Z..d.....Z..d
-│   │   │   --- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13/lib/python2.7/py_compile.pyc
-│   │   ├── +++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check/lib/python2.7/py_compile.pyc
-│   │   │ @@ -1,8 +1,8 @@
-│   │   │ -00000000: 03f3 0d0a 258b 9b58 6300 0000 0000 0000  ....%..Xc.......
-│   │   │ +00000000: 03f3 0d0a 808b 9b58 6300 0000 0000 0000  .......Xc.......
-│   │   │  00000010: 0004 0000 0040 0000 0073 c900 0000 6400  .....@...s....d.
-│   │   │  00000020: 005a 0000 6401 0064 0200 6c01 005a 0100  .Z..d..d..l..Z..
-│   │   │  00000030: 6401 0064 0200 6c02 005a 0200 6401 0064  d..d..l..Z..d..d
-│   │   │  00000040: 0200 6c03 005a 0300 6401 0064 0200 6c04  ..l..Z..d..d..l.
-│   │   │  00000050: 005a 0400 6401 0064 0200 6c05 005a 0500  .Z..d..d..l..Z..
-│   │   │  00000060: 6401 0064 0200 6c06 005a 0600 6502 006a  d..d..l..Z..e..j
-│   │   │  00000070: 0700 8300 005a 0800 6403 0064 0400 6405  .....Z..d..d..d.
-│   │   │   --- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13/lib/python2.7/py_compile.pyo
-│   │   ├── +++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check/lib/python2.7/py_compile.pyo
-│   │   │ @@ -1,8 +1,8 @@
-│   │   │ -00000000: 03f3 0d0a 258b 9b58 6300 0000 0000 0000  ....%..Xc.......
-│   │   │ +00000000: 03f3 0d0a 808b 9b58 6300 0000 0000 0000  .......Xc.......
-│   │   │  00000010: 0004 0000 0040 0000 0073 c900 0000 6400  .....@...s....d.
-│   │   │  00000020: 005a 0000 6401 0064 0200 6c01 005a 0100  .Z..d..d..l..Z..
-│   │   │  00000030: 6401 0064 0200 6c02 005a 0200 6401 0064  d..d..l..Z..d..d
-│   │   │  00000040: 0200 6c03 005a 0300 6401 0064 0200 6c04  ..l..Z..d..d..l.
-│   │   │  00000050: 005a 0400 6401 0064 0200 6c05 005a 0500  .Z..d..d..l..Z..
-│   │   │  00000060: 6401 0064 0200 6c06 005a 0600 6502 006a  d..d..l..Z..e..j
-│   │   │  00000070: 0700 8300 005a 0800 6403 0064 0400 6405  .....Z..d..d..d.
-│   │   │   --- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13/lib/python2.7/struct.pyc
-│   │   ├── +++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check/lib/python2.7/struct.pyc
-│   │   │ @@ -1,8 +1,8 @@
-│   │   │ -00000000: 03f3 0d0a 258b 9b58 6300 0000 0000 0000  ....%..Xc.......
-│   │   │ +00000000: 03f3 0d0a 808b 9b58 6300 0000 0000 0000  .......Xc.......
-│   │   │  00000010: 0002 0000 0040 0000 0073 2e00 0000 6400  .....@...s....d.
-│   │   │  00000020: 0064 0100 6c00 0054 6400 0064 0200 6c00  .d..l..Td..d..l.
-│   │   │  00000030: 006d 0100 5a01 0001 6400 0064 0300 6c00  .m..Z...d..d..l.
-│   │   │  00000040: 006d 0200 5a02 0001 6404 0053 2805 0000  .m..Z...d..S(...
-│   │   │  00000050: 0069 ffff ffff 2801 0000 0074 0100 0000  .i....(....t....
-│   │   │  00000060: 2a28 0100 0000 740b 0000 005f 636c 6561  *(....t...._clea
-│   │   │  00000070: 7263 6163 6865 2801 0000 0074 0700 0000  rcache(....t....
-│   │   │   --- /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13/lib/python2.7/struct.pyo
-│   │   ├── +++ /nix/store/73rjww4wkap08xp7gn2rz82x2274i00p-python-2.7.13-check/lib/python2.7/struct.pyo
-│   │   │ @@ -1,8 +1,8 @@
-│   │   │ -00000000: 03f3 0d0a 258b 9b58 6300 0000 0000 0000  ....%..Xc.......
-│   │   │ +00000000: 03f3 0d0a 808b 9b58 6300 0000 0000 0000  .......Xc.......
-│   │   │  00000010: 0002 0000 0040 0000 0073 2e00 0000 6400  .....@...s....d.
-│   │   │  00000020: 0064 0100 6c00 0054 6400 0064 0200 6c00  .d..l..Td..d..l.
-│   │   │  00000030: 006d 0100 5a01 0001 6400 0064 0300 6c00  .m..Z...d..d..l.
-│   │   │  00000040: 006d 0200 5a02 0001 6404 0053 2805 0000  .m..Z...d..S(...
-│   │   │  00000050: 0069 ffff ffff 2801 0000 0074 0100 0000  .i....(....t....
-│   │   │  00000060: 2a28 0100 0000 740b 0000 005f 636c 6561  *(....t...._clea
-│   │   │  00000070: 7263 6163 6865 2801 0000 0074 0700 0000  rcache(....t....
-│   │   ╵
-│   ╵
-╵
-```
+This is actually a performance issue; as I described in #22569 (coincidentally filed minutes before this), the wrong timestamps causes python to ignore the cached bytecode and re-compile every library on every invocation.
+
+Notably irritating to me, this causes nvr (neovim-remote) to take 0.3 seconds instead of 0.1 seconds to run.
+
+It seems to my relatively nix-inexperienced intuition that byte-wise patching all .pyc files generated in a python interpreter or library build to have timestamp 0 in postBuild or preInstall or some such should be a straightforward fix; am I missing something?
