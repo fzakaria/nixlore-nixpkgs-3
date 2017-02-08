@@ -1,37 +1,52 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Chromium updates
-Date: Wed, 08 Feb 2017 19:57:54 +0000
-Message-ID: <22568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] chromium.mkDerivation: use ninja from nativeBuildInputs
+Date: Wed, 08 Feb 2017 19:57:55 +0000
+Message-ID: <22568.patch.781022de46fd@nixpkgs.nixlore.dev>
+In-Reply-To: <22568@nixpkgs.nixlore.dev>
+References: <22568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22568/commits/781022de46fd821ee0683d7e81de1a16f48e9b82
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This splits most changes that are needed for https://github.com/NixOS/nixpkgs/pull/15648 without actually adding libcef. Apart from Chromium updates this also makes several changes in common builder (refreshing against recent Chromium changes and other refactoring).
-
-I've built regular Chromium and libcef (which is based on `chromiumBeta`) and tested that `chromiumDev` starts to build correctly. I hope Hydra helps me to test these ;).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also move Python packages there.
 ---
+ pkgs/applications/networking/browsers/chromium/common.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22568
-base-commit: 825ef235baee02caf22690697a53f33fbe20b40c
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index ea66703f166d..2acf5627756a 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -88,6 +88,11 @@ let
+ 
+     nativeBuildInputs = [ gn which python2Packages.python perl pkgconfig ];
+ 
++    nativeBuildInputs = [
++      ninja which perl pkgconfig python
++      python2Packages.ply python2Packages.jinja2
++    ];
++
+     buildInputs = defaultDependencies ++ [
+       nspr nss systemd
+       utillinux alsaLib
+@@ -95,7 +100,6 @@ let
+       glib gtk2 dbus_glib
+       libXScrnSaver libXcursor libXtst mesa
+       pciutils protobuf speechd libXdamage
+-      python2Packages.ply python2Packages.jinja2
+     ] ++ optional gnomeKeyringSupport libgnome_keyring3
+       ++ optionals gnomeSupport [ gnome.GConf libgcrypt ]
+       ++ optional enableSELinux libselinux
+@@ -182,7 +186,7 @@ let
+ 
+     buildPhase = let
+       buildCommand = target: ''
+-        "${ninja}/bin/ninja" -C "${buildPath}"  \
++        ninja -C "${buildPath}"  \
+           -j$NIX_BUILD_CORES -l$NIX_BUILD_CORES \
+           "${target}"
+       '' + optionalString (target == "mksnapshot" || target == "chrome") ''
