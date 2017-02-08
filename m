@@ -1,26 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] add setup-hook to fix darwin frameworks
-Date: Wed, 08 Feb 2017 20:59:44 +0000
-Message-ID: <22571.rc100168545@nixpkgs.nixlore.dev>
-In-Reply-To: <22571@nixpkgs.nixlore.dev>
-References: <22571@nixpkgs.nixlore.dev>
+Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
+Date: Wed, 08 Feb 2017 21:02:36 +0000
+Message-ID: <22570.c278460557@nixpkgs.nixlore.dev>
+In-Reply-To: <22570@nixpkgs.nixlore.dev>
+References: <22570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22571#discussion_r100168545
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278460557
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libusb1/default.nix b/pkgs/development/libraries/libusb1/default.nix
-> @@ -11,9 +11,8 @@ stdenv.mkDerivation rec {
->    outputs = [ "out" "dev" ]; # get rid of propagating systemd closure
->  
->    buildInputs = [ pkgconfig ];
-> -  propagatedBuildInputs =
-> -    stdenv.lib.optional stdenv.isLinux systemd ++
-> -    stdenv.lib.optionals stdenv.isDarwin [ libobjc IOKit ];
-> +  propagatedBuildInputs = stdenv.lib.optional stdenv.isLinux systemd
-> +    ++ stdenv.lib.optionals stdenv.isDarwin [ fixDarwinFrameworks libobjc IOKit ];
-
-Should this be propagated?
+Note that we have https://github.com/NixOS/nixpkgs/blob/1da6775/pkgs/development/interpreters/python/cpython/2.7/deterministic-build.patch for 2.7.
