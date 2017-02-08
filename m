@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd: set r-x group permissions on /var/log/journal
-Date: Wed, 08 Feb 2017 13:08:21 +0000
-Message-ID: <22503.closed.1486559301@nixpkgs.nixlore.dev>
-In-Reply-To: <22503@nixpkgs.nixlore.dev>
-References: <22503@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 21
+Date: Wed, 08 Feb 2017 13:13:01 +0000
+Message-ID: <22549.c278325197@nixpkgs.nixlore.dev>
+In-Reply-To: <22549@nixpkgs.nixlore.dev>
+References: <22549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22503
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22549#issuecomment-278325197
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm plodding through the gstreamer updates :)
