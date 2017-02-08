@@ -1,22 +1,16 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser will not launch
-Date: Wed, 08 Feb 2017 18:58:25 +0000
-Message-ID: <22550.c278426664@nixpkgs.nixlore.dev>
-In-Reply-To: <22550@nixpkgs.nixlore.dev>
-References: <22550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: Adding support for Hungarian language
+Date: Wed, 08 Feb 2017 20:02:33 +0000
+Message-ID: <22535.c278444838@nixpkgs.nixlore.dev>
+In-Reply-To: <22535@nixpkgs.nixlore.dev>
+References: <22535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22550#issuecomment-278426664
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22535#issuecomment-278444838
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, nothing strange there; however I think I've seen this error when your environment is big -- here we make it bigger with `export` and then `exec` which triggers the error. Not sure how to measure that; what about:
-
-```
-> env | wc -m
-5510
-```
-
-(mine given for comparison)?
+Travis build: "No space left on device" 
+What can I do regarding this or this whole problem?
