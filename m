@@ -1,17 +1,22 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 2nd factor authentication turns off 1st factor authentication
-Date: Thu, 02 Feb 2017 23:44:26 +0000
-Message-ID: <14997.c277121281@nixpkgs.nixlore.dev>
-In-Reply-To: <14997@nixpkgs.nixlore.dev>
-References: <14997@nixpkgs.nixlore.dev>
+Subject: Re: "How to install NixOS from Linux" instructions don't work
+Date: Wed, 08 Feb 2017 01:07:20 +0000
+Message-ID: <14680.c278197146@nixpkgs.nixlore.dev>
+In-Reply-To: <14680@nixpkgs.nixlore.dev>
+References: <14680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14997#issuecomment-277121281
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14680#issuecomment-278197146
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those following this at home, I have submitted a tentative fix for this issue in #22393, which seems to work for me.
+@joachifm I just tried your instructions on Ubuntu 16.04, and the last step fails with:
 
-It would be great if someone who understands PAM could review it, since I'm far from being an expert.
+```
+starting systemd...
+Trying to run as user instance, but the system has not been booted with systemd.
+```
+
+Are there some steps omitted? At what point do I specify what partition I'm installing onto?
