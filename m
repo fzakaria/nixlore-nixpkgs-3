@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 21
-Date: Wed, 08 Feb 2017 12:07:24 +0000
-Message-ID: <22549.c278311066@nixpkgs.nixlore.dev>
-In-Reply-To: <22549@nixpkgs.nixlore.dev>
-References: <22549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] WIP: Setuid interface
+Date: Wed, 08 Feb 2017 12:28:10 +0000
+Message-ID: <22532.c278315924@nixpkgs.nixlore.dev>
+In-Reply-To: <22532@nixpkgs.nixlore.dev>
+References: <22532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22549#issuecomment-278311066
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22532#issuecomment-278315924
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iio-sensor-proxy is not packaged yet. I have a branch with the software and a nixos module, but it's not merged.
+Alright, makes sense.
+
+Playing devil's advocate on my own proposal but what do you think of having the package select the uid/gid of the setuid like I implemented? I'm a bit concerned that the uid/gid list is a system concern instead.
