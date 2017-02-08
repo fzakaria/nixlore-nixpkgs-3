@@ -1,44 +1,70 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add setup-hook to fix darwin frameworks
-Date: Wed, 08 Feb 2017 20:47:45 +0000
-Message-ID: <22571@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin: add setup-hook to fix CF references
+Date: Wed, 08 Feb 2017 20:47:46 +0000
+Message-ID: <22571.patch.04fa8e006cf6@nixpkgs.nixlore.dev>
+In-Reply-To: <22571@nixpkgs.nixlore.dev>
+References: <22571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22571/commits/04fa8e006cf662a9cdefa52162e006304ad8877d
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Dynamic libraries built with nix use a pure version of CF, this can cause issues when it also depends on frameworks.
-
-Fixes #22450, #20484
-
-Packages that are fixed by this without setting `DYLD_LIBRARY_PATH` with a wrapper.
-
-- [x] gnupg
-- [x] graphviz
-- [x] libnfc
-- [x] libusb
-- [x] racket
-- [ ] python-pyqt (python depends on the pure CF)
-
-
-###### Things done
-
-- [x] Tested using without xcode
-- Built on platform(s)
-   - [x] macOS
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../setup-hooks/fix-darwin-frameworks.sh      | 31 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh
 
-/cc @copumpkin @pikajude @johbo
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22571
-base-commit: 6fce6c9adb5dd252c09aea9fe2c5d26c8264d6b7
+diff --git a/pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh b/pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh
+new file mode 100644
+index 000000000000..e3a08b2598d9
+--- /dev/null
++++ b/pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh
+@@ -0,0 +1,31 @@
++# On Mac OS X, frameworks are linked to the system CoreFoundation but
++# dynamic libraries built with nix use a pure version of CF this
++# causes segfaults for binaries that depend on it at runtime.  This
++# can be solved in two ways.
++# 1. Rewrite references to the pure CF using this setup hook, this
++# works for the simple case but this can still cause problems if other
++# dependencies (eg. python) use the pure CF.
++# 2. Create a wrapper for the binary that sets DYLD_FRAMEWORK_PATH to
++# /System/Library/Frameworks.  This will make everything load the
++# system's CoreFoundation framework while still keeping the
++# dependencies pure for other packages.
++
++fixupOutputHooks+=('fixDarwinFrameworksIn $prefix')
++
++fixDarwinFrameworks() {
++    local systemPrefix='/System/Library/Frameworks'
++
++    for fn in "$@"; do
++        if [ -L "$fn" ]; then continue; fi
++        echo "$fn: fixing dylib"
++
++        for framework in $(otool -L "$fn" | awk '/CoreFoundation\.framework/ {print $1}'); do
++          install_name_tool -change "$framework" "$systemPrefix/CoreFoundation.framework/Versions/A/CoreFoundation" "$fn" >&2
++        done
++    done
++}
++
++fixDarwinFrameworksIn() {
++    local dir="$1"
++    fixDarwinFrameworks $(find "$dir" -name "*.dylib")
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dc3924c5829e..f40f7d10577b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -305,6 +305,8 @@ with pkgs;
+ 
+   fixDarwinDylibNames = makeSetupHook { } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
+ 
++  fixDarwinFrameworks = makeSetupHook { } ../build-support/setup-hooks/fix-darwin-frameworks.sh;
++
+   keepBuildTree = makeSetupHook { } ../build-support/setup-hooks/keep-build-tree.sh;
+ 
+   enableGCOVInstrumentation = makeSetupHook { } ../build-support/setup-hooks/enable-coverage-instrumentation.sh;
