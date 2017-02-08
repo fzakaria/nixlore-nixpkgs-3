@@ -1,31 +1,39 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] chromium: export version
-Date: Wed, 08 Feb 2017 19:57:56 +0000
-Message-ID: <22568.patch.3effe0b9b545@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] chromium.mkDerivation: run {pre,post}Configure
+Date: Wed, 08 Feb 2017 19:57:57 +0000
+Message-ID: <22568.patch.b2eb9f4a9609@nixpkgs.nixlore.dev>
 In-Reply-To: <22568@nixpkgs.nixlore.dev>
 References: <22568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22568/commits/3effe0b9b5458387798961dc510f626bf6e39b0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22568/commits/b2eb9f4a9609ee319a6e136a1aac3c035c0c079c
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This allows us to add custom steps.
 ---
- pkgs/applications/networking/browsers/chromium/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/browsers/chromium/common.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index d014999a667c..fdc22a5be006 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -108,7 +108,7 @@ in stdenv.mkDerivation {
-     cp -v "${desktopItem}/share/applications/"* "$out/share/applications"
-   '';
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 2acf5627756a..bc581445450e 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -177,11 +177,15 @@ let
+     } // (extraAttrs.gnFlags or {}));
  
--  inherit (chromium.browser) meta packageName;
-+  inherit (chromium.browser) meta packageName version;
+     configurePhase = ''
++      runHook preConfigure
++
+       # This is to ensure expansion of $out.
+       libExecPath="${libExecPath}"
+       python build/linux/unbundle/replace_gn_files.py \
+         --system-libraries ${toString gnSystemLibraries}
+       gn gen --args=${escapeShellArg gnFlags} out/Release
++
++      runHook postConfigure
+     '';
  
-   passthru = {
-     inherit (chromium) upstream-info browser;
+     buildPhase = let
