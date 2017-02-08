@@ -1,38 +1,34 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spl: 0.6.5.8 -> 0.6.5.9
-Date: Wed, 08 Feb 2017 00:55:56 +0000
-Message-ID: <22539.patch.18c0925b48c7@nixpkgs.nixlore.dev>
-In-Reply-To: <22539@nixpkgs.nixlore.dev>
-References: <22539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rakudo-star: 2016.07 -> 2017.01
+Date: Wed, 08 Feb 2017 01:00:23 +0000
+Message-ID: <22540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22539/commits/18c0925b48c7a0e0a4916bd583c3e9af03f452cd
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22540
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/spl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+package update
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index c86efe22f6ef..f546f2b33597 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -17,13 +17,13 @@ assert buildKernel -> kernel != null;
- stdenv.mkDerivation rec {
-   name = "spl-${configFile}-${version}${optionalString buildKernel "-${kernel.version}"}";
- 
--  version = "0.6.5.8";
-+  version = "0.6.5.9";
- 
-   src = fetchFromGitHub {
-     owner = "zfsonlinux";
-     repo = "spl";
-     rev = "spl-${version}";
--    sha256 = "000yvaccqlkrq15sdz0734fp3lkmx58182cdcfpm4869i0q7rf0s";
-+    sha256 = "15qpx2nhprmk14jgb7yqp9dvfb6i3hhhspi77kvian171b0a6112";
-   };
- 
-   patches = [ ./const.patch ./install_prefix.patch ];
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22540
+base-commit: 0f948f5cdd2e3a0b9681f708fe68c7e1535d8d88
