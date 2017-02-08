@@ -1,31 +1,35 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbox: works with qt 5.6
-Date: Wed, 08 Feb 2017 14:42:57 +0000
-Message-ID: <22556.patch.b9392c65b5e1@nixpkgs.nixlore.dev>
-In-Reply-To: <22556@nixpkgs.nixlore.dev>
-References: <22556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-qt: works with qt 5.6 and msgpack 2.0
+Date: Wed, 08 Feb 2017 14:43:34 +0000
+Message-ID: <22557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22556/commits/b9392c65b5e1c5fe2d99bd68b591799495ed97f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22557
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 47535f0ac0a5..6847b43e2141 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15004,7 +15004,7 @@ with pkgs;
-   bittorrentSync14 = callPackage ../applications/networking/bittorrentsync/1.4.x.nix { };
-   bittorrentSync20 = callPackage ../applications/networking/bittorrentsync/2.0.x.nix { };
- 
--  dropbox = qt55.callPackage ../applications/networking/dropbox { };
-+  dropbox = qt5.callPackage ../applications/networking/dropbox { };
- 
-   dropbox-cli = callPackage ../applications/networking/dropbox-cli { };
- 
+neovim-qt was fixed against qt 5.5 and an older msgpack but works fine with the default 5.6 and msgpack 2.0
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22557
+base-commit: 827009adb2838d1f2a6f710f554fe1298e59aee2
