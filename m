@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: Setuid interface
-Date: Wed, 08 Feb 2017 10:25:07 +0000
-Message-ID: <22532.c278289230@nixpkgs.nixlore.dev>
-In-Reply-To: <22532@nixpkgs.nixlore.dev>
-References: <22532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bash-completion: 2.4 -> 2.5
+Date: Wed, 08 Feb 2017 11:36:09 +0000
+Message-ID: <22506.merged.1486553769@nixpkgs.nixlore.dev>
+In-Reply-To: <22506@nixpkgs.nixlore.dev>
+References: <22506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22532#issuecomment-278289230
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22506
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:+1: on this.
-
-One minor issue is the use of `passthru`, which is only available at evaluation time. So if you install a package by store path (e.g. `environment.systemPackages = [ (builtins.storePath /nix/store/...) ]`) then the setuid info is lost. This could be fixed by writing info about setuid programs to some file in `$out/nix-support`.
+Merged into master as d2465227d52de29cd7bb8a49feb0a1cb21a4bc11.
