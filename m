@@ -1,34 +1,37 @@
-From: "Brandon Dimcheff" <bdimchef-git@wieldim.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astroid: fix crash due to missing icons
-Date: Wed, 08 Feb 2017 16:57:41 +0000
-Message-ID: <22559.patch.922192e1b8ac@nixpkgs.nixlore.dev>
-In-Reply-To: <22559@nixpkgs.nixlore.dev>
-References: <22559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce4-mpc-plugin: init at 0.4.5
+Date: Wed, 08 Feb 2017 17:21:05 +0000
+Message-ID: <22560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22559/commits/922192e1b8acfcd12f9f9921c34a88773f86cddf
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22560
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Astroid was unable to run in a pure environment because it couldn't find
-the necessary icons.  This fixes that issue, and was tested with
-`nix-shell --pure`
----
- pkgs/applications/networking/mailreaders/astroid/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/mailreaders/astroid/default.nix b/pkgs/applications/networking/mailreaders/astroid/default.nix
-index 31cad15296cf..173bb81fbbe5 100644
---- a/pkgs/applications/networking/mailreaders/astroid/default.nix
-+++ b/pkgs/applications/networking/mailreaders/astroid/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
- 
-   preFixup = ''
-     wrapProgram "$out/bin/astroid" \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
-+      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:${gnome3.adwaita-icon-theme}/share"
-   '';
- 
-   meta = {
+XFCE MPD plugin for the panel.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Pinging xfce ppl here: @vcunat @abbradar @obadz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22560
+base-commit: 17f14c893b053663b15c57bc164de302776e13a3
