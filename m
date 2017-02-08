@@ -1,31 +1,33 @@
-From: "Matthew Daiter" <matthew@nomoko.camera>
+From: "andrewthad" <andrewthad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudnn51_cudatoolkit80: hash change
-Date: Wed, 08 Feb 2017 17:45:10 +0000
-Message-ID: <22564.patch.82835f7eb3e0@nixpkgs.nixlore.dev>
-In-Reply-To: <22564@nixpkgs.nixlore.dev>
-References: <22564@nixpkgs.nixlore.dev>
+Subject: Elasticsearch-2.4.4 Does Not Load
+Date: Wed, 08 Feb 2017 17:46:26 +0000
+Message-ID: <22565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22564/commits/82835f7eb3e0a7ea32889474f1efde1dc5c8e03d
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22565
+X-GitHub-Login: andrewthad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/cudnn/8.0-5.1/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/development/libraries/science/math/cudnn/8.0-5.1/default.nix b/pkgs/development/libraries/science/math/cudnn/8.0-5.1/default.nix
-index 0820897b81db..cf00f7809012 100644
---- a/pkgs/development/libraries/science/math/cudnn/8.0-5.1/default.nix
-+++ b/pkgs/development/libraries/science/math/cudnn/8.0-5.1/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://developer.download.nvidia.com/compute/redist/cudnn/v5.1/cudnn-8.0-linux-x64-v5.1.tgz";
--    sha256 = "a87cb2df2e5e7cc0a05e266734e679ee1a2fadad6f06af82a76ed81a23b102c8";
-+    sha256 = "1kj50smlkm347wfbfqvy09ylvad1zapqjc9yqvfykmiddyrij1y1";
-   };
- 
-   installPhase = ''
+Elasticsearch 2.4.4 does not load correctly. I believe that the java class path may be messed up. However, I'm not very experienced at deploying java applications. I have installed the older elasticsearch 1.7.2 with nix and it appears to run fine.
+
+### Steps to reproduce
+
+Run the following commands:
+
+    $ nix-env -i elasticsearch-2.4.4
+    $ export ES_HOME="/some/data/dir/"
+    $ elasticsearch
+    Error: Could not find or load main class org.elasticsearch.bootstrap.Elasticsearch
+
+## Technical details
+
+* System: Ubuntu 16.04.1 LTS
+* Nix version: 1.11.6
+* Nixpkgs version: "17.03pre100516.01ca916"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22565
