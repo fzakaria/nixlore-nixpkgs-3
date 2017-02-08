@@ -1,17 +1,30 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] WIP: Setuid interface
-Date: Wed, 08 Feb 2017 12:28:10 +0000
-Message-ID: <22532.c278315924@nixpkgs.nixlore.dev>
-In-Reply-To: <22532@nixpkgs.nixlore.dev>
-References: <22532@nixpkgs.nixlore.dev>
+Subject: qutebrowser will not launch
+Date: Wed, 08 Feb 2017 12:44:21 +0000
+Message-ID: <22550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22532#issuecomment-278315924
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22550
+X-GitHub-Login: Soundtoxin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, makes sense.
+## Issue description
+qutebrowser does not launch
 
-Playing devil's advocate on my own proposal but what do you think of having the package select the uid/gid of the setuid like I implemented? I'm a bit concerned that the uid/gid list is a system concern instead.
+
+### Steps to reproduce
+run 'qutebrowser' from a terminal or dmenu
+
+
+## Technical details
+/nix/store/dagn6yc6rdk5ccs4z0zmx9qw3g6gcq92-qutebrowser-0.8.2/bin/..qutebrowser-wrapped-wrapped: line 3: /nix/store/dagn6yc6rdk5ccs4z0zmx9qw3g6gcq92-qutebrowser-0.8.2/bin/..qutebrowser-wrapped-wrapped: Argument list too long
+![quteproblemsarestillbad](https://cloud.githubusercontent.com/assets/3146494/22737728/f90978e4-edc9-11e6-8489-611351f76745.png)
+
+* System: 17.03pre99759.f66d782 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: "17.03pre99759.f66d782"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22550
