@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Drop old ffmpegs
-Date: Wed, 08 Feb 2017 14:03:18 +0000
-Message-ID: <22372.c278336720@nixpkgs.nixlore.dev>
-In-Reply-To: <22372@nixpkgs.nixlore.dev>
-References: <22372@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 21
+Date: Wed, 08 Feb 2017 14:05:32 +0000
+Message-ID: <22549.c278337226@nixpkgs.nixlore.dev>
+In-Reply-To: <22549@nixpkgs.nixlore.dev>
+References: <22549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22372#issuecomment-278336720
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22549#issuecomment-278337226
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, local playback wasn't part of my test :)
+w00t we had already patched jasper.
