@@ -1,19 +1,35 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todds: mark aarch64-linux as broken
-Date: Mon, 14 Dec 2026 16:51:00 +0000
-Message-ID: <601931.c7706767741@nixpkgs.nixlore.dev>
-In-Reply-To: <601931@nixpkgs.nixlore.dev>
-References: <601931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dropbox: works with qt 5.6
+Date: Wed, 08 Feb 2017 14:42:56 +0000
+Message-ID: <22556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601931#issuecomment-7706767741
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22556
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are Gihub Action runners for arm64. You could try to use them for debugging.
+###### Motivation for this change
 
-Together with a service like upterm you can even login via ssh.
+dropbox was fixed against qt 5.5 but works fine with the default 5.6.
 
-One action that should be somewhat usable out of the box is [nixpkgs-review-gha](https://github.com/Defelo/nixpkgs-review-gha).
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22556
+base-commit: 827009adb2838d1f2a6f710f554fe1298e59aee2
