@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "carlsverre" <carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli: 1.11.35 -> 1.11.45, botocore: 1.4.92 -> 1.5.8
-Date: Thu, 09 Feb 2017 22:49:27 +0000
-Message-ID: <22605.merged.1486680567@nixpkgs.nixlore.dev>
-In-Reply-To: <22605@nixpkgs.nixlore.dev>
-References: <22605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase: 1.0.18 -> 20170209.17b641d
+Date: Thu, 09 Feb 2017 23:06:42 +0000
+Message-ID: <22600.c278804379@nixpkgs.nixlore.dev>
+In-Reply-To: <22600@nixpkgs.nixlore.dev>
+References: <22600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22605
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-278804379
+X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cb9142b581cc89bb86e277cf913c4e6e24edafc.
+NVM!  I was going off of the latest release version on their GH.  I just downloaded and verified that the version of keybase you get from https://prerelease.keybase.io/keybase_amd64.deb tracks master so I think this is a safe change.  Possibly we should switch to installing from their release deb although that can be another change.
+
+IMO I am personally ok with running w/e keybase releases on their site - so I am ok with this replacing the package called keybase in nixpkgs.  If other people want to run the last "official" tagged release we can add a "keybase-stable" package.
