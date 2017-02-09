@@ -1,40 +1,15 @@
-From: "Luis Pedro Coelho" <luis@luispedro.org>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.jug: 1.3.0 -> 1.4.0
-Date: Thu, 09 Feb 2017 23:08:42 +0000
-Message-ID: <22606.patch.b85c13a64399@nixpkgs.nixlore.dev>
-In-Reply-To: <22606@nixpkgs.nixlore.dev>
-References: <22606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase: 1.0.18 -> 20170209.17b641d
+Date: Thu, 09 Feb 2017 23:11:58 +0000
+Message-ID: <22600.c278805489@nixpkgs.nixlore.dev>
+In-Reply-To: <22600@nixpkgs.nixlore.dev>
+References: <22600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22606/commits/b85c13a643995df92adca203121690707ec98e07
-X-GitHub-Login: luispedro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-278805489
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e15611d225a6..18d3b30351a9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7853,7 +7853,7 @@ in {
-   };
- 
-   jug = buildPythonPackage rec {
--    version = "1.3.0";
-+    version = "1.4.0";
-     name = "jug-${version}";
-     buildInputs = with self; [ nose numpy ];
-     propagatedBuildInputs = with self; [
-@@ -7867,7 +7867,7 @@ in {
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/J/Jug/Jug-${version}.tar.gz";
--      sha256 = "1262v63f1jljfd3rqvavzc2xfcray1m7vhqav3p6wlymgd342wrl";
-+      sha256 = "0s9m34k8w59k32sjcg74qqdz8r492sxhsdmlhca1z7jazdk56dzb";
-     };
- 
-     meta = {
+I think that .deb archive now also contains their Electron desktop client. If we switch to using their .deb then we'll also get access to that.
