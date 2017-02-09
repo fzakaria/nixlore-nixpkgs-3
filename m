@@ -1,18 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No in-build execution for CMake managed builds
-Date: Thu, 09 Feb 2017 18:55:54 +0000
-Message-ID: <22060.c278737520@nixpkgs.nixlore.dev>
-In-Reply-To: <22060@nixpkgs.nixlore.dev>
-References: <22060@nixpkgs.nixlore.dev>
+Subject: Re: Noisy output from nixos-rebuild with dictd enabled
+Date: Thu, 09 Feb 2017 21:08:43 +0000
+Message-ID: <22442.c278774215@nixpkgs.nixlore.dev>
+In-Reply-To: <22442@nixpkgs.nixlore.dev>
+References: <22442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22060#issuecomment-278737520
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22442#issuecomment-278774215
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only if CMake would use RPATH for local and RUNPATH for global dependencies. But CMake uses put all the dependencies into RUNPATH.
-
-No I have no solution.
-I think we should document the limitation.
+Well.. you have `dictdWordnet` instead of `dictdDBs.wordnet` but your rebuild doesn't output that the attribute is missing, which it should since it isn't in top-level, so it seems unrelated to the change f59a1ee660060232891789cef8951cb9dfd9aeb9. On the other hand I seem to be able to reproduce your output so I'll look into it.
