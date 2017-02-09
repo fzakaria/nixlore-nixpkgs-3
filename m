@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: 0.14.21 -> 0.14.23
-Date: Thu, 09 Feb 2017 00:42:44 +0000
-Message-ID: <22552.c278510573@nixpkgs.nixlore.dev>
-In-Reply-To: <22552@nixpkgs.nixlore.dev>
-References: <22552@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 21
+Date: Thu, 09 Feb 2017 01:04:38 +0000
+Message-ID: <22549.c278514584@nixpkgs.nixlore.dev>
+In-Reply-To: <22549@nixpkgs.nixlore.dev>
+References: <22549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22552#issuecomment-278510573
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22549#issuecomment-278514584
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on elementary OS 0.4 (based on Ubuntu 16.04).
-
-`nix-shell -p nox --run "nox-review pr 22552"`
+@peterhoeg For now, I'd rather apply the backported patches to 16.09 for mupdf, especially if they're being so kind as to backport patches for us :)
