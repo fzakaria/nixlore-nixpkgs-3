@@ -1,25 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can we undeprecate/unlock the wiki?
-Date: Thu, 09 Feb 2017 20:41:47 +0000
-Message-ID: <22599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmq: 3.5.8 -> 3.6.6
+Date: Thu, 09 Feb 2017 20:48:42 +0000
+Message-ID: <22573.c278768885@nixpkgs.nixlore.dev>
+In-Reply-To: <22573@nixpkgs.nixlore.dev>
+References: <22573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22573#issuecomment-278768885
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All we have is a bunch of outdated information that nobody's able to fix now, and it's worse than before. Lots of that information doesn't make sense to put in a manual. If people find outdated or broken information on a wiki, they fix or delete it. We're short on help, and it seems like preventing others from contributing documentation in a way that almost every other project does successfully is a bad call. It's also very off-putting to newcomers.
+@grahamc, the upstream patches mentionned by the Redhat bugreport [1]
+can not be easily applied on our RabbitMQ release. So, it seems this is not trivial to
+fix in 16.09.
 
-Viable solutions, in my order of preference:
+I tryied this `patches` expression:
+```
+  patches = [
+    (fetchpatch {
+      url = "https://github.com/rabbitmq/rabbitmq-management/commit/5ebc159d3f65ab230e3f261e81ee49d00ebc57c3.patch";
+      sha256 = "03s41vdily84fjxrprvrggf5421f3ky8lxn68xvz547z956mnb20";
+    })
+    (fetchpatch {
+      url = "https://github.com/rabbitmq/rabbitmq-management/commit/298d86fe8cb6865bf50cf91f274b1872cb7bd7ba.patch";
+      sha256 = "092zkl9ixlhficmlckbdmz58hg6jpm2qj3x1gvgms6yhr5w3lcl8";
+    })
+    ];
 
-1. Unlock this wiki and figure out how to maintain quality
-2. Set up an "unofficial wiki" outside of nixos.org
-3. Modify the banner to link to "why we're killing the wiki, and what you should do instead to get help". The whole thing just feels user-hostile right now.
-4. Take down this wiki, because it's worse than useless now full of outdated information, locked so we can't fix it, and with a banner telling people that their instincts for how to help themselves on an open source project don't apply in Nix land
+```
 
-cc @edolstra @domenkozar @garbas @grahamc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22599
+[1] https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2015-8786
