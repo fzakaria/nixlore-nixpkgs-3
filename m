@@ -1,44 +1,35 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomboy: init at 1.15.7
-Date: Thu, 09 Feb 2017 14:18:56 +0000
-Message-ID: <22589.c278653651@nixpkgs.nixlore.dev>
-In-Reply-To: <22589@nixpkgs.nixlore.dev>
-References: <22589@nixpkgs.nixlore.dev>
+Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
+Date: Thu, 09 Feb 2017 14:21:26 +0000
+Message-ID: <22570.c278654438@nixpkgs.nixlore.dev>
+In-Reply-To: <22570@nixpkgs.nixlore.dev>
+References: <22570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22589#issuecomment-278653651
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278654438
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails for me in a nix-shell:
-```
-$ tomboy 
+#22585 is incomplete; there appears to be another codepath that can write mtimes to the compiled files.  Adding the following substituteInPlace fixes it:
 
-Unhandled Exception:
-GLib.GException: Failed to contact configuration server; the most common cause is a missing or misconfigured D-Bus session bus daemon. See http://projects.gnome.org/gconf/ for information. (Details -  1: GetIOR failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.GConf was not provided by any .service files)
-  at GConf.Client.GetConnections (System.String dir) [0x00000] in <filename unknown>:0 
-  at GConf.Client.AddNotify (System.String dir, GConf.NotifyEventHandler notify) [0x00000] in <filename unknown>:0 
-  at Tomboy.GConfPreferencesClient.AddNotify (System.String dir, Tomboy.NotifyEventHandler notify) [0x00000] in <filename unknown>:0 
-  at Tomboy.Preferences.get_Client () [0x00000] in <filename unknown>:0 
-  at Tomboy.Preferences.Get (System.String key) [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTray.MakeTrayNotesMenu () [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTray..ctor (Tomboy.NoteManager manager) [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTray..ctor (Tomboy.NoteManager manager, ITomboyTray tray) [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTrayIcon..ctor (Tomboy.NoteManager manager) [0x00000] in <filename unknown>:0 
-  at Tomboy.Tomboy.StartTrayIcon () [0x00000] in <filename unknown>:0 
-  at Tomboy.Tomboy.Main (System.String[] args) [0x00000] in <filename unknown>:0 
-[ERROR] FATAL UNHANDLED EXCEPTION: GLib.GException: Failed to contact configuration server; the most common cause is a missing or misconfigured D-Bus session bus daemon. See http://projects.gnome.org/gconf/ for information. (Details -  1: GetIOR failed: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.GConf was not provided by any .service files)
-  at GConf.Client.GetConnections (System.String dir) [0x00000] in <filename unknown>:0 
-  at GConf.Client.AddNotify (System.String dir, GConf.NotifyEventHandler notify) [0x00000] in <filename unknown>:0 
-  at Tomboy.GConfPreferencesClient.AddNotify (System.String dir, Tomboy.NotifyEventHandler notify) [0x00000] in <filename unknown>:0 
-  at Tomboy.Preferences.get_Client () [0x00000] in <filename unknown>:0 
-  at Tomboy.Preferences.Get (System.String key) [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTray.MakeTrayNotesMenu () [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTray..ctor (Tomboy.NoteManager manager) [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTray..ctor (Tomboy.NoteManager manager, ITomboyTray tray) [0x00000] in <filename unknown>:0 
-  at Tomboy.TomboyTrayIcon..ctor (Tomboy.NoteManager manager) [0x00000] in <filename unknown>:0 
-  at Tomboy.Tomboy.StartTrayIcon () [0x00000] in <filename unknown>:0 
-  at Tomboy.Tomboy.Main (System.String[] args) [0x00000] in <filename unknown>:0 
 ```
+    substituteInPlace "Lib/importlib/_bootstrap_external.py" --replace "source_mtime = int(st['mtime'])" "source_mtime = 1"
+```
+
+Unfortunately, this is not based on DETERMINISTIC_BUILD; this change is in a bootstrapping file, so getting at the environment is non-trivial.  But it does fix nearly the rest of the nondeterminism; running with an additional convenience patch to check the timestamps:
+```
+    substituteInPlace "Lib/importlib/_bootstrap_external.py" --replace "message = 'bytecode is stale for {!r}'.format(name)" "message = 'bytecode is stale for {!r}: {!r} vs {!r}'.format(name, _r_long(raw_timestamp), source_mtime)"
+```
+I get the following:
+```
+edanaher@chileh:~/nixpkgs$ time NIX_PATH=nixpkgs=/home/edanaher/nixpkgs:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels nix-shell -p python35Packages.neovim-remote -p strace
+ --run 'strace python -vvv -s 1024 -c "" 2>&1 | grep "EROFS\|stale"'
+open("/nix/store/m67irg2n09g66pxnimljlnlvl1pxpfg2-python3.5-setuptools-30.2.0/lib/python3.5/site-packages/__pycache__/site.cpython-35.pyc.140711294959064", O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC, 0644) = -1 EROFS (Rea
+d-only file system)
+# bytecode is stale for 'site': 1486649480 vs 1
+open("/nix/store/2fabkzmyxq0haqc8xzgdnv0hgdr99vdx-python3-3.5.2/lib/python3.5/__pycache__/_sysconfigdata.cpython-35.pyc.140711151814336", O_WRONLY|O_CREAT|O_EXCL|O_CLOEXEC, 0644) = -1 EROFS (Read-only file system
+)
+```
+So for some reason site is still getting the timestamp wrong and breaking determinism; I'm not sure what's up with the attempted write to sysconfigdate.
