@@ -1,15 +1,34 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
-Date: Thu, 09 Feb 2017 16:55:37 +0000
-Message-ID: <22570.c278702643@nixpkgs.nixlore.dev>
-In-Reply-To: <22570@nixpkgs.nixlore.dev>
-References: <22570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Update scrapy & dependencies
+Date: Thu, 09 Feb 2017 16:57:50 +0000
+Message-ID: <22593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278702643
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22593
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, @FRidh.  I'm now running python scripts I care about off of [my branch](https://github.com/edanaher/nixpkgs/commits/python-cache-hacky-fix) that adds the _bootstrap_external.py fix (along with a couple commented-out changes that might be useful for debugging) to your branch, but will watch your more proper fixes with interest.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22593
+base-commit: 7c260ad2cce34b428c3c7a3fd40ac6f607dbe87b
