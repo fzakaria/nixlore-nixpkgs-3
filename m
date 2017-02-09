@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomboy: init at 1.15.7
-Date: Thu, 09 Feb 2017 14:36:43 +0000
-Message-ID: <22589.c278659142@nixpkgs.nixlore.dev>
-In-Reply-To: <22589@nixpkgs.nixlore.dev>
-References: <22589@nixpkgs.nixlore.dev>
+Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
+Date: Thu, 09 Feb 2017 14:36:55 +0000
+Message-ID: <22570.c278659200@nixpkgs.nixlore.dev>
+In-Reply-To: <22570@nixpkgs.nixlore.dev>
+References: <22570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22589#issuecomment-278659142
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278659200
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz what window manager do you use? It's possible that tomboy has a strict dependency to Gnome which I am using.
+Thanks @edanaher. I thought that path wasn't relevant for the writing but apparently it is then.
+
+Looking at the [diffoscope result](https://gist.github.com/d40f24fd6b636ba40d345ff3f12a0aaa) all that is left I think are [sets](https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-278643617). I've discussing this issue on `python-dev`.
