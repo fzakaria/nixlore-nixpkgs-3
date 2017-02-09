@@ -1,12 +1,12 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] parsel: 1.0.3 -> 1.1.0
-Date: Thu, 09 Feb 2017 16:57:51 +0000
-Message-ID: <22593.patch.17e9f21b9c48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] w3lib: 1.14.2 -> 1.17.0
+Date: Thu, 09 Feb 2017 16:57:52 +0000
+Message-ID: <22593.patch.dde535097195@nixpkgs.nixlore.dev>
 In-Reply-To: <22593@nixpkgs.nixlore.dev>
 References: <22593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22593/commits/17e9f21b9c48ef488f305f3c5161743c8605b092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22593/commits/dde5350971953d7bc06f1b3bb540f1806ad06f00
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6567158c185c..8ad0daa0a075 100644
+index 8ad0daa0a075..d40fa0821079 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18146,11 +18146,11 @@ in {
+@@ -30937,13 +30937,13 @@ EOF
  
-   parsel = buildPythonPackage rec {
-     name = "parsel-${version}";
--    version = "1.0.3";
-+    version = "1.1.0";
+   w3lib = buildPythonPackage rec {
+     name = "w3lib-${version}";
+-    version = "1.14.2";
++    version = "1.17.0";
+ 
+     buildInputs = with self ; [ six pytest ];
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/p/parsel/${name}.tar.gz";
--      sha256 = "9c12c370feda864c2f541cecce9bfb3a2a682c6c59c097a852e7b040dc6b8431";
-+      sha256 = "0a34d1c0bj1fzb5dk5744m2ag6v3b8glk4xp0amqxdan9ldbcd97";
+       url = "mirror://pypi/w/w3lib/${name}.tar.gz";
+-      sha256 = "bd87eae62d208eef70869951abf05e96a8ee559714074a485168de4c5b190004";
++      sha256 = "0vshh300ay5wn5hwl9qcb32m71pz5s6miy0if56vm4nggy159inq";
      };
  
-     buildInputs = with self; [ pytest pytestrunner ];
+     meta = {
