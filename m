@@ -1,23 +1,17 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libidn2 does not build on Darwin
-Date: Thu, 09 Feb 2017 18:53:26 +0000
-Message-ID: <22595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Hack around Nix's --arg logic not handling unnamed params
+Date: Thu, 09 Feb 2017 19:06:14 +0000
+Message-ID: <22592.r21091934@nixpkgs.nixlore.dev>
+In-Reply-To: <22592@nixpkgs.nixlore.dev>
+References: <22592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22595
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22592#pullrequestreview-21091934
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`wget` now depends on `libidn2`, but it fails on Darwin at present (10.12.3) with:
+Approved.
 
-```
-idn2.c:34:10: fatal error: 'error.h' file not found
-#include "error.h"
-         ^
-1 error generated.
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22595
+Reviewed-by: globin <globin@users.noreply.github.com>
