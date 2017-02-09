@@ -1,15 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: Hack around Nix's --arg logic not handling unnamed params
-Date: Thu, 09 Feb 2017 20:35:16 +0000
-Message-ID: <22592.merged.1486672516@nixpkgs.nixlore.dev>
-In-Reply-To: <22592@nixpkgs.nixlore.dev>
-References: <22592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.9.0 -> 1.9.1
+Date: Thu, 09 Feb 2017 20:35:39 +0000
+Message-ID: <22598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22592
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22598
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18da9bc809879de465aef97f2707aff4337e53b8.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22598
+base-commit: 18da9bc809879de465aef97f2707aff4337e53b8
