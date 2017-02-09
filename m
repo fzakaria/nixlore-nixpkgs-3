@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
-Date: Thu, 09 Feb 2017 14:36:55 +0000
-Message-ID: <22570.c278659200@nixpkgs.nixlore.dev>
-In-Reply-To: <22570@nixpkgs.nixlore.dev>
-References: <22570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomboy: init at 1.15.7
+Date: Thu, 09 Feb 2017 14:47:00 +0000
+Message-ID: <22589.c278662362@nixpkgs.nixlore.dev>
+In-Reply-To: <22589@nixpkgs.nixlore.dev>
+References: <22589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278659200
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22589#issuecomment-278662362
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @edanaher. I thought that path wasn't relevant for the writing but apparently it is then.
-
-Looking at the [diffoscope result](https://gist.github.com/d40f24fd6b636ba40d345ff3f12a0aaa) all that is left I think are [sets](https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-278643617). I've discussing this issue on `python-dev`.
+Hmm, right. I'm using i3. The problem is that my session's dbus instance can't find the service file of gconf to start it. This would probably be fixed after adding `gnome3.gconf` to `environment.systemPackages` so the service files get linked. After starting `gconfd-2` manually, it works.
