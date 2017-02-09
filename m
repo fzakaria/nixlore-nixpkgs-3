@@ -1,27 +1,33 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "afranchuk" <afranchuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Thu, 09 Feb 2017 16:02:28 +0000
-Message-ID: <22586.rc100340165@nixpkgs.nixlore.dev>
-In-Reply-To: <22586.rc100323964@nixpkgs.nixlore.dev>
-References: <22586@nixpkgs.nixlore.dev> <22586.rc100323964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreswan service: make EnvironmentFile optional
+Date: Thu, 09 Feb 2017 16:05:01 +0000
+Message-ID: <22591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100340165
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22591
+X-GitHub-Login: afranchuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -493,6 +510,51 @@ in
-> [...]
->  
-> +    networking.firewall.extraAllowed = mkOption {
-> +      type = types.listOf (types.submodule { options = {
-> +           sourceAddress = mkOption {
-> +                type = types.nullOr types.string;
-> +                default = null;
-> +                example = "198.51.100.0";
-> +                description = "Source of the packets. According to the iptables manual, DNS host names might be used here, but their use is discouraged (in particular because this delegates the security rule to DNS servers). DNS host names are resolved only when the rule is loaded.";
+###### Motivation for this change
+Recent versions of libreswan seem to omit this file, but it may be added/changed in the future. It is silly to have the service fail because a file is missing that only enriches the environment.
 
-Done. OTOH, some emacs users (including myself) are also used to mode and formatting tools that apply style guidelines automatically…
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22591
+base-commit: 9dec33dc4fad68a251ace1d27fc4b17d4f885328
