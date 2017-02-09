@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimp: 2.8.18 -> 2.8.20
-Date: Thu, 09 Feb 2017 04:17:40 +0000
-Message-ID: <22579.c278543020@nixpkgs.nixlore.dev>
-In-Reply-To: <22579@nixpkgs.nixlore.dev>
-References: <22579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gimpPlugins.gmic: 1.6.5.0 -> 1.7.8
+Date: Thu, 09 Feb 2017 04:42:35 +0000
+Message-ID: <22580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22579#issuecomment-278543020
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22580
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@paperdigits, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @cillianderoiste and @bluescreen303 to be potential reviewers.
+###### Motivation for this change
+
+Update to the latest version of gmic.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22580
+base-commit: 19f23d00fd91c68911c8bf8e7d8dc0e19a3faaaa
