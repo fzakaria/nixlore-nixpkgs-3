@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: Adding support for Hungarian language
-Date: Thu, 09 Feb 2017 16:18:36 +0000
-Message-ID: <22535.c278691058@nixpkgs.nixlore.dev>
-In-Reply-To: <22535@nixpkgs.nixlore.dev>
-References: <22535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Asciidoctor: add pygments.rb (highlighter) to Gemfile
+Date: Thu, 09 Feb 2017 16:36:15 +0000
+Message-ID: <22474.c278696538@nixpkgs.nixlore.dev>
+In-Reply-To: <22474@nixpkgs.nixlore.dev>
+References: <22474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22535#issuecomment-278691058
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22474#issuecomment-278696538
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Debian the [localization package](https://packages.debian.org/sid/libreoffice-l10n-hu)s are a few MBs each, even if you count in some dictionary-like packages.  However, the help packages are big, so making them installable separately and per-language would make more sense.  (Similarly, splitting the suit like "base", "draw", etc. would make sense, but that would probably take lots of effort.)
+@zimbatm indeed there are a couple of source highlighter for `asciidoctor`: 
+  - highlightjs: builtin (don't require any extra gem) but won't render in pdf
+  - [coderay:](http://coderay.rubychan.de/) requires a separate gem, less languages supported
+  - [pygments](http://pygments.org/languages/) : requires a separate gem, many languages supported
+  - prettify: don't know much about it but it didn't match my requirements at the time. I am not sure it is still active.
+
+My personal requirement is to have `haskell` supported in html and pdf. AFAIK only `pygments` can do that.
+
+As a extra note, the PR just add `pygments` as a possible choice. You can still use `hightlightjs` if you wish so.
+
+We can either include all possible highlighters or wait for a request before doing so.
