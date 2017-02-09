@@ -1,17 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compilers/ghcjs/base.nix: Take ghcjsNodePkgs as argument
-Date: Thu, 09 Feb 2017 14:17:16 +0000
-Message-ID: <22574.c278653153@nixpkgs.nixlore.dev>
-In-Reply-To: <22574@nixpkgs.nixlore.dev>
-References: <22574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tomboy: init at 1.15.7
+Date: Thu, 09 Feb 2017 14:17:30 +0000
+Message-ID: <22589.r21017039@nixpkgs.nixlore.dev>
+In-Reply-To: <22589@nixpkgs.nixlore.dev>
+References: <22589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22574#issuecomment-278653153
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22589#pullrequestreview-21017039
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, no.
+Approved.
 
-nix paths are always resolved relative to the source file. I can’t see how the first part could happen?
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
