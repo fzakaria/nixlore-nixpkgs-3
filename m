@@ -1,35 +1,40 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "Tim Digel" <tim.digel@active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] asterisk: 14.1.2 -> 14.2.1, add speex
-Date: Thu, 09 Feb 2017 07:33:02 +0000
-Message-ID: <22583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] asterisk: add speex codec
+Date: Thu, 09 Feb 2017 07:33:03 +0000
+Message-ID: <22583.patch.3053e07caa80@nixpkgs.nixlore.dev>
+In-Reply-To: <22583@nixpkgs.nixlore.dev>
+References: <22583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22583/commits/3053e07caa80dfe8ac483ad55b2e619a64937d06
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- Update stable branch to 14.2.1
-- Add speex codec (add speex-package to compile-environment, nothing else is needed)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/asterisk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22583
-base-commit: 4bf9f8afc39e9d0c0629635652804b81fe3e3332
+diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
+index ff64e83820f7..70d4a1495053 100644
+--- a/pkgs/servers/asterisk/default.nix
++++ b/pkgs/servers/asterisk/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, pkgs, lib, fetchurl, fetchgit,
+   jansson, libxml2, libxslt, ncurses, openssl, sqlite,
+   utillinux, dmidecode, libuuid, binutils, newt,
+-  lua,
++  lua, speex,
+   srtp, wget, curl,
+   subversionClient
+ }:
+@@ -11,7 +11,7 @@ let
+     inherit version;
+     name = "asterisk-${version}";
+ 
+-    buildInputs = [ jansson libxml2 libxslt ncurses openssl sqlite utillinux dmidecode libuuid binutils newt lua srtp wget curl subversionClient ];
++    buildInputs = [ jansson libxml2 libxslt ncurses openssl sqlite utillinux dmidecode libuuid binutils newt lua speex srtp wget curl subversionClient ];
+ 
+     patches = [
+       # We want the Makefile to install the default /var skeleton
