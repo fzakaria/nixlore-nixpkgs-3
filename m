@@ -1,36 +1,57 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gmic: 1.7.8 -> 1.7.9
-Date: Thu, 09 Feb 2017 04:42:37 +0000
-Message-ID: <22580.patch.2cd37ac05992@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gimpPlugins.gmic: use attribues from gmic expression
+Date: Thu, 09 Feb 2017 04:42:38 +0000
+Message-ID: <22580.patch.0a067a96b123@nixpkgs.nixlore.dev>
 In-Reply-To: <22580@nixpkgs.nixlore.dev>
 References: <22580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22580/commits/2cd37ac059924d8d46dee6b57cf2ccbe0974e55e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22580/commits/0a067a96b123d6caef41039eafba9beeed760319
 X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/gmic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../graphics/gimp/plugins/default.nix         | 21 +++----------------
+ 1 file changed, 3 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/tools/graphics/gmic/default.nix b/pkgs/tools/graphics/gmic/default.nix
-index ccee4f213141..edcfc67ee291 100644
---- a/pkgs/tools/graphics/gmic/default.nix
-+++ b/pkgs/tools/graphics/gmic/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index 29d950ec695e..20a9648e8395 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -178,31 +178,16 @@ rec {
  
- stdenv.mkDerivation rec {
-   name = "gmic-${version}";
--  version = "1.7.8";
-+  version = "1.7.9";
+   gmic =
+     pluginDerivation rec {
+-      name = "gmic-1.7.8";
++      inherit (pkgs.gmic) name src meta;
  
-   src = fetchurl {
-     url = "http://gmic.eu/files/source/gmic_${version}.tar.gz";
--    sha256 = "1921s0n2frj8q95l8lm8was64cypnychgcgcavx9q8qljzbk4brs";
-+    sha256 = "0cvi5kmcrrg5pm774ligyy33fasgsfp3mr6ingjzd99rn4710bqm";
+-      buildInputs = [pkgconfig pkgs.fftw pkgs.opencv gimp] ++ gimp.nativeBuildInputs;
+-
+-      src = fetchurl {
+-        url = "http://gmic.eu/files/source/gmic_1.7.8.tar.gz";
+-        sha256 = "1921s0n2frj8q95l8lm8was64cypnychgcgcavx9q8qljzbk4brs";
+-      };
++      nativeBuildInputs = [ pkgconfig ];
++      buildInputs = [ pkgs.fftw pkgs.opencv gimp ] ++ gimp.nativeBuildInputs;
+ 
+       sourceRoot = "${name}/src";
+ 
+       buildFlags = "gimp";
+ 
+       installPhase = "installPlugins gmic_gimp";
+-
+-      meta = {
+-        description = "Script language for image processing which comes with its open-source interpreter";
+-        homepage = http://gmic.eu/gimp.shtml;
+-        license = stdenv.lib.licenses.cecill20;
+-        /*
+-        The purpose of this Free Software license agreement is to grant users
+-        the right to modify and redistribute the software governed by this
+-        license within the framework of an open source distribution model.
+-        [ ... ] */
+-      };
    };
  
-   nativeBuildInputs = [ pkgconfig ];
+   # this is more than a gimp plugin !
