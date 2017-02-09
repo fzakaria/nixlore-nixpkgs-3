@@ -1,61 +1,21 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: "How to install NixOS from Linux" instructions don't work
-Date: Wed, 08 Feb 2017 04:49:15 +0000
-Message-ID: <14680.c278228528@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2017 12:55:29 +0000
+Message-ID: <14680.c278632749@nixpkgs.nixlore.dev>
 In-Reply-To: <14680@nixpkgs.nixlore.dev>
 References: <14680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14680#issuecomment-278228528
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14680#issuecomment-278632749
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we're making progress!
+It's a little surprising that it wants to rebuild this stuff. Feels like this may be a symptom of Nix not being initialized properly or something. I think there are too many unknowns for me to give more specific advice here, but consider that the install procedure (to disk, with bootloader) basically is
+1. Build NixOS system on install host (strictly optional, you could use a pre-built system)
+2. Prepare and mount filesystems; copy NixOS system from step 1 ontop
+3. Install bootloader entry, arranging for it to run the NixOS kernel and stage2 init (which in turn runs activation)
+4. Reboot
 
-But `nixos-install` still fails.
-
-```
-cp /tmp/nix-build-gcc-5.4.0.drv-0/gcc-5.4.0/libstdc++-v3/config/abi/pre/gnu.ver libstdc++-symbols.ver.tmp
-make[6]: *** No rule to make target '../src/c++98/libc++98convenience.la', needed by 'libstdc++.la'.  Stop.
-make[6]: *** Waiting for unfinished jobs....
-chmod +w libstdc++-symbols.ver.tmp
-if test "x../../../../gcc-5.4.0/libstdc++-v3/config/abi/pre/float128.ver" != x; then \
-  if grep '^# Appended to version file.' \
-       ../../../../gcc-5.4.0/libstdc++-v3/config/abi/pre/float128.ver > /dev/null 2>&1; then \
-    cat ../../../../gcc-5.4.0/libstdc++-v3/config/abi/pre/float128.ver >> libstdc++-symbols.ver.tmp; \
-  else \
-    sed -n '1,/DO NOT DELETE/p' libstdc++-symbols.ver.tmp > tmp.top; \
-    sed -n '/DO NOT DELETE/,$p' libstdc++-symbols.ver.tmp > tmp.bottom; \
-    cat tmp.top ../../../../gcc-5.4.0/libstdc++-v3/config/abi/pre/float128.ver tmp.bottom > libstdc++-symbols.ver.tmp; \
-    rm tmp.top tmp.bottom; \
-  fi; \
-fi
-```
-[...]
-```
-make[6]: Leaving directory '/tmp/nix-build-gcc-5.4.0.drv-0/build/x86_64-unknown-linux-gnu/libstdc++-v3/src'
-Makefile:637: recipe for target 'all-recursive' failed
-make[5]: *** [all-recursive] Error 1
-make[5]: Leaving directory '/tmp/nix-build-gcc-5.4.0.drv-0/build/x86_64-unknown-linux-gnu/libstdc++-v3/src'
-Makefile:507: recipe for target 'all-recursive' failed
-make[4]: *** [all-recursive] Error 1
-make[4]: Leaving directory '/tmp/nix-build-gcc-5.4.0.drv-0/build/x86_64-unknown-linux-gnu/libstdc++-v3'
-Makefile:414: recipe for target 'all' failed
-make[3]: *** [all] Error 2
-make[3]: Leaving directory '/tmp/nix-build-gcc-5.4.0.drv-0/build/x86_64-unknown-linux-gnu/libstdc++-v3'
-Makefile:13033: recipe for target 'all-stageprofile-target-libstdc++-v3' failed
-make[2]: *** [all-stageprofile-target-libstdc++-v3] Error 2
-make[2]: Leaving directory '/tmp/nix-build-gcc-5.4.0.drv-0/build'
-Makefile:20345: recipe for target 'stageprofile-bubble' failed
-make[1]: *** [stageprofile-bubble] Error 2
-make[1]: Leaving directory '/tmp/nix-build-gcc-5.4.0.drv-0/build'
-Makefile:20481: recipe for target 'profiledbootstrap' failed
-make: *** [profiledbootstrap] Error 2
-builder for ‘/nix/store/rlxvy2fhgpa9crv87zpaj9nkazzvqh6r-gcc-5.4.0.drv’ failed with exit code 2
-```
-[...]
-```
-error: build of ‘/nix/store/cjkjg31wyzd32si4bfgpkf3ln7wr1hjc-nixos-system-nixos-16.09pre-git.drv’ failed
-```
+I'm sure that all the problems you're seeing stem from mismatches between the assumed and actual execution environment.
