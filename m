@@ -1,13 +1,13 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Thu, 09 Feb 2017 16:36:21 +0000
-Message-ID: <22586.rc100349043@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2017 16:50:22 +0000
+Message-ID: <22586.rc100352662@nixpkgs.nixlore.dev>
 In-Reply-To: <22586.rc100325391@nixpkgs.nixlore.dev>
 References: <22586@nixpkgs.nixlore.dev> <22586.rc100325391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100349043
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100352662
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,14 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +          be enabled in the firewall. Remember to open at least some
 > +          of them.
 
-@P-E-Meunier Yeah, that's why changing the default is indeed really problematic...
+Could you be more specific as to why it might be useful to combine `services.openssh.listenAddresses` with this PR?
+I must confess I don't really understand how to use `services.openssh.listenAddresses`: it sends RST packets (revealing that there's an SSH server running on the machine), and it is so easy to lock yourself out by just testing things, without any real way to go back.
 
-However using `services.openssh.listenAddresses` with a different port than  `services.openssh.ports` will still lock you out (but obviously you already know that).
-
-Another possible solution would be to use your new option for allowing the (IP, Port) combinations from `services.openssh.listenAddresses` as well, which would still be against the convention but at least improve the current situation.
-
-@edolstra, @Mic92, @wkennington, #19504 - Any opinions on that?
-
-We could also start using the "services" solution (https://github.com/NixOS/nixpkgs/issues/19504#issuecomment-271147629 from @Mic92) which would also greatly improve our current situation (imho) but probably require some additional thinking/discussion.
-
-Imho it would also be a good idea to move that option over to the firewall module (e.g. `networking.firewall.allowSSH` (or `allowServices = [ ... ]`, `allowPorts = [ service.openssh.ports ]`) - Could probably even be the best solution (idk)...
+In my situation (VPS + nixops), this PR would have enabled me to just logged via a "web console", and type "iptables -F" to re-enable everything, whereas `listenAddresses` forced me to write a new ssh configuration in the web console (with an incorrect keyboard layout and a terrible lag), and then to try and understand how to start an SSH server in the command line just be able to run nixops again.
