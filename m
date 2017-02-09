@@ -1,13 +1,13 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Thu, 09 Feb 2017 11:01:18 +0000
-Message-ID: <22586.rc100281232@nixpkgs.nixlore.dev>
-In-Reply-To: <22586.patch.72c75e795ac8@nixpkgs.nixlore.dev>
-References: <22586@nixpkgs.nixlore.dev> <22586.patch.72c75e795ac8@nixpkgs.nixlore.dev>
+Date: Thu, 09 Feb 2017 11:12:15 +0000
+Message-ID: <22586.rc100283025@nixpkgs.nixlore.dev>
+In-Reply-To: <22586.rc100281232@nixpkgs.nixlore.dev>
+References: <22586@nixpkgs.nixlore.dev> <22586.rc100281232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100281232
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100283025
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      default = [];
 > +      example = [ { source = "example.com"; protocol = "tcp"; dport = 22; } ];
 
-From the `iptables` manpage:
-```
-Hostnames will be resolved once only, before the rule is submitted to the kernel.  Please note that
-specifying any name to be resolved with a remote query such as DNS is a really bad idea.
-```
-So in order not to give people bad ideas, it would be better to use an IP address in the example. (See https://tools.ietf.org/search/rfc5737)
+I had not realized that, but this felt wrong indeed.
+
+The reason for the `useIPv4` and `useIPv6` is that the iptables rules introduced by this pull request might match addresses specified in either IPv4 or IPv6.
+
+Since some hosts don't have an IPv6 yet, or don't have an IPv4 anymore, we need a way to tell whether to call iptables or ip6tables.
