@@ -1,43 +1,38 @@
-From: =?utf-8?q?Bjarki_=C3=81g=C3=BAst_Gu=C3=B0mundsson?= <suprdewd@gmail.com>
+From: "SuprDewd" <SuprDewd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keybase: 1.0.18 -> 20170209.17b641d
-Date: Thu, 09 Feb 2017 21:22:19 +0000
-Message-ID: <22600.patch.dfb6093e42be@nixpkgs.nixlore.dev>
-In-Reply-To: <22600@nixpkgs.nixlore.dev>
-References: <22600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kbfs: 1.0.2 -> 20170209.d1db463
+Date: Thu, 09 Feb 2017 21:22:26 +0000
+Message-ID: <22601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600/commits/dfb6093e42be9dcfdde1dd9c6d589d8bb2cf2eaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22601
 X-GitHub-Login: SuprDewd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/keybase/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
+kbfs is out of date.
 
-diff --git a/pkgs/tools/security/keybase/default.nix b/pkgs/tools/security/keybase/default.nix
-index fbed233b090d..b962a6409b45 100644
---- a/pkgs/tools/security/keybase/default.nix
-+++ b/pkgs/tools/security/keybase/default.nix
-@@ -2,8 +2,7 @@
- 
- buildGoPackage rec {
-   name = "keybase-${version}";
--  version = "1.0.18";
--  rev = "v${version}";
-+  version = "20170209.17b641d";
- 
-   goPackagePath = "github.com/keybase/client";
-   subPackages = [ "go/keybase" ];
-@@ -13,8 +12,8 @@ buildGoPackage rec {
-   src = fetchFromGitHub {
-     owner = "keybase";
-     repo = "client";
--    inherit rev;
--    sha256 = "16n9fwx8v3jradp1l2564872akq6npib794jadfl5d122cll0n7h";
-+    rev = "17b641de629a85ad77621d0efa3e2442661b5ee7";
-+    sha256 = "0y6kiwj690yd0alvcyd74wx2wlbh110k1rdcvimszyb9gqig8p11";
-   };
- 
-   buildFlags = [ "-tags production" ];
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I'm bumping keybase's version simultaneously in #22600. Both programs seem to be actively developed over at [Keybase](https://github.com/keybase), but it seems that they've stopped making formal releases for keybase, and there were never any formal releases for kbfs. Instead they seem to be something like a rolling release (see [https://s3.amazonaws.com/prerelease.keybase.io/linux_binaries/deb/index.html](here)). I picked the commits for keybase/kbfs based on (at the time of writing this) newest entry in that list.
+
+This also fixes some warnings that were being generated due to a slight mismatch between the current versions (in nixpkgs) of keybase and kbfs. See  #22375.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22601
+base-commit: fb7c701573d07d930fec22ba1a78531532eb07aa
