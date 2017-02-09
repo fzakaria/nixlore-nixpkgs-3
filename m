@@ -1,41 +1,31 @@
-From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wuzz: 2017-02-05 -> 2017-02-09
-Date: Thu, 09 Feb 2017 10:07:35 +0000
-Message-ID: <22587.patch.133959434ec0@nixpkgs.nixlore.dev>
-In-Reply-To: <22587@nixpkgs.nixlore.dev>
-References: <22587@nixpkgs.nixlore.dev>
+Subject: Remove webkitgtk24x and packages depending on it
+Date: Thu, 09 Feb 2017 10:19:13 +0000
+Message-ID: <22588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22587/commits/133959434ec081c1f3f5ad08c43f7f850fa3a215
-X-GitHub-Login: pradeepchhetri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22588
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wuzz/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+WebkitGTK 2.4 is very old and not maintained upstream anymore. Fedora will remove it after the next stable release branchoff next month and we should follow suit, at least after 17.03 for 17.09.
 
-diff --git a/pkgs/tools/networking/wuzz/default.nix b/pkgs/tools/networking/wuzz/default.nix
-index 7a6e72e0f124..87b962b9154e 100644
---- a/pkgs/tools/networking/wuzz/default.nix
-+++ b/pkgs/tools/networking/wuzz/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoPackage rec {
-   name = "wuzz-${version}";
--  version = "2017-02-05";
-+  version = "2017-02-09";
- 
-   goPackagePath = "https://github.com/asciimoo/wuzz";
- 
-   src = fetchFromGitHub {
-     owner = "asciimoo";
-     repo = "wuzz";
--    rev = "45b6a64e667b3647216af68e06e253958b81b3c4";
--    sha256 = "0jjdyqh1jvfg1dg5fwwavcvkn8fkm1a44gyv35c1g5cd9gxwj8nw";
-+    rev = "dd696dc6e014e08b6042a71dca600356eb3156c2";
-+    sha256 = "0m7jcb6rk0cb3giz1cbfhy3h4nzjl6qrk2k6czhn9267688rznpx";
-   };
- 
-   goDeps = ./deps.nix;
+See https://blogs.gnome.org/mcatanzaro/2017/02/08/an-update-on-webkit-security-updates/ for more details.
+
+List of packages still depending on webkitgtk24x (checked if fixed or removed):
+
+ - [ ] gnome3.bijiben
+ - [ ] gnome3.geary
+ - [ ] haskellPackages.webkitgtk3
+ - [ ] haskellPackages.webkitgtk3-javascriptcore
+ - [ ] haskellPackages.websnap
+ - [ ] emacs
+ - [ ] astroid (https://github.com/astroidmail/astroid/issues/49)
+ - [ ] mu
+ - [ ] jumanji
+ - [ ] liferea
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22588
