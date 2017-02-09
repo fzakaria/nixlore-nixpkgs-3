@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 7.200.2 -> 7.700.0
-Date: Thu, 09 Feb 2017 19:42:59 +0000
-Message-ID: <22597.c278750267@nixpkgs.nixlore.dev>
-In-Reply-To: <22597@nixpkgs.nixlore.dev>
-References: <22597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level: Hack around Nix's --arg logic not handling unnamed params
+Date: Thu, 09 Feb 2017 20:33:28 +0000
+Message-ID: <22592.c278764766@nixpkgs.nixlore.dev>
+In-Reply-To: <22592@nixpkgs.nixlore.dev>
+References: <22592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22597#issuecomment-278750267
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22592#issuecomment-278764766
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edwtjo and @dezgeg to be potential reviewers.
+@edolstra that's the way it was before; it's just here for backwards compat. https://github.com/NixOS/nixpkgs/pull/22575#commitcomment-20823123
