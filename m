@@ -1,15 +1,16 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: determinism of the interpreters and bytecode (pyc) files
-Date: Thu, 09 Feb 2017 09:30:14 +0000
-Message-ID: <22570.c278590402@nixpkgs.nixlore.dev>
-In-Reply-To: <22570@nixpkgs.nixlore.dev>
-References: <22570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Python: deterministic interpreters
+Date: Thu, 09 Feb 2017 09:30:42 +0000
+Message-ID: <22585.c278590500@nixpkgs.nixlore.dev>
+In-Reply-To: <22585@nixpkgs.nixlore.dev>
+References: <22585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278590402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-278590500
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#22585 improves the determinism somewhat. In case of Python 3.5, I fixed the timestamp in the .pyc files. I'm not sure whether it solves the issue described by @edanaher.
+Python 2.7 diff https://github.com/NixOS/nixpkgs/issues/22570#issuecomment-278474082
+Python 3.5 diff https://gist.github.com/anonymous/7cc147af6511dee2dc5a5b8d110f0e6b
