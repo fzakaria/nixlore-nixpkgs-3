@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
-Date: Fri, 10 Feb 2017 18:59:33 +0000
-Message-ID: <22610.c279034297@nixpkgs.nixlore.dev>
-In-Reply-To: <22610@nixpkgs.nixlore.dev>
-References: <22610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
+Date: Fri, 10 Feb 2017 19:00:28 +0000
+Message-ID: <22637.c279034543@nixpkgs.nixlore.dev>
+In-Reply-To: <22637@nixpkgs.nixlore.dev>
+References: <22637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#issuecomment-279034297
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-279034543
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Forget what I said above. If upstream no longer supports KDE 4, neither should we.
+BTW, since we're already breaking things, a good follow-up PR would probably be to move `/etc/cjdns-*.{keys,public}` files to `/var/lib/cjdns/` instead.
