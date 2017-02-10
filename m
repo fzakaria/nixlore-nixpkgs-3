@@ -1,25 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Fri, 10 Feb 2017 18:49:33 +0000
-Message-ID: <22586.rc100598834@nixpkgs.nixlore.dev>
-In-Reply-To: <22586.rc100583461@nixpkgs.nixlore.dev>
-References: <22586@nixpkgs.nixlore.dev> <22586.rc100583461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
+Date: Fri, 10 Feb 2017 18:51:01 +0000
+Message-ID: <22610.c279032008@nixpkgs.nixlore.dev>
+In-Reply-To: <22610@nixpkgs.nixlore.dev>
+References: <22610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100598834
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#issuecomment-279032008
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -493,6 +511,80 @@ in
->          '';
->      };
->  
-> +    networking.firewall.extraAllowed = mkOption {
-> +      type = types.listOf (types.submodule { options = {
-> +        sourceAddress = mkOption {
-> +          type = types.nullOr types.string;
+Meanwhile, I can happily report that KDE5 now works.
 
-`string` has merge semantics that may differ from what you expect. If two modules declare values for an option `foo`, the final value is the concatenation of the two values, so if module A sets it to "foo" and B sets it to "bar" it'd end up as "foobar" in the final config object.
+I just had to wait twenty minutes for it to launch, then guess that I needed to disable screen flipping in nvidia-settings. (There's a conflict between screen flipping, g-sync and the OpenGL compositor; if all three are enabled it doesn't work. Oddly enough, disabling flipping does not cause tearing.)
