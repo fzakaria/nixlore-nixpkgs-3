@@ -1,38 +1,43 @@
-From: "Benjamin Saunders" <ben.e.saunders@gmail.com>
+From: "shajra" <shajra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 0.19.0 -> 0.19.1
-Date: Fri, 10 Feb 2017 04:00:56 +0000
-Message-ID: <22612.patch.1fbab53a80c1@nixpkgs.nixlore.dev>
-In-Reply-To: <22612@nixpkgs.nixlore.dev>
-References: <22612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Haskell infrastructure: fix #9871 (overrideCabal)
+Date: Fri, 10 Feb 2017 05:22:59 +0000
+Message-ID: <22613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22612/commits/1fbab53a80c1a2086a1865bf0256d290aea56f39
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22613
+X-GitHub-Login: shajra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As per the recommendation by @Mathnerd314, this change seems to work with the testing I did.
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index f7890aa8e3c5..587ec52c421b 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -24,13 +24,13 @@ let
-   };
- in pythonPackages.buildPythonApplication rec {
-   name = "matrix-synapse-${version}";
--  version = "0.19.0";
-+  version = "0.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-org";
-     repo = "synapse";
-     rev = "v${version}";
--    sha256 = "02zbyfnkc8a0bmaz3ylcwc8010cy0c1vrr7k2yywv5wd3ril4cp6";
-+    sha256 = "1jjfa3vigghnk201zkhp97mh25cx17gic0cjn0fgn7yxs83wrh5c";
-   };
- 
-   patches = [ ./matrix-synapse.patch ];
+It makes sense to me why it works, but I think it's in an important enough place that someone with much deeper knowledge of Haskell infrastructure in Nixpkgs should give it a really heavy review.  I only built a handful of packages.  I certainly didn't build all of haskellPackages to vet this change.
+
+I think I followed all the contributor's guidelines.  If I didn't, I'm happy to rebase changes or supply more information.
+
+I also consolidated all the overrideCabal definitions (there were two) into a single definition in haskell-modules/lib.nix.
+
+###### Motivation for this change
+
+This is documented in the associated issue.  overrideCabal has not allowed "un"-overriding of attributes that have been overidden.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22613
+base-commit: 03cab2d923afec294e068a30c8bdb4a851415880
