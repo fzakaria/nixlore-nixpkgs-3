@@ -1,17 +1,35 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
-Date: Fri, 10 Feb 2017 16:10:13 +0000
-Message-ID: <22610.c278985874@nixpkgs.nixlore.dev>
-In-Reply-To: <22610@nixpkgs.nixlore.dev>
-References: <22610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update/Fix boto3
+Date: Fri, 10 Feb 2017 16:11:51 +0000
+Message-ID: <22631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#issuecomment-278985874
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22631
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are there issues filed and have you tagged me in them? To the best of my knowledge, KDE 5 runs absolutely perfectly
+###### Motivation for this change
 
-It isn't a NixOS issue, it's a KDE/nVidia issue. I've attempted to report it, but as the KDE developers don't have g-sync screens I was informed that they had no way of reproducing, and I lack the ability to debug it myself.
+boto3 is currently broken. This fixes it by updating itself & s3transfer.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22631
+base-commit: 3047bb2e9c514e51286aac8d421e0f549cc82239
