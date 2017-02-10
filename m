@@ -1,15 +1,27 @@
-From: "psychomario" <psychomario@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.voltron: init at 0.1.7
-Date: Fri, 10 Feb 2017 16:26:33 +0000
-Message-ID: <21398.closed.1486743993@nixpkgs.nixlore.dev>
-In-Reply-To: <21398@nixpkgs.nixlore.dev>
-References: <21398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: use html5lib 1.0b8
+Date: Fri, 10 Feb 2017 23:30:00 +0000
+Message-ID: <21543.c279094744@nixpkgs.nixlore.dev>
+In-Reply-To: <21543@nixpkgs.nixlore.dev>
+References: <21543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21398
-X-GitHub-Login: psychomario
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21543#issuecomment-279094744
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@spiderbit: Try adding this to /etc/nixos/configuration.nix:
+
+```
+  environment.systemPackages = with pkgs; [
+    (let
+       oldpkgs = import (fetchTarball https://github.com/NixOS/nixpkgs-channels/archive/nixos-16.03.tar.gz) {};
+     in
+       oldpkgs.pythonPackages.flexget
+    )
+  ];
+```
+
+(Or find a more suitable tarball version.)
