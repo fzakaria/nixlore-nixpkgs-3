@@ -1,15 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2htmlEX: init at 0.14.6
-Date: Fri, 10 Feb 2017 06:10:17 +0000
-Message-ID: <22480.merged.1486707017@nixpkgs.nixlore.dev>
-In-Reply-To: <22480@nixpkgs.nixlore.dev>
-References: <22480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsearch-extras: init at 0.2
+Date: Fri, 10 Feb 2017 06:14:31 +0000
+Message-ID: <22166.rc100476591@nixpkgs.nixlore.dev>
+In-Reply-To: <22166.patch.8616c0d39194@nixpkgs.nixlore.dev>
+References: <22166@nixpkgs.nixlore.dev> <22166.patch.8616c0d39194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22166#discussion_r100476591
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176a96782e62cfb3502dbd30c03223faaec453bf.
+> diff --git a/pkgs/servers/sql/postgresql/tsearch_extras/default.nix b/pkgs/servers/sql/postgresql/tsearch_extras/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  name = "tsearch-extras-${version}";
+> +  version = "0.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "zulip";
+> +    repo = "tsearch_extras";
+> +    rev = "560e6748bd7cfcea98efd412ca80f08cff890f9c";
+
+Please consider `rev = version`
