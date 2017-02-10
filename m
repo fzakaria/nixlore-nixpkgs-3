@@ -1,21 +1,21 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 1.0.18 -> 20170209.17b641d
-Date: Fri, 10 Feb 2017 10:44:38 +0000
-Message-ID: <22600.c278913001@nixpkgs.nixlore.dev>
-In-Reply-To: <22600@nixpkgs.nixlore.dev>
-References: <22600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minecraft: update launcher - WIP
+Date: Fri, 10 Feb 2017 11:02:46 +0000
+Message-ID: <22617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-278913001
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22617
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've got the start of a FHS environment here:
+The minecraft launcher is about to be updated, as advertised [here](https://www.reddit.com/r/Minecraft/comments/5opl31/help_us_test_the_new_minecraft_launcher_now_with).
 
-https://github.com/puffnfresh/nix-files/blob/master/keybase.nix
+I cannot fully test this since I'm getting an 'Illegal instruction' error (time to get a new machine I guess :)
 
-The daemon seems to start and the GUI opens but the GUI says that it can't connect:
+The icon is missing again for now, since we don't have the jar.
 
-> Keybase is currently unreachable. Trying to reconnect you...
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22617
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
