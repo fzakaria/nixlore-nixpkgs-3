@@ -1,19 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
-Date: Fri, 10 Feb 2017 12:07:06 +0000
-Message-ID: <22610.rc100522425@nixpkgs.nixlore.dev>
-In-Reply-To: <22610.patch.b12564cc1b83@nixpkgs.nixlore.dev>
-References: <22610@nixpkgs.nixlore.dev> <22610.patch.b12564cc1b83@nixpkgs.nixlore.dev>
+Subject: Re: Can we undeprecate/unlock the wiki?
+Date: Fri, 10 Feb 2017 12:07:49 +0000
+Message-ID: <22599.c278927897@nixpkgs.nixlore.dev>
+In-Reply-To: <22599@nixpkgs.nixlore.dev>
+References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#discussion_r100522425
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-278927897
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/trac.nix b/nixos/tests/trac.nix
-> @@ -45,7 +45,7 @@ import ./make-test.nix ({ pkgs, ... }: {
->      client =
+To quote from the Arch wiki: "You must create an account before being able to edit ArchWiki articles; answering the captcha question requires an up-to-date Arch Linux environment: non-Arch users are very welcome to contribute to the wiki, and in order to answer the question they can for example boot into a live Arch system with the latest installation image."
 
-This test is already broken (not run by hydra, either.)
+I think that would work fine for NixOS as well. The intersection of "Spammers" and "Nix users" is probably acceptably small.
