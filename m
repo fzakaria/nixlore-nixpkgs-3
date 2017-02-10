@@ -1,72 +1,32 @@
-From: "Christoph Hrdinka" <c.github@hrdinka.at>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] attract-mode: init at 2.2.0
-Date: Fri, 10 Feb 2017 11:26:51 +0000
-Message-ID: <22622.patch.95ee742dcdf5@nixpkgs.nixlore.dev>
-In-Reply-To: <22622@nixpkgs.nixlore.dev>
-References: <22622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: build -fresh as well
+Date: Fri, 10 Feb 2017 11:29:22 +0000
+Message-ID: <22619.c278921491@nixpkgs.nixlore.dev>
+In-Reply-To: <22619@nixpkgs.nixlore.dev>
+References: <22619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22622/commits/95ee742dcdf54e2c5a65d8ed6995636661ec4936
-X-GitHub-Login: hrdinka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22619#issuecomment-278921491
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/emulators/attract-mode/default.nix | 33 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/misc/emulators/attract-mode/default.nix
+>Building libreoffice takes a lot of time. The way I understand it, ```lowPrio``` makes hydra not build libreoffice-fresh (only -still).
 
-diff --git a/pkgs/misc/emulators/attract-mode/default.nix b/pkgs/misc/emulators/attract-mode/default.nix
-new file mode 100644
-index 000000000000..4b8378368a3f
---- /dev/null
-+++ b/pkgs/misc/emulators/attract-mode/default.nix
-@@ -0,0 +1,33 @@
-+{ expat, fetchFromGitHub, ffmpeg, fontconfig, freetype, libarchive, libjpeg
-+, mesa, openal, pkgconfig, sfml, stdenv, zlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "attract-mode-${version}";
-+  version = "2.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mickelson";
-+    repo = "attract";
-+    rev = "v${version}";
-+    sha256 = "1arkfj0q3n1qbq5jwmal0kixxph8lnmv3g9bli36inab4r8zzmp8";
-+  };
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+
-+  patchPhase = ''
-+    sed -i "s|prefix=/usr/local|prefix=$out|" Makefile
-+  '';
-+
-+  buildInputs = [
-+    expat ffmpeg fontconfig freetype libarchive libjpeg mesa openal sfml zlib
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "A frontend for arcade cabinets and media PCs";
-+    homepage = http://attractmode.org;
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ hrdinka ];
-+    platforms = with platforms; linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 496d6e9e236d..307bd69774f4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17409,6 +17409,8 @@ with pkgs;
- 
-   areca = callPackage ../applications/backup/areca { };
- 
-+  attract-mode = callPackage ../misc/emulators/attract-mode { };
-+
-   beep = callPackage ../misc/beep { };
- 
-   blackbird = callPackage ../misc/themes/blackbird { };
+No, not building is about `hydraPlatforms`.
+
+`lowPrio` is about resolving conflicts in case someone installs both 
+versions of LibreOffice.
+
+There is some support for only having one version of everything in
+NixPkgs, and there are some resource management considerations (which
+change all the time as the package set grows but infrastructure also
+changes).
+
+I try to make sure both versions build, so building on Hydra shouldn't
+create a lot of new failures. I actively work for having both
+expressions up to date, and right now they seem to be OK.
+
+I am not willing to make the resoure allocation decision of building
+both versions unilaterally, though.
