@@ -1,18 +1,21 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypy: enable dbm support in db dependency
-Date: Fri, 10 Feb 2017 10:07:03 +0000
-Message-ID: <22611.c278905077@nixpkgs.nixlore.dev>
-In-Reply-To: <22611@nixpkgs.nixlore.dev>
-References: <22611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase: 1.0.18 -> 20170209.17b641d
+Date: Fri, 10 Feb 2017 10:44:38 +0000
+Message-ID: <22600.c278913001@nixpkgs.nixlore.dev>
+In-Reply-To: <22600@nixpkgs.nixlore.dev>
+References: <22600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22611#issuecomment-278905077
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-278913001
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not using it, I'm just interested in our test suites not breaking:
-https://bitbucket.org/pypy/pypy/src/fef27077c28608a3010436351821c29686053808/lib-python/2.7/test/test_dbm.py
+I've got the start of a FHS environment here:
 
-I suggest you take that question up with pypy folks, or deactivate `test_dbm` under clang if need be.
+https://github.com/puffnfresh/nix-files/blob/master/keybase.nix
+
+The daemon seems to start and the GUI opens but the GUI says that it can't connect:
+
+> Keybase is currently unreachable. Trying to reconnect you...
