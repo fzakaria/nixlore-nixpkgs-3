@@ -1,24 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libidn2 does not build on Darwin
-Date: Fri, 10 Feb 2017 17:59:39 +0000
-Message-ID: <22595.c279018101@nixpkgs.nixlore.dev>
-In-Reply-To: <22595@nixpkgs.nixlore.dev>
-References: <22595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhparams module: initialize
+Date: Fri, 10 Feb 2017 18:01:10 +0000
+Message-ID: <22634.rc100589231@nixpkgs.nixlore.dev>
+In-Reply-To: <22634.patch.e2c78910d113@nixpkgs.nixlore.dev>
+References: <22634@nixpkgs.nixlore.dev> <22634.patch.e2c78910d113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22595#issuecomment-279018101
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22634#discussion_r100589231
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dammit :)
+> diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  options = {
+> +    security.dhparams = mkOption {
+> +      description =
+> +        ''
+> +          Diffie-Hellman parameters to generate.
+> +
+> +          The value is the size (in bits) of the DH params to generate. The
+> +          generated DH params path can be found in `${dir}/[name].pem`
 
-> On Feb 10, 2017, at 12:51, Vladimír Čunát <notifications@github.com> wrote:
->
-> glibc contains such a header: http://man7.org/linux/man-pages/man3/error.3.html
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub, or mute the thread.
->
+If you want markup, please use the appropriate docbook elements here, `<filename>` perhaps.
