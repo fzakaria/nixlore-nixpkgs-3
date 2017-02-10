@@ -1,24 +1,19 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Fri, 10 Feb 2017 15:24:00 +0000
-Message-ID: <22599.c278973278@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2017 15:32:32 +0000
+Message-ID: <22599.c278975695@nixpkgs.nixlore.dev>
 In-Reply-To: <22599@nixpkgs.nixlore.dev>
 References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-278973278
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-278975695
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to put in a vote for a PR based wiki. With this one gets all the advantages of github project management for free:
+I think documentation is fundamentally different from code, in that it gets exercised _invisibly_, unlike code which breaks fairly obviously. Code reviews can guard the entry point into a repo, but what keeps the code healthy after the review, in the presence of an evolving project, is that we're running it all the time.
 
-- Little spam, I can't recall ever seeing a PR on a github project which wasn't trying to be constructive
-- Easy feedback on changes, reviewing PRs is pretty simple
-- People are familiar with the process of making changes, I imagine that most people who will contribute to the wiki will be familiar and comfortable opening PRs.
-- Issues
-  - Can be raised against outdated/incorrect information
-  - Can be linked to the other NixOS projects.
+Reviewing documentation up front is great (but I wish y'all would acknowledge the costs of it and stop just saying "it needs to be done" without justification) but doesn't address that it gets out of date. We need ongoing, post-submission review/maintenance of documentation, and that will be a fundamentally different process from what we do with a codebase. I'd argue that as time progresses, the maintenance becomes the bigger burden, and looks very similar in a wiki and a PR-based system, except that the latter one has more friction.
 
-Opening new PRs for small changes isn't very hard at all. All text based files on github have a little edit button next to them which will automatically open an editor for fixing those little typos. For larger edits, proper version control is there, and people can use their own machine and editor.
+I also disagree that "all documentation contributors will be comfortable making PRs". It's a very OSS-developer-centric view of the world, and while I wish it were true that people make PRs on the drop of a hat, it's not. We've been doing this for too long, and what feels natural for us is not necessarily what's good for all users. I recognize that on some level our users are fundamentally more technical than most, but we're a niche inside a niche inside a niche, and I'd like to break out of at least one level of that nesting. We have a hammer we use many times a day, but not everything is a nail...
