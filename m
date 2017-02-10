@@ -1,15 +1,15 @@
-From: "SuprDewd" <SuprDewd@users.noreply.github.com>
+From: "carlsverre" <carlsverre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] keybase: 1.0.18 -> 20170209.17b641d
-Date: Fri, 10 Feb 2017 00:14:56 +0000
-Message-ID: <22600.c278819048@nixpkgs.nixlore.dev>
+Date: Fri, 10 Feb 2017 00:17:35 +0000
+Message-ID: <22600.c278819484@nixpkgs.nixlore.dev>
 In-Reply-To: <22600@nixpkgs.nixlore.dev>
 References: <22600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-278819048
-X-GitHub-Login: SuprDewd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-278819484
+X-GitHub-Login: carlsverre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we've reached the conclusion that we want to package the .deb. If there are no objections I'll open an issue where we can discuss the next steps. I'll leave this and #22601 open in case someone wants to merge a short-term solution (especially for those that are eager to try out the new chat feature).
+Yup patchelf is currently totally messed up on go binaries.  The best workaround is probably what you did which is wrapping the keybase binaries with a script that execs the binary with the nix loader.  As you pointed out this can be circumvented when a binary tries to exec itself.  I am currently investigating fixing patchelf so it works with ELF's produced by go since I am running into this issue quite often.
