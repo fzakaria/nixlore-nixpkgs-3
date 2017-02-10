@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: Adding support for Hungarian language
-Date: Fri, 10 Feb 2017 18:07:29 +0000
-Message-ID: <22535.merged.1486750049@nixpkgs.nixlore.dev>
-In-Reply-To: <22535@nixpkgs.nixlore.dev>
-References: <22535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squirrel-sql: init at 3.7.1
+Date: Fri, 10 Feb 2017 18:23:25 +0000
+Message-ID: <22426.c279024175@nixpkgs.nixlore.dev>
+In-Reply-To: <22426@nixpkgs.nixlore.dev>
+References: <22426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22535
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22426#issuecomment-279024175
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e134b4168d5e563e9e84b9b73293494b57d1b3a.
+@mic92 It looks the same as my screenshot above when I run it from inside the pure nix-shell command you suggested.
