@@ -1,39 +1,47 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix/stlink update
-Date: Fri, 10 Feb 2017 16:58:36 +0000
-Message-ID: <22581.c278999377@nixpkgs.nixlore.dev>
-In-Reply-To: <22581@nixpkgs.nixlore.dev>
-References: <22581@nixpkgs.nixlore.dev>
+Subject: Failed unmounting /home when RedShift is enabled
+Date: Fri, 10 Feb 2017 17:02:37 +0000
+Message-ID: <22633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22581#issuecomment-278999377
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22633
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rongcuid 
+## Issue description
 
-if you haven't done so already, add https://github.com/NixOS/nixpkgs-channels as remote.
+I have been observing the following issue on three different machines (a desktop, an old laptop and a recent laptop). Their configurations can be found here https://github.com/Zimmi48/dotfiles but I don't think this is really relevant for this.
+
+After enabling the RedShift service in the following way:
 ```
-git remote add channels https://github.com/NixOS/nixpkgs-channels.git
-git fetch channels
-```
-Checkout `nixpkgs-unstable`
-```
-git checkout channels/nixpkgs-unstable
-```
-Cherry-pick this commit you made.
-```
-git cherry-pick 604a2f2f1871fbdf2555f9ec4957f303c4d696e7
-```
-Save it as a new branch named `stlink-update2` (note the 2)
-```
-git checkout -b stlink-update2
-```
-And force push to this PR
-```
-git push -f origin stlink-update2:stlink-update
+  # RedShift changes the color of the screen to a redder tone when night is approaching
+  services.redshift = {
+    enable = true;
+    latitude = "48.8";
+    longitude = "2.3";
+    extraOptions = [ "-m randr" ];
+  };
 ```
 
-cc maintainer @bjornfor
+I suddenly get the following failures at shutdown:
+```
+[Failed] unmounting /run/user/1000
+[Failed] unmounting /home
+```
+
+I am reporting this issue even though I am not affected by it. I would like to ask though if I can safely ignore it or if I should remove the RedShift service until this issue is solved.
+
+### Steps to reproduce
+
+Add the lines to the configuration, reboot, do something for a while like browsing the internet or stuff in the terminal, shutdown.
+
+## Technical details
+
+* System: 16.09.1650.d2cd8a0 (Flounder)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: 16.09.1650.d2cd8a0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22633
