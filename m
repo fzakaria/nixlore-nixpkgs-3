@@ -1,33 +1,15 @@
-From: "Nick Novitski" <nicknovitski@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bash-completion: call readlink without errors on Darwin
-Date: Fri, 10 Feb 2017 20:58:54 +0000
-Message-ID: <22639.patch.9c4653cf4656@nixpkgs.nixlore.dev>
-In-Reply-To: <22639@nixpkgs.nixlore.dev>
-References: <22639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
+Date: Fri, 10 Feb 2017 21:06:22 +0000
+Message-ID: <22610.merged.1486760782@nixpkgs.nixlore.dev>
+In-Reply-To: <22610@nixpkgs.nixlore.dev>
+References: <22610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22639/commits/9c4653cf46562314fdb388cf7d3a9c178a7daeab
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/bash-completion/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/shells/bash-completion/default.nix b/pkgs/shells/bash-completion/default.nix
-index 0c96c72ffd03..3ac1ca2172dd 100644
---- a/pkgs/shells/bash-completion/default.nix
-+++ b/pkgs/shells/bash-completion/default.nix
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
-+    sed -i -e 's/readlink -f/readlink/g' bash_completion completions/*
-+  '';
-+
-   meta = with stdenv.lib; {
-     homepage = https://github.com/scop/bash-completion;
-     description = "Programmable completion for the bash shell";
+Merged into master as 1b1138d3e7cead635aa39c5ef1a14db3e809d18b.
