@@ -1,18 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Automatically generate unique dhparams.pem for services that need it
-Date: Fri, 10 Feb 2017 16:22:40 +0000
-Message-ID: <22632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update/Fix boto3
+Date: Fri, 10 Feb 2017 16:25:38 +0000
+Message-ID: <22631.merged.1486743938@nixpkgs.nixlore.dev>
+In-Reply-To: <22631@nixpkgs.nixlore.dev>
+References: <22631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22632
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22631
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually generating `dhparams.pem` for services like nginx is error-prone and undermines the beautify of declarative configuration. It would be very helpful if services like nginx could generate their own `dhparams.pem` on first initialization. This is especially helpful in the context of large deployments (with nixops, for example) where generating separate params for each server is very tedious.
-
-cc @grahamc @Ekleog
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22632
+Merged into master as 1c998e0773968906751eb43fe3466af78a8751f5.
