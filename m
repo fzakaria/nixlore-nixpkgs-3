@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovim-remote: move from python-packages to /neovim/neovim-remote.
-Date: Fri, 10 Feb 2017 16:47:26 +0000
-Message-ID: <22417.merged.1486745246@nixpkgs.nixlore.dev>
-In-Reply-To: <22417@nixpkgs.nixlore.dev>
-References: <22417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdevplatform: Add patch to fix build with newer KF5.
+Date: Fri, 10 Feb 2017 17:46:20 +0000
+Message-ID: <22531.merged.1486748780@nixpkgs.nixlore.dev>
+In-Reply-To: <22531@nixpkgs.nixlore.dev>
+References: <22531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22417
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22531
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f4d714fe4638ac939e3494ba4b781d59b6a549.
+Merged into master as c2a369b809f26d6f2061ec4cb1cf321455eaf0d5.
