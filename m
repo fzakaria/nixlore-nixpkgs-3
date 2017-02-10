@@ -1,15 +1,19 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell infrastructure: fix #9871 (overrideCabal)
-Date: Fri, 10 Feb 2017 09:12:33 +0000
-Message-ID: <22613.c278893893@nixpkgs.nixlore.dev>
-In-Reply-To: <22613@nixpkgs.nixlore.dev>
-References: <22613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
+Date: Fri, 10 Feb 2017 09:30:51 +0000
+Message-ID: <22610.rc100498404@nixpkgs.nixlore.dev>
+In-Reply-To: <22610.patch.b12564cc1b83@nixpkgs.nixlore.dev>
+References: <22610@nixpkgs.nixlore.dev> <22610.patch.b12564cc1b83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22613#issuecomment-278893893
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#discussion_r100498404
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good
+> diff --git a/nixos/modules/profiles/graphical.nix b/nixos/modules/profiles/graphical.nix
+> @@ -6,8 +6,8 @@
+>  {
+
+`KDE 4` a few lines above.
