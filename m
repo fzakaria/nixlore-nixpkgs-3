@@ -1,27 +1,35 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams module: initialize
-Date: Fri, 10 Feb 2017 18:02:19 +0000
-Message-ID: <22634.rc100589473@nixpkgs.nixlore.dev>
-In-Reply-To: <22634.patch.e2c78910d113@nixpkgs.nixlore.dev>
-References: <22634@nixpkgs.nixlore.dev> <22634.patch.e2c78910d113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice-still: Added support for Hungarian
+Date: Fri, 10 Feb 2017 18:02:34 +0000
+Message-ID: <22635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22634#discussion_r100589473
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22635
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  options = {
-> +    security.dhparams = mkOption {
-> +      description =
-> +        ''
-> +          Diffie-Hellman parameters to generate.
-> +
-> +          The value is the size (in bits) of the DH params to generate. The
-> +          generated DH params path can be found in `${dir}/[name].pem`
+###### Motivation for this change
 
-Could `dir` be configurable or at least exposed somehow? I'd rather not hard-code this path but use something like `${security.dhparams.name.path}` in my nginx config.
+https://github.com/NixOS/nixpkgs/pull/22535
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22635
+base-commit: 8bddf6d6abf2d4ab221506eb1574df59385706ec
