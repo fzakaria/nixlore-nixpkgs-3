@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "lprndn" <lprndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dateutils: init at 0.4.1
-Date: Fri, 10 Feb 2017 10:55:15 +0000
-Message-ID: <22512.merged.1486724115@nixpkgs.nixlore.dev>
-In-Reply-To: <22512@nixpkgs.nixlore.dev>
-References: <22512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fontforge-gtk: Add support for libspiro.
+Date: Fri, 10 Feb 2017 11:02:03 +0000
+Message-ID: <22521.c278916520@nixpkgs.nixlore.dev>
+In-Reply-To: <22521@nixpkgs.nixlore.dev>
+References: <22521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22512
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22521#issuecomment-278916520
+X-GitHub-Login: lprndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4059a29394e2e64622d947f9bfabaf0f30872cb6.
+Switched to stable release. Therefore used `fetchurl` to fetch sources.
