@@ -1,15 +1,15 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gimpPlugins.gmic: 1.6.5.0 -> 1.7.8
-Date: Fri, 10 Feb 2017 22:48:22 +0000
-Message-ID: <22580.c279087931@nixpkgs.nixlore.dev>
-In-Reply-To: <22580@nixpkgs.nixlore.dev>
-References: <22580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix/stlink update
+Date: Fri, 10 Feb 2017 23:04:52 +0000
+Message-ID: <22581.c279090811@nixpkgs.nixlore.dev>
+In-Reply-To: <22581@nixpkgs.nixlore.dev>
+References: <22581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22580#issuecomment-279087931
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22581#issuecomment-279090811
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl with the commits from @fpletz I think this can safely be merged.
+@rongcuid: If the udev rules are properly installed by the package (```$out/etc/udev/rules.d/```) you can enable them on your system with ```services.udev.packages = [ thepackage ]``` in ```/etc/nixos/configuration.nix```.
