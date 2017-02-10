@@ -1,20 +1,35 @@
-From: "fubarbaz" <fubarbaz@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xmllint is built without ICU
-Date: Fri, 10 Feb 2017 11:36:21 +0000
-Message-ID: <22623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aqemu: init at 0.9.2
+Date: Fri, 10 Feb 2017 11:50:01 +0000
+Message-ID: <22624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22623
-X-GitHub-Login: fubarbaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22624
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-xmllint --version 2>&1 | grep ICU # should return an exit status of 0
-```
+###### Motivation for this change
 
-16.09.git.89c567c (Flounder)
+This adds aqemu a virtual machine management GUI for qemu similar to VirtualBox.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22623
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22624
+base-commit: 4059a29394e2e64622d947f9bfabaf0f30872cb6
