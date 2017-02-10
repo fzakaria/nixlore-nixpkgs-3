@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
-Date: Fri, 10 Feb 2017 09:35:04 +0000
-Message-ID: <22610.c278898459@nixpkgs.nixlore.dev>
-In-Reply-To: <22610@nixpkgs.nixlore.dev>
-References: <22610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql: upgrades
+Date: Fri, 10 Feb 2017 10:02:20 +0000
+Message-ID: <22602.merged.1486720940@nixpkgs.nixlore.dev>
+In-Reply-To: <22602@nixpkgs.nixlore.dev>
+References: <22602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#issuecomment-278898459
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22602
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems OK to me, at least in principle.  Those tests hopefully won't break.
+Merged into master as 2fdb6d29ab6a7fbf3a0612a2d263a0ae0fd4b3ec.
