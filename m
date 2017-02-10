@@ -1,15 +1,18 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: upgrades
-Date: Fri, 10 Feb 2017 10:02:20 +0000
-Message-ID: <22602.merged.1486720940@nixpkgs.nixlore.dev>
-In-Reply-To: <22602@nixpkgs.nixlore.dev>
-References: <22602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypy: enable dbm support in db dependency
+Date: Fri, 10 Feb 2017 10:07:03 +0000
+Message-ID: <22611.c278905077@nixpkgs.nixlore.dev>
+In-Reply-To: <22611@nixpkgs.nixlore.dev>
+References: <22611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22602
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22611#issuecomment-278905077
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fdb6d29ab6a7fbf3a0612a2d263a0ae0fd4b3ec.
+I'm not using it, I'm just interested in our test suites not breaking:
+https://bitbucket.org/pypy/pypy/src/fef27077c28608a3010436351821c29686053808/lib-python/2.7/test/test_dbm.py
+
+I suggest you take that question up with pypy folks, or deactivate `test_dbm` under clang if need be.
