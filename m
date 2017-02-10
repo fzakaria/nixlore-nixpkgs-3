@@ -1,17 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgrest: dontCheck
-Date: Fri, 10 Feb 2017 13:07:39 +0000
-Message-ID: <22407.c278937942@nixpkgs.nixlore.dev>
-In-Reply-To: <22407@nixpkgs.nixlore.dev>
-References: <22407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-remote: move from python-packages to /neovim/neovim-remote.
+Date: Fri, 10 Feb 2017 16:19:40 +0000
+Message-ID: <22417.c278988500@nixpkgs.nixlore.dev>
+In-Reply-To: <22417@nixpkgs.nixlore.dev>
+References: <22417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22407#issuecomment-278937942
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22417#issuecomment-278988500
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-swagger2 is building fine on hydra with linux or darwin: http://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.swagger2.x86_64-darwin
-
-@tomberek This PR should be closed.
+While you're at it, could you add the meta section?
