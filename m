@@ -1,35 +1,37 @@
-From: "hrdinka" <hrdinka@users.noreply.github.com>
+From: "Christoph Hrdinka" <c.github@hrdinka.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Update/Fix boto3
-Date: Fri, 10 Feb 2017 16:11:51 +0000
-Message-ID: <22631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.s3transfer: 0.1.9 -> 0.1.10
+Date: Fri, 10 Feb 2017 16:11:52 +0000
+Message-ID: <22631.patch.ac1cf94ec76b@nixpkgs.nixlore.dev>
+In-Reply-To: <22631@nixpkgs.nixlore.dev>
+References: <22631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22631/commits/ac1cf94ec76ba2a84c47ef3e5202f8f4e2936679
 X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-boto3 is currently broken. This fixes it by updating itself & s3transfer.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22631
-base-commit: 3047bb2e9c514e51286aac8d421e0f549cc82239
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 982c39f876db..35cb7bf8ac44 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23103,12 +23103,12 @@ in {
+   };
+ 
+   s3transfer = buildPythonPackage rec {
+-    version = "0.1.9";
++    version = "0.1.10";
+     name = "s3transfer-${version}";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/s/s3transfer/${name}.tar.gz";
+-      sha256 = "0m67nhdnp2pd11j8h4bgz63zq0mvn2f205vrxmr3my8m45kpvb8p";
++      sha256 = "1h8g9bknvxflxkpbnxyfxmk8pvgykbbk9ljdvhqh6z4vjc2926ms";
+     };
+ 
+     foo = 1;
