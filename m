@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Asciidoctor: add pygments.rb (highlighter) to Gemfile
-Date: Fri, 10 Feb 2017 09:02:28 +0000
-Message-ID: <22474.c278891930@nixpkgs.nixlore.dev>
-In-Reply-To: <22474@nixpkgs.nixlore.dev>
-References: <22474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce: make xfwm optional
+Date: Fri, 10 Feb 2017 09:15:56 +0000
+Message-ID: <22433.c278894576@nixpkgs.nixlore.dev>
+In-Reply-To: <22433@nixpkgs.nixlore.dev>
+References: <22433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22474#issuecomment-278891930
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22433#issuecomment-278894576
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. Let's go with the batteries included route.
+It seems to work, at least.
