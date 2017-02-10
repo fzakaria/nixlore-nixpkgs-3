@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce: make xfwm optional
-Date: Fri, 10 Feb 2017 09:33:03 +0000
-Message-ID: <22433.c278898002@nixpkgs.nixlore.dev>
-In-Reply-To: <22433@nixpkgs.nixlore.dev>
-References: <22433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dateutils: init at 0.4.1
+Date: Fri, 10 Feb 2017 10:55:15 +0000
+Message-ID: <22512.merged.1486724115@nixpkgs.nixlore.dev>
+In-Reply-To: <22512@nixpkgs.nixlore.dev>
+References: <22512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22433#issuecomment-278898002
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22512
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, just that -- I thought of making it to disable xfwm instead to reduce number of similar options. This however would require you and others who want it to also add back packages that they seem useful (panel, desktop, notify daemon). I'm not sure that's a good idea, so I'm just proposing.
+Merged into master as 4059a29394e2e64622d947f9bfabaf0f30872cb6.
