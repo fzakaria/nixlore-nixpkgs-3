@@ -1,17 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Fri, 10 Feb 2017 13:08:27 +0000
-Message-ID: <22599.c278938090@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
+Date: Fri, 10 Feb 2017 13:10:06 +0000
+Message-ID: <22610.c278938396@nixpkgs.nixlore.dev>
+In-Reply-To: <22610@nixpkgs.nixlore.dev>
+References: <22610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-278938090
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#issuecomment-278938396
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A world-writable wiki is probably the worst of all worlds. It'll get spammed into oblivion *instantly*; there are bots constantly trawling the internet for that sort of thing.
-
-If we're going to have a wiki, even an empty one, then it should have mandatory registration (or some sort of captcha) right from the start.
+<strike>BTW, we should not remove KDE 4 just yet.</strike> I switched to KDE 5 for a while but it didn't work very well for me, so I went back to KDE 4...
