@@ -1,28 +1,16 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
-Date: Fri, 10 Feb 2017 18:33:29 +0000
-Message-ID: <22637@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos.cjdns: accept multiple UDP and ETH interfaces
+Date: Fri, 10 Feb 2017 18:33:30 +0000
+Message-ID: <22637.patch.d0bf039a0381@nixpkgs.nixlore.dev>
+In-Reply-To: <22637@nixpkgs.nixlore.dev>
+References: <22637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637/commits/d0bf039a0381cd5e78bb2a1f021273f7b36cc0df
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
-
-There are two big changes to the `cjdns` module:
-1. Allow the definition of multiple UDP and ETH interfaces.
-2. Allow the definition of multiple cjdns networks.
-
-Both are breaking changes to existing `cjdns` configurations, and that's why I'm grouping both changes in the same PR (so that, if we go ahead with breaking configurations, we don't break them more often than necessary).
-
-If you prefer, I can separate them into 2 separate PRs, instead of 2 separate commits in the same PR.
-
-Both commit messages follow:
-
-##### Accept multiple UDP and ETH interfaces
 
 This can be useful for UDP interfaces if you want to listen on multiple
 UDP ports, for example, if you want to have redundant paths to a node,
@@ -36,75 +24,266 @@ In this case, you may want to define two separate ETHInterfaces, for
 example, one binding to your actual ethernet device, and another one
 binding to your wifi device.
 
-**WARNING:** This is a breaking change for anyone who uses cjdns, since
+WARNING: This is a breaking change for anyone who uses cjdns, since
 UDPInterface is renamed to UDPInterfaces and it is now a list (same for
 ETHInterface).
-
-##### Allow multiple cjdns networks to coexist
-
-This is useful in case you wish to be connected to one or more private
-cjdns networks, and/or also be connected to a public network (e.g.
-Hyperboria).
-
-Each network will have a name assigned to it, and the TUN network
-interface will be set to the name of the cjdns network (instead of being
-named `tun0` or whatever number is available). This allows the interface
-names to be predictable and easy to tell which one belongs to which
-network, which facilitates firewall configuration.
-
-The cjdns files that were automatically created with the secret keys
-and the public parameters (`/etc/cjdns.keys` and `/etc/cjdns.public`) will
-now be called `/etc/cjdns-<name>.keys` and `/etc/cjdns-<name>.public`.
-
-**WARNING:** This is a breaking change for anyone who uses cjdns, since
-cjdns networks now must be under an attribute name (which defines the
-cjdns network name). For example, whereas before you had a cjdns network
-defined liked this:
-```
-services.cjdns = {
-  enable = true;
-  UDPInterface = { ... };
-};
-```
-... you must now define it like this:
-```
-services.cjdns.networks = {
-  mynet = {
-    enable = true;
-    UDPInterfaces = [ {
-      ...
-    } ];
-  };
-};
-```
-... where `mynet` is some name you must assign to your cjdns network
-(note that the name will also be used to name the network interface,
-replacing the generic name `tun0`).
-
-Also, you must copy your existing `/etc/cjdns.keys` and
-`/etc/cjdns.public` files to `/etc/cjdns-mynet.keys` and
-`/etc/cjdns-mynet.public`, respectively (replace `mynet` by your network
-name), so that you can keep the same IPv6 address and private/public keys
-you were using before.
-
-Fixes #21813
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/cjdns.nix | 203 +++++++++++++-------
+ 1 file changed, 129 insertions(+), 74 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22637
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/services/networking/cjdns.nix b/nixos/modules/services/networking/cjdns.nix
+index 12c2677c3368..4d2b8ae35b2d 100644
+--- a/nixos/modules/services/networking/cjdns.nix
++++ b/nixos/modules/services/networking/cjdns.nix
+@@ -12,8 +12,8 @@ let
+   { options, ... }:
+   { options =
+     { password = mkOption {
+-      type = types.str;
+-      description = "Authorized password to the opposite end of the tunnel.";
++        type = types.str;
++        description = "Authorized password to the opposite end of the tunnel.";
+       };
+       publicKey = mkOption {
+         type = types.str;
+@@ -28,6 +28,83 @@ let
+     };
+   };
+ 
++  udpSubmodule =
++  { options, ... }:
++  { options =
++    { bind = mkOption {
++        type = types.str;
++        default = "";
++        example = "192.168.1.32:43211";
++        description = ''
++          Address and port to bind UDP tunnels to.
++        '';
++       };
++      connectTo = mkOption {
++        type = types.attrsOf ( types.submodule ( connectToSubmodule ) );
++        default = { };
++        example = {
++          "192.168.1.1:27313" = {
++            hostname = "homer.hype";
++            password = "5kG15EfpdcKNX3f2GSQ0H1HC7yIfxoCoImnO5FHM";
++            publicKey = "371zpkgs8ss387tmr81q04mp0hg1skb51hw34vk1cq644mjqhup0.k";
++          };
++        };
++        description = ''
++          Credentials for making UDP tunnels.
++        '';
++      };
++    };
++  };
++
++  ethSubmodule =
++  { options, ... }:
++  { options =
++    { bind = mkOption {
++        type = types.str;
++        default = "";
++        example = "eth0";
++        description =
++          ''
++            Bind to this device for native ethernet operation.
++            <literal>all</literal> is a pseudo-name which will try to connect to all devices.
++          '';
++      };
++
++      beacon = mkOption {
++        type = types.int;
++        default = 2;
++        description = ''
++          Auto-connect to other cjdns nodes on the same network.
++          Options:
++            0: Disabled.
++            1: Accept beacons, this will cause cjdns to accept incoming
++               beacon messages and try connecting to the sender.
++            2: Accept and send beacons, this will cause cjdns to broadcast
++               messages on the local network which contain a randomly
++               generated per-session password, other nodes which have this
++               set to 1 or 2 will hear the beacon messages and connect
++               automatically.
++        '';
++      };
++
++      connectTo = mkOption {
++        type = types.attrsOf ( types.submodule ( connectToSubmodule ) );
++        default = { };
++        example = {
++          "01:02:03:04:05:06" = {
++            hostname = "homer.hype";
++            password = "5kG15EfpdcKNX3f2GSQ0H1HC7yIfxoCoImnO5FHM";
++            publicKey = "371zpkgs8ss387tmr81q04mp0hg1skb51hw34vk1cq644mjqhup0.k";
++          };
++        };
++        description = ''
++          Credentials for connecting look similar to UDP credientials
++          except they begin with the mac address.
++        '';
++      };
++    };
++  };
++
+   # Additional /etc/hosts entries for peers with an associated hostname
+   cjdnsExtraHosts = import (pkgs.runCommand "cjdns-hosts" {}
+     # Generate a builder that produces an output usable as a Nix string value
+@@ -37,12 +114,12 @@ let
+       ${concatStringsSep "\n" (mapAttrsToList (k: v:
+           optionalString (v.hostname != "")
+             "echo $(${pkgs.cjdns}/bin/publictoip6 ${v.publicKey}) ${v.hostname}")
+-          (cfg.ETHInterface.connectTo // cfg.UDPInterface.connectTo))}
++          (foldl' (acc: iface: acc // iface.connectTo) {} (cfg.ETHInterfaces ++ cfg.UDPInterfaces)))}
+       echo \'\'
+     '');
+ 
+-  parseModules = x:
+-    x // { connectTo = mapAttrs (name: value: { inherit (value) password publicKey; }) x.connectTo; };
++  parseModule = x:
++    (removeAttrs x [ "_module" ]) // { connectTo = mapAttrs (name: value: { inherit (value) password publicKey; }) x.connectTo; };
+ 
+   # would be nice to  merge 'cfg' with a //,
+   # but the json nesting is wacky.
+@@ -53,8 +130,8 @@ let
+     };
+     authorizedPasswords = map (p: { password = p; }) cfg.authorizedPasswords;
+     interfaces = {
+-      ETHInterface = if (cfg.ETHInterface.bind != "") then [ (parseModules cfg.ETHInterface) ] else [ ];
+-      UDPInterface = if (cfg.UDPInterface.bind != "") then [ (parseModules cfg.UDPInterface) ] else [ ];
++      ETHInterface = map parseModule cfg.ETHInterfaces;
++      UDPInterface = map parseModule cfg.UDPInterfaces;
+     };
+ 
+     privateKey = "@CJDNS_PRIVATE_KEY@";
+@@ -124,75 +201,53 @@ in
+         };
+       };
+ 
+-      UDPInterface = {
+-        bind = mkOption {
+-          type = types.str;
+-          default = "";
+-          example = "192.168.1.32:43211";
+-          description = ''
+-            Address and port to bind UDP tunnels to.
+-          '';
+-         };
+-        connectTo = mkOption {
+-          type = types.attrsOf ( types.submodule ( connectToSubmodule ) );
+-          default = { };
+-          example = {
+-            "192.168.1.1:27313" = {
+-              hostname = "homer.hype";
+-              password = "5kG15EfpdcKNX3f2GSQ0H1HC7yIfxoCoImnO5FHM";
+-              publicKey = "371zpkgs8ss387tmr81q04mp0hg1skb51hw34vk1cq644mjqhup0.k";
++      UDPInterfaces = mkOption {
++        default = [];
++        example = [
++          {
++            bind = "192.168.1.32:43211";
++            connectTo = {
++              "192.168.1.1:27313" = {
++                hostname = "homer.hype";
++                password = "5kG15EfpdcKNX3f2GSQ0H1HC7yIfxoCoImnO5FHM";
++                publicKey = "371zpkgs8ss387tmr81q04mp0hg1skb51hw34vk1cq644mjqhup0.k";
++              };
+             };
+-          };
+-          description = ''
+-            Credentials for making UDP tunnels.
+-          '';
+-        };
+-      };
+-
+-      ETHInterface = {
+-        bind = mkOption {
+-          type = types.str;
+-          default = "";
+-          example = "eth0";
+-          description =
+-            ''
+-              Bind to this device for native ethernet operation.
+-              <literal>all</literal> is a pseudo-name which will try to connect to all devices.
+-            '';
+-        };
++          }
++        ];
++        description = ''
++          List of UDP interfaces. Each element should be an attribute set
++          specifying the options for each UDP interface (i.e., for each
++          UDP port that you want to listen on).
+ 
+-        beacon = mkOption {
+-          type = types.int;
+-          default = 2;
+-          description = ''
+-            Auto-connect to other cjdns nodes on the same network.
+-            Options:
+-              0: Disabled.
+-              1: Accept beacons, this will cause cjdns to accept incoming
+-                 beacon messages and try connecting to the sender.
+-              2: Accept and send beacons, this will cause cjdns to broadcast
+-                 messages on the local network which contain a randomly
+-                 generated per-session password, other nodes which have this
+-                 set to 1 or 2 will hear the beacon messages and connect
+-                 automatically.
+-          '';
+-        };
++          Most users only need one UDP interface.
++        '';
++        type = types.listOf (types.submodule udpSubmodule);
++      };
+ 
+-        connectTo = mkOption {
+-          type = types.attrsOf ( types.submodule ( connectToSubmodule ) );
+-          default = { };
+-          example = {
+-            "01:02:03:04:05:06" = {
+-              hostname = "homer.hype";
+-              password = "5kG15EfpdcKNX3f2GSQ0H1HC7yIfxoCoImnO5FHM";
+-              publicKey = "371zpkgs8ss387tmr81q04mp0hg1skb51hw34vk1cq644mjqhup0.k";
++      ETHInterfaces = mkOption {
++        default = [];
++        example = [
++          {
++            bind = "eth0";
++            connectTo = {
++              "01:02:03:04:05:06" = {
++                hostname = "homer.hype";
++                password = "5kG15EfpdcKNX3f2GSQ0H1HC7yIfxoCoImnO5FHM";
++                publicKey = "371zpkgs8ss387tmr81q04mp0hg1skb51hw34vk1cq644mjqhup0.k";
++              };
+             };
+-          };
+-          description = ''
+-            Credentials for connecting look similar to UDP credientials
+-            except they begin with the mac address.
+-          '';
+-        };
++          }
++        ];
++        description = ''
++          List of native ethernet interfaces. Each element should be an
++          attribute set specifying the options for each native ethernet
++          interface that you want to listen on.
++
++          If you want to use all ethernet interfaces, you can define only one
++          element, binding to the pseudo-interface name <literal>all</literal>.
++        '';
++        type = types.listOf (types.submodule ethSubmodule);
+       };
+ 
+       addExtraHosts = mkOption {
+@@ -269,8 +324,8 @@ in
+     networking.extraHosts = mkIf cfg.addExtraHosts cjdnsExtraHosts;
+ 
+     assertions = [
+-      { assertion = ( cfg.ETHInterface.bind != "" || cfg.UDPInterface.bind != "" || cfg.confFile != null );
+-        message = "Neither cjdns.ETHInterface.bind nor cjdns.UDPInterface.bind defined.";
++      { assertion = (length cfg.ETHInterfaces) != 0 || (length cfg.UDPInterfaces) != 0 || cfg.confFile != null;
++        message = "No element in cjdns.ETHInterfaces or cjdns.UDPInterfaces is defined.";
+       }
+       { assertion = config.networking.enableIPv6;
+         message = "networking.enableIPv6 must be enabled for CJDNS to work";
