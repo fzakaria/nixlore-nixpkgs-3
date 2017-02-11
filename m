@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] adding grub option to avoid #21830 to documentation
-Date: Sat, 11 Feb 2017 11:23:42 +0000
-Message-ID: <22659.c279137867@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2017 11:27:13 +0000
+Message-ID: <22659.c279138011@nixpkgs.nixlore.dev>
 In-Reply-To: <22659@nixpkgs.nixlore.dev>
 References: <22659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22659#issuecomment-279137867
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22659#issuecomment-279138011
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't have to do that &ndash; I guess it only applies if `/boot` is encrypted, so the text should reflect it (if it's so).
+well, i couldn't install it and my ```/boot``` is on the encrpyted ```/``` - i'll add it to the description then
