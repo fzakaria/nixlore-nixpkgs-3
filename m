@@ -1,66 +1,44 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] dateutil: 2.2 -> 2.6
-Date: Sat, 11 Feb 2017 23:49:40 +0000
-Message-ID: <22689.patch.be39831881fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] csvkit: 0.9.1 -> 1.0.1
+Date: Sat, 11 Feb 2017 23:49:41 +0000
+Message-ID: <22689.patch.1d9aa3d6608a@nixpkgs.nixlore.dev>
 In-Reply-To: <22689@nixpkgs.nixlore.dev>
 References: <22689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689/commits/be39831881fe193a9096a1c0e8cee5ca2bf43171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689/commits/1d9aa3d6608af6838a4fcb43762685b84d279fe0
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 25 +++----------------------
- 1 file changed, 3 insertions(+), 22 deletions(-)
+ pkgs/top-level/python-packages.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d0d0cded2c69..6d93811812d6 100644
+index 6d93811812d6..6b82d8c7c123 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5955,27 +5955,7 @@ in {
-   };
+@@ -2502,15 +2502,17 @@ in {
  
-   dateutil = buildPythonPackage (rec {
--    name = "dateutil-${version}";
--    version = "2.5.3";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-dateutil/python-${name}.tar.gz";
--      sha256 = "1v9j9fmf8g911yg6k01xa2db6dx3wv73zkk7fncsj7vagjqgs20l";
--    };
--
--    propagatedBuildInputs = with self; [ self.six ];
--
--    meta = {
--      description = "Powerful extensions to the standard datetime module";
--      homepage = http://pypi.python.org/pypi/python-dateutil;
--      license = "BSD-style";
--    };
--  });
--
--  # csvkit 0.9.1 needs dateutil==2.2
--  dateutil_2_2 = buildPythonPackage (rec {
--    name = "dateutil-2.2";
+   csvkit = buildPythonPackage rec {
+     name = "csvkit-${version}";
+-    version = "0.9.1";
 -    disabled = isPy3k;
-+    name = "dateutil-2.6.0";
- 
-     propagatedBuildInputs = with self; [ self.six ];
- 
-@@ -5983,12 +5963,13 @@ in {
++    version = "1.0.1";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/p/python-dateutil/python-${name}.tar.gz";
--      sha256 = "0s74ad6r789810s10dxgvaf48ni6adac2icrdad34zxygqq6bj7f";
-+      sha256 = "1lhq0hxjc3cfha101q02ld5ijlpfyjn2w1yh7wvpiy367pgzi8k2";
+       url = "mirror://pypi/c/csvkit/${name}.tar.gz";
+-      sha256 = "0fprr4wgp0bq8kl5qims88np11af7ahr5bxkrhfwpdgcgdjbiy4j";
++      sha256 = "1ldwwzc6m7b5k46lckc109hcla2f6n32fw7q8k9b94k83vkwcsq4";
      };
  
+-    propagatedBuildInputs = with self; [ dateutil_2_2 dbf xlrd sqlalchemy openpyxl_2_2_0_b1 ];
++    doCheck = false;
++
++    propagatedBuildInputs = with self; [ dateutil dbf xlrd sqlalchemy
++      agate agate-sql agate-dbf  agate-excel openpyxl ];
+ 
      meta = {
-       description = "Powerful extensions to the standard datetime module";
-       homepage = http://pypi.python.org/pypi/python-dateutil;
-+      maintainers = with maintainers; [ vrthra ];
-       license = "BSD-style";
-     };
-   });
+       description = "A library of utilities for working with CSV, the king of tabular file formats";
