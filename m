@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sile: Init at 0.9.4
-Date: Sat, 11 Feb 2017 14:24:39 +0000
-Message-ID: <22525.merged.1486823079@nixpkgs.nixlore.dev>
-In-Reply-To: <22525@nixpkgs.nixlore.dev>
-References: <22525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor NVidia drivers
+Date: Sat, 11 Feb 2017 15:01:02 +0000
+Message-ID: <22304.c279149685@nixpkgs.nixlore.dev>
+In-Reply-To: <22304@nixpkgs.nixlore.dev>
+References: <22304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22525
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22304#issuecomment-279149685
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2834ca6113acc263ea7ed857fc1cdcf509510e2.
+:-D  I tried on chromium and didn't have the bar.  I assumed logging in won't change it, but I was wrong.
