@@ -1,35 +1,47 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [WIP] agate: 1.2.2 -> 1.5.5
-Date: Sat, 11 Feb 2017 23:49:33 +0000
-Message-ID: <22689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] dbf: 0.94.003 -> 0.96.8
+Date: Sat, 11 Feb 2017 23:49:34 +0000
+Message-ID: <22689.patch.ef04a9f5ef77@nixpkgs.nixlore.dev>
+In-Reply-To: <22689@nixpkgs.nixlore.dev>
+References: <22689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689/commits/ef04a9f5ef772f5a3364741b9469efc441c28454
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updating the Agate python library, and its dependencies. All these packages are connected, and I need to enable Python3 for these too. So adding them as one single PR
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22689
-base-commit: a72dc9f3bfc26cf59075fb8e01ac6f3e448793dc
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6567158c185c..2b5214e51109 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -180,8 +180,7 @@ in {
+   bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
+ 
+   dbf = buildPythonPackage rec {
+-    name = "dbf-0.94.003";
+-    disabled = isPy3k;
++    name = "dbf-0.96.8";
+ 
+     meta = {
+       description = "Pure python package for reading/writing dBase, FoxPro, and Visual FoxPro .dbf files";
+@@ -190,9 +189,13 @@ in {
+       maintainers = with maintainers; [ vrthra ];
+     };
+ 
++    propagatedBuildInputs = with self; [ aenum ];
++
++    doCheck = false;
++
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/d/dbf/${name}.tar.gz";
+-      sha256 = "0i2454hwg67079jb56x663wqmmwr55pcr6c76q2415185y6nhny9";
++      sha256 = "1z8n7s4cka6x9ybh4qpfhj51v2qrk38h2f06npizzhm0hmn6r3v1";
+     };
+   };
+ 
