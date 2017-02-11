@@ -1,15 +1,17 @@
-From: "rongcuid" <rongcuid@users.noreply.github.com>
+From: "mrobbetts" <mrobbetts@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix/stlink update
-Date: Sat, 11 Feb 2017 01:05:51 +0000
-Message-ID: <22581.c279107402@nixpkgs.nixlore.dev>
-In-Reply-To: <22581@nixpkgs.nixlore.dev>
-References: <22581@nixpkgs.nixlore.dev>
+Subject: Re: python2.7-urllib3 fails to build against libreSSL
+Date: Sat, 11 Feb 2017 02:27:39 +0000
+Message-ID: <22616.c279114310@nixpkgs.nixlore.dev>
+In-Reply-To: <22616@nixpkgs.nixlore.dev>
+References: <22616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22581#issuecomment-279107402
-X-GitHub-Login: rongcuid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22616#issuecomment-279114310
+X-GitHub-Login: mrobbetts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I see. I will push the new changes once I get back.
+Let's see what they say!
+
+(Oh, and if anyone can give me a hint on how to override the openssl dependency just for this package, I'd be super grateful! I have it working for general packages, but can't figure it out for Python packages...)
