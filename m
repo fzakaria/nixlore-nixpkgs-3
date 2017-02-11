@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.17.0 -> 1.19.0
-Date: Sat, 11 Feb 2017 10:15:36 +0000
-Message-ID: <22534.merged.1486808136@nixpkgs.nixlore.dev>
-In-Reply-To: <22534@nixpkgs.nixlore.dev>
-References: <22534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Refactor NVidia drivers
+Date: Sat, 11 Feb 2017 10:38:12 +0000
+Message-ID: <22304.c279135746@nixpkgs.nixlore.dev>
+In-Reply-To: <22304@nixpkgs.nixlore.dev>
+References: <22304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22534
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22304#issuecomment-279135746
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f586e4befe0a8780ed12778a31cb73bc0f0da3d4.
+@vcunat Those look interesting:
+
+1) I'm confused at what tries to run `nvidia-persistenced`. I have packaged it but without a NixOS module and such -- it is supposed to be a daemon which keeps CUDA state in memory or something like that;
+2) Paths for application profiles need to be fixed, I'll look into that.
