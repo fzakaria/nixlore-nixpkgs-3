@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installing unfree with nix-env -i <package> -f <somefile> does not display the unfree warning
-Date: Sat, 11 Feb 2017 20:12:16 +0000
-Message-ID: <22669.c279172443@nixpkgs.nixlore.dev>
-In-Reply-To: <22669@nixpkgs.nixlore.dev>
-References: <22669@nixpkgs.nixlore.dev>
+Subject: License on LLVM packages should be NCSA
+Date: Sat, 11 Feb 2017 20:34:08 +0000
+Message-ID: <22679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22669#issuecomment-279172443
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22679
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-env` without explicit `-A` ignores stuff that doesn't conform to license and brokennes requirements.  In particular, it's intentional that `nix-env -qa` does *not* show unfree packages by default.
+## Issue description
+
+We currently mark LLVM packages as "BSD3", which is incorrect (and always has been), see:
+
+http://llvm.org/docs/DeveloperPolicy.html#license
+
+Although BSD3 is certainly not a bad approximation, I imagine this got missed across updates to how we describe licenses.  The NCSA license is already in our licenses.nix, for what it's worth.
+
+Apologies for filing an issue instead of a PR but hopefully the change itself is trivial if it's agreed this is the right thing to do :).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22679
