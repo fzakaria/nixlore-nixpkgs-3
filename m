@@ -1,17 +1,15 @@
-From: "phunehehe" <phunehehe@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio: repackage in an FHS environment
-Date: Wed, 08 Feb 2017 15:31:15 +0000
-Message-ID: <16752.c278360954@nixpkgs.nixlore.dev>
-In-Reply-To: <16752@nixpkgs.nixlore.dev>
-References: <16752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
+Date: Sat, 11 Feb 2017 19:56:28 +0000
+Message-ID: <16654.c279171445@nixpkgs.nixlore.dev>
+In-Reply-To: <16654@nixpkgs.nixlore.dev>
+References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16752#issuecomment-278360954
-X-GitHub-Login: phunehehe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-279171445
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacekitteh not related at all :)
-You are probably using the Nix-managed Android SDK. This change lets Android Studio manage the SDK components.
-Maybe follow the links in the top comment.
+Ping, let's get this into 17.03 :)
