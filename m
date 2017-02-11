@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melpa: fixed hashes of frame-cmds, frame-fns and zoom-frm
-Date: Sat, 11 Feb 2017 13:39:40 +0000
-Message-ID: <22664.c279144386@nixpkgs.nixlore.dev>
-In-Reply-To: <22664@nixpkgs.nixlore.dev>
-References: <22664@nixpkgs.nixlore.dev>
+Subject: Re: `aumix` fails to evaluate
+Date: Sat, 11 Feb 2017 13:41:29 +0000
+Message-ID: <22663.c279144476@nixpkgs.nixlore.dev>
+In-Reply-To: <22663@nixpkgs.nixlore.dev>
+References: <22663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22664#issuecomment-279144386
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22663#issuecomment-279144476
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why did the hashes change? Were they always incorrect?
+I think it's fixed after fc54ece4709d39a9feaa61600d23a0490ce49bd1.
