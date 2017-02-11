@@ -1,41 +1,38 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Aneesh Agrawal" <aneeshusa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add nixos test for radicale
-Date: Sat, 11 Feb 2017 21:30:12 +0000
-Message-ID: <22683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] bcrypt: add required dependency on `six`
+Date: Sat, 11 Feb 2017 21:30:13 +0000
+Message-ID: <22683.patch.669f5819e20a@nixpkgs.nixlore.dev>
+In-Reply-To: <22683@nixpkgs.nixlore.dev>
+References: <22683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22683/commits/669f5819e20a4d21b6054b64e079ac2a555d4b1c
 X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I attempted to run radicale on Python 3 and ran into some errors along the way. This PR has a few changes in separated commits:
-- a new NixOS test for radicale
-- fixes to enable building radicale on Python 3
-- fixes for bcrypt
-- package update for passlib
-
-cc radicale maintainers @pSub @edwtjo 
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/bcrypt.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22683
-base-commit: c8c340b05ac2ebef9e963c89b168d5053ae57dec
+diff --git a/pkgs/development/python-modules/bcrypt.nix b/pkgs/development/python-modules/bcrypt.nix
+index 94f04880c8e1..8a099983521f 100644
+--- a/pkgs/development/python-modules/bcrypt.nix
++++ b/pkgs/development/python-modules/bcrypt.nix
+@@ -1,5 +1,5 @@
+ { stdenv, buildPythonPackage, isPyPy, fetchurl
+-, cffi, pycparser, mock, pytest, py }:
++, cffi, pycparser, mock, pytest, py, six }:
+ 
+ with stdenv.lib;
+ 
+@@ -12,7 +12,7 @@ buildPythonPackage rec {
+     sha256 = "1al54xafv1aharpb22yv5rjjc63fm60z3pn2shbiq48ah9f1fvil";
+   };
+   buildInputs = [ pycparser mock pytest py ];
+-  propagatedBuildInputs = optional (!isPyPy) cffi;
++  propagatedBuildInputs = [ six ] ++ optional (!isPyPy) cffi;
+ 
+   meta = {
+     maintainers = with maintainers; [ domenkozar ];
