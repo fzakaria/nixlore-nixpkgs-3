@@ -1,24 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
-Date: Sat, 11 Feb 2017 10:14:13 +0000
-Message-ID: <21636.c279134608@nixpkgs.nixlore.dev>
-In-Reply-To: <21636@nixpkgs.nixlore.dev>
-References: <21636@nixpkgs.nixlore.dev>
+Subject: Re: Migrate AsciiDoc to TeXLive, mark Tetex as broken
+Date: Sat, 11 Feb 2017 22:55:45 +0000
+Message-ID: <21770.c279181866@nixpkgs.nixlore.dev>
+In-Reply-To: <21770@nixpkgs.nixlore.dev>
+References: <21770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636#issuecomment-279134608
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21770#issuecomment-279181866
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tari enable the sandbox and try again :)
-
-> Tested using sandboxing
-(nix.useSandbox on NixOS,
-or option build-use-sandbox in nix.conf
-on non-NixOS)
-
-Without the sandbox your machine has network access.
-https://nixos.org/nix/manual/#conf-build-use-sandbox
-The reason pip still fails is because we disable access to the PyPI index.
+See discussion on the above PR. The only thing left is to migrate `asciidoc` and then mark tetex as broken/remove it.
