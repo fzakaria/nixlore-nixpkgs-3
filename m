@@ -1,27 +1,17 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgsh-unstable: Init at 2017-02-05
-Date: Sat, 11 Feb 2017 20:34:36 +0000
-Message-ID: <22657.rc100676059@nixpkgs.nixlore.dev>
-In-Reply-To: <22657.rc100674643@nixpkgs.nixlore.dev>
-References: <22657@nixpkgs.nixlore.dev> <22657.rc100674643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Drop kdm and kde4 modules
+Date: Sat, 11 Feb 2017 20:37:37 +0000
+Message-ID: <22677.c279174004@nixpkgs.nixlore.dev>
+In-Reply-To: <22677@nixpkgs.nixlore.dev>
+References: <22677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22657#discussion_r100676059
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22677#issuecomment-279174004
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/dgsh/default.nix b/pkgs/shells/dgsh/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    owner = "dspinellis";
-> +    repo = "dgsh";
-> +    rev = "bc4fc2e8009c069ee4df5140c32a2fc15d0acdec";
-> +    sha256 = "0k3hmnarz56wphw45mabn5zcc427l5p77jldh1qqy89pxqy1wnql";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  nativeBuildInputs = [ autoconf automake pkgconfig libtool check
+> One thing I'm not sure about is reverting @Phreedom's pinning of Quassel to KDE4.
 
-It isn't used though its existence is checked. Updated without rsync.
+That should be fine.
