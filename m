@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caddy: set file descriptor limit to 8192, fixes #22454
-Date: Sat, 11 Feb 2017 03:14:04 +0000
-Message-ID: <22647.merged.1486782844@nixpkgs.nixlore.dev>
-In-Reply-To: <22647@nixpkgs.nixlore.dev>
-References: <22647@nixpkgs.nixlore.dev>
+Subject: Re: manual.xml:115: element xref: validity error : IDREF attribute linkend references an unknown ID "ex-option-declaration-eot-backend-sddm"
+Date: Sat, 11 Feb 2017 03:34:27 +0000
+Message-ID: <22645.c279118081@nixpkgs.nixlore.dev>
+In-Reply-To: <22645@nixpkgs.nixlore.dev>
+References: <22645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22645#issuecomment-279118081
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5fb085ab2386b8ddb7d037d866235e0e663da5a.
+D'oh, yes, sorry.
