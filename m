@@ -1,25 +1,15 @@
-From: "pijul" <pijul@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Sat, 11 Feb 2017 06:48:34 +0000
-Message-ID: <22586.rc100661761@nixpkgs.nixlore.dev>
-In-Reply-To: <22586.rc100583461@nixpkgs.nixlore.dev>
-References: <22586@nixpkgs.nixlore.dev> <22586.rc100583461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovim-qt: clean up
+Date: Sat, 11 Feb 2017 07:46:16 +0000
+Message-ID: <22651.merged.1486799176@nixpkgs.nixlore.dev>
+In-Reply-To: <22651@nixpkgs.nixlore.dev>
+References: <22651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100661761
-X-GitHub-Login: pijul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22651
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -493,6 +511,80 @@ in
->          '';
->      };
->  
-> +    networking.firewall.extraAllowed = mkOption {
-> +      type = types.listOf (types.submodule { options = {
-> +        sourceAddress = mkOption {
-> +          type = types.nullOr types.string;
-
-Thanks for the explanation, I just fixed it!
+Merged into master as 20eac78ccbc1f8896da75c3596ce23fe649dd46d.
