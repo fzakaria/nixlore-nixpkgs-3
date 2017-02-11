@@ -1,23 +1,38 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon: add support for 'idle' IO scheduling class
-Date: Sat, 11 Feb 2017 17:18:22 +0000
-Message-ID: <22672.rc100671815@nixpkgs.nixlore.dev>
-In-Reply-To: <22672.patch.95d9874eb4dd@nixpkgs.nixlore.dev>
-References: <22672@nixpkgs.nixlore.dev> <22672.patch.95d9874eb4dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Audacious: updates and name change Qt5 version
+Date: Sat, 11 Feb 2017 17:20:47 +0000
+Message-ID: <22675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22672#discussion_r100671815
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22675
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nix-daemon.nix b/nixos/modules/services/misc/nix-daemon.nix
-> @@ -151,11 +151,13 @@ in
->        };
->  
->        daemonIONiceLevel = mkOption {
-> -        type = types.int;
-> +        type = types.either types.int (types.enum ["idle"]);
+###### Motivation for this change
 
-It feels like cramming this "idle" setting in here makes the user interface weird and counter-intuitive. Personally, I'd rather have an additional setting for this purpose which accepts a boolean to enable/disable "idle".
+- package updates
+- fixes https://github.com/NixOS/nixpkgs/issues/22673
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @ttuegel
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22675
+base-commit: 2aff29c7b202725933dd5306eed4241fe86be0b9
