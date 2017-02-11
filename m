@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
-Date: Sat, 11 Feb 2017 11:16:04 +0000
-Message-ID: <22637.c279137502@nixpkgs.nixlore.dev>
-In-Reply-To: <22637@nixpkgs.nixlore.dev>
-References: <22637@nixpkgs.nixlore.dev>
+Subject: Re: Can we undeprecate/unlock the wiki?
+Date: Sat, 11 Feb 2017 11:20:44 +0000
+Message-ID: <22599.c279137721@nixpkgs.nixlore.dev>
+In-Reply-To: <22599@nixpkgs.nixlore.dev>
+References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-279137502
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279137721
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking changes make me nervous, but I'm not satisfied with how this is configured either.
-
-An alternative solution would be to ignore the current implementation and come up with a new NixOS friendly format for cjdns, then create a new configurator tool. Cjdns is actually only configured using the admin RPC socket, and a helper process is translating the JSON configuration to RPC calls.
-
-There is a Go library that could do this with some updates https://github.com/fc00/go-cjdns, otherwise there is JS, but I hate to encourage that sort of thing.
+Last time when we discussed that writing docbook is difficult, I offered that anyone can write good content in *any* reasonable format, ping me, and I would convert it and add to the manual.  So far only Shea did so, a few times, so I don't expect a big rush, but still &ndash; my point is (again) to **remove opportunities for such excuses ;-)** (Just the bikeshedding has a potential to eat lots of energy that could be used for better things around here.)
