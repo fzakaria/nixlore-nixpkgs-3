@@ -1,15 +1,15 @@
 From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch ati-drivers for kernel 4.9
+Subject: Re: [PATCH 0/1] caddy: set file descriptor limit to 8192, fixes #22454
 Date: Sat, 11 Feb 2017 03:00:40 +0000
-Message-ID: <22646.c279116235@nixpkgs.nixlore.dev>
-In-Reply-To: <22646@nixpkgs.nixlore.dev>
-References: <22646@nixpkgs.nixlore.dev>
+Message-ID: <22647.c279116234@nixpkgs.nixlore.dev>
+In-Reply-To: <22647@nixpkgs.nixlore.dev>
+References: <22647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22646#issuecomment-279116235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22647#issuecomment-279116234
 X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666, thanks for your PR! By analyzing the history of the files in this pull request, we identified @MarcWeber, @heydojo and @edwtjo to be potential reviewers.
+@davidak, thanks for your PR! By analyzing the history of the files in this pull request, we identified @angus-g and @sheenobu to be potential reviewers.
