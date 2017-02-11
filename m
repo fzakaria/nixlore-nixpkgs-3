@@ -1,20 +1,31 @@
 From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some user services have undeclared dependencies on X
-Date: Sat, 11 Feb 2017 15:54:31 +0000
-Message-ID: <22670@nixpkgs.nixlore.dev>
+Subject: Systemd `graphical-session.target` does nothing
+Date: Sat, 11 Feb 2017 15:57:53 +0000
+Message-ID: <22671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22671
 X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Redshift user service needs X to be running before it can start. Currently it works because it simply fails repeatedly, and usually the delay between restarts is enough that after a while X happens to have started.
+The new `graphical-session` target is supposed to provide a common place for services that require a graphical session to be running.
 
-Probably the right thing to do is to depend on the new `graphical-session` user target in systemd 232.
+However, currently (using XFCE at least) this target has no interesting dependencies, so in practice depending on it has no effect.
 
-This also affects the arbtt service, and perhaps others.
+```
+> systemctl --user list-dependencies graphical-session.target
+graphical-session.target
+● └─basic.target
+●   ├─paths.target
+●   ├─sockets.target
+●   └─timers.target
+```
+
+Looking at the examples in the manual, I *think* what's supposed to happen is that you create e.g. `gnome-session.target` which has `BindsTo=graphical-session.target`, so that if you are using GNOME then that will bring up `graphical-session.target`. It's possible that we'll get this for free with some upstream units, but we currently don't for XFCE (I haven't tried any other WMs).
+
+I came across this while trying to fix https://github.com/NixOS/nixpkgs/issues/22670.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22670
+GitHub: https://github.com/NixOS/nixpkgs/issues/22671
