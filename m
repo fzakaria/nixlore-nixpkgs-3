@@ -1,25 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
-Date: Sat, 11 Feb 2017 16:06:19 +0000
-Message-ID: <22637.c279155727@nixpkgs.nixlore.dev>
-In-Reply-To: <22637@nixpkgs.nixlore.dev>
-References: <22637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpa: fixed hashes of frame-cmds, frame-fns and zoom-frm
+Date: Sat, 11 Feb 2017 16:17:47 +0000
+Message-ID: <22664.c279156478@nixpkgs.nixlore.dev>
+In-Reply-To: <22664@nixpkgs.nixlore.dev>
+References: <22664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-279155727
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22664#issuecomment-279156478
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizeman Thanks for working on this!
-
-> This is useful in case you wish to be connected to one or more private
-> cjdns networks, and/or also be connected to a public network (e.g.
-> Hyperboria).
-
-Another use case is simply to gain more IP addresses on the same
-machine.
-
-On the whole I like the change as is, even though it breaks existing
-installations.  I think that it is a step in the right direction.
+I don't know why they changed. The became incorrect after some `nixos-16.09-small` upgrade I performed two weeks ago. I upgraded from 2ad30bde82c6580c2030924035b1095660dc90b1 to e67d70f060ac3856adf6619aa7d181124454d977.
