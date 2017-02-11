@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some user services have undeclared dependencies on X
-Date: Sat, 11 Feb 2017 16:44:38 +0000
-Message-ID: <22670.c279158505@nixpkgs.nixlore.dev>
-In-Reply-To: <22670@nixpkgs.nixlore.dev>
-References: <22670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpa: fixed hashes of frame-cmds, frame-fns and zoom-frm
+Date: Sat, 11 Feb 2017 17:02:24 +0000
+Message-ID: <22664.c279159772@nixpkgs.nixlore.dev>
+In-Reply-To: <22664@nixpkgs.nixlore.dev>
+References: <22664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22670#issuecomment-279158505
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22664#issuecomment-279159772
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the problem is that we can't depend on X directly when the user session starts. The new systemd 232 has graphical session targets which we have to try to integrate in order to fix this properly.
+I see that these packages do not have stable urls, so it might be the maintainer just pushed a new version ... In any case, I believe this package set is generated automatically, the problem should be fixed "by itself" the next time the package set is updated. Potentially we need to cherry-pick the melpa updates to release. cc @mdorman usually deals with that.
