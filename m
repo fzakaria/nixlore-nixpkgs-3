@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: add icu support
-Date: Sat, 11 Feb 2017 09:39:01 +0000
-Message-ID: <22649.c279132943@nixpkgs.nixlore.dev>
-In-Reply-To: <22649@nixpkgs.nixlore.dev>
-References: <22649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimpPlugins.gmic: 1.6.5.0 -> 1.7.8
+Date: Sat, 11 Feb 2017 10:11:13 +0000
+Message-ID: <22580.merged.1486807873@nixpkgs.nixlore.dev>
+In-Reply-To: <22580@nixpkgs.nixlore.dev>
+References: <22580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22649#issuecomment-279132943
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22580
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sure, why?
-
-Shouldn't actually be necessary, but that was just to be sure we won't get a mass-rebuild (on master) even when ICU is off by default.
+Merged into master as 970753317ca698e65784574fbf00fb5fa2471221.
