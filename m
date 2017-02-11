@@ -1,49 +1,19 @@
-From: "Bas van Dijk" <v.dijk.bas@gmail.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] melpa: fixed hashes of frame-cmds, frame-fns and zoom-frm
-Date: Sat, 11 Feb 2017 13:10:08 +0000
-Message-ID: <22664.patch.e8c21c64c30b@nixpkgs.nixlore.dev>
-In-Reply-To: <22664@nixpkgs.nixlore.dev>
-References: <22664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
+Date: Sat, 11 Feb 2017 13:26:12 +0000
+Message-ID: <22637.c279143681@nixpkgs.nixlore.dev>
+In-Reply-To: <22637@nixpkgs.nixlore.dev>
+References: <22637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22664/commits/e8c21c64c30be5544f35bbcd7e308d43c4b10910
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-279143681
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/emacs-modes/melpa-generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@ehmry: what is it exactly that you are not satisfied with, regarding how this is configured? This is quite similar to how `cjdroute.conf` is actually configured in upstream `cjdns`.
 
-diff --git a/pkgs/applications/editors/emacs-modes/melpa-generated.nix b/pkgs/applications/editors/emacs-modes/melpa-generated.nix
-index bfc0b2c3458b..f11b885befa9 100644
---- a/pkgs/applications/editors/emacs-modes/melpa-generated.nix
-+++ b/pkgs/applications/editors/emacs-modes/melpa-generated.nix
-@@ -23600,7 +23600,7 @@
-         version = "20160124.826";
-         src = fetchurl {
-           url = "https://www.emacswiki.org/emacs/download/frame-cmds.el";
--          sha256 = "1867zmm3pyqz8p9ig44jf598z9jkyvbp04mfg6j6ys3hyqfkw942";
-+          sha256 = "0yscijwwm31551ysagysdrryr1w33kg34j3bnrq92mxsmb6i19ad";
-         };
-         recipeFile = fetchurl {
-           url = "https://raw.githubusercontent.com/milkypostman/melpa/8b528544841995045fb1f8344aaaa38946bb3915/recipes/frame-cmds";
-@@ -23618,7 +23618,7 @@
-         version = "20151231.1322";
-         src = fetchurl {
-           url = "https://www.emacswiki.org/emacs/download/frame-fns.el";
--          sha256 = "0lvlyxb62sgrm37hc21dn7qzlrq2yagiwpspa926q6dpzcsbam15";
-+          sha256 = "00b2bb3rfraps47mcv0vb51ygjx0f311i95g0b7dh1jqi6nxdfb1";
-         };
-         recipeFile = fetchurl {
-           url = "https://raw.githubusercontent.com/milkypostman/melpa/8b528544841995045fb1f8344aaaa38946bb3915/recipes/frame-fns";
-@@ -68592,7 +68592,7 @@
-         version = "20160809.716";
-         src = fetchurl {
-           url = "https://www.emacswiki.org/emacs/download/zoom-frm.el";
--          sha256 = "0k165zzqc65sl1glhh6qnlfrjx5qx1gcv5a0l445z7ny12r69xwb";
-+          sha256 = "1n16qx3ag9cdds04l4s2a79ijqg4k5gg1144vyn5p6ih10casw32";
-         };
-         recipeFile = fetchurl {
-           url = "https://raw.githubusercontent.com/milkypostman/melpa/8b528544841995045fb1f8344aaaa38946bb3915/recipes/zoom-frm";
+If the problem is that `UDPInterfaces`/`ETHInterfaces` is now a list of attribute sets (which, admittedly, could be confusing for some people), perhaps I could change this PR to maintain the old `UPDInterface`/`ETHInterface` config options, and instead add 2 new options: `extraUDPInterfaces` and `extraETHInterfaces`, which would be (empty be default) lists, and which almost nobody would need to set (unless more than one interface of the same type is needed).
+
+I guess this could simplify the configuration a bit, be a bit more similar to how other NixOS services are configured, while still allowing more complex configs. I think the main downside would be that `man configuration.nix` would have some duplicate documentation (identical for `UDPInterface` and `extraUDPInterfaces`, for instance).
