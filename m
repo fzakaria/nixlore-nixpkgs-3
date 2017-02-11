@@ -1,38 +1,38 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Postgresql extraPlugins require /bin dir to exist in extension directory
-Date: Sat, 11 Feb 2017 04:24:50 +0000
-Message-ID: <22653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sdl: fix very long filename
+Date: Sat, 11 Feb 2017 04:28:44 +0000
+Message-ID: <22654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22653
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22654
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I was packaging pgjwt postgresql extension and found small issue. When packaged extension don't have a `/bin` directory, buildEnv function which builds new environment for postgresql-with-plugins fails due to `rm` permission issues.
+SDL downloads a patch that ends up creating a file with a very long filename causing problems on installations where the nix store is not in /nix/store - #22643 
 
-It looks like `buildEnv` calculate output based on /bin directories, when postgresql extension does not have /bin, `buildEnv` uses "old" postgresql-with-plugins derivation, but in the built script, there is rm command to remove "/bin/*" and copy files again. `rm` fails because /nix/store doesn't allow it to write/delete anything in already built derivation.
+This PR just uses a shorter name. I haven't recompiled all the dependencies as this change causes a massive rebuild.
 
-Attached pull request with "patched" extension:
-https://github.com/NixOS/nixpkgs/pull/22644
 
-### Steps to reproduce
+###### Things done
 
-Add this to nixos configuration and rebuild:
-```
-service.postgresql.enabled=true;
-service.postgresql.extraPlugins = [X];
-# where X is any derivation without a /bin directory
-```
-
-## Technical details
-
-* System: (NixOS: 17.03pre99626.f1ba2c8)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: 17.03pre100479.f7b7d8
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22653
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22654
+base-commit: 8f5b3ae07a8ffe6fafba8d6946aa790c76321ba4
