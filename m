@@ -1,17 +1,24 @@
-From: "tari" <tari@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
-Date: Sat, 11 Feb 2017 10:07:23 +0000
-Message-ID: <21636.c279134254@nixpkgs.nixlore.dev>
+Date: Sat, 11 Feb 2017 10:14:13 +0000
+Message-ID: <21636.c279134608@nixpkgs.nixlore.dev>
 In-Reply-To: <21636@nixpkgs.nixlore.dev>
 References: <21636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636#issuecomment-279134254
-X-GitHub-Login: tari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636#issuecomment-279134608
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce that build failure for apscheduler- it succeeds for me both on NixOS and a fresh Ubuntu virtual machine with Nix, though setuptools_scm is clearly declared as a setup dependency so it's not clear to me why it's succeeding here.
+@tari enable the sandbox and try again :)
 
-In any case, I added setuptools_scm as a dependency which should fix that- it (still) builds for me.
+> Tested using sandboxing
+(nix.useSandbox on NixOS,
+or option build-use-sandbox in nix.conf
+on non-NixOS)
+
+Without the sandbox your machine has network access.
+https://nixos.org/nix/manual/#conf-build-use-sandbox
+The reason pip still fails is because we disable access to the PyPI index.
