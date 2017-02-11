@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nix-env -u` replaces nixos.audacious with nixos.audaciousQt5
-Date: Sat, 11 Feb 2017 17:05:11 +0000
-Message-ID: <22673.c279159976@nixpkgs.nixlore.dev>
-In-Reply-To: <22673@nixpkgs.nixlore.dev>
-References: <22673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: update default cases from KDM/KDE4 to SDDM/KDE5
+Date: Sat, 11 Feb 2017 17:12:14 +0000
+Message-ID: <22610.c279160477@nixpkgs.nixlore.dev>
+In-Reply-To: <22610@nixpkgs.nixlore.dev>
+References: <22610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22673#issuecomment-279159976
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22610#issuecomment-279160477
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I understand from [their website](http://audacious-media-player.org/download) they support both. If we want to support both they should have different names.
+Yeah, my current issue is that using KDE5 drops my FPS in all sorts of games by around 50%. I think there's also a more general performance drop, but it's harder to tell.
+
+Disabling the compositor helps, but then the taskbar stops updating.
+
+In any case, this is mostly am excuse for me to get off my back and install xmonad already. No need to hold off on my behalf.
