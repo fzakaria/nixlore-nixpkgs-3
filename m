@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-inotify: 0.8.4 -> 0.8.5
-Date: Sat, 11 Feb 2017 10:30:33 +0000
-Message-ID: <22658.c279135387@nixpkgs.nixlore.dev>
-In-Reply-To: <22658@nixpkgs.nixlore.dev>
-References: <22658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.9.9 -> 0.10.0
+Date: Sat, 11 Feb 2017 10:34:54 +0000
+Message-ID: <22650.merged.1486809294@nixpkgs.nixlore.dev>
+In-Reply-To: <22650@nixpkgs.nixlore.dev>
+References: <22650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22658#issuecomment-279135387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22650
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! By the way, @peterhoeg do you happen to be on #nixos ?
+Merged into master as 78196fb90d79d5a6bec61de85717d49c1d62ae4b.
