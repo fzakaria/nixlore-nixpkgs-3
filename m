@@ -1,37 +1,24 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "ilyaigpetrov" <ilyaigpetrov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL cannot be reloaded in place for routine configuration changes
-Date: Sat, 11 Feb 2017 03:36:10 +0000
-Message-ID: <5915.c279118170@nixpkgs.nixlore.dev>
-In-Reply-To: <5915@nixpkgs.nixlore.dev>
-References: <5915@nixpkgs.nixlore.dev>
+Subject: Re: Blank screen after choosing NixOS on LiveCD
+Date: Sat, 11 Feb 2017 19:20:32 +0000
+Message-ID: <5829.c279169119@nixpkgs.nixlore.dev>
+In-Reply-To: <5829@nixpkgs.nixlore.dev>
+References: <5829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5915#issuecomment-279118170
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5829#issuecomment-279169119
+X-GitHub-Login: ilyaigpetrov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst 
-3. detecting this stuff could be tricky, I think just a simple flag is enough to say that.
-Let's say we impement set of flags
-```
-service.postgresql.postgresql-conf-path =
-service.postgresql.pg-hba-path = 
-```
-They could be used in two ways
+Have the same problem: absolutely black screen after gummiboot, but boots OK if UEFI is off.
 
-```
-service.postgresql.postgresql-conf-path = "/var/lib/postgresql/my-dynamic.config";
-# In this case user is responsible to delivery configuration, for example using another systemd service as dependency.
-```
-or
-```
-service.postgresql.postgresql-conf-path = pkgs.writeText "my-static-config" "....."
-```
-In that case user can chose what he wants. We could detect if the file is in nix store or not and based on that we could do "reload".
+Tried NixOS 16.09 and 17.03, graphical and minimal via USB flash dongle labeled NIXOS_ISO created with `dd` or rufus.
 
-What do you think?
+Tried different options:  
+`loglevel=7 nomodeset systemd.unit=rescue.target debug acpi=0 acpi_osi=linux acpi_backlight=vendor noalpic i915.i915_enable_rc6=1 i915.modeset=0 radeon.modeset=0 nouveau.modeset=0 pci=nocrs modprobe.blacklist=nouveau`.
 
+[Similar problem in Ubuntu (turning off NIC in BIOS helped)](http://askubuntu.com/questions/385159/ubuntu-13-10-installer-live-fails-to-boot-from-dvd-usb-on-uefi). Didn't help me.
 
-Besides that, @ocharles, I think quite a lot of configuration in postgres can be changed inside the database. You can set most of the configuration by running sql commands. Those options which can't be changed there probably require restart anyway (I'm only guessing here), I didn't cover you pg-hba case which would still be valid as external file which chanced.
+Will it be possible to boot in lagacy BIOS mode, install NixOS and then switch back to UEFI?
