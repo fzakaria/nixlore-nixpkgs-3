@@ -1,47 +1,41 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] dbf: 0.94.003 -> 0.96.8
-Date: Sat, 11 Feb 2017 23:49:34 +0000
-Message-ID: <22689.patch.ef04a9f5ef77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] dbfread: 2.0.5 -> 2.0.7
+Date: Sat, 11 Feb 2017 23:49:35 +0000
+Message-ID: <22689.patch.97b35b6ec344@nixpkgs.nixlore.dev>
 In-Reply-To: <22689@nixpkgs.nixlore.dev>
 References: <22689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689/commits/ef04a9f5ef772f5a3364741b9469efc441c28454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689/commits/97b35b6ec34446aae3af58a9b38607c0cc0f74ce
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6567158c185c..2b5214e51109 100644
+index 2b5214e51109..e6d9ad4d64b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -180,8 +180,7 @@ in {
-   bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
+@@ -201,8 +201,7 @@ in {
  
-   dbf = buildPythonPackage rec {
--    name = "dbf-0.94.003";
+ 
+   dbfread = buildPythonPackage rec {
+-    name = "dbfread-2.0.5";
 -    disabled = isPy3k;
-+    name = "dbf-0.96.8";
++    name = "dbfread-2.0.7";
  
      meta = {
-       description = "Pure python package for reading/writing dBase, FoxPro, and Visual FoxPro .dbf files";
-@@ -190,9 +189,13 @@ in {
-       maintainers = with maintainers; [ vrthra ];
-     };
+       description = "Read DBF Files with Python";
+@@ -213,7 +212,7 @@ in {
  
-+    propagatedBuildInputs = with self; [ aenum ];
-+
-+    doCheck = false;
-+
      src = pkgs.fetchurl {
-       url = "mirror://pypi/d/dbf/${name}.tar.gz";
--      sha256 = "0i2454hwg67079jb56x663wqmmwr55pcr6c76q2415185y6nhny9";
-+      sha256 = "1z8n7s4cka6x9ybh4qpfhj51v2qrk38h2f06npizzhm0hmn6r3v1";
+       url = "mirror://pypi/d/dbfread/${name}.tar.gz";
+-      sha256 = "0r5axq9ax0czyapm7b69krcv22r1nyb4vci7c5x8mx8pq1axim93";
++      sha256 = "0gdpwdzf1fngsi6jrdyj4qdf6cr7gnnr3zp80dpkzbgz0spskj07";
      };
    };
  
