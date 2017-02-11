@@ -1,25 +1,17 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `aumix` fails to evaluate
-Date: Sat, 11 Feb 2017 12:53:57 +0000
-Message-ID: <22663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] melpa: fixed hashes of frame-cmds, frame-fns and zoom-frm
+Date: Sat, 11 Feb 2017 13:10:07 +0000
+Message-ID: <22664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22663
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22664
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-[nix-shell:~]$ nix-env -i aumix
-error: attribute ‘features’ missing, at /home/deepfire/src/nixpkgs/pkgs/os-specific/linux/phc-intel/default.nix:7:9
-```
-## Technical details
-
-* System: NixOS `master`, as of Feb 10 2017
-* Nix version: `1.11.6`
-* Nixpkgs version: `17.03.git.ca8fb930b1`
+This patch fixes the builds of `frame-cmds`, `frame-fns` and `zoom-frm` from `emacsPackagesNg` that build on `master` but not on `release-16.09`.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22663
+GitHub: https://github.com/NixOS/nixpkgs/pull/22664
+base-commit: 693195fc8cd2e6c4e41674c218044b2038afbbfc
