@@ -1,15 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rowhit" <rowhit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failed unmounting /home when RedShift is enabled
-Date: Sat, 11 Feb 2017 00:33:34 +0000
-Message-ID: <22633.c279103603@nixpkgs.nixlore.dev>
-In-Reply-To: <22633@nixpkgs.nixlore.dev>
-References: <22633@nixpkgs.nixlore.dev>
+Subject: error: opening lock file
+Date: Sat, 11 Feb 2017 00:44:18 +0000
+Message-ID: <22643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22633#issuecomment-279103603
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22643
+X-GitHub-Login: rowhit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same issue. I don't really know if it was (indirectly) caused by redshift, which I still used, but the error is gone for me. Anyway yes, it should be safe to ignore: the directories will be unmounted anyway during the shutdown process. This bug is known and it has been reported upstream: here's the issue https://github.com/systemd/systemd/issues/867
+## Issue description
+installing ‘firefox-51.0.1’
+error: opening lock file ‘/home/royadav/opt/nix/store/gxk128533fsvl3j9chgadk3gdc0l8diq-SDL-1.2.15-x11-Bypass-SetGammaRamp-when-changing-gamma.patch?id=04a3a7b1bd88c2d5502292fad27e0e02d084698d.drv.lock’: File name too long
+(use ‘--show-trace’ to show detailed location information)
+
+## Technical details
+* System: Ubuntu Xenial
+* Nix version: 1.11.6
+* Nixpkgs version: 17.03pre100656.3047bb2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22643
