@@ -1,15 +1,34 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elvish: 0.1 -> 0.5
-Date: Sun, 12 Feb 2017 20:40:12 +0000
-Message-ID: <22687.closed.1486932012@nixpkgs.nixlore.dev>
-In-Reply-To: <22687@nixpkgs.nixlore.dev>
-References: <22687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] worker: init at 3.8.5
+Date: Sun, 12 Feb 2017 20:48:00 +0000
+Message-ID: <22716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22687
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22716
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+
+###### Things done
+Add worker FM to repo
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22716
+base-commit: 939c846ae7c2b330dbc317e4703926dbd554b030
