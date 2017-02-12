@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: purge 2.6 and old modules
-Date: Sun, 12 Feb 2017 11:27:17 +0000
-Message-ID: <22701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libretro: add mGBA core
+Date: Sun, 12 Feb 2017 11:39:25 +0000
+Message-ID: <22618.closed.1486899565@nixpkgs.nixlore.dev>
+In-Reply-To: <22618@nixpkgs.nixlore.dev>
+References: <22618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22701
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22618
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 2.6 is unsupported, the expression is broken, and older modules (backports and such) are causing quite a headache.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22701
+Closed without merging.
