@@ -1,34 +1,69 @@
-From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
+From: "Tom Doggett" <nocoolnametom@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gcalcli: init at 3.4.0
-Date: Sun, 12 Feb 2017 23:35:28 +0000
-Message-ID: <22725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gcalcli: init at 3.4.0
+Date: Sun, 12 Feb 2017 23:35:29 +0000
+Message-ID: <22725.patch.3aab2aaac4e8@nixpkgs.nixlore.dev>
+In-Reply-To: <22725@nixpkgs.nixlore.dev>
+References: <22725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22725/commits/3aab2aaac4e85050c23cc293126ae4f4a49f5444
 X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/gcalcli/default.nix | 30 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/gcalcli/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22725
-base-commit: ace12f4e3112778aba9a2165bb9bc919e83c0599
+diff --git a/pkgs/applications/misc/gcalcli/default.nix b/pkgs/applications/misc/gcalcli/default.nix
+new file mode 100644
+index 000000000000..7d5f16cfde19
+--- /dev/null
++++ b/pkgs/applications/misc/gcalcli/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchFromGitHub, pkgs, lib, python, pythonPackages }:
++
++pythonPackages.buildPythonApplication rec {
++  version = "3.4.0";
++  name = "gcalcli-${version}";
++
++  src = fetchFromGitHub {
++    owner = "insanum";
++    repo = "gcalcli";
++    rev = "v${version}";
++    sha256 = "171awccgnmfv4j7m2my9387sjy60g18kzgvscl6pzdid9fn9rrm8";
++  };
++
++  propagatedBuildInputs = with pythonPackages; [
++    dateutil
++    gflags
++    google_api_python_client
++    httplib2
++    oauth2client
++    parsedatetime
++    six
++    vobject
++  ] ++ lib.optional (!pythonPackages.isPy3k) futures;
++
++  meta = with lib; {
++    homepage = https://github.com/insanum/gcalcli;
++    description = "CLI for Google Calendar";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 53ce759578de..344c19e313f7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13383,6 +13383,8 @@ with pkgs;
+ 
+   game-music-emu = callPackage ../applications/audio/game-music-emu { };
+ 
++  gcalcli = callPackage ../applications/misc/gcalcli { };
++
+   gcolor2 = callPackage ../applications/graphics/gcolor2 { };
+ 
+   get_iplayer = callPackage ../applications/misc/get_iplayer {};
