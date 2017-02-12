@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rongcuid" <rongcuid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix/stlink update
-Date: Sun, 12 Feb 2017 07:37:08 +0000
-Message-ID: <22581.rc100685324@nixpkgs.nixlore.dev>
-In-Reply-To: <22581.patch.3ec8137d3e68@nixpkgs.nixlore.dev>
-References: <22581@nixpkgs.nixlore.dev> <22581.patch.3ec8137d3e68@nixpkgs.nixlore.dev>
+Date: Sun, 12 Feb 2017 07:42:29 +0000
+Message-ID: <22581.rc100685403@nixpkgs.nixlore.dev>
+In-Reply-To: <22581.rc100685324@nixpkgs.nixlore.dev>
+References: <22581@nixpkgs.nixlore.dev> <22581.rc100685324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22581#discussion_r100685324
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22581#discussion_r100685403
+X-GitHub-Login: rongcuid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  preInstall = ''
 > +mkdir -p $out/etc/udev/rules.d
 
-here as well
+Um, is it possible to do the change directly here without touching my local repo?
