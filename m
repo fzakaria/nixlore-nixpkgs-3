@@ -1,15 +1,21 @@
-From: "jackrsteiner" <jackrsteiner@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Sun, 12 Feb 2017 00:18:13 +0000
-Message-ID: <22599.c279186139@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: Re: Systemd `graphical-session.target` does nothing
+Date: Sun, 12 Feb 2017 01:07:49 +0000
+Message-ID: <22671.c279188414@nixpkgs.nixlore.dev>
+In-Reply-To: <22671@nixpkgs.nixlore.dev>
+References: <22671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279186139
-X-GitHub-Login: jackrsteiner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22671#issuecomment-279188414
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I'm a lurker here, but I just wanted to add my two cents. I'm not sure who the target audience is for the wiki but this is the central issue. Either way, I'd argue that wikimedia wiki's are anything but intuitive. Certainly, they aren't more intuitive than github web interface. I've managed a wiki for a small non-tech organization and people do not intuitively understand its non-hierarchical structure. Its very easy for information to be hard to find and misplaced, especially if no one is actively facilitating their management. Maybe the intended audience is very familiar with how wikimedia works, but github seems the de facto standard of collaboration (more so than wikimedia). Additionally, and I know this is opinionated, but wouldn't it be good if the wiki workflow were similar to that of contributing to other nix projects, so it also functions to build capacity for new people to contribute to the main work of nix. Specifically, a github wiki contribution helps teach the workflow for contributing to nixos.
+A lot of work has to go into converting the existing DE's to use systemd as opposed to the current session scripts and until that happens, you are not going to get proper support for ```graphical-session.target```.
+
+I have done some work on KDE for this, but it's not ready yet.
+
+One quick workaround is to manually define a target like ```kde-session.target``` and have it depend on ```graphical-session.target``` and structure your dependencies accordingly. You have to have another target depending on graphical-session as it cannot be activated manually.
+
+Then after X has launched, run ```systemctl --user kde-session.target``` in a terminal.
