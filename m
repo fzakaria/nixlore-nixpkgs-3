@@ -1,34 +1,17 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] Added worker to nixpkgs
-Date: Sun, 12 Feb 2017 15:53:14 +0000
-Message-ID: <22704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] WIP: Delete kde4
+Date: Sun, 12 Feb 2017 16:02:24 +0000
+Message-ID: <22678.c279227975@nixpkgs.nixlore.dev>
+In-Reply-To: <22678@nixpkgs.nixlore.dev>
+References: <22678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22704
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22678#issuecomment-279227975
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> This might be an easier place to start, and then move forward on trying to actually delete it: c832824
 
-
-###### Things done
-
-- [ x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22704
-base-commit: 194dd8b164e297ec9e3d04ebd74e1f33dd10724b
+I think that would be fine if we sent a warning for maintainers to nix-dev: We're marking this broken, you have X days to get your package out of `kde4` before we gut it like a fish.
