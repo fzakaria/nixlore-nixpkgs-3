@@ -1,13 +1,13 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
-Date: Sun, 12 Feb 2017 14:12:28 +0000
-Message-ID: <22698.rc100693216@nixpkgs.nixlore.dev>
-In-Reply-To: <22698.patch.a35ffe3c01e0@nixpkgs.nixlore.dev>
-References: <22698@nixpkgs.nixlore.dev> <22698.patch.a35ffe3c01e0@nixpkgs.nixlore.dev>
+Date: Sun, 12 Feb 2017 14:18:27 +0000
+Message-ID: <22698.rc100693370@nixpkgs.nixlore.dev>
+In-Reply-To: <22698.rc100693216@nixpkgs.nixlore.dev>
+References: <22698@nixpkgs.nixlore.dev> <22698.rc100693216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#discussion_r100693216
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#discussion_r100693370
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  -      externalPaths(false),
 >  +      externalPaths(true),
 
-Why are external paths allowed?
-KPackage documentation says:
-```
-/**
- * @return true if paths/symlinks outside the package itself should be followed.
- * By default this is set to false for security reasons.
- */
-bool allowExternalPaths() const;
-```
+I guess because we use symbolic links in our wrapper.
