@@ -1,27 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add option to power up bluetooth controller
-Date: Sun, 12 Feb 2017 14:33:42 +0000
-Message-ID: <22685.rc100693796@nixpkgs.nixlore.dev>
-In-Reply-To: <22685.rc100686316@nixpkgs.nixlore.dev>
-References: <22685@nixpkgs.nixlore.dev> <22685.rc100686316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] service-runner: try to setuid when started as root
+Date: Sun, 12 Feb 2017 14:40:04 +0000
+Message-ID: <22702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22685#discussion_r100693796
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22702
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
-> @@ -28,18 +31,25 @@ in
-> [...]
-> +        aliases  = [ "dbus-org.bluez.service" ];
-> +      };
->  
-> -    systemd.services.bluetooth = {
-> -      wantedBy = [ "bluetooth.target" ];
-> -      aliases = [ "dbus-org.bluez.service" ];
-> +      systemd-udevd.serviceConfig.RestrictAddressFamilies =
-> +        "AF_UNIX AF_NETLINK AF_INET AF_INET6 AF_BLUETOOTH";
+###### Motivation for this change
 
-Yes, this works as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22702
+base-commit: 824d82fa0f6fdd1b2213020283d8bd7aa77738b1
