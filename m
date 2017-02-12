@@ -1,71 +1,70 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] lf: 2016-10-02 -> 2017-02-04
-Date: Sun, 12 Feb 2017 18:38:51 +0000
-Message-ID: <22707.patch.8ce7a2b8d56d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] worker: init at 3.8.5
+Date: Sun, 12 Feb 2017 18:38:52 +0000
+Message-ID: <22707.patch.11435d2a75b6@nixpkgs.nixlore.dev>
 In-Reply-To: <22707@nixpkgs.nixlore.dev>
 References: <22707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22707/commits/8ce7a2b8d56de0b65b083f2fdfae3d6c4057fad4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22707/commits/11435d2a75b68f797c0afaba7f6888642967a8d1
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/lf/default.nix | 9 ++++-----
- pkgs/tools/misc/lf/deps.nix    | 8 ++++----
- 2 files changed, 8 insertions(+), 9 deletions(-)
+ .../applications/misc/worker/.default.nix.swn | Bin 0 -> 12288 bytes
+ pkgs/applications/misc/worker/default.nix     |  19 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/applications/misc/worker/.default.nix.swn
+ create mode 100644 pkgs/applications/misc/worker/default.nix
 
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-index 80b8457f07f4..c54f8ebec0d0 100644
---- a/pkgs/tools/misc/lf/default.nix
-+++ b/pkgs/tools/misc/lf/default.nix
-@@ -2,17 +2,16 @@
- 
- buildGoPackage rec {
-   name = "lf-unstable-${version}";
--  version = "2016-10-02";
--
--  goPackagePath = "github.com/gokcehan/lf";
-+  version = "2017-02-04";
- 
-   src = fetchFromGitHub {
-     owner = "gokcehan";
-     repo = "lf";
--    rev = "7a851f6c720380a6b9f715542906a56334e7e98b"; # nightly
--    sha256 = "0hdxcibly3algz0hgy65xr3dxchf4aarpxdgxsgc67m1knizksjr";
-+    rev = "c55c4bf254d59c4e943d5559cd6e062652751e36"; # nightly
-+    sha256 = "0jq85pfhpzdplv083mxbys7pp8igcvhp4daa9dh0yn4xbd8x821d";
-   };
- 
-+  goPackagePath = "github.com/gokcehan/lf";
-   goDeps = ./deps.nix;
- 
-   meta = with stdenv.lib; {
-diff --git a/pkgs/tools/misc/lf/deps.nix b/pkgs/tools/misc/lf/deps.nix
-index ebd11853291e..d3aff8de33cc 100644
---- a/pkgs/tools/misc/lf/deps.nix
-+++ b/pkgs/tools/misc/lf/deps.nix
-@@ -4,8 +4,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/nsf/termbox-go";
--      rev = "b6acae516ace002cb8105a89024544a1480655a5"; # master
--      sha256 = "0zf95qdd5bif9rw03hqk87x7d905p373bvsj0bl4gi16spqjbdil";
-+      rev = "abe82ce5fb7a42fbd6784a5ceb71aff977e09ed8"; # master
-+      sha256 = "156i8apkga8b3272kjhapyqwspgcfkrr9kpqwc5lii43k4swghpv";
-     };
-   }
-   {
-@@ -13,8 +13,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/mattn/go-runewidth";
--      rev = "d6bea18f789704b5f83375793155289da36a3c7f"; # v0.0.1
--      sha256 = "1hnigpn7rjbwd1ircxkyx9hvi0xmxr32b2jdy2jzw6b3jmcnz1fs";
-+      rev = "9e777a8366cce605130a531d2cd6363d07ad7317"; # v0.0.2
-+      sha256 = "0vkrfrz3fzn5n6ix4k8s0cg0b448459sldq8bp4riavsxm932jzb";
-     };
-   }
- ]
+diff --git a/pkgs/applications/misc/worker/.default.nix.swn b/pkgs/applications/misc/worker/.default.nix.swn
+new file mode 100644
+index 0000000000000000000000000000000000000000..80082a4bd77282492d75af1bd6a82fc9918846c6
+GIT binary patch
+literal 12288
+zcmYc?2=nw+u+TGLU|?VnU|=}1YC%M+h91Mx8U}{El>GA4ykd|HUYwU%kxy6^14A9u
+zK>fVTih}I)Vtp`?SWu9YnVeXXnV(mzpPN~ntY4mAl$~0npOTuESejF!mzP<A*ZNV(
+z(GVC70ir^Hm%-S`5S-POl@t|(g+htaHL7Sd1V%$(Gz3ONU^E0qLtr!nMnhmU1V%$(
+zc!WSn0V6{_0|NsS)H}jZnh}kLa!0Ar5Eu=C(GVC7fzc2c4S~@R7!85Z5Eu=C(GVC7
+zfzc2c4S^vT0*NUM3~js&4DWa$^Z&5^|9yT2hI{-B3`h7G7&h`VFwEg+V3^I%z|h6d
+zz+lAB!0?`rf#D4w1H)@R28M%t3=9YO7#NoEF)#%2F);A)F))1QWnlOKGj|Av%czq_
+zLtr!nMnhmU1V%$(Gz3ONU^E0qLtr!nMnhm|hd?butu=#!LQZCKYF=?_v4Sm(sh3`m
+zV+4}Q$j?nJNK8*vuvJjXC@Cqh($_C9FV{=T&(BRQO3X_yF3&H@NzqG5)lbeXhON}j
+z%u7kF(90;v%~1lGk&;@RT$EV=TG0(MCQ+fJJYTmUF)vjiEi)%oAvZBEF+H_Np**uB
+zLm@GxEHN)RH3cq}Sx}k-UJR~~mYP^nT9jI>WX+J9T9T+>3(-+rl9HNNrk9hMWUWxm
+zz>rj$nUms~S5R64@($Qc(6VxCg=mF}{GxP_x(Gu<g;;9_h~JAd5{*pFK<+ZEs5CIj
+zN=Y*_C{H)as!Yzz%P}*vFsev5sVXbTNXfD=NVBL&FE%pEEHE+6EKJYNEh`86ue2x!
+zq@U>ENy#tI%gIknDb`o1&P&Wqt<_bjE=w&c&dkrN)hkIX(o3&WvSuhQN>;E{NJ}kA
+z&H!0Z&A_0b096ID%~;Pu&lGGu$Ow=KWSKljCnQ92vt3e)GRq)=SCpCz3Y}_DSm-D~
+P!b}GoB02~=YONRm;j`&Z
+
+literal 0
+HcmV?d00001
+
+diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
+new file mode 100644
+index 000000000000..e5701c63b514
+--- /dev/null
++++ b/pkgs/applications/misc/worker/default.nix
+@@ -0,0 +1,19 @@
++{pkgs, stdenv, xorg, fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "worker";
++  version = "3.8.5";
++
++src = fetchurl {
++  url = "http://www.boomerangsworld.de/cms/worker/downloads/${name}-${version}.tar.gz";
++  sha256 = "1xy02jdf60wg2jycinl6682xg4zvphdj80f8xgs26ip45iqgkmvw";
++};
++
++buildInputs = with pkgs; [ xorg.libX11 ];
++
++meta = with stdenv.lib; {
++  description = "a two-pane file manager with advanced file manipulation features";
++  homepage = "http://www.boomerangsworld.de/cms/worker/index.html";
++  licenses = license.gpl2;
++};
++}
