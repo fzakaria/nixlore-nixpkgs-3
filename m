@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "jackrsteiner" <jackrsteiner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineUnstable: 2.0 -> 2.1
-Date: Sat, 11 Feb 2017 23:50:06 +0000
-Message-ID: <22667.c279184746@nixpkgs.nixlore.dev>
-In-Reply-To: <22667@nixpkgs.nixlore.dev>
-References: <22667@nixpkgs.nixlore.dev>
+Subject: Re: Can we undeprecate/unlock the wiki?
+Date: Sun, 12 Feb 2017 00:18:13 +0000
+Message-ID: <22599.c279186139@nixpkgs.nixlore.dev>
+In-Reply-To: <22599@nixpkgs.nixlore.dev>
+References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22667#issuecomment-279184746
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279186139
+X-GitHub-Login: jackrsteiner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, but could you also apply the winetricks update, while you're at it? https://github.com/bendlas/nixpkgs/commit/aa2abfaf09145df628c094c1c27aca957d812440
+Hi, I'm a lurker here, but I just wanted to add my two cents. I'm not sure who the target audience is for the wiki but this is the central issue. Either way, I'd argue that wikimedia wiki's are anything but intuitive. Certainly, they aren't more intuitive than github web interface. I've managed a wiki for a small non-tech organization and people do not intuitively understand its non-hierarchical structure. Its very easy for information to be hard to find and misplaced, especially if no one is actively facilitating their management. Maybe the intended audience is very familiar with how wikimedia works, but github seems the de facto standard of collaboration (more so than wikimedia). Additionally, and I know this is opinionated, but wouldn't it be good if the wiki workflow were similar to that of contributing to other nix projects, so it also functions to build capacity for new people to contribute to the main work of nix. Specifically, a github wiki contribution helps teach the workflow for contributing to nixos.
