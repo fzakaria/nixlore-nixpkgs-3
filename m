@@ -1,15 +1,16 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Sat, 11 Feb 2017 19:56:28 +0000
-Message-ID: <16654.c279171445@nixpkgs.nixlore.dev>
-In-Reply-To: <16654@nixpkgs.nixlore.dev>
-References: <16654@nixpkgs.nixlore.dev>
+Subject: Re: lm-sensors sensord is not currently available
+Date: Sun, 12 Feb 2017 18:47:16 +0000
+Message-ID: <17040.c279238902@nixpkgs.nixlore.dev>
+In-Reply-To: <17040@nixpkgs.nixlore.dev>
+References: <17040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-279171445
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17040#issuecomment-279238902
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping, let's get this into 17.03 :)
+Is `rrdtool` a large dependency ? If it is, a nice solution could be to add a `sensord` option to the package definition, that would control whether to compile `sensord` or not. You could then also even add a `lm-sensors-with-sensord` package to `all-packages.nix`.
+Are you still (or is anyone else) interested in this feature and would be willing to do it ? If not, this issue can be closed.
