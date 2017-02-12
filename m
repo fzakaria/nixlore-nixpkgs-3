@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "richardlarocque" <richardlarocque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Sun, 12 Feb 2017 19:54:22 +0000
-Message-ID: <22586.rc100702327@nixpkgs.nixlore.dev>
-In-Reply-To: <22586.rc100298193@nixpkgs.nixlore.dev>
-References: <22586@nixpkgs.nixlore.dev> <22586.rc100298193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] garmin-uploader: init at version 1.0.1
+Date: Sun, 12 Feb 2017 19:58:25 +0000
+Message-ID: <22712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r100702327
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22712
+X-GitHub-Login: richardlarocque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-> @@ -510,14 +512,43 @@ in
-> [...]
-> +           destAddress = mkOption {
-> +                type = types.nullOr types.string;
-> +                default = null;
-> +                example = "198.51.100.0";
-> +                description = "Destination of the packets. Same comment as for the `sourceAddress` parameter.";
-> +           };
-> +           protocols = mkOption {
-> +                type = types.nullOr (types.listOf (types.enum ["tcp" "udp" "icmp"]));
+###### Motivation for this change
 
-@P-E-Meunier currently `/etc/protocols` is a file part of iana_etc. User might extend or replace it.
+Add garmin-uploader (`gupload`) to nixpkgs.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22712
+base-commit: 2dba30af721d452000917a55a21a722331b113df
