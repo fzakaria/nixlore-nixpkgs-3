@@ -1,35 +1,49 @@
-From: "richardlarocque" <richardlarocque@users.noreply.github.com>
+From: "Richard Larocque" <richard.larocque@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] garmin-uploader: init at version 1.0.1
-Date: Sun, 12 Feb 2017 19:58:25 +0000
-Message-ID: <22712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] garmin-uploader: init at version 1.0.1
+Date: Sun, 12 Feb 2017 19:58:26 +0000
+Message-ID: <22712.patch.efc79ef7ee7b@nixpkgs.nixlore.dev>
+In-Reply-To: <22712@nixpkgs.nixlore.dev>
+References: <22712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22712/commits/efc79ef7ee7bdba75610bf2cec0e64eae3785303
 X-GitHub-Login: richardlarocque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add garmin-uploader (`gupload`) to nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22712
-base-commit: 2dba30af721d452000917a55a21a722331b113df
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 40201bc6047d..82e3b0bd92e0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7155,6 +7155,26 @@ in {
+     };
+   };
+ 
++  garmin-uploader = buildPythonApplication rec {
++    name = "garmin-uploader-${version}";
++    version = "1.0.1";
++
++    meta = {
++      homepage = "https://github.com/La0/garmin-uploader";
++      description = "A tool to upload FIT, GPX, and TCX files to the Garmin Connect web site";
++      license = licenses.gpl2;
++    };
++
++    src = pkgs.fetchurl {
++      url = "https://github.com/La0/garmin-uploader/archive/${version}.tar.gz";
++      sha256 = "1x8vqlx01m86kcj1lvr2g93qyrrgmj7227fwd8xm2d4bphrwxal6";
++    };
++
++    buildInputs = [ self.pytestrunner ];
++    propagatedBuildInputs = with self; [ requests2 six ];
++  };
++
++
+   gateone = buildPythonPackage rec {
+     name = "gateone-1.2-0d57c3";
+     disabled = ! isPy27;
