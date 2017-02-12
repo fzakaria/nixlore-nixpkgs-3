@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 16.09 channel is not updating
-Date: Sun, 12 Feb 2017 11:21:04 +0000
-Message-ID: <22699.c279211723@nixpkgs.nixlore.dev>
-In-Reply-To: <22699@nixpkgs.nixlore.dev>
-References: <22699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
+Date: Sun, 12 Feb 2017 11:21:31 +0000
+Message-ID: <22637.c279211745@nixpkgs.nixlore.dev>
+In-Reply-To: <22637@nixpkgs.nixlore.dev>
+References: <22637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22699#issuecomment-279211723
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-279211745
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I reverted the glibc bump on 16.09, at least for now.
+> config = mkIf (cfgs != [])
+
+@wizeman you deleted the "enable" option, that option is important and
+should work like for other modules, i.e that mkIf should look if any cfg
+is enable = true.
