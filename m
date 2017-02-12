@@ -1,13 +1,13 @@
-From: "changlinli" <changlinli@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bfg-repo-cleaner: init at 1.12.15
-Date: Sun, 12 Feb 2017 06:38:16 +0000
-Message-ID: <22694.rc100684573@nixpkgs.nixlore.dev>
+Date: Sun, 12 Feb 2017 06:38:36 +0000
+Message-ID: <22694.rc100684576@nixpkgs.nixlore.dev>
 In-Reply-To: <22694.rc100684528@nixpkgs.nixlore.dev>
 References: <22694@nixpkgs.nixlore.dev> <22694.rc100684528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22694#discussion_r100684573
-X-GitHub-Login: changlinli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22694#discussion_r100684576
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      platforms = platforms.unix;
 > +      downloadPage = "https://mvnrepository.com/artifact/com.madgag/bfg/1.12.15";
 
-Cool; I'm assuming then I should just redo this commit and force push rather than introduce a new commit?
+That would be ideal.
