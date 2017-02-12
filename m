@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "mattias01" <mattias01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating EC2 instances form 16.03 to 16.09 Breaks Booting
-Date: Tue, 07 Feb 2017 22:01:01 +0000
-Message-ID: <19412.c278155399@nixpkgs.nixlore.dev>
-In-Reply-To: <19412@nixpkgs.nixlore.dev>
-References: <19412@nixpkgs.nixlore.dev>
+Subject: Re: azure-cli version 0.10.5 not able to deploy NixOS on Azure.
+Date: Sun, 12 Feb 2017 21:37:34 +0000
+Message-ID: <19303.c279251210@nixpkgs.nixlore.dev>
+In-Reply-To: <19303@nixpkgs.nixlore.dev>
+References: <19303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19412#issuecomment-278155399
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19303#issuecomment-279251210
+X-GitHub-Login: mattias01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did anyone find out something more regarding this issue?
+I haven't tested it since I wrote the bug report. I see in the nixos download documentation that the syntax has not been changed to support version > 0.10.5.
