@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.argparse was blocking 16.09 channel update
-Date: Sun, 12 Feb 2017 10:45:17 +0000
-Message-ID: <22697.c279209988@nixpkgs.nixlore.dev>
-In-Reply-To: <22697@nixpkgs.nixlore.dev>
-References: <22697@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.37.4 -> 0.39.0
+Date: Sun, 12 Feb 2017 10:45:48 +0000
+Message-ID: <22700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22697#issuecomment-279209988
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22700
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could be. Actually, I hope so, since this change breaks `unittest2` (which I didn't expect at all), breaking a lot more other things.
+This updates flow to version `0.39.0`. Note that recent versions of flow need more recent `ocaml` versions to compile hence the use of `ocam_4_02`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22700
+base-commit: 5b1a1b0e50995d5d8ff11b7986bbc85aa800b4ce
