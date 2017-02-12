@@ -1,19 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: installing unfree with nix-env -i <package> -f <somefile> does not display the unfree warning
-Date: Sun, 12 Feb 2017 06:21:05 +0000
-Message-ID: <22669.c279199683@nixpkgs.nixlore.dev>
-In-Reply-To: <22669@nixpkgs.nixlore.dev>
-References: <22669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bfg-repo-cleaner: init at 1.12.15
+Date: Sun, 12 Feb 2017 06:26:09 +0000
+Message-ID: <22694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22669#issuecomment-279199683
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22694
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow thanks - that sums up 40 minutes of troubleshooting from my part and is certainly something i cannot find in neither in `man nix-env` nor the [manual](https://nixos.org/nixos/manual/index.html#sec-package-management) nor related wiki pages [1](https://nixos.org/wiki/Howto_find_a_package_in_NixOS), [2](https://nixos.org/wiki/Nix_Installing_Packages)
+###### Motivation for this change
 
-Should i draft a PR for the manual then? I am thinking about something like a `Note: nix-env without explicit -A ignores packages which do not conform to license and brokennes requirements. In particular, it's intentional that nix-env -qa does not show unfree packages by default.` 
+Packaging up the BFG repo cleaner for Git (a nice little git-history-rewrite tool that's a fast way of removing unwanted data from git history).
 
-Is there any formalization of said licence/brokenness requirements or do we assume all OSS licenses and passing tests?
+Tested by building `nix-build -A gitAndTools.bfg-repo-cleaner <my local nixpkgs>/default.nix` and deleting a file from the history one of my git repos.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22694
+base-commit: 6b2ea7ec6ee968b9613ce06a3e8e182c1a281de9
