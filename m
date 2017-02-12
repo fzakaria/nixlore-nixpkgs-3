@@ -1,28 +1,29 @@
 From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] worker: init at 3.8.5
-Date: Sun, 12 Feb 2017 18:38:52 +0000
-Message-ID: <22707.patch.11435d2a75b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] worker: init at 3.8.5
+Date: Sun, 12 Feb 2017 18:38:53 +0000
+Message-ID: <22707.patch.9c880430763e@nixpkgs.nixlore.dev>
 In-Reply-To: <22707@nixpkgs.nixlore.dev>
 References: <22707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22707/commits/11435d2a75b68f797c0afaba7f6888642967a8d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22707/commits/9c880430763e4eb522fc7314124b19bc22a3a6ae
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/worker/.default.nix.swn | Bin 0 -> 12288 bytes
- pkgs/applications/misc/worker/default.nix     |  19 ++++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/misc/worker/.default.nix.swn
- create mode 100644 pkgs/applications/misc/worker/default.nix
+ pkgs/applications/misc/worker/.default.nix.swn | Bin 12288 -> 0 bytes
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ delete mode 100644 pkgs/applications/misc/worker/.default.nix.swn
 
 diff --git a/pkgs/applications/misc/worker/.default.nix.swn b/pkgs/applications/misc/worker/.default.nix.swn
-new file mode 100644
-index 0000000000000000000000000000000000000000..80082a4bd77282492d75af1bd6a82fc9918846c6
+deleted file mode 100644
+index 80082a4bd77282492d75af1bd6a82fc9918846c6..0000000000000000000000000000000000000000
 GIT binary patch
+literal 0
+HcmV?d00001
+
 literal 12288
 zcmYc?2=nw+u+TGLU|?VnU|=}1YC%M+h91Mx8U}{El>GA4ykd|HUYwU%kxy6^14A9u
 zK>fVTih}I)Vtp`?SWu9YnVeXXnV(mzpPN~ntY4mAl$~0npOTuESejF!mzP<A*ZNV(
@@ -40,31 +41,3 @@ zq@U>ENy#tI%gIknDb`o1&P&Wqt<_bjE=w&c&dkrN)hkIX(o3&WvSuhQN>;E{NJ}kA
 z&H!0Z&A_0b096ID%~;Pu&lGGu$Ow=KWSKljCnQ92vt3e)GRq)=SCpCz3Y}_DSm-D~
 P!b}GoB02~=YONRm;j`&Z
 
-literal 0
-HcmV?d00001
-
-diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
-new file mode 100644
-index 000000000000..e5701c63b514
---- /dev/null
-+++ b/pkgs/applications/misc/worker/default.nix
-@@ -0,0 +1,19 @@
-+{pkgs, stdenv, xorg, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "worker";
-+  version = "3.8.5";
-+
-+src = fetchurl {
-+  url = "http://www.boomerangsworld.de/cms/worker/downloads/${name}-${version}.tar.gz";
-+  sha256 = "1xy02jdf60wg2jycinl6682xg4zvphdj80f8xgs26ip45iqgkmvw";
-+};
-+
-+buildInputs = with pkgs; [ xorg.libX11 ];
-+
-+meta = with stdenv.lib; {
-+  description = "a two-pane file manager with advanced file manipulation features";
-+  homepage = "http://www.boomerangsworld.de/cms/worker/index.html";
-+  licenses = license.gpl2;
-+};
-+}
