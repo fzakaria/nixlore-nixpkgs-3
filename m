@@ -1,25 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] worker: init at 3.8.5
-Date: Sun, 12 Feb 2017 23:29:45 +0000
-Message-ID: <22716.rc100708326@nixpkgs.nixlore.dev>
-In-Reply-To: <22716.rc100706819@nixpkgs.nixlore.dev>
-References: <22716@nixpkgs.nixlore.dev> <22716.rc100706819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] gcalcli: init at 3.4.0
+Date: Sun, 12 Feb 2017 23:35:28 +0000
+Message-ID: <22725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22716#discussion_r100708326
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22725
+X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
-> @@ -0,0 +1,20 @@
-> +{pkgs, stdenv, xorg, fetchurl }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "worker";
-> +  version = "3.8.5";
-> +
-> +src = fetchurl {
+###### Motivation for this change
 
-you missed the closing curly braces :)
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22725
+base-commit: ace12f4e3112778aba9a2165bb9bc919e83c0599
