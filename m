@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate KDE 4
-Date: Fri, 10 Feb 2017 16:11:51 +0000
-Message-ID: <15866.c278986325@nixpkgs.nixlore.dev>
-In-Reply-To: <15866@nixpkgs.nixlore.dev>
-References: <15866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_tools : discriminate on compiler version
+Date: Sun, 12 Feb 2017 14:48:38 +0000
+Message-ID: <15904.c279223337@nixpkgs.nixlore.dev>
+In-Reply-To: <15904@nixpkgs.nixlore.dev>
+References: <15904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15866#issuecomment-278986325
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15904#issuecomment-279223337
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anything I missed in what I assume is an incredibly naive todo?
-
-Per our unofficial policy, we can't do the last four items on your list without a deprecation period so as not to break users' configurations. It's impossible to have a deprecation period because you can't deprecate packages in Nix.
+Closing, as this has been superseded by the time
