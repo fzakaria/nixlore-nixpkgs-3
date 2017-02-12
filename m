@@ -1,26 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: JRE font letter missing problem on linux (not nixos)
-Date: Sun, 12 Feb 2017 22:49:19 +0000
-Message-ID: <22719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins: update to latest
+Date: Sun, 12 Feb 2017 22:51:37 +0000
+Message-ID: <22720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22719
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22720
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#22426 has some screenshots and details.
+###### Motivation for this change
 
-> Confirmed, but it seems this is not a problem with Squirrel directly, but instead an issue with Nix's JRE under Ubuntu. You can see the same issue of missing characters with:
->
-> 
-> (check out Nixpkgs master)
-> $ nix-build . -A jre -o jre
-> $ jre-jre/bin/policytool
-> The contents of the File menu, and the Remove Policy Entry button, are missing a bunch of letters (in what appears to be the default Ubuntu sans-serif font).
-> 
-> (Ubuntu 16.04.1 x86_64, Nix 1.11.6, Nixpkgs 2dba30a.)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22719
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22720
+base-commit: ad623b8185854a0dde3f18b8a77624e4fdb9db69
