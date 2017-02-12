@@ -1,27 +1,27 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
-Date: Sun, 12 Feb 2017 14:29:06 +0000
-Message-ID: <22698.rc100693673@nixpkgs.nixlore.dev>
-In-Reply-To: <22698.rc100693216@nixpkgs.nixlore.dev>
-References: <22698@nixpkgs.nixlore.dev> <22698.rc100693216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add option to power up bluetooth controller
+Date: Sun, 12 Feb 2017 14:33:42 +0000
+Message-ID: <22685.rc100693796@nixpkgs.nixlore.dev>
+In-Reply-To: <22685.rc100686316@nixpkgs.nixlore.dev>
+References: <22685@nixpkgs.nixlore.dev> <22685.rc100686316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#discussion_r100693673
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22685#discussion_r100693796
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/kde-frameworks/kpackage/allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks/kpackage/allow-external-paths.patch
-> @@ -1,11 +1,11 @@
+> diff --git a/nixos/modules/services/hardware/bluetooth.nix b/nixos/modules/services/hardware/bluetooth.nix
+> @@ -28,18 +31,25 @@ in
 > [...]
->  @@ -820,7 +820,7 @@ PackagePrivate::PackagePrivate()
->       : QSharedData(),
-> -       fallbackPackage(0),
-> -       metadata(0),
-> +       fallbackPackage(nullptr),
-> +       metadata(nullptr),
->  -      externalPaths(false),
->  +      externalPaths(true),
+> +        aliases  = [ "dbus-org.bluez.service" ];
+> +      };
+>  
+> -    systemd.services.bluetooth = {
+> -      wantedBy = [ "bluetooth.target" ];
+> -      aliases = [ "dbus-org.bluez.service" ];
+> +      systemd-udevd.serviceConfig.RestrictAddressFamilies =
+> +        "AF_UNIX AF_NETLINK AF_INET AF_INET6 AF_BLUETOOTH";
 
-You changed the setting, from `true` to `false` no? Did you encounter problems when the value was `false`?
+Yes, this works as well.
