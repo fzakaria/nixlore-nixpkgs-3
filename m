@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
-Date: Sun, 12 Feb 2017 14:18:27 +0000
-Message-ID: <22698.rc100693370@nixpkgs.nixlore.dev>
+Date: Sun, 12 Feb 2017 14:29:06 +0000
+Message-ID: <22698.rc100693673@nixpkgs.nixlore.dev>
 In-Reply-To: <22698.rc100693216@nixpkgs.nixlore.dev>
 References: <22698@nixpkgs.nixlore.dev> <22698.rc100693216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#discussion_r100693370
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#discussion_r100693673
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  -      externalPaths(false),
 >  +      externalPaths(true),
 
-I guess because we use symbolic links in our wrapper.
+You changed the setting, from `true` to `false` no? Did you encounter problems when the value was `false`?
