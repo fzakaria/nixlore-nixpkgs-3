@@ -1,34 +1,50 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] service-runner: try to setuid when started as root
-Date: Sun, 12 Feb 2017 14:40:04 +0000
-Message-ID: <22702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] service-runner: try to setuid when started as root
+Date: Sun, 12 Feb 2017 14:40:05 +0000
+Message-ID: <22702.patch.72afbc49cdec@nixpkgs.nixlore.dev>
+In-Reply-To: <22702@nixpkgs.nixlore.dev>
+References: <22702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22702/commits/72afbc49cdec3c9497f01c8f057bd39ba8c4709e
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/testing/service-runner.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22702
-base-commit: 824d82fa0f6fdd1b2213020283d8bd7aa77738b1
+diff --git a/nixos/modules/testing/service-runner.nix b/nixos/modules/testing/service-runner.nix
+index dfe8b430e045..c8828a4a9a5c 100644
+--- a/nixos/modules/testing/service-runner.nix
++++ b/nixos/modules/testing/service-runner.nix
+@@ -9,6 +9,7 @@ let
+       #! ${pkgs.perl}/bin/perl -w -I${pkgs.perlPackages.FileSlurp}/lib/perl5/site_perl
+ 
+       use File::Slurp;
++      use POSIX;
+ 
+       sub run {
+           my ($cmd) = @_;
+@@ -55,6 +56,19 @@ let
+           die "$0: ExecStartPre failed with status $res\n" if $res;
+       };
+ 
++      if ($< eq 0) {
++        my $user = '${service.serviceConfig.User or ""}';
++        if ($user ne "") {
++          my $uid = getpwnam($user);
++          setuid($uid) if $uid;
++        }
++        my $group = '${service.serviceConfig.Group or ""}';
++        if ($group ne "") {
++          my $gid = getgrnam($group);
++          setgid($gid) if $gid;
++        }
++      }
++
+       # Run the ExecStart program.
+       my $cmd = '${service.serviceConfig.ExecStart}';
+       print STDERR "running ExecStart: $cmd\n";
