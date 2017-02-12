@@ -1,34 +1,185 @@
-From: "patternspandemic" <patternspandemic@users.noreply.github.com>
+From: "patternspandemic" <patternspandemic@live.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kodestudio: init at 17.1
-Date: Sun, 12 Feb 2017 23:03:41 +0000
-Message-ID: <22722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kodestudio: init at 17.1
+Date: Sun, 12 Feb 2017 23:03:42 +0000
+Message-ID: <22722.patch.bb728268b5f6@nixpkgs.nixlore.dev>
+In-Reply-To: <22722@nixpkgs.nixlore.dev>
+References: <22722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22722/commits/bb728268b5f64f1a4ea708acc0a826d521baddd1
 X-GitHub-Login: patternspandemic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'd like to use Kodestudio on NixOS.
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                           |   1 +
+ .../editors/kodestudio/default.nix            | 133 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 +
+ 3 files changed, 136 insertions(+)
+ create mode 100644 pkgs/applications/editors/kodestudio/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22722
-base-commit: ca8a0e3c802f51a1369fb9d72327db57bc3a94f9
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index a44f93e36cfa..0c90d2cadd28 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -376,6 +376,7 @@
+   palo = "Ingolf Wanger <palipalo9@googlemail.com>";
+   paperdigits = "Mica Semrick <mica@silentumbrella.com>";
+   pashev = "Igor Pashev <pashev.igor@gmail.com>";
++  patternspandemic = "Brad Christensen <patternspandemic@live.com>";
+   pawelpacana = "Paweł Pacana <pawel.pacana@gmail.com>";
+   periklis = "theopompos@gmail.com";
+   pesterhazy = "Paulus Esterhazy <pesterhazy@gmail.com>";
+diff --git a/pkgs/applications/editors/kodestudio/default.nix b/pkgs/applications/editors/kodestudio/default.nix
+new file mode 100644
+index 000000000000..a0e941289099
+--- /dev/null
++++ b/pkgs/applications/editors/kodestudio/default.nix
+@@ -0,0 +1,133 @@
++{ stdenv, lib, callPackage, fetchurl, makeDesktopItem, makeWrapper
++, # Patchelf dependencies:
++  alsaLib, atomEnv, boehmgc, flac, libogg, libvorbis, libXScrnSaver, mesa
++, openssl, xlibs, xorg, zlib
++}:
++
++let
++
++  version = "17.1";
++
++  sha256 = if stdenv.system == "x86_64-linux"  then "1kddisnvlk48jip6k59mw3wlkrl7rkck2lxpaghn0gfx02cvms5f"
++      else if stdenv.system == "i686-cygwin"   then "1izp42afrlh4yd322ax9w85ki388gnkqfqbw8dwnn4k3j7r5487z"
++      else throw "Unsupported system: ${stdenv.system}";
++
++  urlBase = "https://github.com/Kode/KodeStudio/releases/download/v${version}/KodeStudio-";
++
++  urlStr = if stdenv.system == "x86_64-linux"  then urlBase + "linux64.tar.gz"
++      else if stdenv.system == "i686-cygwin"   then urlBase + "win32.zip"
++      else throw "Unsupported system: ${stdenv.system}";
++
++in
++
++  stdenv.mkDerivation rec {
++    name = "kodestudio-${version}";
++
++    src = fetchurl {
++        url = urlStr;
++        inherit sha256;
++    };
++
++    buildInputs = [ makeWrapper libXScrnSaver ];
++
++    desktopItem = makeDesktopItem {
++      name = "kodestudio";
++      exec = "kodestudio";
++      icon = "kodestudio";
++      comment = "Kode Studio is an IDE for Kha based on Visual Studio Code";
++      desktopName = "Kode Studio";
++      genericName = "Text Editor";
++      categories = "GNOME;GTK;Utility;TextEditor;Development;";
++    };
++
++    sourceRoot = ".";
++
++    installPhase = ''
++      mkdir -p $out
++      cp -r ./* $out
++    '';
++
++    postFixup = lib.optionalString (stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux") ''
++      # Patch Binaries
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath "$out:${atomEnv.libPath}" \
++          $out/kodestudio
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ".:${stdenv.cc.libc}/lib:${xorg.libXinerama}/lib:${xorg.libX11}/lib:${alsaLib}/lib:${mesa}/lib:${openssl.out}/lib" \
++          $out/resources/app/extensions/krom/Krom/linux/Krom
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ".:${stdenv.cc.libc}/lib" \
++          $out/resources/app/extensions/kha/Kha/Kore/Tools/krafix/krafix-linux64
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ".:${stdenv.cc.libc}/lib" \
++          $out/resources/app/extensions/kha/Kha/Kore/Tools/kraffiti/kraffiti-linux64
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" \
++          $out/resources/app/extensions/kha/Kha/Tools/kravur/kravur-linux64
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ".:${stdenv.cc.libc}/lib:${zlib}/lib" \
++          $out/resources/app/extensions/kha/Kha/Tools/haxe/haxe-linux64
++      patchelf \
++          --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
++          --set-rpath ".:${stdenv.cc.libc}/lib:${libvorbis}/lib:${libogg}/lib:${flac.out}/lib" \
++          $out/resources/app/extensions/kha/Kha/Tools/oggenc/oggenc-linux64
++
++      # Patch Shared Objects
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/libnode.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib" $out/libffmpeg.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/extensions/krom/Krom/linux/libv8_libplatform.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/extensions/krom/Krom/linux/libicuuc.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/extensions/krom/Krom/linux/libv8_libbase.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/extensions/krom/Krom/linux/libv8.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/extensions/krom/Krom/linux/libicui18n.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${boehmgc}/lib" $out/resources/app/extensions/kha/Kha/Backends/Kore/khacpp/project/libs/nekoapi/bin/RPi/libneko.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${boehmgc}/lib" $out/resources/app/extensions/kha/Kha/Backends/Kore/khacpp/project/libs/nekoapi/bin/Linux64/libneko.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${boehmgc}/lib" $out/resources/app/extensions/kha/Kha/Backends/Kore/khacpp/project/libs/nekoapi/bin/Linux/libneko.so
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/node_modules/pty.js/build/Release/pty.node
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/node_modules/gc-signals/build/Release/gcsignals.node
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/node_modules/gc-signals/build/Release/obj.target/gcsignals.node
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/node_modules/oniguruma/build/Release/onig_scanner.node
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib" $out/resources/app/node_modules/oniguruma/build/Release/obj.target/onig_scanner.node
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib:${xorg.libX11}/lib" $out/resources/app/node_modules/native-keymap/build/Release/keymapping.node
++      patchelf --set-rpath ".:${stdenv.cc.libc}/lib:${stdenv.cc.cc.lib}/lib:${xorg.libX11}/lib" $out/resources/app/node_modules/native-keymap/build/Release/obj.target/keymapping.node
++
++      # Rewrite VSCODE_PATH inside bin/kodestudio to $out
++      substituteInPlace $out/bin/kodestudio --replace "/usr/share/kodestudio" $out
++
++      # Patch library calls that expects nix store files to be mode 644:
++      #   A stat is made on srcFile (in the nix store), and its mode used
++      #   for destFile, but it expects the mode to be read write, whereas
++      #   all regular files in the nix store are made read only.
++      #   (33188 is 100644 octal, the required mode)
++      substituteInPlace $out/resources/app/extensions/kha/Kha/Tools/khamake/node_modules/fs-extra/lib/copy-sync/copy-file-sync.js --replace "stat.mode" "33188"
++      substituteInPlace $out/resources/app/extensions/kha/Kha/Kore/Tools/koremake/node_modules/fs-extra/lib/copy-sync/copy-file-sync.js --replace "stat.mode" "33188"
++
++      # Wrap preload libXss
++      wrapProgram $out/bin/kodestudio \
++          --prefix LD_PRELOAD : ${stdenv.lib.makeLibraryPath [ libXScrnSaver ]}/libXss.so.1
++    '';
++
++    meta = with stdenv.lib; {
++      description = ''
++        An IDE for Kha based on Visual Studio Code
++      '';
++      longDescription = ''
++        Kode Studio is an IDE for Kha based on Visual Studio Code.
++
++        Kha and Kore are multimedia frameworks for Haxe and C++ respectively
++        (with JavaScript coming soon). Using Kha or Kore you can access all
++        hardware at the lowest possible level in a completely portable way.
++      '';
++      homepage = http://kode.tech/;
++      downloadPage = https://github.com/Kode/KodeStudio/releases;
++      license = licenses.mit;
++      maintainers = [ maintainers.patternspandemic ];
++      platforms = [ "x86_64-linux" "i686-cygwin" ];
++    };
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3d6ab328d22c..f8394ac39da4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14214,6 +14214,8 @@ with pkgs;
+ 
+   kmplayer = kde4.callPackage ../applications/video/kmplayer { };
+ 
++  kodestudio = callPackage ../applications/editors/kodestudio { };
++
+   konversation = libsForQt5.callPackage ../applications/networking/irc/konversation { };
+ 
+   krita = libsForQt5.callPackage ../applications/graphics/krita {
