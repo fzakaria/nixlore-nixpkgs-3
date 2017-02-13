@@ -1,15 +1,21 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install cookie_extractor
-Date: Mon, 13 Feb 2017 10:55:39 +0000
-Message-ID: <22731.c279354468@nixpkgs.nixlore.dev>
-In-Reply-To: <22731@nixpkgs.nixlore.dev>
-References: <22731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-daemon: add support for 'idle' IO scheduling class
+Date: Mon, 13 Feb 2017 11:08:23 +0000
+Message-ID: <22672.c279357216@nixpkgs.nixlore.dev>
+In-Reply-To: <22672@nixpkgs.nixlore.dev>
+References: <22672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22731#issuecomment-279354468
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22672#issuecomment-279357216
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately it's a little more complicated on NixOS than just using the system gem out of the box. You'd either want to install ruby itself for your user (independently of nix; I'm not sure to what extent this is supported by ruby and to what extent it will work), or [package cookie_extractor with bundix](https://nixos.org/nixpkgs/manual/#sec-language-ruby) then install that.
+To be honest, I feel we should remove options like `daemonIONiceLevel` (and certainly not make them more complicated), because they just alias systemd options in an ad hoc way. Systemd provides two dozen or so resource control directives, and we have lots of services, so that's hundreds of options we could potentially add. I think it's better to use the generic mechanism, e.g.
+```
+systemd.services.nix-daemon.serviceConfig.IOSchedulingClass = "idle";
+```
+because this is well-documented in the `systemd.resource-control` manpage, and generalizes to any systemd service, not just `nix-daemon`.
+
+It's also debatable whether using the `idle` class is a good idea for `nix-daemon`. On a I/O-loaded system, doesn't this mean that builds might never finish?
