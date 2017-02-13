@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.mocha: init at 3.2.0
-Date: Mon, 13 Feb 2017 13:55:08 +0000
-Message-ID: <22718.c279398469@nixpkgs.nixlore.dev>
-In-Reply-To: <22718@nixpkgs.nixlore.dev>
-References: <22718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gcalcli: init at 3.4.0
+Date: Mon, 13 Feb 2017 13:55:49 +0000
+Message-ID: <22725.rc100797202@nixpkgs.nixlore.dev>
+In-Reply-To: <22725.patch.e5448ab466ae@nixpkgs.nixlore.dev>
+References: <22725@nixpkgs.nixlore.dev> <22725.patch.e5448ab466ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22718#issuecomment-279398469
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22725#discussion_r100797202
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-according to travis-ci the only failing build is the OSX build. As I'm not an OSX user, I'm unsure why it fails and the other builds are green.
+> diff --git a/pkgs/applications/misc/gcalcli/default.nix b/pkgs/applications/misc/gcalcli/default.nix
+> @@ -0,0 +1,30 @@
+> +{ stdenv, fetchFromGitHub, pkgs, lib, python, pythonPackages }:
+
+- `stdenv` is not used.
+- never pass in `pkgs`.
+- pass in either `python` or `pythonPackages`, no need for both. You can access `pythonPackages` via `python.pkgs` and the interpreter with `pythonPackages.python`.
