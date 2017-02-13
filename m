@@ -1,15 +1,15 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase: 1.0.18 -> 20170209.17b641d
-Date: Mon, 13 Feb 2017 14:45:49 +0000
-Message-ID: <22600.c279411599@nixpkgs.nixlore.dev>
-In-Reply-To: <22600@nixpkgs.nixlore.dev>
-References: <22600@nixpkgs.nixlore.dev>
+Subject: Re: lsb_release useless on NixOS
+Date: Mon, 13 Feb 2017 14:59:41 +0000
+Message-ID: <22729.c279415374@nixpkgs.nixlore.dev>
+In-Reply-To: <22729@nixpkgs.nixlore.dev>
+References: <22729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22600#issuecomment-279411599
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22729#issuecomment-279415374
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fwiw i tried out this and #22601 and both seem to work for me
+It's worth noting that having (maybe it needs to be a non-symlink though?) `/etc/lsb_release` makes `grub-mkconfig` of other distros try to add NixOS configurations to their grub configurations, which is probably not desirable: https://github.com/NixOS/nixpkgs/issues/7406#issuecomment-94392628
