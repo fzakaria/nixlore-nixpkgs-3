@@ -1,27 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Python: deterministic interpreters
-Date: Mon, 13 Feb 2017 08:35:12 +0000
-Message-ID: <22585.rc100744067@nixpkgs.nixlore.dev>
-In-Reply-To: <22585.rc100719249@nixpkgs.nixlore.dev>
-References: <22585@nixpkgs.nixlore.dev> <22585.rc100719249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
+Date: Mon, 13 Feb 2017 08:41:58 +0000
+Message-ID: <22698.rc100745089@nixpkgs.nixlore.dev>
+In-Reply-To: <22698.rc100693216@nixpkgs.nixlore.dev>
+References: <22698@nixpkgs.nixlore.dev> <22698.rc100693216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#discussion_r100744067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#discussion_r100745089
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -57,9 +57,12 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
+> diff --git a/pkgs/development/libraries/kde-frameworks/kpackage/allow-external-paths.patch b/pkgs/development/libraries/kde-frameworks/kpackage/allow-external-paths.patch
+> @@ -1,11 +1,11 @@
 > [...]
-> -  # patch python interpreter to write null timestamps when compiling python files
-> -  # this way python doesn't try to update them when we freeze timestamps in nix store
-> +
-> +  # Determinism: The interpreter is patched to write null timestamps when compiling python files.
-> +  # This way python doesn't try to update them when we freeze timestamps in nix store.
->    DETERMINISTIC_BUILD=1;
-> +  # Determinism: We fix the hashes of str, bytes and datetime objects.
-> +  PYTHONHASHSEED = 0;
+>  @@ -820,7 +820,7 @@ PackagePrivate::PackagePrivate()
+>       : QSharedData(),
+> -       fallbackPackage(0),
+> -       metadata(0),
+> +       fallbackPackage(nullptr),
+> +       metadata(nullptr),
+>  -      externalPaths(false),
+>  +      externalPaths(true),
 
-Correct.
+That change was already present in the previous patch. Note which signs are part of the patch and which are GitHub's.
