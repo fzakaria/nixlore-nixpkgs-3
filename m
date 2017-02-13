@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] suil: 0.8.2 -> 0.8.4
-Date: Mon, 13 Feb 2017 00:00:21 +0000
-Message-ID: <22457.merged.1486944021@nixpkgs.nixlore.dev>
-In-Reply-To: <22457@nixpkgs.nixlore.dev>
-References: <22457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
+Date: Mon, 13 Feb 2017 02:02:07 +0000
+Message-ID: <22241.c279277226@nixpkgs.nixlore.dev>
+In-Reply-To: <22241@nixpkgs.nixlore.dev>
+References: <22241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22457
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-279277226
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63d7ff883edad6935176da2c91efb46aa407d046.
+@vcunat thanks for the heads up.  I just checked, and all is well on master.  Next up, making this survive linux-4.10.
