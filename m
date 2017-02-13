@@ -1,23 +1,37 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] test all postgresql versions, test server restart (#1735)
-Date: Mon, 13 Feb 2017 22:27:29 +0000
-Message-ID: <22655.r21632034@nixpkgs.nixlore.dev>
-In-Reply-To: <22655@nixpkgs.nixlore.dev>
-References: <22655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Replacing modules
+Date: Mon, 13 Feb 2017 22:29:03 +0000
+Message-ID: <22764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#pullrequestreview-21632034
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
 
-(posting again since my previous comment became outdated)
+Enables replacing existing modules, making it easier to use an updated module while still using a stable release for the rest of the system. Example: https://gist.github.com/LnL7/bd05394218033cff17ec20eb93a44a4a
 
-I'm wondering: since the nodes in this test don't interact with each other it would be nicer if the individual tests would be executed in parallel. 
+/cc @nbp
 
-There already seems support for this. See the [callSubTests](https://github.com/NixOS/nixpkgs/blob/master/nixos/release.nix#L22) function and how it's used to [call](https://github.com/NixOS/nixpkgs/blob/master/nixos/release.nix#L220) [nixos/tests/boot.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/boot.nix) for example.
+###### Things done
 
-If you go with this more efficient approach I predict that your `testScript` will become simpler again because there won't be any need for the `${"$"}${p}->...` trickery.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22764
+base-commit: 81b43ccd5773445a7e7e590b99b5b760a1401e3b
