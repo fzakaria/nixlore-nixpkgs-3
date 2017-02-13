@@ -1,13 +1,13 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] test all postgresql versions, test server restart (#1735)
-Date: Mon, 13 Feb 2017 22:11:50 +0000
-Message-ID: <22655.rc100911954@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2017 22:12:15 +0000
+Message-ID: <22655.rc100912032@nixpkgs.nixlore.dev>
 In-Reply-To: <22655.rc100909994@nixpkgs.nixlore.dev>
 References: <22655@nixpkgs.nixlore.dev> <22655.rc100909994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#discussion_r100911954
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#discussion_r100912032
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  testScript = builtins.concatStringsSep "\n" (map (p: ''
 > +    ${"$"}${p}->start;
 
-looks like ''$$ is working I'll try that
+Nix strings keep surprising me! Thanks for teaching me something new today.
