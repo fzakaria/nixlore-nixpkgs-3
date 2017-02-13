@@ -1,13 +1,13 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] Python: deterministic interpreters
-Date: Mon, 13 Feb 2017 09:47:03 +0000
-Message-ID: <22585.rc100755839@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2017 09:54:04 +0000
+Message-ID: <22585.rc100757204@nixpkgs.nixlore.dev>
 In-Reply-To: <22585.rc100719249@nixpkgs.nixlore.dev>
 References: <22585@nixpkgs.nixlore.dev> <22585.rc100719249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#discussion_r100755839
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#discussion_r100757204
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # Determinism: We fix the hashes of str, bytes and datetime objects.
 > +  PYTHONHASHSEED = 0;
 
-We still need to disable it for nix-shell.
+I disagree. What is `nix-shell` used or designed for? For testing/building a package, or for building environments with certain packages? In my point of view its designed for the former, but its (mis)used a lot for the latter as well. If we are going to make changes for `nix-shell` then we should also unset `SOURCE_DATE_EPOCH` and likely a dozen other vars as well which will render it useless for the former use case.
+
+In Nix 1.12 we have `nix run` which, if I am correct, shouldn't set such env vars (unfortunately it still does).
