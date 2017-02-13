@@ -1,50 +1,29 @@
-From: "dermetfan" <dermetfan@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: buildRustPackage fails for projects with no dependencies in Cargo.toml
-Date: Mon, 13 Feb 2017 12:58:05 +0000
-Message-ID: <22737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: fix on i686
+Date: Mon, 13 Feb 2017 13:01:03 +0000
+Message-ID: <22717.rc100787793@nixpkgs.nixlore.dev>
+In-Reply-To: <22717.rc100708589@nixpkgs.nixlore.dev>
+References: <22717@nixpkgs.nixlore.dev> <22717.rc100708589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22737
-X-GitHub-Login: dermetfan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22717#discussion_r100787793
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/servers/mpd/i386.patch b/pkgs/servers/mpd/i386.patch
+> @@ -0,0 +1,14 @@
+> [...]
+> ++++ b/src/decoder/plugins/FfmpegDecoderPlugin.cxx
+> +@@ -20,8 +20,8 @@
+> + /* necessary because libavutil/common.h uses UINT64_C */
+> + #define __STDC_CONSTANT_MACROS
+> + 
+> +-#include "lib/ffmpeg/Time.hxx"
+> + #include "config.h"
+> ++#include "lib/ffmpeg/Time.hxx"
 
-`buildRustPackage` fails for projects that declare no dependencies in `Cargo.toml`.
+No, their imports are order-dependent. That is, on `i686` systems the software will not work correctly if `config.h` is not imported first. That is checked by a file `check.h`, and only if it’s a non-release build and it’s compiled for `i686`.
 
-see #22735
-
-### Steps to reproduce
-
-Try building this [example][example] project:
-```
-❯ nix-build release.nix -A build --arg nixpkgs '<nixpkgs>' --argstr system x86_64-linux
-these derivations will be built:
-  /nix/store/dw177b3in0rmfsx237jlzqimbjmcxrpk-ill-fetch.drv
-  /nix/store/c4klqbmccg501naxznl48w24hpazgdc1-ill.drv
-building path(s) ‘/nix/store/dy1dywfq2mh035z4v0phmx0kg7p066cw-ill-fetch’
-unpacking sources
-unpacking source archive /nix/store/q6b7iql14yafz8j2hqq3x4g6fzpdamxy-ill
-source root is ill
-installing
-Fetching /tmp/nix-build-ill-fetch.drv-0/ill to /nix/store/dy1dywfq2mh035z4v0phmx0kg7p066cw-ill-fetch
-Using rust registry from /nix/store/ri6jzyj02dw56zr5bk9yvaci6zr4g7vw-rustRegistry-2017-01-27-6a73a15
-warning: custom registry support via the `registry.index` configuration is being removed, this functionality will not work in the future
-mv: missing destination file operand after '/nix/store/dy1dywfq2mh035z4v0phmx0kg7p066cw-ill-fetch/registry/cache/HASH'
-Try 'mv --help' for more information.
-builder for ‘/nix/store/dw177b3in0rmfsx237jlzqimbjmcxrpk-ill-fetch.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/c4klqbmccg501naxznl48w24hpazgdc1-ill.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/c4klqbmccg501naxznl48w24hpazgdc1-ill.drv’ failed
-```
-[example]: http://bitbucket.org/dermetfan/ill
-
-## Technical details
-
-* System: `17.03pre100522.01fef3f (Gorilla)`
-* Nix version:`nix-env (Nix) 1.11.6`
-* Nixpkgs version: `17.03pre100522.01fef3f`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22737
+I point you to the thread at http://mailman.blarg.de/pipermail/mpd-devel/2017-February/000601.html for further incompetence.
