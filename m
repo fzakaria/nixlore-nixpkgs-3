@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: disable static libs
-Date: Mon, 13 Feb 2017 01:26:01 +0000
-Message-ID: <22726.c279273750@nixpkgs.nixlore.dev>
-In-Reply-To: <22726@nixpkgs.nixlore.dev>
-References: <22726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pam_oath: require OATH and pam_unix credentials to be valid
+Date: Mon, 13 Feb 2017 01:26:06 +0000
+Message-ID: <22724.c279273754@nixpkgs.nixlore.dev>
+In-Reply-To: <22724@nixpkgs.nixlore.dev>
+References: <22724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22726#issuecomment-279273750
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22724#issuecomment-279273754
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If no other package is actually using the static library, sure, fine by me. :smile: 
+@grahamc this is very nice test set, cheers.
 
-Did you run nox-review on this or did you just forget to toggle the "Things done" checkboxes? You probably built the package, right?
+I wouldn't hard code requisite, some people (like me :-) use some of those modules as alternative to password login and not two factor. I agree that two factor should be default one, but I would allow to chose the pam option. For example: `oath.pam-control = "require|requisite|optional|etc....". What do you think?
