@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gajim: use libasyncns as resolver
-Date: Mon, 13 Feb 2017 13:14:22 +0000
-Message-ID: <22740.c279389033@nixpkgs.nixlore.dev>
-In-Reply-To: <22740@nixpkgs.nixlore.dev>
-References: <22740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhparams module: initialize
+Date: Mon, 13 Feb 2017 13:14:54 +0000
+Message-ID: <22634.c279389141@nixpkgs.nixlore.dev>
+In-Reply-To: <22634@nixpkgs.nixlore.dev>
+References: <22634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22740#issuecomment-279389033
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22634#issuecomment-279389141
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig, @abbradar, @7c6f434c and @FRidh to be potential reviewers.
+@Ekleog I agree that we don't need a separate option for `Before`. One can use `systemd.services.foo.before` if needed, just mention in the documentation that `Before=[name].service` is already set. It's nice that you support changing bit number!
