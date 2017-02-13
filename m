@@ -1,21 +1,27 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Mon, 13 Feb 2017 11:10:14 +0000
-Message-ID: <22599.c279357606@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: services.emacs.enable = true is underspecified
+Date: Mon, 13 Feb 2017 11:23:52 +0000
+Message-ID: <22734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279357606
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22734
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @veprbl; the GitHub built in wiki is not a great fit for what wants to be accomplished here.
+The documentation (man configuration.nix) for the following item is so vague it cannot possibly receive another implementation. 
+```
+       services.emacs.enable
+           Whether to enable a user service for the Emacs daemon. Use emacsclient to connect to the daemon. If true, services.emacs.install is considered true, whatever
+           its value.
+```
 
-I had in mind something similar to [@domenkozar's nix-cookbook](http://nix-cookbook.readthedocs.io/en/latest/). Each page even has an "Edit on GitHub" link at the top. There's probably nothing fundamentally challenging about getting unauthenticated on-site edits à la mediawiki on a site like that too if that's deemed necessary.
+This leads to such issues as the one I am currently seeing where user `sddm` is running an emacs daemon too. Is that supposed to happen or not? I don't think so. 
+```
+sddm     25959  0.0  0.0 339924 15488 ?        Ssl  12:18   0:00 /nix/store/jvx14cl2ml7g8h5w531qhrjak684achm-emacs-24.5/bin/emacs --daemon
+foo      25972  0.1  0.1 341656 19716 ?        Ssl  12:18   0:00 /nix/store/jvx14cl2ml7g8h5w531qhrjak684achm-emacs-24.5/bin/emacs --daemon
+```
 
-On a slight tangent, I wonder how easy it would be to get some automated testing of examples on a wiki. This might go part way towards addressing @copumpkin's, very valid, concerns about wiki maintenance. For example there could be a page about downgrading the DB schema in case of accidental upgrade, with some metadata which sets up a VM with a too-high schema version and the code on the wiki page is run and the correct schema version is verified. We have the perfect language for specifying these kinds of tests too!
-
-Obviously this won't be applicable to many (most?) pages, but could be very handy for those willing to put the effort. Certainly this shouldn't be a requirement for adding content to the Wiki!
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22734
