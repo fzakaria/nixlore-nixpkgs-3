@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] test all postgresql versions, test server restart (#1735)
-Date: Mon, 13 Feb 2017 02:04:39 +0000
-Message-ID: <22655.c279277484@nixpkgs.nixlore.dev>
-In-Reply-To: <22655@nixpkgs.nixlore.dev>
-References: <22655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dhparams module: initialize
+Date: Mon, 13 Feb 2017 02:16:32 +0000
+Message-ID: <22634.c279278714@nixpkgs.nixlore.dev>
+In-Reply-To: <22634@nixpkgs.nixlore.dev>
+References: <22634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#issuecomment-279277484
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22634#issuecomment-279278714
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've raised this concern before, but do we really need all those versions lying around? I think it's good to test whichever versions we do have around, so this PR is still valuable, but are there compelling reasons for folks to use older versions of postgres? The usual policy is to not keep older versions of packages around unless we have other packages in nixpkgs with strict dependencies on the older stuff.
+@Ekleog I think you pushed the wrong commit, I can't see a systemd service in the diff.
+
+I agree with your comments and your basic approach though. :+1:
