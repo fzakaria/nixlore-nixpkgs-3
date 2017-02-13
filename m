@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.matplotlib: fix build on macOS
-Date: Mon, 13 Feb 2017 13:58:24 +0000
-Message-ID: <22741.c279399252@nixpkgs.nixlore.dev>
-In-Reply-To: <22741@nixpkgs.nixlore.dev>
-References: <22741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.mocha: init at 3.2.0
+Date: Mon, 13 Feb 2017 14:00:40 +0000
+Message-ID: <22718.merged.1486994440@nixpkgs.nixlore.dev>
+In-Reply-To: <22718@nixpkgs.nixlore.dev>
+References: <22718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22741#issuecomment-279399252
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22718
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, I thought we wouldn't need it anymore since the CocoaAgg backend was removed. That makes me wonder about the other packages we removed. cc @lsix
+Merged into master as c0d12267508b43c2752f35a224985dc6a2b06a46.
