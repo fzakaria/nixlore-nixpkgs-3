@@ -1,47 +1,53 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "George Whewell" <georgerw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.matplotlib: fix build on macOS
-Date: Mon, 13 Feb 2017 13:46:31 +0000
-Message-ID: <22741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] re-add Cocoa as buildInput on darwin
+Date: Mon, 13 Feb 2017 13:46:32 +0000
+Message-ID: <22741.patch.ea25f0a0290a@nixpkgs.nixlore.dev>
+In-Reply-To: <22741@nixpkgs.nixlore.dev>
+References: <22741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22741/commits/ea25f0a0290a47ff7217533b11846c5ed9ec7090
 X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-since #22003 i cannot build this package on mac os-
-```
-building 'matplotlib.backends._macosx' extension
-clang -I. -I/nix/store/gdfw5cmrc78qka1a985iawdqb3ampral-python-2.7.13/include/python2.7 -c src/_macosx.m -o build/temp.macosx-10.10-x86_64-2.7/src/_macosx.o
-src/_macosx.m:1:10: fatal error: 'Cocoa/Cocoa.h' file not found
-#include <Cocoa/Cocoa.h>
-         ^
-1 error generated.
-error: command 'clang' failed with exit status 1
-builder for ‘/nix/store/cjhdsgcj02yip5bdyxnrgpcfljq9rdgb-python2.7-matplotlib-2.0.0.drv’ failed with exit code 1
-error: build of ‘/nix/store/cjhdsgcj02yip5bdyxnrgpcfljq9rdgb-python2.7-matplotlib-2.0.0.drv’ failed
-```
-this change re-adds Cocoa and package now builds on macos
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/matplotlib/default.nix | 4 +++-
+ pkgs/top-level/python-packages.nix                     | 1 +
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22741
-base-commit: 5d00edcf4f018d80dbed9e55e431d2054faf7078
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 9f85cb06d97c..b917575e2390 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -7,6 +7,7 @@
+ , enableTk ? false, tcl ? null, tk ? null, tkinter ? null, libX11 ? null
+ , enableQt ? false, pyqt4
+ , libcxx
++, Cocoa
+ }:
+ 
+ assert enableGhostscript -> ghostscript != null;
+@@ -32,7 +33,8 @@ buildPythonPackage rec {
+   XDG_RUNTIME_DIR = "/tmp";
+ 
+   buildInputs = [ python which sphinx stdenv ]
+-    ++ stdenv.lib.optional enableGhostscript ghostscript;
++    ++ stdenv.lib.optional enableGhostscript ghostscript
++    ++ stdenv.lib.optional stdenv.isDarwin [ Cocoa ];
+ 
+   propagatedBuildInputs =
+     [ cycler dateutil nose numpy pyparsing tornado freetype
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b4ad21ffb5f4..1548999591b2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -14281,6 +14281,7 @@ in {
+   matplotlib = callPackage ../development/python-modules/matplotlib/default.nix {
+     stdenv = if stdenv.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
+     enableGhostscript = true;
++    inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
+   };
+ 
+ 
