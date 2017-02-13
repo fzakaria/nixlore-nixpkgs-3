@@ -1,15 +1,23 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "fubarbaz" <fubarbaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] test all postgresql versions, test server restart (#1735)
-Date: Mon, 13 Feb 2017 09:06:49 +0000
-Message-ID: <22655.c279329989@nixpkgs.nixlore.dev>
-In-Reply-To: <22655@nixpkgs.nixlore.dev>
-References: <22655@nixpkgs.nixlore.dev>
+Subject: Can't install cookie_extractor
+Date: Mon, 13 Feb 2017 09:24:12 +0000
+Message-ID: <22731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#issuecomment-279329989
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22731
+X-GitHub-Login: fubarbaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`postgresql91` should probably be removed now, but other than that all of those releases are marked as stable on https://www.postgresql.org/, so I think we should be supporting them.
+```
+gem install --user cookie_extractor
+WARNING:  You don't have /home/foo/.gem/ruby/2.3.0/bin in your PATH,
+          gem executables will not run.
+Building native extensions.  This could take a while...
+ERROR:  While executing gem ... (Errno::EROFS)
+    Read-only file system @ dir_s_mkdir - /nix/store/733jqj11n16qfwkx1dvlzlv37awwgr33-ruby-2.3.1-p0/lib/ruby/gems/2.3.0/extensions/x86_64-linux
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22731
