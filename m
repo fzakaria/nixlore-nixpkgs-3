@@ -1,22 +1,27 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] test all postgresql versions, test server restart (#1735)
-Date: Mon, 13 Feb 2017 21:54:51 +0000
-Message-ID: <22655.rc100908320@nixpkgs.nixlore.dev>
-In-Reply-To: <22655.rc100660501@nixpkgs.nixlore.dev>
-References: <22655@nixpkgs.nixlore.dev> <22655.rc100660501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] epic5: init at 2.0.1
+Date: Mon, 13 Feb 2017 21:55:26 +0000
+Message-ID: <22730.rc100908443@nixpkgs.nixlore.dev>
+In-Reply-To: <22730.rc100906519@nixpkgs.nixlore.dev>
+References: <22730@nixpkgs.nixlore.dev> <22730.rc100906519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#discussion_r100908320
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22730#discussion_r100908443
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
-> @@ -1,26 +1,51 @@
-> -import ./make-test.nix ({ pkgs, ...} : {
-> +import ./make-test.nix ({ pkgs, ...} : 
-> +let
-> +  postgresql-versions = [
+> diff --git a/pkgs/applications/networking/irc/epic5/default.nix b/pkgs/applications/networking/irc/epic5/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    url = "http://ftp.epicsol.org/pub/epic/EPIC5-PRODUCTION/${name}.tar.xz";
+> +    sha256 = "1ap73d5f4vccxjaaq249zh981z85106vvqmxfm4plvy76b40y9jm";
+> +    };
+> +
+> +   # Darwin needs libiconv, tcl; while Linux build don't
+> + 
+> +   buildInputs = [ openssl ncurses ]  
+> +   ++ stdenv.lib.optional
 
-@basvandijk as you wish :-)
+Done
