@@ -1,19 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "andsild" <andsild@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: don't search for units in current-system
-Date: Mon, 13 Feb 2017 20:46:00 +0000
-Message-ID: <22354.c279516720@nixpkgs.nixlore.dev>
-In-Reply-To: <22354@nixpkgs.nixlore.dev>
-References: <22354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vint: init at 0.3.11
+Date: Mon, 13 Feb 2017 20:48:29 +0000
+Message-ID: <22497.rc100894214@nixpkgs.nixlore.dev>
+In-Reply-To: <22497.rc100888691@nixpkgs.nixlore.dev>
+References: <22497@nixpkgs.nixlore.dev> <22497.rc100888691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22354#issuecomment-279516720
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22497#discussion_r100894214
+X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that this is not the end of the story, but at least it helped to uncover an old bug :D
+> diff --git a/pkgs/development/tools/vim-vint/default.nix b/pkgs/development/tools/vim-vint/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  # OSX keeps getting error: `Download error on https://pypi.python.org/simple/coverage: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:720) -- Some packages may not be found!`
+> +  # To amend this, we use nix for the packages (instead of letting setup.py fetch them).
+> +  # Vim-vint's test-requirements.txt is hardcoded with specific package versions, which results in errors, so we patch it
+> +  patchPhase = stdenv.lib.optionalString stdenv.isDarwin ''
+> +    substituteInPlace setup.py --replace "load_requires_from_file('test-requirements.txt')" "[]"
+> +    '';
+> +  buildInputs = with python3Packages; stdenv.lib.optionals stdenv.isDarwin [ coverage pytest pytestcov ];
 
-Currently it manifests itself as inability to start services as `root`. After investigation in the dbus source code this is my prelimitary understanding: the reason is that `dbus-daemon-launch-helper` uses hardcoded `service.conf` path and a trimmed version of configuration parser which doesn't support `<include>`. Therefore we don't have `system-local.conf` included for purposes of this helper. The problem was masked before because datadir was set to `/run/current-system/sw/share`, so dbus services that were installed into environment worked fine. It was still broken though because that didn't work for `services.dbus.packages`.
+I had it off for all, but in travis the [OSX tests failed](https://travis-ci.org/NixOS/nixpkgs/builds/200632646).
 
-The first strategy that comes to mind is to set `datadir` to `/etc` and place there specially modified `system.conf` which contains all `<include>`s by itself. I'll try to implement this -- sadly this will cause another dbus rebuild. I'll also make sure to comment this so we remember this problem later. Sorry for the trouble!
+I can remove the stdenv.lib.optionalString _anyway_, since the linux builds also should run the tests using the libraries.
+
+Thanks for the feedback, I'll look into all the comments.
