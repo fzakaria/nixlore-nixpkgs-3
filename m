@@ -1,15 +1,16 @@
-From: "lprndn" <lprndn@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
-Date: Mon, 13 Feb 2017 21:54:45 +0000
-Message-ID: <20576.c279535345@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2017 22:14:07 +0000
+Message-ID: <20576.c279540379@nixpkgs.nixlore.dev>
 In-Reply-To: <20576@nixpkgs.nixlore.dev>
 References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-279535345
-X-GitHub-Login: lprndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-279540379
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there some news on that project?
+No, I've not looked at it for a while. The packages have been reshuffled since the last work on this.
+I'm still on KMail 1 for now.
