@@ -1,15 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] syslog-ng: 3.6.2 -> 3.9.1
-Date: Mon, 13 Feb 2017 22:57:25 +0000
-Message-ID: <22752.c279551087@nixpkgs.nixlore.dev>
-In-Reply-To: <22752@nixpkgs.nixlore.dev>
-References: <22752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qutebrowser: 0.9.0 -> 0.9.1
+Date: Mon, 13 Feb 2017 22:59:50 +0000
+Message-ID: <22766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22752#issuecomment-279551087
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22766
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In what way is syslog-ng broken on 16.09?
+###### Motivation for this change
+
+Update qutebrowser to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22766
+base-commit: fc45440b8fd3ff59a17af565fc4aa22ca212fb45
