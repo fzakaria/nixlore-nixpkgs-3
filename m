@@ -1,16 +1,19 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell package servant doesn't compile on darwin due to python2.7-future
-Date: Mon, 13 Feb 2017 20:33:27 +0000
-Message-ID: <22590.c279513511@nixpkgs.nixlore.dev>
-In-Reply-To: <22590@nixpkgs.nixlore.dev>
-References: <22590@nixpkgs.nixlore.dev>
+Subject: closure size: guile depends on gcc
+Date: Mon, 13 Feb 2017 20:36:33 +0000
+Message-ID: <22757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22590#issuecomment-279513511
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22757
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried just removing that linux restriction for `python2.7-future`?
-Maybe it builds just fine.
+## Issue description
+Guile depends on libtool (via propagated-native-build-inputs) and libtool depends on gcc, and I don't think this is necessary. Not sure which link is wrong though. FWIW guile doesn't depend on libtool on debian.
+
+Version 16.09.1650.d2cd8a0 (Flounder)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22757
