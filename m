@@ -1,23 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgjwt: init at 0.0.1
-Date: Mon, 13 Feb 2017 21:42:33 +0000
-Message-ID: <22644.rc100905777@nixpkgs.nixlore.dev>
-In-Reply-To: <22644.rc100668605@nixpkgs.nixlore.dev>
-References: <22644@nixpkgs.nixlore.dev> <22644.rc100668605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ripgrep: 0.3.2 -> 0.4.0
+Date: Mon, 13 Feb 2017 21:42:46 +0000
+Message-ID: <22761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22644#discussion_r100905777
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22761
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/pgjwt/default.nix b/pkgs/servers/sql/postgresql/pgjwt/default.nix
-> @@ -0,0 +1,24 @@
-> +{stdenv, fetchgit}:
-> +stdenv.mkDerivation rec {
-> +  name="pgjwt-${version}";
-> +  version="0.0.1";
-> +  src = fetchgit {
+###### Motivation for this change
 
-(Using source archive that is, `fetchFromGitHub` is just a convenient way of doing it).
+Update ripgrep to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22761
+base-commit: 7b6a88c95e99c29e6d89ff4e34beac701c1f0681
