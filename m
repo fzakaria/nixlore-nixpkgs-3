@@ -1,15 +1,15 @@
-From: "yochai" <yochai@users.noreply.github.com>
+From: "lprndn" <lprndn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: openssl / libcrypto error
-Date: Mon, 13 Feb 2017 08:33:16 +0000
-Message-ID: <20726.c279323353@nixpkgs.nixlore.dev>
-In-Reply-To: <20726@nixpkgs.nixlore.dev>
-References: <20726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
+Date: Mon, 13 Feb 2017 21:54:45 +0000
+Message-ID: <20576.c279535345@nixpkgs.nixlore.dev>
+In-Reply-To: <20576@nixpkgs.nixlore.dev>
+References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20726#issuecomment-279323353
-X-GitHub-Login: yochai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-279535345
+X-GitHub-Login: lprndn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delay, the PR is not needed, removing the configure flag is enough.
+Is there some news on that project?
