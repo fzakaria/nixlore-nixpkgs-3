@@ -1,16 +1,15 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsearch-extras: init at 0.2
-Date: Mon, 13 Feb 2017 06:31:46 +0000
-Message-ID: <22166.c279304925@nixpkgs.nixlore.dev>
-In-Reply-To: <22166@nixpkgs.nixlore.dev>
-References: <22166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] amdgpu-pro: 16.50 -> 16.60
+Date: Mon, 13 Feb 2017 08:03:44 +0000
+Message-ID: <22241.c279318094@nixpkgs.nixlore.dev>
+In-Reply-To: <22241@nixpkgs.nixlore.dev>
+References: <22241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22166#issuecomment-279304925
-X-GitHub-Login: DerTim1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22241#issuecomment-279318094
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I'm still doing the same mistakes evreytime.
-Fixed it!
+Well, 4.9 will remain the default kernel for several months at least, so I suppose there won't be so much hurry.
