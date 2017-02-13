@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] agate: 1.2.2 -> 1.5.5
-Date: Mon, 13 Feb 2017 16:46:01 +0000
-Message-ID: <22689.c279448687@nixpkgs.nixlore.dev>
-In-Reply-To: <22689@nixpkgs.nixlore.dev>
-References: <22689@nixpkgs.nixlore.dev>
+Subject: Re: Can we undeprecate/unlock the wiki?
+Date: Mon, 13 Feb 2017 16:59:53 +0000
+Message-ID: <22599.c279453114@nixpkgs.nixlore.dev>
+In-Reply-To: <22599@nixpkgs.nixlore.dev>
+References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22689#issuecomment-279448687
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279453114
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, please put new expressions in `pkgs/development/python-modules/`
+On Feb 13, 2017 12:33, "Vladimír Čunát" <notifications@github.com> wrote:
+
+Hmm, yes, readthedocs (+sphinx) might be good for this. If sphinx supported
+docbook input, we would probably use it for the "official" manuals already.
+
+I believe asciidoc is a more docbook friendly alternative. It can be a
+docbook front-end.
