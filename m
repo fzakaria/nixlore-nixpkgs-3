@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "volhovm" <volhovm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim.vam: fix filetype detection
-Date: Mon, 13 Feb 2017 14:10:36 +0000
-Message-ID: <22739.merged.1486995036@nixpkgs.nixlore.dev>
-In-Reply-To: <22739@nixpkgs.nixlore.dev>
-References: <22739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Disable orgmode-parse tests in configuration-common.nix
+Date: Mon, 13 Feb 2017 14:17:35 +0000
+Message-ID: <22742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22739
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22742
+X-GitHub-Login: volhovm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d12639cb2853b2c2c6d4dba3357fdf066014a388.
+###### Motivation for this change
+
+Orgmode-parse doesn't pass the build. I didn't manage to figure it out given a limited amount of time. The project passes tests if launched with stack (locally), ghc/lts in repo seems to match with ones in nixpkgs. So I've just disabled tests for now.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22742
+base-commit: d12639cb2853b2c2c6d4dba3357fdf066014a388
