@@ -1,106 +1,65 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] syslog-ng: refactor
-Date: Mon, 13 Feb 2017 17:12:04 +0000
-Message-ID: <22752.patch.e38f7c625e58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] syslogng_incubator: 141106 -> 0.5.0, mark as broken
+Date: Mon, 13 Feb 2017 17:12:05 +0000
+Message-ID: <22752.patch.ea309fcf4893@nixpkgs.nixlore.dev>
 In-Reply-To: <22752@nixpkgs.nixlore.dev>
 References: <22752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22752/commits/e38f7c625e58a05f0c461599183da6511e7613cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22752/commits/ea309fcf4893d50f8dc1b2db05bac6fadc261444
 X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is the current release but neither this nor the current master
+is compatible with syslog-ng 3.8+. Committed work on update and
+refactor of expression to make it easier in the future to bump.
 ---
- pkgs/tools/system/syslog-ng/default.nix | 52 +++++++++++++++----------
- 1 file changed, 31 insertions(+), 21 deletions(-)
+ pkgs/tools/system/syslog-ng-incubator/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/tools/system/syslog-ng/default.nix b/pkgs/tools/system/syslog-ng/default.nix
-index 01aa0d1b01bd..4e1fb6719573 100644
---- a/pkgs/tools/system/syslog-ng/default.nix
-+++ b/pkgs/tools/system/syslog-ng/default.nix
-@@ -1,52 +1,62 @@
--{ stdenv, fetchgit, autoconf, autoconf-archive, automake, libtool, flex, openssl
-+{ stdenv, fetchurl, openssl, libcap, curl, which
- , eventlog, pkgconfig, glib, python, systemd, perl
--, riemann_c_client, protobufc, pcre, yacc, which }:
-+, riemann_c_client, protobufc, pcre, libnet
-+, json_c, libuuid, libivykis, mongoc, rabbitmq-c }:
-+
-+let
-+  pname = "syslog-ng";
-+in
+diff --git a/pkgs/tools/system/syslog-ng-incubator/default.nix b/pkgs/tools/system/syslog-ng-incubator/default.nix
+index 004b2b58fa37..b72673167bc3 100644
+--- a/pkgs/tools/system/syslog-ng-incubator/default.nix
++++ b/pkgs/tools/system/syslog-ng-incubator/default.nix
+@@ -1,25 +1,25 @@
+ { stdenv, fetchFromGitHub, autoreconfHook, pkgconfig, glib, syslogng
+-, eventlog, perl, python, yacc, riemann_c_client, libivykis, protobufc
++, eventlog, perl, python, yacc, protobufc, libivykis
+ }:
  
  stdenv.mkDerivation rec {
--  name = "syslog-ng-${version}";
-+  name = "${pname}-${version}";
-   version = "3.9.1";
+   name = "syslog-ng-incubator-${version}";
+-  version = "141106-54179c5";
++  version = "0.5.0";
  
--  src = fetchgit {
--    url = "https://github.com/balabit/syslog-ng.git";
--    rev = "59aa4e5d9396d293aae021746214b97d7fe0a8ee"; # tag: syslog-ng-3.9.1
--    sha256 = "15lalqf6dmpm4nr1pp0f2p0a6wbckkrh1k83vhp9ws0by5m8m66r";
-+  src = fetchurl {
-+    url = "https://github.com/balabit/${pname}/releases/download/${name}/${name}.tar.gz";
-+    sha256 = "05qaqw115py5iz55vmc0j1xcwcpr8wa9vpmbixhr1rqaamm8ay2n";
+   src = fetchFromGitHub {
+     owner = "balabit";
+     repo = "syslog-ng-incubator";
+-    rev = "54179c5f733487fe97ee856bc27130d0b09f3d5a";
+-    sha256 = "1y099f7pdan1441ycycd67igcwbla2m2cgnxjfvdw76llvi35sam";
++    rev = name;
++    sha256 = "00j123ya0xfj1jicaqnk1liffx07mhhf0r406pabxjjj97gy8nlk";
    };
  
-+  nativeBuildInputs = [ pkgconfig which ];
++  nativeBuildInputs = [ pkgconfig autoreconfHook yacc ];
 +
    buildInputs = [
--    autoconf
--    autoconf-archive
--    automake
--    libtool
--    which
--    flex
-+    libcap
-+    curl
-     openssl
-     eventlog
--    pkgconfig
-     glib
-+    perl
-     python
-     systemd
--    perl
-     riemann_c_client
-     protobufc
--    yacc
-     pcre
-+    libnet
-+    json_c
-+    libuuid
-+    libivykis
-+    mongoc
-+    rabbitmq-c
+-    autoreconfHook pkgconfig glib syslogng eventlog perl python
+-    yacc riemann_c_client libivykis protobufc
++    glib syslogng eventlog perl python protobufc libivykis
    ];
  
--  preConfigure = ''
--    ./autogen.sh
--  '';
--
    configureFlags = [
-+    "--enable-manpages"
-     "--enable-dynamic-linking"
-     "--enable-systemd"
-+    "--with-ivykis=system"
-+    "--with-librabbitmq-client=system"
-+    "--with-mongoc=system"
-+    "--with-jsonc=system"
-+    "--with-systemd-journal=system"
-     "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
+-    "--without-ivykis"
+     "--with-module-dir=$(out)/lib/syslog-ng"
    ];
  
-+  outputs = [ "out" "man" ];
-+
-   meta = with stdenv.lib; {
-     homepage = "http://www.balabit.com/network-security/syslog-ng/";
-     description = "Next-generation syslogd with advanced networking and filtering capabilities";
+@@ -29,5 +29,6 @@ stdenv.mkDerivation rec {
      license = licenses.gpl2;
--    maintainers = [ maintainers.rickynils ];
-+    maintainers = with maintainers; [ rickynils  fpletz ];
+     maintainers = [ maintainers.rickynils ];
      platforms = platforms.linux;
++    broken = true; # does not work with our new syslog-ng version yet
    };
  }
