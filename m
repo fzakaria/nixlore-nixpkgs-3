@@ -1,21 +1,27 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Mon, 13 Feb 2017 20:51:16 +0000
-Message-ID: <22599.c279518128@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepalived: 1.2.19 -> 1.3.2
+Date: Mon, 13 Feb 2017 20:59:34 +0000
+Message-ID: <22754.rc100896398@nixpkgs.nixlore.dev>
+In-Reply-To: <22754.patch.4ebfc1933563@nixpkgs.nixlore.dev>
+References: <22754@nixpkgs.nixlore.dev> <22754.patch.4ebfc1933563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279518128
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22754#discussion_r100896398
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Indexing the wiki would be useful IMHO, but shadowing the manuals on topics present in both is bad. (I suppose one can't specify the priority somehow.)
+> diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
+> @@ -1,34 +1,20 @@
+> [...]
+> -    url = "http://keepalived.org/software/${name}.tar.gz";
+> -    sha256 = "0lrq963pxhgh74qmxjyy5hvxdfpm4r50v4vsrp559n0w5irsxyrj";
+> +    url = "https://github.com/acassen/keepalived/archive/v${version}.tar.gz";
+> +    sha256 = "0rsk21mwy07aas43xkmjbnxi8dknxvh8rcp3kb1s92w49jzxk40p";
+>    };
+>  
+> -  buildInputs = [ openssl net_snmp libnl ];
+> +  buildInputs = [ openssl ];
 
-What if we were to auto-publish locked wiki pages which literally contain each section of the manual? The wiki would immediately contain a lot of high-quality documentation!
-
-New official manual sections could even begin life as wiki pages, and when they reach a certain point of polish they could become part of the official manual in git and would be auto-published from then on.  The "Talk" pages associated with each of the auto-published pages could be left editable for extra discussion or commentary.
-
-Or we could try to automate adding links to the top of wiki pages matching manual sections over to the official docs.  Or just strongly encourage wiki editors to link to official docs wherever possible.
+Does passing pkgconfig here, allow removal of the preConfigure export of PKG_CONFIG?
