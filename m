@@ -1,27 +1,19 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepalived: 1.2.19 -> 1.3.2
-Date: Mon, 13 Feb 2017 21:00:41 +0000
-Message-ID: <22754.rc100896622@nixpkgs.nixlore.dev>
-In-Reply-To: <22754.patch.4ebfc1933563@nixpkgs.nixlore.dev>
-References: <22754@nixpkgs.nixlore.dev> <22754.patch.4ebfc1933563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild: Don't rebuild nixos-rebuild when --fast is used
+Date: Mon, 13 Feb 2017 21:06:28 +0000
+Message-ID: <22758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22754#discussion_r100896622
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22758
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/keepalived/default.nix b/pkgs/tools/networking/keepalived/default.nix
-> @@ -1,34 +1,20 @@
-> [...]
-> +{ stdenv, fetchurl, pkgconfig, openssl }:
->  
->  stdenv.mkDerivation rec {
-> -  name = "keepalived-1.2.19";
-> +  name = "keepalived-${version}";
-> +  version = "1.3.2";
->  
->    src = fetchurl {
+I have a feeling that it used to work this way some time in the past, but was changed at some point. Not sure if that was intentional.
 
-fetchFromGitHub may be a better option here since it is more specialized.
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22758
+base-commit: 9775a26da39e72298bae1914ddec24799f80e33f
