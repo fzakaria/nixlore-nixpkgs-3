@@ -1,93 +1,116 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: wine: support on Darwin
-Date: Mon, 13 Feb 2017 11:26:00 +0000
-Message-ID: <8849.c279360747@nixpkgs.nixlore.dev>
+Date: Mon, 13 Feb 2017 18:31:22 +0000
+Message-ID: <8849.c279479377@nixpkgs.nixlore.dev>
 In-Reply-To: <8849@nixpkgs.nixlore.dev>
 References: <8849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8849#issuecomment-279360747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8849#issuecomment-279479377
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to build wineMinimal with:
+libSystem issue is down after doing:
 ```diff
-diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
-index 66ea152..9a53489 100644
---- a/pkgs/misc/emulators/wine/base.nix
-+++ b/pkgs/misc/emulators/wine/base.nix
-@@ -3,14 +3,12 @@
-   pkgconfig, fontforge, makeWrapper, flex, bison,
-   supportFlags,
-   buildScript ? null, configureFlags ? ""
-+  ,llvmPackages_39,darwin
- }:
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index 92c54d9..b0a42f3 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -76,6 +76,12 @@ appleDerivation rec {
+        /usr/lib/libSystem.dylib \
+        -reexported_symbols_list ${./system_symbols}
  
--assert stdenv.isLinux;
--assert stdenv.cc.cc.isGNU or false;
--
- with import ./util.nix { inherit lib; };
++    cat ${./system_c_symbols} | egrep -v "(INODE64|NOCANCEL|_off32|_off64|_skip)" > system_c_symbols_i386
++    ld -macosx_version_min 10.7 -arch i386 -dylib \
++       -o $out/lib/system/libsystem_i386.dylib \
++       /usr/lib/libSystem.dylib \
++       -reexported_symbols_list system_c_symbols_i386
++
+     libs=$(otool -arch x86_64 -L /usr/lib/libSystem.dylib | tail -n +3 | awk '{ print $1 }')
  
--stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
-+llvmPackages_39.stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
-   builder = buildScript;
- }) // rec {
-   inherit name src configureFlags;
-@@ -21,6 +19,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
+     for i in $libs; do
+@@ -85,7 +91,7 @@ appleDerivation rec {
+     done
  
-   buildInputs = toBuildInputs pkgArches (with supportFlags; (pkgs:
-   [ pkgs.freetype ]
-+  ++ (with darwin.apple_sdk.frameworks; [CoreServices Cocoa ForceFeedback]) ++ [ darwin.CF ]
-   ++ lib.optional pngSupport             pkgs.libpng
-   ++ lib.optional jpegSupport            pkgs.libjpeg
-   ++ lib.optional cupsSupport            pkgs.cups
-diff --git a/pkgs/misc/emulators/wine/packages.nix b/pkgs/misc/emulators/wine/packages.nix
-index a786bab..2578e45 100644
---- a/pkgs/misc/emulators/wine/packages.nix
-+++ b/pkgs/misc/emulators/wine/packages.nix
-@@ -5,22 +5,15 @@
+     ld -macosx_version_min 10.7 -arch x86_64 -dylib \
+-       -o $out/lib/libSystem.B.dylib \
++       -o $out/lib/libSystem.B.x86_64.dylib \
+        -compatibility_version 1.0 \
+        -current_version 1226.10.1 \
+        -reexport_library $out/lib/system/libsystem_c.dylib \
+@@ -93,6 +99,8 @@ appleDerivation rec {
+        -reexport_library $out/lib/libSystem_internal.dylib \
+        $args
  
- let src = lib.getAttr wineRelease (callPackage ./sources.nix {});
- in with src; {
--  wine32 = callPackage_i686 ./base.nix {
-+  wine32 = callPackage ./base.nix {
-     name = "wine-${version}";
-     inherit src version supportFlags;
--    pkgArches = [ pkgsi686Linux ];
--    geckos = [ gecko32 ];
--    monos =  [ mono ];
--    platforms = [ "i686-linux" "x86_64-linux" ];
--  };
--  wine64 = callPackage ./base.nix {
--    name = "wine64-${version}";
--    inherit src version supportFlags;
-     pkgArches = [ pkgs ];
-     geckos = [ gecko64 ];
-     monos =  [ mono ];
-     configureFlags = [ "--enable-win64" ];
--    platforms = [ "x86_64-linux" ];
-+    #configureFlags = [ "--without-pthread" "--without-x" "--without-freetype" ];
-+    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-   };
-   wineWow = callPackage ./base.nix {
-     name = "wine-wow-${version}";
++    lipo -create $out/lib/libSystem.B.x86_64.dylib $out/lib/system/libsystem_i386.dylib -output $out/lib/libSystem.B.dylib
++
+     ln -s libSystem.B.dylib $out/lib/libSystem.dylib
+ 
+     # Set up links to pretend we work like a conventional unix (Apple's design, not mine!)
 ```
-However the resulting wine segfaults on start. When I remove ```--enable-win64``` I able to get through configure until it fails during make:
+I now get lesser amount of unresolved symbols:
 ```
-ld: warning: ignoring file /nix/store/hv9riig5pilb7fh8gmk2sn70nlj7srr1-Libsystem-osx-10.11.6/lib/libSystem.dylib, file was built for x86_64 which is not the architecture being linked (i386): /nix/store/hv9riig5pilb7fh8gmk2sn70nlj7srr1-Libsystem-osx-10.11.6/lib/libSystem.dylib
-ld: warning: ignoring file /nix/store/k3dvpyc0h334drbbh8kk5cwxy4fyrysf-clang-3.9.1/bin/../lib/clang/3.9.1/lib/darwin/libclang_rt.osx.a, missing required architecture i386 in file /nix/store/k3dvpyc0h334drbbh8kk5cwxy4fyrysf-clang-3.9.1/bin/../lib/clang/3.9.1/lib/darwin/libclang_rt.osx.a (2 slices)
+ld: warning: ignoring file /nix/store/iaj3c86hv7ja98zhpc65agfmli9v2q9b-clang-3.9.1/bin/../lib/clang/3.9.1/lib/darwin/libclang_rt.osx.a, missing required architecture i386 in file /nix/store/iaj3c86hv7ja98zhpc65agfmli9v2q9b-clang-3.9.1/bin/../lib/clang/3.9.1/lib/darwin/libclang_rt.osx.a (2 slices)
 Undefined symbols for architecture i386:
-<snip>
+  "___bzero", referenced from:
+      _parse_makefile in makedep-6dfae3.o
+  "___error", referenced from:
+      _create_dir in makedep-6dfae3.o
+      _parse_file in makedep-6dfae3.o
+      _create_temp_file in makedep-6dfae3.o
+      _rename_temp_file in makedep-6dfae3.o
+  "_fdopen$UNIX2003", referenced from:
+      _create_temp_file in makedep-6dfae3.o
+  "_fopen$UNIX2003", referenced from:
+      _main in makedep-6dfae3.o
+      _open_input_makefile in makedep-6dfae3.o
+      _load_file in makedep-6dfae3.o
+  "_fputs$UNIX2003", referenced from:
+      _main in makedep-6dfae3.o
+  "_free", referenced from:
+      _get_expanded_make_variable in makedep-6dfae3.o
+      _strmake in makedep-6dfae3.o
+      _create_dir in makedep-6dfae3.o
+      _parse_file in makedep-6dfae3.o
+      _open_local_file in makedep-6dfae3.o
+      _open_global_header in makedep-6dfae3.o
+      _output_sources in makedep-6dfae3.o
+      ...
+  "_fwrite$UNIX2003", referenced from:
+      _main in makedep-6dfae3.o
+      _fatal_error in makedep-6dfae3.o
+      _fatal_perror in makedep-6dfae3.o
+  "_getpid", referenced from:
+      _create_temp_file in makedep-6dfae3.o
+  "_malloc", referenced from:
+      _main in makedep-6dfae3.o
+      _get_relative_path in makedep-6dfae3.o
+      _parse_makefile in makedep-6dfae3.o
+      _get_expanded_make_variable in makedep-6dfae3.o
+      _get_line in makedep-6dfae3.o
+      _strmake in makedep-6dfae3.o
+      _add_generated_source in makedep-6dfae3.o
+      ...
+  "_mkdir", referenced from:
+      _create_dir in makedep-6dfae3.o
+  "_open$UNIX2003", referenced from:
+      _create_temp_file in makedep-6dfae3.o
+  "_realloc", referenced from:
+      _main in makedep-6dfae3.o
+      _set_make_variable in makedep-6dfae3.o
+      _get_line in makedep-6dfae3.o
+      _strmake in makedep-6dfae3.o
+      _add_dependency in makedep-6dfae3.o
+      _add_include in makedep-6dfae3.o
+      _parse_pragma_directive in makedep-6dfae3.o
+      ...
+  "_rename", referenced from:
+      _rename_temp_file in makedep-6dfae3.o
+  "_unlink", referenced from:
+      _main in makedep-6dfae3.o
+      _cleanup_files in makedep-6dfae3.o
+      _rename_temp_file in makedep-6dfae3.o
 ```
-I looked into libSystem and it's problem is that it gets "re-exported" in [pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix](https://github.com/NixOS/nixpkgs/blob/b69f568f4c3ebaf48a7f66b0f051d28157a61afb/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix)
-```
-% file /nix/store/hv9riig5pilb7fh8gmk2sn70nlj7srr1-Libsystem-osx-10.11.6/lib/libSystem.dylib
-/nix/store/hv9riig5pilb7fh8gmk2sn70nlj7srr1-Libsystem-osx-10.11.6/lib/libSystem.dylib: Mach-O 64-bit dynamically linked shared library x86_64                                                                               
-% file /usr/lib/libSystem.dylib 
-/usr/lib/libSystem.dylib: Mach-O universal binary with 2 architectures
-/usr/lib/libSystem.dylib (for architecture i386):	Mach-O dynamically linked shared library i386
-/usr/lib/libSystem.dylib (for architecture x86_64):	Mach-O 64-bit dynamically linked shared library x86_64
-```
-Perhaps this can be resolved with bringing universal binaries back into the picture somehow.
+These must also come from the other ```libsystem_*.dylib```s. Though I'm not sure about these $UNIX2003 parts.
