@@ -1,19 +1,17 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen: update domU config for pvgrub2
-Date: Mon, 13 Feb 2017 01:20:18 +0000
-Message-ID: <22715.r21424894@nixpkgs.nixlore.dev>
-In-Reply-To: <22715@nixpkgs.nixlore.dev>
-References: <22715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: disable static libs
+Date: Mon, 13 Feb 2017 01:26:01 +0000
+Message-ID: <22726.c279273750@nixpkgs.nixlore.dev>
+In-Reply-To: <22726@nixpkgs.nixlore.dev>
+References: <22726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22715#pullrequestreview-21424894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22726#issuecomment-279273750
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If no other package is actually using the static library, sure, fine by me. :smile: 
 
-Thanks a lot for the detailed analysis in the related issue! :beers:
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Did you run nox-review on this or did you just forget to toggle the "Things done" checkboxes? You probably built the package, right?
