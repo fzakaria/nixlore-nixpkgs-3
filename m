@@ -1,21 +1,27 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Mon, 13 Feb 2017 12:47:57 +0000
-Message-ID: <22599.c279381095@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Python: deterministic interpreters
+Date: Mon, 13 Feb 2017 12:48:29 +0000
+Message-ID: <22585.rc100785808@nixpkgs.nixlore.dev>
+In-Reply-To: <22585.rc100719249@nixpkgs.nixlore.dev>
+References: <22585@nixpkgs.nixlore.dev> <22585.rc100719249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-279381095
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#discussion_r100785808
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another option is also to shut down the wiki. Eventually, those wiki pages will not be indexed by google anymore. If our problem is what google thinks it is relevant then best it is to shut it down (content of wiki pages will still be accessible thru [wayback machine](https://archive.org/web/)).
+> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+> @@ -57,9 +57,12 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
+> [...]
+> -  # patch python interpreter to write null timestamps when compiling python files
+> -  # this way python doesn't try to update them when we freeze timestamps in nix store
+> +
+> +  # Determinism: The interpreter is patched to write null timestamps when compiling python files.
+> +  # This way python doesn't try to update them when we freeze timestamps in nix store.
+>    DETERMINISTIC_BUILD=1;
+> +  # Determinism: We fix the hashes of str, bytes and datetime objects.
+> +  PYTHONHASHSEED = 0;
 
-In case we enable the wiki then somebody will have to step up and fix the content. Which is what we have currently a problem with anyway.
-
-The easiest way to avoid doing documentation is to open a wiki (or a place where there is no clear guide how to contribute) and to put all the work of writing the documentation on your audience. Imagine if your school would be a wiki, where you are expected to write your own books :) great way to do a checkbox at a documentation, but not so great way to teach somebody something.
-
-@edolstra In case editing is again possible on the wiki I guess it would make sense to close all those issues from "Move the wiki!" milestone.
+@FRidh I don't think every user is aware of this, so their needs to be a big warning somewhere. Somebody may use `nix-shell --command` in their own services/timer so this could make people vulnerable to hash collision attacks.
