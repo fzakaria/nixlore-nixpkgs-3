@@ -1,29 +1,27 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polybar: init at 3.0.4
-Date: Mon, 13 Feb 2017 19:31:20 +0000
-Message-ID: <22222.rc100877059@nixpkgs.nixlore.dev>
-In-Reply-To: <22222.patch.2ad43792ad51@nixpkgs.nixlore.dev>
-References: <22222@nixpkgs.nixlore.dev> <22222.patch.2ad43792ad51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vint: init at 0.3.11
+Date: Mon, 13 Feb 2017 20:21:06 +0000
+Message-ID: <22497.rc100888463@nixpkgs.nixlore.dev>
+In-Reply-To: <22497.patch.88b8f38e71d9@nixpkgs.nixlore.dev>
+References: <22497@nixpkgs.nixlore.dev> <22497.patch.88b8f38e71d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22222#discussion_r100877059
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22497#discussion_r100888463
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/tools/vim-vint/default.nix b/pkgs/development/tools/vim-vint/default.nix
+> @@ -0,0 +1,28 @@
 > [...]
-> +      (if mpdSupport    then mpd_clientlib else null)
+> +  version = "0.3.11";
 > +
-> +      (if i3Support || i3GapsSupport then jsoncpp else null)
-> +      (if i3Support then i3 else null)
-> +      (if i3GapsSupport then i3-gaps else null)
-> +    ];
+> +  src = pkgs.fetchurl{
+> +    url = "mirror://pypi/v/vim-vint/${name}.tar.gz";
+> +    sha256 = "cda7090116b3aea12bdfe8ed44e71ead739df4e7e0ad24e27bb87754dedb613b";
+> +  };
 > +
-> +    nativeBuildInputs = [
+> +  # OSX keeps getting error: `Download error on https://pypi.python.org/simple/coverage: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed (_ssl.c:720) -- Some packages may not be found!`
 
-~~I think this should simply be `buildInputs`. `nativeBuildInputs` is used when cross-compiling, which isn't the case here.~~
-
-*EDIT*: it actually makes sense to leave it as is, please disregard.
+`pip` automatically attempts to download dependencies but we've blocked that. You should provide the dependencies via nix.
