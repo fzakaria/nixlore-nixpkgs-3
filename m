@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ycmd fails to work with Atom you-complete-me plugin due to wrapper script
-Date: Fri, 10 Feb 2017 06:09:57 +0000
-Message-ID: <14349.closed.1486706997@nixpkgs.nixlore.dev>
-In-Reply-To: <14349@nixpkgs.nixlore.dev>
-References: <14349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloud9: init at 1.0.0-alpha
+Date: Mon, 13 Feb 2017 00:30:09 +0000
+Message-ID: <14437.c279269095@nixpkgs.nixlore.dev>
+In-Reply-To: <14437@nixpkgs.nixlore.dev>
+References: <14437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14349
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14437#issuecomment-279269095
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing due to age, we can re-open :)
