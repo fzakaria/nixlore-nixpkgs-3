@@ -1,35 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fixups after new security wrapper
-Date: Tue, 14 Feb 2017 22:06:47 +0000
-Message-ID: <22806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos: remove remaining reference to setuidPrograms
+Date: Tue, 14 Feb 2017 22:06:48 +0000
+Message-ID: <22806.patch.448acd8e5e72@nixpkgs.nixlore.dev>
+In-Reply-To: <22806@nixpkgs.nixlore.dev>
+References: <22806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22806/commits/448acd8e5e722bbd6396f6d069bf1b06993f72d0
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed to unbreak NixOS master branch.
-
-###### Things done
-WARNING: Not fully tested yet. Still building...
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The option doesn't exist anymore.
 ---
+ nixos/modules/security/wrappers/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22806
-base-commit: 195ca7393c42a9d93d34ca8911082101cb8db642
+diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
+index 9e4f3fdaa01f..cdf7e5a17650 100644
+--- a/nixos/modules/security/wrappers/default.nix
++++ b/nixos/modules/security/wrappers/default.nix
+@@ -1,7 +1,7 @@
+ { config, lib, pkgs, ... }:
+ let
+ 
+-  inherit (config.security) wrapperDir wrappers setuidPrograms;
++  inherit (config.security) wrapperDir wrappers;
+ 
+   programs =
+     (lib.mapAttrsToList
