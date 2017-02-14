@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud9: init at 1.0.0-alpha
-Date: Mon, 13 Feb 2017 00:30:09 +0000
-Message-ID: <14437.closed.1486945809@nixpkgs.nixlore.dev>
-In-Reply-To: <14437@nixpkgs.nixlore.dev>
-References: <14437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive-new: fix updmap in combine function
+Date: Tue, 14 Feb 2017 19:10:44 +0000
+Message-ID: <14183.c279804411@nixpkgs.nixlore.dev>
+In-Reply-To: <14183@nixpkgs.nixlore.dev>
+References: <14183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14437
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14183#issuecomment-279804411
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vcunat Does this still need to go in? If not, let's close this PR.
