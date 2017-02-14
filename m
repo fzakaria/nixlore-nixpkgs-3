@@ -1,21 +1,34 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix byobu, closes #14443
-Date: Tue, 14 Feb 2017 15:12:30 +0000
-Message-ID: <22774.c279734091@nixpkgs.nixlore.dev>
-In-Reply-To: <22774@nixpkgs.nixlore.dev>
-References: <22774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] widelands: 18 -> 19
+Date: Tue, 14 Feb 2017 15:16:35 +0000
+Message-ID: <22796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22774#issuecomment-279734091
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22796
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for pointing out the other copy of newt. I'll fix that and try to fix the python wrapping part.
+###### Motivation for this change
 
-@FRidh 
 
-> Why do you prefix PYTHONPATH? What is needed for?
+###### Things done
 
-libnewt provides a python module called "snack". byobu-config depends on that.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22796
+base-commit: 943951ff53f122109f6417032bff4dbd473d2d2b
