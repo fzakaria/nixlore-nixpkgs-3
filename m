@@ -1,29 +1,37 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "phi-gamma" <phi-gamma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam fails to start on unstable
-Date: Tue, 14 Feb 2017 23:50:06 +0000
-Message-ID: <22811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] afio: init at 2.5.1
+Date: Tue, 14 Feb 2017 23:58:01 +0000
+Message-ID: <22812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22811
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22812
+X-GitHub-Login: phi-gamma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ steam --version
-cp: reguläre Datei '/home/ronny/.local/share/Steam/bootstrap.tar.xz' kann nicht angelegt werden: Permission denied
-/home/ronny/.local/share/Steam/steam.sh: Zeile 102: Keine Entsprechung: **:
+Signed-off-by: Philipp Gesang <phg@phi-gamma.net>
 
-```
-### Steps to reproduce
+###### Motivation for this change
 
-## Technical details
+Add useful package.
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+###### Things done
+
+- [x ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22811
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22812
+base-commit: bfdfd6c3dff618370b4b8a39f8875f2977edcbbf
