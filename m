@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepalived: 1.2.19 -> 1.3.2
-Date: Tue, 14 Feb 2017 15:17:14 +0000
-Message-ID: <22754.c279735539@nixpkgs.nixlore.dev>
-In-Reply-To: <22754@nixpkgs.nixlore.dev>
-References: <22754@nixpkgs.nixlore.dev>
+Subject: Re: services.emacs.enable = true is underspecified
+Date: Tue, 14 Feb 2017 15:19:06 +0000
+Message-ID: <22734.c279736090@nixpkgs.nixlore.dev>
+In-Reply-To: <22734@nixpkgs.nixlore.dev>
+References: <22734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22754#issuecomment-279735539
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22734#issuecomment-279736090
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Verified on NixOS Linux. I think this PR is ready for merging.
+That is, if unless there's something we can do with the emacs module to fix this behavior, we need to turn our attention to why it is that sddm gets a systemd user instance and whether that can be curtailed somehow. To me, that seems to be the more interesting issue.
