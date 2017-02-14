@@ -1,15 +1,35 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixups after new security wrapper
-Date: Tue, 14 Feb 2017 22:33:44 +0000
-Message-ID: <22806.r21881638@nixpkgs.nixlore.dev>
-In-Reply-To: <22806@nixpkgs.nixlore.dev>
-References: <22806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.16.2 -> 0.16.4
+Date: Tue, 14 Feb 2017 22:50:02 +0000
+Message-ID: <22808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22806#pullrequestreview-21881638
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22808
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @bjornfor!
+###### Motivation for this change
+
+Update fzf to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22808
+base-commit: c2a21d4d7b5780664a1c356244b97801f663ad01
