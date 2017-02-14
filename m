@@ -1,15 +1,39 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.emacs.enable = true is underspecified
-Date: Tue, 14 Feb 2017 15:19:06 +0000
-Message-ID: <22734.c279736090@nixpkgs.nixlore.dev>
-In-Reply-To: <22734@nixpkgs.nixlore.dev>
-References: <22734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: support Haskell Program Coverage (HPC)
+Date: Tue, 14 Feb 2017 15:34:13 +0000
+Message-ID: <22797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22734#issuecomment-279736090
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22797
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is, if unless there's something we can do with the emacs module to fix this behavior, we need to turn our attention to why it is that sddm gets a systemd user instance and whether that can be curtailed somehow. To me, that seems to be the more interesting issue.
+@peti I would like to create [HPC](https://wiki.haskell.org/Haskell_program_coverage) reports for my Haskell packages. It would be handy to have built-in support for this in nixpkgs. This patch is a first attempt. 
+
+I added a function to enable the generation of a HPC report. For example:
+
+```nix
+  pkgs.haskell.lib.doCoverage drv
+```
+
+will create a HPC report of the Haskell package `drv` in the directory: `$out/share/hpc`
+
+Regarding the implementation, I could replace the:
+
+```nix
+optional doCoverage "--enable-coverage"
+```
+
+with the more consistent:
+
+```nix
+enableFeature doCoverage "coverage"
+```
+
+However that will produce the empty string by default which will generate a mass rebuild of the Haskell packages. Please let me know if you prefer the more consistent approach using `enableFeature`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22797
+base-commit: c5c43802056ca8babe08d520a3ac9607c6f9f6ff
