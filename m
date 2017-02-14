@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypandoc: 1.2.0 -> 1.3.3
-Date: Tue, 14 Feb 2017 10:30:45 +0000
-Message-ID: <22782.c279669437@nixpkgs.nixlore.dev>
-In-Reply-To: <22782@nixpkgs.nixlore.dev>
-References: <22782@nixpkgs.nixlore.dev>
+Subject: Re: Darcs broken in master
+Date: Tue, 14 Feb 2017 10:32:00 +0000
+Message-ID: <22765.c279669834@nixpkgs.nixlore.dev>
+In-Reply-To: <22765@nixpkgs.nixlore.dev>
+References: <22765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22782#issuecomment-279669437
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22765#issuecomment-279669834
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, please fix or disable the specific tests instead of disabling the whole test suite.
+Just checked: `hspec` is passed to `fgl`, but it is `hspec` 2.4
