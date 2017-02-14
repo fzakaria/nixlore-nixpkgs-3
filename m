@@ -1,24 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixpkgs release tarball won't build with strange "llegal name" error
-Date: Tue, 14 Feb 2017 12:10:49 +0000
-Message-ID: <22788@nixpkgs.nixlore.dev>
+Subject: Re: Darcs broken in master
+Date: Tue, 14 Feb 2017 12:15:06 +0000
+Message-ID: <22765.c279692161@nixpkgs.nixlore.dev>
+In-Reply-To: <22765@nixpkgs.nixlore.dev>
+References: <22765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22788
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22765#issuecomment-279692161
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a git checkout of the Nixpkgs `master` at `~/.nix-defexpr`. Now, trying to build the Nixpkgs release tarball from that location fails:
-
-~~~
-$ nix-build ~/.nix-defexpr/pkgs/top-level/release.nix -A tarball --show-trace
-error: while evaluating the attribute ‘src’ of the derivation ‘nixpkgs-tarball-17.03pre1234.abcdef’ at /home/simons/.nix-defexpr/pkgs/build-support/release/source-tarball.nix:81:5:
-illegal name: ‘.nix-defexpr’
-~~~
-
-If I move the repository to some other location, i.e. `/tmp/nixpkgs`, then it works.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22788
+Well, as I have mentioned the build fails at `fgl` (Darcs has its own workarounds in the top-level `darcs` expression). Jailbreaking the `hspec` requirement does seem to be enough.
