@@ -1,17 +1,17 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypandoc: 1.2.0 -> 1.3.3
-Date: Tue, 14 Feb 2017 13:58:01 +0000
-Message-ID: <22782.c279713509@nixpkgs.nixlore.dev>
-In-Reply-To: <22782@nixpkgs.nixlore.dev>
-References: <22782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] tox clients and libraries updates
+Date: Tue, 14 Feb 2017 14:07:03 +0000
+Message-ID: <22775.c279715716@nixpkgs.nixlore.dev>
+In-Reply-To: <22775@nixpkgs.nixlore.dev>
+References: <22775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22782#issuecomment-279713509
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22775#issuecomment-279715716
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah thanks, it was the python 3 test failure I meant.
+Just to elaborate, qtox runs with all these changes and ```nox-review wip``` comes in clean for everything. Non-qtox have not been tested.
 
-Why is that necessary, and/or is it documented somewhere?
+Sorry for the comment spam, cc'ing in @fpletz and @joachifm
