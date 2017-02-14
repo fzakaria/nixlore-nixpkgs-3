@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams module: initialize
-Date: Tue, 14 Feb 2017 10:13:38 +0000
-Message-ID: <22634.c279665129@nixpkgs.nixlore.dev>
-In-Reply-To: <22634@nixpkgs.nixlore.dev>
-References: <22634@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
+Date: Tue, 14 Feb 2017 10:14:41 +0000
+Message-ID: <22760.c279665370@nixpkgs.nixlore.dev>
+In-Reply-To: <22760@nixpkgs.nixlore.dev>
+References: <22760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22634#issuecomment-279665129
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-279665370
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I pushed the wrong commit indeed -_- Here it is, thanks for the notice!
+Could VirtualBox host side have some restrictions on xorg-server ABI (of the host)? (Assuming it all worked fine until now.)
