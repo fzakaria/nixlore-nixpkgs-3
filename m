@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "logarytm" <logarytm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: 0.0.20170213 -> 0.0.20170214
-Date: Tue, 14 Feb 2017 13:25:26 +0000
-Message-ID: <22786.c279706064@nixpkgs.nixlore.dev>
-In-Reply-To: <22786@nixpkgs.nixlore.dev>
-References: <22786@nixpkgs.nixlore.dev>
+Subject: Re: php56Packages.memcached fails to build on 16.09 (missing -lz)
+Date: Tue, 14 Feb 2017 13:28:38 +0000
+Message-ID: <22790.c279706792@nixpkgs.nixlore.dev>
+In-Reply-To: <22790@nixpkgs.nixlore.dev>
+References: <22790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22786#issuecomment-279706064
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22790#issuecomment-279706792
+X-GitHub-Login: logarytm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-👍 ok I updated the description like we discussed on IRC and backported the changes from master to 16.09. Thank you!
+Issue also occurs on nixpkgs `16.09.1698.2da8a5d`.
