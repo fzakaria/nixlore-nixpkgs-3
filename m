@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darcs broken in master
-Date: Tue, 14 Feb 2017 10:32:00 +0000
-Message-ID: <22765.c279669834@nixpkgs.nixlore.dev>
-In-Reply-To: <22765@nixpkgs.nixlore.dev>
-References: <22765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python changelog - do not merge
+Date: Tue, 14 Feb 2017 10:32:36 +0000
+Message-ID: <22778.c279670034@nixpkgs.nixlore.dev>
+In-Reply-To: <22778@nixpkgs.nixlore.dev>
+References: <22778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22765#issuecomment-279669834
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22778#issuecomment-279670034
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checked: `hspec` is passed to `fgl`, but it is `hspec` 2.4
+to do: 
+
+- [ ] mention PYTHONHASHSEED https://github.com/NixOS/nixpkgs/pull/22585#discussion_r100757204
