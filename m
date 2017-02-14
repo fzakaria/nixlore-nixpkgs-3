@@ -1,15 +1,17 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: crash on meeting start
-Date: Mon, 13 Feb 2017 20:19:14 +0000
-Message-ID: <20008.c279509947@nixpkgs.nixlore.dev>
-In-Reply-To: <20008@nixpkgs.nixlore.dev>
-References: <20008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: Use wrapGAppsHook always when on GTK
+Date: Tue, 14 Feb 2017 19:02:29 +0000
+Message-ID: <19731.c279802052@nixpkgs.nixlore.dev>
+In-Reply-To: <19731@nixpkgs.nixlore.dev>
+References: <19731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20008#issuecomment-279509947
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19731#issuecomment-279802052
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new zoom #20992 works fine for me except for video (though the old one did too for audio only).  Are you still unable to join a meeting at all?
+> I have the impression that this patch triggers a lot of warning messages in the terminal:
+
+Could we alter the hook so it doesn't point GTK to non-existent directories?
