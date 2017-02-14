@@ -1,20 +1,17 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
-Date: Tue, 14 Feb 2017 00:06:19 +0000
-Message-ID: <22770.rc100931298@nixpkgs.nixlore.dev>
-In-Reply-To: <22770.patch.cbe765043f2c@nixpkgs.nixlore.dev>
-References: <22770@nixpkgs.nixlore.dev> <22770.patch.cbe765043f2c@nixpkgs.nixlore.dev>
+Date: Tue, 14 Feb 2017 00:06:50 +0000
+Message-ID: <22770.r21647667@nixpkgs.nixlore.dev>
+In-Reply-To: <22770@nixpkgs.nixlore.dev>
+References: <22770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#discussion_r100931298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#pullrequestreview-21647667
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/programming/fdr/default.nix b/pkgs/applications/science/programming/fdr/default.nix
-> @@ -0,0 +1,87 @@
-> +{stdenv, fetchurl, qt57, ncurses, xorg, zlib, python27Packages}:
-> +let libs = [
+Changes requested.
 
-`let libs = stdenv.lib.makeLibraryPath [...` (see below)
+As discussed on IRC, the commit messages needs to be `fdr: init at 4.2.0`.
