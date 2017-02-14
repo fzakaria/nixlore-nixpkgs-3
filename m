@@ -1,34 +1,37 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos: hint about security.setuidOwners/Programs -> security.wrappers
-Date: Tue, 14 Feb 2017 22:06:50 +0000
-Message-ID: <22806.patch.b1bfe9d3db71@nixpkgs.nixlore.dev>
-In-Reply-To: <22806@nixpkgs.nixlore.dev>
-References: <22806@nixpkgs.nixlore.dev>
+Subject: Systemd user timers will not start
+Date: Tue, 14 Feb 2017 22:12:30 +0000
+Message-ID: <22807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22806/commits/b1bfe9d3db71de1aa9524ec76b188cfe4cd7dd3e
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22807
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let users know about the option rename / change during nixos-rebuild
-with a useful message instead of an error (with no way forward).
----
- nixos/modules/rename.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Issue description
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index e419474b3e32..ee68f8bff81a 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -32,6 +32,9 @@ with lib;
- 
-     (mkRenamedOptionModule [ "services" "clamav" "updater" "config" ] [ "services" "clamav" "updater" "extraConfig" ])
- 
-+    (mkRemovedOptionModule [ "security" "setuidOwners" ] "Use security.wrappers instead")
-+    (mkRemovedOptionModule [ "security" "setuidPrograms" ] "Use security.wrappers instead")
-+
-     # Old Grub-related options.
-     (mkRenamedOptionModule [ "boot" "initrd" "extraKernelModules" ] [ "boot" "initrd" "kernelModules" ])
-     (mkRenamedOptionModule [ "boot" "extraKernelParams" ] [ "boot" "kernelParams" ])
+I have used systemds user times for a long time, now they are failing to start.
+I get this message: backup.timer: Failed to enter waiting state: Operation not permitted
+
+This is the code from my config and there is an accompanying systemd.user.services.backup unit to this:
+```
+      systemd.user.timers.backup = {
+        wantedBy = [ "default.target" ];
+        timerConfig = {
+          OnCalendar = "*-*-* 22:00:00";
+          Persistent = "true";
+          WakeSystem = "true";
+        };
+      };
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+17.03pre100896.4450327
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+17.03pre100896.4450327
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22807
