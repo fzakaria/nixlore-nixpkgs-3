@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix byobu, closes #14443
-Date: Tue, 14 Feb 2017 11:35:51 +0000
-Message-ID: <22774.c279684064@nixpkgs.nixlore.dev>
-In-Reply-To: <22774@nixpkgs.nixlore.dev>
-References: <22774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Perl::CGI: 4.31 -> 4.35
+Date: Tue, 14 Feb 2017 11:38:31 +0000
+Message-ID: <22785.merged.1487072311@nixpkgs.nixlore.dev>
+In-Reply-To: <22785@nixpkgs.nixlore.dev>
+References: <22785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22774#issuecomment-279684064
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22785
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh does that python wrapping look right?
+Merged into staging as c5fb67259e4ed8efa2fde452bf4ff5be7ebe846e.
