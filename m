@@ -1,15 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
-Date: Tue, 14 Feb 2017 18:54:40 +0000
-Message-ID: <22698.merged.1487098480@nixpkgs.nixlore.dev>
-In-Reply-To: <22698@nixpkgs.nixlore.dev>
-References: <22698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melpa: fixed hashes of frame-cmds, frame-fns and zoom-frm
+Date: Tue, 14 Feb 2017 18:56:30 +0000
+Message-ID: <22664.c279800333@nixpkgs.nixlore.dev>
+In-Reply-To: <22664@nixpkgs.nixlore.dev>
+References: <22664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22664#issuecomment-279800333
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f228ea5215c4db3ab9607a07a371f39443eea371.
+The hashes changed because these are not stable versions. That means the version numbers also need to be updated. Please use the [emacs2nix](https://github.com/ttuegel/emacs2nix) tool for this.
