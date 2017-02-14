@@ -1,38 +1,27 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geogebra: 5-0-320-0 -> 5-0-328-0
-Date: Tue, 14 Feb 2017 16:45:33 +0000
-Message-ID: <22798.patch.d95868e9809b@nixpkgs.nixlore.dev>
-In-Reply-To: <22798@nixpkgs.nixlore.dev>
-References: <22798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
+Date: Tue, 14 Feb 2017 16:46:11 +0000
+Message-ID: <22789.rc101082708@nixpkgs.nixlore.dev>
+In-Reply-To: <22789.patch.d013f7f5b777@nixpkgs.nixlore.dev>
+References: <22789@nixpkgs.nixlore.dev> <22789.patch.d013f7f5b777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22798/commits/d95868e9809b84f1c743ca1218a1b5dc6b521470
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#discussion_r101082708
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/geogebra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7242,6 +7244,37 @@ with pkgs;
+> [...]
+> +  };
+> +          
+> +  freeipa = callPackage ../os-specific/linux/freeipa {
+> +    kerberos = freeipaKerberos;
+> +    sasl = cyrus_sasl;
+> +    # ipa-join requires curl with krb5 GSSAPI delegation
+> +    curl = freeipaCurl;
+> +    inherit (python27Packages)
 
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index 8c02af752e7f..f72ec5bacc22 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "geogebra-${version}";
--  version = "5-0-320-0";
-+  version = "5-0-328-0";
- 
-   preferLocalBuild = true;
- 
-   src = fetchurl {
-     url = "http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2";
--    sha256 = "039mrjwgkj3z51zq4xpchzr4msz5xgscgmp36dr1wms1kl42vibk";
-+    sha256 = "1bzmnw5410fv9s29ji8f4naa6m6ykvv8h88mmxhiygr3rfsc7050";
-   };
- 
-   srcIcon = fetchurl {
+while we typically pass in packages individually, in the case of Python we always pass in the whole set. Therefore, pass in either `python2` (and use the pkgs with `python2.pkgs`) or `python2Packages` (and get the interpreter with `python2Packages.python`).
