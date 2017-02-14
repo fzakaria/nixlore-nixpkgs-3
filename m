@@ -1,15 +1,29 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mnemosyne: move generated locale files to correct location
+Subject: steam fails to start on unstable
 Date: Tue, 14 Feb 2017 23:50:06 +0000
-Message-ID: <22794.merged.1487116206@nixpkgs.nixlore.dev>
-In-Reply-To: <22794@nixpkgs.nixlore.dev>
-References: <22794@nixpkgs.nixlore.dev>
+Message-ID: <22811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22794
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22811
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f56fa4824a3ebb79c797e83dda4eb6fb3f0dcee0.
+## Issue description
+```
+$ steam --version
+cp: reguläre Datei '/home/ronny/.local/share/Steam/bootstrap.tar.xz' kann nicht angelegt werden: Permission denied
+/home/ronny/.local/share/Steam/steam.sh: Zeile 102: Keine Entsprechung: **:
+
+```
+### Steps to reproduce
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22811
