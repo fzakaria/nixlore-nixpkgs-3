@@ -1,21 +1,36 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darcs broken in master
-Date: Tue, 14 Feb 2017 12:01:55 +0000
-Message-ID: <22765.c279689662@nixpkgs.nixlore.dev>
-In-Reply-To: <22765@nixpkgs.nixlore.dev>
-References: <22765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 0.0.20170213 -> 0.0.20170214
+Date: Tue, 14 Feb 2017 12:09:51 +0000
+Message-ID: <22786.c279691155@nixpkgs.nixlore.dev>
+In-Reply-To: <22786@nixpkgs.nixlore.dev>
+References: <22786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22765#issuecomment-279689662
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22786#issuecomment-279691155
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Personally, I prefer issues like that one to be resolved by, first of all, reporting it upstream. Once that's done, local actions inside of Nixpkgs in order of preference are:
+Hey @grahamc  -- thanks for explaining that process to me; I didn't realize that's how NixOS works. If that's the case, then it's absolutely essential to be doing backports. Given the developmental nature of WireGuard, nearly every snapshot contains something fairly important.
 
- 1. `doJailbreak` the build,
- 2. `dontCheck` the build,
- 3. add old package versions to Nixpkgs and override the build inputs.
+Fortunately, I do make hand-written release notes for every snapshot, which are sent as [ANNOUNCE] emails on the mailing list. I'll list all of them after 20160808 here for your convenience. Then, for future bump pull requests, I'll include a reference to the release notes, so that you can backport into stable.
 
-Now, in case of `darcs` (1) is almost certainly not going to work and (2) is what we do anyway because the tests did not succeed on Nixpkgs for older versions of `darcs` either. So (3) is probably the only realistic option. You *might* get away with manually jailbreak the `darcs.cabal` file `sed` or by adding appropriate patches, because jailbreaking actually might help, it's just that `jailbreak-cabal` can't do it properly on its own.
+---
+https://lists.zx2c4.com/pipermail/wireguard/2016-October/000420.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-October/000448.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-October/000466.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-November/000482.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-November/000484.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-November/000494.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-November/000539.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-November/000665.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-December/000743.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-December/000780.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-December/000786.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-December/000825.html
+https://lists.zx2c4.com/pipermail/wireguard/2016-December/000852.html
+https://lists.zx2c4.com/pipermail/wireguard/2017-January/000894.html
+https://lists.zx2c4.com/pipermail/wireguard/2017-January/000952.html
+https://lists.zx2c4.com/pipermail/wireguard/2017-February/001011.html
+https://lists.zx2c4.com/pipermail/wireguard/2017-February/001014.html
