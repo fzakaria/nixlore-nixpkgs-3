@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengrok: 0.12.1 (broken) -> 0.12.5
-Date: Tue, 14 Feb 2017 10:26:48 +0000
-Message-ID: <22783.c279668413@nixpkgs.nixlore.dev>
-In-Reply-To: <22783@nixpkgs.nixlore.dev>
-References: <22783@nixpkgs.nixlore.dev>
+Subject: Re: Darcs broken in master
+Date: Tue, 14 Feb 2017 10:30:44 +0000
+Message-ID: <22765.c279669434@nixpkgs.nixlore.dev>
+In-Reply-To: <22765@nixpkgs.nixlore.dev>
+References: <22765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22783#issuecomment-279668413
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22765#issuecomment-279669434
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jpierre03, thanks for your PR! By analyzing the history of the files in this pull request, we identified @lethalman, @edolstra and @dezgeg to be potential reviewers.
+a4ec1841da14fc98c5c35cc72242c23bb698d4ac works
+
+8821b3899ec2d1dc89d3a8347c5af8173ab90c81 and 5d3bb96f622e62062945aa8e70a827449c21f686 and 6a472cf4c1b78580de79c79ca7d7b714f4d8d36e fail
+with `fgl-5.5.3.0` complaining about `hspec >=2.1 && <2.3` not being available.
+
+@peti ?
