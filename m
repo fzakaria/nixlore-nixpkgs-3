@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "kristoff3r" <kristoff3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix byobu, closes #14443
-Date: Tue, 14 Feb 2017 11:40:49 +0000
-Message-ID: <22774.c279685291@nixpkgs.nixlore.dev>
-In-Reply-To: <22774@nixpkgs.nixlore.dev>
-References: <22774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypandoc: 1.2.0 -> 1.3.3
+Date: Tue, 14 Feb 2017 11:41:17 +0000
+Message-ID: <22782.c279685435@nixpkgs.nixlore.dev>
+In-Reply-To: <22782@nixpkgs.nixlore.dev>
+References: <22782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22774#issuecomment-279685291
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22782#issuecomment-279685435
+X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin no
-
-@ryantm use `python.withPackages` or else `--set PYTHONPATH`. If you use `--prefix` the program will be vulnerable for impurities.
-
-I think we already have newt, pkgs/development/libraries/newt/default.nix
+I have patched out the two tests, the second one was a real bug triggered by having dashes in the tmp dir, reported here: https://github.com/bebraw/pypandoc/pull/130
