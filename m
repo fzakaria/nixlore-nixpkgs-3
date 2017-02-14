@@ -1,25 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkmanager: tiny cleanups
-Date: Mon, 13 Feb 2017 10:13:14 +0000
-Message-ID: <15560.c279344822@nixpkgs.nixlore.dev>
-In-Reply-To: <15560@nixpkgs.nixlore.dev>
-References: <15560@nixpkgs.nixlore.dev>
+Subject: Re: Deprecate KDE 4
+Date: Tue, 14 Feb 2017 07:32:33 +0000
+Message-ID: <15866.c279629120@nixpkgs.nixlore.dev>
+In-Reply-To: <15866@nixpkgs.nixlore.dev>
+References: <15866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15560#issuecomment-279344822
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15866#issuecomment-279629120
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->   Is there any consensus on what the user-facing solution should look like?
->   If not, should we close this?
-
-I've been using this patch locally since I submitted the PR as it is the
-only way (that I know of) to get name resolution working over VPN.
-
-The recent NM also supports using systemd-resolved but I haven't looked
-at that yet.
-
-I'll gladly make changes to support whatever is the consensus as I think
-it's an important feature.
+I'm not opposed to removing kde4, but after looking at it a bit it doesn't seem to be that easy as a lot of other packages reach into the kde4 stuff. If someone manages to remove it without breaking the world I'd appreciate that, but it does not look easy.
