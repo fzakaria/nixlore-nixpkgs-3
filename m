@@ -1,13 +1,13 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bzflag: Failing to start
-Date: Mon, 06 Feb 2017 07:37:28 +0000
-Message-ID: <7052.closed.1486366648@nixpkgs.nixlore.dev>
-In-Reply-To: <7052@nixpkgs.nixlore.dev>
-References: <7052@nixpkgs.nixlore.dev>
+Subject: Re: nixos: linux file capabilities
+Date: Tue, 14 Feb 2017 15:25:07 +0000
+Message-ID: <6768.closed.1487085907@nixpkgs.nixlore.dev>
+In-Reply-To: <6768@nixpkgs.nixlore.dev>
+References: <6768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7052
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
