@@ -1,10 +1,12 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "Laverne Schrock" <laverne@schrock.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mnemosyne: move generated locale files to correct location
-Date: Tue, 14 Feb 2017 15:01:15 +0000
-Message-ID: <22794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mnemosyne: move generated locale files to correct location
+Date: Tue, 14 Feb 2017 15:01:16 +0000
+Message-ID: <22794.patch.4432a9cc83e9@nixpkgs.nixlore.dev>
+In-Reply-To: <22794@nixpkgs.nixlore.dev>
+References: <22794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22794/commits/4432a9cc83e977f5eae197ecb272dfa9d29d1af1
 X-GitHub-Login: lverns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,23 +15,23 @@ Content-Transfer-Encoding: 8bit
 It feels like a bit of a hack to move them after the install rather
 than generating them in the correct spot in the first place, but this
 fixes #12763.
-
-###### Motivation for this change
-
-Allows users to access the Mnemosyne settings window without errors and also allows them to change the locale.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) is always set to true in my config)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- **N/A** Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/22794
-base-commit: 79476a956cd1ac9e267ba1b419843fac7cd9dcc8
+ pkgs/games/mnemosyne/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/games/mnemosyne/default.nix b/pkgs/games/mnemosyne/default.nix
+index c1bde5fcbc36..03052c52f7fe 100644
+--- a/pkgs/games/mnemosyne/default.nix
++++ b/pkgs/games/mnemosyne/default.nix
+@@ -20,6 +20,11 @@ in pythonPackages.buildPythonApplication rec {
+     substituteInPlace setup.py --replace /usr $out
+     find . -type f -exec grep -H sys.exec_prefix {} ';' | cut -d: -f1 | xargs sed -i s,sys.exec_prefix,\"$out\",
+   '';
++  postInstall = ''
++    mkdir -p $out/share
++    mv $out/lib/python2.7/site-packages/$out/share/locale $out/share
++    rm -r $out/lib/python2.7/site-packages/nix
++  '';
+   meta = {
+     homepage = http://mnemosyne-proj.org/;
+     description = "Spaced-repetition software";
