@@ -1,40 +1,35 @@
-From: "jpierre03" <jpierre03@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Opengrok package broken. Wrong hash
-Date: Tue, 14 Feb 2017 09:29:22 +0000
-Message-ID: <22779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: 8.16.3 -> 8.16.4
+Date: Tue, 14 Feb 2017 09:43:05 +0000
+Message-ID: <22780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22779
-X-GitHub-Login: jpierre03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22780
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Bugfixes available (https://about.gitlab.com/2017/02/02/gitlab-8-dot-16-dot-4-released/) , especially https://gitlab.com/gitlab-org/gitlab-ce/merge_requests/8730
 
-Opengrok package is broken on nixos-unstable.
-In fact, project url has changed.
+###### Things done
 
-It moved from http://java.net/ to Github.
-
-### Steps to reproduce
-
-Install opengrok on nixos-unstable.
-
-~~~
-output path ‘/nix/store/ir3lsvgbzqsdms080l7hg59xrdfpvsfw-opengrok-0.12.1.tar.gz’ has sha256 hash ‘09zl0sbf3igx4mcy1xiy83j98mgb86nkvvlyp6cibav7inyyjgww’ when ‘0ihaqgf1z2gsjmy2q96m0s07dpnh92j3ss3myiqjdsh9957fwg79’ was expected
-cannot build derivation ‘/nix/store/b6qsfxl8g8p18wrr4j4g7whm1g7nh9di-opengrok-0.12.1.drv’: 1 dependencies couldn't be built
-~~~
-
-## Technical details
-
-* System: NixOS: 17.03.git.4450327 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: 17.03pre100896.4450327
-
-On hydra, it fails since 2016-11-29  https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.opengrok.x86_64-linux/all?page=3
-
-cc @lethalman
+- [x] updated our nixos based gitlab without issues
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22779
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22780
+base-commit: 6a472cf4c1b78580de79c79ca7d7b714f4d8d36e
