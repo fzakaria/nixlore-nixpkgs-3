@@ -1,24 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Tue, 14 Feb 2017 16:44:45 +0000
-Message-ID: <22789.rc101082357@nixpkgs.nixlore.dev>
-In-Reply-To: <22789.patch.d1e299231e89@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev> <22789.patch.d1e299231e89@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geogebra: 5-0-320-0 -> 5-0-328-0
+Date: Tue, 14 Feb 2017 16:45:32 +0000
+Message-ID: <22798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#discussion_r101082357
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22798
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/freeipa/default.nix b/pkgs/os-specific/linux/freeipa/default.nix
-> @@ -0,0 +1,136 @@
-> +{ stdenv, fetchurl, writeText, pkgconfig, autoconf, automake, kerberos,
-> +  openldap, popt, sasl, curl, xmlrpc_c, ding-libs, p11_kit, gettext, nspr, nss,
-> +  dirsrv, svrcore, libuuid, talloc, tevent, samba, libunistring, libverto,
-> +  systemd, python2, six, ldap, dns, netaddr, netifaces, gssapi, nss-python,
-> +  pyasn1, pyhbac, cffi, lxml, pki, dbus-python, cryptography, memcached, qrcode,
-> +  pyusb, yubico, jre, rhino, lesscpy, bind, pythonPackages }:
+###### Motivation for this change
 
-please pass in either `python2` or `python2Packages`, not both.
+geogebra removed old versions from their download server and the installation is broken again (see #22231)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22798
+base-commit: 14c47bd546231ec3b454a994cc1db8e770e807b5
