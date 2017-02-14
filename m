@@ -1,17 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add .overrideDerivation and .overrideAttrs to packages created with callPackages
-Date: Tue, 14 Feb 2017 16:47:57 +0000
-Message-ID: <18455.r21802247@nixpkgs.nixlore.dev>
-In-Reply-To: <18455@nixpkgs.nixlore.dev>
-References: <18455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smplayer: wrap mplayer
+Date: Tue, 14 Feb 2017 19:05:39 +0000
+Message-ID: <18171.c279802940@nixpkgs.nixlore.dev>
+In-Reply-To: <18171@nixpkgs.nixlore.dev>
+References: <18171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18455#pullrequestreview-21802247
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18171#issuecomment-279802940
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: globin <globin@users.noreply.github.com>
+I am closing this PR because it is outdated and the reviews were never addressed. Please open a new PR if you take up work on this again.
