@@ -1,27 +1,35 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
-Date: Tue, 14 Feb 2017 01:05:29 +0000
-Message-ID: <22770.rc100939162@nixpkgs.nixlore.dev>
-In-Reply-To: <22770.rc100939070@nixpkgs.nixlore.dev>
-References: <22770@nixpkgs.nixlore.dev> <22770.rc100939070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] groonga: 6.1.5 -> 7.0.0
+Date: Tue, 14 Feb 2017 01:10:43 +0000
+Message-ID: <22772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#discussion_r100939162
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22772
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/programming/fdr/default.nix b/pkgs/applications/science/programming/fdr/default.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      librefines_gui.so \
-> +      librefines_licensing.so  \
-> +      libboost_date_time.so.1.60.0 \
-> +      libboost_filesystem.so.1.60.0 \
-> +      libboost_iostreams.so.1.60.0 \
-> +      libboost_program_options.so.1.60.0 \
-> +      libboost_serialization.so.1.60.0 \
-> +      libboost_system.so.1.60.0
+###### Motivation for this change
 
-No, because you get symbol lookup errors in the `fdr` binaries - don't have the source for these so can't recompile it. That is, symbol lookup explicitly referencing boost stuff.
+Release notes: http://groonga.org/docs/news.html#release-7-0-0
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22772
+base-commit: 2fce8dda39c1877acf02b018ae3513ad5014f706
