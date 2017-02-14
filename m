@@ -1,15 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing-inotify: 0.8.4 -> 0.8.5
-Date: Tue, 14 Feb 2017 10:56:03 +0000
-Message-ID: <22769.c279675724@nixpkgs.nixlore.dev>
-In-Reply-To: <22769@nixpkgs.nixlore.dev>
-References: <22769@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireguard: 0.0.20170213 -> 0.0.20170214
+Date: Tue, 14 Feb 2017 11:09:39 +0000
+Message-ID: <22786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22769#issuecomment-279675724
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22786
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We really should merge this as 0.8.4 does not work with the latest syncthing in master.
+Sorry to make another pull request and snapshot so soon. People quickly found an issue when using wg-quick with old bash, so this fixes it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22786
+base-commit: 8d853d0190b90695f8324c509285d651204d2313
