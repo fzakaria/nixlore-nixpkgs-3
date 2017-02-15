@@ -1,15 +1,37 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pypandoc: 1.2.0 -> 1.3.3
-Date: Wed, 15 Feb 2017 15:28:26 +0000
-Message-ID: <22782.merged.1487172506@nixpkgs.nixlore.dev>
-In-Reply-To: <22782@nixpkgs.nixlore.dev>
-References: <22782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] QOwnNotes: init at 17.03.08
+Date: Wed, 15 Feb 2017 16:14:23 +0000
+Message-ID: <22836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22782
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22836
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed06bcce7f48aa42d1c8dbc633b9f8195ac132e.
+QOwnNotes is a plain-text file notepad and todo-list manager with markdown support and ownCloud integration. http://www.qownnotes.org
+
+###### Motivation for this change
+
+Nice note taking application that integrates with NextCloud and OwnCloud.
+
+###### Things done
+
+- [ x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22836
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
