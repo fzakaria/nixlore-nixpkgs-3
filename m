@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jnsaff" <jnsaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: data-pprint jailbreak
-Date: Wed, 15 Feb 2017 14:45:06 +0000
-Message-ID: <22834.c280029225@nixpkgs.nixlore.dev>
-In-Reply-To: <22834@nixpkgs.nixlore.dev>
-References: <22834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: 0.9 -> 0.11
+Date: Wed, 15 Feb 2017 14:50:18 +0000
+Message-ID: <22835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22834#issuecomment-280029225
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22835
+X-GitHub-Login: jnsaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @mdorman and @pikajude to be potential reviewers.
+###### Motivation for this change
+
+Update Sway to latest release.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22835
+base-commit: 21cdf340dbdc6ba5dca4e9dc1532b17d251e77ba
