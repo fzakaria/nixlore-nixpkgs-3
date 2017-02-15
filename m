@@ -1,41 +1,36 @@
-From: "goetzst" <goetzst@users.noreply.github.com>
+From: =?utf-8?q?Stefan_G=C3=B6tz?= <stefan.goetz@uni-ulm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] youtube-dl: 2017.02.04.1 -> 2017.02.16
-Date: Wed, 15 Feb 2017 23:03:00 +0000
-Message-ID: <22851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] youtube-dl: 2017.02.04.1 -> 2017.02.16
+Date: Wed, 15 Feb 2017 23:03:01 +0000
+Message-ID: <22851.patch.4a00803de314@nixpkgs.nixlore.dev>
+In-Reply-To: <22851@nixpkgs.nixlore.dev>
+References: <22851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22851/commits/4a00803de3143d47dded56548ca5a2c2eafdd82b
 X-GitHub-Login: goetzst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-youtube-dl update
-most notable changes:
-* Fix audio only with audio group in m3u8
-* Respect --no-part
-* Speed-up HTML5 media entries extraction
-* Introduce get_elements_by_class and get_elements_by_attribute utility functions
-* Skip m3u8 manifests protected with Adobe Flash Access
-* Add support for quoted string literals in --match-filter
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22851
-base-commit: d4e5bb34b76c98adee1d7fc00440adeb6a2a8c13
+diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
+index efc73e5aa4f2..307b1a1592a5 100644
+--- a/pkgs/tools/misc/youtube-dl/default.nix
++++ b/pkgs/tools/misc/youtube-dl/default.nix
+@@ -15,11 +15,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
+ 
+   name = "youtube-dl-${version}";
+-  version = "2017.02.04.1";
++  version = "2017.02.16";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "1aqca4mxgdjiv1qfnzqxx6lpwggfxsaahvvs235pyz0j3kywa4nj";
++    sha256 = "21a5014f25d8ad2882999dd8cbf8cc2fd13c42116f5fe7b4781c982421ea59b0";
+   };
+ 
+   buildInputs = [ makeWrapper zip ] ++ optional generateManPage pandoc;
