@@ -1,8 +1,8 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python: get rid of `--prefix PYTHONPATH`
-Date: Wed, 15 Feb 2017 09:04:13 +0000
-Message-ID: <22688.closed.1487149453@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2017 09:04:16 +0000
+Message-ID: <22688.reopened.1487149456@nixpkgs.nixlore.dev>
 In-Reply-To: <22688@nixpkgs.nixlore.dev>
 References: <22688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
