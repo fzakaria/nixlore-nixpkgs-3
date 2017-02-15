@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.02.04.1 -> 2017.02.16
-Date: Wed, 15 Feb 2017 23:03:02 +0000
-Message-ID: <22851.c280169706@nixpkgs.nixlore.dev>
-In-Reply-To: <22851@nixpkgs.nixlore.dev>
-References: <22851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] microsoft_gsl: init at 2017-02-13
+Date: Wed, 15 Feb 2017 23:12:22 +0000
+Message-ID: <22852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22851#issuecomment-280169706
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22852
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@goetzst, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @peti and @asymmetric to be potential reviewers.
+###### Motivation for this change
+
+add the GSL lib from microsoft
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22852
+base-commit: d4e5bb34b76c98adee1d7fc00440adeb6a2a8c13
