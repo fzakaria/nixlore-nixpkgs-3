@@ -1,19 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Wed, 15 Feb 2017 23:44:41 +0000
-Message-ID: <22599.c280179417@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Wed, 15 Feb 2017 23:44:56 +0000
+Message-ID: <22764.rc101413048@nixpkgs.nixlore.dev>
+In-Reply-To: <22764.patch.8f503ce015a1@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev> <22764.patch.8f503ce015a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-280179417
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#discussion_r101413048
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am a bit partial to PRs, but then again I spend an obscene amount of time using git. I guess more than that I like to be able to organized the docs as a whole, so mediawiki's per-page version control is not so nice.
+> diff --git a/nixos/doc/manual/development/replace-modules.xml b/nixos/doc/manual/development/replace-modules.xml
+> @@ -0,0 +1,36 @@
+> [...]
+> +with lib;
+> +
+> +{
+> +  disabledModules = [ "services/databases/postgresql.nix" ];
+> +
+> +  options = {
+> +    services.postgresql.enable = mkOption {
+> +      description = "Replaced option.";
 
----
-
-@grahamc I do think Discourse / other forums are nicer than a mailing list (which is perhaps the more proximate thing Rust replaced with Discourse).
+This example is not working as an option should requires more information to be listed.
