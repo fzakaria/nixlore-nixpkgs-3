@@ -1,15 +1,32 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] girara: 0.2.6 -> 0.2.7
-Date: Wed, 15 Feb 2017 14:13:26 +0000
-Message-ID: <22831.c280020903@nixpkgs.nixlore.dev>
-In-Reply-To: <22831@nixpkgs.nixlore.dev>
-References: <22831@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zathura: 0.3.6 -> 0.3.7
+Date: Wed, 15 Feb 2017 14:17:50 +0000
+Message-ID: <22832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22831#issuecomment-280020903
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22832
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ierton, @k0ral and @micxjo to be potential reviewers.
+###### Motivation for this change
+This release finally fixes the CSS theme errors.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+Note: This needs #22831 merged first.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22832
+base-commit: 21cdf340dbdc6ba5dca4e9dc1532b17d251e77ba
