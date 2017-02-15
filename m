@@ -1,17 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-vnc: 0.6.0 -> 0.7.0
-Date: Wed, 15 Feb 2017 14:29:53 +0000
-Message-ID: <22827.r22011251@nixpkgs.nixlore.dev>
-In-Reply-To: <22827@nixpkgs.nixlore.dev>
-References: <22827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zathura: 0.3.6 -> 0.3.7
+Date: Wed, 15 Feb 2017 14:33:10 +0000
+Message-ID: <22832.rc101289209@nixpkgs.nixlore.dev>
+In-Reply-To: <22832.rc101287604@nixpkgs.nixlore.dev>
+References: <22832@nixpkgs.nixlore.dev> <22832.rc101287604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22827#pullrequestreview-22011251
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22832#discussion_r101289209
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
+> @@ -25,11 +31,12 @@ stdenv.mkDerivation rec {
+> [...]
+> -  ] ++ lib.optional synctexSupport "WITH_SYNCTEX=1";
+> +    (optionalString synctexSupport "WITH_SYNCTEX=1")
+> +  ];
+>  
+>    postInstall = ''
+>      wrapProgram "$out/bin/zathura" \
+> -      --prefix PATH ":" "${lib.makeBinPath [ file ]}" \
+> +      --prefix PATH ":" "${file}/bin" \
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Seems superfluous to me with just one package. Do you want me to revert it?
