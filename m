@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: 0.3.6 -> 0.3.7
-Date: Wed, 15 Feb 2017 14:26:20 +0000
-Message-ID: <22832.r22010334@nixpkgs.nixlore.dev>
-In-Reply-To: <22832@nixpkgs.nixlore.dev>
-References: <22832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Updates for some of my packages
+Date: Wed, 15 Feb 2017 14:28:20 +0000
+Message-ID: <22828.c280024730@nixpkgs.nixlore.dev>
+In-Reply-To: <22828@nixpkgs.nixlore.dev>
+References: <22828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22832#pullrequestreview-22010334
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22828#issuecomment-280024730
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Typo. I fixed and forced-pushed.
