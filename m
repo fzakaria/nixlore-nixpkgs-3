@@ -1,32 +1,15 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: data-pprint jailbreak
-Date: Wed, 15 Feb 2017 14:45:04 +0000
-Message-ID: <22834.patch.d6fdba7f454c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: data-pprint jailbreak
+Date: Wed, 15 Feb 2017 14:45:06 +0000
+Message-ID: <22834.c280029225@nixpkgs.nixlore.dev>
 In-Reply-To: <22834@nixpkgs.nixlore.dev>
 References: <22834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22834/commits/d6fdba7f454c7206c84f494b1af9ae215934a932
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22834#issuecomment-280029225
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 81eff1d42507..5d542728bba8 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -869,6 +869,9 @@ self: super: {
-   # note: the library is unmaintained, no upstream issue
-   dataenc = doJailbreak super.dataenc;
- 
-+  # https://github.com/divipp/ActiveHs-misc/issues/10
-+  data-pprint = doJailbreak super.data-pprint;
-+
-   # horribly outdated (X11 interface changed a lot)
-   sindre = markBroken super.sindre;
- 
+@Profpatsch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @mdorman and @pikajude to be potential reviewers.
