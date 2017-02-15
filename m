@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/filesystems: disallow non-empty fstab fields
-Date: Wed, 15 Feb 2017 12:22:48 +0000
-Message-ID: <22803.merged.1487161368@nixpkgs.nixlore.dev>
-In-Reply-To: <22803@nixpkgs.nixlore.dev>
-References: <22803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghcWithHoogle: fix for ghcjs
+Date: Wed, 15 Feb 2017 12:23:15 +0000
+Message-ID: <22805.c279997288@nixpkgs.nixlore.dev>
+In-Reply-To: <22805@nixpkgs.nixlore.dev>
+References: <22805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22803
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22805#issuecomment-279997288
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91d0260feba50b25b13d1e0dd2705039f75e09a2.
+@peti thanks for the merge! Can we get the fix on 16.09 to please?
