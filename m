@@ -1,17 +1,22 @@
-From: "SuprDewd" <SuprDewd@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase-gui: init at 20170209.17b641d
+Subject: Re: Vulnerability Roundup 22
 Date: Wed, 15 Feb 2017 22:01:26 +0000
-Message-ID: <22777.c280154242@nixpkgs.nixlore.dev>
-In-Reply-To: <22777@nixpkgs.nixlore.dev>
-References: <22777@nixpkgs.nixlore.dev>
+Message-ID: <22826.c280154241@nixpkgs.nixlore.dev>
+In-Reply-To: <22826@nixpkgs.nixlore.dev>
+References: <22826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22777#issuecomment-280154242
-X-GitHub-Login: SuprDewd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22826#issuecomment-280154241
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puffnfresh If `kbfs` is mounted, but the `keybase` service is NOT running, then `keybase-gui` seems to hang. (Basically every operation on `/keybase` seems to hang if `kbfsfuse` doesn't manage to connect to the `keybase` service, at least for me). What do you think about swapping the checks in the wrapper? I.e. first checking that the service is running, and then that the filesystem is mounted.
+>> I guess it is a good idea to hide the vulnerable graphviz_2_0 inside monotoneViz expression, though. Done.
+>@7c6f434c Can you also mention links to commits or PRs?
 
-(I only managed to have a quick peek now, will have better look later.)
+c731738ecc132f450bc1cb0eaad7c1fa232fa299
+
+>It'll help for people like me to quickly checkout how it has been done, without wading through commit logs
+
+What was done: `mv`
