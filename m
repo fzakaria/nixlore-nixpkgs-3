@@ -1,17 +1,30 @@
-From: "rsynnest" <rsynnest@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Default NixOS VM Running Out of Memory
-Date: Wed, 15 Feb 2017 23:32:44 +0000
-Message-ID: <22696.c280176784@nixpkgs.nixlore.dev>
-In-Reply-To: <22696@nixpkgs.nixlore.dev>
-References: <22696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Wed, 15 Feb 2017 23:33:37 +0000
+Message-ID: <22764.rc101411325@nixpkgs.nixlore.dev>
+In-Reply-To: <22764.patch.8f503ce015a1@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev> <22764.patch.8f503ce015a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22696#issuecomment-280176784
-X-GitHub-Login: rsynnest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#discussion_r101411325
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is all well and good, but that is in the section for installing NixOS from scratch. I am referring to the default NixOS VM provided under the [Getting NixOS page](http://nixos.org/nixos/download.html). It would make sense if that VM had swap configured and enabled by default. Or if not, then it would make sense to add the  swap recommendation in the "[Running NIx in a VirtualBox Guest](https://nixos.org/nixos/manual/#sec-instaling-virtualbox-guest)" section of the manual.
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -87,6 +84,16 @@ rec {
+> [...]
+>      in result;
+>  
+> +
+> + /* Filter disabled modules. Modules can be disabled allowing
+> +    their implementation to be replaced. */
+> + filterModules = modules:
+> +   let
+> +     moduleKey = m: if isString m then toString ../nixos/modules + "/" + m else toString m;
 
-I haven't tried the AWS AMIs, but I think the same goes for them.
+`../nixos/modules` suppose that all modules that would be replaced would be in NixOS repository.
+I honestly does not like that because this gives option to NixOS which are not available to others.
+
+This does not support the idea that someone else might want to use the module system for something else, such as NixUP, or extend NixOS with an additional set of default modules.
