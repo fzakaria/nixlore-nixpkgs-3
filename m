@@ -1,39 +1,38 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] http-prompt: 0.8.0 -> 0.9.1
-Date: Wed, 15 Feb 2017 13:31:22 +0000
-Message-ID: <22828.patch.83d09a333667@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] khal: 0.8.4 -> 0.9.2
+Date: Wed, 15 Feb 2017 13:31:23 +0000
+Message-ID: <22828.patch.7620ea63b9ea@nixpkgs.nixlore.dev>
 In-Reply-To: <22828@nixpkgs.nixlore.dev>
 References: <22828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22828/commits/83d09a333667fb379c5180b8dca12125b8f762df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22828/commits/7620ea63b9eacf865271b5842560ec871f84c316
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/http-prompt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/khal/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/http-prompt/default.nix b/pkgs/tools/networking/http-prompt/default.nix
-index 55ba6b9db558..6f2ca8fc5bab 100644
---- a/pkgs/tools/networking/http-prompt/default.nix
-+++ b/pkgs/tools/networking/http-prompt/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, fetchFromGitHub, pythonPackages, httpie }:
+diff --git a/pkgs/applications/misc/khal/default.nix b/pkgs/applications/misc/khal/default.nix
+index 0e93418255e8..8d7eeffad310 100644
+--- a/pkgs/applications/misc/khal/default.nix
++++ b/pkgs/applications/misc/khal/default.nix
+@@ -3,13 +3,12 @@
+ with python3Packages;
  
- pythonPackages.buildPythonApplication rec {
--  version = "0.8.0";
-+  version = "0.9.1";
-   name = "http-prompt";
+ buildPythonApplication rec {
+-  # Reenable tests for 0.9.0, they are broken at the moment: #15981
+-  version = "0.8.4";
++  version = "0.9.2";
+   name = "khal-${version}";
  
-   src = fetchFromGitHub {
-     rev = "v${version}";
-     repo = "http-prompt";
-     owner = "eliangcs";
--    sha256 = "0zvkmdc6mhc5kk7cbrgzxsl8n2d02gnxy1sppm83mhwx6s1dkz30";
-+    sha256 = "0s2syjjz5n7256a4hn8gv3xfr0zd3qqimf4w8l188dbfvx8b8s06";
+   src = fetchurl {
+     url = "mirror://pypi/k/khal/khal-${version}.tar.gz";
+-    sha256 = "03vy4dp9n43w51mwqjjy08dr5nj7wxqnb085visz3j43vzm42p1f";
++    sha256 = "1ryh5c7408w8gpql5s9mkxkvz1ngnds3xm43p7r96ynx8prr9swp";
    };
  
-   propagatedBuildInputs = with pythonPackages; [
+   LC_ALL = "en_US.UTF-8";
