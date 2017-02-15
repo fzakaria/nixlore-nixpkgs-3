@@ -1,17 +1,35 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] syslog-ng: 3.6.2 -> 3.9.1
-Date: Wed, 15 Feb 2017 07:43:51 +0000
-Message-ID: <22752.c279939266@nixpkgs.nixlore.dev>
-In-Reply-To: <22752@nixpkgs.nixlore.dev>
-References: <22752@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: flashplayer: 24.0.0.194 -> 24.0.0.221
+Date: Wed, 15 Feb 2017 07:56:57 +0000
+Message-ID: <22818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22752#issuecomment-279939266
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22818
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz thanks for the refactoring. It looks good!
+###### Motivation for this change
 
-Since I'm now using a local override of syslog-ng I don't care that much anymore if this gets cherry-picked on 16.09. Waiting on 17.03 is fine by me.
+[Critical security fix] - see #22792
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22818
+base-commit: a45821e7a849db511ea4aa1f19040645c3e8d0b3
