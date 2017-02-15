@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Updates for some of my packages
-Date: Wed, 15 Feb 2017 14:05:25 +0000
-Message-ID: <22828.r22005535@nixpkgs.nixlore.dev>
-In-Reply-To: <22828@nixpkgs.nixlore.dev>
-References: <22828@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 22
+Date: Wed, 15 Feb 2017 14:06:41 +0000
+Message-ID: <22826.c280019251@nixpkgs.nixlore.dev>
+In-Reply-To: <22826@nixpkgs.nixlore.dev>
+References: <22826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22828#pullrequestreview-22005535
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22826#issuecomment-280019251
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-according to travis the vdisyncher hash has the wrong size
+Thank you!
