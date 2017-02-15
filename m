@@ -1,19 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Wed, 15 Feb 2017 11:21:48 +0000
-Message-ID: <16654.c279985376@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2017 14:58:19 +0000
+Message-ID: <16654.c280033001@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-279985376
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-280033001
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor 
-
-Yea, what Robin said. Removing the `s` bit when possible is the main idea behind this branch.
-
-You can set before running ping `WRAPPER_DEBUG=1` and it should print some debug info on what caps it sets.
+Thanks for the info.
