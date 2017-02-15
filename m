@@ -1,21 +1,24 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Wed, 15 Feb 2017 19:59:33 +0000
-Message-ID: <16654.c280121640@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2017 22:08:32 +0000
+Message-ID: <16654.c280156042@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-280121640
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-280156042
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, do we squash-merge PRs (or is there a community guideline against that?) That would have at least cleaned it up going into `master`...
+>(And there are many committers -- both good and bad!)
 
-That feedback for general PR hygiene is totally fair and I completely understand the reason, it's painful for me when I have to review PRs that aren't cleaned up or broken into smaller pieces.
+I take offense with the statement that any of the committers can be 
+classified into either of these categories! (well, except Eelco, 
+obviously, he is good by definition)
 
-This PR has seen a lot of churn (the initial PR had a single clean commit that was squashed) and my personal and work life are such that I don't always have the time I want to devote to OSS projects and I was worried I'd lose momentum again if I started juggling multiple PRs and maintaining those PRs against `master`.
+>I think https://github.com/NixOS/hydra/issues/95 is very important. And whatever we need to get to a place where Hydra is more or less a "gateway" for code to enter master branch.
 
-So, I appreciate people's patience with the messy PR and commit history and I'll try to do better next time, free-time and momentum permitting.
+Hm, what will be the live non-gridlocked branch then? Some updates have
+large but rarely used reverse dependencies…
