@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keras: 1.0.3 -> 1.1.1
-Date: Tue, 14 Feb 2017 22:24:00 +0000
-Message-ID: <20798.r21880449@nixpkgs.nixlore.dev>
-In-Reply-To: <20798@nixpkgs.nixlore.dev>
-References: <20798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos-container: support bridge and port forwarding for imperative nixos-container
+Date: Wed, 15 Feb 2017 04:12:47 +0000
+Message-ID: <20869.merged.1487131967@nixpkgs.nixlore.dev>
+In-Reply-To: <20869@nixpkgs.nixlore.dev>
+References: <20869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20798#pullrequestreview-21880449
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20869
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: joachifm <joachifm@users.noreply.github.com>
+Merged into master as b7a24e0a2b540c0598fc3ff4056feb1208ec89f9.
