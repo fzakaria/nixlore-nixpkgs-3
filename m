@@ -1,26 +1,35 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vim_configurable: support managing plugins in "vim packages"
-Date: Wed, 15 Feb 2017 20:00:29 +0000
-Message-ID: <22776.c280121895@nixpkgs.nixlore.dev>
-In-Reply-To: <22776@nixpkgs.nixlore.dev>
-References: <22776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 8.0.0075 -> 8.0.0329
+Date: Wed, 15 Feb 2017 20:05:27 +0000
+Message-ID: <22844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22776#issuecomment-280121895
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22844
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In vim terms, what I've written creates a single package named 'nix'.  Another possible api would expose the concept of multiple packages with arbitrary names.  I don't know what people would use that for, but it could look like this instead:
-```nix
-vim_configurable.customize {
-  vimrcConfig.packages.nixOrWhateverOtherNameYoudLike = with vimPlugins; {
-    start = [ youcompleteme ];
-    opt = [ elm-vim ];
-  };
-```
+###### Motivation for this change
 
-I didn't like the idea of forcing people to come up with package names when they don't seem to matter; once vim is running, packages seem to be transparent, with all of their plugins made available the same way.
+Includes a security fix (v8.0.0322). https://github.com/NixOS/nixpkgs/issues/22826
 
-Maybe `package` is a better attribute name than `packPath` though?  Unless that would lead to confusing vim packages and nix packages.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22844
+base-commit: eda8ee28301f716cf06f3c2496d5d5485edbaa29
