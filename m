@@ -1,27 +1,21 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Replacing modules
-Date: Wed, 15 Feb 2017 23:54:35 +0000
-Message-ID: <22764.rc101414541@nixpkgs.nixlore.dev>
-In-Reply-To: <22764.rc101411325@nixpkgs.nixlore.dev>
-References: <22764@nixpkgs.nixlore.dev> <22764.rc101411325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mesa: 13.0.4 -> 17.0.0
+Date: Wed, 15 Feb 2017 23:55:36 +0000
+Message-ID: <22854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#discussion_r101414541
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22854
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -87,6 +84,16 @@ rec {
-> [...]
->      in result;
->  
-> +
-> + /* Filter disabled modules. Modules can be disabled allowing
-> +    their implementation to be replaced. */
-> + filterModules = modules:
-> +   let
-> +     moduleKey = m: if isString m then toString ../nixos/modules + "/" + m else toString m;
+I guess this is a version bump we'll want to have for 17.03? I don't really know Mesa's versioning scheme.
 
-My point is that I do not understand why NixOS should be any different than any other consumers of the module system.
+I have briefly tested this (by running glmark2) with the new etnaviv driver on ARM and the vc4 driver on Aarch64. Obviously it should still be tested with drivers/hardware that people actually use ;)
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22854
+base-commit: 477b507a4f1dbcc9700c686126c992450b6db6b1
