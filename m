@@ -1,39 +1,39 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] bean-add: 2016-12-02 -> 2017-01-20
-Date: Wed, 15 Feb 2017 13:31:19 +0000
-Message-ID: <22828.patch.87650525ce20@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] buku: 2.7 -> 2.8
+Date: Wed, 15 Feb 2017 13:31:20 +0000
+Message-ID: <22828.patch.1017489b9691@nixpkgs.nixlore.dev>
 In-Reply-To: <22828@nixpkgs.nixlore.dev>
 References: <22828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22828/commits/87650525ce2027698fae192eefd952c84ad98376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22828/commits/1017489b9691792bc338793a66612f8a896eebd1
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/beancount/bean-add.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/buku/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/beancount/bean-add.nix b/pkgs/applications/office/beancount/bean-add.nix
-index 4e73a305ea46..7535b6abf3c7 100644
---- a/pkgs/applications/office/beancount/bean-add.nix
-+++ b/pkgs/applications/office/beancount/bean-add.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, python3Packages }:
+diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+index a0414786ba42..85d8180983e8 100644
+--- a/pkgs/applications/misc/buku/default.nix
++++ b/pkgs/applications/misc/buku/default.nix
+@@ -2,14 +2,14 @@
+ }:
  
- stdenv.mkDerivation rec {
--  name = "bean-add-2016-12-02";
-+  name = "bean-add-2017-01-20";
+ with pythonPackages; buildPythonApplication rec {
+-  version = "2.7";
++  version = "2.8";
+   name = "buku-${version}";
  
    src = fetchFromGitHub {
-     owner = "simon-v";
-     repo = "bean-add";
--    rev = "8038dabf5838c880c8e750c0e65cf0da4faf40b9";
--    sha256 = "016ybq570xicj90x4kxrbxhzdvkjh0d6v3r6s3k3qfzz2c5vwh09";
-+    rev = "752674259fb9512e076ef2048927fb791ad21507";
-+    sha256 = "1ja26dgl2j25873s5nav57pjaqb9rr3mdbmkawajz2gdkk9r7n61";
+     owner = "jarun";
+     repo = "buku";
+     rev = "v${version}";
+-    sha256 = "1hb5283xaz1ll3iv5542i6f9qshrdgg33dg7gvghz0fwdh8i0jbk";
++    sha256 = "1gazvij0072lca0jh84i8mhnaxiwg56hcxmrmk2clxd2x213zyjm";
    };
  
-   propagatedBuildInputs = with python3Packages; [ python ];
+   buildInputs = [
