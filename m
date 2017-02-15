@@ -1,24 +1,17 @@
-From: "kierdavis" <kierdavis@users.noreply.github.com>
+From: "rsynnest" <rsynnest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Drop kdm and kde4 modules
-Date: Wed, 15 Feb 2017 23:27:39 +0000
-Message-ID: <22677.rc101410436@nixpkgs.nixlore.dev>
-In-Reply-To: <22677.patch.b1a05a0865a6@nixpkgs.nixlore.dev>
-References: <22677@nixpkgs.nixlore.dev> <22677.patch.b1a05a0865a6@nixpkgs.nixlore.dev>
+Subject: Re: Default NixOS VM Running Out of Memory
+Date: Wed, 15 Feb 2017 23:32:44 +0000
+Message-ID: <22696.c280176784@nixpkgs.nixlore.dev>
+In-Reply-To: <22696@nixpkgs.nixlore.dev>
+References: <22696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22677#discussion_r101410436
-X-GitHub-Login: kierdavis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22696#issuecomment-280176784
+X-GitHub-Login: rsynnest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/quassel.nix b/nixos/modules/services/networking/quassel.nix
-> @@ -25,12 +25,12 @@ in
->  
->        package = mkOption {
->          type = types.package;
-> -        default = pkgs.kde4.quasselDaemon;
-> -        defaultText = "pkgs.kde4.quasselDaemon";
-> +        default = pkgs.quasselDaemon_qt5;
+That is all well and good, but that is in the section for installing NixOS from scratch. I am referring to the default NixOS VM provided under the [Getting NixOS page](http://nixos.org/nixos/download.html). It would make sense if that VM had swap configured and enabled by default. Or if not, then it would make sense to add the  swap recommendation in the "[Running NIx in a VirtualBox Guest](https://nixos.org/nixos/manual/#sec-instaling-virtualbox-guest)" section of the manual.
 
-I might be missing something here but it doesn't looks like `quasselDaemon_qt5` exists in `all-packages.nix`. I think this should `quasselDaemon` (which is still qt5).
+I haven't tried the AWS AMIs, but I think the same goes for them.
