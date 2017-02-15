@@ -1,27 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zathura: 0.3.6 -> 0.3.7
-Date: Wed, 15 Feb 2017 14:43:00 +0000
-Message-ID: <22832.rc101291486@nixpkgs.nixlore.dev>
-In-Reply-To: <22832.rc101287604@nixpkgs.nixlore.dev>
-References: <22832@nixpkgs.nixlore.dev> <22832.rc101287604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: data-pprint jailbreak
+Date: Wed, 15 Feb 2017 14:45:03 +0000
+Message-ID: <22834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22832#discussion_r101291486
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22834
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/zathura/core/default.nix b/pkgs/applications/misc/zathura/core/default.nix
-> @@ -25,11 +31,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -  ] ++ lib.optional synctexSupport "WITH_SYNCTEX=1";
-> +    (optionalString synctexSupport "WITH_SYNCTEX=1")
-> +  ];
->  
->    postInstall = ''
->      wrapProgram "$out/bin/zathura" \
-> -      --prefix PATH ":" "${lib.makeBinPath [ file ]}" \
-> +      --prefix PATH ":" "${file}/bin" \
+cc @peti
 
-Ok, it makes sense.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22834
+base-commit: 21cdf340dbdc6ba5dca4e9dc1532b17d251e77ba
