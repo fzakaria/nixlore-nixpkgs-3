@@ -1,21 +1,34 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Wed, 15 Feb 2017 17:06:22 +0000
-Message-ID: <22599.c280072101@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vowpalwabbit: init at 8.3.2
+Date: Wed, 15 Feb 2017 17:08:17 +0000
+Message-ID: <22838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-280072101
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22838
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So far I've seen only one argument against having PRs to merge documentation: noone will do it.
+###### Motivation for this change
 
-Our current data says otherwise, we've merged 17000 PRs and 300 are open, most of which are WIP.
 
-For `has:documentation` tag, we merged 66 and the only two left are WIP: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22
+###### Things done
 
-Our current workflow does allow for documentation reviews and it DOES make documentation more high quality. Almost every review spotted some errors with the language if not even wrong information.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22838
+base-commit: aba35a5c2df62876c4835c551ef315c245055088
