@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME3 on master lacks ability to "Log Out"
-Date: Wed, 15 Feb 2017 18:37:24 +0000
-Message-ID: <22820.c280098445@nixpkgs.nixlore.dev>
-In-Reply-To: <22820@nixpkgs.nixlore.dev>
-References: <22820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxPython30: fix on darwin
+Date: Wed, 15 Feb 2017 18:40:21 +0000
+Message-ID: <22814.c280099282@nixpkgs.nixlore.dev>
+In-Reply-To: <22814@nixpkgs.nixlore.dev>
+References: <22814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22820#issuecomment-280098445
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22814#issuecomment-280099282
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try pressing the `Alt` key when the menu is open.
+This has only ~10 reverse dependencies.
