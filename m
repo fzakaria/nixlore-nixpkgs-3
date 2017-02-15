@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/78] Adding setcap-wrapper functionality to Nix
-Date: Wed, 15 Feb 2017 06:57:37 +0000
-Message-ID: <16654.c279932161@nixpkgs.nixlore.dev>
+Date: Wed, 15 Feb 2017 07:22:07 +0000
+Message-ID: <16654.c279935768@nixpkgs.nixlore.dev>
 In-Reply-To: <16654@nixpkgs.nixlore.dev>
 References: <16654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-279932161
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16654#issuecomment-279935768
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ecryptfs tests are failing now: https://hydra.nixos.org/build/48745458/nixlog/1/raw
+There is more breakage due to the list -> attrset change. E.g. in services.atd.
