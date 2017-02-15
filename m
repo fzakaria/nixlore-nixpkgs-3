@@ -1,17 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PostgreSQL cannot be reloaded in place for routine configuration changes
-Date: Tue, 14 Feb 2017 07:02:58 +0000
-Message-ID: <5915.c279624643@nixpkgs.nixlore.dev>
-In-Reply-To: <5915@nixpkgs.nixlore.dev>
-References: <5915@nixpkgs.nixlore.dev>
+Subject: Re: Blank screen after choosing NixOS on LiveCD
+Date: Wed, 15 Feb 2017 00:14:09 +0000
+Message-ID: <5829.c279878343@nixpkgs.nixlore.dev>
+In-Reply-To: <5829@nixpkgs.nixlore.dev>
+References: <5829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5915#issuecomment-279624643
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5829#issuecomment-279878343
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-writing the proper test is blocked by https://github.com/NixOS/nixpkgs/issues/20886, IMO. I'm very slowly working on this front.
+> Use the NixOS image building scripts (on a working linux) to make yourself a bootable USB stick with a config that mostly matches the one we use on the bootable CD. I can go into more detail here if needed, even though I haven't done it myself.
 
-Though, I can reuse your PG test, the only change would be add `imports = [ ./postgresql-reloadable.nix ];`
+I'd love to know how that works.
+
+Actually (offtopic), it'd be really cool if building a custom ISO was the recommended way to install.
