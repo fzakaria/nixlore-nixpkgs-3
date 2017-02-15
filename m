@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspell-dict-ca: init at 2.1.5-1
-Date: Wed, 15 Feb 2017 16:47:45 +0000
-Message-ID: <22825.merged.1487177265@nixpkgs.nixlore.dev>
-In-Reply-To: <22825@nixpkgs.nixlore.dev>
-References: <22825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add option to power up bluetooth controller
+Date: Wed, 15 Feb 2017 16:48:52 +0000
+Message-ID: <22685.c280066595@nixpkgs.nixlore.dev>
+In-Reply-To: <22685@nixpkgs.nixlore.dev>
+References: <22685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22825
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22685#issuecomment-280066595
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d583e013e1892cdda4aa4d7ac009f9f5bc268d16.
+Merge?
