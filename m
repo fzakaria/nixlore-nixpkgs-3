@@ -1,18 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "SuprDewd" <SuprDewd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS taskserver module seems completely broken
-Date: Wed, 15 Feb 2017 21:59:49 +0000
-Message-ID: <22846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keybase-gui: init at 20170209.17b641d
+Date: Wed, 15 Feb 2017 22:01:26 +0000
+Message-ID: <22777.c280154242@nixpkgs.nixlore.dev>
+In-Reply-To: <22777@nixpkgs.nixlore.dev>
+References: <22777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22846
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22777#issuecomment-280154242
+X-GitHub-Login: SuprDewd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have tried to use the NixOS taskserver module from the current `master` branch and I could not make it work, neither using automatically generated certificates nor using manually generated ones. I've found that the NixOS module contains some glaring issues (i.e. attempts at manual keying would not even evaluate), and now I am confused because clearly a lot of thought and effort has gone into this code at some point. So I wonder: is anyone still using this code? Can someone else confirm that this module might be broken? Or am I just doing something wrong?
+@puffnfresh If `kbfs` is mounted, but the `keybase` service is NOT running, then `keybase-gui` seems to hang. (Basically every operation on `/keybase` seems to hang if `kbfsfuse` doesn't manage to connect to the `keybase` service, at least for me). What do you think about swapping the checks in the wrapper? I.e. first checking that the service is running, and then that the filesystem is mounted.
 
-Cc: @ericsagnes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22846
+(I only managed to have a quick peek now, will have better look later.)
