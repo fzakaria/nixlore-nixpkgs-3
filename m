@@ -1,41 +1,40 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Various python
-Date: Thu, 16 Feb 2017 16:42:53 +0000
-Message-ID: <22873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Logbook: 0.11.3 -> 1.0.0
+Date: Thu, 16 Feb 2017 16:42:54 +0000
+Message-ID: <22873.patch.b0115c2fac63@nixpkgs.nixlore.dev>
+In-Reply-To: <22873@nixpkgs.nixlore.dev>
+References: <22873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22873/commits/b0115c2fac63d71eb83108106f2612bb47831497
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Don't merge just yet, running nox-review fails locally so I want to try the `pr` option.
-
-```
-error: while querying the derivation named ‘tex4ht-1.0.2009_06_11_1038’:
-while evaluating the attribute ‘buildPhase’ of the derivation ‘tex4ht-1.0.2009_06_11_1038’ at /home/tom/.nox/nixpkgs/pkgs/tools/typesetting/tex/tex4ht/default.nix:4:3:
-cannot coerce null to a string, at /home/tom/.nox/nixpkgs/pkgs/tools/typesetting/tex/tex4ht/default.nix:15:16
-```
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22873
-base-commit: 6505c6e3df519bbf800f302e9ba14923b9dabee5
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 63fc33ed17eb..6ae7d0c63911 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -28965,14 +28965,14 @@ EOF
+ 
+   Logbook = buildPythonPackage rec {
+     name = "Logbook-${version}";
+-    version = "0.11.3";
++    version = "1.0.0";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/L/Logbook/${name}.tar.gz";
+-      sha256 = "0bchn00jj0y4dmrmqsm29ffcx37g79jcxjihadmgz2aj0z6dbsrc";
++      sha256 = "0whqbx5p0zkf7gmb5ssnsnhm4kn4drd4x7fbhdi8dnxklqajbnl7";
+     };
+ 
+-    buildInputs = [ self.pytest ];
++    buildInputs = [ self.pytest ] ++ optionals (!isPy3k) [ self.mock ];
+ 
+     checkPhase = ''
+       find tests -name \*.pyc -delete
