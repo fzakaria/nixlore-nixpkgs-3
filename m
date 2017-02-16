@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-init NixOS module: fix (I think) race condition with network
-Date: Thu, 16 Feb 2017 20:21:43 +0000
-Message-ID: <22869.c280447817@nixpkgs.nixlore.dev>
-In-Reply-To: <22869@nixpkgs.nixlore.dev>
-References: <22869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript: fix installed library name on darwin
+Date: Thu, 16 Feb 2017 20:44:55 +0000
+Message-ID: <22875.r22357510@nixpkgs.nixlore.dev>
+In-Reply-To: <22875@nixpkgs.nixlore.dev>
+References: <22875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22869#issuecomment-280447817
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22875#pullrequestreview-22357510
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm confused because that test is clearly waiting for `sshd.service` [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/ec2.nix#L101), and I've forced my `nixos-rebuild` service to run `before` (in the `systemd` sense) `sshd.service`, but somehow our `waitForUnit("sshd.service")` passes with no sign of `nixos-rebuild` in the log. Am I misusing/misunderstanding `systemd` unit ordering somehow?
+Approved.
+
+Is there a reason why you added this to the postInstall instead of fixup?
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
