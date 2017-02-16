@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.25 problems
-Date: Thu, 16 Feb 2017 19:38:36 +0000
-Message-ID: <22874.c280435784@nixpkgs.nixlore.dev>
-In-Reply-To: <22874@nixpkgs.nixlore.dev>
-References: <22874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vault: 0.6.4 -> 0.6.5
+Date: Thu, 16 Feb 2017 19:51:02 +0000
+Message-ID: <22881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22874#issuecomment-280435784
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22881
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe the mass breakage is due to glibc adding `getrandom()`.  `man getrandom` claims it's supported since linux-3.17 &ndash; @edolstra: any chance some of Hydra's build slaves running an older kernel?  The ENOSYS errors returned from python would suggest that.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22881
+base-commit: 03024b39b7d4b94724faa1a62f21aed3531bb35a
