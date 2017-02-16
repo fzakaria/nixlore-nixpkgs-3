@@ -1,17 +1,48 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS taskserver module seems completely broken
-Date: Thu, 16 Feb 2017 10:41:13 +0000
-Message-ID: <22846.c280296186@nixpkgs.nixlore.dev>
-In-Reply-To: <22846@nixpkgs.nixlore.dev>
-References: <22846@nixpkgs.nixlore.dev>
+Subject: Mattermost module does not create postgres database anymore
+Date: Thu, 16 Feb 2017 10:53:21 +0000
+Message-ID: <22860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22846#issuecomment-280296186
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22860
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the evaluation error you got when you were manually specify keys?
+## Issue description
+Something changed in the postgres module such that the mattermost module is now broken.
+If you deploy mattermost for the first time, it should set up a postgres database through the ExecStartPre script.  However, this script fails because `psql` cannot connect to the postgres UNIX Domain Socket.  It seems  postgres now listens on tcp instead of unix domain socket.  So the script is not correct anymore
 
-I fixed a few days ago in bfd7fe8ba5b1b3ae5015f23bcb3ccd64bb708836. I've since managed to switch to a NixOS configuration that uses manual keying, but task server won't start in that setup.
+### The Fix:
+Force `psql` to connect to `127.0.0.1`. It will then fallback to TCP connection. this is a hack though it seems...
+
+### Steps to reproduce
+```
+  services.mattermost = {
+    enable = true;
+  };
+
+```
+now run `nixos-rebuild switch`
+
+## Technical details
+
+* System:
+```
+[nixos@arianvp:/]$ nixos-version
+16.09.1536.dc6a857 (Flounder)
+```
+* Nix version: (run `nix-env --version`)
+```
+[nixos@arianvp:/]$ nix-env --version
+nix-env (Nix) 1.11.6
+```
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+```
+[nixos@arianvp:/]$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"16.09.1229.f52eaf4"
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22860
