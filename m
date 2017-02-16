@@ -1,33 +1,38 @@
 From: "Florent Becker" <Florent.Becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] coccinelle: build with caml 4.01
-Date: Thu, 16 Feb 2017 16:01:42 +0000
-Message-ID: <22871.patch.ba993ad506d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/17] ocamlPackages.bitsring: associate ocaml versions with bitstring versions univocally
+Date: Thu, 16 Feb 2017 16:01:43 +0000
+Message-ID: <22871.patch.2a17b75fb1f4@nixpkgs.nixlore.dev>
 In-Reply-To: <22871@nixpkgs.nixlore.dev>
 References: <22871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22871/commits/ba993ad506d50cd4826b5b4e5c8d070d405d3233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22871/commits/2a17b75fb1f41f58901746121214c3eb43e56e63
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/top-level/ocaml-packages.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84d8931c02e6..ce4db54bbc2d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6256,7 +6256,9 @@ with pkgs;
-   # Does not actually depend on Qt 5
-   extra-cmake-modules = qt5.ecmNoHooks;
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index aab1f31d68cf..340ad8ff6cf2 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -53,13 +53,10 @@ let
  
--  coccinelle = callPackage ../development/tools/misc/coccinelle { };
-+  coccinelle = callPackage ../development/tools/misc/coccinelle {
-+    ocamlPackages = ocamlPackages_4_01_0;
-+   };
+     bolt = callPackage ../development/ocaml-modules/bolt { };
  
-   cpptest = callPackage ../development/libraries/cpptest { };
+-    bitstring_2_0_4 = callPackage ../development/ocaml-modules/bitstring/2.0.4.nix { };
+-    bitstring_git   = callPackage ../development/ocaml-modules/bitstring { };
+-
+     bitstring =
+       if lib.versionOlder "4.02" ocaml.version
+-      then bitstring_git
+-      else bitstring_2_0_4;
++      then callPackage ../development/ocaml-modules/bitstring { }
++      else callPackage ../development/ocaml-modules/bitstring/2.0.4.nix { };
+ 
+     camlidl = callPackage ../development/tools/ocaml/camlidl { };
  
