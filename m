@@ -1,31 +1,33 @@
 From: "Florent Becker" <Florent.Becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] monotone-viz: fix build with ocaml 4.02+
-Date: Thu, 16 Feb 2017 16:01:36 +0000
-Message-ID: <22871.patch.47cb2a9f3e43@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] mldonkey: force ocaml 4.01
+Date: Thu, 16 Feb 2017 16:01:37 +0000
+Message-ID: <22871.patch.ad671eaba9a2@nixpkgs.nixlore.dev>
 In-Reply-To: <22871@nixpkgs.nixlore.dev>
 References: <22871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22871/commits/47cb2a9f3e43f004719245563742358fecd07fd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22871/commits/ad671eaba9a2031ceb0b752fa8bd78e7721008ad
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/monotone-viz/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/version-management/monotone-viz/default.nix b/pkgs/applications/version-management/monotone-viz/default.nix
-index 255192a91282..7b8b0598925e 100644
---- a/pkgs/applications/version-management/monotone-viz/default.nix
-+++ b/pkgs/applications/version-management/monotone-viz/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   version = "1.0.2";
-   name = "monotone-viz-${version}";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3dc7fbafe4b..fc85cf0f835f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14214,7 +14214,9 @@ with pkgs;
  
--  buildInputs = [ocaml lablgtk libgnomecanvas glib pkgconfig graphviz_2_0 makeWrapper];
-+  buildInputs = [ocaml lablgtk libgnomecanvas glib pkgconfig graphviz_2_0 makeWrapper camlp4];
-   src = fetchurl {
-     url = "http://oandrieu.nerim.net/monotone-viz/${name}-nolablgtk.tar.gz";
-     sha256 = "1l5x4xqz5g1aaqbc1x80mg0yzkiah9ma9k9mivmn08alkjlakkdk";
+   mjpg-streamer = callPackage ../applications/video/mjpg-streamer { };
+ 
+-  mldonkey = callPackage ../applications/networking/p2p/mldonkey { };
++  mldonkey = callPackage ../applications/networking/p2p/mldonkey {
++    ocaml = ocamlPackages_4_01_0.ocaml;
++  };
+ 
+   MMA = callPackage ../applications/audio/MMA { };
+ 
