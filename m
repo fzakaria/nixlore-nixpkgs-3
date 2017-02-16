@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive-new: fix updmap in combine function
-Date: Tue, 14 Feb 2017 19:10:44 +0000
-Message-ID: <14183.c279804411@nixpkgs.nixlore.dev>
-In-Reply-To: <14183@nixpkgs.nixlore.dev>
-References: <14183@nixpkgs.nixlore.dev>
+Subject: Re: TeXLive: LaTeX document using newtxtext package fails compilation
+Date: Thu, 16 Feb 2017 10:53:55 +0000
+Message-ID: <14157.c280299044@nixpkgs.nixlore.dev>
+In-Reply-To: <14157@nixpkgs.nixlore.dev>
+References: <14157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/14183#issuecomment-279804411
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14157#issuecomment-280299044
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Does this still need to go in? If not, let's close this PR.
+It works now.
