@@ -1,40 +1,44 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Logbook: 0.11.3 -> 1.0.0
-Date: Thu, 16 Feb 2017 16:42:54 +0000
-Message-ID: <22873.patch.b0115c2fac63@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pytables: 3.2.2 -> 3.3.0
+Date: Thu, 16 Feb 2017 16:42:55 +0000
+Message-ID: <22873.patch.5e31a7cca612@nixpkgs.nixlore.dev>
 In-Reply-To: <22873@nixpkgs.nixlore.dev>
 References: <22873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22873/commits/b0115c2fac63d71eb83108106f2612bb47831497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22873/commits/5e31a7cca61286f90571432f6775d6a908361699
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tables/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 63fc33ed17eb..6ae7d0c63911 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -28965,14 +28965,14 @@ EOF
+diff --git a/pkgs/development/python-modules/tables/default.nix b/pkgs/development/python-modules/tables/default.nix
+index 88a39400c77c..e5de7c4e2a42 100644
+--- a/pkgs/development/python-modules/tables/default.nix
++++ b/pkgs/development/python-modules/tables/default.nix
+@@ -1,17 +1,17 @@
+ { stdenv, fetchurl, python, buildPythonPackage
+-, cython, bzip2, lzo, numpy, numexpr, hdf5 }:
++, cython, bzip2, lzo, numpy, numexpr, hdf5, six }:
  
-   Logbook = buildPythonPackage rec {
-     name = "Logbook-${version}";
--    version = "0.11.3";
-+    version = "1.0.0";
+ buildPythonPackage rec {
+-  version = "3.2.2";
++  version = "3.3.0";
+   name = "tables-${version}";
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/L/Logbook/${name}.tar.gz";
--      sha256 = "0bchn00jj0y4dmrmqsm29ffcx37g79jcxjihadmgz2aj0z6dbsrc";
-+      sha256 = "0whqbx5p0zkf7gmb5ssnsnhm4kn4drd4x7fbhdi8dnxklqajbnl7";
-     };
+   src = fetchurl {
+     url = "mirror://pypi/t/tables/${name}.tar.gz";
+-    sha256 = "3564b351a71ec1737b503b001eb7ceae1f65d5d6e3ffe1ea75aafba10f37fa84";
++    sha256 = "0b4211s0zzdmh74k49ss0m9lc2ql2iazq2aa95ams6h45vqcr0w3";
+   };
  
--    buildInputs = [ self.pytest ];
-+    buildInputs = [ self.pytest ] ++ optionals (!isPy3k) [ self.mock ];
+   buildInputs = [ hdf5 cython bzip2 lzo ];
+-  propagatedBuildInputs = [ numpy numexpr ];
++  propagatedBuildInputs = [ numpy numexpr six ];
  
-     checkPhase = ''
-       find tests -name \*.pyc -delete
+   # The setup script complains about missing run-paths, but they are
+   # actually set.
