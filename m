@@ -1,17 +1,41 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openblas: disable static libs
-Date: Thu, 16 Feb 2017 16:36:14 +0000
-Message-ID: <22726.c280383687@nixpkgs.nixlore.dev>
-In-Reply-To: <22726@nixpkgs.nixlore.dev>
-References: <22726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Various python
+Date: Thu, 16 Feb 2017 16:42:53 +0000
+Message-ID: <22873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22726#issuecomment-280383687
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22873
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would a config option be better? We shouldn't have to build statically unless we actually need it.
+###### Motivation for this change
 
-No, but thanks for the thought. I think I just need to vendor this dependency in my own projects anyway; ignore my earlier objection! 😃
+Don't merge just yet, running nox-review fails locally so I want to try the `pr` option.
+
+```
+error: while querying the derivation named ‘tex4ht-1.0.2009_06_11_1038’:
+while evaluating the attribute ‘buildPhase’ of the derivation ‘tex4ht-1.0.2009_06_11_1038’ at /home/tom/.nox/nixpkgs/pkgs/tools/typesetting/tex/tex4ht/default.nix:4:3:
+cannot coerce null to a string, at /home/tom/.nox/nixpkgs/pkgs/tools/typesetting/tex/tex4ht/default.nix:15:16
+```
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22873
+base-commit: 6505c6e3df519bbf800f302e9ba14923b9dabee5
