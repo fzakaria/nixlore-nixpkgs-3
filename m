@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Meta refactor
-Date: Thu, 16 Feb 2017 20:52:26 +0000
-Message-ID: <22277.c280456518@nixpkgs.nixlore.dev>
-In-Reply-To: <22277@nixpkgs.nixlore.dev>
-References: <22277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Use openssl 1.1 by default
+Date: Thu, 16 Feb 2017 23:10:14 +0000
+Message-ID: <22357.c280493914@nixpkgs.nixlore.dev>
+In-Reply-To: <22357@nixpkgs.nixlore.dev>
+References: <22357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#issuecomment-280456518
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22357#issuecomment-280493914
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't got to looking into the nontrivial performance regression.  There have been more pressing matters, even in nixpkgs.
+Retargeting for after 17.03 as too much stuff is breaking and not easily fixable due to openssl being propagated sometimes and stuff (PHP) trying to link to both versions due to dependencies.
+
+I'll merge the version bumps to staging.
