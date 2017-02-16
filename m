@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pygments: 2.1.3 -> 2.2.0
-Date: Thu, 16 Feb 2017 12:34:59 +0000
-Message-ID: <22863.c280319007@nixpkgs.nixlore.dev>
-In-Reply-To: <22863@nixpkgs.nixlore.dev>
-References: <22863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: 1.63.0 (not default)
+Date: Thu, 16 Feb 2017 12:42:41 +0000
+Message-ID: <22839.merged.1487248961@nixpkgs.nixlore.dev>
+In-Reply-To: <22839@nixpkgs.nixlore.dev>
+References: <22839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22863#issuecomment-280319007
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22839
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Merged into master as 52026edf98d06982a4c23491697cba3cffa8c768.
