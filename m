@@ -1,22 +1,19 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] QOwnNotes: init at 17.03.08
-Date: Thu, 16 Feb 2017 09:51:49 +0000
-Message-ID: <22836.c280284582@nixpkgs.nixlore.dev>
-In-Reply-To: <22836@nixpkgs.nixlore.dev>
-References: <22836@nixpkgs.nixlore.dev>
+Subject: Re: Default NixOS VM Running Out of Memory
+Date: Thu, 16 Feb 2017 10:06:03 +0000
+Message-ID: <22696.c280287985@nixpkgs.nixlore.dev>
+In-Reply-To: <22696@nixpkgs.nixlore.dev>
+References: <22696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22836#issuecomment-280284582
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22696#issuecomment-280287985
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The loading of the library `libqminimal.so` is the reason that Qt 5.6.1 loaded from Qt 5.6.2.
-This snippet with wrapQtProgram is not enough to avoid that library from `/nix/store/7...g-system-path/lib/qt5/plugins/platforms/libqminimal.so`.
-```
-  preFixup = ''
-    wrapQtProgram $out/bin/QOwnNotes \
-      --set QT_PLUGIN_PATH "$out/plugins"
-  '';
-```
+@rsynnest a Live CD should not alter the HDD. you can't just automatically create a 1 GB partition on a Windows install.
+
+If you have already a swap partition, you could mount that. Would it be ok to just add some documentation?
+
+You can create a PR for that. Here is the code for the linked page: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/installation/changing-config.xml#L62
