@@ -1,17 +1,35 @@
-From: "SuprDewd" <SuprDewd@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase-gui: init at 20170209.17b641d
-Date: Thu, 16 Feb 2017 12:52:00 +0000
-Message-ID: <22777.c280322332@nixpkgs.nixlore.dev>
-In-Reply-To: <22777@nixpkgs.nixlore.dev>
-References: <22777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbittorrent: 3.3.7 -> 3.3.10
+Date: Thu, 16 Feb 2017 13:12:56 +0000
+Message-ID: <22866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22777#issuecomment-280322332
-X-GitHub-Login: SuprDewd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22866
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM now (even if you don't fix that one comment I had).
+###### Motivation for this change
 
-@puffnfresh @michaelpj I opened #22603 for making such a service. I don't think it needs to be a blocker for this PR, though.
+Update to new version.
+
+[See changes.](https://www.qbittorrent.org/news.php)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22866
+base-commit: 5125ecb2c189ca542a37d9066019005c188b74ed
