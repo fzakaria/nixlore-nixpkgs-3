@@ -1,29 +1,38 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KWin cannot find installed scripts
-Date: Thu, 16 Feb 2017 23:20:43 +0000
-Message-ID: <22886@nixpkgs.nixlore.dev>
+Subject: kubelet service doesn't start
+Date: Thu, 16 Feb 2017 23:35:40 +0000
+Message-ID: <22887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22886
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22887
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Trying to experiment with kubernetes, I used offlinehacker's kubernetes profile from https://github.com/xtruder/nix-profiles/blob/master/profiles/kubernetes.nix. Once kubernetes roles are defined, though, my nixos-rebuild fails:
 
-The `Get New Script...` option for KWin successfully downloads and installs new scripts, but they do not appear in the list of available scripts (so they cannot be enabled).
+```
+starting the following units: docker.socket, kube-dns.service
+the following new units were started: cbr0-netdev.service, network-link-cbr0.service, sys-devices-virtual-net-cbr0.device, sys-subsystem-net-devices-cbr0.device
+warning: the following units failed: kubelet.service, systemd-vconsole-setup.service
 
-### Steps to reproduce
+● kubelet.service - Kubernetes Kubelet Service
+   Loaded: loaded (/nix/store/7hx62rrcb5xzlzhnavf02salm62pkk9w-unit-kubelet.service/kubelet.service; enabled; vendor preset: enabled)
+   Active: failed (Result: exit-code) since Thu 2017-02-16 15:33:16 PST; 26s ago
+  Process: 16413 ExecStartPre=/nix/store/1n692lhqbrnvqdnsmbcy7c5z47hbmxl1-unit-script/bin/kubelet-pre-start (code=exited, status=1/FAILURE)
+      CPU: 15ms
 
-`System Settings > Window Management > KWin Scripts > Get New Script...`
-Choose a script and install it.
+Feb 16 15:33:15 toothless systemd[1]: Starting Kubernetes Kubelet Service...
+Feb 16 15:33:16 toothless kubelet-pre-start[16413]: rm: cannot remove '/opt/cni/bin/*': No such file or directory
+Feb 16 15:33:16 toothless kubelet-pre-start[16413]: ln: target '/opt/cni/bin' is not a directory
+Feb 16 15:33:16 toothless systemd[1]: kubelet.service: Control process exited, code=exited status=1
+Feb 16 15:33:16 toothless systemd[1]: Failed to start Kubernetes Kubelet Service.
+Feb 16 15:33:16 toothless systemd[1]: kubelet.service: Unit entered failed state.
+Feb 16 15:33:16 toothless systemd[1]: kubelet.service: Failed with result 'exit-code'.
+```
 
-## Technical details
-
-* System: 17.03.git.a6099c0a18 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.03.git.a6099c0a18"
+Given the error message, I'm not surprised it failed, though I am surprised that this service could ever be expected to work since /opt doesn't exist.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/22886
+GitHub: https://github.com/NixOS/nixpkgs/issues/22887
