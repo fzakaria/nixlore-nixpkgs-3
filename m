@@ -1,40 +1,31 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Update isync-git, with several other improvements
-Date: Thu, 16 Feb 2017 16:03:33 +0000
-Message-ID: <22872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] isyncUnstable: download over https
+Date: Thu, 16 Feb 2017 16:03:34 +0000
+Message-ID: <22872.patch.21430431466d@nixpkgs.nixlore.dev>
+In-Reply-To: <22872@nixpkgs.nixlore.dev>
+References: <22872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22872/commits/21430431466df7ae54c9ecea7309f940d0a77c93
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Although there has not been an isync release in several years, development continues upstream at a moderate pace, so it is important that we keep our Git-based version up-to-date.
-
-Besides updating the package, I:
-- added myself to the maintainers
-- changed the `src` to download over HTTPS, and
-- added zlib support
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (*Not Applicable*)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/isync/unstable.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22872
-base-commit: a72dc9f3bfc26cf59075fb8e01ac6f3e448793dc
+diff --git a/pkgs/tools/networking/isync/unstable.nix b/pkgs/tools/networking/isync/unstable.nix
+index eae7167f2fed..9408546f6a05 100644
+--- a/pkgs/tools/networking/isync/unstable.nix
++++ b/pkgs/tools/networking/isync/unstable.nix
+@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
+   rev = "46e792";
+ 
+   src = fetchgit {
+-    url = "git://git.code.sf.net/p/isync/isync";
++    url = "https://git.code.sf.net/p/isync/isync";
+     inherit rev;
+     sha256 = "02bm5m3bwpfns7qdwfybyl4fwa146n55v67pdchkhxaqpa4ddws1";
+   };
