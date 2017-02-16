@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 22
-Date: Thu, 16 Feb 2017 10:23:54 +0000
-Message-ID: <22826.c280292208@nixpkgs.nixlore.dev>
-In-Reply-To: <22826@nixpkgs.nixlore.dev>
-References: <22826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: 0.8.6 -> 0.8.7
+Date: Thu, 16 Feb 2017 10:33:12 +0000
+Message-ID: <22859.merged.1487241192@nixpkgs.nixlore.dev>
+In-Reply-To: <22859@nixpkgs.nixlore.dev>
+References: <22859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22826#issuecomment-280292208
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22859
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, by the way, `irssi` update in master is 13a1d38f55829f10db31198ea1923d5168a3043c, stable doesn't need it
+Merged into master as de31599f3f82dcee60b24c68c05258ce80017336.
