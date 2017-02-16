@@ -1,34 +1,52 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] dateutil: 2.5.3 -> 2.6.0
-Date: Thu, 16 Feb 2017 15:54:12 +0000
-Message-ID: <22870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dateutil: change name, and license
+Date: Thu, 16 Feb 2017 15:54:13 +0000
+Message-ID: <22870.patch.88144373a738@nixpkgs.nixlore.dev>
+In-Reply-To: <22870@nixpkgs.nixlore.dev>
+References: <22870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22870/commits/88144373a738fa3a88712cbd11c486c71e834f70
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The dateutil module should be called python-dateutil. Its license is bsd3
+also, use `six` rather than `self.six` as package dependency
 ---
+ pkgs/top-level/python-packages.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22870
-base-commit: 7c9f4ee0325d3d1902d8123a6708a449c2fa3eac
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0bbd7dfaa07b..0474240e249c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5929,20 +5929,22 @@ in {
+   };
+ 
+   dateutil = buildPythonPackage (rec {
+-    name = "dateutil-${version}";
+     version = "2.5.3";
++    pname = "python-dateutil";
++    name = "${pname}-${version}";
+ 
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/python-dateutil/python-${name}.tar.gz";
++    src = fetchPypi {
++      inherit pname version;
+       sha256 = "1v9j9fmf8g911yg6k01xa2db6dx3wv73zkk7fncsj7vagjqgs20l";
+     };
+ 
+-    propagatedBuildInputs = with self; [ self.six ];
++    propagatedBuildInputs = with self; [ six ];
+ 
+     meta = {
+       description = "Powerful extensions to the standard datetime module";
+       homepage = http://pypi.python.org/pypi/python-dateutil;
+-      license = "BSD-style";
++      maintainers = with maintainers; [ vrthra ];
++      license = licenses.bsd3;
+     };
+   });
+ 
