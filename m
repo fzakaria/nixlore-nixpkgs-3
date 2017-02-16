@@ -1,29 +1,18 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Replacing modules
-Date: Wed, 15 Feb 2017 23:58:44 +0000
-Message-ID: <22764.rc101415171@nixpkgs.nixlore.dev>
-In-Reply-To: <22764.rc101411325@nixpkgs.nixlore.dev>
-References: <22764@nixpkgs.nixlore.dev> <22764.rc101411325@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2017 00:03:27 +0000
+Message-ID: <22764.c280183600@nixpkgs.nixlore.dev>
+In-Reply-To: <22764@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#discussion_r101415171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#issuecomment-280183600
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/modules.nix b/lib/modules.nix
-> @@ -87,6 +84,16 @@ rec {
-> [...]
->      in result;
->  
-> +
-> + /* Filter disabled modules. Modules can be disabled allowing
-> +    their implementation to be replaced. */
-> + filterModules = modules:
-> +   let
-> +     moduleKey = m: if isString m then toString ../nixos/modules + "/" + m else toString m;
+@edolstra 
+> The path of the current machine's Nixpkgs tree is available via `config.nixpkgs.path` IIRC.
 
-If you can find a way such that one can move this default path as an argument of the module system instead of as a static string in it, this might be preferable.
-
-An example, even without leaving NixOS, is for sub-modules which are defined in different paths, should we name the complete NixOS module path within NixOS, or just name it as a relative file, as this trick is doing for NixOS modules.
+No, this is not an option, because this code solve the closure of the modules considered for the module system.  So `config.[...]` is doomed to do an infinite recursion.  This can only leave as a special attribute of the module system, and cannot be influenced by any mean by the evaluation of the configuration, like the imports.
