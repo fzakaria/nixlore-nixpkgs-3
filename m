@@ -1,40 +1,37 @@
-From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul-template: 0.18.0 -> 0.18.1
-Date: Thu, 16 Feb 2017 19:06:30 +0000
-Message-ID: <22877.patch.6c8fa6d4a3c8@nixpkgs.nixlore.dev>
-In-Reply-To: <22877@nixpkgs.nixlore.dev>
-References: <22877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.memcached: add missing zlib build dependency
+Date: Thu, 16 Feb 2017 19:10:44 +0000
+Message-ID: <22878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22877/commits/6c8fa6d4a3c85c6a80896b6c0b351a56904bdf76
-X-GitHub-Login: pradeepchhetri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22878
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/consul-template/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/consul-template/default.nix b/pkgs/tools/system/consul-template/default.nix
-index ad7222a67e50..dee99586c318 100644
---- a/pkgs/tools/system/consul-template/default.nix
-+++ b/pkgs/tools/system/consul-template/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "consul-template-${version}";
--  version = "0.18.0";
-+  version = "0.18.1";
-   rev = "v${version}";
- 
-   goPackagePath = "github.com/hashicorp/consul-template";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "hashicorp";
-     repo = "consul-template";
--    sha256 = "1a1r7jwv0d4l8bcjal9chvr871hmw0ljbihgjqasp6gvjg0hfbx6";
-+    sha256 = "0swyhc5smjbp5wql43qhpxrcbg47v89l5icb1s60gszhxizlkk7d";
-   };
- 
-   meta = with stdenv.lib; {
+See Issue #22790 
+
+The memcached extension builds now for php 5.6, 7.0 and 7.1 and tested execution of a simple script with each php version (http://php.net/manual/de/memcached.get.php).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22878
+base-commit: 19a9099eb25795a8caa408f842a5254920157456
