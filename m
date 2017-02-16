@@ -1,34 +1,42 @@
-From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
+From: "Pradeep Chhetri" <pradeep.chhetri89@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wuzz: 2017-02-09 -> 0.1.0
-Date: Thu, 16 Feb 2017 19:32:47 +0000
-Message-ID: <22880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wuzz: 2017-02-09 -> 0.1.0
+Date: Thu, 16 Feb 2017 19:32:48 +0000
+Message-ID: <22880.patch.86cb8d6867ed@nixpkgs.nixlore.dev>
+In-Reply-To: <22880@nixpkgs.nixlore.dev>
+References: <22880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22880/commits/86cb8d6867ed41759f91703169b2779df1a5fb9c
 X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/wuzz/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22880
-base-commit: 03024b39b7d4b94724faa1a62f21aed3531bb35a
+diff --git a/pkgs/tools/networking/wuzz/default.nix b/pkgs/tools/networking/wuzz/default.nix
+index 87b962b9154e..994a6f75d549 100644
+--- a/pkgs/tools/networking/wuzz/default.nix
++++ b/pkgs/tools/networking/wuzz/default.nix
+@@ -2,15 +2,16 @@
+ 
+ buildGoPackage rec {
+   name = "wuzz-${version}";
+-  version = "2017-02-09";
++  version = "0.1.0";
++  rev = "v${version}";
+ 
+   goPackagePath = "https://github.com/asciimoo/wuzz";
+ 
+   src = fetchFromGitHub {
+     owner = "asciimoo";
+     repo = "wuzz";
+-    rev = "dd696dc6e014e08b6042a71dca600356eb3156c2";
+-    sha256 = "0m7jcb6rk0cb3giz1cbfhy3h4nzjl6qrk2k6czhn9267688rznpx";
++    inherit rev;
++    sha256 = "0n55y9dmx4rsccjscvbrgiq2g1qwqxj44lg90589i55b5f7r1ljd";
+   };
+ 
+   goDeps = ./deps.nix;
