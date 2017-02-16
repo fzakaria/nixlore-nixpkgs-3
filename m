@@ -1,13 +1,13 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos: add optional pam_kwallet5 integration
-Date: Thu, 16 Feb 2017 02:33:33 +0000
-Message-ID: <22813.rc101434044@nixpkgs.nixlore.dev>
-In-Reply-To: <22813.patch.463e90273fba@nixpkgs.nixlore.dev>
-References: <22813@nixpkgs.nixlore.dev> <22813.patch.463e90273fba@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2017 02:35:01 +0000
+Message-ID: <22813.rc101434185@nixpkgs.nixlore.dev>
+In-Reply-To: <22813.rc101434044@nixpkgs.nixlore.dev>
+References: <22813@nixpkgs.nixlore.dev> <22813.rc101434044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22813#discussion_r101434044
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22813#discussion_r101434185
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              ${optionalString cfg.enableKwallet
 > +                "auth optional ${pkgs.kde5.kwallet-pam}/lib/security/pam_kwallet5.so auto_start"}
 
-the docs say the `auth optional` bit doesn't need the `auto_start` option: https://wiki.archlinux.org/index.php/KDE_Wallet
+Whoops, you are right.  Fixing.
