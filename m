@@ -1,15 +1,27 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amazon-init NixOS module: fix (I think) race condition with network
-Date: Thu, 16 Feb 2017 15:03:37 +0000
-Message-ID: <22869.c280354844@nixpkgs.nixlore.dev>
-In-Reply-To: <22869@nixpkgs.nixlore.dev>
-References: <22869@nixpkgs.nixlore.dev>
+Date: Thu, 16 Feb 2017 15:04:05 +0000
+Message-ID: <22869.rc101538703@nixpkgs.nixlore.dev>
+In-Reply-To: <22869.patch.b172684c17aa@nixpkgs.nixlore.dev>
+References: <22869@nixpkgs.nixlore.dev> <22869.patch.b172684c17aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22869#issuecomment-280354844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22869#discussion_r101538703
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where does that error message even come from? Perl? I don't recognize it.
+> diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
+> @@ -43,7 +41,18 @@ let
+> [...]
+> +    wantedBy = [ "sshd.service" ];
+> +    after = [ "network-online.target" ];
+> +    requires = [ "network-online.target" ];
+> + 
+> +    restartIfChanged = false;
+> +    unitConfig.X-StopOnRemoval = false;
+> +
+> +    serviceConfig.Type = "oneshot";
+
+Should this have `RemainAfterExit = true`? Might be implicit, I don't remember.
