@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepalived: 1.2.19 -> 1.3.2
-Date: Thu, 16 Feb 2017 22:08:19 +0000
-Message-ID: <22754.c280477769@nixpkgs.nixlore.dev>
-In-Reply-To: <22754@nixpkgs.nixlore.dev>
-References: <22754@nixpkgs.nixlore.dev>
+Subject: Re: NixOS tests fail to run locally with unstable Nix
+Date: Thu, 16 Feb 2017 22:08:20 +0000
+Message-ID: <22868.c280477774@nixpkgs.nixlore.dev>
+In-Reply-To: <22868@nixpkgs.nixlore.dev>
+References: <22868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22754#issuecomment-280477769
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22868#issuecomment-280477774
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like all review comments have been attended to, including the `net_snmp` thing, though github's ui does a poor job of showing that ...
+@globin Yes. My only theory for now is that unstable Nix is to blame...
