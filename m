@@ -1,38 +1,48 @@
 From: "Florent Becker" <Florent.Becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/17] ocamlPackages.bitsring: associate ocaml versions with bitstring versions univocally
-Date: Thu, 16 Feb 2017 16:01:43 +0000
-Message-ID: <22871.patch.2a17b75fb1f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] frama-c: fix compilation with ocaml 4.02+
+Date: Thu, 16 Feb 2017 16:01:44 +0000
+Message-ID: <22871.patch.9d57f1ae9a39@nixpkgs.nixlore.dev>
 In-Reply-To: <22871@nixpkgs.nixlore.dev>
 References: <22871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22871/commits/2a17b75fb1f41f58901746121214c3eb43e56e63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22871/commits/9d57f1ae9a392f7050b5acfa4decc4875caeb07d
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/ocaml-packages.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/tools/analysis/frama-c/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index aab1f31d68cf..340ad8ff6cf2 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -53,13 +53,10 @@ let
+diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
+index a1239c6a1216..14efe29442bc 100644
+--- a/pkgs/development/tools/analysis/frama-c/default.nix
++++ b/pkgs/development/tools/analysis/frama-c/default.nix
+@@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
  
-     bolt = callPackage ../development/ocaml-modules/bolt { };
+   buildInputs = with ocamlPackages; [
+     ncurses ocaml findlib alt-ergo ltl2ba ocamlgraph
+-    lablgtk coq graphviz zarith why3 apron
++    lablgtk coq graphviz zarith why3 apron camlp4
+   ];
  
--    bitstring_2_0_4 = callPackage ../development/ocaml-modules/bitstring/2.0.4.nix { };
--    bitstring_git   = callPackage ../development/ocaml-modules/bitstring { };
--
-     bitstring =
-       if lib.versionOlder "4.02" ocaml.version
--      then bitstring_git
--      else bitstring_2_0_4;
-+      then callPackage ../development/ocaml-modules/bitstring { }
-+      else callPackage ../development/ocaml-modules/bitstring/2.0.4.nix { };
  
-     camlidl = callPackage ../development/tools/ocaml/camlidl { };
+@@ -56,13 +56,15 @@ stdenv.mkDerivation rec {
+   patches = [ ./dynamic.diff ];
+   postPatch = ''
+     # strip absolute paths to /usr/bin
+-    for file in ./configure ./share/Makefile.common ./src/*/configure; do
++    for file in ./configure ./share/Makefile.common ./src/*/configure; do #*/
+       substituteInPlace $file  --replace '/usr/bin/' ""
+     done
  
+     substituteInPlace ./src/plugins/aorai/aorai_register.ml --replace '"ltl2ba' '"${ltl2ba}/bin/ltl2ba'
+ 
+     cd ../why*
++
++    substituteInPlace ./Makefile.in --replace '-warn-error A' '-warn-error A-3'    
+     substituteInPlace ./frama-c-plugin/Makefile --replace 'shell frama-c' "shell $out/bin/frama-c"
+     substituteInPlace ./jc/jc_make.ml --replace ' why-dp '       " $out/bin/why-dp "
+     substituteInPlace ./jc/jc_make.ml --replace "?= why@\n"      "?= $out/bin/why@\n"
