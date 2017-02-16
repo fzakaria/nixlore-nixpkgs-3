@@ -1,15 +1,16 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keybase-gui: init at 20170209.17b641d
-Date: Thu, 16 Feb 2017 10:15:34 +0000
-Message-ID: <22777.c280290261@nixpkgs.nixlore.dev>
-In-Reply-To: <22777@nixpkgs.nixlore.dev>
-References: <22777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] iputils: 20151218 -> 20161105
+Date: Thu, 16 Feb 2017 10:20:14 +0000
+Message-ID: <22822.c280291364@nixpkgs.nixlore.dev>
+In-Reply-To: <22822@nixpkgs.nixlore.dev>
+References: <22822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22777#issuecomment-280290261
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22822#issuecomment-280291364
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about making a service which runs the keybase service and mounts kbfs? Can we make the gui depend on having the service running?
+@globin I thought about that, but this might be a bad idea as the flags are different. Commands might check for the existence of ping6/tracepath6 but break because of incompatible syntax. I would rather want to see `command not found`  in which case the programs can be patched rather then subtle bugs.
+Also when do we want to get rid of these symlinks? There would be no deprecation message.
