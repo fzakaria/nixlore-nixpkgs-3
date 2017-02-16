@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: deprecation, warnRenamed, release constants
-Date: Wed, 15 Feb 2017 00:23:12 +0000
-Message-ID: <19315.c279879923@nixpkgs.nixlore.dev>
-In-Reply-To: <19315@nixpkgs.nixlore.dev>
-References: <19315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Allow access to /dev/net/tun inside containers (port to 16.09)
+Date: Thu, 16 Feb 2017 15:33:12 +0000
+Message-ID: <19523.c280363695@nixpkgs.nixlore.dev>
+In-Reply-To: <19523@nixpkgs.nixlore.dev>
+References: <19523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19315#issuecomment-279879923
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19523#issuecomment-280363695
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat With your changes to `mkDerivation` recently, do you think the things in this PR could work now?
+Sorry I missed this for so long...!
