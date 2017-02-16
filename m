@@ -1,27 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amazon-init NixOS module: fix (I think) race condition with network
-Date: Thu, 16 Feb 2017 15:29:15 +0000
-Message-ID: <22869.rc101545097@nixpkgs.nixlore.dev>
-In-Reply-To: <22869.rc101538703@nixpkgs.nixlore.dev>
-References: <22869@nixpkgs.nixlore.dev> <22869.rc101538703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [WIP] dateutil: 2.5.3 -> 2.6.0
+Date: Thu, 16 Feb 2017 15:54:12 +0000
+Message-ID: <22870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22869#discussion_r101545097
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22870
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/amazon-init.nix b/nixos/modules/virtualisation/amazon-init.nix
-> @@ -43,7 +41,18 @@ let
-> [...]
-> +    wantedBy = [ "sshd.service" ];
-> +    after = [ "network-online.target" ];
-> +    requires = [ "network-online.target" ];
-> + 
-> +    restartIfChanged = false;
-> +    unitConfig.X-StopOnRemoval = false;
-> +
-> +    serviceConfig.Type = "oneshot";
+###### Motivation for this change
 
-Once per boot I think is the most sensible thing. Unclear to me how `RemainAfterExit` will play with the `nixos-rebuild switch` in between, but I guess if the config for this service doesn't change due to `nixos-rebuild switch`, then perhaps `RemainAfterExit` will make a difference?
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22870
+base-commit: 7c9f4ee0325d3d1902d8123a6708a449c2fa3eac
