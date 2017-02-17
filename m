@@ -1,15 +1,27 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build flash for Firefox. Broken URL.
-Date: Fri, 17 Feb 2017 07:24:08 +0000
-Message-ID: <22885.c280574452@nixpkgs.nixlore.dev>
-In-Reply-To: <22885@nixpkgs.nixlore.dev>
-References: <22885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wxPython30: fix on darwin
+Date: Fri, 17 Feb 2017 07:35:02 +0000
+Message-ID: <22814.rc101699409@nixpkgs.nixlore.dev>
+In-Reply-To: <22814.rc101629690@nixpkgs.nixlore.dev>
+References: <22814@nixpkgs.nixlore.dev> <22814.rc101629690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22885#issuecomment-280574452
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22814#discussion_r101699409
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://github.com/NixOS/nixpkgs/pull/22792
+> diff --git a/pkgs/development/python-modules/wxPython/3.0.nix b/pkgs/development/python-modules/wxPython/3.0.nix
+> @@ -27,15 +30,27 @@ buildPythonPackage rec {
+> [...]
+> -  NIX_LDFLAGS = "-lX11 -lgdk-x11-2.0";
+> +  NIX_LDFLAGS = if stdenv.isDarwin then "" else "-lX11 -lgdk-x11-2.0";
+>  
+>    buildPhase = "";
+>  
+>    installPhase = ''
+> -    ${python.interpreter} setup.py install WXPORT=gtk2 NO_HEADERS=1 BUILD_GLCANVAS=${if openglSupport then "1" else "0"} UNICODE=1 --prefix=$out
+> +    ${python.interpreter} setup.py install WXPORT=${if stdenv.isDarwin then "osx_cocoa" else "gtk2"} NO_HEADERS=1 BUILD_GLCANVAS=${if openglSupport then "1" else "0"} UNICODE=1 --prefix=$out
+
+allright
