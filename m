@@ -1,27 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome-4.0: Add optional hicolor-icon-theme for theme support
-Date: Fri, 17 Feb 2017 15:53:25 +0000
-Message-ID: <22888.rc101785011@nixpkgs.nixlore.dev>
-In-Reply-To: <22888.rc101776594@nixpkgs.nixlore.dev>
-References: <22888@nixpkgs.nixlore.dev> <22888.rc101776594@nixpkgs.nixlore.dev>
+Subject: Re: NixOS tests fail to run locally with unstable Nix
+Date: Fri, 17 Feb 2017 15:56:32 +0000
+Message-ID: <22868.c280688070@nixpkgs.nixlore.dev>
+In-Reply-To: <22868@nixpkgs.nixlore.dev>
+References: <22868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101785011
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22868#issuecomment-280688070
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-> @@ -4,11 +4,17 @@
-> [...]
-> +
->  }:
->  
-> +assert enableHicolorTheme -> hicolor_icon_theme !=null;
-> +
->  let
->    version = "4.0";
-> +  available = x: x != null;
-
-@vcunat that is weird, but your right seems I did, but don't remember doing it lol;
+@vcunat I think so too. Maybe I formed my thoughts incorrectly: I wanted to say this should be fixed before the release of Nix/NixOS (still not sure where the bug lies) because otherwise the tests will suddenly break. It's blocker in that sense, not that it's something urgent that's breaking master.
