@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] awesome-4.0: Add optional hicolor-icon-theme for theme support
-Date: Fri, 17 Feb 2017 15:15:43 +0000
-Message-ID: <22888.rc101776594@nixpkgs.nixlore.dev>
-In-Reply-To: <22888.patch.85bb9370949d@nixpkgs.nixlore.dev>
-References: <22888@nixpkgs.nixlore.dev> <22888.patch.85bb9370949d@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2017 15:18:15 +0000
+Message-ID: <22888.rc101777119@nixpkgs.nixlore.dev>
+In-Reply-To: <22888.rc101776594@nixpkgs.nixlore.dev>
+References: <22888@nixpkgs.nixlore.dev> <22888.rc101776594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101776594
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101777119
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    version = "4.0";
 > +  available = x: x != null;
 
-Why add it and not use it?
+I have no idea, I didn't put it there, I barely changed the nix file :)
