@@ -1,15 +1,37 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "armijn" <armijn@localhost.localdomain>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] Merge remote-tracking branch 'upstream/master'
-Date: Fri, 17 Feb 2017 15:32:21 +0000
-Message-ID: <22906.patch.8233f66e91b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] * update to 1.9.0 * use direct download instea of sourceforge mirror which no longer works
+Date: Fri, 17 Feb 2017 15:32:22 +0000
+Message-ID: <22906.patch.63aeba4c659c@nixpkgs.nixlore.dev>
 In-Reply-To: <22906@nixpkgs.nixlore.dev>
 References: <22906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22906/commits/8233f66e91b8202c195b69fe26ca6483a057453c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22906/commits/63aeba4c659c4cb563c8101b2efef3b87265607f
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 8233f66e91b8202c195b69fe26ca6483a057453c is a merge and has no patch of its own.]
+---
+ pkgs/games/scummvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+index 603e0b0e9e4e..29ba75f9aa24 100644
+--- a/pkgs/games/scummvm/default.nix
++++ b/pkgs/games/scummvm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib, mesa }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "scummvm-1.8.0";
++  name = "scummvm-1.9.0";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/scummvm/${name}.tar.bz2";
+-    sha256 = "0f3zgvz886lk9ps0v333aq74vx6grlx68hg14gfaxcvj55g73v01";
++    url = "http://scummvm.org/frs/scummvm/1.9.0/scummvm-1.9.0.tar.bz2";
++    sha256 = "813d7d8a76e3d05b45001d37451368711dadc32899ecf907df1cc7abfb1754d2";
+   };
+   
+   buildInputs = [ SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib mesa ];
