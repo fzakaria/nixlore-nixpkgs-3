@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crack-attack: enable sound support in the crack-attack game.
-Date: Fri, 17 Feb 2017 15:12:04 +0000
-Message-ID: <22905.c280675724@nixpkgs.nixlore.dev>
-In-Reply-To: <22905@nixpkgs.nixlore.dev>
-References: <22905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] KDE 5 packaging instructions
+Date: Fri, 17 Feb 2017 15:15:42 +0000
+Message-ID: <22902.c280676707@nixpkgs.nixlore.dev>
+In-Reply-To: <22902@nixpkgs.nixlore.dev>
+References: <22902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22905#issuecomment-280675724
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22902#issuecomment-280676707
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jsmaniac, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Fuuzetsu, @aske and @globin to be potential reviewers.
+Looks good. Glad that the KDE update process is becoming even smoother.
