@@ -1,36 +1,36 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: 1.15 -> 1.15.1
-Date: Fri, 17 Feb 2017 19:59:18 +0000
-Message-ID: <22907.c280751330@nixpkgs.nixlore.dev>
-In-Reply-To: <22907@nixpkgs.nixlore.dev>
-References: <22907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Hiawatha: Init at 10.5
+Date: Fri, 17 Feb 2017 20:07:22 +0000
+Message-ID: <22916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22907#issuecomment-280751330
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22916
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-test unrestricted2 ... ok
-test with_filename ... ok
-test with_heading ... ok
-test word ... ok
-test with_heading_default ... ok
-
-failures:
-
----- regression_210 stdout ----
-	thread 'regression_210' panicked at '/tmp/nix-build-ripgrep-0.4.0.drv-0/ripgrep-0.4.0-src/target/debug/deps/ripgrep-tests/regression_210/72/foo�bar: Error { repr: Os { code: 84, message: "Invalid or incomplete multibyte or wide character" } }', tests/workdir.rs:261
-note: Run with `RUST_BACKTRACE=1` for a backtrace.
 
 
-failures:
-    regression_210
+###### Motivation for this change
+Add hiawatha to repo
 
-test result: FAILED. 105 passed; 1 failed; 0 ignored; 0 measured
+###### Things done
 
-error: test failed
-builder for ‘/nix/store/znqd0qdndm29nsl2j7h8v5mcjnzw687j-ripgrep-0.4.0.drv’ failed with exit code 101
-```
+- [ x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22916
+base-commit: 10d48574eb7a501db9b6eab0f726db1c07c8e971
