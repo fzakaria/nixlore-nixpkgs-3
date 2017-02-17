@@ -1,19 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: souper -> latest (using LLVM 4.0)
-Date: Fri, 17 Feb 2017 21:44:12 +0000
-Message-ID: <22920.c280774825@nixpkgs.nixlore.dev>
-In-Reply-To: <22920@nixpkgs.nixlore.dev>
-References: <22920@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build xmonad
+Date: Fri, 17 Feb 2017 22:16:03 +0000
+Message-ID: <22919.c280781619@nixpkgs.nixlore.dev>
+In-Reply-To: <22919@nixpkgs.nixlore.dev>
+References: <22919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22920#issuecomment-280774825
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22919#issuecomment-280781619
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing!
-
-Although actually we'll need to actually add LLVM 4.0 first, forgot that wasn't in-tree yet :innocent:.
-Maybe I'll give that a go as well :+1:
-(cc #22630)
+It could be a symptom that there are no plans that satisfy the version constraints declared by the `xmonad-extras` package. If that is the cause, the quick fix is to jailbreak the package.
