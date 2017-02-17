@@ -1,15 +1,34 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix Graylog on NixOS 16.09
-Date: Fri, 17 Feb 2017 21:13:09 +0000
-Message-ID: <22917.merged.1487365989@nixpkgs.nixlore.dev>
-In-Reply-To: <22917@nixpkgs.nixlore.dev>
-References: <22917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.14.1 -> 1.14.3
+Date: Fri, 17 Feb 2017 21:13:51 +0000
+Message-ID: <22918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22917
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22918
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-16.09 as 8a18e1458222326b6942d38746172430e1554d36.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22918
+base-commit: 0a22a8607a4bbfd76735ee314923b4336a752bf4
