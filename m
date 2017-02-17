@@ -1,37 +1,36 @@
 From: "armijn" <armijn@localhost.localdomain>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] * update to 1.9.0 * use direct download instea of sourceforge mirror which no longer works
-Date: Fri, 17 Feb 2017 15:32:22 +0000
-Message-ID: <22906.patch.63aeba4c659c@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] e2fsprogs: 1.43.3 -> 1.43.4
+Date: Fri, 17 Feb 2017 15:32:23 +0000
+Message-ID: <22906.patch.ac62707fe0e3@nixpkgs.nixlore.dev>
 In-Reply-To: <22906@nixpkgs.nixlore.dev>
 References: <22906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22906/commits/63aeba4c659c4cb563c8101b2efef3b87265607f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22906/commits/ac62707fe0e3ccf7630c667973e00a2e4c22cbc7
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/scummvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/filesystems/e2fsprogs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-index 603e0b0e9e4e..29ba75f9aa24 100644
---- a/pkgs/games/scummvm/default.nix
-+++ b/pkgs/games/scummvm/default.nix
+diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
+index 8ff100394494..c44c92efae00 100644
+--- a/pkgs/tools/filesystems/e2fsprogs/default.nix
++++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib, mesa }:
+ { stdenv, fetchurl, pkgconfig, libuuid }:
  
  stdenv.mkDerivation rec {
--  name = "scummvm-1.8.0";
-+  name = "scummvm-1.9.0";
+-  name = "e2fsprogs-1.43.3";
++  name = "e2fsprogs-1.43.4";
  
    src = fetchurl {
--    url = "mirror://sourceforge/scummvm/${name}.tar.bz2";
--    sha256 = "0f3zgvz886lk9ps0v333aq74vx6grlx68hg14gfaxcvj55g73v01";
-+    url = "http://scummvm.org/frs/scummvm/1.9.0/scummvm-1.9.0.tar.bz2";
-+    sha256 = "813d7d8a76e3d05b45001d37451368711dadc32899ecf907df1cc7abfb1754d2";
+     url = "mirror://sourceforge/e2fsprogs/${name}.tar.gz";
+-    sha256 = "09wrn60rlqdgjkmm09yv32zxdjba2pd4ya3704bhywyln2xz33nf";
++    sha256 = "a648a90a513f1b25113c7f981af978b8a19f832b3a32bd10707af3ff682ba66d";
    };
-   
-   buildInputs = [ SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib mesa ];
+ 
+   outputs = [ "bin" "dev" "out" "man" ];
