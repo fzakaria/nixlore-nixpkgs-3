@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kafka: 0.10.1.0 -> 0.10.1.1
-Date: Fri, 17 Feb 2017 10:13:30 +0000
-Message-ID: <22892.merged.1487326410@nixpkgs.nixlore.dev>
-In-Reply-To: <22892@nixpkgs.nixlore.dev>
-References: <22892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Redo DBus configuration
+Date: Fri, 17 Feb 2017 10:14:20 +0000
+Message-ID: <22864.r22460338@nixpkgs.nixlore.dev>
+In-Reply-To: <22864@nixpkgs.nixlore.dev>
+References: <22864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22892
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22864#pullrequestreview-22460338
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9584c9510771f96594b4461e9ea546a75bf59d4.
+This is a neat piece of code, but I am not sure this is worth it. It's a +108 −39 diff that introduces xsl scripts. I think sed is better understood by maintainers.
+
+Anyway, having makeDbusConf at top-level needs to be changed.
