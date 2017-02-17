@@ -1,15 +1,15 @@
-From: "2chilled" <2chilled@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sweethome3d: version compatible with master and 16.09
-Date: Fri, 17 Feb 2017 18:02:58 +0000
-Message-ID: <22909.c280722640@nixpkgs.nixlore.dev>
-In-Reply-To: <22909@nixpkgs.nixlore.dev>
-References: <22909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
+Date: Fri, 17 Feb 2017 18:03:17 +0000
+Message-ID: <22637.c280722705@nixpkgs.nixlore.dev>
+In-Reply-To: <22637@nixpkgs.nixlore.dev>
+References: <22637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22909#issuecomment-280722640
-X-GitHub-Login: 2chilled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-280722705
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice to get this also merged into 16.09
+@mguentner: yes, but like you suggested, I think that should be done in another PR.
