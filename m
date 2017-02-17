@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS isolinux background still uses old logo
-Date: Fri, 17 Feb 2017 14:21:40 +0000
-Message-ID: <22889.c280662223@nixpkgs.nixlore.dev>
-In-Reply-To: <22889@nixpkgs.nixlore.dev>
-References: <22889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
+Date: Fri, 17 Feb 2017 14:37:56 +0000
+Message-ID: <22770.c280666619@nixpkgs.nixlore.dev>
+In-Reply-To: <22770@nixpkgs.nixlore.dev>
+References: <22770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22889#issuecomment-280662223
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#issuecomment-280666619
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is actually the ISOLINUX background only. There's a separate on for GRUB: https://raw.githubusercontent.com/NixOS/nixos-artwork/7ece5356398db14b5513392be4b31f8aedbb85a2/gnome/Gnome_Dark.png
+How's this? da7a46f4b754f28bf602aed4b9e366792773dde0
