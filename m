@@ -1,15 +1,18 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_4_9: version bump and cve patch
-Date: Fri, 17 Feb 2017 18:14:48 +0000
-Message-ID: <22910.c280725475@nixpkgs.nixlore.dev>
-In-Reply-To: <22910@nixpkgs.nixlore.dev>
-References: <22910@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 22
+Date: Fri, 17 Feb 2017 18:16:09 +0000
+Message-ID: <22826.c280725774@nixpkgs.nixlore.dev>
+In-Reply-To: <22826@nixpkgs.nixlore.dev>
+References: <22826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22910#issuecomment-280725475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22826#issuecomment-280725774
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, the only way to get a fix for the cve is to apply the patch from upstream. The issue it addresses doesn't seem all that distressing, however, so not sure if we want to bother with it.
+Opened a PR that addresses the first kernel cve. Note that for the other cve, the lwn page says
+> At this time we understand no trust barrier has been crossed and there is *no security implications* in this flaw.
+
+(emphasis mine)
