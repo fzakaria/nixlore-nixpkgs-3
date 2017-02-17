@@ -1,21 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
-Date: Fri, 17 Feb 2017 00:40:09 +0000
-Message-ID: <22770.c280513136@nixpkgs.nixlore.dev>
-In-Reply-To: <22770@nixpkgs.nixlore.dev>
-References: <22770@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build flash for Firefox. Broken URL.
+Date: Fri, 17 Feb 2017 01:12:22 +0000
+Message-ID: <22885.c280518866@nixpkgs.nixlore.dev>
+In-Reply-To: <22885@nixpkgs.nixlore.dev>
+References: <22885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#issuecomment-280513136
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22885#issuecomment-280518866
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would also shift the makeLibraryPath call into ```let``` but as it doesn't know about ```$out```, the call to patchelf would be:
-
-``` shell
-patchelf --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-         --set-rpath "${libPath}:$out" \
-         "$out/bin/$b"
-```
+Found a working link, I'll just patch it myself
