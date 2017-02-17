@@ -1,15 +1,27 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS tests fail to run locally with unstable Nix
-Date: Fri, 17 Feb 2017 15:49:26 +0000
-Message-ID: <22868.c280686113@nixpkgs.nixlore.dev>
-In-Reply-To: <22868@nixpkgs.nixlore.dev>
-References: <22868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome-4.0: Add optional hicolor-icon-theme for theme support
+Date: Fri, 17 Feb 2017 15:50:49 +0000
+Message-ID: <22888.rc101784402@nixpkgs.nixlore.dev>
+In-Reply-To: <22888.rc101776594@nixpkgs.nixlore.dev>
+References: <22888@nixpkgs.nixlore.dev> <22888.rc101776594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22868#issuecomment-280686113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101784402
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought there was no release imminent precisely because there are still some bugs.
+> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+> @@ -4,11 +4,17 @@
+> [...]
+> +
+>  }:
+>  
+> +assert enableHicolorTheme -> hicolor_icon_theme !=null;
+> +
+>  let
+>    version = "4.0";
+> +  available = x: x != null;
+
+The diff indicated the change was yours, but never mind - now it's gone.
