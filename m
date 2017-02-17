@@ -1,37 +1,15 @@
-From: "armijn" <armijn@localhost.localdomain>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] * update to 1.9.0 * use direct download instea of sourceforge mirror which no longer works
-Date: Fri, 17 Feb 2017 15:32:17 +0000
-Message-ID: <22906.patch.a66ce6b886ae@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] scummvm: 1.8.0 -> 1.9.0
+Date: Fri, 17 Feb 2017 15:32:18 +0000
+Message-ID: <22906.c280681235@nixpkgs.nixlore.dev>
 In-Reply-To: <22906@nixpkgs.nixlore.dev>
 References: <22906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22906/commits/a66ce6b886aea09e12396c09167ffc489966ba38
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22906#issuecomment-280681235
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scummvm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
-index 603e0b0e9e4e..29ba75f9aa24 100644
---- a/pkgs/games/scummvm/default.nix
-+++ b/pkgs/games/scummvm/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib, mesa }:
- 
- stdenv.mkDerivation rec {
--  name = "scummvm-1.8.0";
-+  name = "scummvm-1.9.0";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/scummvm/${name}.tar.bz2";
--    sha256 = "0f3zgvz886lk9ps0v333aq74vx6grlx68hg14gfaxcvj55g73v01";
-+    url = "http://scummvm.org/frs/scummvm/1.9.0/scummvm-1.9.0.tar.bz2";
-+    sha256 = "813d7d8a76e3d05b45001d37451368711dadc32899ecf907df1cc7abfb1754d2";
-   };
-   
-   buildInputs = [ SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib mesa ];
+@armijnhemel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @urv, @globin and @womfoo to be potential reviewers.
