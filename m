@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix mattermost systemd unit
-Date: Fri, 17 Feb 2017 16:43:30 +0000
-Message-ID: <22899.c280701546@nixpkgs.nixlore.dev>
-In-Reply-To: <22899@nixpkgs.nixlore.dev>
-References: <22899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome-4.0: Add optional hicolor-icon-theme for theme support
+Date: Fri, 17 Feb 2017 17:13:59 +0000
+Message-ID: <22888.rc101802695@nixpkgs.nixlore.dev>
+In-Reply-To: <22888.rc101793943@nixpkgs.nixlore.dev>
+References: <22888@nixpkgs.nixlore.dev> <22888.rc101793943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22899#issuecomment-280701546
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101802695
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is not possible.  `-h`  needs  a password to authenticate instead of the current user id that runs the command.  `JoinsNamespaceOf` seems like a better solution. let me try this.
+> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+> @@ -4,28 +4,23 @@
+> [...]
+> +enableHicolorTheme ? false
+> +
+>  }:
+>  
+> -let
+> -  version = "4.0";
+> -in with luaPackages;
+> +assert enableHicolorTheme -> hicolor_icon_theme !=null;
+
+@abbradar I think I did what you wanted me to do, by adding it through ++ optional
