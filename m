@@ -1,27 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome-4.0: Add optional hicolor-icon-theme for theme support
-Date: Fri, 17 Feb 2017 17:13:59 +0000
-Message-ID: <22888.rc101802695@nixpkgs.nixlore.dev>
-In-Reply-To: <22888.rc101793943@nixpkgs.nixlore.dev>
-References: <22888@nixpkgs.nixlore.dev> <22888.rc101793943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: fix build on macOS
+Date: Fri, 17 Feb 2017 17:21:40 +0000
+Message-ID: <22848.c280711946@nixpkgs.nixlore.dev>
+In-Reply-To: <22848@nixpkgs.nixlore.dev>
+References: <22848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101802695
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22848#issuecomment-280711946
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-> @@ -4,28 +4,23 @@
-> [...]
-> +enableHicolorTheme ? false
-> +
->  }:
->  
-> -let
-> -  version = "4.0";
-> -in with luaPackages;
-> +assert enableHicolorTheme -> hicolor_icon_theme !=null;
-
-@abbradar I think I did what you wanted me to do, by adding it through ++ optional
+@loskutov also with other packages?
