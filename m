@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
-Date: Fri, 17 Feb 2017 14:37:56 +0000
-Message-ID: <22770.c280666619@nixpkgs.nixlore.dev>
-In-Reply-To: <22770@nixpkgs.nixlore.dev>
-References: <22770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: fix build on macOS
+Date: Fri, 17 Feb 2017 14:40:06 +0000
+Message-ID: <22848.c280667173@nixpkgs.nixlore.dev>
+In-Reply-To: <22848@nixpkgs.nixlore.dev>
+References: <22848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#issuecomment-280666619
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22848#issuecomment-280667173
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How's this? da7a46f4b754f28bf602aed4b9e366792773dde0
+@loskutov can you also test with `build-use-sandbox`?
