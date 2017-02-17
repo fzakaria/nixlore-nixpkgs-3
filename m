@@ -1,26 +1,23 @@
 From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Add nixos test for radicale
-Date: Fri, 17 Feb 2017 09:07:04 +0000
-Message-ID: <22683.rc101714005@nixpkgs.nixlore.dev>
-In-Reply-To: <22683.patch.8f4d77850927@nixpkgs.nixlore.dev>
-References: <22683@nixpkgs.nixlore.dev> <22683.patch.8f4d77850927@nixpkgs.nixlore.dev>
+Date: Fri, 17 Feb 2017 09:08:31 +0000
+Message-ID: <22683.rc101714345@nixpkgs.nixlore.dev>
+In-Reply-To: <22683.patch.0168e48186bd@nixpkgs.nixlore.dev>
+References: <22683@nixpkgs.nixlore.dev> <22683.patch.0168e48186bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22683#discussion_r101714005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22683#discussion_r101714345
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
-> @@ -9,13 +9,7 @@ pythonPackages.buildPythonApplication rec {
->      sha256 = "1c5lv8qca21mndkx350wxv34qypqh6gb4rhzms4anr642clq3jg2";
->    };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8622,7 +8622,7 @@ in {
+>        sha256 = "1z27wdxs5rj5xhhqfzvzn3yg682irkxw6dcs5jj7mcf97psk8gd8";
+>      };
 >  
-> -  propagatedBuildInputs = [
-> -    pythonPackages.flup
-> -    pythonPackages.ldap
-> -    pythonPackages.sqlalchemy
-> -  ];
+> -    buildInputs = with self; [ nose pybcrypt];
+> +    propagatedBuildInputs = with self; [ nose bcrypt ];
 
-You probably should keep them for python2 in order not to break existing configs
+Is there a reason why you moved it from `buildInputs` to `propagatedBuildInputs` ?
