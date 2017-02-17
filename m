@@ -1,23 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "thufschmitt" <thufschmitt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: python: pandas 0.17.1 broken on darwin (sandbox)
-Date: Tue, 14 Feb 2017 10:08:26 +0000
-Message-ID: <11623.c279663920@nixpkgs.nixlore.dev>
-In-Reply-To: <11623@nixpkgs.nixlore.dev>
-References: <11623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve user added to nix-daemon allowed users
+Date: Fri, 17 Feb 2017 18:39:16 +0000
+Message-ID: <11784.c280731411@nixpkgs.nixlore.dev>
+In-Reply-To: <11784@nixpkgs.nixlore.dev>
+References: <11784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11623#issuecomment-279663920
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11784#issuecomment-280731411
+X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test states:
-
-```
-  if sys.platform == 'win32':
-            pytest.skip(
-                "skipping on win platforms as locale not available")
-```
-
-Perhaps we can just skip this test in nixpkgs too?
+(triage) can this be closed ?
