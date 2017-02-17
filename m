@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "loskutov" <loskutov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
-Date: Fri, 17 Feb 2017 18:03:17 +0000
-Message-ID: <22637.c280722705@nixpkgs.nixlore.dev>
-In-Reply-To: <22637@nixpkgs.nixlore.dev>
-References: <22637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpgme: fix build on macOS
+Date: Fri, 17 Feb 2017 18:04:11 +0000
+Message-ID: <22848.c280722921@nixpkgs.nixlore.dev>
+In-Reply-To: <22848@nixpkgs.nixlore.dev>
+References: <22848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-280722705
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22848#issuecomment-280722921
+X-GitHub-Login: loskutov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mguentner: yes, but like you suggested, I think that should be done in another PR.
+@davidak looks so: https://botbot.me/freenode/nixos/msg/78950081/
