@@ -1,15 +1,27 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] KDE 5 packaging instructions
-Date: Fri, 17 Feb 2017 15:15:42 +0000
-Message-ID: <22902.c280676707@nixpkgs.nixlore.dev>
-In-Reply-To: <22902@nixpkgs.nixlore.dev>
-References: <22902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awesome-4.0: Add optional hicolor-icon-theme for theme support
+Date: Fri, 17 Feb 2017 15:15:43 +0000
+Message-ID: <22888.rc101776594@nixpkgs.nixlore.dev>
+In-Reply-To: <22888.patch.85bb9370949d@nixpkgs.nixlore.dev>
+References: <22888@nixpkgs.nixlore.dev> <22888.patch.85bb9370949d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22902#issuecomment-280676707
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22888#discussion_r101776594
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good. Glad that the KDE update process is becoming even smoother.
+> diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+> @@ -4,11 +4,17 @@
+> [...]
+> +
+>  }:
+>  
+> +assert enableHicolorTheme -> hicolor_icon_theme !=null;
+> +
+>  let
+>    version = "4.0";
+> +  available = x: x != null;
+
+Why add it and not use it?
