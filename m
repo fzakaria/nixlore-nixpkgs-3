@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-bind-exporter: init at 20161221
-Date: Sat, 18 Feb 2017 12:44:07 +0000
-Message-ID: <22939.c280843331@nixpkgs.nixlore.dev>
-In-Reply-To: <22939@nixpkgs.nixlore.dev>
-References: <22939@nixpkgs.nixlore.dev>
+Subject: Re: steam fails to start on unstable
+Date: Sat, 18 Feb 2017 12:45:39 +0000
+Message-ID: <22811.c280843415@nixpkgs.nixlore.dev>
+In-Reply-To: <22811@nixpkgs.nixlore.dev>
+References: <22811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22939#issuecomment-280843331
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22811#issuecomment-280843415
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the commit message. Thanks!
+also you can delete `~/.steam`, dunno if that helps. i deleted both directories the few times steam broke.
