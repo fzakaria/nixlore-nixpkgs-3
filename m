@@ -1,19 +1,29 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worker: Added version to name; removed = with pkgs;
-Date: Sat, 18 Feb 2017 18:47:05 +0000
-Message-ID: <22949.rc101899609@nixpkgs.nixlore.dev>
-In-Reply-To: <22949.rc101899354@nixpkgs.nixlore.dev>
-References: <22949@nixpkgs.nixlore.dev> <22949.rc101899354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Revert_"haskell:_add_nix-specific_fixes_for_various?= =?utf-8?q?_packages_in_stack=E2=80=A6?=
+Date: Sat, 18 Feb 2017 18:51:38 +0000
+Message-ID: <22950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22949#discussion_r101899609
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22950
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/worker/default.nix b/pkgs/applications/misc/worker/default.nix
-> @@ -1,15 +1,15 @@
-> -{pkgs, stdenv, xorg, fetchurl }:
+…age"
 
-Done and also capitalized in description(didn't originally notice)
+This reverts commit 17c5ca9018619d819c48e25add78f47d7d575611.
+
+This commit causes an evaluation error due to infinite recursion, which can be
+tested by running:
+```
+$ nix-env -f . -qa \* --meta --xml --drv-path --show-trace > /dev/null
+```
+
+---
+
+@bennofs Please submit a new pull request when you have corrected this error.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22950
+base-commit: 32560d26998fb593d512ac8dce0946486bb299f1
