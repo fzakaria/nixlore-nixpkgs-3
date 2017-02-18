@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.samba: add enableNmbd and enableWinbindd options
-Date: Sat, 18 Feb 2017 16:29:13 +0000
-Message-ID: <22908.c280856476@nixpkgs.nixlore.dev>
-In-Reply-To: <22908@nixpkgs.nixlore.dev>
-References: <22908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add setup-hook to fix darwin frameworks
+Date: Sat, 18 Feb 2017 16:51:47 +0000
+Message-ID: <22571.c280857999@nixpkgs.nixlore.dev>
+In-Reply-To: <22571@nixpkgs.nixlore.dev>
+References: <22571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22908#issuecomment-280856476
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22571#issuecomment-280857999
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+I've tried to apply this in the context of pygtk, tryton and xournal, without success. Think that I would have to apply it in the dependencies of them, but then it's kind of the same as making CF impure for everything.
+
+Starting to think that the wrapper approach for applications on a case by case base is probably the best we can do at the moment.
