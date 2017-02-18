@@ -1,17 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs: allow packages to be marked insecure (reverted)
-Date: Sat, 18 Feb 2017 15:00:58 +0000
-Message-ID: <22890.r22639361@nixpkgs.nixlore.dev>
-In-Reply-To: <22890@nixpkgs.nixlore.dev>
-References: <22890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpd avahi support & slight refactoring of module
+Date: Sat, 18 Feb 2017 15:03:17 +0000
+Message-ID: <22855.merged.1487430197@nixpkgs.nixlore.dev>
+In-Reply-To: <22855@nixpkgs.nixlore.dev>
+References: <22855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22890#pullrequestreview-22639361
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22855
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+Merged into master as 2b0469c48f3211425ed06ae3ee5f257f97d9753c.
