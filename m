@@ -1,47 +1,63 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ocaml-uri: 1.9.1 -> 1.9.2
-Date: Sat, 18 Feb 2017 22:01:38 +0000
-Message-ID: <22967.patch.20dfde28143b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] async_ssl: init at 113.33.03
+Date: Sat, 18 Feb 2017 22:01:39 +0000
+Message-ID: <22967.patch.1603033fbcc6@nixpkgs.nixlore.dev>
 In-Reply-To: <22967@nixpkgs.nixlore.dev>
 References: <22967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967/commits/20dfde28143b1c51f6539bd3a85378e1bee2057e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967/commits/1603033fbcc67efd88b90c3c6b2ec4dd16109c28
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/uri/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../ocaml-modules/janestreet/async_ssl.nix       | 16 ++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix                | 10 +++++++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/ocaml-modules/janestreet/async_ssl.nix
 
-diff --git a/pkgs/development/ocaml-modules/uri/default.nix b/pkgs/development/ocaml-modules/uri/default.nix
-index a6335274f737..c4a2ec09db89 100644
---- a/pkgs/development/ocaml-modules/uri/default.nix
-+++ b/pkgs/development/ocaml-modules/uri/default.nix
-@@ -1,19 +1,19 @@
--{ stdenv, fetchzip, ocaml, findlib, re, sexplib_p4, stringext, ounit }:
-+{ stdenv, fetchzip, ocaml, findlib, re, sexplib, stringext, ounit, ppx_sexp_conv }:
+diff --git a/pkgs/development/ocaml-modules/janestreet/async_ssl.nix b/pkgs/development/ocaml-modules/janestreet/async_ssl.nix
+new file mode 100644
+index 000000000000..fc549ce13223
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/janestreet/async_ssl.nix
+@@ -0,0 +1,16 @@
++{stdenv, buildOcamlJane, fetchurl, async, ctypes, openssl }:
++
++buildOcamlJane rec {
++  name = "async_ssl";
++  version = "113.33.03";
++  hash = "1f0sprdkhr1wlf4lg3yrbhgpbpx3hw696xnki6v8przhs2z10xsq";
++  buildInputs = [ openssl ];
++  propagatedBuildInputs = [ async ctypes ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/janestreet/async_ssl;
++    description = "Async wrappers for ssl";
++    license = licenses.asl20;
++    maintainers = [ maintainers.sternenseemann ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 615268e3778e..33019c873a61 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -36,7 +36,15 @@ let
  
- assert stdenv.lib.versionAtLeast (stdenv.lib.getVersion ocaml) "4";
+     async_shell = callPackage ../development/ocaml-modules/async_shell { };
  
--let version = "1.9.1"; in
-+let version = "1.9.2"; in
+-    async_ssl = callPackage ../development/ocaml-modules/async_ssl { };
++    async_ssl_p4 =
++      if lib.versionOlder "4.02" ocaml.version
++      then callPackage ../development/ocaml-modules/async_ssl { }
++      else null;
++
++    async_ssl =
++      if lib.versionOlder "4.02" ocaml.version
++      then callPackage ../development/ocaml-modules/janestreet/async_ssl.nix {}
++      else async_ssl_p4;
  
- stdenv.mkDerivation {
-   name = "ocaml-uri-${version}";
+     async_unix_p4 = callPackage ../development/ocaml-modules/async_unix { };
  
-   src = fetchzip {
-     url = "https://github.com/mirage/ocaml-uri/archive/v${version}.tar.gz";
--    sha256 = "0v3jxqgyi4kj92r3x83rszfpnvvzy9lyb913basch4q64yka3w85";
-+    sha256 = "137pg8j654x7r0d1664iy2zp3l82nki1kkh921lwdrwc5qqdl6jx";
-   };
- 
--  buildInputs = [ ocaml findlib ounit ];
--  propagatedBuildInputs = [ re sexplib_p4 stringext ];
-+  buildInputs = [ ocaml findlib ounit ppx_sexp_conv ];
-+  propagatedBuildInputs = [ re sexplib stringext ];
- 
-   configurePhase = "ocaml setup.ml -configure --prefix $out --enable-tests";
-   buildPhase = ''
