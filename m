@@ -1,15 +1,15 @@
-From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marathon: 1.3.6 -> 1.4.1
-Date: Sat, 18 Feb 2017 12:53:57 +0000
-Message-ID: <22935.c280843823@nixpkgs.nixlore.dev>
-In-Reply-To: <22935@nixpkgs.nixlore.dev>
-References: <22935@nixpkgs.nixlore.dev>
+Subject: Re: xmonad.enableContribAndExtras fails with xmonad 0.13 upgrade
+Date: Sat, 18 Feb 2017 13:01:11 +0000
+Message-ID: <22940.c280844206@nixpkgs.nixlore.dev>
+In-Reply-To: <22940@nixpkgs.nixlore.dev>
+References: <22940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22935#issuecomment-280843823
-X-GitHub-Login: pradeepchhetri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22940#issuecomment-280844206
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am having a look at it. Thanks.
+Should be fixed by https://github.com/NixOS/nixpkgs/commit/d26ac6afa4cd264b6c8613a28ff09ca87eff45ee, which has yet to hit the channel.
