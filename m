@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tdimiduk" <tdimiduk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-angstrom: init at 0.3.0
-Date: Sat, 18 Feb 2017 13:12:00 +0000
-Message-ID: <22921.rc101892790@nixpkgs.nixlore.dev>
-In-Reply-To: <22921.patch.6809c9319d5b@nixpkgs.nixlore.dev>
-References: <22921@nixpkgs.nixlore.dev> <22921.patch.6809c9319d5b@nixpkgs.nixlore.dev>
+Subject: Re: xmonad.enableContribAndExtras fails with xmonad 0.13 upgrade
+Date: Sat, 18 Feb 2017 13:13:36 +0000
+Message-ID: <22940.c280844833@nixpkgs.nixlore.dev>
+In-Reply-To: <22940@nixpkgs.nixlore.dev>
+References: <22940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22921#discussion_r101892790
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22940#issuecomment-280844833
+X-GitHub-Login: tdimiduk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/angstrom/default.nix b/pkgs/development/ocaml-modules/angstrom/default.nix
-> @@ -0,0 +1,25 @@
-> +{ stdenv, fetchFromGitHub, ocaml, cstruct, ocplib-endian, result, findlib, ocaml_oasis }:
-
-Done!
+Ah, good, I didn't know how to jailbreak (or if it would work) and so was starting in on a patch to add an option to use only contrib (since I don't use anything out of extras), but I guess that isn't needed now.
