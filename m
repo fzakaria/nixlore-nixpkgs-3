@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
-Date: Sat, 18 Feb 2017 07:30:24 +0000
-Message-ID: <22698.c280828582@nixpkgs.nixlore.dev>
-In-Reply-To: <22698@nixpkgs.nixlore.dev>
-References: <22698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix byobu, closes #14443
+Date: Sat, 18 Feb 2017 07:50:54 +0000
+Message-ID: <22774.c280829503@nixpkgs.nixlore.dev>
+In-Reply-To: <22774@nixpkgs.nixlore.dev>
+References: <22774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#issuecomment-280828582
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22774#issuecomment-280829503
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, you discussed this already.  Note that it's **the new** digikam5 that's reported as failing.
+What is `${BYOBU_PYTHON}` , where is it set? If it hasn't been fixed during building it will remain open for impurities. Its funny actually, wrapping a wrapper :)
+
+Edit:
+
+Indeed, that is why `python.withPackages` won't work. That will only work when a reference is created e.g. because a shebang is patched.
+
+So, if you use `--set PYTHONPATH` you need to make sure as well that it uses a pure Python, and therefore you should add `python` to `PATH`. (or `pythonEnv` and discard `--set PYTHONPATH`).
