@@ -1,23 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wrapPython: fix for paths with spaces
-Date: Sat, 18 Feb 2017 22:43:26 +0000
-Message-ID: <22962.rc101904365@nixpkgs.nixlore.dev>
-In-Reply-To: <22962.rc101903575@nixpkgs.nixlore.dev>
-References: <22962@nixpkgs.nixlore.dev> <22962.rc101903575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustPackages: 2017-01-27 -> 2017-02-19
+Date: Sat, 18 Feb 2017 22:46:00 +0000
+Message-ID: <22968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22962#discussion_r101904365
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22968
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-> @@ -47,7 +47,7 @@ wrapPythonProgramsIn() {
->      buildPythonPath "$pythonPath"
->  
->      # Find all regular files in the output directory that are executable.
-> -    for f in $(find "$dir" -type f -perm -0100); do
-> +    find "$dir" -type f -perm -0100 | while read f; do
+###### Motivation for this change
 
-A good idea! Done.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22968
+base-commit: 9326a89910434f96b3af4dd7758614e0143735e2
