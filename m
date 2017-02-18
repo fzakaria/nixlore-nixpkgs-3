@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'mail' from mailutils hardcodes /usr/sbin/sendmail
-Date: Thu, 16 Feb 2017 21:21:04 +0000
-Message-ID: <21008.c280464451@nixpkgs.nixlore.dev>
-In-Reply-To: <21008@nixpkgs.nixlore.dev>
-References: <21008@nixpkgs.nixlore.dev>
+Subject: Re: `haskellPackages.gi-webkit2` doesn't build due to wrong javascriptcore dependency
+Date: Sat, 18 Feb 2017 03:27:14 +0000
+Message-ID: <20739.c280818188@nixpkgs.nixlore.dev>
+In-Reply-To: <20739@nixpkgs.nixlore.dev>
+References: <20739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21008#issuecomment-280464451
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20739#issuecomment-280818188
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mogria: I'd go for $PATH lookup at runtime.
+Can you make this into a PR without changing the name of the package? Using `overrideCabal super.gi-webkit2 ...`
