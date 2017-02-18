@@ -1,19 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build xmonad
-Date: Sat, 18 Feb 2017 02:07:11 +0000
-Message-ID: <22919.c280813185@nixpkgs.nixlore.dev>
-In-Reply-To: <22919@nixpkgs.nixlore.dev>
-References: <22919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Jailbreak extras to allow xmonad 0.13
+Date: Sat, 18 Feb 2017 02:16:48 +0000
+Message-ID: <22927.c280813905@nixpkgs.nixlore.dev>
+In-Reply-To: <22927@nixpkgs.nixlore.dev>
+References: <22927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22919#issuecomment-280813185
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22927#issuecomment-280813905
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've filed PR #22927 and contacted "The Daniels" from the Hackage maintainers information:
-
-"Hello, "The Daniels!"
-
-The xmonad-extras package on Hackage has too restrictive boundaries to build properly with xmonad 0.13. Can you fix this?"
+@srhb Turns out there is an upstream issue about this already: https://github.com/xmonad/xmonad-extras/issues/3 Would you mind adding a reference to it in your PR, similar to the other entries there?
