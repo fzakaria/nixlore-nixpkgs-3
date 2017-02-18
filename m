@@ -1,60 +1,45 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix byobu, closes #14443
-Date: Sat, 18 Feb 2017 05:08:27 +0000
-Message-ID: <22774.c280822637@nixpkgs.nixlore.dev>
-In-Reply-To: <22774@nixpkgs.nixlore.dev>
-References: <22774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netpbm: 10.70.0 -> 10.73.07
+Date: Sat, 18 Feb 2017 05:39:34 +0000
+Message-ID: <22931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22774#issuecomment-280822637
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22931
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin sure, I'll clean it up after we finish making it work well.
+###### Motivation for this change
 
-@FRidh I tried using your `newt` branch. It doesn't seem to work with byobu-config and I think I know why roughly:
-```
- ryantm@home1 ~/p/nixpkgs (byobu)$ NIX_PATH=nixpkgs=. nix-shell --pure -p byobu                                                                                                                                     
+#22826 
 
-[nix-shell:~/p/nixpkgs]$ byobu -v
-/nix/store/g896qmsijwdg56046kbwxd5spa9j4j6g-byobu-5.115/bin/byobu: line 49: locale: command not found
-byobu version 5.115
-tmux: need UTF-8 locale (LC_CTYPE) but have ANSI_X3.4-1968
+netpbm comes in 3 flavours (in addition to master):
 
-[nix-shell:~/p/nixpkgs]$ byobu-config
+- advanced
+- stable
+- super_stable
 
-[nix-shell:~/p/nixpkgs]$ exit
-ryantm@home1 ~/p/nixpkgs (byobu)$ NIX_PATH=nixpkgs=. nix-shell  -p byobu
+The version we are currently carrying was released on the stable channel but is badly out of date.
 
-[nix-shell:~/p/nixpkgs]$ byobu-config
-ERROR: Could not import the python snack module
+Because this depends on libxml2 which has an issue pending, I'm not merging yet to avoid having to rebuild it twice.
 
-[nix-shell:~/p/nixpkgs]$ cat `which byobu-config`
-#!/nix/store/b3hnjqy2py1hbh364i6jj6jmh9ajm79l-bash-4.4-p5/bin/sh -e
-#
-#    byobu-config - interactive byobu configuration wrapper script
-#    Copyright (C) 2013-2014 Dustin Kirkland
-#
-#    Authors: Dustin Kirkland <kirkland@byobu.org>
-#
-#    This program is free software: you can redistribute it and/or modify
-#    it under the terms of the GNU General Public License as published by
-#    the Free Software Foundation, version 3 of the License.
-#
-#    This program is distributed in the hope that it will be useful,
-#    but WITHOUT ANY WARRANTY; without even the implied warranty of
-#    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-#    GNU General Public License for more details.
-#
-#    You should have received a copy of the GNU General Public License
-#    along with this program.  If not, see <http://www.gnu.org/licenses/>.
+###### Things done
 
-PKG="byobu"
-[ -z "${BYOBU_PREFIX}" ] && export BYOBU_PREFIX="/nix/store/g896qmsijwdg56046kbwxd5spa9j4j6g-byobu-5.115" || export BYOBU_PREFIX
-. "${BYOBU_PREFIX}/lib/${PKG}/include/common"
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-${BYOBU_PYTHON} "${BYOBU_PREFIX}/lib/${PKG}/include/config.py"
-```
-In an impure shell, byobu-config seems to be discovering my system python install and snack isn't there of course. When I use a pure shell, it finds the correct python environment and works! (Maybe this is why python.withPackages (ps: [newt]) didn't work for us before?)
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22931
+base-commit: 134772e7d6d401f2f234cbd1454588feabc9f180
