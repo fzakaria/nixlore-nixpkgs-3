@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Jailbreak extras to allow xmonad 0.13
-Date: Sat, 18 Feb 2017 02:06:05 +0000
-Message-ID: <22927.c280813108@nixpkgs.nixlore.dev>
-In-Reply-To: <22927@nixpkgs.nixlore.dev>
-References: <22927@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build xmonad
+Date: Sat, 18 Feb 2017 02:07:11 +0000
+Message-ID: <22919.c280813185@nixpkgs.nixlore.dev>
+In-Reply-To: <22919@nixpkgs.nixlore.dev>
+References: <22919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22927#issuecomment-280813108
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22919#issuecomment-280813185
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @mdorman and @pikajude to be potential reviewers.
+I've filed PR #22927 and contacted "The Daniels" from the Hackage maintainers information:
+
+"Hello, "The Daniels!"
+
+The xmonad-extras package on Hackage has too restrictive boundaries to build properly with xmonad 0.13. Can you fix this?"
