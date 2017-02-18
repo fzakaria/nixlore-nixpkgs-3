@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Intercal: a little fix
-Date: Fri, 17 Feb 2017 23:25:25 +0000
-Message-ID: <22244.c280794370@nixpkgs.nixlore.dev>
-In-Reply-To: <22244@nixpkgs.nixlore.dev>
-References: <22244@nixpkgs.nixlore.dev>
+Subject: Re: Xmonad: Fix ManageDocks bug
+Date: Sat, 18 Feb 2017 03:18:28 +0000
+Message-ID: <22380.c280817706@nixpkgs.nixlore.dev>
+In-Reply-To: <22380@nixpkgs.nixlore.dev>
+References: <22380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22244#issuecomment-280794370
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22380#issuecomment-280817706
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In time!
+XMonad 0.13 is shipped since 5d3bb96f622 -- does that close this issue?
