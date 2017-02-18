@@ -1,15 +1,15 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Sat, 18 Feb 2017 16:23:08 +0000
-Message-ID: <22789.c280856071@nixpkgs.nixlore.dev>
-In-Reply-To: <22789@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.samba: add enableNmbd and enableWinbindd options
+Date: Sat, 18 Feb 2017 16:29:07 +0000
+Message-ID: <22908.merged.1487435347@nixpkgs.nixlore.dev>
+In-Reply-To: <22908@nixpkgs.nixlore.dev>
+References: <22908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-280856071
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22908
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've addressed all of the issues you pointed out, @FRidh. `pki-core` doesn't have any tests for Python. All `nss` tests are now being run, but for one of them, an SSL server is started on port 1234, and I'm not sure what NixOS' policies are on tests like that.
+Merged into master as f78f207f1775fbf37c67e546b77ba206c107da36.
