@@ -1,63 +1,57 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] async_ssl: init at 113.33.03
-Date: Sat, 18 Feb 2017 22:01:39 +0000
-Message-ID: <22967.patch.1603033fbcc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ocaml-ipaddr: 2.6.1 -> 2.7.2
+Date: Sat, 18 Feb 2017 22:01:40 +0000
+Message-ID: <22967.patch.b7c431aa730c@nixpkgs.nixlore.dev>
 In-Reply-To: <22967@nixpkgs.nixlore.dev>
 References: <22967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967/commits/1603033fbcc67efd88b90c3c6b2ec4dd16109c28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967/commits/b7c431aa730c79a26f47f062b595e3ac3c46ba2c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/janestreet/async_ssl.nix       | 16 ++++++++++++++++
- pkgs/top-level/ocaml-packages.nix                | 10 +++++++++-
- 2 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/ocaml-modules/janestreet/async_ssl.nix
+ .../ocaml-modules/ipaddr/default.nix          | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/async_ssl.nix b/pkgs/development/ocaml-modules/janestreet/async_ssl.nix
-new file mode 100644
-index 000000000000..fc549ce13223
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/janestreet/async_ssl.nix
-@@ -0,0 +1,16 @@
-+{stdenv, buildOcamlJane, fetchurl, async, ctypes, openssl }:
-+
-+buildOcamlJane rec {
-+  name = "async_ssl";
-+  version = "113.33.03";
-+  hash = "1f0sprdkhr1wlf4lg3yrbhgpbpx3hw696xnki6v8przhs2z10xsq";
-+  buildInputs = [ openssl ];
-+  propagatedBuildInputs = [ async ctypes ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/janestreet/async_ssl;
-+    description = "Async wrappers for ssl";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.sternenseemann ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 615268e3778e..33019c873a61 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -36,7 +36,15 @@ let
+diff --git a/pkgs/development/ocaml-modules/ipaddr/default.nix b/pkgs/development/ocaml-modules/ipaddr/default.nix
+index cdc273d6ecfd..0b561ab6d695 100644
+--- a/pkgs/development/ocaml-modules/ipaddr/default.nix
++++ b/pkgs/development/ocaml-modules/ipaddr/default.nix
+@@ -1,27 +1,19 @@
+-{stdenv, buildOcaml, fetchurl, sexplib_p4}:
++{ stdenv, buildOcaml, fetchurl, ocamlbuild, findlib
++, topkg, sexplib, ppx_sexp_conv, opam }:
  
-     async_shell = callPackage ../development/ocaml-modules/async_shell { };
+ buildOcaml rec {
+   name = "ipaddr";
+-  version = "2.6.1";
++  version = "2.7.2";
  
--    async_ssl = callPackage ../development/ocaml-modules/async_ssl { };
-+    async_ssl_p4 =
-+      if lib.versionOlder "4.02" ocaml.version
-+      then callPackage ../development/ocaml-modules/async_ssl { }
-+      else null;
-+
-+    async_ssl =
-+      if lib.versionOlder "4.02" ocaml.version
-+      then callPackage ../development/ocaml-modules/janestreet/async_ssl.nix {}
-+      else async_ssl_p4;
+   src = fetchurl {
+     url = "https://github.com/mirage/ocaml-ipaddr/archive/${version}.tar.gz";
+-    sha256 = "7051013d8f58abff433187d70cd7ddd7a6b49a6fbe6cad1893f571f65b8ed3d0";
++    sha256 = "0mnjw1xjr8vyn5x1nnbbxfxhs77znwrkz8c144w47zk2pc3xrh9d";
+   };
  
-     async_unix_p4 = callPackage ../development/ocaml-modules/async_unix { };
+-  propagatedBuildInputs = [ sexplib_p4 ];
++  buildInputs = [ findlib ocamlbuild topkg ppx_sexp_conv opam ];
++  propagatedBuildInputs = [ sexplib ];
  
+-  configurePhase = ''
+-   ocaml setup.ml -configure --prefix $out
+-  '';
+-
+-  buildPhase =  ''
+-  make build
+-  '';
+-
+-  installPhase =  ''
+-  make install
+-  '';
++  inherit (topkg) buildPhase installPhase;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/mirage/ocaml-ipaddr;
