@@ -1,17 +1,37 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build xmonad
-Date: Sat, 18 Feb 2017 01:26:07 +0000
-Message-ID: <22919.c280809716@nixpkgs.nixlore.dev>
-In-Reply-To: <22919@nixpkgs.nixlore.dev>
-References: <22919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] youtube-dl: 2017.02.16 -> 2017.02.17
+Date: Sat, 18 Feb 2017 01:27:27 +0000
+Message-ID: <22926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22919#issuecomment-280809716
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22926
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> xmonad >=0.10 && <0.13,
+###### Motivation for this change
 
-Rules out using this with xmonad 0.13. You can try a jailbreak and hope for the best, upper bounds are sometimes too conservative.
+Update to most recent version.
+
+Also, some cosmetic changes (again).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22926
+base-commit: 19a302f6f6fef39b466e66a5fabf99e62363bf05
