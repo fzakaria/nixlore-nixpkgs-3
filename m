@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 22
-Date: Sat, 18 Feb 2017 03:31:34 +0000
-Message-ID: <22826.c280818415@nixpkgs.nixlore.dev>
-In-Reply-To: <22826@nixpkgs.nixlore.dev>
-References: <22826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: build -fresh as well
+Date: Sat, 18 Feb 2017 03:47:49 +0000
+Message-ID: <22619.c280819225@nixpkgs.nixlore.dev>
+In-Reply-To: <22619@nixpkgs.nixlore.dev>
+References: <22619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22826#issuecomment-280818415
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22619#issuecomment-280819225
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg can you backport calibre?
+@7c6f434c, whose call would it be to make concerning building both versions?
