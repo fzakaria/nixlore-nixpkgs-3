@@ -1,56 +1,59 @@
 From: "sternenseemann" <git@lukasepple.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] ocaml-conduit: 0.8.3 -> 0.14.5
-Date: Sat, 18 Feb 2017 22:01:41 +0000
-Message-ID: <22967.patch.c462aadd4ba1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] ocaml-cohttp: 0.19.3 -> 0.21.0
+Date: Sat, 18 Feb 2017 22:01:42 +0000
+Message-ID: <22967.patch.cb41129e976e@nixpkgs.nixlore.dev>
 In-Reply-To: <22967@nixpkgs.nixlore.dev>
 References: <22967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967/commits/c462aadd4ba1a3921eabba4b34a9b144cf698581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967/commits/cb41129e976ee5d187616ce45db5042b93bb7eb8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/conduit/default.nix         | 21 +++++++++++--------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ .../ocaml-modules/cohttp/default.nix          | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/conduit/default.nix b/pkgs/development/ocaml-modules/conduit/default.nix
-index afe44ea0a7f6..32367670d9d6 100644
---- a/pkgs/development/ocaml-modules/conduit/default.nix
-+++ b/pkgs/development/ocaml-modules/conduit/default.nix
-@@ -1,21 +1,24 @@
--{ stdenv, buildOcaml, fetchurl, ocaml, sexplib_p4, stringext, uri, cstruct, ipaddr
--, asyncSupport ? stdenv.lib.versionAtLeast ocaml.version "4.02"
--, async_p4 ? null, async_ssl_p4 ? null, lwt ? null
-+{ stdenv, buildOcaml, fetchurl, ocaml, sexplib, stringext, uri, cstruct, ipaddr
-+, ppx_driver, ppx_sexp_conv, ppx_optcomp, logs
+diff --git a/pkgs/development/ocaml-modules/cohttp/default.nix b/pkgs/development/ocaml-modules/cohttp/default.nix
+index 5a22e37d8213..ee9abdf9cd2b 100644
+--- a/pkgs/development/ocaml-modules/cohttp/default.nix
++++ b/pkgs/development/ocaml-modules/cohttp/default.nix
+@@ -1,25 +1,28 @@
+-{ stdenv, buildOcaml, fetchurl, ocaml, cmdliner, re, uri, fieldslib_p4
+-, sexplib_p4, conduit , stringext, base64, magic-mime, ounit, alcotest
++{ stdenv, buildOcaml, fetchurl, ocaml, findlib, cmdliner, re, uri, fieldslib
++, sexplib, conduit, stringext, base64, magic-mime, ounit, alcotest
+ , asyncSupport ? stdenv.lib.versionAtLeast ocaml.version "4.02"
+-, lwt ? null, async_p4 ? null, async_ssl_p4 ? null
 +, lwt ? null, async ? null, async_ssl ? null
  }:
  
-+assert stdenv.lib.versionAtLeast ocaml.version "4.02.3";
-+
  buildOcaml rec {
-   name = "conduit";
--  version = "0.8.3";
-+  version = "0.14.5";
+   name = "cohttp";
+-  version = "0.19.3";
++  version = "0.21.0";
+ 
+   minimumSupportedOcamlVersion = "4.01";
  
    src = fetchurl {
-     url = "https://github.com/mirage/ocaml-conduit/archive/v${version}.tar.gz";
--    sha256 = "5cf1a46aa0254345e5143feebe6b54bdef96314e9987f44e69f24618d620faa1";
-+    sha256 = "0vzqhck064v4cg3asa1db77qays5zpwwd43q5xqvnrjqq0rs7aq0";
+     url = "https://github.com/mirage/ocaml-cohttp/archive/v${version}.tar.gz";
+-    sha256 = "1nrzpd4h52c1hnzcgsz462676saj9zss708ng001h54dglk8i1iv";
++    sha256 = "09n45x5z2zb2f6nqa03fk056dbbvc5z5hk4yjk435ks7zhfbrqk5";
    };
  
--  propagatedBuildInputs = [ sexplib_p4 stringext uri cstruct ipaddr ];
--  buildInputs = stdenv.lib.optional (lwt != null) lwt
--             ++ stdenv.lib.optional (asyncSupport && async_p4 != null) async_p4
--             ++ stdenv.lib.optional (asyncSupport && async_ssl_p4 != null) async_ssl_p4;
-+  buildInputs = [ ppx_sexp_conv ppx_driver ppx_optcomp ];
-+  propagatedBuildInputs = [ sexplib stringext uri cstruct ipaddr logs ]
-+                 ++ stdenv.lib.optional (async != null) async_ssl
-+                 ++ stdenv.lib.optional (async_ssl != null) async
-+                 ++ stdenv.lib.optional (lwt != null) lwt;
+-  buildInputs = [ alcotest cmdliner conduit magic-mime ounit lwt ]
+-  ++ stdenv.lib.optionals asyncSupport [ async_p4 async_ssl_p4 ];
+-  propagatedBuildInputs = [ re stringext uri fieldslib_p4 sexplib_p4 base64 ];
++  buildInputs = [ alcotest findlib cmdliner conduit magic-mime ounit ];
++  propagatedBuildInputs = [ re stringext uri fieldslib sexplib base64 ]
++    ++ stdenv.lib.optionals (asyncSupport && async != null && async_ssl != null) [ async async_ssl ]
++    ++ stdenv.lib.optionals (lwt != null) [ lwt ];
+ 
+   buildFlags = "PREFIX=$(out)";
++  doCheck = true;
++  checkTarget = "test";
  
    meta = with stdenv.lib; {
-     homepage = https://github.com/mirage/ocaml-conduit;
+     homepage = https://github.com/mirage/ocaml-cohttp;
