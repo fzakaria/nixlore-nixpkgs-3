@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocaml-angstrom: init at 0.3.0
-Date: Sat, 18 Feb 2017 09:21:12 +0000
-Message-ID: <22921.c280833519@nixpkgs.nixlore.dev>
-In-Reply-To: <22921@nixpkgs.nixlore.dev>
-References: <22921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] KDE: update frameworks and applications
+Date: Sat, 18 Feb 2017 09:45:52 +0000
+Message-ID: <22698.c280834665@nixpkgs.nixlore.dev>
+In-Reply-To: <22698@nixpkgs.nixlore.dev>
+References: <22698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22921#issuecomment-280833519
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22698#issuecomment-280834665
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl Thanks for your review! I have fixed your points.
+Huh, I actually tried `digikam5` after merging this. I'll investigate.
