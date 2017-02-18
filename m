@@ -1,18 +1,15 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Updated Calligra for KDE 5
-Date: Sat, 18 Feb 2017 20:52:06 +0000
-Message-ID: <22966@nixpkgs.nixlore.dev>
+Subject: Re: Linux kbuild incompatible with "nix-shell -p qt5.full"
+Date: Sat, 18 Feb 2017 20:53:55 +0000
+Message-ID: <22945.c280874213@nixpkgs.nixlore.dev>
+In-Reply-To: <22945@nixpkgs.nixlore.dev>
+References: <22945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22945#issuecomment-280874213
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Calligra has been [updated](http://calligra.org) for KDE 5, but retaining the older KDE 4-based package obstructs removal of its dependencies.
-
-Attn. @urkud @Phreedom @ebzzry
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22966
+I suspect this is a problem with the pkgconfig file we ship with Qt.
