@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trytond: init at 4.2.1
-Date: Sat, 18 Feb 2017 15:38:22 +0000
-Message-ID: <22944.c280853065@nixpkgs.nixlore.dev>
-In-Reply-To: <22944@nixpkgs.nixlore.dev>
-References: <22944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add a function to filter sources by regular expressions.
+Date: Sat, 18 Feb 2017 15:51:07 +0000
+Message-ID: <22912.c280853914@nixpkgs.nixlore.dev>
+In-Reply-To: <22912@nixpkgs.nixlore.dev>
+References: <22912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22944#issuecomment-280853065
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22912#issuecomment-280853914
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johbo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+I did put parenthesis around the individual regexes so that the | from users didn't clash. Although I agree that speed isn't a big priority now.
