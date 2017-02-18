@@ -1,15 +1,33 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: build -fresh as well
-Date: Sat, 18 Feb 2017 03:47:49 +0000
-Message-ID: <22619.c280819225@nixpkgs.nixlore.dev>
-In-Reply-To: <22619@nixpkgs.nixlore.dev>
-References: <22619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-gflags: 2.0 -> 3.1.1
+Date: Sat, 18 Feb 2017 03:47:56 +0000
+Message-ID: <22928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22619#issuecomment-280819225
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22928
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c, whose call would it be to make concerning building both versions?
+###### Motivation for this change
+
+So many bugfixes.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22928
+base-commit: 33bf23bbcaabdbba5227a8dbecfca02f74cea90d
