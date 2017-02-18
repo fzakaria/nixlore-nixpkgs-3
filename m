@@ -1,15 +1,18 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmq: v4.2.0 -> v4.2.2
-Date: Sat, 18 Feb 2017 20:10:42 +0000
-Message-ID: <22960.c280871441@nixpkgs.nixlore.dev>
-In-Reply-To: <22960@nixpkgs.nixlore.dev>
-References: <22960@nixpkgs.nixlore.dev>
+Subject: Update KTikZ for KDE 5
+Date: Sat, 18 Feb 2017 20:12:32 +0000
+Message-ID: <22961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22960#issuecomment-280871441
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22961
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rushmorem, thanks for your PR! By analyzing the history of the files in this pull request, we identified @tdimiduk, @fpletz and @wkennington to be potential reviewers.
+KtikZ development continues [upstream](https://github.com/fhackenberger/ktikz), but retaining the older KDE 4-based package obstructs removal of its dependencies.
+
+Attn. @layus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/22961
