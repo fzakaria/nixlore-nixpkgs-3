@@ -1,15 +1,39 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub module: add extraInitrd option
-Date: Sat, 18 Feb 2017 22:50:11 +0000
-Message-ID: <22969.c280881188@nixpkgs.nixlore.dev>
-In-Reply-To: <22969@nixpkgs.nixlore.dev>
-References: <22969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] LLVM 4.0 rc2
+Date: Sat, 18 Feb 2017 22:51:07 +0000
+Message-ID: <22970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22969#issuecomment-280881188
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22970
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @wkennington and @obadz to be potential reviewers.
+###### Motivation for this change
+
+LLVM 4.0 is coming out soon, see https://github.com/NixOS/nixpkgs/issues/22630.
+
+This adds LLVM 4.0 rc2 as a step towards support for LLVM 4.0 once it's released.
+
+LLD is also included as it's now included in the LLVM release testing process.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22970
+base-commit: 183eeb3c0fdac8de3146aedaa6028b474f96db6f
