@@ -1,28 +1,34 @@
-From: "outergod" <outergod@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Sat, 18 Feb 2017 10:43:56 +0000
-Message-ID: <22789.rc101890482@nixpkgs.nixlore.dev>
-In-Reply-To: <22789.rc101083551@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev> <22789.rc101083551@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kafka: 0.8.2.1 -> 0.8.2.2
+Date: Sat, 18 Feb 2017 11:01:34 +0000
+Message-ID: <22934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#discussion_r101890482
-X-GitHub-Login: outergod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22934
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -32131,6 +32131,128 @@ EOF
-> [...]
-> +      mv pki-core.spec ${upstreamName}/specs/
-> +    '';
-> +
-> +    sourceRoot = upstreamName;
-> +
-> +    preBuild = ''
-> +      cd base/common/python
-> +      unset SOURCE_DATE_EPOCH
+###### Motivation for this change
 
-Please see
-https://nixos.org/releases/nixpkgs/nixpkgs-17.03pre91272.7e273d9/manual/#python-setup.py-bdist_wheel-cannot-create-.whl
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22934
+base-commit: db9509767434c29bd83adf455c4d7a98cb1ca8b0
