@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2017.02.16 -> 2017.02.17
-Date: Sat, 18 Feb 2017 01:27:30 +0000
-Message-ID: <22926.c280809848@nixpkgs.nixlore.dev>
-In-Reply-To: <22926@nixpkgs.nixlore.dev>
-References: <22926@nixpkgs.nixlore.dev>
+Subject: Re: Cannot build xmonad
+Date: Sat, 18 Feb 2017 01:38:45 +0000
+Message-ID: <22919.c280810953@nixpkgs.nixlore.dev>
+In-Reply-To: <22919@nixpkgs.nixlore.dev>
+References: <22919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22926#issuecomment-280809848
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22919#issuecomment-280810953
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @asymmetric and @FRidh to be potential reviewers.
+Why did this suddenly happen? Simply a newer version of XMonad from Hackage?
