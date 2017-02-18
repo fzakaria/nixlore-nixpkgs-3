@@ -1,54 +1,98 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grub module: add extraInitrd option
-Date: Sat, 18 Feb 2017 22:50:09 +0000
-Message-ID: <22969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grub module: add extraInitrd option
+Date: Sat, 18 Feb 2017 22:50:10 +0000
+Message-ID: <22969.patch.9ed2846e046d@nixpkgs.nixlore.dev>
+In-Reply-To: <22969@nixpkgs.nixlore.dev>
+References: <22969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22969/commits/9ed2846e046db0a896145fdee64f22e810a92c90
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds a NixOS option which enables to configure grub to give the kernel a second ,additional initramfs.
-
-My use case is the following:
-I have a LUKS encrypted root filesystem, and no /boot partition. Grub asks me a passphrase to open /, read its configuration in /boot and then loads the kernel.
-The initramfs then asks me the same passphrase a second time to mount /.
-The solution is to create a LUKS keyfile, readable by root only, and put it in the initramfs so that stage1 doesn't need the passphrase anymore. But because of issue #8 one cannot but secret files in the store and thus in the initramfs.
-So I have a second, static initramfs in `/boot/custom_initramfs/initramfs.gz`, readable by root only, and containing only the keyfile `/key` and the following setup:
-```
-boot.loader.grub = {
-...
-enableCryptodisk=true;
-extraInitrd=/boot/custom_initramfs/initramfs.gz;
-};  
-boot.initrd.luks.devices = [ { 
-...
-keyFile="/key";
-} ];
-
-```
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-Only tested on grub2, although the syntax should be the same with grub1.
+ nixos/modules/system/boot/loader/grub/grub.nix    | 15 ++++++++++++++-
+ .../system/boot/loader/grub/install-grub.pl       | 14 ++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/22969
-base-commit: 184f574283cb97548de609bc7af5a28434dfd0d6
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index 23b970186a39..5ab2d0775518 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -54,7 +54,7 @@ let
+       inherit (efi) canTouchEfiVariables;
+       inherit (cfg)
+         version extraConfig extraPerEntryConfig extraEntries forceInstall useOSProber
+-        extraEntriesBeforeNixOS extraPrepareConfig configurationLimit copyKernels
++        extraEntriesBeforeNixOS extraPrepareConfig extraInitrd configurationLimit copyKernels
+         default fsIdentifier efiSupport efiInstallAsRemovable gfxmodeEfi gfxmodeBios;
+       path = (makeBinPath ([
+         pkgs.coreutils pkgs.gnused pkgs.gnugrep pkgs.findutils pkgs.diffutils pkgs.btrfs-progs
+@@ -267,6 +267,19 @@ in
+         '';
+       };
+ 
++      extraInitrd = mkOption {
++        type = types.nullOr types.path;
++        default = null;
++        example = "/boot/extra_initrafms.gz";
++        description = ''
++          The path to a second initramfs to be supplied to the kernel.
++          This ramfs will not be copied to the store, so that it can
++          contain secrets such as LUKS keyfiles or ssh keys.
++          This implies that rolling back to a previous configuration
++          won't rollback the state of this file.
++        '';
++      };
++
+       useOSProber = mkOption {
+         default = false;
+         type = types.bool;
+diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
+index c9a51288747b..c7559cd634a2 100644
+--- a/nixos/modules/system/boot/loader/grub/install-grub.pl
++++ b/nixos/modules/system/boot/loader/grub/install-grub.pl
+@@ -49,6 +49,7 @@ my $extraPrepareConfig = get("extraPrepareConfig");
+ my $extraPerEntryConfig = get("extraPerEntryConfig");
+ my $extraEntries = get("extraEntries");
+ my $extraEntriesBeforeNixOS = get("extraEntriesBeforeNixOS") eq "true";
++my $extraInitrd = get("extraInitrd");
+ my $splashImage = get("splashImage");
+ my $configurationLimit = int(get("configurationLimit"));
+ my $copyKernels = get("copyKernels") eq "true";
+@@ -226,6 +227,13 @@ my $grubStore;
+ if ($copyKernels == 0) {
+     $grubStore = GrubFs($storePath);
+ }
++my $extraInitrdPath;
++if ($extraInitrd) {
++    if (! -f $extraInitrd) {
++        print STDERR "Warning: the specified extraInitrd " . $extraInitrd . " doesn't exist. Your system won't boot without it.\n";
++    }
++    $extraInitrdPath = GrubFs($extraInitrd);
++}
+ 
+ # Generate the header.
+ my $conf .= "# Automatically generated.  DO NOT EDIT THIS FILE!\n";
+@@ -336,6 +344,9 @@ sub addEntry {
+ 
+     my $kernel = copyToKernelsDir(Cwd::abs_path("$path/kernel"));
+     my $initrd = copyToKernelsDir(Cwd::abs_path("$path/initrd"));
++    if ($extraInitrd) {
++        $initrd .= " " .$extraInitrdPath->path;
++    }
+     my $xen = -e "$path/xen.gz" ? copyToKernelsDir(Cwd::abs_path("$path/xen.gz")) : undef;
+ 
+     # FIXME: $confName
+@@ -358,6 +369,9 @@ sub addEntry {
+         if ($copyKernels == 0) {
+             $conf .= $grubStore->search . "\n";
+         }
++        if ($extraInitrd) {
++            $conf .= $extraInitrdPath->search . "\n";
++        }
+         $conf .= "  $extraPerEntryConfig\n" if $extraPerEntryConfig;
+         $conf .= "  multiboot $xen $xenParams\n" if $xen;
+         $conf .= "  " . ($xen ? "module" : "linux") . " $kernel $kernelParams\n";
