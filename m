@@ -1,22 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Screen tearing with DRI3 enabled on Intel
-Date: Sat, 18 Feb 2017 16:47:29 +0000
-Message-ID: <19231.c280857717@nixpkgs.nixlore.dev>
+Date: Sat, 18 Feb 2017 19:33:14 +0000
+Message-ID: <19231.c280869234@nixpkgs.nixlore.dev>
 In-Reply-To: <19231@nixpkgs.nixlore.dev>
 References: <19231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-280857717
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19231#issuecomment-280869234
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(triage) Any updates?
-
-It seems like there are already some related upstream issues ([Upstream bug HowTo](https://01.org/linuxgraphics/documentation/how-report-bugs)):
-- https://bugs.freedesktop.org/show_bug.cgi?id=97957 (+ [duplicate](https://bugs.freedesktop.org/show_bug.cgi?id=97173))
-
-Would be great if someone could help out over there :smile:
-
-I personally wouldn't switch back to DRI2 but it would probably be worth adding a short comment to the NixOS documentation (like in the [Arch Wiki](https://wiki.archlinux.org/index.php/intel_graphics#DRI3_issues)).
+If any xmonad users are experiencing these issues, know that compton is not mutually exclusive with xmonad, and that, at least in my case, adding `services.compton.enable = true;` to my `configuration.nix` completely solved this issue.
