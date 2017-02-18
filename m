@@ -1,62 +1,21 @@
-From: "Jascha Geerds" <jascha@jgeerds.name>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome3.gnome-tweak-tool: Don't propagate python dependency (#21851)
-Date: Sat, 18 Feb 2017 11:38:45 +0000
-Message-ID: <22937.patch.c83dfedaa26d@nixpkgs.nixlore.dev>
-In-Reply-To: <22937@nixpkgs.nixlore.dev>
-References: <22937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg21: Fix scdaemon for usb smartcards
+Date: Sat, 18 Feb 2017 11:39:09 +0000
+Message-ID: <22891.c280840111@nixpkgs.nixlore.dev>
+In-Reply-To: <22891@nixpkgs.nixlore.dev>
+References: <22891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22937/commits/c83dfedaa26d57b7c5e5a22d0375d9b8d00d0fbe
-X-GitHub-Login: jgeerds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22891#issuecomment-280840111
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../3.22/misc/gnome-tweak-tool/default.nix     | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+I confirm, this makes my YubiKey at least visible to scdaemon (I can’t test it with complete gnupg right now as I’m on mac, but I’m working on it).
 
-diff --git a/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix
-index f75cdd0e83e2..5a1baa5e3307 100644
---- a/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix
-@@ -4,7 +4,7 @@
- , gnome3, librsvg, gdk_pixbuf, file, libnotify, gobjectIntrospection, wrapGAppsHook }:
- 
- let
--  python = python2Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
-+  pythonEnv = python2Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
- in stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
- 
-@@ -12,15 +12,6 @@ in stdenv.mkDerivation rec {
- 
-   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
- 
--  # Make sure that Python 2 is first in $PATH because gnome3.gnome_shell
--  # propagates python3Packages.python.  If we do not do this, autoconf will use
--  # Python 3 instead which gnome-tweak-tool does not support at this time.  See:
--  # https://github.com/NixOS/nixpkgs/issues/21851
--  # https://github.com/NixOS/nixpkgs/pull/22370
--  preConfigure = ''
--    PATH="${python}/bin:$PATH"
--  '';
--
-   makeFlags = [ "DESTDIR=/" ];
- 
-   buildInputs = [ pkgconfig gtk3 glib intltool itstool libxml2
-@@ -28,11 +19,10 @@ in stdenv.mkDerivation rec {
-                   gdk_pixbuf gnome3.defaultIconTheme librsvg
-                   libnotify gnome3.gnome_shell
-                   libsoup gnome3.gnome_settings_daemon gnome3.nautilus
--                  gnome3.gnome_desktop wrapGAppsHook ];
--
--  propagatedBuildInputs = [ python gobjectIntrospection ];
-+                  gnome3.gnome_desktop wrapGAppsHook
-+                  python2Packages.pygobject3.dev pythonEnv gobjectIntrospection ];
- 
--  PYTHONPATH = "$out/${python.python.sitePackages}";
-+  PYTHONPATH = "$out/${pythonEnv.python.sitePackages}";
- 
-   wrapPrefixVariables = [ "PYTHONPATH" ];
- 
+@periklis 
+
+> We, OSX users, have currently imho no clue why scdaemon crashes
+
+I’m not sure what you mean, maybe you were thinking about some other issue, but the one you referred to is well-known, and the comments explain pretty clearly what is the cause and how to work it around. Of course, it is in no way related to gnupg itself.
