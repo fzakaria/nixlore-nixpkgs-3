@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update-source: init at 0.3.0
-Date: Sun, 19 Feb 2017 14:55:43 +0000
-Message-ID: <22660.c280924168@nixpkgs.nixlore.dev>
-In-Reply-To: <22660@nixpkgs.nixlore.dev>
-References: <22660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] Remove KDE 4 desktop packages
+Date: Sun, 19 Feb 2017 15:18:33 +0000
+Message-ID: <22977.c280925570@nixpkgs.nixlore.dev>
+In-Reply-To: <22977@nixpkgs.nixlore.dev>
+References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22660#issuecomment-280924168
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977#issuecomment-280925570
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this has been made obsolete by https://github.com/NixOS/nixpkgs/commit/b53c53b1b4dd30d4c28ed86ec4f6c49079de4f66 cc @dezgeg this is the same idea, right?
+> it actually does have an unreleased qt5 version (and maybe it can even be made independent of KDE)
+
+@7c6f434c Thank you for pointing this out! I was operating from information I got through the KDE packagers mailing list, which was apparently incorrect.
