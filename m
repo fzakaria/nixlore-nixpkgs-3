@@ -1,63 +1,39 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/28] lxqt-runner: 0.11.0 -> 0.11.1
-Date: Sun, 19 Feb 2017 18:24:51 +0000
-Message-ID: <22998.patch.2e046f2bedfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/28] screengrab: 2016-02-24 -> 2017-02-18
+Date: Sun, 19 Feb 2017 18:24:52 +0000
+Message-ID: <22998.patch.8286ce1bcfa6@nixpkgs.nixlore.dev>
 In-Reply-To: <22998@nixpkgs.nixlore.dev>
 References: <22998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/2e046f2bedfa99c60e21eeb14d26c063c21d38fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/8286ce1bcfa6a7a068360bc106176cb4e2ac4721
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/core/lxqt-runner/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/desktops/lxqt/optional/screengrab/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-runner/default.nix b/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
-index 02d6f90397ac..f420e9e410ae 100644
---- a/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-runner/default.nix
-@@ -4,16 +4,20 @@ menu-cache, muparser }:
+diff --git a/pkgs/desktops/lxqt/optional/screengrab/default.nix b/pkgs/desktops/lxqt/optional/screengrab/default.nix
+index 2ef1c7532a5a..b3524d36777c 100644
+--- a/pkgs/desktops/lxqt/optional/screengrab/default.nix
++++ b/pkgs/desktops/lxqt/optional/screengrab/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, lxqt, xorg }:
+ 
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "lxqt-runner";
--  version = "0.11.0";
-+  version = "0.11.1";
+-  name = "screengrab-unstable-2016-09-12";
++  name = "screengrab-unstable-2017-02-18";
  
    srcs = fetchFromGitHub {
-     owner = "lxde";
-     repo = pname;
-     rev = version;
--    sha256 = "1gqs1b90km39dbg49g80x770i9jknni4h8y6ka2r1fga35amllkc";
-+    sha256 = "1nsxm0fplwrzz3vccd5fm82lpl4fqss6kv558zj44vzpsl13l954";
+     owner = "QtDesktop";
+     repo = "screengrab";
+-    rev = "3dbacb9d6f52825689846c798a6c4c95e3815bf6";
+-    sha256 = "0rflb1q5b1mik8sm1wm63hwpyaah8liizxq1f5q33zapl1qafzi5";
++    rev = "6fc03c70fe132b89f35d4cef2f62c9d804de3b64";
++    sha256 = "1h3rlpmaqxzysaibcw7s5msbrwaxkg6sz7a8xv6cqzjvggv09my0";
    };
  
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkgconfig
-+    lxqt.lxqt-build-tools
-+  ];
- 
-   buildInputs = [
-     qt5.qtbase
-@@ -22,6 +26,7 @@ stdenv.mkDerivation rec {
-     kde5.kwindowsystem
-     lxqt.liblxqt
-     lxqt.libqtxdg
-+    lxqt.lxqt-common
-     lxqt.lxqt-globalkeys
-     menu-cache
-     muparser
-@@ -33,7 +38,7 @@ stdenv.mkDerivation rec {
-     description = "Tool used to launch programs quickly by typing their names";
-     homepage = https://github.com/lxde/lxqt-runner;
-     license = licenses.lgpl21;
--    maintainers = with maintainers; [ romildo ];
-     platforms = with platforms; unix;
-+    maintainers = with maintainers; [ romildo ];
-   };
- }
+   nativeBuildInputs = [ cmake pkgconfig ];
