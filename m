@@ -1,46 +1,45 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] lximage-qt: 0.5.0 -> 0.5.1
-Date: Sun, 19 Feb 2017 18:24:37 +0000
-Message-ID: <22998.patch.660329fe9bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] pcmanfm-qt: 0.11.1 -> 0.11.3
+Date: Sun, 19 Feb 2017 18:24:38 +0000
+Message-ID: <22998.patch.3f03825ba6b3@nixpkgs.nixlore.dev>
 In-Reply-To: <22998@nixpkgs.nixlore.dev>
 References: <22998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/660329fe9bb3a315ca61516ed44873f8ed1cf825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/3f03825ba6b30ecca2f59409e626286489b08fbc
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/optional/lximage-qt/default.nix      | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../desktops/lxqt/core/pcmanfm-qt/default.nix | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/optional/lximage-qt/default.nix b/pkgs/desktops/lxqt/optional/lximage-qt/default.nix
-index ac7055924c42..3308f0e412bd 100644
---- a/pkgs/desktops/lxqt/optional/lximage-qt/default.nix
-+++ b/pkgs/desktops/lxqt/optional/lximage-qt/default.nix
-@@ -1,33 +1,33 @@
--{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, xorg, lxqt,
-- libfm, menu-cache, libexif }:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, xorg, lxqt, libfm, libexif }:
+diff --git a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+index bc9cf774017f..7c115c2ca27f 100644
+--- a/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/core/pcmanfm-qt/default.nix
+@@ -1,31 +1,28 @@
+-{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, lxqt, xorg, libfm,
+-menu-cache, lxmenu-data }:
++{ stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, lxqt, libfm, menu-cache, lxmenu-data }:
  
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "lximage-qt";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "pcmanfm-qt";
+-  version = "0.11.1";
++  version = "0.11.3";
  
    srcs = fetchFromGitHub {
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "0c5s0c2y73hp7mcxwg31bpn0kmjyhv519d0dxzp3na56n0xk9vl0";
-+    sha256 = "0hyiarjjxjwvzinlfnfxbqx40dhgydd3ccv3xqwvj7yni1nfx7pb";
+-    sha256 = "04fv23glcnfiszam90iy3gvn2sigyk8zj8a1s43wz8fgjijnws32";
++    sha256 = "04vhfhjmz1a4rhkpb6y35hwg565047rp53rcxf4pdn0i9f6zhr4f";
    };
  
 -  nativeBuildInputs = [ cmake pkgconfig ];
-+
 +  nativeBuildInputs = [
 +    cmake
 +    pkgconfig
@@ -51,21 +50,19 @@ index ac7055924c42..3308f0e412bd 100644
      qt5.qtbase
      qt5.qttools
      qt5.qtx11extras
-     qt5.qtsvg
+-    qt5.qtsvg
 -    kde5.kwindowsystem
 -    lxqt.liblxqt
 -    lxqt.libqtxdg
      lxqt.libfm-qt
-     xorg.libpthreadstubs
-     xorg.libXdmcp
+-    xorg.libpthreadstubs
+-    xorg.libXdmcp
      libfm
--    menu-cache
-     libexif
-   ];
- 
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-     description = "The image viewer and screenshot tool for lxqt";
-     homepage = https://github.com/lxde/lximage-qt;
+     menu-cache
+     lxmenu-data
+@@ -37,7 +34,7 @@ stdenv.mkDerivation rec {
+     description = "File manager and desktop icon manager (Qt port of PCManFM and libfm)";
+     homepage = https://github.com/lxde/pcmanfm-qt;
      license = licenses.gpl2;
 -    maintainers = with maintainers; [ romildo ];
      platforms = with platforms; unix;
