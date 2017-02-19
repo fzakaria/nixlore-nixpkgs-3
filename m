@@ -1,15 +1,15 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a default search path to vulkan-loader
-Date: Sun, 19 Feb 2017 22:40:32 +0000
-Message-ID: <22990.closed.1487544032@nixpkgs.nixlore.dev>
-In-Reply-To: <22990@nixpkgs.nixlore.dev>
-References: <22990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: fix search paths in suid processes
+Date: Sun, 19 Feb 2017 22:41:42 +0000
+Message-ID: <23003.c280955953@nixpkgs.nixlore.dev>
+In-Reply-To: <23003@nixpkgs.nixlore.dev>
+References: <23003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23003#issuecomment-280955953
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Tested on a local system, verified that it works in absence of `XDG_DATA_DIRS` and `XDG_CONFIG_DIRS`. Merged in https://github.com/NixOS/nixpkgs/commit/bfdfd6c3dff618370b4b8a39f8875f2977edcbbf, thanks and sorry for me being slow ^_^
