@@ -1,21 +1,83 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix byobu, closes #14443
-Date: Sun, 19 Feb 2017 00:52:08 +0000
-Message-ID: <22774.c280886662@nixpkgs.nixlore.dev>
-In-Reply-To: <22774@nixpkgs.nixlore.dev>
-References: <22774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] Remove KDE 4 desktop packages
+Date: Sun, 19 Feb 2017 00:59:50 +0000
+Message-ID: <22977.c280886986@nixpkgs.nixlore.dev>
+In-Reply-To: <22977@nixpkgs.nixlore.dev>
+References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22774#issuecomment-280886662
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977#issuecomment-280886986
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Fridh So, BYOBU_PYTHON ends up being blank because the /lib/include/constants.py fails to calculate a valid BYOBU_PYTHON, but the config.py file above has a python in its shebang.
+A terse change log:
 
-If we just set BYOBU_PYTHON, that stops it from trying to auto detect python in an impure way.
+## Removed Now
 
-I've tested it now and byobu-config works in a pure or impure shell.
+### Removed Outright
 
-I've squashed all the commits together, and tested this commit some. I hope you don't mind combining your commits into mine like that. If you do I can try to fix it up in a more careful way.
+- semnotes
+- ~psi~
+- partition-manager
+- liblikeback
+- libkvkontakte
+- libalkimia
+- kuickshow
+- kvirc
+- kmymoney
+- kdesvn
+- kbibtex
+- choqok
+- basket
+- bangarang
+- rekonq and kwebkitpart
+- rsibreak
+- kwooty
+- qtcurve
+- oxygen-gtk
+- eventlist
+- kde-wacomtablet
+
+### Already Updated
+Removed KDE 4 versions.
+
+- digikam
+- kdeconnect
+- kdevelop
+- kdiff3
+- kile
+- krename
+- konversation
+- quassel
+- skrooge
+- yakuake
+- bluedevil
+- colord-kde
+- kde-gtk-config
+- ksshaskpass
+- plasma-nm, libmm-qt, and libnm-qt
+- polkit-kde-agent
+- ktorrent and libktorrent
+- kipi-plugins
+
+## To Be Removed Dec 2017
+
+### Update Available
+
+- calligra (#22966)
+- kmplayer (#22959)
+- krusader (#22952)
+- telepathy (#22954)
+
+### Development Version Available
+
+- k3b
+- kadu (#22956)
+- kgraphviewer (#22958)
+- ~ktikz (#22961)~
+- massif-visualizer (#22963)
+- zanshin (#22964)
+- psi
+- kgocode
