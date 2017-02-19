@@ -1,71 +1,67 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/50] Remove kde4.psi
-Date: Sun, 19 Feb 2017 00:47:09 +0000
-Message-ID: <22977.patch.41d8b3646111@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/50] Remove kde4.semnotes
+Date: Sun, 19 Feb 2017 00:47:10 +0000
+Message-ID: <22977.patch.7b17c83cbedc@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/41d8b3646111784040537f330f303ec9969bcd7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/7b17c83cbedcd53daa2aace5cd0d184adf364260
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - No activity upstream
-- Known vulnerabilities
 ---
- .../instant-messengers/psi/default.nix        | 30 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 32 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/psi/default.nix
+ pkgs/applications/misc/semnotes/default.nix | 26 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/applications/misc/semnotes/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/psi/default.nix b/pkgs/applications/networking/instant-messengers/psi/default.nix
+diff --git a/pkgs/applications/misc/semnotes/default.nix b/pkgs/applications/misc/semnotes/default.nix
 deleted file mode 100644
-index 7fabfa5f7722..000000000000
---- a/pkgs/applications/networking/instant-messengers/psi/default.nix
+index 52a575130c0e..000000000000
+--- a/pkgs/applications/misc/semnotes/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--{ stdenv, fetchurl, enchant, qt4, zlib, sox, libX11, xproto, libSM
--, libICE, qca2, pkgconfig, callPackage, which, glib
--, libXScrnSaver, scrnsaverproto
--}:
--
--stdenv.mkDerivation rec {
--  name = "psi-0.15";
+@@ -1,26 +0,0 @@
+-{ stdenv, fetchurl, cmake, qt4, kdelibs, soprano, automoc4, phonon, shared_desktop_ontologies }:
+-stdenv.mkDerivation {
+-  name = "semnotes-0.4.0-1";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/psi/${name}.tar.bz2";
--    sha256 = "593b5ddd7934af69c245afb0e7290047fd7dedcfd8765baca5a3a024c569c7e6";
+-    url = "mirror://sourceforge/semn/0.4.0/semnotes-0.4.0-1-src.tar.bz2";
+-    sha256 = "1zh5jfh7pyhyz5fbzcgzyckdg0ny7sf8s16yy6rjw9n021zz5i7m";
 -  };
 -
--  buildInputs =
--    [ enchant qt4 zlib sox libX11 xproto libSM libICE
--      qca2 pkgconfig which glib scrnsaverproto libXScrnSaver
--    ];
+-  buildInputs = [ cmake qt4 kdelibs automoc4 phonon soprano shared_desktop_ontologies ];
 -
--  NIX_CFLAGS_COMPILE="-I${qca2}/include/QtCrypto";
--
--  NIX_LDFLAGS="-lqca";
--
--  enableParallelBuilding = true;
--
--  meta = {
--    description = "Psi, an XMPP (Jabber) client";
--    maintainers = [ stdenv.lib.maintainers.raskin ];
--    platforms = stdenv.lib.platforms.linux;
+-  meta = with stdenv.lib; {
+-    description = "Semantic note-taking tool for KDE based on Nepomuk-KDE";
+-    longDescription = ''
+-      SemNotes links notes to the data that is available on the user's desktop.
+-      The data stored about a note consists of: a title, content, tags, creation
+-      and last modification time. The notes and all the information about them
+-      are stored as RDF resources in the Nepomuk repository. They are
+-      automatically linked to the resources they reference.
+-    '';
+-    license = "GPL";
+-    homepage = http://smile.deri.ie/projects/semn;
+-    maintainers = [ maintainers.phreedom ];
+-    platforms = platforms.linux;
 -  };
 -}
+\ No newline at end of file
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ebb2e9b81d18..b467f95b58d1 100644
+index b467f95b58d1..99b4176596b0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -16721,8 +16721,6 @@ with pkgs;
  
          massif-visualizer = callPackage ../development/tools/analysis/massif-visualizer { };
  
--        psi = callPackage ../applications/networking/instant-messengers/psi { };
+-        semnotes = callPackage ../applications/misc/semnotes { };
 -
-         semnotes = callPackage ../applications/misc/semnotes { };
- 
          telepathy = callPackage ../applications/networking/instant-messengers/telepathy/kde {};
+ 
+         zanshin = callPackage ../applications/office/zanshin { };
