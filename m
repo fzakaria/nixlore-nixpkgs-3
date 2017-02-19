@@ -1,24 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fbterm does not include terminfo definition
-Date: Sun, 19 Feb 2017 08:54:11 +0000
-Message-ID: <22988@nixpkgs.nixlore.dev>
+Subject: Re: nvidia-x11: nvidia-settings can't find libXv.so.1 and dbus error
+Date: Sun, 19 Feb 2017 08:55:07 +0000
+Message-ID: <22983.c280905323@nixpkgs.nixlore.dev>
+In-Reply-To: <22983@nixpkgs.nixlore.dev>
+References: <22983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22988
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22983#issuecomment-280905323
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Argh, they use dlopen for some reason! Fixed in https://github.com/NixOS/nixpkgs/commit/362ef377c8e5314902c313fbc1d40efabd0c9406.
 
-fbterm has its own escape sequences for 256 colours. This is mentioned in its manual, saying that one should use the fbterm terminfo definitions to be able to use 256 colours in fbterm. These definitions aren't included by the expression though.
-
-
-
-## Technical details
-
-Applies both in master and 16.09; the expression hasn't been modified at all since 2012.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22988
+BTW, could you help in testing https://github.com/NixOS/nixpkgs/pull/22666?
