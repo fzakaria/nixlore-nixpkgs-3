@@ -1,15 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a default search path to vulkan-loader
-Date: Sun, 19 Feb 2017 18:47:32 +0000
-Message-ID: <22990.c280939197@nixpkgs.nixlore.dev>
-In-Reply-To: <22990@nixpkgs.nixlore.dev>
-References: <22990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bundlerEnv: add platforms + support `gemspec`
+Date: Sun, 19 Feb 2017 18:48:58 +0000
+Message-ID: <23000.rc101925412@nixpkgs.nixlore.dev>
+In-Reply-To: <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
+References: <23000@nixpkgs.nixlore.dev> <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22990#issuecomment-280939197
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23000#discussion_r101925412
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per my comments on https://github.com/KhronosGroup/Vulkan-LoaderAndValidationLayers/issues/1492 I do not believe the XDG path search constitutes a security issue, though I do not vouch for the loader as a whole. However, I agree that we should make the loader able to find system-wide drivers (and layers) when ran as SUID/SGID. This could be accomplished by patching the loader to search `/run/opengl-driver{,-32}/share`, which seems to indeed be the value of `mesa.driverLink`, when the XDG env vars cannot be read. Unless anyone has any objections I'll draft a PR implementing this.
+> diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+> @@ -67,25 +76,54 @@ let
+> [...]
+> +    in
+> +    if gemAttrs.type == "path" then pathDerivation gemAttrs
+> +    else buildRubyGem gemAttrs);
+> +
+> +  gems = lib.flip lib.mapAttrs configuredGemset (name: attrs: buildGem name attrs);
+> +
+> +  maybeCopyAll = { usesGemspec ? false, ...}@main:
+> +  (if usesGemspec then ''
+
+nit: parenthesis not needed
