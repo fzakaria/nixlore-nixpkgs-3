@@ -1,61 +1,61 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/28] compton-conf: 0.2.0 -> 0.2.1
-Date: Sun, 19 Feb 2017 18:24:29 +0000
-Message-ID: <22998.patch.bed2f5c4a69d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/28] libfm-qt: 0.11.1 -> 0.11.2
+Date: Sun, 19 Feb 2017 18:24:30 +0000
+Message-ID: <22998.patch.160b9539f4cf@nixpkgs.nixlore.dev>
 In-Reply-To: <22998@nixpkgs.nixlore.dev>
 References: <22998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/bed2f5c4a69d852b0c44a0e08183c90eabcf89ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/160b9539f4cf668f85ec40ba02909c63368b7541
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../lxqt/optional/compton-conf/default.nix      | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/desktops/lxqt/core/libfm-qt/default.nix | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/optional/compton-conf/default.nix b/pkgs/desktops/lxqt/optional/compton-conf/default.nix
-index 45717fe31e20..c25ee10bd255 100644
---- a/pkgs/desktops/lxqt/optional/compton-conf/default.nix
-+++ b/pkgs/desktops/lxqt/optional/compton-conf/default.nix
-@@ -3,25 +3,24 @@
+diff --git a/pkgs/desktops/lxqt/core/libfm-qt/default.nix b/pkgs/desktops/lxqt/core/libfm-qt/default.nix
+index 71b6cff5899e..4c7ecbc1804d 100644
+--- a/pkgs/desktops/lxqt/core/libfm-qt/default.nix
++++ b/pkgs/desktops/lxqt/core/libfm-qt/default.nix
+@@ -4,29 +4,24 @@ libfm, menu-cache }:
  stdenv.mkDerivation rec {
    name = "${pname}-${version}";
-   pname = "compton-conf";
--  version = "0.2.0";
-+  version = "0.2.1";
+   pname = "libfm-qt";
+-  version = "0.11.1";
++  version = "0.11.2";
  
-   srcs = fetchFromGitHub {
+   src = fetchFromGitHub {
      owner = "lxde";
      repo = pname;
      rev = version;
--    sha256 = "04svxawa8l0ciflrspkzi13nnl7bljmfwwrgxn5lb3sw6qdcmdlk";
-+    sha256 = "1hmirhsz010h6a6k7my1krh5nw5ds4x00c5fq6apamrdd8d4zrmq";
+-    sha256 = "1kgvzjsa4ihlj2clz6y6s95nq0lhg66d1dhkgw3mdqaak7d0pdiz";
++    sha256 = "0k2g6bkz7bvawqkjzykbxi18wqsnhbxklqy6aqqkclpzcw45vk5v";
    };
  
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkgconfig
-+    lxqt.lxqt-build-tools
-+  ];
- 
-   buildInputs = [
-     qt5.qtbase
-     qt5.qttools
--    qt5.qtx11extras
--    qt5.qtsvg
--    kde5.kwindowsystem
+   nativeBuildInputs = [
+     cmake
+     pkgconfig
 -    lxqt.liblxqt
 -    lxqt.libqtxdg
-     libconfig
++    lxqt.lxqt-build-tools
    ];
  
-@@ -31,7 +30,7 @@ stdenv.mkDerivation rec {
-     description = "GUI configuration tool for compton X composite manager";
-     homepage = https://github.com/lxde/compton-conf;
+   buildInputs = [
+     qt5.qtx11extras
+     qt5.qttools
+-    qt5.qtsvg
+-    kde5.kwindowsystem
+-    xorg.libpthreadstubs
+-    xorg.libXdmcp
+     libfm
+     menu-cache
+   ];
+@@ -37,7 +32,7 @@ stdenv.mkDerivation rec {
+     description = "Core library of PCManFM-Qt (Qt binding for libfm)";
+     homepage = https://github.com/lxde/libfm-qt;
      license = licenses.lgpl21;
 -    maintainers = with maintainers; [ romildo ];
      platforms = with platforms; unix;
