@@ -1,15 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add ocaml-cow & update needed ocaml-packages (especially async_ssl related stuff)
-Date: Sun, 19 Feb 2017 05:08:43 +0000
-Message-ID: <22967.c280896749@nixpkgs.nixlore.dev>
-In-Reply-To: <22967@nixpkgs.nixlore.dev>
-References: <22967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: fix deprecated use of registry.index config key
+Date: Sun, 19 Feb 2017 06:59:42 +0000
+Message-ID: <22987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967#issuecomment-280896749
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22987
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve merged the `ezjsonm` update in 44820907afab52221ac7db20bf6e115ee42a927a and the init of `logs` in 4f0feb4f5f2f4662a075f015d9675b25865b3ae9, as they are independent of this issue.
+See
+https://github.com/rust-lang/cargo/commit/8214bb953dee7f529747ce69ff81fe294259a6a0
+for the cargo commit which deprecated the registry.index key, and
+implements this as a replacement. This gets rid of the error message
+
+warning: custom registry support via the `registry.index` configuration is being removed, this functionality will not work in the future
+
+I tested by faking a depsSha256 for a package using buildRustPackage, rebuilding, and verifying that 
+1) the warning goes away
+2) it still doesn't talk to crates.io (i.e. I didn't break it)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22987
+base-commit: 6d6cf3f24acce7ef4dc541c797ad23e70889883b
