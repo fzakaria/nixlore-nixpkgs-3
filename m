@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jupyter Notebook service
-Date: Sat, 11 Feb 2017 23:39:56 +0000
-Message-ID: <10713.c279184252@nixpkgs.nixlore.dev>
-In-Reply-To: <10713@nixpkgs.nixlore.dev>
-References: <10713@nixpkgs.nixlore.dev>
+Subject: Re: dig tool not compile with -DDIG_SIGCHASE , so no dnssec validation
+Date: Sun, 19 Feb 2017 09:33:13 +0000
+Message-ID: <10728.c280907103@nixpkgs.nixlore.dev>
+In-Reply-To: <10728@nixpkgs.nixlore.dev>
+References: <10728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10713#issuecomment-279184252
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10728#issuecomment-280907103
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I actually think the whole logic of kernels should be put outside of the service and in some package.
+@hugdru, can you test the above pull request?
