@@ -1,63 +1,68 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/50] Remove kde4.kde_wacomtablet
-Date: Sun, 19 Feb 2017 00:46:43 +0000
-Message-ID: <22977.patch.b12f87beb8ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/50] Remove kde4.ksshaskpass
+Date: Sun, 19 Feb 2017 00:46:44 +0000
+Message-ID: <22977.patch.2d7f5586615c@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/b12f87beb8cac7c5785f5a971a9f279a9c0f1bef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/2d7f5586615c7ae75f3b0be95190bbf0be160712
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Already updated to KDE 5 in Nixpkgs
 - Not useful without the KDE 4 desktop
 ---
- .../misc/kde-wacomtablet/default.nix          | 23 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 25 deletions(-)
- delete mode 100644 pkgs/applications/misc/kde-wacomtablet/default.nix
+ pkgs/tools/security/ksshaskpass/default.nix | 27 ---------------------
+ pkgs/top-level/all-packages.nix             |  2 --
+ 2 files changed, 29 deletions(-)
+ delete mode 100644 pkgs/tools/security/ksshaskpass/default.nix
 
-diff --git a/pkgs/applications/misc/kde-wacomtablet/default.nix b/pkgs/applications/misc/kde-wacomtablet/default.nix
+diff --git a/pkgs/tools/security/ksshaskpass/default.nix b/pkgs/tools/security/ksshaskpass/default.nix
 deleted file mode 100644
-index 013efee8ec91..000000000000
---- a/pkgs/applications/misc/kde-wacomtablet/default.nix
+index a668f57c5bbe..000000000000
+--- a/pkgs/tools/security/ksshaskpass/default.nix
 +++ /dev/null
-@@ -1,23 +0,0 @@
--{ stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
--, kdelibs, xf86_input_wacom }:
+@@ -1,27 +0,0 @@
+-{ stdenv, fetchurl, kdelibs
+-, automoc4, cmake, perl, pkgconfig
+-}:
 -
--stdenv.mkDerivation rec {
--  name = "wacomtablet-2.1.0";
+-stdenv.mkDerivation {
+-  name = "ksshaskpass-0.5.3";
 -
 -  src = fetchurl {
--    url = "http://kde-apps.org/CONTENT/content-files/114856-wacomtablet-2.1.0.tar.xz";
--    sha256 = "17n1p5v2yx517hkqd13pyl3wnrdnh6pfzwf2y2csrfckyndhwk8w";
+-    url = http://kde-apps.org/CONTENT/content-files/50971-ksshaskpass-0.5.3.tar.gz;
+-    sha256 = "0911i8jr0nzqah8xidb8wba55a2skaidj3klv3cw6bm5fjx7x953";
 -  };
 -
--  buildInputs = [ kdelibs xf86_input_wacom ];
+-  nativeBuildInputs = [ automoc4 cmake perl pkgconfig ];
 -
--  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
+-  buildInputs = [ kdelibs ];
 -
--  meta = with stdenv.lib; {
--    description = "KDE Wacom graphic tablet configuration tool";
--    license = licenses.gpl2Plus;
--    homepage = http://kde-apps.org/content/show.php/wacom+tablet?content=114856;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.goibhniu maintainers.urkud ];
+-  patchPhase = ''
+-    sed -i 's@/usr/bin/@@' src/ksshaskpass.desktop
+-  '';
+-
+-  meta = {
+-    homepage = http://kde-apps.org/content/show.php?content=50971;
+-    description = "A KDE 4 version of ssh-askpass with KWallet support";
+-    license = stdenv.lib.licenses.gpl2Plus;
+-    inherit (kdelibs.meta) platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fd0919ca3d4d..2cfcbe961f93 100644
+index 2cfcbe961f93..3790c9f775b2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16721,8 +16721,6 @@ with pkgs;
+@@ -16741,8 +16741,6 @@ with pkgs;
  
-         kbibtex = callPackage ../applications/office/kbibtex { };
+         krusader = callPackage ../applications/misc/krusader { };
  
--        kde_wacomtablet = callPackage ../applications/misc/kde-wacomtablet { };
+-        ksshaskpass = callPackage ../tools/security/ksshaskpass {};
 -
-         kdenlive = callPackage ../applications/video/kdenlive { mlt = mlt-qt4; };
+         ktorrent = callPackage ../applications/networking/p2p/ktorrent { };
  
-         kdesvn = callPackage ../applications/version-management/kdesvn { };
+         kuickshow = callPackage ../applications/graphics/kuickshow { };
