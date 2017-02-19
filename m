@@ -1,63 +1,59 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/28] lxqt-common: 0.11.0 -> 0.11.2
-Date: Sun, 19 Feb 2017 18:24:31 +0000
-Message-ID: <22998.patch.45aa578ee4ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/28] lxqt-l10n: 0.11.0 -> 0.11.2
+Date: Sun, 19 Feb 2017 18:24:32 +0000
+Message-ID: <22998.patch.ed798060e5dc@nixpkgs.nixlore.dev>
 In-Reply-To: <22998@nixpkgs.nixlore.dev>
 References: <22998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/45aa578ee4ac86101533b447717d0eb38b5c07d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/ed798060e5dcf2a21e95ad5b42e40d09175f01db
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../desktops/lxqt/core/lxqt-common/default.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/desktops/lxqt/core/lxqt-l10n/default.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/core/lxqt-common/default.nix b/pkgs/desktops/lxqt/core/lxqt-common/default.nix
-index a4b8f000dc7b..cc114c31dfd5 100644
---- a/pkgs/desktops/lxqt/core/lxqt-common/default.nix
-+++ b/pkgs/desktops/lxqt/core/lxqt-common/default.nix
-@@ -1,26 +1,24 @@
--{ stdenv, fetchFromGitHub, cmake, qt5, kde5, lxqt, xorg, hicolor_icon_theme, xmessage }:
-+{ stdenv, fetchFromGitHub, cmake, qt5, lxqt, hicolor_icon_theme, xmessage }:
+diff --git a/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix b/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix
+index 477575289bb1..b836b9776e65 100644
+--- a/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix
++++ b/pkgs/desktops/lxqt/core/lxqt-l10n/default.nix
+@@ -1,25 +1,20 @@
+-{ stdenv, fetchFromGitHub, cmake, qt5, kde5, lxqt }:
++{ stdenv, fetchFromGitHub, cmake, qt5, lxqt }:
  
  stdenv.mkDerivation rec {
-   name = "${pname}-${version}";
-   pname = "lxqt-common";
+   name = "lxqt-l10n-${version}";
 -  version = "0.11.0";
 +  version = "0.11.2";
  
    src = fetchFromGitHub {
      owner = "lxde";
-     repo = pname;
+     repo = "lxqt-l10n";
      rev = version;
--    sha256 = "14nx3zcknwsn713wdnmb2xl15vf21vh13kxscdwmfnd48m5j4m3b";
-+    sha256 = "07ih2w9ksbxqwy36xvgb9b31740nhkm7ap70wvv8q6x0wyhn71gn";
+-    sha256 = "1gwismyjfdd7lwlgfl5jvbxmkbq9v9ia0shm4f7hkkvlpc2y24gk";
++    sha256 = "1vk4q98kraq0lba50n9z6jwiapc7nz2b143b4ldlmrz4wscd867h";
    };
  
--  nativeBuildInputs = [ cmake ];
-+  nativeBuildInputs = [
-+    cmake
-+    lxqt.lxqt-build-tools
-+  ];
- 
-   buildInputs = [
+   nativeBuildInputs = [
+     cmake
+-    qt5.qtbase
 -    qt5.qtx11extras
--    qt5.qttools
-     qt5.qtsvg
+     qt5.qttools
+-    qt5.qtsvg
 -    kde5.kwindowsystem
 -    lxqt.liblxqt
 -    lxqt.libqtxdg
-     hicolor_icon_theme
-     xmessage
++    lxqt.lxqt-build-tools
    ];
-@@ -36,7 +34,7 @@ stdenv.mkDerivation rec {
-     description = "Common files for LXQt";
-     homepage = https://github.com/lxde/lxqt-common;
-     license = licenses.lgpl21;
+ 
+   postPatch = ''
+@@ -31,7 +26,7 @@ stdenv.mkDerivation rec {
+     description = "Translations of LXQt";
+     homepage = https://github.com/lxde/lxqt-l10n;
+     license = licenses.lgpl21Plus;
 -    maintainers = with maintainers; [ romildo ];
      platforms = with platforms; unix;
 +    maintainers = with maintainers; [ romildo ];
