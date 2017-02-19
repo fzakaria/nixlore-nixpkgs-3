@@ -1,20 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serf: 20150515 -> 0.8.1
-Date: Sun, 19 Feb 2017 09:23:04 +0000
-Message-ID: <22913.rc101912527@nixpkgs.nixlore.dev>
-In-Reply-To: <22913.patch.0360e61d8894@nixpkgs.nixlore.dev>
-References: <22913@nixpkgs.nixlore.dev> <22913.patch.0360e61d8894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envconsul: init at 0.6.2
+Date: Sun, 19 Feb 2017 09:23:59 +0000
+Message-ID: <22915.merged.1487496239@nixpkgs.nixlore.dev>
+In-Reply-To: <22915@nixpkgs.nixlore.dev>
+References: <22915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22913#discussion_r101912527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22915
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/serf/default.nix b/pkgs/servers/serf/default.nix
-> @@ -1,17 +1,24 @@
-> -{ stdenv, lib, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
-> +{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
-
-Please use `stdenv.lib`
+Merged into master as 184f574283cb97548de609bc7af5a28434dfd0d6.
