@@ -1,29 +1,25 @@
-From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add Hack as KDE dependency
-Date: Sun, 19 Feb 2017 00:14:08 +0000
-Message-ID: <22975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub module: add extraInitrd option
+Date: Sun, 19 Feb 2017 00:14:34 +0000
+Message-ID: <22969.rc101905611@nixpkgs.nixlore.dev>
+In-Reply-To: <22969.patch.9ed2846e046d@nixpkgs.nixlore.dev>
+References: <22969@nixpkgs.nixlore.dev> <22969.patch.9ed2846e046d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22975
-X-GitHub-Login: GauthierPLM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22969#discussion_r101905611
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+> @@ -267,6 +267,19 @@ in
+>          '';
+>        };
+>  
+> +      extraInitrd = mkOption {
+> +        type = types.nullOr types.path;
+> +        default = null;
+> +        example = /boot/extra_initrafms.gz;
 
-The Hack font is the recommended monospaced font for KDE since plasma 5.8.
-Currently, Hack isn't installed with KDE and the first available font is used by KDE (arimo in my case).
-
-### Steps to reproduce
-
-Install KDE on a fresh NixOS installation. Noto is installed but not **Hack**.
-
-## Technical details
-
-* System: NixOS: `unstable-channel`
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.03pre101267.a9584c9"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/22975
+The example needs to be quoted, otherwise the evaluator will try to actually read it.
