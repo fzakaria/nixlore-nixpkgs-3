@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/50] Remove kde4.choqok
-Date: Sun, 19 Feb 2017 00:46:56 +0000
-Message-ID: <22977.patch.b4bdaeb38c13@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/50] Remove kde4.kbibtex
+Date: Sun, 19 Feb 2017 00:46:57 +0000
+Message-ID: <22977.patch.767787cb3646@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/b4bdaeb38c1322cdbd9b3fce78686ba45247c3a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/767787cb36469946a0099ce88858313d53d94459
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 - No maintainer in Nixpkgs
 ---
- .../instant-messengers/choqok/default.nix     | 26 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/choqok/default.nix
+ pkgs/applications/office/kbibtex/default.nix | 21 --------------------
+ pkgs/top-level/all-packages.nix              |  2 --
+ 2 files changed, 23 deletions(-)
+ delete mode 100644 pkgs/applications/office/kbibtex/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/choqok/default.nix b/pkgs/applications/networking/instant-messengers/choqok/default.nix
+diff --git a/pkgs/applications/office/kbibtex/default.nix b/pkgs/applications/office/kbibtex/default.nix
 deleted file mode 100644
-index a50779f53dd0..000000000000
---- a/pkgs/applications/networking/instant-messengers/choqok/default.nix
+index a18ba50cabe2..000000000000
+--- a/pkgs/applications/office/kbibtex/default.nix
 +++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchurl, cmake, qt4, perl, gettext, libXScrnSaver
--, kdelibs, kdepimlibs, automoc4, pkgconfig, phonon, qca2, qjson, qoauth }:
--
--let
--  pn = "choqok";
--  v = "1.5";
--in
+@@ -1,21 +0,0 @@
+-{ stdenv, fetchurl, automoc4, cmake, perl, pkgconfig
+-, kdelibs, libxslt, poppler_qt4
+-}:
 -
 -stdenv.mkDerivation rec {
--  name = "${pn}-${v}";
+-  pname = "kbibtex";
+-  version = "0.4";
+-  name = "${pname}-${version}";
 -
 -  src = fetchurl {
--    url = "mirror://sourceforge/project/choqok/Choqok/choqok-1.5.tar.xz";
--    sha256 = "5cb97ac4cdf9db4699bb7445a9411393073d213fea649ab0713f659f1308efe4";
+-    url = "http://download.gna.org/${pname}/${version}/${name}.tar.bz2";
+-    sha256 = "1hq0az0dp96195z26wjfwj9ynd57pfv13f1xcl5vbsswcjfrczws";
 -  };
 -
--  buildInputs = [ cmake qt4 perl gettext libXScrnSaver kdelibs kdepimlibs
--    automoc4 pkgconfig phonon qca2 qjson qoauth ];
+-  patchPhase = ''
+-    sed -e '25i#include <QModelIndex>' -i src/gui/preferences/settingsabstractwidget.h
+-    '';
 -
--  meta = with stdenv.lib; {
--    description = "A KDE microblogging client";
--    repositories.git = git://anongit.kde.org/choqok;
--    license = "GPL";
--    inherit (kdelibs.meta) maintainers platforms;
--  };
+-  buildInputs = [ kdelibs libxslt poppler_qt4 ];
+-  nativeBuildInputs = [ automoc4 cmake perl pkgconfig ];
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c822b66e08c8..91fe876f4d1c 100644
+index 91fe876f4d1c..8d3ad1ef3814 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16706,8 +16706,6 @@ with pkgs;
-           oxygen_icons = kde5.oxygen-icons5;
-         };
+@@ -16712,8 +16712,6 @@ with pkgs;
  
--        choqok = callPackage ../applications/networking/instant-messengers/choqok { };
+         kadu = callPackage ../applications/networking/instant-messengers/kadu { };
+ 
+-        kbibtex = callPackage ../applications/office/kbibtex { };
 -
-         k3b-original = lowPrio (callPackage ../applications/misc/k3b { });
+         kdenlive = callPackage ../applications/video/kdenlive { mlt = mlt-qt4; };
  
-         k3b = callPackage ../applications/misc/k3b/wrapper.nix { };
+         kdesvn = callPackage ../applications/version-management/kdesvn { };
