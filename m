@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/50] Remove kde4.krename
-Date: Sun, 19 Feb 2017 00:46:34 +0000
-Message-ID: <22977.patch.14b8fa701750@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/50] Remove kde4.konversation
+Date: Sun, 19 Feb 2017 00:46:35 +0000
+Message-ID: <22977.patch.545e675cefe3@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/14b8fa701750c94a28f2c1632e0a12469593fc22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/545e675cefe39479d7e910d02b85c94dc2c5ebd9
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,159 +14,224 @@ Content-Transfer-Encoding: 8bit
 
 - Already updated to KDE 5 in Nixpkgs
 ---
- pkgs/applications/misc/krename/default.nix | 35 ++++++++++++++++++++++
- pkgs/applications/misc/krename/kde4.nix    | 22 --------------
- pkgs/applications/misc/krename/kde5.nix    | 35 ----------------------
- pkgs/top-level/aliases.nix                 |  1 +
- pkgs/top-level/all-packages.nix            |  6 +---
- 5 files changed, 37 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/applications/misc/krename/default.nix
- delete mode 100644 pkgs/applications/misc/krename/kde4.nix
- delete mode 100644 pkgs/applications/misc/krename/kde5.nix
+ .../networking/irc/konversation/1.6.nix       | 82 -----------------
+ .../networking/irc/konversation/default.nix   | 92 +++++++++++++++----
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 3 files changed, 75 insertions(+), 103 deletions(-)
+ delete mode 100644 pkgs/applications/networking/irc/konversation/1.6.nix
 
-diff --git a/pkgs/applications/misc/krename/default.nix b/pkgs/applications/misc/krename/default.nix
-new file mode 100644
-index 000000000000..a2137060ef64
---- /dev/null
-+++ b/pkgs/applications/misc/krename/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  kdeDerivation, kdeWrapper, fetchFromGitHub, lib,
-+  ecm, kdoctools, kconfig, kinit, kjsembed,
-+  taglib, exiv2, podofo
-+}:
-+
-+let
-+  pname = "krename";
-+  version = "20161228";
-+  unwrapped = kdeDerivation rec {
-+    name = "${pname}-${version}";
-+
-+    src = fetchFromGitHub {
-+      owner  = "KDE";
-+      repo   = "krename";
-+      rev    = "4e55c2bef50898eb4a6485ce068379b166121895";
-+      sha256 = "09yz3sxy2l6radfybkj2f7224ggf315vnvyksk0aq8f03gan6cbp";
-+    };
-+
-+    meta = with lib; {
-+      homepage = http://www.krename.net;
-+      description = "A powerful batch renamer for KDE";
-+      inherit (kconfig.meta) platforms;
-+      maintainers = with maintainers; [ urkud peterhoeg ];
-+    };
-+
-+    buildInputs = [ taglib exiv2 podofo ];
-+    nativeBuildInputs = [ ecm kdoctools ];
-+    propagatedBuildInputs = [ kconfig kinit kjsembed ];
-+  };
-+
-+in kdeWrapper {
-+  inherit unwrapped;
-+  targets = [ "bin/krename" ];
-+}
-diff --git a/pkgs/applications/misc/krename/kde4.nix b/pkgs/applications/misc/krename/kde4.nix
+diff --git a/pkgs/applications/networking/irc/konversation/1.6.nix b/pkgs/applications/networking/irc/konversation/1.6.nix
 deleted file mode 100644
-index 1e4da7fa11f7..000000000000
---- a/pkgs/applications/misc/krename/kde4.nix
+index 9724ae5f4bf0..000000000000
+--- a/pkgs/applications/networking/irc/konversation/1.6.nix
 +++ /dev/null
-@@ -1,22 +0,0 @@
--{ stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
--, kdelibs, taglib, exiv2, podofo, qt4, phonon
--}:
--
--stdenv.mkDerivation rec {
--  name = "krename-4.0.9";
--
--  src = fetchurl {
--    url = "mirror://sourceforge/krename/${name}.tar.bz2";
--    sha256 = "11bdg5vdcs393n0aibhm3jh3wxlk5kz78jhkwf7cj9086qkg9wds";
--  };
--
--  buildInputs = [ kdelibs taglib exiv2 podofo qt4 phonon ];
--  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
--
--  meta = {
--    homepage = http://www.krename.net;
--    description = "A powerful batch renamer for KDE";
--    inherit (kdelibs.meta) platforms;
--    maintainers = [ stdenv.lib.maintainers.urkud ];
--  };
--}
-diff --git a/pkgs/applications/misc/krename/kde5.nix b/pkgs/applications/misc/krename/kde5.nix
-deleted file mode 100644
-index a2137060ef64..000000000000
---- a/pkgs/applications/misc/krename/kde5.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  kdeDerivation, kdeWrapper, fetchFromGitHub, lib,
--  ecm, kdoctools, kconfig, kinit, kjsembed,
--  taglib, exiv2, podofo
+@@ -1,82 +0,0 @@
+-{ kdeDerivation
+-, lib
+-, fetchurl
+-, ecm
+-, kbookmarks
+-, karchive
+-, kconfig
+-, kconfigwidgets
+-, kcoreaddons
+-, kdbusaddons
+-, kdeWrapper
+-, kdoctools
+-, kemoticons
+-, kglobalaccel
+-, ki18n
+-, kiconthemes
+-, kidletime
+-, kitemviews
+-, knotifications
+-, knotifyconfig
+-, kio
+-, kparts
+-, kwallet
+-, makeQtWrapper
+-, solid
+-, sonnet
+-, phonon
 -}:
 -
 -let
--  pname = "krename";
--  version = "20161228";
--  unwrapped = kdeDerivation rec {
+-  unwrapped = let
+-    pname = "konversation";
+-    version = "1.6.2";
+-  in kdeDerivation rec {
 -    name = "${pname}-${version}";
 -
--    src = fetchFromGitHub {
--      owner  = "KDE";
--      repo   = "krename";
--      rev    = "4e55c2bef50898eb4a6485ce068379b166121895";
--      sha256 = "09yz3sxy2l6radfybkj2f7224ggf315vnvyksk0aq8f03gan6cbp";
+-    src = fetchurl {
+-      url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
+-      sha256 = "1798sslwz7a3h1v524ra33p0j5iqvcg0v1insyvb5qp4kv11slmn";
 -    };
 -
--    meta = with lib; {
--      homepage = http://www.krename.net;
--      description = "A powerful batch renamer for KDE";
--      inherit (kconfig.meta) platforms;
--      maintainers = with maintainers; [ urkud peterhoeg ];
--    };
+-    buildInputs = [
+-      kbookmarks
+-      karchive
+-      kconfig
+-      kconfigwidgets
+-      kcoreaddons
+-      kdbusaddons
+-      kdoctools
+-      kemoticons
+-      kglobalaccel
+-      ki18n
+-      kiconthemes
+-      kidletime
+-      kitemviews
+-      knotifications
+-      knotifyconfig
+-      kio
+-      kparts
+-      kwallet
+-      solid
+-      sonnet
+-      phonon
+-    ];
 -
--    buildInputs = [ taglib exiv2 podofo ];
--    nativeBuildInputs = [ ecm kdoctools ];
--    propagatedBuildInputs = [ kconfig kinit kjsembed ];
+-    nativeBuildInputs = [
+-      ecm
+-      kdoctools
+-    ];
+-
+-    meta = {
+-      description = "Integrated IRC client for KDE";
+-      license = with lib.licenses; [ gpl2 ];
+-      maintainers = with lib.maintainers; [ fridh ];
+-      homepage = https://konversation.kde.org;
+-    };
 -  };
--
 -in kdeWrapper {
 -  inherit unwrapped;
--  targets = [ "bin/krename" ];
+-  targets = [ "bin/konversation" ];
 -}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 4d721bfdad09..14ef7a1cf472 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -63,6 +63,7 @@ doNotDisplayTwice rec {
-   keepassx2-http = keepassx-reboot; # added 2016-10-17
-   keepassx-reboot = keepassx-community; # added 2017-02-01
-   keybase-go = keybase;  # added 2016-08-24
-+  krename-qt5 = krename; # added 2017-02-18
-   letsencrypt = certbot; # added 2016-05-16
-   libdbusmenu_qt5 = qt5.libdbusmenu;  # added 2015-12-19
-   libcap_manpages = libcap.doc; # added 2016-04-29
+-
+diff --git a/pkgs/applications/networking/irc/konversation/default.nix b/pkgs/applications/networking/irc/konversation/default.nix
+index cbe4e3be28d4..9724ae5f4bf0 100644
+--- a/pkgs/applications/networking/irc/konversation/default.nix
++++ b/pkgs/applications/networking/irc/konversation/default.nix
+@@ -1,26 +1,82 @@
+-{ stdenv, fetchurl, cmake, qt4, perl, gettext, libXScrnSaver
+-, kdelibs, kdepimlibs, automoc4, phonon, qca2}:
++{ kdeDerivation
++, lib
++, fetchurl
++, ecm
++, kbookmarks
++, karchive
++, kconfig
++, kconfigwidgets
++, kcoreaddons
++, kdbusaddons
++, kdeWrapper
++, kdoctools
++, kemoticons
++, kglobalaccel
++, ki18n
++, kiconthemes
++, kidletime
++, kitemviews
++, knotifications
++, knotifyconfig
++, kio
++, kparts
++, kwallet
++, makeQtWrapper
++, solid
++, sonnet
++, phonon
++}:
+ 
+ let
+-  pn = "konversation";
+-  v = "1.5.1";
+-in
++  unwrapped = let
++    pname = "konversation";
++    version = "1.6.2";
++  in kdeDerivation rec {
++    name = "${pname}-${version}";
+ 
+-stdenv.mkDerivation rec {
+-  name = "${pn}-${v}";
++    src = fetchurl {
++      url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
++      sha256 = "1798sslwz7a3h1v524ra33p0j5iqvcg0v1insyvb5qp4kv11slmn";
++    };
+ 
+-  src = fetchurl {
+-    url = "mirror://kde/stable/${pn}/${v}/src/${name}.tar.xz";
+-    sha256 = "11hrjrq4r6v1v14ybx9llgzmrl3a45z26n292nb0q887rg1qv0wp";
+-  };
++    buildInputs = [
++      kbookmarks
++      karchive
++      kconfig
++      kconfigwidgets
++      kcoreaddons
++      kdbusaddons
++      kdoctools
++      kemoticons
++      kglobalaccel
++      ki18n
++      kiconthemes
++      kidletime
++      kitemviews
++      knotifications
++      knotifyconfig
++      kio
++      kparts
++      kwallet
++      solid
++      sonnet
++      phonon
++    ];
+ 
+-  buildInputs = [ cmake qt4 perl gettext libXScrnSaver kdelibs kdepimlibs
+-    automoc4 phonon qca2 ];
++    nativeBuildInputs = [
++      ecm
++      kdoctools
++    ];
+ 
+-  meta = with stdenv.lib; {
+-    description = "Integrated IRC client for KDE";
+-    repositories.git = git://anongit.kde.org/konversation;
+-    license = "GPL";
+-    inherit (kdelibs.meta) maintainers platforms;
++    meta = {
++      description = "Integrated IRC client for KDE";
++      license = with lib.licenses; [ gpl2 ];
++      maintainers = with lib.maintainers; [ fridh ];
++      homepage = https://konversation.kde.org;
++    };
+   };
++in kdeWrapper {
++  inherit unwrapped;
++  targets = [ "bin/konversation" ];
+ }
++
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 204881c49983..b2b40d142cb5 100644
+index b2b40d142cb5..89ef5f5e4f78 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2451,7 +2451,7 @@ with pkgs;
+@@ -14020,7 +14020,7 @@ with pkgs;
+     stdenv = overrideCC stdenv gcc49;
+   };
  
-   kpcli = callPackage ../tools/security/kpcli { };
+-  konversation = qt5.callPackage ../applications/networking/irc/konversation/1.6.nix { };
++  konversation = qt5.callPackage ../applications/networking/irc/konversation { };
  
--  krename-qt5 = qt5.callPackage ../applications/misc/krename/kde5.nix { };
-+  krename = qt5.callPackage ../applications/misc/krename { };
+   krita = qt5.callPackage ../applications/graphics/krita {
+     vc = vc_0_7;
+@@ -16745,8 +16745,6 @@ with pkgs;
  
-   kronometer = qt5.callPackage ../tools/misc/kronometer { };
+         kipi_plugins = callPackage ../applications/graphics/kipi-plugins { };
  
-@@ -16751,10 +16751,6 @@ with pkgs;
+-        konversation = callPackage ../applications/networking/irc/konversation { };
+-
+         ktikz = callPackage ../applications/graphics/ktikz { };
  
          kvirc = callPackage ../applications/networking/irc/kvirc { };
- 
--        krename = callPackage ../applications/misc/krename/kde4.nix {
--          taglib = taglib_1_9;
--        };
--
-         krusader = callPackage ../applications/misc/krusader { };
- 
-         ksshaskpass = callPackage ../tools/security/ksshaskpass {};
