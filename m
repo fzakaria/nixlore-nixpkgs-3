@@ -1,15 +1,34 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: fix search paths in suid processes
-Date: Sun, 19 Feb 2017 21:43:59 +0000
-Message-ID: <23003.c280951745@nixpkgs.nixlore.dev>
-In-Reply-To: <23003@nixpkgs.nixlore.dev>
-References: <23003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pymol: init at 1.8.4
+Date: Sun, 19 Feb 2017 21:58:44 +0000
+Message-ID: <23007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23003#issuecomment-280951745
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23007
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will break nix-built packages that use Vulkan and run on non-NixOS in situations where the XDG vars are unset of unavailable for security reasons. This is a corner case of a corner case that we already don't support very well, so IMO it shouldn't block, but if anyone knows an easy way to omit the second element of cmakeFlags on non-NixOS, that would be an improvement.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23007
+base-commit: fd732dec888dc39f68e53114171789bbb913c33c
