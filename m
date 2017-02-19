@@ -1,39 +1,48 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/28] screengrab: 2016-02-24 -> 2017-02-18
-Date: Sun, 19 Feb 2017 18:24:52 +0000
-Message-ID: <22998.patch.8286ce1bcfa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/28] qlipper: 2016-09-26 -> 5.0.0
+Date: Sun, 19 Feb 2017 18:24:53 +0000
+Message-ID: <22998.patch.ea4bb7ca9e5a@nixpkgs.nixlore.dev>
 In-Reply-To: <22998@nixpkgs.nixlore.dev>
 References: <22998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/8286ce1bcfa6a7a068360bc106176cb4e2ac4721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22998/commits/ea4bb7ca9e5aad268c7b9031cb91f27309eb94b0
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/lxqt/optional/screengrab/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/lxqt/optional/qlipper/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/desktops/lxqt/optional/screengrab/default.nix b/pkgs/desktops/lxqt/optional/screengrab/default.nix
-index 2ef1c7532a5a..b3524d36777c 100644
---- a/pkgs/desktops/lxqt/optional/screengrab/default.nix
-+++ b/pkgs/desktops/lxqt/optional/screengrab/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, qt5, kde5, lxqt, xorg }:
- 
+diff --git a/pkgs/desktops/lxqt/optional/qlipper/default.nix b/pkgs/desktops/lxqt/optional/qlipper/default.nix
+index 551259ac3a05..376b8fb0190d 100644
+--- a/pkgs/desktops/lxqt/optional/qlipper/default.nix
++++ b/pkgs/desktops/lxqt/optional/qlipper/default.nix
+@@ -3,13 +3,13 @@
  stdenv.mkDerivation rec {
--  name = "screengrab-unstable-2016-09-12";
-+  name = "screengrab-unstable-2017-02-18";
+   name = "${pname}-${version}";
+   pname = "qlipper";
+-  version = "2016-09-26";
++  version = "5.0.0";
  
    srcs = fetchFromGitHub {
-     owner = "QtDesktop";
-     repo = "screengrab";
--    rev = "3dbacb9d6f52825689846c798a6c4c95e3815bf6";
--    sha256 = "0rflb1q5b1mik8sm1wm63hwpyaah8liizxq1f5q33zapl1qafzi5";
-+    rev = "6fc03c70fe132b89f35d4cef2f62c9d804de3b64";
-+    sha256 = "1h3rlpmaqxzysaibcw7s5msbrwaxkg6sz7a8xv6cqzjvggv09my0";
+     owner = "pvanek";
+     repo = pname;
+-    rev = "48754f28fe1050df58f2d9f7cd2becc019e2f486";
+-    sha256 = "0s35c08rlfnhp6j1hx5f19034q84ac56cs90wcb3p4spavdnzy2k";
++    rev = version;
++    sha256 = "1y34vadxxjg2l7021y1rpvb8x6pzhk2sk9p35wfm9inilwi8bg8j";
    };
  
-   nativeBuildInputs = [ cmake pkgconfig ];
+   nativeBuildInputs = [ cmake ];
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+     description = "Cross-platform clipboard history applet";
+     homepage = https://github.com/pvanek/qlipper;
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ romildo ];
+     platforms = with platforms; unix;
++    maintainers = with maintainers; [ romildo ];
+   };
+ }
