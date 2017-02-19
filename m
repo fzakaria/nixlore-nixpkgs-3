@@ -1,27 +1,27 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] bundlerEnv: add platforms + support `gemspec`
-Date: Sun, 19 Feb 2017 18:52:40 +0000
-Message-ID: <23000.rc101925503@nixpkgs.nixlore.dev>
+Date: Sun, 19 Feb 2017 18:55:35 +0000
+Message-ID: <23000.rc101925557@nixpkgs.nixlore.dev>
 In-Reply-To: <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
 References: <23000@nixpkgs.nixlore.dev> <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23000#discussion_r101925503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23000#discussion_r101925557
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
-> @@ -67,25 +76,54 @@ let
+> @@ -67,25 +76,56 @@ let
 > [...]
-> +      gemAttrs = ((removeAttrs attrs ["source"]) // attrs.source // {
-> +        inherit ruby;
-> +        gemName = name;
-> +        gemPath = map (gemName: gems."${gemName}") (attrs.dependencies or []);
-> +      });
-> +    in
-> +    if gemAttrs.type == "path" then pathDerivation gemAttrs
-> +    else buildRubyGem gemAttrs);
+> +          name = attrs.gemName;
+> +          version = attrs.version;
+> +          outPath = attrs.path;
+> +          outputs = [ "out" ];
+> +          out = res;
+> +          outputName = "out";
+> +        };
+> +    in res;
 
-It would be nice if this could be pushed into the gem derivation
+I'm a bit confused by this, shouldn't it be wrapped in a derivation?
