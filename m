@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.lentil: no longer needs overrides
-Date: Sun, 19 Feb 2017 19:06:31 +0000
-Message-ID: <22995.merged.1487531191@nixpkgs.nixlore.dev>
-In-Reply-To: <22995@nixpkgs.nixlore.dev>
-References: <22995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marathon: 1.3.6 -> 1.4.1
+Date: Sun, 19 Feb 2017 19:09:27 +0000
+Message-ID: <22935.c280940662@nixpkgs.nixlore.dev>
+In-Reply-To: <22935@nixpkgs.nixlore.dev>
+References: <22935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22995
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22935#issuecomment-280940662
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7422bb0ceb0547c8a091ec87cc7205b7d6b05503.
+Yeah, I would be in favor of that.
