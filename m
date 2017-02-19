@@ -1,27 +1,34 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Python: deterministic interpreters
-Date: Sun, 19 Feb 2017 13:33:05 +0000
-Message-ID: <22585.rc101917627@nixpkgs.nixlore.dev>
-In-Reply-To: <22585.rc100719249@nixpkgs.nixlore.dev>
-References: <22585@nixpkgs.nixlore.dev> <22585.rc100719249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis: 3.2.7 -> 3.2.8
+Date: Sun, 19 Feb 2017 13:36:17 +0000
+Message-ID: <22992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#discussion_r101917627
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22992
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -57,9 +57,12 @@ python.stdenv.mkDerivation (builtins.removeAttrs attrs ["disabled"] // {
-> [...]
-> -  # patch python interpreter to write null timestamps when compiling python files
-> -  # this way python doesn't try to update them when we freeze timestamps in nix store
-> +
-> +  # Determinism: The interpreter is patched to write null timestamps when compiling python files.
-> +  # This way python doesn't try to update them when we freeze timestamps in nix store.
->    DETERMINISTIC_BUILD=1;
-> +  # Determinism: We fix the hashes of str, bytes and datetime objects.
-> +  PYTHONHASHSEED = 0;
+###### Motivation for this change
 
-Also there is the `nix-shell -i` shebang feature for which the Nix documentation even includes a Python example.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22992
+base-commit: fe5ea1ba8299f7e87bb2dc98a062a61cbc6c413a
