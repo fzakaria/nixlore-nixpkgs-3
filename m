@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PyZufall: init at 0.13.2
-Date: Sun, 19 Feb 2017 01:43:23 +0000
-Message-ID: <22981.c280889044@nixpkgs.nixlore.dev>
-In-Reply-To: <22981@nixpkgs.nixlore.dev>
-References: <22981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] creduce: Use wrapper instead of propagatedUserEnvPkgs
+Date: Sun, 19 Feb 2017 01:55:52 +0000
+Message-ID: <22982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22981#issuecomment-280889044
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22982
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@davidak, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Friendlier when installed,
+fixes execution outside of NixOS.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/22982
+base-commit: 0982d9b00fb719000337a8a34864d1d3983f401d
