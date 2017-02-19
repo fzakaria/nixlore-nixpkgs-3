@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnupg21: Fix scdaemon for usb smartcards
-Date: Sun, 19 Feb 2017 07:27:06 +0000
-Message-ID: <22891.c280901716@nixpkgs.nixlore.dev>
-In-Reply-To: <22891@nixpkgs.nixlore.dev>
-References: <22891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wrapPython: fix for paths with spaces
+Date: Sun, 19 Feb 2017 07:46:40 +0000
+Message-ID: <22962.c280902441@nixpkgs.nixlore.dev>
+In-Reply-To: <22962@nixpkgs.nixlore.dev>
+References: <22962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22891#issuecomment-280901716
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22962#issuecomment-280902441
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kirelagin I meant only the issue #20484. However, i check it again right now and read the updates. Thx for the notice, i am still using the DYLD_FRAMEWORK_PATH workaround.
+some day we should make some tests for the Python infra
