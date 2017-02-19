@@ -1,21 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
-Date: Sun, 19 Feb 2017 10:02:08 +0000
-Message-ID: <22760.c280908462@nixpkgs.nixlore.dev>
-In-Reply-To: <22760@nixpkgs.nixlore.dev>
-References: <22760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luaposix: init at 33.4.0
+Date: Sun, 19 Feb 2017 10:09:35 +0000
+Message-ID: <22974.c280908854@nixpkgs.nixlore.dev>
+In-Reply-To: <22974@nixpkgs.nixlore.dev>
+References: <22974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-280908462
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22974#issuecomment-280908854
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found the reason now, but I'm unsure how to proceed.
+Hmm, this file started using `hydraPlatforms` instead of `platforms`; I'll fix that everywhere.
 
-The core problem is that `LD_LIBRARY_PATH` is not supported in setuid wrappers, and that's by design -- otherwise one could run arbitrary code with elevated privileges. But this feature is a bit sledgehammer'y in that we can't even set `LD_LIBRARY_PATH` in setuid wrapper -- it'll still be ignored later by ld.so because `getuid() != geteuid()`. Effectively setuid programs can't use OpenGL now on NixOS.
-
-Not sure how did this work before with VirtualBox. A quick specific workaround would be `virtualization.virtualbox.host.enableHardening = false`. Long-term we may want to use `/etc/ld-nix.so.conf` instead of `LD_LIBRARY_PATH` -- I have patches for this.
-
-EDIT: `ld-nix.so.conf` won't actually help because its priority is lower than `DT_RUNPATH` (`--set-rpath` in `patchelf`) so the dynamic linker would prefer linked OpenGL libraries to system ones.
+@Unode: do you want to become `meta.maintainer` for the package?  It mainly means that people interested in the package will know whom to contact and you may be getting e-mails from Hydra whenever the build status of the package changes.
