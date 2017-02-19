@@ -1,65 +1,66 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/50] Remove kde4.basket
-Date: Sun, 19 Feb 2017 00:46:55 +0000
-Message-ID: <22977.patch.388d58f568d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/50] Remove kde4.choqok
+Date: Sun, 19 Feb 2017 00:46:56 +0000
+Message-ID: <22977.patch.b4bdaeb38c13@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/388d58f568d9f963a7914e3ef2bcbbd118ec0e25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/b4bdaeb38c1322cdbd9b3fce78686ba45247c3a1
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- No upstream activity
+- No maintainer in Nixpkgs
 ---
- pkgs/applications/office/basket/default.nix | 25 ---------------------
- pkgs/top-level/all-packages.nix             |  2 --
- 2 files changed, 27 deletions(-)
- delete mode 100644 pkgs/applications/office/basket/default.nix
+ .../instant-messengers/choqok/default.nix     | 26 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 28 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/choqok/default.nix
 
-diff --git a/pkgs/applications/office/basket/default.nix b/pkgs/applications/office/basket/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/choqok/default.nix b/pkgs/applications/networking/instant-messengers/choqok/default.nix
 deleted file mode 100644
-index 2417e263d442..000000000000
---- a/pkgs/applications/office/basket/default.nix
+index a50779f53dd0..000000000000
+--- a/pkgs/applications/networking/instant-messengers/choqok/default.nix
 +++ /dev/null
-@@ -1,25 +0,0 @@
--{ stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
--, kdelibs, qimageblitz, kdepimlibs, gpgme
--}:
+@@ -1,26 +0,0 @@
+-{ stdenv, fetchurl, cmake, qt4, perl, gettext, libXScrnSaver
+-, kdelibs, kdepimlibs, automoc4, pkgconfig, phonon, qca2, qjson, qoauth }:
+-
+-let
+-  pn = "choqok";
+-  v = "1.5";
+-in
 -
 -stdenv.mkDerivation rec {
--  name = "basket-1.81";
+-  name = "${pn}-${v}";
 -
 -  src = fetchurl {
--    url = "http://basket.kde.org/downloads/${name}.tar.bz2";
--    sha256 = "10zxlgz96iwmqz30sw6f20pzjmnjvqhx7b5ihfwz47agyfdb98v0";
+-    url = "mirror://sourceforge/project/choqok/Choqok/choqok-1.5.tar.xz";
+-    sha256 = "5cb97ac4cdf9db4699bb7445a9411393073d213fea649ab0713f659f1308efe4";
 -  };
 -
--  KDEDIRS = kdepimlibs;
+-  buildInputs = [ cmake qt4 perl gettext libXScrnSaver kdelibs kdepimlibs
+-    automoc4 pkgconfig phonon qca2 qjson qoauth ];
 -
--  buildInputs = [ kdelibs qimageblitz kdepimlibs gpgme ];
--
--  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
--
--  meta = {
--    description = "A multi-purpose note-taking application";
--    homepage = http://basket.kde.org/;
--    maintainers = [ stdenv.lib.maintainers.urkud ];
--    inherit (kdelibs.meta) platforms;
+-  meta = with stdenv.lib; {
+-    description = "A KDE microblogging client";
+-    repositories.git = git://anongit.kde.org/choqok;
+-    license = "GPL";
+-    inherit (kdelibs.meta) maintainers platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 926ebc1d0dce..c822b66e08c8 100644
+index c822b66e08c8..91fe876f4d1c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16701,8 +16701,6 @@ with pkgs;
-           ffmpeg = ffmpeg_2;
+@@ -16706,8 +16706,6 @@ with pkgs;
+           oxygen_icons = kde5.oxygen-icons5;
          };
  
--        basket = callPackage ../applications/office/basket { };
+-        choqok = callPackage ../applications/networking/instant-messengers/choqok { };
 -
-         calligra = callPackage ../applications/office/calligra {
-           vc = vc_0_7;
-           oxygen_icons = kde5.oxygen-icons5;
+         k3b-original = lowPrio (callPackage ../applications/misc/k3b { });
+ 
+         k3b = callPackage ../applications/misc/k3b/wrapper.nix { };
