@@ -1,140 +1,70 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/50] Remove kde4.kdenlive and dependencies
-Date: Sun, 19 Feb 2017 00:46:58 +0000
-Message-ID: <22977.patch.9af7f6b9d4f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/50] Remove kde4.kdesvn
+Date: Sun, 19 Feb 2017 00:46:59 +0000
+Message-ID: <22977.patch.1336b8dcc99b@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/9af7f6b9d4f1bd9cbf06999a9a063f2189f6c4ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/1336b8dcc99b1882361867e69ab322dee5c1342c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Already updated to KDE 5 in Nixpkgs
+- No upstream activity
 ---
- pkgs/applications/video/kdenlive/default.nix | 41 --------------------
- pkgs/development/libraries/mlt/qt-4.nix      | 39 -------------------
- pkgs/top-level/all-packages.nix              |  7 ----
- 3 files changed, 87 deletions(-)
- delete mode 100644 pkgs/applications/video/kdenlive/default.nix
- delete mode 100644 pkgs/development/libraries/mlt/qt-4.nix
+ .../version-management/kdesvn/default.nix     | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/kdesvn/default.nix
 
-diff --git a/pkgs/applications/video/kdenlive/default.nix b/pkgs/applications/video/kdenlive/default.nix
+diff --git a/pkgs/applications/version-management/kdesvn/default.nix b/pkgs/applications/version-management/kdesvn/default.nix
 deleted file mode 100644
-index 3da5180352c6..000000000000
---- a/pkgs/applications/video/kdenlive/default.nix
+index d4c67776b529..000000000000
+--- a/pkgs/applications/version-management/kdesvn/default.nix
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ stdenv, fetchurl, frei0r, lib, cmake, qt4, perl, kdelibs, automoc4
--, phonon , makeWrapper, mlt, gettext , qimageblitz, qjson
--, shared_mime_info, soprano, pkgconfig, shared_desktop_ontologies
--, libv4l, oxygen_icons
+@@ -1,30 +0,0 @@
+-{ stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
+-, apr, aprutil, subversion, db, kdelibs, expat
 -}:
 -
+-# the homepage mentions this is the final release.
+-# from now on, kdesvn will be part of the official kde software distribution
 -stdenv.mkDerivation rec {
--  name = "kdenlive-${version}";
--  version = "0.9.10";
+-  name = "kdesvn-1.6.0";
 -
--  src = fetchurl {
--    url = "mirror://kde/stable/kdenlive/${version}/src/${name}.tar.bz2";
--    sha256 = "0qxpxnfbr8g6xq0h32skgqqi2xylrv2bnmyx5x1cws9y2wwxp3zn";
+-  src = fetchurl rec {
+-    url = "http://pkgs.fedoraproject.org/repo/pkgs/kdesvn/${name}.tar.bz2/7e6adc98ff4777a06d5752d3f2b58fa3/${name}.tar.bz2";
+-    sha256 = "15hg6xyx5rqldfhi1yhq5ss15y6crm2is3zqm680z0bndcj6ys05";
 -  };
 -
--  buildInputs = [
--    frei0r kdelibs libv4l mlt phonon qimageblitz qjson qt4
--    shared_desktop_ontologies soprano
--  ];
--
--  nativeBuildInputs = [
--    automoc4 cmake gettext makeWrapper perl pkgconfig shared_mime_info
--  ];
--
--  propagatedUserEnvPkgs = [ oxygen_icons ];
--
--  enableParallelBuilding = true;
--
--  postInstall = ''
--    wrapProgram $out/bin/kdenlive --prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1
--    wrapProgram $out/bin/kdenlive_render  --prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1
+-  prePatch = ''
+-    sed -i -e "s|/usr|${subversion.dev}|g" src/svnqt/cmakemodules/FindSubversion.cmake
 -  '';
+-
+-  buildInputs = [ apr aprutil subversion db kdelibs expat ];
+-
+-  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
 -
 -  meta = {
--    description = "Free and open source video editor";
--    license = stdenv.lib.licenses.gpl2Plus;
--    homepage = http://www.kdenlive.org/;
--    maintainers = with stdenv.lib.maintainers; [ goibhniu viric ];
--    platforms = with stdenv.lib.platforms; linux;
--  };
--}
-diff --git a/pkgs/development/libraries/mlt/qt-4.nix b/pkgs/development/libraries/mlt/qt-4.nix
-deleted file mode 100644
-index 2bb709612b44..000000000000
---- a/pkgs/development/libraries/mlt/qt-4.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{ stdenv, fetchurl, SDL, ffmpeg, frei0r, libjack2, libdv, libsamplerate
--, libvorbis, libxml2, makeWrapper, movit, pkgconfig, qt, sox
--}:
--
--stdenv.mkDerivation rec {
--  name = "mlt-${version}";
--  version = "0.9.6";
--
--  src = fetchurl {
--    url = "https://github.com/mltframework/mlt/archive/v${version}.tar.gz";
--    sha256 = "0s8ypg0q50zfcmq527y8cbdvzxhiqidm1923k28ar8jqmjp45ssh";
--  };
--
--  buildInputs = [
--    SDL ffmpeg frei0r libjack2 libdv libsamplerate libvorbis libxml2
--    makeWrapper movit pkgconfig qt sox
--  ];
--
--  # Mostly taken from:
--  # http://www.kdenlive.org/user-manual/downloading-and-installing-kdenlive/installing-source/installing-mlt-rendering-engine
--  configureFlags = [
--    "--avformat-swscale" "--enable-gpl" "--enable-gpl" "--enable-gpl3"
--    "--enable-opengl"
--  ];
--
--  enableParallelBuilding = true;
--
--  postInstall = ''
--    wrapProgram $out/bin/melt --prefix FREI0R_PATH : ${frei0r}/lib/frei0r-1
--  '';
--
--  meta = with stdenv.lib; {
--    description = "Open source multimedia framework, designed for television broadcasting";
--    homepage = http://www.mltframework.org/;
--    license = licenses.gpl3;
--    maintainers = [ maintainers.goibhniu ];
--    platforms = platforms.linux;
+-    description = "KDE SVN front-end";
+-    license = "GPL";
+-    homepage = http://kdesvn.alwins-world.de;
+-    maintainers = [ stdenv.lib.maintainers.sander ];
+-    inherit (kdelibs.meta) platforms;
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8d3ad1ef3814..e15f2dc37a02 100644
+index e15f2dc37a02..797788166536 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8889,11 +8889,6 @@ with pkgs;
- 
-   mlt = callPackage ../development/libraries/mlt {};
- 
--  mlt-qt4 = callPackage ../development/libraries/mlt/qt-4.nix {
--    ffmpeg = ffmpeg_2;
--    qt = qt4;
--  };
--
-   mono-addins = callPackage ../development/libraries/mono-addins { };
- 
-   mono-zeroconf = callPackage ../development/libraries/mono-zeroconf { };
-@@ -16712,8 +16707,6 @@ with pkgs;
+@@ -16707,8 +16707,6 @@ with pkgs;
  
          kadu = callPackage ../applications/networking/instant-messengers/kadu { };
  
--        kdenlive = callPackage ../applications/video/kdenlive { mlt = mlt-qt4; };
+-        kdesvn = callPackage ../applications/version-management/kdesvn { };
 -
-         kdesvn = callPackage ../applications/version-management/kdesvn { };
- 
          kgraphviewer = callPackage ../applications/graphics/kgraphviewer { };
+ 
+         kile = callPackage ../applications/editors/kile { };
