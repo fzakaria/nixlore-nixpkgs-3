@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grub: add grub.useOsprober option
-Date: Sun, 19 Feb 2017 09:55:42 +0000
-Message-ID: <22558.c280908154@nixpkgs.nixlore.dev>
-In-Reply-To: <22558@nixpkgs.nixlore.dev>
-References: <22558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub module: add extraInitrd option
+Date: Sun, 19 Feb 2017 10:01:00 +0000
+Message-ID: <22969.c280908391@nixpkgs.nixlore.dev>
+In-Reply-To: <22969@nixpkgs.nixlore.dev>
+References: <22969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22558#issuecomment-280908154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22969#issuecomment-280908391
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just run `os-prober` as root. It should output one line by OS detected.
+Sorry, this is now fixed.
