@@ -1,15 +1,19 @@
-From: "rushmorem" <rushmorem@users.noreply.github.com>
+From: "nihilx7e3" <nihilx7e3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intecture-auth: init at 0.1.0
-Date: Sun, 19 Feb 2017 01:28:38 +0000
-Message-ID: <22979.merged.1487467718@nixpkgs.nixlore.dev>
-In-Reply-To: <22979@nixpkgs.nixlore.dev>
-References: <22979@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
+Date: Sun, 19 Feb 2017 01:40:10 +0000
+Message-ID: <22760.c280888885@nixpkgs.nixlore.dev>
+In-Reply-To: <22760@nixpkgs.nixlore.dev>
+References: <22760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22979
-X-GitHub-Login: rushmorem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-280888885
+X-GitHub-Login: nihilx7e3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0982d9b00fb719000337a8a34864d1d3983f401d.
+@abbradar When I ran this, the terminal output `[1]    15711 abort      strace -e trace=file VirtualBox 2> /tmp/trace.log`
+
+[It did succeed in generating a log, as shown here,](http://pastebin.com/R0XtSgEu) however the log  just shows VirtualBox failing to execute due to the SUID assertion failing, which I'm assuming is not supposed to happen. 
+
+Of course, Virtualbox still executes fine normally, albeit with this bug still in effect.
