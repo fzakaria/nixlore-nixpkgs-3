@@ -1,201 +1,65 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/50] Remove kde4.yakuake
-Date: Sun, 19 Feb 2017 00:46:38 +0000
-Message-ID: <22977.patch.fabce0c4a8b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/50] Remove kde4.bluedevil
+Date: Sun, 19 Feb 2017 00:46:39 +0000
+Message-ID: <22977.patch.d237f44928e8@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/fabce0c4a8b73f1123c8020d8a471bb7fe632a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/d237f44928e8e7a6bec3d6efca0cd36de7870c9f
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 - Already updated to KDE 5 in Nixpkgs
+- Not useful without the KDE 4 desktop
 ---
- pkgs/applications/misc/yakuake/3.0.nix     | 63 ------------------
- pkgs/applications/misc/yakuake/default.nix | 75 ++++++++++++++++------
- pkgs/top-level/all-packages.nix            |  4 +-
- 3 files changed, 56 insertions(+), 86 deletions(-)
- delete mode 100644 pkgs/applications/misc/yakuake/3.0.nix
+ pkgs/tools/bluetooth/bluedevil/default.nix | 24 ----------------------
+ pkgs/top-level/all-packages.nix            |  2 --
+ 2 files changed, 26 deletions(-)
+ delete mode 100644 pkgs/tools/bluetooth/bluedevil/default.nix
 
-diff --git a/pkgs/applications/misc/yakuake/3.0.nix b/pkgs/applications/misc/yakuake/3.0.nix
+diff --git a/pkgs/tools/bluetooth/bluedevil/default.nix b/pkgs/tools/bluetooth/bluedevil/default.nix
 deleted file mode 100644
-index 8bce26deefc3..000000000000
---- a/pkgs/applications/misc/yakuake/3.0.nix
+index e018972d2aaf..000000000000
+--- a/pkgs/tools/bluetooth/bluedevil/default.nix
 +++ /dev/null
-@@ -1,63 +0,0 @@
--{ kdeDerivation
--, lib
--, fetchurl
--, kdoctools
--, kdeWrapper
--, ecm
--, karchive
--, kcrash
--, kdbusaddons
--, ki18n
--, kiconthemes
--, knewstuff
--, knotifications
--, knotifyconfig
--, konsole
--, kparts
--, kwindowsystem
--}:
+@@ -1,24 +0,0 @@
+-{ stdenv, fetchurl, cmake, automoc4, kdelibs, libbluedevil, shared_mime_info, gettext }:
 -
--let
--  unwrapped = let
--    pname = "yakuake";
--    version = "3.0.2";
--  in kdeDerivation rec {
--    name = "${pname}-${version}";
--
--    src = fetchurl {
--      url = "http://download.kde.org/stable/${pname}/${version}/src/${name}.tar.xz";
--      sha256 = "0vcdji1k8d3pz7k6lkw8ighkj94zff2l2cf9v1avf83f4hjyfhg5";
--    };
--
--    buildInputs = [
--      karchive
--      kcrash
--      kdbusaddons
--      ki18n
--      kiconthemes
--      knewstuff
--      knotifications
--      knotifyconfig
--      kparts
--      kwindowsystem
--    ];
--
--    nativeBuildInputs = [
--      ecm kdoctools
--    ];
--
--    meta = {
--      homepage = https://yakuake.kde.org;
--      description = "Quad-style terminal emulator for KDE";
--      maintainers = with lib.maintainers; [ fridh ];
--    };
--  };
--
--
--in
--kdeWrapper
--{
--  inherit unwrapped;
--  targets = [ "bin/yakuake" ];
--  paths = [ konsole.unwrapped ];
--}
-diff --git a/pkgs/applications/misc/yakuake/default.nix b/pkgs/applications/misc/yakuake/default.nix
-index e48201b914c5..8bce26deefc3 100644
---- a/pkgs/applications/misc/yakuake/default.nix
-+++ b/pkgs/applications/misc/yakuake/default.nix
-@@ -1,28 +1,63 @@
--{ stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
--, kdelibs, konsole }:
-+{ kdeDerivation
-+, lib
-+, fetchurl
-+, kdoctools
-+, kdeWrapper
-+, ecm
-+, karchive
-+, kcrash
-+, kdbusaddons
-+, ki18n
-+, kiconthemes
-+, knewstuff
-+, knotifications
-+, knotifyconfig
-+, konsole
-+, kparts
-+, kwindowsystem
-+}:
- 
- let
--  pname = "yakuake";
--  version = "2.9.9";
--in
--stdenv.mkDerivation {
+-stdenv.mkDerivation rec {
 -  name = "${pname}-${version}";
+-  pname = "bluedevil";
+-  # bluedevil must have the same major version (x.y) as libbluedevil!
+-  # do not update this package without checking libbluedevil
+-  version = "2.1.1";
 -
 -  src = fetchurl {
--    url = "mirror://kde/stable/${pname}/${version}/src/${pname}-${version}.tar.xz";
--    sha256 = "0e0e4994c568f8091c9424e4aab35645436a9ff341c00b1cd1eab0ada0bf61ce";
+-    url = "mirror://kde/stable/${pname}/${version}/src/${name}.tar.xz";
+-    sha256 = "1rcx1dfm6sm90pvwyq224a1pph96chrmyiv1rry7zpb3hf2c73gi";
 -  };
-+  unwrapped = let
-+    pname = "yakuake";
-+    version = "3.0.2";
-+  in kdeDerivation rec {
-+    name = "${pname}-${version}";
- 
--  buildInputs = [ kdelibs ];
-+    src = fetchurl {
-+      url = "http://download.kde.org/stable/${pname}/${version}/src/${name}.tar.xz";
-+      sha256 = "0vcdji1k8d3pz7k6lkw8ighkj94zff2l2cf9v1avf83f4hjyfhg5";
-+    };
- 
--  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
-+    buildInputs = [
-+      karchive
-+      kcrash
-+      kdbusaddons
-+      ki18n
-+      kiconthemes
-+      knewstuff
-+      knotifications
-+      knotifyconfig
-+      kparts
-+      kwindowsystem
-+    ];
- 
--  propagatedUserEnvPkgs = [ konsole ];
-+    nativeBuildInputs = [
-+      ecm kdoctools
-+    ];
- 
--  meta = {
--    homepage = http://yakuake.kde.org;
--    description = "Quad-style terminal emulator for KDE";
+-
+-  buildInputs = [ cmake kdelibs libbluedevil shared_mime_info automoc4 gettext ];
+-
+-  meta = with stdenv.lib; {
+-    description = "Bluetooth manager for KDE";
+-    license = stdenv.lib.licenses.gpl2;
 -    inherit (kdelibs.meta) platforms;
--    maintainers = [ stdenv.lib.maintainers.urkud ];
-+    meta = {
-+      homepage = https://yakuake.kde.org;
-+      description = "Quad-style terminal emulator for KDE";
-+      maintainers = with lib.maintainers; [ fridh ];
-+    };
-   };
-+
-+
-+in
-+kdeWrapper
-+{
-+  inherit unwrapped;
-+  targets = [ "bin/yakuake" ];
-+  paths = [ konsole.unwrapped ];
- }
+-    maintainers = [ maintainers.phreedom ];
+-  };
+-
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d6a3dc34d724..eafb3541c556 100644
+index eafb3541c556..6235aa96a53b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -15967,7 +15967,7 @@ with pkgs;
+@@ -16707,8 +16707,6 @@ with pkgs;
  
-   yabar = callPackage ../applications/window-managers/yabar { };
+         basket = callPackage ../applications/office/basket { };
  
--  yakuake = kde5.callPackage ../applications/misc/yakuake/3.0.nix {};
-+  yakuake = kde5.callPackage ../applications/misc/yakuake {};
- 
-   yarp = callPackage ../applications/science/robotics/yarp {};
- 
-@@ -16794,8 +16794,6 @@ with pkgs;
- 
-         telepathy = callPackage ../applications/networking/instant-messengers/telepathy/kde {};
- 
--        yakuake = callPackage ../applications/misc/yakuake { };
+-        bluedevil = callPackage ../tools/bluetooth/bluedevil { };
 -
-         zanshin = callPackage ../applications/office/zanshin { };
- 
-         kwooty = callPackage ../applications/networking/newsreaders/kwooty { };
+         calligra = callPackage ../applications/office/calligra {
+           vc = vc_0_7;
+         };
