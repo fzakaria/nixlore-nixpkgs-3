@@ -1,27 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bundlerEnv: add platforms + support `gemspec`
-Date: Sun, 19 Feb 2017 18:49:26 +0000
-Message-ID: <23000.rc101925422@nixpkgs.nixlore.dev>
-In-Reply-To: <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
-References: <23000@nixpkgs.nixlore.dev> <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepalived: 1.3.2 -> 1.3.4
+Date: Sun, 19 Feb 2017 18:50:23 +0000
+Message-ID: <22999.merged.1487530223@nixpkgs.nixlore.dev>
+In-Reply-To: <22999@nixpkgs.nixlore.dev>
+References: <22999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23000#discussion_r101925422
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22999
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
-> @@ -67,25 +76,54 @@ let
-> [...]
-> +    if gemAttrs.type == "path" then pathDerivation gemAttrs
-> +    else buildRubyGem gemAttrs);
-> +
-> +  gems = lib.flip lib.mapAttrs configuredGemset (name: attrs: buildGem name attrs);
-> +
-> +  maybeCopyAll = { usesGemspec ? false, ...}@main:
-> +  (if usesGemspec then ''
-> +  cp -a ${gemdir}/* $out/
-
-nit: this can be a single-line string
+Merged into master as 7bcb58ad712a0390a8dff3a5eeccad9ae2b5e299.
