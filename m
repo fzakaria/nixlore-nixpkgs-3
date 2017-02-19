@@ -1,27 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bundlerEnv: add platforms + support `gemspec`
-Date: Sun, 19 Feb 2017 18:45:27 +0000
-Message-ID: <23000.rc101925327@nixpkgs.nixlore.dev>
-In-Reply-To: <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
-References: <23000@nixpkgs.nixlore.dev> <23000.patch.7f6e8a1cd529@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wuzz: 0.1.0 -> 0.2.0
+Date: Sun, 19 Feb 2017 18:45:49 +0000
+Message-ID: <23002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23000#discussion_r101925327
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23002
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
-> @@ -46,11 +46,20 @@ let
-> [...]
-> -    then (builtins.any (gemGroup: builtins.any (group: group == gemGroup) groups) attrs.groups)
-> -    else true
-> -  ) importedGemset);
-> +  platformMatches = attrs: (
-> +  !(attrs ? "platforms") ||
-> +    builtins.any (platform:
-> +      platform.engine == ruby.rubyEngine &&
-> +        (!(platform ? "version") || platform.version == ruby.version.majMin)
+###### Motivation for this change
 
-a note to myself: make sure these are the right version that are being matched. On MRI is't 1-1 but not on jruby for example.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23002
+base-commit: a21455d989d320cb316be50c58c8a3fbe090865d
