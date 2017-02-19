@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/50] Remove kde4.kvirc
-Date: Sun, 19 Feb 2017 00:47:02 +0000
-Message-ID: <22977.patch.72263bdd7484@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/50] Remove kde4.kuickshow
+Date: Sun, 19 Feb 2017 00:47:03 +0000
+Message-ID: <22977.patch.5dc57166349b@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/72263bdd748419b456d79ec2ff13c82feb8d3ea3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/5dc57166349bd8c2160c153a4dc5e7f5c8734987
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,51 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 - No maintainer in Nixpkgs
 ---
- .../networking/irc/kvirc/default.nix          | 24 -------------------
- pkgs/top-level/all-packages.nix               |  2 --
- 2 files changed, 26 deletions(-)
- delete mode 100644 pkgs/applications/networking/irc/kvirc/default.nix
+ pkgs/applications/graphics/kuickshow/default.nix | 14 --------------
+ pkgs/top-level/all-packages.nix                  |  2 --
+ 2 files changed, 16 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/kuickshow/default.nix
 
-diff --git a/pkgs/applications/networking/irc/kvirc/default.nix b/pkgs/applications/networking/irc/kvirc/default.nix
+diff --git a/pkgs/applications/graphics/kuickshow/default.nix b/pkgs/applications/graphics/kuickshow/default.nix
 deleted file mode 100644
-index f4b451e66e07..000000000000
---- a/pkgs/applications/networking/irc/kvirc/default.nix
+index cfecd19df46d..000000000000
+--- a/pkgs/applications/graphics/kuickshow/default.nix
 +++ /dev/null
-@@ -1,24 +0,0 @@
--{ stdenv, fetchurl, cmake, qt4, perl, gettext, kdelibs, openssl, zlib}:
+@@ -1,14 +0,0 @@
+-{ stdenv, fetchurl, automoc4, kdelibs, imlib, cmake, pkgconfig, gettext }:
 -
--let
--  pn = "kvirc";
--  v = "4.2.0";
--in
--
--stdenv.mkDerivation {
--  name = "${pn}-${v}";
+-stdenv.mkDerivation rec {
+-  name = "kuickshow-0.9.1";
 -
 -  src = fetchurl {
--    url = "ftp://ftp.kvirc.de/pub/${pn}/${v}/source/${pn}-${v}.tar.bz2";
--    sha256 = "9a547d52d804e39c9635c8dc58bccaf4d34341ef16a9a652a5eb5568d4d762cb";
+-    url = "http://hosti.leonde.de/~gis/${name}.tar.bz2";
+-    sha256 = "0l488a6p0ligbhv6p1lnx5k2d00x9bkkvms30winifa8rmisa9wl";
 -  };
 -
--  buildInputs = [ cmake qt4 perl gettext kdelibs openssl zlib ];
+-  buildInputs = [ kdelibs imlib ];
 -
--  meta = with stdenv.lib; {
--    description = "Graphic IRC client with Qt";
--    license = licenses.gpl3;
--    homepage = http://www.kvirc.net/;
--    platforms   = platforms.linux;
--  };
+-  nativeBuildInputs = [ automoc4 cmake gettext pkgconfig ];
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e776a41ee686..2eab7fc0bda0 100644
+index 2eab7fc0bda0..2b1e96e4330a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16717,8 +16717,6 @@ with pkgs;
+@@ -16719,8 +16719,6 @@ with pkgs;
  
-         ktikz = callPackage ../applications/graphics/ktikz { };
- 
--        kvirc = callPackage ../applications/networking/irc/kvirc { };
--
          krusader = callPackage ../applications/misc/krusader { };
  
-         kuickshow = callPackage ../applications/graphics/kuickshow { };
+-        kuickshow = callPackage ../applications/graphics/kuickshow { };
+-
+         libalkimia = callPackage ../development/libraries/libalkimia { };
+ 
+         libktorrent = callPackage ../development/libraries/libktorrent {
