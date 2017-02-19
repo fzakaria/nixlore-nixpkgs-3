@@ -1,67 +1,94 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/50] Remove kde4.semnotes
-Date: Sun, 19 Feb 2017 00:47:10 +0000
-Message-ID: <22977.patch.7b17c83cbedc@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/50] qt4: Don't pass top-level attribute through kde4
+Date: Sun, 19 Feb 2017 00:47:11 +0000
+Message-ID: <22977.patch.b4ba042924ca@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/7b17c83cbedcd53daa2aace5cd0d184adf364260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/b4ba042924ca1ac14ac694c12d182f29efdc3aa9
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- No activity upstream
 ---
- pkgs/applications/misc/semnotes/default.nix | 26 ---------------------
- pkgs/top-level/all-packages.nix             |  2 --
- 2 files changed, 28 deletions(-)
- delete mode 100644 pkgs/applications/misc/semnotes/default.nix
+ pkgs/applications/audio/jackmix/default.nix           | 10 +++++-----
+ pkgs/applications/science/robotics/gazebo/default.nix |  4 ++--
+ pkgs/desktops/kde-4.14/default.nix                    |  2 --
+ pkgs/top-level/all-packages.nix                       |  2 +-
+ 4 files changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/misc/semnotes/default.nix b/pkgs/applications/misc/semnotes/default.nix
-deleted file mode 100644
-index 52a575130c0e..000000000000
---- a/pkgs/applications/misc/semnotes/default.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{ stdenv, fetchurl, cmake, qt4, kdelibs, soprano, automoc4, phonon, shared_desktop_ontologies }:
--stdenv.mkDerivation {
--  name = "semnotes-0.4.0-1";
+diff --git a/pkgs/applications/audio/jackmix/default.nix b/pkgs/applications/audio/jackmix/default.nix
+index 8176a3404702..e9e3fd53e546 100644
+--- a/pkgs/applications/audio/jackmix/default.nix
++++ b/pkgs/applications/audio/jackmix/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgs, jack ? pkgs.libjack2 }:
++{ stdenv, fetchurl, pkgconfig, scons, qt4, lash, libjack2, jack ? libjack2 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "jackmix-0.5.2";
+@@ -8,10 +8,10 @@ stdenv.mkDerivation rec {
+   };
+ 
+   buildInputs = [
+-    pkgs.pkgconfig
+-    pkgs.scons
+-    pkgs.kde4.qt4
+-    pkgs.lash
++    pkgconfig
++    scons
++    qt4
++    lash
+     jack
+   ];
+ 
+diff --git a/pkgs/applications/science/robotics/gazebo/default.nix b/pkgs/applications/science/robotics/gazebo/default.nix
+index e8b3bcb16a26..6cefb156d1df 100644
+--- a/pkgs/applications/science/robotics/gazebo/default.nix
++++ b/pkgs/applications/science/robotics/gazebo/default.nix
+@@ -5,7 +5,7 @@
+   , pythonPackages, utillinux
+ 
+   # these deps are hidden; cmake doesn't catch them
+-  , gazeboSimulator, sdformat ? gazeboSimulator.sdformat, curl, tinyxml, kde4, x11
++  , gazeboSimulator, sdformat ? gazeboSimulator.sdformat, curl, tinyxml, qt4, x11
+   , withIgnitionTransport ? true
+   , libav, withLibAvSupport ? true
+   , openal, withAudioSupport ? false
+@@ -57,7 +57,7 @@ stdenv.mkDerivation rec {
+     curl
+     tinyxml
+     x11
+-    kde4.qt4
++    qt4
+   ] ++ optional stdenv.isLinux utillinux # on Linux needs uuid/uuid.h
+     ++ optional withDocs doxygen
+     ++ optional withLibAvSupport libav  #TODO: package rubygem-ronn and put it here
+diff --git a/pkgs/desktops/kde-4.14/default.nix b/pkgs/desktops/kde-4.14/default.nix
+index d65f38b8cd11..9c730ef39cf7 100644
+--- a/pkgs/desktops/kde-4.14/default.nix
++++ b/pkgs/desktops/kde-4.14/default.nix
+@@ -29,8 +29,6 @@ kde.modules // kde.individual //
+ 
+   akonadi = callPackage ./support/akonadi { };
+ 
+-  qt4 = qt48;
 -
--  src = fetchurl {
--    url = "mirror://sourceforge/semn/0.4.0/semnotes-0.4.0-1-src.tar.bz2";
--    sha256 = "1zh5jfh7pyhyz5fbzcgzyckdg0ny7sf8s16yy6rjw9n021zz5i7m";
--  };
--
--  buildInputs = [ cmake qt4 kdelibs automoc4 phonon soprano shared_desktop_ontologies ];
--
--  meta = with stdenv.lib; {
--    description = "Semantic note-taking tool for KDE based on Nepomuk-KDE";
--    longDescription = ''
--      SemNotes links notes to the data that is available on the user's desktop.
--      The data stored about a note consists of: a title, content, tags, creation
--      and last modification time. The notes and all the information about them
--      are stored as RDF resources in the Nepomuk repository. They are
--      automatically linked to the resources they reference.
--    '';
--    license = "GPL";
--    homepage = http://smile.deri.ie/projects/semn;
--    maintainers = [ maintainers.phreedom ];
--    platforms = platforms.linux;
--  };
--}
-\ No newline at end of file
+   inherit release;
+ 
+   l10n = callPackage ./l10n {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b467f95b58d1..99b4176596b0 100644
+index 99b4176596b0..6c4221a51509 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16721,8 +16721,6 @@ with pkgs;
+@@ -9242,7 +9242,7 @@ with pkgs;
+     libpng = libpng12;
+   };
  
-         massif-visualizer = callPackage ../development/tools/analysis/massif-visualizer { };
+-  qt4 = pkgs.kde4.qt4;
++  qt4 = qt48;
  
--        semnotes = callPackage ../applications/misc/semnotes { };
--
-         telepathy = callPackage ../applications/networking/instant-messengers/telepathy/kde {};
- 
-         zanshin = callPackage ../applications/office/zanshin { };
+   qt48 = callPackage ../development/libraries/qt-4.x/4.8 {
+     # GNOME dependencies are not used unless gtkStyle == true
