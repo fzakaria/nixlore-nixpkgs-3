@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/50] Remove kde4.kdiff3
-Date: Sun, 19 Feb 2017 00:46:33 +0000
-Message-ID: <22977.patch.c9de5eca0f67@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/50] Remove kde4.krename
+Date: Sun, 19 Feb 2017 00:46:34 +0000
+Message-ID: <22977.patch.14b8fa701750@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/c9de5eca0f67ef5b56f2cce6f992ebbaf453404d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/14b8fa701750c94a28f2c1632e0a12469593fc22
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,145 +14,159 @@ Content-Transfer-Encoding: 8bit
 
 - Already updated to KDE 5 in Nixpkgs
 ---
- pkgs/tools/text/kdiff3/default.nix | 47 ++++++++++++++++++++----------
- pkgs/tools/text/kdiff3/kde5.nix    | 37 -----------------------
- pkgs/top-level/aliases.nix         |  1 +
- pkgs/top-level/all-packages.nix    |  4 +--
- 4 files changed, 33 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/tools/text/kdiff3/kde5.nix
+ pkgs/applications/misc/krename/default.nix | 35 ++++++++++++++++++++++
+ pkgs/applications/misc/krename/kde4.nix    | 22 --------------
+ pkgs/applications/misc/krename/kde5.nix    | 35 ----------------------
+ pkgs/top-level/aliases.nix                 |  1 +
+ pkgs/top-level/all-packages.nix            |  6 +---
+ 5 files changed, 37 insertions(+), 62 deletions(-)
+ create mode 100644 pkgs/applications/misc/krename/default.nix
+ delete mode 100644 pkgs/applications/misc/krename/kde4.nix
+ delete mode 100644 pkgs/applications/misc/krename/kde5.nix
 
-diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-index 664fb87b5205..f1ae958ed637 100644
---- a/pkgs/tools/text/kdiff3/default.nix
-+++ b/pkgs/tools/text/kdiff3/default.nix
-@@ -1,22 +1,37 @@
--{ stdenv, fetchurl, automoc4, cmake, perl, pkgconfig
--, kdelibs, gettext
+diff --git a/pkgs/applications/misc/krename/default.nix b/pkgs/applications/misc/krename/default.nix
+new file mode 100644
+index 000000000000..a2137060ef64
+--- /dev/null
++++ b/pkgs/applications/misc/krename/default.nix
+@@ -0,0 +1,35 @@
 +{
-+  kdeDerivation, kdeWrapper, lib, fetchgit,
-+  ecm, kdoctools, kconfig, kinit, kparts
- }:
- 
--stdenv.mkDerivation rec {
--  name = "kdiff3-0.9.98";
--  src = fetchurl {
--    url = "mirror://sourceforge/kdiff3/${name}.tar.gz";
--    sha256 = "0s6n1whkf5ck2r8782a9l8b736cj2p05and1vjjh7d02pax1lb40";
--  };
++  kdeDerivation, kdeWrapper, fetchFromGitHub, lib,
++  ecm, kdoctools, kconfig, kinit, kjsembed,
++  taglib, exiv2, podofo
++}:
++
 +let
-+  rev = "468652ce70b1214842cef0a021c81d056ec6aa01";
-+
++  pname = "krename";
++  version = "20161228";
 +  unwrapped = kdeDerivation rec {
-+    name = "kdiff3-${version}";
-+    version = "1.7.0-${lib.strings.substring 0 7 rev}";
++    name = "${pname}-${version}";
 +
-+    src = fetchgit {
-+      url = "https://gitlab.com/tfischer/kdiff3";
-+      sha256 = "126xl7jbb26v2970ba1rw1d6clhd14p1f2avcwvj8wzqmniq5y5m";
-+      inherit rev;
++    src = fetchFromGitHub {
++      owner  = "KDE";
++      repo   = "krename";
++      rev    = "4e55c2bef50898eb4a6485ce068379b166121895";
++      sha256 = "09yz3sxy2l6radfybkj2f7224ggf315vnvyksk0aq8f03gan6cbp";
 +    };
- 
--  buildInputs = [ kdelibs ];
--  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
-+    preConfigure = "cd kdiff3";
- 
--  meta = {
--    homepage = http://kdiff3.sourceforge.net/;
--    license = stdenv.lib.licenses.gpl2Plus;
--    description = "Compares and merges 2 or 3 files or directories";
--    maintainers = with stdenv.lib.maintainers; [viric urkud];
--    platforms = with stdenv.lib.platforms; linux;
-+    nativeBuildInputs = [ ecm kdoctools ];
-+
-+    propagatedBuildInputs = [ kconfig kinit kparts ];
 +
 +    meta = with lib; {
-+      homepage = http://kdiff3.sourceforge.net/;
-+      license = licenses.gpl2Plus;
-+      description = "Compares and merges 2 or 3 files or directories";
-+      maintainers = with maintainers; [ viric urkud peterhoeg ];
-+      platforms = with platforms; linux;
++      homepage = http://www.krename.net;
++      description = "A powerful batch renamer for KDE";
++      inherit (kconfig.meta) platforms;
++      maintainers = with maintainers; [ urkud peterhoeg ];
 +    };
-   };
++
++    buildInputs = [ taglib exiv2 podofo ];
++    nativeBuildInputs = [ ecm kdoctools ];
++    propagatedBuildInputs = [ kconfig kinit kjsembed ];
++  };
 +
 +in kdeWrapper {
 +  inherit unwrapped;
-+  targets = [ "bin/kdiff3" ];
- }
-diff --git a/pkgs/tools/text/kdiff3/kde5.nix b/pkgs/tools/text/kdiff3/kde5.nix
++  targets = [ "bin/krename" ];
++}
+diff --git a/pkgs/applications/misc/krename/kde4.nix b/pkgs/applications/misc/krename/kde4.nix
 deleted file mode 100644
-index f1ae958ed637..000000000000
---- a/pkgs/tools/text/kdiff3/kde5.nix
+index 1e4da7fa11f7..000000000000
+--- a/pkgs/applications/misc/krename/kde4.nix
 +++ /dev/null
-@@ -1,37 +0,0 @@
+@@ -1,22 +0,0 @@
+-{ stdenv, fetchurl, automoc4, cmake, gettext, perl, pkgconfig
+-, kdelibs, taglib, exiv2, podofo, qt4, phonon
+-}:
+-
+-stdenv.mkDerivation rec {
+-  name = "krename-4.0.9";
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/krename/${name}.tar.bz2";
+-    sha256 = "11bdg5vdcs393n0aibhm3jh3wxlk5kz78jhkwf7cj9086qkg9wds";
+-  };
+-
+-  buildInputs = [ kdelibs taglib exiv2 podofo qt4 phonon ];
+-  nativeBuildInputs = [ automoc4 cmake gettext perl pkgconfig ];
+-
+-  meta = {
+-    homepage = http://www.krename.net;
+-    description = "A powerful batch renamer for KDE";
+-    inherit (kdelibs.meta) platforms;
+-    maintainers = [ stdenv.lib.maintainers.urkud ];
+-  };
+-}
+diff --git a/pkgs/applications/misc/krename/kde5.nix b/pkgs/applications/misc/krename/kde5.nix
+deleted file mode 100644
+index a2137060ef64..000000000000
+--- a/pkgs/applications/misc/krename/kde5.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
 -{
--  kdeDerivation, kdeWrapper, lib, fetchgit,
--  ecm, kdoctools, kconfig, kinit, kparts
+-  kdeDerivation, kdeWrapper, fetchFromGitHub, lib,
+-  ecm, kdoctools, kconfig, kinit, kjsembed,
+-  taglib, exiv2, podofo
 -}:
 -
 -let
--  rev = "468652ce70b1214842cef0a021c81d056ec6aa01";
--
+-  pname = "krename";
+-  version = "20161228";
 -  unwrapped = kdeDerivation rec {
--    name = "kdiff3-${version}";
--    version = "1.7.0-${lib.strings.substring 0 7 rev}";
+-    name = "${pname}-${version}";
 -
--    src = fetchgit {
--      url = "https://gitlab.com/tfischer/kdiff3";
--      sha256 = "126xl7jbb26v2970ba1rw1d6clhd14p1f2avcwvj8wzqmniq5y5m";
--      inherit rev;
+-    src = fetchFromGitHub {
+-      owner  = "KDE";
+-      repo   = "krename";
+-      rev    = "4e55c2bef50898eb4a6485ce068379b166121895";
+-      sha256 = "09yz3sxy2l6radfybkj2f7224ggf315vnvyksk0aq8f03gan6cbp";
 -    };
--
--    preConfigure = "cd kdiff3";
--
--    nativeBuildInputs = [ ecm kdoctools ];
--
--    propagatedBuildInputs = [ kconfig kinit kparts ];
 -
 -    meta = with lib; {
--      homepage = http://kdiff3.sourceforge.net/;
--      license = licenses.gpl2Plus;
--      description = "Compares and merges 2 or 3 files or directories";
--      maintainers = with maintainers; [ viric urkud peterhoeg ];
--      platforms = with platforms; linux;
+-      homepage = http://www.krename.net;
+-      description = "A powerful batch renamer for KDE";
+-      inherit (kconfig.meta) platforms;
+-      maintainers = with maintainers; [ urkud peterhoeg ];
 -    };
+-
+-    buildInputs = [ taglib exiv2 podofo ];
+-    nativeBuildInputs = [ ecm kdoctools ];
+-    propagatedBuildInputs = [ kconfig kinit kjsembed ];
 -  };
 -
 -in kdeWrapper {
 -  inherit unwrapped;
--  targets = [ "bin/kdiff3" ];
+-  targets = [ "bin/krename" ];
 -}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index d6d32e59d2b7..4d721bfdad09 100644
+index 4d721bfdad09..14ef7a1cf472 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -59,6 +59,7 @@ doNotDisplayTwice rec {
-   inotifyTools = inotify-tools;
-   joseki = apache-jena-fuseki; # added 2016-02-28
-   jquery_ui = jquery-ui;  # added 2014-09-07
-+  kdiff3-qt5 = kdiff3; # added 2017-02-18
+@@ -63,6 +63,7 @@ doNotDisplayTwice rec {
    keepassx2-http = keepassx-reboot; # added 2016-10-17
    keepassx-reboot = keepassx-community; # added 2017-02-01
    keybase-go = keybase;  # added 2016-08-24
++  krename-qt5 = krename; # added 2017-02-18
+   letsencrypt = certbot; # added 2016-05-16
+   libdbusmenu_qt5 = qt5.libdbusmenu;  # added 2015-12-19
+   libcap_manpages = libcap.doc; # added 2016-04-29
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 84229ed4e3a2..204881c49983 100644
+index 204881c49983..b2b40d142cb5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2455,7 +2455,7 @@ with pkgs;
+@@ -2451,7 +2451,7 @@ with pkgs;
+ 
+   kpcli = callPackage ../tools/security/kpcli { };
+ 
+-  krename-qt5 = qt5.callPackage ../applications/misc/krename/kde5.nix { };
++  krename = qt5.callPackage ../applications/misc/krename { };
  
    kronometer = qt5.callPackage ../tools/misc/kronometer { };
  
--  kdiff3-qt5 = qt5.callPackage ../tools/text/kdiff3/kde5.nix { };
-+  kdiff3 = qt5.callPackage ../tools/text/kdiff3 { };
+@@ -16751,10 +16751,6 @@ with pkgs;
  
-   peruse = qt5.callPackage ../tools/misc/peruse { };
+         kvirc = callPackage ../applications/networking/irc/kvirc { };
  
-@@ -16735,8 +16735,6 @@ with pkgs;
- 
-         kdesvn = callPackage ../applications/version-management/kdesvn { };
- 
--        kdiff3 = callPackage ../tools/text/kdiff3 { };
+-        krename = callPackage ../applications/misc/krename/kde4.nix {
+-          taglib = taglib_1_9;
+-        };
 -
-         kgraphviewer = callPackage ../applications/graphics/kgraphviewer { };
+         krusader = callPackage ../applications/misc/krusader { };
  
-         kile = callPackage ../applications/editors/kile { };
+         ksshaskpass = callPackage ../tools/security/ksshaskpass {};
