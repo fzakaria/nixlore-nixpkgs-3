@@ -1,186 +1,120 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/50] Remove kde4.ktorrent
-Date: Sun, 19 Feb 2017 00:46:49 +0000
-Message-ID: <22977.patch.b1d78393bd08@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/50] Remove kde4.kwooty
+Date: Sun, 19 Feb 2017 00:46:50 +0000
+Message-ID: <22977.patch.7e77aaf221b8@nixpkgs.nixlore.dev>
 In-Reply-To: <22977@nixpkgs.nixlore.dev>
 References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/b1d78393bd08e8f024471f61e3915143638494b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977/commits/7e77aaf221b8e50c51ccf91f777d0f0e07052a73
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Already updated to KDE 5 in Nixpkgs
+- No maintainer in Nixpkgs
+- No upstream activity
 ---
- .../networking/p2p/ktorrent/5.nix             | 41 -------------------
- .../networking/p2p/ktorrent/default.nix       | 33 +++++++++------
- .../p2p/ktorrent/find-workspace.diff          | 29 -------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 4 files changed, 22 insertions(+), 85 deletions(-)
- delete mode 100644 pkgs/applications/networking/p2p/ktorrent/5.nix
- delete mode 100644 pkgs/applications/networking/p2p/ktorrent/find-workspace.diff
+ .../kwooty/0001-search-paths.patch            | 33 ----------------
+ .../networking/newsreaders/kwooty/default.nix | 39 -------------------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 73 deletions(-)
+ delete mode 100644 pkgs/applications/networking/newsreaders/kwooty/0001-search-paths.patch
+ delete mode 100644 pkgs/applications/networking/newsreaders/kwooty/default.nix
 
-diff --git a/pkgs/applications/networking/p2p/ktorrent/5.nix b/pkgs/applications/networking/p2p/ktorrent/5.nix
+diff --git a/pkgs/applications/networking/newsreaders/kwooty/0001-search-paths.patch b/pkgs/applications/networking/newsreaders/kwooty/0001-search-paths.patch
 deleted file mode 100644
-index 7e47838c4f98..000000000000
---- a/pkgs/applications/networking/p2p/ktorrent/5.nix
+index 6d1d2bac409b..000000000000
+--- a/pkgs/applications/networking/newsreaders/kwooty/0001-search-paths.patch
 +++ /dev/null
-@@ -1,41 +0,0 @@
--{ stdenv, fetchurl, cmake
--, ecm, qtbase, qtscript
--, ki18n, kio, knotifications, knotifyconfig, kdoctools, kross, kcmutils, kdelibs4support
--, libktorrent, boost, taglib
+@@ -1,33 +0,0 @@
+-From 6b5730e729d72c8d9242163e7061b956abee61f5 Mon Sep 17 00:00:00 2001
+-From: Thomas Tuegel <ttuegel@gmail.com>
+-Date: Sat, 12 Sep 2015 16:14:10 -0500
+-Subject: [PATCH] search paths
+-
+----
+- src/utilities/utility.cpp | 3 ++-
+- 1 file changed, 2 insertions(+), 1 deletion(-)
+-
+-diff --git a/src/utilities/utility.cpp b/src/utilities/utility.cpp
+-index 2e322aa..2e9e4d2 100644
+---- a/src/utilities/utility.cpp
+-+++ b/src/utilities/utility.cpp
+-@@ -299,6 +299,7 @@ QString Utility::searchExternalPrograms(const QString& programToSearch, bool& pr
+- 
+-     QString programPathName;
+-     QStringList searchPathList = Settings::searchPathList();
+-+    searchPathList << "/usr/bin/unpar" << "/usr/bin/unrar" << "/usr/bin/7z";
+- 
+-     QStringList programsWithDifferentNames = programToSearch.split(";");
+- 
+-@@ -368,7 +369,7 @@ QStringList Utility::buildPriorityArgument(const int& processPriority, const int
+-     QStringList niceProcessArgs;
+- 
+-     // look for 'nice' location :
+--    QString nicePath = KStandardDirs::findExe("nice");
+-+    QString nicePath = QString("/usr/bin/nice");
+-     niceProcessArgs.append(nicePath);
+-     niceProcessArgs.append("-n");
+- 
+--- 
+-2.5.0
+-
+diff --git a/pkgs/applications/networking/newsreaders/kwooty/default.nix b/pkgs/applications/networking/newsreaders/kwooty/default.nix
+deleted file mode 100644
+index f4bd04e8a2d1..000000000000
+--- a/pkgs/applications/networking/newsreaders/kwooty/default.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{ stdenv, fetchurl, cmake, qt4, gettext
+-, kdelibs, kdebase_workspace, perl
+-, openssl, phonon, automoc4
+-, libX11, libXext, libXft
+-, unrar, p7zip, par2cmdline, coreutils
 -}:
 -
--stdenv.mkDerivation rec {
--  name = pname + "-" + version;
--
--  pname = "ktorrent";
--  version = "5.0.1";
+-let version = "1.1.0";
+-    name = "kwooty-${version}";
+-in stdenv.mkDerivation {
+-  inherit name;
 -
 -  src = fetchurl {
--    url = http://download.kde.org/stable/ktorrent/5.0/ktorrent-5.0.1.tar.xz;
--    sha256 = "1rbr932djmn1la6vs2sy1zdf39fmla8vwzfn76h7csncbp5fw3yh";
+-    url = "https://dl.opendesktop.org/api/files/download/id/1466631747/114385-${name}.tar.gz";
+-    sha256 = "10a9asjv6ja1xdjli2399dyka2rbia3qdm5bdpmcng6xdsbhx3ap";
 -  };
 -
--  patches =
--    [ (fetchurl {
--        url = https://cgit.kde.org/ktorrent.git/patch/?id=f48acc22f0105ce6bac63294d248873ae231c6cc;
--        sha256 = "0jm4y35w2ypbjzf165rnjr224nq4w651ydnpd9zdn3inxh8r4s0v";
--      })
--    ];
+-  patches = [ ./0001-search-paths.patch ];
 -
--  nativeBuildInputs = [ kdoctools ecm ];
+-  postPatch = ''
+-    echo "Changing paths to archive utilities to the nix store";
+-    substituteInPlace "src/utility.cpp" \
+-      --replace "/usr/bin/unrar" "${unrar}/bin" \
+-      --replace "/usr/bin/unpar" "${par2cmdline}/bin" \
+-      --replace "/usr/bin/7z" "${p7zip}/bin" \
+-      --replace "/usr/bin/nice" "${coreutils}/bin/nice"
+-  '';
 -
 -  buildInputs =
--    [ cmake qtbase qtscript
--      ki18n kio knotifications knotifyconfig kross kcmutils kdelibs4support
--      libktorrent taglib
+-    [ stdenv perl cmake qt4 gettext automoc4 openssl
+-      kdelibs kdebase_workspace phonon
+-      libX11 libXext libXft
 -    ];
 -
--  enableParallelBuilding = true;
--
 -  meta = {
--    description = "KDE integrated BtTorrent client";
--    homepage = https://www.kde.org/applications/internet/ktorrent/;
--    maintainers = [ stdenv.lib.maintainers.eelco ];
--    platforms = stdenv.lib.platforms.linux;
+-    description = "Binary news reader of KDE";
+-    broken = true;
 -  };
 -}
-diff --git a/pkgs/applications/networking/p2p/ktorrent/default.nix b/pkgs/applications/networking/p2p/ktorrent/default.nix
-index e53fda089111..7e47838c4f98 100644
---- a/pkgs/applications/networking/p2p/ktorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/ktorrent/default.nix
-@@ -1,32 +1,41 @@
--{ stdenv, fetchurl, cmake, automoc4, libktorrent, taglib, kdepimlibs, boost
--, gettext, kdebase_workspace, qt4, kdelibs, phonon }:
-+{ stdenv, fetchurl, cmake
-+, ecm, qtbase, qtscript
-+, ki18n, kio, knotifications, knotifyconfig, kdoctools, kross, kcmutils, kdelibs4support
-+, libktorrent, boost, taglib
-+}:
- 
- stdenv.mkDerivation rec {
-   name = pname + "-" + version;
- 
-   pname = "ktorrent";
--  version = "4.3.1";
-+  version = "5.0.1";
- 
-   src = fetchurl {
--    url = "${meta.homepage}/downloads/${version}/${name}.tar.bz2";
--    sha256 = "66094f6833347afb0c49e332f0ec15ec48db652cbe66476840846ffd5ca0e4a1";
-+    url = http://download.kde.org/stable/ktorrent/5.0/ktorrent-5.0.1.tar.xz;
-+    sha256 = "1rbr932djmn1la6vs2sy1zdf39fmla8vwzfn76h7csncbp5fw3yh";
-   };
- 
--  patches = [ ./find-workspace.diff ];
-+  patches =
-+    [ (fetchurl {
-+        url = https://cgit.kde.org/ktorrent.git/patch/?id=f48acc22f0105ce6bac63294d248873ae231c6cc;
-+        sha256 = "0jm4y35w2ypbjzf165rnjr224nq4w651ydnpd9zdn3inxh8r4s0v";
-+      })
-+    ];
- 
--  KDEDIRS = libktorrent;
-+  nativeBuildInputs = [ kdoctools ecm ];
- 
-   buildInputs =
--    [ cmake qt4 kdelibs automoc4 phonon libktorrent boost taglib kdepimlibs
--      gettext kdebase_workspace
-+    [ cmake qtbase qtscript
-+      ki18n kio knotifications knotifyconfig kross kcmutils kdelibs4support
-+      libktorrent taglib
-     ];
- 
-   enableParallelBuilding = true;
- 
-   meta = {
-     description = "KDE integrated BtTorrent client";
--    homepage = http://ktorrent.pwsp.net;
--    maintainers = with stdenv.lib.maintainers; [ sander urkud ];
--    inherit (libktorrent.meta) platforms;
-+    homepage = https://www.kde.org/applications/internet/ktorrent/;
-+    maintainers = [ stdenv.lib.maintainers.eelco ];
-+    platforms = stdenv.lib.platforms.linux;
-   };
- }
-diff --git a/pkgs/applications/networking/p2p/ktorrent/find-workspace.diff b/pkgs/applications/networking/p2p/ktorrent/find-workspace.diff
-deleted file mode 100644
-index b07c1ca1b83c..000000000000
---- a/pkgs/applications/networking/p2p/ktorrent/find-workspace.diff
-+++ /dev/null
-@@ -1,29 +0,0 @@
--Fix finding kworkspace.h
--diff --git a/plugins/shutdown/CMakeLists.txt b/plugins/shutdown/CMakeLists.txt
--index 59e5470..5b932ff 100644
----- a/plugins/shutdown/CMakeLists.txt
--+++ b/plugins/shutdown/CMakeLists.txt
--@@ -1,6 +1,8 @@
-- set(KWORKSPACE_FOUND FALSE)
---FIND_PATH(KWORKSPACE_INCLUDE_DIR NAMES kworkspace.h  PATHS ${KDE4_INCLUDE_DIR}/kworkspace ${INCLUDE_INSTALL_DIR}/kworkspace.h)
---FIND_LIBRARY(KWORKSPACE_LIBRARY NAMES kworkspace PATHS ${KDE4_LIB_DIR} ${LIB_INSTALL_DIR})
--+FIND_PATH(KWORKSPACE_INCLUDE_DIR
--+	NAMES kworkspace/kworkspace.h
--+	HINTS ${KDE4_INCLUDE_DIR} ${INCLUDE_INSTALL_DIR})
--+FIND_LIBRARY(KWORKSPACE_LIBRARY NAMES kworkspace HINTS ${KDE4_LIB_DIR} ${LIB_INSTALL_DIR})
-- 
-- if(KWORKSPACE_INCLUDE_DIR AND KWORKSPACE_LIBRARY)
-- 	set(KWORKSPACE_FOUND TRUE)
--diff --git a/plugins/shutdown/shutdownplugin.cpp b/plugins/shutdown/shutdownplugin.cpp
--index e233353..1efc20b 100644
----- a/plugins/shutdown/shutdownplugin.cpp
--+++ b/plugins/shutdown/shutdownplugin.cpp
--@@ -19,7 +19,7 @@
-- ***************************************************************************/
-- #include <kjob.h>
-- #include <kgenericfactory.h>
---#include <kworkspace.h>
--+#include <kworkspace/kworkspace.h>
-- #include <ktoggleaction.h>
-- #include <kactioncollection.h>
-- #include <kmessagebox.h>
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f5ce3e6a8760..74b85117a810 100644
+index 74b85117a810..7e22cd2b9c00 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14029,7 +14029,7 @@ with pkgs;
+@@ -16772,7 +16772,6 @@ with pkgs;
  
-   ksuperkey = callPackage ../tools/X11/ksuperkey { };
+         zanshin = callPackage ../applications/office/zanshin { };
  
--  ktorrent = qt5.callPackage ../applications/networking/p2p/ktorrent/5.nix { };
-+  ktorrent = qt5.callPackage ../applications/networking/p2p/ktorrent { };
+-        kwooty = callPackage ../applications/networking/newsreaders/kwooty { };
+       });
  
-   kubernetes = callPackage ../applications/networking/cluster/kubernetes {
-     go = go_1_6;
-@@ -16741,8 +16741,6 @@ with pkgs;
- 
-         krusader = callPackage ../applications/misc/krusader { };
- 
--        ktorrent = callPackage ../applications/networking/p2p/ktorrent { };
--
-         kuickshow = callPackage ../applications/graphics/kuickshow { };
- 
-         libalkimia = callPackage ../development/libraries/libalkimia { };
+     in recurseIntoAttrs self;
