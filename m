@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luaposix: init at 33.4.0
-Date: Sun, 19 Feb 2017 10:09:35 +0000
-Message-ID: <22974.c280908854@nixpkgs.nixlore.dev>
-In-Reply-To: <22974@nixpkgs.nixlore.dev>
-References: <22974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] Remove KDE 4 desktop packages
+Date: Sun, 19 Feb 2017 10:14:53 +0000
+Message-ID: <22977.c280909122@nixpkgs.nixlore.dev>
+In-Reply-To: <22977@nixpkgs.nixlore.dev>
+References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22974#issuecomment-280908854
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977#issuecomment-280909122
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this file started using `hydraPlatforms` instead of `platforms`; I'll fix that everywhere.
+>### Removed Outright
+>- psi
 
-@Unode: do you want to become `meta.maintainer` for the package?  It mainly means that people interested in the package will know whom to contact and you may be getting e-mails from Hydra whenever the build status of the package changes.
+it actually does have an unreleased qt5 version (and maybe it can even
+be made independent of KDE)
