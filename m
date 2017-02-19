@@ -1,21 +1,24 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] LLVM 4.0 rc2
-Date: Sun, 19 Feb 2017 21:09:31 +0000
-Message-ID: <22970.c280949244@nixpkgs.nixlore.dev>
-In-Reply-To: <22970@nixpkgs.nixlore.dev>
-References: <22970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vim_configurable: support managing plugins in "vim packages"
+Date: Sun, 19 Feb 2017 21:27:09 +0000
+Message-ID: <22776.c280950573@nixpkgs.nixlore.dev>
+In-Reply-To: <22776@nixpkgs.nixlore.dev>
+References: <22776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22970#issuecomment-280949244
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22776#issuecomment-280950573
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, sounds good.
+I've change my patch to use the more explicit approach, and to use `packages` instead of `packPath`, like so:
 
-Fixing the name seems like a good idea regardless, so I've gone ahead and added that.
-
-I asked over on #llvm (OFTC) and it seems they are likely to do another RC but nothing official (as you correctly observed) so dunno.
-
-Until the Darwin build works it's a bit of a moot point, though! :grin:
+```
+vimrcConfig.packages {
+  myVimPackage = with vimPlugins; {
+    start = [ youcompleteme ];
+    opt = [ elm-vim ];
+  };
+};
+```
