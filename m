@@ -1,17 +1,15 @@
-From: "joncojonathan" <joncojonathan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea-community: 2016.3.3 -> 2016.3.4
-Date: Mon, 20 Feb 2017 19:42:30 +0000
-Message-ID: <23022.c281166083@nixpkgs.nixlore.dev>
-In-Reply-To: <23022@nixpkgs.nixlore.dev>
-References: <23022@nixpkgs.nixlore.dev>
+Subject: Re: glibc-2.25 problems
+Date: Mon, 20 Feb 2017 19:54:37 +0000
+Message-ID: <22874.c281168354@nixpkgs.nixlore.dev>
+In-Reply-To: <22874@nixpkgs.nixlore.dev>
+References: <22874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23022#issuecomment-281166083
-X-GitHub-Login: joncojonathan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22874#issuecomment-281168354
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi Looks good to me.  I expect there'll be a PHPStorm update soon too.
-
-I don't have merge rights, otherwise I'd hit the button :).
+Confirmed: gnutls detects during configure-time and then relies on working `getrandom()` call (and then fails on older kernels).  Link: https://gitlab.com/gnutls/gnutls/issues/121
