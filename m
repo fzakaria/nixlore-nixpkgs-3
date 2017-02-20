@@ -1,27 +1,35 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trytond: init at 4.2.1
-Date: Mon, 20 Feb 2017 19:12:42 +0000
-Message-ID: <22944.rc102078627@nixpkgs.nixlore.dev>
-In-Reply-To: <22944.patch.a2dd4ea7d157@nixpkgs.nixlore.dev>
-References: <22944@nixpkgs.nixlore.dev> <22944.patch.a2dd4ea7d157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: envForPackages (hs: with hs; [A B]) should contain all dependencies of A and B, but not A, B themselves
+Date: Mon, 20 Feb 2017 19:14:09 +0000
+Message-ID: <23023.c281160762@nixpkgs.nixlore.dev>
+In-Reply-To: <23023@nixpkgs.nixlore.dev>
+References: <23023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22944#discussion_r102078627
-X-GitHub-Login: johbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23023#issuecomment-281160762
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-sql/default.nix b/pkgs/development/python-modules/python-sql/default.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +    sha256 = "0xik939sxqfqqbpgcsnfjnws692bjip32khgwhq1ycphfy7df3h2";
-> +  };
-> +  meta = {
-> +    homepage = "http://python-sql.tryton.org/";
-> +    description = "A library to write SQL queries in a pythonic way";
-> +    maintainers = with lib.maintainers; [ johbo ];
-> +    license = lib.licenses.bsd3;
-> +    platform = lib.platforms.all;
+So your suggestion is to replicate
 
-I wonder if it would be better to remove `platform` from the meta section. After skimming over the nixpkgs manual again it seems that it might be better to not set it here so that it will be inherited from the python interpreter.
+```
+isHaskellPkg = x: (x ? pname) && (x ? version) && (x ? env);
+  isSystemPkg = x: !isHaskellPkg x;
+
+  allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
+                        optionals doCheck testPkgconfigDepends;
+
+  propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends;
+  otherBuildInputs = extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++ setupHaskellDepends ++
+                     buildTools ++ libraryToolDepends ++ executableToolDepends ++
+                     optionals (allPkgconfigDepends != []) ([pkgconfig] ++ allPkgconfigDepends) ++
+                     optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testToolDepends);
+  allBuildInputs = propagatedBuildInputs ++ otherBuildInputs;
+
+  haskellBuildInputs = stdenv.lib.filter isHaskellPkg allBuildInputs;
+  systemBuildInputs = stdenv.lib.filter isSystemPkg allBuildInputs;
+```
+
+in our env script to find all the deps and always keep it up to date with `generic-builder`?
