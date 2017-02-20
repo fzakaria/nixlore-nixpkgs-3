@@ -1,64 +1,29 @@
-From: "ashgillman" <ashgillman@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-shell with private ssh too verbose
-Date: Mon, 20 Feb 2017 23:36:11 +0000
-Message-ID: <23028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: 0.8.11 -> 0.9.3
+Date: Mon, 20 Feb 2017 23:38:30 +0000
+Message-ID: <23029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23028
-X-GitHub-Login: ashgillman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23029
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-nix-shell when invoked on ssh `src`s is too verbose.
+###### Things done
 
-
-### Steps to reproduce
-Use `nix-prefetch-git` to manually pull a private source file using an ssh URL. Call nix-shell on a `default.nix` where `src` uses `fetchGitPrivate`, and `src.url` is of the form `ssh://...` to the pre-fetched source.
-
-```sh
-$ nix-shell
-trace: Please set your nix-path such that ssh-config-file points to a file that will allow ssh to access private repositories. The builder will not be able to see any running ssh agent sessions unless ssh-auth-sock is also set in the nix-path.
-
-Note that the config file and any keys it points to must be readable by the build user, which depending on your nix configuration means making it readable by the build-users-group, the user of the running nix-daemon, or the user calling the nix command which started the build. Similarly, if using an ssh agent ssh-auth-sock must point to a socket the build user can access.
-
-You may need StrictHostKeyChecking=no in the config file. Since ssh will refuse to use a group-readable private key, if using build-users you will likely want to use something like IdentityFile /some/directory/%u/key and have a directory for each build user accessible to that user.
-
-trace: Please set your nix-path such that ssh-config-file points to a file that will allow ssh to access private repositories. The builder will not be able to see any running ssh agent sessions unless ssh-auth-sock is also set in the nix-path.
-
-Note that the config file and any keys it points to must be readable by the build user, which depending on your nix configuration means making it readable by the build-users-group, the user of the running nix-daemon, or the user calling the nix command which started the build. Similarly, if using an ssh agent ssh-auth-sock must point to a socket the build user can access.
-
-You may need StrictHostKeyChecking=no in the config file. Since ssh will refuse to use a group-readable private key, if using build-users you will likely want to use something like IdentityFile /some/directory/%u/key and have a directory for each build user accessible to that user.
-```
-
-
-## Technical details
-`nix-shell`'s man page specifies the following verbosity levels:
-
-
-           0
-               “Errors only”: only print messages explaining why the Nix invocation failed.
-
-           1
-               “Informational”: print useful messages about what Nix is doing. This is the default.
-
-           2
-               “Talkative”: print more informational messages.
-
-           3
-               “Chatty”: print even more informational messages.
-
-           4
-               “Debug”: print debug information.
-
-           5
-               “Vomit”: print vast amounts of debug information.
-
-I believe the above output should only be displayed for verbosity=1.
-
-### PS
-I'd be happy to help out with the resolution if this is accepted. Would be a good "dip my toes in" issue.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23028
+GitHub: https://github.com/NixOS/nixpkgs/pull/23029
+base-commit: b87be6e8ec10b794ffe038d34985544c8a87027b
