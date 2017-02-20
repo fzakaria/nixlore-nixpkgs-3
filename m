@@ -1,30 +1,15 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mumin service: listen on IPv6 loopback as well
-Date: Mon, 20 Feb 2017 01:10:50 +0000
-Message-ID: <23012.patch.a3dc5a86b755@nixpkgs.nixlore.dev>
-In-Reply-To: <23012@nixpkgs.nixlore.dev>
-References: <23012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: codelite: init at 10.0
+Date: Mon, 20 Feb 2017 02:36:24 +0000
+Message-ID: <22816.c280974191@nixpkgs.nixlore.dev>
+In-Reply-To: <22816@nixpkgs.nixlore.dev>
+References: <22816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23012/commits/a3dc5a86b7559cdaa2e107dd72da97f7df204591
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22816#issuecomment-280974191
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/munin.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/monitoring/munin.nix b/nixos/modules/services/monitoring/munin.nix
-index 6d2ce5383687..364f18e7543d 100644
---- a/nixos/modules/services/monitoring/munin.nix
-+++ b/nixos/modules/services/monitoring/munin.nix
-@@ -76,6 +76,7 @@ let
-       # wrapped plugins by makeWrapper being with dots
-       ignore_file ^\.
- 
-+      allow ^::1$
-       allow ^127\.0\.0\.1$
- 
-       ${nodeCfg.extraConfig}
+This seems to rely a lot on looking for binaries at /usr/bin/ and in some cases PATH for compilers and a variety of tools. Not sure if it's better to use a pseudo FHS so it can happily find /usr/bin/make or go through the code and use substituteInPlace to replace "usr/bin" with "${gnumake}/bin" for example. By the way, I think the code expects some executables to be in the same folder as another it found previously, so I think the code would need to be patched too.
