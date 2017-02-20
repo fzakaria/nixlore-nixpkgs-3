@@ -1,27 +1,17 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] couchdb: add support for version 2.0.0
-Date: Mon, 20 Feb 2017 11:16:19 +0000
-Message-ID: <22897.rc101995324@nixpkgs.nixlore.dev>
-In-Reply-To: <22897.rc101831963@nixpkgs.nixlore.dev>
-References: <22897@nixpkgs.nixlore.dev> <22897.rc101831963@nixpkgs.nixlore.dev>
+Subject: Re: nixos-container tool is broken if $NIXOS_CONFIG environment variable is set
+Date: Mon, 20 Feb 2017 11:16:49 +0000
+Message-ID: <22948.c281053115@nixpkgs.nixlore.dev>
+In-Reply-To: <22948@nixpkgs.nixlore.dev>
+References: <22948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22897#discussion_r101995324
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22948#issuecomment-281053115
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/couchdb/2.0.0.nix b/pkgs/servers/http/couchdb/2.0.0.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    patch src/couch/rebar.config.script <<EOF
-> +    74c74
-> +    <                 {"-DHAVE_CURL -I/usr/local/include", "-DHAVE_CURL -lmozjs185 -lcurl"};
-> +    ---
-> +    >                 {"-DHAVE_CURL -I/usr/local/include ''$NIX_CFLAGS_COMPILE", "-DHAVE_CURL -lmozjs185 -lcurl"};
-> +    EOF
-> +
-> +    patch bin/rebar <<EOF
+See 31ff2ac05792a5132ae87c968c35bd51419750d1 for the bump in nixpkgs and the cherry-picked commit: systemd/systemd@843d5baf6aad6c53fc00ea8d95d83209a4f92de1
 
-Can I use that to only patch that exact line?
+But I don't think this actually is relevant to this issue, but I still haven't been able to reproduce it..
