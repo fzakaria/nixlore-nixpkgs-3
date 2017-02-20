@@ -1,37 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages: also default to 7.1
-Date: Mon, 20 Feb 2017 16:09:14 +0000
-Message-ID: <23019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages: also default to 7.1
+Date: Mon, 20 Feb 2017 16:09:15 +0000
+Message-ID: <23019.patch.ac8fabd0e085@nixpkgs.nixlore.dev>
+In-Reply-To: <23019@nixpkgs.nixlore.dev>
+References: <23019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23019/commits/ac8fabd0e08507e857600641ce4163c2c8cc0ff6
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Seems to be a mistake but I'm not sure because I'm not a PHP user, so making this a PR.
-
-cc @globin 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/all-packages.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23019
-base-commit: 183eeb3c0fdac8de3146aedaa6028b474f96db6f
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0bfb6d92a8e8..0c8b4868fe79 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5806,8 +5806,7 @@ with pkgs;
+   pachyderm = callPackage ../applications/networking/cluster/pachyderm { };
+ 
+   php = php71;
+-
+-  phpPackages = php70Packages;
++  phpPackages = php71Packages;
+ 
+   php56Packages = recurseIntoAttrs (callPackage ./php-packages.nix {
+     php = php56;
