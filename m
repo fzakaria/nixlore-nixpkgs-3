@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update grub to latest upstream release
-Date: Mon, 20 Feb 2017 13:17:16 +0000
-Message-ID: <22923.c281076777@nixpkgs.nixlore.dev>
-In-Reply-To: <22923@nixpkgs.nixlore.dev>
-References: <22923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumblebee service: Fix pmMethod bbswitch check
+Date: Mon, 20 Feb 2017 13:18:43 +0000
+Message-ID: <23014.c281077117@nixpkgs.nixlore.dev>
+In-Reply-To: <23014@nixpkgs.nixlore.dev>
+References: <23014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22923#issuecomment-281076777
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23014#issuecomment-281077117
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I gave this a try on the machine I have XFS+Grub and it worked, but didn't fix the problems as in #11650.
+Ouch, `nouveau` is accidential leak of my [out-of-tree patches](https://github.com/Bumblebee-Project/Bumblebee/pull/820). Thanks!
