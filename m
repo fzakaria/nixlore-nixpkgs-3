@@ -1,31 +1,40 @@
 From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] cloud-init: Disable broken hostname functionality by default
-Date: Mon, 20 Feb 2017 20:28:52 +0000
-Message-ID: <23024.patch.59ca1f6486c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] cloud-init: Use prePatch instead of patchPhase hack.
+Date: Mon, 20 Feb 2017 20:28:53 +0000
+Message-ID: <23024.patch.5083a75a9253@nixpkgs.nixlore.dev>
 In-Reply-To: <23024@nixpkgs.nixlore.dev>
 References: <23024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024/commits/59ca1f6486c21b0e0150942a2206b7a833682613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024/commits/5083a75a925365852460225417e845852cc09787
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/system/cloud-init.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/tools/virtualization/cloud-init/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/system/cloud-init.nix b/nixos/modules/services/system/cloud-init.nix
-index 27c382d6890e..d513e44dcfba 100644
---- a/nixos/modules/services/system/cloud-init.nix
-+++ b/nixos/modules/services/system/cloud-init.nix
-@@ -47,8 +47,6 @@ in
-            - write-files
-            - growpart
-            - resizefs
--           - set_hostname
--           - update_hostname
-            - update_etc_hosts
-            - ca-certs
-            - rsyslog
+diff --git a/pkgs/tools/virtualization/cloud-init/default.nix b/pkgs/tools/virtualization/cloud-init/default.nix
+index 2b62e443e565..60f38bb1802f 100644
+--- a/pkgs/tools/virtualization/cloud-init/default.nix
++++ b/pkgs/tools/virtualization/cloud-init/default.nix
+@@ -12,7 +12,7 @@ in pythonPackages.buildPythonApplication rec {
+   };
+ 
+   patches = [ ./add-nixos-support.patch ];
+-  patchPhase = ''
++  prePatch = ''
+     patchShebangs ./tools
+ 
+     substituteInPlace setup.py \
+@@ -20,8 +20,6 @@ in pythonPackages.buildPythonApplication rec {
+       --replace /etc $out/etc \
+       --replace /lib/systemd $out/lib/systemd \
+       --replace 'self.init_system = ""' 'self.init_system = "systemd"'
+-
+-    patchPhase
+     '';
+ 
+   propagatedBuildInputs = with pythonPackages; [ cheetah jinja2 prettytable
