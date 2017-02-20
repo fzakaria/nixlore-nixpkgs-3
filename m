@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: simp_le build fails because of acme dependency
-Date: Mon, 20 Feb 2017 15:08:45 +0000
-Message-ID: <23008.c281103015@nixpkgs.nixlore.dev>
-In-Reply-To: <23008@nixpkgs.nixlore.dev>
-References: <23008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marathon: 1.3.6 -> 1.4.1
+Date: Mon, 20 Feb 2017 15:22:32 +0000
+Message-ID: <22935.c281106544@nixpkgs.nixlore.dev>
+In-Reply-To: <22935@nixpkgs.nixlore.dev>
+References: <22935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23008#issuecomment-281103015
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22935#issuecomment-281106544
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally yes, but added running the tests and the plan is to get rid of simp_le for our acme module and use certbot so this shouldn't be used that much anyway much longer..
+https://github.com/mesosphere/marathon/releases/tag/v1.4.1
