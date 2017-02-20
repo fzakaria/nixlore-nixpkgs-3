@@ -1,41 +1,23 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bumblebee service: Fix pmMethod bbswitch check
-Date: Mon, 20 Feb 2017 09:47:05 +0000
-Message-ID: <23014.patch.5abca15f2119@nixpkgs.nixlore.dev>
-In-Reply-To: <23014@nixpkgs.nixlore.dev>
-References: <23014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] couchdb: add support for version 2.0.0
+Date: Mon, 20 Feb 2017 10:17:49 +0000
+Message-ID: <22897.rc101984629@nixpkgs.nixlore.dev>
+In-Reply-To: <22897.rc101737982@nixpkgs.nixlore.dev>
+References: <22897@nixpkgs.nixlore.dev> <22897.rc101737982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23014/commits/5abca15f2119077dcfb0253d196b32bf37d6c322
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22897#discussion_r101984629
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made useBbswitch work when pmMethod is "auto" and removed invalid pmMethod option "nouveau".
----
- nixos/modules/hardware/video/bumblebee.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/databases/couchdb.nix b/nixos/modules/services/databases/couchdb.nix
+> @@ -4,20 +4,29 @@ with lib;
+>  
+>  let
+>    cfg = config.services.couchdb;
+> -  configFile = pkgs.writeText "couchdb.ini"
+> +  useVersion2 = strings.hasPrefix "2" (builtins.parseDrvName cfg.package.name).version;
 
-diff --git a/nixos/modules/hardware/video/bumblebee.nix b/nixos/modules/hardware/video/bumblebee.nix
-index 3967137fcf8b..2278c7b40611 100644
---- a/nixos/modules/hardware/video/bumblebee.nix
-+++ b/nixos/modules/hardware/video/bumblebee.nix
-@@ -13,7 +13,7 @@ let
-     useDisplayDevice = cfg.connectDisplay;
-   };
- 
--  useBbswitch = cfg.pmMethod == "bbswitch";
-+  useBbswitch = cfg.pmMethod == "bbswitch" || cfg.pmMethod == "auto" && useNvidia;
- 
-   primus = pkgs.primus.override {
-     inherit useNvidia;
-@@ -65,7 +65,7 @@ in
- 
-       pmMethod = mkOption {
-         default = "auto";
--        type = types.enum [ "auto" "bbswitch" "nouveau" "switcheroo" "none" ];
-+        type = types.enum [ "auto" "bbswitch" "switcheroo" "none" ];
-         description = ''
-           Set preferred power management method for unused card.
-         '';
+Using versionAtLeast would include any later versions, not only 2.x builds.  Is that a problem?
