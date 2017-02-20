@@ -1,17 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos: add programs.wireshark option
-Date: Mon, 20 Feb 2017 12:56:29 +0000
-Message-ID: <22882.c281072568@nixpkgs.nixlore.dev>
+Date: Mon, 20 Feb 2017 13:03:22 +0000
+Message-ID: <22882.c281073930@nixpkgs.nixlore.dev>
 In-Reply-To: <22882@nixpkgs.nixlore.dev>
 References: <22882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22882#issuecomment-281072568
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22882#issuecomment-281073930
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth, I've been successfully using just `users.extraGroups.wireshark = {};` without any explicit group ID for quite some time on my system, also inside nixos-container instances.
-
-But it should be mentioned that I don't use `mutableUsers = false`.
+We can always still add it if something breaks, in the worst case one cannot execute wireshark without being root which is what we have right now :)
