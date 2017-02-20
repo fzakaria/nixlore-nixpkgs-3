@@ -1,15 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "yamad" <yamad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Sway: module
-Date: Mon, 20 Feb 2017 23:43:28 +0000
-Message-ID: <23030.c281207155@nixpkgs.nixlore.dev>
-In-Reply-To: <23030@nixpkgs.nixlore.dev>
-References: <23030@nixpkgs.nixlore.dev>
+Subject: Re: xorg-server 1.19.1 breaks on darwin
+Date: Mon, 20 Feb 2017 23:46:19 +0000
+Message-ID: <23027.c281207513@nixpkgs.nixlore.dev>
+In-Reply-To: <23027@nixpkgs.nixlore.dev>
+References: <23027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23030#issuecomment-281207155
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23027#issuecomment-281207513
+X-GitHub-Login: yamad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested it in VM, either leaving out the configFile option out or not having i3 installed, seems to make sway work, atleast a bit. Couldn't get terminator or firefox to load for some reason, but may not be related to this module?
+sorry, actually it looks like this error has been around for awhile. trying to track it down now...
