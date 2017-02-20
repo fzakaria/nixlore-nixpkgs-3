@@ -1,15 +1,19 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add ocaml-cow & update needed ocaml-packages (especially async_ssl related stuff)
-Date: Mon, 20 Feb 2017 16:38:54 +0000
-Message-ID: <22967.c281126266@nixpkgs.nixlore.dev>
-In-Reply-To: <22967@nixpkgs.nixlore.dev>
-References: <22967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] trytond: init at 4.2.1
+Date: Mon, 20 Feb 2017 16:46:49 +0000
+Message-ID: <22944.c281128335@nixpkgs.nixlore.dev>
+In-Reply-To: <22944@nixpkgs.nixlore.dev>
+References: <22944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967#issuecomment-281126266
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22944#issuecomment-281128335
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I misunderstood what the problem with core was, I haven't fixed it. I think we should drop packages which only compile with caml 4.01 (here, it seems trv is the one causing trouble).
+Did build the two python libraries with pythonXXPackages and also pypyPackages, on NixOS this was fully successful. On Darwin pypy itself is flagged as broken.
+
+trytond itself depends on pydot which is flagged as py2 only at the moment. So I did not dig into that further. Trying out to update pydot might be an option, but I'd like to try that in a future PR to not let this one explode ;)
+
+Any other check I should perform?
