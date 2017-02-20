@@ -1,38 +1,35 @@
-From: "romildo" <malaquias@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] albert: 0.8.11 -> 0.9.3
-Date: Mon, 20 Feb 2017 23:38:31 +0000
-Message-ID: <23029.patch.4dde0e666d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <23029@nixpkgs.nixlore.dev>
-References: <23029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Sway: module
+Date: Mon, 20 Feb 2017 23:41:37 +0000
+Message-ID: <23030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23029/commits/4dde0e666d7b0ec0761ad5e739c44a201669d19c
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23030
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/albert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index b339d8aeb7b3..8e79c09c2ad1 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name    = "albert-${version}";
--  version = "0.8.11";
-+  version = "0.9.3";
- 
-   src = fetchFromGitHub {
-     owner  = "manuelschneid3r";
-     repo   = "albert";
-     rev    = "v${version}";
--    sha256 = "12ag30l3dd05hg0d08ax4c8dvp24lgd677szkq445xzvvhggxr37";
-+    sha256 = "026vcnx893wrggx0v07x66vc179mpil2p90lzb16n070qn3jb58n";
-   };
- 
-   nativeBuildInputs = [ cmake makeQtWrapper ];
+Adds service module for the swaywm 
+
+###### Things done
+
+- [x ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ n/a] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23030
+base-commit: b87be6e8ec10b794ffe038d34985544c8a87027b
