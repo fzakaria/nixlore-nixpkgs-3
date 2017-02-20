@@ -1,15 +1,15 @@
-From: "vrthra" <vrthra@users.noreply.github.com>
+From: "nihilx7e3" <nihilx7e3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] dateutil: 2.5.3 -> 2.6.0
-Date: Mon, 20 Feb 2017 06:24:18 +0000
-Message-ID: <22870.c280997860@nixpkgs.nixlore.dev>
-In-Reply-To: <22870@nixpkgs.nixlore.dev>
-References: <22870@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox cannot access OpenGL with Nvidia Drivers as Normal User
+Date: Mon, 20 Feb 2017 06:39:31 +0000
+Message-ID: <22760.c280999820@nixpkgs.nixlore.dev>
+In-Reply-To: <22760@nixpkgs.nixlore.dev>
+References: <22760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22870#issuecomment-280997860
-X-GitHub-Login: vrthra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22760#issuecomment-280999820
+X-GitHub-Login: nihilx7e3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing `cairoffi` seems to show that `capstone` is broken. Can I just mark these as broken and proceed with dateutil?
+@abbradar Yes, this fixes the issue.
