@@ -1,15 +1,21 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.52.1 -> 7.53.0
-Date: Tue, 21 Feb 2017 23:52:43 +0000
-Message-ID: <23063.c281521344@nixpkgs.nixlore.dev>
-In-Reply-To: <23063@nixpkgs.nixlore.dev>
-References: <23063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Hiawatha: Init at 10.5
+Date: Tue, 21 Feb 2017 23:52:56 +0000
+Message-ID: <23060.rc102350500@nixpkgs.nixlore.dev>
+In-Reply-To: <23060.patch.d46d87ea483a@nixpkgs.nixlore.dev>
+References: <23060@nixpkgs.nixlore.dev> <23060.patch.d46d87ea483a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23063#issuecomment-281521344
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23060#discussion_r102350500
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @vcunat and @ikervagyok to be potential reviewers.
+> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
+> @@ -1,42 +1,40 @@
+>  { stdenv, fetchurl, cmake,
+> -  pkgs, libxslt, zlib, libxml2,
+> -enableSSL ? false,
+
+Is enabling tls by default not reasonable for a webserver?
