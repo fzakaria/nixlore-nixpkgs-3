@@ -1,81 +1,75 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.channels: 1.0.2 -> 1.0.3
-Date: Tue, 21 Feb 2017 13:57:14 +0000
-Message-ID: <23044.patch.8103499e9d34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pythonPackages.daphne: 1.0.1 -> 1.0.3
+Date: Tue, 21 Feb 2017 13:57:15 +0000
+Message-ID: <23044.patch.4d5093f5e1bc@nixpkgs.nixlore.dev>
 In-Reply-To: <23044@nixpkgs.nixlore.dev>
 References: <23044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23044/commits/8103499e9d3444de8ebc9d9e0974cfc8b6344fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23044/commits/4d5093f5e1bccd8d8762e7e88ba1749ec6aaee95
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/channels/default.nix       | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +----------------
- 2 files changed, 24 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/channels/default.nix
+ .../python-modules/daphne/default.nix         | 20 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +----------------
+ 2 files changed, 21 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/daphne/default.nix
 
-diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
+diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
 new file mode 100644
-index 000000000000..c7466d242c75
+index 000000000000..6e19d9d9e864
 --- /dev/null
-+++ b/pkgs/development/python-modules/channels/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/daphne/default.nix
+@@ -0,0 +1,20 @@
 +{ stdenv, buildPythonPackage, fetchurl,
-+  asgiref, django, daphne
++  asgiref, autobahn, twisted
 +}:
 +buildPythonPackage rec {
-+  name = "channels-${version}";
++  name = "daphne-${version}";
 +  version = "1.0.3";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/c/channels/${name}.tar.gz";
-+    sha256 = "1bwlqnfc27p1qnjmdl8jnr941gpl8ggnxxfy8anh9qgmg20q9pfd";
++    url = "mirror://pypi/d/daphne/${name}.tar.gz";
++    sha256 = "1bpavq3sxr66mqwnnfg67pcchyaq7siqyin2r89aqadf6nab58d2";
 +  };
 +
-+  # Files are missing in the distribution
-+  doCheck = false;
-+
-+  propagatedBuildInputs = [ asgiref django daphne ];
++  propagatedBuildInputs = [ asgiref autobahn twisted ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Brings event-driven capabilities to Django with a channel system";
++    description = "Django ASGI (HTTP/WebSocket) server";
 +    license = licenses.bsd3;
-+    homepage = https://github.com/django/channels;
++    homepage = https://github.com/django/daphne;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 224aae7b574a..659da2c66f58 100644
+index 659da2c66f58..50a9e792dfd4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2391,26 +2391,7 @@ in {
+@@ -5895,23 +5895,7 @@ in {
      };
-   };
+   });
  
--  channels = buildPythonPackage rec {
--    name = "channels-${version}";
--    version = "1.0.2";
+-  daphne = buildPythonPackage rec {
+-    name = "daphne-${version}";
+-    version = "1.0.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/c/channels/${name}.tar.gz";
--      sha256 = "0d8fywg416p851i8vz26pmz8b47akg5z10yw7xc7i51cpmp7y5zj";
+-      url = "mirror://pypi/d/daphne/${name}.tar.gz";
+-      sha256 = "0l62bd9swv0k9qcpl2s8kj4mgl6qayi0krwkkg1x73a9y48xpi9z";
 -    };
 -
--    # Files are missing in the distribution
--    doCheck = false;
--
--    propagatedBuildInputs = with self ; [ asgiref django daphne ];
+-    propagatedBuildInputs = with self; [ asgiref autobahn ];
 -
 -    meta = {
--      description = "Brings event-driven capabilities to Django with a channel system";
+-      description = "Django ASGI (HTTP/WebSocket) server";
 -      license = licenses.bsd3;
--      homepage = https://github.com/django/channels;
+-      homepage = https://github.com/django/daphne;
 -    };
 -  };
-+  channels = callPackage ../development/python-modules/channels {};
++  daphne = callPackage ../development/python-modules/daphne { };
  
-   circus = buildPythonPackage rec {
-     name = "circus-0.11.1";
+   dateparser = buildPythonPackage rec {
+     name = "dateparser-${version}";
