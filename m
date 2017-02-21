@@ -1,37 +1,55 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] Add trytond module dependencies
-Date: Tue, 21 Feb 2017 10:10:30 +0000
-Message-ID: <23038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] simpleeval: init at 0.9.5
+Date: Tue, 21 Feb 2017 10:10:31 +0000
+Message-ID: <23038.patch.4518b02c8b33@nixpkgs.nixlore.dev>
+In-Reply-To: <23038@nixpkgs.nixlore.dev>
+References: <23038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23038/commits/4518b02c8b33c35ec0e483afa83777df69b2aa25
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I am working on adding support for the modules of trytond. This PR contains a first chunk of dependencies needed to install them.
-
-Details about the modules which are available in the project: http://doc.tryton.org/4.2/modules/index.html
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/simpleeval/default.nix        | 16 ++++++++++++++++
+ pkgs/top-level/python-packages.nix               |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simpleeval/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23038
-base-commit: 0338817f62ada4a90b155273c3efe2f340a3194f
+diff --git a/pkgs/development/python-modules/simpleeval/default.nix b/pkgs/development/python-modules/simpleeval/default.nix
+new file mode 100644
+index 000000000000..cd77f66b56eb
+--- /dev/null
++++ b/pkgs/development/python-modules/simpleeval/default.nix
+@@ -0,0 +1,16 @@
++{ lib, fetchurl, buildPythonPackage }:
++
++buildPythonPackage rec {
++  name = "simpleeval-${version}";
++  version = "0.9.5";
++  src = fetchurl {
++    url = "mirror://pypi/s/simpleeval/${name}.tar.gz";
++    sha256 = "0sda13bqg9l4j17iczmfanxbzsg6fm9aw8i3crzsjfxx51rwj1i3";
++  };
++  meta = {
++    homepage = "https://github.com/danthedeckie/simpleeval";
++    description = "A simple, safe single expression evaluator library";
++    maintainers = with lib.maintainers; [ johbo ];
++    license = lib.licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4e429ff4c2aa..09e9b1e23345 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -360,6 +360,8 @@ in {
+ 
+   rhpl = if !isPy3k then callPackage ../development/python-modules/rhpl {} else throw "rhpl not supported for interpreter ${python.executable}";
+ 
++  simpleeval = callPackage ../development/python-modules/simpleeval { };
++
+   sip = callPackage ../development/python-modules/sip { };
+ 
+   tables = callPackage ../development/python-modules/tables {
