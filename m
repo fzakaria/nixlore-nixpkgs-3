@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: linux file capabilities
-Date: Tue, 14 Feb 2017 15:25:07 +0000
-Message-ID: <6768.closed.1487085907@nixpkgs.nixlore.dev>
-In-Reply-To: <6768@nixpkgs.nixlore.dev>
-References: <6768@nixpkgs.nixlore.dev>
+Subject: Re: Does the EC2 image builder need to run in a VM?
+Date: Tue, 21 Feb 2017 16:51:18 +0000
+Message-ID: <6956.c281403806@nixpkgs.nixlore.dev>
+In-Reply-To: <6956@nixpkgs.nixlore.dev>
+References: <6956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6768
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6956#issuecomment-281403806
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It is, but I'm starting to fix it in #21943 #23026 #23052
