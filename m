@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] trytond: init at 4.2.1
-Date: Tue, 21 Feb 2017 07:03:44 +0000
-Message-ID: <22944.merged.1487660624@nixpkgs.nixlore.dev>
-In-Reply-To: <22944@nixpkgs.nixlore.dev>
-References: <22944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add ocaml-cow & update needed ocaml-packages (especially async_ssl related stuff)
+Date: Tue, 21 Feb 2017 07:23:12 +0000
+Message-ID: <22967.c281264737@nixpkgs.nixlore.dev>
+In-Reply-To: <22967@nixpkgs.nixlore.dev>
+References: <22967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22944
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22967#issuecomment-281264737
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5bd6331b29131368695a42934a4936ae66b58597.
+My mistake, I thought trv was old and unmaintained, it isn't.
