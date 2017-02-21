@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tosky" <tosky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 Doesn't Exist
-Date: Tue, 21 Feb 2017 14:01:31 +0000
-Message-ID: <23041.c281352054@nixpkgs.nixlore.dev>
-In-Reply-To: <23041@nixpkgs.nixlore.dev>
-References: <23041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/50] Remove KDE 4 desktop packages
+Date: Tue, 21 Feb 2017 14:02:08 +0000
+Message-ID: <22977.c281352183@nixpkgs.nixlore.dev>
+In-Reply-To: <22977@nixpkgs.nixlore.dev>
+References: <22977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23041#issuecomment-281352054
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977#issuecomment-281352183
+X-GitHub-Login: tosky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There might be such alias, but typically we find that when such a major change happens (python2 -> python3, gtk2 -> gtk3, ...) the users of the name have to decide explicitly when to switch anyway.  EDIT: I meant this for the case if there is something akin to KDE/Qt 6 in future.
+In the "removed outright" section there are various applications with a Frameworks 5 version, at least:
+- choqok
+- kmymoney
+- partition-manager
+- kdesvn
+- rsibreak
+
+PSI, semnotes are not by KDE.
+Basket is not by KDE anymore but it has a Frameworks-based beta .
