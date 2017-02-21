@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP, don't merge] make-disk-image: change to be less VM-centric
-Date: Mon, 20 Feb 2017 21:38:48 +0000
-Message-ID: <21943.c281187346@nixpkgs.nixlore.dev>
-In-Reply-To: <21943@nixpkgs.nixlore.dev>
-References: <21943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Disable tests for zope.configuration on Python3.6
+Date: Tue, 21 Feb 2017 22:11:19 +0000
+Message-ID: <21672.c281498384@nixpkgs.nixlore.dev>
+In-Reply-To: <21672@nixpkgs.nixlore.dev>
+References: <21672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21943#issuecomment-281187346
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21672#issuecomment-281498384
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone following this thread, I've created PR #23026 with the `nixos-install` refactor. I'll then use `nixos-prepare-root` from there in this image builder and everything will be perfect. I hope 😄
+uups, think I duplicated this one https://github.com/NixOS/nixpkgs/pull/23038/files#diff-2afbba83e1b14f9e0c304c769831a0e2R27596
+
+Problem exists on python3 in general, tried python3.4, 3.5 and 3.6, all showed the issue for zope configuration.
