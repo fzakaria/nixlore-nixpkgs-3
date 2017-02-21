@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.8.11 -> 0.9.3
-Date: Tue, 21 Feb 2017 02:50:08 +0000
-Message-ID: <23029.closed.1487645408@nixpkgs.nixlore.dev>
-In-Reply-To: <23029@nixpkgs.nixlore.dev>
-References: <23029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update RocksDB to 5.1.2
+Date: Tue, 21 Feb 2017 03:02:45 +0000
+Message-ID: <22976.c281232426@nixpkgs.nixlore.dev>
+In-Reply-To: <22976@nixpkgs.nixlore.dev>
+References: <22976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22976#issuecomment-281232426
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've verified this PR and built `haskellPackages.rocksdb-haskell` just fine.
