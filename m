@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc-2.25 problems
-Date: Tue, 21 Feb 2017 16:50:02 +0000
-Message-ID: <22874.c281403366@nixpkgs.nixlore.dev>
-In-Reply-To: <22874@nixpkgs.nixlore.dev>
-References: <22874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] updates pythonPackages.channels and dependencies
+Date: Tue, 21 Feb 2017 16:51:30 +0000
+Message-ID: <23044.c281403867@nixpkgs.nixlore.dev>
+In-Reply-To: <23044@nixpkgs.nixlore.dev>
+References: <23044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22874#issuecomment-281403366
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23044#issuecomment-281403867
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I think I can actually keep the state as with older glibc without too much effort, and 3.3 even seems unaffected, if I read the source correctly.
+Yes, this is what is done across `nixpkgs`. I do not know why I had the impression that `pkgs/development/python-modules` did not follow that rule. I’ll change that ASAP.
