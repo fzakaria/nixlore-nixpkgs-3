@@ -1,37 +1,29 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE5 Doesn't Exist
-Date: Tue, 21 Feb 2017 19:25:02 +0000
-Message-ID: <23041.c281452177@nixpkgs.nixlore.dev>
-In-Reply-To: <23041@nixpkgs.nixlore.dev>
-References: <23041@nixpkgs.nixlore.dev>
+Subject: Re: lsb_release useless on NixOS
+Date: Tue, 21 Feb 2017 19:50:46 +0000
+Message-ID: <22729.c281459722@nixpkgs.nixlore.dev>
+In-Reply-To: <22729@nixpkgs.nixlore.dev>
+References: <22729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23041#issuecomment-281452177
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22729#issuecomment-281459722
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Packages and git are different: you don't have translations apart from Frameworks.
+> I installed the lsb-release package on NixOS 16.09 and created /etc/lsb-release, but still get:
 
-That is irrelevant to our testing process.
+Seems like the version in nixpkgs (currently 1.4 from 2001-01-04 :D) is outdated and still from [sourceforge](https://sourceforge.net/projects/lsb/).
 
-> Also, for naming, please please really switch to the non-versioned namespace if you use kde.
+I think the most recent version is 4.1 ([repo-link](http://bzr.linuxfoundation.org/loggerhead/lsb/)) or 5.0 ([news-link](https://wiki.linuxfoundation.org/lsb/start)).
 
-So I understand correctly, would you be happy if we just replaced every occurrence of the string `kde5` with the string `kde`?
+We should probably upgrade the tool first and then test it again.
 
-> People are confused by that and try to find a non-existing kde5.
+**Edit/Update**: Seems like the Debian guys have their [own version](https://packages.debian.org/sid/lsb-release), Arch is using [1.4](https://www.archlinux.org/packages/community/any/lsb-release/) with the correct upstream URL, Fedora and Red-Hat (etc.) use [redhat-lsb](https://rpmfind.net/linux/rpm2html/search.php?query=redhat-lsb) - The current situation seems to be pretty "interesting" :smile:
 
-When I originally added the KDE Frameworks, the KDE Plasma 5, and the KDE Applications packages, tried to have "kde.frameworks5" and "kde.plasma5", and our users complained, "Why don't we have KDE 5 yet? Where is KDE 5? How do I install KDE 5?"
+**Update2:** The most recent version in the upstream repository ([Bazaar](http://bzr.linuxfoundation.org/loggerhead/lsb/devel/si/files/head:/lsb_release/src/)) is from 2004-06-30 which probably doesn't make much of a difference (either there isn't anything to fix or they're prioritising the specification, tests, etc.). Essentially it's only a simple Bash-Script (or a Python script in case of the Debian repo).
 
-Let me politely submit to you that there is a branding problem here, and it's not on our end.
+@davidak It's working if you use pass `-a` as an argument (IIRC that's different on the Debian version). 
 
-> kde.frameworks5, kde.plasma5 and kde.applications (unversioned, it's mixed content)
-
-Mixed content? What is mixed with what? I know you can't mean it's a mix of KDE 4 and 5 components, because KDE 5 doesn't exist. I am confused.
-
-> is fine though; same for the rest of applications ("KDE Applications" is a well defined released product, which does not include stuff like Kile, KMyMoney etc, which have their own independent schedule; I hope that they are handled in a separate namespace).
-
-What you are talking about are not the package names. The package names are exactly the same as upstream: "konsole-5.8.3" and so on. What you are complaining about is our choice of variable identifiers in the Nixpkgs library. I have to ask, would you make the same complaint about our choice of filenames in the Nixpkgs source code? If so, why? and if not, why is this different?
-
-As indicated before, the hierarchy of identifiers is used to ensure that packages are always built with consistent dependencies, so there is a technical reason this is done. But, if you told me there was a trademark issue with our variable names, that would be a different story.
+We could simply change the file name at line 46 (`INFO_LSB_FILE` variable) if we want to use `/etc/os-release` instead (and a symbolic link should work as well). The Bash script simply sources that file and then uses the shell variables.
