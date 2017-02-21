@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ja2-stracciatella: init 0.15.1
-Date: Tue, 21 Feb 2017 15:14:49 +0000
-Message-ID: <22824.c281372659@nixpkgs.nixlore.dev>
-In-Reply-To: <22824@nixpkgs.nixlore.dev>
-References: <22824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Automated emacs package updates
+Date: Tue, 21 Feb 2017 15:27:00 +0000
+Message-ID: <23033.merged.1487690820@nixpkgs.nixlore.dev>
+In-Reply-To: <23033@nixpkgs.nixlore.dev>
+References: <23033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22824#issuecomment-281372659
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23033
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixed & force pushed
+Merged into master as 2379d5e5379ccb549c12e4838bbd9a7d0e1b5fda.
