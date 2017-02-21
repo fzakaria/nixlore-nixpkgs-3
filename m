@@ -1,27 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Hiawatha: Init at 10.5
-Date: Tue, 21 Feb 2017 10:34:50 +0000
-Message-ID: <22916.rc102176655@nixpkgs.nixlore.dev>
-In-Reply-To: <22916.rc102171732@nixpkgs.nixlore.dev>
-References: <22916@nixpkgs.nixlore.dev> <22916.rc102171732@nixpkgs.nixlore.dev>
+Subject: Re: Installer tests fail with random errors
+Date: Tue, 21 Feb 2017 10:36:45 +0000
+Message-ID: <23020.c281306192@nixpkgs.nixlore.dev>
+In-Reply-To: <23020@nixpkgs.nixlore.dev>
+References: <23020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22916#discussion_r102176655
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23020#issuecomment-281306192
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +               ( if enableToolkit then "-DENABLE_TOOLKIT=on" else "-DENABLE_TOOLKIT=off" )
-> +               
-> +             ];
-> +
-> +meta = with stdenv.lib; {
-> +  description = "An advanced and secure webserver";
-> +  license = licenses.gpl2;
-> +  homepage = "https://www.hiawatha-webserver.org";
-
-Yeah I am in the list already 😀 Surprised I left out that line.
+If it wents through review in LKML I think we want to backport it to our kernels.
