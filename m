@@ -1,35 +1,39 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: Steam openssl fix
-Date: Tue, 21 Feb 2017 01:50:28 +0000
-Message-ID: <23034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "steam: use custom openssl"
+Date: Tue, 21 Feb 2017 01:50:29 +0000
+Message-ID: <23034.patch.7c4d5246ae04@nixpkgs.nixlore.dev>
+In-Reply-To: <23034@nixpkgs.nixlore.dev>
+References: <23034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23034/commits/7c4d5246ae04f20c3ea0f6115ea3843e94c14122
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is an alternate fix #20269 which shouldn't cause the knock-on described in #20726.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit a120bad30cbd63019971e9d03edd82423131852c.
 ---
+ pkgs/games/steam/runtime-wrapped.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23034
-base-commit: 7286dfebbb405362c8ab8fdaa9868c27a9a3a81c
+diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
+index 74548fcfb8cd..5cf55535db1b 100644
+--- a/pkgs/games/steam/runtime-wrapped.nix
++++ b/pkgs/games/steam/runtime-wrapped.nix
+@@ -58,6 +58,7 @@ let
+     SDL
+     SDL2_image
+     glew110
++    openssl
+     libidn
+ 
+     # Other things from runtime
+@@ -87,7 +88,6 @@ let
+     alsaLib
+     openalSoft
+     libva
+-    openssl-steam
+     vulkan-loader
+   ] ++ lib.optional newStdcpp gcc.cc;
+ 
