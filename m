@@ -1,15 +1,34 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mailpile: 0.4.1 -> 0.5.2
-Date: Tue, 21 Feb 2017 21:31:05 +0000
-Message-ID: <23058.c281487433@nixpkgs.nixlore.dev>
-In-Reply-To: <23058@nixpkgs.nixlore.dev>
-References: <23058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Sway: module
+Date: Tue, 21 Feb 2017 21:44:05 +0000
+Message-ID: <23059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23058#issuecomment-281487433
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23059
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I a problem with upgrading this package, I can't build it properly. There is no issues when I run "python setup.py bdist_wheel" when I run this manually outside of nixpkgs tree. Maybe someone knows what the issue could be and what is potential solution?
+###### Motivation for this change
+Add module for sway-wm
+
+###### Things done
+
+- [ x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ N/A] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [N/A ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23059
+base-commit: 77670c04c7396bbdf62b36561e8e9b2a88b3b4dc
