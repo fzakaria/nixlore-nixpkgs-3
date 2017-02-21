@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild switch/test issue with GNOME
-Date: Thu, 16 Feb 2017 21:08:25 +0000
-Message-ID: <21439.closed.1487279305@nixpkgs.nixlore.dev>
-In-Reply-To: <21439@nixpkgs.nixlore.dev>
-References: <21439@nixpkgs.nixlore.dev>
+Subject: Re: SDDM recently broke loging in i3
+Date: Tue, 21 Feb 2017 14:13:52 +0000
+Message-ID: <21353.c281355208@nixpkgs.nixlore.dev>
+In-Reply-To: <21353@nixpkgs.nixlore.dev>
+References: <21353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21439
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21353#issuecomment-281355208
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why was that version bump actually picked into the stable release?
