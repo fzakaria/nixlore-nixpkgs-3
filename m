@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg-server 1.19.1 breaks on darwin
-Date: Mon, 20 Feb 2017 23:50:19 +0000
-Message-ID: <23027.c281207958@nixpkgs.nixlore.dev>
-In-Reply-To: <23027@nixpkgs.nixlore.dev>
-References: <23027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efivar: 27 -> 31
+Date: Tue, 21 Feb 2017 00:18:45 +0000
+Message-ID: <23032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23027#issuecomment-281207958
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23032
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you/someone actually fix xorg-server 1.19 on Darwin, file a PR and mention me.
+###### Motivation for this change
+
+Update to new version.
+
+[Changes](https://github.com/rhinstaller/efivar/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23032
+base-commit: 10d48574eb7a501db9b6eab0f726db1c07c8e971
