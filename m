@@ -1,27 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Hiawatha: Init at 10.5
-Date: Tue, 21 Feb 2017 10:12:48 +0000
-Message-ID: <22916.rc102172402@nixpkgs.nixlore.dev>
-In-Reply-To: <22916.rc102171732@nixpkgs.nixlore.dev>
-References: <22916@nixpkgs.nixlore.dev> <22916.rc102171732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "sqlitebrowser: 3.8.0 -> 3.9.1"
+Date: Tue, 21 Feb 2017 10:23:11 +0000
+Message-ID: <23037.merged.1487672591@nixpkgs.nixlore.dev>
+In-Reply-To: <23037@nixpkgs.nixlore.dev>
+References: <23037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22916#discussion_r102172402
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23037
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +               ( if enableToolkit then "-DENABLE_TOOLKIT=on" else "-DENABLE_TOOLKIT=off" )
-> +               
-> +             ];
-> +
-> +meta = with stdenv.lib; {
-> +  description = "An advanced and secure webserver";
-> +  license = licenses.gpl2;
-> +  homepage = "https://www.hiawatha-webserver.org";
-
-Ah, I see you're already in maintainers.nix :)
+Merged into master as 2d05ac72d51aa02341ea251f3dbed3772f07a159.
