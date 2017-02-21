@@ -1,23 +1,17 @@
-From: "tosky" <tosky@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/50] Remove KDE 4 desktop packages
-Date: Tue, 21 Feb 2017 14:02:08 +0000
-Message-ID: <22977.c281352183@nixpkgs.nixlore.dev>
-In-Reply-To: <22977@nixpkgs.nixlore.dev>
-References: <22977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual/xserver: propose more alternatives
+Date: Tue, 21 Feb 2017 14:02:51 +0000
+Message-ID: <23045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22977#issuecomment-281352183
-X-GitHub-Login: tosky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23045
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the "removed outright" section there are various applications with a Frameworks 5 version, at least:
-- choqok
-- kmymoney
-- partition-manager
-- kdesvn
-- rsibreak
+It is very nice that the section on the X server of the NixOS manual proposes various alternatives but some are critically missing. This patch adds some of them. I did not list the GDM display manager because the option description discourages its use with anything else than Gnome3.
 
-PSI, semnotes are not by KDE.
-Basket is not by KDE anymore but it has a Frameworks-based beta .
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23045
+base-commit: c3aa1090413feda4778a95991a46fd566be76fb4
