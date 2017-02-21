@@ -1,17 +1,19 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lsb_release useless on NixOS
-Date: Tue, 21 Feb 2017 21:19:38 +0000
-Message-ID: <22729.c281484061@nixpkgs.nixlore.dev>
-In-Reply-To: <22729@nixpkgs.nixlore.dev>
-References: <22729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pymol: init at 1.8.4
+Date: Tue, 21 Feb 2017 21:21:29 +0000
+Message-ID: <23007.c281484569@nixpkgs.nixlore.dev>
+In-Reply-To: <23007@nixpkgs.nixlore.dev>
+References: <23007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22729#issuecomment-281484061
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23007#issuecomment-281484569
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we also include this package by default that people can use it to see on what type of system they are?
+@fpletz Applied buildPhytonApplication, and added license, a bit more detailed description as well as the website. Although I still doubt that it will build on Mac.
 
-:+1: - Sounds like a good idea and AFAIK most (nearly all?) Linux distributions include it by default (Gentoo is the only exception I remember).
+Note: This version of PyMol does not utilises Python megawidgets, as I could not find this package on nixpkgs. It doesn't cause any problem:
+
+>  7. Python megawidgets (Pmw -- only required for the "external" GUI)
