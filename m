@@ -1,36 +1,34 @@
-From: "jcbrand" <jcbrand@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xserver inside a systemd container (Cannot open virtual console 7 (No such file or directory))
-Date: Tue, 21 Feb 2017 13:53:19 +0000
-Message-ID: <23043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] updates pythonPackages.channels and dependencies
+Date: Tue, 21 Feb 2017 13:57:13 +0000
+Message-ID: <23044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23043
-X-GitHub-Login: jcbrand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23044
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I upgraded from 16.03 to 16.09. I have a NixOS (systemd) container which runs xserver and I forwardX11 over ssh into that container so that I can run selenium webdriver tests. After the update, xserver no longer starts in my container. I get the error:
 
-`xf86OpenConsole: Cannot open virtual console 7 (No such file or directory)`
+###### Things done
 
-Here's the full output from `journalctl` https://gist.github.com/jcbrand/c25cc4cc1e6e62de1695fce96216a0fd
-
-### Steps to reproduce
-
-Add the following to a container's .nix config file:
-
-` xserver.enable = true;`
-
-Here's my full container config: https://gist.github.com/jcbrand/be8335bb43af4c7337046f871dc3a77a
-
-## Technical details
-
-* System: 16.09.1764.ec7a66c (Flounder)
-* Nix version:  nix-env (Nix) 1.11.6
-* Nixpkgs version: 16.09.1764.ec7a66c"
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23043
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23044
+base-commit: f1e5dce7627c4965cbdea387b13cede86f7399d9
