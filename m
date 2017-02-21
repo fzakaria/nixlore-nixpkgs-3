@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Hiawatha: Init at 10.5
-Date: Tue, 21 Feb 2017 23:51:20 +0000
-Message-ID: <23060.rc102350239@nixpkgs.nixlore.dev>
-In-Reply-To: <23060.patch.d46d87ea483a@nixpkgs.nixlore.dev>
-References: <23060@nixpkgs.nixlore.dev> <23060.patch.d46d87ea483a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: 7.52.1 -> 7.53.0
+Date: Tue, 21 Feb 2017 23:52:41 +0000
+Message-ID: <23063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23060#discussion_r102350239
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23063
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
-> @@ -1,42 +1,40 @@
-> [...]
-> -               ( if enableMonitor then "-DENABLE_MONITOR=on" else "-DENABLE_MONITOR=off" )
-> -               ( if enableRproxy then "-DENABLE_RPROXY=on" else "-DENABLE_RPROXY=off" )
-> -               ( if enableTomahawk then "-DENABLE_TOMAHAWK=on" else "-DENABLE_TOMAHAWK=off" )
-> -               ( if enableXSLT then "-DENABLE_XSLT=on" else "-DENABLE_XSLT=off" )
-> -               ( if enableToolkit then "-DENABLE_TOOLKIT=on" else "-DENABLE_TOOLKIT=off" )
-> -               
-> -             ];
-> +  buildPhase =  "cmake";
+###### Motivation for this change
+Update
 
-Is using `buildPhase` required here? I remembered cmake to be automatically detected if added as a `buildInput`.
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23063
+base-commit: 145d3ea81c776f1598a1904ec7734fd5f8f6be36
