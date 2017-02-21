@@ -1,57 +1,55 @@
 From: "Johannes Bornhold" <johannes@bornhold.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] flake8-debugger: init at 1.4.0
-Date: Tue, 21 Feb 2017 10:10:34 +0000
-Message-ID: <23038.patch.c55649ce0784@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] flake8-blind-except: init at 0.1.1
+Date: Tue, 21 Feb 2017 10:10:35 +0000
+Message-ID: <23038.patch.87b9ee7680d1@nixpkgs.nixlore.dev>
 In-Reply-To: <23038@nixpkgs.nixlore.dev>
 References: <23038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23038/commits/c55649ce07848359e97c2ce9ce577b407ff25b8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23038/commits/87b9ee7680d1d991749377d4b76e15dfd01a0315
 X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/flake8-debugger/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/flake8-debugger/default.nix
+ .../flake8-blind-except/default.nix              | 16 ++++++++++++++++
+ pkgs/top-level/python-packages.nix               |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flake8-blind-except/default.nix
 
-diff --git a/pkgs/development/python-modules/flake8-debugger/default.nix b/pkgs/development/python-modules/flake8-debugger/default.nix
+diff --git a/pkgs/development/python-modules/flake8-blind-except/default.nix b/pkgs/development/python-modules/flake8-blind-except/default.nix
 new file mode 100644
-index 000000000000..b383c5db0083
+index 000000000000..88b4f811e944
 --- /dev/null
-+++ b/pkgs/development/python-modules/flake8-debugger/default.nix
-@@ -0,0 +1,18 @@
-+{ lib, fetchurl, buildPythonPackage, flake8, nose }:
++++ b/pkgs/development/python-modules/flake8-blind-except/default.nix
+@@ -0,0 +1,16 @@
++{ lib, fetchurl, buildPythonPackage }:
 +
 +buildPythonPackage rec {
-+  name = "flake8-debugger-${version}";
-+  version = "1.4.0";
++  name = "flake8-blind-except-${version}";
++  version = "0.1.1";
 +  src = fetchurl {
-+    url = "mirror://pypi/f/flake8-debugger/${name}.tar.gz";
-+    sha256 = "0chjfa6wvnqjnx778qzahhwvjx1j0rc8ax0ipp5bn70gf47lj62r";
++    url = "mirror://pypi/f/flake8-blind-except/${name}.tar.gz";
++    sha256 = "16g58mkr3fcn2vlfhp3rlahj93qswc7jd5qrqp748mc26dk3b8xc";
 +  };
-+  buildInputs = [ nose ];
-+  propagatedBuildInputs = [ flake8 ];
 +  meta = {
-+    homepage = https://github.com/jbkahn/flake8-debugger;
-+    description = "ipdb/pdb statement checker plugin for flake8";
++    homepage = https://github.com/elijahandrews/flake8-blind-except;
++    description = "A flake8 extension that checks for blind except: statements";
 +    maintainers = with lib.maintainers; [ johbo ];
 +    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 57159eedd433..1d0e5a525180 100644
+index 1d0e5a525180..f881dea71a21 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -11337,6 +11337,8 @@ in {
      };
    };
  
-+  flake8-debugger = callPackage ../development/python-modules/flake8-debugger { };
++  flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
 +
+   flake8-debugger = callPackage ../development/python-modules/flake8-debugger { };
+ 
    flaky = buildPythonPackage rec {
-     name = "flaky-${version}";
-     version = "3.1.0";
