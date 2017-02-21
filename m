@@ -1,15 +1,27 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update RocksDB to 5.1.2
-Date: Tue, 21 Feb 2017 03:03:29 +0000
-Message-ID: <22976.closed.1487646209@nixpkgs.nixlore.dev>
-In-Reply-To: <22976@nixpkgs.nixlore.dev>
-References: <22976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] habitat: 0.8.0 -> 0.30.2
+Date: Tue, 21 Feb 2017 03:05:26 +0000
+Message-ID: <22984.rc102124789@nixpkgs.nixlore.dev>
+In-Reply-To: <22984.patch.91062dc8627d@nixpkgs.nixlore.dev>
+References: <22984@nixpkgs.nixlore.dev> <22984.patch.91062dc8627d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22984#discussion_r102124789
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/applications/networking/cluster/habitat/default.nix b/pkgs/applications/networking/cluster/habitat/default.nix
+> @@ -1,26 +1,26 @@
+> [...]
+> -  sourceRoot = "habitat-${version}-src/components/hab";
+> +  depsSha256 = "0sfnsxx2pbz59vg8x40s214v6cfg3wlff098fbdqii1i33qxkpaa";
+>  
+> -  depsSha256 = "1612jaw3zdrgrb56r755bb18l8szdmf1wi7p9lpv3d2gklqcb7l1";
+> +  buildInputs = [ /* libsodium libarchive openssl */ ];
+>  
+> -  buildInputs = [ libsodium libarchive openssl ];
+> +  nativeBuildInputs = [ /* pkgconfig */ ];
+
+Why are these commented out? https://github.com/habitat-sh/habitat/issues/994 isn't fixed, should -sh be retained? Is this PR ready to go?
