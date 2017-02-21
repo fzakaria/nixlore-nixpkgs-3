@@ -1,17 +1,27 @@
-From: "johbo" <johbo@users.noreply.github.com>
+From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add trytond module dependencies
-Date: Tue, 21 Feb 2017 10:12:45 +0000
-Message-ID: <23038.c281300604@nixpkgs.nixlore.dev>
-In-Reply-To: <23038@nixpkgs.nixlore.dev>
-References: <23038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Hiawatha: Init at 10.5
+Date: Tue, 21 Feb 2017 10:12:48 +0000
+Message-ID: <22916.rc102172402@nixpkgs.nixlore.dev>
+In-Reply-To: <22916.rc102171732@nixpkgs.nixlore.dev>
+References: <22916@nixpkgs.nixlore.dev> <22916.rc102171732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23038#issuecomment-281300604
-X-GitHub-Login: johbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22916#discussion_r102172402
+X-GitHub-Login: cillianderoiste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my NixOS box things did build cleanly after disabling tests for zope_configuration on python 3.
+> diff --git a/pkgs/servers/http/hiawatha/default.nix b/pkgs/servers/http/hiawatha/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +               ( if enableToolkit then "-DENABLE_TOOLKIT=on" else "-DENABLE_TOOLKIT=off" )
+> +               
+> +             ];
+> +
+> +meta = with stdenv.lib; {
+> +  description = "An advanced and secure webserver";
+> +  license = licenses.gpl2;
+> +  homepage = "https://www.hiawatha-webserver.org";
 
-On darwin I was not able to build all packages via nox, mainly due to issues around the cffi package on python35, it has failing tests.
+Ah, I see you're already in maintainers.nix :)
