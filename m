@@ -1,41 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] cmus: enable aac support
-Date: Wed, 22 Feb 2017 23:40:34 +0000
-Message-ID: <23092.patch.957f94ac0634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cmus: enable opus support (re #23051)
+Date: Wed, 22 Feb 2017 23:40:35 +0000
+Message-ID: <23092.c281841934@nixpkgs.nixlore.dev>
 In-Reply-To: <23092@nixpkgs.nixlore.dev>
 References: <23092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23092/commits/957f94ac06343f233ce197d17dbe11b200af8c66
-X-GitHub-Login: tlotze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23092#issuecomment-281841934
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/cmus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
-index 39774a76334c..398bb7d84880 100644
---- a/pkgs/applications/audio/cmus/default.nix
-+++ b/pkgs/applications/audio/cmus/default.nix
-@@ -32,8 +32,8 @@
- , opusSupport ? true, opusfile ? null
- 
- # can't make these work, something is broken
--#, aacSupport ? true, faac ? null
- #, mp4Support ? true, mp4v2 ? null
-+, aacSupport ? true, faad2 ? null
- 
- # not in nixpkgs
- #, vtxSupport ? true, libayemu ? null
-@@ -85,7 +85,7 @@ let
-     (mkFlag opusSupport   "CONFIG_OPUS=y"    opusfile)
- 
-     #(mkFlag mp4Support    "CONFIG_MP4=y"     mp4v2)
--    #(mkFlag aacSupport    "CONFIG_AAC=y"     faac)
-+    (mkFlag aacSupport    "CONFIG_AAC=y"     faad2)
- 
-     #(mkFlag vtxSupport    "CONFIG_VTX=y"     libayemu)
-   ];
+@tlotze, thanks for your PR! By analyzing the history of the files in this pull request, we identified @LnL7, @oxij and @peti to be potential reviewers.
