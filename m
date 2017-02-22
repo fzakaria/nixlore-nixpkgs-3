@@ -1,35 +1,55 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] VIM: module
-Date: Wed, 22 Feb 2017 22:23:20 +0000
-Message-ID: <23089@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] VIM: module
+Date: Wed, 22 Feb 2017 22:23:21 +0000
+Message-ID: <23089.patch.7ec2ced09cdb@nixpkgs.nixlore.dev>
+In-Reply-To: <23089@nixpkgs.nixlore.dev>
+References: <23089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23089/commits/7ec2ced09cdbad7b1b52ef6d80c1fd27a919f94f
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Vim module: Specified which VIM package to use
 
-Enable VIM to be set as default editor
+Edited existing VIM-module, and added package option
 
-###### Things done
+VIM module: added missing function
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [NA] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [NA] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Removed VIM from services module, fixed indention
 ---
+ nixos/modules/programs/vim.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23089
-base-commit: 09e191c22bbfad965a9b5469d5e0ac25b693036f
+diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
+index 8476c1accd31..b40cb3aca62a 100644
+--- a/nixos/modules/programs/vim.nix
++++ b/nixos/modules/programs/vim.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, ...}:
+ 
+ with lib;
+ 
+@@ -15,10 +15,17 @@ in {
+         using the EDITOR environment variable.
+       '';
+     };
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.vim;
++      defaultText = "pkgs.vim";
++      description = "VIM derivation to use";
++    };
+   };
+ 
+   config = mkIf cfg.defaultEditor {
+-        environment.systemPackages = [ pkgs.vim ];
+-        environment.variables = { EDITOR = mkOverride 900 "vim"; };
++    environment.systemPackages = [ cfg.package ];
++    environment.variables = { EDITOR = mkOverride 900 "vim"; };
+   };
+ }
