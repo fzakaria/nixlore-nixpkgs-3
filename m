@@ -1,8 +1,8 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: LLVM runtime dependency library is not found when linking application
-Date: Wed, 22 Feb 2017 08:52:38 +0000
-Message-ID: <23042.closed.1487753558@nixpkgs.nixlore.dev>
+Date: Wed, 22 Feb 2017 08:52:40 +0000
+Message-ID: <23042.reopened.1487753560@nixpkgs.nixlore.dev>
 In-Reply-To: <23042@nixpkgs.nixlore.dev>
 References: <23042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
