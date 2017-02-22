@@ -1,27 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compress-man-pages: skip compressed man pages
-Date: Wed, 22 Feb 2017 23:32:19 +0000
-Message-ID: <23087.rc102602790@nixpkgs.nixlore.dev>
-In-Reply-To: <23087.rc102599037@nixpkgs.nixlore.dev>
-References: <23087@nixpkgs.nixlore.dev> <23087.rc102599037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lynx: 2.8.8rel.2 -> 2.8.9dev.11
+Date: Wed, 22 Feb 2017 23:35:15 +0000
+Message-ID: <23091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23087#discussion_r102602790
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23091
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/compress-man-pages.sh b/pkgs/build-support/setup-hooks/compress-man-pages.sh
-> @@ -6,10 +6,13 @@ compressManPages() {
-> [...]
->      echo "gzipping man pages in $dir"
->  
-> -    GLOBIGNORE=.:..:*.gz:*.bz2
-> -
-> +    # compress all uncompressed manpages
->      for f in "$dir"/share/man/*/* "$dir"/share/man/*/*/*; do
-> -        if [ -f "$f" -a ! -L "$f" ]; then
-> +        if [ "${f: -3}" != ".gz" \
+###### Motivation for this change
 
-done
+It's that time of the week again where "@grahamc says jump" and we go "how high?"
+
+#23072
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23091
+base-commit: 7803a696cd03486a3462f83120bf5088e9af6fd5
