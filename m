@@ -1,27 +1,30 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Luke Gorrie" <luke@snabb.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r-modules: Updated according to procedure in README (BROKEN)
-Date: Wed, 22 Feb 2017 04:59:42 +0000
-Message-ID: <23070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r-modules: Updated according to procedure in README (BROKEN)
+Date: Wed, 22 Feb 2017 04:59:43 +0000
+Message-ID: <23070.patch.ba59cdc06ccb@nixpkgs.nixlore.dev>
+In-Reply-To: <23070@nixpkgs.nixlore.dev>
+References: <23070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23070/commits/ba59cdc06ccbc80fbfaf45776c532d1619ae935f
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would love to have newer versions of R modules available via nixpkgs. Just now I am developing in Rstudio on OSX and having trouble deploying with nix due to older versions of dplyr etc.
+Broken in the sense that this test does not succeed:
 
-I ran the package updater script and this is the result. It doesn't seem to work though? I am wondering about the who/when/how of updating R modules in nixpkgs to their latest versions.
-
-Here is the error (mentioned in the commit text):
-
-```
     $ nix-build test-evaluation.nix
     error: attribute ‘BNSP’ missing, at /home/luke/git/nixpkgs/pkgs/development/r-modules/default.nix:83:8
     (use ‘--show-trace’ to show detailed location information)
-```
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/23070
-base-commit: 27d4f8c717ecdd57613f7566b63e94be20d335b6
+ pkgs/development/r-modules/bioc-packages.nix |  138 +-
+ pkgs/development/r-modules/cran-packages.nix | 7462 +++++++++++-------
+ 2 files changed, 4658 insertions(+), 2942 deletions(-)
+
+[nixlore: this patch is 2017006 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/r-modules/bioc-packages.nix b/pkgs/development/r-modules/bioc-packages.nix
+diff --git a/pkgs/development/r-modules/cran-packages.nix b/pkgs/development/r-modules/cran-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/ba59cdc06ccbc80fbfaf45776c532d1619ae935f.patch
