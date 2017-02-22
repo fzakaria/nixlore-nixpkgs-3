@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: live kernel patching using kexec
-Date: Mon, 20 Feb 2017 22:15:00 +0000
-Message-ID: <10726.c281194484@nixpkgs.nixlore.dev>
-In-Reply-To: <10726@nixpkgs.nixlore.dev>
-References: <10726@nixpkgs.nixlore.dev>
+Subject: Re: "sassc" fails to build on pure-darwin: `ld: library not found for -lstdc++`
+Date: Wed, 22 Feb 2017 06:39:41 +0000
+Message-ID: <10595.c281583365@nixpkgs.nixlore.dev>
+In-Reply-To: <10595@nixpkgs.nixlore.dev>
+References: <10595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10726#issuecomment-281194484
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/10595#issuecomment-281583365
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, 👍 for `livepatch`, if only because it's "vanilla" kernel
+Please reopen if this is still an issue.
