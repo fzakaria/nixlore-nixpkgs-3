@@ -1,31 +1,27 @@
-From: "Luke Gorrie" <luke@snabb.co>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] r-modules/README.md: mention generate-shell.nix
-Date: Wed, 22 Feb 2017 04:56:49 +0000
-Message-ID: <23069.patch.a000ec038e5f@nixpkgs.nixlore.dev>
-In-Reply-To: <23069@nixpkgs.nixlore.dev>
-References: <23069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r-modules: Updated according to procedure in README (BROKEN)
+Date: Wed, 22 Feb 2017 04:59:42 +0000
+Message-ID: <23070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23069/commits/a000ec038e5f3d76e04ed45b79f15f709a052d59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23070
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/README.md | 2 ++
- 1 file changed, 2 insertions(+)
+I would love to have newer versions of R modules available via nixpkgs. Just now I am developing in Rstudio on OSX and having trouble deploying with nix due to older versions of dplyr etc.
 
-diff --git a/pkgs/development/r-modules/README.md b/pkgs/development/r-modules/README.md
-index cb962e138c50..0d9c1490d2b9 100644
---- a/pkgs/development/r-modules/README.md
-+++ b/pkgs/development/r-modules/README.md
-@@ -87,6 +87,8 @@ this into your user profile.
- ## Updating the package set
- 
- ```bash
-+nix-shell generate-shell.nix
-+
- Rscript generate-r-packages.R cran  > cran-packages.nix.new
- mv cran-packages.nix.new cran-packages.nix
- 
+I ran the package updater script and this is the result. It doesn't seem to work though? I am wondering about the who/when/how of updating R modules in nixpkgs to their latest versions.
+
+Here is the error (mentioned in the commit text):
+
+```
+    $ nix-build test-evaluation.nix
+    error: attribute ‘BNSP’ missing, at /home/luke/git/nixpkgs/pkgs/development/r-modules/default.nix:83:8
+    (use ‘--show-trace’ to show detailed location information)
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23070
+base-commit: 27d4f8c717ecdd57613f7566b63e94be20d335b6
