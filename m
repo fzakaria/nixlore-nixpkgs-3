@@ -1,15 +1,19 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Hiawatha: Init at 10.5
-Date: Wed, 22 Feb 2017 20:46:26 +0000
-Message-ID: <23060.c281798262@nixpkgs.nixlore.dev>
-In-Reply-To: <23060@nixpkgs.nixlore.dev>
-References: <23060@nixpkgs.nixlore.dev>
+Subject: Re: Can't adjust laptop screen brightness running Gnome
+Date: Wed, 22 Feb 2017 20:54:55 +0000
+Message-ID: <23083.c281800501@nixpkgs.nixlore.dev>
+In-Reply-To: <23083@nixpkgs.nixlore.dev>
+References: <23083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23060#issuecomment-281798262
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23083#issuecomment-281800501
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz, @Mic92 Fixed indentation through VIM, so maybe it will be acceptable now :D 🤞
+looks like something must have been missed when the polkit outputs were split
+
+https://github.com/NixOS/nixpkgs/commit/2490848627b43c8393563b8ee50042cc8356a7f2
+
+@vcunat any idea?
