@@ -1,17 +1,34 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
-Date: Wed, 22 Feb 2017 14:44:31 +0000
-Message-ID: <23078.c281688701@nixpkgs.nixlore.dev>
-In-Reply-To: <23078@nixpkgs.nixlore.dev>
-References: <23078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal: 0.20.5 -> 0.21.0
+Date: Wed, 22 Feb 2017 14:50:17 +0000
+Message-ID: <23079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#issuecomment-281688701
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23079
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, with this updated version, systemd services are now restarted if the time zone changes.
+###### Motivation for this change
+Update the package.
 
-I don't know if it still makes sense to keep the `TZDIR` variable now that `TZ` is defined. I was hoping that someone who better understands the implications of removing `TZDIR` would comment.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23079
+base-commit: 447ba918588604d2a5da9e4f1573e89df086a747
