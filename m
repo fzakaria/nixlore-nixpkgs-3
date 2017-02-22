@@ -1,47 +1,53 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.graphviz: init at 0.5.2
-Date: Wed, 22 Feb 2017 23:48:27 +0000
-Message-ID: <23094.patch.2198a7c747c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.python-sybase: init at 0.40pre2
+Date: Wed, 22 Feb 2017 23:48:28 +0000
+Message-ID: <23094.patch.ac51822ee838@nixpkgs.nixlore.dev>
 In-Reply-To: <23094@nixpkgs.nixlore.dev>
 References: <23094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23094/commits/2198a7c747c319091445e4dd626caee3bfd9f507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23094/commits/ac51822ee838b3a3a52736772431ad29ab71cd4b
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f3c764d1d070..100e6578b1c5 100644
+index 100e6578b1c5..3c0057ef5a0d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15376,6 +15376,24 @@ in {
+@@ -816,6 +816,30 @@ in {
      };
    };
  
-+  graphviz = buildPythonPackage rec {
-+    name = "graphviz-${version}";
-+    version = "0.5.2";
++  python-sybase = buildPythonPackage rec {
++    name = "python-sybase-${version}";
++    version = "0.40pre2";
++    disabled = isPy3k;
 +
 +    src = pkgs.fetchurl {
-+      url = "mirror://pypi/g/graphviz/${name}.zip";
-+      sha256 = "0jh31nlm0qbxwylhdkwnb69pcjlc5z03fcfbs0gvgzp3hfrngsk0";
++      url = "https://sourceforge.net/projects/python-sybase/files/python-sybase/${name}/${name}.tar.gz";
++      sha256 = "0pm88hyn18dy7ljam4mdx9qqgmgraf2zy2wl02g5vsjl4ncvq90j";
 +    };
 +
-+    propagatedBuildInputs = [ pkgs.graphviz ];
++    propagatedBuildInputs = [ pkgs.freetds ];
++
++    SYBASE = pkgs.freetds;
++    setupPyBuildFlags = [ "-DHAVE_FREETDS" "-UWANT_BULKCOPY" ];
 +
 +    meta = {
-+      description = "Simple Python interface for Graphviz";
-+      homepage = https://github.com/xflr6/graphviz;
-+      license = licenses.mit;
++      description = "The Sybase module provides a Python interface to the Sybase relational database system";
++      homepage    = http://python-sybase.sourceforge.net;
++      license     = licenses.bsd3;
++      maintainers = with maintainers; [ veprbl ];
++      platforms   = platforms.unix;
 +    };
 +  };
 +
-   pygraphviz = buildPythonPackage rec {
-     name = "pygraphviz-${version}";
-     version = "1.4rc1";
+   almir = buildPythonPackage rec {
+     name = "almir-0.1.8";
+ 
