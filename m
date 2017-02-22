@@ -1,15 +1,15 @@
-From: "gavinrogers" <gavinrogers@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix: Darwin (OSX) doesn't have util-linux
-Date: Wed, 22 Feb 2017 16:04:05 +0000
-Message-ID: <22973.c281713634@nixpkgs.nixlore.dev>
-In-Reply-To: <22973@nixpkgs.nixlore.dev>
-References: <22973@nixpkgs.nixlore.dev>
+Subject: Re: idris-0.99 fix dependences
+Date: Wed, 22 Feb 2017 16:37:47 +0000
+Message-ID: <23048.closed.1487781467@nixpkgs.nixlore.dev>
+In-Reply-To: <23048@nixpkgs.nixlore.dev>
+References: <23048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22973#issuecomment-281713634
-X-GitHub-Login: gavinrogers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23048
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All my tests are failing because of a license problem with pymol?  Is that because I merged in upstream master, and it was broken?
+Closed.
