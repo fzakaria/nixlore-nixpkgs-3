@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ndpi: init at 1.8
-Date: Wed, 22 Feb 2017 09:46:20 +0000
-Message-ID: <23071.merged.1487756780@nixpkgs.nixlore.dev>
-In-Reply-To: <23071@nixpkgs.nixlore.dev>
-References: <23071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sway: module
+Date: Wed, 22 Feb 2017 10:07:53 +0000
+Message-ID: <23059.c281625098@nixpkgs.nixlore.dev>
+In-Reply-To: <23059@nixpkgs.nixlore.dev>
+References: <23059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23071
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23059#issuecomment-281625098
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deec3c1dae62e8345451cd8c4ad41134ab95e88d.
+@ndowens i don't get it, does it use x11 and if no, why is it exposed as x desktop manager?
