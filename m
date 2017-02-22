@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Move packages from all-packages.nix to python-packages.nix
-Date: Mon, 20 Feb 2017 22:24:09 +0000
-Message-ID: <11567.c281196017@nixpkgs.nixlore.dev>
-In-Reply-To: <11567@nixpkgs.nixlore.dev>
-References: <11567@nixpkgs.nixlore.dev>
+Subject: Re: Speed dreams seems broken.
+Date: Wed, 22 Feb 2017 06:46:19 +0000
+Message-ID: <12031.c281584334@nixpkgs.nixlore.dev>
+In-Reply-To: <12031@nixpkgs.nixlore.dev>
+References: <12031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11567#issuecomment-281196017
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12031#issuecomment-281584334
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ping @FRidh
+Source is not available anymore and a new version is out: https://sourceforge.net/projects/speed-dreams/files/
