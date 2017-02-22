@@ -1,53 +1,36 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] pythonPackages.python-sybase: init at 0.40pre2
-Date: Wed, 22 Feb 2017 23:48:28 +0000
-Message-ID: <23094.patch.ac51822ee838@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] herwig: 7.0.3 -> 7.0.4
+Date: Wed, 22 Feb 2017 23:48:29 +0000
+Message-ID: <23094.patch.cb1b08a87163@nixpkgs.nixlore.dev>
 In-Reply-To: <23094@nixpkgs.nixlore.dev>
 References: <23094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23094/commits/ac51822ee838b3a3a52736772431ad29ab71cd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23094/commits/cb1b08a87163ad7dc8ad49ae92878c8832de95ac
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ pkgs/development/libraries/physics/herwig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 100e6578b1c5..3c0057ef5a0d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -816,6 +816,30 @@ in {
-     };
+diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
+index cb765f761d78..737565d298e0 100644
+--- a/pkgs/development/libraries/physics/herwig/default.nix
++++ b/pkgs/development/libraries/physics/herwig/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "herwig-${version}";
+-  version = "7.0.3";
++  version = "7.0.4";
+ 
+   src = fetchurl {
+     url = "http://www.hepforge.org/archive/herwig/Herwig-${version}.tar.bz2";
+-    sha256 = "0v7b84n0v3dhjpx0vfk5p8g87kivgg9svfivnih1yrfm749269m2";
++    sha256 = "1vac5y5cyyn1z1ii1a6x1ysx2znxmfq9a51gxqib0i19mrn5y9p6";
    };
  
-+  python-sybase = buildPythonPackage rec {
-+    name = "python-sybase-${version}";
-+    version = "0.40pre2";
-+    disabled = isPy3k;
-+
-+    src = pkgs.fetchurl {
-+      url = "https://sourceforge.net/projects/python-sybase/files/python-sybase/${name}/${name}.tar.gz";
-+      sha256 = "0pm88hyn18dy7ljam4mdx9qqgmgraf2zy2wl02g5vsjl4ncvq90j";
-+    };
-+
-+    propagatedBuildInputs = [ pkgs.freetds ];
-+
-+    SYBASE = pkgs.freetds;
-+    setupPyBuildFlags = [ "-DHAVE_FREETDS" "-UWANT_BULKCOPY" ];
-+
-+    meta = {
-+      description = "The Sybase module provides a Python interface to the Sybase relational database system";
-+      homepage    = http://python-sybase.sourceforge.net;
-+      license     = licenses.bsd3;
-+      maintainers = with maintainers; [ veprbl ];
-+      platforms   = platforms.unix;
-+    };
-+  };
-+
-   almir = buildPythonPackage rec {
-     name = "almir-0.1.8";
- 
+   patches = [
