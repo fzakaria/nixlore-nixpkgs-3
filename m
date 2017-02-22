@@ -1,27 +1,35 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.52.1 -> 7.53.0
-Date: Wed, 22 Feb 2017 02:39:33 +0000
-Message-ID: <23063.rc102372288@nixpkgs.nixlore.dev>
-In-Reply-To: <23063.rc102358372@nixpkgs.nixlore.dev>
-References: <23063@nixpkgs.nixlore.dev> <23063.rc102358372@nixpkgs.nixlore.dev>
+Subject: logisim jar wrapper doesn't support filename args
+Date: Wed, 22 Feb 2017 04:18:38 +0000
+Message-ID: <23068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23063#discussion_r102372288
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23068
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-> @@ -21,14 +21,14 @@ assert scpSupport -> libssh2 != null;
-> [...]
->  
->    src = fetchurl {
->      url = "http://curl.haxx.se/download/${name}.tar.bz2";
-> -    sha256 = "16rqhyzlpnivifin8n7l2fr9ihay9v2nw2drsniinb6bcykqaqfi";
-> +    sha256 = "008833dd9w4l2277q9r0bsq1vqmm0fr7qqyzvqlw5d47xy5mld5j";
->    };
->  
-> -  patches = [ ./issue-1174.patch ];
+## Issue description
 
-Ah did not know that :)
+I should be able to type `logisim filename.circ` on the command line and have the application open and load the designated file. Instead it ignores the filename and I have to use **File » Open** from the menu.
+
+I don't have time to fix up a PR at the moment, but thought I'd submit the issue as a "stake in the ground" for myself later or anyone else who gets to it first.
+
+### Steps to reproduce
+
+    nix-env -i logisim
+    logisim
+
+(App opens, draw a circuit, save as `filename.circ`)
+
+    logisim filename.circ
+
+## Technical details
+
+* System: 16.09.1698.2da8a5d (Flounder)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: "16.09.1768.43241e7"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23068
