@@ -1,35 +1,42 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Andrew R. M" <andrewmiller237@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linode-cli: init at 1.4.7
-Date: Wed, 22 Feb 2017 15:59:25 +0000
-Message-ID: <23080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.WebServiceLinode: init at 0.28
+Date: Wed, 22 Feb 2017 15:59:26 +0000
+Message-ID: <23080.patch.f9429cc7f8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <23080@nixpkgs.nixlore.dev>
+References: <23080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23080/commits/f9429cc7f8b5e7f7a3c00616e41ce15f04c7ae1f
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Want to make the Linode-CLI available through Nix, because Nix is the best :) 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23080
-base-commit: 008bd113637725b27a495e0a7d250fb513fc3530
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 66339589e486..e48e1269166f 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -15513,4 +15513,19 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  WebServiceLinode = buildPerlModule rec {
++    name = "WebService-Linode-0.28";
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/M/MI/MIKEGRB/${name}.tar.gz";
++      sha256 = "66a315016999c0d2043caae86e664dad10c6613708f33a2f56aae8030326c509";
++    };
++    buildInputs = [ ModuleBuildTiny ];
++    propagatedBuildInputs = [ JSON LWP LWPProtocolhttps ];
++    meta = {
++      homepage = https://github.com/mikegrb/WebService-Linode;
++      description = "Perl Interface to the Linode.com API";
++      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
++    };
++  };
++
+ }; in self
