@@ -1,16 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Sway: module
-Date: Wed, 22 Feb 2017 00:10:29 +0000
-Message-ID: <23059.c281524733@nixpkgs.nixlore.dev>
-In-Reply-To: <23059@nixpkgs.nixlore.dev>
-References: <23059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Backport "Make more visible which fetch approach is best"
+Date: Wed, 22 Feb 2017 00:14:24 +0000
+Message-ID: <23057.c281525435@nixpkgs.nixlore.dev>
+In-Reply-To: <23057@nixpkgs.nixlore.dev>
+References: <23057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23059#issuecomment-281524733
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23057#issuecomment-281525435
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Done, though I think the setcap has to be done during sway install and not through module?
-@offlinehacker yea it is wayland, I DON'T think it uses x11. I know it uses weston and wayland IIRC
+Cherry-picked in https://github.com/NixOS/nixpkgs/commit/cac0a75222a067637072dcec91fcf5fce04a1e5b
