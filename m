@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] VIM: module
-Date: Wed, 22 Feb 2017 22:23:25 +0000
-Message-ID: <23089.c281824466@nixpkgs.nixlore.dev>
-In-Reply-To: <23089@nixpkgs.nixlore.dev>
-References: <23089@nixpkgs.nixlore.dev>
+Subject: Sway
+Date: Wed, 22 Feb 2017 22:29:21 +0000
+Message-ID: <23090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23089#issuecomment-281824466
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23090
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bjornfor and @offlinehacker to be potential reviewers.
+## Issue description
+
+Sway does not include optional dependency of xwayland to enable applications to run in sway, such as firefox, chromium, etc
+
+@jnsaff
+
+### Steps to reproduce
+N/A
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+17.03pre101636.183eeb3 (Gorilla)
+
+* Nix version: (run `nix-env --version`)
+1.11.6
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+"17.03pre101636.183eeb3"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23090
