@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.52.1 -> 7.53.0
-Date: Wed, 22 Feb 2017 13:52:51 +0000
-Message-ID: <23063.c281674820@nixpkgs.nixlore.dev>
-In-Reply-To: <23063@nixpkgs.nixlore.dev>
-References: <23063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sway: module
+Date: Wed, 22 Feb 2017 14:12:41 +0000
+Message-ID: <23059.c281679763@nixpkgs.nixlore.dev>
+In-Reply-To: <23059@nixpkgs.nixlore.dev>
+References: <23059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23063#issuecomment-281674820
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23059#issuecomment-281679763
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was originally based on master and the commits that are on master, but not on staging are showing up here, too.
+Didn't notice there was one for wayland. Will look at it when I am off work
