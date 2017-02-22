@@ -1,36 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.tinycss: 0.3 -> 0.4
-Date: Wed, 22 Feb 2017 13:33:16 +0000
-Message-ID: <23077.patch.534e98f447fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Python weasyprint and dependencies
+Date: Wed, 22 Feb 2017 13:33:17 +0000
+Message-ID: <23077.c281670022@nixpkgs.nixlore.dev>
 In-Reply-To: <23077@nixpkgs.nixlore.dev>
 References: <23077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23077/commits/534e98f447fc58f6fd81c7b0694434f849165d04
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23077#issuecomment-281670022
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d083494e3cd..ed81829e2288 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5382,11 +5382,11 @@ in {
- 
-   tinycss = buildPythonPackage rec {
-     name = "tinycss-${version}";
--    version = "0.3";
-+    version = "0.4";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/t/tinycss/${name}.tar.gz";
--      sha256 = "1pichqra4wk86142hqgvy9s5x6c5k5zhy8l9qxr0620pqk8spbd4";
-+      sha256 = "12306fb50e5e9e7eaeef84b802ed877488ba80e35c672867f548c0924a76716e";
-     };
- 
-     buildInputs = with self; [ pytest ];
+@FRidh, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
