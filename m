@@ -1,15 +1,27 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Allow_directories_with_a_default.nix_to_be_impo?= =?utf-8?q?rted_as_an_overlay._Cl=E2=80=A6?=
-Date: Thu, 23 Feb 2017 09:16:07 +0000
-Message-ID: <23102.c281937646@nixpkgs.nixlore.dev>
-In-Reply-To: <23102@nixpkgs.nixlore.dev>
-References: <23102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linode-cli: init at 1.4.7
+Date: Thu, 23 Feb 2017 09:17:02 +0000
+Message-ID: <23080.rc102668688@nixpkgs.nixlore.dev>
+In-Reply-To: <23080.patch.61668b036a39@nixpkgs.nixlore.dev>
+References: <23080@nixpkgs.nixlore.dev> <23080.patch.61668b036a39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23102#issuecomment-281937646
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23080#discussion_r102668688
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp - I'm using parenthesis to force the type to string because that seems to be the preferred style in this module. Also can't use ${} because of the old `string ‘/nix/store/xxx/’ cannot refer to other paths`
+> diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +
+> +  # Has no tests
+> +  doCheck = false;
+> +
+> +  src = fetchgit {
+> +    url = "git://github.com/linode/cli";
+> +    rev = "8d475f3ff161b64dbe1aff167897974f92475a3c";
+> +    sha256 = "1c24c7n3fq9c3yibw1i4zlk3hdcjaqcd5cq4kvvw4hfg2l3w6a21";
+
+Please use `fetchFromGitHub` here instead of `fetchgit`
