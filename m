@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i686 swap problems in tests (master)
-Date: Thu, 23 Feb 2017 17:57:15 +0000
-Message-ID: <23107.c282069428@nixpkgs.nixlore.dev>
-In-Reply-To: <23107@nixpkgs.nixlore.dev>
-References: <23107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neo4j: update and fix JVM parameters in NixOS module
+Date: Thu, 23 Feb 2017 18:02:33 +0000
+Message-ID: <23109.merged.1487872953@nixpkgs.nixlore.dev>
+In-Reply-To: <23109@nixpkgs.nixlore.dev>
+References: <23109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23107#issuecomment-282069428
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23109
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that looks very different from the errors on Hydra.
+Merged into master as 4730993ca6c7140050784df77850fa1e6e4ee52a.
