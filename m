@@ -1,26 +1,23 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sudo stopped working after update to 17.03pre101636.183eeb3
-Date: Thu, 23 Feb 2017 23:33:07 +0000
-Message-ID: <23126@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_Allow_directories_with_a_default.nix_to_be_impo?= =?utf-8?q?rted_as_an_overlay._Cl=E2=80=A6?=
+Date: Thu, 23 Feb 2017 23:50:01 +0000
+Message-ID: <23102.rc102849116@nixpkgs.nixlore.dev>
+In-Reply-To: <23102.patch.ce4c69041c02@nixpkgs.nixlore.dev>
+References: <23102@nixpkgs.nixlore.dev> <23102.patch.ce4c69041c02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23126
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23102#discussion_r102849116
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After `nixos-rebuild switch` to 17.03pre101636.183eeb3 (from 1 month old 17.03pre) I have this:
-```
-$ sudo nixos-rebuild switch
-sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
-$ sudo su
-sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
-```
-basically, sudo stopped working.
+> diff --git a/pkgs/top-level/impure.nix b/pkgs/top-level/impure.nix
+> @@ -45,7 +45,7 @@ in
+>        overlays = dir:
+>          let content = readDir dir; in
+>          map (n: import (dir + ("/" + n)))
+> -          (builtins.filter (n: builtins.match ".*\.nix" n != null)
+> +          (builtins.filter (n: (builtins.match ".*\.nix" n != null) || pathExists (dir + ("/" + (n + "/default.nix"))))
 
-When I start new shell, `sudo` works fine. Is this expected behavior?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23126
+Is there any reason for adding so many parenthesis, why not relying on the associativity of the `+` operator?
