@@ -1,15 +1,26 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 7.2.1 -> 7.6.0
-Date: Thu, 23 Feb 2017 23:31:44 +0000
-Message-ID: <23125.c282156206@nixpkgs.nixlore.dev>
-In-Reply-To: <23125@nixpkgs.nixlore.dev>
-References: <23125@nixpkgs.nixlore.dev>
+Subject: sudo stopped working after update to 17.03pre101636.183eeb3
+Date: Thu, 23 Feb 2017 23:33:07 +0000
+Message-ID: <23126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23125#issuecomment-282156206
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23126
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-✅  I tested this on macOS, everything works fine.
+## Issue description
+After `nixos-rebuild switch` to 17.03pre101636.183eeb3 (from 1 month old 17.03pre) I have this:
+```
+$ sudo nixos-rebuild switch
+sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
+$ sudo su
+sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
+```
+basically, sudo stopped working.
+
+When I start new shell, `sudo` works fine. Is this expected behavior?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23126
