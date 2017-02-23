@@ -1,27 +1,25 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: remove dependence on buildFHSUserEnv
-Date: Thu, 23 Feb 2017 00:05:24 +0000
-Message-ID: <23074.rc102607682@nixpkgs.nixlore.dev>
-In-Reply-To: <23074.rc102483213@nixpkgs.nixlore.dev>
-References: <23074@nixpkgs.nixlore.dev> <23074.rc102483213@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_f2fs_module:_add_crc32_dependency_to_initrd_kernel_?= =?utf-8?q?modules,_closes_#2=E2=80=A6?=
+Date: Thu, 23 Feb 2017 00:15:38 +0000
+Message-ID: <23096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23074#discussion_r102607682
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23096
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -13,60 +12,54 @@ let
-> [...]
-> +    url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
-> +    sha256 = "1fwfahkqi680zyxmdriqj603lpacyh6cg6ff25bn9bkilbfj2anm";
->    };
->  
-> -in bazelBinary
-> +  sourceRoot = ".";
-> +
-> +  patches = [ ./bin_to_env.patch ];
+…3093
 
-I wonder if the Bazel team would accept most of these changes upstream. Using `/usr/bin/env bash` seems like a pretty universally sane thing to do in place of `/bin/bash`, unless you actively distrust PATH in the environment, and bazel manages PATH itself when it sets up build sandboxes.
+f2fs.fsck depends on crc32 module being present in the initrd system,
+otherwise, if f2fs is used as the root disk, the system is unbootable.
+
+###### Things done
+- Built on platform(s)
+   - [x] NixOS
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23096
+base-commit: 15c05ad21374f02c0b8de9c9f43ca9c143fb77d7
