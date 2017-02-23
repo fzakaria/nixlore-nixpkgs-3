@@ -1,83 +1,36 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] fixup: Move documentation to nixos docs
-Date: Thu, 23 Feb 2017 21:15:03 +0000
-Message-ID: <23123.patch.a93ff25d6b22@nixpkgs.nixlore.dev>
-In-Reply-To: <23123@nixpkgs.nixlore.dev>
-References: <23123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asterisk: use fetchsvn for vendored library
+Date: Thu, 23 Feb 2017 21:18:10 +0000
+Message-ID: <23124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23123/commits/a93ff25d6b22ed9fe74f619c2546972b5698f853
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23124
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/functions.xml                             | 22 -------------------
- .../configuration/customizing-packages.xml    | 22 +++++++++++++++++++
- 2 files changed, 22 insertions(+), 22 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/functions.xml b/doc/functions.xml
-index 7432f941269d..efe2590ddfb4 100644
---- a/doc/functions.xml
-+++ b/doc/functions.xml
-@@ -97,28 +97,6 @@
-       </para>
-     </note>
- 
--    <para>
--      <literal>overrideAttrs</literal> can be used to write a helper function to
--      override compiler flags for a package:
--
--      <programlisting>optimizeWithFlag = pkg: flag:
--        pkg.overrideAttrs (attrs: {
--          NIX_CFLAGS_COMPILE = (attrs.NIX_CFLAGS_COMPILE or "") + " ${flag}";
--        });
--      </programlisting>
--
--      This function can be used to override the
--      <varname>NIX_CFLAGS_COMPILE</varname>
--      variable and thus pass custom compiler flags:
--
--      <programlisting>environment.systemPackages = let
--          mutt = optimizeWithFlag pkgs.mutt "-march=native";
--        in
--          [ mutt # and more
--          ];
--      </programlisting>
--    </para>
--
-   </section>
- 
- 
-diff --git a/nixos/doc/manual/configuration/customizing-packages.xml b/nixos/doc/manual/configuration/customizing-packages.xml
-index 8aa01fb57a09..031f9953fa49 100644
---- a/nixos/doc/manual/configuration/customizing-packages.xml
-+++ b/nixos/doc/manual/configuration/customizing-packages.xml
-@@ -90,4 +90,26 @@ be passed your customised instance.  (However, the value
- original rather than overridden instance, to prevent an infinite
- recursion.)</para>
- 
-+<para>
-+  <literal>overrideAttrs</literal> can be used to write a helper function to
-+  override compiler flags for a package:
-+
-+  <programlisting>optimizeWithFlag = pkg: flag:
-+    pkg.overrideAttrs (attrs: {
-+      NIX_CFLAGS_COMPILE = (attrs.NIX_CFLAGS_COMPILE or "") + " ${flag}";
-+    });
-+  </programlisting>
-+
-+  This function can be used to override the
-+  <varname>NIX_CFLAGS_COMPILE</varname>
-+  variable and thus pass custom compiler flags:
-+
-+  <programlisting>environment.systemPackages = let
-+      mutt = optimizeWithFlag pkgs.mutt "-march=native";
-+    in
-+      [ mutt # and more
-+      ];
-+  </programlisting>
-+</para>
-+
- </section>
+* fixes asterisk builds on unstable
+* make building more deterministic
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23124
+base-commit: 53a2baabbeb29ce0180b0353deb623139f1808bd
