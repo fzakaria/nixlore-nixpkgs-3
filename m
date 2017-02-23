@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs: allow packages to be marked insecure (reverted)
-Date: Thu, 23 Feb 2017 12:12:19 +0000
-Message-ID: <22890.merged.1487851939@nixpkgs.nixlore.dev>
-In-Reply-To: <22890@nixpkgs.nixlore.dev>
-References: <22890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Python: deterministic interpreters
+Date: Thu, 23 Feb 2017 12:17:46 +0000
+Message-ID: <22585.r23462618@nixpkgs.nixlore.dev>
+In-Reply-To: <22585@nixpkgs.nixlore.dev>
+References: <22585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22890
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#pullrequestreview-23462618
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 037c489b107dd5af163ded65202d48ade6f83ccd.
+Approved.
+
+Apart from the link in the release notes, LGTM.
+
+Reviewed-by: globin <globin@users.noreply.github.com>
