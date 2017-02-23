@@ -1,42 +1,19 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "silvernode" <silvernode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/neo4j: Update to default JVM options from current release.
-Date: Thu, 23 Feb 2017 14:47:27 +0000
-Message-ID: <23109.patch.bc15b4222be8@nixpkgs.nixlore.dev>
-In-Reply-To: <23109@nixpkgs.nixlore.dev>
-References: <23109@nixpkgs.nixlore.dev>
+Subject: Package Request: swift-3.0.2
+Date: Thu, 23 Feb 2017 15:04:44 +0000
+Message-ID: <23110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23109/commits/bc15b4222be805339d3acc451acc93622c92e070
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23110
+X-GitHub-Login: silvernode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The options previously listed here were the defaults back in 2.1.x.
----
- nixos/modules/services/databases/neo4j.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Since it doesn't seem like any rolling distribution or any distribution for that matter seems to have a working build of the [Swift Programming Language](https://swift.org/download/) and nix handles packages very well across systems. I thought I would write a request (even though I see no evidence this is welcome here). I just started playing with Nixos last night and am already impressed. 
 
-diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-index 7b51f1af6899..cbba9c2a691c 100644
---- a/nixos/modules/services/databases/neo4j.nix
-+++ b/nixos/modules/services/databases/neo4j.nix
-@@ -30,9 +30,16 @@ let
-   '';
- 
-   wrapperConfig = pkgs.writeText "neo4j-wrapper.conf" ''
-+    # Default JVM parameters from neo4j.conf
-+    dbms.jvm.additional=-XX:+UseG1GC
-+    dbms.jvm.additional=-XX:-OmitStackTraceInFastThrow
-+    dbms.jvm.additional=-XX:+AlwaysPreTouch
-+    dbms.jvm.additional=-XX:+UnlockExperimentalVMOptions
-+    dbms.jvm.additional=-XX:+TrustFinalNonStaticFields
-+    dbms.jvm.additional=-XX:+DisableExplicitGC
-+    dbms.jvm.additional=-Djdk.tls.ephemeralDHKeySize=2048
-+
-     dbms.jvm.additional=-Dunsupported.dbms.udc.source=tarball
--    dbms.jvm.additional=-XX:+UseConcMarkSweepGC
--    dbms.jvm.additional=-XX:+CMSClassUnloadingEnabled
-   '';
- 
- in {
+Keep up the good work and my apologies if this is not a place you prefer package requests. 
+Cheers!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23110
