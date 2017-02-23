@@ -1,66 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: systemd-vconsole-setup.service seems to get started after every switch
-Date: Thu, 23 Feb 2017 19:07:18 +0000
-Message-ID: <23118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sha1collisiondetection: init -> unstable-2017-02-21
+Date: Thu, 23 Feb 2017 19:20:38 +0000
+Message-ID: <23114.rc102794821@nixpkgs.nixlore.dev>
+In-Reply-To: <23114.patch.9fbf32efd8dc@nixpkgs.nixlore.dev>
+References: <23114@nixpkgs.nixlore.dev> <23114.patch.9fbf32efd8dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23118
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23114#discussion_r102794821
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just built an EC2 image from a recent master and booted it up. It seems to tell me a "new unit" is started after every switch. I'd expect it to call it a new unit once and then not start it every time.
+> diff --git a/pkgs/tools/security/sha1collisiondetection/default.nix b/pkgs/tools/security/sha1collisiondetection/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchFromGitHub, libtool }:
+> +
+> +stdenv.mkDerivation  rec {
+> +  pname = "sha1collisiondetection";
+> +  version = "git-20170221";
 
-Version:
+According to the [package naming guidelines](https://nixos.org/nixpkgs/manual/#sec-package-naming) this package should have
 ```
-# nixos-version
-17.03.git.15c05ad (Gorilla)
+version = "2017-02-21";
+name = "${pname}-unstable-${version}";
 ```
-My configuration:
-```nix
-{ pkgs, lib, ... }:
-
-{
-  imports = [ <nixpkgs/nixos/modules/virtualisation/amazon-image.nix> ];
-  ec2.hvm = true;
-
-  services.httpd = {
-    enable = true;
-    adminAddr = "test@example.org";
-    documentRoot = "${pkgs.valgrind.doc}/share/doc/valgrind/html";
-  };
-  networking.firewall.allowedTCPPorts = [ 80 ];
-}
-```
-```
-[root@host:~]# nixos-rebuild switch
-building Nix...
-building the system configuration...
-updating GRUB 2 menu...
-activating the configuration...
-setting up /etc...
-setting up tmpfiles
-the following new units were started: httpd.service, keys.target, systemd-vconsole-setup.service
-
-[root@host:~]# nixos-rebuild switch
-building Nix...
-building the system configuration...
-updating GRUB 2 menu...
-activating the configuration...
-setting up /etc...
-setting up tmpfiles
-the following new units were started: systemd-vconsole-setup.service
-
-[root@host:~]# nixos-rebuild switch
-building Nix...
-building the system configuration...
-updating GRUB 2 menu...
-activating the configuration...
-setting up /etc...
-setting up tmpfiles
-the following new units were started: systemd-vconsole-setup.service
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23118
