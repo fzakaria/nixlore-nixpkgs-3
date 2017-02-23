@@ -1,23 +1,20 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sha1collisiondetection: init -> unstable-2017-02-21
-Date: Thu, 23 Feb 2017 20:01:02 +0000
-Message-ID: <23114.rc102804312@nixpkgs.nixlore.dev>
-In-Reply-To: <23114.rc102794821@nixpkgs.nixlore.dev>
-References: <23114@nixpkgs.nixlore.dev> <23114.rc102794821@nixpkgs.nixlore.dev>
+Subject: Confusing appearance of postgresql on brand new system with only httpd running
+Date: Thu, 23 Feb 2017 20:06:32 +0000
+Message-ID: <23120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23114#discussion_r102804312
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23120
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/sha1collisiondetection/default.nix b/pkgs/tools/security/sha1collisiondetection/default.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, fetchFromGitHub, libtool }:
-> +
-> +stdenv.mkDerivation  rec {
-> +  pname = "sha1collisiondetection";
-> +  version = "git-20170221";
+I set up a brand new NixOS system with nothing but `services.httpd.enable = true`. After switching to the new configuration, I ran `systemctl -a` and was surprised to find `postgresql.service` in there in a `not-found` and `dead` state.
 
-The idea is that it should generate _exactly_ the same hashes for the 'real' artefacts, but will actually generate another one for manipulated artefacts. The possibility of false positives can be neglected as the probability is smaller than 2^-90.
+I poked around and it turns out that our `apache-httpd` module refers to `postgresql.service` in its `After` section: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/apache-httpd/default.nix#L689
+
+It sort of makes sense, because presumably you want your webserver to spin up after your database, but it feels kinda icky to give completely unrelated (in principle) services dependencies on one another, especially when some of them might not even be on your system. I suppose we could make that entry conditional on `services.postgresql.enable`, but I'm not sure what the pros and cons of that are.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23120
