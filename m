@@ -1,35 +1,46 @@
-From: "andsild" <andsild@users.noreply.github.com>
+From: "asildnes" <andsild@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slock: added documentation to nixpkgs manual
-Date: Thu, 23 Feb 2017 16:05:23 +0000
-Message-ID: <23112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slock: added documentation to nixpkgs manual
+Date: Thu, 23 Feb 2017 16:05:24 +0000
+Message-ID: <23112.patch.2bf3e86e5854@nixpkgs.nixlore.dev>
+In-Reply-To: <23112@nixpkgs.nixlore.dev>
+References: <23112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23112/commits/2bf3e86e58547ff7da21e181cd18abcd57b52ed8
 X-GitHub-Login: andsild
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since `security.setuidPrograms` is deprecated, the wiki should be updated.
-Slock wiki issue: https://github.com/NixOS/nixpkgs/issues/13286
-Old wiki entry (which I mostly copied) https://nixos.org/wiki/Slock
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ doc/package-notes.xml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23112
-base-commit: d508ef88f7043e98dd0893a27c2cf03ee7804659
+diff --git a/doc/package-notes.xml b/doc/package-notes.xml
+index 0f148f5c898a..44c795537f03 100644
+--- a/doc/package-notes.xml
++++ b/doc/package-notes.xml
+@@ -382,6 +382,23 @@ it. Place the resulting <filename>package.nix</filename> file into
+ 
+ </section>
+ 
++<section xml:id="sec-slock">
++
++<title>Slock</title>
++
++<para>
++    Slock requires root for accessing passwords and protecting itself from OOM killing (see also <link xlink:href="https://github.com/NixOS/nixpkgs/issues/9656">this issue</link> for more information). To fix this error, add slock to your system packages and change its uid by modifying your global configuration.nix like so
++    <programlisting>environment.systemPackages = with pkgs; [ slock ];
++security.wrappers = {
++    slock = {
++        source = "${pkgs.slock.out}/bin/slock";
++    };
++};
++    </programlisting>
++</para>
++
++</section>
++
+ <section xml:id="sec-steam">
+ 
+ <title>Steam</title>
