@@ -1,34 +1,45 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neo4j: update and fix JVM parameters in NixOS module
-Date: Thu, 23 Feb 2017 14:47:25 +0000
-Message-ID: <23109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neo4j: 3.0.6 -> 3.1.1
+Date: Thu, 23 Feb 2017 14:47:26 +0000
+Message-ID: <23109.patch.2da273104501@nixpkgs.nixlore.dev>
+In-Reply-To: <23109@nixpkgs.nixlore.dev>
+References: <23109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23109/commits/2da2731045012dc4eb9c8e6a90bb66da3b4f8818
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nosql/neo4j/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23109
-base-commit: 0cfa40d1229d20af816e299d77d09819934231e9
+diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
+index 287e92d99cac..f6fcca16081b 100644
+--- a/pkgs/servers/nosql/neo4j/default.nix
++++ b/pkgs/servers/nosql/neo4j/default.nix
+@@ -4,11 +4,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "neo4j-${version}";
+-  version = "3.0.6";
++  version = "3.1.1";
+ 
+   src = fetchurl {
+     url = "http://dist.neo4j.org/neo4j-community-${version}-unix.tar.gz";
+-    sha256 = "efeab41183e9e5fa94a2d396c65ea93a24e9f105cb3b5f0d0a8e42fb709f4660";
++    sha256 = "1jz257brrrblxq0jdh79mmqand6lwi632y8sy5j6dxl3ssd3hrkx";
+   };
+ 
+   buildInputs = [ makeWrapper jre8 which gawk ];
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+     cp -R * "$out/share/neo4j"
+ 
+     mkdir -p "$out/bin"
+-    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import neo4j-shell
++    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import neo4j-shell cypher-shell
+     do
+         makeWrapper "$out/share/neo4j/bin/$NEO4J_SCRIPT" \
+             "$out/bin/$NEO4J_SCRIPT" \
