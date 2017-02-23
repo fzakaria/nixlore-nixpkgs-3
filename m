@@ -1,37 +1,38 @@
-From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wireguard: 0.0.20170214 -> 0.0.20170223
-Date: Thu, 23 Feb 2017 18:02:53 +0000
-Message-ID: <23116.patch.8e8953888143@nixpkgs.nixlore.dev>
-In-Reply-To: <23116@nixpkgs.nixlore.dev>
-References: <23116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix service: try to downgrade schema
+Date: Thu, 23 Feb 2017 18:03:14 +0000
+Message-ID: <23117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23116/commits/8e8953888143b06e884ed5c588242972d9758e61
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23117
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple version bump.
----
- pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index 7b87c23789b0..59b9475160ef 100644
---- a/pkgs/os-specific/linux/wireguard/default.nix
-+++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.18";
- let
-   name = "wireguard-${version}";
- 
--  version = "0.0.20170214";
-+  version = "0.0.20170223";
- 
-   src = fetchurl {
-     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "1e4ee213d2a5ac672c952c59e9c64d6d7d5dc3e21c003aee30d75208237e8bf5";
-+    sha256 = "6d2c8cd29c4f9fb404546a4749ec050739a26b4a49b5864f1dec531377c3c50d";
-   };
- 
-   meta = with stdenv.lib; {
+Support downgrading Nix, for example `nixUnstable` to `nixStable`. This is a bit flaky now and I'm open to suggestions on how to make this better. Concurrent access is also a potential problem, although if it goes through daemon it is okay -- bad things will happen only if someone uses Nix with `NIX_REMOTE=` concurrently with this script. I've tested it by going to `nixUnstable` and back.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Prior discussion: https://github.com/NixOS/nixpkgs/issues/23107#issuecomment-282041214
+cc @vcunat (potentially interested)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23117
+base-commit: 4730993ca6c7140050784df77850fa1e6e4ee52a
