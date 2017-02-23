@@ -1,17 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] R/generate-shell: Use R from current tree, fix missing wget dep.
-Date: Thu, 23 Feb 2017 18:14:42 +0000
-Message-ID: <23104.c282074252@nixpkgs.nixlore.dev>
-In-Reply-To: <23104@nixpkgs.nixlore.dev>
-References: <23104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: remove dependence on buildFHSUserEnv
+Date: Thu, 23 Feb 2017 18:18:01 +0000
+Message-ID: <23074.rc102780290@nixpkgs.nixlore.dev>
+In-Reply-To: <23074.patch.59bb3d1f3f49@nixpkgs.nixlore.dev>
+References: <23074@nixpkgs.nixlore.dev> <23074.patch.59bb3d1f3f49@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23104#issuecomment-282074252
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23074#discussion_r102780290
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it's meant to create the shell environment you use when running the package list generation scripts.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bin_to_env.patch b/pkgs/development/tools/build-managers/bazel/bin_to_env.patch
+> @@ -0,0 +1,207 @@
+> [...]
+> +--- a/src/test/java/com/google/devtools/build/lib/shell/CommandTest.java	1980-01-01 00:00:00.000000000 -0800
+> ++++ b/src/test/java/com/google/devtools/build/lib/shell/CommandTest.java	2017-02-19 15:37:06.022759356 -0800
+> +@@ -70,7 +70,7 @@
+> +     }
+> + 
+> +     try {
+> +-      new Command(new String[] {"/bin/true", null}).execute();
+> ++      new Command(new String[] {"/usr/bin/env", "true", null}).execute();
 
-But the docs don't mention it (yet), see: https://github.com/NixOS/nixpkgs/pull/23069
+`true` is a shell built-in normally and won't work through `/usr/bin/env`
