@@ -1,36 +1,15 @@
-From: "Shaun Sharples" <shaun.sharples@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifi: 5.2.9 -> 5.4.11
-Date: Thu, 23 Feb 2017 08:31:59 +0000
-Message-ID: <23101.patch.265a288beec9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 5.2.9 -> 5.4.11
+Date: Thu, 23 Feb 2017 08:32:00 +0000
+Message-ID: <23101.c281927893@nixpkgs.nixlore.dev>
 In-Reply-To: <23101@nixpkgs.nixlore.dev>
 References: <23101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23101/commits/265a288beec961b1eda0e35ce2ed6d8e07d3242d
-X-GitHub-Login: bflyblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23101#issuecomment-281927893
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/unifi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/unifi/default.nix b/pkgs/servers/unifi/default.nix
-index 0ea5dfd1a0d3..8a411f0c1a52 100644
---- a/pkgs/servers/unifi/default.nix
-+++ b/pkgs/servers/unifi/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifi-controller-${version}";
--  version = "5.2.9";
-+  version = "5.4.11";
- 
-   src = fetchurl {
-     url = "https://dl.ubnt.com/unifi/${version}/UniFi.unix.zip";
--    sha256 = "1521c5jdk5s4r57i7ajzdfq2l4fmvylqlhvddnxllqm6s4yij7fk";
-+    sha256 = "18hd0w1zif6x9yxmfpwm7vbd07n705lf36yhg3z8fy04an6njgv2";
-   };
- 
-   buildInputs = [ unzip ];
+@bflyblue, thanks for your PR! By analyzing the history of the files in this pull request, we identified @greyson, @wkennington and @edef1c to be potential reviewers.
