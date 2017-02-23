@@ -1,23 +1,37 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Remove myEnvFun
-Date: Wed, 22 Feb 2017 21:49:26 +0000
-Message-ID: <18315.c281815457@nixpkgs.nixlore.dev>
+Date: Thu, 23 Feb 2017 05:02:39 +0000
+Message-ID: <18315.c281895354@nixpkgs.nixlore.dev>
 In-Reply-To: <18315@nixpkgs.nixlore.dev>
 References: <18315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-281815457
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-281895354
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teh Several of the environments that I define for use with `myEnvFun` involve *many* dependencies, so enumerating them with `nix-shell -p` would simply be unacceptable.  Also, I want to ensure that every dependency is rebuilt when I upgrade the environment; anonymously named dependencies passed to `nix-shell` may not still be available in the future, and if I'm on an airplane, that doesn't help.
+On Wed, Feb 22, 2017 at 09:38:36AM -0800, teh wrote:
 
-So `myEnvFun` gives me a few things:
+> @domenkozar - do you want to remove myEnvFun because it fulfills a similar role to `nix-shell`?
+> 
+> @jwiegley - I had a look at your public git repo and AFAICT you mostly use `myEnvFun` for getting some binaries into your path? Please correct me if that's not accurate :) 
+> 
+> I think that use case would be covered by e.g.:
+> 
+> ```
+> nix-shell -p clang llvm
+> ```
 
- 1. A single name for a large set of dependencies that are not immediately accessible from my user environment.
- 2. A convenient command to bring these dependencies into scope.
- 3. Because of the relationship of the command to the dependencies, they are all upgraded together when using `-u --leq`.
+It contrast with myEnvFun it not allow to tie that to build process for
+entrie system -- for example -- I have building load-env's scripts for
+golang, haskell, ocaml and wine.
 
-As far as I can tell, `nix-shell` gives me none of these benefits.
+I definelly won't wait build/download when I do `load-env-golang`, and
+moreover, I won't fix errors on this time. I have dedicated time for it,
+when I update whole system.  (It only my own use cases, other folks can
+have own).
+
+So we need revamp myEnvFun, and possible rename to myInteractiveShell,
+or likewise.
