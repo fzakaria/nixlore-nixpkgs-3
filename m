@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs: allow packages to be marked insecure (reverted)
-Date: Thu, 23 Feb 2017 14:55:51 +0000
-Message-ID: <22890.c282012920@nixpkgs.nixlore.dev>
-In-Reply-To: <22890@nixpkgs.nixlore.dev>
-References: <22890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
+Date: Thu, 23 Feb 2017 15:40:49 +0000
+Message-ID: <22770.c282027398@nixpkgs.nixlore.dev>
+In-Reply-To: <22770@nixpkgs.nixlore.dev>
+References: <22770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22890#issuecomment-282012920
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#issuecomment-282027398
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You didn't have to revert, writing changelog/docs before the branch-off on 27.02. would've been enough IMHO.
+How would I do that? The package does indeed only work with qt 5.7
