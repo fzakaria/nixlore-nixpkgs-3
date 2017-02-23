@@ -1,19 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_f2fs_module:_add_crc32_dependency_to_initrd_ker?= =?utf-8?q?nel_modules,_closes_#2=E2=80=A6?=
-Date: Thu, 23 Feb 2017 00:52:28 +0000
-Message-ID: <23096.r23375009@nixpkgs.nixlore.dev>
-In-Reply-To: <23096@nixpkgs.nixlore.dev>
-References: <23096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lynx: 2.8.8rel.2 -> 2.8.9dev.11
+Date: Thu, 23 Feb 2017 01:43:46 +0000
+Message-ID: <23084.c281864333@nixpkgs.nixlore.dev>
+In-Reply-To: <23084@nixpkgs.nixlore.dev>
+References: <23084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23096#pullrequestreview-23375009
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23084#issuecomment-281864333
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-:+1: Had the same issue a while ago.
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+@zraexy, apologies from here as I was the one who merged my version in before seeing yours. I would very much like to echo @grahamc's sentiments!!
