@@ -1,139 +1,60 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/69] Revert "nixpkgs: allow packages to be marked insecure"
-Date: Fri, 24 Feb 2017 14:14:45 +0000
-Message-ID: <23149.patch.43733de9281c@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/69] dhcpcd service: fix network-online.target integration
+Date: Fri, 24 Feb 2017 14:14:46 +0000
+Message-ID: <23149.patch.384dde98e001@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/43733de9281cfccbe2e5c231ce8d4361c58b4b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/384dde98e0010485312b94f43ae9ae844eebf3f4
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/libplist/default.nix            |  7 --
- pkgs/stdenv/generic/default.nix               | 72 ++++---------------
- 2 files changed, 12 insertions(+), 67 deletions(-)
+When dhcpcd instead of networkd is used, the network-online.target behaved
+the same as network.target, resulting in broken services that need a working
+network connectivity when being started.
 
-diff --git a/pkgs/development/libraries/libplist/default.nix b/pkgs/development/libraries/libplist/default.nix
-index b98fdbdb470d..4de5a23569e8 100644
---- a/pkgs/development/libraries/libplist/default.nix
-+++ b/pkgs/development/libraries/libplist/default.nix
-@@ -28,12 +28,5 @@ in stdenv.mkDerivation rec {
-     homepage = http://github.com/JonathanBeck/libplist;
-     platforms = stdenv.lib.platforms.all;
-     maintainers = [ stdenv.lib.maintainers.urkud ];
--    knownVulnerabilities = [
--      "CVE-2017-5209: base64decode function in base64.c allows attackers to obtain sensitive information from process memory or cause a denial of service"
--      "CVE-2017-5545: attackers to obtain sensitive information from process memory or cause a denial of service"
--      "CVE-2017-5834: A heap-buffer overflow in parse_dict_node"
--      "CVE-2017-5835: A memory allocation error leading to DoS"
--      "CVE-2017-5836: A type inconsistency in bplist.c"
--    ];
-   };
- }
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index cb94db48f4bd..34ba2fd8dd9c 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -75,14 +75,6 @@ let
-     isUnfree (lib.lists.toList attrs.meta.license) &&
-     !allowUnfreePredicate attrs;
+This commit makes dhcpcd wait for a lease and makes it wanted by
+network-online.target. In turn, network-online.target is now wanted by
+multi-user.target, so it will be activated at every boot.
+---
+ nixos/modules/services/networking/dhcpcd.nix | 4 ++--
+ nixos/modules/system/boot/systemd.nix        | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index 87c0aa50a1ff..7eeceb7407c6 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -157,7 +157,7 @@ in
+     systemd.services.dhcpcd =
+       { description = "DHCP Client";
  
--  allowInsecureDefaultPredicate = x: builtins.elem x.name (config.permittedInsecurePackages or []);
--  allowInsecurePredicate = x: (config.allowUnfreePredicate or allowInsecureDefaultPredicate) x;
--
--  hasAllowedInsecure = attrs:
--    (attrs.meta.knownVulnerabilities or []) == [] ||
--    allowInsecurePredicate attrs ||
--    builtins.getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
--
-   showLicense = license: license.shortName or "unknown";
+-        wantedBy = [ "multi-user.target" ];
++        wantedBy = [ "network-online.target" ];
+         after = [ "network.target" ];
+         wants = [ "network.target" ];
  
-   defaultNativeBuildInputs = extraBuildInputs ++
-@@ -145,62 +137,24 @@ let
-           builtins.unsafeGetAttrPos "name" attrs;
-       pos'' = if pos' != null then "‘" + pos'.file + ":" + toString pos'.line + "’" else "«unknown-file»";
+@@ -173,7 +173,7 @@ in
+         serviceConfig =
+           { Type = "forking";
+             PIDFile = "/run/dhcpcd.pid";
+-            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
++            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd -w --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
+             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
+             Restart = "always";
+           };
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index de5fb3edd67e..bff6739db616 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -842,6 +842,7 @@ in
+     systemd.services.systemd-journald.stopIfChanged = false;
+     systemd.targets.local-fs.unitConfig.X-StopOnReconfiguration = true;
+     systemd.targets.remote-fs.unitConfig.X-StopOnReconfiguration = true;
++    systemd.targets.network-online.wantedBy = [ "multi-user.target" ];
+     systemd.services.systemd-binfmt.wants = [ "proc-sys-fs-binfmt_misc.automount" ];
  
-+      throwEvalHelp = { reason, errormsg }:
-+        # uppercase the first character of string s
-+        let up = s: with lib;
-+          (toUpper (substring 0 1 s)) + (substring 1 (stringLength s) s);
-+        in
-+        assert builtins.elem reason ["unfree" "broken" "blacklisted"];
-+
-+        throw ("Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${errormsg}, refusing to evaluate."
-+        + (lib.strings.optionalString (reason != "blacklisted") ''
- 
--      remediation = {
--        unfree = remediate_whitelist "Unfree";
--        broken = remediate_whitelist "Broken";
--        blacklisted = x: "";
--        insecure = remediate_insecure;
--      };
--      remediate_whitelist = allow_attr: attrs:
--        ''
-           a) For `nixos-rebuild` you can set
--            { nixpkgs.config.allow${allow_attr} = true; }
-+            { nixpkgs.config.allow${up reason} = true; }
-           in configuration.nix to override this.
- 
-           b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
--            { allow${allow_attr} = true; }
-+            { allow${up reason} = true; }
-           to ~/.config/nixpkgs/config.nix.
--        '';
--
--      remediate_insecure = attrs:
--        ''
--
--          Known issues:
--
--        '' + (lib.fold (issue: default: "${default} - ${issue}\n") "" attrs.meta.knownVulnerabilities) + ''
--
--          You can install it anyway by whitelisting this package, using the
--          following methods:
--
--          a) for `nixos-rebuild` you can add ‘${attrs.name or "«name-missing»"}’ to
--             `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
--             like so:
--
--               {
--                 nixpkgs.config.permittedInsecurePackages = [
--                   "${attrs.name or "«name-missing»"}"
--                 ];
--               }
--
--          b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
--          ‘${attrs.name or "«name-missing»"}’ to `permittedInsecurePackages` in
--          ~/.config/nixpkgs/config.nix, like so:
--
--               {
--                 permittedInsecurePackages = [
--                   "${attrs.name or "«name-missing»"}"
--                 ];
--               }
--
--        '';
--
--
--      throwEvalHelp = { reason , errormsg ? "" }:
--        throw (''
--          Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${errormsg}, refusing to evaluate.
--
--          '' + ((builtins.getAttr reason remediation) attrs));
-+        ''));
- 
-       # Check if a derivation is valid, that is whether it passes checks for
-       # e.g brokenness or license.
-@@ -217,8 +171,6 @@ let
-           { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
-         else if !allowBroken && attrs.meta.platforms or null != null && !lib.lists.elem result.system attrs.meta.platforms then
-           { valid = false; reason = "broken"; errormsg = "is not supported on ‘${result.system}’"; }
--        else if !(hasAllowedInsecure attrs) then
--          { valid = false; reason = "insecure"; errormsg = "is marked as insecure"; }
-         else { valid = true; };
- 
-       outputs' =
+     # Don't bother with certain units in containers.
