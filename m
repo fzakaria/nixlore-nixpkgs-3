@@ -1,35 +1,39 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] quickder: 1.0-RC1 -> 1.0-RC2
-Date: Fri, 24 Feb 2017 23:14:22 +0000
-Message-ID: <23158.patch.29d64600846b@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] moka-icon-theme: 2016-10-06 -> 2017-02-13
+Date: Fri, 24 Feb 2017 23:14:23 +0000
+Message-ID: <23158.patch.e4ab4a733c7c@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/29d64600846b8713d4175719630102bf4de65a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/e4ab4a733c7c1928c7acc47d0c9ad59b0f1f11f2
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/quickder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/icons/moka-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
-index 2ee3a61aacfc..73bd9e863cde 100644
---- a/pkgs/development/libraries/quickder/default.nix
-+++ b/pkgs/development/libraries/quickder/default.nix
-@@ -3,10 +3,10 @@
+diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
+index 0ffe2411c4fa..57dfe0797fac 100644
+--- a/pkgs/data/icons/moka-icon-theme/default.nix
++++ b/pkgs/data/icons/moka-icon-theme/default.nix
+@@ -3,13 +3,13 @@
  stdenv.mkDerivation rec {
-   pname = "quickder";
-   name = "${pname}-${version}";
--  version = "1.0-RC1";
-+  version = "1.0-RC2";
+   name = "${package-name}-${version}";
+   package-name = "moka-icon-theme";
+-  version = "2016-10-06";
++  version = "2017-02-13";
  
    src = fetchFromGitHub {
--    sha256 = "05gw5dqkw3l8kwwm0044zpxhcp7sxicx9wxbfyr49c91403p870w";
-+    sha256 = "1nzk8x6qzpvli8bf74dc2qya63nlppqjrnkaxvjxr2dbqb8qcrqd";
-     rev = "version-${version}";
-     owner = "vanrein";
-     repo = "quick-der";
+     owner = "snwh";
+     repo = package-name;
+-    rev = "50894ee9411721649019cd168b8ae2c85f4b5cf0";
+-    sha256 = "1dlpsgqsn731ra5drkx72wljcgv1zydgldy4nn5bbia9s5w8mfgs";
++    rev = "5ac530d2394574bdbd5360de46391d0dfc7aa2ab";
++    sha256 = "1zw1jm03706086gnplkkrdlrcyhgwm9kp4qax57wwc1s27bhc90n";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
