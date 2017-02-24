@@ -1,42 +1,29 @@
-From: "romildo" <malaquias@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-icon-theme: 2016-11-13 -> 2017-01-25
-Date: Fri, 24 Feb 2017 09:38:49 +0000
-Message-ID: <23143.patch.aaa93d32aa6e@nixpkgs.nixlore.dev>
-In-Reply-To: <23143@nixpkgs.nixlore.dev>
-References: <23143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numix-gtk-theme: 2016-11-19 -> 2017-02-15
+Date: Fri, 24 Feb 2017 09:48:59 +0000
+Message-ID: <23144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23143/commits/aaa93d32aa6e278bb73e9acab777ac2b09161711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23144
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/numix-icon-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Things done
 
-diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
-index 8732172ead4c..7f6a3fe48d79 100644
---- a/pkgs/data/icons/numix-icon-theme/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub }:
- 
- stdenv.mkDerivation rec {
--  version = "2016-11-13";
-+  version = "2017-01-25";
- 
-   package-name = "numix-icon-theme";
- 
-@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "numixproject";
-     repo = package-name;
--    rev = "45878a1195abd997341c91d51381625644f9a356";
--    sha256 = "0in7vx8mdwbfkgylh9p95kcsnn7dnv2vpmv788n0bbgldxmrldga";
-+    rev = "271471c7944d592a1d666910de0adce82a393d31";
-+    sha256 = "1yc9jk1233ybk6cd7q4x3q87rwgq9nkcgkn9fw9si422dkvnwd7h";
-   };
- 
-   dontBuild = true;
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23144
+base-commit: 9e599453834596cdf1eb621f75dbd30cfd1611d5
