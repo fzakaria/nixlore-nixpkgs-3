@@ -1,39 +1,31 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "John Wiegley" <johnw@newartisans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/69] ocamlPackages.eliom: adds ocamlbuild as a dependency
-Date: Fri, 24 Feb 2017 14:14:59 +0000
-Message-ID: <23149.patch.fa1bba7221ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/69] xcbuild: Guard a glibc-only postPatch with \!isDarwin
+Date: Fri, 24 Feb 2017 14:15:00 +0000
+Message-ID: <23149.patch.75c8def6a00b@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/fa1bba7221ece04df2526bafb578e1b0dd1205fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/75c8def6a00b470c47d078f233023aeaf20bbdf6
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/eliom/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/xcbuild/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
-index f3c9f4cecefe..d7b0bbd3d48c 100644
---- a/pkgs/development/ocaml-modules/eliom/default.nix
-+++ b/pkgs/development/ocaml-modules/eliom/default.nix
-@@ -2,6 +2,7 @@
-   js_of_ocaml, ocaml_react, ocaml_lwt, calendar, cryptokit, tyxml,
-   ipaddr, ocamlnet, ocaml_ssl, ocaml_pcre, ocaml_optcomp,
-   reactivedata, opam, ppx_tools, ppx_deriving, findlib
-+, ocamlbuild
- }:
+diff --git a/pkgs/development/tools/xcbuild/default.nix b/pkgs/development/tools/xcbuild/default.nix
+index 0fc56827de83..f2be61bd2139 100644
+--- a/pkgs/development/tools/xcbuild/default.nix
++++ b/pkgs/development/tools/xcbuild/default.nix
+@@ -32,7 +32,7 @@ in stdenv.mkDerivation rec {
+   '';
  
- assert stdenv.lib.versionAtLeast ocaml.version "4.02";
-@@ -19,7 +20,7 @@ stdenv.mkDerivation rec
- 
-   patches = [ ./camlp4.patch ];
- 
--  buildInputs = [ ocaml which findlib ocaml_optcomp opam ppx_tools ];
-+  buildInputs = [ ocaml which findlib ocamlbuild ocaml_optcomp opam ppx_tools ];
- 
-   propagatedBuildInputs = [ ocaml_lwt reactivedata tyxml ipaddr ocsigen_server ppx_deriving
-                             ocsigen_deriving js_of_ocaml
+   # Avoid a glibc >= 2.25 deprecation warning that gets fatal via -Werror.
+-  postPatch = ''
++  postPatch = stdenv.lib.optionalString (!stdenv.isDarwin) ''
+     sed 1i'#include <sys/sysmacros.h>' \
+       -i Libraries/xcassets/Headers/xcassets/Slot/SystemVersion.h
+   '';
