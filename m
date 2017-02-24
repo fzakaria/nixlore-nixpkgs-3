@@ -1,15 +1,29 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix service: try to downgrade schema
-Date: Fri, 24 Feb 2017 10:48:42 +0000
-Message-ID: <23117.c282262409@nixpkgs.nixlore.dev>
-In-Reply-To: <23117@nixpkgs.nixlore.dev>
-References: <23117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zuki-themes: 2016-10-20 -> 2017-02-17
+Date: Fri, 24 Feb 2017 10:50:22 +0000
+Message-ID: <23147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23117#issuecomment-282262409
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23147
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra The script would fall back gracefully if `--load-db` fails. Anyway: forward compatibility in Nix sounds much better!
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23147
+base-commit: 9e599453834596cdf1eb621f75dbd30cfd1611d5
