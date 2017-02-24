@@ -1,29 +1,38 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xdgmenumaker: 1.1 -> 1.4
-Date: Fri, 24 Feb 2017 10:25:06 +0000
-Message-ID: <23146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xdgmenumaker: 1.1 -> 1.4
+Date: Fri, 24 Feb 2017 10:25:07 +0000
+Message-ID: <23146.patch.767e50867c7d@nixpkgs.nixlore.dev>
+In-Reply-To: <23146@nixpkgs.nixlore.dev>
+References: <23146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23146/commits/767e50867c7d9011505d512d42d6cfe734860d54
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/23146
-base-commit: 9e599453834596cdf1eb621f75dbd30cfd1611d5
+ pkgs/applications/misc/xdgmenumaker/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xdgmenumaker/default.nix b/pkgs/applications/misc/xdgmenumaker/default.nix
+index 8155c1ca4148..01782d18b12b 100644
+--- a/pkgs/applications/misc/xdgmenumaker/default.nix
++++ b/pkgs/applications/misc/xdgmenumaker/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "xdgmenumaker-${version}";
+-  version = "1.1";
++  version = "1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "gapan";
+     repo = "xdgmenumaker";
+     rev = version;
+-    sha256 = "11mqafpgfnz0h0d6fxd1xsfsjxzg1abvwqgwy9jmm5xhcjx3c3l7";
++    sha256 = "0i909dk9chdsc7njp5llgm5xlag4lr0nkxkwl1g5lf8cvdjrawh2";
+   };
+ 
+   nativeBuildInputs = [
