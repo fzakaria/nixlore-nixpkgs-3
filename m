@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs: allow packages to be marked insecure (this time with docs)
-Date: Fri, 24 Feb 2017 12:44:29 +0000
-Message-ID: <23130.merged.1487940269@nixpkgs.nixlore.dev>
-In-Reply-To: <23130@nixpkgs.nixlore.dev>
-References: <23130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxc: fix glibc 2.25 incompatibility
+Date: Fri, 24 Feb 2017 13:10:29 +0000
+Message-ID: <23148.c282287414@nixpkgs.nixlore.dev>
+In-Reply-To: <23148@nixpkgs.nixlore.dev>
+References: <23148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23130
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23148#issuecomment-282287414
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f60b43d9c46ac59722262d545025f23bfb8bb68.
+Pushed to master (0eefe9bc629388f60eaad99d0841cf1aae8592a2). Thanks!
