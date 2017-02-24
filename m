@@ -1,48 +1,37 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/69] lttng-tools: 2.5.2 -> 2.9.3
-Date: Fri, 24 Feb 2017 14:14:35 +0000
-Message-ID: <23149.patch.82725d9b1846@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/69] lttng-ust: 2.5.1 -> 2.9.0
+Date: Fri, 24 Feb 2017 14:14:36 +0000
+Message-ID: <23149.patch.929e141cefee@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/82725d9b18465c7a2966b55ddfcbca2ab4a26d9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/929e141cefeed70fd6b7e0193d03f79a4cf1616a
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/lttng-tools/default.nix            | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ pkgs/development/tools/misc/lttng-ust/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/lttng-tools/default.nix b/pkgs/development/tools/misc/lttng-tools/default.nix
-index 827c1d0e67f8..733399ebf7d6 100644
---- a/pkgs/development/tools/misc/lttng-tools/default.nix
-+++ b/pkgs/development/tools/misc/lttng-tools/default.nix
-@@ -1,19 +1,16 @@
--{ stdenv, fetchurl, popt, libuuid, liburcu, lttng-ust, kmod, libxml2 }:
-+{ stdenv, fetchurl, pkgconfig, popt, libuuid, liburcu, lttng-ust, kmod, libxml2 }:
+diff --git a/pkgs/development/tools/misc/lttng-ust/default.nix b/pkgs/development/tools/misc/lttng-ust/default.nix
+index 38fe4d47e062..2d3fc6560524 100644
+--- a/pkgs/development/tools/misc/lttng-ust/default.nix
++++ b/pkgs/development/tools/misc/lttng-ust/default.nix
+@@ -12,11 +12,12 @@
+ # Debian builds with std.h (systemtap).
  
  stdenv.mkDerivation rec {
--  name = "lttng-tools-2.5.2";
-+  name = "lttng-tools-${version}";
-+  version = "2.9.3";
+-  name = "lttng-ust-2.5.1";
++  name = "lttng-ust-${version}";
++  version = "2.9.0";
  
    src = fetchurl {
-     url = "https://lttng.org/files/lttng-tools/${name}.tar.bz2";
--    sha256 = "0g931f90pl9bfgsxihrj0zlw9ivyaplbiw28axkscmjvzd1d6lhz";
-+    sha256 = "0kmj0ya5625mn2khbnghhsdmjr66xs0mhrvbrsdvrp3pm6mbmrm6";
+     url = "https://lttng.org/files/lttng-ust/${name}.tar.bz2";
+-    sha256 = "0ij5p2j8q63zqnj3i3hgymgib717r2bq07ymy5cwdra1hvby5ngv";
++    sha256 = "1bsxxaqhkh9bwr1ll5acb41hvis2lhkl00h5ra2wdps27y31lm2d";
    };
  
--  buildInputs = [ popt libuuid liburcu lttng-ust libxml2 ];
--
--  prePatch = ''
--    sed -e "s|/sbin/modprobe|${kmod}/bin/modprobe|g" \
--        -i src/bin/lttng-sessiond/modprobe.c
--  '';
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ popt libuuid liburcu lttng-ust libxml2 kmod ];
- 
-   meta = with stdenv.lib; {
-     description = "Tracing tools (kernel + user space) for Linux";
+   buildInputs = [ liburcu ];
