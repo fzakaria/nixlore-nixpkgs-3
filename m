@@ -1,35 +1,35 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] quickder: 1.0-RC1 -> 1.0-RC2
-Date: Fri, 24 Feb 2017 09:06:21 +0000
-Message-ID: <23138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] quickder: 1.0-RC1 -> 1.0-RC2
+Date: Fri, 24 Feb 2017 09:06:22 +0000
+Message-ID: <23138.patch.29d64600846b@nixpkgs.nixlore.dev>
+In-Reply-To: <23138@nixpkgs.nixlore.dev>
+References: <23138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23138/commits/29d64600846b8713d4175719630102bf4de65a95
 X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest version of the library.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)[ 
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/quickder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23138
-base-commit: 3af06724fa35655809df53b76c4449ef839a8498
+diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
+index 2ee3a61aacfc..73bd9e863cde 100644
+--- a/pkgs/development/libraries/quickder/default.nix
++++ b/pkgs/development/libraries/quickder/default.nix
+@@ -3,10 +3,10 @@
+ stdenv.mkDerivation rec {
+   pname = "quickder";
+   name = "${pname}-${version}";
+-  version = "1.0-RC1";
++  version = "1.0-RC2";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "05gw5dqkw3l8kwwm0044zpxhcp7sxicx9wxbfyr49c91403p870w";
++    sha256 = "1nzk8x6qzpvli8bf74dc2qya63nlppqjrnkaxvjxr2dbqb8qcrqd";
+     rev = "version-${version}";
+     owner = "vanrein";
+     repo = "quick-der";
