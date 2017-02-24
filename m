@@ -1,52 +1,34 @@
-From: "Leon Isenberg" <leon.isenberg@t-online.de>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlc: 0.0.5 -> 0.0.8
-Date: Fri, 24 Feb 2017 06:23:32 +0000
-Message-ID: <23131.patch.1eaf76ac7aaa@nixpkgs.nixlore.dev>
-In-Reply-To: <23131@nixpkgs.nixlore.dev>
-References: <23131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rnv: init at 1.7.11
+Date: Fri, 24 Feb 2017 06:24:39 +0000
+Message-ID: <23132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23131/commits/1eaf76ac7aaac27324bd2ce3b41f48b9d641930e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23132
 X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wlc/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/wlc/default.nix b/pkgs/development/libraries/wlc/default.nix
-index 144e9c091801..cd13fa8dbb4a 100644
---- a/pkgs/development/libraries/wlc/default.nix
-+++ b/pkgs/development/libraries/wlc/default.nix
-@@ -1,16 +1,17 @@
--{ lib, stdenv, fetchurl, fetchgit, cmake, pkgconfig, fetchFromGitHub
-+{ lib, stdenv, fetchgit, cmake, pkgconfig
- , glibc, wayland, pixman, libxkbcommon, libinput, libxcb, xcbutilwm, xcbutilimage, mesa, libdrm, udev, systemd, dbus_libs
- , libpthreadstubs, libX11, libXau, libXdmcp, libXext, libXdamage, libxshmfence, libXxf86vm
-+, wayland-protocols
- }:
- 
- stdenv.mkDerivation rec {
-   name = "wlc-${version}";
--  version = "0.0.5";
-+  version = "0.0.8";
- 
-   src = fetchgit {
-     url = "https://github.com/Cloudef/wlc";
-     rev = "refs/tags/v${version}";
--    sha256 = "0pg95n488fjlkc8n8x1h2dh4mxb7qln6mrq906lwwqv94aks9b43";
-+    sha256 = "1lkxbqnxfmbk9j9k8wq2fl5z0a9ihzalad3x1pp8w2riz41j3by6";
-     fetchSubmodules = true;
-    };
- 
-@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     wayland pixman libxkbcommon libinput libxcb xcbutilwm xcbutilimage mesa libdrm udev
--    libX11 libXdamage systemd dbus_libs
-+    libX11 libXdamage systemd dbus_libs wayland-protocols
-   ];
- 
- 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23132
+base-commit: 8e3d0b83234bf301f1eba7a6cb1517c8b2f02a7a
