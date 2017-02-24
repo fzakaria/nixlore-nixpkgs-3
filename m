@@ -1,56 +1,54 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/69] terragrunt: 0.10.2 -> 0.10.3
-Date: Fri, 24 Feb 2017 14:14:33 +0000
-Message-ID: <23149.patch.9f72ae255693@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/69] linuxPackages.lttng-modules: 2.8.3 -> 2.9.1
+Date: Fri, 24 Feb 2017 14:14:34 +0000
+Message-ID: <23149.patch.90564241400d@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/9f72ae255693cf6d235065f388665eb274d391b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/90564241400de63e09eed8ea296064f9145628b2
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++--
- pkgs/applications/networking/cluster/terragrunt/deps.nix    | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/lttng-modules/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
-index a90cd832e115..b7845b177060 100644
---- a/pkgs/applications/networking/cluster/terragrunt/default.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/os-specific/linux/lttng-modules/default.nix b/pkgs/os-specific/linux/lttng-modules/default.nix
+index 7e29aa0f67de..3bb61227fe41 100644
+--- a/pkgs/os-specific/linux/lttng-modules/default.nix
++++ b/pkgs/os-specific/linux/lttng-modules/default.nix
+@@ -3,25 +3,25 @@
+ stdenv.mkDerivation rec {
+   pname = "lttng-modules-${version}";
+   name = "${pname}-${kernel.version}";
+-  version = "2.8.3";
++  version = "2.9.1";
  
- buildGoPackage rec {
-   name = "terragrunt-${version}";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   goPackagePath = "github.com/gruntwork-io/terragrunt";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     rev    = "v${version}";
-     owner  = "gruntwork-io";
-     repo   = "terragrunt";
--    sha256 = "0xbg8kirdd4na7g1fk2xwh3rk07jrlmral6yhzzblpdyr4v26vlg";
-+    sha256 = "1vyyal4m8qwmlsvd2hriwvgly17iava0siyx7gdhy6dcs8ivc4ng";
+   src = fetchurl {
+     url = "http://lttng.org/files/lttng-modules/lttng-modules-${version}.tar.bz2";
+-    sha256 = "018lqxbksj9hpjfp2a3yc6lkjkj4rgf2x147l1jjh7mfgqvcb53b";
++    sha256 = "0m0d8sp7fj1qha7qz1204yzpsyfd8a8fawjbvdlmk9jc4piqy1v2";
    };
  
-   goDeps = ./deps.nix;
-diff --git a/pkgs/applications/networking/cluster/terragrunt/deps.nix b/pkgs/applications/networking/cluster/terragrunt/deps.nix
-index 6542e6b5beae..dcc8ee66fb42 100644
---- a/pkgs/applications/networking/cluster/terragrunt/deps.nix
-+++ b/pkgs/applications/networking/cluster/terragrunt/deps.nix
-@@ -5,8 +5,8 @@
-     fetch = {
-       type = "git";
-       url = "https://github.com/aws/aws-sdk-go";
--      rev = "3d7773ac930d57ef4a59e0d10c5f65a0cfa5acd6";
--      sha256 = "0jgyybih4vhlja76x5wjsvdbvq3v14yllzfi36f2527bby18g1hc";
-+      rev = "9350193373dc6d4bb4d6af55675c11ca7fc4230c";
-+      sha256 = "0n9b1szwf69mjmf7dgl1b2hv3aqjhih2pvfcjxnv1xgbigm821w2";
-     };
-   }
-   {
+   hardeningDisable = [ "pic" ];
+ 
+-  NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
++  NIX_CFLAGS_COMPILE = [ "-Wno-error=implicit-function-declaration" ];
+ 
+   preConfigure = ''
+     export KERNELDIR="${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+     export INSTALL_MOD_PATH="$out"
+   '';
+ 
+-  installPhase = ''
+-    make modules_install
+-  '';
++  installTargets = [ "modules_install" ];
++
++  enableParallelBuilding = true;
+ 
+   meta = with stdenv.lib; {
+     description = "Linux kernel modules for LTTng tracing";
