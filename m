@@ -1,27 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hr: init at 1.2
-Date: Fri, 24 Feb 2017 20:54:34 +0000
-Message-ID: <23153.rc103031128@nixpkgs.nixlore.dev>
-In-Reply-To: <23153.patch.0bc4aea966dd@nixpkgs.nixlore.dev>
-References: <23153@nixpkgs.nixlore.dev> <23153.patch.0bc4aea966dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Adding a derivation for the 1.8 Go compiler
+Date: Fri, 24 Feb 2017 20:55:29 +0000
+Message-ID: <23122.c282402024@nixpkgs.nixlore.dev>
+In-Reply-To: <23122@nixpkgs.nixlore.dev>
+References: <23122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23153#discussion_r103031128
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23122#issuecomment-282402024
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/hr/default.nix b/pkgs/applications/misc/hr/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +
-> +  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/{bin,share}
-> +    sed -i "s,PREFIX=.*,PREFIX=$out," Makefile
-> +    sed -i "s,MANPREFIX=.*,MANPREFIX=$out/share," Makefile
-> +    make install
+Sure, I'll poke at it a bit later or over the weekend. Given that this is a compiler, I assume you also tested that a few common go tools compile properly with it? I'd check vault, terraform, docker, etc.
 
-Does `make PREFIX=$out MANPREFIX=$out/share install` not work?
+Once (or if 😉) I get this working on my Mac, I'll do the same.
