@@ -1,19 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Remove myEnvFun
-Date: Fri, 24 Feb 2017 15:03:18 +0000
-Message-ID: <18315.c282312974@nixpkgs.nixlore.dev>
+Date: Fri, 24 Feb 2017 15:18:10 +0000
+Message-ID: <18315.c282316704@nixpkgs.nixlore.dev>
 In-Reply-To: <18315@nixpkgs.nixlore.dev>
 References: <18315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-282312974
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-282316704
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All those use cases work with `nix-shell` used together with a `default.nix`. You can specify as many dependencies as you want, fix the NIX_PATH, etc.
+@domenkozar How do you tie that to the build process for the entire system?
 
-The only thing you'd need to do is something like a bash alias `my-project = nix-shell /path/to/my/default.nix`.
+I have a local server with Hydra. I want the configuration of all my machines (including laptop, server and others) to build in my Hydra server at the same time, including all my programming environments.
 
-Am I missing something here?
+With `myEnvFun` it's very simple - I just add my programming environments (one for each programming language) to `environment.systemPackages` and that's the end of it.
+
+If I have a bunch of `default.nix` files scattered all over my filesystem, wouldn't it be more difficult to keep track of them and include them in my system configuration so that I can send it to my Hydra instance? I'm not even sure how I could accomplish that reliably.
