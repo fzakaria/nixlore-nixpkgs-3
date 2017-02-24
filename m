@@ -1,49 +1,35 @@
-From: "romildo" <malaquias@gmail.com>
+From: "Michiel Leenaars" <ml.software@leenaa.rs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] blackbird: 2016-07-04 -> 2017-02-20
-Date: Fri, 24 Feb 2017 23:14:21 +0000
-Message-ID: <23158.patch.5b2199fcc678@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] quickder: 1.0-RC1 -> 1.0-RC2
+Date: Fri, 24 Feb 2017 23:14:22 +0000
+Message-ID: <23158.patch.29d64600846b@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/5b2199fcc678bc7948033dadce0547ae5a8face9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/29d64600846b8713d4175719630102bf4de65a95
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/themes/blackbird/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/quickder/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/misc/themes/blackbird/default.nix b/pkgs/misc/themes/blackbird/default.nix
-index 5c2d68dfd96e..17aa60162ad6 100644
---- a/pkgs/misc/themes/blackbird/default.nix
-+++ b/pkgs/misc/themes/blackbird/default.nix
-@@ -2,14 +2,14 @@
- 
+diff --git a/pkgs/development/libraries/quickder/default.nix b/pkgs/development/libraries/quickder/default.nix
+index 2ee3a61aacfc..73bd9e863cde 100644
+--- a/pkgs/development/libraries/quickder/default.nix
++++ b/pkgs/development/libraries/quickder/default.nix
+@@ -3,10 +3,10 @@
  stdenv.mkDerivation rec {
-   pname = "Blackbird";
--  version = "2016-07-04";
-+  version = "2017-02-20";
+   pname = "quickder";
    name = "${pname}-${version}";
+-  version = "1.0-RC1";
++  version = "1.0-RC2";
  
    src = fetchFromGitHub {
-     repo = "${pname}";
-     owner = "shimmerproject";
--    rev = "ab4a30ee5110c59241b739e7c54956c3244e5b2a";
--    sha256 = "1qy32n21bqq3zwn9di01fbiqv67cqr9n7jmbpcmn9v8yb5p572w3";
-+    rev = "51eaa1853675866e2e4bd026876162b35ab1a196";
-+    sha256 = "06d040s5jmw9v6fkif6zjcd3lp56dmvwchcwflinc165iazbp5n2";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-     description = "Dark Desktop Suite for Gtk, Xfce and Metacity";
-     homepage = http://github.com/shimmerproject/Blackbird;
-     license = with stdenv.lib.licenses; [ gpl2Plus cc-by-nc-sa-30 ];
--    maintainers = [ stdenv.lib.maintainers.romildo ];
-     platforms = stdenv.lib.platforms.linux;
-+    maintainers = [ stdenv.lib.maintainers.romildo ];
-   };
- }
+-    sha256 = "05gw5dqkw3l8kwwm0044zpxhcp7sxicx9wxbfyr49c91403p870w";
++    sha256 = "1nzk8x6qzpvli8bf74dc2qya63nlppqjrnkaxvjxr2dbqb8qcrqd";
+     rev = "version-${version}";
+     owner = "vanrein";
+     repo = "quick-der";
