@@ -1,51 +1,52 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "Leon Isenberg" <leon.isenberg@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] awless: 0.0.13 -> 0.0.14
-Date: Fri, 24 Feb 2017 23:14:15 +0000
-Message-ID: <23158.patch.8e3d0b83234b@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] wlc: 0.0.5 -> 0.0.8
+Date: Fri, 24 Feb 2017 23:14:16 +0000
+Message-ID: <23158.patch.1eaf76ac7aaa@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/8e3d0b83234bf301f1eba7a6cb1517c8b2f02a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/1eaf76ac7aaac27324bd2ce3b41f48b9d641930e
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/awless/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/wlc/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/virtualization/awless/default.nix b/pkgs/tools/virtualization/awless/default.nix
-index afc45a2d5a75..549c830e8871 100644
---- a/pkgs/tools/virtualization/awless/default.nix
-+++ b/pkgs/tools/virtualization/awless/default.nix
-@@ -2,22 +2,21 @@
+diff --git a/pkgs/development/libraries/wlc/default.nix b/pkgs/development/libraries/wlc/default.nix
+index 144e9c091801..cd13fa8dbb4a 100644
+--- a/pkgs/development/libraries/wlc/default.nix
++++ b/pkgs/development/libraries/wlc/default.nix
+@@ -1,16 +1,17 @@
+-{ lib, stdenv, fetchurl, fetchgit, cmake, pkgconfig, fetchFromGitHub
++{ lib, stdenv, fetchgit, cmake, pkgconfig
+ , glibc, wayland, pixman, libxkbcommon, libinput, libxcb, xcbutilwm, xcbutilimage, mesa, libdrm, udev, systemd, dbus_libs
+ , libpthreadstubs, libX11, libXau, libXdmcp, libXext, libXdamage, libxshmfence, libXxf86vm
++, wayland-protocols
+ }:
  
- buildGoPackage rec {
-   name = "awless-${version}";
--  version = "0.0.13";
--  rev = "${version}";
-+  version = "0.0.14";
+ stdenv.mkDerivation rec {
+   name = "wlc-${version}";
+-  version = "0.0.5";
++  version = "0.0.8";
  
-   goPackagePath = "github.com/wallix/awless";
+   src = fetchgit {
+     url = "https://github.com/Cloudef/wlc";
+     rev = "refs/tags/v${version}";
+-    sha256 = "0pg95n488fjlkc8n8x1h2dh4mxb7qln6mrq906lwwqv94aks9b43";
++    sha256 = "1lkxbqnxfmbk9j9k8wq2fl5z0a9ihzalad3x1pp8w2riz41j3by6";
+     fetchSubmodules = true;
+    };
  
-   src = fetchFromGitHub {
--    inherit rev;
--    owner = "wallix";
--    repo = "awless";
--    sha256 = "045n4r2mk40pjggsfcjlxni6q4arybs9x9raghqb9n8dyfg9v5kv";
-+    owner  = "wallix";
-+    repo   = "awless";
-+    rev    = version;
-+    sha256 = "1syxw8d9y1b4bdb1arsx05m5mxnd0dqp3nj7fk5j1v7cnnbja3hj";
-   };
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
  
-   meta = with stdenv.lib; {
-     homepage = https://github.com/wallix/awless/;
-     description = "A Mighty CLI for AWS";
--    platforms = platforms.linux ++ platforms.darwin;
-+    platforms = with platforms; linux ++ darwin;
-     license = licenses.asl20;
-     maintainers = with maintainers; [ pradeepchhetri ];
-   };
+   buildInputs = [
+     wayland pixman libxkbcommon libinput libxcb xcbutilwm xcbutilimage mesa libdrm udev
+-    libX11 libXdamage systemd dbus_libs
++    libX11 libXdamage systemd dbus_libs wayland-protocols
+   ];
+ 
+ 
