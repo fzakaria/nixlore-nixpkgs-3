@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jgeerds" <jgeerds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pythonPackages.pycrypto: deprecate in favor of pycryptodome
-Date: Thu, 23 Feb 2017 13:31:03 +0000
-Message-ID: <21671.c281991722@nixpkgs.nixlore.dev>
-In-Reply-To: <21671@nixpkgs.nixlore.dev>
-References: <21671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add alacritty
+Date: Fri, 24 Feb 2017 09:12:14 +0000
+Message-ID: <21801.c282242163@nixpkgs.nixlore.dev>
+In-Reply-To: <21801@nixpkgs.nixlore.dev>
+References: <21801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671#issuecomment-281991722
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-282242163
+X-GitHub-Login: jgeerds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I should have said more. I meant to say now that the PR is merged, this is a workable idea.
+any update?
