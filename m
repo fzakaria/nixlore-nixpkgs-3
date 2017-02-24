@@ -1,31 +1,47 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Thomas Lotze" <thomas@thomas-lotze.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] google-compute-image.nix: fix evaluation failure
-Date: Fri, 24 Feb 2017 23:13:19 +0000
-Message-ID: <23158.patch.15c05ad21374@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] cmus: enable opus support (re #23051)
+Date: Fri, 24 Feb 2017 23:13:20 +0000
+Message-ID: <23158.patch.4689dd2a794e@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/15c05ad21374f02c0b8de9c9f43ca9c143fb77d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/4689dd2a794eae486ccca35600e5144cea6242bd
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Opus support was enabled since it didn't work in the past; I found it to be
+working when I gave it a try now.
 ---
- nixos/modules/virtualisation/google-compute-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/audio/cmus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/google-compute-image.nix b/nixos/modules/virtualisation/google-compute-image.nix
-index 0e6825c3f5da..556454c6b5f8 100644
---- a/nixos/modules/virtualisation/google-compute-image.nix
-+++ b/nixos/modules/virtualisation/google-compute-image.nix
-@@ -23,7 +23,7 @@ in
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+index bb2deb71ba20..39774a76334c 100644
+--- a/pkgs/applications/audio/cmus/default.nix
++++ b/pkgs/applications/audio/cmus/default.nix
+@@ -29,11 +29,11 @@
+ , tremorSupport ? false, tremor ? null
+ , vorbisSupport ? true, libvorbis ? null
+ , wavpackSupport ? true, wavpack ? null
++, opusSupport ? true, opusfile ? null
  
-           postVM =
-             ''
--              PATH=$PATH:${stdenv.lib.makeBinPath [ pkgs.gnutar pkgs.gzip ]}
-+              PATH=$PATH:${pkgs.stdenv.lib.makeBinPath [ pkgs.gnutar pkgs.gzip ]}
-               pushd $out
-               mv $diskImageBase disk.raw
-               tar -Szcf $diskImageBase.tar.gz disk.raw
+ # can't make these work, something is broken
+ #, aacSupport ? true, faac ? null
+ #, mp4Support ? true, mp4v2 ? null
+-#, opusSupport ? true, opusfile ? null
+ 
+ # not in nixpkgs
+ #, vtxSupport ? true, libayemu ? null
+@@ -82,8 +82,8 @@ let
+     (mkFlag tremorSupport  "CONFIG_TREMOR=y"  tremor)
+     (mkFlag vorbisSupport  "CONFIG_VORBIS=y"  libvorbis)
+     (mkFlag wavpackSupport "CONFIG_WAVPACK=y" wavpack)
++    (mkFlag opusSupport   "CONFIG_OPUS=y"    opusfile)
+ 
+-    #(mkFlag opusSupport   "CONFIG_OPUS=y"    opusfile)
+     #(mkFlag mp4Support    "CONFIG_MP4=y"     mp4v2)
+     #(mkFlag aacSupport    "CONFIG_AAC=y"     faac)
+ 
