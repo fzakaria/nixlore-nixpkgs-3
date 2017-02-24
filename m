@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openafs: Refactor and introduce server module
-Date: Tue, 21 Feb 2017 18:22:57 +0000
-Message-ID: <17106.c281431532@nixpkgs.nixlore.dev>
-In-Reply-To: <17106@nixpkgs.nixlore.dev>
-References: <17106@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Gradle-based applications
+Date: Fri, 24 Feb 2017 12:59:41 +0000
+Message-ID: <17342.c282285405@nixpkgs.nixlore.dev>
+In-Reply-To: <17342@nixpkgs.nixlore.dev>
+References: <17342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17106#issuecomment-281431532
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17342#issuecomment-282285405
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, I have nothing further on this, so if it works & nobody complains I suppose we can integrate.
+Aye, but Gradle is needed for Android apps
