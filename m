@@ -1,55 +1,42 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/69] ocamlPackages.ppx_optcomp: init at 113.33.0[01]+4.03
-Date: Fri, 24 Feb 2017 14:14:56 +0000
-Message-ID: <23149.patch.aded4e760548@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/69] ocamlPackages.ppx_type_conv: init at 113.33.02+4.03
+Date: Fri, 24 Feb 2017 14:14:57 +0000
+Message-ID: <23149.patch.a116d3ce1718@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/aded4e76054861cca4346d29a0f32b8f9bc238ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/a116d3ce17184c6f59723118956090ee6bcdb9df
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../janestreet/ppx_optcomp-113_33_01.nix      | 34 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  6 +++-
- 2 files changed, 39 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/development/ocaml-modules/janestreet/ppx_optcomp-113_33_01.nix
+ .../janestreet/ppx_type_conv-113_33_02.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  5 ++++-
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/ocaml-modules/janestreet/ppx_type_conv-113_33_02.nix
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/ppx_optcomp-113_33_01.nix b/pkgs/development/ocaml-modules/janestreet/ppx_optcomp-113_33_01.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/ppx_type_conv-113_33_02.nix b/pkgs/development/ocaml-modules/janestreet/ppx_type_conv-113_33_02.nix
 new file mode 100644
-index 000000000000..05e7f40eb686
+index 000000000000..49cfc19321d6
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/janestreet/ppx_optcomp-113_33_01.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchzip, ocaml, findlib, ocamlbuild, opam, topkg, oasis
-+, ppx_core, ppx_tools
++++ b/pkgs/development/ocaml-modules/janestreet/ppx_type_conv-113_33_02.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, topkg
++, ppx_core, ppx_deriving, ppx_driver
 +}:
 +
-+let
-+  param = {
-+    "4.03" = {
-+      version = "113.33.00+4.03";
-+      sha256 = "1fkz6n40l4ck8bcr548d2yp08zc9fjv42zldlh0cj3ammhiz3gap";
-+    };
-+    "4.04" = {
-+      version = "113.33.01+4.03";
-+      sha256 = "1caw5dfgh5rw8mcgar0hdn485j1rqlnkbfb8wd0wdl5zhkg8jk3d";
-+    };
-+  }."${ocaml.meta.branch}";
-+in
-+
 +stdenv.mkDerivation {
-+  name = "ocaml${ocaml.version}-ppx_optcomp-${param.version}";
-+  src = fetchzip {
-+    url = "http://github.com/janestreet/ppx_optcomp/archive/${param.version}.tar.gz";
-+    inherit (param) sha256;
++  name = "ocaml${ocaml.version}-ppx_type_conv-133.33.02+4.03";
++  src = fetchurl {
++    url = http://ocaml.janestreet.com/ocaml-core/113.33/files/ppx_type_conv-113.33.02+4.03.tar.gz;
++    sha256 = "0y7hsh152gcj89i6cr3b9kxgdnb2sx8vhaq2bdvbcc9zrirwq4d2";
 +  };
 +
-+  buildInputs = [ ocaml findlib ocamlbuild opam oasis ppx_tools ];
-+  propagatedBuildInputs = [ ppx_core ];
++  buildInputs = [ ocaml findlib ocamlbuild opam ppx_deriving ];
++  propagatedBuildInputs = [ ppx_core ppx_driver ];
 +
 +  inherit (topkg) installPhase;
 +
@@ -59,19 +46,18 @@ index 000000000000..05e7f40eb686
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index d955f284914d..218cb12e69e7 100644
+index 218cb12e69e7..09443b93db06 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -559,7 +559,11 @@ let
-       then callPackage ../development/ocaml-modules/janestreet/ppx_core-113_33_01.nix {}
-       else callPackage ../development/ocaml-modules/janestreet/ppx-core.nix {};
- 
--    ppx_optcomp = callPackage ../development/ocaml-modules/janestreet/ppx-optcomp.nix {};
-+    ppx_optcomp =
-+      if lib.versionOlder "4.03" ocaml.version
-+      then callPackage ../development/ocaml-modules/janestreet/ppx_optcomp-113_33_01.nix {
-+        oasis = ocaml_oasis; }
-+      else callPackage ../development/ocaml-modules/janestreet/ppx-optcomp.nix {};
+@@ -567,7 +567,10 @@ let
  
      ppx_driver = callPackage ../development/ocaml-modules/janestreet/ppx-driver.nix {};
+ 
+-    ppx_type_conv = callPackage ../development/ocaml-modules/janestreet/ppx-type-conv.nix {};
++    ppx_type_conv =
++      if lib.versionOlder "4.03" ocaml.version
++      then callPackage ../development/ocaml-modules/janestreet/ppx_type_conv-113_33_02.nix { }
++      else callPackage ../development/ocaml-modules/janestreet/ppx-type-conv.nix {};
+ 
+     ppx_compare = callPackage ../development/ocaml-modules/janestreet/ppx-compare.nix {};
  
