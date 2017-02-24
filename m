@@ -1,39 +1,37 @@
-From: "romildo" <malaquias@gmail.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] moka-icon-theme: 2016-10-06 -> 2017-02-13
-Date: Fri, 24 Feb 2017 23:14:23 +0000
-Message-ID: <23158.patch.e4ab4a733c7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] calibre: 2.79.1 -> 2.80.0
+Date: Fri, 24 Feb 2017 23:14:24 +0000
+Message-ID: <23158.patch.9e5994538345@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/e4ab4a733c7c1928c7acc47d0c9ad59b0f1f11f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/9e599453834596cdf1eb621f75dbd30cfd1611d5
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/moka-icon-theme/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/calibre/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
-index 0ffe2411c4fa..57dfe0797fac 100644
---- a/pkgs/data/icons/moka-icon-theme/default.nix
-+++ b/pkgs/data/icons/moka-icon-theme/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec {
-   name = "${package-name}-${version}";
-   package-name = "moka-icon-theme";
--  version = "2016-10-06";
-+  version = "2017-02-13";
+diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
+index 16ac38b3263f..fc0374985cd7 100644
+--- a/pkgs/applications/misc/calibre/default.nix
++++ b/pkgs/applications/misc/calibre/default.nix
+@@ -5,12 +5,12 @@
+ }:
  
-   src = fetchFromGitHub {
-     owner = "snwh";
-     repo = package-name;
--    rev = "50894ee9411721649019cd168b8ae2c85f4b5cf0";
--    sha256 = "1dlpsgqsn731ra5drkx72wljcgv1zydgldy4nn5bbia9s5w8mfgs";
-+    rev = "5ac530d2394574bdbd5360de46391d0dfc7aa2ab";
-+    sha256 = "1zw1jm03706086gnplkkrdlrcyhgwm9kp4qax57wwc1s27bhc90n";
+ stdenv.mkDerivation rec {
+-  version = "2.79.1";
++  version = "2.80.0";
+   name = "calibre-${version}";
+ 
+   src = fetchurl {
+     url = "https://download.calibre-ebook.com/${version}/${name}.tar.xz";
+-    sha256 = "0slk3cili50a8kwwsk6syqqrcz0yx8yjvhm8gyggn2k2kpqjax15";
++    sha256 = "1cgj30b0imv4gl12y1lcd07w3bx10sapclvjr78z78n7g32xp9ik";
    };
  
-   nativeBuildInputs = [ autoreconfHook ];
+   patches = [
