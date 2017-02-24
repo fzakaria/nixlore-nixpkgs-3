@@ -1,35 +1,40 @@
-From: "Pascal Wittmann" <mail@pascal-wittmann.de>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] homebank: 5.1.3 -> 5.1.4
-Date: Fri, 24 Feb 2017 23:14:05 +0000
-Message-ID: <23158.patch.04dcda3da4f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] spotify: 1.0.49.125.g72ee7853-83 -> 1.0.49.125.g72ee7853-111
+Date: Fri, 24 Feb 2017 23:14:06 +0000
+Message-ID: <23158.patch.52eab0376cdf@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/04dcda3da4f3816ee8d0106c96961000b0f8da2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/52eab0376cdfb5282c5c0147f3286c36ffed88aa
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/office/homebank/default.nix | 4 ++--
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/office/homebank/default.nix b/pkgs/applications/office/homebank/default.nix
-index b4df8fdd4606..ac2f71c872da 100644
---- a/pkgs/applications/office/homebank/default.nix
-+++ b/pkgs/applications/office/homebank/default.nix
-@@ -2,10 +2,10 @@
- , hicolor_icon_theme, libsoup, gnome3 }:
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 72514d7b67b0..affb574d60bd 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -8,7 +8,7 @@ let
+   # Please update the stable branch!
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+-  version = "1.0.49.125.g72ee7853-83";
++  version = "1.0.49.125.g72ee7853-111";
  
- stdenv.mkDerivation rec {
--  name = "homebank-5.1.3";
-+  name = "homebank-5.1.4";
-   src = fetchurl {
-     url = "http://homebank.free.fr/public/${name}.tar.gz";
--    sha256 = "0wzv2hkm30a1kqjldw02bzbh49bdmac041d6qybjzvkgwvrbmci2";
-+    sha256 = "07zxb9n7d281nfv29gi09fsp7y73fx4w2s48hgdn9s4vij25zwqa";
-   };
+   deps = [
+     alsaLib
+@@ -53,7 +53,7 @@ stdenv.mkDerivation {
+   src =
+     fetchurl {
+       url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-      sha256 = "1sqi79yj503y4b7pfvr6xi0i8g7hj01hkhn0vpkc3y3jz5c0ih9g";
++      sha256 = "0l008x06d257vcw6gq3q90hvv93cq6mxpj11by1np6bzzg61qv8x";
+     };
  
-   nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
+   buildInputs = [ dpkg makeWrapper ];
