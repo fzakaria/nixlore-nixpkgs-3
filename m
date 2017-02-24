@@ -1,42 +1,40 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] numix-icon-theme: 2016-11-13 -> 2017-01-25
-Date: Fri, 24 Feb 2017 23:14:27 +0000
-Message-ID: <23158.patch.aaa93d32aa6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] numix-gtk-theme: 2016-11-19 -> 2017-02-15
+Date: Fri, 24 Feb 2017 23:14:28 +0000
+Message-ID: <23158.patch.9ae7fb4b60ac@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/aaa93d32aa6e278bb73e9acab777ac2b09161711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/9ae7fb4b60acf9777acefd10e8463307e6f45c2b
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/numix-icon-theme/default.nix | 6 +++---
+ pkgs/misc/themes/numix/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/icons/numix-icon-theme/default.nix b/pkgs/data/icons/numix-icon-theme/default.nix
-index 8732172ead4c..7f6a3fe48d79 100644
---- a/pkgs/data/icons/numix-icon-theme/default.nix
-+++ b/pkgs/data/icons/numix-icon-theme/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub }:
+diff --git a/pkgs/misc/themes/numix/default.nix b/pkgs/misc/themes/numix/default.nix
+index 740bafe8bd44..c2f6fb210586 100644
+--- a/pkgs/misc/themes/numix/default.nix
++++ b/pkgs/misc/themes/numix/default.nix
+@@ -3,14 +3,14 @@
+ }:
  
  stdenv.mkDerivation rec {
--  version = "2016-11-13";
-+  version = "2017-01-25";
+-  version = "2016-11-19";
++  version = "2017-02-15";
+   name = "numix-gtk-theme-${version}";
  
-   package-name = "numix-icon-theme";
- 
-@@ -10,8 +10,8 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
+     repo = "numix-gtk-theme";
      owner = "numixproject";
-     repo = package-name;
--    rev = "45878a1195abd997341c91d51381625644f9a356";
--    sha256 = "0in7vx8mdwbfkgylh9p95kcsnn7dnv2vpmv788n0bbgldxmrldga";
-+    rev = "271471c7944d592a1d666910de0adce82a393d31";
-+    sha256 = "1yc9jk1233ybk6cd7q4x3q87rwgq9nkcgkn9fw9si422dkvnwd7h";
+-    rev = "0e4a840bd1ec434ba660418caaa59ada05d8660e";
+-    sha256 = "09nacjwrl5k3dgji2smdv6q5v23qjzfayic044bnjfm5d3p3yf6n";
++    rev = "f25d7e04353543e03fd155f4d9dfa80fc6b551f2";
++    sha256 = "0n57airi1kgg754099sdq40bb0mbp4my385fvslnsjv5d4h8jhvq";
    };
  
-   dontBuild = true;
+   nativeBuildInputs = [ sass glib libxml2 gdk_pixbuf ];
