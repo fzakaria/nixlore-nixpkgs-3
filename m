@@ -1,37 +1,38 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] pythonPackages.xdot: fix wrapper
-Date: Fri, 24 Feb 2017 23:13:47 +0000
-Message-ID: <23158.patch.a689c7c792e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] knot-resolver: maintenance 1.2.2 -> 1.2.3
+Date: Fri, 24 Feb 2017 23:13:48 +0000
+Message-ID: <23158.patch.cb63a0b2dad2@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/a689c7c792e3fdb1f6bbc3a687a1f838271cbd1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/cb63a0b2dad24105618c7df1d0e0032dba96889f
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Just tiny fixes for some rare circumstances.
+https://lists.nic.cz/pipermail/knot-dns-users/2017-February/001066.html
 ---
- pkgs/top-level/python-packages.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/servers/dns/knot-resolver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6df45b3508f5..5862289a2278 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -27464,13 +27464,9 @@ EOF
-       sha256 = "1q0f3pskb09saw1qkd2s6vmk80rq5zjhq8l93dfr2x6r04r0q46j";
-     };
+diff --git a/pkgs/servers/dns/knot-resolver/default.nix b/pkgs/servers/dns/knot-resolver/default.nix
+index 323b0b500008..24960eb65eff 100644
+--- a/pkgs/servers/dns/knot-resolver/default.nix
++++ b/pkgs/servers/dns/knot-resolver/default.nix
+@@ -10,11 +10,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "knot-resolver-${version}";
+-  version = "1.2.2";
++  version = "1.2.3";
  
-+    nativeBuildInputs = with pkgs; [ wrapGAppsHook ];
-     propagatedBuildInputs = with self; [ pkgs.gobjectIntrospection pygobject3 pkgs.graphviz pkgs.gnome3.gtk ];
+   src = fetchurl {
+     url = "http://secure.nic.cz/files/knot-resolver/${name}.tar.xz";
+-    sha256 = "89ab2ac8058b297c1f73f1c12e0f16d6e160aa86363e99ffa590bee7fe307931";
++    sha256 = "81a773f182112b4e11935223f900cfbcca8624f2c382b1e39a68d7c3db81c921";
+   };
  
--    preFixup = ''
--        wrapProgram "$out/bin/"* \
--          --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
--    '';
--
-     meta = {
-       description = "xdot.py is an interactive viewer for graphs written in Graphviz's dot";
-       homepage = https://github.com/jrfonseca/xdot.py;
+   outputs = [ "out" "dev" ];
