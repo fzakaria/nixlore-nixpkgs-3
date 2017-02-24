@@ -1,15 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-dit: init at 0.1.0
-Date: Fri, 24 Feb 2017 15:51:54 +0000
-Message-ID: <23151.c282325638@nixpkgs.nixlore.dev>
-In-Reply-To: <23151@nixpkgs.nixlore.dev>
-References: <23151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] findutils: updatedb now uses writable database outside of /nix/store by default
+Date: Fri, 24 Feb 2017 15:55:36 +0000
+Message-ID: <23152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23151#issuecomment-282325638
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23152
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either way, if it gets into nixpkgs, I would like to be maintainer of the package, too!
+###### Motivation for this change
+
+updatedb could only be run by providing the --output parameter,
+because it would use a path inside the nix store as it's database.
+The default for --output is now /var/cache/locatedb (the same
+as in the NixOS locate service)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23152
+base-commit: 4810677227a76a849bb848eee4cc49c980a467bf
