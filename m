@@ -1,52 +1,37 @@
 From: "Leon Isenberg" <leon.isenberg@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] wlc: 0.0.5 -> 0.0.8
-Date: Fri, 24 Feb 2017 23:14:16 +0000
-Message-ID: <23158.patch.1eaf76ac7aaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] global: support universal-ctags
+Date: Fri, 24 Feb 2017 23:14:17 +0000
+Message-ID: <23158.patch.3211ff1b5026@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/1eaf76ac7aaac27324bd2ce3b41f48b9d641930e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/3211ff1b5026c041779c8bcfc68da34d61b27369
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wlc/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/global/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wlc/default.nix b/pkgs/development/libraries/wlc/default.nix
-index 144e9c091801..cd13fa8dbb4a 100644
---- a/pkgs/development/libraries/wlc/default.nix
-+++ b/pkgs/development/libraries/wlc/default.nix
-@@ -1,16 +1,17 @@
--{ lib, stdenv, fetchurl, fetchgit, cmake, pkgconfig, fetchFromGitHub
-+{ lib, stdenv, fetchgit, cmake, pkgconfig
- , glibc, wayland, pixman, libxkbcommon, libinput, libxcb, xcbutilwm, xcbutilimage, mesa, libdrm, udev, systemd, dbus_libs
- , libpthreadstubs, libX11, libXau, libXdmcp, libXext, libXdamage, libxshmfence, libXxf86vm
-+, wayland-protocols
+diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
+index 664b83b7e7c4..bd111c4ffbbd 100644
+--- a/pkgs/development/tools/misc/global/default.nix
++++ b/pkgs/development/tools/misc/global/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, libtool, makeWrapper
+-, coreutils, ctags, ncurses, pythonPackages, sqlite, pkgconfig
++, coreutils, ctags, ncurses, pythonPackages, sqlite, universal-ctags, pkgconfig
  }:
  
  stdenv.mkDerivation rec {
-   name = "wlc-${version}";
--  version = "0.0.5";
-+  version = "0.0.8";
- 
-   src = fetchgit {
-     url = "https://github.com/Cloudef/wlc";
-     rev = "refs/tags/v${version}";
--    sha256 = "0pg95n488fjlkc8n8x1h2dh4mxb7qln6mrq906lwwqv94aks9b43";
-+    sha256 = "1lkxbqnxfmbk9j9k8wq2fl5z0a9ihzalad3x1pp8w2riz41j3by6";
-     fetchSubmodules = true;
-    };
- 
-@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [
-     wayland pixman libxkbcommon libinput libxcb xcbutilwm xcbutilimage mesa libdrm udev
--    libX11 libXdamage systemd dbus_libs
-+    libX11 libXdamage systemd dbus_libs wayland-protocols
+@@ -23,6 +23,7 @@ stdenv.mkDerivation rec {
+     "--with-ncurses=${ncurses.dev}"
+     "--with-sqlite3=${sqlite.dev}"
+     "--with-exuberant-ctags=${ctags}/bin/ctags"
++    "--with-universal-ctags=${universal-ctags}/bin/ctags"
+     "--with-posix-sort=${coreutils}/bin/sort"
    ];
- 
  
