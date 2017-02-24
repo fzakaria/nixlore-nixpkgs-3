@@ -1,55 +1,62 @@
 From: "Jascha Geerds" <jascha@jgeerds.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] gnome3.gnome_shell: Don't propagate python dependency (#21851)
-Date: Fri, 24 Feb 2017 23:13:07 +0000
-Message-ID: <23158.patch.fb13588a8e81@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] gnome3.gnome-tweak-tool: Don't propagate python dependency (#21851)
+Date: Fri, 24 Feb 2017 23:13:08 +0000
+Message-ID: <23158.patch.c83dfedaa26d@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/fb13588a8e81ea83083bde977878bb04c97b0ad3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/c83dfedaa26d57b7c5e5a22d0375d9b8d00d0fbe
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome-3/3.22/core/gnome-shell/default.nix        | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../3.22/misc/gnome-tweak-tool/default.nix     | 18 ++++--------------
+ 1 file changed, 4 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix
-index dccdb8a5a5f8..8f77b7e5e3b1 100644
---- a/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix
-@@ -7,7 +7,9 @@
+diff --git a/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix b/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix
+index f75cdd0e83e2..5a1baa5e3307 100644
+--- a/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/misc/gnome-tweak-tool/default.nix
+@@ -4,7 +4,7 @@
+ , gnome3, librsvg, gdk_pixbuf, file, libnotify, gobjectIntrospection, wrapGAppsHook }:
  
- # http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/gnome-base/gnome-shell/gnome-shell-3.10.2.1.ebuild?revision=1.3&view=markup
- 
--stdenv.mkDerivation rec {
-+let
-+  pythonEnv = python3Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
-+in stdenv.mkDerivation rec {
+ let
+-  python = python2Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
++  pythonEnv = python2Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
+ in stdenv.mkDerivation rec {
    inherit (import ./src.nix fetchurl) name src;
  
-   # Needed to find /etc/NetworkManager/VPN
-@@ -23,9 +25,8 @@ stdenv.mkDerivation rec {
-       defaultIconTheme sqlite gnome3.gnome-bluetooth
-       libgweather # not declared at build time, but typelib is needed at runtime
-       gnome3.gnome-clocks # schemas needed
--      at_spi2_core upower ibus gnome_desktop telepathy_logger gnome3.gnome_settings_daemon ];
+@@ -12,15 +12,6 @@ in stdenv.mkDerivation rec {
+ 
+   propagatedUserEnvPkgs = [ gnome3.gnome_themes_standard ];
+ 
+-  # Make sure that Python 2 is first in $PATH because gnome3.gnome_shell
+-  # propagates python3Packages.python.  If we do not do this, autoconf will use
+-  # Python 3 instead which gnome-tweak-tool does not support at this time.  See:
+-  # https://github.com/NixOS/nixpkgs/issues/21851
+-  # https://github.com/NixOS/nixpkgs/pull/22370
+-  preConfigure = ''
+-    PATH="${python}/bin:$PATH"
+-  '';
 -
--  propagatedBuildInputs = [ python3Packages.pygobject3 python3Packages.python gobjectIntrospection ];
-+      at_spi2_core upower ibus gnome_desktop telepathy_logger gnome3.gnome_settings_daemon
-+      pythonEnv gobjectIntrospection ];
+   makeFlags = [ "DESTDIR=/" ];
  
-   installFlags = [ "keysdir=$(out)/share/gnome-control-center/keybindings" ];
- 
-@@ -42,9 +43,6 @@ stdenv.mkDerivation rec {
-       --prefix XDG_DATA_DIRS : "${gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS" \
-       --suffix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
- 
--    wrapProgram "$out/bin/gnome-shell-extension-tool" \
--      --prefix PYTHONPATH : "${python3Packages.pygobject3}/${python3Packages.python.sitePackages}:$PYTHONPATH"
+   buildInputs = [ pkgconfig gtk3 glib intltool itstool libxml2
+@@ -28,11 +19,10 @@ in stdenv.mkDerivation rec {
+                   gdk_pixbuf gnome3.defaultIconTheme librsvg
+                   libnotify gnome3.gnome_shell
+                   libsoup gnome3.gnome_settings_daemon gnome3.nautilus
+-                  gnome3.gnome_desktop wrapGAppsHook ];
 -
-     wrapProgram "$out/libexec/gnome-shell-calendar-server" \
-       --prefix XDG_DATA_DIRS : "${evolution_data_server}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
+-  propagatedBuildInputs = [ python gobjectIntrospection ];
++                  gnome3.gnome_desktop wrapGAppsHook
++                  python2Packages.pygobject3.dev pythonEnv gobjectIntrospection ];
+ 
+-  PYTHONPATH = "$out/${python.python.sitePackages}";
++  PYTHONPATH = "$out/${pythonEnv.python.sitePackages}";
+ 
+   wrapPrefixVariables = [ "PYTHONPATH" ];
  
