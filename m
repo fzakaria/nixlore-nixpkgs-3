@@ -1,56 +1,37 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@higgsboson.tk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/69] lynx: 2.8.8rel.2 -> 2.8.9dev.11
-Date: Fri, 24 Feb 2017 14:14:20 +0000
-Message-ID: <23149.patch.ccd48df90185@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/69] shellcheck: reduce closure size
+Date: Fri, 24 Feb 2017 14:14:21 +0000
+Message-ID: <23149.patch.93d186272426@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/ccd48df90185b69f567c4e8bbfdf00c218584021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/93d186272426ccfe93e331825d7b45a9c657758f
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+from 1.5GB to 20mb
 ---
- .../networking/browsers/lynx/default.nix          | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/top-level/all-packages.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/lynx/default.nix b/pkgs/applications/networking/browsers/lynx/default.nix
-index 06c00bec7552..fb4b33ef71ab 100644
---- a/pkgs/applications/networking/browsers/lynx/default.nix
-+++ b/pkgs/applications/networking/browsers/lynx/default.nix
-@@ -6,26 +6,25 @@ assert sslSupport -> openssl != null;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 35fa5796807d..d7a4cce9468b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6708,7 +6708,12 @@ with pkgs;
  
- stdenv.mkDerivation rec {
-   name = "lynx-${version}";
--  version = "2.8.8rel.2";
--  
-+  version = "2.8.9dev.11";
-+
-   src = fetchurl {
-     url = "http://invisible-mirror.net/archives/lynx/tarballs/lynx${version}.tar.bz2";
--    sha256 = "1rxysl08acqll5b87368f04kckl8sggy1qhnq59gsxyny1ffg039";
-+    sha256 = "1cqm1i7d209brkrpzaqqf2x951ra3l67dw8x9yg10vz7rpr9441a";
-   };
--  
-+
-   configureFlags = []
-     ++ stdenv.lib.optionals sslSupport [ "--with-ssl=${openssl.dev}" ];
--  
-+
-   buildInputs = [ ncurses gzip ];
--  nativeBuildInputs = [ ncurses ];
+   shards = callPackage ../development/tools/build-managers/shards { };
  
-   crossAttrs = {
-     configureFlags = configureFlags ++ [ "--enable-widec" ];
-   };
+-  shellcheck = self.haskellPackages.ShellCheck;
++  shellcheck = haskell.lib.overrideCabal haskellPackages.ShellCheck (drv: {
++    isLibrary = false;
++    enableSharedExecutables = false;
++    doHaddock = false;
++    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
++  });
  
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://lynx.isc.org/;
-     description = "A text-mode web browser";
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = platforms.unix;
-   };
- }
+   shncpd = callPackage ../tools/networking/shncpd { };
+ 
