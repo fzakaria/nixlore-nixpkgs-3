@@ -1,46 +1,61 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] phpPackages.xdebug: 2.4.0RC3 -> 2.5.0
-Date: Fri, 24 Feb 2017 23:13:52 +0000
-Message-ID: <23158.patch.b707552b5ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] flpsed: ghostscript patch, fixes, new url
+Date: Fri, 24 Feb 2017 23:13:53 +0000
+Message-ID: <23158.patch.8e54fced988e@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/b707552b5ba853f2aefebb9c6ea8615933cdda44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/8e54fced988e4227c34bfc21417ac41eda4448c6
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #23098
+gs was called at runtime, fix the execvp call.
+The url changed to its own domain.
+A little face-lift for the package code.
 ---
- pkgs/top-level/php-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/editors/flpsed/default.nix | 23 +++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index fb1cd63a4dce..5f1e9a5f24ce 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -85,7 +85,7 @@ let
-     buildInputs = [ pkgs.spidermonkey_1_8_5 ];
+diff --git a/pkgs/applications/editors/flpsed/default.nix b/pkgs/applications/editors/flpsed/default.nix
+index eb1daa3ac3b2..9334b7820faa 100644
+--- a/pkgs/applications/editors/flpsed/default.nix
++++ b/pkgs/applications/editors/flpsed/default.nix
+@@ -1,20 +1,27 @@
+ {stdenv, fetchurl, fltk13, ghostscript}:
+ 
+-stdenv.mkDerivation {
+-  name = "flpsed-0.7.3";
++stdenv.mkDerivation rec {
++  name = "flpsed-${version}";
++  version = "0.7.3";
+ 
+   src = fetchurl {
+-    url = "http://www.ecademix.com/JohannesHofmann/flpsed-0.7.3.tar.gz";
++    url = "http://www.flpsed.org/${name}.tar.gz";
+     sha256 = "0vngqxanykicabhfdznisv82k5ypkxwg0s93ms9ribvhpm8vf2xp";
    };
  
--  xdebug = if isPhp7 then xdebug24 else xdebug23;
-+  xdebug = if isPhp7 then xdebug25 else xdebug23;
+-  buildInputs = [ fltk13 ghostscript ];
++  buildInputs = [ fltk13 ];
  
-   xdebug23 = assert !isPhp7; buildPecl {
-     name = "xdebug-2.3.1";
-@@ -96,10 +96,10 @@ let
-     checkTarget = "test";
+-  meta = {
++  postPatch = ''
++    # replace the execvp call to ghostscript
++    sed -e '/exec_gs/ {n; s|"gs"|"${stdenv.lib.getBin ghostscript}/bin/gs"|}' \
++        -i src/GsWidget.cxx
++  '';
++
++  meta = with stdenv.lib; {
+     description = "WYSIWYG PostScript annotator";
+     homepage = "http://http://flpsed.org/flpsed.html";
+-    license = stdenv.lib.licenses.gpl3;
+-    platforms = stdenv.lib.platforms.mesaPlatforms;
+-    maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
++    license = licenses.gpl3;
++    platforms = platforms.mesaPlatforms;
++    maintainers = with maintainers; [ fuuzetsu ];
    };
- 
--  xdebug24 = buildPecl {
--    name = "xdebug-2.4.0RC3";
-+  xdebug25 = buildPecl {
-+    name = "xdebug-2.5.0";
- 
--    sha256 = "06ppsihw4cl8kxmywvic6wsm4ps9pvsns2vbab9ivrfyp8b6h5dy";
-+    sha256 = "03c9y25a3gc3kpav0cdgmhjixcaly6974hx7wgihi0wlchgavmlb";
- 
-     doCheck = true;
-     checkTarget = "test";
+ }
