@@ -1,61 +1,37 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "Jason A. Donenfeld" <Jason@zx2c4.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/69] flpsed: ghostscript patch, fixes, new url
-Date: Fri, 24 Feb 2017 14:14:51 +0000
-Message-ID: <23149.patch.06614f3f0f61@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/69] wireguard: 0.0.20170214 -> 0.0.20170223
+Date: Fri, 24 Feb 2017 14:14:52 +0000
+Message-ID: <23149.patch.1274bd3cb054@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/06614f3f0f61b3dfcfa163390a8e787406f9ab08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/1274bd3cb0544db11b5fc3fd9daea0b8027f9f97
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gs was called at runtime, fix the execvp call.
-The url changed to its own domain.
-A little face-lift for the package code.
+Simple version bump.
 ---
- pkgs/applications/editors/flpsed/default.nix | 23 +++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/wireguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/flpsed/default.nix b/pkgs/applications/editors/flpsed/default.nix
-index eb1daa3ac3b2..9334b7820faa 100644
---- a/pkgs/applications/editors/flpsed/default.nix
-+++ b/pkgs/applications/editors/flpsed/default.nix
-@@ -1,20 +1,27 @@
- {stdenv, fetchurl, fltk13, ghostscript}:
+diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
+index 7b87c23789b0..59b9475160ef 100644
+--- a/pkgs/os-specific/linux/wireguard/default.nix
++++ b/pkgs/os-specific/linux/wireguard/default.nix
+@@ -6,11 +6,11 @@ assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.18";
+ let
+   name = "wireguard-${version}";
  
--stdenv.mkDerivation {
--  name = "flpsed-0.7.3";
-+stdenv.mkDerivation rec {
-+  name = "flpsed-${version}";
-+  version = "0.7.3";
+-  version = "0.0.20170214";
++  version = "0.0.20170223";
  
    src = fetchurl {
--    url = "http://www.ecademix.com/JohannesHofmann/flpsed-0.7.3.tar.gz";
-+    url = "http://www.flpsed.org/${name}.tar.gz";
-     sha256 = "0vngqxanykicabhfdznisv82k5ypkxwg0s93ms9ribvhpm8vf2xp";
+     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
+-    sha256 = "1e4ee213d2a5ac672c952c59e9c64d6d7d5dc3e21c003aee30d75208237e8bf5";
++    sha256 = "6d2c8cd29c4f9fb404546a4749ec050739a26b4a49b5864f1dec531377c3c50d";
    };
  
--  buildInputs = [ fltk13 ghostscript ];
-+  buildInputs = [ fltk13 ];
- 
--  meta = {
-+  postPatch = ''
-+    # replace the execvp call to ghostscript
-+    sed -e '/exec_gs/ {n; s|"gs"|"${stdenv.lib.getBin ghostscript}/bin/gs"|}' \
-+        -i src/GsWidget.cxx
-+  '';
-+
-+  meta = with stdenv.lib; {
-     description = "WYSIWYG PostScript annotator";
-     homepage = "http://http://flpsed.org/flpsed.html";
--    license = stdenv.lib.licenses.gpl3;
--    platforms = stdenv.lib.platforms.mesaPlatforms;
--    maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
-+    license = licenses.gpl3;
-+    platforms = platforms.mesaPlatforms;
-+    maintainers = with maintainers; [ fuuzetsu ];
-   };
- }
+   meta = with stdenv.lib; {
