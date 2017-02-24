@@ -1,30 +1,71 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/69] octoprint: jailbreak Jinja2
-Date: Fri, 24 Feb 2017 14:14:38 +0000
-Message-ID: <23149.patch.8f7307e16b4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/69] dnsperf: init at 2.1.0.0
+Date: Fri, 24 Feb 2017 14:14:39 +0000
+Message-ID: <23149.patch.0774d7316107@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/8f7307e16b4ade031285a622168eaf23bfc3a197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/0774d7316107e51d994deb8ee86b1a4a80d63dba
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/octoprint/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/tools/networking/dnsperf/default.nix | 32 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/networking/dnsperf/default.nix
 
-diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-index 9e287bf6fd5b..e5c35c5290d6 100644
---- a/pkgs/applications/misc/octoprint/default.nix
-+++ b/pkgs/applications/misc/octoprint/default.nix
-@@ -92,6 +92,7 @@ in pythonPackages.buildPythonApplication rec {
-       -e 's,Click>=[^"]*,Click,g' \
-       -e 's,websocket-client>=[^"]*,websocket-client,g' \
-       -e 's,scandir>=[^"]*,scandir,g' \
-+      -e 's,Jinja2>=[^"]*,Jinja2,g' \
-       setup.py
-   '';
+diff --git a/pkgs/tools/networking/dnsperf/default.nix b/pkgs/tools/networking/dnsperf/default.nix
+new file mode 100644
+index 000000000000..c65e47a88b09
+--- /dev/null
++++ b/pkgs/tools/networking/dnsperf/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, fetchurl, bind, libseccomp, zlib }:
++
++stdenv.mkDerivation rec {
++  name = "dnsperf-${version}";
++  version = "2.1.0.0";
++
++  src = fetchurl {
++    url = "ftp://ftp.nominum.com/pub/nominum/dnsperf/${version}/"
++        + "dnsperf-src-${version}-1.tar.gz";
++    sha256 = "03kfc65s5a9csa5i7xjsv0psq144k8d9yw7xlny61bg1h2kg1db4";
++  };
++
++  outputs = [ "out" "doc" ];
++
++  buildInputs = [ bind libseccomp zlib ];
++
++  postInstall = ''
++    mkdir -p "$out/share/doc/"
++    cp -r ./doc "$out/share/doc/dnsperf"
++  '';
++
++  meta = with stdenv.lib; {
++    outputsToInstall = outputs; # The man pages and PDFs are likely useful to most.
++
++    description = "Tools for DNS benchmaring";
++    homepage = https://nominum.com/measurement-tools/;
++    license = licenses.isc;
++    platforms = platforms.unix;
++    maintainers = [ maintainers.vcunat ];
++  };
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d7a4cce9468b..4512e210acb0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1434,6 +1434,8 @@ with pkgs;
  
+   dnsmasq = callPackage ../tools/networking/dnsmasq { };
+ 
++  dnsperf = callPackage ../tools/networking/dnsperf { };
++
+   dnstop = callPackage ../tools/networking/dnstop { };
+ 
+   dhcp = callPackage ../tools/networking/dhcp { };
