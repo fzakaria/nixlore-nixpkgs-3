@@ -1,176 +1,55 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Jascha Geerds" <jascha@jgeerds.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/69] nixpkgs: allow packages to be marked insecure
-Date: Fri, 24 Feb 2017 14:14:13 +0000
-Message-ID: <23149.patch.d56857d360ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/69] gnome3.gnome_shell: Don't propagate python dependency (#21851)
+Date: Fri, 24 Feb 2017 14:14:14 +0000
+Message-ID: <23149.patch.15e1c0c37906@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/d56857d360cafd448e567361ed1bffda3714587e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/15e1c0c37906c719f8138ee82d1e0e6ad2cf5c0d
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If a package's meta has `knownVulnerabilities`, like so:
-
-    stdenv.mkDerivation {
-      name = "foobar-1.2.3";
-
-      ...
-
-      meta.knownVulnerabilities = [
-        "CVE-0000-00000: remote code execution"
-        "CVE-0000-00001: local privilege escalation"
-      ];
-    }
-
-and a user attempts to install the package, they will be greeted with
-a warning indicating that maybe they don't want to install it:
-
-    error: Package ‘foobar-1.2.3’ in ‘...default.nix:20’ is marked as insecure, refusing to evaluate.
-
-    Known issues:
-
-     - CVE-0000-00000: remote code execution
-     - CVE-0000-00001: local privilege escalation
-
-    You can install it anyway by whitelisting this package, using the
-    following methods:
-
-    a) for `nixos-rebuild` you can add ‘foobar-1.2.3’ to
-       `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-       like so:
-
-         {
-           nixpkgs.config.permittedInsecurePackages = [
-             "foobar-1.2.3"
-           ];
-         }
-
-    b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-    ‘foobar-1.2.3’ to `permittedInsecurePackages` in
-    ~/.config/nixpkgs/config.nix, like so:
-
-         {
-           permittedInsecurePackages = [
-             "foobar-1.2.3"
-           ];
-         }
-
-Adding either of these configurations will permit this specific
-version to be installed. A third option also exists:
-
-  NIXPKGS_ALLOW_INSECURE=1 nix-build ...
-
-though I specifically avoided having a global file-based toggle to
-disable this check. This way, users don't disable it once in order to
-get a single package, and then don't realize future packages are
-insecure.
 ---
- pkgs/stdenv/generic/default.nix | 72 +++++++++++++++++++++++++++------
- 1 file changed, 60 insertions(+), 12 deletions(-)
+ .../gnome-3/3.22/core/gnome-shell/default.nix        | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 34ba2fd8dd9c..cb94db48f4bd 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -75,6 +75,14 @@ let
-     isUnfree (lib.lists.toList attrs.meta.license) &&
-     !allowUnfreePredicate attrs;
+diff --git a/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix b/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix
+index dccdb8a5a5f8..8f77b7e5e3b1 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/gnome-shell/default.nix
+@@ -7,7 +7,9 @@
  
-+  allowInsecureDefaultPredicate = x: builtins.elem x.name (config.permittedInsecurePackages or []);
-+  allowInsecurePredicate = x: (config.allowUnfreePredicate or allowInsecureDefaultPredicate) x;
-+
-+  hasAllowedInsecure = attrs:
-+    (attrs.meta.knownVulnerabilities or []) == [] ||
-+    allowInsecurePredicate attrs ||
-+    builtins.getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
-+
-   showLicense = license: license.shortName or "unknown";
+ # http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/gnome-base/gnome-shell/gnome-shell-3.10.2.1.ebuild?revision=1.3&view=markup
  
-   defaultNativeBuildInputs = extraBuildInputs ++
-@@ -137,24 +145,62 @@ let
-           builtins.unsafeGetAttrPos "name" attrs;
-       pos'' = if pos' != null then "‘" + pos'.file + ":" + toString pos'.line + "’" else "«unknown-file»";
+-stdenv.mkDerivation rec {
++let
++  pythonEnv = python3Packages.python.withPackages ( ps: with ps; [ pygobject3 ] );
++in stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
  
--      throwEvalHelp = { reason, errormsg }:
--        # uppercase the first character of string s
--        let up = s: with lib;
--          (toUpper (substring 0 1 s)) + (substring 1 (stringLength s) s);
--        in
--        assert builtins.elem reason ["unfree" "broken" "blacklisted"];
+   # Needed to find /etc/NetworkManager/VPN
+@@ -23,9 +25,8 @@ stdenv.mkDerivation rec {
+       defaultIconTheme sqlite gnome3.gnome-bluetooth
+       libgweather # not declared at build time, but typelib is needed at runtime
+       gnome3.gnome-clocks # schemas needed
+-      at_spi2_core upower ibus gnome_desktop telepathy_logger gnome3.gnome_settings_daemon ];
 -
--        throw ("Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${errormsg}, refusing to evaluate."
--        + (lib.strings.optionalString (reason != "blacklisted") ''
+-  propagatedBuildInputs = [ python3Packages.pygobject3 python3Packages.python gobjectIntrospection ];
++      at_spi2_core upower ibus gnome_desktop telepathy_logger gnome3.gnome_settings_daemon
++      pythonEnv gobjectIntrospection ];
  
-+      remediation = {
-+        unfree = remediate_whitelist "Unfree";
-+        broken = remediate_whitelist "Broken";
-+        blacklisted = x: "";
-+        insecure = remediate_insecure;
-+      };
-+      remediate_whitelist = allow_attr: attrs:
-+        ''
-           a) For `nixos-rebuild` you can set
--            { nixpkgs.config.allow${up reason} = true; }
-+            { nixpkgs.config.allow${allow_attr} = true; }
-           in configuration.nix to override this.
+   installFlags = [ "keysdir=$(out)/share/gnome-control-center/keybindings" ];
  
-           b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
--            { allow${up reason} = true; }
-+            { allow${allow_attr} = true; }
-           to ~/.config/nixpkgs/config.nix.
--        ''));
-+        '';
-+
-+      remediate_insecure = attrs:
-+        ''
-+
-+          Known issues:
-+
-+        '' + (lib.fold (issue: default: "${default} - ${issue}\n") "" attrs.meta.knownVulnerabilities) + ''
-+
-+          You can install it anyway by whitelisting this package, using the
-+          following methods:
-+
-+          a) for `nixos-rebuild` you can add ‘${attrs.name or "«name-missing»"}’ to
-+             `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
-+             like so:
-+
-+               {
-+                 nixpkgs.config.permittedInsecurePackages = [
-+                   "${attrs.name or "«name-missing»"}"
-+                 ];
-+               }
-+
-+          b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-+          ‘${attrs.name or "«name-missing»"}’ to `permittedInsecurePackages` in
-+          ~/.config/nixpkgs/config.nix, like so:
-+
-+               {
-+                 permittedInsecurePackages = [
-+                   "${attrs.name or "«name-missing»"}"
-+                 ];
-+               }
-+
-+        '';
-+
-+
-+      throwEvalHelp = { reason , errormsg ? "" }:
-+        throw (''
-+          Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${errormsg}, refusing to evaluate.
-+
-+          '' + ((builtins.getAttr reason remediation) attrs));
+@@ -42,9 +43,6 @@ stdenv.mkDerivation rec {
+       --prefix XDG_DATA_DIRS : "${gnome_themes_standard}/share:$out/share:$XDG_ICON_DIRS" \
+       --suffix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
  
-       # Check if a derivation is valid, that is whether it passes checks for
-       # e.g brokenness or license.
-@@ -171,6 +217,8 @@ let
-           { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
-         else if !allowBroken && attrs.meta.platforms or null != null && !lib.lists.elem result.system attrs.meta.platforms then
-           { valid = false; reason = "broken"; errormsg = "is not supported on ‘${result.system}’"; }
-+        else if !(hasAllowedInsecure attrs) then
-+          { valid = false; reason = "insecure"; errormsg = "is marked as insecure"; }
-         else { valid = true; };
+-    wrapProgram "$out/bin/gnome-shell-extension-tool" \
+-      --prefix PYTHONPATH : "${python3Packages.pygobject3}/${python3Packages.python.sitePackages}:$PYTHONPATH"
+-
+     wrapProgram "$out/libexec/gnome-shell-calendar-server" \
+       --prefix XDG_DATA_DIRS : "${evolution_data_server}/share:$out/share:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
  
-       outputs' =
