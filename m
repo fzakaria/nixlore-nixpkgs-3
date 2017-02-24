@@ -1,15 +1,35 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] findutils: updatedb now uses writable database outside of /nix/store by default
-Date: Fri, 24 Feb 2017 16:11:58 +0000
-Message-ID: <23152.merged.1487952718@nixpkgs.nixlore.dev>
-In-Reply-To: <23152@nixpkgs.nixlore.dev>
-References: <23152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hr: init at 1.2
+Date: Fri, 24 Feb 2017 16:12:24 +0000
+Message-ID: <23153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23152
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23153
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0081c6a04ca8ce2d66737ec65e959b741216b1ba.
+###### Motivation for this change
+
+New package
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23153
+base-commit: bb486ff9758377addd8632a505ef5c8e3c70b9ae
