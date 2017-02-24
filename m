@@ -1,45 +1,42 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] neo4j: 3.0.6 -> 3.1.1
-Date: Fri, 24 Feb 2017 23:13:41 +0000
-Message-ID: <23158.patch.2da273104501@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] nixos/neo4j: Update to default JVM options from current release.
+Date: Fri, 24 Feb 2017 23:13:42 +0000
+Message-ID: <23158.patch.bc15b4222be8@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/2da2731045012dc4eb9c8e6a90bb66da3b4f8818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/bc15b4222be805339d3acc451acc93622c92e070
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The options previously listed here were the defaults back in 2.1.x.
 ---
- pkgs/servers/nosql/neo4j/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/databases/neo4j.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/nosql/neo4j/default.nix b/pkgs/servers/nosql/neo4j/default.nix
-index 287e92d99cac..f6fcca16081b 100644
---- a/pkgs/servers/nosql/neo4j/default.nix
-+++ b/pkgs/servers/nosql/neo4j/default.nix
-@@ -4,11 +4,11 @@ with stdenv.lib;
+diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
+index 7b51f1af6899..cbba9c2a691c 100644
+--- a/nixos/modules/services/databases/neo4j.nix
++++ b/nixos/modules/services/databases/neo4j.nix
+@@ -30,9 +30,16 @@ let
+   '';
  
- stdenv.mkDerivation rec {
-   name = "neo4j-${version}";
--  version = "3.0.6";
-+  version = "3.1.1";
+   wrapperConfig = pkgs.writeText "neo4j-wrapper.conf" ''
++    # Default JVM parameters from neo4j.conf
++    dbms.jvm.additional=-XX:+UseG1GC
++    dbms.jvm.additional=-XX:-OmitStackTraceInFastThrow
++    dbms.jvm.additional=-XX:+AlwaysPreTouch
++    dbms.jvm.additional=-XX:+UnlockExperimentalVMOptions
++    dbms.jvm.additional=-XX:+TrustFinalNonStaticFields
++    dbms.jvm.additional=-XX:+DisableExplicitGC
++    dbms.jvm.additional=-Djdk.tls.ephemeralDHKeySize=2048
++
+     dbms.jvm.additional=-Dunsupported.dbms.udc.source=tarball
+-    dbms.jvm.additional=-XX:+UseConcMarkSweepGC
+-    dbms.jvm.additional=-XX:+CMSClassUnloadingEnabled
+   '';
  
-   src = fetchurl {
-     url = "http://dist.neo4j.org/neo4j-community-${version}-unix.tar.gz";
--    sha256 = "efeab41183e9e5fa94a2d396c65ea93a24e9f105cb3b5f0d0a8e42fb709f4660";
-+    sha256 = "1jz257brrrblxq0jdh79mmqand6lwi632y8sy5j6dxl3ssd3hrkx";
-   };
- 
-   buildInputs = [ makeWrapper jre8 which gawk ];
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-     cp -R * "$out/share/neo4j"
- 
-     mkdir -p "$out/bin"
--    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import neo4j-shell
-+    for NEO4J_SCRIPT in neo4j neo4j-admin neo4j-import neo4j-shell cypher-shell
-     do
-         makeWrapper "$out/share/neo4j/bin/$NEO4J_SCRIPT" \
-             "$out/bin/$NEO4J_SCRIPT" \
+ in {
