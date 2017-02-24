@@ -1,53 +1,36 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] elmPackages: fix #22932
-Date: Fri, 24 Feb 2017 23:14:07 +0000
-Message-ID: <23158.patch.afb7d04dd6c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] nodejs: 7.2.1 -> 7.6.0
+Date: Fri, 24 Feb 2017 23:14:08 +0000
+Message-ID: <23158.patch.e20575cf5f5a@nixpkgs.nixlore.dev>
 In-Reply-To: <23158@nixpkgs.nixlore.dev>
 References: <23158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/afb7d04dd6c08e86bff7fca44d4a4832a29c47bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23158/commits/e20575cf5f5ada1b185eec599b87c03c7b82d536
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/elm/default.nix | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ pkgs/development/web/nodejs/v7.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/elm/default.nix b/pkgs/development/compilers/elm/default.nix
-index e125a050b249..7cba0cab351f 100644
---- a/pkgs/development/compilers/elm/default.nix
-+++ b/pkgs/development/compilers/elm/default.nix
-@@ -40,7 +40,7 @@ let
-       EOF
-     '' + lib.concatStrings cmds;
+diff --git a/pkgs/development/web/nodejs/v7.nix b/pkgs/development/web/nodejs/v7.nix
+index 659aa47985aa..53ed893794c2 100644
+--- a/pkgs/development/web/nodejs/v7.nix
++++ b/pkgs/development/web/nodejs/v7.nix
+@@ -10,11 +10,11 @@ let
+   baseName = if enableNpm then "nodejs" else "nodejs-slim";
+ in
+   stdenv.mkDerivation (nodejs // rec {
+-    version = "7.2.1";
++    version = "7.6.0";
+     name = "${baseName}-${version}";
+     src = fetchurl {
+       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
+-      sha256 = "03fqv6k8y42ldnrz4iirhwg6wdyw8z95h9h40igiriicbnm072y0";
++      sha256 = "1adldbhza422951i9rk69x75apj9rdqlx1pm8ybb9w7zjqk09ybg";
+     };
  
--  hsPkgs = haskell.packages.ghc801.override {
-+  hsPkgs = haskell.packages.ghc802.override {
-     overrides = self: super:
-       let hlib = haskell.lib;
-           elmRelease = import ./packages/release.nix { inherit (self) callPackage; };
-@@ -77,6 +77,21 @@ let
-       in elmPkgs // {
-         inherit elmPkgs;
-         elmVersion = elmRelease.version;
-+        # needed for elm-package
-+        http-client = hlib.overrideCabal super.http-client (drv: {
-+          version = "0.4.31.2";
-+          sha256 = "12yq2l6bvmxg5w6cw5ravdh39g8smwn1j44mv36pfmkhm5402h8n";
-+        });
-+        http-client-tls = hlib.overrideCabal super.http-client-tls (drv: {
-+          version = "0.2.4.1";
-+          sha256 = "18wbca7jg15p0ds3339f435nqv2ng0fqc4bylicjzlsww625ij4d";
-+        });
-+        # https://github.com/elm-lang/elm-compiler/issues/1566
-+        indents = hlib.overrideCabal super.indents (drv: {
-+          version = "0.3.3";
-+          sha256 = "16lz21bp9j14xilnq8yym22p3saxvc9fsgfcf5awn2a6i6n527xn";
-+          libraryHaskellDepends = drv.libraryHaskellDepends ++ [super.concatenative];
-+        });
-       };
-   };
- in hsPkgs.elmPkgs // {
+   })
