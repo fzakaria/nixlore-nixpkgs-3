@@ -1,128 +1,176 @@
-From: =?utf-8?q?L=C3=A9o_Gaspard?= <leo@gaspard.io>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/69] dhparams module: initialize
-Date: Fri, 24 Feb 2017 14:14:12 +0000
-Message-ID: <23149.patch.b9740a491d01@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/69] nixpkgs: allow packages to be marked insecure
+Date: Fri, 24 Feb 2017 14:14:13 +0000
+Message-ID: <23149.patch.d56857d360ca@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/b9740a491d010107d4695b0ca3287b82d626c9df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/d56857d360cafd448e567361ed1bffda3714587e
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/module-list.nix       |  1 +
- nixos/modules/security/dhparams.nix | 90 +++++++++++++++++++++++++++++
- 2 files changed, 91 insertions(+)
- create mode 100644 nixos/modules/security/dhparams.nix
+If a package's meta has `knownVulnerabilities`, like so:
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 6dc82f604333..8ec985acae3b 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -106,6 +106,7 @@
-   ./security/audit.nix
-   ./security/ca.nix
-   ./security/chromium-suid-sandbox.nix
-+  ./security/dhparams.nix
-   ./security/duosec.nix
-   ./security/grsecurity.nix
-   ./security/hidepid.nix
-diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
-new file mode 100644
-index 000000000000..c16cd2fafef4
---- /dev/null
-+++ b/nixos/modules/security/dhparams.nix
-@@ -0,0 +1,90 @@
-+{ config, lib, pkgs, ... }:
+    stdenv.mkDerivation {
+      name = "foobar-1.2.3";
+
+      ...
+
+      meta.knownVulnerabilities = [
+        "CVE-0000-00000: remote code execution"
+        "CVE-0000-00001: local privilege escalation"
+      ];
+    }
+
+and a user attempts to install the package, they will be greeted with
+a warning indicating that maybe they don't want to install it:
+
+    error: Package ‘foobar-1.2.3’ in ‘...default.nix:20’ is marked as insecure, refusing to evaluate.
+
+    Known issues:
+
+     - CVE-0000-00000: remote code execution
+     - CVE-0000-00001: local privilege escalation
+
+    You can install it anyway by whitelisting this package, using the
+    following methods:
+
+    a) for `nixos-rebuild` you can add ‘foobar-1.2.3’ to
+       `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
+       like so:
+
+         {
+           nixpkgs.config.permittedInsecurePackages = [
+             "foobar-1.2.3"
+           ];
+         }
+
+    b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+    ‘foobar-1.2.3’ to `permittedInsecurePackages` in
+    ~/.config/nixpkgs/config.nix, like so:
+
+         {
+           permittedInsecurePackages = [
+             "foobar-1.2.3"
+           ];
+         }
+
+Adding either of these configurations will permit this specific
+version to be installed. A third option also exists:
+
+  NIXPKGS_ALLOW_INSECURE=1 nix-build ...
+
+though I specifically avoided having a global file-based toggle to
+disable this check. This way, users don't disable it once in order to
+get a single package, and then don't realize future packages are
+insecure.
+---
+ pkgs/stdenv/generic/default.nix | 72 +++++++++++++++++++++++++++------
+ 1 file changed, 60 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 34ba2fd8dd9c..cb94db48f4bd 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -75,6 +75,14 @@ let
+     isUnfree (lib.lists.toList attrs.meta.license) &&
+     !allowUnfreePredicate attrs;
+ 
++  allowInsecureDefaultPredicate = x: builtins.elem x.name (config.permittedInsecurePackages or []);
++  allowInsecurePredicate = x: (config.allowUnfreePredicate or allowInsecureDefaultPredicate) x;
 +
-+with lib;
-+let
-+  cfg = config.security.dhparams;
-+in
-+{
-+  options = {
-+    security.dhparams = {
-+      params = mkOption {
-+        description =
-+          ''
-+            Diffie-Hellman parameters to generate.
++  hasAllowedInsecure = attrs:
++    (attrs.meta.knownVulnerabilities or []) == [] ||
++    allowInsecurePredicate attrs ||
++    builtins.getEnv "NIXPKGS_ALLOW_INSECURE" == "1";
 +
-+            The value is the size (in bits) of the DH params to generate. The
-+            generated DH params path can be found in
-+            <filename><replaceable>security.dhparams.path</replaceable>/<replaceable>name</replaceable>.pem</filename>.
-+
-+            Note: The name of the DH params is taken as being the name of the
-+            service it serves: the params will be generated before the said
-+            service is started.
-+          '';
-+        type = with types; attrsOf int;
-+        default = {};
-+        example = { nginx = 3072; };
+   showLicense = license: license.shortName or "unknown";
+ 
+   defaultNativeBuildInputs = extraBuildInputs ++
+@@ -137,24 +145,62 @@ let
+           builtins.unsafeGetAttrPos "name" attrs;
+       pos'' = if pos' != null then "‘" + pos'.file + ":" + toString pos'.line + "’" else "«unknown-file»";
+ 
+-      throwEvalHelp = { reason, errormsg }:
+-        # uppercase the first character of string s
+-        let up = s: with lib;
+-          (toUpper (substring 0 1 s)) + (substring 1 (stringLength s) s);
+-        in
+-        assert builtins.elem reason ["unfree" "broken" "blacklisted"];
+-
+-        throw ("Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${errormsg}, refusing to evaluate."
+-        + (lib.strings.optionalString (reason != "blacklisted") ''
+ 
++      remediation = {
++        unfree = remediate_whitelist "Unfree";
++        broken = remediate_whitelist "Broken";
++        blacklisted = x: "";
++        insecure = remediate_insecure;
 +      };
-+
-+      path = mkOption {
-+        description =
-+          ''
-+            Path to the directory in which Diffie-Hellman parameters will be
-+            stored.
-+          '';
-+        type = types.str;
-+        default = "/var/lib/dhparams";
-+      };
-+    };
-+  };
-+
-+  config.systemd.services = {
-+    dhparams-init = {
-+      description = "Cleanup old Diffie-Hellman parameters";
-+      wantedBy = [ "multi-user.target" ]; # Clean up even when no DH params is set
-+      serviceConfig.Type = "oneshot";
-+      script =
-+        # Create directory
++      remediate_whitelist = allow_attr: attrs:
 +        ''
-+          if [ ! -d ${cfg.path} ]; then
-+            mkdir -p ${cfg.path}
-+          fi
-+        '' +
-+        # Remove old dhparams
-+        ''
-+          for file in ${cfg.path}/*; do
-+            if [ ! -f "$file" ]; then
-+              continue
-+            fi
-+        '' + concatStrings (mapAttrsToList (name: value:
-+        ''
-+            if [ "$file" == "${cfg.path}/${name}.pem" ] && \
-+                ${pkgs.openssl}/bin/openssl dhparam -in "$file" -text | head -n 1 | grep "(${toString value} bit)" > /dev/null; then
-+              continue
-+            fi
-+        ''
-+        ) cfg.params) +
-+        ''
-+            rm $file
-+          done
-+
-+          # TODO: Ideally this would be removing the *former* cfg.path, though this
-+          # does not seem really important
-+          rmdir -p --ignore-fail-on-non-empty ${cfg.path}
+           a) For `nixos-rebuild` you can set
+-            { nixpkgs.config.allow${up reason} = true; }
++            { nixpkgs.config.allow${allow_attr} = true; }
+           in configuration.nix to override this.
+ 
+           b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+-            { allow${up reason} = true; }
++            { allow${allow_attr} = true; }
+           to ~/.config/nixpkgs/config.nix.
+-        ''));
 +        '';
-+    };
-+  } //
-+    mapAttrs' (name: value: nameValuePair "dhparams-gen-${name}" {
-+      description = "Generate Diffie-Hellman parameters for ${name} if they don't exist yet";
-+      after = [ "dhparams-init.service" ];
-+      before = [ "${name}.service" ];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig.Type = "oneshot";
-+      script =
++
++      remediate_insecure = attrs:
 +        ''
-+          mkdir -p ${cfg.path}
-+          if [ ! -f ${cfg.path}/${name}.pem ]; then
-+            ${pkgs.openssl}/bin/openssl dhparam -out ${cfg.path}/${name}.pem ${toString value}
-+          fi
++
++          Known issues:
++
++        '' + (lib.fold (issue: default: "${default} - ${issue}\n") "" attrs.meta.knownVulnerabilities) + ''
++
++          You can install it anyway by whitelisting this package, using the
++          following methods:
++
++          a) for `nixos-rebuild` you can add ‘${attrs.name or "«name-missing»"}’ to
++             `nixpkgs.config.permittedInsecurePackages` in the configuration.nix,
++             like so:
++
++               {
++                 nixpkgs.config.permittedInsecurePackages = [
++                   "${attrs.name or "«name-missing»"}"
++                 ];
++               }
++
++          b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
++          ‘${attrs.name or "«name-missing»"}’ to `permittedInsecurePackages` in
++          ~/.config/nixpkgs/config.nix, like so:
++
++               {
++                 permittedInsecurePackages = [
++                   "${attrs.name or "«name-missing»"}"
++                 ];
++               }
++
 +        '';
-+    }) cfg.params;
-+}
++
++
++      throwEvalHelp = { reason , errormsg ? "" }:
++        throw (''
++          Package ‘${attrs.name or "«name-missing»"}’ in ${pos''} ${errormsg}, refusing to evaluate.
++
++          '' + ((builtins.getAttr reason remediation) attrs));
+ 
+       # Check if a derivation is valid, that is whether it passes checks for
+       # e.g brokenness or license.
+@@ -171,6 +217,8 @@ let
+           { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
+         else if !allowBroken && attrs.meta.platforms or null != null && !lib.lists.elem result.system attrs.meta.platforms then
+           { valid = false; reason = "broken"; errormsg = "is not supported on ‘${result.system}’"; }
++        else if !(hasAllowedInsecure attrs) then
++          { valid = false; reason = "insecure"; errormsg = "is marked as insecure"; }
+         else { valid = true; };
+ 
+       outputs' =
