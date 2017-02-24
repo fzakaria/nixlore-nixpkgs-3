@@ -1,27 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linode-cli: init at 1.4.7
-Date: Fri, 24 Feb 2017 18:05:18 +0000
-Message-ID: <23080.rc102997215@nixpkgs.nixlore.dev>
-In-Reply-To: <23080.patch.61668b036a39@nixpkgs.nixlore.dev>
-References: <23080@nixpkgs.nixlore.dev> <23080.patch.61668b036a39@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earlyoom service: init
+Date: Fri, 24 Feb 2017 18:20:30 +0000
+Message-ID: <23135.rc103000260@nixpkgs.nixlore.dev>
+In-Reply-To: <23135.rc102994904@nixpkgs.nixlore.dev>
+References: <23135@nixpkgs.nixlore.dev> <23135.rc102994904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23080#discussion_r102997215
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23135#discussion_r103000260
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/linode-cli/default.nix b/pkgs/tools/virtualization/linode-cli/default.nix
-> @@ -0,0 +1,42 @@
+> diff --git a/pkgs/os-specific/linux/earlyoom/default.nix b/pkgs/os-specific/linux/earlyoom/default.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +  # src = fetchgit {
-> +  #   url = "git://github.com/linode/cli";
-> +  #   rev = "8d475f3ff161b64dbe1aff167897974f92475a3c"; 
-> +  #   sha256 = "1c24c7n3fq9c3yibw1i4zlk3hdcjaqcd5cq4kvvw4hfg2l3w6a21";
-> +  # };
+> +  '';
 > +
-> +  # Has no docs output
-> +  outputs = [ "out" ];
+> +  meta = {
+> +    description = "Early OOM Daemon for Linux";
+> +    homepage    = https://github.com/rfjakob/earlyoom;
+> +    license     = lib.licenses.mit;
+> +    platforms   = lib.platforms.linux;
+> +    maintainers = with lib.maintainers; [ ];
 
-This is the default
+Not for now. But I'll keep an eye on it, if that's ok.
