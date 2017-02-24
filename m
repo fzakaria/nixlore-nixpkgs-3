@@ -1,32 +1,15 @@
-From: "Tanner Doshier" <git@doshitan.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus service: fix basic auth option
-Date: Fri, 24 Feb 2017 19:38:05 +0000
-Message-ID: <23155.patch.b846ce524325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus service: fix basic auth option
+Date: Fri, 24 Feb 2017 19:38:06 +0000
+Message-ID: <23155.c282384567@nixpkgs.nixlore.dev>
 In-Reply-To: <23155@nixpkgs.nixlore.dev>
 References: <23155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23155/commits/b846ce524325f4cfea688b41661e5caea18a2dcf
-X-GitHub-Login: doshitan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23155#issuecomment-282384567
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If some configuration is provided, we need to filter out the `_module` key or
-else it breaks prometheus.
----
- nixos/modules/services/monitoring/prometheus/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index a07445ce167c..cf9deccbffe2 100644
---- a/nixos/modules/services/monitoring/prometheus/default.nix
-+++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -134,6 +134,7 @@ let
-           };
-         });
-         default = null;
-+        apply = x: if x == null then null else _filter x;
-         description = ''
-           Optional http login credentials for metrics scraping.
-         '';
+@doshitan, thanks for your PR! By analyzing the history of the files in this pull request, we identified @benley, @bjornfor and @teh to be potential reviewers.
