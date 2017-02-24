@@ -1,40 +1,36 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/69] firebird: 2.5.6.27020-0 -> 2.5.7.27050-0 for '2.5.7.27050-0' bypass
-Date: Fri, 24 Feb 2017 14:14:29 +0000
-Message-ID: <23149.patch.d2834496fcd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/69] libplist: mark as insecure
+Date: Fri, 24 Feb 2017 14:14:30 +0000
+Message-ID: <23149.patch.e8095982c0d1@nixpkgs.nixlore.dev>
 In-Reply-To: <23149@nixpkgs.nixlore.dev>
 References: <23149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/d2834496fcd9f96a97ec46dffcaf02c0c73cf80b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23149/commits/e8095982c0d17fbb552d7148b49fc6a45f351360
 X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Patches currently available don't seem to apply.
 ---
- pkgs/servers/firebird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libplist/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index 18d8bf5cd195..da54936092b3 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -38,7 +38,7 @@
- */
- 
- stdenv.mkDerivation rec {
--  version = "2.5.6.27020-0";
-+  version = "2.5.7.27050-0";
-   name = "firebird-${version}";
- 
-   # enableParallelBuilding = false; build fails
-@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/firebird/Firebird-${version}.tar.bz2";
--    sha256 = "0887a813wffp44hnc2gmwbc4ylpqw3fh3hz3bf6q3648344a9fdv";
-+    sha256 = "06hp6bq5irqvm3h03s79qjgcc3jsjpq150y9aq7anklx9v4nhfqa";
+diff --git a/pkgs/development/libraries/libplist/default.nix b/pkgs/development/libraries/libplist/default.nix
+index 4de5a23569e8..b98fdbdb470d 100644
+--- a/pkgs/development/libraries/libplist/default.nix
++++ b/pkgs/development/libraries/libplist/default.nix
+@@ -28,5 +28,12 @@ in stdenv.mkDerivation rec {
+     homepage = http://github.com/JonathanBeck/libplist;
+     platforms = stdenv.lib.platforms.all;
+     maintainers = [ stdenv.lib.maintainers.urkud ];
++    knownVulnerabilities = [
++      "CVE-2017-5209: base64decode function in base64.c allows attackers to obtain sensitive information from process memory or cause a denial of service"
++      "CVE-2017-5545: attackers to obtain sensitive information from process memory or cause a denial of service"
++      "CVE-2017-5834: A heap-buffer overflow in parse_dict_node"
++      "CVE-2017-5835: A memory allocation error leading to DoS"
++      "CVE-2017-5836: A type inconsistency in bplist.c"
++    ];
    };
- 
-   hardeningDisable = [ "format" ];
+ }
