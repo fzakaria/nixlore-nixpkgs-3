@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdr: init at 4.2.0
-Date: Fri, 24 Feb 2017 11:00:28 +0000
-Message-ID: <22770.c282264712@nixpkgs.nixlore.dev>
-In-Reply-To: <22770@nixpkgs.nixlore.dev>
-References: <22770@nixpkgs.nixlore.dev>
+Subject: Re: sudo must be owned by uid 0 and have the setuid bit set
+Date: Fri, 24 Feb 2017 11:32:02 +0000
+Message-ID: <22914.c282270623@nixpkgs.nixlore.dev>
+In-Reply-To: <22914@nixpkgs.nixlore.dev>
+References: <22914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22770#issuecomment-282264712
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22914#issuecomment-282270623
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I think this ought to be fine now.
+Let's keep this issue open until the temporary symlink is added so this isn't forgotten.
