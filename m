@@ -1,15 +1,34 @@
-From: "CapSel" <CapSel@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: booting nixos 17.03 image on i686 laptop MSI wind u100 causes segmentation fault in activate
-Date: Sat, 25 Feb 2017 16:57:58 +0000
-Message-ID: <23177.c282496613@nixpkgs.nixlore.dev>
-In-Reply-To: <23177@nixpkgs.nixlore.dev>
-References: <23177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ir.lv2: 1.2.2 -> 1.2.3
+Date: Sat, 25 Feb 2017 17:11:06 +0000
+Message-ID: <23178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23177#issuecomment-282496613
-X-GitHub-Login: CapSel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23178
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same iso boots in virtualbox on i7 laptop.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23178
+base-commit: 8b40d2e305e861c4f18a96af943fa927125b9537
