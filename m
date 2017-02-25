@@ -1,42 +1,57 @@
 From: "Ji-Haeng Huh" <jhhuh.note@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] yasr.meta.mainters is added. yasr's src attribute has changed.
-Date: Sat, 25 Feb 2017 21:34:11 +0000
-Message-ID: <23188.patch.aeed4fbd9bfa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] yasr: synthensizer defaults to eflite
+Date: Sat, 25 Feb 2017 21:34:12 +0000
+Message-ID: <23188.patch.77ee6e406ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <23188@nixpkgs.nixlore.dev>
 References: <23188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188/commits/aeed4fbd9bfaa05949e37f4aaae53aca7e7749b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188/commits/77ee6e406ec17b9da662c49f56f82d39e23e341c
 X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix                      | 1 +
- pkgs/applications/audio/yasr/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+ pkgs/applications/audio/yasr/30_conf | 28 ++++++++++++----------------
+ 1 file changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 07fa9e632eb3..552f273a2cad 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -223,6 +223,7 @@
-   jgeerds = "Jascha Geerds <jascha@jgeerds.name>";
-   jgertm = "Tim Jaeger <jger.tm@gmail.com>";
-   jgillich = "Jakob Gillich <jakob@gillich.me>";
-+  jhhuh = "Ji-Haeng Huh <jhhuh.note@gmail.com>";
-   jirkamarsik = "Jirka Marsik <jiri.marsik89@gmail.com>";
-   joachifm = "Joachim Fasting <joachifm@fastmail.fm>";
-   joamaki = "Jussi Maki <joamaki@gmail.com>";
-diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
-index a2ca909c5aa4..b7399ce5d960 100644
---- a/pkgs/applications/audio/yasr/default.nix
-+++ b/pkgs/applications/audio/yasr/default.nix
-@@ -23,5 +23,6 @@ stdenv.mkDerivation rec {
-     longDescription = "Yasr is a general-purpose console screen reader for GNU/Linux and other Unix-like operating systems.";
-     platforms = stdenv.lib.platforms.unix;
-     license = stdenv.lib.licenses.gpl2;
-+    maintainers = with stdenv.lib.maintainers; [ jhhuh ];
-   };
- }
+diff --git a/pkgs/applications/audio/yasr/30_conf b/pkgs/applications/audio/yasr/30_conf
+index b3cde1236205..98e959f55f31 100644
+--- a/pkgs/applications/audio/yasr/30_conf
++++ b/pkgs/applications/audio/yasr/30_conf
+@@ -1,22 +1,18 @@
+-Index: yasr/yasr.conf
+-===================================================================
+---- yasr.orig/yasr.conf	2008-01-31 14:01:50.000000000 +0100
+-+++ yasr/yasr.conf	2012-01-28 21:43:09.027710410 +0100
+-@@ -55,13 +55,13 @@ cursor tracking=full
+- #synthesizer=doubletalk
+- #synthesizer=bns
+- #synthesizer=apollo
+--synthesizer=emacspeak server
+--#synthesizer=speech dispatcher
+-+#synthesizer=emacspeak server
+-+synthesizer=speech dispatcher
++diff --git a/yasr.conf b/yasr.conf
++index 1e07fc6..72f5922 100644
++--- a/yasr.conf
+++++ b/yasr.conf
++@@ -59,11 +59,11 @@ synthesizer=emacspeak server
++ #synthesizer=speech dispatcher
+  #synthesizer port=S0
+  #synthesizer port=l0
+ -synthesizer port=|/usr/local/bin/eflite
+-+#synthesizer port=|/usr/local/bin/eflite
+++synthesizer port=|eflite
+  # Below line appropriate for Speech Dispatcher in its default configuration
+--#synthesizer port=127.0.0.1:6560
+-+synthesizer port=127.0.0.1:6560
++ #synthesizer port=127.0.0.1:6560
+  key echo=off
+- shell=/bin/bash
++-shell=/bin/bash
+++shell=/bin/sh
+  special=off
++ up and down arrows=speak line
++ DisableKey=6925
