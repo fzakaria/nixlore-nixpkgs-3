@@ -1,33 +1,38 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opusfile: enable on darwin
-Date: Sat, 25 Feb 2017 19:29:06 +0000
-Message-ID: <23185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opusfile: enable on darwin
+Date: Sat, 25 Feb 2017 19:29:07 +0000
+Message-ID: <23185.patch.5af221e6f33c@nixpkgs.nixlore.dev>
+In-Reply-To: <23185@nixpkgs.nixlore.dev>
+References: <23185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23185/commits/5af221e6f33cc2fd727d7936750b8693b35d4484
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes `cmus` on darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] macOS
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/opusfile/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23185
-base-commit: 64cf52ad5591662965afba3ac835dc074de816f2
+diff --git a/pkgs/applications/audio/opusfile/default.nix b/pkgs/applications/audio/opusfile/default.nix
+index f840ba278cfc..8a7ab8889a66 100644
+--- a/pkgs/applications/audio/opusfile/default.nix
++++ b/pkgs/applications/audio/opusfile/default.nix
+@@ -13,11 +13,11 @@ stdenv.mkDerivation rec {
+   patches = [ ./include-multistream.patch ];
+   configureFlags = [ "--disable-examples" ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "High-level API for decoding and seeking in .opus files";
+     homepage = http://www.opus-codec.org/;
+-    license = stdenv.lib.licenses.bsd3;
+-    platforms = stdenv.lib.platforms.linux;
+-    maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
++    license = licenses.bsd3;
++    platforms = platforms.linux ++ platforms.darwin;
++    maintainers = with maintainers; [ fuuzetsu ];
+   };
+ }
