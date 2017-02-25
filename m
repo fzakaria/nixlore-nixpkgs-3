@@ -1,15 +1,35 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.20.5 -> 0.21.0
-Date: Sat, 25 Feb 2017 13:25:43 +0000
-Message-ID: <23079.c282483869@nixpkgs.nixlore.dev>
-In-Reply-To: <23079@nixpkgs.nixlore.dev>
-References: <23079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 0.19.1 -> 0.20.3
+Date: Sat, 25 Feb 2017 13:27:29 +0000
+Message-ID: <23170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23079#issuecomment-282483869
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23170
+X-GitHub-Login: GauthierPLM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately I cannot reproduce the issue, I will report to upstream if I find a machine which can reproduce this issue.
+###### Motivation for this change
+
+Update version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23170
+base-commit: 46e44222d6b656cc9830df0ae38a04c941d56f4b
