@@ -1,12 +1,12 @@
 From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] perlPackages.TestRunPluginColorFileVerdicts: init at 0.0124
-Date: Sat, 25 Feb 2017 00:04:03 +0000
-Message-ID: <23161.patch.416de9233b76@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] perlPackages.TestRunPluginColorSummary: init at 0.0202
+Date: Sat, 25 Feb 2017 00:04:04 +0000
+Message-ID: <23161.patch.6e5097be992a@nixpkgs.nixlore.dev>
 In-Reply-To: <23161@nixpkgs.nixlore.dev>
 References: <23161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23161/commits/416de9233b76e080d5a6f619a633327d7d4123b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23161/commits/6e5097be992a4e955f58b5918d4a349d075d784f
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,26 +17,26 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 17 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index b90a93ca1882..97f079279dbb 100644
+index 97f079279dbb..8c7560bb91eb 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -13200,6 +13200,23 @@ let self = _self // overrides; _self = with self; {
+@@ -13217,6 +13217,23 @@ let self = _self // overrides; _self = with self; {
      };
    };
  
-+  TestRunPluginColorFileVerdicts = buildPerlPackage rec {
-+    name = "Test-Run-Plugin-ColorFileVerdicts-0.0124";
++  TestRunPluginColorSummary = buildPerlModule rec {
++    name = "Test-Run-Plugin-ColorSummary-0.0202";
 +    src = fetchurl {
 +      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
-+      sha256 = "0418f03abe241f5a3c2a2ab3dd2679d11eee42c9e1f5b5a6ea80d9e238374302";
++      sha256 = "ea4fb6768c4f6645cedf87d9b7c6baf97364ebc6f4171e4dd5f68939fb2bdd3a";
 +    };
 +    buildInputs = [ ModuleBuild ];
-+    propagatedBuildInputs = [ MROCompat Moose TestRun TestRunCmdLine ]  moreInputs;
++    propagatedBuildInputs = [ TestRun TestRunCmdLine ]  moreInputs;
 +    moreInputs = [ TestTrap ]; # Added because tests were failing without it
 +    doCheck=true;
 +    meta = {
 +      homepage = http://web-cpan.shlomifish.org/modules/Test-Run/;
-+      description = "Make the file verdict ("ok", "NOT OK")";
++      description = "A Test::Run plugin that";
 +      license = stdenv.lib.licenses.mit;
 +    };
 +  };
