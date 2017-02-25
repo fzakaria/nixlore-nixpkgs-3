@@ -1,15 +1,35 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 7.53.0 -> 7.53.1 (staging)
-Date: Sat, 25 Feb 2017 14:07:16 +0000
-Message-ID: <23171.c282486081@nixpkgs.nixlore.dev>
-In-Reply-To: <23171@nixpkgs.nixlore.dev>
-References: <23171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Cloudinit test
+Date: Sat, 25 Feb 2017 14:40:32 +0000
+Message-ID: <23173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23171#issuecomment-282486081
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23173
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This depends on `findutils`, which seems to be broken in `staging`(?) Its build tries to create `/var`, which is not permitted. Since the build works for me on master, I think `staging` just needs a merge from `master`.
+###### Motivation for this change
+To test the cloudinit services.
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23173
+base-commit: 81319583bc5e12e7d9e10d2bfd005914cd717598
