@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.20.5 -> 0.21.0
-Date: Sat, 25 Feb 2017 11:04:38 +0000
-Message-ID: <23079.c282476931@nixpkgs.nixlore.dev>
-In-Reply-To: <23079@nixpkgs.nixlore.dev>
-References: <23079@nixpkgs.nixlore.dev>
+Subject: Re: initrd lacks crypto module?
+Date: Sat, 25 Feb 2017 11:31:08 +0000
+Message-ID: <23166.c282478185@nixpkgs.nixlore.dev>
+In-Reply-To: <23166@nixpkgs.nixlore.dev>
+References: <23166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23079#issuecomment-282476931
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23166#issuecomment-282478185
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got it to pass now, but I'm not sure how stable this will be on hydra.
+I didn't change the kernel config when I added 4.10 and don't know why this issue might be happening, but I am currently debugging an issue where my laptop freezes on resume in 4.10 but not 4.9 :grinning:
