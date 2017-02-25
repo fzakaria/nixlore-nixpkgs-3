@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "alexvorobiev" <alexvorobiev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 5.5 -> 5.6
-Date: Sat, 25 Feb 2017 20:26:47 +0000
-Message-ID: <23187.c282510027@nixpkgs.nixlore.dev>
-In-Reply-To: <23187@nixpkgs.nixlore.dev>
-References: <23187@nixpkgs.nixlore.dev>
+Subject: Re: emacs coredumps after update
+Date: Sat, 25 Feb 2017 20:59:47 +0000
+Message-ID: <23160.c282512012@nixpkgs.nixlore.dev>
+In-Reply-To: <23160@nixpkgs.nixlore.dev>
+References: <23160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23187#issuecomment-282510027
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23160#issuecomment-282512012
+X-GitHub-Login: alexvorobiev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fps, @cillianderoiste and @MarcWeber to be potential reviewers.
+I wonder if it is caused by the switch to Gtk3 in https://github.com/NixOS/nixpkgs/commit/bc6b91710033bfcda7f98d9baf4118db938fd2d7
