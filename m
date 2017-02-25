@@ -1,34 +1,15 @@
 From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] yasr: init at 0.6.9
-Date: Sat, 25 Feb 2017 21:34:08 +0000
-Message-ID: <23188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Merge pull request #1 from NixOS/master
+Date: Sat, 25 Feb 2017 21:34:09 +0000
+Message-ID: <23188.patch.5bf5bdec1079@nixpkgs.nixlore.dev>
+In-Reply-To: <23188@nixpkgs.nixlore.dev>
+References: <23188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188/commits/5bf5bdec10799eadffb8d1e2995f279628a09b7f
 X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding a new package (yasr-0.6.9). It is to make NixOS more accessible for visually impaired people.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23188
-base-commit: 77064ceb35d01440020d5f543c15762557154885
+[nixlore: commit 5bf5bdec10799eadffb8d1e2995f279628a09b7f is a merge and has no patch of its own.]
