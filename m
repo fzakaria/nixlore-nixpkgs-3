@@ -1,44 +1,59 @@
 From: "AndersonTorres" <torres.anderson.85@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/20] perlPackages.TaskFreecellSolverTesting: init at v0.0.10
-Date: Sat, 25 Feb 2017 00:04:08 +0000
-Message-ID: <23161.patch.f62f94e19ff1@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/20] freecell-solver: 3.26.0 -> 4.8.0
+Date: Sat, 25 Feb 2017 00:04:09 +0000
+Message-ID: <23161.patch.a20dd466893a@nixpkgs.nixlore.dev>
 In-Reply-To: <23161@nixpkgs.nixlore.dev>
 References: <23161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23161/commits/f62f94e19ff1274fb3efd3bd4e7dea751d4a739c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23161/commits/a20dd466893abd0b9c7d9f56007d30dcc01798b3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/games/freecell-solver/default.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4b607c1501c4..075c5d0c2bc0 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12193,6 +12193,21 @@ let self = _self // overrides; _self = with self; {
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-   };
-+ 
-+  TaskFreecellSolverTesting = buildPerlModule rec {
-+    name = "Task-FreecellSolver-Testing-v0.0.10";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/S/SH/SHLOMIF/${name}.tar.gz";
-+      sha256 = "ce8960c0250a9947ae5b4485e8a3e807bb2d87b1120096464b3d2247d2c194ff";
-+    };
-+    buildInputs = [ ModuleBuild perl ];
-+    propagatedBuildInputs = [ EnvPath FileWhich GamesSolitaireVerify Inline InlineC ListMoreUtils Moo MooX PathTiny StringShellQuote TaskTestRunAllPlugins TemplateToolkit TestDataSplit TestDifferences TestPerlTidy TestRunPluginTrimDisplayedFilenames TestRunValgrind TestTrailingSpace YAMLLibYAML ];
-+    meta = {
-+      homepage = http://metacpan.org/release/Task-FreecellSolver-Testing;
-+      description = "Install the CPAN dependencies of the Freecell Solver test suite";
-+      license = stdenv.lib.licenses.mit;
-+    };
-+  };
+diff --git a/pkgs/games/freecell-solver/default.nix b/pkgs/games/freecell-solver/default.nix
+index de245913861f..466cfda7c4a5 100644
+--- a/pkgs/games/freecell-solver/default.nix
++++ b/pkgs/games/freecell-solver/default.nix
+@@ -1,19 +1,22 @@
+-{ stdenv, fetchurl, pkgconfig, cmake, perl, gmp, libtap, perlPackages }:
++{ stdenv, fetchurl, pkgconfig, cmake
++, perl, gmp, libtap, gperf
++, perlPackages, python3Packages }:
  
-   TaskPlack = buildPerlModule rec {
-     name = "Task-Plack-0.28";
+ with stdenv.lib;
+ stdenv.mkDerivation rec{
+ 
+   name = "freecell-solver-${version}";
+-  version = "3.26.0";
++  version = "4.8.0";
+ 
+   src = fetchurl {
+-    url = "http://fc-solve.shlomifish.org/downloads/fc-solve/${name}.tar.bz2";
+-    sha256 = "0pm6xk4fmwgzva70qxb0pqymdfvpasnvqiwwmm8hpx7g37y11wqk";
++    url = "http://fc-solve.shlomifish.org/downloads/fc-solve/${name}.tar.xz";
++    sha256 = "0274l1p71ps222i62whqfkg80fcc8m4w2hmpbrbbd5gh8kfpman3";
+   };
+ 
+-  buildInputs = [ pkgconfig cmake perl gmp libtap
++  buildInputs = [ pkgconfig cmake perl gmp libtap gperf
+     perlPackages.TemplateToolkit perlPackages.StringShellQuote
+-    perlPackages.GamesSolitaireVerify ];
++    perlPackages.GamesSolitaireVerify perlPackages.TaskFreecellSolverTesting
++    python3Packages.python python3Packages.random2 ];
+ 
+   meta = {
+     description = "A FreeCell automatic solver";
+@@ -26,6 +29,6 @@ stdenv.mkDerivation rec{
+     homepage = http://fc-solve.shlomifish.org/;
+     license = licenses.mit;
+     maintainers = [ maintainers.AndersonTorres ];
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = platforms.unix;
+   };
+ }
