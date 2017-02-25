@@ -1,31 +1,34 @@
-From: "Ji-Haeng Huh" <jhhuh.note@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] yasr: source url in terms of name and version
-Date: Sat, 25 Feb 2017 21:34:13 +0000
-Message-ID: <23188.patch.851422c9779d@nixpkgs.nixlore.dev>
-In-Reply-To: <23188@nixpkgs.nixlore.dev>
-References: <23188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: disable drmSupport on darwin
+Date: Sat, 25 Feb 2017 21:35:21 +0000
+Message-ID: <23189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188/commits/851422c9779d583b0b7357c07c3eeff3ad5ca9f5
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23189
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/yasr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
-index b7399ce5d960..b700cc0bd83d 100644
---- a/pkgs/applications/audio/yasr/default.nix
-+++ b/pkgs/applications/audio/yasr/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
-   version = "0.6.9";
-   
-   src = fetchurl {
--    url = "https://sourceforge.net/projects/yasr/files/yasr/0.6.9/yasr-0.6.9.tar.gz";
-+    url = "https://sourceforge.net/projects/yasr/files/yasr/${version}/${name}.tar.gz";
-     sha256 = "1prv9r9y6jb5ga5578ldiw507fa414m60xhlvjl29278p3x7rwa1";
-   };
-   
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23189
+base-commit: 77064ceb35d01440020d5f543c15762557154885
