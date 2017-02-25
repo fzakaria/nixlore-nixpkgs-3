@@ -1,106 +1,57 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Update Qt and KDE documentation
-Date: Sat, 25 Feb 2017 17:27:46 +0000
-Message-ID: <23180.patch.eed63cacf618@nixpkgs.nixlore.dev>
-In-Reply-To: <23180@nixpkgs.nixlore.dev>
-References: <23180@nixpkgs.nixlore.dev>
+Subject: [RFC] Modularize the firewall and nixify the rules
+Date: Sat, 25 Feb 2017 17:30:24 +0000
+Message-ID: <23181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23180/commits/eed63cacf6187888e3cec814c658f2973a78a32f
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23181
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Describe the new `libsForQt5.callPackage` interface
-- Emphasize that Qt dependencies must be imported unqualified
-- Describe the new `kdeWrapper` wrapper generator
----
- doc/languages-frameworks/qt.xml | 62 +++++++--------------------------
- 1 file changed, 13 insertions(+), 49 deletions(-)
+**tl;dr** - The goal is to have a basic `firewall` module with nixified rules and provide back-end modules like `iptables` and `nftables` that can implement the rules from the `firewall` module or be used on their own (for extended functionality). While thinking of a new design we should try to solve as much current problems as possible and consider as many use-cases as possible.
 
-diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-index 093c33c25a17..b6c8f0e899e6 100644
---- a/doc/languages-frameworks/qt.xml
-+++ b/doc/languages-frameworks/qt.xml
-@@ -2,67 +2,31 @@
-          xmlns:xlink="http://www.w3.org/1999/xlink"
-          xml:id="sec-language-qt">
- 
--<title>Qt</title>
-+<title>Qt and KDE</title>
- 
--<para>The information in this section applies to Qt 5.5 and later.</para>
--
--<para>Qt is an application development toolkit for C++. Although it is
--not a distinct programming language, there are special considerations
--for packaging Qt-based programs and libraries. A small set of tools
--and conventions has grown out of these considerations.</para>
-+<para>Qt is a comprehensive desktop and mobile application development toolkit for C++. Legacy support is available for Qt 3 and Qt 4, but all current development uses Qt 5. The Qt 5 packages in Nixpkgs are updated frequently to take advantage of new features, but older versions are typically retained to support packages that may not be compatible with the latest version. When packaging applications and libraries for Nixpkgs, it is important to ensure that compatible versions of Qt 5 are used throughout; this consideration motivates the tools described below.</para>
- 
- <section xml:id="ssec-qt-libraries"><title>Libraries</title>
- 
--<para>Packages that provide libraries should be listed in
--<varname>qt5LibsFun</varname> so that the library is built with each
--Qt version. A set of packages is provided for each version of Qt; for
--example, <varname>qt5Libs</varname> always provides libraries built
--with the latest version, <varname>qt55Libs</varname> provides
--libraries built with Qt 5.5, and so on. To avoid version conflicts, no
--top-level attributes are created for these packages.</para>
-+<para>Libraries that depend on Qt 5 should be built with each available version to avoid linking a dependent package against incompatible versions of Qt 5. (Although Qt 5 maintains backward ABI compatibility, linking against multiple versions at once is generally not possible; at best it will lead to runtime faults.) Packages that provide libraries should be added to the top-level function <varname>mkLibsForQt5</varname>, which is used to build a set of libraries for every Qt 5 version. The <varname>callPackage</varname> provided in this scope will ensure that only one Qt version will be used throughout the dependency tree. Dependencies should be imported unqualified, i.e. <literal>qtbase</literal> not <literal>qt5.qtbase</literal>, so that <varname>callPackage</varname> can do its work. <emphasis>Do not</emphasis> import a package set such as <literal>qt5</literal> or <literal>libsForQt5</literal> into your package; although it may work fine in the moment, it could well break at the next Qt update.</para>
-+
-+<para>If a library does not support a particular version of Qt 5, it is best to mark it as broken by setting its <literal>meta.broken</literal> attribute. A package may be marked broken for certain versions by testing the <literal>qtbase.version</literal> attribute, which will always give the current Qt 5 version.</para>
- 
- </section>
- 
--<section xml:id="ssec-qt-programs"><title>Programs</title>
--
--<para>Application packages do not need to be built with every Qt
--version. To ensure consistency between the package's dependencies,
--call the package with <literal>qt5Libs.callPackage</literal> instead
--of the usual <literal>callPackage</literal>. An older version may be
--selected in case of incompatibility. For example, to build with Qt
--5.5, call the package with
--<literal>qt55Libs.callPackage</literal>.</para>
--
--<para>Several environment variables must be set at runtime for Qt
--applications to function correctly, including:</para>
--
--<itemizedlist>
--  <listitem><para><envar>QT_PLUGIN_PATH</envar></para></listitem>
--  <listitem><para><envar>QML_IMPORT_PATH</envar></para></listitem>
--  <listitem><para><envar>QML2_IMPORT_PATH</envar></para></listitem>
--  <listitem><para><envar>XDG_DATA_DIRS</envar></para></listitem>
--</itemizedlist>
--
--<para>To ensure that these are set correctly, the program must be wrapped by
--invoking <literal>wrapQtProgram <replaceable>program</replaceable></literal>
--during installation (for example, during
--<literal>fixupPhase</literal>). <literal>wrapQtProgram</literal>
--accepts the same options as <literal>makeWrapper</literal>.
--</para>
-+<section xml:id="ssec-qt-applications"><title>Applications</title>
-+
-+<para>Applications generally do not need to be built with every Qt version because they do not provide any libraries for dependent packages to link against. The primary consideration is merely ensuring that the application itself and its dependencies are linked against only one version of Qt. To call your application expression, use <literal>libsForQt5.callPackage</literal> instead of <literal>callPackage</literal>. Dependencies should be imported unqualified, i.e. <literal>qtbase</literal> not <literal>qt5.qtbase</literal>. <emphasis>Do not</emphasis> import a package set such as <literal>qt5</literal> or <literal>libsForQt5</literal> into your package; although it may work fine in the moment, it could well break at the next Qt update.</para>
-+
-+<para>It is generally best to build an application package against the <varname>libsForQt5</varname> library set. In case a package does not build with the latest Qt version, it is possible to pick a set pinned to a particular version, e.g. <varname>libsForQt55</varname> for Qt 5.5, if that is the latest version the package supports.</para>
-+
-+<para>Qt-based applications require that several paths be set at runtime. This is accomplished by wrapping the provided executables in a package with <literal>wrapQtProgram</literal> or <literal>makeQtWrapper</literal> during the <literal>postFixup</literal> phase. To use the wrapper generators, add <literal>makeQtWrapper</literal> to <literal>nativeBuildInputs</literal>. The wrapper generators support the same options as <literal>wrapProgram</literal> and <literal>makeWrapper</literal> respectively. It is usually only necessary to generate wrappers for programs intended to be invoked by the user.</para>
- 
- </section>
- 
- <section xml:id="ssec-qt-kde"><title>KDE</title>
- 
--<para>Many of the considerations above also apply to KDE packages,
--especially the need to set the correct environment variables at
--runtime. To ensure that this is done, invoke <literal>wrapKDEProgram
--<replaceable>program</replaceable></literal> during
--installation. <literal>wrapKDEProgram</literal> also generates a
--<literal>ksycoca</literal> database so that required data and services
--can be found. Like its Qt counterpart,
--<literal>wrapKDEProgram</literal> accepts the same options as
--<literal>makeWrapper</literal>.</para>
-+<para>The KDE Frameworks are a set of libraries for Qt 5 which form the basis of the Plasma desktop environment and the KDE Applications suite. Packaging a Frameworks-based library does not require any steps beyond those described above for general Qt-based libraries. Frameworks-based applications should not use <literal>makeQtWrapper</literal>; instead, use <literal>kdeWrapper</literal> to create the necessary wrappers: <literal>kdeWrapper { unwrapped = <replaceable>expr</replaceable>; targets = <replaceable>exes</replaceable>; }</literal>, where <replaceable>expr</replaceable> is the un-wrapped package expression and <replaceable>exes</replaceable> is a list of strings giving the relative paths to programs in the package which should be wrapped.</para>
- 
- </section>
- 
+---
+
+## Issue description
+
+**Note**: *Consider this an early preview, I haven't yet to read through all issues/PRs again. Feel free to come back later if you don't want to actively participate in the discussion.*
+
+Currently we have one module `services.networking.firewall` that does all the work. The complete module is based around `iptables` and limited in functionality.
+
+Imho we might have to rethink this in order to allow more complex setups without disabling the firewall and managing it manually (by using systemd services or nix hacks).
+
+Currently there are the multiple ways to configure a firewall on a GNU/Linux system, the most known solutions are probably:
+- `iptables` (the current "default")
+- `nftables` (the successor of iptables)
+- `ufw` (uncomplicated firewall, based on iptables)
+- There are multiple console and GUI frontends for iptables (a list can e.g. be fond on the [Arch-Wiki](https://wiki.archlinux.org/index.php/firewalls))
+
+This list can change (and most likely will at some point). Even only both `iptables` and `nftables` would probably unnecessarily complicate the `firewall` module. It would therefore probably be a good idea to write a generic `firewall` module (which would require nixifying (basic) firewall rules) and having separate "extension" modules (like `iptables` and `nftables`) that can provide back-ends for implementing the rules from the `firewall` module. That way we only have to specify our firewall rules only once and a user can use an option to choose between the different back-ends. Since different back-ends can provide different functionality/extensions we should probably make sure that a user can simply disable the `firewall` module and e.g. use the `nftables` module directly.
+
+Currently we also have the problem that we can't control the complete firewall because some other "things" (official modules like `virtualisation.xen-dom0`, user/custom modules(?), programs, etc.) are directly interacting with the firewall. Imho we should try to solve this by making an announcement on nix-dev and ask everyone to check whether their modules/programs require this and if we could solve this (e.g. by printing warnings/errors when a user is using an incompatible program/module together with `networking.firewall.enable = true` or by using the `firewall` module instead of the direct interaction.
+
+Also there are some use cases which we're not covering ATM like providing a script for `iptables-restore` or preserving the firewall state (i.e. saving the rules via `iptables-save`) before shutting down.
+
+Please let me know what you think, I would be grateful for any feedback :smile:
+Feel free to point out anything I missed, let me know if you disagree with something, add suggestions/questions, etc.
+It might be a good idea to quote parts of this when relevant because this is a pretty complex topic (imho) and I might have to heavily edit this text (it would probably make sense to use something like Etherpad - feel free to create one or provide other suggestions).
+
+## Related
+
+### PRs
+
+- [Finer-grained firewall: allow specific hosts, in particular to SSH](https://github.com/NixOS/nixpkgs/pull/22586)
+- [Firewall: Add support for arbitrary rules for input, output and forward](https://github.com/NixOS/nixpkgs/pull/12940)
+- [nftables module: Add new module for nftables firewall settings](https://github.com/NixOS/nixpkgs/pull/18842)
+
+### Issues
+
+- [NixOS Firewall should automatically allow ports for enabled services.](https://github.com/NixOS/nixpkgs/issues/19504)
+- [nixos/{firewall,nat}: Standardize around an iptables-restore / nftables solution](https://github.com/NixOS/nixpkgs/issues/4155)
+- [for nixos-rebuild, old value of firewall.extraStopCommands should be used.](https://github.com/NixOS/nixpkgs/issues/11966)
+- [Create a "high security" profile](https://github.com/NixOS/nixpkgs/issues/20161)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23181
