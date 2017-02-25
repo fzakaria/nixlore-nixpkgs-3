@@ -1,37 +1,49 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Update Cura
-Date: Sat, 25 Feb 2017 22:11:16 +0000
-Message-ID: <23191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python.pkgs.enum-compat: init at 0.0.2
+Date: Sat, 25 Feb 2017 22:11:17 +0000
+Message-ID: <23191.patch.834471985e90@nixpkgs.nixlore.dev>
+In-Reply-To: <23191@nixpkgs.nixlore.dev>
+References: <23191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23191/commits/834471985e907911f2c5764df1c24bccea4aa954
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New versions of Cura and CuraEngine. Old versions are retained because they are quite different and needed for some printers.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-cc @the-kenny -- I haven't added you to maintainers of new Cura -- one can call it another application because of all the differences. If you wish I can add you there.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23191
-base-commit: 8aa73bbf55884d2a94db0e54aa5ceb92a513371b
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cb6fee5977db..ec6477723cee 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10986,6 +10986,26 @@ in {
+     };
+   };
+ 
++  enum-compat = buildPythonPackage rec {
++    pname = "enum-compat";
++    version = "0.0.2";
++    name = "${pname}-${version}";
++
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "14j1i963jic2vncbf9k5nq1vvv8pw2zsg7yvwhm7d9c6h7qyz74k";
++    };
++
++    propagatedBuildInputs = with self; [ enum34 ];
++
++    meta = {
++      homepage = "https://github.com/jstasiak/enum-compat";
++      description = "enum/enum34 compatibility package";
++      license = licenses.mit;
++      maintainers = with maintainers; [ abbradar ];
++    };
++  };
++
+   enum34 = if pythonAtLeast "3.4" then null else buildPythonPackage rec {
+     pname = "enum34";
+     version = "1.1.6";
