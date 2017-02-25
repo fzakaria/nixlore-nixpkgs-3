@@ -1,74 +1,76 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python.pkgs.libarcus: init at 2.4.0
-Date: Sat, 25 Feb 2017 22:11:19 +0000
-Message-ID: <23191.patch.e3a6a1fc0e08@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python.pkgs.uranium: init at 2.4.0
+Date: Sat, 25 Feb 2017 22:11:20 +0000
+Message-ID: <23191.patch.868794010fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <23191@nixpkgs.nixlore.dev>
 References: <23191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23191/commits/e3a6a1fc0e0888afe47ed9f1038c3a4c4c64de01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23191/commits/868794010fb1d8295d6b83561f3c6d489d5ed818
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/libarcus/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 +++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/libarcus/default.nix
+ .../python-modules/uranium/default.nix        | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uranium/default.nix
 
-diff --git a/pkgs/development/python-modules/libarcus/default.nix b/pkgs/development/python-modules/libarcus/default.nix
+diff --git a/pkgs/development/python-modules/uranium/default.nix b/pkgs/development/python-modules/uranium/default.nix
 new file mode 100644
-index 000000000000..cae6ac62e1e6
+index 000000000000..bce88635d3c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/libarcus/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, lib, fetchFromGitHub, python, cmake, sip, protobuf }:
++++ b/pkgs/development/python-modules/uranium/default.nix
+@@ -0,0 +1,37 @@
++{ stdenv, lib, fetchFromGitHub, python, cmake, pyqt5, numpy, scipy, libarcus }:
 +
-+if lib.versionOlder python.version "3.4.0"
-+then throw "libArcus not supported for interpreter ${python.executable}"
++if lib.versionOlder python.version "3.5.0"
++then throw "Uranium not supported for interpreter ${python.executable}"
 +else
 +
 +stdenv.mkDerivation rec {
-+  name = "libarcus-${version}";
++  name = "uranium-${version}";
 +  version = "2.4.0";
 +  
 +  src = fetchFromGitHub {
 +    owner = "Ultimaker";
-+    repo = "libArcus";
++    repo = "Uranium";
 +    rev = version;
-+    sha256 = "07lf5d42pnx0h9lgldplfdj142rbcsxx23njdblnq04di7a4937h";
++    sha256 = "1jpl0ryk8xdppillk5wzr2415n50cpa09shn1xqj6y96fg22l2il";
 +  };
 +  
-+  propagatedBuildInputs = [ sip protobuf ];
++  buildInputs = [ python ];
++  propagatedBuildInputs = [ pyqt5 numpy scipy libarcus ];
 +  nativeBuildInputs = [ cmake ];
 +
 +  postPatch = ''
-+    # To workaround buggy SIP detection which overrides PYTHONPATH
-+    sed -i '/SET(ENV{PYTHONPATH}/d' cmake/FindSIP.cmake
++    sed -i 's,/python''${PYTHON_VERSION_MAJOR}/dist-packages,/python''${PYTHON_VERSION_MAJOR}.''${PYTHON_VERSION_MINOR}/site-packages,g' CMakeLists.txt
++    sed -i \
++     -e "s,Resources.addSearchPath(os.path.join(os.path.abspath(os.path.dirname(__file__)).*,Resources.addSearchPath(\"$out/share/uranium/resources\")," \
++     -e "s,self._plugin_registry.addPluginLocation(os.path.join(os.path.abspath(os.path.dirname(__file__)).*,self._plugin_registry.addPluginLocation(\"$out/lib/uranium/plugins\")," \
++     UM/Application.py
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    description = "Communication library between internal components for Ultimaker software";
-+    homepage = "https://github.com/Ultimaker/libArcus";
++    description = "A Python framework for building Desktop applications";
++    homepage = "https://github.com/Ultimaker/Uranium";
 +    license = licenses.agpl3;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ abbradar ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1662b1c5b241..1c02e12a44e2 100644
+index 1c02e12a44e2..d9ec862146c0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -28149,6 +28149,10 @@ EOF
-     inherit (pkgs) libasyncns pkgconfig;
+@@ -32010,6 +32010,8 @@ EOF
+     };
    };
  
-+  libarcus = callPackage ../development/python-modules/libarcus {
-+    protobuf = self.protobuf3_0;
-+  };
++  uranium = callPackage ../development/python-modules/uranium { };
 +
-   pybrowserid = buildPythonPackage rec {
-     name = "PyBrowserID-${version}";
-     version = "0.9.2";
+   urlscan = callPackage ../applications/misc/urlscan { };
+ 
+   vine = buildPythonPackage rec {
