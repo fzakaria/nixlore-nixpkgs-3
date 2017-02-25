@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Allow_directories_with_a_default.nix_to_be_impo?= =?utf-8?q?rted_as_an_overlay._Cl=E2=80=A6?=
-Date: Sat, 25 Feb 2017 01:32:06 +0000
-Message-ID: <23102.merged.1487986326@nixpkgs.nixlore.dev>
-In-Reply-To: <23102@nixpkgs.nixlore.dev>
-References: <23102@nixpkgs.nixlore.dev>
+Subject: Re: remmina crashes after it loads and another action taken
+Date: Sat, 25 Feb 2017 04:59:38 +0000
+Message-ID: <23086.c282460409@nixpkgs.nixlore.dev>
+In-Reply-To: <23086@nixpkgs.nixlore.dev>
+References: <23086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23102
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23086#issuecomment-282460409
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a524cf66246212fb2e6d96ee57a65c911d8860e.
+I'm not able to reproduce this when rebuilding against master.
