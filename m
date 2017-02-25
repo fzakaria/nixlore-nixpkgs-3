@@ -1,27 +1,28 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to mount a USB-connected Android device
-Date: Sat, 25 Feb 2017 23:02:00 +0000
-Message-ID: <23186.c282518968@nixpkgs.nixlore.dev>
-In-Reply-To: <23186@nixpkgs.nixlore.dev>
-References: <23186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yasr: init at 0.6.9
+Date: Sat, 25 Feb 2017 23:02:28 +0000
+Message-ID: <23188.rc103090838@nixpkgs.nixlore.dev>
+In-Reply-To: <23188.patch.77ee6e406ec1@nixpkgs.nixlore.dev>
+References: <23188@nixpkgs.nixlore.dev> <23188.patch.77ee6e406ec1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23186#issuecomment-282518968
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188#discussion_r103090838
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a whole lot of
+> diff --git a/pkgs/applications/audio/yasr/30_conf b/pkgs/applications/audio/yasr/30_conf
+> @@ -0,0 +1,22 @@
+> [...]
+> +@@ -55,13 +55,13 @@ cursor tracking=full
+> + #synthesizer=doubletalk
+> + #synthesizer=bns
+> + #synthesizer=apollo
+> +-synthesizer=emacspeak server
+> +-#synthesizer=speech dispatcher
+> ++#synthesizer=emacspeak server
+> ++synthesizer=speech dispatcher
 
-    detect failed: no MTP devices found
-
-Normally when I plug my phone into a computer (e.g. an Ubuntu machine), I get this notification
-
-![screenshot_20170225-175741](https://cloud.githubusercontent.com/assets/399718/23335470/3f4dec5a-fb84-11e6-8d7e-0ebdb2161597.png)
-
-And then when I tap that, Android gives me some options, and one of them is enabling MTP.
-
-With NixOS I get no such notification.
-
-Can we make *that* happen?
+does these configuration changes also make sense for Nixos? Is `speech` to be preferred over `emacspeak`?
+ At least the `shell=/bin/bash` should be `shell=/bin/sh` (sh is symlink to bash)
