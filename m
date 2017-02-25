@@ -1,29 +1,15 @@
 From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go: Adding a derivation for the 1.8 Go compiler
-Date: Sat, 25 Feb 2017 19:10:41 +0000
-Message-ID: <23122.rc103085867@nixpkgs.nixlore.dev>
-In-Reply-To: <23122.rc103085058@nixpkgs.nixlore.dev>
-References: <23122@nixpkgs.nixlore.dev> <23122.rc103085058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kde5: add hack font dependency
+Date: Sat, 25 Feb 2017 19:12:24 +0000
+Message-ID: <23169.c282505485@nixpkgs.nixlore.dev>
+In-Reply-To: <23169@nixpkgs.nixlore.dev>
+References: <23169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23122#discussion_r103085867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23169#issuecomment-282505485
 X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.8.nix b/pkgs/development/compilers/go/1.8.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +  buildInputs = [ pcre ]
-> +    ++ optionals stdenv.isLinux [ stdenv.glibc.out stdenv.glibc.static ];
-> +  propagatedBuildInputs = optionals stdenv.isDarwin [ Security Foundation ];
-> +
-> +  hardeningDisable = [ "all" ];
-> +
-> +  preCheck = ''
-> +    export TZ=UTC
-
-Ah! I hadn't realized that, adding now.
-
-CC: @copumpkin
+Thanks for adding this, I also use `hack` and had it manually configured.
