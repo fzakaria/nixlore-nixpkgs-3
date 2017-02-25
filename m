@@ -1,17 +1,15 @@
-From: "skx" <skx@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] nixos-version: Add lsb_release compatibility
-Date: Sat, 25 Feb 2017 15:47:26 +0000
-Message-ID: <23175.c282492116@nixpkgs.nixlore.dev>
-In-Reply-To: <23175@nixpkgs.nixlore.dev>
-References: <23175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystal: 0.20.5 -> 0.21.0
+Date: Sat, 25 Feb 2017 16:08:07 +0000
+Message-ID: <23150.c282493439@nixpkgs.nixlore.dev>
+In-Reply-To: <23150@nixpkgs.nixlore.dev>
+References: <23150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23175#issuecomment-282492116
-X-GitHub-Login: skx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23150#issuecomment-282493439
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The script is based on this great public-domain Gist from @skx (thanks 😄 - I hope it's ok that I mention you).
-
-No objection here; I'm not following NixOS but if that old script was remotely useful then I'm glad I shared it.
+I made the hashes using `nix-prefetch-url`, so that might be why.
