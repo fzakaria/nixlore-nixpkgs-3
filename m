@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Plugins
-Date: Sat, 25 Feb 2017 14:05:44 +0000
-Message-ID: <23172.c282485992@nixpkgs.nixlore.dev>
+Date: Sat, 25 Feb 2017 14:06:35 +0000
+Message-ID: <23172.merged.1488031595@nixpkgs.nixlore.dev>
 In-Reply-To: <23172@nixpkgs.nixlore.dev>
 References: <23172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23172#issuecomment-282485992
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23172
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@symphorien, thanks for your PR! By analyzing the history of the files in this pull request, we identified @jagajaga, @garbas and @MarcWeber to be potential reviewers.
+Merged into master as 4610fc9310947cfea56c9150a1e10d6cac79fa82.
