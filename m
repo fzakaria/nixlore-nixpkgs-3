@@ -1,31 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ir.lv2: 1.2.2 -> 1.2.3
-Date: Sat, 25 Feb 2017 23:12:51 +0000
-Message-ID: <23178.rc103091053@nixpkgs.nixlore.dev>
-In-Reply-To: <23178.patch.53dea6910b49@nixpkgs.nixlore.dev>
-References: <23178@nixpkgs.nixlore.dev> <23178.patch.53dea6910b49@nixpkgs.nixlore.dev>
+Subject: urxvtd service doesn't work first time
+Date: Sat, 25 Feb 2017 23:22:26 +0000
+Message-ID: <23193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23178#discussion_r103091053
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23193
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ir.lv2/default.nix b/pkgs/applications/audio/ir.lv2/default.nix
-> @@ -1,15 +1,15 @@
-> [...]
-> +    url = "https://github.com/tomszilagyi/ir.lv2/archive/${version}.tar.gz";
-> +    sha256 = "133pfzs82dd60pnxk99ig3dwwkczir2w55zcflkhs8kw10p34m99";
->    };
->  
-> -  buildInputs = [ fftw gtk lv2 libsamplerate libsndfile pkgconfig zita-convolver ];
-> +  buildInputs = [ fftw gtk2 lv2 libsamplerate libsndfile pkgconfig zita-convolver ];
->  
->    buildPhase = ''
+## Issue description
+With the urxvtd service enabled on NixOS, the first instance of `urxvtc` does not display anything, but keeps running. All following instances work as expected. This differs from the behaviour of not enabling the urxvtd service and just running `urxvtd` manually, where everything works as expected.
 
-I would use postBuild instead:
 
-```
-postBuild = "make convert4chan"
-```
+### Steps to reproduce
+Set `services.urxvtd.enable = true;`. Reboot and log in. Open a non-urxvt terminal and run `urxvtc` from it.
+
+I'm running on XFCE with XMonad, and the problem has been reproduced on plain XMonad.
+
+
+## Technical details
+
+* System: 17.03.git.183eeb3 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: "17.03.git.183eeb3c0f"
+
+----
+
+/cc @siddharthist @rnhmjoj
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23193
