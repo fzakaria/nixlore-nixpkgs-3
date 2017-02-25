@@ -1,25 +1,21 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] VIM: module
-Date: Sat, 25 Feb 2017 17:13:57 +0000
-Message-ID: <23089.rc103083153@nixpkgs.nixlore.dev>
-In-Reply-To: <23089.rc103073431@nixpkgs.nixlore.dev>
-References: <23089@nixpkgs.nixlore.dev> <23089.rc103073431@nixpkgs.nixlore.dev>
+Subject: Re: initrd lacks crypto module?
+Date: Sat, 25 Feb 2017 17:17:11 +0000
+Message-ID: <23166.c282497834@nixpkgs.nixlore.dev>
+In-Reply-To: <23166@nixpkgs.nixlore.dev>
+References: <23166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23089#discussion_r103083153
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23166#issuecomment-282497834
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/vim.nix b/nixos/modules/programs/vim.nix
-> @@ -11,14 +11,21 @@ in {
->        default = false;
->        example = true;
->        description = ''
-> -        When enabled, installs vim and configures vim to be the default editor
-> -        using the EDITOR environment variable.
-> +      When enabled, installs vim and configures vim to be the default editor
-> +      using the EDITOR environment variable.
+> Can you see the modules in your intird?
 
-@fpletz Done with both requests
+How to do this?
+
+> The kernel absolutely is loaded at that point, though. The kernel is the thing that mounts the intrd.
+
+Meh, I messed this up, had 4 hours sleep after a long party night when I filed this issue, sorry! :smile: :tada:
