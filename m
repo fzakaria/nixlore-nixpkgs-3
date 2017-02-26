@@ -1,15 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] styx and themes: 0.5.0 -> 0.6.0
-Date: Sun, 26 Feb 2017 11:52:28 +0000
-Message-ID: <23202.c282550701@nixpkgs.nixlore.dev>
-In-Reply-To: <23202@nixpkgs.nixlore.dev>
-References: <23202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Hiawatha: Init at 10.5
+Date: Sun, 26 Feb 2017 12:10:44 +0000
+Message-ID: <23060.closed.1488111044@nixpkgs.nixlore.dev>
+In-Reply-To: <23060@nixpkgs.nixlore.dev>
+References: <23060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23202#issuecomment-282550701
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23060
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+Closed without merging.
