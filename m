@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Sun, 26 Feb 2017 12:51:36 +0000
-Message-ID: <22586.rc103103862@nixpkgs.nixlore.dev>
+Date: Sun, 26 Feb 2017 12:51:42 +0000
+Message-ID: <22586.rc103103866@nixpkgs.nixlore.dev>
 In-Reply-To: <22586.rc103103079@nixpkgs.nixlore.dev>
 References: <22586@nixpkgs.nixlore.dev> <22586.rc103103079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r103103862
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r103103866
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,16 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  rev = "1e63b42f967d6bb3338526c3570bf81049153702";
 > +  sha256 = "17w79fic6ndb724z7zywm1cisha362bjvs8sbvv740nrvsya41gy";
 
-You can checkout a new branch:
+You can "delete" your last commit by executing `git reset --hard 72c75e795ac86333d9aadcd8ba934bfc06cfe08e` :wink:
 
-```
-$ git checkout firewall
-```
+I guess you caused that merge commit by running `git pull` in that case you can run `git pull --rebase` (while this PR is open) to avoid that the next time (or use `git fetch` instead but that's a bit more complicated). And for your next PR I would suggest that you create a new branch (i.e. don't use your `master` branch) - this doesn't really matter but normally it will make things easier for you.
 
-and then use git-rebase:
-
-```
-git rebase -i 6c43d68ff0498dacb75f99ba487fbb7160c68fd5
-```
-
-This will open an editor. Each line is a commit and you can remove unrelated commits by deleting lines. You can also squash commits into the previous by replacing `pick` with `squash` at the begin of the line.
+Edit (forgot to mention): After that reset command you have to use the `--force` option to push (e.g. `git push --force`).
