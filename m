@@ -1,56 +1,51 @@
 From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] metricbeat: init at 5.2.1
-Date: Sun, 26 Feb 2017 20:54:01 +0000
-Message-ID: <23227.patch.9fce67264d87@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] filebeat: init at 5.2.1
+Date: Sun, 26 Feb 2017 20:54:02 +0000
+Message-ID: <23227.patch.9fe3b0eb1340@nixpkgs.nixlore.dev>
 In-Reply-To: <23227@nixpkgs.nixlore.dev>
 References: <23227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227/commits/9fce67264d8709bedb4ca86ba3752ca634933dc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227/commits/9fe3b0eb13405bd209527b8c2230170f229bd970
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/logging/metricbeat/default.nix | 33 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/misc/logging/metricbeat/default.nix
+ pkgs/misc/logging/filebeat/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/misc/logging/filebeat/default.nix
 
-diff --git a/pkgs/misc/logging/metricbeat/default.nix b/pkgs/misc/logging/metricbeat/default.nix
+diff --git a/pkgs/misc/logging/filebeat/default.nix b/pkgs/misc/logging/filebeat/default.nix
 new file mode 100644
-index 000000000000..c925dee7da97
+index 000000000000..94d3c0d849f5
 --- /dev/null
-+++ b/pkgs/misc/logging/metricbeat/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/misc/logging/filebeat/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv, fetchurl }:
 +
 +stdenv.mkDerivation rec {
-+  name = "metricbeat-${version}";
++  name = "filebeat-${version}";
 +  version = "5.2.1";
 +
 +  src = fetchurl {
-+    url = "https://artifacts.elastic.co/downloads/beats/metricbeat/${name}-linux-x86_64.tar.gz";
-+    sha256 = "0shpyqgrqiiqv9anipqms1xy0wn5n2m11fvicdzr3x1v3jygm1ds";
++    url = "https://artifacts.elastic.co/downloads/beats/filebeat/${name}-linux-x86_64.tar.gz";
++    sha256 = "0kwkd3n6jmd0mwbvk2dng8843mxyq4mfvlm3hc8d1vd2m1m9wlhi";
 +  };
 +
 +  # statically linked binary, no need to build anything
 +  dontBuild = true;
 +  doCheck = false;
 +
-+  # need to patch interpreter to be able to run on NixOS
-+  patchPhase = ''
-+    patchelf --interpreter $(cat $NIX_CC/nix-support/dynamic-linker) metricbeat
-+  '';
-+
 +  installPhase = ''
 +    mkdir -p $out/bin
-+    cp metricbeat $out/bin/
++    cp filebeat $out/bin/
 +  '';
 +
 +  meta = {
-+    description = "Lightweight shipper for metrics";
++    description = "Lightweight shipper for logfiles";
 +    homepage = https://www.elastic.co/products/beats;
 +    license = stdenv.lib.licenses.asl20;
 +    maintainers = [ stdenv.lib.maintainers.fadenb ];
@@ -58,15 +53,15 @@ index 000000000000..c925dee7da97
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 37fe947468da..6d1025b29f85 100644
+index 6d1025b29f85..289bfa010f61 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -972,6 +972,8 @@ with pkgs;
+@@ -902,6 +902,8 @@ with pkgs;
  
-   meson = callPackage ../development/tools/build-managers/meson { };
+   fastJson = callPackage ../development/libraries/fastjson { };
  
-+  metricbeat = callPackage ../misc/logging/metricbeat { };
++  filebeat = callPackage ../misc/logging/filebeat { };
 +
-   mp3fs = callPackage ../tools/filesystems/mp3fs { };
+   filebench = callPackage ../tools/misc/filebench { };
  
-   mpdcron = callPackage ../tools/audio/mpdcron { };
+   fsmon = callPackage ../tools/misc/fsmon { };
