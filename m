@@ -1,15 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ben0x539" <ben0x539@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [doc] Add example on how to override compile flags for a package
-Date: Sun, 26 Feb 2017 18:38:00 +0000
-Message-ID: <23123.c282576636@nixpkgs.nixlore.dev>
-In-Reply-To: <23123@nixpkgs.nixlore.dev>
-References: <23123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obconf: add libSM to fix build
+Date: Sun, 26 Feb 2017 18:40:47 +0000
+Message-ID: <23222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23123#issuecomment-282576636
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23222
+X-GitHub-Login: ben0x539
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer something like that. A function reference is not a good place for utility functions, imo.
+###### Motivation for this change
+
+obconf didn't install
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23222
+base-commit: edcbb6da11f5dc608aecc2c0ae81c27bf0c0f1d0
