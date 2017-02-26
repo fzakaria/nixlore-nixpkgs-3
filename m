@@ -1,38 +1,38 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] heartbeat: 5.2.1 -> 5.2.2, build from source
-Date: Sun, 26 Feb 2017 20:54:05 +0000
-Message-ID: <23227.patch.66d0c4b1bd2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] metricbeat: 5.2.1 -> 5.2.2, build from source
+Date: Sun, 26 Feb 2017 20:54:06 +0000
+Message-ID: <23227.patch.4d08d1aa8f44@nixpkgs.nixlore.dev>
 In-Reply-To: <23227@nixpkgs.nixlore.dev>
 References: <23227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227/commits/66d0c4b1bd2e947a95aa2795fb4a933429470219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227/commits/4d08d1aa8f44876b3c068384c5b03332aa134a29
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/logging/heartbeat/default.nix | 31 +++++++++++--------------
- 1 file changed, 14 insertions(+), 17 deletions(-)
+ pkgs/misc/logging/metricbeat/default.nix | 36 +++++++++---------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/misc/logging/heartbeat/default.nix b/pkgs/misc/logging/heartbeat/default.nix
-index 905fbf5fb757..faa558589f25 100644
---- a/pkgs/misc/logging/heartbeat/default.nix
-+++ b/pkgs/misc/logging/heartbeat/default.nix
-@@ -1,28 +1,25 @@
+diff --git a/pkgs/misc/logging/metricbeat/default.nix b/pkgs/misc/logging/metricbeat/default.nix
+index c925dee7da97..fcb2376a93d7 100644
+--- a/pkgs/misc/logging/metricbeat/default.nix
++++ b/pkgs/misc/logging/metricbeat/default.nix
+@@ -1,33 +1,25 @@
 -{ stdenv, fetchurl }:
 +{ stdenv, fetchFromGitHub, buildGoPackage }:
  
 -stdenv.mkDerivation rec {
 +buildGoPackage rec {
-   name = "heartbeat-${version}";
+   name = "metricbeat-${version}";
 -  version = "5.2.1";
 +  version = "5.2.2";
  
 -  src = fetchurl {
--    url = "https://artifacts.elastic.co/downloads/beats/heartbeat/${name}-linux-x86_64.tar.gz";
--    sha256 = "1sq3va0kbpqsjbd0bnziv2hwnp6nc2vk32hc9drjk7bhcxkp440l";
+-    url = "https://artifacts.elastic.co/downloads/beats/metricbeat/${name}-linux-x86_64.tar.gz";
+-    sha256 = "0shpyqgrqiiqv9anipqms1xy0wn5n2m11fvicdzr3x1v3jygm1ds";
 +  src = fetchFromGitHub {
 +    owner = "elastic";
 +    repo = "beats";
@@ -45,15 +45,20 @@ index 905fbf5fb757..faa558589f25 100644
 -  doCheck = false;
 +  goPackagePath = "github.com/elastic/beats";
  
+-  # need to patch interpreter to be able to run on NixOS
+-  patchPhase = ''
+-    patchelf --interpreter $(cat $NIX_CC/nix-support/dynamic-linker) metricbeat
+-  '';
++  subPackages = [ "metricbeat" ];
+ 
 -  installPhase = ''
 -    mkdir -p $out/bin
--    cp heartbeat $out/bin/
+-    cp metricbeat $out/bin/
 -  '';
-+  subPackages = [ "heartbeat" ];
- 
+-
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "Lightweight shipper for uptime monitoring";
+     description = "Lightweight shipper for metrics";
      homepage = https://www.elastic.co/products/beats;
 -    license = stdenv.lib.licenses.asl20;
 -    maintainers = [ stdenv.lib.maintainers.fadenb ];
