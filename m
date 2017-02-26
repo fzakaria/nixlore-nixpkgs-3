@@ -1,15 +1,36 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fftw: 3.3.5 -> 3.3.6-pl1
-Date: Sun, 26 Feb 2017 20:48:32 +0000
-Message-ID: <23226.c282586197@nixpkgs.nixlore.dev>
-In-Reply-To: <23226@nixpkgs.nixlore.dev>
-References: <23226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Add elastic beat shippers
+Date: Sun, 26 Feb 2017 20:53:59 +0000
+Message-ID: <23227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23226#issuecomment-282586197
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @spwhitt and @vcunat to be potential reviewers.
+###### Motivation for this change
+Packages 4 of the Elastic Beats shippers
+https://www.elastic.co/products/beats
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23227
+base-commit: 4bfde8f5b47895af68823fc8600d230813f4473d
