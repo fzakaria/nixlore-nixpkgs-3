@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Sun, 26 Feb 2017 12:19:13 +0000
-Message-ID: <22586.rc103103079@nixpkgs.nixlore.dev>
-In-Reply-To: <22586.patch.db8d11e8cf60@nixpkgs.nixlore.dev>
-References: <22586@nixpkgs.nixlore.dev> <22586.patch.db8d11e8cf60@nixpkgs.nixlore.dev>
+Date: Sun, 26 Feb 2017 12:22:38 +0000
+Message-ID: <22586.rc103103130@nixpkgs.nixlore.dev>
+In-Reply-To: <22586.rc103103079@nixpkgs.nixlore.dev>
+References: <22586@nixpkgs.nixlore.dev> <22586.rc103103079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r103103079
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r103103130
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  rev = "1e63b42f967d6bb3338526c3570bf81049153702";
 > +  sha256 = "17w79fic6ndb724z7zywm1cisha362bjvs8sbvv740nrvsya41gy";
 
-Can you remove these unrelated commits again? A different branch for this work would be ideal.
+I'm not sure how to do that, I realised these commits were there after pushing :(
