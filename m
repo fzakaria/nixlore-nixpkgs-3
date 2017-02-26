@@ -1,15 +1,33 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch: libretro-mednafen-* -> libretro-beetle-*
-Date: Sun, 26 Feb 2017 08:33:45 +0000
-Message-ID: <23176.c282541267@nixpkgs.nixlore.dev>
-In-Reply-To: <23176@nixpkgs.nixlore.dev>
-References: <23176@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] styx and themes: 0.5.0 -> 0.6.0
+Date: Sun, 26 Feb 2017 08:38:00 +0000
+Message-ID: <23202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23176#issuecomment-282541267
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23202
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, thanks!
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23202
+base-commit: a78b801c54ecf2a52e14833bc8453a759466d47b
