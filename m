@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install cookie_extractor
-Date: Sun, 26 Feb 2017 13:34:23 +0000
-Message-ID: <22731.closed.1488116063@nixpkgs.nixlore.dev>
-In-Reply-To: <22731@nixpkgs.nixlore.dev>
-References: <22731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Python: deterministic interpreters
+Date: Sun, 26 Feb 2017 13:52:08 +0000
+Message-ID: <22585.merged.1488117128@nixpkgs.nixlore.dev>
+In-Reply-To: <22585@nixpkgs.nixlore.dev>
+References: <22585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22731
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 04c41e753b1b3bbb0709984b11d89c3ee9846259.
