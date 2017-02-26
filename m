@@ -1,15 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam fails to find Steam directory if user moves it.
-Date: Sun, 26 Feb 2017 10:24:37 +0000
-Message-ID: <23198.c282546353@nixpkgs.nixlore.dev>
-In-Reply-To: <23198@nixpkgs.nixlore.dev>
-References: <23198@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lilypond-unstable: init at 2.19.24
+Date: Sun, 26 Feb 2017 10:30:04 +0000
+Message-ID: <23206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23198#issuecomment-282546353
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23206
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try it with https://github.com/abbradar/nixpkgs/commit/ce6b2ed12fd14b2a2c2dba7f18cf2b1b837b2196?
+###### Motivation for this change
+
+In my personal projects I require some 2.19.x features.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23206
+base-commit: a85b55e4cddb4ab5eee9af50ea5da973b426b333
