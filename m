@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix `pkgs.haskellPackages.gtk` build. Fixes #23184
-Date: Sun, 26 Feb 2017 21:29:32 +0000
-Message-ID: <23228.c282589204@nixpkgs.nixlore.dev>
-In-Reply-To: <23228@nixpkgs.nixlore.dev>
-References: <23228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: 2.11.1 -> 2.12.0
+Date: Sun, 26 Feb 2017 21:31:20 +0000
+Message-ID: <23157.c282589325@nixpkgs.nixlore.dev>
+In-Reply-To: <23157@nixpkgs.nixlore.dev>
+References: <23157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23228#issuecomment-282589204
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23157#issuecomment-282589325
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gabriel439, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @mdorman and @pikajude to be potential reviewers.
+Merged in 7611525c008408be64b99e5b0517820cc578bde8
