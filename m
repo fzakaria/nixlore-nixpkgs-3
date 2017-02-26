@@ -1,15 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "vrthra" <vrthra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-daemon: add support for 'idle' IO scheduling class
-Date: Sun, 26 Feb 2017 15:12:09 +0000
-Message-ID: <22672.closed.1488121929@nixpkgs.nixlore.dev>
-In-Reply-To: <22672@nixpkgs.nixlore.dev>
-References: <22672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] cairocffi: 0.7.2 -> 0.8.0
+Date: Sun, 26 Feb 2017 15:23:44 +0000
+Message-ID: <22693.c282563204@nixpkgs.nixlore.dev>
+In-Reply-To: <22693@nixpkgs.nixlore.dev>
+References: <22693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22672
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22693#issuecomment-282563204
+X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Sorry, wasn't able to focus on this yet.
