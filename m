@@ -1,18 +1,22 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "gilligan" <gilligan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add elastic beat shippers
-Date: Sun, 26 Feb 2017 21:35:15 +0000
-Message-ID: <23227.c282589608@nixpkgs.nixlore.dev>
-In-Reply-To: <23227@nixpkgs.nixlore.dev>
-References: <23227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfortivpn: 1.2.0 -> 1.3.0
+Date: Sun, 26 Feb 2017 21:37:39 +0000
+Message-ID: <23215.c282589777@nixpkgs.nixlore.dev>
+In-Reply-To: <23215@nixpkgs.nixlore.dev>
+References: <23215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227#issuecomment-282589608
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23215#issuecomment-282589777
+X-GitHub-Login: gilligan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last time I tried building the beats from source I failed so this was the next best thing to get them working on NixOS ;)
+@Mic92 So `strace` was a good idea. Towards the end I see something like:
+```
+read(3, "......  External CA Root .....")
+```
 
-Regarding the patchelf command:
-Two of the four beats require patchelf to be run on them in order to work on NixOS. Seems like it is not done by default.
+followed by some writes. Now if only I could somehow inject calls to read out the contents of `/etc/resolv.conf` somewhere in between ;-}
+
+Guess at this point I should start looking at the source.
