@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ir.lv2: gtk -> gtk2
-Date: Sat, 25 Feb 2017 17:13:07 +0000
-Message-ID: <22523.closed.1488042787@nixpkgs.nixlore.dev>
-In-Reply-To: <22523@nixpkgs.nixlore.dev>
-References: <22523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: init at 3.1
+Date: Sun, 26 Feb 2017 05:46:26 +0000
+Message-ID: <22098.c282534889@nixpkgs.nixlore.dev>
+In-Reply-To: <22098@nixpkgs.nixlore.dev>
+References: <22098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22523
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22098#issuecomment-282534889
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+How much remains to be done on this PR before it's suitable for merging to master?
