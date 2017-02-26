@@ -1,18 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "izuk" <izuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: urxvtd service doesn't work first time
-Date: Sun, 26 Feb 2017 03:07:03 +0000
-Message-ID: <23193.c282529149@nixpkgs.nixlore.dev>
-In-Reply-To: <23193@nixpkgs.nixlore.dev>
-References: <23193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: remove dependence on buildFHSUserEnv
+Date: Sun, 26 Feb 2017 03:51:49 +0000
+Message-ID: <23074.rc103094770@nixpkgs.nixlore.dev>
+In-Reply-To: <23074.rc102780290@nixpkgs.nixlore.dev>
+References: <23074@nixpkgs.nixlore.dev> <23074.rc102780290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23193#issuecomment-282529149
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23074#discussion_r103094770
+X-GitHub-Login: izuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, I can't reproduce it with either bspwm or no window manager. I will try XMonad later.
+> diff --git a/pkgs/development/tools/build-managers/bazel/bin_to_env.patch b/pkgs/development/tools/build-managers/bazel/bin_to_env.patch
+> @@ -0,0 +1,207 @@
+> [...]
+> +--- a/src/test/java/com/google/devtools/build/lib/shell/CommandTest.java	1980-01-01 00:00:00.000000000 -0800
+> ++++ b/src/test/java/com/google/devtools/build/lib/shell/CommandTest.java	2017-02-19 15:37:06.022759356 -0800
+> +@@ -70,7 +70,7 @@
+> +     }
+> + 
+> +     try {
+> +-      new Command(new String[] {"/bin/true", null}).execute();
+> ++      new Command(new String[] {"/usr/bin/env", "true", null}).execute();
 
-**update:** Just tested with XMonad and negative.
-Are you sure you don't have anything else interfering? Can you test it in a VM?
+Again, do I need to do something about this?  I'd like to move on, and this pull request is holding me back.
