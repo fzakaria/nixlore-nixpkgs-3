@@ -1,33 +1,24 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE help pages broken
-Date: Sun, 26 Feb 2017 06:50:09 +0000
-Message-ID: <23201@nixpkgs.nixlore.dev>
+Subject: Re: How to mount a USB-connected Android device
+Date: Sun, 26 Feb 2017 07:49:22 +0000
+Message-ID: <23186.c282539475@nixpkgs.nixlore.dev>
+In-Reply-To: <23186@nixpkgs.nixlore.dev>
+References: <23186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23201
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23186#issuecomment-282539475
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+>The only machine I have with a type-C port is running NixOS, so I don't have anything else to test with at the moment. 
 
-If you hit F1 in a KDE app on release-16.09, the help browser comes up with the following error (including the &lt;br&gt; tag split across lines):
-```
-The requested help file could not be parsed:<br 
-/>/run/current-system/sw/share/doc/HTML/en//dolphin/index.docbook
-```
-The mentioned file does exist and appears to be a valid docbook document, so perhaps that newline has something to do with it?
+I would start by comparing dmesg output for two types of connection.
 
-### Steps to reproduce
+Also, what device nodes are created? Is anything added in /dev/bus/usb
+in the type-C case?
 
-Run KDE 5 on nixos 16.09.  In Dolphin or Konqueror (or probably any KDE app), hit F1 or use the Help menu to bring up the help browser.  Notice that most of the pages are broken.
-
-## Technical details
-
-* System: NixOS 16.09
-* Nix version: 1.11.6
-* Nixpkgs version: 16.09pre-git (at ec7a66c035fa5fd3225d42afdc50c2d212a17f85 with a few local patches)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23201
+Also, I have just recently observed a faulty cable that would work via
+USB2 and fail via USB3, probably because of something wrong done with
+USB3-only wires.
