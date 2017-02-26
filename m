@@ -1,17 +1,35 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.2.0 -> 1.3.0
-Date: Sun, 26 Feb 2017 20:48:22 +0000
-Message-ID: <23215.c282586178@nixpkgs.nixlore.dev>
-In-Reply-To: <23215@nixpkgs.nixlore.dev>
-References: <23215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fftw: 3.3.5 -> 3.3.6-pl1
+Date: Sun, 26 Feb 2017 20:48:30 +0000
+Message-ID: <23226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23215#issuecomment-282586178
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23226
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @gilligan my wild guess is that this is a pointer corruption. Is your companies VPN trusted by AddTrust External CA Root?
+###### Motivation for this change
 
-TBH, I have no clue. I created an upstream issue to try to figure out what is going on: https://github.com/adrienverge/openfortivpn/issues/103
+Some [bug-fixes](http://fftw.org/release-notes.html) that'll cause a mass-rebuild.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23226
+base-commit: 392331ad58a6b5f9164ca59e3e70f3c56d476e16
