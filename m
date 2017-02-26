@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mwic: init at 0.7.2
-Date: Sun, 26 Feb 2017 08:43:40 +0000
-Message-ID: <23183.merged.1488098620@nixpkgs.nixlore.dev>
-In-Reply-To: <23183@nixpkgs.nixlore.dev>
-References: <23183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musescore: add darwin-specific package
+Date: Sun, 26 Feb 2017 09:06:07 +0000
+Message-ID: <23204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23183
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23204
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfe1d74eb83ff2fca1db158d0e08b404bc9a60e6.
+###### Motivation for this change
+
+The [existing package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/audio/musescore/default.nix) has: `platforms = platforms.linux` and I wanted a version that works on macOS. The added `musescore-darwin` package is basically a clone of the [Homebrew cask version](https://github.com/caskroom/homebrew-cask/blob/master/Casks/musescore.rb) and uses [the `.dmg` distributed by MuseScore](https://musescore.org/en/download).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23204
+base-commit: 52507b3a9b2f9055594886250994a73871061ca0
