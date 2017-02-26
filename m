@@ -1,17 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compress-man-pages: skip compressed man pages
-Date: Sun, 26 Feb 2017 20:06:35 +0000
-Message-ID: <23087.c282583036@nixpkgs.nixlore.dev>
-In-Reply-To: <23087@nixpkgs.nixlore.dev>
-References: <23087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] switch-to-configuration: don't try to figure out active targets ourselves
+Date: Sun, 26 Feb 2017 20:08:33 +0000
+Message-ID: <23224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23087#issuecomment-282583036
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23224
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd go with 2064216dc80 (on top of this PR).  What do you think?
+Instead we use default.target, which mostly has the same behavior, but allows us to start up new services during boot, as needed by amazon-init (and presumably cloud-init if people used it much for NixOS). See https://github.com/NixOS/nixpkgs/issues/23221 for more info.
 
-(I tested those ledger and docker cases; hopefully there's no other common case.)
+My main concern is targets that have been spun up manually, so we might still need some of the old logic in place. @bennofs also raises a concern about using it during `rescue.target` or the like. I imagine it'll need a bit of tweaking before going in, because in theory we can also affect the default unit by passing in `systemd.unit` on the kernel command line.
+
+cc @edolstra @aszlig @shlevy @wkennington
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23224
+base-commit: 9dbeca2240591bf690b5bce6b8fb57a2521b6c80
