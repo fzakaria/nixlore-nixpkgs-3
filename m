@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde5: add hack font dependency
-Date: Sun, 26 Feb 2017 13:01:51 +0000
-Message-ID: <23169.c282554322@nixpkgs.nixlore.dev>
-In-Reply-To: <23169@nixpkgs.nixlore.dev>
-References: <23169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] compress-man-pages: skip compressed man pages
+Date: Sun, 26 Feb 2017 13:11:09 +0000
+Message-ID: <23087.c282554912@nixpkgs.nixlore.dev>
+In-Reply-To: <23087@nixpkgs.nixlore.dev>
+References: <23087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23169#issuecomment-282554322
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23087#issuecomment-282554912
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, sorry about that, I missed the notice that it was becoming the default in Plasma 5.8.
+Seems OK, except that the referenced "ledger" problem won't be gone, as `share/man/*/` may be traversing symlinks to wherever, and we also don't want that, I believe.
