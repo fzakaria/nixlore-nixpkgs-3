@@ -1,31 +1,34 @@
-From: "nihilx7e3" <nihilx7e3@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wi-Fi fails to work when connman is enabled with networking.connman.enable = true.
-Date: Sun, 26 Feb 2017 00:11:57 +0000
-Message-ID: <23196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zam-plugins: 3.7 -> 3.8
+Date: Sun, 26 Feb 2017 00:12:09 +0000
+Message-ID: <23197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23196
-X-GitHub-Login: nihilx7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23197
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-When connman is enabled with `networking.connman.enable = true`, connman fails to see Wi-Fi. It will not be listed in technologies & when running `enable wifi` in `connmanctl` you will get the cryptic & confusing error `Error wifi: Method "SetProperty" with signature "sv" on interface "net.connman.Technology" doesn't exist`
 
-Oddly enough, connman works fine when  ` networking.connman.enable = false` & `networking.wireless.enable = true` (specifically, when wpa_supplicant is running, which of course also requires a valid wpa_supplicant.conf otherwise it'll fail.) & `connmand` is manually run as root.
+###### Things done
 
-### Steps to reproduce
-
-1.Put `networking.connman.enable = true` in configuration.nix.
-2. Run `nixos-rebuild switch --upgrade`
-
-## Technical details
-
-* System: 17.03pre101839.53a2baa (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: 17.03pre101839.53a2baa
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23196
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23197
+base-commit: 3f45bb2d97217af0ed141b6a83f4a146a87cd882
