@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ja2-stracciatella: init 0.15.1
-Date: Sun, 26 Feb 2017 10:45:17 +0000
-Message-ID: <22824.merged.1488105917@nixpkgs.nixlore.dev>
-In-Reply-To: <22824@nixpkgs.nixlore.dev>
-References: <22824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Sun, 26 Feb 2017 11:11:51 +0000
+Message-ID: <22764.r23879083@nixpkgs.nixlore.dev>
+In-Reply-To: <22764@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22824
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#pullrequestreview-23879083
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 189e7add9ba012e2eee268c9b12595d852f7fd2b.
+Approved.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
