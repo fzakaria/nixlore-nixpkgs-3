@@ -1,21 +1,48 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk24x: mark as insecure
-Date: Sun, 26 Feb 2017 21:27:11 +0000
-Message-ID: <23225.c282589034@nixpkgs.nixlore.dev>
-In-Reply-To: <23225@nixpkgs.nixlore.dev>
-References: <23225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix `pkgs.haskellPackages.gtk` build. Fixes #23184
+Date: Sun, 26 Feb 2017 21:29:30 +0000
+Message-ID: <23228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23225#issuecomment-282589034
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23228
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last webkitgtk 2.4x. release was on 2016-04-10, see https://webkitgtk.org/news.html.
+###### Motivation for this change
 
-We're probably vulnerable to most of the issues in the advisories starting with and including WSA-2016-0004: https://webkitgtk.org/security.html
+Haskell's `gtk` package [doesn't build on `master`](http://hydra.nixos.org/job/nixpkgs/trunk/haskellPackages.gtk.x86_64-darwin) because Haskell's `gtk` package
+requires the `have-quartz-gtk` flag to be built on OS X when using the Quartz backend
 
-We could just refer to the relevant WSA urls or even just the security page.
+###### Things done
 
-I think `knownVulnerabilities` is more fitting than `broken` because lots of people seem have `allowBroken` in their nixpkgs configs as a workaround for a package at some point but never removed it.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I tested by building the following file:
+
+```nix
+let
+  pkgs = import /path/to/my/local/nixpkgs {};
+
+in
+  pkgs.haskellPackages.gtk
+```
+
+The test fails before this change and succeeds after
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23228
+base-commit: 392331ad58a6b5f9164ca59e3e70f3c56d476e16
