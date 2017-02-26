@@ -1,45 +1,39 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "3noch" <eacameron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Changes needed by Reflex Platform
-Date: Sun, 26 Feb 2017 04:37:13 +0000
-Message-ID: <23199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Disable large address space in GHC iOS X compiler
+Date: Sun, 26 Feb 2017 04:37:14 +0000
+Message-ID: <23199.patch.39c638267278@nixpkgs.nixlore.dev>
+In-Reply-To: <23199@nixpkgs.nixlore.dev>
+References: <23199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199/commits/39c6382672783dd07b891e1a8d2bef403a7e7e05
 X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trying to get Reflex-Platform to use latest nixpkgs. This is a start. I need to test this more too.
-
-These changes are derived from https://github.com/NixOS/nixpkgs-channels/compare/nixos-unstable...ryantrinkle:ghcjs-update
-
-Some semantic differences between the original and my changes:
-
-  * The original modified `ghcjs/ghcjs.patch` which was being used for all variations of GHCJS. Instead of changing that, I found that the changes only apply to ghcjsHEAD (which is using the `ghc-8.0` branch) and not the default ghcjs package. So I made `patches` configurable and `ghcjsHEAD` uses a different patch file.
-  * [Here](https://github.com/NixOS/nixpkgs-channels/compare/nixos-unstable...ryantrinkle:ghcjs-update#diff-290b63a2b3b2ea74530c5e12f9e17c4eR55), if `ghcLibdir` was `null`, then `${libDir}/ghc_libdir_override` would end up being written as an empty file. I changed this so that it does not run this code at all when `ghcLibdir == null`.
-
-cc @ryantrinkle @ElvishJerricco
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Original:
+https://github.com/NixOS/nixpkgs-channels/commit/17cea33d1aa55fdc8beff1001882efa7cc142da1
 ---
+ pkgs/development/compilers/ghc/head.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23199
-base-commit: 0c3afbd8a70d4edd8394c32dce7fdd14896bad46
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 0ca8e8c299eb..3ae7d9c61e45 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, bootPkgs, perl, ncurses, libiconv, binutils, coreutils
++{ stdenv, lib, fetchgit, bootPkgs, perl, ncurses, libiconv, binutils, coreutils
+ , autoconf, automake, happy, alex, python3, buildPlatform, targetPlatform
+ , selfPkgs, cross ? null
+ 
+@@ -105,7 +105,7 @@ in stdenv.mkDerivation (rec {
+     "RANLIB=${stdenv.binutilsCross}/bin/${cross.config}-ranlib"
+     "--target=${cross.config}"
+     "--enable-bootstrap-with-devel-snapshot"
+-  ];
++  ] ++ (lib.optional ("${cross.config}" == "aarch64-apple-darwin14") "--disable-large-address-space");
+ 
+   buildInputs = commonBuildInputs ++ [ stdenv.ccCross stdenv.binutilsCross ];
+ 
