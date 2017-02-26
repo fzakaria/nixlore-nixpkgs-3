@@ -1,13 +1,13 @@
-From: "izuk" <izuk@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bazel: remove dependence on buildFHSUserEnv
-Date: Sun, 26 Feb 2017 03:51:49 +0000
-Message-ID: <23074.rc103094770@nixpkgs.nixlore.dev>
+Date: Sun, 26 Feb 2017 04:11:22 +0000
+Message-ID: <23074.rc103094981@nixpkgs.nixlore.dev>
 In-Reply-To: <23074.rc102780290@nixpkgs.nixlore.dev>
 References: <23074@nixpkgs.nixlore.dev> <23074.rc102780290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23074#discussion_r103094770
-X-GitHub-Login: izuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23074#discussion_r103094981
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-      new Command(new String[] {"/bin/true", null}).execute();
 > ++      new Command(new String[] {"/usr/bin/env", "true", null}).execute();
 
-Again, do I need to do something about this?  I'd like to move on, and this pull request is holding me back.
+let's merge it.  It sounds like the change works and it's an improvement over the FHSUserEnv machinery.
