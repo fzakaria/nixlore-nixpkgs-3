@@ -1,36 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: security-wrappers: default owner/group
-Date: Sun, 26 Feb 2017 15:19:20 +0000
-Message-ID: <23217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpfpm: eliminate build at evaluation time
+Date: Sun, 26 Feb 2017 15:52:34 +0000
+Message-ID: <23216.rc103108175@nixpkgs.nixlore.dev>
+In-Reply-To: <23216.patch.a570df79e6f1@nixpkgs.nixlore.dev>
+References: <23216@nixpkgs.nixlore.dev> <23216.patch.a570df79e6f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23217
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23216#discussion_r103108175
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/web-servers/phpfpm/default.nix b/nixos/modules/services/web-servers/phpfpm/default.nix
+> @@ -24,12 +24,15 @@ let
+> [...]
+>  
+> -  phpIni = pkgs.writeText "php.ini" ''
+> -    ${readFile "${cfg.phpPackage}/etc/php.ini"}
+> -
+> -    ${cfg.phpOptions}
+> -  '';
+> -
+> +  phpIni = pkgs.stdenv.mkDerivation {
 
-While creating a submodule definition for `security.wrappers` I noticed some strange behaviour with the owner/group of setuid wrappers. Depending on what attributes are defined, regardless if they have a default value the owner and group will change it's default to nobody:nogroup.
-
-Is this expected, if not what should it be?
-
-### Examples
-
+Alternatively, some variaton of
+```nix
+pkgs.runCommand "php.ini" { inherit (cfg) phpPackage phpOptions; } ''
+  cat $phpPackage/etc/php.ini > $out
+  echo $phpOptions >> $out
+''
 ```
-  security.wrappers.foo = { ... };                            # u+s,g-s,u+rx,g+x,o+x root:root
-  security.wrappers.foo = { setuid = true; };                 # u+s,g-s,u+rx,g+x,o+x nobody:nogroup (default)
-  security.wrappers.foo = { setgid = true; };                 # u+s,g+s,u+rx,g+x,o+x root:root
-  security.wrappers.foo = { permissions = "u+rx,g+x,o+x"; };  # u+rx,g+x,o+x nobody:nobody (default)
-  security.wrappers.foo = { permissions = "u+rx,g-x,o-x"; };  # u+rx,g-x,o-x nobody:nobody
-```
-
-## Technical details
-
-* System: (NixOS: 16.09)
-* Nix version: (1.11.7)
-* Nixpkgs version: (17.03pre-git)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23217
