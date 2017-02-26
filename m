@@ -1,22 +1,15 @@
-From: "gilligan" <gilligan@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfortivpn: 1.2.0 -> 1.3.0
-Date: Sun, 26 Feb 2017 21:37:39 +0000
-Message-ID: <23215.c282589777@nixpkgs.nixlore.dev>
-In-Reply-To: <23215@nixpkgs.nixlore.dev>
-References: <23215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix `pkgs.haskellPackages.gtk` build. Fixes #23184
+Date: Sun, 26 Feb 2017 21:38:43 +0000
+Message-ID: <23228.merged.1488145123@nixpkgs.nixlore.dev>
+In-Reply-To: <23228@nixpkgs.nixlore.dev>
+References: <23228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23215#issuecomment-282589777
-X-GitHub-Login: gilligan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23228
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 So `strace` was a good idea. Towards the end I see something like:
-```
-read(3, "......  External CA Root .....")
-```
-
-followed by some writes. Now if only I could somehow inject calls to read out the contents of `/etc/resolv.conf` somewhere in between ;-}
-
-Guess at this point I should start looking at the source.
+Merged into master as f2051a61df5f158b719c124829dc973aa77ca127.
