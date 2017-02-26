@@ -1,13 +1,13 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] Finer-grained firewall: allow specific hosts, in particular to SSH
-Date: Sun, 26 Feb 2017 12:22:38 +0000
-Message-ID: <22586.rc103103130@nixpkgs.nixlore.dev>
+Date: Sun, 26 Feb 2017 12:51:36 +0000
+Message-ID: <22586.rc103103862@nixpkgs.nixlore.dev>
 In-Reply-To: <22586.rc103103079@nixpkgs.nixlore.dev>
 References: <22586@nixpkgs.nixlore.dev> <22586.rc103103079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r103103130
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22586#discussion_r103103862
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,16 @@ Content-Transfer-Encoding: 8bit
 > +  rev = "1e63b42f967d6bb3338526c3570bf81049153702";
 > +  sha256 = "17w79fic6ndb724z7zywm1cisha362bjvs8sbvv740nrvsya41gy";
 
-I'm not sure how to do that, I realised these commits were there after pushing :(
+You can checkout a new branch:
+
+```
+$ git checkout firewall
+```
+
+and then use git-rebase:
+
+```
+git rebase -i 6c43d68ff0498dacb75f99ba487fbb7160c68fd5
+```
+
+This will open an editor. Each line is a commit and you can remove unrelated commits by deleting lines. You can also squash commits into the previous by replacing `pick` with `squash` at the begin of the line.
