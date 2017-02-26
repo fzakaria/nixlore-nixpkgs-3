@@ -1,38 +1,38 @@
 From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] filebeat: 5.2.1 -> 5.2.2, build from source
-Date: Sun, 26 Feb 2017 20:54:04 +0000
-Message-ID: <23227.patch.a0d087b6fe8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] heartbeat: 5.2.1 -> 5.2.2, build from source
+Date: Sun, 26 Feb 2017 20:54:05 +0000
+Message-ID: <23227.patch.66d0c4b1bd2e@nixpkgs.nixlore.dev>
 In-Reply-To: <23227@nixpkgs.nixlore.dev>
 References: <23227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227/commits/a0d087b6fe8cf366a5b44a803f25ec350af21d97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227/commits/66d0c4b1bd2e947a95aa2795fb4a933429470219
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/logging/filebeat/default.nix | 31 ++++++++++++--------------
+ pkgs/misc/logging/heartbeat/default.nix | 31 +++++++++++--------------
  1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/misc/logging/filebeat/default.nix b/pkgs/misc/logging/filebeat/default.nix
-index 94d3c0d849f5..c33f34c6dc4d 100644
---- a/pkgs/misc/logging/filebeat/default.nix
-+++ b/pkgs/misc/logging/filebeat/default.nix
+diff --git a/pkgs/misc/logging/heartbeat/default.nix b/pkgs/misc/logging/heartbeat/default.nix
+index 905fbf5fb757..faa558589f25 100644
+--- a/pkgs/misc/logging/heartbeat/default.nix
++++ b/pkgs/misc/logging/heartbeat/default.nix
 @@ -1,28 +1,25 @@
 -{ stdenv, fetchurl }:
 +{ stdenv, fetchFromGitHub, buildGoPackage }:
  
 -stdenv.mkDerivation rec {
 +buildGoPackage rec {
-   name = "filebeat-${version}";
+   name = "heartbeat-${version}";
 -  version = "5.2.1";
 +  version = "5.2.2";
  
 -  src = fetchurl {
--    url = "https://artifacts.elastic.co/downloads/beats/filebeat/${name}-linux-x86_64.tar.gz";
--    sha256 = "0kwkd3n6jmd0mwbvk2dng8843mxyq4mfvlm3hc8d1vd2m1m9wlhi";
+-    url = "https://artifacts.elastic.co/downloads/beats/heartbeat/${name}-linux-x86_64.tar.gz";
+-    sha256 = "1sq3va0kbpqsjbd0bnziv2hwnp6nc2vk32hc9drjk7bhcxkp440l";
 +  src = fetchFromGitHub {
 +    owner = "elastic";
 +    repo = "beats";
@@ -47,13 +47,13 @@ index 94d3c0d849f5..c33f34c6dc4d 100644
  
 -  installPhase = ''
 -    mkdir -p $out/bin
--    cp filebeat $out/bin/
+-    cp heartbeat $out/bin/
 -  '';
-+  subPackages = [ "filebeat" ];
++  subPackages = [ "heartbeat" ];
  
 -  meta = {
 +  meta = with stdenv.lib; {
-     description = "Lightweight shipper for logfiles";
+     description = "Lightweight shipper for uptime monitoring";
      homepage = https://www.elastic.co/products/beats;
 -    license = stdenv.lib.licenses.asl20;
 -    maintainers = [ stdenv.lib.maintainers.fadenb ];
