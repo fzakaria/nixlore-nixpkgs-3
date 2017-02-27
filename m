@@ -1,27 +1,27 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "rickynils" <rickynils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gede: init at 2.0.3
-Date: Mon, 27 Feb 2017 09:26:56 +0000
-Message-ID: <23229.rc103164270@nixpkgs.nixlore.dev>
-In-Reply-To: <23229.rc103143616@nixpkgs.nixlore.dev>
-References: <23229@nixpkgs.nixlore.dev> <23229.rc103143616@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_nixos/virtualisation/gcp:_Use_lib/make-disk-image_f?= =?utf-8?q?or_building_Google=E2=80=A6?=
+Date: Mon, 27 Feb 2017 09:57:11 +0000
+Message-ID: <23233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23229#discussion_r103164270
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233
+X-GitHub-Login: rickynils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  unpackPhase = ''
-> +    tar xf ${src}
-> +    cd ${name}
-> +  '';
-> +  configurePhase = "";
-> +  buildPhase = "";
-> +  installPhase = ''
-> +    ./build.py install --prefix=$out
+… Compute images
 
-Ok. I've switched to python2 and modified the patch.
+###### Motivation for this change
+
+Code re-use.
+
+
+###### Things done
+
+- [x] Built image file, created a Google Compute Image with it, provisioned a Google Compute VM instance using it.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23233
+base-commit: 7864782d71b3653b7c50da492f5548b3cf3dc0ca
