@@ -1,17 +1,15 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-packages: Add minimal benchDepends support
-Date: Mon, 27 Feb 2017 12:21:29 +0000
-Message-ID: <23236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-packages: Add minimal benchDepends support
+Date: Mon, 27 Feb 2017 12:21:30 +0000
+Message-ID: <23236.c282705557@nixpkgs.nixlore.dev>
+In-Reply-To: <23236@nixpkgs.nixlore.dev>
+References: <23236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23236
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23236#issuecomment-282705557
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: https://github.com/NixOS/cabal2nix/pull/262
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23236
-base-commit: ba78819782cec6e9846d02944f34254615e8dc80
+@expipiplus1, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @cstrahan and @basvandijk to be potential reviewers.
