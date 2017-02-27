@@ -1,27 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: remove dependence on buildFHSUserEnv
-Date: Mon, 27 Feb 2017 06:50:03 +0000
-Message-ID: <23074.rc103144247@nixpkgs.nixlore.dev>
-In-Reply-To: <23074.rc102483213@nixpkgs.nixlore.dev>
-References: <23074@nixpkgs.nixlore.dev> <23074.rc102483213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] fractalart service: init, Generate wallpapers
+Date: Mon, 27 Feb 2017 06:50:06 +0000
+Message-ID: <23231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23074#discussion_r103144247
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23231
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/bazel/default.nix b/pkgs/development/tools/build-managers/bazel/default.nix
-> @@ -13,60 +12,54 @@ let
-> [...]
-> +    url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
-> +    sha256 = "1fwfahkqi680zyxmdriqj603lpacyh6cg6ff25bn9bkilbfj2anm";
->    };
->  
-> -in bazelBinary
-> +  sourceRoot = ".";
-> +
-> +  patches = [ ./bin_to_env.patch ];
+###### Motivation for this change
+Add a simple service that will use [FractalArt](https://www.github.com/TomSmeets/FractalArt) to generate a new wallpaper on each boot.
 
-@FRidh then those people have never used something else but linux and MacOS X. On FreeBSD `bash` is installed in `/usr/local/bin` or in Solaris it is even in `/opt`.
+###### Things done
+To enable this service add `services.fractalart.enabled = true;` to your configuration.nix
+
+<del>
+The wallpaper resolution has to be set manually by using `services.fractalart.width` and `services.fractalart.height`
+
+This is the default
+```
+services.fractalart.width = 1920;
+services.fractalart.height = 1080;
+```
+</del>
+
+**Edit:**
+The service can autodetect your screen resolution.
+But you can still use `services.fractalart.width` and `services.fractalart.height` to override this.
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23231
+base-commit: d95fb5f2ac340b8d5dda8bc36de32c88dbcc6ee3
