@@ -1,13 +1,13 @@
-From: "rickynils" <rickynils@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/virtualisation/gcp:_Use_lib/make-disk-ima?= =?utf-8?q?ge_for_building_Google=E2=80=A6?=
-Date: Mon, 27 Feb 2017 11:24:34 +0000
-Message-ID: <23233.rc103185826@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2017 11:37:14 +0000
+Message-ID: <23233.rc103187813@nixpkgs.nixlore.dev>
 In-Reply-To: <23233.rc103183483@nixpkgs.nixlore.dev>
 References: <23233@nixpkgs.nixlore.dev> <23233.rc103183483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233#discussion_r103185826
-X-GitHub-Login: rickynils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23233#discussion_r103187813
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      mv nixos.img disk.raw
 > +      tar -Szcf "${diskImageBase}.tar.gz" disk.raw
 
-@nlewo Is it supported by Google Compute Engine? It is not really clearly stated, but it looks like only `RAW` images are supported: https://cloud.google.com/compute/docs/images/import-existing-image. The `tar.gz` container is explicitly required, though.
-
-Feel free testing/investigating if `qcow2` images work. If so, I think it should be part of a different PR/commit though, for easier debugging.
+Ok, thanks. They say raw image must be used. In fact, my question was really naive since  i don't use gcp:/
