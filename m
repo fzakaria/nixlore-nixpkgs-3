@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compilers/ghcjs/base.nix: Take ghcjsNodePkgs as argument
-Date: Mon, 27 Feb 2017 13:28:37 +0000
-Message-ID: <22574.merged.1488202117@nixpkgs.nixlore.dev>
-In-Reply-To: <22574@nixpkgs.nixlore.dev>
-References: <22574@nixpkgs.nixlore.dev>
+Subject: Re: CPU microcode is not always prepended first in the initrd file
+Date: Mon, 27 Feb 2017 16:15:55 +0000
+Message-ID: <22674.closed.1488212155@nixpkgs.nixlore.dev>
+In-Reply-To: <22674@nixpkgs.nixlore.dev>
+References: <22674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22574
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22674
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe6ebba59c2e3e4560037da20f590bd724aed6fd.
+Closed.
