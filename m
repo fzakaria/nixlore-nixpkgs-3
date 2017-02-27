@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.libais: init at 0.16
-Date: Mon, 27 Feb 2017 15:37:43 +0000
-Message-ID: <23242.c282755044@nixpkgs.nixlore.dev>
-In-Reply-To: <23242@nixpkgs.nixlore.dev>
-References: <23242@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Start new systemd services explicitly?
+Date: Mon, 27 Feb 2017 15:44:59 +0000
+Message-ID: <23221.c282757290@nixpkgs.nixlore.dev>
+In-Reply-To: <23221@nixpkgs.nixlore.dev>
+References: <23221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23242#issuecomment-282755044
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23221#issuecomment-282757290
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+The folks in #systemd are steering me away from `system-update.target` and towards sticking my logic into initramfs. Any thoughts there?
