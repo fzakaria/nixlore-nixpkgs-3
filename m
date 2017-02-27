@@ -1,15 +1,34 @@
-From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: idea.* should use bundled JRE and not system JRE
-Date: Mon, 27 Feb 2017 15:35:13 +0000
-Message-ID: <23115.c282754299@nixpkgs.nixlore.dev>
-In-Reply-To: <23115@nixpkgs.nixlore.dev>
-References: <23115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.libais: init at 0.16
+Date: Mon, 27 Feb 2017 15:37:30 +0000
+Message-ID: <23242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23115#issuecomment-282754299
-X-GitHub-Login: GauthierPLM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23242
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to fix this, however I don't know if I should create a separate package and share it between all idea.* software or if it's better to patch the jre/ folder (because linker path and other stuff aren't correct) ?
+###### Motivation for this change
+
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23242
+base-commit: 479c6c1ef0c79be40722a0b7dee6c6370b1f209c
