@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystal: 0.20.5 -> 0.21.0
-Date: Mon, 27 Feb 2017 09:20:40 +0000
-Message-ID: <23079.c282667430@nixpkgs.nixlore.dev>
-In-Reply-To: <23079@nixpkgs.nixlore.dev>
-References: <23079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gede: init at 2.0.3
+Date: Mon, 27 Feb 2017 09:26:56 +0000
+Message-ID: <23229.rc103164270@nixpkgs.nixlore.dev>
+In-Reply-To: <23229.rc103143616@nixpkgs.nixlore.dev>
+References: <23229@nixpkgs.nixlore.dev> <23229.rc103143616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23079#issuecomment-282667430
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23229#discussion_r103164270
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can build `crystal` with 12GB of RAM, while still running desktop applications like chrome. I have also a swap configured, but it was not really used.
+> diff --git a/pkgs/development/tools/misc/gede/default.nix b/pkgs/development/tools/misc/gede/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  unpackPhase = ''
+> +    tar xf ${src}
+> +    cd ${name}
+> +  '';
+> +  configurePhase = "";
+> +  buildPhase = "";
+> +  installPhase = ''
+> +    ./build.py install --prefix=$out
+
+Ok. I've switched to python2 and modified the patch.
