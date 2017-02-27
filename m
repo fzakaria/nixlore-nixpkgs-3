@@ -1,13 +1,13 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Changes needed by Reflex Platform
-Date: Mon, 27 Feb 2017 04:54:27 +0000
-Message-ID: <23199.rc103136517@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2017 04:56:07 +0000
+Message-ID: <23199.rc103136610@nixpkgs.nixlore.dev>
 In-Reply-To: <23199.rc103096342@nixpkgs.nixlore.dev>
 References: <23199@nixpkgs.nixlore.dev> <23199.rc103096342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199#discussion_r103136517
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199#discussion_r103136610
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p '${libDir}'
 > +    echo '${ghcLibdir}' > '${libDir}/ghc_libdir_override'
 
-`grep`ing the ghcjs source only shows `ghc_libdir`, so I suspect this was merely intended to plumb the path over in `mv '${libDir}/ghc_libdir_override' '${libDir}/ghc_libdir'`.
+I agree this seems like a very roundabout way of accomplishing this.
