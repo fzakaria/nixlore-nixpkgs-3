@@ -1,215 +1,175 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/28] Clean up KDE Frameworks
-Date: Mon, 27 Feb 2017 14:20:41 +0000
-Message-ID: <23239.patch.a33ab04d1b7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/28] Move kdeDerivation out of kdeFrameworks
+Date: Mon, 27 Feb 2017 14:20:42 +0000
+Message-ID: <23239.patch.d446303d0bab@nixpkgs.nixlore.dev>
 In-Reply-To: <23239@nixpkgs.nixlore.dev>
 References: <23239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/a33ab04d1b7ab4e8df867e8e05cb5b55222d5fe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/d446303d0bab3675d1d30fc9a75f17904780c360
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kde-frameworks/default.nix      | 12 +----
- .../extra-cmake-modules/default.nix           | 22 ++------
- .../extra-cmake-modules/no-hooks.nix          | 18 +++++++
- .../extra-cmake-modules/setup-hook.sh         | 51 +++++++++++++++++++
- .../libraries/kde-frameworks/setup-hook.sh    | 51 -------------------
- 5 files changed, 75 insertions(+), 79 deletions(-)
- create mode 100644 pkgs/development/libraries/kde-frameworks/extra-cmake-modules/no-hooks.nix
- create mode 100644 pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
- delete mode 100644 pkgs/development/libraries/kde-frameworks/setup-hook.sh
+ pkgs/build-support/kde/derivation.nix          | 17 +++++++++++++++++
+ pkgs/desktops/kde-5/applications/default.nix   |  5 ++---
+ pkgs/desktops/plasma-5/default.nix             |  4 ++--
+ .../libraries/kde-frameworks/default.nix       | 18 +-----------------
+ pkgs/top-level/all-packages.nix                | 11 +++++++++--
+ 5 files changed, 31 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/build-support/kde/derivation.nix
 
+diff --git a/pkgs/build-support/kde/derivation.nix b/pkgs/build-support/kde/derivation.nix
+new file mode 100644
+index 000000000000..2e29a0a661e1
+--- /dev/null
++++ b/pkgs/build-support/kde/derivation.nix
+@@ -0,0 +1,17 @@
++{ stdenv, lib, debug ? false }:
++
++args:
++
++stdenv.mkDerivation (args // {
++
++  outputs = args.outputs or [ "out" "dev" ];
++
++  propagatedUserEnvPkgs =
++    builtins.map lib.getBin (args.propagatedBuildInputs or []);
++
++  cmakeFlags =
++    (args.cmakeFlags or [])
++    ++ [ "-DBUILD_TESTING=OFF" ]
++    ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
++
++})
+diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
+index a53bbedc2c54..832b88c7e803 100644
+--- a/pkgs/desktops/kde-5/applications/default.nix
++++ b/pkgs/desktops/kde-5/applications/default.nix
+@@ -27,7 +27,7 @@ still shows most of the available features is in `./gwenview.nix`.
+ 
+ {
+   stdenv, lib, libsForQt5, fetchurl,
+-  plasma5,
++  kdeDerivation, plasma5,
+   attica, phonon,
+   debug ? false,
+ }:
+@@ -40,9 +40,8 @@ let
+   packages = self: with self; {
+ 
+     kdeApp = import ./kde-app.nix {
+-      inherit lib;
++      inherit lib kdeDerivation;
+       inherit debug srcs;
+-      inherit (libsForQt5) kdeDerivation;
+     };
+ 
+     kdelibs = callPackage ./kdelibs {
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index 683154273ae6..b240ef7496c6 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -26,7 +26,7 @@ existing packages here and modify it as necessary.
+ 
+ {
+   stdenv, lib, libsForQt5, makeSetupHook, symlinkJoin, fetchurl,
+-  gconf,
++  gconf, kdeDerivation,
+   debug ? false,
+ }:
+ 
+@@ -41,7 +41,7 @@ let
+         inherit (args) name;
+         sname = args.sname or name;
+         inherit (srcs."${sname}") src version;
+-      in libsForQt5.kdeDerivation (args // {
++      in kdeDerivation (args // {
+         name = "${name}-${version}";
+         inherit src;
+ 
 diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index cb73bbddda7e..ffb8fb04078b 100644
+index ffb8fb04078b..1ce3d62cf169 100644
 --- a/pkgs/development/libraries/kde-frameworks/default.nix
 +++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -78,16 +78,8 @@ let
-     baloo = callPackage ./baloo.nix {};
-     bluez-qt = callPackage ./bluez-qt.nix {};
-     breeze-icons = callPackage ./breeze-icons.nix {};
--    # FIXME: this collides with the "ecm" package.
--    ecm =
--      let drv = { cmake, ecmNoHooks, pkgconfig, qtbase, qttools }:
--            makeSetupHook
--            { deps = lib.chooseDevOutputs [ cmake ecmNoHooks pkgconfig qtbase qttools ]; }
--            ./setup-hook.sh;
--      in callPackage drv {};
--    ecmNoHooks = callPackage ./extra-cmake-modules {
--      inherit (srcs.extra-cmake-modules) src version;
--    };
-+    ecm = callPackage ./extra-cmake-modules {};
-+    ecmNoHooks = callPackage ./extra-cmake-modules/no-hooks.nix {};
-     frameworkintegration = callPackage ./frameworkintegration.nix {};
-     kactivities = callPackage ./kactivities.nix {};
-     kactivities-stats = callPackage ./kactivities-stats.nix {};
-diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-index d2f1688e330b..6c0919a23619 100644
---- a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
-@@ -1,20 +1,6 @@
--{ stdenv, lib, copyPathsToStore, src, version, cmake }:
-+{ makeSetupHook, lib, cmake, ecmNoHooks, pkgconfig, qtbase, qttools }:
+@@ -26,7 +26,7 @@ existing packages here and modify it as necessary.
  
--stdenv.mkDerivation {
--  name = "extra-cmake-modules-${version}";
+ {
+   stdenv, lib, makeSetupHook, makeWrapper, fetchurl, buildEnv,
+-  callPackage,
++  kdeDerivation, callPackage,
+   debug ? false
+ }:
+ 
+@@ -37,22 +37,6 @@ let
+ 
+   packages = rec {
+ 
+-    kdeDerivation = args:
+-      let
+-      in stdenv.mkDerivation (args // {
 -
--  inherit src;
+-        outputs = args.outputs or [ "out" "dev" ];
 -
--  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+-        propagatedUserEnvPkgs =
+-          builtins.map lib.getBin (args.propagatedBuildInputs or []);
 -
--  outputs = [ "out" ];  # this package has no runtime components
+-        cmakeFlags =
+-          (args.cmakeFlags or [])
+-          ++ [ "-DBUILD_TESTING=OFF" ]
+-          ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
 -
--  nativeBuildInputs = [ cmake ];
+-      });
 -
--  meta = with lib; {
--    platforms = lib.platforms.linux;
--    homepage = "http://www.kde.org";
--    license = licenses.bsd2;
--    maintainers = [ maintainers.ttuegel ];
--  };
-+makeSetupHook {
-+  deps = lib.chooseDevOutputs [ cmake ecmNoHooks pkgconfig qtbase qttools ];
- }
-+./setup-hook.sh
-diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/no-hooks.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/no-hooks.nix
-new file mode 100644
-index 000000000000..855d6bdb3d25
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/no-hooks.nix
-@@ -0,0 +1,18 @@
-+{ kdeFramework, lib, copyPathsToStore, cmake }:
+     kdeFramework = args:
+       let
+         inherit (args) name;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c3e02816e498..7edbbf3b1f7f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -269,6 +269,8 @@ with pkgs;
+       inherit kernel rootModules allowMissing;
+     };
+ 
++  kdeDerivation = import ../build-support/kde/derivation.nix { inherit stdenv lib; };
 +
-+kdeFramework {
-+  name = "extra-cmake-modules";
+   nixBufferBuilders = import ../build-support/emacs/buffer.nix { inherit (pkgs) lib writeText; inherit (emacsPackagesNg) inherit-local; };
+ 
+   pathsFromGraph = ../build-support/kernel/paths-from-graph.pl;
+@@ -9337,11 +9339,15 @@ with pkgs;
+ 
+   mkLibsForQt5 = self: with self;
+     let kdeFrameworks = import ../development/libraries/kde-frameworks {
+-          inherit stdenv lib makeSetupHook makeWrapper fetchurl buildEnv;
++          inherit stdenv lib kdeDerivation makeSetupHook makeWrapper fetchurl buildEnv;
+           inherit (self) callPackage;
+         };
+     in {
+ 
++    ### BUILD SUPPORT
 +
-+  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
++    ### LIBRARIES
 +
-+  outputs = [ "out" ];  # this package has no runtime components
-+
-+  nativeBuildInputs = [ cmake ];
-+
-+  meta = with lib; {
-+    platforms = lib.platforms.linux;
-+    homepage = "http://www.kde.org";
-+    license = licenses.bsd2;
-+    maintainers = [ maintainers.ttuegel ];
-+  };
-+}
-diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
-new file mode 100644
-index 000000000000..a1638ca541be
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/setup-hook.sh
-@@ -0,0 +1,51 @@
-+_ecmSetXdgDirs() {
-+    addToSearchPathOnce XDG_DATA_DIRS "$1/share"
-+    addToSearchPathOnce XDG_CONFIG_DIRS "$1/etc/xdg"
-+}
-+
-+envHooks+=(_ecmSetXdgDirs)
-+
-+_ecmConfig() {
-+    # Because we need to use absolute paths here, we must set *all* the paths.
-+    cmakeFlags+=" -DKDE_INSTALL_EXECROOTDIR=${!outputBin}"
-+    cmakeFlags+=" -DKDE_INSTALL_BINDIR=${!outputBin}/bin"
-+    cmakeFlags+=" -DKDE_INSTALL_SBINDIR=${!outputBin}/sbin"
-+    cmakeFlags+=" -DKDE_INSTALL_LIBDIR=${!outputLib}/lib"
-+    cmakeFlags+=" -DKDE_INSTALL_LIBEXECDIR=${!outputBin}/lib/libexec"
-+    cmakeFlags+=" -DKDE_INSTALL_CMAKEPACKAGEDIR=${!outputDev}/lib/cmake"
-+    cmakeFlags+=" -DKDE_INSTALL_QTPLUGINDIR=${!outputBin}/lib/qt5/plugins"
-+    cmakeFlags+=" -DKDE_INSTALL_PLUGINDIR=${!outputBin}/lib/qt5/plugins"
-+    cmakeFlags+=" -DKDE_INSTALL_QTQUICKIMPORTSDIR=${!outputBin}/lib/qt5/imports"
-+    cmakeFlags+=" -DKDE_INSTALL_QMLDIR=${!outputBin}/lib/qt5/qml"
-+    cmakeFlags+=" -DKDE_INSTALL_INCLUDEDIR=${!outputInclude}/include"
-+    cmakeFlags+=" -DKDE_INSTALL_LOCALSTATEDIR=/var"
-+    cmakeFlags+=" -DKDE_INSTALL_DATAROOTDIR=${!outputBin}/share"
-+    cmakeFlags+=" -DKDE_INSTALL_DATADIR=${!outputBin}/share"
-+    cmakeFlags+=" -DKDE_INSTALL_DOCBUNDLEDIR=${!outputBin}/share/doc/HTML"
-+    cmakeFlags+=" -DKDE_INSTALL_KCFGDIR=${!outputBin}/share/config.kcfg"
-+    cmakeFlags+=" -DKDE_INSTALL_KCONFUPDATEDIR=${!outputBin}/share/kconf_update"
-+    cmakeFlags+=" -DKDE_INSTALL_KSERVICES5DIR=${!outputBin}/share/kservices5"
-+    cmakeFlags+=" -DKDE_INSTALL_KSERVICETYPES5DIR=${!outputBin}/share/kservicetypes5"
-+    cmakeFlags+=" -DKDE_INSTALL_KXMLGUI5DIR=${!outputBin}/share/kxmlgui5"
-+    cmakeFlags+=" -DKDE_INSTALL_KNOTIFY5RCDIR=${!outputBin}/share/knotifications5"
-+    cmakeFlags+=" -DKDE_INSTALL_ICONDIR=${!outputBin}/share/icons"
-+    cmakeFlags+=" -DKDE_INSTALL_LOCALEDIR=${!outputBin}/share/locale"
-+    cmakeFlags+=" -DKDE_INSTALL_SOUNDDIR=${!outputBin}/share/sounds"
-+    cmakeFlags+=" -DKDE_INSTALL_TEMPLATEDIR=${!outputBin}/share/templates"
-+    cmakeFlags+=" -DKDE_INSTALL_WALLPAPERDIR=${!outputBin}/share/wallpapers"
-+    cmakeFlags+=" -DKDE_INSTALL_APPDIR=${!outputBin}/share/applications"
-+    cmakeFlags+=" -DKDE_INSTALL_DESKTOPDIR=${!outputBin}/share/desktop-directories"
-+    cmakeFlags+=" -DKDE_INSTALL_MIMEDIR=${!outputBin}/share/mime/packages"
-+    cmakeFlags+=" -DKDE_INSTALL_METAINFODIR=${!outputBin}/share/appdata"
-+    cmakeFlags+=" -DKDE_INSTALL_MANDIR=${!outputBin}/share/man"
-+    cmakeFlags+=" -DKDE_INSTALL_INFODIR=${!outputBin}/share/info"
-+    cmakeFlags+=" -DKDE_INSTALL_DBUSDIR=${!outputBin}/share/dbus-1"
-+    cmakeFlags+=" -DKDE_INSTALL_DBUSINTERFACEDIR=${!outputBin}/share/dbus-1/interfaces"
-+    cmakeFlags+=" -DKDE_INSTALL_DBUSSERVICEDIR=${!outputBin}/share/dbus-1/services"
-+    cmakeFlags+=" -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=${!outputBin}/share/dbus-1/system-services"
-+    cmakeFlags+=" -DKDE_INSTALL_SYSCONFDIR=${!outputBin}/etc"
-+    cmakeFlags+=" -DKDE_INSTALL_CONFDIR=${!outputBin}/etc/xdg"
-+    cmakeFlags+=" -DKDE_INSTALL_AUTOSTARTDIR=${!outputBin}/etc/xdg/autostart"
-+}
-+
-+preConfigureHooks+=(_ecmConfig)
-diff --git a/pkgs/development/libraries/kde-frameworks/setup-hook.sh b/pkgs/development/libraries/kde-frameworks/setup-hook.sh
-deleted file mode 100644
-index a1638ca541be..000000000000
---- a/pkgs/development/libraries/kde-frameworks/setup-hook.sh
-+++ /dev/null
-@@ -1,51 +0,0 @@
--_ecmSetXdgDirs() {
--    addToSearchPathOnce XDG_DATA_DIRS "$1/share"
--    addToSearchPathOnce XDG_CONFIG_DIRS "$1/etc/xdg"
--}
--
--envHooks+=(_ecmSetXdgDirs)
--
--_ecmConfig() {
--    # Because we need to use absolute paths here, we must set *all* the paths.
--    cmakeFlags+=" -DKDE_INSTALL_EXECROOTDIR=${!outputBin}"
--    cmakeFlags+=" -DKDE_INSTALL_BINDIR=${!outputBin}/bin"
--    cmakeFlags+=" -DKDE_INSTALL_SBINDIR=${!outputBin}/sbin"
--    cmakeFlags+=" -DKDE_INSTALL_LIBDIR=${!outputLib}/lib"
--    cmakeFlags+=" -DKDE_INSTALL_LIBEXECDIR=${!outputBin}/lib/libexec"
--    cmakeFlags+=" -DKDE_INSTALL_CMAKEPACKAGEDIR=${!outputDev}/lib/cmake"
--    cmakeFlags+=" -DKDE_INSTALL_QTPLUGINDIR=${!outputBin}/lib/qt5/plugins"
--    cmakeFlags+=" -DKDE_INSTALL_PLUGINDIR=${!outputBin}/lib/qt5/plugins"
--    cmakeFlags+=" -DKDE_INSTALL_QTQUICKIMPORTSDIR=${!outputBin}/lib/qt5/imports"
--    cmakeFlags+=" -DKDE_INSTALL_QMLDIR=${!outputBin}/lib/qt5/qml"
--    cmakeFlags+=" -DKDE_INSTALL_INCLUDEDIR=${!outputInclude}/include"
--    cmakeFlags+=" -DKDE_INSTALL_LOCALSTATEDIR=/var"
--    cmakeFlags+=" -DKDE_INSTALL_DATAROOTDIR=${!outputBin}/share"
--    cmakeFlags+=" -DKDE_INSTALL_DATADIR=${!outputBin}/share"
--    cmakeFlags+=" -DKDE_INSTALL_DOCBUNDLEDIR=${!outputBin}/share/doc/HTML"
--    cmakeFlags+=" -DKDE_INSTALL_KCFGDIR=${!outputBin}/share/config.kcfg"
--    cmakeFlags+=" -DKDE_INSTALL_KCONFUPDATEDIR=${!outputBin}/share/kconf_update"
--    cmakeFlags+=" -DKDE_INSTALL_KSERVICES5DIR=${!outputBin}/share/kservices5"
--    cmakeFlags+=" -DKDE_INSTALL_KSERVICETYPES5DIR=${!outputBin}/share/kservicetypes5"
--    cmakeFlags+=" -DKDE_INSTALL_KXMLGUI5DIR=${!outputBin}/share/kxmlgui5"
--    cmakeFlags+=" -DKDE_INSTALL_KNOTIFY5RCDIR=${!outputBin}/share/knotifications5"
--    cmakeFlags+=" -DKDE_INSTALL_ICONDIR=${!outputBin}/share/icons"
--    cmakeFlags+=" -DKDE_INSTALL_LOCALEDIR=${!outputBin}/share/locale"
--    cmakeFlags+=" -DKDE_INSTALL_SOUNDDIR=${!outputBin}/share/sounds"
--    cmakeFlags+=" -DKDE_INSTALL_TEMPLATEDIR=${!outputBin}/share/templates"
--    cmakeFlags+=" -DKDE_INSTALL_WALLPAPERDIR=${!outputBin}/share/wallpapers"
--    cmakeFlags+=" -DKDE_INSTALL_APPDIR=${!outputBin}/share/applications"
--    cmakeFlags+=" -DKDE_INSTALL_DESKTOPDIR=${!outputBin}/share/desktop-directories"
--    cmakeFlags+=" -DKDE_INSTALL_MIMEDIR=${!outputBin}/share/mime/packages"
--    cmakeFlags+=" -DKDE_INSTALL_METAINFODIR=${!outputBin}/share/appdata"
--    cmakeFlags+=" -DKDE_INSTALL_MANDIR=${!outputBin}/share/man"
--    cmakeFlags+=" -DKDE_INSTALL_INFODIR=${!outputBin}/share/info"
--    cmakeFlags+=" -DKDE_INSTALL_DBUSDIR=${!outputBin}/share/dbus-1"
--    cmakeFlags+=" -DKDE_INSTALL_DBUSINTERFACEDIR=${!outputBin}/share/dbus-1/interfaces"
--    cmakeFlags+=" -DKDE_INSTALL_DBUSSERVICEDIR=${!outputBin}/share/dbus-1/services"
--    cmakeFlags+=" -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=${!outputBin}/share/dbus-1/system-services"
--    cmakeFlags+=" -DKDE_INSTALL_SYSCONFDIR=${!outputBin}/etc"
--    cmakeFlags+=" -DKDE_INSTALL_CONFDIR=${!outputBin}/etc/xdg"
--    cmakeFlags+=" -DKDE_INSTALL_AUTOSTARTDIR=${!outputBin}/etc/xdg/autostart"
--}
--
--preConfigureHooks+=(_ecmConfig)
+     accounts-qt = callPackage ../development/libraries/accounts-qt { };
+ 
+     fcitx-qt5 = callPackage ../tools/inputmethods/fcitx/fcitx-qt5.nix { };
+@@ -14047,7 +14053,7 @@ with pkgs;
+ 
+   kdeApplications = import ../desktops/kde-5/applications {
+     inherit stdenv lib libsForQt5 fetchurl;
+-    inherit plasma5;
++    inherit kdeDerivation plasma5;
+     inherit attica phonon;
+   };
+ 
+@@ -16814,6 +16820,7 @@ with pkgs;
+ 
+   plasma5 = import ../desktops/plasma-5 {
+     inherit stdenv lib libsForQt5 makeSetupHook symlinkJoin fetchurl;
++    inherit kdeDerivation;
+     inherit (gnome3) gconf;
+   };
+ 
