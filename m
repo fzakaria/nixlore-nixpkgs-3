@@ -1,49 +1,85 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fractalart service: init, Generate wallpapers
-Date: Mon, 27 Feb 2017 06:50:06 +0000
-Message-ID: <23231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Add a service for generating wallpapers
+Date: Mon, 27 Feb 2017 06:50:07 +0000
+Message-ID: <23231.patch.b470eb9ce70f@nixpkgs.nixlore.dev>
+In-Reply-To: <23231@nixpkgs.nixlore.dev>
+References: <23231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23231/commits/b470eb9ce70fd4bb6b5518f0d276c8e425472578
 X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add a simple service that will use [FractalArt](https://www.github.com/TomSmeets/FractalArt) to generate a new wallpaper on each boot.
+This service will generate a new wallpaper using my "FractalArt"
+haskell package.
 
-###### Things done
-To enable this service add `services.fractalart.enabled = true;` to your configuration.nix
+To enable the service add
 
-<del>
-The wallpaper resolution has to be set manually by using `services.fractalart.width` and `services.fractalart.height`
-
-This is the default
 ```
-services.fractalart.width = 1920;
-services.fractalart.height = 1080;
+services.fractalart.enabled = true;
 ```
-</del>
 
-**Edit:**
-The service can autodetect your screen resolution.
-But you can still use `services.fractalart.width` and `services.fractalart.height` to override this.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+to your configuration.nix
 ---
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/x11/fractalart.nix | 37 +++++++++++++++++++++++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 nixos/modules/services/x11/fractalart.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23231
-base-commit: d95fb5f2ac340b8d5dda8bc36de32c88dbcc6ee3
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8ec985acae3b..8caa02fdc3b2 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -569,6 +569,7 @@
+   ./services/x11/display-managers/lightdm.nix
+   ./services/x11/display-managers/sddm.nix
+   ./services/x11/display-managers/slim.nix
++  ./services/x11/fractalart.nix
+   ./services/x11/hardware/libinput.nix
+   ./services/x11/hardware/multitouch.nix
+   ./services/x11/hardware/synaptics.nix
+diff --git a/nixos/modules/services/x11/fractalart.nix b/nixos/modules/services/x11/fractalart.nix
+new file mode 100644
+index 000000000000..757d476b0186
+--- /dev/null
++++ b/nixos/modules/services/x11/fractalart.nix
+@@ -0,0 +1,37 @@
++{ config, lib, pkgs, ... }:
++with lib;
++let
++  cfg = config.services.fractalart;
++in {
++  options.services.fractalart = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      example = true;
++      description = "Enable FractalArt for generating colorful wallpapers on login";
++    };
++
++    width = mkOption {
++      type = types.int;
++      default = 1920;
++      description = "Screen width";
++    };
++
++    height = mkOption {
++      type = types.int;
++      default = 1080;
++      description = "Screen height";
++    };
++  };
++  config = mkIf cfg.enable {
++    environment.systemPackages = [ pkgs.haskellPackages.FractalArt ];
++    systemd.user.services.fractalart = {
++      before = [ "display-manager.service" ];
++      wantedBy = [ "default.target" ];
++      serviceConfig = {
++        Type = "oneshot";
++        ExecStart = "${pkgs.haskellPackages.FractalArt}/bin/FractalArt -w ${toString cfg.width} -h ${toString cfg.height} -f .background-image";
++      };
++    };
++  };
++}
