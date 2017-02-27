@@ -1,30 +1,60 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/28] kdeFrameworks: Hide internal kdeFramework deriver
-Date: Mon, 27 Feb 2017 14:20:44 +0000
-Message-ID: <23239.patch.fca3f2e661fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/28] plasma5: Hide internal plasmaPackage deriver
+Date: Mon, 27 Feb 2017 14:20:45 +0000
+Message-ID: <23239.patch.e50ba7041126@nixpkgs.nixlore.dev>
 In-Reply-To: <23239@nixpkgs.nixlore.dev>
 References: <23239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/fca3f2e661fa659dc9008338b19531ad6d67c17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/e50ba7041126a5a4fbc81192739e36076010beeb
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../build-support/framework.nix               |  24 +++
- .../libraries/kde-frameworks/default.nix      | 184 ++++++++----------
- pkgs/top-level/all-packages.nix               |   4 +-
- 3 files changed, 107 insertions(+), 105 deletions(-)
- create mode 100644 pkgs/development/libraries/kde-frameworks/build-support/framework.nix
+ pkgs/desktops/plasma-5/breeze-qt4.nix         |  16 +--
+ .../plasma-5/build-support/package.nix        |  27 ++++
+ pkgs/desktops/plasma-5/default.nix            | 118 ++++++++----------
+ pkgs/top-level/all-packages.nix               |   7 +-
+ 4 files changed, 83 insertions(+), 85 deletions(-)
+ create mode 100644 pkgs/desktops/plasma-5/build-support/package.nix
 
-diff --git a/pkgs/development/libraries/kde-frameworks/build-support/framework.nix b/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
+diff --git a/pkgs/desktops/plasma-5/breeze-qt4.nix b/pkgs/desktops/plasma-5/breeze-qt4.nix
+index b97554cd4044..adcc6110c4d7 100644
+--- a/pkgs/desktops/plasma-5/breeze-qt4.nix
++++ b/pkgs/desktops/plasma-5/breeze-qt4.nix
+@@ -1,20 +1,12 @@
+ {
+-  stdenv, lib, src, version,
++  plasmaPackage, lib,
+   automoc4, cmake, perl, pkgconfig,
+   kdelibs4, qt4, xproto
+ }:
+ 
+-stdenv.mkDerivation {
+-  name = "breeze-qt4-${version}";
+-  meta = {
+-    license = with lib.licenses; [
+-      lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
+-    ];
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ ttuegel ];
+-    homepage = "http://www.kde.org";
+-  };
+-  inherit src;
++plasmaPackage {
++  name = "breeze-qt4";
++  sname = "breeze";
+   buildInputs = [ kdelibs4 qt4 xproto ];
+   nativeBuildInputs = [ automoc4 cmake perl pkgconfig ];
+   cmakeFlags = [
+diff --git a/pkgs/desktops/plasma-5/build-support/package.nix b/pkgs/desktops/plasma-5/build-support/package.nix
 new file mode 100644
-index 000000000000..5b6f2cc4b26d
+index 000000000000..1e9ba016c471
 --- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/desktops/plasma-5/build-support/package.nix
+@@ -0,0 +1,27 @@
 +{ kdeDerivation, lib, fetchurl }:
 +
 +let
@@ -36,8 +66,10 @@ index 000000000000..5b6f2cc4b26d
 +
 +let
 +  inherit (args) name;
-+  inherit (srcs."${name}") src version;
-+in kdeDerivation (args // {
++  sname = args.sname or name;
++  inherit (srcs."${sname}") src version;
++in
++kdeDerivation (args // {
 +  name = "${name}-${version}";
 +  inherit src;
 +
@@ -46,35 +78,36 @@ index 000000000000..5b6f2cc4b26d
 +      lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
 +    ];
 +    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ ttuegel ];
 +    homepage = "http://www.kde.org";
 +  } // (args.meta or {});
 +})
-diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index c5484dd6e8d4..00965bd0a582 100644
---- a/pkgs/development/libraries/kde-frameworks/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -24,109 +24,87 @@ existing packages here and modify it as necessary.
- 
+diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
+index b240ef7496c6..0cb25a315d6e 100644
+--- a/pkgs/desktops/plasma-5/default.nix
++++ b/pkgs/desktops/plasma-5/default.nix
+@@ -25,77 +25,57 @@ existing packages here and modify it as necessary.
  */
  
--{
--  stdenv, lib, makeSetupHook, makeWrapper, fetchurl, buildEnv,
--  kdeDerivation, callPackage,
--  debug ? false
--}:
-+{ newScope, kdeDerivation, lib, fetchurl }:
+ {
+-  stdenv, lib, libsForQt5, makeSetupHook, symlinkJoin, fetchurl,
+-  gconf, kdeDerivation,
++  libsForQt5, kdeDerivation, lib, fetchurl,
++  gconf,
+   debug ? false,
+ }:
  
  let
 -
 -  mirror = "mirror://kde";
 -  srcs = import ./srcs.nix { inherit fetchurl mirror; };
 -
--  packages = rec {
--
--    kdeFramework = args:
+-  packages = self: with self; {
+-    plasmaPackage = args:
 -      let
 -        inherit (args) name;
--        inherit (srcs."${name}") src version;
+-        sname = args.sname or name;
+-        inherit (srcs."${sname}") src version;
 -      in kdeDerivation (args // {
 -        name = "${name}-${version}";
 -        inherit src;
@@ -84,178 +117,118 @@ index c5484dd6e8d4..00965bd0a582 100644
 -            lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
 -          ];
 -          platforms = lib.platforms.linux;
+-          maintainers = with lib.maintainers; [ ttuegel ];
 -          homepage = "http://www.kde.org";
 -        } // (args.meta or {});
 -      });
 -
--    attica = callPackage ./attica.nix {};
--    baloo = callPackage ./baloo.nix {};
--    bluez-qt = callPackage ./bluez-qt.nix {};
--    breeze-icons = callPackage ./breeze-icons.nix {};
--    ecm = callPackage ./extra-cmake-modules {};
--    ecmNoHooks = callPackage ./extra-cmake-modules/no-hooks.nix {};
--    frameworkintegration = callPackage ./frameworkintegration.nix {};
--    kactivities = callPackage ./kactivities.nix {};
--    kactivities-stats = callPackage ./kactivities-stats.nix {};
--    kapidox = callPackage ./kapidox.nix {};
--    karchive = callPackage ./karchive.nix {};
--    kauth = callPackage ./kauth {};
--    kbookmarks = callPackage ./kbookmarks.nix {};
--    kcmutils = callPackage ./kcmutils {};
--    kcodecs = callPackage ./kcodecs.nix {};
--    kcompletion = callPackage ./kcompletion.nix {};
--    kconfig = callPackage ./kconfig.nix {};
--    kconfigwidgets = callPackage ./kconfigwidgets {};
--    kcoreaddons = callPackage ./kcoreaddons.nix {};
--    kcrash = callPackage ./kcrash.nix {};
--    kdbusaddons = callPackage ./kdbusaddons.nix {};
--    kdeclarative = callPackage ./kdeclarative.nix {};
--    kded = callPackage ./kded.nix {};
--    kdelibs4support = callPackage ./kdelibs4support {};
--    kdesignerplugin = callPackage ./kdesignerplugin.nix {};
--    kdesu = callPackage ./kdesu.nix {};
--    kdnssd = callPackage ./kdnssd.nix {};
--    kdoctools = callPackage ./kdoctools {};
--    kemoticons = callPackage ./kemoticons.nix {};
--    kfilemetadata = callPackage ./kfilemetadata {};
--    kglobalaccel = callPackage ./kglobalaccel.nix {};
--    kguiaddons = callPackage ./kguiaddons.nix {};
--    khtml = callPackage ./khtml.nix {};
--    ki18n = callPackage ./ki18n.nix {};
--    kiconthemes = callPackage ./kiconthemes {};
--    kidletime = callPackage ./kidletime.nix {};
--    kimageformats = callPackage ./kimageformats.nix {};
--    kinit = callPackage ./kinit {};
--    kio = callPackage ./kio {};
--    kitemmodels = callPackage ./kitemmodels.nix {};
--    kitemviews = callPackage ./kitemviews.nix {};
--    kjobwidgets = callPackage ./kjobwidgets.nix {};
--    kjs = callPackage ./kjs.nix {};
--    kjsembed = callPackage ./kjsembed.nix {};
--    kmediaplayer = callPackage ./kmediaplayer.nix {};
--    knewstuff = callPackage ./knewstuff.nix {};
--    knotifications = callPackage ./knotifications.nix {};
--    knotifyconfig = callPackage ./knotifyconfig.nix {};
--    kpackage = callPackage ./kpackage {};
--    kparts = callPackage ./kparts.nix {};
--    kpeople = callPackage ./kpeople.nix {};
--    kplotting = callPackage ./kplotting.nix {};
--    kpty = callPackage ./kpty.nix {};
--    kross = callPackage ./kross.nix {};
--    krunner = callPackage ./krunner.nix {};
--    kservice = callPackage ./kservice {};
--    ktexteditor = callPackage ./ktexteditor.nix {};
--    ktextwidgets = callPackage ./ktextwidgets.nix {};
--    kunitconversion = callPackage ./kunitconversion.nix {};
--    kwallet = callPackage ./kwallet.nix {};
--    kwayland = callPackage ./kwayland.nix {};
--    kwidgetsaddons = callPackage ./kwidgetsaddons.nix {};
--    kwindowsystem = callPackage ./kwindowsystem.nix {};
--    kxmlgui = callPackage ./kxmlgui.nix {};
--    kxmlrpcclient = callPackage ./kxmlrpcclient.nix {};
--    modemmanager-qt = callPackage ./modemmanager-qt.nix {};
--    networkmanager-qt = callPackage ./networkmanager-qt.nix {};
--    oxygen-icons5 = callPackage ./oxygen-icons5.nix {};
--    plasma-framework = callPackage ./plasma-framework.nix {};
--    solid = callPackage ./solid.nix {};
--    sonnet = callPackage ./sonnet.nix {};
--    syntax-highlighting = callPackage ./syntax-highlighting.nix {};
--    threadweaver = callPackage ./threadweaver.nix {};
-+  callPackage = newScope {
-+    kdeFramework = import ./build-support/framework.nix {
-+      inherit kdeDerivation lib fetchurl;
-+    };
-   };
+-    bluedevil = callPackage ./bluedevil.nix {};
+-    breeze-gtk = callPackage ./breeze-gtk.nix {};
+-    breeze-qt4 = callPackage ./breeze-qt4.nix {
+-      inherit (srcs.breeze) src version;
+-    };
+-    breeze-qt5 = callPackage ./breeze-qt5.nix {};
+-    breeze-grub = callPackage ./breeze-grub.nix {};
+-    breeze-plymouth = callPackage ./breeze-plymouth {};
+-    kactivitymanagerd = callPackage ./kactivitymanagerd.nix {};
+-    kde-cli-tools = callPackage ./kde-cli-tools.nix {};
+-    kde-gtk-config = callPackage ./kde-gtk-config {};
+-    kdecoration = callPackage ./kdecoration.nix {};
+-    kdeplasma-addons = callPackage ./kdeplasma-addons.nix {};
+-    kgamma5 = callPackage ./kgamma5.nix {};
+-    khotkeys = callPackage ./khotkeys.nix {};
+-    kinfocenter = callPackage ./kinfocenter.nix {};
+-    kmenuedit = callPackage ./kmenuedit.nix {};
+-    kscreen = callPackage ./kscreen.nix {};
+-    kscreenlocker = callPackage ./kscreenlocker.nix {};
+-    ksshaskpass = callPackage ./ksshaskpass.nix {};
+-    ksysguard = callPackage ./ksysguard.nix {};
+-    kwallet-pam = callPackage ./kwallet-pam.nix {};
+-    kwayland-integration = callPackage ./kwayland-integration.nix {};
+-    kwin = callPackage ./kwin {};
+-    kwrited = callPackage ./kwrited.nix {};
+-    libkscreen = callPackage ./libkscreen.nix {};
+-    libksysguard = callPackage ./libksysguard {};
+-    milou = callPackage ./milou.nix {};
+-    oxygen = callPackage ./oxygen.nix {};
+-    plasma-desktop = callPackage ./plasma-desktop {};
+-    plasma-integration = callPackage ./plasma-integration.nix {};
+-    plasma-nm = callPackage ./plasma-nm {};
+-    plasma-pa = callPackage ./plasma-pa.nix {
+-      inherit gconf;
++  packages = self: with self;
++    let
++      callPackage = self.newScope {
++        plasmaPackage = import ./build-support/package.nix {
++          inherit kdeDerivation lib fetchurl;
++        };
++      };
++    in {
++      bluedevil = callPackage ./bluedevil.nix {};
++      breeze-gtk = callPackage ./breeze-gtk.nix {};
++      breeze-qt4 = callPackage ./breeze-qt4.nix {};
++      breeze-qt5 = callPackage ./breeze-qt5.nix {};
++      breeze-grub = callPackage ./breeze-grub.nix {};
++      breeze-plymouth = callPackage ./breeze-plymouth {};
++      kactivitymanagerd = callPackage ./kactivitymanagerd.nix {};
++      kde-cli-tools = callPackage ./kde-cli-tools.nix {};
++      kde-gtk-config = callPackage ./kde-gtk-config {};
++      kdecoration = callPackage ./kdecoration.nix {};
++      kdeplasma-addons = callPackage ./kdeplasma-addons.nix {};
++      kgamma5 = callPackage ./kgamma5.nix {};
++      khotkeys = callPackage ./khotkeys.nix {};
++      kinfocenter = callPackage ./kinfocenter.nix {};
++      kmenuedit = callPackage ./kmenuedit.nix {};
++      kscreen = callPackage ./kscreen.nix {};
++      kscreenlocker = callPackage ./kscreenlocker.nix {};
++      ksshaskpass = callPackage ./ksshaskpass.nix {};
++      ksysguard = callPackage ./ksysguard.nix {};
++      kwallet-pam = callPackage ./kwallet-pam.nix {};
++      kwayland-integration = callPackage ./kwayland-integration.nix {};
++      kwin = callPackage ./kwin {};
++      kwrited = callPackage ./kwrited.nix {};
++      libkscreen = callPackage ./libkscreen.nix {};
++      libksysguard = callPackage ./libksysguard {};
++      milou = callPackage ./milou.nix {};
++      oxygen = callPackage ./oxygen.nix {};
++      plasma-desktop = callPackage ./plasma-desktop {};
++      plasma-integration = callPackage ./plasma-integration.nix {};
++      plasma-nm = callPackage ./plasma-nm {};
++      plasma-pa = callPackage ./plasma-pa.nix { inherit gconf; };
++      plasma-workspace = callPackage ./plasma-workspace {};
++      plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
++      polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
++      powerdevil = callPackage ./powerdevil.nix {};
++      startkde = callPackage ./startkde {};
++      systemsettings = callPackage ./systemsettings.nix {};
+     };
+-    plasma-workspace = callPackage ./plasma-workspace {};
+-    plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
+-    polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
+-    powerdevil = callPackage ./powerdevil.nix {};
+-    startkde = callPackage ./startkde {};
+-    systemsettings = callPackage ./systemsettings.nix {};
+-  };
 -
--in packages
+-in lib.makeScope libsForQt5.newScope packages
 +in
-+{
-+  attica = callPackage ./attica.nix {};
-+  baloo = callPackage ./baloo.nix {};
-+  bluez-qt = callPackage ./bluez-qt.nix {};
-+  breeze-icons = callPackage ./breeze-icons.nix {};
-+  ecm = callPackage ./extra-cmake-modules {};
-+  ecmNoHooks = callPackage ./extra-cmake-modules/no-hooks.nix { };
-+  frameworkintegration = callPackage ./frameworkintegration.nix {};
-+  kactivities = callPackage ./kactivities.nix {};
-+  kactivities-stats = callPackage ./kactivities-stats.nix {};
-+  kapidox = callPackage ./kapidox.nix {};
-+  karchive = callPackage ./karchive.nix {};
-+  kauth = callPackage ./kauth {};
-+  kbookmarks = callPackage ./kbookmarks.nix {};
-+  kcmutils = callPackage ./kcmutils {};
-+  kcodecs = callPackage ./kcodecs.nix {};
-+  kcompletion = callPackage ./kcompletion.nix {};
-+  kconfig = callPackage ./kconfig.nix {};
-+  kconfigwidgets = callPackage ./kconfigwidgets {};
-+  kcoreaddons = callPackage ./kcoreaddons.nix {};
-+  kcrash = callPackage ./kcrash.nix {};
-+  kdbusaddons = callPackage ./kdbusaddons.nix {};
-+  kdeclarative = callPackage ./kdeclarative.nix {};
-+  kded = callPackage ./kded.nix {};
-+  kdelibs4support = callPackage ./kdelibs4support {};
-+  kdesignerplugin = callPackage ./kdesignerplugin.nix {};
-+  kdesu = callPackage ./kdesu.nix {};
-+  kdnssd = callPackage ./kdnssd.nix {};
-+  kdoctools = callPackage ./kdoctools {};
-+  kemoticons = callPackage ./kemoticons.nix {};
-+  kfilemetadata = callPackage ./kfilemetadata {};
-+  kglobalaccel = callPackage ./kglobalaccel.nix {};
-+  kguiaddons = callPackage ./kguiaddons.nix {};
-+  khtml = callPackage ./khtml.nix {};
-+  ki18n = callPackage ./ki18n.nix {};
-+  kiconthemes = callPackage ./kiconthemes {};
-+  kidletime = callPackage ./kidletime.nix {};
-+  kimageformats = callPackage ./kimageformats.nix {};
-+  kinit = callPackage ./kinit {};
-+  kio = callPackage ./kio {};
-+  kitemmodels = callPackage ./kitemmodels.nix {};
-+  kitemviews = callPackage ./kitemviews.nix {};
-+  kjobwidgets = callPackage ./kjobwidgets.nix {};
-+  kjs = callPackage ./kjs.nix {};
-+  kjsembed = callPackage ./kjsembed.nix {};
-+  kmediaplayer = callPackage ./kmediaplayer.nix {};
-+  knewstuff = callPackage ./knewstuff.nix {};
-+  knotifications = callPackage ./knotifications.nix {};
-+  knotifyconfig = callPackage ./knotifyconfig.nix {};
-+  kpackage = callPackage ./kpackage {};
-+  kparts = callPackage ./kparts.nix {};
-+  kpeople = callPackage ./kpeople.nix {};
-+  kplotting = callPackage ./kplotting.nix {};
-+  kpty = callPackage ./kpty.nix {};
-+  kross = callPackage ./kross.nix {};
-+  krunner = callPackage ./krunner.nix {};
-+  kservice = callPackage ./kservice {};
-+  ktexteditor = callPackage ./ktexteditor.nix {};
-+  ktextwidgets = callPackage ./ktextwidgets.nix {};
-+  kunitconversion = callPackage ./kunitconversion.nix {};
-+  kwallet = callPackage ./kwallet.nix {};
-+  kwayland = callPackage ./kwayland.nix {};
-+  kwidgetsaddons = callPackage ./kwidgetsaddons.nix {};
-+  kwindowsystem = callPackage ./kwindowsystem.nix {};
-+  kxmlgui = callPackage ./kxmlgui.nix {};
-+  kxmlrpcclient = callPackage ./kxmlrpcclient.nix {};
-+  modemmanager-qt = callPackage ./modemmanager-qt.nix {};
-+  networkmanager-qt = callPackage ./networkmanager-qt.nix {};
-+  oxygen-icons5 = callPackage ./oxygen-icons5.nix {};
-+  plasma-framework = callPackage ./plasma-framework.nix {};
-+  solid = callPackage ./solid.nix {};
-+  sonnet = callPackage ./sonnet.nix {};
-+  syntax-highlighting = callPackage ./syntax-highlighting.nix {};
-+  threadweaver = callPackage ./threadweaver.nix {};
-+}
++lib.makeScope libsForQt5.newScope packages
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 15db1a7d7a6b..6204602e96a1 100644
+index 6204602e96a1..d310c50e0352 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9343,8 +9343,8 @@ with pkgs;
+@@ -16822,11 +16822,10 @@ with pkgs;
+     pantheon-terminal = callPackage ../desktops/pantheon/apps/pantheon-terminal { };
+   };
  
-   mkLibsForQt5 = self: with self;
-     let kdeFrameworks = import ../development/libraries/kde-frameworks {
--          inherit stdenv lib kdeDerivation makeSetupHook makeWrapper fetchurl buildEnv;
--          inherit (self) callPackage;
-+          inherit (self) newScope;
-+          inherit kdeDerivation lib fetchurl;
-         };
-     in {
+-  plasma5 = import ../desktops/plasma-5 {
+-    inherit stdenv lib libsForQt5 makeSetupHook symlinkJoin fetchurl;
+-    inherit kdeDerivation;
++  plasma5 = recurseIntoAttrs (import ../desktops/plasma-5 {
++    inherit libsForQt5 kdeDerivation lib fetchurl;
+     inherit (gnome3) gconf;
+-  };
++  });
  
+   redshift = callPackage ../applications/misc/redshift {
+     inherit (python3Packages) python pygobject3 pyxdg;
