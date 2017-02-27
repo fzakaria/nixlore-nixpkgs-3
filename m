@@ -1,17 +1,17 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Changes needed by Reflex Platform
-Date: Mon, 27 Feb 2017 14:34:29 +0000
-Message-ID: <23199.c282736777@nixpkgs.nixlore.dev>
-In-Reply-To: <23199@nixpkgs.nixlore.dev>
-References: <23199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: use makeExtensible
+Date: Mon, 27 Feb 2017 14:43:48 +0000
+Message-ID: <23192.c282739355@nixpkgs.nixlore.dev>
+In-Reply-To: <23192@nixpkgs.nixlore.dev>
+References: <23192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199#issuecomment-282736777
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23192#issuecomment-282739355
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan Wow, you've gone above and beyond! So much better!
+> cc @peti - can we merge this today for 17.03? :)
 
-I'm confused how the patch applies, since the line numbers are certainly different. :/
+No, please don't. I want to review this properly and I haven't had time yet.
