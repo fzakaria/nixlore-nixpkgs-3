@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.gi-pangocairo fails to build
-Date: Fri, 24 Feb 2017 15:01:10 +0000
-Message-ID: <21993.closed.1487948470@nixpkgs.nixlore.dev>
-In-Reply-To: <21993@nixpkgs.nixlore.dev>
-References: <21993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tensorflow: add 0.12.0
+Date: Mon, 27 Feb 2017 10:10:23 +0000
+Message-ID: <21854.c282679157@nixpkgs.nixlore.dev>
+In-Reply-To: <21854@nixpkgs.nixlore.dev>
+References: <21854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21993
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21854#issuecomment-282679157
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Obsoleted by #23040, please close.
