@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PyZufall: init at 0.13.2
-Date: Sun, 26 Feb 2017 21:49:08 +0000
-Message-ID: <22981.merged.1488145748@nixpkgs.nixlore.dev>
-In-Reply-To: <22981@nixpkgs.nixlore.dev>
-References: <22981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Mon, 27 Feb 2017 00:06:54 +0000
+Message-ID: <22764.rc103122099@nixpkgs.nixlore.dev>
+In-Reply-To: <22764.rc103105550@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev> <22764.rc103105550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22981
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#discussion_r103122099
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dee2a1bcc2fca103947f600cf07bf79ea2b9558.
+> diff --git a/nixos/doc/manual/development/replace-modules.xml b/nixos/doc/manual/development/replace-modules.xml
+> @@ -0,0 +1,63 @@
+> [...]
+> +  to the modules path (eg. &lt;nixpkgs/nixos/modules&gt; for nixos).
+> +  </para>
+> +
+> +<programlisting>
+> +{ config, lib, pkgs, ... }:
+> +
+> +{
+> +  disabledModules = [ "services/databases/postgresql.nix" ];
+
+done
