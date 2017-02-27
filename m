@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: use makeExtensible
-Date: Mon, 27 Feb 2017 11:59:28 +0000
-Message-ID: <23192.c282701520@nixpkgs.nixlore.dev>
-In-Reply-To: <23192@nixpkgs.nixlore.dev>
-References: <23192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Adding a derivation for the 1.8 Go compiler
+Date: Mon, 27 Feb 2017 12:07:20 +0000
+Message-ID: <23122.c282702960@nixpkgs.nixlore.dev>
+In-Reply-To: <23122@nixpkgs.nixlore.dev>
+References: <23122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23192#issuecomment-282701520
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23122#issuecomment-282702960
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan sorry, I merged some other PRs and this now conflicts. Can you resolve?
+Turns out the timezone is actually already set by the [stdenv](https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/generic/setup.sh#L335).
