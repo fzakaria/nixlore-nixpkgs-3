@@ -1,23 +1,33 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: use makeExtensible
-Date: Mon, 27 Feb 2017 22:42:43 +0000
-Message-ID: <23192.c282881068@nixpkgs.nixlore.dev>
-In-Reply-To: <23192@nixpkgs.nixlore.dev>
-References: <23192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell ghc710x packages fixes
+Date: Mon, 27 Feb 2017 23:11:10 +0000
+Message-ID: <23252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23192#issuecomment-282881068
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23252
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should note that, under the hood, `makeExtensible` uses `fix'`. So exchanging `fix'` for `makeExtensible` is completely backwards compatible, and only adds the `extend` attr (e.g. `__unfix__` hasn't been removed). `makeExtensible` was introduced in #15095 to enable easily overriding the kernel package set:
+###### Motivation for this change
 
-```nix
-pkgs.linuxPackages.extend (self: super: {
-  kernel = super.kernel.override {
-    kernelPatches = super.kernel.kernelPatches ++ [ pkgs.kernelPatches.ubuntu_fan_4_4 ];
-  };
-});
-```
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23252
+base-commit: 3fc79cb5ac5bce2589f893042212454ab1b09317
