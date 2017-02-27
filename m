@@ -1,15 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Organize KDE packages correctly
-Date: Mon, 27 Feb 2017 17:58:54 +0000
-Message-ID: <23239.merged.1488218334@nixpkgs.nixlore.dev>
-In-Reply-To: <23239@nixpkgs.nixlore.dev>
-References: <23239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 1.10.4 -> 1.11.0
+Date: Mon, 27 Feb 2017 18:10:26 +0000
+Message-ID: <23246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23246
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef26640f604f7745d07fde71aaa401a3c211149.
+###### Motivation for this change
+
+Update to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23246
+base-commit: 7ef26640f604f7745d07fde71aaa401a3c211149
