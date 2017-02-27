@@ -1,15 +1,15 @@
-From: "margaretjoanmiller" <margaretjoanmiller@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: glibc linking issues
-Date: Mon, 27 Feb 2017 02:45:57 +0000
-Message-ID: <23203.closed.1488163557@nixpkgs.nixlore.dev>
-In-Reply-To: <23203@nixpkgs.nixlore.dev>
-References: <23203@nixpkgs.nixlore.dev>
+Subject: Re: [RFC] Start new systemd services explicitly?
+Date: Mon, 27 Feb 2017 03:44:13 +0000
+Message-ID: <23221.c282621369@nixpkgs.nixlore.dev>
+In-Reply-To: <23221@nixpkgs.nixlore.dev>
+References: <23221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23203
-X-GitHub-Login: margaretjoanmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23221#issuecomment-282621369
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@fpletz @bennofs see #23224
