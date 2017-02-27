@@ -1,33 +1,31 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "Leon Isenberg" <leon.isenberg@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskell ghc710x packages fixes
-Date: Mon, 27 Feb 2017 23:11:10 +0000
-Message-ID: <23252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskell: ghc710x packages: fix gtk2hs-buildtools
+Date: Mon, 27 Feb 2017 23:11:11 +0000
+Message-ID: <23252.patch.b59fd85dd6ed@nixpkgs.nixlore.dev>
+In-Reply-To: <23252@nixpkgs.nixlore.dev>
+References: <23252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23252/commits/b59fd85dd6ed185b0bc347cbd42dc69301cbf784
 X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23252
-base-commit: 3fc79cb5ac5bce2589f893042212454ab1b09317
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+index 2c1888b5eef6..ee0fcccd6331 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
+@@ -42,6 +42,8 @@ self: super: {
+   # Build jailbreak-cabal with the latest version of Cabal.
+   jailbreak-cabal = super.jailbreak-cabal.override { Cabal = self.Cabal_1_24_2_0; };
+ 
++  gtk2hs-buildtools = super.gtk2hs-buildtools.override { Cabal = self.Cabal_1_24_2_0; };
++
+   Extra = appendPatch super.Extra (pkgs.fetchpatch {
+     url = "https://github.com/seereason/sr-extra/commit/29787ad4c20c962924b823d02a7335da98143603.patch";
+     sha256 = "193i1xmq6z0jalwmq0mhqk1khz6zz0i1hs6lgfd7ybd6qyaqnf5f";
