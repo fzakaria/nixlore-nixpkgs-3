@@ -1,15 +1,17 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to actually use pkgs.irssi_otr?
-Date: Mon, 27 Feb 2017 22:13:44 +0000
-Message-ID: <22986.c282873702@nixpkgs.nixlore.dev>
-In-Reply-To: <22986@nixpkgs.nixlore.dev>
-References: <22986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Mon, 27 Feb 2017 22:45:35 +0000
+Message-ID: <22764.r24115914@nixpkgs.nixlore.dev>
+In-Reply-To: <22764@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22986#issuecomment-282873702
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#pullrequestreview-24115914
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hack I'm using it to symlink .irssi/modules -> ~/.nix-profile/lib/irssi/modules. Would be nice to wrap it properly though, yes.
+Approved.
+
+Reviewed-by: nbp <nbp@users.noreply.github.com>
