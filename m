@@ -1,234 +1,312 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/28] plasma5: Hide internal plasmaPackage deriver
-Date: Mon, 27 Feb 2017 14:20:45 +0000
-Message-ID: <23239.patch.e50ba7041126@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/28] kdeApplications: Move out of desktops/kde-5
+Date: Mon, 27 Feb 2017 14:20:46 +0000
+Message-ID: <23239.patch.8be4bd7416ca@nixpkgs.nixlore.dev>
 In-Reply-To: <23239@nixpkgs.nixlore.dev>
 References: <23239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/e50ba7041126a5a4fbc81192739e36076010beeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/8be4bd7416ca977a6b8513957513355f01c397cc
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- There is no such thing as KDE 5
 ---
- pkgs/desktops/plasma-5/breeze-qt4.nix         |  16 +--
- .../plasma-5/build-support/package.nix        |  27 ++++
- pkgs/desktops/plasma-5/default.nix            | 118 ++++++++----------
- pkgs/top-level/all-packages.nix               |   7 +-
- 4 files changed, 83 insertions(+), 85 deletions(-)
- create mode 100644 pkgs/desktops/plasma-5/build-support/package.nix
+ pkgs/applications/kde/akonadi-contacts.nix    |   19 +
+ pkgs/applications/kde/akonadi-mime.nix        |   15 +
+ pkgs/applications/kde/akonadi.nix             |   20 +
+ pkgs/applications/kde/ark/default.nix         |   43 +
+ pkgs/applications/kde/baloo-widgets.nix       |   17 +
+ .../kde/build-support/application.nix         |   23 +
+ pkgs/applications/kde/default.nix             |   95 +
+ pkgs/applications/kde/dolphin-plugins.nix     |   17 +
+ pkgs/applications/kde/dolphin.nix             |   32 +
+ pkgs/applications/kde/fetch.sh                |    1 +
+ pkgs/applications/kde/ffmpegthumbs.nix        |   15 +
+ pkgs/applications/kde/filelight.nix           |   24 +
+ pkgs/applications/kde/gwenview.nix            |   27 +
+ pkgs/applications/kde/kate.nix                |   32 +
+ pkgs/applications/kde/kcalc.nix               |   24 +
+ pkgs/applications/kde/kcolorchooser.nix       |   21 +
+ pkgs/applications/kde/kcontacts.nix           |   15 +
+ pkgs/applications/kde/kde-locale-4.nix        |   27 +
+ pkgs/applications/kde/kde-locale-5.nix        |   24 +
+ .../kde/kdegraphics-mobipocket.nix            |   15 +
+ .../kde/kdegraphics-thumbnailers.nix          |   14 +
+ .../0001-old-kde4-cmake-policies.patch        |   56 +
+ .../kdelibs/0002-polkit-install-path.patch    |   25 +
+ .../kdelibs/0003-remove_xdg_impurities.patch  |   47 +
+ pkgs/applications/kde/kdelibs/default.nix     |   49 +
+ .../kde/kdenetwork-filesharing.nix            |   15 +
+ pkgs/applications/kde/kdenlive.nix            |   82 +
+ pkgs/applications/kde/kdf.nix                 |   24 +
+ pkgs/applications/kde/kgpg.nix                |   21 +
+ pkgs/applications/kde/khelpcenter.nix         |   22 +
+ pkgs/applications/kde/kig.nix                 |   26 +
+ pkgs/applications/kde/kio-extras.nix          |   22 +
+ pkgs/applications/kde/kmime.nix               |   15 +
+ pkgs/applications/kde/kmix.nix                |   30 +
+ pkgs/applications/kde/kompare.nix             |   21 +
+ pkgs/applications/kde/konsole.nix             |   30 +
+ pkgs/applications/kde/kwalletmanager.nix      |   36 +
+ pkgs/applications/kde/l10n.nix                |  241 ++
+ pkgs/applications/kde/libkdcraw.nix           |   11 +
+ pkgs/applications/kde/libkexiv2.nix           |   11 +
+ pkgs/applications/kde/libkipi.nix             |   11 +
+ pkgs/applications/kde/libkomparediff2.nix     |    7 +
+ pkgs/applications/kde/marble.nix              |   25 +
+ pkgs/applications/kde/okteta.nix              |   26 +
+ pkgs/applications/kde/okular.nix              |   31 +
+ pkgs/applications/kde/print-manager.nix       |   20 +
+ pkgs/applications/kde/spectacle.nix           |   25 +
+ pkgs/applications/kde/srcs.nix                | 2229 +++++++++++++++++
+ .../kde-5/applications/akonadi-contacts.nix   |   19 -
+ .../kde-5/applications/akonadi-mime.nix       |   15 -
+ pkgs/desktops/kde-5/applications/akonadi.nix  |   20 -
+ .../kde-5/applications/ark/default.nix        |   43 -
+ .../kde-5/applications/baloo-widgets.nix      |   17 -
+ pkgs/desktops/kde-5/applications/default.nix  |   95 -
+ .../kde-5/applications/dolphin-plugins.nix    |   17 -
+ pkgs/desktops/kde-5/applications/dolphin.nix  |   32 -
+ pkgs/desktops/kde-5/applications/fetch.sh     |    1 -
+ .../kde-5/applications/ffmpegthumbs.nix       |   15 -
+ .../desktops/kde-5/applications/filelight.nix |   24 -
+ pkgs/desktops/kde-5/applications/gwenview.nix |   27 -
+ pkgs/desktops/kde-5/applications/kate.nix     |   32 -
+ pkgs/desktops/kde-5/applications/kcalc.nix    |   24 -
+ .../kde-5/applications/kcolorchooser.nix      |   21 -
+ .../desktops/kde-5/applications/kcontacts.nix |   15 -
+ pkgs/desktops/kde-5/applications/kde-app.nix  |   23 -
+ .../kde-5/applications/kde-locale-4.nix       |   27 -
+ .../kde-5/applications/kde-locale-5.nix       |   24 -
+ .../applications/kdegraphics-mobipocket.nix   |   15 -
+ .../applications/kdegraphics-thumbnailers.nix |   14 -
+ .../0001-old-kde4-cmake-policies.patch        |   56 -
+ .../kdelibs/0002-polkit-install-path.patch    |   25 -
+ .../kdelibs/0003-remove_xdg_impurities.patch  |   47 -
+ .../kde-5/applications/kdelibs/default.nix    |   49 -
+ .../applications/kdenetwork-filesharing.nix   |   15 -
+ pkgs/desktops/kde-5/applications/kdenlive.nix |   82 -
+ pkgs/desktops/kde-5/applications/kdf.nix      |   24 -
+ pkgs/desktops/kde-5/applications/kgpg.nix     |   21 -
+ .../kde-5/applications/khelpcenter.nix        |   22 -
+ pkgs/desktops/kde-5/applications/kig.nix      |   26 -
+ .../kde-5/applications/kio-extras.nix         |   22 -
+ pkgs/desktops/kde-5/applications/kmime.nix    |   15 -
+ pkgs/desktops/kde-5/applications/kmix.nix     |   30 -
+ pkgs/desktops/kde-5/applications/kompare.nix  |   21 -
+ pkgs/desktops/kde-5/applications/konsole.nix  |   30 -
+ .../kde-5/applications/kwalletmanager.nix     |   36 -
+ pkgs/desktops/kde-5/applications/l10n.nix     |  241 --
+ .../desktops/kde-5/applications/libkdcraw.nix |   11 -
+ .../desktops/kde-5/applications/libkexiv2.nix |   11 -
+ pkgs/desktops/kde-5/applications/libkipi.nix  |   11 -
+ .../kde-5/applications/libkomparediff2.nix    |    7 -
+ pkgs/desktops/kde-5/applications/marble.nix   |   25 -
+ pkgs/desktops/kde-5/applications/okteta.nix   |   26 -
+ pkgs/desktops/kde-5/applications/okular.nix   |   31 -
+ .../kde-5/applications/print-manager.nix      |   20 -
+ .../desktops/kde-5/applications/spectacle.nix |   25 -
+ pkgs/desktops/kde-5/applications/srcs.nix     | 2229 -----------------
+ pkgs/top-level/all-packages.nix               |    6 +-
+ 97 files changed, 3681 insertions(+), 3681 deletions(-)
+ create mode 100644 pkgs/applications/kde/akonadi-contacts.nix
+ create mode 100644 pkgs/applications/kde/akonadi-mime.nix
+ create mode 100644 pkgs/applications/kde/akonadi.nix
+ create mode 100644 pkgs/applications/kde/ark/default.nix
+ create mode 100644 pkgs/applications/kde/baloo-widgets.nix
+ create mode 100644 pkgs/applications/kde/build-support/application.nix
+ create mode 100644 pkgs/applications/kde/default.nix
+ create mode 100644 pkgs/applications/kde/dolphin-plugins.nix
+ create mode 100644 pkgs/applications/kde/dolphin.nix
+ create mode 100644 pkgs/applications/kde/fetch.sh
+ create mode 100644 pkgs/applications/kde/ffmpegthumbs.nix
+ create mode 100644 pkgs/applications/kde/filelight.nix
+ create mode 100644 pkgs/applications/kde/gwenview.nix
+ create mode 100644 pkgs/applications/kde/kate.nix
+ create mode 100644 pkgs/applications/kde/kcalc.nix
+ create mode 100644 pkgs/applications/kde/kcolorchooser.nix
+ create mode 100644 pkgs/applications/kde/kcontacts.nix
+ create mode 100644 pkgs/applications/kde/kde-locale-4.nix
+ create mode 100644 pkgs/applications/kde/kde-locale-5.nix
+ create mode 100644 pkgs/applications/kde/kdegraphics-mobipocket.nix
+ create mode 100644 pkgs/applications/kde/kdegraphics-thumbnailers.nix
+ create mode 100644 pkgs/applications/kde/kdelibs/0001-old-kde4-cmake-policies.patch
+ create mode 100644 pkgs/applications/kde/kdelibs/0002-polkit-install-path.patch
+ create mode 100644 pkgs/applications/kde/kdelibs/0003-remove_xdg_impurities.patch
+ create mode 100644 pkgs/applications/kde/kdelibs/default.nix
+ create mode 100644 pkgs/applications/kde/kdenetwork-filesharing.nix
+ create mode 100644 pkgs/applications/kde/kdenlive.nix
+ create mode 100644 pkgs/applications/kde/kdf.nix
+ create mode 100644 pkgs/applications/kde/kgpg.nix
+ create mode 100644 pkgs/applications/kde/khelpcenter.nix
+ create mode 100644 pkgs/applications/kde/kig.nix
+ create mode 100644 pkgs/applications/kde/kio-extras.nix
+ create mode 100644 pkgs/applications/kde/kmime.nix
+ create mode 100644 pkgs/applications/kde/kmix.nix
+ create mode 100644 pkgs/applications/kde/kompare.nix
+ create mode 100644 pkgs/applications/kde/konsole.nix
+ create mode 100644 pkgs/applications/kde/kwalletmanager.nix
+ create mode 100644 pkgs/applications/kde/l10n.nix
+ create mode 100644 pkgs/applications/kde/libkdcraw.nix
+ create mode 100644 pkgs/applications/kde/libkexiv2.nix
+ create mode 100644 pkgs/applications/kde/libkipi.nix
+ create mode 100644 pkgs/applications/kde/libkomparediff2.nix
+ create mode 100644 pkgs/applications/kde/marble.nix
+ create mode 100644 pkgs/applications/kde/okteta.nix
+ create mode 100644 pkgs/applications/kde/okular.nix
+ create mode 100644 pkgs/applications/kde/print-manager.nix
+ create mode 100644 pkgs/applications/kde/spectacle.nix
+ create mode 100644 pkgs/applications/kde/srcs.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/akonadi-contacts.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/akonadi-mime.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/akonadi.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/ark/default.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/baloo-widgets.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/default.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/dolphin-plugins.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/dolphin.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/fetch.sh
+ delete mode 100644 pkgs/desktops/kde-5/applications/ffmpegthumbs.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/filelight.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/gwenview.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kate.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kcalc.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kcolorchooser.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kcontacts.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kde-app.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kde-locale-4.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kde-locale-5.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdegraphics-mobipocket.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdegraphics-thumbnailers.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdelibs/0001-old-kde4-cmake-policies.patch
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdelibs/0002-polkit-install-path.patch
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdelibs/0003-remove_xdg_impurities.patch
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdelibs/default.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdenetwork-filesharing.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdenlive.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kdf.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kgpg.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/khelpcenter.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kig.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kio-extras.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kmime.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kmix.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kompare.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/konsole.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/kwalletmanager.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/l10n.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/libkdcraw.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/libkexiv2.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/libkipi.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/libkomparediff2.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/marble.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/okteta.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/okular.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/print-manager.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/spectacle.nix
+ delete mode 100644 pkgs/desktops/kde-5/applications/srcs.nix
 
-diff --git a/pkgs/desktops/plasma-5/breeze-qt4.nix b/pkgs/desktops/plasma-5/breeze-qt4.nix
-index b97554cd4044..adcc6110c4d7 100644
---- a/pkgs/desktops/plasma-5/breeze-qt4.nix
-+++ b/pkgs/desktops/plasma-5/breeze-qt4.nix
-@@ -1,20 +1,12 @@
- {
--  stdenv, lib, src, version,
-+  plasmaPackage, lib,
-   automoc4, cmake, perl, pkgconfig,
-   kdelibs4, qt4, xproto
- }:
- 
--stdenv.mkDerivation {
--  name = "breeze-qt4-${version}";
--  meta = {
--    license = with lib.licenses; [
--      lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
--    ];
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ ttuegel ];
--    homepage = "http://www.kde.org";
--  };
--  inherit src;
-+plasmaPackage {
-+  name = "breeze-qt4";
-+  sname = "breeze";
-   buildInputs = [ kdelibs4 qt4 xproto ];
-   nativeBuildInputs = [ automoc4 cmake perl pkgconfig ];
-   cmakeFlags = [
-diff --git a/pkgs/desktops/plasma-5/build-support/package.nix b/pkgs/desktops/plasma-5/build-support/package.nix
-new file mode 100644
-index 000000000000..1e9ba016c471
---- /dev/null
-+++ b/pkgs/desktops/plasma-5/build-support/package.nix
-@@ -0,0 +1,27 @@
-+{ kdeDerivation, lib, fetchurl }:
-+
-+let
-+  mirror = "mirror://kde";
-+  srcs = import ../srcs.nix { inherit fetchurl mirror; };
-+in
-+
-+args:
-+
-+let
-+  inherit (args) name;
-+  sname = args.sname or name;
-+  inherit (srcs."${sname}") src version;
-+in
-+kdeDerivation (args // {
-+  name = "${name}-${version}";
-+  inherit src;
-+
-+  meta = {
-+    license = with lib.licenses; [
-+      lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
-+    ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ ttuegel ];
-+    homepage = "http://www.kde.org";
-+  } // (args.meta or {});
-+})
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index b240ef7496c6..0cb25a315d6e 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -25,77 +25,57 @@ existing packages here and modify it as necessary.
- */
- 
- {
--  stdenv, lib, libsForQt5, makeSetupHook, symlinkJoin, fetchurl,
--  gconf, kdeDerivation,
-+  libsForQt5, kdeDerivation, lib, fetchurl,
-+  gconf,
-   debug ? false,
- }:
- 
- let
--
--  mirror = "mirror://kde";
--  srcs = import ./srcs.nix { inherit fetchurl mirror; };
--
--  packages = self: with self; {
--    plasmaPackage = args:
--      let
--        inherit (args) name;
--        sname = args.sname or name;
--        inherit (srcs."${sname}") src version;
--      in kdeDerivation (args // {
--        name = "${name}-${version}";
--        inherit src;
--
--        meta = {
--          license = with lib.licenses; [
--            lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
--          ];
--          platforms = lib.platforms.linux;
--          maintainers = with lib.maintainers; [ ttuegel ];
--          homepage = "http://www.kde.org";
--        } // (args.meta or {});
--      });
--
--    bluedevil = callPackage ./bluedevil.nix {};
--    breeze-gtk = callPackage ./breeze-gtk.nix {};
--    breeze-qt4 = callPackage ./breeze-qt4.nix {
--      inherit (srcs.breeze) src version;
--    };
--    breeze-qt5 = callPackage ./breeze-qt5.nix {};
--    breeze-grub = callPackage ./breeze-grub.nix {};
--    breeze-plymouth = callPackage ./breeze-plymouth {};
--    kactivitymanagerd = callPackage ./kactivitymanagerd.nix {};
--    kde-cli-tools = callPackage ./kde-cli-tools.nix {};
--    kde-gtk-config = callPackage ./kde-gtk-config {};
--    kdecoration = callPackage ./kdecoration.nix {};
--    kdeplasma-addons = callPackage ./kdeplasma-addons.nix {};
--    kgamma5 = callPackage ./kgamma5.nix {};
--    khotkeys = callPackage ./khotkeys.nix {};
--    kinfocenter = callPackage ./kinfocenter.nix {};
--    kmenuedit = callPackage ./kmenuedit.nix {};
--    kscreen = callPackage ./kscreen.nix {};
--    kscreenlocker = callPackage ./kscreenlocker.nix {};
--    ksshaskpass = callPackage ./ksshaskpass.nix {};
--    ksysguard = callPackage ./ksysguard.nix {};
--    kwallet-pam = callPackage ./kwallet-pam.nix {};
--    kwayland-integration = callPackage ./kwayland-integration.nix {};
--    kwin = callPackage ./kwin {};
--    kwrited = callPackage ./kwrited.nix {};
--    libkscreen = callPackage ./libkscreen.nix {};
--    libksysguard = callPackage ./libksysguard {};
--    milou = callPackage ./milou.nix {};
--    oxygen = callPackage ./oxygen.nix {};
--    plasma-desktop = callPackage ./plasma-desktop {};
--    plasma-integration = callPackage ./plasma-integration.nix {};
--    plasma-nm = callPackage ./plasma-nm {};
--    plasma-pa = callPackage ./plasma-pa.nix {
--      inherit gconf;
-+  packages = self: with self;
-+    let
-+      callPackage = self.newScope {
-+        plasmaPackage = import ./build-support/package.nix {
-+          inherit kdeDerivation lib fetchurl;
-+        };
-+      };
-+    in {
-+      bluedevil = callPackage ./bluedevil.nix {};
-+      breeze-gtk = callPackage ./breeze-gtk.nix {};
-+      breeze-qt4 = callPackage ./breeze-qt4.nix {};
-+      breeze-qt5 = callPackage ./breeze-qt5.nix {};
-+      breeze-grub = callPackage ./breeze-grub.nix {};
-+      breeze-plymouth = callPackage ./breeze-plymouth {};
-+      kactivitymanagerd = callPackage ./kactivitymanagerd.nix {};
-+      kde-cli-tools = callPackage ./kde-cli-tools.nix {};
-+      kde-gtk-config = callPackage ./kde-gtk-config {};
-+      kdecoration = callPackage ./kdecoration.nix {};
-+      kdeplasma-addons = callPackage ./kdeplasma-addons.nix {};
-+      kgamma5 = callPackage ./kgamma5.nix {};
-+      khotkeys = callPackage ./khotkeys.nix {};
-+      kinfocenter = callPackage ./kinfocenter.nix {};
-+      kmenuedit = callPackage ./kmenuedit.nix {};
-+      kscreen = callPackage ./kscreen.nix {};
-+      kscreenlocker = callPackage ./kscreenlocker.nix {};
-+      ksshaskpass = callPackage ./ksshaskpass.nix {};
-+      ksysguard = callPackage ./ksysguard.nix {};
-+      kwallet-pam = callPackage ./kwallet-pam.nix {};
-+      kwayland-integration = callPackage ./kwayland-integration.nix {};
-+      kwin = callPackage ./kwin {};
-+      kwrited = callPackage ./kwrited.nix {};
-+      libkscreen = callPackage ./libkscreen.nix {};
-+      libksysguard = callPackage ./libksysguard {};
-+      milou = callPackage ./milou.nix {};
-+      oxygen = callPackage ./oxygen.nix {};
-+      plasma-desktop = callPackage ./plasma-desktop {};
-+      plasma-integration = callPackage ./plasma-integration.nix {};
-+      plasma-nm = callPackage ./plasma-nm {};
-+      plasma-pa = callPackage ./plasma-pa.nix { inherit gconf; };
-+      plasma-workspace = callPackage ./plasma-workspace {};
-+      plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
-+      polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
-+      powerdevil = callPackage ./powerdevil.nix {};
-+      startkde = callPackage ./startkde {};
-+      systemsettings = callPackage ./systemsettings.nix {};
-     };
--    plasma-workspace = callPackage ./plasma-workspace {};
--    plasma-workspace-wallpapers = callPackage ./plasma-workspace-wallpapers.nix {};
--    polkit-kde-agent = callPackage ./polkit-kde-agent.nix {};
--    powerdevil = callPackage ./powerdevil.nix {};
--    startkde = callPackage ./startkde {};
--    systemsettings = callPackage ./systemsettings.nix {};
--  };
--
--in lib.makeScope libsForQt5.newScope packages
-+in
-+lib.makeScope libsForQt5.newScope packages
+[nixlore: this patch is 270824 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/kde/akonadi-contacts.nix b/pkgs/applications/kde/akonadi-contacts.nix
+diff --git a/pkgs/applications/kde/akonadi-mime.nix b/pkgs/applications/kde/akonadi-mime.nix
+diff --git a/pkgs/applications/kde/akonadi.nix b/pkgs/applications/kde/akonadi.nix
+diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
+diff --git a/pkgs/applications/kde/baloo-widgets.nix b/pkgs/applications/kde/baloo-widgets.nix
+diff --git a/pkgs/applications/kde/build-support/application.nix b/pkgs/applications/kde/build-support/application.nix
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+diff --git a/pkgs/applications/kde/dolphin-plugins.nix b/pkgs/applications/kde/dolphin-plugins.nix
+diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
+diff --git a/pkgs/applications/kde/fetch.sh b/pkgs/applications/kde/fetch.sh
+diff --git a/pkgs/applications/kde/ffmpegthumbs.nix b/pkgs/applications/kde/ffmpegthumbs.nix
+diff --git a/pkgs/applications/kde/filelight.nix b/pkgs/applications/kde/filelight.nix
+diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
+diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
+diff --git a/pkgs/applications/kde/kcalc.nix b/pkgs/applications/kde/kcalc.nix
+diff --git a/pkgs/applications/kde/kcolorchooser.nix b/pkgs/applications/kde/kcolorchooser.nix
+diff --git a/pkgs/applications/kde/kcontacts.nix b/pkgs/applications/kde/kcontacts.nix
+diff --git a/pkgs/applications/kde/kde-locale-4.nix b/pkgs/applications/kde/kde-locale-4.nix
+diff --git a/pkgs/applications/kde/kde-locale-5.nix b/pkgs/applications/kde/kde-locale-5.nix
+diff --git a/pkgs/applications/kde/kdegraphics-mobipocket.nix b/pkgs/applications/kde/kdegraphics-mobipocket.nix
+diff --git a/pkgs/applications/kde/kdegraphics-thumbnailers.nix b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
+diff --git a/pkgs/applications/kde/kdelibs/0001-old-kde4-cmake-policies.patch b/pkgs/applications/kde/kdelibs/0001-old-kde4-cmake-policies.patch
+diff --git a/pkgs/applications/kde/kdelibs/0002-polkit-install-path.patch b/pkgs/applications/kde/kdelibs/0002-polkit-install-path.patch
+diff --git a/pkgs/applications/kde/kdelibs/0003-remove_xdg_impurities.patch b/pkgs/applications/kde/kdelibs/0003-remove_xdg_impurities.patch
+diff --git a/pkgs/applications/kde/kdelibs/default.nix b/pkgs/applications/kde/kdelibs/default.nix
+diff --git a/pkgs/applications/kde/kdenetwork-filesharing.nix b/pkgs/applications/kde/kdenetwork-filesharing.nix
+diff --git a/pkgs/applications/kde/kdenlive.nix b/pkgs/applications/kde/kdenlive.nix
+diff --git a/pkgs/applications/kde/kdf.nix b/pkgs/applications/kde/kdf.nix
+diff --git a/pkgs/applications/kde/kgpg.nix b/pkgs/applications/kde/kgpg.nix
+diff --git a/pkgs/applications/kde/khelpcenter.nix b/pkgs/applications/kde/khelpcenter.nix
+diff --git a/pkgs/applications/kde/kig.nix b/pkgs/applications/kde/kig.nix
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+diff --git a/pkgs/applications/kde/kmime.nix b/pkgs/applications/kde/kmime.nix
+diff --git a/pkgs/applications/kde/kmix.nix b/pkgs/applications/kde/kmix.nix
+diff --git a/pkgs/applications/kde/kompare.nix b/pkgs/applications/kde/kompare.nix
+diff --git a/pkgs/applications/kde/konsole.nix b/pkgs/applications/kde/konsole.nix
+diff --git a/pkgs/applications/kde/kwalletmanager.nix b/pkgs/applications/kde/kwalletmanager.nix
+diff --git a/pkgs/applications/kde/l10n.nix b/pkgs/applications/kde/l10n.nix
+diff --git a/pkgs/applications/kde/libkdcraw.nix b/pkgs/applications/kde/libkdcraw.nix
+diff --git a/pkgs/applications/kde/libkexiv2.nix b/pkgs/applications/kde/libkexiv2.nix
+diff --git a/pkgs/applications/kde/libkipi.nix b/pkgs/applications/kde/libkipi.nix
+diff --git a/pkgs/applications/kde/libkomparediff2.nix b/pkgs/applications/kde/libkomparediff2.nix
+diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+diff --git a/pkgs/applications/kde/okteta.nix b/pkgs/applications/kde/okteta.nix
+diff --git a/pkgs/applications/kde/okular.nix b/pkgs/applications/kde/okular.nix
+diff --git a/pkgs/applications/kde/print-manager.nix b/pkgs/applications/kde/print-manager.nix
+diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
+diff --git a/pkgs/applications/kde/srcs.nix b/pkgs/applications/kde/srcs.nix
+diff --git a/pkgs/desktops/kde-5/applications/akonadi-contacts.nix b/pkgs/desktops/kde-5/applications/akonadi-contacts.nix
+diff --git a/pkgs/desktops/kde-5/applications/akonadi-mime.nix b/pkgs/desktops/kde-5/applications/akonadi-mime.nix
+diff --git a/pkgs/desktops/kde-5/applications/akonadi.nix b/pkgs/desktops/kde-5/applications/akonadi.nix
+diff --git a/pkgs/desktops/kde-5/applications/ark/default.nix b/pkgs/desktops/kde-5/applications/ark/default.nix
+diff --git a/pkgs/desktops/kde-5/applications/baloo-widgets.nix b/pkgs/desktops/kde-5/applications/baloo-widgets.nix
+diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
+diff --git a/pkgs/desktops/kde-5/applications/dolphin-plugins.nix b/pkgs/desktops/kde-5/applications/dolphin-plugins.nix
+diff --git a/pkgs/desktops/kde-5/applications/dolphin.nix b/pkgs/desktops/kde-5/applications/dolphin.nix
+diff --git a/pkgs/desktops/kde-5/applications/fetch.sh b/pkgs/desktops/kde-5/applications/fetch.sh
+diff --git a/pkgs/desktops/kde-5/applications/ffmpegthumbs.nix b/pkgs/desktops/kde-5/applications/ffmpegthumbs.nix
+diff --git a/pkgs/desktops/kde-5/applications/filelight.nix b/pkgs/desktops/kde-5/applications/filelight.nix
+diff --git a/pkgs/desktops/kde-5/applications/gwenview.nix b/pkgs/desktops/kde-5/applications/gwenview.nix
+diff --git a/pkgs/desktops/kde-5/applications/kate.nix b/pkgs/desktops/kde-5/applications/kate.nix
+diff --git a/pkgs/desktops/kde-5/applications/kcalc.nix b/pkgs/desktops/kde-5/applications/kcalc.nix
+diff --git a/pkgs/desktops/kde-5/applications/kcolorchooser.nix b/pkgs/desktops/kde-5/applications/kcolorchooser.nix
+diff --git a/pkgs/desktops/kde-5/applications/kcontacts.nix b/pkgs/desktops/kde-5/applications/kcontacts.nix
+diff --git a/pkgs/desktops/kde-5/applications/kde-app.nix b/pkgs/desktops/kde-5/applications/kde-app.nix
+diff --git a/pkgs/desktops/kde-5/applications/kde-locale-4.nix b/pkgs/desktops/kde-5/applications/kde-locale-4.nix
+diff --git a/pkgs/desktops/kde-5/applications/kde-locale-5.nix b/pkgs/desktops/kde-5/applications/kde-locale-5.nix
+diff --git a/pkgs/desktops/kde-5/applications/kdegraphics-mobipocket.nix b/pkgs/desktops/kde-5/applications/kdegraphics-mobipocket.nix
+diff --git a/pkgs/desktops/kde-5/applications/kdegraphics-thumbnailers.nix b/pkgs/desktops/kde-5/applications/kdegraphics-thumbnailers.nix
+diff --git a/pkgs/desktops/kde-5/applications/kdelibs/0001-old-kde4-cmake-policies.patch b/pkgs/desktops/kde-5/applications/kdelibs/0001-old-kde4-cmake-policies.patch
+diff --git a/pkgs/desktops/kde-5/applications/kdelibs/0002-polkit-install-path.patch b/pkgs/desktops/kde-5/applications/kdelibs/0002-polkit-install-path.patch
+diff --git a/pkgs/desktops/kde-5/applications/kdelibs/0003-remove_xdg_impurities.patch b/pkgs/desktops/kde-5/applications/kdelibs/0003-remove_xdg_impurities.patch
+diff --git a/pkgs/desktops/kde-5/applications/kdelibs/default.nix b/pkgs/desktops/kde-5/applications/kdelibs/default.nix
+diff --git a/pkgs/desktops/kde-5/applications/kdenetwork-filesharing.nix b/pkgs/desktops/kde-5/applications/kdenetwork-filesharing.nix
+diff --git a/pkgs/desktops/kde-5/applications/kdenlive.nix b/pkgs/desktops/kde-5/applications/kdenlive.nix
+diff --git a/pkgs/desktops/kde-5/applications/kdf.nix b/pkgs/desktops/kde-5/applications/kdf.nix
+diff --git a/pkgs/desktops/kde-5/applications/kgpg.nix b/pkgs/desktops/kde-5/applications/kgpg.nix
+diff --git a/pkgs/desktops/kde-5/applications/khelpcenter.nix b/pkgs/desktops/kde-5/applications/khelpcenter.nix
+diff --git a/pkgs/desktops/kde-5/applications/kig.nix b/pkgs/desktops/kde-5/applications/kig.nix
+diff --git a/pkgs/desktops/kde-5/applications/kio-extras.nix b/pkgs/desktops/kde-5/applications/kio-extras.nix
+diff --git a/pkgs/desktops/kde-5/applications/kmime.nix b/pkgs/desktops/kde-5/applications/kmime.nix
+diff --git a/pkgs/desktops/kde-5/applications/kmix.nix b/pkgs/desktops/kde-5/applications/kmix.nix
+diff --git a/pkgs/desktops/kde-5/applications/kompare.nix b/pkgs/desktops/kde-5/applications/kompare.nix
+diff --git a/pkgs/desktops/kde-5/applications/konsole.nix b/pkgs/desktops/kde-5/applications/konsole.nix
+diff --git a/pkgs/desktops/kde-5/applications/kwalletmanager.nix b/pkgs/desktops/kde-5/applications/kwalletmanager.nix
+diff --git a/pkgs/desktops/kde-5/applications/l10n.nix b/pkgs/desktops/kde-5/applications/l10n.nix
+diff --git a/pkgs/desktops/kde-5/applications/libkdcraw.nix b/pkgs/desktops/kde-5/applications/libkdcraw.nix
+diff --git a/pkgs/desktops/kde-5/applications/libkexiv2.nix b/pkgs/desktops/kde-5/applications/libkexiv2.nix
+diff --git a/pkgs/desktops/kde-5/applications/libkipi.nix b/pkgs/desktops/kde-5/applications/libkipi.nix
+diff --git a/pkgs/desktops/kde-5/applications/libkomparediff2.nix b/pkgs/desktops/kde-5/applications/libkomparediff2.nix
+diff --git a/pkgs/desktops/kde-5/applications/marble.nix b/pkgs/desktops/kde-5/applications/marble.nix
+diff --git a/pkgs/desktops/kde-5/applications/okteta.nix b/pkgs/desktops/kde-5/applications/okteta.nix
+diff --git a/pkgs/desktops/kde-5/applications/okular.nix b/pkgs/desktops/kde-5/applications/okular.nix
+diff --git a/pkgs/desktops/kde-5/applications/print-manager.nix b/pkgs/desktops/kde-5/applications/print-manager.nix
+diff --git a/pkgs/desktops/kde-5/applications/spectacle.nix b/pkgs/desktops/kde-5/applications/spectacle.nix
+diff --git a/pkgs/desktops/kde-5/applications/srcs.nix b/pkgs/desktops/kde-5/applications/srcs.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6204602e96a1..d310c50e0352 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16822,11 +16822,10 @@ with pkgs;
-     pantheon-terminal = callPackage ../desktops/pantheon/apps/pantheon-terminal { };
-   };
- 
--  plasma5 = import ../desktops/plasma-5 {
--    inherit stdenv lib libsForQt5 makeSetupHook symlinkJoin fetchurl;
--    inherit kdeDerivation;
-+  plasma5 = recurseIntoAttrs (import ../desktops/plasma-5 {
-+    inherit libsForQt5 kdeDerivation lib fetchurl;
-     inherit (gnome3) gconf;
--  };
-+  });
- 
-   redshift = callPackage ../applications/misc/redshift {
-     inherit (python3Packages) python pygobject3 pyxdg;
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8be4bd7416ca977a6b8513957513355f01c397cc.patch
