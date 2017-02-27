@@ -1,175 +1,199 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/28] Move kdeDerivation out of kdeFrameworks
-Date: Mon, 27 Feb 2017 14:20:42 +0000
-Message-ID: <23239.patch.d446303d0bab@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/28] Move kdeWrapper out of kdeFrameworks
+Date: Mon, 27 Feb 2017 14:20:43 +0000
+Message-ID: <23239.patch.68e0bc38a2cc@nixpkgs.nixlore.dev>
 In-Reply-To: <23239@nixpkgs.nixlore.dev>
 References: <23239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/d446303d0bab3675d1d30fc9a75f17904780c360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/68e0bc38a2cc09985ef5dde22c200010349ed731
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/kde/derivation.nix          | 17 +++++++++++++++++
- pkgs/desktops/kde-5/applications/default.nix   |  5 ++---
- pkgs/desktops/plasma-5/default.nix             |  4 ++--
- .../libraries/kde-frameworks/default.nix       | 18 +-----------------
- pkgs/top-level/all-packages.nix                | 11 +++++++++--
- 5 files changed, 31 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/build-support/kde/derivation.nix
+ pkgs/build-support/kde/wrapper.nix            | 67 +++++++++++++++++++
+ .../libraries/kde-frameworks/default.nix      |  4 --
+ .../libraries/kde-frameworks/kde-wrapper.nix  | 67 -------------------
+ pkgs/top-level/all-packages.nix               |  4 ++
+ 4 files changed, 71 insertions(+), 71 deletions(-)
+ create mode 100644 pkgs/build-support/kde/wrapper.nix
+ delete mode 100644 pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
 
-diff --git a/pkgs/build-support/kde/derivation.nix b/pkgs/build-support/kde/derivation.nix
+diff --git a/pkgs/build-support/kde/wrapper.nix b/pkgs/build-support/kde/wrapper.nix
 new file mode 100644
-index 000000000000..2e29a0a661e1
+index 000000000000..f5add12e8eca
 --- /dev/null
-+++ b/pkgs/build-support/kde/derivation.nix
-@@ -0,0 +1,17 @@
-+{ stdenv, lib, debug ? false }:
++++ b/pkgs/build-support/kde/wrapper.nix
+@@ -0,0 +1,67 @@
++{ stdenv, lib, makeWrapper, buildEnv }:
 +
-+args:
++packages:
 +
-+stdenv.mkDerivation (args // {
++let
++  packages_ = if builtins.isList packages then packages else [packages];
 +
-+  outputs = args.outputs or [ "out" "dev" ];
++  unwrapped = lib.concatMap (p: if builtins.isList p.unwrapped then p.unwrapped else [p.unwrapped]) packages_;
++  targets = lib.concatMap (p: p.targets) packages_;
++  paths = lib.concatMap (p: p.paths or []) packages_;
 +
-+  propagatedUserEnvPkgs =
-+    builtins.map lib.getBin (args.propagatedBuildInputs or []);
++  name =
++    if builtins.length unwrapped == 1
++    then (lib.head unwrapped).name
++    else "kde-application";
++  meta =
++    if builtins.length unwrapped == 1
++    then (lib.head unwrapped).meta
++    else {};
 +
-+  cmakeFlags =
-+    (args.cmakeFlags or [])
-+    ++ [ "-DBUILD_TESTING=OFF" ]
-+    ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
++  env = buildEnv {
++    inherit name meta;
++    paths = builtins.map lib.getBin (unwrapped ++ paths);
++    pathsToLink = [ "/bin" "/share" "/lib/qt5" "/etc/xdg" ];
++  };
++in
 +
-+})
-diff --git a/pkgs/desktops/kde-5/applications/default.nix b/pkgs/desktops/kde-5/applications/default.nix
-index a53bbedc2c54..832b88c7e803 100644
---- a/pkgs/desktops/kde-5/applications/default.nix
-+++ b/pkgs/desktops/kde-5/applications/default.nix
-@@ -27,7 +27,7 @@ still shows most of the available features is in `./gwenview.nix`.
- 
- {
-   stdenv, lib, libsForQt5, fetchurl,
--  plasma5,
-+  kdeDerivation, plasma5,
-   attica, phonon,
-   debug ? false,
- }:
-@@ -40,9 +40,8 @@ let
-   packages = self: with self; {
- 
-     kdeApp = import ./kde-app.nix {
--      inherit lib;
-+      inherit lib kdeDerivation;
-       inherit debug srcs;
--      inherit (libsForQt5) kdeDerivation;
-     };
- 
-     kdelibs = callPackage ./kdelibs {
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 683154273ae6..b240ef7496c6 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -26,7 +26,7 @@ existing packages here and modify it as necessary.
- 
- {
-   stdenv, lib, libsForQt5, makeSetupHook, symlinkJoin, fetchurl,
--  gconf,
-+  gconf, kdeDerivation,
-   debug ? false,
- }:
- 
-@@ -41,7 +41,7 @@ let
-         inherit (args) name;
-         sname = args.sname or name;
-         inherit (srcs."${sname}") src version;
--      in libsForQt5.kdeDerivation (args // {
-+      in kdeDerivation (args // {
-         name = "${name}-${version}";
-         inherit src;
- 
++stdenv.mkDerivation {
++  inherit name meta;
++  preferLocalBuild = true;
++
++  inherit unwrapped env targets;
++
++  passthru = {
++    inherit targets paths;
++    unwrapped = if builtins.length unwrapped == 1 then lib.head unwrapped else unwrapped;
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  buildCommand = ''
++    for t in $targets; do
++        good=""
++        for drv in $unwrapped; do
++            if [ -a "$drv/$t" ]; then
++                makeWrapper "$drv/$t" "$out/$t" \
++                    --argv0 '"$0"' \
++                    --suffix PATH : "$env/bin" \
++                    --prefix XDG_CONFIG_DIRS : "$env/etc/xdg" \
++                    --prefix XDG_DATA_DIRS : "$env/share" \
++                    --set QML_IMPORT_PATH "$env/lib/qt5/imports" \
++                    --set QML2_IMPORT_PATH "$env/lib/qt5/qml" \
++                    --set QT_PLUGIN_PATH "$env/lib/qt5/plugins"
++                good="1"
++                break
++            fi
++        done
++        if [ -z "$good" ]; then
++            echo "file or directory not found in derivations: $t"
++            exit 1
++        fi
++    done
++
++    mkdir -p "$out/nix-support"
++    echo "$unwrapped" > "$out/nix-support/propagated-user-env-packages"
++  '';
++}
 diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index ffb8fb04078b..1ce3d62cf169 100644
+index 1ce3d62cf169..c5484dd6e8d4 100644
 --- a/pkgs/development/libraries/kde-frameworks/default.nix
 +++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -26,7 +26,7 @@ existing packages here and modify it as necessary.
+@@ -54,10 +54,6 @@ let
+         } // (args.meta or {});
+       });
  
- {
-   stdenv, lib, makeSetupHook, makeWrapper, fetchurl, buildEnv,
--  callPackage,
-+  kdeDerivation, callPackage,
-   debug ? false
- }:
- 
-@@ -37,22 +37,6 @@ let
- 
-   packages = rec {
- 
--    kdeDerivation = args:
--      let
--      in stdenv.mkDerivation (args // {
+-    kdeWrapper = import ./kde-wrapper.nix {
+-      inherit stdenv lib makeWrapper buildEnv;
+-    };
 -
--        outputs = args.outputs or [ "out" "dev" ];
+     attica = callPackage ./attica.nix {};
+     baloo = callPackage ./baloo.nix {};
+     bluez-qt = callPackage ./bluez-qt.nix {};
+diff --git a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix b/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
+deleted file mode 100644
+index f5add12e8eca..000000000000
+--- a/pkgs/development/libraries/kde-frameworks/kde-wrapper.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ stdenv, lib, makeWrapper, buildEnv }:
 -
--        propagatedUserEnvPkgs =
--          builtins.map lib.getBin (args.propagatedBuildInputs or []);
+-packages:
 -
--        cmakeFlags =
--          (args.cmakeFlags or [])
--          ++ [ "-DBUILD_TESTING=OFF" ]
--          ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
+-let
+-  packages_ = if builtins.isList packages then packages else [packages];
 -
--      });
+-  unwrapped = lib.concatMap (p: if builtins.isList p.unwrapped then p.unwrapped else [p.unwrapped]) packages_;
+-  targets = lib.concatMap (p: p.targets) packages_;
+-  paths = lib.concatMap (p: p.paths or []) packages_;
 -
-     kdeFramework = args:
-       let
-         inherit (args) name;
+-  name =
+-    if builtins.length unwrapped == 1
+-    then (lib.head unwrapped).name
+-    else "kde-application";
+-  meta =
+-    if builtins.length unwrapped == 1
+-    then (lib.head unwrapped).meta
+-    else {};
+-
+-  env = buildEnv {
+-    inherit name meta;
+-    paths = builtins.map lib.getBin (unwrapped ++ paths);
+-    pathsToLink = [ "/bin" "/share" "/lib/qt5" "/etc/xdg" ];
+-  };
+-in
+-
+-stdenv.mkDerivation {
+-  inherit name meta;
+-  preferLocalBuild = true;
+-
+-  inherit unwrapped env targets;
+-
+-  passthru = {
+-    inherit targets paths;
+-    unwrapped = if builtins.length unwrapped == 1 then lib.head unwrapped else unwrapped;
+-  };
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildCommand = ''
+-    for t in $targets; do
+-        good=""
+-        for drv in $unwrapped; do
+-            if [ -a "$drv/$t" ]; then
+-                makeWrapper "$drv/$t" "$out/$t" \
+-                    --argv0 '"$0"' \
+-                    --suffix PATH : "$env/bin" \
+-                    --prefix XDG_CONFIG_DIRS : "$env/etc/xdg" \
+-                    --prefix XDG_DATA_DIRS : "$env/share" \
+-                    --set QML_IMPORT_PATH "$env/lib/qt5/imports" \
+-                    --set QML2_IMPORT_PATH "$env/lib/qt5/qml" \
+-                    --set QT_PLUGIN_PATH "$env/lib/qt5/plugins"
+-                good="1"
+-                break
+-            fi
+-        done
+-        if [ -z "$good" ]; then
+-            echo "file or directory not found in derivations: $t"
+-            exit 1
+-        fi
+-    done
+-
+-    mkdir -p "$out/nix-support"
+-    echo "$unwrapped" > "$out/nix-support/propagated-user-env-packages"
+-  '';
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c3e02816e498..7edbbf3b1f7f 100644
+index 7edbbf3b1f7f..15db1a7d7a6b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -269,6 +269,8 @@ with pkgs;
-       inherit kernel rootModules allowMissing;
-     };
+@@ -271,6 +271,10 @@ with pkgs;
  
-+  kdeDerivation = import ../build-support/kde/derivation.nix { inherit stdenv lib; };
+   kdeDerivation = import ../build-support/kde/derivation.nix { inherit stdenv lib; };
+ 
++  kdeWrapper = import ../build-support/kde/wrapper.nix {
++    inherit stdenv lib makeWrapper buildEnv;
++  };
 +
    nixBufferBuilders = import ../build-support/emacs/buffer.nix { inherit (pkgs) lib writeText; inherit (emacsPackagesNg) inherit-local; };
  
    pathsFromGraph = ../build-support/kernel/paths-from-graph.pl;
-@@ -9337,11 +9339,15 @@ with pkgs;
- 
-   mkLibsForQt5 = self: with self;
-     let kdeFrameworks = import ../development/libraries/kde-frameworks {
--          inherit stdenv lib makeSetupHook makeWrapper fetchurl buildEnv;
-+          inherit stdenv lib kdeDerivation makeSetupHook makeWrapper fetchurl buildEnv;
-           inherit (self) callPackage;
-         };
-     in {
- 
-+    ### BUILD SUPPORT
-+
-+    ### LIBRARIES
-+
-     accounts-qt = callPackage ../development/libraries/accounts-qt { };
- 
-     fcitx-qt5 = callPackage ../tools/inputmethods/fcitx/fcitx-qt5.nix { };
-@@ -14047,7 +14053,7 @@ with pkgs;
- 
-   kdeApplications = import ../desktops/kde-5/applications {
-     inherit stdenv lib libsForQt5 fetchurl;
--    inherit plasma5;
-+    inherit kdeDerivation plasma5;
-     inherit attica phonon;
-   };
- 
-@@ -16814,6 +16820,7 @@ with pkgs;
- 
-   plasma5 = import ../desktops/plasma-5 {
-     inherit stdenv lib libsForQt5 makeSetupHook symlinkJoin fetchurl;
-+    inherit kdeDerivation;
-     inherit (gnome3) gconf;
-   };
- 
