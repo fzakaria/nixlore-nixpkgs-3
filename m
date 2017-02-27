@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyph: init at 0.7.1
-Date: Mon, 27 Feb 2017 22:13:17 +0000
-Message-ID: <23251.c282873577@nixpkgs.nixlore.dev>
-In-Reply-To: <23251@nixpkgs.nixlore.dev>
-References: <23251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: use makeExtensible
+Date: Mon, 27 Feb 2017 22:42:43 +0000
+Message-ID: <23192.c282881068@nixpkgs.nixlore.dev>
+In-Reply-To: <23192@nixpkgs.nixlore.dev>
+References: <23192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23251#issuecomment-282873577
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23192#issuecomment-282881068
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@juliendehos, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+I should note that, under the hood, `makeExtensible` uses `fix'`. So exchanging `fix'` for `makeExtensible` is completely backwards compatible, and only adds the `extend` attr (e.g. `__unfix__` hasn't been removed). `makeExtensible` was introduced in #15095 to enable easily overriding the kernel package set:
+
+```nix
+pkgs.linuxPackages.extend (self: super: {
+  kernel = super.kernel.override {
+    kernelPatches = super.kernel.kernelPatches ++ [ pkgs.kernelPatches.ubuntu_fan_4_4 ];
+  };
+});
+```
