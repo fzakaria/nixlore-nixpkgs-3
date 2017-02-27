@@ -1,12 +1,12 @@
 From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Java packages
-Date: Mon, 27 Feb 2017 00:32:02 +0000
-Message-ID: <20444.rc103122970@nixpkgs.nixlore.dev>
+Date: Mon, 27 Feb 2017 00:34:10 +0000
+Message-ID: <20444.rc103123032@nixpkgs.nixlore.dev>
 In-Reply-To: <20444.rc103110165@nixpkgs.nixlore.dev>
 References: <20444@nixpkgs.nixlore.dev> <20444.rc103110165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444#discussion_r103122970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444#discussion_r103123032
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  javaPackages = recurseIntoAttrs (callPackage ./java-packages.nix { });
 
-Well, there's `listToAttrs`
+Also `genAttrs` if you want to specify a function to create attribute names
