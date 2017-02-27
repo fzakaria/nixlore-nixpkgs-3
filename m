@@ -1,44 +1,36 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/28] qt56.qtquickcontrols2: init at 5.6.2
-Date: Mon, 27 Feb 2017 14:20:49 +0000
-Message-ID: <23239.patch.e21b5da6305e@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/28] lib.makeScope: Save package set function
+Date: Mon, 27 Feb 2017 14:20:50 +0000
+Message-ID: <23239.patch.b39e491eb521@nixpkgs.nixlore.dev>
 In-Reply-To: <23239@nixpkgs.nixlore.dev>
 References: <23239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/e21b5da6305ec15b65ad398106efe39f290a4095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23239/commits/b39e491eb521d93ae983bc63b10efad3d147a9cd
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qt-5/5.6/default.nix          | 1 +
- pkgs/development/libraries/qt-5/5.6/qtquickcontrols2.nix | 6 ++++++
- 2 files changed, 7 insertions(+)
- create mode 100644 pkgs/development/libraries/qt-5/5.6/qtquickcontrols2.nix
+ lib/customisation.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
-index 710cf6bd139f..fd6b622344ac 100644
---- a/pkgs/development/libraries/qt-5/5.6/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.6/default.nix
-@@ -94,6 +94,7 @@ let
-         inherit gstreamer gst-plugins-base;
-       };
-       qtquickcontrols = callPackage ./qtquickcontrols.nix {};
-+      qtquickcontrols2 = callPackage ./qtquickcontrols2.nix {};
-       qtscript = callPackage ./qtscript {};
-       qtsensors = callPackage ./qtsensors.nix {};
-       qtserialport = callPackage ./qtserialport {};
-diff --git a/pkgs/development/libraries/qt-5/5.6/qtquickcontrols2.nix b/pkgs/development/libraries/qt-5/5.6/qtquickcontrols2.nix
-new file mode 100644
-index 000000000000..19750f2fd99d
---- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.6/qtquickcontrols2.nix
-@@ -0,0 +1,6 @@
-+{ qtSubmodule, qtdeclarative }:
-+
-+qtSubmodule {
-+  name = "qtquickcontrols2";
-+  qtInputs = [ qtdeclarative ];
-+}
+diff --git a/lib/customisation.nix b/lib/customisation.nix
+index bedb91af7735..a6c24f083a5b 100644
+--- a/lib/customisation.nix
++++ b/lib/customisation.nix
+@@ -177,9 +177,10 @@ rec {
+     let self = f self // {
+           newScope = scope: newScope (self // scope);
+           callPackage = self.newScope {};
+-          override = g: makeScope newScope (self_:
+-            let super = f self_;
+-            in super // g super self_);
++          override = g:
++            makeScope newScope
++            (self_: let super = f self_; in super // g super self_);
++          packages = f;
+         };
+     in self;
+ 
