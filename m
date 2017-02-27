@@ -1,31 +1,15 @@
-From: "aljce" <aljce@users.noreply.github.com>
+From: "margaretjoanmiller" <margaretjoanmiller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix-prefetch-zip not found in nix-prefetch-scripts on macos
-Date: Mon, 27 Feb 2017 02:07:58 +0000
-Message-ID: <23230@nixpkgs.nixlore.dev>
+Subject: Re: glibc linking issues
+Date: Mon, 27 Feb 2017 02:45:57 +0000
+Message-ID: <23203.c282614970@nixpkgs.nixlore.dev>
+In-Reply-To: <23203@nixpkgs.nixlore.dev>
+References: <23203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23230
-X-GitHub-Login: aljce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23203#issuecomment-282614970
+X-GitHub-Login: margaretjoanmiller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-When I install nix-prefetch-scripts on macos nix-prefetch-zip doesnt end up on my path but it does end up in the nix store.
-
-
-### Steps to reproduce
-```bash
-nix-env -i nix-prefetch-zip
-```
-Attempt to run `nix-prefetch-zip`
-
-
-## Technical details
-
-* System: (macos)
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: (17.03pre101919.a1431f3)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23230
+@vcunat Oh shoot that was it. I was adding "${HOME}/.nix-profile/lib" to "LD_LIBRARY_PATH" in my `.zshrc` when I was testing the Alacritty terminal (which I didn't end up using due to its issues with bitmap fonts). Removing this from my "LD_LIBRARY_PATH" solved the issue. Thanks :smile:
