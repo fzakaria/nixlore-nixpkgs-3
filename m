@@ -1,24 +1,37 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Changes needed by Reflex Platform
-Date: Mon, 27 Feb 2017 14:55:06 +0000
-Message-ID: <23199.rc103223459@nixpkgs.nixlore.dev>
-In-Reply-To: <23199.rc103096342@nixpkgs.nixlore.dev>
-References: <23199@nixpkgs.nixlore.dev> <23199.rc103096342@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild test removing IP addresses from bridge
+Date: Mon, 27 Feb 2017 15:06:05 +0000
+Message-ID: <23241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199#discussion_r103223459
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23241
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-> @@ -46,14 +47,18 @@ let
->    llvm          = lib.makeBinPath
->                    ([ llvmPackages.llvm ]
->                     ++ lib.optional stdenv.isDarwin llvmPackages.clang);
-> +  ghcLibdirLink = runCommand "ghc_libdir" {} ''
-> +    mkdir -p '${libDir}'
-> +    echo '${ghcLibdir}' > '${libDir}/ghc_libdir_override'
+## Issue description
 
-@cstrahan, I am not aware of any particular reason why we shouldn't be able to switch to `symlinkJoin`. I assume that the `lndir` tool on which that function is based is no less portable that our implementation of `buildEnv` is ... so IMHO we should use whichever one is more convenient. Generally speaking, being able to rely on `bin` and `etc` referring to real directories in a ghcWithPackages environment sounds like a good idea.
+A bridge with configured IP address loses it when running `nixos-rebuild switch` with another bridge config. I guess it is some dependency error, as after a reboot the bridge gets back its IP address. Not using networkd.
+
+### Steps to reproduce
+
+Add to your configuration.nix
+```
+    networking.bridges.test = { interfaces = [ ]; };
+    networking.interfaces.test = {
+     ip4 = [ { address = "192.168.42.42"; prefixLength = 24; } ];
+    };
+```
+Run `nixos-rebuild switch`, reboot. The bridge "test" gets an IP address assigned.
+
+Add anything to the `interfaces` parameter of the bridge config.  Run `nixos-rebuild switch`. The bridge no longer has an IP.
+
+## Technical details
+
+* System: nixos-unstable (branched off a week ago from 183eeb3c0fdac8de3146aedaa6028b474f96db6f for work on a module, can test from upstream if need be)
+* Nix version: 1.11.6
+* Nixpkgs version: 17.03pre101839.53a2baa
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23241
