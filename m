@@ -1,36 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: VirtualBox is broken on master
-Date: Tue, 28 Feb 2017 02:52:39 +0000
-Message-ID: <23257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: add darwin-specific package
+Date: Tue, 28 Feb 2017 03:04:11 +0000
+Message-ID: <23204.c282928158@nixpkgs.nixlore.dev>
+In-Reply-To: <23204@nixpkgs.nixlore.dev>
+References: <23204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23257
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23204#issuecomment-282928158
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-Checking for Qt5: 
-  ** qt5 not found!
-```
-
-Also reproduced by Hydra: http://hydra.nixos.org/build/49488315.
-
-The issue was introduced by https://github.com/NixOS/nixpkgs/commit/6542ea7f3102dcde476b102cb5cb7fb99f75e852 (https://github.com/NixOS/nixpkgs/pull/23239).
-
-/cc @ttuegel 
-
-### Steps to reproduce
-```sh
-nix-build -A virtualbox
-```
-
-## Technical details
-
-* System: NixOS: 17.03.git.1aa77d0519 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: 17.03.git.8def08a56c
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23257
+@LnL7, I've made the change [you suggested](https://github.com/NixOS/nixpkgs/pull/23204#discussion_r103305643) and rebased.
