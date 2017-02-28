@@ -1,13 +1,13 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] Java packages
-Date: Tue, 28 Feb 2017 01:01:13 +0000
-Message-ID: <20444.rc103353249@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2017 01:02:23 +0000
+Message-ID: <20444.rc103353377@nixpkgs.nixlore.dev>
 In-Reply-To: <20444.rc103110165@nixpkgs.nixlore.dev>
 References: <20444@nixpkgs.nixlore.dev> <20444.rc103110165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444#discussion_r103353249
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20444#discussion_r103353377
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  javaPackages = recurseIntoAttrs (callPackage ./java-packages.nix { });
 
-or merge it now as is, and then work on fixing it
+This is pretty much the bare minimum to build anything with Maven :) If we can deal with `callPackage` instead of `callPackages`, let's merge...
