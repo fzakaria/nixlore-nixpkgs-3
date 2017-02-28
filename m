@@ -1,17 +1,36 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: add commonHttpConfig option
-Date: Tue, 28 Feb 2017 19:56:31 +0000
-Message-ID: <23279.c283144858@nixpkgs.nixlore.dev>
-In-Reply-To: <23279@nixpkgs.nixlore.dev>
-References: <23279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] graphicsmagick: fix for darwin
+Date: Tue, 28 Feb 2017 20:41:22 +0000
+Message-ID: <23294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23279#issuecomment-283144858
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23294
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We've using `appendHttpConfig` for setting options like `error_log`, `log_format`, or `add_header` and it does seem to work fine for us.
+###### Motivation for this change
 
-Are there options that have to be defined before the `server` blocks?
+Prior to this change, GraphicsMagick didn't work at all for me on Darwin, due to
+dylib linking issues.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23294
+base-commit: 337356448a9ce7f6ca4ba345af76b8625e4eb2c7
