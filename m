@@ -1,32 +1,34 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sage fails to build
-Date: Tue, 28 Feb 2017 23:11:20 +0000
-Message-ID: <23304@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] numdiff: 5.8.1 -> 5.9.0
+Date: Tue, 28 Feb 2017 23:17:08 +0000
+Message-ID: <23305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23304
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23305
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Package update
 
-Building `sage` fails with the following error:
+###### Things done
 
-http://pastebin.com/CsSb3gcD
-
-
-### Steps to reproduce
-
-```
-nix-shell -p sage
-```
-## Technical details
-
-* System: 17.03pre99759.f66d782 (Gorilla)
-* Nix version: 1.11.6
-* Nixpkgs version: 17.03pre101839.53a2baa
+- [ x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23304
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23305
+base-commit: 6c5cbfd0916faefb432759a2b1c8d1b0ffce591e
