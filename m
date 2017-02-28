@@ -1,15 +1,15 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Update Cura
-Date: Tue, 28 Feb 2017 23:23:54 +0000
-Message-ID: <23191.merged.1488324234@nixpkgs.nixlore.dev>
-In-Reply-To: <23191@nixpkgs.nixlore.dev>
-References: <23191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arx-libertatis: 2016-07-27 -> 2017-02-26
+Date: Tue, 28 Feb 2017 23:24:32 +0000
+Message-ID: <23298.c283194352@nixpkgs.nixlore.dev>
+In-Reply-To: <23298@nixpkgs.nixlore.dev>
+References: <23298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23298#issuecomment-283194352
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b407e193e9bfae64d17a02e570db6b804f2eadf5.
+Thanks! Yes, this way is fine. You can also build `pkgsi686Linux.arx-libertatis`.
