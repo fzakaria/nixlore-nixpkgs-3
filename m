@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yasr: init at 0.6.9
-Date: Tue, 28 Feb 2017 10:36:06 +0000
-Message-ID: <23188.c283004126@nixpkgs.nixlore.dev>
-In-Reply-To: <23188@nixpkgs.nixlore.dev>
-References: <23188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epson-escpr: 1.6.8 -> 1.6.12
+Date: Tue, 28 Feb 2017 10:39:38 +0000
+Message-ID: <23249.rc103424574@nixpkgs.nixlore.dev>
+In-Reply-To: <23249.patch.af93c9639aeb@nixpkgs.nixlore.dev>
+References: <23249@nixpkgs.nixlore.dev> <23249.patch.af93c9639aeb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188#issuecomment-283004126
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23249#discussion_r103424574
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I do not know about the maintenance state of `yars`, if it is unresponsive then it is also ok to maintain the patches our self.
+> diff --git a/pkgs/misc/drivers/epson-escpr/default.nix b/pkgs/misc/drivers/epson-escpr/default.nix
+> @@ -29,7 +30,14 @@ in
+>  	    enable = true;
+>  	    drivers = [ pkgs.epson-escpr ];
+>  	  };
+> -      '';
+> +
+
+This ought to be moved to the manual, imo, it's not discoverable in this form.
