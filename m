@@ -1,37 +1,31 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] micropolis: fix build (patch changed)
-Date: Tue, 28 Feb 2017 11:50:09 +0000
-Message-ID: <23269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] micropolis: fix build (patch changed)
+Date: Tue, 28 Feb 2017 11:50:10 +0000
+Message-ID: <23269.patch.592a2f8f0c94@nixpkgs.nixlore.dev>
+In-Reply-To: <23269@nixpkgs.nixlore.dev>
+References: <23269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23269/commits/592a2f8f0c945d84b1c7b7ca670063babf157cf1
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The patch file changed. The current patch applies, build succeeds and game is playable.
-
-One less build failure for #23253 :)
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/micropolis/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23269
-base-commit: bcdbd637fc76d5dab28820900d2ff85b21c95f7e
+diff --git a/pkgs/games/micropolis/default.nix b/pkgs/games/micropolis/default.nix
+index 57103bb9101f..5c91911acaf5 100644
+--- a/pkgs/games/micropolis/default.nix
++++ b/pkgs/games/micropolis/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+   patches =
+     [ (fetchurl {
+         url = http://rmdir.de/~michael/micropolis_git.patch;
+-        sha256 = "0sjl61av7lab3a5vif1jpyicmdb2igvqq6nwaw0s3agg6dh69v1d";
++        sha256 = "10j0svcs576ip7v5mn99gvqx9ki8jfd5w5yvsxj57xh56dd0by2p";
+       })
+     ];
+ 
