@@ -1,36 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herwig: disable i686-linux
-Date: Tue, 28 Feb 2017 16:56:50 +0000
-Message-ID: <23284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herwig: disable i686-linux
+Date: Tue, 28 Feb 2017 16:56:51 +0000
+Message-ID: <23284.patch.e24dde9a4434@nixpkgs.nixlore.dev>
+In-Reply-To: <23284@nixpkgs.nixlore.dev>
+References: <23284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23284/commits/e24dde9a443416ddcf7fb7a028b4e1609896b153
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#23253
-Disables i686-linux target as it fails to build. I would prefer to not apply this to master. The bug looks suspicious and, I think, I will look into it when I have time. This should be good enough for the release.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/physics/herwig/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23284
-base-commit: d7519e9b4650136281103d3548a9ad1c938f249b
+diff --git a/pkgs/development/libraries/physics/herwig/default.nix b/pkgs/development/libraries/physics/herwig/default.nix
+index cb765f761d78..5fe8945bcac4 100644
+--- a/pkgs/development/libraries/physics/herwig/default.nix
++++ b/pkgs/development/libraries/physics/herwig/default.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
+     description = "A multi-purpose particle physics event generator";
+     license     = stdenv.lib.licenses.gpl2;
+     homepage    = https://herwig.hepforge.org/;
+-    platforms   = stdenv.lib.platforms.unix;
++    platforms   = [ "x86_64-darwin" "x86_64-linux" ];
+     maintainers = with stdenv.lib.maintainers; [ veprbl ];
+   };
+ }
