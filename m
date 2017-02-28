@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proselint: init at 0.8.0
-Date: Tue, 28 Feb 2017 16:40:46 +0000
-Message-ID: <23283.c283093244@nixpkgs.nixlore.dev>
-In-Reply-To: <23283@nixpkgs.nixlore.dev>
-References: <23283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel: replace patch with patchShebangs and substituteInPlace
+Date: Tue, 28 Feb 2017 16:41:54 +0000
+Message-ID: <23262.merged.1488300114@nixpkgs.nixlore.dev>
+In-Reply-To: <23262@nixpkgs.nixlore.dev>
+References: <23262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23283#issuecomment-283093244
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23262
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alibabzo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Merged into master as 17835f14c52acc0ec80e02eb8379ea81b1c58397.
