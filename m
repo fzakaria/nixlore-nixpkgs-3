@@ -1,19 +1,26 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: envForPackages (hs: with hs; [A B]) should contain all dependencies of A and B, but not A, B themselves
-Date: Tue, 28 Feb 2017 15:00:45 +0000
-Message-ID: <23023.c283062375@nixpkgs.nixlore.dev>
-In-Reply-To: <23023@nixpkgs.nixlore.dev>
-References: <23023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos.cjdns: allow multiple cjdns networks and multiple UDP/ETH interfaces per network
+Date: Tue, 28 Feb 2017 19:42:53 +0000
+Message-ID: <22637.c283141714@nixpkgs.nixlore.dev>
+In-Reply-To: <22637@nixpkgs.nixlore.dev>
+References: <22637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23023#issuecomment-283062375
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22637#issuecomment-283141714
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> pkgs.haskellPackages.envForPackages (hsPkgs: with hsPkgs; [scientific attoparsec])
+@wizeman thanks for the routing suggestions, I'll try it when I get
+time.
 
-How exactly is that different from `ghcWithPackages (hs: with hs; [scientific attoparsec])`?
+>  So the question is, would it make sense to preserve backward
+>  compatibility for the two different use-cases?
+>
+> What do you mean by preserving backwards compatibility?
 
-My understanding is that `ghcWithPackages` will recursively collect all dependencies of both packages and make them available to GHC. The know-know necessary for linking their dependent system libraries should be recorded in GHC's package database, so IMHO the generated environment should be equivalent to one that manually collects all dependencies and combines them into one build, no? What am I missing?
+By that I mean "not to force people to change their configuration.nix".
+E.g. @ehmry did not like that but he is not using it anyway.  Other
+people might complain though when their config breaks.  I am personally
+fine with it.
