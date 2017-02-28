@@ -1,22 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak_cs: added authv4 support and fixed advanced.conf
-Date: Tue, 28 Feb 2017 23:33:48 +0000
-Message-ID: <23293.rc103578257@nixpkgs.nixlore.dev>
-In-Reply-To: <23293.patch.970fa91b86c2@nixpkgs.nixlore.dev>
-References: <23293@nixpkgs.nixlore.dev> <23293.patch.970fa91b86c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highlight: 3.28 -> 3.35
+Date: Tue, 28 Feb 2017 23:45:24 +0000
+Message-ID: <23308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23293#discussion_r103578257
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23308
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/riak-cs.nix b/nixos/modules/services/databases/riak-cs.nix
-> @@ -110,13 +118,6 @@ in
->          '';
->        };
->  
-> -      extraAdvancedConfig = mkOption {
+###### Motivation for this change
+Update
 
-Is this option no longer required? Do you already cover all options in `riak-cs/advanced.config`?
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23308
+base-commit: 3c178fe769c2c51f1be7b45dc248b11353b44c8a
