@@ -1,19 +1,35 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kio: Information Leak when accessing https when using a malicious PAC file
-Date: Tue, 28 Feb 2017 19:20:35 +0000
-Message-ID: <23292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] riak_cs: added authv4 support and fixed advanced.conf
+Date: Tue, 28 Feb 2017 19:24:21 +0000
+Message-ID: <23293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23292
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23293
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The versions of `kio` and `kdelibs` in Nixpkgs are affected by [this](https://www.kde.org/info/security/advisory-20170228-1.txt) security advisory. Affected systems may leak sensitive information from HTTPS URLs. Patches are available; at least we need to patch the `unstable` and `release-17.03` branches. It would probably be advisable to patch `release-16.09` as well.
+###### Motivation for this change
+1. Auth V4 should be supported within the Riak CS package
+2. `/etc/riak-cs/advanced.conf` should be auto-filled to disable possible breaks within the Riak CS launch. Error is thrown with empty `/etc/riak-cs/advanced.conf` file.
 
-ATTN @grahamc 
-I will deal with this when I have a chance, but as patches are readily available you may want to take a look if you have time before I do.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23292
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23293
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
