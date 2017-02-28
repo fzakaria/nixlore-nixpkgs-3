@@ -1,27 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linux kbuild incompatible with "nix-shell -p qt5.full"
-Date: Tue, 28 Feb 2017 22:59:27 +0000
-Message-ID: <22945.c283189192@nixpkgs.nixlore.dev>
-In-Reply-To: <22945@nixpkgs.nixlore.dev>
-References: <22945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: envForPackages (hs: with hs; [A B]) should contain all dependencies of A and B, but not A, B themselves
+Date: Tue, 28 Feb 2017 23:05:30 +0000
+Message-ID: <23023.c283190545@nixpkgs.nixlore.dev>
+In-Reply-To: <23023@nixpkgs.nixlore.dev>
+References: <23023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22945#issuecomment-283189192
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23023#issuecomment-283190545
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The multiple-outputs code moves ./bin to the 'dev' output, breaking the pkg-config file.
+I guess what @chpatrick needs is to be able to create an environment in which all the dependencies of A and B are available except for A and B themselves. The problem with:
 
-Isn't using moveToOutput just a recipe for disaster (in general)? After the build process has embedded paths into the build artifacts then we move the files around?! I feel our multiple-outputs mechanism is expensive in turns of man hours. It saves some megabytes but breaks a lot of code :-( \</rant\>
+```nix
+ghcWithPackages (hs: with hs; [A B])
+```
 
-Anyway, I tried to do a test with adding "-bindir $dev/bin" (and "-hostbindir $dev/bin") to configureFlags. (I didn't want to sed the .pc file after the fact.) But I'm stopped by:
+is that it will also make A and B available. I guess this makes it problematic to work on these packages. @chpatrick is my understanding of your problem correct?
+
+The idea behind:
+
+```nix
+envForPackages (hs: with hs; [A B])
 ```
-$ nix-build -A qt5.qtbase
-...
-WARNING: substitution variables should be valid bash names,
-  "configureFlags+" isn't and therefore was skipped; it might be caused
-  by multi-line phases in variables - see #14907 for details.
-```
-I did the same in a nix-shell, to bypass that variable expansion bug (above). The result is that qt places *some* binaries into ```$dev/bin```, but not the 'moc' tool. That stays put in ```$out/bin```. Too bad.
+
+is that it will make all the dependencies of A and B available except for A and B themselves.
