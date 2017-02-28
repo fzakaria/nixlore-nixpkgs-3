@@ -1,37 +1,31 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: VirtualBox is broken on master
-Date: Tue, 28 Feb 2017 03:05:59 +0000
-Message-ID: <23257.c282928429@nixpkgs.nixlore.dev>
+Date: Tue, 28 Feb 2017 03:17:52 +0000
+Message-ID: <23257.c282930078@nixpkgs.nixlore.dev>
 In-Reply-To: <23257@nixpkgs.nixlore.dev>
 References: <23257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23257#issuecomment-282928429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23257#issuecomment-282930078
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-examining configure.log, the interesting part is:
+Patched virtualbox `configure` script to include `-std=c++11`:
+```diff
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+index 7512ddb6b0..14121660fa 100644
+--- a/pkgs/applications/virtualization/virtualbox/default.nix
++++ b/pkgs/applications/virtualization/virtualbox/default.nix
+@@ -66,6 +66,7 @@ in stdenv.mkDerivation {
+     set -x
+     sed -e 's@MKISOFS --version@MKISOFS -version@' \
+         -e 's@PYTHONDIR=.*@PYTHONDIR=${if pythonBindings then python else ""}@' \
++        -e 's@CXX_FLAGS="\(.*\)"@CXX_FLAGS="-std=c++11 \1"@' \
+         ${optionalString (!headless) ''
+         -e 's@TOOLQT5BIN=.*@TOOLQT5BIN="${getDev qt5.qtbase}/bin"@' \
+         ''} -i configure
 ```
-***** Checking Qt5 *****
-(Qt5 from pkg-config)
-compiling the following source file:
-#include <QtGlobal>
-extern "C" int main(void)
-{
-#if QT_VERSION >= 0x050302
-  return 0;
-#else
-  return 1;
-#endif
-}
-using the following command line:
-g++  -fPIC -g -O -Wall -o /tmp/nix-build-virtualbox-5.1.14.drv-0/VirtualBox-5.1.14/.tmp_out /tmp/nix-build-virtualbox-5.1.14.drv-0/VirtualBox-5.1.14/.tmp_src.cc "-L/nix/store/rg4d03j01pa1vawgcvk7jcp4ba6aa61a-qtbase-5.7.1/lib -L/nix/store/rg4d03j01pa1vawgcvk7jcp4ba6aa61a-qtbase-5.7.1/lib -lQt5Core -lpthread -I/nix/store/5n6bpwng4cdh0fwmk1dq8vxwciddpmc5-qtbase-5.7.1-dev/include/QtCore -I/nix/store/5n6bpwng4cdh0fwmk1dq8vxwciddpmc5-qtbase-5.7.1-dev/include"
-In file included from /nix/store/5n6bpwng4cdh0fwmk1dq8vxwciddpmc5-qtbase-5.7.1-dev/include/QtCore/qglobal.h:83:0,
-                 from /nix/store/5n6bpwng4cdh0fwmk1dq8vxwciddpmc5-qtbase-5.7.1-dev/include/QtCore/QtGlobal:1,
-                 from /tmp/nix-build-virtualbox-5.1.14.drv-0/VirtualBox-5.1.14/.tmp_src.cc:1:
-/nix/store/5n6bpwng4cdh0fwmk1dq8vxwciddpmc5-qtbase-5.7.1-dev/include/QtCore/qcompilerdetection.h:562:6: error: #error Qt requires a C++11 compiler and yours does not seem to be that.
- #    error Qt requires a C++11 compiler and yours does not seem to be that.
-      ^
-```
+
+Waiting for build to pass.
