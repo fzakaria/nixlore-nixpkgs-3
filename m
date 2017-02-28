@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fop: 1.1 -> 2.1
-Date: Tue, 28 Feb 2017 22:07:07 +0000
-Message-ID: <23299.c283176616@nixpkgs.nixlore.dev>
-In-Reply-To: <23299@nixpkgs.nixlore.dev>
-References: <23299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] musescore: add darwin-specific package
+Date: Tue, 28 Feb 2017 22:18:03 +0000
+Message-ID: <23204.r24355615@nixpkgs.nixlore.dev>
+In-Reply-To: <23204@nixpkgs.nixlore.dev>
+References: <23204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23299#issuecomment-283176616
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23204#pullrequestreview-24355615
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bjornfor and @edolstra to be potential reviewers.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
