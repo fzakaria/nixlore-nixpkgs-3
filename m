@@ -1,15 +1,15 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.djangorestframework: 3.2.3 -> 3.5.4
-Date: Tue, 28 Feb 2017 13:21:46 +0000
-Message-ID: <23234.merged.1488288106@nixpkgs.nixlore.dev>
-In-Reply-To: <23234@nixpkgs.nixlore.dev>
-References: <23234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-packages: use benchmark over bench
+Date: Tue, 28 Feb 2017 13:33:20 +0000
+Message-ID: <23263.c283039684@nixpkgs.nixlore.dev>
+In-Reply-To: <23263@nixpkgs.nixlore.dev>
+References: <23263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23234
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23263#issuecomment-283039684
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc935b0d169fab2addeffe9dbcab8376273f9624.
+ Very cool, thank you for the quick PR!
