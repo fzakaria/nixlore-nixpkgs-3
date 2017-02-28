@@ -1,70 +1,35 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] glances service: Add package injection
-Date: Tue, 28 Feb 2017 10:57:00 +0000
-Message-ID: <23266.patch.995955c810fc@nixpkgs.nixlore.dev>
-In-Reply-To: <23266@nixpkgs.nixlore.dev>
-References: <23266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-synapse: 0.19.1 -> 0.19.2
+Date: Tue, 28 Feb 2017 11:04:49 +0000
+Message-ID: <23267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23266/commits/995955c810fcdb11c27f1d4a4310f3b94888359d
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23267
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/glances.nix | 34 ++++++++++++++++++-
- 1 file changed, 33 insertions(+), 1 deletion(-)
+###### Motivation for this change
+New version available
 
-diff --git a/nixos/modules/services/monitoring/glances.nix b/nixos/modules/services/monitoring/glances.nix
-index 7638a95a7245..72241d260ffb 100644
---- a/nixos/modules/services/monitoring/glances.nix
-+++ b/nixos/modules/services/monitoring/glances.nix
-@@ -28,6 +28,38 @@ let
-         else cfg.conf;
-     };
- 
-+  mkPkgDep = cfg: pkg: if cfg then pkg else null;
-+
-+  pyPkgs = pkgs.pythonPackages;
-+
-+  package = pkgs.glances.overrideAttrs (attrs: {
-+    # attrs.withBatinfoPkg
-+    attrs.withBernhardPkg = mkPkgDep cfg.export-riemann pyPkgs.bernhard;
-+    # attrs.withBottlePkg
-+    attrs.withCassandra-driverPkg = mkPkgDep cfg.export-cassandra pyPkgs.cassandra-driver;
-+    attrs.withCouchdbPkg = mkPkgDep cfg.export-couchdb pyPkgs.couchdb;
-+    attrs.withDockerPkg = mkPkgDep !cfg.disable-docker pyPkgs.docker;
-+    attrs.withElasticsearchPkg = mkPkgDep cfg.export-elasticsearch pyPkgs.elasicsearch;
-+    attrs.withHddtempPkg = mkPkgDep !cfg.disable-hddtemp pyPkgs.hddtemp;
-+    attrs.withInfluxdbPkg = mkPkgDep cfg.export-influxdb pyPkgs.influxdb;
-+    attrs.withMatplotlibPkg = mkPkgDep cfg.enable-history pyPkgs.matplotlib;
-+    # attrs.withNetifacesPkg
-+    # attrs.withNvidia-ml-pyPkg
-+    # attrs.withPikaPkg
-+    attrs.withPotsdbPkg = mkPkgDep cfg.export-opentsdb pyPkgs.potsdb;
-+    attrs.withPy3sensorsPkg = mkPkgDep !cfg.disable-left-sidebar pyPkgs.py3sensors;
-+    attrs.withPy-cpuinfoPkg = mkPkgDep !cfg.disable-quicklook pyPkgs.py-cpuinfo;
-+    attrs.withPymdstatPkg = mkPkgDep !cfg.disable-raid pyPkgs.pymdstat;
-+    # attrs.withPysnmpPkg
-+    # attrs.withPystachePkg
-+    # attrs.withPyzmqPkg
-+    # attrs.withRequestsPkg
-+    # attrs.withScandirPkg
-+    attrs.withStatsdPkg = mkPkgDep cfg.export-statsd pyPkgs.statsd;
-+    # attrs.withWifiPkg
-+    attrs.withZeroconfPkg = mkPkgDep cfg.export-zeromq pyPkgs.zmq;
-+  });
-+
-   # Building the commandline flags for glances here
-   glancesCommands = ""
-     + "--config ${mkConfig cfg}"
-@@ -472,7 +504,7 @@ in
- 
-   config = mkIf cfg.enable {
- 
--    environment.systemPackages = [ pkgs.pythonPackages.glances ];
-+    environment.systemPackages = [ package ];
- 
-     systemd.services.glances = {
-       description = "Glances monitoring service";
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23267
+base-commit: c2d4b14637547efc602d4f135517c236ae596cfc
