@@ -1,39 +1,37 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] msmtp: 1.6.4 -> 1.6.6 and make it nix friendly
-Date: Tue, 28 Feb 2017 10:51:11 +0000
-Message-ID: <23265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] msmtp: 1.6.4 -> 1.6.6
+Date: Tue, 28 Feb 2017 10:51:12 +0000
+Message-ID: <23265.patch.f4d188b37a87@nixpkgs.nixlore.dev>
+In-Reply-To: <23265@nixpkgs.nixlore.dev>
+References: <23265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23265/commits/f4d188b37a8750a3d2dd28efbfb2a6aaf7d482e5
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm not changing any functionality (apart from adding support for logging to the journal), but simply making ```msmtpq``` behave better by fixing paths to ```/nix/store```.
-
-Works as daily driver here.
-
-Cc: @garbas 
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/msmtp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23265
-base-commit: c2d4b14637547efc602d4f135517c236ae596cfc
+diff --git a/pkgs/applications/networking/msmtp/default.nix b/pkgs/applications/networking/msmtp/default.nix
+index 0754d4f28151..8e3668a9823b 100644
+--- a/pkgs/applications/networking/msmtp/default.nix
++++ b/pkgs/applications/networking/msmtp/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, openssl, pkgconfig, gnutls, gsasl, libidn, Security }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.6.4";
++  version = "1.6.6";
+   name = "msmtp-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/msmtp/${name}.tar.xz";
+-    sha256 = "1kfihblm769s4hv8iah5mqynqd6hfwlyz5rcg2v423a4llic0jcv";
++    sha256 = "0ppvww0sb09bnsrpqnvlrn8vx231r24xn2iiwpy020mxc8gxn5fs";
+   };
+ 
+   buildInputs = [ openssl pkgconfig gnutls gsasl libidn ]
