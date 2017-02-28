@@ -1,27 +1,43 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yasr: init at 0.6.9
-Date: Tue, 28 Feb 2017 10:14:15 +0000
-Message-ID: <23188.rc103419301@nixpkgs.nixlore.dev>
-In-Reply-To: <23188.rc103090723@nixpkgs.nixlore.dev>
-References: <23188@nixpkgs.nixlore.dev> <23188.rc103090723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] display-manager: fix argument handling of sddm
+Date: Tue, 28 Feb 2017 10:25:47 +0000
+Message-ID: <23264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188#discussion_r103419301
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23264
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  ]; # taken from the debian yasr package
-> +  
-> +  meta = {
-> +    homepage = "http://yasr.sourceforge.net";
-> +    description = "A general-purpose console screen reader";
-> +    longDescription = "Yasr is a general-purpose console screen reader for GNU/Linux and other Unix-like operating systems.";
-> +    platforms = stdenv.lib.platforms.unix;
-> +    license = stdenv.lib.licenses.gpl2;
+###### Motivation for this change
 
-@Mic92 I just put myself in stdenv.lib.maintainers. Is it something allowed?
+previously session type was not correctly set.
+Currently only tested with session type 'none + awesome wm' and ssdm.
+Other combinations should be handled in the same way, but for
+critical components like login manager, be better safe then sorry 
+- so please test this with your setup.
+
+TODO:
+
+- [ ] run integration tests
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23264
+base-commit: c2d4b14637547efc602d4f135517c236ae596cfc
