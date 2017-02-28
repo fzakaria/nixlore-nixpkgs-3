@@ -1,22 +1,22 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-packages: Add minimal benchDepends support
-Date: Tue, 28 Feb 2017 07:02:40 +0000
-Message-ID: <23235.rc103388046@nixpkgs.nixlore.dev>
-In-Reply-To: <23235.patch.fdd9d7fe4c18@nixpkgs.nixlore.dev>
-References: <23235@nixpkgs.nixlore.dev> <23235.patch.fdd9d7fe4c18@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: use makeExtensible
+Date: Tue, 28 Feb 2017 07:03:05 +0000
+Message-ID: <23192.c282959575@nixpkgs.nixlore.dev>
+In-Reply-To: <23192@nixpkgs.nixlore.dev>
+References: <23192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23235#discussion_r103388046
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23192#issuecomment-282959575
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -38,6 +39,7 @@
->  , passthru ? {}
->  , pkgconfigDepends ? [], libraryPkgconfigDepends ? [], executablePkgconfigDepends ? [], testPkgconfigDepends ? []
->  , testDepends ? [], testHaskellDepends ? [], testSystemDepends ? []
-> +, benchDepends ? []
+@peti It looks like #22613 is concerned with the composition of overrides *at the package level*, whereas this is concerned with the *extension of the package set* -- so they're complimentary.
 
-As mentioned elsewhere, this option should be called "benchmarkDepends", IMHO, for consistency.
+This PR achieves two things:
+
+1. Make composition of extensions do the right thing (so you can, in stages, extend/modify the set), and
+2. Make the interface more consistent with the direction that nixpkgs is moving with regard to package set extension (that is, using the `pkgSet.extend (self: super: ...)` construct) -- all while preserving backwards compat with previous uses of the `haskellPackages.override { overrides = self: super: { ... }; })`)
+
+The problem @ryantrinkle et al ran into was that in the following pseudo code the second `override` drops any new packages added (or old packages changed) in the first `override`: `(ghc.override { ... }).override { ... }`. That appears to be out of scope of #22613.
