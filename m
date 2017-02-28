@@ -1,38 +1,37 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screen: 4.5.0 -> 4.5.1
-Date: Tue, 28 Feb 2017 07:32:03 +0000
-Message-ID: <23261.patch.fa7ec44e152c@nixpkgs.nixlore.dev>
-In-Reply-To: <23261@nixpkgs.nixlore.dev>
-References: <23261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: fix build
+Date: Tue, 28 Feb 2017 07:32:05 +0000
+Message-ID: <23258.c282964225@nixpkgs.nixlore.dev>
+In-Reply-To: <23258@nixpkgs.nixlore.dev>
+References: <23258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23261/commits/fa7ec44e152c09b230586900eb9ddd99c8ba7980
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23258#issuecomment-282964225
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://lists.gnu.org/archive/html/info-gnu/2017-02/msg00010.html
-for release announcement
----
- pkgs/tools/misc/screen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+It builds fine, but when trying to run VirtualBox:
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index 27e0270952ec..7af602106ff3 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "screen-${version}";
--  version = "4.5.0";
-+  version = "4.5.1";
- 
-   src = fetchurl {
-     url = "mirror://gnu/screen/${name}.tar.gz";
--    sha256 = "1c7grw03a9iwvqbxfd6hmjb681rp8gb55zsxm7b3apqqcb1sghq1";
-+    sha256 = "0bbv16gpxrh64sn4bvjy3qjy7jsxjlqlilyysin02fwnvla23nwp";
-   };
- 
-   configureFlags= [
+```
+$ VirtualBox 
+
+** (VirtualBox:7000): WARNING **: Error retrieving accessibility bus address: org.freedesktop.systemd1.NoSuchUnit: Unit at-spi-dbus-bus.service not found.
+Qt FATAL: Cannot mix incompatible Qt library (version 0x50601) with this library (version 0x50701)
+Aborted
+```
+
+I think this must be an impurity on my system, because qt5.6 is not in the virtualbox closure.
+
+I have ensured my "nix-env" packages are built from the same commit as the rest of the system and moved trolltech config files out of the way ```~/.config/Trolltech* ~/.config/Trolltech.bak```.
+
+Strace doesn't work:
+
+```
+$ strace -olog -f -s300 VirtualBox 
+VirtualBox: /nix/store/3xsjm8rfpy0ysfjs1pcybj33fsigszgp-wrapper.c:203: main: Assertion `!(st.st_mode & S_ISUID) || (st.st_uid == geteuid())' failed.
+Aborted
+```
+
+What other places can VirtualBox keep a reference to qt5.6?
