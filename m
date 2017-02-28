@@ -1,15 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clarify distinction between the two seemingly unrelated sets of node packages
-Date: Tue, 28 Feb 2017 05:03:33 +0000
-Message-ID: <23259.c282943174@nixpkgs.nixlore.dev>
-In-Reply-To: <23259@nixpkgs.nixlore.dev>
-References: <23259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.28 -> 0.2.29
+Date: Tue, 28 Feb 2017 06:06:33 +0000
+Message-ID: <23260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23259#issuecomment-282943174
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23260
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also unclear is how to make ad-hoc modifications to particular packages. For example, I think `leveldown` is a binding to `leveldb`, and as such needs the `leveldb` library. If I make changes to the generated code, I assume it'll get rewritten next time someone generates it?
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23260
+base-commit: 52507b3a9b2f9055594886250994a73871061ca0
