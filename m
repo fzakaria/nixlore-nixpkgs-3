@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-manager: fix argument handling of sddm
-Date: Tue, 28 Feb 2017 10:25:49 +0000
-Message-ID: <23264.c283001779@nixpkgs.nixlore.dev>
-In-Reply-To: <23264@nixpkgs.nixlore.dev>
-References: <23264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yasr: init at 0.6.9
+Date: Tue, 28 Feb 2017 10:29:33 +0000
+Message-ID: <23188.rc103422432@nixpkgs.nixlore.dev>
+In-Reply-To: <23188.rc103090723@nixpkgs.nixlore.dev>
+References: <23188@nixpkgs.nixlore.dev> <23188.rc103090723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23264#issuecomment-283001779
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188#discussion_r103422432
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @rickynils and @nbp to be potential reviewers.
+> diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  ]; # taken from the debian yasr package
+> +  
+> +  meta = {
+> +    homepage = "http://yasr.sourceforge.net";
+> +    description = "A general-purpose console screen reader";
+> +    longDescription = "Yasr is a general-purpose console screen reader for GNU/Linux and other Unix-like operating systems.";
+> +    platforms = stdenv.lib.platforms.unix;
+> +    license = stdenv.lib.licenses.gpl2;
+
+@jhhuh yes, this is the way to become a maintainer.
