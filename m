@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binutils conflicts with itself (due to .dev output)
-Date: Mon, 27 Feb 2017 11:39:11 +0000
-Message-ID: <18839.c282697615@nixpkgs.nixlore.dev>
-In-Reply-To: <18839@nixpkgs.nixlore.dev>
-References: <18839@nixpkgs.nixlore.dev>
+Subject: Re: Slack URL handler
+Date: Tue, 28 Feb 2017 10:36:49 +0000
+Message-ID: <18791.c283004266@nixpkgs.nixlore.dev>
+In-Reply-To: <18791@nixpkgs.nixlore.dev>
+References: <18791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18839#issuecomment-282697615
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18791#issuecomment-283004266
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I somehow missed this.  I believe the symlink is useless, especially now that we have `binutils.out` as the default.
+@sheenobu Just to keep you updated. I recently had an issue where slack urls were not opened correctly. Was an issue with the mime/applications database. See #13134.
