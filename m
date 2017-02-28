@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 27.0.3 -> 27.1.1
-Date: Tue, 28 Feb 2017 18:50:03 +0000
-Message-ID: <23289.c283127893@nixpkgs.nixlore.dev>
-In-Reply-To: <23289@nixpkgs.nixlore.dev>
-References: <23289@nixpkgs.nixlore.dev>
+Subject: Re: security-wrappers: default owner/group
+Date: Tue, 28 Feb 2017 18:50:26 +0000
+Message-ID: <23217.c283127987@nixpkgs.nixlore.dev>
+In-Reply-To: <23217@nixpkgs.nixlore.dev>
+References: <23217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23289#issuecomment-283127893
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23217#issuecomment-283127987
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bjornfor to be a potential reviewer.
+@ixmatus I don't think you have to do anything unless you have thoughts about it, nothing is broken because if this AFAIK.
+
+The reason I wanted to convert the wrappers to a submodule is to improve the error messages (it's currently pretty hard to debug an invalid wrapper). I can implement the current behaviour, just want to make sure it's what we want.
