@@ -1,15 +1,26 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel: wrap to keep java available at runtime
-Date: Wed, 01 Mar 2017 10:48:25 +0000
-Message-ID: <23288.c283307718@nixpkgs.nixlore.dev>
-In-Reply-To: <23288@nixpkgs.nixlore.dev>
-References: <23288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update and improve Mono
+Date: Wed, 01 Mar 2017 10:49:59 +0000
+Message-ID: <23295.rc103656725@nixpkgs.nixlore.dev>
+In-Reply-To: <23295.rc103607881@nixpkgs.nixlore.dev>
+References: <23295@nixpkgs.nixlore.dev> <23295.rc103607881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23288#issuecomment-283307718
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23295#discussion_r103656725
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have issues starting when there are no c compiler installed. bazel requires me to add CC=/dev/null to start, even when there are no c/cpp files in the project. Do you observe the same behavior ?
+> diff --git a/pkgs/development/compilers/mono/default.nix b/pkgs/development/compilers/mono/default.nix
+> @@ -0,0 +1,120 @@
+> +{ stdenv, lib, fetchurl, fetchpatch, callPackage, cmake, bison, pkgconfig, perl, python2
+> +, gettext, ncurses, zlib, cacert
+> +, Foundation, libobjc
+> +, withX11 ? true, libgdiplus, libX11, libXinerama, cairo, glib, gtk2, gdk_pixbuf, librsvg
+> +, withCUPS ? true, cups
+> +, withALSA ? true, alsaLib
+> +, withLLVM ? true
+> +}:
+
+No. `withLLVM` should be false on darwin. `withX11` can be true.
