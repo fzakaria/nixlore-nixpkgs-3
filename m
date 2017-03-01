@@ -1,37 +1,43 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "Vincent Demeester" <vincent@sbr.pm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] delve: 0.11.0-alpha -> 0.12.1
-Date: Wed, 01 Mar 2017 12:49:41 +0000
-Message-ID: <23331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] delve: 0.11.0-alpha -> 0.12.1
+Date: Wed, 01 Mar 2017 12:49:42 +0000
+Message-ID: <23331.patch.3cd402289c65@nixpkgs.nixlore.dev>
+In-Reply-To: <23331@nixpkgs.nixlore.dev>
+References: <23331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23331/commits/3cd402289c65fc8831095ec11c9f598f426cd91a
 X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Vincent Demeester <vincent@sbr.pm>
-
-###### Motivation for this change
-
-Upgrade delve to its most recent release.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/delve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23331
-base-commit: 1c4d8de99b5ee255d3a082b10e90cf472bb7ddea
+diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
+index 0276b3f96013..fc8488ee104e 100644
+--- a/pkgs/development/tools/delve/default.nix
++++ b/pkgs/development/tools/delve/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoPackage rec {
+   name = "delve-${version}";
+-  version = "0.11.0-alpha";
++  version = "0.12.1";
+ 
+   goPackagePath = "github.com/derekparker/delve";
+-  excludedPackages = "_fixtures";
++  excludedPackages = "\\(_fixtures\\|scripts\\|service/test\\)";
+ 
+   src = fetchFromGitHub {
+     owner = "derekparker";
+     repo = "delve";
+     rev = "v${version}";
+-    sha256 = "10axxlvqpa6gx6pz2djp8bb08b83rdj1pavay0nqdd2crsb6rvgd";
++    sha256 = "0vkyx9sd66yrqz9sa4pysmpjv6gdgpfk1icrbjk93h2ry15ma8d6";
+   };
+ 
+   meta = {
