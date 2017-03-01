@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arx-libertatis: 2016-07-27 -> 2017-02-26
-Date: Wed, 01 Mar 2017 11:58:18 +0000
-Message-ID: <23298.c283321853@nixpkgs.nixlore.dev>
-In-Reply-To: <23298@nixpkgs.nixlore.dev>
-References: <23298@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] delve: 0.11.0-alpha -> 0.12.1
+Date: Wed, 01 Mar 2017 12:49:41 +0000
+Message-ID: <23331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23298#issuecomment-283321853
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23331
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully this will fix the noise on Hydra due to this `fetchgit` randomly failing and succeeding (in a mysterious way).
+Signed-off-by: Vincent Demeester <vincent@sbr.pm>
+
+###### Motivation for this change
+
+Upgrade delve to its most recent release.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23331
+base-commit: 1c4d8de99b5ee255d3a082b10e90cf472bb7ddea
