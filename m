@@ -1,26 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update and improve Mono
-Date: Wed, 01 Mar 2017 10:21:53 +0000
-Message-ID: <23295.rc103651538@nixpkgs.nixlore.dev>
-In-Reply-To: <23295.rc103607881@nixpkgs.nixlore.dev>
-References: <23295@nixpkgs.nixlore.dev> <23295.rc103607881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openldap module: fix paths for example includes
+Date: Wed, 01 Mar 2017 10:24:26 +0000
+Message-ID: <23328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23295#discussion_r103651538
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23328
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mono/default.nix b/pkgs/development/compilers/mono/default.nix
-> @@ -0,0 +1,120 @@
-> +{ stdenv, lib, fetchurl, fetchpatch, callPackage, cmake, bison, pkgconfig, perl, python2
-> +, gettext, ncurses, zlib, cacert
-> +, Foundation, libobjc
-> +, withX11 ? true, libgdiplus, libX11, libXinerama, cairo, glib, gtk2, gdk_pixbuf, librsvg
-> +, withCUPS ? true, cups
-> +, withALSA ? true, alsaLib
-> +, withLLVM ? true
-> +}:
+The paths in the example for `services.openldap.extraConfig` seems to no longer be correct. These new paths work for me in a `nixos-rebuild build-vm`.
 
-Updated, thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23328
+base-commit: cd912b1ea531e4be992c79c398268a1a6c4412db
