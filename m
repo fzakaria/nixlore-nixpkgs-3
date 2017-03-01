@@ -1,34 +1,49 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Discount: 2.2.0 -> 2.2.2
-Date: Wed, 01 Mar 2017 00:23:01 +0000
-Message-ID: <23312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discount: 2.2.0 -> 2.2.2
+Date: Wed, 01 Mar 2017 00:23:02 +0000
+Message-ID: <23312.patch.3df8bef60e97@nixpkgs.nixlore.dev>
+In-Reply-To: <23312@nixpkgs.nixlore.dev>
+References: <23312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23312/commits/3df8bef60e97522de0b52e54e37fd7514bcc4062
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Discount: added missing update
 ---
+ pkgs/tools/text/discount/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23312
-base-commit: 337356448a9ce7f6ca4ba345af76b8625e4eb2c7
+diff --git a/pkgs/tools/text/discount/default.nix b/pkgs/tools/text/discount/default.nix
+index 4112ee891b52..1fe905c98f81 100644
+--- a/pkgs/tools/text/discount/default.nix
++++ b/pkgs/tools/text/discount/default.nix
+@@ -1,12 +1,14 @@
+ {stdenv, fetchurl}:
++
+ stdenv.mkDerivation rec {
+-  version = "2.2.0";
++  version = "2.2.2";
+   name = "discount-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.pell.portland.or.us/~orc/Code/discount/discount-${version}.tar.bz2";
+-    sha256 = "1wxrv86xr8cacwhzkyzmfxg58svfnn3swbpbk5hq621ckk19alxj";
++    sha256 = "0r4gjyk1ngx47zhb25q0gkjm3bz2m5x8ngrk6rim3y1y3rricygc";
+   };
++
+   patches = ./fix-configure-path.patch;
+   configureScript = "./configure.sh";
+ 
+@@ -14,7 +16,7 @@ stdenv.mkDerivation rec {
+     description = "Implementation of Markdown markup language in C";
+     homepage = "http://www.pell.portland.or.us/~orc/Code/discount/";
+     license = licenses.bsd3;
+-    maintainers = [ maintainers.shell ];
++    maintainers = with maintainers; [ shell ndowens ];
+     platforms = platforms.unix;
+   };
+ }
