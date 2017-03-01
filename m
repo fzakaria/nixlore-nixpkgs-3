@@ -1,27 +1,26 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstdmt: init at 0.3
-Date: Wed, 01 Mar 2017 02:54:22 +0000
-Message-ID: <23311.rc103601617@nixpkgs.nixlore.dev>
-In-Reply-To: <23311.patch.bb46cde8595f@nixpkgs.nixlore.dev>
-References: <23311@nixpkgs.nixlore.dev> <23311.patch.bb46cde8595f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update and improve Mono
+Date: Wed, 01 Mar 2017 04:16:53 +0000
+Message-ID: <23295.rc103607881@nixpkgs.nixlore.dev>
+In-Reply-To: <23295.patch.d27768ac1bb0@nixpkgs.nixlore.dev>
+References: <23295@nixpkgs.nixlore.dev> <23295.patch.d27768ac1bb0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23311#discussion_r103601617
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23295#discussion_r103607881
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstdmt/default.nix b/pkgs/tools/compression/zstdmt/default.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +    mkdir -p $out/bin/
-> +    mv zstdmt lz4mt $out/bin/
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Multithreading Library for LZ4, LZ5 and ZStandard";
-> +    homepage = https://github.com/mcmilk/zstdmt;
-> +    license = with licenses; [ bsd2 ];
+> diff --git a/pkgs/development/compilers/mono/default.nix b/pkgs/development/compilers/mono/default.nix
+> @@ -0,0 +1,120 @@
+> +{ stdenv, lib, fetchurl, fetchpatch, callPackage, cmake, bison, pkgconfig, perl, python2
+> +, gettext, ncurses, zlib, cacert
+> +, Foundation, libobjc
+> +, withX11 ? true, libgdiplus, libX11, libXinerama, cairo, glib, gtk2, gdk_pixbuf, librsvg
+> +, withCUPS ? true, cups
+> +, withALSA ? true, alsaLib
+> +, withLLVM ? true
+> +}:
 
-Since it is just one license; could do license = licenses.bsd2 but ofc that is preference unless reviewer requires it :)
+The three options `withCUPS`, `withALSA` and `withLLVM` should default to `false` on Darwin (i.e., using `stdenv.isLinux` or `!stdenv.isDarwin`).
