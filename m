@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update and improve Mono
-Date: Wed, 01 Mar 2017 10:49:59 +0000
-Message-ID: <23295.rc103656725@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2017 10:55:34 +0000
+Message-ID: <23295.rc103657796@nixpkgs.nixlore.dev>
 In-Reply-To: <23295.rc103607881@nixpkgs.nixlore.dev>
 References: <23295@nixpkgs.nixlore.dev> <23295.rc103607881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23295#discussion_r103656725
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23295#discussion_r103657796
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +, withLLVM ? true
 > +}:
 
-No. `withLLVM` should be false on darwin. `withX11` can be true.
+I see, thank you for double-checking. Fixed, also made it so that GTK and friends aren't used on Darwin -- does that sound right?
