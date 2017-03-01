@@ -1,15 +1,34 @@
-From: "izuk" <izuk@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bazel: wrap to keep java available at runtime
-Date: Wed, 01 Mar 2017 22:16:14 +0000
-Message-ID: <23288.c283488881@nixpkgs.nixlore.dev>
-In-Reply-To: <23288@nixpkgs.nixlore.dev>
-References: <23288@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tpm-quote-tools: 1.0.2 -> 1.0.3
+Date: Wed, 01 Mar 2017 22:16:47 +0000
+Message-ID: <23351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23288#issuecomment-283488881
-X-GitHub-Login: izuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23351
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus, @benley can you point to a test case for the gcc behavior?
+###### Motivation for this change
+
+Update
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23351
+base-commit: 33e23934a7b2ff57f20fb0ff308dd92e868a82e8
