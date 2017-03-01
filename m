@@ -1,19 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qutebrowser: 0.9.1 -> 0.10.0 [WIP]
-Date: Wed, 01 Mar 2017 00:47:24 +0000
-Message-ID: <23244.c283209135@nixpkgs.nixlore.dev>
-In-Reply-To: <23244@nixpkgs.nixlore.dev>
-References: <23244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak_cs: added authv4 support and fixed advanced.conf
+Date: Wed, 01 Mar 2017 00:47:43 +0000
+Message-ID: <23293.rc103588295@nixpkgs.nixlore.dev>
+In-Reply-To: <23293.rc103578257@nixpkgs.nixlore.dev>
+References: <23293@nixpkgs.nixlore.dev> <23293.rc103578257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23244#issuecomment-283209135
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23293#discussion_r103588295
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couple of things:
- - do not update multiple things in the same commit and it would make sense to do the python modules in separate PRs so we can check if that breaks anything else.
- - qt57.callPackage has changed as of yesterday, which is why you have merge conflicts against master, but everything is OK against nixos-unstable. You can read more here: http://lists.science.uu.nl/pipermail/nix-dev/2017-February/022900.html
+> diff --git a/nixos/modules/services/databases/riak-cs.nix b/nixos/modules/services/databases/riak-cs.nix
+> @@ -110,13 +118,6 @@ in
+>          '';
+>        };
+>  
+> -      extraAdvancedConfig = mkOption {
 
-Just out of curiosity, with pyqt5 5.8, does qutebrowser still segfault on exit?
+It's not needed, because all options except for `key_perm` and `cert_perm` can be covered in the other configuration file (`riak-cs.conf`). The `advanced.conf` was a relic from Riak CS 1.x (mentioned in their docs) and is currently being replaced by `riak-cs.conf`. The only options that `riak-cs.conf` can't cover are the ones implemented in the options provided here and `key_perm` and `cert_perm`. `key_perm` and `cert_perm` are coming in another PR.
