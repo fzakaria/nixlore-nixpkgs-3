@@ -1,20 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: replace patch with patchShebangs and substituteInPlace
-Date: Wed, 01 Mar 2017 11:41:23 +0000
-Message-ID: <23262.c283318814@nixpkgs.nixlore.dev>
-In-Reply-To: <23262@nixpkgs.nixlore.dev>
-References: <23262@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Download_of_=E2=80=98https://nixos.org/channels/nixpkgs/nix?= =?utf-8?q?exprs.tar.bz2=E2=80=99_failed?=
+Date: Wed, 01 Mar 2017 11:56:01 +0000
+Message-ID: <23307.c283321438@nixpkgs.nixlore.dev>
+In-Reply-To: <23307@nixpkgs.nixlore.dev>
+References: <23307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23262#issuecomment-283318814
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23307#issuecomment-283321438
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch broke bazel for me.
-```
-ERROR: /.../src/BUILD:1:1: Executing genrule //src:hello failed: bash failed: error executing command /bin/bash -c 'source external/bazel_tools/tools/genrule/genrule-setup.sh; echo Hello World > bazel-out/local-fastbuild/genfiles/src/hello_world.txt': com.google.devtools.build.lib.shell.BadExitStatusException: Process exited with status 1.
-process-wrapper: execvp("/bin/bash", ...): No such file or directory
-Target //src:hello failed to build
-```
+I can't see how the shutdown might be related, so that's perhaps a separate issue, but note that 16.03 is not (officially) supported anymore, for a log time already.
