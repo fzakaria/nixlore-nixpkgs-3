@@ -1,15 +1,34 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "pradeepchhetri" <pradeepchhetri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Discount: 2.2.0 -> 2.2.2
-Date: Wed, 01 Mar 2017 10:59:13 +0000
-Message-ID: <23312.c283310166@nixpkgs.nixlore.dev>
-In-Reply-To: <23312@nixpkgs.nixlore.dev>
-References: <23312@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] httplab: init at 0.1.0
+Date: Wed, 01 Mar 2017 11:02:32 +0000
+Message-ID: <23329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23312#issuecomment-283310166
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23329
+X-GitHub-Login: pradeepchhetri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh. Will fix when off of work. Guess something weird happened with got or something because I knew I did more than add spaces 😀
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23329
+base-commit: 0f9517eb9e67aabecc4ed90c18216545378c5ef9
