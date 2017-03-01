@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_Use_EnvironmentFile_instead_of_Environment_in_s?= =?utf-8?q?ystemd_units._Closes_#=E2=80=A6?=
-Date: Wed, 01 Mar 2017 15:45:17 +0000
-Message-ID: <23337.c283376996@nixpkgs.nixlore.dev>
-In-Reply-To: <23337@nixpkgs.nixlore.dev>
-References: <23337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] findutils: updatedb now uses writable database outside of /nix/store by default
+Date: Wed, 01 Mar 2017 15:49:48 +0000
+Message-ID: <23152.c283378418@nixpkgs.nixlore.dev>
+In-Reply-To: <23152@nixpkgs.nixlore.dev>
+References: <23152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23337#issuecomment-283376996
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23152#issuecomment-283378418
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@teh, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bluescreen303 and @abbradar to be potential reviewers.
+Oh Sorry about the sandbox I thought I'd have it set in my configuration.nix but that wasn't the case, because I was working on an other system. I'll take care next time ;-)
