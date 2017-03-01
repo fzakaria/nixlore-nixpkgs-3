@@ -1,22 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python 3.4 broken (pyexpat)
-Date: Wed, 01 Mar 2017 08:10:14 +0000
-Message-ID: <23325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networkmanager_dmenu: init at unstable-2017-04-13
+Date: Wed, 01 Mar 2017 08:16:48 +0000
+Message-ID: <23321.rc103630102@nixpkgs.nixlore.dev>
+In-Reply-To: <23321.patch.4c6d267ae888@nixpkgs.nixlore.dev>
+References: <23321@nixpkgs.nixlore.dev> <23321.patch.4c6d267ae888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23325
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23321#discussion_r103630102
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/tools/networking/networkmanager_dmenu/default.nix b/pkgs/tools/networking/networkmanager_dmenu/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    repo = "networkmanager-dmenu";
+> +    rev = "f631f34645cd581eb14cb2f3286fa02dcc60283f";
+> +    sha256 = "0f3rkyhhyy3ab0bnaasazx33b952gfl3g3b3sg8fl00n90l53d11";
+> +  };
+> +
+> +  buildInputs = [ glib python pygobject3 makeWrapper gobjectIntrospection networkmanager ];
+> +
+> +  phases = "unpackPhase installPhase";
 
-https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-283264846
-
-Example: http://hydra.nixos.org/build/49482784
-
-- Master and 17.03
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23325
+This probably skip more build phases you want. Does `dontBuild = true` also works here?
