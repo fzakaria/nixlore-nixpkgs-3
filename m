@@ -1,15 +1,35 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package rustup or update rustc-nightly more often
-Date: Wed, 01 Mar 2017 09:37:51 +0000
-Message-ID: <23291.c283291385@nixpkgs.nixlore.dev>
-In-Reply-To: <23291@nixpkgs.nixlore.dev>
-References: <23291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmate: 2.2.0 -> 2.2.1
+Date: Wed, 01 Mar 2017 09:50:41 +0000
+Message-ID: <23326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23291#issuecomment-283291385
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23326
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rustup` doesn't work as the downloaded binaries need to be patched. I started adding this functionality to rustup some time ago but never got around finishing it. Can't be done with a simple wrapper as `rustup` calls into the downloaded binaries to check their versions etc. before exiting.
+###### Motivation for this change
+
+Minor upgrade
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23326
+base-commit: cd912b1ea531e4be992c79c398268a1a6c4412db
