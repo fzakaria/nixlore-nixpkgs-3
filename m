@@ -1,27 +1,25 @@
 From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] mailpile: 0.4.1 -> 0.5.2
-Date: Wed, 01 Mar 2017 09:02:06 +0000
-Message-ID: <23058.rc103636829@nixpkgs.nixlore.dev>
-In-Reply-To: <23058.rc102452802@nixpkgs.nixlore.dev>
-References: <23058@nixpkgs.nixlore.dev> <23058.rc102452802@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2017 09:02:47 +0000
+Message-ID: <23058.rc103636942@nixpkgs.nixlore.dev>
+In-Reply-To: <23058.rc102358481@nixpkgs.nixlore.dev>
+References: <23058@nixpkgs.nixlore.dev> <23058.rc102358481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23058#discussion_r103636829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23058#discussion_r103636942
 X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/mailreaders/mailpile/default.nix b/pkgs/applications/networking/mailreaders/mailpile/default.nix
-> @@ -1,21 +1,22 @@
-> [...]
-> -    url = "git://github.com/pagekite/Mailpile";
-> +    url = "https://github.com/mailpile/Mailpile";
->      rev = "refs/tags/${version}";
-> -    sha256 = "118b5zwfwmzj38p0mkj3r1s09jxg8x38y0a42b21imzpmli5vpb5";
-> +    sha256 = "1d2b776x9134sv67pylfkvf1dd4vs5pvgrngpmshrsjgsib13dx5";
->    };
+> @@ -2,12 +2,12 @@
 >  
->    patchPhase = ''
+>  python2Packages.buildPythonApplication rec {
+>    name = "mailpile-${version}";
+> -  version = "0.4.1";
+> +  version = "0.5.2";
+>  
+>    src = fetchgit {
 
-done
+hmm, I moved to fetchFromGitHub but it still building, I'll try to verify later if it's working
