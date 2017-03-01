@@ -1,15 +1,15 @@
-From: "nckx" <nckx@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di: 4.42 -> 4.43
-Date: Wed, 01 Mar 2017 21:30:25 +0000
-Message-ID: <23341.merged.1488403825@nixpkgs.nixlore.dev>
-In-Reply-To: <23341@nixpkgs.nixlore.dev>
-References: <23341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bazel: wrap to keep java available at runtime
+Date: Wed, 01 Mar 2017 21:30:29 +0000
+Message-ID: <23288.c283476529@nixpkgs.nixlore.dev>
+In-Reply-To: <23288@nixpkgs.nixlore.dev>
+References: <23288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23341
-X-GitHub-Login: nckx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23288#issuecomment-283476529
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20be30fdd267fbd6a4e4d7aaa2e7d5c7b2bbce4d.
+Yeah, I have run into that too.  I've been doing `nix-shell -p gcc --run "bazel build etc etc etc"` as a temporary workaround.
