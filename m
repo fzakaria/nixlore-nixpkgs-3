@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "uwap" <uwap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Deprecate KDE 4
-Date: Mon, 27 Feb 2017 11:42:25 +0000
-Message-ID: <15866.closed.1488195745@nixpkgs.nixlore.dev>
-In-Reply-To: <15866@nixpkgs.nixlore.dev>
-References: <15866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Seafile: service and refactor
+Date: Wed, 01 Mar 2017 16:38:11 +0000
+Message-ID: <15900.c283394124@nixpkgs.nixlore.dev>
+In-Reply-To: <15900@nixpkgs.nixlore.dev>
+References: <15900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15866
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900#issuecomment-283394124
+X-GitHub-Login: uwap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@cornu Any updates on this?
