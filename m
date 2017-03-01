@@ -1,19 +1,17 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hieroglyph: init at 0.7.1
-Date: Wed, 01 Mar 2017 09:28:36 +0000
-Message-ID: <23251.c283289222@nixpkgs.nixlore.dev>
-In-Reply-To: <23251@nixpkgs.nixlore.dev>
-References: <23251@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.03
+Date: Wed, 01 Mar 2017 09:33:41 +0000
+Message-ID: <23253.c283290426@nixpkgs.nixlore.dev>
+In-Reply-To: <23253@nixpkgs.nixlore.dev>
+References: <23253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23251#issuecomment-283289222
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-283290426
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks pretty good to me @juliendehos, but I noticed some things you could improve:
+I picked some stuff from staging that I trust.  I know little about the python stuff in there, so I omitted those changes (/cc @FRidh) which made this a relatively large rebuild when compared to staging.
 
-1. Add yourself as a maintainer
-2. Add a comment to explain why tests are disabled
-3. Specify the version separately from the name
+I created `staging-17.03` branch and [corresponding jobset](http://hydra.nixos.org/jobset/nixos/staging-17.03) so that we're not slowed down when fixing stuff directly on 17.03.
