@@ -1,15 +1,15 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.03
-Date: Wed, 01 Mar 2017 15:18:14 +0000
-Message-ID: <23253.c283368746@nixpkgs.nixlore.dev>
-In-Reply-To: <23253@nixpkgs.nixlore.dev>
-References: <23253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 21.23 -> 21.38
+Date: Wed, 01 Mar 2017 15:27:48 +0000
+Message-ID: <23319.c283371616@nixpkgs.nixlore.dev>
+In-Reply-To: <23319@nixpkgs.nixlore.dev>
+References: <23319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-283368746
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23319#issuecomment-283371616
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti - I sampled the Haskell failures and I'd say 80% of them are either upstream issues with e.g. newer GHCs or require manual overrides for dependencies. How about we identify the packages that people consider to be really important (e.g. I have a PR to fix purescript) and mark the rest as broken?
+The two other commands, did they work before? (If this PR does not cause regressions, we merge it even if some things are broken.)
