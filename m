@@ -1,32 +1,27 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qt5ct: 0.24 -> 0.30
-Date: Wed, 01 Mar 2017 13:19:26 +0000
-Message-ID: <23333.c283337417@nixpkgs.nixlore.dev>
-In-Reply-To: <23333@nixpkgs.nixlore.dev>
-References: <23333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] yasr: init at 0.6.9
+Date: Wed, 01 Mar 2017 13:20:42 +0000
+Message-ID: <23188.rc103681043@nixpkgs.nixlore.dev>
+In-Reply-To: <23188.rc103423159@nixpkgs.nixlore.dev>
+References: <23188@nixpkgs.nixlore.dev> <23188.rc103423159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23333#issuecomment-283337417
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188#discussion_r103681043
+X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently it does not work on my NixOS system, though.
+> diff --git a/pkgs/applications/audio/yasr/40_dectalk_extended_chars b/pkgs/applications/audio/yasr/40_dectalk_extended_chars
+> @@ -0,0 +1,14 @@
+> [...]
+> ++++ yasr-0.6.9/yasr/tts.c	2012-02-05 10:59:06.059007839 +1100
+> +@@ -281,6 +281,9 @@
+> +   char *p = synth[tts.synth].unspeakable;
+> +
+> +   if (ch < 32) return 1;
+> ++  /* characters with high bit set cause DECTALK to crash */
+> ++  if (tts.synth == TTS_DECTALK && ch & 0x80)
+> ++    return 1;
 
-```
-$ qt5ct &
-Configuration path: /home/romildo/.config/qt5ct/
-Shared QSS path: /nix/store/8zffs05x029qw4i8qxg9wjjqfc5rsqfb-qt5ct-0.30/share/qt5ct/qss/
-
-$ ls -l /nix/store/8zffs05x029qw4i8qxg9wjjqfc5rsqfb-qt5ct-0.30/share/
-total 4
-dr-xr-xr-x 2 root root 4096 Dec 31  1969 applications
-
-$ ls -l /nix/store/8zffs05x029qw4i8qxg9wjjqfc5rsqfb-qt5ct-0.30/lib/qt5/plugins/platformthemes/styles
-total 36
--r-xr-xr-x 1 root root 34840 Dec 31  1969 libqt5ct-style.so
-```
-![qt5ct-error](https://cloud.githubusercontent.com/assets/1217934/23461211/cabab940-fe67-11e6-98db-f7812553b4e6.png)
-
-I am not expert on Qt. Maybe someone knows how to deal with these issues and want to help.
+As I made in a comment, this piece is not written by me. I blindly took it from the YASR debian source package. I just checked that this fix is implemented in the current HEAD version (2013) of YASR [https://sourceforge.net/p/yasr/git/ci/master/tree/yasr/tts.c#l286](https://sourceforge.net/p/yasr/git/ci/master/tree/yasr/tts.c#l286). So I guess the author is well aware of all these patches, and it is just that the official release is stuck at the old version v0.6.9 in 2008.
