@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilyterm-git: init at 2017-01-06
-Date: Wed, 01 Mar 2017 10:09:54 +0000
-Message-ID: <23327.c283298868@nixpkgs.nixlore.dev>
-In-Reply-To: <23327@nixpkgs.nixlore.dev>
-References: <23327@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.03
+Date: Wed, 01 Mar 2017 10:11:22 +0000
+Message-ID: <23253.c283299240@nixpkgs.nixlore.dev>
+In-Reply-To: <23253@nixpkgs.nixlore.dev>
+References: <23253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23327#issuecomment-283298868
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-283299240
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @AndersonTorres and @wkennington to be potential reviewers.
+@the-kenny when it is commited, I regurlarly update the list in the description based on the current hydra failures.
