@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.03
-Date: Wed, 01 Mar 2017 09:36:22 +0000
-Message-ID: <23253.c283291043@nixpkgs.nixlore.dev>
-In-Reply-To: <23253@nixpkgs.nixlore.dev>
-References: <23253@nixpkgs.nixlore.dev>
+Subject: Re: Package rustup or update rustc-nightly more often
+Date: Wed, 01 Mar 2017 09:37:51 +0000
+Message-ID: <23291.c283291385@nixpkgs.nixlore.dev>
+In-Reply-To: <23291@nixpkgs.nixlore.dev>
+References: <23291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-283291043
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23291#issuecomment-283291385
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat the only issue I saw was with Python 3.4 (which is hardly used in Nixpkgs) and expat. That's an easy to solve issue. The rest is fine so I think it should all go in.
+`rustup` doesn't work as the downloaded binaries need to be patched. I started adding this functionality to rustup some time ago but never got around finishing it. Can't be done with a simple wrapper as `rustup` calls into the downloaded binaries to check their versions etc. before exiting.
