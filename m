@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRustPackage: fix deprecated use of registry.index config key
-Date: Wed, 01 Mar 2017 13:42:43 +0000
-Message-ID: <22987.c283342580@nixpkgs.nixlore.dev>
-In-Reply-To: <22987@nixpkgs.nixlore.dev>
-References: <22987@nixpkgs.nixlore.dev>
+Subject: Re: Linux kbuild incompatible with "nix-shell -p qt5.full"
+Date: Wed, 01 Mar 2017 17:57:27 +0000
+Message-ID: <22945.c283417696@nixpkgs.nixlore.dev>
+In-Reply-To: <22945@nixpkgs.nixlore.dev>
+References: <22945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22987#issuecomment-283342580
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22945#issuecomment-283417696
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @anderspapitto, it looks like this change has broken building some packages. Can you help? https://github.com/NixOS/nixpkgs/issues/23282
+@ttuegel: Thanks for the info. I needed that.
+
+I've written this now (using sed in postFixup): https://github.com/bjornfor/nixpkgs/commit/a81cb9f1c08a1212d34c22ffb430becd54aff8f8
+
+Do you want me to create a PR or just test it myself and apply to master + release-17.03?
