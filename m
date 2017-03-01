@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Vulnerability Roundup 24
-Date: Wed, 01 Mar 2017 23:14:14 +0000
-Message-ID: <23334.c283502702@nixpkgs.nixlore.dev>
+Date: Wed, 01 Mar 2017 23:29:11 +0000
+Message-ID: <23334.c283505907@nixpkgs.nixlore.dev>
 In-Reply-To: <23334@nixpkgs.nixlore.dev>
 References: <23334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23334#issuecomment-283502702
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23334#issuecomment-283505907
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `jitsi` is vulnerable in both branches.
+Todo: https://github.com/NixOS/nixpkgs/issues/23292
