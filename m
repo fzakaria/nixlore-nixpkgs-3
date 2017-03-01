@@ -1,15 +1,15 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: security-wrappers: default owner/group
-Date: Wed, 01 Mar 2017 08:51:34 +0000
-Message-ID: <23217.c283280962@nixpkgs.nixlore.dev>
-In-Reply-To: <23217@nixpkgs.nixlore.dev>
-References: <23217@nixpkgs.nixlore.dev>
+Subject: Re: sage fails to build
+Date: Wed, 01 Mar 2017 09:00:33 +0000
+Message-ID: <23304.c283282815@nixpkgs.nixlore.dev>
+In-Reply-To: <23304@nixpkgs.nixlore.dev>
+References: <23304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23217#issuecomment-283280962
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23304#issuecomment-283282815
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 okay I understand. I think some of that behavior (which was replicated from legacy code) could use tuning based on your above quoted example but without better integration tests of these components I'm reluctant to change that.
+A few months ago I tried to «just upgrade Sage» and I have failed. It may be that some of the complicated things have become simpler since then, but Sage is a large and fragile build, apparently…
