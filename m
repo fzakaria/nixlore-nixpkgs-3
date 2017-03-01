@@ -1,31 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] uptimed: autoreconfHook belongs to nativeBuildInputs
-Date: Wed, 01 Mar 2017 01:43:01 +0000
-Message-ID: <23316.patch.f8f068af1017@nixpkgs.nixlore.dev>
-In-Reply-To: <23316@nixpkgs.nixlore.dev>
-References: <23316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logcheck: 1.3.17 -> 1.3.18
+Date: Wed, 01 Mar 2017 02:11:12 +0000
+Message-ID: <23317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23316/commits/f8f068af1017a87a183c76f4707c7e9936515367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23317
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/uptimed/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/system/uptimed/default.nix b/pkgs/tools/system/uptimed/default.nix
-index 456f897332b9..58e194d38b94 100644
---- a/pkgs/tools/system/uptimed/default.nix
-+++ b/pkgs/tools/system/uptimed/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     owner = "rpodgorny";
-   };
- 
--  buildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook ];
-   patches = [ ./no-var-spool-install.patch ];
- 
-   meta = with stdenv.lib; {
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23317
+base-commit: 1254f1a46a56aba571eaa4fe636a1593631eeb25
