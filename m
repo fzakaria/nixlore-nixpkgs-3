@@ -1,27 +1,17 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yasr: init at 0.6.9
-Date: Wed, 01 Mar 2017 13:21:56 +0000
-Message-ID: <23188.rc103681255@nixpkgs.nixlore.dev>
-In-Reply-To: <23188.rc103423252@nixpkgs.nixlore.dev>
-References: <23188@nixpkgs.nixlore.dev> <23188.rc103423252@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Download_of_=E2=80=98https://nixos.org/channels/nixpkgs/nix?= =?utf-8?q?exprs.tar.bz2=E2=80=99_failed?=
+Date: Wed, 01 Mar 2017 13:25:21 +0000
+Message-ID: <23307.c283338742@nixpkgs.nixlore.dev>
+In-Reply-To: <23307@nixpkgs.nixlore.dev>
+References: <23307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23188#discussion_r103681255
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23307#issuecomment-283338742
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations b/pkgs/applications/audio/yasr/10_fix_openpty_forkpty_declarations
-> @@ -0,0 +1,25 @@
-> [...]
-> +@@ -317,8 +319,10 @@ extern void cfmakeraw(struct termios *);
-> + /* login_tty.c prototypes */
-> + extern int login_tty(int);
-> + 
-> ++#ifndef HAVE_FORKPTY
-> + /* forkpty.c prototypes */
-> + extern int forkpty(int *, char *, struct termios *, struct winsize *);
-> ++#endif
+There is no "nixpkgs" channel, please try "nixpkgs-unstable" instead. See here for the list of channels: https://nixos.org/channels/
 
-Same as the above :)
+IIRC, the `.tar.bz2` is a fallback when `.tar.xz` cannot be found.
