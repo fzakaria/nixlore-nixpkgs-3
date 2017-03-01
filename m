@@ -1,34 +1,49 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catdoc: 0.94.2 -> 0.95
-Date: Wed, 01 Mar 2017 01:10:58 +0000
-Message-ID: <23313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catdoc: 0.94.2 -> 0.95
+Date: Wed, 01 Mar 2017 01:10:59 +0000
+Message-ID: <23313.patch.292c3c9a448c@nixpkgs.nixlore.dev>
+In-Reply-To: <23313@nixpkgs.nixlore.dev>
+References: <23313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23313/commits/292c3c9a448cf3f52bca80d0118e519ad8751336
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+catdoc: Re-added platforms
 ---
+ pkgs/tools/text/catdoc/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23313
-base-commit: c153036525575d046fc808a4805d023e3e2e9e75
+diff --git a/pkgs/tools/text/catdoc/default.nix b/pkgs/tools/text/catdoc/default.nix
+index 2865e5b34826..e005a5618013 100644
+--- a/pkgs/tools/text/catdoc/default.nix
++++ b/pkgs/tools/text/catdoc/default.nix
+@@ -1,18 +1,20 @@
+ { stdenv, fetchurl }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "catdoc-0.94.2";
++  name = "catdoc-${version}";
++  version = "0.95";
++
+   src = fetchurl {
+     url = "http://ftp.wagner.pp.ru/pub/catdoc/${name}.tar.gz";
+-    sha256 = "0qnk8fw3wc40qa34yqz51g0knif2jd78a4717nvd3rb46q88pj83";
++    sha256 = "514a84180352b6bf367c1d2499819dfa82b60d8c45777432fa643a5ed7d80796";
+   };
+ 
+   configureFlags = "--disable-wordview";
+ 
+   meta = with stdenv.lib; {
+     description = "MS-Word/Excel/PowerPoint to text converter";
+-    platforms = platforms.all;
+-    license = stdenv.lib.licenses.gpl2;
+-    maintainers = [ maintainers.urkud ];
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ urkud ndowens ];
++    meta.platforms = platforms.all;
+   };
+ }
