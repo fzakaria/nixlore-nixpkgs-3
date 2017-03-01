@@ -1,34 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ioping: 0.9 -> 1.0
-Date: Wed, 01 Mar 2017 02:19:02 +0000
-Message-ID: <23318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioping: 0.9 -> 1.0
+Date: Wed, 01 Mar 2017 02:19:03 +0000
+Message-ID: <23318.c283224731@nixpkgs.nixlore.dev>
+In-Reply-To: <23318@nixpkgs.nixlore.dev>
+References: <23318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23318
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23318#issuecomment-283224731
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23318
-base-commit: fa03b8279fa9b544c29c97eaa5263163b6716046
+@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @joachifm and @pSub to be potential reviewers.
