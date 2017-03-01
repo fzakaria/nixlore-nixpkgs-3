@@ -1,35 +1,15 @@
-From: "manveru" <manveru@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmate: 2.2.0 -> 2.2.1
-Date: Wed, 01 Mar 2017 09:50:41 +0000
-Message-ID: <23326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmate: 2.2.0 -> 2.2.1
+Date: Wed, 01 Mar 2017 09:50:42 +0000
+Message-ID: <23326.c283294409@nixpkgs.nixlore.dev>
+In-Reply-To: <23326@nixpkgs.nixlore.dev>
+References: <23326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23326
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23326#issuecomment-283294409
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Minor upgrade
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23326
-base-commit: cd912b1ea531e4be992c79c398268a1a6c4412db
+@manveru, thanks for your PR! By analyzing the history of the files in this pull request, we identified @DamienCassou and @sigma to be potential reviewers.
