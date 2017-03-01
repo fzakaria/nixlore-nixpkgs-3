@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] di: 4.42 -> 4.43
-Date: Wed, 01 Mar 2017 19:10:28 +0000
-Message-ID: <23341.c283438306@nixpkgs.nixlore.dev>
-In-Reply-To: <23341@nixpkgs.nixlore.dev>
-References: <23341@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage is broken
+Date: Wed, 01 Mar 2017 19:11:23 +0000
+Message-ID: <23282.c283438539@nixpkgs.nixlore.dev>
+In-Reply-To: <23282@nixpkgs.nixlore.dev>
+References: <23282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23341#issuecomment-283438306
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23282#issuecomment-283438539
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @manveru and @nckx to be potential reviewers.
+hmm. I started looking at this (I broke it in #22987), and it's not something that's super trivial to me to fix. Can we revert for now? I was just getting rid of a deprecation warning anyway.
