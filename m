@@ -1,44 +1,38 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "joepie91" <joepie91@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amtterm: 1.4 -> 1.6-1
-Date: Wed, 01 Mar 2017 19:46:07 +0000
-Message-ID: <23344.patch.c5da130f6fba@nixpkgs.nixlore.dev>
-In-Reply-To: <23344@nixpkgs.nixlore.dev>
-References: <23344@nixpkgs.nixlore.dev>
+Subject: Whisker Menu doesn't update after rebuild
+Date: Wed, 01 Mar 2017 19:51:30 +0000
+Message-ID: <23345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23344/commits/c5da130f6fba1582d8bdc46b35292185d1ad50b8
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23345
+X-GitHub-Login: joepie91
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/amtterm/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/system/amtterm/default.nix b/pkgs/tools/system/amtterm/default.nix
-index 3fe85be35f71..222cbde19e3e 100644
---- a/pkgs/tools/system/amtterm/default.nix
-+++ b/pkgs/tools/system/amtterm/default.nix
-@@ -1,15 +1,16 @@
- { fetchurl, stdenv, makeWrapper, perl, perlPackages }:
- 
--let version = "1.4"; in
--stdenv.mkDerivation {
--  name = "amtterm-"+version;
- 
-+stdenv.mkDerivation rec {
-+  name = "amtterm-${version}";
-+  version = "1.6-1";
-+  
-   buildInputs = with perlPackages; [ perl SOAPLite ];
-   nativeBuildInputs = [ makeWrapper ];
- 
-   src = fetchurl {
--    url = "https://www.kraxel.org/cgit/amtterm/snapshot/amtterm-a75e48e010e92dc5540e2142efc445ccb0ab1a42.tar.gz";
--    sha256 = "0i4ny5dyf3fy3sd65zw9v4xxw3rc3qyn8r8y8gwwgankj6iqkqp4";
-+    url = "https://www.kraxel.org/cgit/amtterm/snapshot/${name}.tar.gz";
-+    sha256 = "1jxcsqkag2bxmrnr4m6g88sln1j2d9liqlna57fj8kkc85316vlc";
-   };
- 
-   makeFlags = [ "prefix=$(out)" ];
+The "Whisker Menu" application launcher for XFCE (`xfce.xfce4_whiskermenu_plugin`) caches applications (originating from `.desktop` files) for as long as the process runs.
+
+This is normally not a problem, because on a typical distribution the binary of an application will be replaced when a package is updated - however, because of the model that Nix uses, the application entry will silently keep pointing to an outdated version of the application after a rebuild.
+
+Similarly, new applications don't appear in the menu until the Whisker Menu process is killed and restarted, reinitializing the cache.
+
+I'm not sure how to fix this - a patch to Whisker Menu to rescan the .desktop files? Kill the plugin process after a rebuild and let XFCE restart it? Maybe there's a signal to trigger a cache reinitialization?
+
+### Steps to reproduce
+
+1. Install Whisker Menu
+2. Add it to a panel
+3. Open the menu, triggering a cache initialization
+4. Do a rebuild, either installing a new package or updating an existing one
+5. Open the menu again - the application entry will either be missing the application (when newly installed) or be pointing at an outdated version (when updated)
+
+## Technical details
+
+* System: 16.09.1772.6e17350 (Flounder)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: "16.09.1803.40de598"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23345
