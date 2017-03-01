@@ -1,17 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.03
-Date: Wed, 01 Mar 2017 00:07:42 +0000
-Message-ID: <23253.c283202154@nixpkgs.nixlore.dev>
-In-Reply-To: <23253@nixpkgs.nixlore.dev>
-References: <23253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dos2unix: 7.3.2 -> 7.3.4
+Date: Wed, 01 Mar 2017 00:16:44 +0000
+Message-ID: <23310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-283202154
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23310
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce failure of `nixos.tests.keymap.dvorak.x86_64-linux` locally.
+###### Motivation for this change
 
-EDIT: seems a transient error, marked as done.
+Update
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23310
+base-commit: a6c6d084303ef995a889c04e5f779429d757bc30
