@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Python: deterministic interpreters
-Date: Thu, 02 Mar 2017 12:19:50 +0000
-Message-ID: <22585.c283638946@nixpkgs.nixlore.dev>
-In-Reply-To: <22585@nixpkgs.nixlore.dev>
-References: <22585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: disable static libs
+Date: Thu, 02 Mar 2017 16:46:58 +0000
+Message-ID: <22726.c283708646@nixpkgs.nixlore.dev>
+In-Reply-To: <22726@nixpkgs.nixlore.dev>
+References: <22726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-283638946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22726#issuecomment-283708646
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.4 is fixed with https://github.com/NixOS/nixpkgs/commit/b588ed95b9a2705a8500d1c5d21d33ab3a5e7971
+Can this go in? In case one needs static libraries they can override the derivation and modify the `makeFlags`.
