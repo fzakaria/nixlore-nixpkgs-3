@@ -1,17 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: envForPackages (hs: with hs; [A B]) should contain all dependencies of A and B, but not A, B themselves
-Date: Wed, 01 Mar 2017 19:09:59 +0000
-Message-ID: <23023.c283438172@nixpkgs.nixlore.dev>
-In-Reply-To: <23023@nixpkgs.nixlore.dev>
-References: <23023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Python: deterministic interpreters
+Date: Thu, 02 Mar 2017 12:19:50 +0000
+Message-ID: <22585.c283638946@nixpkgs.nixlore.dev>
+In-Reply-To: <22585@nixpkgs.nixlore.dev>
+References: <22585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23023#issuecomment-283438172
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-283638946
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> envForPackages (hs: with hs; [A B])
-
-Okay, I think I got it. I believe this function is going to be fairly simple to provide. I'll suggest a solution in a bit.
+Python 3.4 is fixed with https://github.com/NixOS/nixpkgs/commit/b588ed95b9a2705a8500d1c5d21d33ab3a5e7971
