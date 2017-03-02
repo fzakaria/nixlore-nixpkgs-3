@@ -1,31 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] par2cmdline: add autoreconfHook to nativeBuildInputs
-Date: Thu, 02 Mar 2017 00:06:54 +0000
-Message-ID: <23361.patch.46991893ad22@nixpkgs.nixlore.dev>
-In-Reply-To: <23361@nixpkgs.nixlore.dev>
-References: <23361@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openresolv: 3.8.1 -> 3.9.0
+Date: Thu, 02 Mar 2017 00:11:38 +0000
+Message-ID: <23362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23361/commits/46991893ad220b273fadf5f4c0c3f2012dec23a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23362
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/par2cmdline/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/networking/par2cmdline/default.nix b/pkgs/tools/networking/par2cmdline/default.nix
-index 42e9ac25828e..e29c72fd0b95 100644
---- a/pkgs/tools/networking/par2cmdline/default.nix
-+++ b/pkgs/tools/networking/par2cmdline/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0jxixkc8vid933nph2mvhgz58my42kwjlzbir38hml2xrzq00d8f";
-   };
- 
--  buildInputs = [ autoreconfHook ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/BlackIkeEagle/par2cmdline;
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23362
+base-commit: 2c0225add688f5c62d8011e494af6efdc2c3f660
