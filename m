@@ -1,46 +1,34 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "d-xo" <d-xo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avahi-daemon service: Add option to enable point-to-point interfaces.
-Date: Thu, 02 Mar 2017 23:30:30 +0000
-Message-ID: <23409.patch.518e5c09a853@nixpkgs.nixlore.dev>
-In-Reply-To: <23409@nixpkgs.nixlore.dev>
-References: <23409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Update vscode
+Date: Thu, 02 Mar 2017 23:46:08 +0000
+Message-ID: <23410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23409/commits/518e5c09a85345512d712ee964f367adb6401803
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23410
+X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/avahi-daemon.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/networking/avahi-daemon.nix b/nixos/modules/services/networking/avahi-daemon.nix
-index 6a786e75bbc8..e7ef68c90b2a 100644
---- a/nixos/modules/services/networking/avahi-daemon.nix
-+++ b/nixos/modules/services/networking/avahi-daemon.nix
-@@ -21,6 +21,7 @@ let
-     use-ipv6=${if ipv6 then "yes" else "no"}
-     ${optionalString (interfaces!=null) "allow-interfaces=${concatStringsSep "," interfaces}"}
-     ${optionalString (domainName!=null) "domain-name=${domainName}"}
-+    allow-point-to-point=${if allowPointToPoint then "yes" else "no"}
- 
-     [wide-area]
-     enable-wide-area=${if wideArea then "yes" else "no"}
-@@ -98,6 +99,15 @@ in
-         '';
-       };
- 
-+      allowPointToPoint = mkOption {
-+        default = false;
-+        description= ''
-+          Whether to use POINTTOPOINT interfaces. Might make mDNS unreliable due to usually large
-+          latencies with such links and opens a potential security hole by allowing mDNS access from Internet
-+          connections. Use with care and YMMV!
-+        '';
-+      };
-+
-       wideArea = mkOption {
-         default = true;
-         description = ''Whether to enable wide-area service discovery.'';
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23410
+base-commit: 33e23934a7b2ff57f20fb0ff308dd92e868a82e8
