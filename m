@@ -1,35 +1,31 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] VoiceOfFaust: fix pitchTracker
-Date: Thu, 02 Mar 2017 14:20:19 +0000
-Message-ID: <23392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] VoiceOfFaust: fix pitchTracker
+Date: Thu, 02 Mar 2017 14:20:20 +0000
+Message-ID: <23392.patch.c5013e23a523@nixpkgs.nixlore.dev>
+In-Reply-To: <23392@nixpkgs.nixlore.dev>
+References: <23392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23392/commits/c5013e23a52300bb162885946c677c847a48d7a6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This program doesn't work properly without this fix..
-Please merge in 17.03.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23392
-base-commit: 03549854ac7eb0c7f680733dc8e9458873a1bde4
+diff --git a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
+index 12d9679f97cd..d7cc88905c53 100644
+--- a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
++++ b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
+@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   patchPhase = ''
+     sed -i "s@pd -nodac@${pitchTracker}/bin/pd -nodac@g" launchers/synthWrapper
+-    sed -i "s@../PureData/OscSendVoc.pd@$out/PureData/OscSendVoc.pd@g" launchers/synthWrapper
++    sed -i "s@../PureData/OscSendVoc.pd@$out/PureData/OscSendVoc.pd@g" launchers/pitchTracker
+   '';
+ 
+   buildPhase = ''
