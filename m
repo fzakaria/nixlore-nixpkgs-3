@@ -1,36 +1,17 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fcitx do not build because fcitx-qt5 is missing
-Date: Thu, 02 Mar 2017 16:11:01 +0000
-Message-ID: <23395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httping: 2.4 -> 2.5
+Date: Thu, 02 Mar 2017 16:13:13 +0000
+Message-ID: <23350.c283698170@nixpkgs.nixlore.dev>
+In-Reply-To: <23350@nixpkgs.nixlore.dev>
+References: <23350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23395
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23350#issuecomment-283698170
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Seems nixpkgs/pkgs/tools/inputmethods/fcitx/wrapper.nix cannot find qt55.fcitx-qt5
-```
-error: attribute ‘fcitx-qt5’ missing, at /nix/store/65baqydk8xpzj9radfdi232yhxwk290f-nixos-17.09pre102441.45344fd/nixos/pkgs/tools/inputmethods/fcitx/wrapper.nix:6:36
-```
-Not sure what is the best way to fix this.
-
-### Steps to reproduce
-configuration.nix:
-```
-i18n.inputMethod = {
-  enabled = "fcitx";
-  fcitx.engines = with pkgs.fcitx-engines; [ chewing mozc ] ;
-};
-```
-Then `nixos-rebuild build`
-## Technical details
-
-* Nixpkgs version: `17.09pre102441.45344fd`
-
-cc @ericsagnes , thank you very much
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23395
+@joachifm fine by me but #23369 is less complete :
+- prefer fetching the source over https
+- information on the license under which the package is distributed
