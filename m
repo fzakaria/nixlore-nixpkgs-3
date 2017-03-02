@@ -1,23 +1,47 @@
 From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redshift continuously fails
-Date: Thu, 02 Mar 2017 08:03:05 +0000
-Message-ID: <23363.c283583650@nixpkgs.nixlore.dev>
-In-Reply-To: <23363@nixpkgs.nixlore.dev>
-References: <23363@nixpkgs.nixlore.dev>
+Subject: Monitors do not wake up from sleep with nouveau and kernels 4.9 and 4.10
+Date: Thu, 02 Mar 2017 08:06:34 +0000
+Message-ID: <23384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23363#issuecomment-283583650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23384
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's because redshift is ```wantedBy = [ "default.target" ];``` which means it's being spawned for the ```sddm``` user as well causing this problem.
+## Issue description
 
-The proper way to deal with this is to have sddm launch the various graphical environments using systemd targets that then pull in redshift.
+I'm logging this in here for tracking purposes.
 
-You can work around it like this: ```wantedBy = lib.mkForce [ "graphical-session.target" ];``` but you then need another target to manually activate that pulls this in.
+With kernels 4.9 and 4.10, nouveau throws errors in the journal and makes it impossible to wake up monitors that have gone to sleep. They happens after either regular suspend/resume or at times simply if the screenlocker kicks in which case the screenlocker is still showing, but there is no way to interact with it. Sometimes it is possible to ssh in to run "loginctl unlock-sessions" and other times not.
 
-Bottom-line: it will stay broken for a while until proper targets are in place for graphical environments.
+The error in the journal:
 
-It's on my list to fix.
+```
+nouveau 0000:01:00.0: fifo: PBDMA0: 04000000 [ACQUIRE] ch 2 [003fa63000 X[1056]] subc 0 mthd 0000 data 00000000
+```
+
+There is an upstream bug that matches: https://bugs.freedesktop.org/show_bug.cgi?id=99900
+
+### Steps to reproduce
+
+1) run nixos-unstable
+2) use nouveau
+3) wait for monitors to enter power-save mode
+
+## Hardware
+
+- self-built desktop
+- ```01:00.0 VGA compatible controller: NVIDIA Corporation GK107 [GeForce GTX 650] (rev a1)```
+- Intel(R) Core(TM) i5-4670K CPU @ 3.40GHz
+- Asus Z97-PRO motherboard
+
+## Technical details
+
+* NixOS: 17.03.git.598b9810c3M (Gorilla)
+* Nix: nix-env (Nix) 1.11.6
+* nixpkgs: 17.03.git.598b9810c3M
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23384
