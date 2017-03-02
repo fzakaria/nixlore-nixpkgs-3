@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: webkitgtk2 -> webkitgtk
-Date: Thu, 02 Mar 2017 14:17:45 +0000
-Message-ID: <23390.c283664607@nixpkgs.nixlore.dev>
-In-Reply-To: <23390@nixpkgs.nixlore.dev>
-References: <23390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] synthv1: 0.7.6 -> 0.8.0
+Date: Thu, 02 Mar 2017 14:18:50 +0000
+Message-ID: <23391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390#issuecomment-283664607
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23391
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon, thanks for your PR! By analyzing the history of the files in this pull request, we identified @codyopel, @FRidh and @astsmtl to be potential reviewers.
+###### Motivation for this change
+Fixes build.
+[Please merge in 17.03.](https://github.com/NixOS/nixpkgs/issues/23253)
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23391
+base-commit: 03549854ac7eb0c7f680733dc8e9458873a1bde4
