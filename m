@@ -1,19 +1,15 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] locate: fix security.wrappers
-Date: Thu, 02 Mar 2017 10:57:54 +0000
-Message-ID: <23335.r24702466@nixpkgs.nixlore.dev>
-In-Reply-To: <23335@nixpkgs.nixlore.dev>
-References: <23335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: pin dependencies witih callHackage. Closes #23036.
+Date: Thu, 02 Mar 2017 11:58:27 +0000
+Message-ID: <23301.c283634797@nixpkgs.nixlore.dev>
+In-Reply-To: <23301@nixpkgs.nixlore.dev>
+References: <23301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23335#pullrequestreview-24702466
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23301#issuecomment-283634797
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good catch. Thank you.
-
-Reviewed-by: ixmatus <ixmatus@users.noreply.github.com>
+Doesn't this mean we use import-from-derivation on Hydra?
