@@ -1,28 +1,36 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Redshift continuously fails
-Date: Thu, 02 Mar 2017 15:53:22 +0000
-Message-ID: <23363.c283692219@nixpkgs.nixlore.dev>
-In-Reply-To: <23363@nixpkgs.nixlore.dev>
-References: <23363@nixpkgs.nixlore.dev>
+Subject: fcitx do not build because fcitx-qt5 is missing
+Date: Thu, 02 Mar 2017 16:11:01 +0000
+Message-ID: <23395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23363#issuecomment-283692219
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23395
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I'm doing here in the meantime is to define a ```kde-session.target``` like this:
-
+## Issue description
+Seems nixpkgs/pkgs/tools/inputmethods/fcitx/wrapper.nix cannot find qt55.fcitx-qt5
 ```
-[Unit]
-BindsTo=graphical-session.target
-Description=KDE
-Requires=kwalletd5.service xembedsniproxy.service
+error: attribute ‘fcitx-qt5’ missing, at /nix/store/65baqydk8xpzj9radfdi232yhxwk290f-nixos-17.09pre102441.45344fd/nixos/pkgs/tools/inputmethods/fcitx/wrapper.nix:6:36
 ```
+Not sure what is the best way to fix this.
 
-As I also use redshift, that is then ```wantedBy = lib.mkForce [ "graphical-session.target" ];``` as mentioned above.
+### Steps to reproduce
+configuration.nix:
+```
+i18n.inputMethod = {
+  enabled = "fcitx";
+  fcitx.engines = with pkgs.fcitx-engines; [ chewing mozc ] ;
+};
+```
+Then `nixos-rebuild build`
+## Technical details
 
-I then trigger the starting of kde-session.target using an alias after logging in.
+* Nixpkgs version: `17.09pre102441.45344fd`
 
-It's super ugly, but it works as an interim solution.
+cc @ericsagnes , thank you very much
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23395
