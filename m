@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] NixOS: Plasma 5 tests and warnings
-Date: Thu, 02 Mar 2017 13:44:47 +0000
-Message-ID: <23388.rc103926013@nixpkgs.nixlore.dev>
-In-Reply-To: <23388.patch.dcee54c935f8@nixpkgs.nixlore.dev>
-References: <23388@nixpkgs.nixlore.dev> <23388.patch.dcee54c935f8@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2017 13:45:11 +0000
+Message-ID: <23388.rc103926089@nixpkgs.nixlore.dev>
+In-Reply-To: <23388.rc103926013@nixpkgs.nixlore.dev>
+References: <23388@nixpkgs.nixlore.dev> <23388.rc103926013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23388#discussion_r103926013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23388#discussion_r103926089
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.xserver.desktopManager.plasma5.enable = true;
 > +    services.xserver.desktopManager.default = "plasma5";
 
-Does this mean users need to put this in their configuration now?
+(the `default = "plasma5"` bit)
