@@ -1,27 +1,30 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdenlive is marked broken
-Date: Thu, 02 Mar 2017 17:41:54 +0000
-Message-ID: <23399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horst: git-2016-03-15 -> 5.0
+Date: Thu, 02 Mar 2017 17:44:07 +0000
+Message-ID: <23370.c283725386@nixpkgs.nixlore.dev>
+In-Reply-To: <23370@nixpkgs.nixlore.dev>
+References: <23370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23399
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23370#issuecomment-283725386
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It uses ``phonon-backend-vlc``, which uses ``vlc``, which is [marked broken](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/video/vlc/default.nix#L79) when used with ``qt 5.7.0``.
-I've tried building with another qt but have failed so far.
+Yea don't have that one either
 
-If someone gives me a pointer I'll fix it for [17.03](https://github.com/NixOS/nixpkgs/issues/23253).
+Sent from my iphone
 
-## Technical details
-
-* System: 17.03.git.930fe75
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: warning: Nix search path entry ‘/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs’ does not exist, ignoring
-"17.03pre102030.8b40d2e"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23399
+On Mar 2, 2017, 4:40 AM -0600, Jörg Thalheim <notifications@github.com>, wrote:
+>
+> Seems to start, but I cannot get it working with my intel wifi card,
+> so I cannot tell whether it actually works.
+>
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/23370#issuecomment-283618783), or mute the thread (https://github.com/notifications/unsubscribe-auth/AAHL7ySRlWY2xk-7BtIusCeR7kxh9dFxks5rhpyrgaJpZM4MQbH6).
+>
+>
+>
