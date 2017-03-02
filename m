@@ -1,15 +1,15 @@
-From: "shanemikel" <shanemikel@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] Add a script that "diffs" nix environment generations
-Date: Wed, 01 Mar 2017 00:57:11 +0000
-Message-ID: <22156.closed.1488329831@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2017 22:51:13 +0000
+Message-ID: <22156.c283808645@nixpkgs.nixlore.dev>
 In-Reply-To: <22156@nixpkgs.nixlore.dev>
 References: <22156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156
-X-GitHub-Login: shanemikel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22156#issuecomment-283808645
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@shanemikel what's happening with this PR?
