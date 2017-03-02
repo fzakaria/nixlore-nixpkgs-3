@@ -1,40 +1,33 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: update fails for lxqt qt5
-Date: Thu, 02 Mar 2017 16:47:09 +0000
-Message-ID: <23397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitfs: 0.2.5 -> 0.4.5.1
+Date: Thu, 02 Mar 2017 16:52:27 +0000
+Message-ID: <23398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23397
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23398
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Fix for #23253 
+There are two test failing: I'm not sure whether it's our fault or upstream's.
+In any case by disabling the tests the program builds and seems to work: I could mount a repository.
 
-```
-downloading Nix expressions from ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre102441.45344fd/nixexprs.tar.xz’...
-downloading ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre102441.45344fd/nixexprs.tar.xz’... [9071/9121 KiB, 187.6 KiB/s]
-unpacking channels...
-building Nix...
-building the system configuration...
-error: undefined variable ‘qt5’ at /nix/store/k888yfl7a8abcy9y6ac1qswl8wzaq6lj-nixos-17.09pre102441.45344fd/nixos/pkgs/desktops/lxqt/default.nix:74:7
-(use ‘--show-trace’ to show detailed location information)
-```
+###### Things done
 
-I assume it has something to do with this?
-
-https://github.com/NixOS/nixpkgs/commit/055c0f4405cf72af40f063919a04590a893ba782#diff-b868212404d6c3cfbef4b767b494f70eL76
-
-### Steps to reproduce
-
-> sudo nixos-rebuild switch --upgrade 
-
-## Technical details
-
-* System: 17.03pre100896.4450327 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.6
-* Nixpkgs version: "17.09pre102441.45344fd"
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23397
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23398
+base-commit: 4b77d425aa5970f39f0637894075d2df8c1575c8
