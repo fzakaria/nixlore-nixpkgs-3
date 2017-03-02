@@ -1,19 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Changes needed by Reflex Platform
-Date: Thu, 02 Mar 2017 07:46:20 +0000
-Message-ID: <23199.r24668652@nixpkgs.nixlore.dev>
-In-Reply-To: <23199@nixpkgs.nixlore.dev>
-References: <23199@nixpkgs.nixlore.dev>
+Subject: Re: Redshift continuously fails
+Date: Thu, 02 Mar 2017 08:03:05 +0000
+Message-ID: <23363.c283583650@nixpkgs.nixlore.dev>
+In-Reply-To: <23363@nixpkgs.nixlore.dev>
+References: <23363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23199#pullrequestreview-24668652
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23363#issuecomment-283583650
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It's because redshift is ```wantedBy = [ "default.target" ];``` which means it's being spawned for the ```sddm``` user as well causing this problem.
 
-👍
+The proper way to deal with this is to have sddm launch the various graphical environments using systemd targets that then pull in redshift.
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+You can work around it like this: ```wantedBy = lib.mkForce [ "graphical-session.target" ];``` but you then need another target to manually activate that pulls this in.
+
+Bottom-line: it will stay broken for a while until proper targets are in place for graphical environments.
+
+It's on my list to fix.
