@@ -1,26 +1,35 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logcheck: 1.3.17 -> 1.3.18
-Date: Thu, 02 Mar 2017 14:00:55 +0000
-Message-ID: <23317.rc103929210@nixpkgs.nixlore.dev>
-In-Reply-To: <23317.patch.1dcb0bbc39b1@nixpkgs.nixlore.dev>
-References: <23317@nixpkgs.nixlore.dev> <23317.patch.1dcb0bbc39b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] guitarix: webkitgtk2 -> webkitgtk
+Date: Thu, 02 Mar 2017 14:17:42 +0000
+Message-ID: <23390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23317#discussion_r103929210
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/logcheck/default.nix b/pkgs/tools/system/logcheck/default.nix
-> @@ -1,13 +1,12 @@
->  { stdenv, fetchurl, lockfileProgs, perl, mimeConstruct }:
->  
->  stdenv.mkDerivation rec {
-> -  _name   = "logcheck";
-> -  version = "1.3.17";
-> -  name    = "${_name}-${version}";
-> +  version = "1.3.18";
-> +  name    = "logcheck_${version}";
+###### Motivation for this change
+Fixes build.
+[Please merge in 17.03.](https://github.com/NixOS/nixpkgs/issues/23253)
 
-Unfortunately the hyphen here is actually important.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23390
+base-commit: 03549854ac7eb0c7f680733dc8e9458873a1bde4
