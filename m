@@ -1,34 +1,42 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] connect: 1.104 -> 1.105
-Date: Thu, 02 Mar 2017 02:10:05 +0000
-Message-ID: <23377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] connect: 1.104 -> 1.105
+Date: Thu, 02 Mar 2017 02:10:06 +0000
+Message-ID: <23377.patch.ad25011ba15d@nixpkgs.nixlore.dev>
+In-Reply-To: <23377@nixpkgs.nixlore.dev>
+References: <23377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23377/commits/ad25011ba15d84949adde86468268dde551b5943
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/connect/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23377
-base-commit: 83462da2961a653f3958eaef8bbe80212ac25e8f
+diff --git a/pkgs/tools/networking/connect/default.nix b/pkgs/tools/networking/connect/default.nix
+index 5ccbc8d0cae1..387987c588ad 100644
+--- a/pkgs/tools/networking/connect/default.nix
++++ b/pkgs/tools/networking/connect/default.nix
+@@ -1,15 +1,12 @@
+ { stdenv, fetchurl }:
+ 
+-let
+-
+-  version = "1.104";
+-
+-in stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   name = "connect-${version}";
+-  
++  version ="1.105";
++
+   src = fetchurl {
+     url = "https://bitbucket.org/gotoh/connect/get/${version}.tar.bz2";
+-    sha256 = "0h7bfh1b2kcw5ddpbif57phdxpf8if0cm01pgwc6avp6dqxcsqp2";
++    sha256 = "00yld6yinc8s4xv3b8kbvzn2f4rja5dmp6ysv3n4847qn4k60dh7";
+   };
+ 
+   makeFlags = [ "CC=cc" ];      # gcc and/or clang compat
