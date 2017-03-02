@@ -1,66 +1,35 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gvpe: 2.25 -> 3.0
-Date: Thu, 02 Mar 2017 01:24:01 +0000
-Message-ID: <23372.patch.3c770e5b7735@nixpkgs.nixlore.dev>
-In-Reply-To: <23372@nixpkgs.nixlore.dev>
-References: <23372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 0.20.3 -> 0.21.3
+Date: Thu, 02 Mar 2017 01:27:42 +0000
+Message-ID: <23373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23372/commits/3c770e5b773511fc551aa22b1f77a2ac5bdf4ee3
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23373
+X-GitHub-Login: GauthierPLM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/gvpe/default.nix              | 4 ++--
- pkgs/tools/networking/gvpe/src-for-default.nix      | 9 ---------
- pkgs/tools/networking/gvpe/src-info-for-default.nix | 5 -----
- 3 files changed, 2 insertions(+), 16 deletions(-)
- delete mode 100644 pkgs/tools/networking/gvpe/src-for-default.nix
- delete mode 100644 pkgs/tools/networking/gvpe/src-info-for-default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/gvpe/default.nix b/pkgs/tools/networking/gvpe/default.nix
-index fe5581039256..6a9a34da9f8c 100644
---- a/pkgs/tools/networking/gvpe/default.nix
-+++ b/pkgs/tools/networking/gvpe/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "gvpe-${version}";
--  version = "2.25";
-+  version = "3.0";
- 
-   src = fetchurl {
-     url = "http://ftp.gnu.org/gnu/gvpe/gvpe-${version}.tar.gz";
--    sha256 = "1gsipcysvsk80gvyn9jnk9g0xg4ng9yd5zp066jnmpgs52d2vhvk";
-+    sha256 = "1v61mj25iyd91z0ir7cmradkkcm1ffbk52c96v293ibsvjs2s2hf";
-   };
- 
-   buildInputs = [ openssl gmp zlib ];
-diff --git a/pkgs/tools/networking/gvpe/src-for-default.nix b/pkgs/tools/networking/gvpe/src-for-default.nix
-deleted file mode 100644
-index 3db30de0bdd9..000000000000
---- a/pkgs/tools/networking/gvpe/src-for-default.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--rec {
--   version="2.25";
--   name="gvpe-2.25";
--   hash="1gsipcysvsk80gvyn9jnk9g0xg4ng9yd5zp066jnmpgs52d2vhvk";
--   url="http://ftp.gnu.org/gnu/gvpe/gvpe-${version}.tar.gz";
--   advertisedUrl="http://ftp.gnu.org/gnu/gvpe/gvpe-2.25.tar.gz";
--  
--  
--}
-diff --git a/pkgs/tools/networking/gvpe/src-info-for-default.nix b/pkgs/tools/networking/gvpe/src-info-for-default.nix
-deleted file mode 100644
-index bbd8f41da029..000000000000
---- a/pkgs/tools/networking/gvpe/src-info-for-default.nix
-+++ /dev/null
-@@ -1,5 +0,0 @@
--{
--  downloadPage = "http://ftp.gnu.org/gnu/gvpe/?C=M;O=D";
--  baseName = "gvpe";
--  sourceRegexp = "[.]tar[.]gz\$";
--}
+Update yarn to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23373
+base-commit: 256e7642264e2c29fbf2827a4d16d8db74ed114d
