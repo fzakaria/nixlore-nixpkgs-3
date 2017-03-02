@@ -1,31 +1,24 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] VoiceOfFaust: fix pitchTracker
-Date: Thu, 02 Mar 2017 14:39:55 +0000
-Message-ID: <23394.patch.c5013e23a523@nixpkgs.nixlore.dev>
-In-Reply-To: <23394@nixpkgs.nixlore.dev>
-References: <23394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] NixOS: Plasma 5 tests and warnings
+Date: Thu, 02 Mar 2017 15:19:52 +0000
+Message-ID: <23388.rc103948021@nixpkgs.nixlore.dev>
+In-Reply-To: <23388.rc103926013@nixpkgs.nixlore.dev>
+References: <23388@nixpkgs.nixlore.dev> <23388.rc103926013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23394/commits/c5013e23a52300bb162885946c677c847a48d7a6
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23388#discussion_r103948021
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/tests/plasma5.nix b/nixos/tests/plasma5.nix
+> @@ -17,7 +17,8 @@ import ./make-test.nix ({ pkgs, ...} :
+>          user = "alice";
+>        };
+>      };
+> -    services.xserver.desktopManager.kde5.enable = true;
+> +    services.xserver.desktopManager.plasma5.enable = true;
+> +    services.xserver.desktopManager.default = "plasma5";
 
-diff --git a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-index 12d9679f97cd..d7cc88905c53 100644
---- a/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-+++ b/pkgs/applications/audio/magnetophonDSP/VoiceOfFaust/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
- 
-   patchPhase = ''
-     sed -i "s@pd -nodac@${pitchTracker}/bin/pd -nodac@g" launchers/synthWrapper
--    sed -i "s@../PureData/OscSendVoc.pd@$out/PureData/OscSendVoc.pd@g" launchers/synthWrapper
-+    sed -i "s@../PureData/OscSendVoc.pd@$out/PureData/OscSendVoc.pd@g" launchers/pitchTracker
-   '';
- 
-   buildPhase = ''
+If they use the auto-login feature, yes. I don't know why it is suddenly necessary.
