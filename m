@@ -1,15 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability Roundup 24
-Date: Thu, 02 Mar 2017 00:18:23 +0000
-Message-ID: <23334.c283515262@nixpkgs.nixlore.dev>
-In-Reply-To: <23334@nixpkgs.nixlore.dev>
-References: <23334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] olsrd: 0.6.6.1 -> 0.9.6.1
+Date: Thu, 02 Mar 2017 00:19:02 +0000
+Message-ID: <23364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23334#issuecomment-283515262
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23364
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re: `jitsi`: a straightforward update switched self-signed server certificates from «always accepted» to «rejected with a generic connection failure». It may also be that the failure is actually not about the certificate…
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23364
+base-commit: 0d936b03668cf0d9cd68b9a1bda72b14c59be407
