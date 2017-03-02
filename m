@@ -1,31 +1,34 @@
-From: "Gauthier POGAM--LE MONTAGNER" <kendos.kenlen@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] slack: remove ubuntu update cron
-Date: Thu, 02 Mar 2017 00:32:02 +0000
-Message-ID: <23366.patch.5818355a69eb@nixpkgs.nixlore.dev>
-In-Reply-To: <23366@nixpkgs.nixlore.dev>
-References: <23366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] miniupnpc: 1.9.20150430 -> 2.0.20161216
+Date: Thu, 02 Mar 2017 00:48:03 +0000
+Message-ID: <23367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23366/commits/5818355a69eb651f0865f5a4666b85f8c3d54b39
-X-GitHub-Login: GauthierPLM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23367
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/slack/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index b8e2bddfc6bb..c01dbbb98b20 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -59,7 +59,7 @@ in stdenv.mkDerivation {
-     mkdir -p $out
-     dpkg -x $src $out
-     cp -av $out/usr/* $out
--    rm -rf $out/usr $out/share/lintian
-+    rm -rf $out/etc $out/usr $out/share/lintian
- 
-     # Otherwise it looks "suspicious"
-     chmod -R g-w $out
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23367
+base-commit: 256e7642264e2c29fbf2827a4d16d8db74ed114d
