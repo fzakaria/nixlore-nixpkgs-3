@@ -1,35 +1,40 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guitarix: webkitgtk2 -> webkitgtk
-Date: Thu, 02 Mar 2017 14:17:42 +0000
-Message-ID: <23390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guitarix: webkitgtk2 -> webkitgtk
+Date: Thu, 02 Mar 2017 14:17:43 +0000
+Message-ID: <23390.patch.4c43c3167cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <23390@nixpkgs.nixlore.dev>
+References: <23390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390/commits/4c43c3167cdf4ed0aa957515b8783c2710fab4a6
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes build.
-[Please merge in 17.03.](https://github.com/NixOS/nixpkgs/issues/23253)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/guitarix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23390
-base-commit: 03549854ac7eb0c7f680733dc8e9458873a1bde4
+diff --git a/pkgs/applications/audio/guitarix/default.nix b/pkgs/applications/audio/guitarix/default.nix
+index a5e29a5e1747..2ed59124ee2e 100644
+--- a/pkgs/applications/audio/guitarix/default.nix
++++ b/pkgs/applications/audio/guitarix/default.nix
+@@ -2,7 +2,7 @@
+ , avahi, bluez, boost, eigen, fftw, glib, glib_networking
+ , glibmm, gsettings_desktop_schemas, gtkmm2, libjack2
+ , ladspaH, librdf, libsndfile, lilv, lv2, serd, sord, sratom
+-, webkitgtk2, wrapGAppsHook, zita-convolver, zita-resampler
++, webkitgtk, wrapGAppsHook, zita-convolver, zita-resampler
+ , optimizationSupport ? false # Enable support for native CPU extensions
+ }:
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     avahi bluez boost eigen fftw glib glibmm glib_networking.out
+     gsettings_desktop_schemas gtkmm2 libjack2 ladspaH librdf
+-    libsndfile lilv lv2 serd sord sratom webkitgtk2 zita-convolver
++    libsndfile lilv lv2 serd sord sratom webkitgtk zita-convolver
+     zita-resampler
+   ];
+ 
