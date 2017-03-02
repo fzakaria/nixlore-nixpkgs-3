@@ -1,12 +1,12 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pbrt: 2016-05-19 -> 2017-01-12
-Date: Thu, 02 Mar 2017 21:43:23 +0000
-Message-ID: <23405.rc104037221@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2017 21:45:59 +0000
+Message-ID: <23405.rc104037737@nixpkgs.nixlore.dev>
 In-Reply-To: <23405.patch.c7b748c91682@nixpkgs.nixlore.dev>
 References: <23405@nixpkgs.nixlore.dev> <23405.patch.c7b748c91682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23405#discussion_r104037221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23405#discussion_r104037737
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,21 @@ Content-Transfer-Encoding: 8bit
 >  
 >    fetchSubmodules = true;
 
-Why is fetchSubmodules outside of src?
+   meta = {
+     homepage = "http://pbrt.org";
+     description = "The renderer described in the third edition of the book 'Physically Based Rendering: From Theory To Implementation'";
+     platforms = stdenv.lib.platforms.linux ;
+-    license = stdenv.lib.licenses.bsd3;
++    license = stdenv.lib.licenses.bsd2;
+     maintainers = [ stdenv.lib.maintainers.juliendehos ];
+     priority = 10;
+   };
+
+Could do:
+meta = with stdenv.lib; {
+  homepage = "http://pbrt.org";
+  description = "The renderer described in the third edition of the book 'Physically Based Rendering: From Theory To Implementation'";
+  platforms = platforms.linux;
+ license = licenses.bsd2;
+ maintainers = [ maintainers.juliendehos ];
+ priority = 10;
