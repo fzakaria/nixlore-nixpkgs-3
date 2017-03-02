@@ -1,12 +1,12 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] valgrind: enable darwin build
-Date: Thu, 02 Mar 2017 19:46:14 +0000
-Message-ID: <23393.rc104013654@nixpkgs.nixlore.dev>
+Date: Thu, 02 Mar 2017 19:47:45 +0000
+Message-ID: <23393.rc104014025@nixpkgs.nixlore.dev>
 In-Reply-To: <23393@nixpkgs.nixlore.dev>
 References: <23393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#discussion_r104013654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#discussion_r104014025
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,5 +17,9 @@ Content-Transfer-Encoding: 8bit
 > +{ stdenv }:
 > +
 > +assert stdenv.isDarwin;
+> +
+> +stdenv.mkDerivation {
+> +  name = "dsymutil";
+> +  src = "/usr/bin/dsymutil";
 
-Why assert this, `meta.platforms` will disable this for other platforms.
+This should be added to `__impureHostDeps`.
