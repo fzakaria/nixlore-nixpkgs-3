@@ -1,41 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reconfiguring Nixos creates unbootable generation
-Date: Fri, 03 Mar 2017 22:41:10 +0000
-Message-ID: <23467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hexcurse: 1.58 -> 1.60.0
+Date: Fri, 03 Mar 2017 23:01:43 +0000
+Message-ID: <23468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23467
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23468
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update
 
-"Upgrading" from unstable channel to stable-17.03. Successful, until I boot into said new generation:
+###### Things done
 
-> Error loading "\efi\nixos\yx3dsrdsb0syqskmqn2ddrmnlcd3q1bg-linux-4.9.13-bzImage.efi: Not Found"
-> Failed to execute Nixos (\efi\nixos\yx3dsrdsb0syqskmqn2ddrmnlcd3q1bg-linux-4.9.13-bzImage.efi): Not Found
-
-Can still boot into the generation I'm doing the upgrade on, and the file does indeed exist in /boot/EFI/nixos, but I guess systemd-boot cannot find it.
-
-edit: Tried updating to 16.09 from unstable, same issue. Went back to an even older generation (16.09) and the problem still persisted. At the moment, it is impossible to change current configuration and have the ability to boot into it.
-
-### Steps to reproduce
-
-- Change some configuration
-- Do a rebuild switch/boot --upgrade
-- Reboot
-- Attempt to launch newest generation from systemd-boot
-- Error
-
-That's pretty much all there is to go on, don't know what caused it or how to fix it.
-
-## Technical details
-
-* System: `17.03beta194.5b0c9d4 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: "17.03beta194.5b0c9d4"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23467
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23468
+base-commit: b66c0e78307b5264edafdcee6d11dfef4efe0f7e
