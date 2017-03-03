@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package dsymutil for darwin
-Date: Thu, 02 Mar 2017 14:34:01 +0000
-Message-ID: <17753.c283669075@nixpkgs.nixlore.dev>
-In-Reply-To: <17753@nixpkgs.nixlore.dev>
-References: <17753@nixpkgs.nixlore.dev>
+Subject: Re: Persistant Postgresql linker error
+Date: Fri, 03 Mar 2017 13:56:37 +0000
+Message-ID: <17722.c283959133@nixpkgs.nixlore.dev>
+In-Reply-To: <17722@nixpkgs.nixlore.dev>
+References: <17722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17753#issuecomment-283669075
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17722#issuecomment-283959133
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just pushed a PR #23393 for discussion on the valgrind case
+@danbst Does it even make sense to include non-Haskell deps like `openssl` or `postgresql.lib` in `libraryHaskellDepends`?
