@@ -1,43 +1,34 @@
-From: "Nick Novitski" <nicknovitski@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodePackages: v6 composition uses 6.x
-Date: Fri, 03 Mar 2017 00:23:52 +0000
-Message-ID: <23412.patch.a9fa3991ec33@nixpkgs.nixlore.dev>
-In-Reply-To: <23412@nixpkgs.nixlore.dev>
-References: <23412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcron-module: Add fcron user. Fixes #23320
+Date: Fri, 03 Mar 2017 00:27:25 +0000
+Message-ID: <23413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23412/commits/a9fa3991ec33ea5dc909a83065577208b8d3584c
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23413
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/composition-v6.nix | 2 +-
- pkgs/development/node-packages/generate.sh        | 3 +--
- 2 files changed, 2 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Add fcron user
 
-diff --git a/pkgs/development/node-packages/composition-v6.nix b/pkgs/development/node-packages/composition-v6.nix
-index 1c21b47b92c9..02a2fc1f3de3 100644
---- a/pkgs/development/node-packages/composition-v6.nix
-+++ b/pkgs/development/node-packages/composition-v6.nix
-@@ -2,7 +2,7 @@
- 
- {pkgs ? import <nixpkgs> {
-     inherit system;
--  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-5_x"}:
-+  }, system ? builtins.currentSystem, nodejs ? pkgs."nodejs-6_x"}:
- 
- let
-   nodeEnv = import ./node-env.nix {
-diff --git a/pkgs/development/node-packages/generate.sh b/pkgs/development/node-packages/generate.sh
-index 613293e850be..7bd04ca72bb8 100755
---- a/pkgs/development/node-packages/generate.sh
-+++ b/pkgs/development/node-packages/generate.sh
-@@ -2,5 +2,4 @@
- 
- rm -f node-env.nix
- node2nix -i node-packages.json -o node-packages-v4.nix -c composition-v4.nix
--# node2nix doesn't explicitely support node v6 so far
--node2nix -5 -i node-packages.json -o node-packages-v6.nix -c composition-v6.nix
-+node2nix --nodejs-6 -i node-packages.json -o node-packages-v6.nix -c composition-v6.nix
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23413
+base-commit: d093c111ea4bd8e3387ec217a8f23b91e952c2d3
