@@ -1,15 +1,34 @@
 From: "clemensmanert" <clemensmanert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'master' into feat-mate-terminal-init
-Date: Fri, 03 Mar 2017 03:34:22 +0000
-Message-ID: <23428.patch.2b67a0cf80e8@nixpkgs.nixlore.dev>
-In-Reply-To: <23428@nixpkgs.nixlore.dev>
-References: <23428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mate-common: update 1.16 -> 1.17
+Date: Fri, 03 Mar 2017 03:41:22 +0000
+Message-ID: <23429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23428/commits/2b67a0cf80e8bff46a5fd011ef70775dcebd21b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23429
 X-GitHub-Login: clemensmanert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2b67a0cf80e8bff46a5fd011ef70775dcebd21b5 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23429
+base-commit: 3f116702cc1242e34d008a8f1793e6f542e79472
