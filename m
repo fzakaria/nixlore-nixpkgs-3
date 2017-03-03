@@ -1,36 +1,37 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttylog: 0.26 -> 0.29
-Date: Fri, 03 Mar 2017 01:29:57 +0000
-Message-ID: <23417.c283837957@nixpkgs.nixlore.dev>
-In-Reply-To: <23417@nixpkgs.nixlore.dev>
-References: <23417@nixpkgs.nixlore.dev>
+Subject: Re: Java packages: Use callPackages
+Date: Fri, 03 Mar 2017 01:36:41 +0000
+Message-ID: <23271.c283839062@nixpkgs.nixlore.dev>
+In-Reply-To: <23271@nixpkgs.nixlore.dev>
+References: <23271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23417#issuecomment-283837957
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23271#issuecomment-283839062
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you are referring to the version. It's personal preference. I always bracket variables
+What about the following interface:
+```
+{ fetchMaven }:
+let
+    artifactId = "commons-cli";
+    groupId = "commons-cli";
 
-Sent from my iphone
-
-On Mar 2, 2017, 7:13 PM -0600, Tobias Geerinckx-Rice <notifications@github.com>, wrote:
->
-> @nckx commented on this pull request.
->
->
-> In pkgs/tools/misc/ttylog/default.nix (https://github.com/NixOS/nixpkgs/pull/23417#discussion_r104070097):
->
-> > src = fetchFromGitHub { owner = "rocasa"; repo = "ttylog"; - rev = version; - sha256 = "1xvqch1dwpl2d89n9cjcxhqbpvm50fspj5yn883wbii6dpg62p84"; + rev = "${version}";
->
-> Why this change?
->
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/23417#pullrequestreview-24885453), or mute the thread (https://github.com/notifications/unsubscribe-auth/AAHL73H5uns2WvZZbAPd2UAJfGEftjc8ks5rh2kdgaJpZM4MRvVh).
->
->
->
+in {
+  commonsCli_1_0 = buildFetchMavenPackage rec {
+    version = "1.0";
+    inherit artifactId groupId;
+    pom.sha512 = 1pm5ba95viabcgpjhsqw21iwis9ajn8hwpyc6rzs9frr5k62hs7lj8darxmmp21hf14mxrs37a8swayhagq6i6g8js4nl4r8mmwjlvp;
+    jar.sha512 = 0ybdbpfzadkncwcmnzkscbp2fhmcsqmpy60qppz7s8hs00hgqy64jr4qpdyz5bj0l4bc434vn0pv4gzxzi7y1lhh7b2rk4zv1mgs3ff;
+  };
+  commonsCli_1_2 = buildFetchMavenPackage rec {
+    version = "1.2";
+    inherit artifactId groupId;
+    pom.sha512 = 3lrjnrkq0vq1mjp1z6zbi6x0x45hj20yvs74aqnpzayd0prwv22hyfyadgrj343is54s6m2p5mx2kpziqz9wcih5hmwg5f80ni8mxp7;
+    jar.sha512 = 2mdzpng0cybpnw5dw1q4dmpn2i89zhg13m8xjv8pdbn5q28zsf8m3m7w0y8irbjyplwrfdrxipkxxvnz5f61bxi4s85hnm0sc84d3qb;
+  };
+}
+``` 
+`jar` and `pom` should be created as multiple outputs.
