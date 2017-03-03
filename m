@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.4 broken (pyexpat)
-Date: Fri, 03 Mar 2017 14:18:15 +0000
-Message-ID: <23325.reopened.1488550695@nixpkgs.nixlore.dev>
-In-Reply-To: <23325@nixpkgs.nixlore.dev>
-References: <23325@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild build-vm-with-bootloader fails
+Date: Fri, 03 Mar 2017 14:18:55 +0000
+Message-ID: <23443.c283964590@nixpkgs.nixlore.dev>
+In-Reply-To: <23443@nixpkgs.nixlore.dev>
+References: <23443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23325
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23443#issuecomment-283964590
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Duplicate of https://github.com/NixOS/nixpkgs/issues/18783.
