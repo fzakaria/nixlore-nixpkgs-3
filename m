@@ -1,16 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.03
-Date: Fri, 03 Mar 2017 15:39:50 +0000
-Message-ID: <23253.c283986900@nixpkgs.nixlore.dev>
-In-Reply-To: <23253@nixpkgs.nixlore.dev>
-References: <23253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dateutil: 2.5.3 -> 2.6.0
+Date: Fri, 03 Mar 2017 15:43:31 +0000
+Message-ID: <23436.c283987873@nixpkgs.nixlore.dev>
+In-Reply-To: <23436@nixpkgs.nixlore.dev>
+References: <23436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-283986900
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23436#issuecomment-283987873
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could someone have a look at #23394 and #23390 ?
-Travis has (the same?) issues on both, but I'm pretty sure at least #23394 should build.
+Youch, I missed the existing PR. I close this one.
