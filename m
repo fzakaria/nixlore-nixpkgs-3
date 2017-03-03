@@ -1,15 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smc: 6.3.0 -> 6.6.0
-Date: Fri, 03 Mar 2017 22:13:20 +0000
-Message-ID: <23422.c284084799@nixpkgs.nixlore.dev>
-In-Reply-To: <23422@nixpkgs.nixlore.dev>
-References: <23422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tty-clock: 0.1 -> 2.3
+Date: Fri, 03 Mar 2017 22:16:46 +0000
+Message-ID: <23419.merged.1488579406@nixpkgs.nixlore.dev>
+In-Reply-To: <23419@nixpkgs.nixlore.dev>
+References: <23419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23422#issuecomment-284084799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23419
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This only changes the version in the `name`. The source url and hash remain unchanged.
+Merged into master as 59211b6ed08f2e5cb3d938c3e58074ec38d8e269.
