@@ -1,20 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: It's not clear to me how to update go packages made with go2nix
-Date: Fri, 03 Mar 2017 01:04:10 +0000
-Message-ID: <23416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttylog: 0.26 -> 0.29
+Date: Fri, 03 Mar 2017 01:07:07 +0000
+Message-ID: <23417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23416
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23417
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I decided to try to update `etcd` to 3.1.2 this evening. I clone the `etcd` repo, follow the instructions in the `go2nix` readme. I get no errors during the process, but then when I transport the `deps.nix` it generated to nixpkgs, the `etcd` build fails. It's clear that there was some successful `go2nix` process that generated the current `etcd` expression, because the current version works fine, but there's no indication of what that process is, and I don't know how to derive it automatically.
+###### Motivation for this change
+Update
 
-I'm using the example of `etcd` but it's obviously broader than that, since I've encountered other go projects in the past that needed to be massaged a bit before `go2nix` would give me a proper dependency set.
+###### Things done
 
-cc @offlinehacker @kamilchm who are closest to the specific examples at hand
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23416
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23417
+base-commit: 33e23934a7b2ff57f20fb0ff308dd92e868a82e8
