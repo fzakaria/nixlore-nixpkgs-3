@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandas: Mark broken in i686.See #23253.
-Date: Fri, 03 Mar 2017 15:34:48 +0000
-Message-ID: <23332.merged.1488555288@nixpkgs.nixlore.dev>
-In-Reply-To: <23332@nixpkgs.nixlore.dev>
-References: <23332@nixpkgs.nixlore.dev>
+Subject: Re: Monitors do not wake up from sleep with nouveau and kernels 4.9 and 4.10
+Date: Fri, 03 Mar 2017 15:36:05 +0000
+Message-ID: <23384.c283985897@nixpkgs.nixlore.dev>
+In-Reply-To: <23384@nixpkgs.nixlore.dev>
+References: <23384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23332
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23384#issuecomment-283985897
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1039e60027ad039c2deca6f3e3d520fb024af77f.
+1) Does the hang happen with 4.9 (or any other version) as well?
+
+2) What hardware do you have? I ask both for the general information and because if you /happen/ to have the new XPS15 there's a problem that looks a fair bit like this (hanging when resuming from suspend) that needs to be fixed with a kernel parameter (or a patch). Probably not related but thought I'd mention it JIC :).
