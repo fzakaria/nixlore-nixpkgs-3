@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: webkitgtk2 -> webkitgtk
-Date: Fri, 03 Mar 2017 16:06:33 +0000
-Message-ID: <23390.c283994426@nixpkgs.nixlore.dev>
-In-Reply-To: <23390@nixpkgs.nixlore.dev>
-References: <23390@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability Roundup 24
+Date: Fri, 03 Mar 2017 16:06:34 +0000
+Message-ID: <23334.c283994429@nixpkgs.nixlore.dev>
+In-Reply-To: <23334@nixpkgs.nixlore.dev>
+References: <23334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390#issuecomment-283994426
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23334#issuecomment-283994429
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds like they only support webkit-1.0 and that's exactly the old API that noone maintains anymore.
+Yeah, the rest look good. Just need to backport profanity to 16.09 as well.
