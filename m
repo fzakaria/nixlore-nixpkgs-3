@@ -1,37 +1,34 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Java packages: Use callPackages
-Date: Fri, 03 Mar 2017 01:36:41 +0000
-Message-ID: <23271.c283839062@nixpkgs.nixlore.dev>
-In-Reply-To: <23271@nixpkgs.nixlore.dev>
-References: <23271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trash-cli: 0.12.9.14 -> 0.17.1.14
+Date: Fri, 03 Mar 2017 01:45:42 +0000
+Message-ID: <23421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23271#issuecomment-283839062
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23421
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about the following interface:
-```
-{ fetchMaven }:
-let
-    artifactId = "commons-cli";
-    groupId = "commons-cli";
+###### Motivation for this change
+Update, patches are no longer needed; Seems to work fine. Tested trash-put test-file and trash-empty and worked fine
 
-in {
-  commonsCli_1_0 = buildFetchMavenPackage rec {
-    version = "1.0";
-    inherit artifactId groupId;
-    pom.sha512 = 1pm5ba95viabcgpjhsqw21iwis9ajn8hwpyc6rzs9frr5k62hs7lj8darxmmp21hf14mxrs37a8swayhagq6i6g8js4nl4r8mmwjlvp;
-    jar.sha512 = 0ybdbpfzadkncwcmnzkscbp2fhmcsqmpy60qppz7s8hs00hgqy64jr4qpdyz5bj0l4bc434vn0pv4gzxzi7y1lhh7b2rk4zv1mgs3ff;
-  };
-  commonsCli_1_2 = buildFetchMavenPackage rec {
-    version = "1.2";
-    inherit artifactId groupId;
-    pom.sha512 = 3lrjnrkq0vq1mjp1z6zbi6x0x45hj20yvs74aqnpzayd0prwv22hyfyadgrj343is54s6m2p5mx2kpziqz9wcih5hmwg5f80ni8mxp7;
-    jar.sha512 = 2mdzpng0cybpnw5dw1q4dmpn2i89zhg13m8xjv8pdbn5q28zsf8m3m7w0y8irbjyplwrfdrxipkxxvnz5f61bxi4s85hnm0sc84d3qb;
-  };
-}
-``` 
-`jar` and `pom` should be created as multiple outputs.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23421
+base-commit: 3f116702cc1242e34d008a8f1793e6f542e79472
