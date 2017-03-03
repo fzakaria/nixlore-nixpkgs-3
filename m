@@ -1,30 +1,20 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sysdig: segfaults
-Date: Fri, 03 Mar 2017 12:00:59 +0000
-Message-ID: <23404.c283936739@nixpkgs.nixlore.dev>
-In-Reply-To: <23404@nixpkgs.nixlore.dev>
-References: <23404@nixpkgs.nixlore.dev>
+Subject: Re: buildRustPackage is broken
+Date: Fri, 03 Mar 2017 12:27:28 +0000
+Message-ID: <23282.c283941066@nixpkgs.nixlore.dev>
+In-Reply-To: <23282@nixpkgs.nixlore.dev>
+References: <23282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23404#issuecomment-283936739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23282#issuecomment-283941066
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To get a meaningful upstream bug report, you should generate a backtrace with debug symbols enabled
+We could actually create a `cargo-nixify` wrapper to generate nix expressions like [bundix](https://github.com/aflatter/bundix) or [go2nix](https://github.com/kamilchm/go2nix) do. Rust now has a source replacement so it could be implemented similar like [cargo-vendor](https://github.com/alexcrichton/cargo-vendor), but generating derivations instead of a `vendor` directory.
 
-```
-# configuration.nix
-environment.systemPackages = [
-  (sysdig.overrideDerivation (old: { dontStrip = true; }))
-  # ...
-];
-```
-
-```
-$ ulimit -c unlimited 
-$ sysdig # should generate a file named 'core' on segfault
-$ gdb sysdig core
-gdb> backtrace # this will generate the stacktrace where the crash happen.
-```
+Advantages:
+ - remove the need of global `rustRegistry` in nix (crate version would be fixed at generation time)
+ - fix problems with git repos without a fixed commit revision
+ - dependencies do not need to be fetched twice to get the `depsSha256`.
