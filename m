@@ -1,12 +1,12 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] edward: init at 1.2.2
-Date: Fri, 03 Mar 2017 16:48:33 +0000
-Message-ID: <23452.rc104194126@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2017 16:49:44 +0000
+Message-ID: <23452.rc104194408@nixpkgs.nixlore.dev>
 In-Reply-To: <23452.rc104187970@nixpkgs.nixlore.dev>
 References: <23452@nixpkgs.nixlore.dev> <23452.rc104187970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23452#discussion_r104194126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23452#discussion_r104194408
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    doCheck = false;
 
-I've added a comment here.
+I've moved to python-modules.
