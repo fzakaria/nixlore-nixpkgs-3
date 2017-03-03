@@ -1,19 +1,23 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gVim does not recognise dead keys (for accents and diacritics)
-Date: Fri, 03 Mar 2017 15:13:24 +0000
-Message-ID: <23442.c283979624@nixpkgs.nixlore.dev>
-In-Reply-To: <23442@nixpkgs.nixlore.dev>
-References: <23442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcron-module: Add fcron user. Fixes #23320
+Date: Fri, 03 Mar 2017 15:19:50 +0000
+Message-ID: <23413.rc104173311@nixpkgs.nixlore.dev>
+In-Reply-To: <23413.patch.dfae4fc89a04@nixpkgs.nixlore.dev>
+References: <23413@nixpkgs.nixlore.dev> <23413.patch.dfae4fc89a04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23442#issuecomment-283979624
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23413#discussion_r104173311
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is weird: it turns out that the vim i was using in my user account was `vim_configurable` installed imperatively (`nix-env -i`) by the root.  So much for individual user profiles.
+> diff --git a/nixos/modules/services/scheduling/fcron.nix b/nixos/modules/services/scheduling/fcron.nix
+> @@ -105,6 +105,10 @@ in
+>        ];
+>  
+>      environment.systemPackages = [ pkgs.fcron ];
+> +    users.extraUsers.fcron = {
+> +      isNormalUser = true;
 
-I removed it from root account (it became inaccessible in user account), reinstalled in user account, but nothing changed -- dead keys do not work.
-
-Any ideas what to test to debug this?
+Why does it need to be a normal user?
