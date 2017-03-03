@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python36Packages setuptools missing dependency, won't build?
-Date: Fri, 03 Mar 2017 06:47:52 +0000
-Message-ID: <23406.closed.1488523672@nixpkgs.nixlore.dev>
-In-Reply-To: <23406@nixpkgs.nixlore.dev>
-References: <23406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx: fix fcitx-qt5 attribute path
+Date: Fri, 03 Mar 2017 07:15:23 +0000
+Message-ID: <23411.c283883524@nixpkgs.nixlore.dev>
+In-Reply-To: <23411@nixpkgs.nixlore.dev>
+References: <23411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23406
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23411#issuecomment-283883524
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I tested this pr and can confirm this solves #23395
