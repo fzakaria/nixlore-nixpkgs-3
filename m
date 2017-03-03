@@ -1,15 +1,27 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smc: 6.3.0 -> 6.6.0
-Date: Fri, 03 Mar 2017 22:18:49 +0000
-Message-ID: <23422.c284085941@nixpkgs.nixlore.dev>
-In-Reply-To: <23422@nixpkgs.nixlore.dev>
-References: <23422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xdo: 0.5.3 -> 0.5.5
+Date: Fri, 03 Mar 2017 22:20:41 +0000
+Message-ID: <23415.rc104254376@nixpkgs.nixlore.dev>
+In-Reply-To: <23415.rc104253972@nixpkgs.nixlore.dev>
+References: <23415@nixpkgs.nixlore.dev> <23415.rc104253972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23422#issuecomment-284085941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23415#discussion_r104254376
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed, sorry
+> diff --git a/pkgs/tools/misc/xdo/default.nix b/pkgs/tools/misc/xdo/default.nix
+> @@ -2,24 +2,24 @@
+> [...]
+> +   meta = with stdenv.lib; {
+>       description = "Small X utility to perform elementary actions on windows";
+> -     inherit (src.meta) homepage;
+> -     maintainers = [ stdenv.lib.maintainers.meisternu ];
+> -     license = stdenv.lib.licenses.bsd2;
+> -     platforms = stdenv.lib.platforms.linux;
+> +     homepage = "https://github.com/baskerville/xdo";
+> +     maintainers = maintainers.meisternu;
+
+Done
