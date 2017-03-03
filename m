@@ -1,15 +1,30 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: enable darwin build
-Date: Fri, 03 Mar 2017 11:57:33 +0000
-Message-ID: <23393.c283936148@nixpkgs.nixlore.dev>
-In-Reply-To: <23393@nixpkgs.nixlore.dev>
-References: <23393@nixpkgs.nixlore.dev>
+Subject: Re: sysdig: segfaults
+Date: Fri, 03 Mar 2017 12:00:59 +0000
+Message-ID: <23404.c283936739@nixpkgs.nixlore.dev>
+In-Reply-To: <23404@nixpkgs.nixlore.dev>
+References: <23404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#issuecomment-283936148
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23404#issuecomment-283936739
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Thx for the useful input, i pushed the recommended changes. Is monitor.nixos.org down?
+To get a meaningful upstream bug report, you should generate a backtrace with debug symbols enabled
+
+```
+# configuration.nix
+environment.systemPackages = [
+  (sysdig.overrideDerivation (old: { dontStrip = true; }))
+  # ...
+];
+```
+
+```
+$ ulimit -c unlimited 
+$ sysdig # should generate a file named 'core' on segfault
+$ gdb sysdig core
+gdb> backtrace # this will generate the stacktrace where the crash happen.
+```
