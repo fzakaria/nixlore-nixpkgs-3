@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoshimi: 1.4.1 -> 1.5.0
-Date: Fri, 03 Mar 2017 13:32:46 +0000
-Message-ID: <23339.merged.1488547966@nixpkgs.nixlore.dev>
-In-Reply-To: <23339@nixpkgs.nixlore.dev>
-References: <23339@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive is marked broken
+Date: Fri, 03 Mar 2017 13:34:20 +0000
+Message-ID: <23399.c283953731@nixpkgs.nixlore.dev>
+In-Reply-To: <23399@nixpkgs.nixlore.dev>
+References: <23399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23339
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23399#issuecomment-283953731
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175a58dc4180ccf0b5b7d339d0e92f034973407e.
+Why does it use `phonon-backend-vlc`? If at all possible, it should use `phonon-backend-gstreamer`. They should be completely interchangable.
