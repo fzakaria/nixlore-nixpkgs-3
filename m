@@ -1,57 +1,34 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scanmem: 0.15.6 -> 0.16
-Date: Fri, 03 Mar 2017 02:14:55 +0000
-Message-ID: <23424.patch.45858f98f231@nixpkgs.nixlore.dev>
-In-Reply-To: <23424@nixpkgs.nixlore.dev>
-References: <23424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] s6-portable-utils: 2.0.5.3 -> 2.1.0.0
+Date: Fri, 03 Mar 2017 02:23:41 +0000
+Message-ID: <23425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23424/commits/45858f98f231dd4cf98b533ba5dd89846783291a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23425
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/scanmem/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/misc/scanmem/default.nix b/pkgs/tools/misc/scanmem/default.nix
-index 654ba4c1795c..03c1273a7d32 100644
---- a/pkgs/tools/misc/scanmem/default.nix
-+++ b/pkgs/tools/misc/scanmem/default.nix
-@@ -1,23 +1,27 @@
- { stdenv, autoconf, automake, intltool, libtool, fetchFromGitHub, readline }:
- 
- stdenv.mkDerivation rec {
--  version = "0.15.6";
-+  version = "0.16";
-   name = "scanmem-${version}";
-+ 
-   src = fetchFromGitHub {
-     owner  = "scanmem";
-     repo   = "scanmem";
-     rev    = "v${version}";
--    sha256 = "16cw76ji3mp0sj8q0sz5wndavk10n0si1sm6kr5zpiws4sw047ii";
-+    sha256 = "131rx6cpnlz2x36r0ry80gqapmxpz2qc3h0040xhvp7ydmd4fyjd";
-   };
--  buildInputs = [ autoconf automake intltool libtool readline ];
-+
-+  nativeBuildInputs = [ autoconf automake intltool libtool ];
-+  buildInputs = [ readline ];
-+  
-   preConfigure = ''
-     ./autogen.sh
-   '';
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = "https://github.com/scanmem/scanmem";
-     description = "Memory scanner for finding and poking addresses in executing processes";
--    maintainers = [ stdenv.lib.maintainers.chattered  ];
--    platforms = with stdenv.lib.platforms; linux ++ darwin;
--    license = stdenv.lib.licenses.gpl3;
-+    maintainers = [ maintainers.chattered  ];
-+    platforms = with platforms; linux ++ darwin;
-+    license = licenses.gpl3;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23425
+base-commit: 3f116702cc1242e34d008a8f1793e6f542e79472
