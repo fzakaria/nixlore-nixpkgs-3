@@ -1,34 +1,31 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gVim does not recognise dead keys (for accents and diacritics)
-Date: Fri, 03 Mar 2017 12:53:15 +0000
-Message-ID: <23442@nixpkgs.nixlore.dev>
+Subject: Re: sysdig: segfaults
+Date: Fri, 03 Mar 2017 13:16:04 +0000
+Message-ID: <23404.c283950036@nixpkgs.nixlore.dev>
+In-Reply-To: <23404@nixpkgs.nixlore.dev>
+References: <23404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23442
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23404#issuecomment-283950036
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I have gVim 7.4.2367 on NixOS, and it does not recognise [dead keys](https://en.wikipedia.org/wiki/Dead_key), so i cannot use some accents in my usual keyboard layout (Canadian French multilingual).
-
-I think my `gvim` comes from `nixos.vimHugeX`  (`vim_configurable-7.4.2367`). I did not install it either imperatively or declaratively (i did first, but then removed).  It must be a dependency of something, i suppose, maybe of GNOME 3.  (*Update*: no, it was not a dependency, see the [comments](https://github.com/NixOS/nixpkgs/issues/23442#issuecomment-283979624) below.)
-
-Dead keys work in terminal version of my Vim, as well as in other applications.
-
-I've found one reference to this issue [in \#nixos IRC log](https://botbot.me/freenode/nixos/2016-06-12/?msg=67733881) from June 2016.
-
-### Steps to reproduce
-
-Start `gvim` from terminal, select Canadian French Multilingual as the input source and hit twice the dead `^` (the same key as `[` in the US layout).  This should print a single `^`, but it prints nothing.  Alternatively, hit the dead `^` and then `a`.  This should print `â`, but it prints `a`.
-
-## Technical details
-
-* NixOS: `16.09.1803.40de598 (Flounder)`.
-* Nix version: `1.11.6`.
-* Nixpkgs version: `16.09.1803.40de598`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23442
+@Mic92 Thanks for the pointers, I now have a backtrace:
+```
+(gdb) backtrace
+#0  0x000000000059eabb in scap_proc_get ()
+#1  0x000000000053d5ed in sinsp::get_thread(long, bool, bool) ()
+#2  0x00000000005370e2 in sinsp_threadinfo::set_cwd(char const*, unsigned int) ()
+#3  0x0000000000539dc6 in sinsp_threadinfo::init(scap_threadinfo*) ()
+#4  0x000000000053d8e3 in sinsp::on_new_entry_from_proc(void*, long, scap_threadinfo*, scap_fdinfo*, scap*) ()
+#5  0x000000000059e259 in scap_proc_scan_proc_dir ()
+#6  0x000000000059de68 in scap_proc_scan_proc_dir ()
+#7  0x0000000000597954 in scap_open_live_int ()
+#8  0x0000000000542a51 in sinsp::open(unsigned int) ()
+#9  0x0000000000542e6d in sinsp::open(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> >) ()
+#10 0x000000000046893d in sysdig_init(int, char**) ()
+#11 0x0000000000453730 in main ()
+```
+What is the best way to submit this in a reproducible way to the sysdig repo?
