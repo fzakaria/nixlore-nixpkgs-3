@@ -1,31 +1,20 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xdo: Maintainers to list
-Date: Fri, 03 Mar 2017 00:59:19 +0000
-Message-ID: <23415.patch.5c6bc0f60b29@nixpkgs.nixlore.dev>
-In-Reply-To: <23415@nixpkgs.nixlore.dev>
-References: <23415@nixpkgs.nixlore.dev>
+Subject: It's not clear to me how to update go packages made with go2nix
+Date: Fri, 03 Mar 2017 01:04:10 +0000
+Message-ID: <23416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23415/commits/5c6bc0f60b290c7ca66c962565de8da12588f0f8
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23416
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/xdo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I decided to try to update `etcd` to 3.1.2 this evening. I clone the `etcd` repo, follow the instructions in the `go2nix` readme. I get no errors during the process, but then when I transport the `deps.nix` it generated to nixpkgs, the `etcd` build fails. It's clear that there was some successful `go2nix` process that generated the current `etcd` expression, because the current version works fine, but there's no indication of what that process is, and I don't know how to derive it automatically.
 
-diff --git a/pkgs/tools/misc/xdo/default.nix b/pkgs/tools/misc/xdo/default.nix
-index 45591ec56c9b..a07c1507218d 100644
---- a/pkgs/tools/misc/xdo/default.nix
-+++ b/pkgs/tools/misc/xdo/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-    meta = with stdenv.lib; {
-      description = "Small X utility to perform elementary actions on windows";
-      homepage = "https://github.com/baskerville/xdo";
--     maintainers = maintainers.meisternu;
-+     maintainers = with maintainers; [ meisternu ];
-      license = licenses.bsd2;
-      platforms = platforms.linux;
-    };
+I'm using the example of `etcd` but it's obviously broader than that, since I've encountered other go projects in the past that needed to be massaged a bit before `go2nix` would give me a proper dependency set.
+
+cc @offlinehacker @kamilchm who are closest to the specific examples at hand
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23416
