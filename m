@@ -1,42 +1,34 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libchop build failing
-Date: Fri, 03 Mar 2017 01:10:14 +0000
-Message-ID: <23418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tty-clock: 0.1 -> 2.3
+Date: Fri, 03 Mar 2017 01:11:49 +0000
+Message-ID: <23419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23418
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23419
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying to fix libchop for #23253.
-The build started failing with commit f803270b7e: specifically a single unit test fails:
-```
-FAIL: utils/block-server (exit: 1)
-==================================
-[...]
-++ chop_fail_if '!' chop-block-server -a 127.0.0.1 -p 7696 ,,block-server.db '&'
-++ eval '!' chop-block-server -a 127.0.0.1 -p 7696 ,,block-server.db '&'
-++ echo 'failure condition `!' chop-block-server -a 127.0.0.1 -p 7696 ,,block-server.db '&'\'' is true'
-failure condition `! chop-block-server -a 127.0.0.1 -p 7696 ,,block-server.db &' is true
-[...]
-```
+###### Motivation for this change
+Update
 
-It's almost surely due to some incompatible change in bash 4.4 but I haven't figured it out yet.
+###### Things done
 
-Also, after commit 919a1435da, build fails with
-```
-In file included from chop.c:545:0:
-class-lookup.c:115:1: error: conflicting types for 'chop_lookup_class_entry'
- chop_lookup_class_entry (register const char *str, register size_t len)
- ^
-chop.c:542:1: note: previous declaration of 'chop_lookup_class_entry' was here
- chop_lookup_class_entry (const char *str, unsigned int len);
-
-```
-
-cc @viric
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23418
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23419
+base-commit: 33e23934a7b2ff57f20fb0ff308dd92e868a82e8
