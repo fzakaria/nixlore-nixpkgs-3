@@ -1,16 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fcitx do not build because fcitx-qt5 is missing
-Date: Fri, 03 Mar 2017 00:05:40 +0000
-Message-ID: <23395.c283823329@nixpkgs.nixlore.dev>
-In-Reply-To: <23395@nixpkgs.nixlore.dev>
-References: <23395@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.4 broken (pyexpat)
+Date: Fri, 03 Mar 2017 00:07:39 +0000
+Message-ID: <23325.c283823684@nixpkgs.nixlore.dev>
+In-Reply-To: <23325@nixpkgs.nixlore.dev>
+References: <23325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23395#issuecomment-283823329
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23325#issuecomment-283823684
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sifmelcara @sib-null 
-If you need a quickfix, rebuild nixos with #23411 applied.
+also happens in python 3.6: https://github.com/NixOS/nixpkgs/issues/23406
