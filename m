@@ -1,38 +1,35 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smc: 6.3.0 -> 6.6.0
-Date: Fri, 03 Mar 2017 01:54:58 +0000
-Message-ID: <23422.patch.2c08655b6f99@nixpkgs.nixlore.dev>
-In-Reply-To: <23422@nixpkgs.nixlore.dev>
-References: <23422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fricas: 1.2.2 -> 1.3.1
+Date: Fri, 03 Mar 2017 02:02:45 +0000
+Message-ID: <23423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23422/commits/2c08655b6f992e6869a87ec5213001ac1c80ece1
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23423
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smc: Corrected src
----
- pkgs/tools/misc/smc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Motivation for this change
 
-diff --git a/pkgs/tools/misc/smc/default.nix b/pkgs/tools/misc/smc/default.nix
-index c7c389a3733f..83c384e5ec0a 100644
---- a/pkgs/tools/misc/smc/default.nix
-+++ b/pkgs/tools/misc/smc/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, jre }:
- 
- stdenv.mkDerivation rec {
--  name = "smc-6.3.0";
-+  name = "smc-6.6.0";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/smc/smc/6_3_0/smc_6_3_0.tgz";
--    sha256 = "0arzi8kc4vycp1ccf0v87p08cdpylwhx4za2pzvp08vkfwi8zc7z";
-+    url = "mirror://sourceforge/project/smc/smc/6_6_0/smc_6_6_0.tgz";
-+    sha256 = "14lf286dslm7ymkr4my1xgjvwvqc9181mwkfr65ab49cxl0q85wz";
-   };
- 
-   # Prebuilt Java package.
+FriCAS has been updated, and the older version has not built on Hydra in some time.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23423
+base-commit: 3f116702cc1242e34d008a8f1793e6f542e79472
