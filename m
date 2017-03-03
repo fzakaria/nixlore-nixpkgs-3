@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] guitarix: webkitgtk2 -> webkitgtk
-Date: Fri, 03 Mar 2017 16:19:32 +0000
-Message-ID: <23390.c283998089@nixpkgs.nixlore.dev>
+Date: Fri, 03 Mar 2017 16:20:12 +0000
+Message-ID: <23390.c283998280@nixpkgs.nixlore.dev>
 In-Reply-To: <23390@nixpkgs.nixlore.dev>
 References: <23390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390#issuecomment-283998089
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23390#issuecomment-283998280
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat OK, building without webkit now.
+Sigh ... I will revert this then.
