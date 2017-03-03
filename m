@@ -1,15 +1,15 @@
-From: "husnoo" <husnoo@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluez also install gatttool
-Date: Fri, 03 Mar 2017 07:56:16 +0000
-Message-ID: <23220.c283889771@nixpkgs.nixlore.dev>
-In-Reply-To: <23220@nixpkgs.nixlore.dev>
-References: <23220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docopt.cpp: init at 0.6.2
+Date: Fri, 03 Mar 2017 07:58:47 +0000
+Message-ID: <23400.c283890143@nixpkgs.nixlore.dev>
+In-Reply-To: <23400@nixpkgs.nixlore.dev>
+References: <23400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23220#issuecomment-283889771
-X-GitHub-Login: husnoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23400#issuecomment-283890143
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, i got the impression that git would stick the pull request to the commits at the time of the request, and further work would not be included? I have the branch so I can do my own stuff with nixpkgs... I didn't realise it would add it to this ticket.
+@ndowens: Thanks for the review. I removed the stdenv.lib redundancy and made both cmake and python (which is used only for the unit tests) compile time dependencies.
