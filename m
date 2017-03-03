@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate-common: update 1.16 -> 1.17
-Date: Fri, 03 Mar 2017 03:41:24 +0000
-Message-ID: <23429.c283857089@nixpkgs.nixlore.dev>
-In-Reply-To: <23429@nixpkgs.nixlore.dev>
-References: <23429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libchop: fix package
+Date: Fri, 03 Mar 2017 03:59:49 +0000
+Message-ID: <23430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23429#issuecomment-283857089
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23430
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clemensmanert, thanks for your PR! By analyzing the history of the files in this pull request, we identified @romildo to be a potential reviewer.
+###### Motivation for this change
+See #23418 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change (none)
+- [x] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23430
+base-commit: 3f116702cc1242e34d008a8f1793e6f542e79472
