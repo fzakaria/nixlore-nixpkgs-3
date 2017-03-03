@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libchop: fix package
-Date: Fri, 03 Mar 2017 03:59:52 +0000
-Message-ID: <23430.c283859280@nixpkgs.nixlore.dev>
-In-Reply-To: <23430@nixpkgs.nixlore.dev>
-References: <23430@nixpkgs.nixlore.dev>
+Subject: Re: libchop build failing
+Date: Fri, 03 Mar 2017 04:01:23 +0000
+Message-ID: <23418.c283859471@nixpkgs.nixlore.dev>
+In-Reply-To: <23418@nixpkgs.nixlore.dev>
+References: <23418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23430#issuecomment-283859280
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23418#issuecomment-283859471
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @edolstra and @7c6f434c to be potential reviewers.
+I patched it to work with gperf 3.1 and temporarily disabled the tests failing. Still no idea why.
