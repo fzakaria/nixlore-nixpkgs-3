@@ -1,40 +1,46 @@
 From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] pebble-sdk: Use fetchPypi for libpebble2.
-Date: Fri, 03 Mar 2017 14:19:20 +0000
-Message-ID: <23445.patch.11d01aae6628@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pyqrcode: Fix license and use fetchPypi.
+Date: Fri, 03 Mar 2017 14:19:21 +0000
+Message-ID: <23445.patch.6329b421693c@nixpkgs.nixlore.dev>
 In-Reply-To: <23445@nixpkgs.nixlore.dev>
 References: <23445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445/commits/11d01aae6628516f985b8eb89d53323e55bedfee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445/commits/6329b421693cfe07df03a9d311c4748d3292ccf1
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR comment, c0bw3b.
 ---
- pkgs/development/mobile/pebblesdk/pebble-libs.nix | 10 ++++++----
+ pkgs/top-level/python-packages.nix | 10 ++++++----
  1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/mobile/pebblesdk/pebble-libs.nix b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-index e6ea05e49ec4..8826e0abdb57 100644
---- a/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-+++ b/pkgs/development/mobile/pebblesdk/pebble-libs.nix
-@@ -1,10 +1,12 @@
- { pkgs, python27Packages }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c1d083babf5f..f1c299afb26a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18363,17 +18363,19 @@ in {
+     in if isPy3k then py3 else py2;
  
- rec {
--  libpebble2 = python27Packages.buildPythonPackage {
--    name = "libpebble2-0.0.26";
--    src = pkgs.fetchurl {
--      url = "https://pypi.python.org/packages/17/1c/0625cca1b3ef9e0c0b9cc2ab5bb5e496e0e43fd3d4f72d1b011158f81346/libpebble2-0.0.26.tar.gz";
-+  libpebble2 = python27Packages.buildPythonPackage rec {
+   pyqrcode = buildPythonPackage rec {
+-    name = "PyQRCode-1.2.1";
 +    name = "${pname}-${version}";
-+    pname = "libpebble2";
-+    version = "0.0.26";
-+    src = python27Packages.fetchPypi {
++    pname = "PyQRCode";
++    version = "1.2.1";
+ 
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/P/PyQRCode/${name}.tar.gz";
++    src = fetchPypi {
 +      inherit pname version;
-       sha256 = "16n69xxma7k8mhl8birdwa0fsqvf902g08s80mjb477s4dcxrvaz";
+       sha256 = "1m9ln8k9v7dfbh1i81225hx5mdsh8mpf9g7r4wpbfmiyfcs7dgzx";
      };
+ 
+     meta = {
+       description = "A QR code generator written purely in Python with SVG, EPS, PNG and terminal output";
+       home = "https://pypi.python.org/pypi/PyQRCode/";
+-      license = licenses.bsd;
++      license = "bsd";
+     };
+   };
  
