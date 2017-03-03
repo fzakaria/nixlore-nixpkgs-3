@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Python: deterministic interpreters
-Date: Fri, 03 Mar 2017 07:33:29 +0000
-Message-ID: <22585.c283886175@nixpkgs.nixlore.dev>
-In-Reply-To: <22585@nixpkgs.nixlore.dev>
-References: <22585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Replacing modules
+Date: Fri, 03 Mar 2017 11:44:39 +0000
+Message-ID: <22764.c283933990@nixpkgs.nixlore.dev>
+In-Reply-To: <22764@nixpkgs.nixlore.dev>
+References: <22764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22585#issuecomment-283886175
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22764#issuecomment-283933990
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the 17.03 commit: bee78540.  I don't know why GitHub doesn't display a mention on this PR &ndash; I think it does, normally.
+Reverted by commit fcec3e1c72ad7ac7eaacd00c8fc87dc04696fdb0
