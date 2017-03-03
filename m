@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx: fix fcitx-qt5 attribute path
-Date: Fri, 03 Mar 2017 00:03:07 +0000
-Message-ID: <23411.c283822865@nixpkgs.nixlore.dev>
-In-Reply-To: <23411@nixpkgs.nixlore.dev>
-References: <23411@nixpkgs.nixlore.dev>
+Subject: Re: fcitx do not build because fcitx-qt5 is missing
+Date: Fri, 03 Mar 2017 00:05:40 +0000
+Message-ID: <23395.c283823329@nixpkgs.nixlore.dev>
+In-Reply-To: <23395@nixpkgs.nixlore.dev>
+References: <23395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23411#issuecomment-283822865
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23395#issuecomment-283823329
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ericsagnes, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cdepillabout and @abbradar to be potential reviewers.
+@sifmelcara @sib-null 
+If you need a quickfix, rebuild nixos with #23411 applied.
