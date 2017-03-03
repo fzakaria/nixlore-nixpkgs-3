@@ -1,15 +1,19 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdenlive is marked broken
-Date: Fri, 03 Mar 2017 13:34:20 +0000
-Message-ID: <23399.c283953731@nixpkgs.nixlore.dev>
-In-Reply-To: <23399@nixpkgs.nixlore.dev>
-References: <23399@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pylint 1.6.5
+Date: Fri, 03 Mar 2017 13:49:33 +0000
+Message-ID: <23444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23399#issuecomment-283953731
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23444
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why does it use `phonon-backend-vlc`? If at all possible, it should use `phonon-backend-gstreamer`. They should be completely interchangable.
+- updates pylint and astroid dependency
+- tested on darwin
+- tested on nixos
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23444
+base-commit: fb40889ddb62a9d138610e246d8d693122d5ac2e
