@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite3_analyzer: 3.8.10.1 -> 3.17.0
-Date: Sat, 04 Mar 2017 11:18:58 +0000
-Message-ID: <23479.c284145284@nixpkgs.nixlore.dev>
-In-Reply-To: <23479@nixpkgs.nixlore.dev>
-References: <23479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite: 3.16.2 -> 3.17.0
+Date: Sat, 04 Mar 2017 11:21:01 +0000
+Message-ID: <23480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23479#issuecomment-284145284
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23480
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mimadrid, thanks for your PR! By analyzing the history of the files in this pull request, we identified @pesterhazy and @Phreedom to be potential reviewers.
+###### Motivation for this change
+
+Update sqlite3 to the last version in staging branch
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23480
+base-commit: da3467003341d400985ba0a7f809c866dbffbb11
