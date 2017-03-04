@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gparted: 0.26.1 -> 0.28.1
-Date: Sat, 04 Mar 2017 11:13:46 +0000
-Message-ID: <23477.c284145060@nixpkgs.nixlore.dev>
-In-Reply-To: <23477@nixpkgs.nixlore.dev>
-References: <23477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shotwell: 0.25.5 -> 0.25.90
+Date: Sat, 04 Mar 2017 11:14:58 +0000
+Message-ID: <23478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23477#issuecomment-284145060
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23478
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mimadrid, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @nckx and @MarcWeber to be potential reviewers.
+###### Motivation for this change
+
+Update shotwell to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23478
+base-commit: 6c08b145ab91ec03a510ebea3e35a137e84343f9
