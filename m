@@ -1,40 +1,40 @@
 From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] eclipse: don't use webkitgtk2, fix dependency passing
-Date: Sat, 04 Mar 2017 20:06:05 +0000
-Message-ID: <23501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] eclipse: import builder instead of callPackage
+Date: Sat, 04 Mar 2017 20:06:06 +0000
+Message-ID: <23501.patch.ee057b6c1863@nixpkgs.nixlore.dev>
+In-Reply-To: <23501@nixpkgs.nixlore.dev>
+References: <23501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23501/commits/ee057b6c1863a4af656ff4698c939de2473f2564
 X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Made eclipse 'import' the builder instead of using 'callPackage' so it uses the dependencies it is passed.
-Told eclipse to not use webkitgtk2 by default.
-
-This fixes the issue of eclipse trying to use webkitgtk2 and failing because it has vulnerabilities.
-
-This should be ported to 17.03
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Switched from callPackage to import so that dependencies are passed instead of being grabbed from pkgs.
 ---
+ pkgs/applications/editors/eclipse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23501
-base-commit: 9aed6ccb4b2ee16b898973572e4b6ed7d56ddfe0
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index d9d731f3835f..0dc8f6983df3 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchurl, makeDesktopItem, makeWrapper
+ , freetype, fontconfig, libX11, libXext, libXrender, zlib
+-, glib, libXtst, jdk
++, glib, gtk2, libXtst, jdk
+ , webkitgtk2 ? null  # for internal web browser
+ , buildEnv, writeText, runCommand
+ , callPackage
+@@ -10,7 +10,7 @@ assert stdenv ? glibc;
+ 
+ rec {
+ 
+-  buildEclipse = callPackage ./build-eclipse.nix { };
++  buildEclipse = import ./build-eclipse.nix { inherit stdenv makeDesktopItem freetype fontconfig libX11 libXrender zlib jdk glib gtk2 libXtst webkitgtk2 makeWrapper; };
+ 
+   ### Eclipse CPP
+ 
