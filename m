@@ -1,32 +1,38 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eclipse: Do not use webkitgtk2 by default
-Date: Sat, 04 Mar 2017 20:06:07 +0000
-Message-ID: <23501.patch.e4f9a76dfd2c@nixpkgs.nixlore.dev>
-In-Reply-To: <23501@nixpkgs.nixlore.dev>
-References: <23501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ustr: Remove unhelpful 'buildTargets' value.
+Date: Sat, 04 Mar 2017 20:07:36 +0000
+Message-ID: <23502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23501/commits/e4f9a76dfd2cb5cfb68e42a1b7b6abe743d17667
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23502
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tell callPackage not not include webkitgtk2 due to the fact that it has multiple vulnerabilities.
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+mkDerivation doesn't do anything with this,
+and while it does become an environment variable
+AFAICT that was never the intention and isn't helpful here.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0fdaf8e4d108..b4d3a852d579 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13110,7 +13110,7 @@ with pkgs;
- 
-   eaglemode = callPackage ../applications/misc/eaglemode { };
- 
--  eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse { });
-+  eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse { webkitgtk2 = null; });
- 
-   ecs-agent = callPackage ../applications/virtualization/ecs-agent { };
- 
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23502
+base-commit: 9aed6ccb4b2ee16b898973572e4b6ed7d56ddfe0
