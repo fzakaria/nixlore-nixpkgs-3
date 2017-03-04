@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beast: mark as broken
-Date: Sat, 04 Mar 2017 19:00:11 +0000
-Message-ID: <23449.c284173057@nixpkgs.nixlore.dev>
-In-Reply-To: <23449@nixpkgs.nixlore.dev>
-References: <23449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: enable darwin build
+Date: Sat, 04 Mar 2017 19:07:54 +0000
+Message-ID: <23393.c284173595@nixpkgs.nixlore.dev>
+In-Reply-To: <23393@nixpkgs.nixlore.dev>
+References: <23393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23449#issuecomment-284173057
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#issuecomment-284173595
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have made some progress: after 4 patches it builds but doesn't install.
-https://github.com/rnhmjoj/nixpkgs/commit/8fbd08c19ea2c057e4b1f9f5f28d5af283b8c8c6
+I mean if you looked at building it from source.
