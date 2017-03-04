@@ -1,27 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undmg: 1.0.2 -> 1.0.3
-Date: Sat, 04 Mar 2017 09:54:18 +0000
-Message-ID: <23462.rc104284802@nixpkgs.nixlore.dev>
-In-Reply-To: <23462.patch.d12df18235ce@nixpkgs.nixlore.dev>
-References: <23462@nixpkgs.nixlore.dev> <23462.patch.d12df18235ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corebird: missing dependencies (glib_networking)
+Date: Sat, 04 Mar 2017 10:22:15 +0000
+Message-ID: <23476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23462#discussion_r104284802
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23476
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/undmg/default.nix b/pkgs/tools/archivers/undmg/default.nix
-> @@ -1,27 +1,27 @@
-> [...]
-> -  meta = {
-> +  meta = with stdenv.lib; {
->      homepage = https://github.com/matthewbauer/undmg;
->      description = "Extract a DMG file";
-> -    license = stdenv.lib.licenses.gpl3;
-> -    platforms = stdenv.lib.platforms.all;
-> +    license = licenses.gpl3;
-> +    platforms = platforms.all;
+###### Motivation for this change
+Corebird has a missing dependencies which leads to `TLS/SSL support not available; install glib-networking` error messages.
 
-You can add me to the maintainers, and perhaps also @matthewbauer since it's his package.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23476
+base-commit: fe0ef5538428b4c30cd7151431ac2903a489b68f
