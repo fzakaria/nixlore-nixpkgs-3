@@ -1,35 +1,36 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-sip: 4.18.1 -> 4.19.1
-Date: Sat, 04 Mar 2017 13:07:12 +0000
-Message-ID: <23484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-sip: 4.18.1 -> 4.19.1
+Date: Sat, 04 Mar 2017 13:07:13 +0000
+Message-ID: <23484.patch.a6e2137d0afd@nixpkgs.nixlore.dev>
+In-Reply-To: <23484@nixpkgs.nixlore.dev>
+References: <23484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23484/commits/a6e2137d0afddb763382466e265e9c4b162ccbac
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update qutebrowser dependencies for https://github.com/NixOS/nixpkgs/pull/23244
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23484
-base-commit: 7a9881de6196ffe3f1e31d85d98be53672b93508
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index e44f92ab013d..99d3c89e1f9d 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -1,11 +1,11 @@
+ { lib, fetchurl, mkPythonDerivation, python, isPyPy }:
+ 
+ if isPyPy then throw "sip not supported for interpreter ${python.executable}" else mkPythonDerivation rec {
+-  name = "sip-4.18.1";
++  name = "sip-4.19.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/pyqt/sip/${name}/${name}.tar.gz";
+-    sha256 = "1452zy3g0qv4fpd9c0y4gq437kn0xf7bbfniibv5n43zpwnpmklv";
++    sha256 = "501852b8325349031b769d1c03d6eab04f7b9b97f790ec79f3d3d04bf065d83e";
+   };
+ 
+   configurePhase = ''
