@@ -1,22 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] jekyll: 3.0.1 -> 3.4.1
-Date: Sat, 04 Mar 2017 01:24:40 +0000
-Message-ID: <23471.c284114462@nixpkgs.nixlore.dev>
-In-Reply-To: <23471@nixpkgs.nixlore.dev>
-References: <23471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frostwire: 6.0.0 -> 6.4.5
+Date: Sat, 04 Mar 2017 02:00:43 +0000
+Message-ID: <23472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23471#issuecomment-284114462
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23472
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I guess, this is broken:
-```
-$ nix-shell -p jekyll --command "jekyll new test"  
-Running bundle install in /private/tmp/test... 
-  Bundler: There was an error while trying to write to
-  Bundler: `/nix/store/l67429rhvrmr7c4c1msb7s8zjq4fx7ad-gemfile-and-lockfile/.bundle/config`.
-  Bundler: It is likely that you need to grant write permissions for that path.
-```
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23472
+base-commit: 2552b034ab29a8c9e030c23e74be2ae9fcd3b481
