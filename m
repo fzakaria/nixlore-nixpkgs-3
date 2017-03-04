@@ -1,15 +1,21 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Qt 5.8 and Plasma 5.9
-Date: Sat, 04 Mar 2017 21:10:57 +0000
-Message-ID: <23446.merged.1488661857@nixpkgs.nixlore.dev>
-In-Reply-To: <23446@nixpkgs.nixlore.dev>
-References: <23446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] VIM: module
+Date: Sat, 04 Mar 2017 22:48:13 +0000
+Message-ID: <23089.c284190448@nixpkgs.nixlore.dev>
+In-Reply-To: <23089@nixpkgs.nixlore.dev>
+References: <23089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23446
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23089#issuecomment-284190448
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5e9a356e30e3820a44a36fdeed3560fe87e8b8c2.
+I have nothing against you personally. And PR are a way of learning too,
+so keep going, propose changes in anything you like, no problem with
+that.
+
+It's just maintainers need to have a right to reject stuff. And this
+module happens to be a good example that slipped through review but
+needs to be rejected IMO.
