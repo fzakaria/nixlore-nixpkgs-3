@@ -1,20 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qutebrowser: 0.9.1 -> 0.10.0 [WIP]
-Date: Sat, 04 Mar 2017 13:26:11 +0000
-Message-ID: <23244.c284151384@nixpkgs.nixlore.dev>
-In-Reply-To: <23244@nixpkgs.nixlore.dev>
-References: <23244@nixpkgs.nixlore.dev>
+Subject: Re: Can we make it easier to make a derivation with no source?
+Date: Sat, 04 Mar 2017 13:38:24 +0000
+Message-ID: <23099.c284151952@nixpkgs.nixlore.dev>
+In-Reply-To: <23099@nixpkgs.nixlore.dev>
+References: <23099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23244#issuecomment-284151384
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23099#issuecomment-284151952
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've separated updating the dependencies to two different pull requests:
-* https://github.com/NixOS/nixpkgs/pull/23485
-* https://github.com/NixOS/nixpkgs/pull/23485
-
-I'll update this one when they get merged.
-Yes, it still segfaults on exit.
+I think the question has been answered so I am closing this.
