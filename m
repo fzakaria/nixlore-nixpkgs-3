@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages installing absolute paths to $out/lib/python-xxx/site-packages
-Date: Sat, 04 Mar 2017 07:27:26 +0000
-Message-ID: <23438.c284134324@nixpkgs.nixlore.dev>
-In-Reply-To: <23438@nixpkgs.nixlore.dev>
-References: <23438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: enable darwin build
+Date: Sat, 04 Mar 2017 07:54:13 +0000
+Message-ID: <23393.rc104282626@nixpkgs.nixlore.dev>
+In-Reply-To: <23393.rc104266605@nixpkgs.nixlore.dev>
+References: <23393@nixpkgs.nixlore.dev> <23393.rc104266605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23438#issuecomment-284134324
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#discussion_r104282626
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be "bad" if we fix `sys.real_prefix` to return the same value as `sys.prefix`? Of course, that would "break" the test these packages use to determine whether they'e in a `virtualenv`. Note that `sys.real_prefix` was removed in Python 3.x
+> diff --git a/pkgs/development/tools/analysis/valgrind/default.nix b/pkgs/development/tools/analysis/valgrind/default.nix
+> @@ -14,10 +14,14 @@ stdenv.mkDerivation rec {
+>  
+>    # Perl is needed for `cg_annotate'.
+>    # GDB is needed to provide a sane default for `--db-command'.
+> -  buildInputs = [ perl ] ++ stdenv.lib.optional (!stdenv.isDarwin) gdb;
+> +  buildInputs = [ perl gdb ]  ++ stdenv.lib.optional (stdenv.isDarwin) [ mig dsymutil ];
+> +
+> +  __impureHostDeps = stdenv.lib.optional (stdenv.isDarwin) [ mig dsymutil ];
+
+Oh i understood it as the list of impure dependencies of the valgrind package.
