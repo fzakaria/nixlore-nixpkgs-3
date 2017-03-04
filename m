@@ -1,24 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx: fix fcitx-qt5 attribute path
-Date: Sat, 04 Mar 2017 00:13:14 +0000
-Message-ID: <23411.c284105886@nixpkgs.nixlore.dev>
-In-Reply-To: <23411@nixpkgs.nixlore.dev>
-References: <23411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] darwin.Libsystem: export i386 symbols
+Date: Sat, 04 Mar 2017 00:49:27 +0000
+Message-ID: <23432.c284110521@nixpkgs.nixlore.dev>
+In-Reply-To: <23432@nixpkgs.nixlore.dev>
+References: <23432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23411#issuecomment-284105886
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23432#issuecomment-284110521
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel Thanks for looking into this!
+@copumpkin Oh, I'm with you on this. But wine seems to need that (Windows had 32-bit for couple of decades) and some legacy software may require that too. This change probably shouldn't bloat things too much (extra bloat might happen in clang as it seems to cleverly detect universal libSystem and builds an i386 runtime as well).
 
-> Does fcitx-qt5 provide any shared objects besides a plugin?
-
-As far as I know it is only a plugin.
-But, I remember there was an incompatibility with Qt 5.5 applications as pointed in https://github.com/NixOS/nixpkgs/issues/15569#issuecomment-220589183 that motivated the move of `fcitx-qt5` in `qt5LibsFun`.
-
-> If not, it should be moved out of libsForQt5 into the top level because it only needs to be built with the latest Qt version.
-
-I have not followed the recent changes of the Qt structure in nixpkgs, but will that ensure that #15569 like incompatibilities will not happen anymore?
+@LnL7 win32 seem to need 32 bit wine libraries to be natively called from 32 bit windows software, I don't know details, though. About your second point: I had exactly the same question about x86_64 symbols that were already there ;) In my commit I add gen_symb_lists.sh script, which I used to generate the i386 symbols. But it also generates x86_64 symbols and when I run it on my 10.11.6 system, it suggests that a few more can be added there.
