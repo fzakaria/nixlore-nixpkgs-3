@@ -1,15 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.wrapPython: fix for paths with spaces
-Date: Sat, 04 Mar 2017 14:23:22 +0000
-Message-ID: <22962.c284154410@nixpkgs.nixlore.dev>
-In-Reply-To: <22962@nixpkgs.nixlore.dev>
-References: <22962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshot-qt: 2.1.0 -> 2.2.0
+Date: Sat, 04 Mar 2017 16:35:35 +0000
+Message-ID: <22710.rc104291536@nixpkgs.nixlore.dev>
+In-Reply-To: <22710.rc102152678@nixpkgs.nixlore.dev>
+References: <22710@nixpkgs.nixlore.dev> <22710.rc102152678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22962#issuecomment-284154410
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22710#discussion_r104291536
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's because we don't quote paths in `makeWrapper`, which previously was hidden by a bug there. I'll try a change but this is a mass rebuild and it'll be a long time till I can confirm if that fixes Blink.
+> diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+> @@ -1,29 +1,26 @@
+> [...]
+>      repo = "openshot-qt";
+>      rev = "v${version}";
+> -    sha256 = "1cyr5m1n6qcb9bzkhh3v6ka91a6x9c50dl5j0ilrc8vj0mb43g8c";
+> +    sha256 = "0dg4fkkci1rz49yrdd4fa1whv10c1pgm3cl4i49452ckqa7qg037";
+>    };
+>  
+> -  buildInputs = [doxygen python3Packages.python makeWrapper ffmpeg];
+> +  buildInputs = [ doxygen python3Packages.python ffmpeg makeWrapper ];
+
+OK, I will do it now! (Sorry by the delay...)
