@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellSrc2nix: Change sha arg when sha256 is null.
-Date: Sat, 04 Mar 2017 18:48:26 +0000
-Message-ID: <23495.merged.1488653306@nixpkgs.nixlore.dev>
-In-Reply-To: <23495@nixpkgs.nixlore.dev>
-References: <23495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use default OCaml compiler for Coq 8.4 and change default Coq to 8.6
+Date: Sat, 04 Mar 2017 19:23:53 +0000
+Message-ID: <23490.c284174650@nixpkgs.nixlore.dev>
+In-Reply-To: <23490@nixpkgs.nixlore.dev>
+References: <23490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23495
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23490#issuecomment-284174650
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9aed6ccb4b2ee16b898973572e4b6ed7d56ddfe0.
+For Coq 8.4, I think it is better to actually pin the OCaml version (to 4.02), as it does not work with more recent ones.
