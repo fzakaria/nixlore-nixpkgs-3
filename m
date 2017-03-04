@@ -1,29 +1,16 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: My DNS setup no longer works.
-Date: Sat, 04 Mar 2017 13:16:12 +0000
-Message-ID: <23431.c284150920@nixpkgs.nixlore.dev>
-In-Reply-To: <23431@nixpkgs.nixlore.dev>
-References: <23431@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.03
+Date: Sat, 04 Mar 2017 13:16:32 +0000
+Message-ID: <23253.c284150932@nixpkgs.nixlore.dev>
+In-Reply-To: <23253@nixpkgs.nixlore.dev>
+References: <23253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23431#issuecomment-284150920
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-284150932
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how rude
-
-On Sat, 4 Mar 2017 at 22:11 cleverca22 <notifications@github.com> wrote:
-
-> i think apparmor is trying to prevent dnscrypt-proxy from stealing your
-> random numbers!
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/23431#issuecomment-284147673>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AB2crILz47jW0dHCiWI1eprw-wRT9ocvks5riVSugaJpZM4MR2u6>
-> .
->
+We have 280 failing Python packages in 17.03.
+https://headcounter.org/hydra/eval/352053
