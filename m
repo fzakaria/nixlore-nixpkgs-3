@@ -1,42 +1,54 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] proxychains: build with -ldl
-Date: Sat, 04 Mar 2017 09:05:38 +0000
-Message-ID: <23475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] proxychains: build with -ldl
+Date: Sat, 04 Mar 2017 09:05:39 +0000
+Message-ID: <23475.patch.539621f2ef5c@nixpkgs.nixlore.dev>
+In-Reply-To: <23475@nixpkgs.nixlore.dev>
+References: <23475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23475/commits/539621f2ef5c096b4fe3a3ddc17290e367c3e110
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The `configure` script provided in the release archive of proxychains is broken, which leads to errors like this:
-
-```
-[proxychains] preloading /nix/store/vq6lvswd1qq6119c96b767axilil88i7-proxychains-4.2.0/lib/libproxychains4.so
-wget: symbol lookup error: /nix/store/vq6lvswd1qq6119c96b767axilil88i7-proxychains-4.2.0/lib/libproxychains4.so: undefined symbol: dlerror
-```
-
-This patch modifies the `configure` script, adds `-ldl` to the built shared object file, and fixes the above issue.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/proxychains/add-ldl.patch | 12 ++++++++++++
+ pkgs/tools/networking/proxychains/default.nix   |  5 +----
+ 2 files changed, 13 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/tools/networking/proxychains/add-ldl.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23475
-base-commit: 843e5daebe636087c4c865810e05828677e73a22
+diff --git a/pkgs/tools/networking/proxychains/add-ldl.patch b/pkgs/tools/networking/proxychains/add-ldl.patch
+new file mode 100644
+index 000000000000..09ce68600706
+--- /dev/null
++++ b/pkgs/tools/networking/proxychains/add-ldl.patch
+@@ -0,0 +1,12 @@
++diff -Naur old-proxychains-proxychains-4.2.0/configure proxychains-proxychains-4.2.0/configure
++--- old-proxychains-proxychains-4.2.0/configure	2012-08-10 06:36:29.000000000 +0800
+++++ proxychains-proxychains-4.2.0/configure	2017-03-01 01:01:54.851866688 +0800
++@@ -101,7 +101,7 @@
++ fi
++ 
++ if islinux ; then 
++-    echo LD_SET_SONAME=-ldl
+++    echo LD_SET_SONAME=-ldl -Wl,-soname=>>config.mak
++ fi
++ 
++ if isbsd ; then 
+diff --git a/pkgs/tools/networking/proxychains/default.nix b/pkgs/tools/networking/proxychains/default.nix
+index 36d0150a49b5..689ea8e295cb 100644
+--- a/pkgs/tools/networking/proxychains/default.nix
++++ b/pkgs/tools/networking/proxychains/default.nix
+@@ -10,10 +10,7 @@ stdenv.mkDerivation rec {
+     sha256 = "015skh3z1jmm8kxbm3nkqv1w56kcvabdmcbmpwzywxr4xnh3x3pc";
+   };
+ 
+-  postPatch = ''
+-    # Temporary work-around; most likely fixed by next upstream release
+-    sed -i Makefile -e '/-lpthread/a LDFLAGS+=-ldl'
+-  '';
++  patches = [ ./add-ldl.patch ];
+ 
+   meta = {
+     description = "Proxifier for SOCKS proxies";
