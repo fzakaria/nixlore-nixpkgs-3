@@ -1,28 +1,35 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python setuptools broken, taking out a number of python packages
-Date: Sat, 04 Mar 2017 12:51:58 +0000
-Message-ID: <23483@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-sip: 4.18.1 -> 4.19.1
+Date: Sat, 04 Mar 2017 13:07:12 +0000
+Message-ID: <23484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23483
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23484
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Fails to build for lack of `pyexpat`
+Update qutebrowser dependencies for https://github.com/NixOS/nixpkgs/pull/23244
 
-### Steps to reproduce
+###### Things done
 
-[http://hydra.nixos.org/build/49592549/nixlog/1](Hydra log)
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23483
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23484
+base-commit: 7a9881de6196ffe3f1e31d85d98be53672b93508
