@@ -1,94 +1,44 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.ocsigen_start: init at 1.0.0
-Date: Sat, 04 Mar 2017 14:42:20 +0000
-Message-ID: <23487.patch.be65261b5603@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Add a setup-hook to ocamlPackages.eliom, to look for distillery templates
+Date: Sat, 04 Mar 2017 14:42:21 +0000
+Message-ID: <23487.patch.2c8670215675@nixpkgs.nixlore.dev>
 In-Reply-To: <23487@nixpkgs.nixlore.dev>
 References: <23487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23487/commits/be65261b5603c8ab38061d364c580f6bbafb01dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23487/commits/2c8670215675d2f640cbf70c65c5cdcce6e9f3ee
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocsigen-start/default.nix   | 34 +++++++++++++++++++
- .../ocsigen-start/templates-dir.patch         | 13 +++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ocsigen-start/default.nix
- create mode 100644 pkgs/development/ocaml-modules/ocsigen-start/templates-dir.patch
+ pkgs/development/ocaml-modules/eliom/default.nix   | 2 ++
+ pkgs/development/ocaml-modules/eliom/setup-hook.sh | 5 +++++
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/eliom/setup-hook.sh
 
-diff --git a/pkgs/development/ocaml-modules/ocsigen-start/default.nix b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
+diff --git a/pkgs/development/ocaml-modules/eliom/default.nix b/pkgs/development/ocaml-modules/eliom/default.nix
+index 57f3477edf6b..d21bd5977ee5 100644
+--- a/pkgs/development/ocaml-modules/eliom/default.nix
++++ b/pkgs/development/ocaml-modules/eliom/default.nix
+@@ -30,6 +30,8 @@ stdenv.mkDerivation rec
+ 
+   createFindlibDestdir = true;
+ 
++  setupHook = [ ./setup-hook.sh ];
++
+   meta = {
+     homepage = http://ocsigen.org/eliom/;
+     description = "Ocaml Framework for programming Web sites and client/server Web applications";
+diff --git a/pkgs/development/ocaml-modules/eliom/setup-hook.sh b/pkgs/development/ocaml-modules/eliom/setup-hook.sh
 new file mode 100644
-index 000000000000..13794602af4f
+index 000000000000..096d8f8bf635
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ocsigen-start/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, fetchurl, buildOcaml, ocsigen-toolkit, eliom, ocaml_pcre, pgocaml, macaque, safepass, yojson, ojquery, magick, ocsigen_deriving, ocsigen_server }:
-+
-+buildOcaml rec
-+{
-+  name = "ocsigen-start";
-+  version = "1.0.0";
-+
-+  buildInputs = [ eliom ];
-+  propagatedBuildInputs = [ pgocaml macaque safepass ocaml_pcre ocsigen-toolkit yojson ojquery ocsigen_deriving ocsigen_server magick ];
-+
-+  patches = [ ./templates-dir.patch ];
-+
-+  postPatch = ''
-+  substituteInPlace "src/os_db.ml" --replace "citext" "text"
-+  '';
-+  
-+  src = fetchurl {
-+    url = "https://github.com/ocsigen/${name}/archive/${version}.tar.gz";
-+    sha256 = "0npc2iq39ixci6ly0fssklv07zqi5cfa1adad4hm8dbzjawkqqll";
-+  };
-+
-+  createFindlibDestdir = true;
-+
-+  meta = {
-+    homepage = http://ocsigen.org/ocsigen-start;
-+    description = "Eliom application skeleton";
-+    longDescription =''
-+     An Eliom application skeleton, ready to use to build your own application with users, (pre)registration, notifications, etc.
-+      '';
-+    license = stdenv.lib.licenses.lgpl21;
-+    maintainers = [ stdenv.lib.maintainers.gal_bolle ];
-+  };
-+
++++ b/pkgs/development/ocaml-modules/eliom/setup-hook.sh
+@@ -0,0 +1,5 @@
++addOcsigenDistilleryTemplate() {
++    addToSearchPathWithCustomDelimiter : ELIOM_DISTILLERY_PATH $1/eliom-distillery-templates
 +}
-diff --git a/pkgs/development/ocaml-modules/ocsigen-start/templates-dir.patch b/pkgs/development/ocaml-modules/ocsigen-start/templates-dir.patch
-new file mode 100644
-index 000000000000..38365a26b99a
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/ocsigen-start/templates-dir.patch
-@@ -0,0 +1,13 @@
-+diff --git a/scripts/install.sh b/scripts/install.sh
-+index f88ae11..d6aae70 100755
-+--- a/scripts/install.sh
-++++ b/scripts/install.sh
-+@@ -11,9 +11,9 @@ fi
-+ 
-+ TPL_DIR=$1
-+ TPL_NAME=$2
-+-DEST0=$DESTDIR/$(eliom-distillery -dir)
-++DEST0=$out/eliom-distillery-templates
-+ DEST=$DEST0/$TPL_NAME
-+ 
-+ mkdir -p $DEST0
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f46aa3a251c7..2291a4995152 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -384,6 +384,8 @@ let
- 
-     ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
- 
-+    ocsigen-start = callPackage ../development/ocaml-modules/ocsigen-start { };
 +
-     ocsigen-toolkit = callPackage ../development/ocaml-modules/ocsigen-toolkit { };
- 
-     ojquery = callPackage ../development/ocaml-modules/ojquery { };
++envHooks+=(addOcsigenDistilleryTemplate)
