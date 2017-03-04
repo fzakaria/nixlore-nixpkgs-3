@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python packages installing absolute paths to $out/lib/python-xxx/site-packages
-Date: Sat, 04 Mar 2017 15:51:46 +0000
-Message-ID: <23438.c284159887@nixpkgs.nixlore.dev>
-In-Reply-To: <23438@nixpkgs.nixlore.dev>
-References: <23438@nixpkgs.nixlore.dev>
+Subject: Re: My DNS setup no longer works.
+Date: Sat, 04 Mar 2017 15:59:25 +0000
+Message-ID: <23431.c284160344@nixpkgs.nixlore.dev>
+In-Reply-To: <23431@nixpkgs.nixlore.dev>
+References: <23431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23438#issuecomment-284159887
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23431#issuecomment-284160344
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't seem to understand the issue here. If there are differences between wheel and non-wheel, then that is something for `wheel`, `pip` or `setuptools` to fix. If packages do something weird in their `setup.py`, then that's a bug on their side.
+@Mic92 the initial list comes with the distribution tarball. Before, I used to initialize the list from GitHub. It's a bit more robust, but also more of a hassle to maintain. I'll look into adding that back. With the auto-update it's not too bad. You can always hard-code the IP to your chosen resolver to bypass the whole thing.
