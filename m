@@ -1,15 +1,23 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: enable darwin build
-Date: Sat, 04 Mar 2017 19:07:54 +0000
-Message-ID: <23393.c284173595@nixpkgs.nixlore.dev>
-In-Reply-To: <23393@nixpkgs.nixlore.dev>
-References: <23393@nixpkgs.nixlore.dev>
+Subject: Re: Support multiple configuration files (selectable from grub)
+Date: Sat, 04 Mar 2017 19:24:47 +0000
+Message-ID: <23458.c284174704@nixpkgs.nixlore.dev>
+In-Reply-To: <23458@nixpkgs.nixlore.dev>
+References: <23458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#issuecomment-284173595
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23458#issuecomment-284174704
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I mean if you looked at building it from source.
+YES, Thanks! :+1: 
+Profiles are exactly what I need.
+
+The manual only talks very briefly about profiles and doesn't explain it's possibility's.
+
+We should add a separate section dedicated to profiles which will improve its visibility.
+
+Thanks for your help,
+Closing this issue.
