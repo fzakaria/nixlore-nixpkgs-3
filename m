@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: My DNS setup no longer works.
-Date: Sat, 04 Mar 2017 15:38:23 +0000
-Message-ID: <23431.c284158999@nixpkgs.nixlore.dev>
-In-Reply-To: <23431@nixpkgs.nixlore.dev>
-References: <23431@nixpkgs.nixlore.dev>
+Subject: Re: Python packages installing absolute paths to $out/lib/python-xxx/site-packages
+Date: Sat, 04 Mar 2017 15:46:21 +0000
+Message-ID: <23438.c284159532@nixpkgs.nixlore.dev>
+In-Reply-To: <23438@nixpkgs.nixlore.dev>
+References: <23438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23431#issuecomment-284158999
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23438#issuecomment-284159532
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently named is started through a through a point less script instead of `ExecStart`. Maybe the shell is still running, so the named process is not reaped. @joachifm where does the initial resolver list comes from, when the update already requires DNS? At some point the default dnscrypt resolver stopped working for me. So I switched to `dnscrypt-proxy.resolverName = "cs-de";`
+@FRidh I'm not even sure if there is a way to write packages such that they behave the same under wheel and non-wheel method, without explicitly checking if building a wheel.
