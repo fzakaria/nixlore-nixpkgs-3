@@ -1,35 +1,35 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vim plugins: Add vim-trailing-whitespace
-Date: Sun, 05 Mar 2017 12:35:08 +0000
-Message-ID: <23513.patch.1be31d43dd4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vim plugins: Add vim-cpp-enhanced-highlight
+Date: Sun, 05 Mar 2017 12:35:09 +0000
+Message-ID: <23513.patch.e67c208e077b@nixpkgs.nixlore.dev>
 In-Reply-To: <23513@nixpkgs.nixlore.dev>
 References: <23513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23513/commits/1be31d43dd4a2d9ef7336e3b48ddcb62b585dac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23513/commits/e67c208e077b0d6be68ce57e01cb97d5482e6a7e
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vim-plugins/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/misc/vim-plugins/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/default.nix b/pkgs/misc/vim-plugins/default.nix
-index 2686138bc930..0618b32a900e 100644
+index 0618b32a900e..6ed0096d1b0e 100644
 --- a/pkgs/misc/vim-plugins/default.nix
 +++ b/pkgs/misc/vim-plugins/default.nix
-@@ -776,6 +776,16 @@ rec {
- 
+@@ -786,6 +786,16 @@ rec {
+     dependencies = [];
    };
  
-+  vim-trailing-whitespace = buildVimPlugin {
-+    name = "vim-trailing-whitespace";
++  vim-cpp-enhanced-highlight = buildVimPlugin {
++    name = "vim-cpp-enhanced-highlight";
 +    src = fetchgit {
-+      url = "https://github.com/bronson/vim-trailing-whitespace";
-+      rev = "733fb64337b6da4a51c85a43450cd620d8b617b5";
-+      sha256 = "1469bd744lf8vk1nnw7kyq4ahpw84crp614mkpq88cs6rhvjhcyw";
++      url = "https://github.com/octol/vim-cpp-enhanced-highlight";
++      rev = "42e8b05f200a22635ac4774fa6c1efd37b0484d6";
++      sha256 = "1sjfnbbgxngq590i51pmmpkp0npkqjsafkcwwc5a4bpprlyq4kbb";
 +    };
 +    dependencies = [];
 +  };
@@ -37,12 +37,3 @@ index 2686138bc930..0618b32a900e 100644
    lightline-vim = buildVimPluginFrom2Nix { # created by nix#NixDerivation
      name = "lightline-vim-2017-02-12";
      src = fetchgit {
-@@ -1730,7 +1740,7 @@ rec {
-       sha256 = "0rl211rmnzwribzpqxfg99lsyln2x1i8ygyz8b9jy804fm5i24f3";
-     };
-     dependencies = [];
--    buildInputs = [ python3 ]; 
-+    buildInputs = [ python3 ];
-     buildPhase = ''
-       pushd ./rplugin/python3/deoplete/ujson
-       python3 setup.py build --build-base=$PWD/build --build-lib=$PWD/build
