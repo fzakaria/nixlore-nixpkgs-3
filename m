@@ -1,41 +1,31 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos doc xfce: Tabs -> spaces
-Date: Sun, 05 Mar 2017 11:54:26 +0000
-Message-ID: <23512.patch.0a18a56375fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] Wrap command in <command>
+Date: Sun, 05 Mar 2017 11:54:27 +0000
+Message-ID: <23512.patch.87f57de8e579@nixpkgs.nixlore.dev>
 In-Reply-To: <23512@nixpkgs.nixlore.dev>
 References: <23512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23512/commits/0a18a56375fbf2146b19fba7528b8d1a5bd51d44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23512/commits/87f57de8e579ed7b41096c77b1ceb2146db87f5a
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/configuration/xfce.xml | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ nixos/doc/manual/configuration/xfce.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-index 1639351e70cb..e35f6096a21e 100644
+index e35f6096a21e..21c7a85e19cc 100644
 --- a/nixos/doc/manual/configuration/xfce.xml
 +++ b/nixos/doc/manual/configuration/xfce.xml
-@@ -34,13 +34,13 @@ services.compton = {
-         Some Xfce programs are not installed automatically.
-         To install them manually (system wide), put them into your
-         <literal>environment.systemPackages</literal>.
--	</para>
-+    </para>
+@@ -84,7 +84,7 @@ services.xserver.desktopManager.xfce.enable = true;
+             Thunar and/or the desktop takes time to show up.
  
-     <para>
--		NixOS’s default <emphasis>display manager</emphasis> is SLiM.
--		(DM is the program that provides a graphical login prompt
--		 and manages the X server.)
--	   	You can, for example, select KDE’s
-+        NixOS’s default <emphasis>display manager</emphasis> is SLiM.
-+        (DM is the program that provides a graphical login prompt
-+         and manages the X server.)
-+        You can, for example, select KDE’s
-         <command>sddm</command> instead:
-         <programlisting>
- services.xserver.displayManager.sddm.enable = true;
+             Thunar will spit out this kind of message on start
+-            (look at journalctl --user -b).
++            (look at <command>journalctl --user -b</command>).
+ 
+             <programlisting>
+ Thunar:2410): GVFS-RemoteVolumeMonitor-WARNING **: remote volume monitor with dbus name org.gtk.Private.UDisks2VolumeMonitor is not supported
