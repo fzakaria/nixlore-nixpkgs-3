@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tldr: 1.2.0 -> 1.3.0
-Date: Sun, 05 Mar 2017 10:52:22 +0000
-Message-ID: <23465.r25143456@nixpkgs.nixlore.dev>
-In-Reply-To: <23465@nixpkgs.nixlore.dev>
-References: <23465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shotwell: 0.25.5 -> 0.25.90
+Date: Sun, 05 Mar 2017 10:54:22 +0000
+Message-ID: <23478.merged.1488711262@nixpkgs.nixlore.dev>
+In-Reply-To: <23478@nixpkgs.nixlore.dev>
+References: <23478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23465#pullrequestreview-25143456
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23478
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Merged into master as 199f57079ccbbe6db8e3dbe9c59112005067a9c9.
