@@ -1,25 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
-Date: Sun, 05 Mar 2017 17:52:46 +0000
-Message-ID: <23511.rc104318956@nixpkgs.nixlore.dev>
-In-Reply-To: <23511.rc104318838@nixpkgs.nixlore.dev>
-References: <23511@nixpkgs.nixlore.dev> <23511.rc104318838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
+Date: Sun, 05 Mar 2017 18:01:05 +0000
+Message-ID: <23535.rc104319156@nixpkgs.nixlore.dev>
+In-Reply-To: <23535.rc104318087@nixpkgs.nixlore.dev>
+References: <23535@nixpkgs.nixlore.dev> <23535.rc104318087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#discussion_r104318956
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104319156
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -129,6 +129,6 @@ filterExisting() {
->  wrapProgram() {
->      local prog="$1"
->      local hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-> -    mv $prog $hidden
-> -    makeWrapper $hidden $prog --argv0 '"$0"' "$@"
-> +    mv "$prog" "$hidden"
-> +    makeWrapper "$hidden" "$prog" --argv0 '$0' "$@"
+> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
+> @@ -277,33 +289,38 @@ find each of them in a different folder, and therefore we have to set `LDFLAGS`
+> [...]
+> +
+> +    src = pkgs.fetchurl {
+> +      url = "mirror://pypi/p/pyFFTW/pyFFTW-${version}.tar.gz";
+> +      sha256 = "f6bbb6afa93085409ab24885a1a3cdb8909f095a142f4d49e346f2bd1b789074";
+> +    };
+>  
+> -  buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
+> +    buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
 
-`$argv0` is already quoted now; see the line above (which you've also commented).
+One should try to avoid `with` because it can shadow other packages.
