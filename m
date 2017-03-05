@@ -1,27 +1,27 @@
-From: "rardiol" <rardiol@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tome4: 1.4.6 -> 1.4.9
-Date: Sun, 05 Mar 2017 21:48:22 +0000
-Message-ID: <23488.rc104325470@nixpkgs.nixlore.dev>
-In-Reply-To: <23488.rc104292564@nixpkgs.nixlore.dev>
-References: <23488@nixpkgs.nixlore.dev> <23488.rc104292564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unshield: 1.3 -> 1.4.2
+Date: Sun, 05 Mar 2017 21:51:02 +0000
+Message-ID: <23461.rc104325530@nixpkgs.nixlore.dev>
+In-Reply-To: <23461.rc104323764@nixpkgs.nixlore.dev>
+References: <23461@nixpkgs.nixlore.dev> <23461.rc104323764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23488#discussion_r104325470
-X-GitHub-Login: rardiol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23461#discussion_r104325530
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/tome4/default.nix b/pkgs/games/tome4/default.nix
-> @@ -1,21 +1,22 @@
+> diff --git a/pkgs/tools/archivers/unshield/default.nix b/pkgs/tools/archivers/unshield/default.nix
+> @@ -1,30 +1,23 @@
 > [...]
-> -    sed -e "s@/opt/SDL-2.0/include/SDL2@${SDL2}/include/SDL2@g" -e "s@/usr/include/GL@/run/opengl-driver/include@g" -i premake4.lua
-> +    sed -e "s@/opt/SDL-2.0/include/SDL2@${SDL2.dev}/include/SDL2@g" -e "s@/usr/include/GL@/run/opengl-driver/include@g" -i premake4.lua
->      premake4 gmake
->    '';
->    makeFlags = [ "config=release" ];
->    installPhase = ''
->      install -Dm755 t-engine $out/opt/tome4/t-engine
-> +    echo "#!/{bash}/bin/sh" >> tome4
+>  
+>    nativeBuildInputs = [ cmake ];
+>    buildInputs = [ zlib openssl ];
+>  
+>    meta = with stdenv.lib; {
+>      description = "Tool and library to extract CAB files from InstallShield installers";
+> -    homepage = https://github.com/twogood/unshield;
+> +    homepage = "https://github.com/twogood/unshield";
 
-Ok, changed to /bin/sh
+Thought it would need to be wrapped in quotes
