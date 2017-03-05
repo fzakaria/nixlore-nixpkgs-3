@@ -1,12 +1,12 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
-Date: Sun, 05 Mar 2017 11:10:16 +0000
-Message-ID: <23511.rc104310040@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2017 11:11:43 +0000
+Message-ID: <23511.rc104310063@nixpkgs.nixlore.dev>
 In-Reply-To: <23511.rc104310012@nixpkgs.nixlore.dev>
 References: <23511@nixpkgs.nixlore.dev> <23511.rc104310012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#discussion_r104310040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#discussion_r104310063
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,12 +22,10 @@ Content-Transfer-Encoding: 8bit
 > +    local original="$1"
 > +    local wrapper="$2"
 
-I suspected so because it was unquoted in most places here, but:
+Eeeeeh, but:
 ```
-[abbradar@abbradarbook:~]$ test() { local a=a b c; echo $a; }
-[abbradar@abbradarbook:~]$ test
-a
-[abbradar@abbradarbook:~]$ test() { local a="a b c"; echo $a; }
-[abbradar@abbradarbook:~]$ test
+[abbradar@abbradarbook:~]$ test() { local a=$1; echo $a; }
+[abbradar@abbradarbook:~]$ test "a b c"
 a b c
 ```
+Bash is full of wonders...
