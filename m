@@ -1,27 +1,17 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
-Date: Sun, 05 Mar 2017 19:01:57 +0000
-Message-ID: <23535.rc104320766@nixpkgs.nixlore.dev>
-In-Reply-To: <23535.rc104318076@nixpkgs.nixlore.dev>
-References: <23535@nixpkgs.nixlore.dev> <23535.rc104318076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: fix .desktop file name
+Date: Sun, 05 Mar 2017 19:02:19 +0000
+Message-ID: <23518.c284251737@nixpkgs.nixlore.dev>
+In-Reply-To: <23518@nixpkgs.nixlore.dev>
+References: <23518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104320766
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23518#issuecomment-284251737
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-> @@ -247,23 +255,27 @@ Python bindings to `libxml2` and `libxslt`. These libraries are only required
-> [...]
-> +
-> +    src = pkgs.fetchurl {
-> +      url = "mirror://pypi/l/lxml/${name}.tar.gz";
-> +      sha256 = "16a0fa97hym9ysdk3rmqz32xdjqmy4w34ld3rm3jf5viqjx65lxk";
-> +    };
->  
-> -  buildInputs = with self; [ pkgs.libxml2 pkgs.libxslt ];
-> +    buildInputs = with self; [ pkgs.libxml2 pkgs.libxslt ];
+@layus: Does work for you? After rebuilding my system with this PR, I still get the "Chromium isn't your default browser. [Set as default]" popup. I click "[Set as default]" and the message is still shown the next time I start chromium.
 
-Ok, but i suppose it is not necessary to fix everything in one go.
+I restarted my machine after doing the first "nixos-rebuild boot" with this PR, and I checked / updated all nix-env packages.
