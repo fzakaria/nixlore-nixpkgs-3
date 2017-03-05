@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttfautohint: 1.3 -> 1.6
-Date: Sun, 05 Mar 2017 11:09:34 +0000
-Message-ID: <23420.merged.1488712174@nixpkgs.nixlore.dev>
-In-Reply-To: <23420@nixpkgs.nixlore.dev>
-References: <23420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olsrd: 0.6.6.1 -> 0.9.6.1
+Date: Sun, 05 Mar 2017 11:09:37 +0000
+Message-ID: <23364.r25143705@nixpkgs.nixlore.dev>
+In-Reply-To: <23364@nixpkgs.nixlore.dev>
+References: <23364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23420
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23364#pullrequestreview-25143705
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36f27506e5796d879f5b8ccea585b5f8711300eb.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
