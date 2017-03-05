@@ -1,17 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs: allow packages to be marked insecure (this time with docs)
-Date: Sun, 05 Mar 2017 17:54:43 +0000
-Message-ID: <23130.c284247037@nixpkgs.nixlore.dev>
-In-Reply-To: <23130@nixpkgs.nixlore.dev>
-References: <23130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sha1collisiondetection: init -> unstable-2017-02-21
+Date: Sun, 05 Mar 2017 18:00:15 +0000
+Message-ID: <23114.c284247435@nixpkgs.nixlore.dev>
+In-Reply-To: <23114@nixpkgs.nixlore.dev>
+References: <23114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23130#issuecomment-284247037
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23114#issuecomment-284247435
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> e: did the user use `pkgs.foobar`? `mypkgs.foobar`?
-
-I see. But it should be ok to reference the derivation name and tell the user in a general way I think. Package names are inherently not very nice to have as references because it corrupts the idea of the  *input hash* as authority of version, instead of the arbitrary package name.
+Merged at b5bb83b273f7c019e1af2ea6358423b8bc2a6054 with some fixups.
