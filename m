@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to make services wait on network to be up? (and other sequencing problems)
-Date: Thu, 23 Feb 2017 15:10:39 +0000
-Message-ID: <13944.closed.1487862639@nixpkgs.nixlore.dev>
-In-Reply-To: <13944@nixpkgs.nixlore.dev>
-References: <13944@nixpkgs.nixlore.dev>
+Subject: Re: Developing golang in nix. Advise needed
+Date: Sun, 05 Mar 2017 10:45:15 +0000
+Message-ID: <13670.c284219745@nixpkgs.nixlore.dev>
+In-Reply-To: <13670@nixpkgs.nixlore.dev>
+References: <13670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13944
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13670#issuecomment-284219745
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+What's the current status here? Can we close this?
