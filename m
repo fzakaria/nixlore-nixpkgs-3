@@ -1,27 +1,27 @@
 From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
-Date: Sun, 05 Mar 2017 17:30:33 +0000
-Message-ID: <23535.rc104318423@nixpkgs.nixlore.dev>
-In-Reply-To: <23535.rc104318076@nixpkgs.nixlore.dev>
-References: <23535@nixpkgs.nixlore.dev> <23535.rc104318076@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2017 17:30:57 +0000
+Message-ID: <23535.rc104318429@nixpkgs.nixlore.dev>
+In-Reply-To: <23535.rc104318087@nixpkgs.nixlore.dev>
+References: <23535@nixpkgs.nixlore.dev> <23535.rc104318087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104318423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104318429
 X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-> @@ -247,23 +255,27 @@ Python bindings to `libxml2` and `libxslt`. These libraries are only required
+> @@ -277,33 +289,38 @@ find each of them in a different folder, and therefore we have to set `LDFLAGS`
 > [...]
 > +
 > +    src = pkgs.fetchurl {
-> +      url = "mirror://pypi/l/lxml/${name}.tar.gz";
-> +      sha256 = "16a0fa97hym9ysdk3rmqz32xdjqmy4w34ld3rm3jf5viqjx65lxk";
+> +      url = "mirror://pypi/p/pyFFTW/pyFFTW-${version}.tar.gz";
+> +      sha256 = "f6bbb6afa93085409ab24885a1a3cdb8909f095a142f4d49e346f2bd1b789074";
 > +    };
 >  
-> -  buildInputs = with self; [ pkgs.libxml2 pkgs.libxslt ];
-> +    buildInputs = with self; [ pkgs.libxml2 pkgs.libxslt ];
+> -  buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
+> +    buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
 
-I only reformatted the source.  What is `self`?
+Ok.
