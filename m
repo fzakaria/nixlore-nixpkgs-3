@@ -1,23 +1,34 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tldr: 1.2.0 -> 1.3.0
-Date: Sun, 05 Mar 2017 22:38:05 +0000
-Message-ID: <23465.rc104326806@nixpkgs.nixlore.dev>
-In-Reply-To: <23465.rc104323754@nixpkgs.nixlore.dev>
-References: <23465@nixpkgs.nixlore.dev> <23465.rc104323754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] s6-portable-utils: 2.0.5.3 -> 2.1.0.0
+Date: Sun, 05 Mar 2017 22:40:11 +0000
+Message-ID: <23543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23465#discussion_r104326806
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23543
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tldr/default.nix b/pkgs/tools/misc/tldr/default.nix
-> @@ -18,10 +18,10 @@ stdenv.mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "Simplified and community-driven man pages";
-> -    longDescription = ''
-> +    longDescription = "
+###### Motivation for this change
+Added gcc for darwin Support; Could not update PR #23425; Tried hard to do so, but my local branch the PR was using seems to be gone; Did a git fetch pull/#/head:branch; edited the file after checkout-ing the branch and didn't work
 
-Edited
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23543
+base-commit: c0bfcdf3a6d2bdc97524274a83febef043749107
