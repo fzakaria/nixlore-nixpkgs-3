@@ -1,15 +1,35 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python-PyQt: 5.6 -> 5.8
-Date: Sun, 05 Mar 2017 12:27:10 +0000
-Message-ID: <23485.c284224528@nixpkgs.nixlore.dev>
-In-Reply-To: <23485@nixpkgs.nixlore.dev>
-References: <23485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Add vim plugins
+Date: Sun, 05 Mar 2017 12:35:07 +0000
+Message-ID: <23513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23485#issuecomment-284224528
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23513
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why that happens or how I would fix that. Are we sure it's not caused by the wider change here: http://lists.science.uu.nl/pipermail/nix-dev/2017-February/022900.html ?
+###### Motivation for this change
+
+Some vim plugins I had in my configuration.nix, but never put into nixpkgs.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23513
+base-commit: 2fd787ddd1838eebc4ce1bdc952427daa1cb3ccb
