@@ -1,23 +1,15 @@
-From: "sorpaas" <sorpaas@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meteor: 1.2.0.1 -> 1.4.2.3
-Date: Sun, 05 Mar 2017 14:21:32 +0000
-Message-ID: <23383.rc104313839@nixpkgs.nixlore.dev>
-In-Reply-To: <23383.rc104309939@nixpkgs.nixlore.dev>
-References: <23383@nixpkgs.nixlore.dev> <23383.rc104309939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xen: modular expression
+Date: Sun, 05 Mar 2017 14:21:52 +0000
+Message-ID: <23441.c284231026@nixpkgs.nixlore.dev>
+In-Reply-To: <23441@nixpkgs.nixlore.dev>
+References: <23441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23383#discussion_r104313839
-X-GitHub-Login: sorpaas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23441#issuecomment-284231026
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/meteor/default.nix b/pkgs/servers/meteor/default.nix
-> @@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
->      for p in $(find $out/packages -name '*.node'); do
->        patchelf \
->          --set-rpath "$(patchelf --print-rpath $p):${stdenv.cc.cc.lib}/lib" \
-> -        $p
-> +        $p || true
-
-Several binaries in the new meteor tar are not patch-able. I add this so those failed binaries get ignored and the build passes.
+Superficially, this looks good. I don't know Xen, nor really understand how its pieces fit together. I just happen to have applied a lot of XSA patches to it. One concern I have is Xen 4.5 seems to be at  the end of its lifecycle. Not yet, but coming up, with 4.6 and 4.7 already out. Can this PR also update to 4.7?
