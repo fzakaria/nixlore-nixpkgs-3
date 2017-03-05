@@ -1,25 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix .sif saving inkscape
-Date: Sun, 05 Mar 2017 10:05:04 +0000
-Message-ID: <23494.r25142752@nixpkgs.nixlore.dev>
-In-Reply-To: <23494@nixpkgs.nixlore.dev>
-References: <23494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coccinelle: 1.0.0-r23 -> 1.0.6
+Date: Sun, 05 Mar 2017 10:09:46 +0000
+Message-ID: <23460.rc104308956@nixpkgs.nixlore.dev>
+In-Reply-To: <23460.patch.35a6396f8e79@nixpkgs.nixlore.dev>
+References: <23460@nixpkgs.nixlore.dev> <23460.patch.35a6396f8e79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23494#pullrequestreview-25142752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23460#discussion_r104308956
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+> @@ -1,36 +1,37 @@
+> [...]
+> -    makeWrapper
+>    ];
+>  
+> -  # TODO: is the generation of this wrapper truly/still needed?
+> -  # I don't have a non-NixOS system, so I cannot verify this, but shouldn't
+> -  # libpython know where to find its modules? (the path is for example in
+> -  # its Sys-module).
+> -  postInstall =
 
-Thanks for the PR.
-
-On the mailing list I explained how this can be fixed. This is somewhat in the right direction, but actually mixing two solutions.
-
-There are two solutions:
-1. create a wrapper that adds the Python interpreter with `set PATH` and makes the modules available with `set PYTHONPATH`.
-2. create an environment that has an interpreter with all modules in it and make it available with `set PATH`
-
-The preferred solution is 2, because using `PYTHONPATH` occasionally causes issues. Furthermore, using `prefix PYTHONPATH` should absolutely not be done; there is an issue about that on this tracker.
+that's indeed silly. Python should always be able to find its own module...
