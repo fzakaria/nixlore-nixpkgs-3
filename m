@@ -1,27 +1,31 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nodePackages.'@captainsafia/legit': init at 2.0.1
-Date: Sun, 05 Mar 2017 07:48:20 +0000
-Message-ID: <23509.patch.f66f5fd6269f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nodePackages.'@captainsafia/legit': create 'legit' as top-level alias
+Date: Sun, 05 Mar 2017 07:48:21 +0000
+Message-ID: <23509.patch.2042db8636c3@nixpkgs.nixlore.dev>
 In-Reply-To: <23509@nixpkgs.nixlore.dev>
 References: <23509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23509/commits/f66f5fd6269ff1e1b8fa539a8d5b094373c04617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23509/commits/2042db8636c3e97f1ccdff34b5f6d04d669c4af1
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../node-packages/node-packages-v4.nix        | 2079 +++++++----------
- .../node-packages/node-packages-v6.nix        | 1727 +++++++-------
- .../node-packages/node-packages.json          |    1 +
- 3 files changed, 1771 insertions(+), 2036 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[nixlore: this patch is 271286 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/node-packages/node-packages-v4.nix b/pkgs/development/node-packages/node-packages-v4.nix
-diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
-diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/f66f5fd6269ff1e1b8fa539a8d5b094373c04617.patch
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 217137c210f2..f1952f43417a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8031,6 +8031,8 @@ with pkgs;
+ 
+   lmdb = callPackage ../development/libraries/lmdb { };
+ 
++  legit = nodePackages."@captainsafia/legit";
++
+   levmar = callPackage ../development/libraries/levmar { };
+ 
+   leptonica = callPackage ../development/libraries/leptonica {
