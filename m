@@ -1,15 +1,30 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: enable darwin build
-Date: Sun, 05 Mar 2017 13:39:31 +0000
-Message-ID: <23393.c284228443@nixpkgs.nixlore.dev>
-In-Reply-To: <23393@nixpkgs.nixlore.dev>
-References: <23393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs: allow packages to be marked insecure (this time with docs)
+Date: Sun, 05 Mar 2017 14:07:09 +0000
+Message-ID: <23130.c284230095@nixpkgs.nixlore.dev>
+In-Reply-To: <23130@nixpkgs.nixlore.dev>
+References: <23130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23393#issuecomment-284228443
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23130#issuecomment-284230095
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into this when building, not sure what's going wrong https://gist.github.com/LnL7/ff1cd171129f965df382607a0df49c40
+Profpatsch <notifications@github.com> writes:
+
+> ```
+> systemPackages = [
+>   …
+>   insecurePackages.somePkg
+>   ];
+> ```
+I had considered this, and indeed implemented this method first.
+However, I couldn't come up with a way to tell the user to install it.
+Using the name of the package was an easy method.
+
+e: did the user use `pkgs.foobar`? `mypkgs.foobar`?
+`top.level.whatever.myconfig.what.am.i.doing.foobar`? Seemed tricky,
+but maybe worth doing if we can make the documentation easier to
+understand.
