@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hasklig: 0.9 -> 1.1
-Date: Sun, 05 Mar 2017 16:55:31 +0000
-Message-ID: <23531.c284242971@nixpkgs.nixlore.dev>
-In-Reply-To: <23531@nixpkgs.nixlore.dev>
-References: <23531@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
+Date: Sun, 05 Mar 2017 16:56:18 +0000
+Message-ID: <23535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23531#issuecomment-284242971
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Fix code syntax highlighting by specifying language in every code block and adding some context to Nix code blocks to make them valid expressions.  Use the same markup style for all code blocks.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23535
+base-commit: c31c11ecef2d10fff8421a54739af26a7f3a04a4
