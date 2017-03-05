@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bs1770gain: 0.4.7 -> 0.4.12
-Date: Sun, 05 Mar 2017 17:24:53 +0000
-Message-ID: <23519.r25151067@nixpkgs.nixlore.dev>
-In-Reply-To: <23519@nixpkgs.nixlore.dev>
-References: <23519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] khd: 2.0.0 -> 2.1.1
+Date: Sun, 05 Mar 2017 17:25:14 +0000
+Message-ID: <23493.r25151077@nixpkgs.nixlore.dev>
+In-Reply-To: <23493@nixpkgs.nixlore.dev>
+References: <23493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23519#pullrequestreview-25151067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23493#pullrequestreview-25151077
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
