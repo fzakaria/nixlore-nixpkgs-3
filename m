@@ -1,17 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: My DNS setup no longer works.
-Date: Sun, 05 Mar 2017 21:42:17 +0000
-Message-ID: <23431.c284265253@nixpkgs.nixlore.dev>
-In-Reply-To: <23431@nixpkgs.nixlore.dev>
-References: <23431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcron: 3.1.2 -> 3.2.1
+Date: Sun, 05 Mar 2017 21:42:38 +0000
+Message-ID: <23320.closed.1488750158@nixpkgs.nixlore.dev>
+In-Reply-To: <23320@nixpkgs.nixlore.dev>
+References: <23320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23431#issuecomment-284265253
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23320
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 that shell script should have been blocking on waitpid(), and should have quit when named died, but all of the evidence i gathered showed it was just hung at the time
-
-something felt very wrong, but i couldn't track down any obvious cause
+Closed without merging.
