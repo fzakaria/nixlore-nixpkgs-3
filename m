@@ -1,23 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "husnoo" <husnoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tldr: 1.2.0 -> 1.3.0
-Date: Sun, 05 Mar 2017 20:50:36 +0000
-Message-ID: <23465.rc104324020@nixpkgs.nixlore.dev>
-In-Reply-To: <23465.rc104323754@nixpkgs.nixlore.dev>
-References: <23465@nixpkgs.nixlore.dev> <23465.rc104323754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bluez: also install gatttools
+Date: Sun, 05 Mar 2017 21:02:51 +0000
+Message-ID: <23540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23465#discussion_r104324020
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23540
+X-GitHub-Login: husnoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/tldr/default.nix b/pkgs/tools/misc/tldr/default.nix
-> @@ -18,10 +18,10 @@ stdenv.mkDerivation rec {
->  
->    meta = with stdenv.lib; {
->      description = "Simplified and community-driven man pages";
-> -    longDescription = ''
-> +    longDescription = "
+###### Motivation for this change
 
-Note that it makes the indentation remain in the string...
+third attempt. sorry I don't know how to github.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23540
+base-commit: 64138b3334e3a169757777d5167ce932965e9af3
