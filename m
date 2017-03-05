@@ -1,15 +1,15 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nitpick: Init at 1.1
-Date: Sun, 05 Mar 2017 21:03:35 +0000
-Message-ID: <23389.c284262446@nixpkgs.nixlore.dev>
-In-Reply-To: <23389@nixpkgs.nixlore.dev>
-References: <23389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guitarix: remove webkit, add compile flags
+Date: Sun, 05 Mar 2017 21:16:18 +0000
+Message-ID: <23455.c284263396@nixpkgs.nixlore.dev>
+In-Reply-To: <23455@nixpkgs.nixlore.dev>
+References: <23455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23389#issuecomment-284262446
-X-GitHub-Login: gkleen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23455#issuecomment-284263396
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, I just noticed the `other` format; using `buildPythonPackage`, now
+@vcunat idk why, but this is what the author of guitarix recommends.
