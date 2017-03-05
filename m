@@ -1,15 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mikael-andersson" <mikael-andersson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] rust: add update script
-Date: Sun, 05 Mar 2017 09:11:17 +0000
-Message-ID: <21922.c284215282@nixpkgs.nixlore.dev>
-In-Reply-To: <21922@nixpkgs.nixlore.dev>
-References: <21922@nixpkgs.nixlore.dev>
+Subject: Re: Proper way of creating a hook for network devices?
+Date: Sun, 05 Mar 2017 16:07:56 +0000
+Message-ID: <21920.c284239758@nixpkgs.nixlore.dev>
+In-Reply-To: <21920@nixpkgs.nixlore.dev>
+References: <21920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21922#issuecomment-284215282
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21920#issuecomment-284239758
+X-GitHub-Login: mikael-andersson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp and others, see https://github.com/NixOS/nixpkgs/pull/23510
+Hi,
+
+It would be great if you could answer my question, thanks.
+
+Kind regards,
+
+Mikael
