@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r-modules: fix and use nix-shell --pure to generate package lists [wip]
-Date: Mon, 27 Feb 2017 13:06:23 +0000
-Message-ID: <19531.closed.1488200783@nixpkgs.nixlore.dev>
-In-Reply-To: <19531@nixpkgs.nixlore.dev>
-References: <19531@nixpkgs.nixlore.dev>
+Subject: Re: Updating EC2 instances form 16.03 to 16.09 Breaks Booting
+Date: Sun, 05 Mar 2017 19:27:53 +0000
+Message-ID: <19412.closed.1488742073@nixpkgs.nixlore.dev>
+In-Reply-To: <19412@nixpkgs.nixlore.dev>
+References: <19412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19531
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19412
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
