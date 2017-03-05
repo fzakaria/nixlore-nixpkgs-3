@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] khd: 2.0.0 -> 2.1.1
-Date: Sun, 05 Mar 2017 17:25:14 +0000
-Message-ID: <23493.r25151077@nixpkgs.nixlore.dev>
-In-Reply-To: <23493@nixpkgs.nixlore.dev>
-References: <23493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
+Date: Sun, 05 Mar 2017 17:30:33 +0000
+Message-ID: <23535.rc104318423@nixpkgs.nixlore.dev>
+In-Reply-To: <23535.rc104318076@nixpkgs.nixlore.dev>
+References: <23535@nixpkgs.nixlore.dev> <23535.rc104318076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23493#pullrequestreview-25151077
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104318423
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
+> @@ -247,23 +255,27 @@ Python bindings to `libxml2` and `libxslt`. These libraries are only required
+> [...]
+> +
+> +    src = pkgs.fetchurl {
+> +      url = "mirror://pypi/l/lxml/${name}.tar.gz";
+> +      sha256 = "16a0fa97hym9ysdk3rmqz32xdjqmy4w34ld3rm3jf5viqjx65lxk";
+> +    };
+>  
+> -  buildInputs = with self; [ pkgs.libxml2 pkgs.libxslt ];
+> +    buildInputs = with self; [ pkgs.libxml2 pkgs.libxslt ];
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+I only reformatted the source.  What is `self`?
