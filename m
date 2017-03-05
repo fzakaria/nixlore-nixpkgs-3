@@ -1,27 +1,25 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
-Date: Sun, 05 Mar 2017 17:40:29 +0000
-Message-ID: <23535.rc104318627@nixpkgs.nixlore.dev>
-In-Reply-To: <23535.rc104318248@nixpkgs.nixlore.dev>
-References: <23535@nixpkgs.nixlore.dev> <23535.rc104318248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
+Date: Sun, 05 Mar 2017 17:48:30 +0000
+Message-ID: <23511.rc104318838@nixpkgs.nixlore.dev>
+In-Reply-To: <23511.patch.47af8cee5192@nixpkgs.nixlore.dev>
+References: <23511@nixpkgs.nixlore.dev> <23511.patch.47af8cee5192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104318627
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#discussion_r104318838
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-> @@ -775,32 +813,32 @@ This is because files are included that depend on items in the Nix store which h
-> [...]
->  
->  If you get the following error:
-> -
-> -    could not create '/nix/store/6l1bvljpy8gazlsw2aw9skwwp4pmvyxw-python-2.7.8/etc':
-> -    Permission denied
-> -
-> -This is a [known bug](https://github.com/pypa/setuptools/issues/130) in setuptools.
-> +```
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -129,6 +129,6 @@ filterExisting() {
+>  wrapProgram() {
+>      local prog="$1"
+>      local hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
+> -    mv $prog $hidden
+> -    makeWrapper $hidden $prog --argv0 '"$0"' "$@"
+> +    mv "$prog" "$hidden"
+> +    makeWrapper "$hidden" "$prog" --argv0 '$0' "$@"
 
-Hm, i never leave a blank line if it is the same paragraph, it renders fine on GitHub, but possibly it is not correct Markdown...
+Why remove the `""` around `$0` here? Doesn’t that change the expansion in some cases?
