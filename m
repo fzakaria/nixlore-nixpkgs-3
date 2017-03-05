@@ -1,17 +1,34 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Remove indention from program listings
-Date: Sun, 05 Mar 2017 15:28:26 +0000
-Message-ID: <23512.r25148438@nixpkgs.nixlore.dev>
-In-Reply-To: <23512@nixpkgs.nixlore.dev>
-References: <23512@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flacon: 2.0.1 -> 2.1.1
+Date: Sun, 05 Mar 2017 15:38:52 +0000
+Message-ID: <23529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23512#pullrequestreview-25148438
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23529
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update
 
-Reviewed-by: grahamc <grahamc@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23529
+base-commit: 35dbe4d0f1c1ff8496d150c14d518b8efda0632f
