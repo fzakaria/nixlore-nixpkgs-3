@@ -1,31 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
-Date: Sun, 05 Mar 2017 11:07:43 +0000
-Message-ID: <23511.rc104310012@nixpkgs.nixlore.dev>
-In-Reply-To: <23511.patch.47af8cee5192@nixpkgs.nixlore.dev>
-References: <23511@nixpkgs.nixlore.dev> <23511.patch.47af8cee5192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use default OCaml compiler for Coq 8.4 and change default Coq to 8.6
+Date: Sun, 05 Mar 2017 11:09:07 +0000
+Message-ID: <23490.c284220771@nixpkgs.nixlore.dev>
+In-Reply-To: <23490@nixpkgs.nixlore.dev>
+References: <23490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#discussion_r104310012
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23490#issuecomment-284220771
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -19,98 +19,98 @@
->  #                                   are read first and used as VALS
->  # --suffix-contents
->  makeWrapper() {
-> -    local original=$1
-> -    local wrapper=$2
-> +    local original="$1"
-> +    local wrapper="$2"
-
-FYI, someone pointed out to me once that these quotes:
-
-```
-local original="$1"
-```
-
-are unneeded. But I tend to add them anyway :-)
+@vbgl Good point! Done.
