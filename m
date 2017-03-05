@@ -1,127 +1,15 @@
-From: "Matthias Beyer" <mail@beyermatthias.de>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] doc: Add rust documentation
-Date: Sun, 05 Mar 2017 09:11:00 +0000
-Message-ID: <23510.patch.f5d342a02642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc: Add rust documentation
+Date: Sun, 05 Mar 2017 09:11:01 +0000
+Message-ID: <23510.c284215262@nixpkgs.nixlore.dev>
 In-Reply-To: <23510@nixpkgs.nixlore.dev>
 References: <23510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23510/commits/f5d342a02642999fbeb7c193c1c78f06e264d02f
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23510#issuecomment-284215262
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/default.nix                    |  4 ++
- doc/languages-frameworks/index.xml |  1 +
- doc/languages-frameworks/rust.md   | 73 ++++++++++++++++++++++++++++++
- 3 files changed, 78 insertions(+)
- create mode 100644 doc/languages-frameworks/rust.md
-
-diff --git a/doc/default.nix b/doc/default.nix
-index eaf3bb8d7a89..540a209c2ac9 100644
---- a/doc/default.nix
-+++ b/doc/default.nix
-@@ -68,6 +68,10 @@ pkgs.stdenv.mkDerivation {
-       inputFile = ../pkgs/development/r-modules/README.md;
-       outputFile = "languages-frameworks/r.xml";
-     }
-+  + toDocbook {
-+      inputFile = ./languages-frameworks/rust.md;
-+      outputFile = "./languages-frameworks/rust.xml";
-+    }
-   + toDocbook {
-       inputFile = ./languages-frameworks/vim.md;
-       outputFile = "./languages-frameworks/vim.xml";
-diff --git a/doc/languages-frameworks/index.xml b/doc/languages-frameworks/index.xml
-index 32a89860ec84..fc15d847d15f 100644
---- a/doc/languages-frameworks/index.xml
-+++ b/doc/languages-frameworks/index.xml
-@@ -27,6 +27,7 @@ such as Perl or Haskell.  These are described in this chapter.</para>
- <xi:include href="qt.xml" />
- <xi:include href="r.xml" /> <!-- generated from ../../pkgs/development/r-modules/README.md  -->
- <xi:include href="ruby.xml" />
-+<xi:include href="rust.xml" />
- <xi:include href="texlive.xml" />
- <xi:include href="vim.xml" />
- 
-diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
-new file mode 100644
-index 000000000000..69cecc4a4c0f
---- /dev/null
-+++ b/doc/languages-frameworks/rust.md
-@@ -0,0 +1,73 @@
-+---
-+title: Rust
-+author: Matthias Beyer
-+date: 2017-03-05
-+---
-+
-+# User's Guide to the Rust Infrastructure
-+
-+Rust is packaged with nixpkgs, although there are no rust crates packaged in
-+nixpkgs.
-+Therefor, one has to use `cargo` directly.
-+
-+To install the rust compiler and cargo, one has to put
-+
-+```
-+rustStable.rustc
-+rustStable.cargo
-+```
-+
-+into the `environment.systemPackages` or bring them into scope with
-+`nix-shell -p rustStable.rustc -p rustStable.cargo`.
-+
-+There are also `rustUnstable` and `rustNightly` package sets available,
-+though, as nixpkgs does not update the nightlies very often, one should rather
-+use an alternative approach for installing the nightly version of rust.
-+
-+## Using Rust nightlies (with an overlay)
-+
-+Mozilla provides an overlay for nixpkgs which can be used to bring a nightly
-+version of Rust into scope.
-+This overlay can _also_ be used to install recent unstable or stable versions
-+of Rust, if desired.
-+
-+To use this overlay, clone
-+[nixpkgs-mozilla](https://github.com/mozilla/nixpkgs-mozilla),
-+and create a symbolic link to the file
-+[rust-overlay.nix](https://github.com/mozilla/nixpkgs-mozilla/blob/master/rust-overlay.nix)
-+in the `~/.config/nixpkgs/overlays` directory.
-+
-+    $ git clone https://github.com/mozilla/nixpkgs-mozilla.git
-+    $ mkdir -p  ~/.config/nixpkgs/overlays
-+    $ ln -s $(pwd)/nixpkgs-mozilla/rust-overlay.nix ~/.config/nixpkgs/overlays/rust-overlay.nix
-+
-+Once installed, one can install the latest versions with the following command:
-+
-+    $ nix-env -Ai nixos.rustChannels.stable.rust
-+
-+Or use this attribute to build a nix-shell environment which pull the
-+latest version of rust for you when you enter it.
-+
-+To install the beta or nightly channel, "stable" should be substituted by
-+"nightly" and "beta", or
-+use the function provided by this overlay to pull a version based on a
-+build date.
-+
-+### How does it work?
-+
-+This section explains how the overlay works.
-+
-+This overlay should auto-update it-self as if you were running rustup
-+each time you go through the rustChannels attributes.  It works by
-+using the fetchurl builtin function to pull the same file as rustup do
-+through https.
-+
-+The `*.toml` manifest file is then parsed (yes,
-+[in Nix](https://github.com/mozilla/nixpkgs-mozilla/blob/master/lib/parseTOML.nix)
-+) to extract the sha256 and the location of all the packages indexed by the
-+manifest file.  Then,
-+[some logic](https://github.com/mozilla/nixpkgs-mozilla/blob/master/rust-overlay.nix)
-+is used to convert the `*.toml` file into proper derivations which are used to
-+pull the prebuilt binaries and to change the interpreter of the binaries using
-+patchelf.
-+
+@matthiasbeyer, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vcunat, @cko and @edolstra to be potential reviewers.
