@@ -1,19 +1,18 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Remove indention from program listings
-Date: Sun, 05 Mar 2017 13:21:17 +0000
-Message-ID: <23512.rc104312472@nixpkgs.nixlore.dev>
-In-Reply-To: <23512.rc104312256@nixpkgs.nixlore.dev>
-References: <23512@nixpkgs.nixlore.dev> <23512.rc104312256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrapFirefox: fix default browser update
+Date: Sun, 05 Mar 2017 13:22:29 +0000
+Message-ID: <23514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23512#discussion_r104312472
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23514
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/xfce.xml b/nixos/doc/manual/configuration/xfce.xml
-> @@ -87,15 +87,15 @@
->              (look at journalctl --user -b).
+Set MOZ_APP_LAUNCHER so firefox recognises itself across versions.
+Removed the unnecessary libtrick cruft.
 
-Sure.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23514
+base-commit: 35a65a670473ed6d0db34e2f68aaa1b28f44bd83
