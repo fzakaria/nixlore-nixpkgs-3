@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
-Date: Sun, 05 Mar 2017 18:05:14 +0000
-Message-ID: <23535.rc104319261@nixpkgs.nixlore.dev>
+Date: Sun, 05 Mar 2017 18:07:45 +0000
+Message-ID: <23535.rc104319331@nixpkgs.nixlore.dev>
 In-Reply-To: <23535.rc104319168@nixpkgs.nixlore.dev>
 References: <23535@nixpkgs.nixlore.dev> <23535.rc104319168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104319261
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104319331
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    CFLAGS="-I${pkgs.fftw.dev}/include -I${pkgs.fftwFloat.dev}/include -I${pkgs.fftwLongDouble.dev}/include"
 > +    '';
 
-exactly that. Why?
+This is not even valid Nix.
