@@ -1,27 +1,34 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
-Date: Sun, 05 Mar 2017 17:30:57 +0000
-Message-ID: <23535.rc104318429@nixpkgs.nixlore.dev>
-In-Reply-To: <23535.rc104318087@nixpkgs.nixlore.dev>
-References: <23535@nixpkgs.nixlore.dev> <23535.rc104318087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: ghc710x packages: fix dependent-map
+Date: Sun, 05 Mar 2017 17:33:17 +0000
+Message-ID: <23538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104318429
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23538
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-> @@ -277,33 +289,38 @@ find each of them in a different folder, and therefore we have to set `LDFLAGS`
-> [...]
-> +
-> +    src = pkgs.fetchurl {
-> +      url = "mirror://pypi/p/pyFFTW/pyFFTW-${version}.tar.gz";
-> +      sha256 = "f6bbb6afa93085409ab24885a1a3cdb8909f095a142f4d49e346f2bd1b789074";
-> +    };
->  
-> -  buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
-> +    buildInputs = [ pkgs.fftw pkgs.fftwFloat pkgs.fftwLongDouble];
+###### Motivation for this change
 
-Ok.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23538
+base-commit: ceb85af9676ac2f5ad44d8ad625428b5be1b5031
