@@ -1,31 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
-Date: Sun, 05 Mar 2017 11:11:43 +0000
-Message-ID: <23511.rc104310063@nixpkgs.nixlore.dev>
-In-Reply-To: <23511.rc104310012@nixpkgs.nixlore.dev>
-References: <23511@nixpkgs.nixlore.dev> <23511.rc104310012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc: Add rust documentation
+Date: Sun, 05 Mar 2017 11:19:23 +0000
+Message-ID: <23510.rc104310196@nixpkgs.nixlore.dev>
+In-Reply-To: <23510.patch.c7495cb6a0ab@nixpkgs.nixlore.dev>
+References: <23510@nixpkgs.nixlore.dev> <23510.patch.c7495cb6a0ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#discussion_r104310063
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23510#discussion_r104310196
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -19,98 +19,98 @@
->  #                                   are read first and used as VALS
->  # --suffix-contents
->  makeWrapper() {
-> -    local original=$1
-> -    local wrapper=$2
-> +    local original="$1"
-> +    local wrapper="$2"
+> diff --git a/doc/languages-frameworks/rust.md b/doc/languages-frameworks/rust.md
+> @@ -0,0 +1,73 @@
+> [...]
+> +
+> +There are also `rustUnstable` and `rustNightly` package sets available,
+> +though, as nixpkgs does not update the nightlies very often, one should rather
+> +use an alternative approach for installing the nightly version of rust.
+> +
+> +## Using Rust nightlies (with an overlay)
+> +
+> +Mozilla provides a overlay for nixpkgs which can be used to bring a nightly
 
-Eeeeeh, but:
-```
-[abbradar@abbradarbook:~]$ test() { local a=$1; echo $a; }
-[abbradar@abbradarbook:~]$ test "a b c"
-a b c
-```
-Bash is full of wonders...
+nit: provides *an* overlay
