@@ -1,64 +1,40 @@
 From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] s6-portable-utils: 2.0.5.3 -> 2.1.0.0
-Date: Sun, 05 Mar 2017 22:40:12 +0000
-Message-ID: <23543.patch.3f8ed79a5a5e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] s6-portable-utils: Retry of Darwin gcc
+Date: Sun, 05 Mar 2017 22:40:13 +0000
+Message-ID: <23543.patch.4c42fac49368@nixpkgs.nixlore.dev>
 In-Reply-To: <23543@nixpkgs.nixlore.dev>
 References: <23543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23543/commits/3f8ed79a5a5e7ecba335e72e0a736a3b6390fb82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23543/commits/4c42fac49368cbc15e21b9ed2464766470a32dcc
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/s6-portable-utils/default.nix | 26 +++++++++----------
- 1 file changed, 12 insertions(+), 14 deletions(-)
+ pkgs/tools/misc/s6-portable-utils/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/s6-portable-utils/default.nix b/pkgs/tools/misc/s6-portable-utils/default.nix
-index 70b36222cca9..357600e8d4f6 100644
+index 357600e8d4f6..0b92b543f84e 100644
 --- a/pkgs/tools/misc/s6-portable-utils/default.nix
 +++ b/pkgs/tools/misc/s6-portable-utils/default.nix
-@@ -1,16 +1,14 @@
--{ stdenv, fetchurl, skalibs }:
--
--let
--
--  version = "2.0.5.3";
--
--in stdenv.mkDerivation rec {
-+{ stdenv, fetchFromGitHub, skalibs }:
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, skalibs }:
++{ stdenv, fetchFromGitHub, skalibs, gcc }:
  
-+stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
    name = "s6-portable-utils-${version}";
-+  version = "2.1.0.0";
- 
--  src = fetchurl {
--    url = "http://www.skarnet.org/software/s6-portable-utils/${name}.tar.gz";
--    sha256 = "029fg9c37vwh9yagd69h8r192nrx4mfva8dwgpm1gxkdssrh3gi7";
-+  src = fetchFromGitHub {
-+    owner = "skarnet";
-+    repo = "s6-portable-utils";
-+    rev = "v${version}";
-+    sha256 = "0k5pcwc45jw5l8ycz03wx2w4pds0wp4ll47d3i5i1j02i9v0rhc9";
+@@ -12,7 +12,10 @@ stdenv.mkDerivation rec {
    };
  
    dontDisableStatic = true;
-@@ -23,12 +21,12 @@ in stdenv.mkDerivation rec {
-   ]
-   ++ (stdenv.lib.optional stdenv.isDarwin "--target=${stdenv.system}");
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = http://www.skarnet.org/software/s6-portable-utils/;
-     description = "A set of tiny general Unix utilities optimized for simplicity and small size";
--    platforms = stdenv.lib.platforms.all;
--    license = stdenv.lib.licenses.isc;
--    maintainers = with stdenv.lib.maintainers; [ pmahoney ];
-+    platforms = platforms.all;
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ pmahoney ];
-   };
- 
- }
+-
++  
++  # Darwin Support, optional isDarwin failed
++  nativeBuildInputs = [ gcc ];
++    
+   configureFlags = [
+     "--with-sysdeps=${skalibs}/lib/skalibs/sysdeps"
+     "--with-include=${skalibs}/include"
