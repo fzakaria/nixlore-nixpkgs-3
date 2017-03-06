@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horst: git-2016-03-15 -> 5.0
-Date: Mon, 06 Mar 2017 13:01:03 +0000
-Message-ID: <23370.c284389658@nixpkgs.nixlore.dev>
-In-Reply-To: <23370@nixpkgs.nixlore.dev>
-References: <23370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delve: 0.11.0-alpha -> 0.12.1
+Date: Mon, 06 Mar 2017 13:04:31 +0000
+Message-ID: <23331.c284390424@nixpkgs.nixlore.dev>
+In-Reply-To: <23331@nixpkgs.nixlore.dev>
+References: <23331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23370#issuecomment-284389658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23331#issuecomment-284390424
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer can you describe how you tested it? I'm not sure how.
+Applied in 906afc7e74d8f434171cf7f08262267e15aac278 thank you!
