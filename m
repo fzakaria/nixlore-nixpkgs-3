@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clog-cli: init at 0.9.2
-Date: Mon, 06 Mar 2017 13:54:19 +0000
-Message-ID: <23551.c284401423@nixpkgs.nixlore.dev>
-In-Reply-To: <23551@nixpkgs.nixlore.dev>
-References: <23551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakatime: 6.0.1 -> 7.0.4
+Date: Mon, 06 Mar 2017 14:08:30 +0000
+Message-ID: <23546.merged.1488809310@nixpkgs.nixlore.dev>
+In-Reply-To: <23546@nixpkgs.nixlore.dev>
+References: <23546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23551#issuecomment-284401423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23546
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 91d4ebe4ee697960686b15e1b42830e95288449b.
