@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Mon, 06 Mar 2017 22:03:01 +0000
-Message-ID: <22789.c284548148@nixpkgs.nixlore.dev>
-In-Reply-To: <22789@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] souper: 2017-01-05 -> 2017-03-07
+Date: Mon, 06 Mar 2017 22:18:59 +0000
+Message-ID: <22971.c284552399@nixpkgs.nixlore.dev>
+In-Reply-To: <22971@nixpkgs.nixlore.dev>
+References: <22971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#issuecomment-284548148
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22971#issuecomment-284552399
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have a local freeipa server. I hope I can get around to test this soon. Thanks for your work on this!
+No longer WIP now that LLVM 4 support has been merged.
