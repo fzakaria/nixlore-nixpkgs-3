@@ -1,54 +1,35 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] syncthing: use removeReferencesTo
-Date: Mon, 06 Mar 2017 18:00:00 +0000
-Message-ID: <23560.patch.a80e4d76af0e@nixpkgs.nixlore.dev>
-In-Reply-To: <23560@nixpkgs.nixlore.dev>
-References: <23560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sublime3: fix hardcoded /bin/bash when executing commands for build systems
+Date: Mon, 06 Mar 2017 18:42:01 +0000
+Message-ID: <23561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23560/commits/a80e4d76af0e9d9dfca0e5f33eb37e5c82d901b3
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23561
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/syncthing/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index 95ab09542a07..2cb4f0a5922e 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -1,11 +1,6 @@
--{ stdenv, lib, fetchFromGitHub, go, pkgs }:
-+{ stdenv, lib, fetchFromGitHub, go, pkgs, removeReferencesTo }:
- 
--let
--  removeExpr = ref: ''
--    sed -i "s,${ref},$(echo "${ref}" | sed "s,$NIX_STORE/[^-]*,$NIX_STORE/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee,"),g" \
--  '';
--
--in stdenv.mkDerivation rec {
-+stdenv.mkDerivation rec {
-   version = "0.14.24";
-   name = "syncthing-${version}";
- 
-@@ -16,7 +11,7 @@ in stdenv.mkDerivation rec {
-     sha256 = "15jjk49ibry7crc3sw5zg09zsm5ir0ph5c0f3acas66wd02rnvl1";
-   };
- 
--  buildInputs = [ go ];
-+  buildInputs = [ go removeReferencesTo ];
- 
-   buildPhase = ''
-     mkdir -p src/github.com/syncthing
-@@ -48,7 +43,7 @@ in stdenv.mkDerivation rec {
-   '';
- 
-   preFixup = ''
--    find $out/bin -type f -exec ${removeExpr go} '{}' '+'
-+    find $out/bin -type f -exec remove-references-to -t ${go} '{}' '+'
-   '';
- 
-   meta = with stdenv.lib; {
+See Issue #12011. You can now run Builds from within Sublime Text.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23561
+base-commit: 07bf113bbe79640ad044177751b2da9dc94b70c2
