@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guitarix: remove webkit, add compile flags
-Date: Mon, 06 Mar 2017 18:32:36 +0000
-Message-ID: <23455.c284487626@nixpkgs.nixlore.dev>
-In-Reply-To: <23455@nixpkgs.nixlore.dev>
-References: <23455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msmtp: 1.6.4 -> 1.6.6 and make it nix friendly
+Date: Mon, 06 Mar 2017 19:03:17 +0000
+Message-ID: <23265.c284497360@nixpkgs.nixlore.dev>
+In-Reply-To: <23265@nixpkgs.nixlore.dev>
+References: <23265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23455#issuecomment-284487626
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23265#issuecomment-284497360
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked to 17.03, too.
+The issue is `netcat` is an alias to `netcat-openbsd`, which depends on libbsd.
