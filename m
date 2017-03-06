@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photivo: fix build with lensfun >= 0.3
-Date: Mon, 06 Mar 2017 09:22:20 +0000
-Message-ID: <23499.c284343175@nixpkgs.nixlore.dev>
-In-Reply-To: <23499@nixpkgs.nixlore.dev>
-References: <23499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: fix .desktop file name
+Date: Mon, 06 Mar 2017 09:38:52 +0000
+Message-ID: <23518.c284347182@nixpkgs.nixlore.dev>
+In-Reply-To: <23518@nixpkgs.nixlore.dev>
+References: <23518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23499#issuecomment-284343175
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23518#issuecomment-284347182
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee Agreed. Let's just use the forum source. Git should really have a global blacklist for things like patchfiles.
+There seems to be an issue indeed. It only partially works. Investigating. (handlers are set properly, but not the default browser)
