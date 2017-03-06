@@ -1,16 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Inconsistent handling of JAVA_HOME across our various java expressions
-Date: Mon, 06 Mar 2017 14:21:29 +0000
-Message-ID: <23557@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.29 -> 0.2.30
+Date: Mon, 06 Mar 2017 15:11:01 +0000
+Message-ID: <23558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23557
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23558
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On macOS, asking for `jre8` gives me zulu (we should fix that), and it has a setup-hook that sets `JAVA_HOME` to something sensible. On Linux, asking for `jre`, gets you a special JRE output of our OpenJDK package, but that does not have a setup-hook so it never sets `JAVA_HOME`. If you ask for the main output of openjdk, you do get the setup-hook and do get a proper `JAVA_HOME`.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23557
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23558
+base-commit: 17d80c49fa240b427753f98ba3bc0e4143624a25
