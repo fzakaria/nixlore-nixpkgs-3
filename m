@@ -1,19 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchelf fails in chromium 56 build with widevine plugin
-Date: Sun, 05 Mar 2017 21:52:16 +0000
-Message-ID: <22333.c284265973@nixpkgs.nixlore.dev>
-In-Reply-To: <22333@nixpkgs.nixlore.dev>
-References: <22333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] networking.bonds: add support for arbitrary driverOptions
+Date: Mon, 06 Mar 2017 12:06:36 +0000
+Message-ID: <22388.c284378936@nixpkgs.nixlore.dev>
+In-Reply-To: <22388@nixpkgs.nixlore.dev>
+References: <22388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22333#issuecomment-284265973
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22388#issuecomment-284378936
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I've removed the assertion from patchelf since patchelf doesn't really care whether DT_STRTAB is correct.
-
-Nice! However, the issue still affects nixpkgs users :-/ Any plans to make a complete fix for us? (I.e. make patchelf release and update nixpkgs.)
-
-Or do you need testers? I just set up a private Hydra, I guess I can try rebuilding the world with newest patchelf, if that helps.
+@qknight noticed me that the descriptions are off. I’ll fix.
