@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networking.bonds: add support for arbitrary driverOptions
-Date: Mon, 06 Mar 2017 12:31:40 +0000
-Message-ID: <22388.c284383765@nixpkgs.nixlore.dev>
-In-Reply-To: <22388@nixpkgs.nixlore.dev>
-References: <22388@nixpkgs.nixlore.dev>
+Subject: Re: systemd.services.<foo>.path and buildInput hooks?
+Date: Mon, 06 Mar 2017 14:11:59 +0000
+Message-ID: <22498.c284406169@nixpkgs.nixlore.dev>
+In-Reply-To: <22498@nixpkgs.nixlore.dev>
+References: <22498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22388#issuecomment-284383765
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22498#issuecomment-284406169
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/23555
+Another example here is `JAVA_HOME`. I had someone get quite confused that `java` was in the `PATH`, but `JAVA_HOME` was unset. If you just use `nix-shell -p jre` you get a proper `JAVA_HOME` in your environment (err, on some platforms; see #23557).
