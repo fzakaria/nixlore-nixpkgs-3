@@ -1,51 +1,35 @@
-From: "romildo" <malaquias@gmail.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pnmixer: 0.7 -> 0.7.1-rc1
-Date: Mon, 06 Mar 2017 10:20:44 +0000
-Message-ID: <23550.patch.cb078875dcbf@nixpkgs.nixlore.dev>
-In-Reply-To: <23550@nixpkgs.nixlore.dev>
-References: <23550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clog-cli: init at 0.9.2
+Date: Mon, 06 Mar 2017 10:21:13 +0000
+Message-ID: <23551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23550/commits/cb078875dcbf12ee3818cdfbedb795921b932866
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23551
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/audio/pnmixer/default.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/audio/pnmixer/default.nix b/pkgs/tools/audio/pnmixer/default.nix
-index 34946355d108..9827cc472430 100644
---- a/pkgs/tools/audio/pnmixer/default.nix
-+++ b/pkgs/tools/audio/pnmixer/default.nix
-@@ -1,23 +1,19 @@
--{ stdenv, fetchFromGitHub, pkgconfig, intltool, autoconf, automake, alsaLib, gtk3, glibc, libnotify, libX11 }:
-+{ stdenv, fetchFromGitHub, cmake, pkgconfig, gettext, alsaLib, gtk3, glib, libnotify, libX11 }:
- 
- stdenv.mkDerivation rec {
-   name = "pnmixer-${version}";
--  version = "0.7";
-+  version = "0.7.1-rc1";
- 
-   src = fetchFromGitHub {
-     owner = "nicklan";
-     repo = "pnmixer";
-     rev = "v${version}";
--    sha256 = "077l28qhr82ifqfwc2nqi5q1hmi6dyqqbhmjcsn27p4y433f3rpb";
-+    sha256 = "0ns7s1jsc7fc3fvs9m3xwbv1fk1410cqc5w1cmia1mlzy94r3r6p";
-   };
- 
--  nativeBuildInputs = [ pkgconfig autoconf automake intltool ];
-+  nativeBuildInputs = [ cmake pkgconfig gettext ];
- 
--  buildInputs = [ alsaLib gtk3 glibc libnotify libX11 ];
--
--  preConfigure = ''
--    ./autogen.sh
--  '';
-+  buildInputs = [ alsaLib gtk3 glib libnotify libX11 ];
- 
-   meta = with stdenv.lib; {
-     homepage = https://github.com/nicklan/pnmixer;
+To introduce the clog-cli changelog generation tool.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23551
+base-commit: 4ae0e8c9a9e3b8aff7d50b28adbfde884170ec1f
