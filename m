@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 1.16.3 -> 1.17.8, multiple improvements
-Date: Mon, 06 Mar 2017 19:27:59 +0000
-Message-ID: <23563.c284504649@nixpkgs.nixlore.dev>
-In-Reply-To: <23563@nixpkgs.nixlore.dev>
-References: <23563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 0.5.7 -> 0.5.8
+Date: Mon, 06 Mar 2017 19:43:33 +0000
+Message-ID: <23564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23563#issuecomment-284504649
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23564
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill, thanks for your PR! By analyzing the history of the files in this pull request, we identified @badi, @vcunat and @FRidh to be potential reviewers.
+Well, bump the version ;)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23564
+base-commit: b10fb4624b4d31a495aca99008f26777fb8501ad
