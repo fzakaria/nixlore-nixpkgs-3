@@ -1,24 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pump.io 2.1.1
-Date: Mon, 06 Mar 2017 22:07:29 +0000
-Message-ID: <23568.c284549377@nixpkgs.nixlore.dev>
-In-Reply-To: <23568@nixpkgs.nixlore.dev>
-References: <23568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] javasvn: remove
+Date: Mon, 06 Mar 2017 22:08:18 +0000
+Message-ID: <23571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23568#issuecomment-284549377
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23571
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it can be cherry-picked to 17.03. There is also 3.0 already released: https://github.com/pump-io/pump.io/releases
+###### Motivation for this change
 
-How do I use pumpio? If I start it from commandline:
+Upstream URL is invalid and the package has not had direct attention for 11 years.
 
-```
-$ pump
-{"name":"pump.io","hostname":"eve","pid":18432,"level":30,"msg":"Listening on 31337 for host 127.0.0.1","time":"2017-03-06T22:06:37.455Z","v":0}
-```
+###### Things done
 
-it does not open a socket on localhost:31337.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23571
+base-commit: abc0421c4673f26429f0e872a6560d152eddbe89
