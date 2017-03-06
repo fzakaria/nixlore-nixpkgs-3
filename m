@@ -1,27 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Precision strike
-Date: Mon, 06 Mar 2017 22:33:35 +0000
-Message-ID: <23560.rc104541812@nixpkgs.nixlore.dev>
-In-Reply-To: <23560.rc104541171@nixpkgs.nixlore.dev>
-References: <23560@nixpkgs.nixlore.dev> <23560.rc104541171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gss: don't build with shishi on darwin
+Date: Mon, 06 Mar 2017 22:42:11 +0000
+Message-ID: <23573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23560#discussion_r104541812
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23573
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/precision-strike/builder.sh b/pkgs/build-support/precision-strike/builder.sh
-> @@ -0,0 +1,28 @@
-> [...]
-> +while getopts t: o; do
-> +    case "\$o" in
-> +        t) storeId=\$(echo "\$OPTARG" | sed -n "s|^$NIX_STORE/\\([a-z0-9]\{32\}\\)-.*|\1|p")
-> +           if [ -z "\$storeId" ]; then
-> +               echo "-t argument must be a Nix store path"
-> +               exit 1
-> +           fi
-> +           targets+=("$storeId")
+###### Motivation for this change
 
-Good call, fixed.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23573
+base-commit: 0705346de46b0b60b612b2e88cc7291b7050ab23
