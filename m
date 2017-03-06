@@ -1,55 +1,92 @@
 From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] typed-ast: init at 1.0.1
-Date: Mon, 06 Mar 2017 20:35:16 +0000
-Message-ID: <23565.patch.18f1127f0582@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mypy-lang: 0.4.5 -> 0.501 and rename to mypy
+Date: Mon, 06 Mar 2017 20:35:17 +0000
+Message-ID: <23565.patch.1a8a1941867a@nixpkgs.nixlore.dev>
 In-Reply-To: <23565@nixpkgs.nixlore.dev>
 References: <23565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23565/commits/18f1127f0582b65e2e4bba16f0917ee3fb7501ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23565/commits/1a8a1941867a10be826ec5039d0d7e1dcb2a06b4
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typed-ast/default.nix         | 16 ++++++++++++++++
- pkgs/top-level/python-packages.nix               |  2 ++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/development/python-modules/typed-ast/default.nix
+ pkgs/development/tools/mypy-lang/default.nix | 23 --------------------
+ pkgs/development/tools/mypy/default.nix      | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 +-
+ 3 files changed, 23 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/development/tools/mypy-lang/default.nix
+ create mode 100644 pkgs/development/tools/mypy/default.nix
 
-diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
+diff --git a/pkgs/development/tools/mypy-lang/default.nix b/pkgs/development/tools/mypy-lang/default.nix
+deleted file mode 100644
+index 6831c7f2b56c..000000000000
+--- a/pkgs/development/tools/mypy-lang/default.nix
++++ /dev/null
+@@ -1,23 +0,0 @@
+-{ stdenv, fetchurl, python35Packages }:
+-
+-python35Packages.buildPythonApplication rec {
+-  name = "mypy-lang-${version}";
+-  version = "0.4.5";
+-
+-  # Tests not included in pip package.
+-  doCheck = false;
+-
+-  src = fetchurl {
+-    url = "mirror://pypi/m/mypy-lang/${name}.tar.gz";
+-    sha256 = "0x1n6r5in57zv4s75r22smpqxrz7xxp84fnrhkwzbpjnafa3y81f";
+-  };
+-
+-  propagatedBuildInputs = with python35Packages; [ lxml ];
+-
+-  meta = with stdenv.lib; {
+-    description = "Optional static typing for Python";
+-    homepage    = "http://www.mypy-lang.org";
+-    license     = licenses.mit;
+-    maintainers = with maintainers; [ martingms ];
+-  };
+-}
+diff --git a/pkgs/development/tools/mypy/default.nix b/pkgs/development/tools/mypy/default.nix
 new file mode 100644
-index 000000000000..8d36d3c3a61f
+index 000000000000..eb6e50840a5b
 --- /dev/null
-+++ b/pkgs/development/python-modules/typed-ast/default.nix
-@@ -0,0 +1,16 @@
-+{ buildPythonPackage, fetchzip, isPy3k, lib, pythonOlder }:
-+buildPythonPackage rec {
-+  name = "typed-ast-${version}";
-+  version = "1.0.1";
-+  src = fetchzip {
-+    url = "mirror://pypi/t/typed-ast/${name}.zip";
-+    sha256 = "1q69czr9ghnbd81hay71kgynn6mqi5nsgand9yw6dyw5bim5l154";
++++ b/pkgs/development/tools/mypy/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv, fetchurl, python35Packages }:
++python35Packages.buildPythonApplication rec {
++  name = "mypy-${version}";
++  version = "0.501";
++
++  # Tests not included in pip package.
++  doCheck = false;
++
++  src = fetchurl {
++    url = "mirror://pypi/m/mypy/${name}.tar.gz";
++    sha256 = "164g3dq2vzxa53n9lgvmbapg41qiwcxk1w9mvzmnqksvql5vm60h";
 +  };
-+  # Only works with Python 3.3 and newer;
-+  disabled = !isPy3k && !(pythonOlder "3.3");
-+  meta = {
-+    homepage = "https://pypi.python.org/pypi/typed-ast";
-+    description = "a fork of Python 2 and 3 ast modules with type comment support";
-+    license = lib.licenses.asl20;
++
++  propagatedBuildInputs = with python35Packages; [ lxml typed-ast ];
++
++  meta = with stdenv.lib; {
++    description = "Optional static typing for Python";
++    homepage    = "http://www.mypy-lang.org";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ martingms ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fa5909b6498c..0cd4752cc1ed 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -32038,6 +32038,8 @@ EOF
-     };
-   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 78fd1a78662c..a3cf74d50144 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6909,7 +6909,7 @@ with pkgs;
  
-+  typed-ast = callPackage ../development/python-modules/typed-ast { };
-+
-   stripe = buildPythonPackage rec {
-     name = "${pname}-${version}";
-     pname = "stripe";
+   grabserial = callPackage ../development/tools/grabserial { };
+ 
+-  mypy-lang = callPackage ../development/tools/mypy-lang { };
++  mypy = callPackage ../development/tools/mypy { };
+ 
+ 
+   ### DEVELOPMENT / LIBRARIES
