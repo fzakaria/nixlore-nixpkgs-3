@@ -1,27 +1,29 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Python user documentation: fix code highlighting, use valid Nix expressions
-Date: Mon, 06 Mar 2017 10:34:58 +0000
-Message-ID: <23535.rc104384460@nixpkgs.nixlore.dev>
-In-Reply-To: <23535.rc104318248@nixpkgs.nixlore.dev>
-References: <23535@nixpkgs.nixlore.dev> <23535.rc104318248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: 0.9.3 -> 0.9.4
+Date: Mon, 06 Mar 2017 10:36:22 +0000
+Message-ID: <23553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23535#discussion_r104384460
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23553
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
-> @@ -775,32 +813,32 @@ This is because files are included that depend on items in the Nix store which h
-> [...]
->  
->  If you get the following error:
-> -
-> -    could not create '/nix/store/6l1bvljpy8gazlsw2aw9skwwp4pmvyxw-python-2.7.8/etc':
-> -    Permission denied
-> -
-> -This is a [known bug](https://github.com/pypa/setuptools/issues/130) in setuptools.
-> +```
+###### Things done
 
-I tried with http://pandoc.org/try/ , i do not see any issues.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23553
+base-commit: 290297ecd57f1f825d63991c7efa098333389bd4
