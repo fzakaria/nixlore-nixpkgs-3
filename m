@@ -1,30 +1,24 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kiwix: add platforms
-Date: Mon, 06 Mar 2017 21:25:18 +0000
-Message-ID: <23569.patch.6e4d902e49f5@nixpkgs.nixlore.dev>
-In-Reply-To: <23569@nixpkgs.nixlore.dev>
-References: <23569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mypy
+Date: Mon, 06 Mar 2017 21:38:48 +0000
+Message-ID: <23565.rc104529640@nixpkgs.nixlore.dev>
+In-Reply-To: <23565.rc104518295@nixpkgs.nixlore.dev>
+References: <23565@nixpkgs.nixlore.dev> <23565.rc104518295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23569/commits/6e4d902e49f539fbae4fdb45d9527d3b1cdaa09c
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23565#discussion_r104529640
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/kiwix/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -32038,6 +32038,26 @@ EOF
+>      };
+>    };
+>  
+> +  typed-ast = buildPythonPackage rec {
 
-diff --git a/pkgs/applications/misc/kiwix/default.nix b/pkgs/applications/misc/kiwix/default.nix
-index a3c140b6e6c2..91076f0bf99d 100644
---- a/pkgs/applications/misc/kiwix/default.nix
-+++ b/pkgs/applications/misc/kiwix/default.nix
-@@ -106,6 +106,7 @@ stdenv.mkDerivation rec {
-     description = "An offline reader for Web content";
-     homepage = http://kiwix.org;
-     license = licenses.gpl3;
-+    platforms = platforms.linux;
-     maintainers = with maintainers; [ robbinch ];
-   };
- }
+done.
+
+Is the plan to create a new file for every new module?
