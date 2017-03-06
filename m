@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-manager: fix argument handling of sddm
-Date: Mon, 06 Mar 2017 13:11:29 +0000
-Message-ID: <23264.reopened.1488805889@nixpkgs.nixlore.dev>
-In-Reply-To: <23264@nixpkgs.nixlore.dev>
-References: <23264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horst: git-2016-03-15 -> 5.0
+Date: Mon, 06 Mar 2017 13:16:57 +0000
+Message-ID: <23370.merged.1488806217@nixpkgs.nixlore.dev>
+In-Reply-To: <23370@nixpkgs.nixlore.dev>
+References: <23370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23264
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23370
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as af27d6efa731dc968c8eed81d7325c13a4f0953f.
