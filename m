@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddclient: Make verbose logging deactivatable.
-Date: Mon, 06 Mar 2017 15:52:18 +0000
-Message-ID: <23559.rc104446469@nixpkgs.nixlore.dev>
-In-Reply-To: <23559.patch.90b9aeb1ed2c@nixpkgs.nixlore.dev>
-References: <23559@nixpkgs.nixlore.dev> <23559.patch.90b9aeb1ed2c@nixpkgs.nixlore.dev>
+Date: Mon, 06 Mar 2017 16:48:33 +0000
+Message-ID: <23559.rc104462380@nixpkgs.nixlore.dev>
+In-Reply-To: <23559.rc104446469@nixpkgs.nixlore.dev>
+References: <23559@nixpkgs.nixlore.dev> <23559.rc104446469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23559#discussion_r104446469
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23559#discussion_r104462380
+X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      verbose = mkOption {
 > +        default = true;
 
-How about `default = false`
+It was activated by default, so I didn't want to change the current default, but have the ability to deactivate it.
