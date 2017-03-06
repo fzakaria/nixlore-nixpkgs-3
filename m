@@ -1,15 +1,46 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sound-of-sorting: 0.6.5 -> 20150721
-Date: Mon, 06 Mar 2017 10:18:51 +0000
-Message-ID: <23549.c284356508@nixpkgs.nixlore.dev>
-In-Reply-To: <23549@nixpkgs.nixlore.dev>
-References: <23549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnmixer: 0.7 -> 0.7.1-rc1
+Date: Mon, 06 Mar 2017 10:20:43 +0000
+Message-ID: <23550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23549#issuecomment-284356508
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23550
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A newbie question: I have used the date in a collapsed "yyyymmdd" form as the `version` attribute. Is it OK?
+###### Motivation for this change
+
+New release candidate with [improvements](https://github.com/nicklan/pnmixer/releases):
+
+
+
+- Improvements:
+  - Handle cards without mute switch by graying out the switch
+  - Replace deprecated GtkTable with GtkGrid
+- Translations:
+  - Use modern 'gettext' instead of 'intltool'
+  - New translations: Serbian
+- Build infrastructure:
+  - Switch from Autotools to CMake
+  - Make the build reproducible
+  - Simplify travis build and only build on debian:unstable
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23550
+base-commit: 4ae0e8c9a9e3b8aff7d50b28adbfde884170ec1f
