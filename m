@@ -1,27 +1,16 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clog-cli: init at 0.9.2
-Date: Mon, 06 Mar 2017 12:47:30 +0000
-Message-ID: <23551.rc104405367@nixpkgs.nixlore.dev>
-In-Reply-To: <23551.rc104399319@nixpkgs.nixlore.dev>
-References: <23551@nixpkgs.nixlore.dev> <23551.rc104399319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chromium: fix .desktop file name
+Date: Mon, 06 Mar 2017 12:50:28 +0000
+Message-ID: <23518.c284387494@nixpkgs.nixlore.dev>
+In-Reply-To: <23518@nixpkgs.nixlore.dev>
+References: <23518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23551#discussion_r104405367
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23518#issuecomment-284387494
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clog-cli/default.nix b/pkgs/development/tools/clog-cli/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  depsSha256 = "0czv190r6xhbw33l0jhlri6rgspxb8f6dakcamh52qr3z9m0xs2x";
-> +
-> +  meta = {
-> +    description = "Generate changelogs from local git metadata";
-> +    homepage = https://github.com/clog-tool/clog-cli;
-> +    license = stdenv.lib.licenses.mit;
-> +    platforms = stdenv.lib.platforms.linux;
-
-As such?
+And indeed the fix we need is at https://cgit.freedesktop.org/xdg/xdg-utils/commit/scripts/xdg-mime.in?id=9dac27a442b0e44b3f235798b77715e26169500f.
+By the way, chromium has xdg_utils as build input, but it is not a runtime dependency. Either we need to patch chromium to use the provided xdg_utils, or we can just remove xdg_utils from the imput list. With the current build, chromium looks for xdg-settings in the environment.
