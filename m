@@ -1,17 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] photivo: fix build with lensfun >= 0.3
-Date: Sun, 05 Mar 2017 23:42:15 +0000
-Message-ID: <23499.c284273521@nixpkgs.nixlore.dev>
-In-Reply-To: <23499@nixpkgs.nixlore.dev>
-References: <23499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gplates: use boost 160
+Date: Mon, 06 Mar 2017 00:51:22 +0000
+Message-ID: <23489.c284278393@nixpkgs.nixlore.dev>
+In-Reply-To: <23489@nixpkgs.nixlore.dev>
+References: <23489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23499#issuecomment-284273521
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23489#issuecomment-284278393
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, isn't that interesting… Seems like git will change the line ending unless you have a global configuration set or use a [gitattributes](https://www.git-scm.com/docs/gitattributes) file. I'm reluctant to add a gitattributes file just for this file.
-
-So I'm inclined to just use the forum source. It's been a stable link for like two years so hopefully it will stick around for longer. Alternatively, can use https://github.com/driesz/photivo/ as upstream, it seems to include this fix and some other stuff. Don't know how official it is, though.
+Thanks for that. I just looked more carefully at hydra and apparently it was broken from the moment it was merged into nixpkgs. So I need to bisect between where it was merged in and where I based my fork. This will take a while, as I need to compile qwt6 too.
