@@ -1,42 +1,35 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wakatime: 6.0.1 -> 7.0.4
-Date: Mon, 06 Mar 2017 01:58:24 +0000
-Message-ID: <23546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wakatime: 6.0.1 -> 7.0.4
+Date: Mon, 06 Mar 2017 01:58:25 +0000
+Message-ID: <23546.patch.f2961da3f7ad@nixpkgs.nixlore.dev>
+In-Reply-To: <23546@nixpkgs.nixlore.dev>
+References: <23546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23546/commits/f2961da3f7adf103e4e3ee26de1ce9362c7118d9
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest version.
-
-N.B. The `wakatime` CLI works on it's own, but for some reason doesn't seem to play nice with Emacs. So, per these [suggestions](https://github.com/wakatime/wakatime-mode/issues/12), I've configured [`wakatime-mode`](https://github.com/wakatime/wakatime-mode) as follows:
-
-```elisp
-(setq wakatime-cli-path "/run/current-system/sw/lib/python2.7/site-packages/wakatime/cli.py"
-      wakatime-python-bin "/run/current-system/sw/bin/python2")
-```
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/wakatime/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23546
-base-commit: 35dbe4d0f1c1ff8496d150c14d518b8efda0632f
+diff --git a/pkgs/tools/misc/wakatime/default.nix b/pkgs/tools/misc/wakatime/default.nix
+index cf3b75be3f68..5f407591f673 100644
+--- a/pkgs/tools/misc/wakatime/default.nix
++++ b/pkgs/tools/misc/wakatime/default.nix
+@@ -5,10 +5,10 @@ with pythonPackages;
+ buildPythonPackage rec {
+   namePrefix = "";
+   name = "wakatime-${version}";
+-  version = "6.0.1";
++  version = "7.0.4";
+ 
+   src = fetchFromGitHub {
+-    sha256 = "0bkzchivkz39jiz78jy7zkpsg6fd94wd7nsmrnijvxb3dn35l7l2";
++    sha256 = "0ghrf0aqb89gjp4pb0398cszi6wzk8chqwd3l5xq6qcgvsq8srq3";
+     rev = version;
+     repo = "wakatime";
+     owner = "wakatime";
