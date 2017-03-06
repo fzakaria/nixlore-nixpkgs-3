@@ -1,27 +1,33 @@
-From: "nthorne" <nthorne@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clog-cli: init at 0.9.2
-Date: Mon, 06 Mar 2017 12:10:01 +0000
-Message-ID: <23551.rc104399546@nixpkgs.nixlore.dev>
-In-Reply-To: <23551.rc104399319@nixpkgs.nixlore.dev>
-References: <23551@nixpkgs.nixlore.dev> <23551.rc104399319@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] monero: 0.10.1 -> 0.10.2.1
+Date: Mon, 06 Mar 2017 12:10:03 +0000
+Message-ID: <23554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23551#discussion_r104399546
-X-GitHub-Login: nthorne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23554
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/clog-cli/default.nix b/pkgs/development/tools/clog-cli/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +
-> +  depsSha256 = "0czv190r6xhbw33l0jhlri6rgspxb8f6dakcamh52qr3z9m0xs2x";
-> +
-> +  meta = {
-> +    description = "Generate changelogs from local git metadata";
-> +    homepage = https://github.com/clog-tool/clog-cli;
-> +    license = stdenv.lib.licenses.mit;
-> +    platforms = stdenv.lib.platforms.linux;
+###### Motivation for this change
 
-That was the plan, yes.
+bump to latest upstream
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23554
+base-commit: 128901e09fd7cdd8f1fd8af2753dba54bf86c0f1
