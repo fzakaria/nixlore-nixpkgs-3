@@ -1,27 +1,36 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Haskell/just static executables
-Date: Tue, 07 Mar 2017 19:23:14 +0000
-Message-ID: <23607.rc104755272@nixpkgs.nixlore.dev>
-In-Reply-To: <23607.rc104733240@nixpkgs.nixlore.dev>
-References: <23607@nixpkgs.nixlore.dev> <23607.rc104733240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: ghc710x packages: remove superflous configuration for lens
+Date: Tue, 07 Mar 2017 19:25:31 +0000
+Message-ID: <23609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23607#discussion_r104755272
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23609
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
-> @@ -76,6 +76,14 @@ rec {
-> [...]
->    });
->  
-> +  # link executables statically against haskell libs to reduce closure size
-> +  justStaticExecutables = drv: overrideCabal drv (drv: {
-> +    enableSharedExecutables = false;
-> +    isLibrary = false;
-> +    doHaddock = false;
-> +    postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
+`generic-deriving` is still needed in case the tests are disabled.
 
-@bennofs to be honest, I just used what was already there. I don't know the reasoning behind the doc removal, but we could probably check with existing code what is left behind it that folder isn't deleted. If haddock is removed, I don't see no harm deleting also the whole doc folder.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23609
+base-commit: feab711f84f32ff92978b971585026ed247e3a98
