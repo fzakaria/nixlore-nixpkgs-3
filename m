@@ -1,17 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiwix: refactor and fix expression
-Date: Tue, 07 Mar 2017 01:29:45 +0000
-Message-ID: <23525.c284591759@nixpkgs.nixlore.dev>
-In-Reply-To: <23525@nixpkgs.nixlore.dev>
-References: <23525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: network-interfaces-scripted: don't require mstpd when rstp is off
+Date: Tue, 07 Mar 2017 01:42:45 +0000
+Message-ID: <23522.merged.1488850965@nixpkgs.nixlore.dev>
+In-Reply-To: <23522@nixpkgs.nixlore.dev>
+References: <23522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23525#issuecomment-284591759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23522
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kiwix appears to still be broken after this PR?
-
-    error: cannot coerce a set to a string, at /home/grahamc/projects/nixpkgs/pkgs/applications/misc/kiwix/default.nix:64:3
+Merged into master as 2027f8e74aac5596a02bf26a6b837d4daff3be9c.
