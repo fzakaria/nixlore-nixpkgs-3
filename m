@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] inetutils: fix whois for canadian domains
-Date: Tue, 07 Mar 2017 20:34:42 +0000
-Message-ID: <23583.c284850286@nixpkgs.nixlore.dev>
-In-Reply-To: <23583@nixpkgs.nixlore.dev>
-References: <23583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell: ghcjs packages: fix ghcjs-dom-jsffi with newer Cabal
+Date: Tue, 07 Mar 2017 20:36:57 +0000
+Message-ID: <23615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23583#issuecomment-284850286
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23615
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And picked to 17.03, too, as it's a trivial bugfix.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23615
+base-commit: 7a08a44b525ae5ee2c4f0d7e0cee187a9f8dd2a8
