@@ -1,24 +1,25 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmasq: install launchd plist on darwin
-Date: Tue, 07 Mar 2017 23:22:18 +0000
-Message-ID: <23578.rc104806869@nixpkgs.nixlore.dev>
-In-Reply-To: <23578.patch.44cf3c44b0b1@nixpkgs.nixlore.dev>
-References: <23578@nixpkgs.nixlore.dev> <23578.patch.44cf3c44b0b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] init a collection of bioinformatics tools
+Date: Tue, 07 Mar 2017 23:24:22 +0000
+Message-ID: <23585.rc104807227@nixpkgs.nixlore.dev>
+In-Reply-To: <23585.rc104792404@nixpkgs.nixlore.dev>
+References: <23585@nixpkgs.nixlore.dev> <23585.rc104792404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23578#discussion_r104806869
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23585#discussion_r104807227
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dnsmasq/default.nix b/pkgs/tools/networking/dnsmasq/default.nix
-> @@ -39,6 +39,11 @@ stdenv.mkDerivation rec {
->    # module can create it in Nix-land?
->    postInstall = ''
->      install -Dm644 trust-anchors.conf $out/share/dnsmasq/trust-anchors.conf
-> +  '' + optionalString stdenv.isDarwin ''
-> +    install -Dm644 contrib/MacOSX-launchd/uk.org.thekelleys.dnsmasq.plist \
-> +      $out/System/Library/LaunchDaemons/uk.org.thekelleys.dnsmasq.plist
+> diff --git a/pkgs/applications/science/biology/platypus/default.nix b/pkgs/applications/science/biology/platypus/default.nix
+> @@ -0,0 +1,38 @@
+> +{stdenv, fetchFromGitHub, python27, htslib, zlib, makeWrapper}:
+> +
+> +let python = python27.withPackages (ps: with ps; [ cython ]);
+> +
+> +in stdenv.mkDerivation rec {
+> +  name = "platypus-${version}";
+> +  version = "git-2017-03-07";
 
-I'm pretty sure most other packages that have something like this put it in `$out/Library/LaunchDaemons`
+Thanks for the feedback, I have fixed the naming issues.
