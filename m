@@ -1,32 +1,20 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiwix: refactor and fix expression
-Date: Tue, 07 Mar 2017 11:02:38 +0000
-Message-ID: <23525.c284690661@nixpkgs.nixlore.dev>
-In-Reply-To: <23525@nixpkgs.nixlore.dev>
-References: <23525@nixpkgs.nixlore.dev>
+Subject: Re: Wifi interface not working in Lenovo X1 Carbon
+Date: Tue, 07 Mar 2017 11:29:47 +0000
+Message-ID: <23534.c284696479@nixpkgs.nixlore.dev>
+In-Reply-To: <23534@nixpkgs.nixlore.dev>
+References: <23534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23525#issuecomment-284690661
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23534#issuecomment-284696479
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Graham Christensen <notifications@github.com> writes:
+Try comparing the versions with those used in ubuntu, particularly the firmware version
+```
+Mar 05 16:37:05 nixos kernel: iwlwifi 0000:03:00.0: loaded firmware version 18.168.6.1 op_mode iwldvm
+```
 
-> kiwix appears to still be broken after this PR?
->
->     error: cannot coerce a set to a string, at /home/grahamc/projects/nixpkgs/pkgs/applications/misc/kiwix/default.nix:64:3
->
-
-Are you sure?
-
-~~~~
-$ git checkout pkg/pretty-kiwix ; nix-build ./default.nix -A kiwix
-Already on 'pkg/pretty-kiwix'
-Your branch is ahead of 'upstream/master' by 2 commits.
-  (use "git push" to publish your local commits)
-/nix/store/nfpmd21qawljr4m9bykml3ays5b6pb5s-kiwix-0.9
-~~~~
-
-Works for me.
+and the kernel version (`uname -a`).
