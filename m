@@ -1,77 +1,64 @@
 From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] platypus: init git
-Date: Tue, 07 Mar 2017 05:38:01 +0000
-Message-ID: <23585.patch.653fd5d73793@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] bedtools: init 2.26.0
+Date: Tue, 07 Mar 2017 05:38:02 +0000
+Message-ID: <23585.patch.ef855e5310a2@nixpkgs.nixlore.dev>
 In-Reply-To: <23585@nixpkgs.nixlore.dev>
 References: <23585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23585/commits/653fd5d7379398baf64df0d8e2be9fd4b6e20fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23585/commits/ef855e5310a220da77945673eab1c15be237ac00
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/biology/platypus/default.nix      | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/science/biology/platypus/default.nix
+ .../science/biology/bedtools/default.nix      | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/bedtools/default.nix
 
-diff --git a/pkgs/applications/science/biology/platypus/default.nix b/pkgs/applications/science/biology/platypus/default.nix
+diff --git a/pkgs/applications/science/biology/bedtools/default.nix b/pkgs/applications/science/biology/bedtools/default.nix
 new file mode 100644
-index 000000000000..da7b0de17bab
+index 000000000000..cd5c980b0016
 --- /dev/null
-+++ b/pkgs/applications/science/biology/platypus/default.nix
-@@ -0,0 +1,38 @@
-+{stdenv, fetchFromGitHub, python27, htslib, zlib, makeWrapper}:
++++ b/pkgs/applications/science/biology/bedtools/default.nix
+@@ -0,0 +1,25 @@
++{stdenv, fetchFromGitHub, zlib, python}:
 +
-+let python = python27.withPackages (ps: with ps; [ cython ]);
-+
-+in stdenv.mkDerivation rec {
-+  name = "platypus-${version}";
-+  version = "unstable-2017-03-07";
++stdenv.mkDerivation rec {
++  name = "bedtools-${version}";
++  version = "2.26.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "andyrimmer";
-+    repo = "Platypus";
-+    rev = "cbbd914";
-+    sha256 = "0xgj3pl7n4c12j5pp5qyjfk4rsvb5inwzrpcbhdf3br5f3mmdsb9";
++    owner = "arq5x";
++    repo = "bedtools2";
++    rev = "v${version}";
++    sha256 = "1j2ia68rmcw3qksjm5gvv1cb84bh76vmln59mvncr2an23f5a3ss";
 +  };
 +
-+  buildInputs = [ htslib python zlib makeWrapper ];
-+
-+  buildPhase = ''
-+    patchShebangs .
-+    make
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/libexec/platypus
-+    cp -r ./* $out/libexec/platypus
-+
-+    mkdir -p $out/bin
-+    makeWrapper ${python}/bin/python $out/bin/platypus --add-flags "$out/libexec/platypus/bin/Platypus.py"
-+  '';
++  buildInputs = [ zlib python ];
++  buildPhase = "make prefix=$out SHELL=${stdenv.shell} -j $NIX_BUILD_CORES";
++  installPhase = "make prefix=$out SHELL=${stdenv.shell} install";
 +
 +  meta = with stdenv.lib; {
-+    description = "The Platypus variant caller";
-+    license = licenses.gpl3;
-+    homepage = https://github.com/andyrimmer/Platypus;
++    description = "A powerful toolset for genome arithmetic.";
++    license = licenses.gpl2;
++    homepage = https://bedtools.readthedocs.io/en/latest/;
 +    maintainers = with maintainers; [ jbedo ];
 +    platforms = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 55596ec6efa0..c976718b6ae7 100644
+index c976718b6ae7..11ada0746e8e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17004,6 +17004,8 @@ with pkgs;
+@@ -16978,6 +16978,8 @@ with pkgs;
+     stdenv = overrideCC stdenv gcc49;
+   };
  
-   paml = callPackage ../applications/science/biology/paml { };
- 
-+  platypus = callPackage ../applications/science/biology/platypus/default.nix { };
++  bedtools = callPackage ../applications/science/biology/bedtools/default.nix { };
 +
-   plink = callPackage ../applications/science/biology/plink/default.nix { };
+   bcftools = callPackage ../applications/science/biology/bcftools { };
  
-   plink-ng = callPackage ../applications/science/biology/plink-ng/default.nix { };
+   ecopcr = callPackage ../applications/science/biology/ecopcr { };
