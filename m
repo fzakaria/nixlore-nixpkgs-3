@@ -1,17 +1,23 @@
-From: "Nekroze" <Nekroze@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: service dhparams-init fails
-Date: Tue, 07 Mar 2017 07:32:48 +0000
-Message-ID: <23508.c284644181@nixpkgs.nixlore.dev>
-In-Reply-To: <23508@nixpkgs.nixlore.dev>
-References: <23508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libqmlbind: init at 0.2.0
+Date: Tue, 07 Mar 2017 09:45:09 +0000
+Message-ID: <23547.rc104625917@nixpkgs.nixlore.dev>
+In-Reply-To: <23547.patch.de8901a85fcf@nixpkgs.nixlore.dev>
+References: <23547@nixpkgs.nixlore.dev> <23547.patch.de8901a85fcf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23508#issuecomment-284644181
-X-GitHub-Login: Nekroze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23547#discussion_r104625917
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am also getting this issue having switched to the 17.03 beta channel. I have no services that require a dhparam on the machine from what I can see. It just fails on attempting to delete `/var/lib` which is a bit scary.
+> diff --git a/pkgs/development/libraries/libqmlbind/default.nix b/pkgs/development/libraries/libqmlbind/default.nix
+> @@ -49,6 +48,6 @@ stdenv.mkDerivation rec {
+>      homepage = https://github.com/seanchas116/libqmlbind;
+>      description = "C bindings for QML, used for binding to other languages";
+>      license = with licenses; [ mit fdl13 ];
+> -    maintainers = [ "0BobTheJanitor <Changing Email>" ]
+> +    maintainers = [ "0BobTheJanitor <Changing Email>" ];
 
-EDIT: I am not having this issue on a different machine, the primary difference between them is that the machine it is happening on has a partition mounted on `/var/lib`.
+Could please an entry to `lib/maintainers.nix` instead and reference it here.
