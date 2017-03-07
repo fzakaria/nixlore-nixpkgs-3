@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graylog: 2.2.1 -> 2.2.2
-Date: Tue, 07 Mar 2017 14:13:04 +0000
-Message-ID: <23596.merged.1488895984@nixpkgs.nixlore.dev>
-In-Reply-To: <23596@nixpkgs.nixlore.dev>
-References: <23596@nixpkgs.nixlore.dev>
+Subject: services.phpfpm.phpOptions has no effect
+Date: Tue, 07 Mar 2017 14:20:16 +0000
+Message-ID: <23598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23596
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23598
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1af3a9854f2353616873c330922c9879157f0bb5.
+## Issue description
+
+setting something in this option (even syntax errors) has no effect on phpfpm
+reverting ae67f060f28028c31b091460167bb598bd8d3e6d. solves the problem for me
+
+### Steps to reproduce
+
+on 17.03 write anything in services.phpfpm.phpOptions. And check the used php.ini in `systemctl status phpfpm-bla.service`
+
+## Technical details
+
+* System: 17.03.git.5b0c9d4
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23598
