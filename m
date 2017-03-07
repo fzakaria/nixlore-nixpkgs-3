@@ -1,48 +1,24 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lgogdownloader: 2.28 -> 3.2
-Date: Tue, 07 Mar 2017 21:12:55 +0000
-Message-ID: <23618.patch.dbf14165585a@nixpkgs.nixlore.dev>
-In-Reply-To: <23618@nixpkgs.nixlore.dev>
-References: <23618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpsbabel: fix darwin build
+Date: Tue, 07 Mar 2017 21:33:50 +0000
+Message-ID: <23572.c284866440@nixpkgs.nixlore.dev>
+In-Reply-To: <23572@nixpkgs.nixlore.dev>
+References: <23572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23618/commits/dbf14165585a75acbf737c72109509c554f748c1
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23572#issuecomment-284866440
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgogdownloader: 2.28 -> 3.2
----
- pkgs/games/lgogdownloader/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+That's a peculiar error. Looking at the gpsbabel source it seems to use
+```C++
+QDateTime dt = QDateTime::fromTime_t(time);
+dt = dt.toTimeSpec(Qt::UTC);
+QString dts = dt.toString("ddd MMM dd hh:mm:ss yyyy");
+cout.replace("__DATE_AND_TIME__", dts);
+```
+and looking at the QT 4.8 documentation for [toString](https://doc.qt.io/qt-4.8/qdatetime.html#toString) it should interpret MMM as "the abbreviated localized month name (e.g. 'Jan' to 'Dec')" but it actually seems to translate only the last two Ms ("the month as number with a leading zero (01-12)").
 
-diff --git a/pkgs/games/lgogdownloader/default.nix b/pkgs/games/lgogdownloader/default.nix
-index 5c7cad8aa95f..c857ccc47a85 100644
---- a/pkgs/games/lgogdownloader/default.nix
-+++ b/pkgs/games/lgogdownloader/default.nix
-@@ -1,20 +1,20 @@
- { stdenv, fetchFromGitHub, cmake, pkgconfig, curl, boost, liboauth, jsoncpp
--, htmlcxx, rhash, tinyxml, help2man }:
-+, htmlcxx, rhash, tinyxml-2, help2man }:
- 
- stdenv.mkDerivation rec {
-   name = "lgogdownloader-${version}";
--  version = "2.28";
-+  version = "3.2";
- 
-   src = fetchFromGitHub {
-     owner = "Sude-";
-     repo = "lgogdownloader";
-     rev = "v${version}";
--    sha256 = "1xn6pfvxz496sj5jiqyzqj6vn6vrzyks9f6xha8g4vy6hkw717ag";
-+    sha256 = "0p1zh2l8g4y2z02xj0fndbfhcxgcpwhf5d9izwsdi3yljvqv23np";
-   };
- 
-   nativeBuildInputs = [ cmake pkgconfig help2man ];
- 
--  buildInputs = [ curl boost liboauth jsoncpp htmlcxx rhash tinyxml ];
-+  buildInputs = [ curl boost liboauth jsoncpp htmlcxx rhash tinyxml-2 ];
- 
-   meta = {
-     homepage = https://github.com/Sude-/lgogdownloader;
+Not sure what to make of this. Seems almost like a QT bug.
