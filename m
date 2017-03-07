@@ -1,29 +1,19 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latex2html: init at 2016
-Date: Mon, 06 Mar 2017 22:16:12 +0000
-Message-ID: <21802.rc104538253@nixpkgs.nixlore.dev>
-In-Reply-To: <21802.patch.0f40d2dea322@nixpkgs.nixlore.dev>
-References: <21802@nixpkgs.nixlore.dev> <21802.patch.0f40d2dea322@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.pycrypto: deprecate in favor of pycryptodome
+Date: Tue, 07 Mar 2017 12:19:15 +0000
+Message-ID: <21671.c284706444@nixpkgs.nixlore.dev>
+In-Reply-To: <21671@nixpkgs.nixlore.dev>
+References: <21671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21802#discussion_r104538253
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21671#issuecomment-284706444
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/latex2html/default.nix b/pkgs/tools/misc/latex2html/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +      writing Perl scripts that provide information about class/package
-> +      commands.
-> +    '';
-> +
-> +    homepage = "https://www.ctan.org/pkg/latex2html";
-> +
-> +    license = licenses.gpl2;
-> +    platforms = with platforms; linux ++ darwin;
+How should we proceed with this?
 
-~~Should this be `platforms.all` or `inherit (perl.meta) platforms`?~~
+I was unable to find any non patched security issue with pycrypto (the last known security issue I found was patched by @fpletz in fe9373460c08c83449657b22c026c806bec92d21). 
 
-`netpbm.meta.platforms = with stdenv.lib.platforms; linux ++ darwin;`
+I created a pycrypto-original (in our nixpkgs fork) but I feel a bit uneasy marking it as insecure even there are no known security issues: https://github.com/mayflower/nixpkgs/blob/master/pkgs/development/python-modules/pycrypto-original/default.nix
