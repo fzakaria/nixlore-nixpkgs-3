@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] souper: 2017-01-05 -> 2017-03-07
-Date: Mon, 06 Mar 2017 22:18:59 +0000
-Message-ID: <22971.c284552399@nixpkgs.nixlore.dev>
-In-Reply-To: <22971@nixpkgs.nixlore.dev>
-References: <22971@nixpkgs.nixlore.dev>
+Subject: Re: steam fails to start on unstable
+Date: Tue, 07 Mar 2017 11:51:19 +0000
+Message-ID: <22811.c284700725@nixpkgs.nixlore.dev>
+In-Reply-To: <22811@nixpkgs.nixlore.dev>
+References: <22811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22971#issuecomment-284552399
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22811#issuecomment-284700725
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No longer WIP now that LLVM 4 support has been merged.
+@clhodapp, @RonnyPfannschmidt can you give us more details? is this nixos? are you subscribed to steam beta? I suspect my steam.sh is not the same. Can you paste the offending line?
