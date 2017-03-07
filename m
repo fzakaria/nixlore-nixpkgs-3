@@ -1,31 +1,37 @@
-From: "Leon Isenberg" <leon.isenberg@t-online.de>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskell: ghc710x packages: remove superflous configuration for lens
-Date: Tue, 07 Mar 2017 19:25:32 +0000
-Message-ID: <23609.patch.032de64e0fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <23609@nixpkgs.nixlore.dev>
-References: <23609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: apply GHC specific overrides before GHCJS
+Date: Tue, 07 Mar 2017 19:35:12 +0000
+Message-ID: <23610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23609/commits/032de64e0fd10650b0d432cbc2921486755576fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23610
 X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+GHCJS is effectively a backend for GHC, so all the GHC version specific package set overrides should in
+general apply to the GHCJS package sets, too.
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-index 54cd16957edc..ee62cf64fec6 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-7.10.x.nix
-@@ -202,7 +202,7 @@ self: super: {
-   hoauth2 = overrideCabal super.hoauth2 (drv: { testDepends = (drv.testDepends or []) ++ [ self.wai self.warp ]; });
-   hslogger = addBuildDepend super.hslogger self.HUnit;
-   intervals = addBuildDepends super.intervals (with self; [doctest QuickCheck]);
--  lens = addBuildDepends super.lens (with self; [doctest generic-deriving nats simple-reflect]);
-+  lens = addBuildDepend super.lens self.generic-deriving;
-   optparse-applicative = addBuildDepend super.optparse-applicative self.semigroups;
-   QuickCheck = addBuildDepend super.QuickCheck self.semigroups;
-   semigroups = addBuildDepends super.semigroups (with self; [hashable tagged text unordered-containers]);
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23610
+base-commit: e17d3d4ef1c777b9b4ea9724d4dcc1631832bdc1
