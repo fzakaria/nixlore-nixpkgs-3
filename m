@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Eilie" <Eilie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openafs: Refactor and introduce server module
-Date: Wed, 01 Mar 2017 20:35:47 +0000
-Message-ID: <17106.c283461771@nixpkgs.nixlore.dev>
-In-Reply-To: <17106@nixpkgs.nixlore.dev>
-References: <17106@nixpkgs.nixlore.dev>
+Subject: Re: Unfree software is unintuitively hidden for new users
+Date: Tue, 07 Mar 2017 12:01:32 +0000
+Message-ID: <17126.c284702817@nixpkgs.nixlore.dev>
+In-Reply-To: <17126@nixpkgs.nixlore.dev>
+References: <17126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17106#issuecomment-283461771
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-284702817
+X-GitHub-Login: Eilie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacefrogg if you want to be a maintainer of this package, then you should add yourself. That's pretty much it for policy on that front, as far as I'm aware :)
+Hello, I'm a new NixOs user and I've spent an hour trying to figure that out and then got help on IRC. Would be great to have this resolved in some intuitive way.
