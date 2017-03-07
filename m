@@ -1,32 +1,34 @@
-From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: added missing libxkbfile dependency
-Date: Tue, 07 Mar 2017 02:53:12 +0000
-Message-ID: <23579.c284606008@nixpkgs.nixlore.dev>
-In-Reply-To: <23579@nixpkgs.nixlore.dev>
-References: <23579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] dogecoin: 1.8.2 -> 1.10.0
+Date: Tue, 07 Mar 2017 02:54:18 +0000
+Message-ID: <23582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23579#issuecomment-284606008
-X-GitHub-Login: GauthierPLM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23582
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't had the problem on my existing installation of slack when I made
-the update patch and tested it but found the problem after my new install
-of today...
+###### Motivation for this change
+Updated 
 
-Sorry for the inconvenience and thanks !
+###### Things done
 
-On Mar 7, 2017 03:20, "Franz Pletz" <notifications@github.com> wrote:
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Merged #23579 <https://github.com/NixOS/nixpkgs/pull/23579>.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/23579#event-988856792>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/ACddHfIoJe6CZXAoejXwea1pM0a6aei5ks5rjL8BgaJpZM4MU8fv>
-> .
->
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23582
+base-commit: ac0021ce53d2f9d8b26aa5374ccac1cc3e4b270d
