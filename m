@@ -1,34 +1,38 @@
-From: "DerTim1" <DerTim1@users.noreply.github.com>
+From: "Tim Digel" <tim.digel@active-group.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir: 1.4.0 -> 1.4.2
-Date: Tue, 07 Mar 2017 10:26:01 +0000
-Message-ID: <23587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir: 1.4.0 -> 1.4.2
+Date: Tue, 07 Mar 2017 10:26:02 +0000
+Message-ID: <23587.patch.7fbb1da9094b@nixpkgs.nixlore.dev>
+In-Reply-To: <23587@nixpkgs.nixlore.dev>
+References: <23587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23587/commits/7fbb1da9094b37dcbd760503e4f9edcfea0d705b
 X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update Elixir to 1.4.2
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/elixir/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23587
-base-commit: 13ed7e6631b834b7f6628ecfa7e7ab2034528989
+diff --git a/pkgs/development/interpreters/elixir/default.nix b/pkgs/development/interpreters/elixir/default.nix
+index 2d27185a9fca..31a58bcde11d 100644
+--- a/pkgs/development/interpreters/elixir/default.nix
++++ b/pkgs/development/interpreters/elixir/default.nix
+@@ -3,13 +3,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "elixir-${version}";
+-  version = "1.4.0";
++  version = "1.4.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elixir-lang";
+     repo = "elixir";
+     rev = "v${version}";
+-    sha256 = "1q05f1s581nk475a8d9hakh2irgvsg50x3084yjzhrcmmykwnysi";
++    sha256 = "0jqww3l5jgqvlqpp6lh8i55v23a5imw4giarr05gsl7imv2qqshz";
+   };
+ 
+   buildInputs = [ erlang rebar makeWrapper ];
