@@ -1,15 +1,15 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce: add screenLock option
-Date: Tue, 07 Mar 2017 00:42:54 +0000
-Message-ID: <23492.c284583235@nixpkgs.nixlore.dev>
-In-Reply-To: <23492@nixpkgs.nixlore.dev>
-References: <23492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: network-interfaces-scripted: don't require mstpd when rstp is off
+Date: Tue, 07 Mar 2017 00:46:32 +0000
+Message-ID: <23522.c284583896@nixpkgs.nixlore.dev>
+In-Reply-To: <23522@nixpkgs.nixlore.dev>
+References: <23522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23492#issuecomment-284583235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23522#issuecomment-284583896
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Looks like a bug to me, too. @wkennington does this patch make sense? Should we backport to 17.03?
