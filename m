@@ -1,25 +1,17 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iana-etc: 2.30 -> 20170321
-Date: Tue, 07 Mar 2017 23:47:31 +0000
-Message-ID: <23621.c284898681@nixpkgs.nixlore.dev>
-In-Reply-To: <23621@nixpkgs.nixlore.dev>
-References: <23621@nixpkgs.nixlore.dev>
+Subject: Re: createHome does not set permissions
+Date: Tue, 07 Mar 2017 23:48:55 +0000
+Message-ID: <23619.c284898950@nixpkgs.nixlore.dev>
+In-Reply-To: <23619@nixpkgs.nixlore.dev>
+References: <23619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23621#issuecomment-284898681
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23619#issuecomment-284898950
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-$ wc -l /etc/protocols && wc -l /nix/store/23x5l7i5rfhgkkfkbylq0khnz5xmnlxs-iana-etc-20170307/etc/protocols
-522 /etc/protocols
-139 /nix/store/23x5l7i5rfhgkkfkbylq0khnz5xmnlxs-iana-etc-20170307/etc/protocols
-```
-and
-```bash
-$ wc -l /etc/services && wc -l /nix/store/23x5l7i5rfhgkkfkbylq0khnz5xmnlxs-iana-etc-20170307/etc/services 
-15551 /etc/services
-11358 /nix/store/23x5l7i5rfhgkkfkbylq0khnz5xmnlxs-iana-etc-20170307/etc/services
-```
+@joachifm Yes, it does not and that is the problem. At least if you count owner and directories as permissions and not the mode, as that is done on creation. Again if the directory does not exist. :smiley:
+
+I've create a PR to fix the problem, with a question: #23623
