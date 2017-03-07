@@ -1,32 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Regression: macbook pro 8,2 backlight no longer works right on 17.03
-Date: Tue, 07 Mar 2017 13:22:17 +0000
-Message-ID: <23594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] keras: depend on tensorflow
+Date: Tue, 07 Mar 2017 14:06:49 +0000
+Message-ID: <23595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23594
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23595
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-In 16.09, `xbacklight` would correctly modify the screen brightness. In 17.03, it does not report failure and changes are reflected in the output of `xbacklight get`, but the screen brightness is not affected.
+###### Motivation for this change
+The Keras library has now a tensorflow backend. This patch exposes tensorflow to Keras.
 
-### Steps to reproduce
+###### Things done
 
-`xbacklight +20`
-`xbacklight -20`
-
-## Technical details
-
-* System: 17.03beta251.c0ecd31 (Gorilla)
-* Nix version: 1.11.7
-* Kernel version: 4.9.13
-* Xorg version: 1.19.2
-* Hardware version: macbookpro8,2 (Early 2011)
-
-The sysfs control in `/sys/class/backlight/gmux_backlight` still works; there is also one at `/sys/class/backlight/intel_backlight`, which seems to be what xbacklight is now controlling and has no effect on the screen brightness.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23594
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23595
+base-commit: add394d8f1c3a56b5e65e2563a87443d829c1c8d
