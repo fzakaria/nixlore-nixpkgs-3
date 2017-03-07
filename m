@@ -1,17 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git SSL issues with recent Nix on darwin
-Date: Tue, 07 Mar 2017 17:24:54 +0000
-Message-ID: <23605.c284794162@nixpkgs.nixlore.dev>
-In-Reply-To: <23605@nixpkgs.nixlore.dev>
-References: <23605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdnsd: fix darwin build
+Date: Tue, 07 Mar 2017 17:50:25 +0000
+Message-ID: <23567.c284801481@nixpkgs.nixlore.dev>
+In-Reply-To: <23567@nixpkgs.nixlore.dev>
+References: <23567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23605#issuecomment-284794162
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23567#issuecomment-284801481
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems it never hit master: https://github.com/NixOS/nixpkgs/commit/811b876fab58ba8795727b35897f9d35f7aa9407
+Could we use this PR to also fix the homepage URL as an added bonus ?
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/git-and-tools/git/ssl-cert-file.patch
+It should be http://members.home.nl/p.a.rombouts/pdnsd/ 
+Or perhaps https://gitorious.org/pdnsd/pdnsd if Gitorious seems more reliable over time.
