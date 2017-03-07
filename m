@@ -1,40 +1,15 @@
-From: "Henry Till" <henrytill@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket: add readline support
-Date: Tue, 07 Mar 2017 20:12:20 +0000
-Message-ID: <23613.patch.d95f21f6a18b@nixpkgs.nixlore.dev>
-In-Reply-To: <23613@nixpkgs.nixlore.dev>
-References: <23613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, firefox-bin: 51.0.1 -> 52.0, firefox-esr: 45.7esr -> 52.0esr
+Date: Tue, 07 Mar 2017 20:12:53 +0000
+Message-ID: <23599.c284844683@nixpkgs.nixlore.dev>
+In-Reply-To: <23599@nixpkgs.nixlore.dev>
+References: <23599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23613/commits/d95f21f6a18b77ae503902325af84256369ea3d1
-X-GitHub-Login: henrytill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23599#issuecomment-284844683
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/racket/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
-index 6f3df4e866d6..72217a860b4d 100644
---- a/pkgs/development/interpreters/racket/default.nix
-+++ b/pkgs/development/interpreters/racket/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl, makeFontsConf, makeWrapper
- , cairo, coreutils, fontconfig, freefont_ttf
--, glib, gmp, gtk2, libffi, libjpeg, libpng
--, libtool, mpfr, openssl, pango, poppler
-+, glib, gmp, gtk2, libedit, libffi, libjpeg
-+, libpng, libtool, mpfr, openssl, pango, poppler
- , readline, sqlite
- , disableDocs ? true
- }:
-@@ -18,6 +18,7 @@ let
-     glib
-     gmp
-     gtk2
-+    libedit
-     libjpeg
-     libpng
-     mpfr
+Actually, the 45 ESR [ends support](https://www.mozilla.org/media/img/firefox/organizations/release-overview-high-res.d18fa90b7aad.png) somewhere in June, so I think we should better pick the bump to 17.03 (now, before release happens).  Other opinions? /cc @globin
