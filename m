@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kiwix: refactor and fix expression
-Date: Tue, 07 Mar 2017 13:13:42 +0000
-Message-ID: <23525.c284717658@nixpkgs.nixlore.dev>
-In-Reply-To: <23525@nixpkgs.nixlore.dev>
-References: <23525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
+Date: Tue, 07 Mar 2017 13:28:06 +0000
+Message-ID: <23511.c284720769@nixpkgs.nixlore.dev>
+In-Reply-To: <23511@nixpkgs.nixlore.dev>
+References: <23511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23525#issuecomment-284717658
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511#issuecomment-284720769
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional fix in 09d7f7dfbda2c4ce1ea51e345d8dbf8803f8c62a
+@grahamc I feel ashamed always forgetting about this wonderful tool. Helped fix some more problems, thanks!
