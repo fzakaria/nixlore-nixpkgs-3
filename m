@@ -1,19 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "mightybyte" <mightybyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lgogdownloader: 2.28 -> 3.2
-Date: Wed, 08 Mar 2017 00:47:25 +0000
-Message-ID: <23618.r25672745@nixpkgs.nixlore.dev>
-In-Reply-To: <23618@nixpkgs.nixlore.dev>
-References: <23618@nixpkgs.nixlore.dev>
+Subject: Re: Set man page path correctly
+Date: Wed, 08 Mar 2017 00:58:08 +0000
+Message-ID: <23601.c284911555@nixpkgs.nixlore.dev>
+In-Reply-To: <23601@nixpkgs.nixlore.dev>
+References: <23601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23618#pullrequestreview-25672745
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-284911555
+X-GitHub-Login: mightybyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good and also builds
-
-Reviewed-by: ndowens <ndowens@users.noreply.github.com>
+My MANPATH was set to something before, but it did not have `~/.nix-profile/share/man` and it did not work.  As soon as I added that directory to the path it started working.
