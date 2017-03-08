@@ -1,22 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: apply GHC specific overrides before GHCJS
-Date: Wed, 08 Mar 2017 08:43:57 +0000
-Message-ID: <23610.rc104868556@nixpkgs.nixlore.dev>
-In-Reply-To: <23610.patch.b9c7d291bc38@nixpkgs.nixlore.dev>
-References: <23610@nixpkgs.nixlore.dev> <23610.patch.b9c7d291bc38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Move catch_conflicts.py into subdirectory
+Date: Wed, 08 Mar 2017 09:14:38 +0000
+Message-ID: <23600.c284988121@nixpkgs.nixlore.dev>
+In-Reply-To: <23600@nixpkgs.nixlore.dev>
+References: <23600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23610#discussion_r104868556
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23600#issuecomment-284988121
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-> @@ -15,6 +15,8 @@ let # These are attributes in compiler and packages that don't support integer-s
->        "uhc"
->        "integer-simple"
->      ];
-> +    extendCompose = a: b: self: super: let super' = b self super; in super' // a self (super // super');
+Thanks for checking this out. This is an interesting issue.
 
-This function belongs into `lib/trivial.nix`.
+Another solution would be to copy the file into the build as is done with `run_setup.py` in `build-python-package-setuptools.nix`. In any case, whatever solution you pick, please explain in the code why its done like that since otherwise someone would likely change it again.
