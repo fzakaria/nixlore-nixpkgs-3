@@ -1,27 +1,23 @@
-From: "mogria" <mogria@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime3: fix hardcoded /bin/bash when executing commands for build systems
-Date: Wed, 08 Mar 2017 11:08:13 +0000
-Message-ID: <23561.rc104895017@nixpkgs.nixlore.dev>
-In-Reply-To: <23561.rc104492421@nixpkgs.nixlore.dev>
-References: <23561@nixpkgs.nixlore.dev> <23561.rc104492421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox, firefox-bin: 51.0.1 -> 52.0, firefox-esr: 45.7esr -> 52.0esr
+Date: Wed, 08 Mar 2017 11:18:21 +0000
+Message-ID: <23599.c285015244@nixpkgs.nixlore.dev>
+In-Reply-To: <23599@nixpkgs.nixlore.dev>
+References: <23599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23561#discussion_r104895017
-X-GitHub-Login: mogria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23599#issuecomment-285015244
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime3/default.nix b/pkgs/applications/editors/sublime3/default.nix
-> @@ -33,15 +33,15 @@ in let
-> [...]
->        mkdir Default.sublime-package-fix
->        ( cd Default.sublime-package-fix
->          ${unzip}/bin/unzip ../Packages/Default.sublime-package > /dev/null
->          substituteInPlace "exec.py" --replace \
-> -          '["/bin/bash"' \
-> -          '["/usr/bin/env", "bash"'
-> +          "[\"/bin/bash\"" \
-> +          "[\"$out/sublime_bash\""
+This patch seem to break firefox: http://hydra.nixos.org/build/49823989
 
-So is this fine? As you've said, It's already revised in the second commit.
+```
+DEBUG: configure:10605: checking for nss-config
+DEBUG: configure:10640: checking for NSS - version >= 3.28.3
+DEBUG: configure: error: you don't have NSS installed or your version is too old
+ERROR: old-configure failed
+builder for ‘/nix/store/93cs7h14ga6shabzf7g6kj83zkjxmshm-firefox-unwrapped-52.0.drv’ failed with exit code 1
+```
