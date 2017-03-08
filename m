@@ -1,38 +1,32 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: cache.nixos.org sometimes unreachable
-Date: Wed, 08 Mar 2017 14:50:21 +0000
-Message-ID: <14874.c285060984@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2017 15:20:47 +0000
+Message-ID: <14874.c285069875@nixpkgs.nixlore.dev>
 In-Reply-To: <14874@nixpkgs.nixlore.dev>
 References: <14874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14874#issuecomment-285060984
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14874#issuecomment-285069875
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra Occasional 404? You have *15* participants in this issue, of which more than 5 have seen the issue. 
+These one-issue-fits-all always end up the same way: no positive outcome.
 
-If given all this evidence, you have no inclination to make it reliably work, then I (and many others) know enough. 
+Please, open a new issue if you think something can be fixed and please remember to describe exactly what's going on in your case. Pasting just that S3 retrieval failed is not enough, it could happen due to a few dozen reasons.
 
-How many people do you think didn't report anything and simply worked around it by trying indefinitely automatically or just abandoned Nix the first time they saw this behaviour? 
+@butterflya pointing fingers and passive aggressive blaming won't help. It never did. Please calm down and unless you can:
 
-How many people do you think are going to report issues in the future when clearly your first go-to response is "It doesn't exist"?  
+1) suggest **exactly and how** the current situation can be fixed
+2) pay someone to implement a fix
 
-I didn't say to drop S3/Cloudfront. I recommended you to let someone *else* manage this, because *you* clearly are not qualified (otherwise it would have worked after a few years of failure, right?). Regardless of whether or not it's a "free" service.  
+join the club and wait until we pin down these issues.
 
-The failure likely isn't with Amazon/Cloudfront; it's with you.
+Half of this thread is already resolved:
 
-So, what are you going to do? Close this issue and ignore it exists?
+1) S3 was down
+2) @despairblue had DNS issues
+3) @obadz  Nix commit fixed it for him
 
-I also recommend you to read what I say next time, since you clearly missed my last line. Exceptions are one method of aborting control flow, as you probably are aware of. 
-
-Until this is fixed, the website is falsely advertising, which is illegal in certain countries:
-```
-Built on top of the Nix package manager, it is completely declarative, 
-makes upgrading systems reliable, and has many other advantages.
-```
-It is *not* reliable. Far from it, in fact. 
-
-@domenkozar That's a valid response. I had expected more from @edolstra.
+So we're working on it.
