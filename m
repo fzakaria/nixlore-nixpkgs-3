@@ -1,61 +1,30 @@
-From: "ajarara" <ajarara@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: iproute2's buildFlags do not reference the derivation
-Date: Wed, 08 Mar 2017 02:38:30 +0000
-Message-ID: <23625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxqt: fix qtsvg attribute
+Date: Wed, 08 Mar 2017 02:41:41 +0000
+Message-ID: <23588.rc104833077@nixpkgs.nixlore.dev>
+In-Reply-To: <23588.rc104701280@nixpkgs.nixlore.dev>
+References: <23588@nixpkgs.nixlore.dev> <23588.rc104701280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23625
-X-GitHub-Login: ajarara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23588#discussion_r104833077
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/desktops/lxqt/default.nix b/pkgs/desktops/lxqt/default.nix
+> @@ -71,7 +71,7 @@ let
+>        pkgs.lxmenu-data
+>        pkgs.menu-cache
+>        pkgs.openbox # default window manager
+> -      qt5.qtsvg # provides QT5 plugins for svg icons
+> +      pkgs.qt5.qtsvg # provides QT5 plugins for svg icons
 
-Currently, iproute2's confdir points to the conventional confdir, which doesn't exist in NixOS. Config will be generated in the store, but at runtime it will look for conf in /etc/iproute2. An easy fix would be to prepend $(out) to [ assignment in the line here.](https://github.com/NixOS/nixpkgs/blob/08d1f28818cd4518f96f838bd0d99df9d0b8c9e9/pkgs/os-specific/linux/iproute/default.nix#L37) turning this:
-``` nix
-  buildFlags = [
-    "CONFDIR=/etc/iproute2"
-  ];
+It does not work if `qtsvg` is used instead of `pkgs.qt5.qtsvg`:
+
 ```
-into this:
-``` nix
-   buildFlags = [
-      "CONFDIR=$(out)/etc/iproute2"
-   ];
+$ nixos-rebuild build-vm -I nixpkgs=/alt/nixpkgs -I nixos-config=/alt/nixos/configuration.lxqt.nix
+building Nix...
+building the system configuration...
+error: undefined variable ‘qtsvg’ at /alt/nixpkgs/pkgs/desktops/lxqt/default.nix:74:7
 ```
-### Steps to reproduce
-
-Declare/Install iproute2, add a table to rt_tables (or any arbitrary configuration that belongs in /etc/iproute2 on a regular linux environment):
-``` nix
-   nixpkgs.config.packageOverrides = pkgs:
-     {
-       iproute = pkgs.stdenv.lib.overrideDerivation pkgs.iproute (attrs: {
-         postInstall = ''
-           echo 21 eth0 >> $out/etc/iproute2/rt_tables
-           echo 22 eth1 >> $out/etc/iproute2/rt_tables
-         '';
-         });
-     };
-```
-Note iproute does not have a postInstall phase declared currently, so there is no need to retrieve it with ${attrs.postInstall}
-
-Then run the following to observe the binary looking for config in the wrong place:
-``` bash
-strace ip route add default via 172.29.1.1 table eno1
-```
-The route, ip address, and interface name are all arbitrary to repro, just ask to amend some routing table that isn't stock.
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-16.09.1821.0cb2838 (Flounder)
-
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.7
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-"16.09.1821.0cb2838"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23625
