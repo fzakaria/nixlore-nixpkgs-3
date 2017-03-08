@@ -1,27 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: assorted cleanups
-Date: Wed, 08 Mar 2017 16:10:11 +0000
-Message-ID: <23642.rc104953166@nixpkgs.nixlore.dev>
-In-Reply-To: <23642.rc104950997@nixpkgs.nixlore.dev>
-References: <23642@nixpkgs.nixlore.dev> <23642.rc104950997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.lit: init at 0.5
+Date: Wed, 08 Mar 2017 16:13:47 +0000
+Message-ID: <23643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23642#discussion_r104953166
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23643
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
-> @@ -1,76 +1,80 @@
-> [...]
-> -  src = fetchurl {
-> -    url = "mirror://pypi/b/${pname}/${name}.tar.gz";
-> -    sha256 = "0wklrn4fszac9wi8zw3vbsznwyff6y57cz0i81zvh46skb6n3086";
-> -  };
-> +let
-> +  withPlugins = plugins: runCommand "wrapped-${package.name}" { buildInputs = [ makeWrapper ]; } ''
-> +    makeWrapper ${package}/bin/buildbot $out/bin/buildbot \
-> +      --set PYTHONPATH ${lib.makeSearchPathOutput "lib" pythonPackages.python.sitePackages plugins}
+###### Motivation for this change
 
-@FRidh should I use `--prefix` then? I mostly don't expect external callers to supply reasonable nix-compatible values here, but no harm in letting them shoot themselves I guess.
+'lit' is handy for running test-suites of various LLVM projects.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23643
+base-commit: 32bcda741a9f58d376ad1f1de0b051571cddc3d2
