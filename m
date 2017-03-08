@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pepper: init at 0.5.0
-Date: Wed, 08 Mar 2017 16:07:37 +0000
-Message-ID: <23640.r25809537@nixpkgs.nixlore.dev>
-In-Reply-To: <23640@nixpkgs.nixlore.dev>
-References: <23640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: assorted cleanups
+Date: Wed, 08 Mar 2017 16:07:59 +0000
+Message-ID: <23642.rc104952612@nixpkgs.nixlore.dev>
+In-Reply-To: <23642.rc104950997@nixpkgs.nixlore.dev>
+References: <23642@nixpkgs.nixlore.dev> <23642.rc104950997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23640#pullrequestreview-25809537
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23642#discussion_r104952612
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/tools/build-managers/buildbot/default.nix b/pkgs/development/tools/build-managers/buildbot/default.nix
+> @@ -1,76 +1,80 @@
+> [...]
+> -  src = fetchurl {
+> -    url = "mirror://pypi/b/${pname}/${name}.tar.gz";
+> -    sha256 = "0wklrn4fszac9wi8zw3vbsznwyff6y57cz0i81zvh46skb6n3086";
+> -  };
+> +let
+> +  withPlugins = plugins: runCommand "wrapped-${package.name}" { buildInputs = [ makeWrapper ]; } ''
+> +    makeWrapper ${package}/bin/buildbot $out/bin/buildbot \
+> +      --set PYTHONPATH ${lib.makeSearchPathOutput "lib" pythonPackages.python.sitePackages plugins}
+
+Err, just realized these don't stack nicely. Going to push a fix now.
