@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build error with hardware.bumblebee.driver = "nouveau";
-Date: Wed, 08 Mar 2017 13:59:32 +0000
-Message-ID: <23628.c285047342@nixpkgs.nixlore.dev>
-In-Reply-To: <23628@nixpkgs.nixlore.dev>
-References: <23628@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixpkgs: build aarch64-linux
+Date: Wed, 08 Mar 2017 14:12:31 +0000
+Message-ID: <23638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23628#issuecomment-285047342
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23638
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @abbradar
+cc @dezgeg @edolstra 
+
+I figure we'll start with nixpkgs and expand to NixOS afterwards.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23638
+base-commit: c8402dde1547dd3faaadba5d08015cd07c5c98a4
