@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python: Move catch_conflicts.py into subdirectory
-Date: Wed, 08 Mar 2017 09:14:38 +0000
-Message-ID: <23600.c284988121@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2017 09:22:06 +0000
+Message-ID: <23600.c284989827@nixpkgs.nixlore.dev>
 In-Reply-To: <23600@nixpkgs.nixlore.dev>
 References: <23600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23600#issuecomment-284988121
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23600#issuecomment-284989827
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for checking this out. This is an interesting issue.
+Yes, indeed, we could copy it in as well, still it would need a subdirectory, otherwise we get false positives. Out of this thought I came to the conclusion to run this in an empty directory in the store. That's IMO less fragile.
 
-Another solution would be to copy the file into the build as is done with `run_setup.py` in `build-python-package-setuptools.nix`. In any case, whatever solution you pick, please explain in the code why its done like that since otherwise someone would likely change it again.
+Regarding a comment: Since it's a tricky issue, maybe it's best to put a small README.md into the subdirectory? Then I could explain the reasoning better and if someone wonders what this weird construction is about there is a good chance that it helps to understand the original reasons.
