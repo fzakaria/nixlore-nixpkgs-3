@@ -1,37 +1,38 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "Alexey Shmalko" <rasen.dubi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss: 3.28.1 -> 3.28.3
-Date: Wed, 08 Mar 2017 11:31:17 +0000
-Message-ID: <23633@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss: 3.28.1 -> 3.28.3
+Date: Wed, 08 Mar 2017 11:31:18 +0000
+Message-ID: <23633.patch.cb670556c52f@nixpkgs.nixlore.dev>
+In-Reply-To: <23633@nixpkgs.nixlore.dev>
+References: <23633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23633
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23633/commits/cb670556c52f134e6d042ea3be4f607b8ece508a
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This should fix firefox build, which fails due to nss being too old.
-
-See http://hydra.nixos.org/build/49823989 and https://github.com/NixOS/nixpkgs/pull/23599#issuecomment-285015244.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/nss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23633
-base-commit: e17d3d4ef1c777b9b4ea9724d4dcc1631832bdc1
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index 8621d60ca960..294371dde7ad 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -9,11 +9,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.28.1";
++  version = "3.28.3";
+ 
+   src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_3_28_1_RTM/src/${name}.tar.gz";
+-    sha256 = "58cc0c05c0ed9523e6d820bea74f513538f48c87aac931876e3d3775de1a82ad";
++    url = "mirror://mozilla/security/nss/releases/NSS_3_28_3_RTM/src/${name}.tar.gz";
++    sha256 = "1wrx2ig6yvgywjs25hzy4szgml21hwhd7ds0ghyfybhkiq7lyg6x";
+   };
+ 
+   buildInputs = [ nspr perl zlib sqlite ];
