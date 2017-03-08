@@ -1,23 +1,34 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pepper: init at 0.5.0
-Date: Wed, 08 Mar 2017 23:25:29 +0000
-Message-ID: <23640.rc105051686@nixpkgs.nixlore.dev>
-In-Reply-To: <23640.rc104952499@nixpkgs.nixlore.dev>
-References: <23640@nixpkgs.nixlore.dev> <23640.rc104952499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crunch: enable darwin build
+Date: Wed, 08 Mar 2017 23:47:41 +0000
+Message-ID: <23653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23640#discussion_r105051686
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23653
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8751,6 +8751,8 @@ in {
->      };
->    };
->  
-> +  pepper = callPackage ../development/python-modules/pepper { };
+###### Motivation for this change
 
-@FRidh I have eventually opted for pkgs/tools/admin/salt/pepper which seems good enough. I have also replaced `buildPythonPackage` with `buildPythonApplication`. 
-As a note, I don't know how to find out the proper `mirror://pypi/` (but `github` releases works well enough).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23653
+base-commit: f1ae64ba41958e339af2d717817ad3565908eb08
