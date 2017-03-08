@@ -1,15 +1,17 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remote Code Execution vuln in Apache Commons Collections 3.x<3.2.2 & 4.x<4.1
-Date: Wed, 08 Mar 2017 13:09:51 +0000
-Message-ID: <23637.c285036109@nixpkgs.nixlore.dev>
-In-Reply-To: <23637@nixpkgs.nixlore.dev>
-References: <23637@nixpkgs.nixlore.dev>
+Subject: Re: iproute2's buildFlags do not reference the derivation
+Date: Wed, 08 Mar 2017 13:36:20 +0000
+Message-ID: <23625.c285041835@nixpkgs.nixlore.dev>
+In-Reply-To: <23625@nixpkgs.nixlore.dev>
+References: <23625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23637#issuecomment-285036109
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23625#issuecomment-285041835
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A Java Enterprise container :)
+> Isn't where the configuration is located opaque to the user anyway?
+
+Not really, the user is free to put whatever they want into /etc wherever it doesn't interfere with nixos's generated config. It's not "The NixOS Way" but it will work.
