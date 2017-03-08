@@ -1,31 +1,15 @@
-From: "Jens Grunert" <jens.grunert@gmail.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] missing dconf in buildInput
-Date: Wed, 08 Mar 2017 20:41:47 +0000
-Message-ID: <23650.patch.6fb645037dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <23650@nixpkgs.nixlore.dev>
-References: <23650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iana-etc: 2.30 -> 20170321
+Date: Wed, 08 Mar 2017 20:42:00 +0000
+Message-ID: <23621.c285162651@nixpkgs.nixlore.dev>
+In-Reply-To: <23621@nixpkgs.nixlore.dev>
+References: <23621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23650/commits/6fb645037dcf8495a9ec3805f1f7322f5bdb9cec
-X-GitHub-Login: jensbin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23621#issuecomment-285162651
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/corebird/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/corebird/default.nix b/pkgs/applications/networking/corebird/default.nix
-index 95a2e8877c31..07d89b53fa49 100644
---- a/pkgs/applications/networking/corebird/default.nix
-+++ b/pkgs/applications/networking/corebird/default.nix
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ automake autoconf libtool pkgconfig wrapGAppsHook ];
- 
-   buildInputs = [
--    gtk3 json_glib sqlite libsoup gettext vala_0_32 gnome3.rest glib_networking
-+    gtk3 json_glib sqlite libsoup gettext vala_0_32 gnome3.rest gnome3.dconf glib_networking
-   ] ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav ]);
- 
-   meta = {
+Removed the unnecessary `buildInputs`
