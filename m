@@ -1,15 +1,15 @@
-From: "flosse" <flosse@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tor-browser: startup failure when running under KDM
-Date: Tue, 07 Mar 2017 21:23:47 +0000
-Message-ID: <20157.c284863753@nixpkgs.nixlore.dev>
-In-Reply-To: <20157@nixpkgs.nixlore.dev>
-References: <20157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.pipes-binary: dontCheck
+Date: Wed, 08 Mar 2017 21:56:13 +0000
+Message-ID: <20545.c285182476@nixpkgs.nixlore.dev>
+In-Reply-To: <20545@nixpkgs.nixlore.dev>
+References: <20545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20157#issuecomment-284863753
-X-GitHub-Login: flosse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20545#issuecomment-285182476
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce it (running `awesome` + `kdm`) :-\
+Though I had to jail break it, `haskellPackages.pipes-binary` built fine for me on current Nixpkgs so doesn't look to me like there's a problem with the test suite --- at least not for our current default haskell package set.
