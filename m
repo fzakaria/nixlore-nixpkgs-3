@@ -1,19 +1,18 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Update from 16.03 to 16.09, problems with /var/setuid-wrappers
-Date: Wed, 08 Mar 2017 10:29:17 +0000
-Message-ID: <19862.c285005040@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2017 11:07:19 +0000
+Message-ID: <19862.c285013167@nixpkgs.nixlore.dev>
 In-Reply-To: <19862@nixpkgs.nixlore.dev>
 References: <19862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19862#issuecomment-285005040
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19862#issuecomment-285013167
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qknight Using bash. To be clear: I added a test case so we can fix. I also tested running as root wich works as intended. @domenkozar's theory:
+The paths change due to the switch to using /run/wrappers/bin so you need
+to log back in to pick up the PATH changes. Does that fix the issue?
 
-> It's just in the standard output. My hypothesis is, since you use sudo it's not able to run the migration for the wrappers.
-
-seems to be correct - the combination of `sudo` and `switch` breaks
+How do we communicate this in a upgrade?
