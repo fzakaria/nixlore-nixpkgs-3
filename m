@@ -1,17 +1,18 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iana-etc: 2.30 -> 20170321
-Date: Wed, 08 Mar 2017 20:51:52 +0000
-Message-ID: <23621.r25880184@nixpkgs.nixlore.dev>
-In-Reply-To: <23621@nixpkgs.nixlore.dev>
-References: <23621@nixpkgs.nixlore.dev>
+Subject: libuv tests seem to fail randomly on Darwin
+Date: Wed, 08 Mar 2017 21:07:04 +0000
+Message-ID: <23651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23621#pullrequestreview-25880184
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23651
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@vcunat has been heroically disabling them but they keep failing in new ways (see [here](http://hydra.nixos.org/build/49867226/nixlog/1) for latest) and there has to be some sort of underlying cause
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+cc @cstrahan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23651
