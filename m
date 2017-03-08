@@ -1,27 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilyterm-git: init at 2017-01-06
-Date: Wed, 08 Mar 2017 15:07:17 +0000
-Message-ID: <23327.rc104936800@nixpkgs.nixlore.dev>
-In-Reply-To: <23327.rc104585104@nixpkgs.nixlore.dev>
-References: <23327@nixpkgs.nixlore.dev> <23327.rc104585104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Cloudinit test
+Date: Wed, 08 Mar 2017 15:24:17 +0000
+Message-ID: <23173.c285070908@nixpkgs.nixlore.dev>
+In-Reply-To: <23173@nixpkgs.nixlore.dev>
+References: <23173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23327#discussion_r104936800
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23173#issuecomment-285070908
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/lilyterm/default.nix b/pkgs/applications/misc/lilyterm/default.nix
-> @@ -1,17 +1,39 @@
-> [...]
->  , pkgconfig
->  , autoconf, automake, intltool, gettext
-> -, gtk, vte }:
-> +, gtk, vte
->  
-> -stdenv.mkDerivation rec {
-> +# "stable" or "git"
-> +, flavour ? "stable"
-
-Well, that’s a pretty minor choice of style I’d say.
+@grahamc @madjar ping ;)
