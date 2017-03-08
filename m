@@ -1,36 +1,27 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] skim: 1.4.27 -> 1.4.28
-Date: Wed, 08 Mar 2017 10:32:42 +0000
-Message-ID: <23630.patch.9c3f661ec574@nixpkgs.nixlore.dev>
-In-Reply-To: <23630@nixpkgs.nixlore.dev>
-References: <23630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verilator: fix Perl shebangs
+Date: Wed, 08 Mar 2017 10:39:21 +0000
+Message-ID: <23631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23630/commits/9c3f661ec5744b65498f4b5ca5911dd4428c13de
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23631
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/skim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/applications/misc/skim/default.nix b/pkgs/applications/misc/skim/default.nix
-index 6341dd119063..a3d484440754 100644
---- a/pkgs/applications/misc/skim/default.nix
-+++ b/pkgs/applications/misc/skim/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "skim-${version}";
--  version = "1.4.27";
-+  version = "1.4.28";
- 
-   src = fetchurl {
-     url = "https://downloads.sourceforge.net/skim-app/Skim/Skim-${version}/Skim-${version}.dmg";
--    sha256 = "173q24mvir14lqk6w2ixw66a5vj2ljcc4szaqdxfwna005vhbkm3";
-+    sha256 = "1ip54gyd6aizmgvmhdclhfs0sr42kskhl4ivky4xyp9gq89p4fzw";
-   };
- 
-   buildInputs = [ undmg ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23631
+base-commit: 2c99575c664312449fb0844e68f9ad5eac376dc0
