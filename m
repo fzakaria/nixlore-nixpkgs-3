@@ -1,27 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.lit: init at 0.5
-Date: Wed, 08 Mar 2017 17:02:19 +0000
-Message-ID: <23643.rc104966963@nixpkgs.nixlore.dev>
-In-Reply-To: <23643.rc104958056@nixpkgs.nixlore.dev>
-References: <23643@nixpkgs.nixlore.dev> <23643.rc104958056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildbot: fix .withPlugins to propagate inputs
+Date: Wed, 08 Mar 2017 17:39:57 +0000
+Message-ID: <23646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23643#discussion_r104966963
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23646
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8242,6 +8242,25 @@ in {
-> [...]
-> +  lit = buildPythonApplication rec {
-> +    version = "0.5";
-> +    name = "lit-${version}";
-> +
-> +    disabled = isPy3k;
-> +
-> +    src = pkgs.fetchurl {
-> +      url = "https://files.pythonhosted.org/packages/5b/a0/dbed2c8dfb220eb9a5a893257223cd0ff791c0fbc34ce2f1a957fa4b6c6f/lit-0.5.0.tar.gz";
+Before I was just grabbing the immediate dependencies. I _think_ this will do the right thing by using the pre-existing setup hook to avoid having to compute the transitive closure myself.
 
-I'm not sure how to make fetchPypi work here--all the variants AFAICT give a 404 :/. I'm pushing what I have to demonstrate.  Not sure why this package would be different than others?
+cc @FRidh @nand0p
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23646
+base-commit: 32bcda741a9f58d376ad1f1de0b051571cddc3d2
