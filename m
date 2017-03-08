@@ -1,15 +1,22 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: 57.1 -> 58.2
-Date: Wed, 08 Mar 2017 16:52:49 +0000
-Message-ID: <23635.merged.1488991969@nixpkgs.nixlore.dev>
-In-Reply-To: <23635@nixpkgs.nixlore.dev>
-References: <23635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lit: init at 0.5
+Date: Wed, 08 Mar 2017 16:59:12 +0000
+Message-ID: <23643.rc104966088@nixpkgs.nixlore.dev>
+In-Reply-To: <23643.rc104958012@nixpkgs.nixlore.dev>
+References: <23643@nixpkgs.nixlore.dev> <23643.rc104958012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23635
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23643#discussion_r104966088
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28598c01e7e09c606b5988306ce84534a717b94a.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8242,6 +8242,25 @@ in {
+>      };
+>    };
+>  
+> +  lit = buildPythonApplication rec {
+
+Oh, my mistake. Will fix shortly.
