@@ -1,16 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "joelmo" <joelmo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Developing golang in nix. Advise needed
-Date: Sun, 05 Mar 2017 22:24:31 +0000
-Message-ID: <13670.c284268262@nixpkgs.nixlore.dev>
-In-Reply-To: <13670@nixpkgs.nixlore.dev>
-References: <13670@nixpkgs.nixlore.dev>
+Subject: Re: Restrict nixpkgs
+Date: Wed, 08 Mar 2017 09:00:23 +0000
+Message-ID: <13625.closed.1488963623@nixpkgs.nixlore.dev>
+In-Reply-To: <13625@nixpkgs.nixlore.dev>
+References: <13625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13670#issuecomment-284268262
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13625
+X-GitHub-Login: joelmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After https://github.com/NixOS/nixpkgs/blob/9788dded2f05a51ecd60023c770c9dae857560d2/pkgs/development/go-modules/generic/default.nix#L190-L198 `buildGoPackage` is usable in `nix-shell` by default.
-Do we need something more?
+Closed.
