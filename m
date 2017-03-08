@@ -1,12 +1,12 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kwallet: support GPG-encrypted wallets
-Date: Wed, 08 Mar 2017 00:09:40 +0000
-Message-ID: <23622.rc104814166@nixpkgs.nixlore.dev>
-In-Reply-To: <23622@nixpkgs.nixlore.dev>
-References: <23622@nixpkgs.nixlore.dev>
+Date: Wed, 08 Mar 2017 00:19:13 +0000
+Message-ID: <23622.rc104815484@nixpkgs.nixlore.dev>
+In-Reply-To: <23622.rc104814166@nixpkgs.nixlore.dev>
+References: <23622@nixpkgs.nixlore.dev> <23622.rc104814166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23622#discussion_r104814166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23622#discussion_r104815484
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  name = "gpgme-1.8.0";
 > +  name = "gpgme-1.7.1";
 
-I think it'd be better to add a `gpgme_1_7` package instead of downgrading the main version; there are other users of gpgme in the tree after all :)
+Or do you mean 1.8 is broken in general?
