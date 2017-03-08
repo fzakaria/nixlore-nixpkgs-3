@@ -1,18 +1,19 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icu: 57.1 -> 58.2
-Date: Wed, 08 Mar 2017 14:34:22 +0000
-Message-ID: <23635.c285056541@nixpkgs.nixlore.dev>
-In-Reply-To: <23635@nixpkgs.nixlore.dev>
-References: <23635@nixpkgs.nixlore.dev>
+Subject: Re: Overriding python wrapper paths is painful/impossible
+Date: Wed, 08 Mar 2017 14:38:23 +0000
+Message-ID: <23639.c285057637@nixpkgs.nixlore.dev>
+In-Reply-To: <23639@nixpkgs.nixlore.dev>
+References: <23639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23635#issuecomment-285056541
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23639#issuecomment-285057637
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to [ICU's TRAC #12276](https://ssl.icu-project.org/trac/ticket/12276) CVE-2015-2632, CVE-2015-4844 and CVE-2016-0494 are not present in 58.x since the vulnerable module was removed.
+> I poked around and found that wrapping python derivations isn't optional, in here. Furthermore, there are two levels of path injection: there's a python script that uses functools.reduce to inject the python library dependency paths into the search path in a python shim, and then the result of that still gets wrapped with wrapProgram.
 
-According to Debian's [DSA-3725](https://www.debian.org/security/2016/dsa-3725)  CVE-2016-6293 and CVE-2016-7415 was fixed in their 57.1-5 package.
-The corresponding TRAC tickets are not public so can't be sure it was fixed upstream in 58.x
+Those exist for Python applications. I'm not a fan of it, and would like to get rid of it. It's actually pretty simple; remove the wrapper scripts, and add a derivation that wraps the unwrapped package. That will allow you to use different packages during runtime.
+
+I've been noticing this is a recurring issue, not just for Python in Nixpkgs, but also with other languages or frameworks in Nixpkgs. I think we need to think about a better, more generic way, to defer wrapping.
