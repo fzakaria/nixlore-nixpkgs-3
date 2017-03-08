@@ -1,19 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Overriding python wrapper paths is painful/impossible
-Date: Wed, 08 Mar 2017 14:40:26 +0000
-Message-ID: <23639.c285058134@nixpkgs.nixlore.dev>
-In-Reply-To: <23639@nixpkgs.nixlore.dev>
-References: <23639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icu: 57.1 -> 58.2
+Date: Wed, 08 Mar 2017 14:41:49 +0000
+Message-ID: <23635.c285058502@nixpkgs.nixlore.dev>
+In-Reply-To: <23635@nixpkgs.nixlore.dev>
+References: <23635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23639#issuecomment-285058134
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23635#issuecomment-285058502
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, probably makes sense. My main issue with undoing the wrapping myself is that I don't know how to replicate the default wrapping behavior myself, at a later time.
+Ah! Found the right page : http://site.icu-project.org/security
 
-Part of it might be that `wrapPythonPrograms` is rather magical. I'll poke around and see if I can figure it out.
-
-Edit: I think I have a cuter solution, will PR soon
+--> all CVEs are fixed in 58.2
