@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ycmd fails to work after install
-Date: Wed, 08 Mar 2017 07:36:38 +0000
-Message-ID: <23433.c284969001@nixpkgs.nixlore.dev>
-In-Reply-To: <23433@nixpkgs.nixlore.dev>
-References: <23433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] msmtp: 1.6.4 -> 1.6.6 and make it nix friendly
+Date: Wed, 08 Mar 2017 08:04:29 +0000
+Message-ID: <23265.c284973776@nixpkgs.nixlore.dev>
+In-Reply-To: <23265@nixpkgs.nixlore.dev>
+References: <23265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23433#issuecomment-284969001
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23265#issuecomment-284973776
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amosbird , cstrahan was asking for the first line of ycmd (presumably to check that the shebang is correct). It would also be useful to know if the PYTHONPATH really is empty.
+@jwiegley - should be OK now. I've changed msmtp to use ```netcat-gnu``` instead to avoid the ```libbsd``` dependency.
