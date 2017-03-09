@@ -1,19 +1,27 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt Creator can't locate Qt libraries
-Date: Thu, 09 Mar 2017 07:17:17 +0000
-Message-ID: <23562.c285274157@nixpkgs.nixlore.dev>
-In-Reply-To: <23562@nixpkgs.nixlore.dev>
-References: <23562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iana-etc: 2.30 -> 20170321
+Date: Thu, 09 Mar 2017 07:25:18 +0000
+Message-ID: <23621.rc105100173@nixpkgs.nixlore.dev>
+In-Reply-To: <23621.patch.9a7934902ec0@nixpkgs.nixlore.dev>
+References: <23621@nixpkgs.nixlore.dev> <23621.patch.9a7934902ec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23562#issuecomment-285274157
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23621#discussion_r105100173
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> then the qtcreator package should have an option to specify the version of Qt that it relies on
+> diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+> @@ -1,17 +1,81 @@
+> [...]
+> -    sha256 = "03gjlg5zlwsdk6qyw3v85l129rna5bpm4m7pzrp864h0n97qg9mr";
+> +  iana = {
+> +    
+> +    protocolsXML = fetchurl {
+> +      urls = [
+> +        "https://www.iana.org/assignments/protocol-numbers/protocol-numbers.xml"
+> +        "ftp://ftp.iana.org/assignments/protocol-numbers/protocol-numbers.xml"
+> +      ];
 
-It has such an option for specifying the Qt version that qtcreator itself builds with. However, it makes a lot of sense to keep that separate from the Qt version used by the projects worked on within qtcreator. This also wouldn't cover the case of non-qt libraries being used from within qtcreator.
-
-One alternative option you may want to consider, which is the usual approach on NixOS for programs which need data from other packages at runtime and don't have the paths baked into them but go through a search path specified in an environment variable, is to make a wrapper for qtcreator that sets the appropriate environment variables (like nix-shell does) and install that.
+This url does not looks stable to me. Maybe we can mirror the content somewhere else?
