@@ -1,12 +1,12 @@
-From: "Marius Bakke" <m.bakke@warwick.ac.uk>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.ds4drv: 0.5.0 -> 0.5.1
-Date: Thu, 09 Mar 2017 12:50:36 +0000
-Message-ID: <23664.patch.4aaf27bb4d07@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pyudev: 0.20.0 -> 0.21.0
+Date: Thu, 09 Mar 2017 12:50:37 +0000
+Message-ID: <23664.patch.61edb1cb2ec3@nixpkgs.nixlore.dev>
 In-Reply-To: <23664@nixpkgs.nixlore.dev>
 References: <23664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23664/commits/4aaf27bb4d071c8751484ac0e07e4df7368ecc4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23664/commits/61edb1cb2ec30bd437650a18a1a8a7556c813af0
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,72 +14,78 @@ Content-Transfer-Encoding: 8bit
 
 Also move expression
 ---
- pkgs/development/python-modules/ds4drv.nix | 27 ++++++++++++++++++++++
- pkgs/top-level/python-packages.nix         | 20 ++--------------
- 2 files changed, 29 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/ds4drv.nix
+ pkgs/development/python-modules/pyudev.nix | 26 ++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix         | 25 ++-------------------
+ 2 files changed, 28 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyudev.nix
 
-diff --git a/pkgs/development/python-modules/ds4drv.nix b/pkgs/development/python-modules/ds4drv.nix
+diff --git a/pkgs/development/python-modules/pyudev.nix b/pkgs/development/python-modules/pyudev.nix
 new file mode 100644
-index 000000000000..8698a65ea11b
+index 000000000000..98607501e032
 --- /dev/null
-+++ b/pkgs/development/python-modules/ds4drv.nix
-@@ -0,0 +1,27 @@
-+{ lib, fetchFromGitHub, buildPythonPackage
-+, evdev, pyudev
-+, bluez
++++ b/pkgs/development/python-modules/pyudev.nix
+@@ -0,0 +1,26 @@
++{ lib, fetchurl, buildPythonPackage
++, six, systemd
 +}:
 +
 +buildPythonPackage rec {
-+  name = "ds4drv-${version}";
-+  version = "0.5.1";
++  name = "pyudev-${version}";
++  version = "0.21.0";
 +
-+  # PyPi only carries py3 wheel
-+  src = fetchFromGitHub {
-+    owner = "chrippa";
-+    repo = "ds4drv";
-+    rev = "v${version}";
-+    sha256 = "0vinpla0apizzykcyfis79mrm1i6fhns83nkzw85svypdhkx2g8v";
++  src = fetchurl {
++    url = "mirror://pypi/p/pyudev/${name}.tar.gz";
++    sha256 = "0arz0dqp75sszsmgm6vhg92n1lsx91ihddx3m944f4ah0487ljq9";
 +  };
 +
-+  propagatedBuildInputs = [ evdev pyudev ];
++  postPatch = ''
++    substituteInPlace src/pyudev/_ctypeslib/libudev.py \
++      --replace "find_library('udev')" "'${systemd.lib}/lib/libudev.so'"
++    '';
 +
-+  buildInputs = [ bluez ];
++  propagatedBuildInputs = [ systemd six ];
 +
 +  meta = {
-+    description = "Userspace driver for the DualShock 4 controller";
-+    homepage = "https://github.com/chrippa/ds4drv";
-+    license = lib.licenses.mit;
++    homepage = "http://pyudev.readthedocs.org/";
++    description = "Pure Python libudev binding";
++    license = lib.licenses.lgpl21Plus;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ae004f669471..4e6493d910c7 100644
+index 4e6493d910c7..11ebfad988c2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6590,24 +6590,8 @@ in {
-     };
+@@ -21184,31 +21184,10 @@ in {
+     buildInputs = with self; [ pyasn1 pycrypto ];
    };
  
--  ds4drv = buildPythonPackage rec {
--    name = "ds4drv-${version}";
--    version = "0.5.0";
+-  pyudev = buildPythonPackage rec {
+-    name = "pyudev-${version}";
+-    version = "0.20.0";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/ds4drv/${name}.tar.gz";
--      sha256 = "0dq2z1z09zxa6rn3v94vwqaaz29jwiydkss8hbjglixf20krmw3b";
+-      url = "mirror://pypi/p/pyudev/${name}.tar.gz";
+-      sha256 = "0al4cpg0m8n7cd06w94x3cx8mxaqg08bfv4r6a3pkgqxc74mpn0l";
 -    };
 -
--    propagatedBuildInputs = with self; [ evdev pyudev ];
+-    postPatch = ''
+-      substituteInPlace src/pyudev/_ctypeslib/libudev.py \
+-        --replace "find_library('udev')" "'${pkgs.systemd.lib}/lib/libudev.so'"
+-    '';
 -
--    buildInputs = [ pkgs.bluez ];
+-    propagatedBuildInputs = with self; [ pkgs.systemd six ];
 -
 -    meta = {
--      description = "Userspace driver for the DualShock 4 controller";
--      homepage = "https://github.com/chrippa/ds4drv";
--      license = licenses.mit;
+-      homepage = "http://pyudev.readthedocs.org/";
+-      description = "Pure Python libudev binding";
+-      license = licenses.lgpl21Plus;
+-      platforms = platforms.linux;
 -    };
--
-+  ds4drv = callPackage ../development/python-modules/ds4drv.nix {
-+    inherit (pkgs) fetchFromGitHub bluez;
++  pyudev = callPackage ../development/python-modules/pyudev.nix {
++    inherit (pkgs) fetchurl systemd;
    };
  
-   dyn = buildPythonPackage rec {
+-
+   pynzb = buildPythonPackage (rec {
+     name = "pynzb-0.1.0";
+ 
