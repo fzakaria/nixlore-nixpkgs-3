@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Support boot from USB disks with "uas" Linux module
-Date: Thu, 09 Mar 2017 13:15:34 +0000
-Message-ID: <23665.c285348196@nixpkgs.nixlore.dev>
-In-Reply-To: <23665@nixpkgs.nixlore.dev>
-References: <23665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: fix Perl shebangs
+Date: Thu, 09 Mar 2017 13:22:15 +0000
+Message-ID: <23631.rc105160936@nixpkgs.nixlore.dev>
+In-Reply-To: <23631.rc105097359@nixpkgs.nixlore.dev>
+References: <23631@nixpkgs.nixlore.dev> <23631.rc105097359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23665#issuecomment-285348196
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23631#discussion_r105160936
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @vcunat and @ttuegel to be potential reviewers.
+> diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
+> @@ -12,6 +12,10 @@ stdenv.mkDerivation rec {
+>    enableParallelBuilding = true;
+>    buildInputs = [ perl flex_2_6_1 bison ];
+>  
+> +  postInstall = ''
+> +    sed -i -e '3a\#!/usr/bin/env perl' -e '1,3d' $out/bin/{verilator,verilator_coverage,verilator_profcfunc}
+
+the fixup phase handles this already, the `/usr/bin/env` usage never makes it into the final build
