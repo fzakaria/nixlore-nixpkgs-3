@@ -1,27 +1,27 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pepper: init at 0.5.0
-Date: Thu, 09 Mar 2017 08:46:55 +0000
-Message-ID: <23640.rc105111113@nixpkgs.nixlore.dev>
-In-Reply-To: <23640.rc105097979@nixpkgs.nixlore.dev>
-References: <23640@nixpkgs.nixlore.dev> <23640.rc105097979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pyrax: 1.8.2 -> 1.9.8
+Date: Thu, 09 Mar 2017 09:24:57 +0000
+Message-ID: <23649.rc105118744@nixpkgs.nixlore.dev>
+In-Reply-To: <23649.rc105058504@nixpkgs.nixlore.dev>
+References: <23649@nixpkgs.nixlore.dev> <23649.rc105058504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23640#discussion_r105111113
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23649#discussion_r105118744
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/salt/pepper/default.nix b/pkgs/tools/admin/salt/pepper/default.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -21557,18 +21557,23 @@ in {
 > [...]
-> +    url = "https://github.com/saltstack/pepper/releases/download/${version}/${name}.tar.gz";
-> +    sha256 = "0gf4v5y1kp16i1na4c9qw7cgrpsh21p8ldv9r6b8gdwcxzadxbck";
-> +  };
-> +
-> +  meta = {
-> +    description = "A CLI front-end to a running salt-api system";
-> +    homepage = https://github.com/saltstack/pepper;
-> +    license = lib.licenses.asl20;
+>      };
+>  
+> -    propagatedBuildInputs = with self; [ requests2 ];
+> -    doCheck = false;
+> +    # no good reason given in commit why limited, and seems to work
+> +    patchPhase = ''
+> +      substituteInPlace "setup.py"                                     \
+> +              --replace "==2.27.0" ""
 
-@Mic92 yes I can maintain the package.
+done
