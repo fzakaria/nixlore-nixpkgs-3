@@ -1,22 +1,15 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qt 5.7 / qt-installer-framework: Init at 2.0.3
-Date: Thu, 09 Mar 2017 10:27:35 +0000
-Message-ID: <23620.rc105131361@nixpkgs.nixlore.dev>
-In-Reply-To: <23620.rc105106436@nixpkgs.nixlore.dev>
-References: <23620@nixpkgs.nixlore.dev> <23620.rc105106436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] psi-plus: init at 0.16.572.639
+Date: Thu, 09 Mar 2017 10:31:49 +0000
+Message-ID: <23597.c285315255@nixpkgs.nixlore.dev>
+In-Reply-To: <23597@nixpkgs.nixlore.dev>
+References: <23597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23620#discussion_r105131361
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23597#issuecomment-285315255
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.7/srcs.nix b/pkgs/development/libraries/qt-5/5.7/srcs.nix
-> @@ -122,6 +122,14 @@
->        name = "qtimageformats-opensource-src-5.7.1.tar.xz";
->      };
->    };
-> +  qtinstaller = {
-
-Err, you're right.
+It would help if you could post the complete build log. Mine is at https://gist.github.com/orivej/b7e783378bd44f2b5d72271c0a4c9837
