@@ -1,15 +1,22 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Precision strike
-Date: Thu, 09 Mar 2017 12:04:28 +0000
-Message-ID: <23560.c285333980@nixpkgs.nixlore.dev>
-In-Reply-To: <23560@nixpkgs.nixlore.dev>
-References: <23560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nltk: init at 3.2.2
+Date: Thu, 09 Mar 2017 12:20:47 +0000
+Message-ID: <23659.rc105150549@nixpkgs.nixlore.dev>
+In-Reply-To: <23659.rc105104374@nixpkgs.nixlore.dev>
+References: <23659@nixpkgs.nixlore.dev> <23659.rc105104374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23560#issuecomment-285333980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23659#discussion_r105150549
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed name to removeReferencesTo, rebased on master, and switched to using `writeScriptBin` (a change that might make sense for nuke-refs as well).
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -283,6 +283,35 @@ in {
+>    # version of nixpart.
+>    nixpart0 = callPackage ../tools/filesystems/nixpart/0.4 { };
+>  
+> +  nltk = buildPythonPackage rec {
+
+Done.
