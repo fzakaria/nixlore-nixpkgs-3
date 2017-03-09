@@ -1,27 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stripDirs: Silence annoying 'File format not recognized' errors
-Date: Thu, 09 Mar 2017 14:19:47 +0000
-Message-ID: <23648.c285363227@nixpkgs.nixlore.dev>
-In-Reply-To: <23648@nixpkgs.nixlore.dev>
-References: <23648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ostinato: fix build
+Date: Thu, 09 Mar 2017 14:35:09 +0000
+Message-ID: <23667.rc105176580@nixpkgs.nixlore.dev>
+In-Reply-To: <23667.patch.ce3e05932f23@nixpkgs.nixlore.dev>
+References: <23667@nixpkgs.nixlore.dev> <23667.patch.ce3e05932f23@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23648#issuecomment-285363227
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23667#discussion_r105176580
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy I understand the need for this change, and I even agree with the fix, until something better can be found. I tried to merge exactly the same patch several months ago, but it was refused for the reason cited above. Hence the more complex PR.
+> diff --git a/pkgs/applications/networking/ostinato/default.nix b/pkgs/applications/networking/ostinato/default.nix
+> @@ -22,42 +24,41 @@ stdenv.mkDerivation rec {
+> [...]
+>      description = "A packet traffic generator and analyzer";
+> -    homepage = http://ostinato.org;
+> -    license = licenses.gpl3;
+> +    homepage    = http://ostinato.org;
+> +    license     = licenses.gpl3;
+>      maintainers = with maintainers; [ rick68 ];
+> -    platforms = platforms.linux;  # also OS X and cygwin
+> +    platforms   = with platforms; linux + darwin + cygwin;
 
-> Are there any real cases of builds that OOM that would not have been detected if it weren't for the barrage of otherwise meaningless errors from the fixup phase?
-
-See #5447
-
-> Would be nice if github showed you other PRs that your PR would introduce merge conflicts for though.
-
-Yes, definitely.
-
-I know this is the wrong place to rant about the ecosystem, as you are obviously not responsible for this situation. Seeing this being (auto) accepted so easily was a bit frustrating, knowing how much time I spent in the other alternative
-
-Anyway, thanks for the improvement. This was badly needed.
+This needs to use `++` not `+`.
