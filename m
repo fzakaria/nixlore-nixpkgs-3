@@ -1,15 +1,40 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Evan Danaher" <edanaher@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Nginx alias directive
+Subject: [PATCH 2/3] nginx: Assert that either root or alias is null.
 Date: Thu, 09 Mar 2017 18:06:53 +0000
-Message-ID: <23672.c285431491@nixpkgs.nixlore.dev>
+Message-ID: <23672.patch.e7358b192a3c@nixpkgs.nixlore.dev>
 In-Reply-To: <23672@nixpkgs.nixlore.dev>
 References: <23672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23672#issuecomment-285431491
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23672/commits/e7358b192a3cdfc7d64fa2a21321df03b2256345
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edanaher, thanks for your PR! By analyzing the history of the files in this pull request, we identified @globin, @domenkozar and @fadenb to be potential reviewers.
+If both are set, nginx won't start.  More error checking is certainly in
+order, but this seems like a reasonable start.
+---
+ nixos/modules/services/web-servers/nginx/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index 4ad272deb376..72cc10caef11 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -380,6 +380,15 @@ in
+   config = mkIf cfg.enable {
+     # TODO: test user supplied config file pases syntax test
+ 
++    assertions = let hostOrAliasIsNull = l: l.root == null || l.alias == null; in [ {
++        assertion = all hostOrAliasIsNull (attrValues virtualHosts);
++        message = "Only one of nginx root or alias can be specified on a virtualHost.";
++      } {
++        assertion = all (host: all hostOrAliasIsNull (attrValues host.locations)) (attrValues virtualHosts);
++        message = "Only one of nginx root or alias can be specified on a location.";
++      }
++    ];
++
+     systemd.services.nginx = {
+       description = "Nginx Web Server";
+       after = [ "network.target" ];
