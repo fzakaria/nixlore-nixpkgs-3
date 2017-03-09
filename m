@@ -1,17 +1,34 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Set man page path correctly
-Date: Thu, 09 Mar 2017 01:50:04 +0000
-Message-ID: <23601.c285229613@nixpkgs.nixlore.dev>
-In-Reply-To: <23601@nixpkgs.nixlore.dev>
-References: <23601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.31 -> 0.2.32
+Date: Thu, 09 Mar 2017 02:36:42 +0000
+Message-ID: <23657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23601#issuecomment-285229613
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23657
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ouch, it should already cover your case.
+###### Motivation for this change
 
-Please how what these lines look in your `$HOME/.nix-profile/etc/profile.d/nix.sh`
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23657
+base-commit: dc94d1a2b5162ca8bd0241d8bff6bfb991a35384
