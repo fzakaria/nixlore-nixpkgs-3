@@ -1,33 +1,42 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ostinato: fix build
-Date: Thu, 09 Mar 2017 14:00:48 +0000
-Message-ID: <23667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libpcap: fix missing remote-ext.h error
+Date: Thu, 09 Mar 2017 14:00:49 +0000
+Message-ID: <23667.patch.397fbbcbb815@nixpkgs.nixlore.dev>
+In-Reply-To: <23667@nixpkgs.nixlore.dev>
+References: <23667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23667/commits/397fbbcbb8158ccefe45a13180f578c5ee032c21
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-With libpcap 1.8.1 programs that define `HAVE_REMOTE` macro fail to build. See debian bug [report](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=843384). These include package ostinato (and probably others) which is needed for release 17.03 (issue #23253).
-
-I added the debian patch to libcap and update ostinato.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using (still running)
-- [x] Tested execution of all binary files
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libpcap/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23667
-base-commit: ccebeca50046b0181027eb9586686826f44bee20
+diff --git a/pkgs/development/libraries/libpcap/default.nix b/pkgs/development/libraries/libpcap/default.nix
+index 14567c0daf4d..0cd9d758725c 100644
+--- a/pkgs/development/libraries/libpcap/default.nix
++++ b/pkgs/development/libraries/libpcap/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, flex, bison }:
++{ stdenv, fetchurl, fetchpatch, flex, bison }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libpcap-1.8.1";
+@@ -21,6 +21,13 @@ stdenv.mkDerivation rec {
+     substituteInPlace configure --replace " -arch i386" ""
+   '';
+ 
++  patches = [
++    (fetchpatch {
++      url    = "https://sources.debian.net/data/main/libp/libpcap/1.8.1-3/debian/patches/disable-remote.diff";
++      sha256 = "0dvjax9c0spvq8cdjnkbnm65wlzaml259yragf95kzg611vszfmj";
++    })
++  ];
++
+   preInstall = ''mkdir -p $out/bin'';
+ 
+   crossAttrs = {
