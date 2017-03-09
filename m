@@ -1,27 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nltk: init at 3.2.2
-Date: Thu, 09 Mar 2017 12:46:52 +0000
-Message-ID: <23659.rc105154635@nixpkgs.nixlore.dev>
-In-Reply-To: <23659.rc105154415@nixpkgs.nixlore.dev>
-References: <23659@nixpkgs.nixlore.dev> <23659.rc105154415@nixpkgs.nixlore.dev>
+Subject: Re: Libreoffice fails to build
+Date: Thu, 09 Mar 2017 12:48:45 +0000
+Message-ID: <23662.c285342458@nixpkgs.nixlore.dev>
+In-Reply-To: <23662@nixpkgs.nixlore.dev>
+References: <23662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23659#discussion_r105154635
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23662#issuecomment-285342458
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nltk.nix b/pkgs/development/python-modules/nltk.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "3.2.2";
-> +
-> +  src = fetchurl {
-> +    url = "mirror://pypi/n/nltk/nltk-${version}.tar.gz";
-> +    sha256 = "13m8i393h5mhpyvh5rghxxpax3bscv8li3ynwfdiq0kh8wsdndqv";
-> +  };
-> +
-> +  buildInputs = [ six ];
-
-Fixed!
+OK, it doesn't help…
