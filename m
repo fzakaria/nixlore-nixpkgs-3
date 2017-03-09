@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: 2.27 -> 2.28
-Date: Thu, 09 Mar 2017 20:42:46 +0000
-Message-ID: <23591.c285476957@nixpkgs.nixlore.dev>
-In-Reply-To: <23591@nixpkgs.nixlore.dev>
-References: <23591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coreutils: 8.26 -> 8.27
+Date: Thu, 09 Mar 2017 20:43:07 +0000
+Message-ID: <23675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23591#issuecomment-285476957
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23675
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I saw that but I thought we already did use that one.  Maybe binutils didn't fully support it until now, or my memory failed.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23675
+base-commit: ed4a79c65e053771d90fdacdfdd5dd40f89cda7b
