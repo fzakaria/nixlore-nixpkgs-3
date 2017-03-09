@@ -1,18 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update python.md
-Date: Thu, 09 Mar 2017 18:01:03 +0000
-Message-ID: <23669.c285429897@nixpkgs.nixlore.dev>
-In-Reply-To: <23669@nixpkgs.nixlore.dev>
-References: <23669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gajim: 0.16.6 -> 0.16.7
+Date: Thu, 09 Mar 2017 18:05:51 +0000
+Message-ID: <23671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23669#issuecomment-285429897
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23671
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple more comments:
-- There is a whole section on overriding just below this piece. It would be better to either include it there, or, at the very least, put it below it instead of above it.
-- `bepasty-server` is an unfortunate example. That package shouldn't be in `pythonPackages` because its not a Python library.
-- You're using `super` for both 'layers'. Maybe its better to use a different name for each layer.
+###### Motivation for this change
+
+Made our patches obsolete.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23671
+base-commit: 6fad14b66eacadeb3aec7eb874d756718283512b
