@@ -1,21 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [RFC] nixos-version: Add lsb_release compatibility
-Date: Thu, 09 Mar 2017 20:59:23 +0000
-Message-ID: <23175.rc105269598@nixpkgs.nixlore.dev>
-In-Reply-To: <23175.rc103092776@nixpkgs.nixlore.dev>
-References: <23175@nixpkgs.nixlore.dev> <23175.rc103092776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.timezone: set TZ to :/etc/localtime
+Date: Thu, 09 Mar 2017 21:08:12 +0000
+Message-ID: <23078.r26143974@nixpkgs.nixlore.dev>
+In-Reply-To: <23078@nixpkgs.nixlore.dev>
+References: <23078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23175#discussion_r105269598
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23078#pullrequestreview-26143974
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-version.sh b/nixos/modules/installer/tools/nixos-version.sh
-> @@ -115,16 +115,14 @@ if [[ "$all" = "1" ]] || [[ "$revision" = "1" ]]; then
->    fi
->    # TODO: echo "@nixosRevision@"?
->    # Revision comes from: VERSION="16.09.git.effc189 (Flounder)" -> effc189
+Approved.
 
-Fixed, thanks :smile:
+Reviewed-by: kevincox <kevincox@users.noreply.github.com>
