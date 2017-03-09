@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: fix Perl shebangs
-Date: Thu, 09 Mar 2017 14:06:19 +0000
-Message-ID: <23631.c285359775@nixpkgs.nixlore.dev>
-In-Reply-To: <23631@nixpkgs.nixlore.dev>
-References: <23631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Support boot from USB disks with "uas" Linux module
+Date: Thu, 09 Mar 2017 14:06:42 +0000
+Message-ID: <23665.c285359874@nixpkgs.nixlore.dev>
+In-Reply-To: <23665@nixpkgs.nixlore.dev>
+References: <23665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23631#issuecomment-285359775
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23665#issuecomment-285359874
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess we have the same bug in our `release-17.03` branch?
+Indeed. Done in 7f172a4.
