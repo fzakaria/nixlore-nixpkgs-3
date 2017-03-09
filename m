@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoin-xt: 0.11D -> 0.11F
-Date: Thu, 09 Mar 2017 12:59:37 +0000
-Message-ID: <23581.r26021896@nixpkgs.nixlore.dev>
-In-Reply-To: <23581@nixpkgs.nixlore.dev>
-References: <23581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mpdscribble service
+Date: Thu, 09 Mar 2017 13:11:02 +0000
+Message-ID: <23660.rc105158806@nixpkgs.nixlore.dev>
+In-Reply-To: <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
+References: <23660@nixpkgs.nixlore.dev> <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23581#pullrequestreview-26021896
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r105158806
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/mpdscribble.nix b/nixos/modules/services/misc/mpdscribble.nix
+> @@ -0,0 +1,292 @@
+> [...]
+> +
+> +      proxy = mkOption {
+> +        default = null;
+> +        type = types.nullOr types.str;
+> +        description = ''
+> +          HTTP proxy URL.
+> +        '';
+> +      }
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Missing ; after }
