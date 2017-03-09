@@ -1,38 +1,48 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] JBoss AS: list known vulnerability
-Date: Thu, 09 Mar 2017 20:19:10 +0000
-Message-ID: <23674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] JBoss AS: list known vulnerability
+Date: Thu, 09 Mar 2017 20:19:11 +0000
+Message-ID: <23674.patch.72619a86c916@nixpkgs.nixlore.dev>
+In-Reply-To: <23674@nixpkgs.nixlore.dev>
+References: <23674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23674/commits/72619a86c9166d7b4bea5762070ee14fb72dc6e7
 X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 CVE-2015-7501
-and add a warning in JBoss module
 
-This is following issue #23637
-There won't be a fix or an update because we already have the latest JBoss 7.x and the project was then entirely renamed to [WildFly](http://wildfly.org/).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Warning in JBoss module
 ---
+ nixos/modules/services/web-servers/jboss/default.nix | 2 +-
+ pkgs/servers/http/jboss/default.nix                  | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23674
-base-commit: b2c96062ca28a9073b8deeab9855f23352a260f9
+diff --git a/nixos/modules/services/web-servers/jboss/default.nix b/nixos/modules/services/web-servers/jboss/default.nix
+index 583fe56eb5e2..d28724281a83 100644
+--- a/nixos/modules/services/web-servers/jboss/default.nix
++++ b/nixos/modules/services/web-servers/jboss/default.nix
+@@ -25,7 +25,7 @@ in
+ 
+       enable = mkOption {
+         default = false;
+-        description = "Whether to enable jboss";
++        description = "Whether to enable JBoss. WARNING : this package is outdated and is known to have vulnerabilities.";
+       };
+ 
+       tempDir = mkOption {
+diff --git a/pkgs/servers/http/jboss/default.nix b/pkgs/servers/http/jboss/default.nix
+index 2dd9d544a03b..068053d71f09 100644
+--- a/pkgs/servers/http/jboss/default.nix
++++ b/pkgs/servers/http/jboss/default.nix
+@@ -22,5 +22,8 @@ stdenv.mkDerivation {
+     license = licenses.lgpl21;
+     maintainers = [ maintainers.sander ];
+     platforms = platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2015-7501: remote code execution in apache-commons-collections: InvokerTransformer during deserialisation"
++    ];
+   };
+ }
