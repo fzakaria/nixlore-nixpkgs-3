@@ -1,23 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: fix Perl shebangs
-Date: Thu, 09 Mar 2017 13:22:15 +0000
-Message-ID: <23631.rc105160936@nixpkgs.nixlore.dev>
-In-Reply-To: <23631.rc105097359@nixpkgs.nixlore.dev>
-References: <23631@nixpkgs.nixlore.dev> <23631.rc105097359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Update ds4drv & deps
+Date: Thu, 09 Mar 2017 13:23:02 +0000
+Message-ID: <23664.c285349810@nixpkgs.nixlore.dev>
+In-Reply-To: <23664@nixpkgs.nixlore.dev>
+References: <23664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23631#discussion_r105160936
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23664#issuecomment-285349810
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
-> @@ -12,6 +12,10 @@ stdenv.mkDerivation rec {
->    enableParallelBuilding = true;
->    buildInputs = [ perl flex_2_6_1 bison ];
->  
-> +  postInstall = ''
-> +    sed -i -e '3a\#!/usr/bin/env perl' -e '1,3d' $out/bin/{verilator,verilator_coverage,verilator_profcfunc}
-
-the fixup phase handles this already, the `/usr/bin/env` usage never makes it into the final build
+(Note that I don't use these packages myself ...)
