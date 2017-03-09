@@ -1,27 +1,23 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ostinato: fix build
-Date: Thu, 09 Mar 2017 14:41:41 +0000
-Message-ID: <23667.rc105178188@nixpkgs.nixlore.dev>
-In-Reply-To: <23667.rc105176580@nixpkgs.nixlore.dev>
-References: <23667@nixpkgs.nixlore.dev> <23667.rc105176580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binutils: 2.27 -> 2.28
+Date: Thu, 09 Mar 2017 14:54:06 +0000
+Message-ID: <23591.c285372991@nixpkgs.nixlore.dev>
+In-Reply-To: <23591@nixpkgs.nixlore.dev>
+References: <23591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23667#discussion_r105178188
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23591#issuecomment-285372991
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/ostinato/default.nix b/pkgs/applications/networking/ostinato/default.nix
-> @@ -22,42 +24,41 @@ stdenv.mkDerivation rec {
-> [...]
->      description = "A packet traffic generator and analyzer";
-> -    homepage = http://ostinato.org;
-> -    license = licenses.gpl3;
-> +    homepage    = http://ostinato.org;
-> +    license     = licenses.gpl3;
->      maintainers = with maintainers; [ rick68 ];
-> -    platforms = platforms.linux;  # also OS X and cygwin
-> +    platforms   = with platforms; linux + darwin + cygwin;
+This looks useful:
 
-Thank you
+```
+* Add support for locating separate debug info files using the build-id
+  method, where the separate file has a name based upon the build-id of
+  the original file.
+```
+
+Nix, the package manager, already comes with file, I saw recently.
