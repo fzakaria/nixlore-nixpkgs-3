@@ -1,20 +1,36 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libreoffice fails to build
-Date: Thu, 09 Mar 2017 18:48:16 +0000
-Message-ID: <23662.c285442972@nixpkgs.nixlore.dev>
-In-Reply-To: <23662@nixpkgs.nixlore.dev>
-References: <23662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clips: init at 6.30
+Date: Thu, 09 Mar 2017 19:39:30 +0000
+Message-ID: <23673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23662#issuecomment-285442972
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23673
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(best to exchange here rather than commenting on a commit)
-LibreOffice failing to build with ICU 58.x has been fixed in [this commit](https://gerrit.libreoffice.org/gitweb?p=core.git;a=commitdiff;h=3e42714c76b1347babfdea0564009d8d82a83af4) / [this change](https://gerrit.libreoffice.org/#/c/30487/).
 
-I am trying to figure out in which release of LO it was shipped.
+###### Motivation for this change
 
-EDIT: and it seems the answer is none... [Arch also sticks to ICU57](https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/libreoffice-still) for LibreOffice Still.
+CLIPS is a language for building expert systems.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23673
+base-commit: 665a89c4a4d2b8c9b450da92a66aa23368fa5ec1
