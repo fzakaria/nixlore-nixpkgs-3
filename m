@@ -1,22 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qt 5.7 / qt-installer-framework: Init at 2.0.3
-Date: Thu, 09 Mar 2017 08:17:11 +0000
-Message-ID: <23620.rc105106436@nixpkgs.nixlore.dev>
-In-Reply-To: <23620@nixpkgs.nixlore.dev>
-References: <23620@nixpkgs.nixlore.dev>
+Subject: Re: libuv tests seem to fail randomly on Darwin
+Date: Thu, 09 Mar 2017 08:36:28 +0000
+Message-ID: <23651.c285288193@nixpkgs.nixlore.dev>
+In-Reply-To: <23651@nixpkgs.nixlore.dev>
+References: <23651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23620#discussion_r105106436
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23651#issuecomment-285288193
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.7/srcs.nix b/pkgs/development/libraries/qt-5/5.7/srcs.nix
-> @@ -122,6 +122,14 @@
->        name = "qtimageformats-opensource-src-5.7.1.tar.xz";
->      };
->    };
-> +  qtinstaller = {
+(I'm trying to avoid Darwin.)  Most of the dependencies are relatively new, due to cmake using it.  IIRC that dependency is still optional, so one way to mitigate the impact would be to avoid building cmake with libuv on Darwin.
 
-Would  `qtinstaller`  not be overwritten, when this file is automatically regenerated?
+It's a bit strange, because all the libuv tests we run on Linux used to work on Darwin a few months ago, I think.
