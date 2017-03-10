@@ -1,22 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ripgrep: install man-page
-Date: Fri, 10 Mar 2017 07:21:36 +0000
-Message-ID: <23694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep: install man-page
+Date: Fri, 10 Mar 2017 07:21:37 +0000
+Message-ID: <23694.c285596786@nixpkgs.nixlore.dev>
+In-Reply-To: <23694@nixpkgs.nixlore.dev>
+References: <23694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23694
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23694#issuecomment-285596786
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modify the `ripgrep` package to install the tool's manual page.
-
-I have tested this commit per nixpkgs manual section 11.1 ("Making
-patches").
-
-cc @tailhook
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23694
-base-commit: b36ee3d387b7ec6b4bfe3bd7c130806c4b1bbfa8
+@8573, thanks for your PR! By analyzing the history of the files in this pull request, we identified @tailhook, @mimadrid and @tsaeger to be potential reviewers.
