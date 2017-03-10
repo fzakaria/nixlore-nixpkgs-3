@@ -1,34 +1,49 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libhttpseverywhere: 0.2.3 -> 0.2.10
-Date: Fri, 10 Mar 2017 21:57:22 +0000
-Message-ID: <23728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libhttpseverywhere: 0.2.3 -> 0.2.10
+Date: Fri, 10 Mar 2017 21:57:23 +0000
+Message-ID: <23728.patch.ccba00655a15@nixpkgs.nixlore.dev>
+In-Reply-To: <23728@nixpkgs.nixlore.dev>
+References: <23728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23728/commits/ccba00655a159e18346452c4482537dc6cad0988
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libhttpseverywhere/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23728
-base-commit: 798623fd2b0bb85c355f7d40c57a4fc10b2c36a0
+diff --git a/pkgs/development/libraries/libhttpseverywhere/default.nix b/pkgs/development/libraries/libhttpseverywhere/default.nix
+index cf38f117bb8c..1e60a63fe06b 100644
+--- a/pkgs/development/libraries/libhttpseverywhere/default.nix
++++ b/pkgs/development/libraries/libhttpseverywhere/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   major = "0.2";
+-  minor = "3";
++  minor = "10";
+   version = "${major}.${minor}";
+ 
+   name = "libhttpseverywhere-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libhttpseverywhere/${major}/libhttpseverywhere-${version}.tar.xz";
+-    sha256 = "0ndk6yyfcd7iwwkv4rkivhd08k0x8v03gnp9dk1ms4bxb1l2i8l1";
++    sha256 = "235f5b7f96188d800470871774e31696fbde085b63f65bd71434af8e9e6ac8aa";
+   };
+ 
+   nativeBuildInputs = [ gnome3.vala valadoc  gobjectIntrospection meson ninja pkgconfig ];
+@@ -23,8 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   buildPhase = ''
+     ninja
+-    ninja devhelp
+-  '';
++   '';
+ 
+   installPhase = "ninja install";
+ 
