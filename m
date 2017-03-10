@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newpkg: wspr 4.0
-Date: Thu, 09 Mar 2017 14:26:36 +0000
-Message-ID: <18077.c285365014@nixpkgs.nixlore.dev>
-In-Reply-To: <18077@nixpkgs.nixlore.dev>
-References: <18077@nixpkgs.nixlore.dev>
+Subject: Re: Go 1.6 on Darwin doesn't build
+Date: Fri, 10 Mar 2017 16:39:00 +0000
+Message-ID: <18223.c285718136@nixpkgs.nixlore.dev>
+In-Reply-To: <18223@nixpkgs.nixlore.dev>
+References: <18223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18077#issuecomment-285365014
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18223#issuecomment-285718136
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping :)
+This is still an issue with go 1.8 and prevents me from using most go programs
