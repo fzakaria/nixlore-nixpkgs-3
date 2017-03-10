@@ -1,25 +1,30 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams module: do not recursively remove all directories in the path
-Date: Fri, 10 Mar 2017 13:40:08 +0000
-Message-ID: <23661.c285671061@nixpkgs.nixlore.dev>
-In-Reply-To: <23661@nixpkgs.nixlore.dev>
-References: <23661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: new option for specifying `printers.conf` declaratively.
+Date: Fri, 10 Mar 2017 13:42:40 +0000
+Message-ID: <23684.rc105397966@nixpkgs.nixlore.dev>
+In-Reply-To: <23684.rc105372607@nixpkgs.nixlore.dev>
+References: <23684@nixpkgs.nixlore.dev> <23684.rc105372607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23661#issuecomment-285671061
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#discussion_r105397966
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it's possible but still the same issue, eg.:
-1. I add `services.nginx = { enable = true; sshDhparam = "${security.dhparams.path}/nginx.pem"; };`
-2. It fails as `nginx.pem` doesn't exist
-3. I add `security.dhparams.params = { nginx = 3072; };`
-4. It now works
-5. I look for the MWE of why it didn't work before, and thus do a rollback to the last configuration
-6. Last configuration now works, while it didn't before
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -185,6 +190,17 @@ in
+> [...]
+> 
+> +      printersConf = mkOption {
+> +        type = types.nullOr types.lines;
+> +        default = null;
+> +        description = ''
+> +          Contents of the printers configuration file of the CUPS daemon
+> +          (<filename>printers.conf</filename>). When left null, cups will use
+> +          the (<filename>/etc/cupsd/printers.conf</filename>) as the configuration
 
-I don't see a clean way to avoid this. Having `dhparams-init` guarded by an `enable` option means that removing the last element of the `dhparams.params` attrs will naturally require manual user intervention. This being the same as having it enabled iff there is an element in `dhparams.params`, I don't think it's useful to have a separate option for this.
+ah yes, `cups` was meant. Will fix the doc. As to the behavior, as with other configuration files, as soon as the configuration is modified through the web interface, cups will move `printers.oonf` aside to `printers.conf.0`. Otherwise, cups will use the declarative file. This seems to be consistent with
+the behavior of other configurations files.
 
-Did I miss your point?
+It is indeed desirable to me, not sure about others. I can live with rebasing the changeset over 17.03 though as long as it is available in the next release (17.09?).
