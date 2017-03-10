@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update dd agent
-Date: Fri, 10 Mar 2017 02:43:56 +0000
-Message-ID: <23682.c285557486@nixpkgs.nixlore.dev>
-In-Reply-To: <23682@nixpkgs.nixlore.dev>
-References: <23682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Initial commit of Google's packetdrill
+Date: Fri, 10 Mar 2017 02:55:24 +0000
+Message-ID: <23679.c285559125@nixpkgs.nixlore.dev>
+In-Reply-To: <23679@nixpkgs.nixlore.dev>
+References: <23679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23682#issuecomment-285557486
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23679#issuecomment-285559125
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mbbx6spp, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @rbvermaa, @edolstra and @FRidh to be potential reviewers.
+@joachifm ready for updated review
