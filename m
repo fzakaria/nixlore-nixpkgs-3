@@ -1,39 +1,20 @@
-From: "Rommel M. Martinez" <ebzzry@gmail.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emem: 0.2.32 -> 0.2.34
-Date: Fri, 10 Mar 2017 00:00:38 +0000
-Message-ID: <23680.patch.c5379438e93d@nixpkgs.nixlore.dev>
-In-Reply-To: <23680@nixpkgs.nixlore.dev>
-References: <23680@nixpkgs.nixlore.dev>
+Subject: splitString illogical behaviour
+Date: Fri, 10 Mar 2017 00:06:17 +0000
+Message-ID: <23681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23680/commits/c5379438e93df67522cacc286cb8c65c0e250522
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23681
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/emem/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+At the moment (nixpkgs 183eeb3c0fdac8de3146aedaa6028b474f96db6f), `lib.splitStrings ":" ":a:" == ["" "a:"]`
 
-diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
-index 82c224e7db16..a30a58db4836 100644
---- a/pkgs/applications/misc/emem/default.nix
-+++ b/pkgs/applications/misc/emem/default.nix
-@@ -2,14 +2,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "emem";
--  version = "0.2.32";
-+  version = "0.2.34";
-   name = "${pname}-${version}";
- 
-   inherit jdk;
- 
-   src = fetchurl {
-     url = "https://github.com/ebzzry/${pname}/releases/download/v${version}/${pname}.jar";
--    sha256 = "1ril6ljbm7mczcfgbjnswcxpxpnp0kv949bhv1f6q42pxxj1wj75";
-+    sha256 = "19dslv632qyz3hcycx22w6x96nwph7cxl1yjprir2w2c692dq06x";
-   };
- 
-   buildInputs = [ ];
+I would have expected the result to either be `["" "a" ""]` or `[":a:"]`, not a different behavior with separators at the beginning and end of the string.
+
+I would like to try and fix this, but the function seems quite used (51 occurrences). What do you think is a possible way forward? Just run through all points in the code where the function is used and check the proposed change doesn't break things? Keep the current function and add another one for handling a "saner" version of it?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23681
