@@ -1,48 +1,35 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: enableACME without SSL can result in wrong certificate being served
-Date: Fri, 10 Mar 2017 14:47:28 +0000
-Message-ID: <23711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.14.4 -> 1.15.0
+Date: Fri, 10 Mar 2017 14:55:11 +0000
+Message-ID: <23712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23711
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23712
+X-GitHub-Login: GauthierPLM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-While trying to figure out why my site wasn't being served by nginx (my own unrelated mistakes), I disabled SSL, but left ACME enabled.  When my site did start working, I was getting an SSL error due to the certificate being on the wrong domain; specifically, the other (ACME enabled) SSL domain being served by nginx on that host.
+Update atom
 
-Enabling ssl fixed this, but it was extremely confusing; I figured the NixOS ACME configuration couldn't be that broken, but it took looking at the generated nginx.conf to realize that there was no certificate listed there, so nginx was presumably falling back on any certificate it could find.
+###### Things done
 
-One obvious solution to this would be to have enableACME turn on enableSSL; honestly, I don't see why that's the case (and will probably submit a quick pull request for that).
-
-### Steps to reproduce
-
-I believe the following configuration.nix should work, if the two domains are actually hosted on the server and reachable from the ACME server:
-
-```
- services.nginx.virtualHosts = {
-      "host1.example.com" = {
-        enableACME = true;
-        enableSSL = true;
-        root = /does/not/exist;
-        };
-      "host2.example.com" = {
-        enableACME = true;
-        root = /does/not/exist;
-        };
-      };
-```
-
-Then visiting https:///host2.example.com should result in a certificate error.
-
-## Technical details
-
-* System: NixOS: 16.09.1821.0cb2838 (Flounder)
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: 16.09.1821.0cb2838
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23711
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23712
+base-commit: 943c4ed72ff85bb9a2610d8909ee68bb0f0d0744
