@@ -1,33 +1,67 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kcachegrind: init at 2017-02-25
-Date: Fri, 10 Mar 2017 19:42:30 +0000
-Message-ID: <23721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kcachegrind: init at 2017-02-25
+Date: Fri, 10 Mar 2017 19:42:31 +0000
+Message-ID: <23721.patch.dba5ae5785f8@nixpkgs.nixlore.dev>
+In-Reply-To: <23721@nixpkgs.nixlore.dev>
+References: <23721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23721/commits/dba5ae5785f80af0f053c112bfeffd9b5ce31c10
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This adds [KCachegrind](https://github.com/KDE/kcachegrind/). There is another [branch](https://github.com/KDE/kcachegrind/tree/Applications/16.12) of KCachegrind in KDE Applications Bundle, but it requires KDE 4 (unlike the master branch that requires KDE 5) and is not available in Nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/23721
-base-commit: a2eae3bc4433e8d3f3c3690532bf99fdfbd8b3a1
+ .../tools/analysis/kcachegrind/default.nix    | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/analysis/kcachegrind/default.nix
+
+diff --git a/pkgs/development/tools/analysis/kcachegrind/default.nix b/pkgs/development/tools/analysis/kcachegrind/default.nix
+new file mode 100644
+index 000000000000..d57db86ade47
+--- /dev/null
++++ b/pkgs/development/tools/analysis/kcachegrind/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchFromGitHub, extra-cmake-modules, kdeFrameworks, php }:
++# php is for pprof2calltree
++
++stdenv.mkDerivation rec {
++  name = "kcachegrind-${version}";
++
++  version = "2017-02-25";
++
++  src = fetchFromGitHub {
++    owner = "KDE";
++    repo = "kcachegrind";
++    rev = "3c0f3423e58f65f93bf062b319a346dcea11daff";
++    sha256 = "0qpvrkiir5yclsqxmwsbs8s6dkl9msx3nynnskrx2vf4nikxp2i1";
++  };
++
++  nativeBuildInputs = [ extra-cmake-modules ];
++
++  buildInputs = with kdeFrameworks; [
++    karchive kcoreaddons kdoctools ki18n kio kwidgetsaddons kxmlgui
++  ] ++ [ php ];
++
++  enableParallelBuilding = true;
++
++  meta = with stdenv.lib; {
++    license = with licenses; [ gpl2 ];
++    maintainers = with maintainers; [ orivej ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index fa03b80c3f74..2a78ab809ae9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6550,6 +6550,8 @@ with pkgs;
+ 
+   jenkins-job-builder = pythonPackages.jenkins-job-builder;
+ 
++  kcachegrind = callPackage ../development/tools/analysis/kcachegrind { };
++
+   kconfig-frontends = callPackage ../development/tools/misc/kconfig-frontends {
+     gperf = gperf_3_0;
+   };
