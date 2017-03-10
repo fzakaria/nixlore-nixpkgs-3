@@ -1,17 +1,34 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams module: do not recursively remove all directories in the path
-Date: Fri, 10 Mar 2017 15:40:12 +0000
-Message-ID: <23661.c285701295@nixpkgs.nixlore.dev>
-In-Reply-To: <23661@nixpkgs.nixlore.dev>
-References: <23661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add Mozilla sops package
+Date: Fri, 10 Mar 2017 15:45:42 +0000
+Message-ID: <23715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23661#issuecomment-285701295
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23715
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I was thinking of was an `enable` guard around the whole thing, so it'd be exactly as before just guarded by a boolean. So to use dhparams you'd set enable and specify which params to generate. So long as enable is toggled, it'd manage the state, but not otherwise. This is consistent with how most non-core modules work.
+###### Motivation for this change
+Adding mozilla sops (go) package. Would appreciate it if someone more golang-savvy than me could take a look at this.
 
-The exact mechanics of `dhparams-init` are not that interesting to me, but I for one get a little annoyed when I see stuff I didn't ask for pop up in my logs :) Anyway, if people feel that dhparams is "special" and needs to be on at all times, I'm happy to continue to nuke it locally instead.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23715
+base-commit: 943c4ed72ff85bb9a2610d8909ee68bb0f0d0744
