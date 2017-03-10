@@ -1,15 +1,19 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "ajarara" <ajarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-update-source: init at 0.3.0
-Date: Fri, 10 Mar 2017 21:16:26 +0000
-Message-ID: <22660.c285786760@nixpkgs.nixlore.dev>
-In-Reply-To: <22660@nixpkgs.nixlore.dev>
-References: <22660@nixpkgs.nixlore.dev>
+Subject: Re: Can we undeprecate/unlock the wiki?
+Date: Fri, 10 Mar 2017 22:20:34 +0000
+Message-ID: <22599.c285800870@nixpkgs.nixlore.dev>
+In-Reply-To: <22599@nixpkgs.nixlore.dev>
+References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22660#issuecomment-285786760
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-285800870
+X-GitHub-Login: ajarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping, @edolstra ? Sorry to keep troubling you, but this probably needs your OK given what happened last time...
+Huh I didn't know that would show up here.
+
+On topic: I do not think the documentation team will be smaller. There are people playing around with Nix that'd love to contribute information in an amateurish fashion who have no plans to contribute to Nix proper, and a wiki system is perfect for this.
+
+On the contrary, I also would feel right at home contributing PR's, and this leads me to suggest that maybe the cookbook is where people like me would go, although I would rather a decision be made here.
