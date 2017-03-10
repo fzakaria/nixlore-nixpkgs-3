@@ -1,32 +1,38 @@
-From: "Peter Hoeg" <peter@speartail.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vlc: compile against qt 5.6
-Date: Fri, 10 Mar 2017 05:47:55 +0000
-Message-ID: <23688.patch.a6c0ba09542b@nixpkgs.nixlore.dev>
-In-Reply-To: <23688@nixpkgs.nixlore.dev>
-References: <23688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hwdata: Use content-addressed source file; previous source tarball changes contents.
+Date: Fri, 10 Mar 2017 06:37:07 +0000
+Message-ID: <23689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23688/commits/a6c0ba09542ba15a8048c14236f039a47c6ae111
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23689
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This currently fails to fetch due to the specified source tarball having been replaced with a file with different contents. I replaced the URL with a content-addressed one that will hopefully have more stable contents.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1c3a78d44f68..146a9e14ff12 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15753,7 +15753,8 @@ with pkgs;
-     gtk = gtk2;
-   };
- 
--  vlc_qt5 = libsForQt5.vlc;
-+  # VLC 3.0 is needed to compile in C++11 mode (QT 5.7)
-+  vlc_qt5 = libsForQt56.vlc;
- 
-   vmpk = callPackage ../applications/audio/vmpk { };
- 
+I still needed to update the hash here since this link is for a bz2 tarball as opposed to an xz one.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23689
+base-commit: b36ee3d387b7ec6b4bfe3bd7c130806c4b1bbfa8
