@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: Use CA bundle in nix default profile by default
-Date: Fri, 10 Mar 2017 20:43:06 +0000
-Message-ID: <23723.c285779310@nixpkgs.nixlore.dev>
-In-Reply-To: <23723@nixpkgs.nixlore.dev>
-References: <23723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litecoin: 0.10.2.2 -> 0.13.2.1
+Date: Fri, 10 Mar 2017 20:50:58 +0000
+Message-ID: <23616.c285781072@nixpkgs.nixlore.dev>
+In-Reply-To: <23616@nixpkgs.nixlore.dev>
+References: <23616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23723#issuecomment-285779310
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23616#issuecomment-285781072
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not really, no. This is for cases where the env var isn't set at all. If it is, nix indeed overrides the default cert path already.
+Merged in 65b8a97ab3, thanks.
