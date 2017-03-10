@@ -1,30 +1,28 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cupsd: new option for specifying `printers.conf` declaratively.
-Date: Fri, 10 Mar 2017 13:42:40 +0000
-Message-ID: <23684.rc105397966@nixpkgs.nixlore.dev>
-In-Reply-To: <23684.rc105372607@nixpkgs.nixlore.dev>
-References: <23684@nixpkgs.nixlore.dev> <23684.rc105372607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshguard + service: init at 2.0.0
+Date: Fri, 10 Mar 2017 13:43:11 +0000
+Message-ID: <23697.rc105398083@nixpkgs.nixlore.dev>
+In-Reply-To: <23697.patch.20a5b5beadef@nixpkgs.nixlore.dev>
+References: <23697@nixpkgs.nixlore.dev> <23697.patch.20a5b5beadef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#discussion_r105397966
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23697#discussion_r105398083
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
-> @@ -185,6 +190,17 @@ in
+> diff --git a/pkgs/tools/security/sshguard/default.nix b/pkgs/tools/security/sshguard/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> 
-> +      printersConf = mkOption {
-> +        type = types.nullOr types.lines;
-> +        default = null;
-> +        description = ''
-> +          Contents of the printers configuration file of the CUPS daemon
-> +          (<filename>printers.conf</filename>). When left null, cups will use
-> +          the (<filename>/etc/cupsd/printers.conf</filename>) as the configuration
+> +    longDescription = ''
+> +      SSHGuard can read log messages from various input sources. Log messages are parsed, line-by-line, for recognized patterns.
+> +      If an attack, such as several login failures within a few seconds, is detected, the offending IP is blocked.
+> +    '';
+> +    homepage = https://sshguard.net;
+> +    license = stdenv.lib.licenses.bsd3;
+> +    maintainers = [ maintainers.sargon ];
+> +    platforms = stdenv.lib.platforms.all;
 
-ah yes, `cups` was meant. Will fix the doc. As to the behavior, as with other configuration files, as soon as the configuration is modified through the web interface, cups will move `printers.oonf` aside to `printers.conf.0`. Otherwise, cups will use the declarative file. This seems to be consistent with
-the behavior of other configurations files.
-
-It is indeed desirable to me, not sure about others. I can live with rebasing the changeset over 17.03 though as long as it is available in the next release (17.09?).
+You don't need to rewrite `stdenv.lib` for licence and platforms.
+Also on platforms : you are explicitly building for `iptables` backend so it won't work on Darwin.
