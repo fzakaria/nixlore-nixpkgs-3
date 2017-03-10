@@ -1,35 +1,34 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Many Travis tests are failing due to xen not working on i686
-Date: Fri, 10 Mar 2017 06:38:55 +0000
-Message-ID: <23690@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-annex: Fetch from git, since 6.20170101.tar.gz is gone.
+Date: Fri, 10 Mar 2017 06:39:03 +0000
+Message-ID: <23691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23690
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23691
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+This is a cherry-pick from master, switching the git-annex source to use fetchgit, since the used source archive has disappeared.
 
-Here is an example but there are loads more:
-https://travis-ci.org/NixOS/nixpkgs/jobs/209637602
+###### Things done
 
-```
-Package ‘xen-4.5.5’ in ‘/home/travis/build/NixOS/nixpkgs/pkgs/applications/virtualization/xen/generic.nix:210’ is not supported on ‘i686-linux’, refusing to evaluate.
-
-a) For `nixos-rebuild` you can set
-
-  { nixpkgs.config.allowBroken = true; }
-
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-
-  { allowBroken = true; }
-
-to ~/.config/nixpkgs/config.nix.
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23690
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23691
+base-commit: f89ab94c23d1e7e3e7c057975decb2be7bdd0456
