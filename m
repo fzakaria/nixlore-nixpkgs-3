@@ -1,33 +1,37 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nm-applet uses the 'memory' GSettings backend
-Date: Fri, 10 Mar 2017 11:23:52 +0000
-Message-ID: <23700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.django-raster: 0.3 -> 0.3.1
+Date: Fri, 10 Mar 2017 11:56:00 +0000
+Message-ID: <23701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23700
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23701
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-`nm-applet` is using the _memory_ GSettings backend on my unstable NixOS system. Because of that it forgets any change in its settings done by the user.
+`django-raster-0.3.1` fixes the celery-4 compatibility. This allows to drop completely the old celery-3 branch.
 
-The window manager used is `openbox`. The system configuration has `pkgs.gnome3.dconf` in `services.dbus.packages`.
+This should probably be incorporated into 17.03 to drop completely `celery_3` (which was only used by `django_raster`)
 
-Before the latest change (https://github.com/NixOS/nixpkgs/commit/8aa73bbf55884d2a94db0e54aa5ceb92a513371b) `${gnome3.dconf}/lib/gio/modules` was added to `GIO_EXTRA_MODULES` in an explicitly wrapper, which was replaced by `wrapGAppsHook`. There is no explicitly mention of `dconf` anymore in the nix expression after this change. Can it be related?
+###### Things done
 
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-`17.09pre102667.2839b10 (Hummingbird)`
-
-* Nix version: (run `nix-env --version`)
-`nix-env (Nix) 1.11.7`
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-`"17.09pre102667.2839b10"`
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23700
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23701
+base-commit: 10a17f99a4de0cff8881375b3369562f1dcd16d9
