@@ -1,19 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: splitString illogical behaviour
-Date: Fri, 10 Mar 2017 19:53:40 +0000
-Message-ID: <23681.c285768283@nixpkgs.nixlore.dev>
-In-Reply-To: <23681@nixpkgs.nixlore.dev>
-References: <23681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curl: Use CA bundle in nix default profile by default
+Date: Fri, 10 Mar 2017 19:54:35 +0000
+Message-ID: <23723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23681#issuecomment-285768283
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23723
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As pointed in the comments, this function should not be used because of its bad performance.
+@copumpkin
 
-It is unfortunate as the only alternative is hacky use of `builtins.match`, eg ` builtins.match "(:)?(([^:]*)(:))+" ":a:"`, but regexp support is limited (no non capturing group support for example).
-
-It would really be nice to have more `builtins` functions for string manipulation. (related feature request https://github.com/NixOS/nix/issues/1062)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23723
+base-commit: 66bc2135f6c374ffba8e351a51a2d836a8da5d62
