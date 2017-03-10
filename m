@@ -1,36 +1,37 @@
-From: "Gauthier POGAM--LE MONTAGNER" <kendos.kenlen@gmail.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atom: 1.14.4 -> 1.15.0
+Subject: [PATCH 0/1] nginx: enableACME should turn on SSL
 Date: Fri, 10 Mar 2017 14:55:12 +0000
-Message-ID: <23712.patch.acd8ede12046@nixpkgs.nixlore.dev>
-In-Reply-To: <23712@nixpkgs.nixlore.dev>
-References: <23712@nixpkgs.nixlore.dev>
+Message-ID: <23713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23712/commits/acd8ede120462c2682795a4dab3d10ba0a4385d0
-X-GitHub-Login: GauthierPLM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23713
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/atom/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Otherwise, why are you using it?
 
-diff --git a/pkgs/applications/editors/atom/default.nix b/pkgs/applications/editors/atom/default.nix
-index 47a8eff3da8e..3eae877ff61a 100644
---- a/pkgs/applications/editors/atom/default.nix
-+++ b/pkgs/applications/editors/atom/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "atom-${version}";
--  version = "1.14.4";
-+  version = "1.15.0";
- 
-   src = fetchurl {
-     url = "https://github.com/atom/atom/releases/download/v${version}/atom-amd64.deb";
--    sha256 = "0b1dbhpphbsjkizii6l5cxr2pqk6bjix0amc2avk3p7ys710zazv";
-+    sha256 = "0w790b9m94m28bx7n94pg2zjxrcjf13228lsb0pl8kyfsk2k2glx";
-     name = "${name}.deb";
-   };
- 
+###### Motivation for this change
+
+Besides the fact that I find it redundant to have to explicitly serve SSL when ACME is enabled (if you're getting an SSL certificate, you presumably want to use it), this should easily resolve #23711, since there won't be an weird configuration with ACME enabled but SSL disabled.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23713
+base-commit: 943c4ed72ff85bb9a2610d8909ee68bb0f0d0744
