@@ -1,15 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pump.io 2.1.1
-Date: Fri, 10 Mar 2017 07:23:47 +0000
-Message-ID: <23568.c285597124@nixpkgs.nixlore.dev>
-In-Reply-To: <23568@nixpkgs.nixlore.dev>
-References: <23568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 0.5.8 -> 0.6.2
+Date: Fri, 10 Mar 2017 07:31:28 +0000
+Message-ID: <23695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23568#issuecomment-285597124
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23695
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @Mic92 I will add the 3.0 release to this PR. There are some config file changes for this version which I will need to test. To use pump.io, you need to run a database and configure `services.pumpio` in NixOS.
+Update scalafmt the Scala formatter
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23695
+base-commit: b36ee3d387b7ec6b4bfe3bd7c130806c4b1bbfa8
