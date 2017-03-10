@@ -1,17 +1,19 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skim: init at 1.4.28
-Date: Fri, 10 Mar 2017 07:01:49 +0000
-Message-ID: <23630.c285593860@nixpkgs.nixlore.dev>
-In-Reply-To: <23630@nixpkgs.nixlore.dev>
-References: <23630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exim: 4.88 -> 4.89
+Date: Fri, 10 Mar 2017 07:18:47 +0000
+Message-ID: <23693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23630#issuecomment-285593860
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23693
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rasendubi: Ok, I've always downloaded binaries, but I'll give it a go.
+https://github.com/NixOS/nixpkgs/pull/23670#issuecomment-285421703:
 
-**Edit**: Couldn't get it sorted with Nix. Are there any good examples out there of building Xcode projects? I couldn't seem to find any. I managed to break my `/nix/store`, so I won't be trying again any time soon.
+> The changelog reads like we should also back port this to 17.03: https://lists.exim.org/lurker/message/20170307.215703.bc9b50b4.en.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23693
+base-commit: 064cda9b1af515efe971fcb19c55dc21a1dd7131
