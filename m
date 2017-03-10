@@ -1,27 +1,15 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Initial commit of Google's packetdrill
-Date: Fri, 10 Mar 2017 00:41:56 +0000
-Message-ID: <23679.rc105307242@nixpkgs.nixlore.dev>
-In-Reply-To: <23679.patch.fd3a47f91e07@nixpkgs.nixlore.dev>
-References: <23679@nixpkgs.nixlore.dev> <23679.patch.fd3a47f91e07@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2017 00:42:23 +0000
+Message-ID: <23679.r26181896@nixpkgs.nixlore.dev>
+In-Reply-To: <23679@nixpkgs.nixlore.dev>
+References: <23679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23679#discussion_r105307242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23679#pullrequestreview-26181896
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/packetdrill/default.nix b/pkgs/tools/networking/packetdrill/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  patches = [ ./nix.patch ];
-> +  enableParallelBuilding = true;
-> +
-> +  meta = {
-> +    description = "The packetdrill scripting tool enables quick, precise tests for entire TCP/UDP/IPv4/IPv6 network stacks, from the system call layer down to the NIC hardware";
-> +    homepage = https://github.com/google/packetdrill;
-> +    license = "GPLv2";
-> +    platforms = stdenv.lib.platforms.gnu;
-
-Why `gnu`?
+Changes requested.
