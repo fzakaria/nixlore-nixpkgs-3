@@ -1,15 +1,34 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "ayyess" <ayyess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge remote-tracking branch 'upstream/master' into
-Date: Fri, 10 Mar 2017 22:28:50 +0000
-Message-ID: <23730.patch.65b86ef761f3@nixpkgs.nixlore.dev>
-In-Reply-To: <23730@nixpkgs.nixlore.dev>
-References: <23730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mmex: v1.3.1 -> v1.3.3
+Date: Fri, 10 Mar 2017 23:11:33 +0000
+Message-ID: <23732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23730/commits/65b86ef761f3bab50956c2789ad7512a157c7543
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23732
+X-GitHub-Login: ayyess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 65b86ef761f3bab50956c2789ad7512a157c7543 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23732
+base-commit: b52af49d36867fa4e51f2a35a745e0b47a0f21a6
