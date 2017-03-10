@@ -1,37 +1,81 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.django-raster: 0.3 -> 0.3.1
-Date: Fri, 10 Mar 2017 11:56:00 +0000
-Message-ID: <23701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.django-raster: 0.3 -> 0.3.1
+Date: Fri, 10 Mar 2017 11:56:01 +0000
+Message-ID: <23701.patch.9041f0d8d964@nixpkgs.nixlore.dev>
+In-Reply-To: <23701@nixpkgs.nixlore.dev>
+References: <23701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23701/commits/9041f0d8d964b0c348f72f10a6aef86155796b4f
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`django-raster-0.3.1` fixes the celery-4 compatibility. This allows to drop completely the old celery-3 branch.
-
-This should probably be incorporated into 17.03 to drop completely `celery_3` (which was only used by `django_raster`)
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/django-raster/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 19 +-------------
+ 2 files changed, 26 insertions(+), 18 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django-raster/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23701
-base-commit: 10a17f99a4de0cff8881375b3369562f1dcd16d9
+diff --git a/pkgs/development/python-modules/django-raster/default.nix b/pkgs/development/python-modules/django-raster/default.nix
+new file mode 100644
+index 000000000000..e673d587e3e3
+--- /dev/null
++++ b/pkgs/development/python-modules/django-raster/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, buildPythonPackage, fetchurl,
++  numpy, django_colorful, pillow, psycopg2,
++  pyparsing, django, celery
++}:
++buildPythonPackage rec {
++  name = "django-raster-${version}";
++  version = "0.3.1";
++
++  src = fetchurl {
++    url = "mirror://pypi/d/django-raster/${name}.tar.gz";
++    sha256 = "1hsrkvybak1adn9d9qdw7hx3rcxsbzas4ixwll6vrjkrizgfihk3";
++  };
++
++  # Tests require a postgresql + postgis server
++  doCheck = false;
++
++  propagatedBuildInputs = [ numpy django_colorful pillow psycopg2
++                            pyparsing django celery ];
++
++  meta = with stdenv.lib; {
++    description = "Basic raster data integration for Django";
++    homepage = https://github.com/geodesign/django-raster;
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 069a10cdba52..ad5e74a51747 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10632,24 +10632,7 @@ in {
+ 
+   djangorestframework = callPackage ../development/python-modules/djangorestframework { };
+ 
+-  django_raster = buildPythonPackage rec {
+-    name = "django-raster-${version}";
+-    version = "0.3";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/d/django-raster/${name}.tar.gz";
+-      sha256 = "0vn11y07wag7yvjzrk7m99xs3cqyaaaklwcsik9zbvw0kwp2khni";
+-    };
+-
+-    propagatedBuildInputs = with self ; [ numpy django_colorful pillow psycopg2
+-                                          pyparsing django celery_3 ];
+-
+-    meta = {
+-      description = "Basic raster data integration for Django";
+-      homepage = https://github.com/geodesign/django-raster;
+-      license = licenses.mit;
+-    };
+-  };
++  django-raster = callPackage ../development/python-modules/django-raster { };
+ 
+   django_redis = buildPythonPackage rec {
+     name = "django-redis-${version}";
