@@ -1,17 +1,19 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init hostsblock (and kwakd)
-Date: Fri, 10 Mar 2017 19:16:24 +0000
-Message-ID: <23686.c285759060@nixpkgs.nixlore.dev>
-In-Reply-To: <23686@nixpkgs.nixlore.dev>
-References: <23686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Initial commit of Google's packetdrill
+Date: Fri, 10 Mar 2017 19:32:00 +0000
+Message-ID: <23679.c285762959@nixpkgs.nixlore.dev>
+In-Reply-To: <23679@nixpkgs.nixlore.dev>
+References: <23679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23686#issuecomment-285759060
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23679#issuecomment-285762959
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build failure is `Package ‘xen-4.5.5’ in ‘/home/travis/build/NixOS/nixpkgs/pkgs/applications/virtualization/xen/generic.nix:210’ is not supported on ‘i686-linux’, refusing to evaluate.`
+``sourceRoot = "gtests/net/packetdrill"`` wont work because it needs to start with the directory that unpackPhase made, packetdrill-githash-src
 
-I've seen this on other pull requests I've made recently, so I'm assuming it's being worked on.
+but that githash will change with every update, and the -src at the end can change due to how you fetch the source
+
+using a * will catch whatever it is, and only one directory will contain gtests and match it
