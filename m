@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Go 1.6 on Darwin doesn't build
-Date: Fri, 10 Mar 2017 16:59:45 +0000
-Message-ID: <18223.c285723968@nixpkgs.nixlore.dev>
+Date: Fri, 10 Mar 2017 17:21:22 +0000
+Message-ID: <18223.c285729683@nixpkgs.nixlore.dev>
 In-Reply-To: <18223@nixpkgs.nixlore.dev>
 References: <18223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18223#issuecomment-285723968
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18223#issuecomment-285729683
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a minimal example to reproduce the issue: https://gist.github.com/zimbatm/8a67bd43242eaaed75924bd25e6fb5c6
+Right, I forgot about that. I probably still set SSL_CERT_FILE somewhere in my dotfiles, I'll take a look and fix it.
