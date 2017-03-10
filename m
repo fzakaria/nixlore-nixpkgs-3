@@ -1,34 +1,42 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-annex: Fetch from git, since 6.20170101.tar.gz is gone.
-Date: Fri, 10 Mar 2017 06:39:03 +0000
-Message-ID: <23691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-annex: Fetch from git, since 6.20170101.tar.gz is gone.
+Date: Fri, 10 Mar 2017 06:39:04 +0000
+Message-ID: <23691.patch.ef31193d12e3@nixpkgs.nixlore.dev>
+In-Reply-To: <23691@nixpkgs.nixlore.dev>
+References: <23691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23691/commits/ef31193d12e35e0b2b32d3facb740a0a69de190f
 X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a cherry-pick from master, switching the git-annex source to use fetchgit, since the used source archive has disappeared.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix          | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23691
-base-commit: f89ab94c23d1e7e3e7c057975decb2be7bdd0456
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 6fc910a67cd8..eac2ad9b3bc0 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -48,14 +48,13 @@ self: super: {
+   # Link the proper version.
+   zeromq4-haskell = super.zeromq4-haskell.override { zeromq = pkgs.zeromq4; };
+ 
+-  # The Hackage tarball is purposefully broken. Mr. Hess wants people to build
+-  # his package from the Git repo because that is, like, better!
++  # The Hackage tarball is purposefully broken, because it's not intended to be, like, useful.
++  # https://git-annex.branchable.com/bugs/bash_completion_file_is_missing_in_the_6.20160527_tarball_on_hackage/
+   git-annex = ((overrideCabal super.git-annex (drv: {
+-    src = pkgs.fetchFromGitHub {
+-      owner = "joeyh";
+-      repo = "git-annex";
++    src = pkgs.fetchgit {
++      url = "git://git-annex.branchable.com/";
++      rev = "refs/tags/" + drv.version;
+       sha256 = "1vy6bj7f8zyj4n1r0gpi0r7mxapsrjvhwmsi5sbnradfng5j3jya";
+-      rev = drv.version;
+     };
+   })).overrideScope (self: super: {
+     # https://github.com/bitemyapp/esqueleto/issues/8
