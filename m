@@ -1,15 +1,19 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "c0bw3b" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Regression: macbook pro 8,2 backlight no longer works right on 17.03
-Date: Fri, 10 Mar 2017 13:28:22 +0000
-Message-ID: <23594.closed.1489152502@nixpkgs.nixlore.dev>
-In-Reply-To: <23594@nixpkgs.nixlore.dev>
-References: <23594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshguard + service: init at 2.0.0
+Date: Fri, 10 Mar 2017 13:31:38 +0000
+Message-ID: <23697.rc105396234@nixpkgs.nixlore.dev>
+In-Reply-To: <23697.patch.20a5b5beadef@nixpkgs.nixlore.dev>
+References: <23697@nixpkgs.nixlore.dev> <23697.patch.20a5b5beadef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23594
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23697#discussion_r105396234
+X-GitHub-Login: c0bw3b
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/security/sshguard/default.nix b/pkgs/tools/security/sshguard/default.nix
+> @@ -0,0 +1,41 @@
+> +{ stdenv, fetchgit, autoreconfHook, yacc, flex, pkgs}:
+
+You don't need to pass the full `pkgs` to your derivation
