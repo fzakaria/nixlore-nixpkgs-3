@@ -1,27 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Initial commit of Google's packetdrill
-Date: Fri, 10 Mar 2017 00:39:41 +0000
-Message-ID: <23679.rc105306965@nixpkgs.nixlore.dev>
-In-Reply-To: <23679.patch.fd3a47f91e07@nixpkgs.nixlore.dev>
-References: <23679@nixpkgs.nixlore.dev> <23679.patch.fd3a47f91e07@nixpkgs.nixlore.dev>
+Subject: Re: splitString illogical behaviour
+Date: Fri, 10 Mar 2017 00:40:10 +0000
+Message-ID: <23681.c285535080@nixpkgs.nixlore.dev>
+In-Reply-To: <23681@nixpkgs.nixlore.dev>
+References: <23681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23679#discussion_r105306965
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23681#issuecomment-285535080
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/packetdrill/default.nix b/pkgs/tools/networking/packetdrill/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = pkgs.fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "packetdrill";
-> +    rev = "58a7865c47e3a71e92ca0e4cc478c320e1c35f82";
-> +    sha256 = "09sqiakmn63idfjhy2ddf1456sfhi8yhsbp8lxvc1yfjikjxwwbc";
-> +  };
-> +  setSourceRoot = ''
-> +    export sourceRoot=$(realpath */gtests/net/packetdrill)
+The Haskell "split" package does the first one:
+```
+$ nix-shell -p 'haskellPackages.ghcWithPackages (hs: [hs.split])' --run ghci
+λ import Data.List.Split
+λ splitOn ":" ":a:"
+["","a",""]
+```
+So does Python:
+```
+$ python
+>>> ':a:'.split(':')
+['', 'a', '']
+```
 
-Have you tried just `sourceRoot = "gtests/net/packetdrill"`?
+and JavaScript:
+```
+> ":a:".split(":")
+Array [ "", "a", "" ]
+```
