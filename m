@@ -1,19 +1,35 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "volhovm" <volhovm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Update python.md
-Date: Fri, 10 Mar 2017 10:25:18 +0000
-Message-ID: <23669.c285633193@nixpkgs.nixlore.dev>
-In-Reply-To: <23669@nixpkgs.nixlore.dev>
-References: <23669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scudcloud: 1.40 -> 1.44
+Date: Fri, 10 Mar 2017 10:37:21 +0000
+Message-ID: <23698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23669#issuecomment-285633193
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23698
+X-GitHub-Login: volhovm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh 
+###### Motivation for this change
 
-* i've put it last as merging it into the paragraph is too much for me ATM
-* `bepasty-server`, as an example, might be not the best but i have tested it with it 
-* the remark on `super` usage is alright, good point! i've renamed it to `superP`, better ideas?
+AFAIU qt5 version was updated so older scudcloud was no longer working. This fixes the problem.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @jagajaga
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23698
+base-commit: f3a4f31554f655440181aa6085ed7fea5b4c24e4
