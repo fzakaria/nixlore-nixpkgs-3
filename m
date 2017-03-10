@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xserver: check that selected layout exists
-Date: Fri, 10 Mar 2017 13:16:08 +0000
-Message-ID: <23709.c285666359@nixpkgs.nixlore.dev>
-In-Reply-To: <23709@nixpkgs.nixlore.dev>
-References: <23709@nixpkgs.nixlore.dev>
+Subject: Re: Regression: macbook pro 8,2 backlight no longer works right on 17.03
+Date: Fri, 10 Mar 2017 13:21:06 +0000
+Message-ID: <23594.c285667323@nixpkgs.nixlore.dev>
+In-Reply-To: <23594@nixpkgs.nixlore.dev>
+References: <23594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23709#issuecomment-285666359
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23594#issuecomment-285667323
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would have used `builtins.pathExists` rather than `builtins.readDir` + `builtins.hasAttr` but it complained that it (pathExists?) "cannot refer to other paths".
+See https://wiki.archlinux.org/index.php/backlight#xbacklight -- it seems you need to specify to Xorg what interface to use. Ideally the kernel just won't expose the broken interface; maybe this needs to be filled as a kernel bug?
