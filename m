@@ -1,15 +1,17 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox non-ESR cannot access microphone
-Date: Fri, 10 Mar 2017 19:13:52 +0000
-Message-ID: <23702.c285758387@nixpkgs.nixlore.dev>
-In-Reply-To: <23702@nixpkgs.nixlore.dev>
-References: <23702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init hostsblock (and kwakd)
+Date: Fri, 10 Mar 2017 19:16:24 +0000
+Message-ID: <23686.c285759060@nixpkgs.nixlore.dev>
+In-Reply-To: <23686@nixpkgs.nixlore.dev>
+References: <23686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23702#issuecomment-285758387
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23686#issuecomment-285759060
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Thank you very much for your help, it seems that Arch has [this issue](https://wiki.archlinux.org/index.php/Firefox#Firefox_WebRTC_module_cannot_detect_a_microphone) as well, so I think it's to be considered an upstream bug, right?
+The build failure is `Package ‘xen-4.5.5’ in ‘/home/travis/build/NixOS/nixpkgs/pkgs/applications/virtualization/xen/generic.nix:210’ is not supported on ‘i686-linux’, refusing to evaluate.`
+
+I've seen this on other pull requests I've made recently, so I'm assuming it's being worked on.
