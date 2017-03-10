@@ -1,38 +1,33 @@
-From: "sh01" <sh01@users.noreply.github.com>
+From: "Sebastian Hagen" <sh_c_git@memespace.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hwdata: Use content-addressed source file; previous source tarball changes contents.
-Date: Fri, 10 Mar 2017 06:37:07 +0000
-Message-ID: <23689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hwdata: Use content-addressed source file; previous source tarball changed contents.
+Date: Fri, 10 Mar 2017 06:37:08 +0000
+Message-ID: <23689.patch.00f16e3d7c42@nixpkgs.nixlore.dev>
+In-Reply-To: <23689@nixpkgs.nixlore.dev>
+References: <23689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23689/commits/00f16e3d7c4239bcb4c0b55302e4956adf69d691
 X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This currently fails to fetch due to the specified source tarball having been replaced with a file with different contents. I replaced the URL with a content-addressed one that will hopefully have more stable contents.
-
-I still needed to update the hash here since this link is for a bz2 tarball as opposed to an xz one.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/hwdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23689
-base-commit: b36ee3d387b7ec6b4bfe3bd7c130806c4b1bbfa8
+diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
+index dc3160af7aae..e4dd43de424b 100644
+--- a/pkgs/os-specific/linux/hwdata/default.nix
++++ b/pkgs/os-specific/linux/hwdata/default.nix
+@@ -5,8 +5,8 @@ stdenv.mkDerivation rec {
+   version = "0.291";
+ 
+   src = fetchurl {
+-    url = "https://git.fedorahosted.org/cgit/hwdata.git/snapshot/hwdata-${version}.tar.xz";
+-    sha256 = "121qixrdhdncva1cnj7m7jlqvi1kbj85dpi844jiis3a8hgpzw5a";
++    url = "http://pkgs.fedoraproject.org/repo/pkgs/hwdata/hwdata-0.291.tar.bz2/effe59bf406eb03bb295bd34e0913dd8/hwdata-0.291.tar.bz2";
++    sha256 = "01cq9csryxcrilnqdjd2r8gpaap3mk4968v7y36c7shyyaf9zkym";
+   };
+ 
+   preConfigure = "patchShebangs ./configure";
