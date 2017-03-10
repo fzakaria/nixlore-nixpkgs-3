@@ -1,33 +1,35 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Clementine refuses to install because dependency libplist-1.12 is marked as insecure
-Date: Fri, 10 Mar 2017 09:24:05 +0000
-Message-ID: <23696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sshguard + service: init at 2.0.0
+Date: Fri, 10 Mar 2017 09:44:20 +0000
+Message-ID: <23697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23696
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23697
+X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-[clementine](https://github.com/NixOS/nixpkgs/blob/3d104ab2b3e578cb4599b6fffbcc019b09547521/pkgs/applications/audio/clementine/default.nix) has an optional dependency on [libplist,](https://github.com/NixOS/nixpkgs/blob/8f60b43d9c46ac59722262d545025f23bfb8bb68/pkgs/development/libraries/libplist/default.nix), wich has been marked as insecure in [this](https://github.com/NixOS/nixpkgs/commit/30cea5f02245a20022ea93f8eec2f4fe053ad97a) commit.
-It is possible to install it by adding "libplist-1.12" to nixpkgs.config.permittedInsecurePackages, but given that it is an optional dependency, it might be preferable to build clementine without it.
+###### Motivation for this change
 
+sshguard has a smaller footprint than e.g. fail2ban and support blacklisting repeating attackers.
 
-### Steps to reproduce
+###### Things done
 
-`nix-env -i clementine`
-
-## Technical details
-
-* System: NixOS: 17.09pre102667.2839b10 (Hummingbird)
-* Nix version: 1.11.7
-* Nixpkgs version: 17.09pre102667.2839b10
-
-### Suggestion
-
-I would like to submit a PR to add config.clementine switches to be able to easily deactivate any optional dependencies.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23696
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23697
+base-commit: f9f5bec50766a00e6fe47d7f84b0fae43b308f4b
