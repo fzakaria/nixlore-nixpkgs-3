@@ -1,19 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Qt Creator can't locate Qt libraries
-Date: Fri, 10 Mar 2017 23:13:52 +0000
-Message-ID: <23562.c285811048@nixpkgs.nixlore.dev>
-In-Reply-To: <23562@nixpkgs.nixlore.dev>
-References: <23562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt57: darwin compatibility
+Date: Fri, 10 Mar 2017 23:31:32 +0000
+Message-ID: <23602.c285813983@nixpkgs.nixlore.dev>
+In-Reply-To: <23602@nixpkgs.nixlore.dev>
+References: <23602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23562#issuecomment-285811048
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23602#issuecomment-285813983
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In release-17.03 you won't have to set LIBS. Tested just now. I added qtcreator, qt5.full, gcc, gdb, cmake, gnumake to my environment (with nix-env, should be the same as with environment.systemPackages). So qt finds itself.
+Reverted in https://github.com/NixOS/nixpkgs/commit/a2eae3bc4433e8d3f3c3690532bf99fdfbd8b3a1. Let me know if you want me to test a new version of the changes.
 
-I remember now that qt is special in nix due to how it looks up certain things relative to $NIX_PROFILES. (Confirmed with "QML_IMPORT_TRACE=1 qtcreator".) It won't find 3rd party libraries though.
-
-AFAICT, how to compose development environment with qtcreator is an unsolved problem. Even nix-shell isn't a fully working solution due to qtcreator being a wrapper that overrides things like QML2_IMPORT_PATH.
+http://hydra.nixos.org/eval/1340739
