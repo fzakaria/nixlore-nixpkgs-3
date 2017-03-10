@@ -1,18 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: splitString illogical behaviour
-Date: Fri, 10 Mar 2017 00:38:45 +0000
-Message-ID: <23681.c285534808@nixpkgs.nixlore.dev>
-In-Reply-To: <23681@nixpkgs.nixlore.dev>
-References: <23681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Initial commit of Google's packetdrill
+Date: Fri, 10 Mar 2017 00:39:40 +0000
+Message-ID: <23679.rc105306957@nixpkgs.nixlore.dev>
+In-Reply-To: <23679.patch.fd3a47f91e07@nixpkgs.nixlore.dev>
+References: <23679@nixpkgs.nixlore.dev> <23679.patch.fd3a47f91e07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23681#issuecomment-285534808
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23679#discussion_r105306957
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me suggest:
-- [x] consensus on what the exact behavior should be (post right below)
-- [x] implementation of that, not significantly less efficient than the current one (which is inefficient enough)
-- [x] instantiate Hydra jobs before+after and check for changed hashes
+> diff --git a/pkgs/tools/networking/packetdrill/default.nix b/pkgs/tools/networking/packetdrill/default.nix
+> @@ -0,0 +1,25 @@
+> +{ pkgs ? import <nixpkgs> {} }:
+
+Please do not pass the entire package set; specify inputs as parameters.
