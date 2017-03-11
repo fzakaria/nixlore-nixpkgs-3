@@ -1,15 +1,34 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Only one monitor is working when one is plugged into CPU (Intel) the other into GPU (AMD)
-Date: Sat, 11 Mar 2017 10:26:50 +0000
-Message-ID: <23744.reopened.1489228010@nixpkgs.nixlore.dev>
-In-Reply-To: <23744@nixpkgs.nixlore.dev>
-References: <23744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] albert: fix #23710
+Date: Sat, 11 Mar 2017 11:21:32 +0000
+Message-ID: <23745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23744
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23745
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23745
+base-commit: c3c69535aa9f18f611950655d2e8ffc82521943d
