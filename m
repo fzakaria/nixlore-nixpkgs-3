@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 56.0.2924.87 -> 57.0.2987.98 [Security]
-Date: Sat, 11 Mar 2017 01:03:51 +0000
-Message-ID: <23737.c285825874@nixpkgs.nixlore.dev>
-In-Reply-To: <23737@nixpkgs.nixlore.dev>
-References: <23737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine: added switches for optional dependences
+Date: Sat, 11 Mar 2017 01:31:19 +0000
+Message-ID: <23730.c285828840@nixpkgs.nixlore.dev>
+In-Reply-To: <23730@nixpkgs.nixlore.dev>
+References: <23730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23737#issuecomment-285825874
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23730#issuecomment-285828840
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bendlas, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar and @aszlig to be potential reviewers.
+Good approach, I'd like to reinstall clementine. Trying it out ...
+BTW, have you tried setting the config into your `~/.nixpkgs/config.nix`?
