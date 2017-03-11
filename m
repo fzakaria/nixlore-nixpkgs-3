@@ -1,34 +1,15 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Dockerfile: Use a more recent nix/cleanup
-Date: Sat, 11 Mar 2017 16:51:34 +0000
-Message-ID: <23760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Dockerfile: Use a more recent nix/cleanup
+Date: Sat, 11 Mar 2017 16:51:35 +0000
+Message-ID: <23760.c285880321@nixpkgs.nixlore.dev>
+In-Reply-To: <23760@nixpkgs.nixlore.dev>
+References: <23760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23760
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23760#issuecomment-285880321
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23760
-base-commit: 286917bfc983599d75d248a255e66234a4e8ddb9
+@butterflya, thanks for your PR! By analyzing the history of the files in this pull request, we identified @domenkozar and @offlinehacker to be potential reviewers.
