@@ -1,74 +1,33 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krfb: init at 16.12.2
-Date: Sat, 11 Mar 2017 15:53:07 +0000
-Message-ID: <23755.patch.2a9208cd2421@nixpkgs.nixlore.dev>
-In-Reply-To: <23755@nixpkgs.nixlore.dev>
-References: <23755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] channel.nix: Use filterSource to exclude unnecessary files from nixpkgs
+Date: Sat, 11 Mar 2017 16:14:45 +0000
+Message-ID: <23756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23755/commits/2a9208cd2421674f04df6c283b4356dfbffb2b1a
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23756
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/krfb.nix    | 22 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 +-
- 3 files changed, 24 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/kde/krfb.nix
+Currently, if you try to build a NixOS config including channel.nix, e.g.:
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index fff0df35d052..79536662a6b1 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -76,6 +76,7 @@ let
-       kmix = callPackage ./kmix.nix {};
-       kompare = callPackage ./kompare.nix {};
-       konsole = callPackage ./konsole.nix {};
-+      krfb = callPackage ./krfb.nix {};
-       kwalletmanager = callPackage ./kwalletmanager.nix {};
-       libkdcraw = callPackage ./libkdcraw.nix {};
-       libkexiv2 = callPackage ./libkexiv2.nix {};
-diff --git a/pkgs/applications/kde/krfb.nix b/pkgs/applications/kde/krfb.nix
-new file mode 100644
-index 000000000000..ef5530be6fa6
---- /dev/null
-+++ b/pkgs/applications/kde/krfb.nix
-@@ -0,0 +1,22 @@
-+{
-+  kdeApp, lib, kdeWrapper,
-+  extra-cmake-modules, kdoctools,
-+  kdelibs4support, kdnssd, libvncserver, libXtst
-+}:
-+
-+let
-+  unwrapped =
-+    kdeApp {
-+      name = "krfb";
-+      meta = {
-+        license = with lib.licenses; [ gpl2 fdl12 ];
-+        maintainers = with lib.maintainers; [ jerith666 ];
-+      };
-+      nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+      propagatedBuildInputs = [ kdelibs4support kdnssd libvncserver libXtst ];
-+    };
-+in
-+kdeWrapper {
-+  inherit unwrapped;
-+  targets = [ "bin/krfb" ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 170fa60c27b2..54937c3287a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14101,7 +14101,7 @@ with pkgs;
- 
-   inherit (kdeApplications)
-     akonadi ark dolphin ffmpegthumbs filelight gwenview kate
--    kdenlive kcalc kcolorchooser kcontacts kgpg khelpcenter kig konsole marble
-+    kdenlive kcalc kcolorchooser kcontacts kgpg khelpcenter kig konsole krfb marble
-     okteta okular spectacle;
- 
-   kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
+nix-build -I nixpkgs=. -I nixos-config=nixos/modules/installer/cd-dvd/installation-cd-minimal.nix nixos -A config.system.build.isoImage
+
+twice in a row, you end up with two different build results. This is
+caused by the 'result' symlink of the first build affecting the channel
+contents of the second build.
+
+If we use filterSource with a predicate that ignores the 'result'
+symlinks, the problem is gone. Do the same thing for VIM/Emacs
+swap/backup files to avoid even more 'spurious' rebuilds.
+
+Additionally, filter out the '.git' directory at the same time, as we
+'rm -rf' it from the result anyway. This avoids a considerable amount of
+unnecessary file I/O copying and deleting the .git directory.
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23756
+base-commit: 286917bfc983599d75d248a255e66234a4e8ddb9
