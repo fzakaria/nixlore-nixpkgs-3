@@ -1,40 +1,48 @@
 From: "Ben Zhang" <benzhangniu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emscripten 1.37.1 -> 1.37.3
-Date: Sat, 11 Mar 2017 04:02:34 +0000
-Message-ID: <23743.patch.954e14510149@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Update emscripten-fastcomp version to 1.37.3
+Date: Sat, 11 Mar 2017 04:02:35 +0000
+Message-ID: <23743.patch.49a14162b972@nixpkgs.nixlore.dev>
 In-Reply-To: <23743@nixpkgs.nixlore.dev>
 References: <23743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23743/commits/954e145101494c3114fffeded5e439ad0a4b8493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23743/commits/49a14162b972ddef04adc3258596d2d1e5ba8a6b
 X-GitHub-Login: ben-z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/emscripten/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/emscripten-fastcomp/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index f94e826defbb..05df6e9359a0 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
+diff --git a/pkgs/development/compilers/emscripten-fastcomp/default.nix b/pkgs/development/compilers/emscripten-fastcomp/default.nix
+index c457ae158389..b5d2ba66e752 100644
+--- a/pkgs/development/compilers/emscripten-fastcomp/default.nix
++++ b/pkgs/development/compilers/emscripten-fastcomp/default.nix
 @@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, emscriptenfastcomp, python, nodejs, closurecompiler, jre }:
+ { stdenv, fetchFromGitHub, cmake, python, ... }:
  
  let
 -  rev = "1.37.1";
 +  rev = "1.37.3";
-   appdir = "share/emscripten";
+   gcc = if stdenv.cc.isGNU then stdenv.cc.cc else stdenv.cc.cc.gcc;
  in
- 
-@@ -11,7 +11,7 @@ stdenv.mkDerivation {
+ stdenv.mkDerivation rec {
+@@ -10,14 +10,14 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
      owner = "kripken";
-     repo = "emscripten";
--    sha256 = "0xl8lv0ihxsnwnhma3i34pkbz0v1yyc93ac6mdqmzv6fx2wczm04";
-+    sha256 = "0pkxm8nd2zv57f2xm0c3n4xsdh2scliyy3zx04xk2bpkvskyzl7x";
+     repo = "emscripten-fastcomp";
+-    sha256 = "08jci6h73j4pcd6iq5r4zn8c6qpd6qxc7xivxh3iama9hghmxyk9";
++    sha256 = "0s5156g6576hm31628c2wbqwl9r6vn10z5ry59psl565zz3lpg8x";
+     inherit rev;
+   };
+ 
+   srcFL = fetchFromGitHub {
+     owner = "kripken";
+     repo = "emscripten-fastcomp-clang";
+-    sha256 = "053svm8vnsma61jzzr8n1224brmjw4pzvklh572bm1p7yg32chaw";
++    sha256 = "0jhk20wb7275n5m9niqkzmvrr8hh5v26glkmsfmng4p66cs7jkil";
      inherit rev;
    };
  
