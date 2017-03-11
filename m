@@ -1,29 +1,17 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams module: do not recursively remove all directories in the path
-Date: Sat, 11 Mar 2017 22:44:46 +0000
-Message-ID: <23661.rc105544227@nixpkgs.nixlore.dev>
-In-Reply-To: <23661.rc105543640@nixpkgs.nixlore.dev>
-References: <23661@nixpkgs.nixlore.dev> <23661.rc105543640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Precision strike
+Date: Sat, 11 Mar 2017 23:16:24 +0000
+Message-ID: <23560.c285908050@nixpkgs.nixlore.dev>
+In-Reply-To: <23560@nixpkgs.nixlore.dev>
+References: <23560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23661#discussion_r105544227
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23560#issuecomment-285908050
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/dhparams.nix b/nixos/modules/security/dhparams.nix
-> @@ -34,10 +40,19 @@ in
-> [...]
-> +        default = false;
-> +        type = types.bool;
-> +      };
->      };
->    };
->  
-> -  config.systemd.services = {
-> +  config.systemd.services = if !cfg.enable then {} else {
+@lheckemann this is an awful hackup of what it could look like (sans stdenv integration, so the hook still needs to be added to inputs manually): https://github.com/joachifm/nixpkgs/tree/remove-reference-to-setup-hook An actual implementation I think would end up unifying the two and add some checks for robustness and whatnot, but the demo seems to work.
 
-Hmm, I thought mkIf cfg.enable pushed the evaluation as far down as possible to avoid looping dependencies, and thus was slower?
-
-Anyway, here is a version using optionalAttrs :)
+Not sure if it'll be used enough to warrant this sort of integration, though it'd save quite a bit of boilerplate.
