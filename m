@@ -1,15 +1,15 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhparams module: do not recursively remove all directories in the path
-Date: Sat, 11 Mar 2017 15:50:24 +0000
-Message-ID: <23661.c285876502@nixpkgs.nixlore.dev>
-In-Reply-To: <23661@nixpkgs.nixlore.dev>
-References: <23661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jshon: 20140712 -> 20140712-nix1
+Date: Sat, 11 Mar 2017 16:05:28 +0000
+Message-ID: <23727.c285877408@nixpkgs.nixlore.dev>
+In-Reply-To: <23727@nixpkgs.nixlore.dev>
+References: <23727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23661#issuecomment-285876502
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23727#issuecomment-285877408
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I guess it depends how unstable nixos-unstable is supposed to be, I don't have a strong opinion on whether `enable` should default to `cfg.params != {}` or to `false`, being still quite new to nixos, so let's let @joachifm pick whichever he thinks best :)
+Hmm... any idea what causes that kind of error?
