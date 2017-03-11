@@ -1,34 +1,50 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] physlock: fix issue #21935
-Date: Sat, 11 Mar 2017 17:17:51 +0000
-Message-ID: <23762@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] physlock: fix issue 21935
+Date: Sat, 11 Mar 2017 17:17:52 +0000
+Message-ID: <23762.patch.7e66b07db60c@nixpkgs.nixlore.dev>
+In-Reply-To: <23762@nixpkgs.nixlore.dev>
+References: <23762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23762/commits/7e66b07db60c988a5532a9cd0f92351100f06a14
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/security/physlock.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23762
-base-commit: 4e439b2393945c5a943a1e168dfe90de07a3f634
+diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
+index 34d0be3b1beb..0881483967c6 100644
+--- a/nixos/modules/services/security/physlock.nix
++++ b/nixos/modules/services/security/physlock.nix
+@@ -26,17 +26,7 @@ in
+           This will switch to a new virtual terminal, turn off console
+           switching and disable SysRq mechanism (when
+           <option>services.physlock.disableSysRq</option> is set)
+-          until the root or <option>services.physlock.user</option>
+-          password is given.
+-        '';
+-      };
+-
+-      user = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = ''
+-          User whose password will be used to unlock the screen on par
+-          with the root password.
++          until the root or user password is given.
+         '';
+       };
+ 
+@@ -105,7 +95,7 @@ in
+               ++ cfg.lockOn.extraTargets;
+       serviceConfig.Type = "forking";
+       script = ''
+-        ${pkgs.physlock}/bin/physlock -d${optionalString cfg.disableSysRq "s"}${optionalString (cfg.user != null) " -u ${cfg.user}"}
++        ${pkgs.physlock}/bin/physlock -d${optionalString cfg.disableSysRq "s"}
+       '';
+     };
+ 
