@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] qutebrowser: 0.9.1 -> 0.10.0 [WIP]
-Date: Fri, 10 Mar 2017 20:27:53 +0000
-Message-ID: <23244.c285775982@nixpkgs.nixlore.dev>
-In-Reply-To: <23244@nixpkgs.nixlore.dev>
-References: <23244@nixpkgs.nixlore.dev>
+Subject: Re: Zero Hydra Failures for 17.03
+Date: Sat, 11 Mar 2017 10:01:59 +0000
+Message-ID: <23253.c285856817@nixpkgs.nixlore.dev>
+In-Reply-To: <23253@nixpkgs.nixlore.dev>
+References: <23253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23244#issuecomment-285775982
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-285856817
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favour of https://github.com/NixOS/nixpkgs/pull/23724.
+Haskell packages now contribute 0 build or evaluation errors to <http://hydra.nixos.org/jobset/nixos/release-17.03>.
