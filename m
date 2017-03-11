@@ -1,15 +1,15 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.4.6 -> 0.4.8
-Date: Sat, 11 Mar 2017 15:38:13 +0000
-Message-ID: <21865.c285875802@nixpkgs.nixlore.dev>
-In-Reply-To: <21865@nixpkgs.nixlore.dev>
-References: <21865@nixpkgs.nixlore.dev>
+Subject: Re: physlock doesn't automatically lock, because it lost the -u option
+Date: Sat, 11 Mar 2017 17:20:06 +0000
+Message-ID: <21935.c285882082@nixpkgs.nixlore.dev>
+In-Reply-To: <21935@nixpkgs.nixlore.dev>
+References: <21935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21865#issuecomment-285875802
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21935#issuecomment-285882082
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, missed this. Thanks, @vbgl!!
+I think [this](https://github.com/NixOS/nixpkgs/pull/23762) is a fix.
