@@ -1,17 +1,34 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clementine: added switches for optional dependences
-Date: Sat, 11 Mar 2017 01:37:51 +0000
-Message-ID: <23730.c285829409@nixpkgs.nixlore.dev>
-In-Reply-To: <23730@nixpkgs.nixlore.dev>
-References: <23730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] assimp: 3.2 -> 3.3.1
+Date: Sat, 11 Mar 2017 01:52:10 +0000
+Message-ID: <23738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23730#issuecomment-285829409
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23738
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**EDIT** with your patch + `clementine.ipod = false;`, I can run clementine again, thanks!
+###### Motivation for this change
+Update
 
-Could you set the default for `clementine.ipod` to false? Since that's what's breaking the build, currently.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23738
+base-commit: 8d3c35ad024a7b354ed74916a7a61bde7053c1b6
