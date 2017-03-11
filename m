@@ -1,77 +1,57 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.mnemonic: 0.12 -> 0.17
-Date: Sat, 11 Mar 2017 14:53:01 +0000
-Message-ID: <23751.patch.9cc2083daca4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.pyaes: init at 1.6.0
+Date: Sat, 11 Mar 2017 14:53:02 +0000
+Message-ID: <23751.patch.617d8af325bc@nixpkgs.nixlore.dev>
 In-Reply-To: <23751@nixpkgs.nixlore.dev>
 References: <23751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23751/commits/9cc2083daca4e712f2e759afccd855894b8d1b53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23751/commits/617d8af325bc427178f9022b57478eac9d726d52
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mnemonic.nix | 21 ++++++++++++++++++++
- pkgs/top-level/python-packages.nix           | 19 +-----------------
- 2 files changed, 22 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/mnemonic.nix
+ pkgs/development/python-modules/pyaes.nix | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix        |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaes.nix
 
-diff --git a/pkgs/development/python-modules/mnemonic.nix b/pkgs/development/python-modules/mnemonic.nix
+diff --git a/pkgs/development/python-modules/pyaes.nix b/pkgs/development/python-modules/pyaes.nix
 new file mode 100644
-index 000000000000..9f71fdb8e741
+index 000000000000..c2feb2e239c7
 --- /dev/null
-+++ b/pkgs/development/python-modules/mnemonic.nix
-@@ -0,0 +1,21 @@
-+{ lib, fetchurl, buildPythonPackage, pbkdf2 }:
++++ b/pkgs/development/python-modules/pyaes.nix
+@@ -0,0 +1,18 @@
++{ lib, fetchPypi, buildPythonPackage }:
 +
 +buildPythonPackage rec {
-+  pname = "mnemonic";
-+  version = "0.17";
++  pname = "pyaes";
++  version = "1.6.0";
 +  name = "${pname}-${version}";
 +
-+  src = fetchurl {
-+    url = "mirror://pypi/m/${pname}/${name}.tar.gz";
-+    sha256 = "1hq6xb47jagfqf65iwcrh0065mj3521d2mxmahg7vfraihqyqdjn";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0bp9bjqy1n6ij1zb86wz9lqa1dhla8qr1d7w2kxyn7jbj56sbmcw";
 +  };
 +
-+  propagatedBuildInputs = [ pbkdf2 ];
-+
 +  meta = {
-+    description = "Implementation of Bitcoin BIP-0039";
-+    homepage = https://github.com/trezor/python-mnemonic;
++    description = "Pure-Python AES";
 +    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ np ];
++    homepage = https://github.com/ricmoo/pyaes;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 13a749182e35..e430099dace3 100644
+index e430099dace3..9260b8e73faa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30780,24 +30780,7 @@ EOF
-     };
-   };
+@@ -289,6 +289,8 @@ in {
  
--  mnemonic = buildPythonPackage rec{
--    version = "0.12";
--    name = "mnemonic-${version}";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mnemonic/${name}.tar.gz";
--      sha256 = "0j5jm4v54135qqw455fw4ix2mhxhzjqvxji9gqkpxagk31cvbnj4";
--    };
--
--    propagatedBuildInputs = with self; [ pbkdf2 ];
--
--    meta = {
--      description = "Implementation of Bitcoin BIP-0039";
--      homepage = https://github.com/trezor/python-mnemonic;
--      license = licenses.mit;
--      maintainers = with maintainers; [ np ];
--    };
--  };
-+  mnemonic = callPackage ../development/python-modules/mnemonic.nix { };
+   plantuml = callPackage ../tools/misc/plantuml { };
  
-   trezor = callPackage ../development/python-modules/trezor.nix { };
++  pyaes = callPackage ../development/python-modules/pyaes.nix { };
++
+   pyatspi = if isPy3k then callPackage ../development/python-modules/pyatspi { } else throw "pyatspi not supported for interpreter ${python.executable}";
  
+   pycairo = callPackage ../development/python-modules/pycairo { };
