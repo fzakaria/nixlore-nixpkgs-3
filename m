@@ -1,15 +1,20 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 7.700.0 -> 7.800.1
-Date: Sat, 11 Mar 2017 14:56:25 +0000
-Message-ID: <23736.c285871611@nixpkgs.nixlore.dev>
-In-Reply-To: <23736@nixpkgs.nixlore.dev>
-References: <23736@nixpkgs.nixlore.dev>
+Subject: Discussion: libcryptui
+Date: Sat, 11 Mar 2017 15:15:47 +0000
+Message-ID: <23752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23736#issuecomment-285871611
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23752
+X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed
+libcryptui is an optional dependency of `evolution`. 
+
+https://github.com/GNOME/libcryptui states it's likely to be deprecated, but meanwhile the last commit was as recent as yesterday, which seems to suggest only libcryptui2 is to be deprecated and not libcryptui3.
+
+As long as Evolution uses the library, we could just ignore such remarks. What do you think?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23752
