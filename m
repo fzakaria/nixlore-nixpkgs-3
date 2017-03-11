@@ -1,19 +1,38 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] evolution:configure script refers to /usr/bin/file
-Date: Sat, 11 Mar 2017 19:15:00 +0000
-Message-ID: <23757.c285892819@nixpkgs.nixlore.dev>
-In-Reply-To: <23757@nixpkgs.nixlore.dev>
-References: <23757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "Revert "Merge pull request #23602 from periklis/topic_qt57_darwin""
+Date: Sat, 11 Mar 2017 20:00:44 +0000
+Message-ID: <23764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23757#issuecomment-285892819
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23764
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Do you mean in `stdenv.sh` and adding `file` as a build dependency on every package? (I can also fix it such that not specifying `file` as a dependency doesn't fix it automatically, but I'd prefer to just have it always work automatically.)
+Revert to get back the changeset and fix for buildInputs missing gtk3 and libinput.
 
-I think `https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/nix/default.nix` is currently unreadable; i.e. what is `prevStage`, etc. How is it all tied together? This first requires cleanup before I will add any new feature there. 
+This reverts commit a2eae3bc4433e8d3f3c3690532bf99fdfbd8b3a1.
 
-There are other packages which already do things in exactly the same way as this PR. I am not against fixing it in some other way, but that should be done as part of different PR. I.e., this should be merged, a new issue should be opened describing the exact semantics that are desired and then we can undo this work again and also remove the logic from the packages where it is already done in the same way as I did here.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23764
+base-commit: f5a55163555b2520afafc5acb0174982905e7ed8
