@@ -1,15 +1,19 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krfb: expose kde 5 version
-Date: Sat, 11 Mar 2017 19:14:10 +0000
-Message-ID: <23755.c285892757@nixpkgs.nixlore.dev>
-In-Reply-To: <23755@nixpkgs.nixlore.dev>
-References: <23755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] evolution:configure script refers to /usr/bin/file
+Date: Sat, 11 Mar 2017 19:15:00 +0000
+Message-ID: <23757.c285892819@nixpkgs.nixlore.dev>
+In-Reply-To: <23757@nixpkgs.nixlore.dev>
+References: <23757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23755#issuecomment-285892757
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23757#issuecomment-285892819
+X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Heh, I had originally written the log as "init at ...", but then I figured that wasn't right since it had already been present in the kde 4 tree.  Ah well!  :)  Both changes made.
+@bjornfor Do you mean in `stdenv.sh` and adding `file` as a build dependency on every package? (I can also fix it such that not specifying `file` as a dependency doesn't fix it automatically, but I'd prefer to just have it always work automatically.)
+
+I think `https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/nix/default.nix` is currently unreadable; i.e. what is `prevStage`, etc. How is it all tied together? This first requires cleanup before I will add any new feature there. 
+
+There are other packages which already do things in exactly the same way as this PR. I am not against fixing it in some other way, but that should be done as part of different PR. I.e., this should be merged, a new issue should be opened describing the exact semantics that are desired and then we can undo this work again and also remove the logic from the packages where it is already done in the same way as I did here.
