@@ -1,15 +1,28 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "christianlask" <christianlask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Electrum 2 8
-Date: Sat, 11 Mar 2017 15:39:38 +0000
-Message-ID: <23751.c285875890@nixpkgs.nixlore.dev>
-In-Reply-To: <23751@nixpkgs.nixlore.dev>
-References: <23751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neomutt: 20170128 -> 20170306
+Date: Sat, 11 Mar 2017 15:40:36 +0000
+Message-ID: <23753.c285875949@nixpkgs.nixlore.dev>
+In-Reply-To: <23753@nixpkgs.nixlore.dev>
+References: <23753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23751#issuecomment-285875890
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23753#issuecomment-285875949
+X-GitHub-Login: christianlask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks related: https://github.com/spesmilo/electrum/commit/0e49274eae9f497164ecc694729acdcf1188a43a. I'll wait until 2.8.1 hits the release archives.
+Looks rather mergeable to me :)
+
+On 11 March 2017 16:29:22 CET, Mention Bot <notifications@github.com> wrote:
+>@magnetophon, thanks for your PR! By analyzing the history of the files
+>in this pull request, we identified @fpletz, @hiberno and @Mic92 to be
+>potential reviewers.
+>
+>--
+>You are receiving this because you were mentioned.
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/23753#issuecomment-285875018
+
+--
+Sent from my Android device with K-9 Mail. Please excuse my brevity.
