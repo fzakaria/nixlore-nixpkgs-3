@@ -1,17 +1,15 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Only one monitor is working when one is plugged into CPU (Intel) the other into GPU (AMD)
-Date: Sat, 11 Mar 2017 13:37:39 +0000
-Message-ID: <23744.c285867195@nixpkgs.nixlore.dev>
-In-Reply-To: <23744@nixpkgs.nixlore.dev>
-References: <23744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: fix #23710
+Date: Sat, 11 Mar 2017 13:40:20 +0000
+Message-ID: <23745.c285867330@nixpkgs.nixlore.dev>
+In-Reply-To: <23745@nixpkgs.nixlore.dev>
+References: <23745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23744#issuecomment-285867195
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23745#issuecomment-285867330
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you post the relevant part of your configuration.nix and the hardware-configuration.nix, which are located in /etc/nixos/
-
-Did you compartment loaded kernel modules in Ubuntu vs nixos?
+It may be better to edit the source code to include `$out/lib` to the directories albert uses to search for plugins. See https://github.com/NixOS/nixpkgs/issues/23710#issuecomment-285867098.
