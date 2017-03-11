@@ -1,17 +1,17 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] clementine: added switches for optional dependences
-Date: Sat, 11 Mar 2017 12:57:33 +0000
-Message-ID: <23730.c285865061@nixpkgs.nixlore.dev>
-In-Reply-To: <23730@nixpkgs.nixlore.dev>
-References: <23730@nixpkgs.nixlore.dev>
+Subject: Re: Only one monitor is working when one is plugged into CPU (Intel) the other into GPU (AMD)
+Date: Sat, 11 Mar 2017 13:37:39 +0000
+Message-ID: <23744.c285867195@nixpkgs.nixlore.dev>
+In-Reply-To: <23744@nixpkgs.nixlore.dev>
+References: <23744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23730#issuecomment-285865061
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23744#issuecomment-285867195
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lol thanks, i completely misunderstood it. i'm going to read about it and try it, thanks!
+Could you post the relevant part of your configuration.nix and the hardware-configuration.nix, which are located in /etc/nixos/
 
-EDIT: done, it works perfectly, checked against master.
+Did you compartment loaded kernel modules in Ubuntu vs nixos?
