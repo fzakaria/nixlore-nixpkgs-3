@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcachegrind: init at 2017-02-25
-Date: Sat, 11 Mar 2017 00:25:07 +0000
-Message-ID: <23721.c285821320@nixpkgs.nixlore.dev>
-In-Reply-To: <23721@nixpkgs.nixlore.dev>
-References: <23721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: Use CA bundle in nix default profile by default
+Date: Sat, 11 Mar 2017 00:55:26 +0000
+Message-ID: <23723.merged.1489193726@nixpkgs.nixlore.dev>
+In-Reply-To: <23723@nixpkgs.nixlore.dev>
+References: <23723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23721#issuecomment-285821320
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23723
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel You might want to review this.
+Merged into staging as fb4c43dd8adbd7a10d1c52539b36e2da269f3f7f.
