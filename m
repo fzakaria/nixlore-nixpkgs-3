@@ -1,19 +1,17 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashpay: 0.12.055 -> 0.12.1.3
-Date: Sat, 11 Mar 2017 18:22:32 +0000
-Message-ID: <23761.c285889605@nixpkgs.nixlore.dev>
-In-Reply-To: <23761@nixpkgs.nixlore.dev>
-References: <23761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Dockerfile: Use a more recent nix/cleanup
+Date: Sat, 11 Mar 2017 18:30:54 +0000
+Message-ID: <23760.c285890167@nixpkgs.nixlore.dev>
+In-Reply-To: <23760@nixpkgs.nixlore.dev>
+References: <23760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23761#issuecomment-285889605
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23760#issuecomment-285890167
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the build issue, gonna have to get with author(s)
+I really think this Dockerfile should be deleted. 
 
-Though I am thinking it might be a qt4 compile issue; trying with qt3
-
-Update: qt3 doesn't want to even try at all. I think that I may have to take the gui option completely out
+We do maintain https://github.com/NixOS/nix/blob/master/misc/docker/Dockerfile
