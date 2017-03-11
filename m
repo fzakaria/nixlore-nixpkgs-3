@@ -1,17 +1,36 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neomutt: 20170128 -> 20170306
-Date: Sat, 11 Mar 2017 16:26:41 +0000
-Message-ID: <23753.r26425863@nixpkgs.nixlore.dev>
-In-Reply-To: <23753@nixpkgs.nixlore.dev>
-References: <23753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] evolution:configure script refers to /usr/bin/file
+Date: Sat, 11 Mar 2017 16:28:27 +0000
+Message-ID: <23757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23753#pullrequestreview-26425863
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23757
+X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Replace /usr/bin/file with "${file}/bin/file"
 
-Reviewed-by: ndowens <ndowens@users.noreply.github.com>
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23757
+base-commit: 286917bfc983599d75d248a255e66234a4e8ddb9
