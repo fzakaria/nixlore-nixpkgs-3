@@ -1,31 +1,34 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] debian-patches.sh: shellcheck fix
-Date: Sat, 11 Mar 2017 16:46:17 +0000
-Message-ID: <23759.patch.692e8ae74d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <23759@nixpkgs.nixlore.dev>
-References: <23759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Dockerfile: Use a more recent nix/cleanup
+Date: Sat, 11 Mar 2017 16:51:34 +0000
+Message-ID: <23760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23759/commits/692e8ae74d8db8b0c50d57620e11840ec3851a19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23760
 X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/scripts/debian-patches.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/maintainers/scripts/debian-patches.sh b/maintainers/scripts/debian-patches.sh
-index fac22b9e7f1d..dd1592aac89e 100755
---- a/maintainers/scripts/debian-patches.sh
-+++ b/maintainers/scripts/debian-patches.sh
-@@ -23,7 +23,7 @@ in
- EOF
- for ((i=1;i < ${#deb_patches[@]}; ++i)); do
-     url=${prefix}/${deb_patches[$i]}
--    sha256=$(nix-prefetch-url $url) &&
-+    sha256=$(nix-prefetch-url "$url") &&
-     echo '  {'
-     echo "    url = \"\${prefix}/${deb_patches[$i]}\";"
-     echo "    sha256 = \"$sha256\";"
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23760
+base-commit: 286917bfc983599d75d248a255e66234a4e8ddb9
