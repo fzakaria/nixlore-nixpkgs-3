@@ -1,27 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: switch to build from source & mostly fix on Darwin
-Date: Sun, 12 Mar 2017 02:36:40 +0000
-Message-ID: <23776.rc105547302@nixpkgs.nixlore.dev>
-In-Reply-To: <23776.rc105546631@nixpkgs.nixlore.dev>
-References: <23776@nixpkgs.nixlore.dev> <23776.rc105546631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromaprint: 1.3.1 -> 1.3.2
+Date: Sun, 12 Mar 2017 02:47:04 +0000
+Message-ID: <23781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23776#discussion_r105547302
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23781
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-> @@ -1,47 +1,54 @@
-> [...]
-> -      --prefix PATH : ${binPath}
-> +  # TODO: turn these completions on (this code seemed to fail)
-> +  postInstall = ''
-> +    # mkdir -p $bin/share/bash-completion/completions/
-> +    # HOME=$PWD $bin/bin/minikube completion bash > $bin/share/bash-completion/completions/minikube
-> +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-> +    install_name_tool -delete_rpath $out/lib $bin/bin/localkube
->    '';
+###### Motivation for this change
+Update
+1.3.2 is the latest that does not cause compile issues for other packages
+###### Things done
 
-That seems like a more general `buildGoPackage` thing, right? Also, the `bin` output doesn't have the source.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23781
+base-commit: 3ea16e98b4722a86ccc38939100390b7abdfe72e
