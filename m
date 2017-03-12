@@ -1,15 +1,35 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] assimp: 3.2 -> 3.3.1
-Date: Sun, 12 Mar 2017 07:34:53 +0000
-Message-ID: <23738.merged.1489304093@nixpkgs.nixlore.dev>
-In-Reply-To: <23738@nixpkgs.nixlore.dev>
-References: <23738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Kdevelop 504 1609
+Date: Sun, 12 Mar 2017 07:42:49 +0000
+Message-ID: <23787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23738
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23787
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 819b8c68de7376b8e08cdba1c1629a456a6b2d3a.
+###### Motivation for this change
+
+Minor version update. The 5.0.3 change is cherry-picked from #20901, I will make a separate pull request for master.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23787
+base-commit: 26424eef5416b292af4b716aabcc209a35bf3b11
