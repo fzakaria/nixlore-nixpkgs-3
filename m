@@ -1,12 +1,12 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amd-hybrid-graphics: fix race condition
-Date: Sun, 12 Mar 2017 23:02:06 +0000
-Message-ID: <21227.rc105571799@nixpkgs.nixlore.dev>
-In-Reply-To: <21227.patch.689d8349aab7@nixpkgs.nixlore.dev>
-References: <21227@nixpkgs.nixlore.dev> <21227.patch.689d8349aab7@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2017 23:03:16 +0000
+Message-ID: <21227.rc105571836@nixpkgs.nixlore.dev>
+In-Reply-To: <21227.rc105571799@nixpkgs.nixlore.dev>
+References: <21227@nixpkgs.nixlore.dev> <21227.rc105571799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21227#discussion_r105571799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21227#discussion_r105571836
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -      wantedBy = [ "multi-user.target" ];
 > +      before = [ "systemd-vconsole-setup.service" "display-manager.service" ];
 
-Hm, I'm a litt confused about the dependency graph here; previously this unit would be pulled in by the default target, but what pulls it in now?
+Oh, nevermind; I see it's supposed to be pulled in by the path unit below :)
