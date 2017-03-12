@@ -1,8 +1,8 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cfitsio: 3.21 -> 3.41
-Date: Sun, 12 Mar 2017 15:38:56 +0000
-Message-ID: <23778.closed.1489333136@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2017 15:44:37 +0000
+Message-ID: <23778.reopened.1489333477@nixpkgs.nixlore.dev>
 In-Reply-To: <23778@nixpkgs.nixlore.dev>
 References: <23778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
