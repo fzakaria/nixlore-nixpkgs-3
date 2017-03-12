@@ -1,40 +1,34 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Provide Haproxy with Lua support
-Date: Sun, 12 Mar 2017 19:45:16 +0000
-Message-ID: <23806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exosip: 4.0.0 -> 4.1.0
+Date: Sun, 12 Mar 2017 19:45:17 +0000
+Message-ID: <23807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23806
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23807
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-At the moment Haproxy is built without the support of external Lua scripts. I managed to build a Haproxy with Lua support with the following config:
-```nix
-nixpkgs.config.packageOverrides = pkgs : rec {
-  haproxy = pkgs.haproxy.overrideDerivation (oldAttrs : {
-    buildInputs = oldAttrs.buildInputs ++ [pkgs.lua5_3];
-    preConfigure = oldAttrs.preConfigure + ''makeFlags+=" USE_LUA=yes LUA_LIB=${pkgs.lua5_3}/lib LUA_INC=${pkgs.lua5_3}/include"'';
-  });
-};
-```
-Is there interest in having Haproxy with Lua support in nixpkgs? If so, I would like to contribute this as it seems like a nice first-starter.
+###### Motivation for this change
+Update
 
-## Technical details
+###### Things done
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-16.09.1829.c88e67d (Flounder)
-
-* Nix version: (run `nix-env --version`)
-
-nix-env (Nix) 1.11.7
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-"16.09.1829.c88e67d"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23806
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23807
+base-commit: c05ac3ea126300ee65345bd0b07ab212aa9b5f6a
