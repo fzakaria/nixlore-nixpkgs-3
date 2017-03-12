@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmm: 4.3 -> 5.1
-Date: Sun, 12 Mar 2017 23:19:49 +0000
-Message-ID: <23821.rc105572229@nixpkgs.nixlore.dev>
-In-Reply-To: <23821.patch.86a23bcffff9@nixpkgs.nixlore.dev>
-References: <23821@nixpkgs.nixlore.dev> <23821.patch.86a23bcffff9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: switch to build from source & mostly fix on Darwin
+Date: Sun, 12 Mar 2017 23:40:24 +0000
+Message-ID: <23776.c285987668@nixpkgs.nixlore.dev>
+In-Reply-To: <23776@nixpkgs.nixlore.dev>
+References: <23776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23821#discussion_r105572229
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23776#issuecomment-285987668
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gmm/default.nix b/pkgs/development/libraries/gmm/default.nix
-> @@ -1,17 +1,18 @@
-> [...]
-> -    url = http://download.gna.org/getfem/stable/gmm-4.3.tar.gz;
-> -    sha256 = "0wpp3k73wd3rblsrwxl6djq6m11fx3q5wgw0pl41m9liswsw6din";
-> +    url ="http://download.gna.org/getfem/stable/${name}.tar.gz";
-> +    sha256 = "0di68vdn34kznf96rnwrpb3bbm3ahaczwxd306s9dx41kcqbzrlh";
->    };
->  
-> -  meta = { 
-> +  meta = with stdenv.lib; {
+I'm seeing this, there was a similar issue with fzf before.
 
-There is a spurious whitespace at the end of that line.
+```
+github.com/dhiltgen/docker-machine-kvm/cmd/docker-machine-driver-kvm
+installing
+/private/var/folders/qv/5k4lhv3n1hg2jk29cj3smtp00000gn/T/nix-build-docker-machine-kvm-0.8.2.drv-0/go /private/var/folders/qv/5k4lhv3n1hg2jk29cj3smtp00000gn/T/nix-build-docker-machine-kvm-0.8.2.drv-0
+/private/var/folders/qv/5k4lhv3n1hg2jk29cj3smtp00000gn/T/nix-build-docker-machine-kvm-0.8.2.drv-0
+post-installation fixup
+stripping (with flags -S) in /nix/store/csg7gahmydn6vmcaprsq5x01hgac8igv-docker-machine-kvm-0.8.2-bin/bin 
+patching script interpreter paths in /nix/store/csg7gahmydn6vmcaprsq5x01hgac8igv-docker-machine-kvm-0.8.2-bin
+patching script interpreter paths in /nix/store/sgdjl8ch9akjsz1wmdj7iz25hg9qa469-docker-machine-kvm-0.8.2
+cycle detected in the references of ‘/nix/store/csg7gahmydn6vmcaprsq5x01hgac8igv-docker-machine-kvm-0.8.2-bin’
+```
