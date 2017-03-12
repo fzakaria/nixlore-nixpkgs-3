@@ -1,15 +1,52 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipmunk:7.0.0 -> 7.0.1
-Date: Sun, 12 Mar 2017 01:58:42 +0000
-Message-ID: <23779.c285915517@nixpkgs.nixlore.dev>
-In-Reply-To: <23779@nixpkgs.nixlore.dev>
-References: <23779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: switch to build from source & mostly fix on Darwin
+Date: Sun, 12 Mar 2017 01:59:19 +0000
+Message-ID: <23776.c285915569@nixpkgs.nixlore.dev>
+In-Reply-To: <23776@nixpkgs.nixlore.dev>
+References: <23776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23779#issuecomment-285915517
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23776#issuecomment-285915569
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @joachifm, @7c6f434c and @edolstra to be potential reviewers.
+I've added some comments to the code but on linux minikube builds, but doesn't run with these changes:
+
+```sh
+peter@dolores:~ $ minikube start --vm-driver=kvm --container-runtime=rkt --network-plugin=cni -v4
+Starting local Kubernetes cluster...
+Starting VM...
+Running pre-create checks...
+Creating machine...
+(minikube) Downloading /home/peter/.minikube/cache/boot2docker.iso from file:///home/peter/.minikube/cache/iso/minikube-v1.0.7.iso...
+(minikube) Creating SSH key...
+Waiting for machine to be running, this may take a few minutes...
+Detecting operating system of created instance...
+Waiting for SSH to be available...
+Detecting the provisioner...
+Provisioning with buildroot...
+Copying certs to the local machine directory...
+Copying certs to the remote machine...
+Setting Docker configuration on the remote daemon...
+Checking connection to Docker...
+Docker is up and running!
+SSH-ing files into VM...
+panic: runtime error: invalid memory address or nil pointer dereference
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x20 pc=0x97b58a]
+
+goroutine 70 [running]:
+panic(0x199a500, 0xc420018160)
+/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-go-1.7.4/share/go/src/runtime/panic.go:500 +0x1a1
+k8s.io/minikube/pkg/minikube/assets.(*MemoryAsset).Read(0xc4202a89a0, 0xc4207ca000, 0x8000, 0x8000, 0x8000, 0x8000, 0xc42076c370)
+/tmp/nix-build-minikube-0.17.1.drv-0/go/src/k8s.io/minikube/pkg/minikube/assets/vm_assets.go:136 +0x2a
+io.copyBuffer(0x7f6e685776b0, 0xc4201c2480, 0x7f6e684fadf8, 0xc4202a89a0, 0xc4207ca000, 0x8000, 0x8000, 0x199f640, 0x0, 0x7f6e685776b0)
+/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-go-1.7.4/share/go/src/io/io.go:390 +0x147
+io.Copy(0x7f6e685776b0, 0xc4201c2480, 0x7f6e684fadf8, 0xc4202a89a0, 0xc4201c2480, 0x12, 0x0)
+/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-go-1.7.4/share/go/src/io/io.go:360 +0x68
+k8s.io/minikube/pkg/minikube/sshutil.Transfer.func1(0xc4206d9590, 0x2877d40, 0xc4201c2480, 0x1b6d2b8, 0x4, 0x0, 0x1b73e52, 0x9, 0x7f6e684fadf8, 0xc4202a89a0)
+/tmp/nix-build-minikube-0.17.1.drv-0/go/src/k8s.io/minikube/pkg/minikube/sshutil/sshutil.go:120 +0x310
+created by k8s.io/minikube/pkg/minikube/sshutil.Transfer
+/tmp/nix-build-minikube-0.17.1.drv-0/go/src/k8s.io/minikube/pkg/minikube/sshutil/sshutil.go:122 +0x4f9
+```
