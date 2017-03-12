@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libp11: 0.2.7 -> 0.4.4
-Date: Sun, 12 Mar 2017 18:28:26 +0000
-Message-ID: <23802.c285963804@nixpkgs.nixlore.dev>
-In-Reply-To: <23802@nixpkgs.nixlore.dev>
-References: <23802@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox crashes when opening file selection dialog
+Date: Sun, 12 Mar 2017 18:28:36 +0000
+Message-ID: <23785.c285963813@nixpkgs.nixlore.dev>
+In-Reply-To: <23785@nixpkgs.nixlore.dev>
+References: <23785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23802#issuecomment-285963804
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23785#issuecomment-285963813
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @dezgeg to be a potential reviewer.
+It sounds like #23770 is the root cause.
