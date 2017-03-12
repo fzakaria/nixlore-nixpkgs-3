@@ -1,15 +1,16 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enginepkcs11: libp11 version 0.4.0 and above contain enginepkcs11
-Date: Sun, 12 Mar 2017 18:45:59 +0000
-Message-ID: <23804.c285965077@nixpkgs.nixlore.dev>
-In-Reply-To: <23804@nixpkgs.nixlore.dev>
-References: <23804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcachegrind: init at 16.2.2
+Date: Sun, 12 Mar 2017 18:51:05 +0000
+Message-ID: <23766.c285965492@nixpkgs.nixlore.dev>
+In-Reply-To: <23766@nixpkgs.nixlore.dev>
+References: <23766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23804#issuecomment-285965077
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23766#issuecomment-285965492
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @viric and @pSub to be potential reviewers.
+Thanks!
+@periklis You may add me to the pull request and as a maintainer of qcachegrind.
