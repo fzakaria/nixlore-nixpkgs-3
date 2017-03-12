@@ -1,23 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "Merge pull request #23602 from periklis/topic_qt57_darwin""
-Date: Sun, 12 Mar 2017 10:57:11 +0000
-Message-ID: <23764.c285936924@nixpkgs.nixlore.dev>
-In-Reply-To: <23764@nixpkgs.nixlore.dev>
-References: <23764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enlightenment: 0.21.5 -> 0.21.7
+Date: Sun, 12 Mar 2017 11:08:13 +0000
+Message-ID: <23791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23764#issuecomment-285936924
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23791
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the linux builds are green, a few of the qt packages still fail on darwin but those are not new. It looks good to merge unless you also want to fix those.
+###### Motivation for this change
 
-- [ ] `qt75.qtdeclarative`
-- [ ] `qt75.qtscript`
-- [ ] `qt57.qttranslations`
-```
-ln: failed to create symbolic link '/nix/store/8fyyk7l2c0cvdf3k7kiq25d2ncm65zvc-qtdeclarative-5.7.1/lib/QtConcurrent.framework': File exists
-builder for ‘/nix/store/cwa4h2v3rffwkqixbbvfvz2xbqkzhhwj-qtdeclarative-5.7.1.drv’ failed with exit code 1
-```
+Update to latest releases.
+
+See the [NEWS](https://git.enlightenment.org/core/enlightenment.git/tree/NEWS?h=v0.21.7).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23791
+base-commit: f5a55163555b2520afafc5acb0174982905e7ed8
