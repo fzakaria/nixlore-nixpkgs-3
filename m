@@ -1,20 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pip tools
-Date: Sun, 12 Mar 2017 22:44:45 +0000
-Message-ID: <23801.rc105571351@nixpkgs.nixlore.dev>
-In-Reply-To: <23801@nixpkgs.nixlore.dev>
-References: <23801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gloox: 1.0.14 -> 1.0.20
+Date: Sun, 12 Mar 2017 22:57:02 +0000
+Message-ID: <23820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23801#discussion_r105571351
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23820
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pip-tools.nix b/pkgs/development/tools/pip-tools.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, buildPythonPackage, pythonPackages }:
-> +buildPythonPackage rec {
+###### Motivation for this change
+Update
 
-I moved it out of pythonPackages, since it is not a library.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23820
+base-commit: 54b7c3b63fd46f66487f4b29fb4b42d0c6353118
