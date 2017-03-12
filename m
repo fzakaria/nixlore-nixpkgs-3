@@ -1,15 +1,25 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exim: 4.88 -> 4.89
-Date: Sun, 12 Mar 2017 22:40:23 +0000
-Message-ID: <23670.merged.1489358423@nixpkgs.nixlore.dev>
-In-Reply-To: <23670@nixpkgs.nixlore.dev>
-References: <23670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripgrep: install man-page
+Date: Sun, 12 Mar 2017 23:02:35 +0000
+Message-ID: <23694.rc105571812@nixpkgs.nixlore.dev>
+In-Reply-To: <23694.rc105564359@nixpkgs.nixlore.dev>
+References: <23694@nixpkgs.nixlore.dev> <23694.rc105564359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23670
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23694#discussion_r105571812
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba0b527456ac6885f0dd4a287d028384ffbf82b2.
+> diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+> @@ -15,6 +15,11 @@ buildRustPackage rec {
+>  
+>    depsSha256 = "0q68qyl2h6i0qsz82z840myxlnjay8p1w5z7hfyr8fqp7wgwa9cx";
+>  
+> +  preFixup = ''
+> +    mkdir -p "$out/man/man1"
+
+I noted that the `fixup` phase ["moves the man/, doc/ and info/ subdirectories of $out to share/"][1], and assumed that meant that `$out/man` is where the system wants me to put man-pages.
+
+[1]: <https://nixos.org/nixpkgs/manual/#ssec-fixup-phase>
