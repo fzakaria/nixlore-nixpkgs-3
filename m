@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: fix issue #23794
-Date: Sun, 12 Mar 2017 16:51:17 +0000
-Message-ID: <23795.c285957405@nixpkgs.nixlore.dev>
-In-Reply-To: <23795@nixpkgs.nixlore.dev>
-References: <23795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala: put docs in correct subdirectory
+Date: Sun, 12 Mar 2017 16:52:44 +0000
+Message-ID: <23797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23795#issuecomment-285957405
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23797
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also /cc @peti.  The problem [has been noticed before](https://github.com/NixOS/nixpkgs/commit/57507f08e8f297d700c4c508b495490ad86263d5#commitcomment-21052875), but I can't see what the intention of the intersection was.
+###### Motivation for this change
+
+Under NixOS, /run/current-system/sw/share/doc was getting the license file, etc. from scala. Have just moved them into a subdirectory.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23797
+base-commit: beb2a2f63d0dfd0fa75d6a397291b528b994bc01
