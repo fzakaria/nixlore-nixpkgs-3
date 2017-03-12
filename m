@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs coredumps after update
-Date: Sun, 12 Mar 2017 02:05:24 +0000
-Message-ID: <23160.c285915889@nixpkgs.nixlore.dev>
-In-Reply-To: <23160@nixpkgs.nixlore.dev>
-References: <23160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olsrd: 0.6.6.1 -> 0.9.6.1
+Date: Sun, 12 Mar 2017 07:38:25 +0000
+Message-ID: <23364.merged.1489304305@nixpkgs.nixlore.dev>
+In-Reply-To: <23364@nixpkgs.nixlore.dev>
+References: <23364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23160#issuecomment-285915889
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23364
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that error is more common. I have the same problem now with VirtualBox.
+Merged into master as c52b7510b5efe30ed7a1fecba84214796ad966e0.
