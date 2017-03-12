@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: 0.21.5 -> 0.21.7
-Date: Sun, 12 Mar 2017 11:08:15 +0000
-Message-ID: <23791.c285937472@nixpkgs.nixlore.dev>
-In-Reply-To: <23791@nixpkgs.nixlore.dev>
-References: <23791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libzip: 1.1.2 -> 1.2.0
+Date: Sun, 12 Mar 2017 11:40:23 +0000
+Message-ID: <23792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23791#issuecomment-285937472
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23792
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @matejc and @ixmatus to be potential reviewers.
+###### Motivation for this change
+
+Update libzip to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23792
+base-commit: f5a55163555b2520afafc5acb0174982905e7ed8
