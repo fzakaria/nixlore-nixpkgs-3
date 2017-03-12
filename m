@@ -1,28 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Proper way to set owner of config file
-Date: Fri, 10 Mar 2017 01:03:53 +0000
-Message-ID: <11604.c285541185@nixpkgs.nixlore.dev>
-In-Reply-To: <11604@nixpkgs.nixlore.dev>
-References: <11604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odroid xu4: kernel + uboot + platform (should also work on xu3)
+Date: Sun, 12 Mar 2017 10:46:51 +0000
+Message-ID: <11633.c285936458@nixpkgs.nixlore.dev>
+In-Reply-To: <11633@nixpkgs.nixlore.dev>
+References: <11633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11604#issuecomment-285541185
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11633#issuecomment-285936458
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How do I change the chown with environment.etc?
+Tried rebasing this onto master, getting infinite recursion http://lpaste.net/353456
 
-Aha, found it with https://nixos.org/nixos/options.html#etc.
-
-Example:
-
-```
-    environment.etc.myfile = {
-      target = "mydir/myfile1";
-      text = "blabla";
-      mode = "0440";
-      uid = config.ids.uids.postgres;
-    };
-```
+I'm trying to do nixos-rebuild on your image with 15.09. I'm definitely interested in xu4 support as it's a quite powerful board for building nixos for armv7.
