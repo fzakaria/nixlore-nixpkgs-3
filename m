@@ -1,15 +1,17 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "VlachJosef" <VlachJosef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bumblebee does not build on 17.03
-Date: Sun, 12 Mar 2017 19:28:09 +0000
-Message-ID: <23799.c285968550@nixpkgs.nixlore.dev>
-In-Reply-To: <23799@nixpkgs.nixlore.dev>
-References: <23799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: fix issue #23794
+Date: Sun, 12 Mar 2017 19:30:16 +0000
+Message-ID: <23795.c285968761@nixpkgs.nixlore.dev>
+In-Reply-To: <23795@nixpkgs.nixlore.dev>
+References: <23795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23799#issuecomment-285968550
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23795#issuecomment-285968761
+X-GitHub-Login: VlachJosef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yea, I also noticed that, and am trying to get the path to repair (it is identified as corrupt), but - http://lists.science.uu.nl/pipermail/nix-dev/2017-March/023054.html - which makes me wonder if the files in the cache themselves are corrupt.
+@vcunat thanks for proper fix.
+
+@peti @bennofs given the meaning of `intersect` is not so obvious and it is really important, it would be nice to put some explanation about it into `configuration-nix` for future readers.
