@@ -1,37 +1,30 @@
-From: "alecmev" <alecmev@users.noreply.github.com>
+From: "Olegs Jeremejevs" <olegs@jeremejevs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add subl symlink for Sublime Text 3
-Date: Sun, 12 Mar 2017 21:43:55 +0000
-Message-ID: <23815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add subl symlink for Sublime Text 3
+Date: Sun, 12 Mar 2017 21:43:56 +0000
+Message-ID: <23815.patch.17f8adcbcd77@nixpkgs.nixlore.dev>
+In-Reply-To: <23815@nixpkgs.nixlore.dev>
+References: <23815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23815/commits/17f8adcbcd771f3317b67d69a6bd4059b7bfc9d7
 X-GitHub-Login: alecmev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[ST3 distribution comes with `subl` in it](http://stackoverflow.com/a/25577833/242684) ([on Linux too](https://launchpad.net/~webupd8team/+archive/ubuntu/sublime-text-3/+files/sublime-text-installer_3126-2~webupd8~1.tar.gz)).
-
-###### Things done
-
-Done none of the below, the change is too minor.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/sublime3/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23815
-base-commit: 2df3b5ca7f52393e32cbdef9ae50df9dff863ec2
+diff --git a/pkgs/applications/editors/sublime3/default.nix b/pkgs/applications/editors/sublime3/default.nix
+index f900a4e9147c..8912aca0711d 100644
+--- a/pkgs/applications/editors/sublime3/default.nix
++++ b/pkgs/applications/editors/sublime3/default.nix
+@@ -66,6 +66,7 @@ in stdenv.mkDerivation {
+   phases = [ "installPhase" ];
+   installPhase = ''
+     mkdir -p $out/bin
++    ln -s ${sublime}/sublime_text $out/bin/subl
+     ln -s ${sublime}/sublime_text $out/bin/sublime
+     ln -s ${sublime}/sublime_text $out/bin/sublime3
+     mkdir -p $out/share/applications
