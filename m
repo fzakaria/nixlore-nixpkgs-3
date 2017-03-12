@@ -1,42 +1,34 @@
-From: "Alastair Pharo" <asppsa@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] purePackages.octave: 0.7 -> 0.9
-Date: Sun, 12 Mar 2017 01:37:06 +0000
-Message-ID: <23777.patch.7d681d4c8b9a@nixpkgs.nixlore.dev>
-In-Reply-To: <23777@nixpkgs.nixlore.dev>
-References: <23777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cfitsio: 3.21 -> 3.41
+Date: Sun, 12 Mar 2017 01:42:56 +0000
+Message-ID: <23778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23777/commits/7d681d4c8b9a8274e4c71939bd627714c05f85f0
-X-GitHub-Login: asppsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23778
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fixes a compile error (see #23253)
----
- pkgs/development/pure-modules/octave/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/pure-modules/octave/default.nix b/pkgs/development/pure-modules/octave/default.nix
-index 9f9527d0f025..d45387a3d05e 100644
---- a/pkgs/development/pure-modules/octave/default.nix
-+++ b/pkgs/development/pure-modules/octave/default.nix
-@@ -2,14 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   baseName = "octave";
--  version = "0.7";
-+  version = "0.9";
-   name = "pure-${baseName}-${version}";
- 
-   src = fetchurl {
-     url = "https://bitbucket.org/purelang/pure-lang/downloads/${name}.tar.gz";
--    sha256 = "04c1q5cjcyc5sg15ny1hn43rkphja3virw4k110cahc3piwbpsqk";
-+    sha256 = "001fc2188bb128d8865fff989e6adb5588645b26e09a9999fc4bdd3c62dd3550";
-   };
- 
-+  CPPFLAGS = "-std=c++11";
-+
-   buildInputs = [ pkgconfig ];
-   propagatedBuildInputs = [ pure octave ];
-   makeFlags = "libdir=$(out)/lib prefix=$(out)/";
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23778
+base-commit: 2baf0a568a142757feb58442525d8b1643da66d6
