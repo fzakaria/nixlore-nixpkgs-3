@@ -1,34 +1,36 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromaprint: 1.3.1 -> 1.3.2
-Date: Sun, 12 Mar 2017 02:47:04 +0000
-Message-ID: <23781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromaprint: 1.3.1 -> 1.3.2
+Date: Sun, 12 Mar 2017 02:47:05 +0000
+Message-ID: <23781.patch.9522e4979818@nixpkgs.nixlore.dev>
+In-Reply-To: <23781@nixpkgs.nixlore.dev>
+References: <23781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23781/commits/9522e4979818bfa666085e8b289b674c5d5b55e4
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-1.3.2 is the latest that does not cause compile issues for other packages
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/chromaprint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23781
-base-commit: 3ea16e98b4722a86ccc38939100390b7abdfe72e
+diff --git a/pkgs/development/libraries/chromaprint/default.nix b/pkgs/development/libraries/chromaprint/default.nix
+index 7c3c776e81b0..09c5eeb611ba 100644
+--- a/pkgs/development/libraries/chromaprint/default.nix
++++ b/pkgs/development/libraries/chromaprint/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "chromaprint-${version}";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchurl {
+     url = "http://bitbucket.org/acoustid/chromaprint/downloads/${name}.tar.gz";
+-    sha256 = "10dm9cfqb77g12pyjnqaw80860kzdcvskni02ll7afpywq8s15cg";
++    sha256 = "0lln8dh33gslb9cbmd1hcv33pr6jxdwipd8m8gbsyhksiq6r1by3";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
