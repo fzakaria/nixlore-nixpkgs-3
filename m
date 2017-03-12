@@ -1,15 +1,15 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Zero Hydra Failures for 17.03
-Date: Sun, 12 Mar 2017 22:03:27 +0000
-Message-ID: <23253.c285980588@nixpkgs.nixlore.dev>
+Date: Sun, 12 Mar 2017 22:07:15 +0000
+Message-ID: <23253.c285980836@nixpkgs.nixlore.dev>
 In-Reply-To: <23253@nixpkgs.nixlore.dev>
 References: <23253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-285980588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-285980836
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sipp misses libpcap.
+http://hydra.nixos.org/build/49547864 (ponyc) requires e.g. LLVM 3.9.0, but nothing newer.
