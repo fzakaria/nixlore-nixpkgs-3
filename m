@@ -1,27 +1,34 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: switch to build from source & mostly fix on Darwin
-Date: Sun, 12 Mar 2017 01:50:45 +0000
-Message-ID: <23776.rc105546631@nixpkgs.nixlore.dev>
-In-Reply-To: <23776.patch.fe339d281bd1@nixpkgs.nixlore.dev>
-References: <23776@nixpkgs.nixlore.dev> <23776.patch.fe339d281bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chipmunk:7.0.0 -> 7.0.1
+Date: Sun, 12 Mar 2017 01:58:40 +0000
+Message-ID: <23779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23776#discussion_r105546631
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23779
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/minikube/default.nix b/pkgs/applications/networking/cluster/minikube/default.nix
-> @@ -1,47 +1,54 @@
-> [...]
-> -      --prefix PATH : ${binPath}
-> +  # TODO: turn these completions on (this code seemed to fail)
-> +  postInstall = ''
-> +    # mkdir -p $bin/share/bash-completion/completions/
-> +    # HOME=$PWD $bin/bin/minikube completion bash > $bin/share/bash-completion/completions/minikube
-> +  '' + stdenv.lib.optionalString stdenv.isDarwin ''
-> +    install_name_tool -delete_rpath $out/lib $bin/bin/localkube
->    '';
+###### Motivation for this change
+Update
 
-We end up with all the sources under ```/share```. Are those needed? If not, we should blow them away.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23779
+base-commit: 3ea16e98b4722a86ccc38939100390b7abdfe72e
