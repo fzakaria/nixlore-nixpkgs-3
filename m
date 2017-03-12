@@ -1,17 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "Revert "Merge pull request #23602 from periklis/topic_qt57_darwin""
-Date: Sun, 12 Mar 2017 14:04:57 +0000
-Message-ID: <23764.r26445717@nixpkgs.nixlore.dev>
-In-Reply-To: <23764@nixpkgs.nixlore.dev>
-References: <23764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gresecurity: correct kernel parameter docs to use an existing option
+Date: Sun, 12 Mar 2017 14:05:15 +0000
+Message-ID: <23789.merged.1489327515@nixpkgs.nixlore.dev>
+In-Reply-To: <23789@nixpkgs.nixlore.dev>
+References: <23789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23764#pullrequestreview-26445717
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23789
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+Merged into master as 4ca17dd6c099792f64399b2e9bd5b173ecee762f.
