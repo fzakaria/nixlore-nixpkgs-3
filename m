@@ -1,31 +1,34 @@
-From: "Bo Bakker" <bobakk3r@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Changed buildInputs to nativeBuildInputs
-Date: Sun, 12 Mar 2017 00:32:33 +0000
-Message-ID: <23772.patch.4edde1d361c2@nixpkgs.nixlore.dev>
-In-Reply-To: <23772@nixpkgs.nixlore.dev>
-References: <23772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cdk:5.0-20160131 -> 5.0-20161210
+Date: Sun, 12 Mar 2017 00:36:45 +0000
+Message-ID: <23773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23772/commits/4edde1d361c297fa1b256695c5862eee2fab644f
-X-GitHub-Login: bobakker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23773
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/caf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/libraries/caf/default.nix b/pkgs/development/libraries/caf/default.nix
-index 4c2bd13fd577..85219f16453c 100644
---- a/pkgs/development/libraries/caf/default.nix
-+++ b/pkgs/development/libraries/caf/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-     sha256 = "0202nsdriigdh6sxi1k3hddvmf1x54qpykbvf2ghfhzyh0m1q7j2";
-   };
- 
--  buildInputs = [ cmake ];
-+  nativeBuildInputs = [ cmake ];
- 
-   meta = {
-     description = "An open source implementation of the actor model in C++";
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23773
+base-commit: 3ea16e98b4722a86ccc38939100390b7abdfe72e
