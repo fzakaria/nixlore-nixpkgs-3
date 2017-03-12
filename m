@@ -1,53 +1,41 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/fontconfig: set rendering defaults, not overrides
-Date: Sun, 12 Mar 2017 22:41:33 +0000
-Message-ID: <23819.patch.a6fce585e4c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/fontconfig: add Changelog message about FreeType update
+Date: Sun, 12 Mar 2017 22:41:34 +0000
+Message-ID: <23819.patch.d458b5401a36@nixpkgs.nixlore.dev>
 In-Reply-To: <23819@nixpkgs.nixlore.dev>
 References: <23819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23819/commits/a6fce585e4c7acbd3fbb045199ef39a2f71df4ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23819/commits/d458b5401a36dd87cfd2bd071f634330f095cf5d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/fonts/fontconfig.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ nixos/doc/manual/release-notes/rl-1709.xml | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/nixos/modules/config/fonts/fontconfig.nix b/nixos/modules/config/fonts/fontconfig.nix
-index aa9c59ec551b..a137eab35344 100644
---- a/nixos/modules/config/fonts/fontconfig.nix
-+++ b/nixos/modules/config/fonts/fontconfig.nix
-@@ -75,23 +75,23 @@ let cfg = config.fonts.fontconfig;
-       <fontconfig>
+diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
+index 3705fd468f61..66b88eab09bc 100644
+--- a/nixos/doc/manual/release-notes/rl-1709.xml
++++ b/nixos/doc/manual/release-notes/rl-1709.xml
+@@ -49,6 +49,18 @@ following incompatible changes:</para>
+       rest of the system on a stable release.
+     </para>
+   </listitem>
++  <listitem>
++    <para>
++      Updated to FreeType 2.7.1, including a new TrueType engine.
++      The new engine replaces the Infinality engine which was the default in
++      NixOS. The default font rendering settings are now provided by
++      fontconfig-penultimate, replacing fontconfig-ultimate; the new defaults
++      are less invasive and provide rendering that is more consistent with
++      other systems and hopefully with each font designer's intent. Some
++      system-wide configuration has been removed from the Fontconfig NixOS
++      module where user Fontconfig settings are available.
++    </para>
++  </listitem>
  
-         <!-- Default rendering settings -->
--        <match target="font">
--          <edit mode="assign" name="hinting">
-+        <match target="pattern">
-+          <edit mode="append" name="hinting">
-             ${fcBool cfg.hinting.enable}
-           </edit>
--          <edit mode="assign" name="autohint">
-+          <edit mode="append" name="autohint">
-             ${fcBool cfg.hinting.autohint}
-           </edit>
--          <edit mode="assign" name="hintstyle">
-+          <edit mode="append" name="hintstyle">
-             <const>hintslight</const>
-           </edit>
--          <edit mode="assign" name="antialias">
-+          <edit mode="append" name="antialias">
-             ${fcBool cfg.antialias}
-           </edit>
--          <edit mode="assign" name="rgba">
-+          <edit mode="append" name="rgba">
-             <const>${cfg.subpixel.rgba}</const>
-           </edit>
--          <edit mode="assign" name="lcdfilter">
-+          <edit mode="append" name="lcdfilter">
-             <const>lcd${cfg.subpixel.lcdfilter}</const>
-           </edit>
-         </match>
+ </itemizedlist>
+ 
