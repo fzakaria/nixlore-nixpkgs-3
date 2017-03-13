@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git SSL issues with recent Nix on darwin
-Date: Mon, 13 Mar 2017 13:22:38 +0000
-Message-ID: <23605.c286105075@nixpkgs.nixlore.dev>
-In-Reply-To: <23605@nixpkgs.nixlore.dev>
-References: <23605@nixpkgs.nixlore.dev>
+Subject: Re: timesyncd times out while waiting from server response
+Date: Mon, 13 Mar 2017 14:20:48 +0000
+Message-ID: <23708.c286121022@nixpkgs.nixlore.dev>
+In-Reply-To: <23708@nixpkgs.nixlore.dev>
+References: <23708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23605#issuecomment-286105075
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23708#issuecomment-286121022
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think so, I'm pretty sure the nixos modules set `SSL_CERT_FILE` but a linux single user install might also have issues.
+Thanks to y'all for helping me solving my problem! My university had their own NTP server and I needed to update my configuration to use it. This was not a NixOS specific problem indeed.
