@@ -1,15 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hwlock: 1.11.2 -> 1.11.6
-Date: Mon, 13 Mar 2017 23:39:43 +0000
-Message-ID: <23870.c286277498@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2017 23:44:29 +0000
+Message-ID: <23870.merged.1489448669@nixpkgs.nixlore.dev>
 In-Reply-To: <23870@nixpkgs.nixlore.dev>
 References: <23870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23870#issuecomment-286277498
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23870
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat that is how it is listed in the original nix file, hwloc :p
+Merged into master as 64218d61fc0b66722b1c97bab07cd1569d2d0471.
