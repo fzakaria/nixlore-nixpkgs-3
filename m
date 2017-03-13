@@ -1,15 +1,15 @@
-From: "alecmev" <alecmev@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sublime Text 3 failing to invoke gksu
-Date: Mon, 13 Mar 2017 20:03:57 +0000
-Message-ID: <23816.c286226585@nixpkgs.nixlore.dev>
-In-Reply-To: <23816@nixpkgs.nixlore.dev>
-References: <23816@nixpkgs.nixlore.dev>
+Subject: Re: Only one monitor is working when one is plugged into CPU (Intel) the other into GPU (AMD)
+Date: Mon, 13 Mar 2017 20:04:09 +0000
+Message-ID: <23744.c286226649@nixpkgs.nixlore.dev>
+In-Reply-To: <23744@nixpkgs.nixlore.dev>
+References: <23744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23816#issuecomment-286226585
-X-GitHub-Login: alecmev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23744#issuecomment-286226649
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm Yes, I can invoke gksu after installing it (or doing `nix-shell` of `sublime3`). And I have no `/run/wrappers` on my system.
+I don't know if it's related but I too have an intel CPU and I tried to connect a second monitor (both on the integrated GPU via HDMI) and only one at a time was being recognized by Xorg.
