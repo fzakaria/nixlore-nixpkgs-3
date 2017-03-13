@@ -1,35 +1,42 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rustRegistry: 2017-02-19 -> 2017-03-13
-Date: Mon, 13 Mar 2017 21:54:23 +0000
-Message-ID: <23864.patch.68a1dc63042f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ripgrep: 0.4.0 -> 0.5.0
+Date: Mon, 13 Mar 2017 21:54:24 +0000
+Message-ID: <23864.patch.363cfbd23dd6@nixpkgs.nixlore.dev>
 In-Reply-To: <23864@nixpkgs.nixlore.dev>
 References: <23864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23864/commits/68a1dc63042f2d70c0fc90bf4d22da45ec391d8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23864/commits/363cfbd23dd6653a12fd2a5deba97befe8816426
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
+ pkgs/tools/text/ripgrep/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index faed3a218fc5..1659208f76f2 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,9 +7,9 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+index 7ba43e38f382..e0bd0d3711f7 100644
+--- a/pkgs/tools/text/ripgrep/default.nix
++++ b/pkgs/tools/text/ripgrep/default.nix
+@@ -4,16 +4,16 @@ with rustPlatform;
  
- let
--  version = "2017-02-19";
--  rev = "d822c5853cb14caa5de84a71f6d4ed07ea5e31e1";
--  sha256 = "18m0smlqw3vkn0ljk01l333jj0x32m8rr1dgmpnq621vqvpk5mzp";
-+  version = "2017-03-13";
-+  rev = "e5b7b45fa4e1168715a1132a65ad89fbc1d5ed82";
-+  sha256 = "1glwd7b5ckiw2nzc28djyarml21cqdajc1jn03vzf4sl58bvahyb";
+ buildRustPackage rec {
+   name = "ripgrep-${version}";
+-  version = "0.4.0";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
-       inherit rev;
+     owner = "BurntSushi";
+     repo = "ripgrep";
+     rev = "${version}";
+-    sha256 = "0y5d1n6hkw85jb3rblcxqas2fp82h3nghssa4xqrhqnz25l799pj";
++    sha256 = "13mg624867hqxp9pzpq1gn9kqkvbaqcphdjia3bz5wvff1cbxkfy";
+   };
+ 
+-  depsSha256 = "0q68qyl2h6i0qsz82z840myxlnjay8p1w5z7hfyr8fqp7wgwa9cx";
++  depsSha256 = "0glw8xk77w2h1xg6c451fg8cmwx3vz7dyzdrbf0i8d84yq8sh0i1";
+ 
+   meta = with stdenv.lib; {
+     description = "A utility that combines the usability of The Silver Searcher with the raw speed of grep";
