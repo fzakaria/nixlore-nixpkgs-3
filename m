@@ -1,15 +1,27 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=C2=ABNightly_52.0=C2=BB_as_provided_by_the_`firefox`_packa?= =?utf-8?q?ge_crashes_on_master?=
-Date: Mon, 13 Mar 2017 20:22:19 +0000
-Message-ID: <23857.c286231540@nixpkgs.nixlore.dev>
-In-Reply-To: <23857@nixpkgs.nixlore.dev>
-References: <23857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pip tools
+Date: Mon, 13 Mar 2017 20:26:08 +0000
+Message-ID: <23801.rc105762538@nixpkgs.nixlore.dev>
+In-Reply-To: <23801.rc105673846@nixpkgs.nixlore.dev>
+References: <23801@nixpkgs.nixlore.dev> <23801.rc105673846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23857#issuecomment-286231540
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23801#discussion_r105762538
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also Firefox ESR does this as well when trying to go to a URL
+> diff --git a/pkgs/development/tools/pip-tools.nix b/pkgs/development/tools/pip-tools.nix
+> @@ -1,16 +1,25 @@
+> [...]
+> -  src = pythonPackages.fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "0np4zla3jvxw1fpdynkwl6071j810ykbir949c2j5i2qy0a7ay4i";
+> +  src = fetchFromGitHub {
+> +    owner = "jazzband";
+> +    repo = "pip-tools";
+> +    rev = version;
+> +    sha256 = "09rbgzj71bfp1x1jfr1zx3vax4qjbw5l6vcd3fqvshsdvg9lcnpx";
+
+this was the reason.
