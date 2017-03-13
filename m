@@ -1,27 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Add a menu launcher for the NixOS manual
-Date: Mon, 13 Mar 2017 23:09:31 +0000
-Message-ID: <23861.rc105794381@nixpkgs.nixlore.dev>
-In-Reply-To: <23861.rc105778478@nixpkgs.nixlore.dev>
-References: <23861@nixpkgs.nixlore.dev> <23861.rc105778478@nixpkgs.nixlore.dev>
+Subject: Re: Only one monitor is working when one is plugged into CPU (Intel) the other into GPU (AMD)
+Date: Mon, 13 Mar 2017 23:10:40 +0000
+Message-ID: <23744.c286272266@nixpkgs.nixlore.dev>
+In-Reply-To: <23744@nixpkgs.nixlore.dev>
+References: <23744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23861#discussion_r105794381
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23744#issuecomment-286272266
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/nixos-manual.nix b/nixos/modules/services/misc/nixos-manual.nix
-> @@ -58,6 +58,15 @@ let
-> [...]
->  
-> +  desktopItem = pkgs.makeDesktopItem {
-> +    name = "nixos-manual";
-> +    desktopName = "NixOS Manual";
-> +    genericName = "View NixOS documentation in a web browser";
-> +    # TODO: find a better icon (Nix logo + help overlay?)
-> +    icon = "system-help";
-> +    exec = "xdg-open ${entry}";
+how about defining multiple xorg-drivers? (`radeon`/`fglrx`/... the appropriate amd driver)
+proprietary blobs in kernel drivers?
+new/other kernel? kernel command-line parameters for modules (similar to `modprobe.d`)
 
-Yes, I meant `Type=Link`, but I just read the specs now and never used that &ndash; thanks.
+probably some combination of these options could help you:
+
+```
+boot.kernelModules = [ "radeon" ];
+boot.kernelPackages = pkgs.linuxPackages_4_XX;
+hardware.enableAllFirmware = true;
+services.xserver.videoDrivers = [ "intel" "radeon" ];
+boot.kernelParams = [ "radeon.XXXXX=1" ]
+```
+
+greetings, iker
