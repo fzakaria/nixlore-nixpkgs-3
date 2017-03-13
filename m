@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdbm: 1.12 -> 1.13
-Date: Mon, 13 Mar 2017 08:25:27 +0000
-Message-ID: <23832.c286042266@nixpkgs.nixlore.dev>
-In-Reply-To: <23832@nixpkgs.nixlore.dev>
-References: <23832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtr: 0.86 -> 0.87
+Date: Mon, 13 Mar 2017 09:21:33 +0000
+Message-ID: <23831.merged.1489396893@nixpkgs.nixlore.dev>
+In-Reply-To: <23831@nixpkgs.nixlore.dev>
+References: <23831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23832#issuecomment-286042266
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23831
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vrthra and @timbertson to be potential reviewers.
+Merged into master as 7eae71fc732c88570e0e36f4771e8ca727792858.
