@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unclutter.service: prevent empty display value
-Date: Mon, 13 Mar 2017 14:31:11 +0000
-Message-ID: <23834.c286124193@nixpkgs.nixlore.dev>
-In-Reply-To: <23834@nixpkgs.nixlore.dev>
-References: <23834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pip tools
+Date: Mon, 13 Mar 2017 14:32:48 +0000
+Message-ID: <23801.rc105673846@nixpkgs.nixlore.dev>
+In-Reply-To: <23801@nixpkgs.nixlore.dev>
+References: <23801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23834#issuecomment-286124193
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23801#discussion_r105673846
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`config.services.xserver.display` is defined [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/xserver.nix#L407) with a default value. I don't understand how it can be empty.
+> diff --git a/pkgs/development/tools/pip-tools.nix b/pkgs/development/tools/pip-tools.nix
+> @@ -1,16 +1,25 @@
+> [...]
+> -  src = pythonPackages.fetchPypi {
+> -    inherit pname version;
+> -    sha256 = "0np4zla3jvxw1fpdynkwl6071j810ykbir949c2j5i2qy0a7ay4i";
+> +  src = fetchFromGitHub {
+> +    owner = "jazzband";
+> +    repo = "pip-tools";
+> +    rev = version;
+> +    sha256 = "09rbgzj71bfp1x1jfr1zx3vax4qjbw5l6vcd3fqvshsdvg9lcnpx";
+
+Why not use the official archive from pypi?
