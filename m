@@ -1,15 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm4: rc4 -> release!
-Date: Mon, 13 Mar 2017 21:09:50 +0000
-Message-ID: <23860.c286244667@nixpkgs.nixlore.dev>
-In-Reply-To: <23860@nixpkgs.nixlore.dev>
-References: <23860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: Add a menu launcher for the NixOS manual
+Date: Mon, 13 Mar 2017 21:10:56 +0000
+Message-ID: <23861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23860#issuecomment-286244667
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23861
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrapping up some of the testing currently, but almost identical to rc4 to submitting optimistically.  Will update checklist above as jobs complete.
+This adds a clickable app launcher in most desktop environments to open the current system's generated documentation set.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23861
+base-commit: a312abedeb1b935829f2b76e6bbaa494fbcf3f25
