@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchSvn: Add support for --ignore-keywords flag
-Date: Mon, 13 Mar 2017 03:49:17 +0000
-Message-ID: <23830.c286009619@nixpkgs.nixlore.dev>
-In-Reply-To: <23830@nixpkgs.nixlore.dev>
-References: <23830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minikube: switch to build from source & mostly fix on Darwin
+Date: Mon, 13 Mar 2017 04:18:51 +0000
+Message-ID: <23776.c286012330@nixpkgs.nixlore.dev>
+In-Reply-To: <23776@nixpkgs.nixlore.dev>
+References: <23776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23830#issuecomment-286009619
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23776#issuecomment-286012330
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Rotsor, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @nbp and @7c6f434c to be potential reviewers.
+Yep, works now, thanks @copumpkin! 👍
