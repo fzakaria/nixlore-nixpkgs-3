@@ -1,34 +1,35 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?=C2=ABNightly_52.0=C2=BB_as_provided_by_the_`firefox`_package_c?= =?utf-8?q?rashes_on_master?=
-Date: Mon, 13 Mar 2017 19:02:12 +0000
-Message-ID: <23857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: fix runtime GTK3 dependencies
+Date: Mon, 13 Mar 2017 19:11:06 +0000
+Message-ID: <23858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23857
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23858
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-After a recent update there are crashes in many situations.
+Fixes #23845.
 
-### Steps to reproduce
+###### Things done
 
-Install NixOS, enable X11, use `xterm` session, launch a WM (I used IceWM) manually.
-
-Launch Nightly by typing `firefox`.
-
-Press `Ctrl-k` (search), `Alt-Down` (choose search provider), `Up` (highlight «Change Search Preferences»), `Enter` (select the search preferences entry).
-
-Expected: search preferences tab appears.
-
-Observed: segmentation fault.
-
-## Technical details
-
-Checked on a clean NixOS VM at version 17.09.c8c4902 c8c4902ee14fd4c627e12439102bd506a447921c
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23857
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23858
+base-commit: 90f2b24fd75fe873ecbb1147cde3e9135bdda456
