@@ -1,15 +1,16 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox 52.0 FTBFS (NSS < 3.28.3)
-Date: Mon, 13 Mar 2017 14:50:12 +0000
-Message-ID: <23843.c286130021@nixpkgs.nixlore.dev>
-In-Reply-To: <23843@nixpkgs.nixlore.dev>
-References: <23843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unclutter-xfixes.service: wantedBy default.target:
+Date: Mon, 13 Mar 2017 15:24:52 +0000
+Message-ID: <23841.c286141129@nixpkgs.nixlore.dev>
+In-Reply-To: <23841@nixpkgs.nixlore.dev>
+References: <23841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23843#issuecomment-286130021
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23841#issuecomment-286141129
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, just not in the channels yet. Thanks!
+This is how vanilla `unclutter` handles it:
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/unclutter.nix#L60
