@@ -1,27 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pip tools
-Date: Mon, 13 Mar 2017 14:34:18 +0000
-Message-ID: <23801.rc105674229@nixpkgs.nixlore.dev>
-In-Reply-To: <23801.rc105673846@nixpkgs.nixlore.dev>
-References: <23801@nixpkgs.nixlore.dev> <23801.rc105673846@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jenkins: 2.44 -> 2.49
+Date: Mon, 13 Mar 2017 14:46:00 +0000
+Message-ID: <23846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23801#discussion_r105674229
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23846
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/pip-tools.nix b/pkgs/development/tools/pip-tools.nix
-> @@ -1,16 +1,25 @@
-> [...]
-> -  src = pythonPackages.fetchPypi {
-> -    inherit pname version;
-> -    sha256 = "0np4zla3jvxw1fpdynkwl6071j810ykbir949c2j5i2qy0a7ay4i";
-> +  src = fetchFromGitHub {
-> +    owner = "jazzband";
-> +    repo = "pip-tools";
-> +    rev = version;
-> +    sha256 = "09rbgzj71bfp1x1jfr1zx3vax4qjbw5l6vcd3fqvshsdvg9lcnpx";
+###### Motivation for this change
+Several bugfixes: https://jenkins.io/changelog/
 
-likely because the archive does not contain the tests. See the title of the commit.
+Would be nice to include this in 17.03 (@globin)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23846
+base-commit: c8c4902ee14fd4c627e12439102bd506a447921c
