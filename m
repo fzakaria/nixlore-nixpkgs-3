@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
-Date: Mon, 13 Mar 2017 12:10:21 +0000
-Message-ID: <23812.c286089927@nixpkgs.nixlore.dev>
-In-Reply-To: <23812@nixpkgs.nixlore.dev>
-References: <23812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purePackages.octave: 0.7 -> 0.9
+Date: Mon, 13 Mar 2017 12:11:51 +0000
+Message-ID: <23777.c286090196@nixpkgs.nixlore.dev>
+In-Reply-To: <23777@nixpkgs.nixlore.dev>
+References: <23777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#issuecomment-286089927
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23777#issuecomment-286090196
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok now i can fully understand the segfaults. I missed the wrapQtProgram.
+Superceded by c83665108492437527554e39963a733471c75023
