@@ -1,16 +1,19 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
-Date: Mon, 13 Mar 2017 12:40:05 +0000
-Message-ID: <23812.c286095849@nixpkgs.nixlore.dev>
-In-Reply-To: <23812@nixpkgs.nixlore.dev>
-References: <23812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] fetch-*: remove md5 support
+Date: Mon, 13 Mar 2017 12:41:58 +0000
+Message-ID: <23838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#issuecomment-286095849
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23838
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixed missing Qt wrapping
-- Added converters to `$out/bin`
+fixes #4491 
+
+cc @domenkozar @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23838
+base-commit: 7a130be3e4cba4a8926b19b55892f8bb27287487
