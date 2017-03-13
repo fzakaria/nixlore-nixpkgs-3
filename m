@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Haskell Packages: jailbreak strict-io
-Date: Mon, 13 Mar 2017 11:35:54 +0000
-Message-ID: <23836.c286083303@nixpkgs.nixlore.dev>
-In-Reply-To: <23836@nixpkgs.nixlore.dev>
-References: <23836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
+Date: Mon, 13 Mar 2017 12:10:21 +0000
+Message-ID: <23812.c286089927@nixpkgs.nixlore.dev>
+In-Reply-To: <23812@nixpkgs.nixlore.dev>
+References: <23812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23836#issuecomment-286083303
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#issuecomment-286089927
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peti, @pikajude and @mdorman to be potential reviewers.
+Ok now i can fully understand the segfaults. I missed the wrapQtProgram.
