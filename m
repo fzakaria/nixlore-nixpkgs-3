@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "aristidb" <aristidb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unclutter-xfixes.service: wantedBy default.target:
-Date: Mon, 13 Mar 2017 21:29:10 +0000
-Message-ID: <23841.c286249717@nixpkgs.nixlore.dev>
-In-Reply-To: <23841@nixpkgs.nixlore.dev>
-References: <23841@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=C2=ABNightly_52.0=C2=BB_as_provided_by_the_`firefox`_packa?= =?utf-8?q?ge_crashes_on_master?=
+Date: Mon, 13 Mar 2017 21:31:36 +0000
+Message-ID: <23857.c286250324@nixpkgs.nixlore.dev>
+In-Reply-To: <23857@nixpkgs.nixlore.dev>
+References: <23857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23841#issuecomment-286249717
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23857#issuecomment-286250324
+X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until graphical-session, it seems to me the only sane solution is to do `systemctl --user start` as part of `sessionCommands` (or similar mechanisms).
+Using the extensions "Tree Style Tabs" and "UBlock Origin", I get an immediate crash on restoring my session.
