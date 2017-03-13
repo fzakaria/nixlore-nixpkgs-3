@@ -1,61 +1,39 @@
-From: "romildo" <malaquias@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mkvtoolnix: 9.8.0 -> 9.9.0
-Date: Mon, 13 Mar 2017 01:55:31 +0000
-Message-ID: <23827.patch.7ddda31db047@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mkvtoolnix: add missing dependency libxslt
+Date: Mon, 13 Mar 2017 01:55:32 +0000
+Message-ID: <23827.patch.e88004d95b96@nixpkgs.nixlore.dev>
 In-Reply-To: <23827@nixpkgs.nixlore.dev>
 References: <23827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23827/commits/7ddda31db0478f2426398553518b6f4b3a70ffd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23827/commits/e88004d95b964698e7bb55683ed8e845753a7c64
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Starting with version 9.9.0 the man pages and their translations are
-not pre-built and bundled with the source code. The tool "xsltproc"
-and the DocBook XSL stylesheets for man pages are now required
-dependencies to build them.
 ---
- pkgs/applications/video/mkvtoolnix/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/applications/video/mkvtoolnix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
-index e8dc1227ef87..a75f4ede171c 100644
+index a75f4ede171c..73d462a6f4d2 100644
 --- a/pkgs/applications/video/mkvtoolnix/default.nix
 +++ b/pkgs/applications/video/mkvtoolnix/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,6 +1,6 @@
  { stdenv, fetchFromGitHub, pkgconfig, autoconf, automake
--, drake, ruby, file, xdg_utils, gettext, expat, qt5, boost
-+, drake, ruby, docbook_xsl, file, xdg_utils, gettext, expat, qt5, boost
- , libebml, zlib, libmatroska, libogg, libvorbis, flac
+ , drake, ruby, docbook_xsl, file, xdg_utils, gettext, expat, qt5, boost
+-, libebml, zlib, libmatroska, libogg, libvorbis, flac
++, libebml, zlib, libmatroska, libogg, libvorbis, flac, libxslt
  , withGUI ? true
  }:
-@@ -10,16 +10,16 @@ with stdenv.lib;
  
- stdenv.mkDerivation rec {
-   name = "mkvtoolnix-${version}";
--  version = "9.8.0";
-+  version = "9.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     rev = "release-${version}";
--    sha256 = "1hnk92ksgg290q4kwdl8jqrz7vzlwki4f85bb6kgdgzpjkblw76n";
-+    sha256 = "1jiz23s52l3gpl84yx4yw3w445jqzcimvnvibvrv3a21k29hyik1";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1jiz23s52l3gpl84yx4yw3w445jqzcimvnvibvrv3a21k29hyik1";
    };
  
--  nativeBuildInputs = [ pkgconfig autoconf automake gettext drake ruby ];
-+  nativeBuildInputs = [ pkgconfig autoconf automake gettext drake ruby docbook_xsl ];
+-  nativeBuildInputs = [ pkgconfig autoconf automake gettext drake ruby docbook_xsl ];
++  nativeBuildInputs = [ pkgconfig autoconf automake gettext drake ruby docbook_xsl libxslt ];
  
    buildInputs = [
      expat file xdg_utils boost libebml zlib libmatroska libogg
-@@ -39,6 +39,7 @@ stdenv.mkDerivation rec {
-     "--disable-precompiled-headers"
-     "--disable-static-qt"
-     "--with-gettext"
-+    "--with-docbook-xsl-root=${docbook_xsl}/share/xml/docbook-xsl"
-     (enableFeature withGUI "qt")
-   ];
- 
