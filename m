@@ -1,35 +1,36 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluefish: 2.2.9 -> 2.2.10
-Date: Mon, 13 Mar 2017 22:07:36 +0000
-Message-ID: <23866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluefish: 2.2.9 -> 2.2.10
+Date: Mon, 13 Mar 2017 22:07:37 +0000
+Message-ID: <23866.patch.61e8c0370d55@nixpkgs.nixlore.dev>
+In-Reply-To: <23866@nixpkgs.nixlore.dev>
+References: <23866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23866/commits/61e8c0370d55cd9083e3dac85cf466633758ade0
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update bluefish to the last version
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/bluefish/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23866
-base-commit: 6e0c3e1a6d300a6a67a96ca9d6cd326f1461c286
+diff --git a/pkgs/applications/editors/bluefish/default.nix b/pkgs/applications/editors/bluefish/default.nix
+index 59e8076c787b..1c2e3a425782 100644
+--- a/pkgs/applications/editors/bluefish/default.nix
++++ b/pkgs/applications/editors/bluefish/default.nix
+@@ -3,11 +3,11 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "bluefish-2.2.9";
++  name = "bluefish-2.2.10";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/bluefish/${name}.tar.bz2";
+-    sha256 = "1l7pg6h485yj84i34jr09y8qzc1yr4ih6w5jdhmnrg156db7nwav";
++    sha256 = "1ciygj79q6i3ga5x1j8aivc05nh6rhhnm7hrq8q8xd9vd4ms3v5g";
+   };
+ 
+   nativeBuildInputs = [ intltool pkgconfig wrapGAppsHook ];
