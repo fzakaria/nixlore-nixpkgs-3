@@ -1,10 +1,10 @@
 From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python 3's Pandas and Jupyter Notebook can't be used in an environment
-Date: Mon, 13 Mar 2017 18:52:01 +0000
-Message-ID: <23854@nixpkgs.nixlore.dev>
+Subject: Jupyter Notebook has no kernels with Python 2
+Date: Mon, 13 Mar 2017 18:57:27 +0000
+Message-ID: <23855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,17 +12,17 @@ Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-One of those uses `html5lib_0_9999999` while the other one uses plain `html5lib`. Needless to say, they conflict.
+Ditto.
 
 ### Steps to reproduce
 
-1. Build this: `python3.buildEnv.override { extraLibs = with python3.libs; [ pandas notebook ]; }`;
+1. Build `python2.buildEnv.override { extraLibs = with python2.pkgs; [ notebook ]; }`; (you'll need `ignoreCollisions`; maybe that's the problem but it doesn't seem so);
+2. Run `jupyter-notebook`;
+3. Try to create new notebook; see that there are no kernels available.
 
 ## Technical details
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) c05ac3ea1263
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`) c05ac3ea126300ee65345bd0b07ab212aa9b5f6a
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23854
+GitHub: https://github.com/NixOS/nixpkgs/issues/23855
