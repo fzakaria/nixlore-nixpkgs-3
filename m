@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luda-mpack: enable darwin
-Date: Mon, 13 Mar 2017 01:17:00 +0000
-Message-ID: <23825.c285994390@nixpkgs.nixlore.dev>
+Date: Mon, 13 Mar 2017 01:17:24 +0000
+Message-ID: <23825.closed.1489367844@nixpkgs.nixlore.dev>
 In-Reply-To: <23825@nixpkgs.nixlore.dev>
 References: <23825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23825#issuecomment-285994390
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23825
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wyvie, @vcunat and @flosse to be potential reviewers.
+Closed without merging.
