@@ -1,38 +1,15 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] conky: 1.10.5 -> 1.10.6
-Date: Mon, 13 Mar 2017 17:27:00 +0000
-Message-ID: <23852.patch.c70ded3295cd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conky: 1.10.5 -> 1.10.6
+Date: Mon, 13 Mar 2017 17:27:01 +0000
+Message-ID: <23852.c286180832@nixpkgs.nixlore.dev>
 In-Reply-To: <23852@nixpkgs.nixlore.dev>
 References: <23852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23852/commits/c70ded3295cddcfc569f4b143609918e3fd8e44a
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23852#issuecomment-286180832
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/conky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index 674f3caa7653..9c2553dbf456 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -62,13 +62,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "conky-${version}";
--  version = "1.10.5";
-+  version = "1.10.6";
- 
-   src = fetchFromGitHub {
-     owner = "brndnmtthws";
-     repo = "conky";
-     rev = "v${version}";
--    sha256 = "1x1b7h4s8f8qbiyas7sw5v2nq5h2wy3q7hsp1ah4l7191jjidqix";
-+    sha256 = "15j8h251v9jpdg6h6wn1vb45pkk806pf9s5n3rdrps9r185w8hn8";
-   };
- 
-   postPatch = ''
+@jlesquembre, thanks for your PR! By analyzing the history of the files in this pull request, we identified @oxij, @k0ral and @hrdinka to be potential reviewers.
