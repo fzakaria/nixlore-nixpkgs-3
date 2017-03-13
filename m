@@ -1,21 +1,24 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: wrapped python packages don't propagate their PYTHONPATH
-Date: Mon, 13 Mar 2017 11:20:19 +0000
-Message-ID: <23676.c286080257@nixpkgs.nixlore.dev>
-In-Reply-To: <23676@nixpkgs.nixlore.dev>
-References: <23676@nixpkgs.nixlore.dev>
+Subject: Re: Package request: SteamCMD
+Date: Mon, 13 Mar 2017 11:37:17 +0000
+Message-ID: <23719.c286083571@nixpkgs.nixlore.dev>
+In-Reply-To: <23719@nixpkgs.nixlore.dev>
+References: <23719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23676#issuecomment-286080257
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23719#issuecomment-286083571
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I like your partial analysis of the problem space. One way to make progress on this is to write down all the use cases (and not some subset, however appealing that is for people who have a problem that needs to be fixed "now") and only after there is agreement on that, generate candidate solutions for those, and then finally implement one of those. 
+As far as I remember, Steam is a bit annoying to run ina NixOS-like environment. It requires a FHS-compliant system, and "patchelf"-ing doesn't work because it checksums itself.
 
-One output of the use cases phase would be end-user documentation specifying what is possible. There should also be integration tests showing that these actually work (and linked from the documentation).
+There is a different way to deal with steam and similar packages, but I don't remember perfectly. Googling, I found some links:
 
-Doing it in the above way would make sure that at some point the Python integration is actually completed, as opposed to merely improved.
+Closed Issue #11227 (https://github.com/NixOS/nixpkgs/issues/11227)
 
-I am not against incremental temporary hacks which do not destroy the possibility of another proper design later, but it should not introduce distributed assumptions, which a good design wouldn't have.
+https://nixos.org/wiki/Steam
+http://sandervanderburg.blogspot.com.br/2013/09/composing-fhs-compatible-chroot.html
+https://git.stoo.org/infra/nixpkgs/commit/28d8e938714a77af473a549e647e07573cc4b959
+https://marc.info/?l=nix-commits&m=142316268901580&w=1
