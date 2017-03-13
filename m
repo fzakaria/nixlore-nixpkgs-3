@@ -1,18 +1,15 @@
-From: "shanemikel" <shanemikel@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: git SSL issues with recent Nix on darwin
-Date: Mon, 13 Mar 2017 01:37:23 +0000
-Message-ID: <23605.c285996300@nixpkgs.nixlore.dev>
-In-Reply-To: <23605@nixpkgs.nixlore.dev>
-References: <23605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc: compile against qt 5.6
+Date: Mon, 13 Mar 2017 03:56:18 +0000
+Message-ID: <23688.closed.1489377378@nixpkgs.nixlore.dev>
+In-Reply-To: <23688@nixpkgs.nixlore.dev>
+References: <23688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23605#issuecomment-285996300
-X-GitHub-Login: shanemikel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23688
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did an upgrade and It's broken.
-
-Has the darwin support status changed?
-I'm on nixpkgs-unstable channel
+Closed without merging.
