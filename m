@@ -1,51 +1,43 @@
-From: "Sean Lee" <freshdried@gmail.com>
+From: "Rotsor" <Rotsor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwig-studio: 1.3.12 -> 2.0
-Date: Mon, 13 Mar 2017 03:48:17 +0000
-Message-ID: <23829.patch.579219db498b@nixpkgs.nixlore.dev>
-In-Reply-To: <23829@nixpkgs.nixlore.dev>
-References: <23829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchSvn: Add support for --ignore-keywords flag
+Date: Mon, 13 Mar 2017 03:49:15 +0000
+Message-ID: <23830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23829/commits/579219db498b9d3a01d7f62ccd1005ba96803e04
-X-GitHub-Login: sleexyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23830
+X-GitHub-Login: Rotsor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bitwig-studio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/bitwig-studio/default.nix b/pkgs/applications/audio/bitwig-studio/default.nix
-index 47c80af9fe0f..af0d2bbd0e9c 100644
---- a/pkgs/applications/audio/bitwig-studio/default.nix
-+++ b/pkgs/applications/audio/bitwig-studio/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, alsaLib, bzip2, cairo, dpkg, freetype, gdk_pixbuf
-+{ stdenv, fetchurl, alsaLib, bzip2, cairo, dpkg, ffmpeg, freetype, gdk_pixbuf
- , glib, gtk2, harfbuzz, jdk, lib, libX11, libXau, libXcursor, libXdmcp
- , libXext, libXfixes, libXrender, libbsd, libjack2, libpng, libxcb
- , libxkbcommon, libxkbfile, makeWrapper, pixman, xcbutil, xcbutilwm
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "bitwig-studio-${version}";
--  version = "1.3.12";
-+  version = "2.0";
- 
-   src = fetchurl {
-     url = "https://downloads.bitwig.com/stable/${version}/bitwig-studio-${version}.deb";
--    sha256 = "01z6yia4a6lfsf3rqq379l7xzqfbpz27mf1mr8sx9z1a8rzzyhld";
-+    sha256 = "1m7wdr0f9xi9s7q8vd66hy7fj1k0j3y5ln2yqbjwr76r9g6gkzas";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper ];
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   binPath = lib.makeBinPath [
--    xdg_utils zenity
-+    ffmpeg xdg_utils zenity
-   ];
- 
-   installPhase = ''
+This is a flag that disables subversion keyword substitution.
+Keyword substitution inserts metadata into the files being checked
+out, and is therefore somewhat at odds with build reproducibility.
+
+In particular, it can become a problem if you're trying to switch
+between svn and a git export of the same thing (keyword substitutions
+are normally not exported into git).
+
+###### Things done
+
+Used fetchGit and fetchSvn to fetch openttd. They produced different sha256 hashes initially, but they produce the same sha256 hash when I use ignoreKeywords
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (says: Nothing changed)
+- [x] (vacuously) Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23830
+base-commit: cf7d4bf8af4829e6a7ad1abf19109e0a19fcc41c
