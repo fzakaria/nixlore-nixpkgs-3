@@ -1,17 +1,38 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: get source via https instead of plain http
-Date: Mon, 13 Mar 2017 13:20:39 +0000
-Message-ID: <23840.c286104619@nixpkgs.nixlore.dev>
-In-Reply-To: <23840@nixpkgs.nixlore.dev>
-References: <23840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unclutter-xfixes.service: wantedBy default.target:
+Date: Mon, 13 Mar 2017 13:20:54 +0000
+Message-ID: <23841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23840#issuecomment-286104619
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23841
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just FYI, I don't think we verify certificates on any of our fetches. Your change won't hurt anything, but I wanted to make sure you understood the implications. The main argument is that we already check the hash we download so are less paranoid about malicious remotes.
+graphical.target doesn't start it.
+fixes https://github.com/NixOS/nixpkgs/issues/23491
+Please merge in 17.03 as well.
 
-The bigger potential concern is eavesdropping/MITM, which the Nix community has largely ignored/discounted so far. Not checking certificates could allow someone to watch what you're downloading, but it seems a bit less concerning in this sort of case, when the IP you hit strongly suggests what you're doing on it.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23841
+base-commit: 26fc26a97923d2f803233b3812296c131799b2db
