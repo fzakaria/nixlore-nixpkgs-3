@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "moretea" <moretea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodePackages.'@captainsafia/legit': init at 2.0.1
-Date: Sun, 12 Mar 2017 16:55:13 +0000
-Message-ID: <23509.c285957657@nixpkgs.nixlore.dev>
-In-Reply-To: <23509@nixpkgs.nixlore.dev>
-References: <23509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add docFn to lib, to automatically generate documentation for lib functions
+Date: Mon, 13 Mar 2017 11:56:23 +0000
+Message-ID: <23505.c286087264@nixpkgs.nixlore.dev>
+In-Reply-To: <23505@nixpkgs.nixlore.dev>
+References: <23505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23509#issuecomment-285957657
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23505#issuecomment-286087264
+X-GitHub-Login: moretea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure right now, will test this tonight :-)
+@zimbatm I would use that if it was in nixpkgs.
