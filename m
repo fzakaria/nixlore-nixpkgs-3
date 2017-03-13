@@ -1,28 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ipython not building for python 3.3, 3.4
-Date: Mon, 13 Mar 2017 13:02:43 +0000
-Message-ID: <23839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotify: get source via https instead of plain http
+Date: Mon, 13 Mar 2017 13:17:35 +0000
+Message-ID: <23840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23839
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23840
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-ipython only builds with python 3.5 or 2.7. Reason is unclear, [here's the log](https://github.com/NixOS/nixpkgs/files/838231/log.txt).
+###### Motivation for this change
+Using transport layer security when it's possible
 
-### Steps to reproduce
-```
-nix-build --no-out-link -E 'with import <nixpkgs> {}; python33.withPackages (ps: with ps; [ipython])'
-nix-build --no-out-link -E 'with import <nixpkgs> {}; python34.withPackages (ps: with ps; [ipython])'
-```
-## Technical details
+###### Things done
 
-* System: 17.03beta320.ade5837 (Gorilla)
-* Nix version: 1.11.7
-* Nixpkgs version: "17.03beta320.ade5837"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23839
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23840
+base-commit: 26fc26a97923d2f803233b3812296c131799b2db
