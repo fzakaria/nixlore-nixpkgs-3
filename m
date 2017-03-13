@@ -1,29 +1,34 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Only one monitor is working when one is plugged into CPU (Intel) the other into GPU (AMD)
-Date: Mon, 13 Mar 2017 23:10:40 +0000
-Message-ID: <23744.c286272266@nixpkgs.nixlore.dev>
-In-Reply-To: <23744@nixpkgs.nixlore.dev>
-References: <23744@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hwlock: 1.11.2 -> 1.11.6
+Date: Mon, 13 Mar 2017 23:35:15 +0000
+Message-ID: <23870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23744#issuecomment-286272266
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23870
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-how about defining multiple xorg-drivers? (`radeon`/`fglrx`/... the appropriate amd driver)
-proprietary blobs in kernel drivers?
-new/other kernel? kernel command-line parameters for modules (similar to `modprobe.d`)
+###### Motivation for this change
+Update
 
-probably some combination of these options could help you:
+###### Things done
 
-```
-boot.kernelModules = [ "radeon" ];
-boot.kernelPackages = pkgs.linuxPackages_4_XX;
-hardware.enableAllFirmware = true;
-services.xserver.videoDrivers = [ "intel" "radeon" ];
-boot.kernelParams = [ "radeon.XXXXX=1" ]
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-greetings, iker
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23870
+base-commit: bfed19cfaa4f174ee44383307d6908e50bf055bb
