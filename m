@@ -1,15 +1,19 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable travis [take 526]
-Date: Tue, 14 Mar 2017 14:32:44 +0000
-Message-ID: <23887.c286439504@nixpkgs.nixlore.dev>
-In-Reply-To: <23887@nixpkgs.nixlore.dev>
-References: <23887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Add a menu launcher for the NixOS manual
+Date: Tue, 14 Mar 2017 14:44:42 +0000
+Message-ID: <23861.r26827723@nixpkgs.nixlore.dev>
+In-Reply-To: <23861@nixpkgs.nixlore.dev>
+References: <23861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23887#issuecomment-286439504
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23861#pullrequestreview-26827723
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fully agree.
+Approved.
+
+Seems OK, even for picking to 17.03.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
