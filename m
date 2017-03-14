@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jupyter Notebook has no kernels with Python 2
-Date: Tue, 14 Mar 2017 10:31:08 +0000
-Message-ID: <23855.c286381679@nixpkgs.nixlore.dev>
-In-Reply-To: <23855@nixpkgs.nixlore.dev>
-References: <23855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emem: 0.2.35 -> 0.2.37
+Date: Tue, 14 Mar 2017 10:34:01 +0000
+Message-ID: <23882.closed.1489487641@nixpkgs.nixlore.dev>
+In-Reply-To: <23882@nixpkgs.nixlore.dev>
+References: <23882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286381679
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23882
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a very hacky idea -- try to force this file to be a copy, not a symlink, and see what happens with `buildEnv`. Maybe `__path__` is symlink-resolved?
+Closed without merging.
