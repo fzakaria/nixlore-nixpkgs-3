@@ -1,18 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Disable travis [take 526]
-Date: Tue, 14 Mar 2017 13:32:31 +0000
-Message-ID: <23887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: security upgrade: 4.7.2 -> 4.7.3 & other improvements
+Date: Tue, 14 Mar 2017 13:35:27 +0000
+Message-ID: <23837.c286422368@nixpkgs.nixlore.dev>
+In-Reply-To: <23837@nixpkgs.nixlore.dev>
+References: <23837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23887
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23837#issuecomment-286422368
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know we've raised this before, but it's getting ridiculous. Every email I get from it is "still broken", and everything in the commit log for the past few days has been a red X. It's providing negative value right now, and I think we should just turn it off until someone has time to put against fixing it or replacing it with a more tailored solution.
+@qknight thanks and good question. @grahamc do you know?
 
-@edolstra @shlevy @domenkozar @grahamc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23887
+However, getting the wordpress test in `nixos/release.nix` is orthogonal to this issue and should be handled in its own PR.
