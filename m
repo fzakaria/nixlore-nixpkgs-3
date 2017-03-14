@@ -1,38 +1,44 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "Thomas Bach" <t.bach@ilexius.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haproxy: Cleaning up and enable LUA and PCRE
-Date: Tue, 14 Mar 2017 21:38:22 +0000
-Message-ID: <23901@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haproxy: refactor
+Date: Tue, 14 Mar 2017 21:38:23 +0000
+Message-ID: <23901.patch.a0a0b13a8aa5@nixpkgs.nixlore.dev>
+In-Reply-To: <23901@nixpkgs.nixlore.dev>
+References: <23901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23901/commits/a0a0b13a8aa55bc41fa9ac088f838f1b86d92fbc
 X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This solves #23806.
-
-By the way I also enabled PCRE. Quoting the haproxy README: "If your system supports PCRE (Perl Compatible Regular Expressions), then you really should build with libpcre which is between 2 and 10 times faster than other libc implementations."
-
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`preConfigure` line became too long to edit comfortably. Split up
+flags into ones necessary during both build and install phase and
+install phase only.
 ---
+ pkgs/tools/networking/haproxy/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23901
-base-commit: cbf87bc2b25fb7c118348a65e72a5580972d1262
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index 3b7a68fb972f..1e4ccabb2e2e 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -15,9 +15,15 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl zlib ];
+ 
+   # TODO: make it work on bsd as well
+-  preConfigure = ''
+-    export makeFlags="TARGET=${if stdenv.isSunOS then "solaris" else if stdenv.isLinux then "linux2628" else "generic"} PREFIX=$out USE_OPENSSL=yes USE_ZLIB=yes ${stdenv.lib.optionalString stdenv.isDarwin "CC=cc USE_KQUEUE=1"}"
+-  '';
++  makeFlags = [
++    "PREFIX=\${out}"
++    "TARGET=${if stdenv.isSunOS then "solaris" else if stdenv.isLinux then "linux2628" else "generic"}"
++  ];
++  buildFlags = [
++    "USE_OPENSSL=yes"
++    "USE_ZLIB=yes"
++    (stdenv.lib.optionalString stdenv.isDarwin "CC=cc USE_KQUEUE=1")
++  ];
+ 
+   meta = {
+     description = "Reliable, high performance TCP/HTTP load balancer";
