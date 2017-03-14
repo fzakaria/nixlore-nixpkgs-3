@@ -1,41 +1,55 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@speartail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] kmod: 23 -> 24 and update kmod-blacklist-ubuntu to zesty
-Date: Tue, 14 Mar 2017 15:13:22 +0000
-Message-ID: <23890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kmod-blacklist-ubuntu: 9.3 -> 22.1
+Date: Tue, 14 Mar 2017 15:13:23 +0000
+Message-ID: <23890.patch.0c262a639e1f@nixpkgs.nixlore.dev>
+In-Reply-To: <23890@nixpkgs.nixlore.dev>
+References: <23890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23890/commits/0c262a639e1f5754ebe0701b7f622e2ada26ddfa
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- kmod was out of date.
-- kmod-blacklist-ubuntu was *very* out of date
-- kmod-blacklist-ubuntu blacklists i2c_i801 for no good reason
-
-I've tried building them and they all build fine. I haven't done nox-review wip as it causes quite a bit of rebuilding.
-
-@globin, would you consider this for 17.03 or is it too late?
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/kmod-blacklist-ubuntu/default.nix     | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23890
-base-commit: 308c09d41f309e5055e45c66c07454581945d458
+diff --git a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+index ca1131146932..8154e37e3d5e 100644
+--- a/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
++++ b/pkgs/os-specific/linux/kmod-blacklist-ubuntu/default.nix
+@@ -1,13 +1,14 @@
+ { stdenv, fetchurl, gnugrep, findutils }:
++
+ let
+-  version = "3ubuntu1"; # Saucy
+-in
+-stdenv.mkDerivation {
++  version = "22-1.1ubuntu1"; # Zesty
++
++in stdenv.mkDerivation {
+   name = "kmod-blacklist-${version}";
+ 
+   src = fetchurl {
+-    url = "https://launchpad.net/ubuntu/+archive/primary/+files/kmod_9-${version}.debian.tar.gz";
+-    sha256 = "0h6h0zw2490iqj9xa2sz4309jyfmcc50jdvkhxa1nw90npxglp67";
++    url = "https://launchpad.net/ubuntu/+archive/primary/+files/kmod_${version}.debian.tar.xz";
++    sha256 = "1k749g707ccb82l4xmrkp53khl71f57cpj9fzd1qyzrz147fjyhi";
+   };
+ 
+   installPhase = ''
+@@ -25,9 +26,9 @@ stdenv.mkDerivation {
+       --replace " xargs " " ${findutils}/bin/xargs "
+   '';
+ 
+-  meta = {
+-    homepage = http://packages.ubuntu.com/source/saucy/kmod;
++  meta = with stdenv.lib; {
++    homepage = http://packages.ubuntu.com/source/zesty/kmod;
+     description = "Linux kernel module blacklists from Ubuntu";
+-    platforms = stdenv.lib.platforms.linux;
++    platforms = platforms.linux;
+   };
+ }
