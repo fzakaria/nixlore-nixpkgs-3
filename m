@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build node-webkit, electron from source
-Date: Sat, 11 Mar 2017 22:12:23 +0000
-Message-ID: <17073.c285904328@nixpkgs.nixlore.dev>
-In-Reply-To: <17073@nixpkgs.nixlore.dev>
-References: <17073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iio-sensor-proxy: init at 2.2 and nixos module
+Date: Tue, 14 Mar 2017 03:16:10 +0000
+Message-ID: <17303.merged.1489461370@nixpkgs.nixlore.dev>
+In-Reply-To: <17303@nixpkgs.nixlore.dev>
+References: <17303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17073#issuecomment-285904328
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17303
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be great indeed if vscode could be built from source because it is currently a non-free package (because the binaries are non-free) while, if built from source, it would be a free package (because the source code in under MIT license).
+Merged into master as 80750f459cec57f6f4ffe04a0f566a3e6bca31d5.
