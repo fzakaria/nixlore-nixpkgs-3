@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_=C2=ABNightly_52.0=C2=BB_as_provided_by_the_`firefox`_packa?= =?utf-8?q?ge_crashes_on_master?=
-Date: Tue, 14 Mar 2017 20:09:37 +0000
-Message-ID: <23857.c286544254@nixpkgs.nixlore.dev>
-In-Reply-To: <23857@nixpkgs.nixlore.dev>
-References: <23857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
+Date: Tue, 14 Mar 2017 20:27:33 +0000
+Message-ID: <23851.c286549082@nixpkgs.nixlore.dev>
+In-Reply-To: <23851@nixpkgs.nixlore.dev>
+References: <23851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23857#issuecomment-286544254
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851#issuecomment-286549082
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe the problem is that we haven't bumped _enough_ packages?
-
-Just in case: true Firefox from `firefox-bin` package seems to work more reliably.
+@zimbatm : I've just pushed a commit filling in lib/tests.nix, is that what you meant? (checked it worked by using `nix-instantiate --eval --strict --show-trace lib/tests.nix`, found by git grep'ing for "tests.nix", it seems to work) Or is it more tests like the ones @vcunat exposed [here](https://github.com/NixOS/nixpkgs/issues/23681#issuecomment-285534808) that you're speaking about?
