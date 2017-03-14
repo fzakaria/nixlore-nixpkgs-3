@@ -1,15 +1,37 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "devoid" <devoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Jupyter
-Date: Tue, 14 Mar 2017 17:04:26 +0000
-Message-ID: <23885.c286490082@nixpkgs.nixlore.dev>
-In-Reply-To: <23885@nixpkgs.nixlore.dev>
-References: <23885@nixpkgs.nixlore.dev>
+Subject: afpstats program incorrectly packaged
+Date: Tue, 14 Mar 2017 17:11:07 +0000
+Message-ID: <23895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885#issuecomment-286490082
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23895
+X-GitHub-Login: devoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'd also need https://github.com/NixOS/nixpkgs/commit/648db95651e99e5e2ce938bf5e776fc9f512c81a.
+## Issue description
+The `afpstats` program in the netatalk package is a python program requiring the "dbus" library.
+However the netatalk package does not require either the package or the dbus library when installing.
+Consequentially the `afpstats` program does not work.
+
+### Steps to reproduce
+```
+$ nix-env -i netatalk
+$ afpstats
+# <error message>
+# (can't find python or dbus)
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+nixos-version
+16.09.1836.067e66a (Flounder)
+
+* Nix version: (run `nix-env --version`)
+nix-env (Nix) 1.11.7
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+"16.09.1836.067e66a"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23895
