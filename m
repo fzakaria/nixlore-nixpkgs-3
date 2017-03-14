@@ -1,46 +1,35 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] pythonPackages.ipython_genutils: 0.1.0 -> 0.2.0
-Date: Tue, 14 Mar 2017 12:30:07 +0000
-Message-ID: <23885.patch.fc55e80ee775@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] pythonPackages.pytest-shutil: 1.1.1 -> 1.2.8
+Date: Tue, 14 Mar 2017 12:30:08 +0000
+Message-ID: <23885.patch.c9d9f072e541@nixpkgs.nixlore.dev>
 In-Reply-To: <23885@nixpkgs.nixlore.dev>
 References: <23885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/fc55e80ee7754c02a51484a820001b0f57889561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/c9d9f072e541589475068005c090ea0e02ae7fb7
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 52821234f410..495a310fcd3c 100644
+index 495a310fcd3c..68712bcd8c94 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13118,21 +13118,14 @@ in {
-   };
+@@ -5371,10 +5371,10 @@ in {
  
-   ipython_genutils = buildPythonPackage rec {
--    version = "0.1.0";
-+    version = "0.2.0";
-     name = "ipython_genutils-${version}";
- 
+   pytest-shutil = buildPythonPackage rec {
+     name = "pytest-shutil-${version}";
+-    version = "1.1.1";
++    version = "1.2.8";
      src = pkgs.fetchurl {
-       url = "mirror://pypi/i/ipython_genutils/${name}.tar.gz";
--      sha256 = "3a0624a251a26463c9dfa0ffa635ec51c4265380980d9a50d65611c3c2bd82a6";
-+      sha256 = "eb2e116e75ecef9d4d228fdc66af54269afa26ab4463042e33785b887c628ba8";
+       url = "mirror://pypi/p/pytest-shutil/${name}.tar.gz";
+-      sha256 = "bb3c4fc2dddaf70b38bd9bb7a710d07728fa14f88fbc89c2a07979b383ade5d4";
++      sha256 = "924accaec3f3781416139e580386ab4f849cb8662bc1072405a81d3a5e56bf3d";
      };
- 
--    patches = [
--      (pkgs.fetchpatch {
--        url = "https://github.com/ipython/ipython_genutils/commit/6d74d8cb34e49820e48ba8b4f5e5f8322824f4f7.patch";
--        sha256 = "13ah6a11qldzzywax50la6qwq02sk5929gjkzzn456lg1ja5gq35";
--      })
--    ];
--
-     LC_ALL = "en_US.UTF-8";
-     buildInputs = with self; [ nose pkgs.glibcLocales ];
- 
+     buildInputs = with self; [ cmdline pytest ];
+     propagatedBuildInputs = with self; [ pytestcov coverage setuptools-git mock pathpy execnet contextlib2 ];
