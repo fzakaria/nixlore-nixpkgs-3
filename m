@@ -1,37 +1,42 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] pythonPackages.ipython: 5.2.1 -> 5.3.0
-Date: Tue, 14 Mar 2017 12:29:57 +0000
-Message-ID: <23885.patch.065383cde82a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] pythonPackages.jupyter_client: 4.4.0 -> 5.0.0
+Date: Tue, 14 Mar 2017 12:29:58 +0000
+Message-ID: <23885.patch.2a1cceac16bc@nixpkgs.nixlore.dev>
 In-Reply-To: <23885@nixpkgs.nixlore.dev>
 References: <23885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/065383cde82a2d0f9c5ee733a2a20e83073b2a39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/2a1cceac16bcf4586ee2cd9551bb56ac33f8048a
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c8a52d3b4a48..c1df8f9c5150 100644
+index c1df8f9c5150..6bd303e85cf8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13083,12 +13083,12 @@ in {
+@@ -13460,16 +13460,16 @@ in {
    };
  
-   ipython = buildPythonPackage rec {
--    version = "5.2.1";
-+    version = "5.3.0";
-     name = "ipython-${version}";
+   jupyter_client = buildPythonPackage rec {
+-    version = "4.4.0";
++    version = "5.0.0";
+     name = "jupyter_client-${version}";
  
      src = pkgs.fetchurl {
-       url = "mirror://pypi/i/ipython/${name}.tar.gz";
--      sha256 = "04dafc37c8876e10e797264302e4333dbcd2854ef6d16bb57cc12ce26515bfdb";
-+      sha256 = "bf5e615e7d96dac5a61fbf98d9e2926d98aa55582681bea7e9382992a3f43c1d";
+       url = "mirror://pypi/j/jupyter_client/${name}.tar.gz";
+-      sha256 = "c99a52fac2e5b7a3b714e9252ebf72cbf97536d556ae2b5082baccc3e5cd52ee";
++      sha256 = "2766f9c2deb9ae826e65d53a56a36d69b184f63d0dcb7710835273327126bc5b";
      };
  
-     prePatch = stdenv.lib.optionalString stdenv.isDarwin ''
+     buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [traitlets jupyter_core pyzmq] ++ optional isPyPy py;
++    propagatedBuildInputs = with self; [traitlets jupyter_core pyzmq dateutil] ++ optional isPyPy py;
+ 
+     checkPhase = ''
+       nosetests -v
