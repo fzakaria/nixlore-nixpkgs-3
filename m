@@ -1,26 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: overrideDerivation, buildInputs, and buildPython* is awkward
-Date: Tue, 14 Mar 2017 20:45:01 +0000
-Message-ID: <23897@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.11.0 -> 0.11.3
+Date: Tue, 14 Mar 2017 21:17:58 +0000
+Message-ID: <23898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23897
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23898
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried today to call something like the following:
+###### Motivation for this change
+https://github.com/ponylang/ponyc/issues/1659
 
-```nix
-somePythonPackage.overrideDerivation (orig: {
-  propagatedBuildInputs = orig.propagatedBuildInputs ++ [ pythonPackages.foo ];
-}
-```
+###### Things done
 
-Can you guess what happened? It wasn't what I expected 😄 It did nothing at all!
-
-Hint: think native
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23897
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23898
+base-commit: 7ff27013ac792082bde1675d7f8a901dfe60eb2e
