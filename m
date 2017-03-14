@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 1.13.1 -> 17.03.0-ce
-Date: Mon, 13 Mar 2017 23:55:07 +0000
-Message-ID: <23872.c286280122@nixpkgs.nixlore.dev>
-In-Reply-To: <23872@nixpkgs.nixlore.dev>
-References: <23872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 3.4.0 -> 3.4.1
+Date: Tue, 14 Mar 2017 00:02:04 +0000
+Message-ID: <23873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23872#issuecomment-286280122
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23873
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @vdemeester and @joachifm to be potential reviewers.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23873
+base-commit: 64218d61fc0b66722b1c97bab07cd1569d2d0471
