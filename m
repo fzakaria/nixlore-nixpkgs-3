@@ -1,53 +1,84 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flashplayer: 24.0.0.221 -> 25.0.0.127 [Critical security fix]
-Date: Tue, 14 Mar 2017 14:32:30 +0000
-Message-ID: <23889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flashplayer: 24.0.0.221 -> 25.0.0.127
+Date: Tue, 14 Mar 2017 14:32:31 +0000
+Message-ID: <23889.patch.206bc57ef576@nixpkgs.nixlore.dev>
+In-Reply-To: <23889@nixpkgs.nixlore.dev>
+References: <23889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23889/commits/206bc57ef57695b655d8be4796f85e5e8ac567a8
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Critical security fixes.
-- Other bug fixes.
-- Separate HTTP and HTTPS permissions for Camera and Microphone
-
-https://helpx.adobe.com/flash-player/release-note/fp_25_air_25_release_notes.html
-https://helpx.adobe.com/security/products/flash-player/apsb17-07.html
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Tested:
-
-- Build packages
-  - `nix-env -i -f . -A pkgs.flashplayer`
-  - `nix-build -I nixpkgs=. -A pkgsi686Linux.flashplayer`
-  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).flashplayer.override { debug = true; }"`
-  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).pkgsi686Linux.flashplayer.override { debug = true; }"`
-  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone`
-  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone-debugger`
-- Play a video with Firefox (x86_64)
-- Check the version with Firefox (x86_64) http://www.adobe.com/software/flash/about/
-- Play a flash animation with sound with `flashplayer-standalone-debugger` (x86_64)
-
 ---
+ .../browsers/mozilla-plugins/flashplayer/default.nix | 12 ++++++------
+ .../mozilla-plugins/flashplayer/standalone.nix       | 10 +++++-----
+ 2 files changed, 11 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23889
-base-commit: 770794cbfeb2273c4116c7fc5ac9db485ba3540b
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
+index 9e0b0852bf8a..72a1f171dec6 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
+@@ -73,25 +73,25 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "flashplayer-${version}";
+-  version = "24.0.0.221";
++  version = "25.0.0.127";
+ 
+   src = fetchurl {
+     url =
+       if debug then
+-        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_npapi_linux_debug.${arch}.tar.gz"
++        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/25/flash_player_npapi_linux_debug.${arch}.tar.gz"
+       else
+         "https://fpdownload.adobe.com/get/flashplayer/pdc/${version}/flash_player_npapi_linux.${arch}.tar.gz";
+     sha256 =
+       if debug then
+         if arch == "x86_64" then
+-          "10f8m5zc8p4xbhihbl785lws1kpv6smnbhx4ydzf8ai3mlv3y241"
++          "0d37rwbqszl593pggph8pm8jwn05fppys7q8vk1jrk9jaz262iva"
+         else
+-          "1rz9rkbvln8wdkfmsnnq936xs6969qma141jc4qx408419q7v3hg"
++          "0lhngdx1q51kfpw3a961h9p9n1fnspk9pmg21i069hvd0h143arx"
+       else
+         if arch == "x86_64" then
+-          "1cb4mvslphj3bcchgr7lcswz8kk8si0s60rl5266mi53byplhw08"
++          "1yasj9xzmb6ly9209b1hmrqrzxrr1bafsfjszsr3yf994hql6nzn"
+         else
+-          "1vcyp9041171xkcnz05dlk3n7bnbcb9qbh4sy5wfgjkqsyd6i5bl";
++          "02vs12cm6fpl2fif1lij9y15m89wk6aizc8sbjiw6w59wixn3p9d";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
+index 248fe63ab0c6..178b86b61c66 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
+@@ -57,19 +57,19 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "flashplayer-standalone-${version}";
+-  version = "24.0.0.221";
++  version = "25.0.0.127";
+ 
+   src = fetchurl {
+     url =
+       if debug then
+-        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_sa_linux_debug.x86_64.tar.gz"
++        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/25/flash_player_sa_linux_debug.x86_64.tar.gz"
+       else
+-        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_sa_linux.x86_64.tar.gz";
++        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/25/flash_player_sa_linux.x86_64.tar.gz";
+     sha256 =
+       if debug then
+-        "0cy81cml72ayx2wa0fd9vgp2wzny866jasahndg01v0jfxcxw5rz"
++        "07a8x1n997lmkxj74bkygh60shwzxzcvfxpz07pxj1nmvakmin51"
+       else
+-        "0xgiycd47mzmwvmhbi0ig3rd7prksfdpcd4h62as1m9gs1ax4d7l";
++        "0rzxfcvjjwbd1m6pyby8km4g5834zy5d5sih7xq3czds9x0a2jp2";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
