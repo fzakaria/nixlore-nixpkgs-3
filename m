@@ -1,35 +1,48 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] pythonPackages.pytest-shutil: 1.1.1 -> 1.2.8
-Date: Tue, 14 Mar 2017 12:30:08 +0000
-Message-ID: <23885.patch.c9d9f072e541@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] pythonPackages.pytest-virtualenv: 1.1.0 -> 1.2.7
+Date: Tue, 14 Mar 2017 12:30:09 +0000
+Message-ID: <23885.patch.4bfa709562eb@nixpkgs.nixlore.dev>
 In-Reply-To: <23885@nixpkgs.nixlore.dev>
 References: <23885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/c9d9f072e541589475068005c090ea0e02ae7fb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/4bfa709562eb8266d43e2afbe76a4f24b4439ba2
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 495a310fcd3c..68712bcd8c94 100644
+index 68712bcd8c94..b9d97b05aed4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5371,10 +5371,10 @@ in {
- 
-   pytest-shutil = buildPythonPackage rec {
-     name = "pytest-shutil-${version}";
--    version = "1.1.1";
-+    version = "1.2.8";
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pytest-shutil/${name}.tar.gz";
--      sha256 = "bb3c4fc2dddaf70b38bd9bb7a710d07728fa14f88fbc89c2a07979b383ade5d4";
-+      sha256 = "924accaec3f3781416139e580386ab4f849cb8662bc1072405a81d3a5e56bf3d";
+@@ -5386,12 +5386,9 @@ in {
+       license = licenses.mit;
      };
-     buildInputs = with self; [ cmdline pytest ];
-     propagatedBuildInputs = with self; [ pytestcov coverage setuptools-git mock pathpy execnet contextlib2 ];
+ 
+-
+     checkPhase = ''
+       py.test
+     '';
+-    # Bunch of pickle errors
+-    doCheck = false;
+   };
+ 
+   pytestcov = buildPythonPackage (rec {
+@@ -5421,10 +5418,10 @@ in {
+   pytest-virtualenv = buildPythonPackage rec {
+     name = "${pname}-${version}";
+     pname = "pytest-virtualenv";
+-    version = "1.1.0";
++    version = "1.2.7";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "093f5fa479ee6201e48db367c307531dc8b800609b0c3ddca9c01e0fd466a669";
++      sha256 = "51fb6468670624b2315aecaf1a2bbd698509e3ea6a1e28b094984c45e1376755";
+     };
+     buildInputs = with self; [ pytest pytestcov mock cmdline ];
+     propagatedBuildInputs = with self; [ pytest-fixture-config pytest-shutil ];
