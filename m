@@ -1,35 +1,34 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulnix: init at 1.2.2
-Date: Tue, 14 Mar 2017 12:22:02 +0000
-Message-ID: <23863.rc105891870@nixpkgs.nixlore.dev>
-In-Reply-To: <23863.rc105842758@nixpkgs.nixlore.dev>
-References: <23863@nixpkgs.nixlore.dev> <23863.rc105842758@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] Jupyter
+Date: Tue, 14 Mar 2017 12:29:56 +0000
+Message-ID: <23885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23863#discussion_r105891870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/vulnix/requirements.nix b/pkgs/tools/security/vulnix/requirements.nix
-> @@ -0,0 +1,531 @@
-> [...]
-> +      license = licenses.mit;
-> +      description = "the modular source code checker: pep8, pyflakes and co";
-> +    };
-> +  };
-> +
-> +
-> +
-> +  lxml = buildPythonPackage {
+###### Motivation for this change
 
-In my opinion its bad practice to pin versions exactly. Assuming dependencies use semantic versioning there is no need to pin exact versions. Unfortunately its a bit tedious to pin only to major or minor releases.
 
-In any case, when we encounter packages that pin their dependencies even though there is no need for it, we patch those entries. 
-E.g.
-```
-postPatch = ''
-  substituteInPlace setup.py --replace "sympy==0.7.6" "sympy"
-'';
-```
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23885
+base-commit: dcfff701dc19d4f301fa3e72089bd923129f5126
