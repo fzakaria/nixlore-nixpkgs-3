@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jupyter Notebook has no kernels with Python 2
-Date: Tue, 14 Mar 2017 11:21:07 +0000
-Message-ID: <23855.c286392596@nixpkgs.nixlore.dev>
-In-Reply-To: <23855@nixpkgs.nixlore.dev>
-References: <23855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt57.{qtdeclarative,qtscript,qttranslations}: fix darwin compat
+Date: Tue, 14 Mar 2017 11:36:18 +0000
+Message-ID: <23835.r26782408@nixpkgs.nixlore.dev>
+In-Reply-To: <23835@nixpkgs.nixlore.dev>
+References: <23835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286392596
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23835#pullrequestreview-26782408
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could try that for `buildEnv`, but we should also have a solution for the wrapper.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
