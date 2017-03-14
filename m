@@ -1,37 +1,30 @@
-From: "devoid" <devoid@users.noreply.github.com>
+From: "adnelson" <adnelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: afpstats program incorrectly packaged
-Date: Tue, 14 Mar 2017 17:11:07 +0000
-Message-ID: <23895@nixpkgs.nixlore.dev>
+Subject: branches for channels
+Date: Tue, 14 Mar 2017 17:16:35 +0000
+Message-ID: <23896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23895
-X-GitHub-Login: devoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23896
+X-GitHub-Login: adnelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-The `afpstats` program in the netatalk package is a python program requiring the "dbus" library.
-However the netatalk package does not require either the package or the dbus library when installing.
-Consequentially the `afpstats` program does not work.
 
-### Steps to reproduce
+Nix channel snapshots are a great way to keep your expressions up to date, but being read-only it makes them hard to hack on when something needs to be changed, and without knowing what commit it is, it's hard to PR changes if necessary. For example, as of this writing the current nixpkgs-unstable commit is `26625c9`. I know this only by looking at the effective url of `https://nixos.org/channels/nixpkgs-unstable` -- if there's another solution, I don't know what it is.
+
+ I think it would be a good idea to maintain branches for channels, so that users could clone `nixpkgs` and do something like
+
 ```
-$ nix-env -i netatalk
-$ afpstats
-# <error message>
-# (can't find python or dbus)
+$ cd nixpkgs
+$ git checkout nixpkgs-unstable
+$ git pull
 ```
-## Technical details
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-nixos-version
-16.09.1836.067e66a (Flounder)
+This would be really helpful for development, and also provide a well-established mechanism for updates/rollbacks/etc.
 
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.7
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-"16.09.1836.067e66a"
+An alternative, or complementary, approach is to make a tag whenever a channel is released. For example the aforementioned `26625c9` commit might be tagged `nixpkgs-unstable-2017-08-03` or somesuch.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23895
+GitHub: https://github.com/NixOS/nixpkgs/issues/23896
