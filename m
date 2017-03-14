@@ -1,15 +1,33 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: 8.26 -> 8.27
-Date: Tue, 14 Mar 2017 00:18:34 +0000
-Message-ID: <23871.c286283884@nixpkgs.nixlore.dev>
-In-Reply-To: <23871@nixpkgs.nixlore.dev>
-References: <23871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bup: 0.28.1 -> 0.29
+Date: Tue, 14 Mar 2017 00:59:35 +0000
+Message-ID: <23876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23871#issuecomment-286283884
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23876
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooops, my bad..
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23876
+base-commit: 18684a4892bc202590a51a8bee251dc1b4fcf3b7
