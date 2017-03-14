@@ -1,15 +1,34 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jupyter Notebook has no kernels with Python 2
-Date: Tue, 14 Mar 2017 13:56:22 +0000
-Message-ID: <23855.c286428333@nixpkgs.nixlore.dev>
-In-Reply-To: <23855@nixpkgs.nixlore.dev>
-References: <23855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.configparser: fix with namespace packages
+Date: Tue, 14 Mar 2017 14:05:09 +0000
+Message-ID: <23888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286428333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23888
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and the notebook kernel is now working :)
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23888
+base-commit: c555556af518c3ee52d3f8233544a81c0746ccaa
