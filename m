@@ -1,15 +1,34 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating GRUB menu [?] takes far longer on 17.09ish (on EC2) than I remember
-Date: Tue, 14 Mar 2017 06:06:25 +0000
-Message-ID: <23878.c286330943@nixpkgs.nixlore.dev>
-In-Reply-To: <23878@nixpkgs.nixlore.dev>
-References: <23878@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.35 -> 0.2.37
+Date: Tue, 14 Mar 2017 06:12:41 +0000
+Message-ID: <23882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23878#issuecomment-286330943
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23882
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes I think that's a small bug in the current module (that it adds a systemd service even if you're not using it) but with that info I doubt it's the real reason for your issue.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23882
+base-commit: 80750f459cec57f6f4ffe04a0f566a3e6bca31d5
