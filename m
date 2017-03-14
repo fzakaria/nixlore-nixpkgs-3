@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: 2.1 -> 2.3
-Date: Tue, 14 Mar 2017 15:42:21 +0000
-Message-ID: <23894.c286462306@nixpkgs.nixlore.dev>
-In-Reply-To: <23894@nixpkgs.nixlore.dev>
-References: <23894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.configparser: fix with namespace packages
+Date: Tue, 14 Mar 2017 15:44:43 +0000
+Message-ID: <23888.c286463145@nixpkgs.nixlore.dev>
+In-Reply-To: <23888@nixpkgs.nixlore.dev>
+References: <23888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23894#issuecomment-286462306
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23888#issuecomment-286463145
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@calbrecht, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+I've added this commit to https://github.com/NixOS/nixpkgs/pull/23885.
