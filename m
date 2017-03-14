@@ -1,46 +1,46 @@
-From: "Herwig Hochleitner" <herwig@bendlas.net>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] pythonPackages.parsedatetime: 2.1 -> 2.3
-Date: Tue, 14 Mar 2017 12:30:11 +0000
-Message-ID: <23885.patch.b27dfdbe66a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] pythonPackages.typed-ast: 1.0.1 -> 1.0.2
+Date: Tue, 14 Mar 2017 12:30:12 +0000
+Message-ID: <23885.patch.47f781703748@nixpkgs.nixlore.dev>
 In-Reply-To: <23885@nixpkgs.nixlore.dev>
 References: <23885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/b27dfdbe66a63669ae9cdd4cf09cd1f188bd2bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885/commits/47f7817037487c8acd1a7a25627ba75573c0ead3
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../python-modules/typed-ast/default.nix        | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b6dbaac44114..040ce68830a4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18190,7 +18190,7 @@ in {
- 
-   parsedatetime = buildPythonPackage rec {
-     name = "parsedatetime-${version}";
--    version = "2.1";
-+    version = "2.3";
- 
-     meta = {
-       description = "Parse human-readable date/time text";
-@@ -18198,11 +18198,12 @@ in {
-       license = licenses.asl20;
-     };
- 
--    buildInputs = with self; [ PyICU nose ];
-+    buildInputs = with self; [ pytest pytestrunner ];
-+    propagatedBuildInputs = with self; [ future ];
- 
-     src = pkgs.fetchurl {
-         url = "mirror://pypi/p/parsedatetime/${name}.tar.gz";
--        sha256 = "0bdgyw6y3v7bcxlx0p50s8drxsh5bb5cy2afccqr3j90amvpii8p";
-+        sha256 = "1vkrmd398s11h1zn3zaqqsiqhj9lwy1ikcg6irx2lrgjzjg3rjll";
-     };
+diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
+index 8d36d3c3a61f..02a603234205 100644
+--- a/pkgs/development/python-modules/typed-ast/default.nix
++++ b/pkgs/development/python-modules/typed-ast/default.nix
+@@ -1,13 +1,16 @@
+-{ buildPythonPackage, fetchzip, isPy3k, lib, pythonOlder }:
++{ buildPythonPackage, fetchPypi, isPy3k, lib, pythonOlder }:
+ buildPythonPackage rec {
+-  name = "typed-ast-${version}";
+-  version = "1.0.1";
+-  src = fetchzip {
+-    url = "mirror://pypi/t/typed-ast/${name}.zip";
+-    sha256 = "1q69czr9ghnbd81hay71kgynn6mqi5nsgand9yw6dyw5bim5l154";
++  pname = "typed-ast";
++  version = "1.0.2";
++  name = "${pname}-${version}";
++  src = fetchPypi{
++    inherit pname version;
++    sha256 = "13e02b10479ddff07eb546f9638743702ab9b175bfa3cdf2482688df91b5766d";
    };
- 
+   # Only works with Python 3.3 and newer;
+-  disabled = !isPy3k && !(pythonOlder "3.3");
++  disabled = pythonOlder "3.3";
++  # No tests in archive
++  doCheck = false;
+   meta = {
+     homepage = "https://pypi.python.org/pypi/typed-ast";
+     description = "a fork of Python 2 and 3 ast modules with type comment support";
