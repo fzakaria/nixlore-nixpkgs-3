@@ -1,15 +1,27 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_devede:_3.23.0_=E2=86=92_4.8.8?=
-Date: Mon, 13 Mar 2017 22:16:35 +0000
-Message-ID: <23517.c286261052@nixpkgs.nixlore.dev>
-In-Reply-To: <23517@nixpkgs.nixlore.dev>
-References: <23517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add docFn to lib, to automatically generate documentation for lib functions
+Date: Tue, 14 Mar 2017 11:04:29 +0000
+Message-ID: <23505.rc105878534@nixpkgs.nixlore.dev>
+In-Reply-To: <23505.patch.28df07737f55@nixpkgs.nixlore.dev>
+References: <23505@nixpkgs.nixlore.dev> <23505.patch.28df07737f55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23517#issuecomment-286261052
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23505#discussion_r105878534
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oop, sorry for letting that lapse, thanks
+> diff --git a/lib/fndoc.nix b/lib/fndoc.nix
+> @@ -0,0 +1,15 @@
+> [...]
+> +    fn,
+> +    examples ? [],
+> +    example ? null
+> +  }:
+> +  let documentedFunction =
+> +    {
+> +      type = "documentedFunction";
+> +      __functor = self: x: fn x;
+
+Is that a magic accessor like `__toString`?
