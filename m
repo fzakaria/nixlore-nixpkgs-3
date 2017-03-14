@@ -1,17 +1,53 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ripgrep: 0.4.0 -> 0.5.0
-Date: Tue, 14 Mar 2017 14:07:23 +0000
-Message-ID: <23864.r26815970@nixpkgs.nixlore.dev>
-In-Reply-To: <23864@nixpkgs.nixlore.dev>
-References: <23864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flashplayer: 24.0.0.221 -> 25.0.0.127 [Critical security fix]
+Date: Tue, 14 Mar 2017 14:32:30 +0000
+Message-ID: <23889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23864#pullrequestreview-26815970
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23889
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: wizeman <wizeman@users.noreply.github.com>
+- Critical security fixes.
+- Other bug fixes.
+- Separate HTTP and HTTPS permissions for Camera and Microphone
+
+https://helpx.adobe.com/flash-player/release-note/fp_25_air_25_release_notes.html
+https://helpx.adobe.com/security/products/flash-player/apsb17-07.html
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Tested:
+
+- Build packages
+  - `nix-env -i -f . -A pkgs.flashplayer`
+  - `nix-build -I nixpkgs=. -A pkgsi686Linux.flashplayer`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).pkgsi686Linux.flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone-debugger`
+- Play a video with Firefox (x86_64)
+- Check the version with Firefox (x86_64) http://www.adobe.com/software/flash/about/
+- Play a flash animation with sound with `flashplayer-standalone-debugger` (x86_64)
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23889
+base-commit: 770794cbfeb2273c4116c7fc5ac9db485ba3540b
