@@ -1,15 +1,34 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emem: 0.2.35 -> 0.2.37
-Date: Tue, 14 Mar 2017 10:34:18 +0000
-Message-ID: <23882.c286382431@nixpkgs.nixlore.dev>
-In-Reply-To: <23882@nixpkgs.nixlore.dev>
-References: <23882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emem: 0.2.35 -> 0.2.38
+Date: Tue, 14 Mar 2017 10:38:36 +0000
+Message-ID: <23884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23882#issuecomment-286382431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23884
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll create a new PR for a newer version.
+###### Motivation for this change
+- new features and bug fixes
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23884
+base-commit: d96cde35b72b15f48f0399091f92f7d41add017a
