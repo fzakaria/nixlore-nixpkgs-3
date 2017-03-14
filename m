@@ -1,17 +1,34 @@
-From: "ftpronk" <ftpronk@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fatal error: 'os/availability.h' file not found #include <os/availability.h>
-Date: Tue, 14 Mar 2017 15:31:32 +0000
-Message-ID: <23859.c286458675@nixpkgs.nixlore.dev>
-In-Reply-To: <23859@nixpkgs.nixlore.dev>
-References: <23859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixbot: typo
+Date: Tue, 14 Mar 2017 15:33:51 +0000
+Message-ID: <23892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23859#issuecomment-286458675
-X-GitHub-Login: ftpronk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23892
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mm..  I was assuming (probably wrongly?) that I would need a semi-impure build to allow linking with system libraries needed for the OpenGL rendering. But to be honest, I'm way out of my depth here with this low-level stuff.. (And discovering Nix at the same time, so that doesn't help)
+###### Motivation for this change
 
-Is there a way to have native OpenGL rendering support using pure nix packages?
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23892
+base-commit: 3a03bee1d92143146bbb383b5a359e91124276c6
