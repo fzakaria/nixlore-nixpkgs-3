@@ -1,19 +1,30 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Jupyter Notebook has no kernels with Python 2
-Date: Tue, 14 Mar 2017 13:45:43 +0000
-Message-ID: <23855.c286425240@nixpkgs.nixlore.dev>
+Date: Tue, 14 Mar 2017 13:53:26 +0000
+Message-ID: <23855.c286427428@nixpkgs.nixlore.dev>
 In-Reply-To: <23855@nixpkgs.nixlore.dev>
 References: <23855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286425240
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286427428
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Christ's sake... found it:
+Looks like `configparser` still uses an older approach to namespace packages:
 ```
-$ nix-shell -p python2.pkgs.configparser python2.pkgs.backports_ssl_match_hostname python2.pkgs.backports_shutil_get_terminal_size -I nixpkgs=. --run "python -c 'import backports.shutil_get_terminal_size'"
+from pkgutil import extend_path
+__path__ = extend_path(__path__, __name__)
+
+try:
+    import pkg_resources
+    pkg_resources.declare_namespace(__name__)
+except ImportError:
+    pass
 ```
-This offender is used by `notebook` and is somehow breaking other backports.
+Here it tries to declare, which is because `setup.py` has
+```
+    namespace_packages=['backports'],
+```
+Removing those extra lines (try...except) as well as the above fixes the importing for me.
