@@ -1,15 +1,20 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Jupyter
-Date: Tue, 14 Mar 2017 16:37:58 +0000
-Message-ID: <23885.c286481032@nixpkgs.nixlore.dev>
-In-Reply-To: <23885@nixpkgs.nixlore.dev>
-References: <23885@nixpkgs.nixlore.dev>
+Subject: Re: wiki: PulseAudio
+Date: Tue, 14 Mar 2017 16:38:01 +0000
+Message-ID: <23883.c286481054@nixpkgs.nixlore.dev>
+In-Reply-To: <23883@nixpkgs.nixlore.dev>
+References: <23883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885#issuecomment-286481032
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23883#issuecomment-286481054
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I was sleepy and meant "configparser".
+Works for me in zsh
+```
+cat > ~/.nix-defexpr/mplayer.nix <<EOF
+…
+EOF
+```
