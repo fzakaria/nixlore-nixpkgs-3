@@ -1,21 +1,26 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating GRUB menu [?] takes far longer on 17.09ish (on EC2) than I remember
-Date: Tue, 14 Mar 2017 07:35:28 +0000
-Message-ID: <23878.c286343801@nixpkgs.nixlore.dev>
-In-Reply-To: <23878@nixpkgs.nixlore.dev>
-References: <23878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
+Date: Tue, 14 Mar 2017 07:36:59 +0000
+Message-ID: <23812.rc105841846@nixpkgs.nixlore.dev>
+In-Reply-To: <23812.rc105813822@nixpkgs.nixlore.dev>
+References: <23812@nixpkgs.nixlore.dev> <23812.rc105813822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23878#issuecomment-286343801
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#discussion_r105841846
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The slowness is probably coming from this part:
-````
- 43 # Just in case the new configuration hangs the system, do a sync now.
- 44 system("@coreutils@/bin/sync", "-f", "/nix/store") unless ($ENV{"NIXOS_NO_SYNC"} // "") eq "1";
-````
+> diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchurl, bash, cmake, qt57, graphviz,  qmakeHook, makeQtWrapper, makeWrapper }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "kcachegrind-${version}";
+> +  version = "16.12.2";
+> +
+> +  src = fetchurl {
+> +    url = "http://download.kde.org/stable/applications/${version}/src/${name}.tar.xz";
 
-Or at least the kernel warning is due to the `syncfs` system call taking over 2 minutes.
+I am not sure if it is possible at all to provide linux+macos outputs through the `kdeWrapper`. I think it is best for bost OSes to have the two packages separate, since the `CMakelists.txt` for linux depend on `find_library(kde4)` which will never work on MacOS. Thus, a simple separate qcachegrind package for non-linux users will be the alternative.
