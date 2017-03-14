@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
-Date: Tue, 14 Mar 2017 15:10:53 +0000
-Message-ID: <23851.r26835918@nixpkgs.nixlore.dev>
-In-Reply-To: <23851@nixpkgs.nixlore.dev>
-References: <23851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: security upgrade: 4.7.2 -> 4.7.3 & other improvements
+Date: Tue, 14 Mar 2017 15:11:52 +0000
+Message-ID: <23837.merged.1489504312@nixpkgs.nixlore.dev>
+In-Reply-To: <23837@nixpkgs.nixlore.dev>
+References: <23837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851#pullrequestreview-26835918
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23837
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if technically it's a breaking change, it shouldn't happen most of the time and it makes the function more in line with any other language that I have used.
-
-I would still live to see some tests added to the code before approving the change.
+Merged into master as 308c09d41f309e5055e45c66c07454581945d458.
