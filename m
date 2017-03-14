@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Jupyter Notebook has no kernels with Python 2
-Date: Tue, 14 Mar 2017 09:59:41 +0000
-Message-ID: <23855.c286374312@nixpkgs.nixlore.dev>
-In-Reply-To: <23855@nixpkgs.nixlore.dev>
-References: <23855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Add a menu launcher for the NixOS manual
+Date: Tue, 14 Mar 2017 10:08:39 +0000
+Message-ID: <23861.c286376467@nixpkgs.nixlore.dev>
+In-Reply-To: <23861@nixpkgs.nixlore.dev>
+References: <23861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286374312
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23861#issuecomment-286376467
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tackled it today to no avail. `--debug` is fairly useless too. We may need someone knowledgeable about how Jupyter finds its kernels in the first place...
+updated, probably mergeable?
