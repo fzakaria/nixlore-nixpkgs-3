@@ -1,27 +1,21 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
-Date: Tue, 14 Mar 2017 07:33:57 +0000
-Message-ID: <23812.rc105841471@nixpkgs.nixlore.dev>
-In-Reply-To: <23812.rc105813510@nixpkgs.nixlore.dev>
-References: <23812@nixpkgs.nixlore.dev> <23812.rc105813510@nixpkgs.nixlore.dev>
+Subject: Re: Updating GRUB menu [?] takes far longer on 17.09ish (on EC2) than I remember
+Date: Tue, 14 Mar 2017 07:35:28 +0000
+Message-ID: <23878.c286343801@nixpkgs.nixlore.dev>
+In-Reply-To: <23878@nixpkgs.nixlore.dev>
+References: <23878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#discussion_r105841471
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23878#issuecomment-286343801
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +    url = "http://download.kde.org/stable/applications/${version}/src/${name}.tar.xz";
-> +    sha256 = "0wcizav1z3n31n7qcc05mx42vl2rv71c7haaa8vn0ma39rj4iaqv";
-> +  };
-> +
-> +  buildInputs = [ qt57.qtbase graphviz ];
-> +  nativeBuildInputs = [ qmakeHook makeQtWrapper makeWrapper ];
-> +
-> +  postInstall = stdenv.lib.optionalString (stdenv.isDarwin) ''
+The slowness is probably coming from this part:
+````
+ 43 # Just in case the new configuration hangs the system, do a sync now.
+ 44 system("@coreutils@/bin/sync", "-f", "/nix/store") unless ($ENV{"NIXOS_NO_SYNC"} // "") eq "1";
+````
 
-I could separate `postInstall` to build a `.desktop` for linux and an `.app` for macos. Let me known what you think.
+Or at least the kernel warning is due to the `syncfs` system call taking over 2 minutes.
