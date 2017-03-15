@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/users-groups: chown home on createHome
-Date: Tue, 14 Mar 2017 22:07:58 +0000
-Message-ID: <23623.merged.1489529278@nixpkgs.nixlore.dev>
-In-Reply-To: <23623@nixpkgs.nixlore.dev>
-References: <23623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: new option for specifying `printers.conf` declaratively.
+Date: Wed, 15 Mar 2017 03:15:37 +0000
+Message-ID: <23684.c286629204@nixpkgs.nixlore.dev>
+In-Reply-To: <23684@nixpkgs.nixlore.dev>
+References: <23684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23623
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#issuecomment-286629204
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91744f31b0b2718b5ed5c6ceb5e5608633209c10.
+An improved version which replaces the cups modified version with the declarative version when specified. About the documentation, do you have a suggestion as to where to bring this up? I had a look at nixos manual and there seems to be no section about printer configuration. Were you rather referring to the release notes?
