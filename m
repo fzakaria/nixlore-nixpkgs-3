@@ -1,32 +1,36 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Firefox fix
-Date: Wed, 15 Mar 2017 15:28:40 +0000
-Message-ID: <23917.c286778386@nixpkgs.nixlore.dev>
-In-Reply-To: <23917@nixpkgs.nixlore.dev>
-References: <23917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go2nix: 1.1.1 -> 1.2.0
+Date: Wed, 15 Mar 2017 15:28:48 +0000
+Message-ID: <23923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23917#issuecomment-286778386
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23923
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the situation with the test still makes too much sense. I volunteer to fix this problem.
+###### Motivation for this change
 
-With the following patch (basically, give Firefox a real terminal as stdout) the test passes even on `master`:
-```
-diff --git a/nixos/tests/firefox.nix b/nixos/tests/firefox.nix
-index 1bdabe93fe..94b1d646de 100644
---- a/nixos/tests/firefox.nix
-+++ b/nixos/tests/firefox.nix
-@@ -14,7 +14,7 @@ import ./make-test.nix ({ pkgs, ... }: {
-   testScript =
-     ''
-       $machine->waitForX;
--      $machine->execute("firefox file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html &");
-+      $machine->execute("xterm -e 'firefox file://${pkgs.valgrind.doc}/share/doc/valgrind/html/index.html' &");
-       $machine->waitForWindow(qr/Valgrind/);
-       $machine->sleep(40); # wait until Firefox has finished loading the page
-       $machine->screenshot("screen");
-```
+https://github.com/kamilchm/go2nix/releases/tag/v1.2.0
+https://github.com/kamilchm/go2nix/issues/53
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23923
+base-commit: d78f3de21bdb333c341eea52070e82ad1e46612f
