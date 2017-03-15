@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.pycassa: init at 1.11.2
+Subject: Re: [PATCH 0/1] nixos: tests: firefox: make more comprehensive
 Date: Wed, 15 Mar 2017 16:51:17 +0000
-Message-ID: <23920.c286805892@nixpkgs.nixlore.dev>
-In-Reply-To: <23920@nixpkgs.nixlore.dev>
-References: <23920@nixpkgs.nixlore.dev>
+Message-ID: <23924.c286805889@nixpkgs.nixlore.dev>
+In-Reply-To: <23924@nixpkgs.nixlore.dev>
+References: <23924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23920#issuecomment-286805892
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23924#issuecomment-286805889
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I commented why doCheck = false.
-And since pycassa doens't support python3, I disabled it.
+Oh, ICU update means Freetype rebuild, right.
