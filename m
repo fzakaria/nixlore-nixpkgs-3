@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdiscid: 0.6.1 -> 0.6.2
-Date: Wed, 15 Mar 2017 21:36:58 +0000
-Message-ID: <23938.c286887421@nixpkgs.nixlore.dev>
-In-Reply-To: <23938@nixpkgs.nixlore.dev>
-References: <23938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Improve lib/trivial and lib/lists docs
+Date: Wed, 15 Mar 2017 21:48:19 +0000
+Message-ID: <23929.rc106291312@nixpkgs.nixlore.dev>
+In-Reply-To: <23929.patch.b052a3629463@nixpkgs.nixlore.dev>
+References: <23929@nixpkgs.nixlore.dev> <23929.patch.b052a3629463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23938#issuecomment-286887421
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23929#discussion_r106291312
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @urkud, @ehmry and @edolstra to be potential reviewers.
+> diff --git a/lib/trivial.nix b/lib/trivial.nix
+> @@ -1,17 +1,44 @@
+>  rec {
+>  
+> -  # Identity function.
+> +  /* The identity function
+> +     For when you need a function that does “nothing”.
+> +
+> +     Type: id :: a -> a
+
+Is that a new idiom? I don't remember seeing other functions being described by their types.
+
+If it's a new introduction, can I suggest always putting it right next to the function definition?
