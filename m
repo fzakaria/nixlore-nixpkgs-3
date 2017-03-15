@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cupsd: new option for specifying `printers.conf` declaratively.
-Date: Wed, 15 Mar 2017 03:57:17 +0000
-Message-ID: <23684.c286634338@nixpkgs.nixlore.dev>
-In-Reply-To: <23684@nixpkgs.nixlore.dev>
-References: <23684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.lit: init at 0.5
+Date: Wed, 15 Mar 2017 08:03:30 +0000
+Message-ID: <23643.c286668110@nixpkgs.nixlore.dev>
+In-Reply-To: <23643@nixpkgs.nixlore.dev>
+References: <23643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#issuecomment-286634338
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23643#issuecomment-286668110
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This latest version with the symlink seems to also play well with cups and its behavior is closer to what's usually done by nixos. It will even backup a previous non-declarative version of the configuration to cups's standard backup location.
+I've pushed https://github.com/NixOS/nixpkgs/commit/c7669601505c46c695af7c6f6332f2f5a8ee3cb6.
