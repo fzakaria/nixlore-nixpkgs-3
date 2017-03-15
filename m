@@ -1,17 +1,34 @@
-From: "alecmev" <alecmev@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sublime Text 3 failing to invoke gksu
-Date: Wed, 15 Mar 2017 00:04:48 +0000
-Message-ID: <23816.c286600515@nixpkgs.nixlore.dev>
-In-Reply-To: <23816@nixpkgs.nixlore.dev>
-References: <23816@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libbson:1.1.10 -> 1.6.1
+Date: Wed, 15 Mar 2017 00:07:46 +0000
+Message-ID: <23904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23816#issuecomment-286600515
-X-GitHub-Login: alecmev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23904
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, added that, but nothing has changed, same error. Thing is, `gksu` works by itself, even though `libgksu` refers to `/run/wrappers/bin/su`. On my system `su` is in `/var/setuid-wrappers`, not `/run/wrappers/bin`. Are you unable to reproduce this?
+###### Motivation for this change
+Update
 
-Just in case, I'd like to point out that I'm using unstable, where it's `/run/wrappers/bin/pkexec` (master) instead of `/var/setuid-wrappers/pkexec` (16.09), while the rest of my system is on 16.09. Not sure if that could be contributing to the problem I'm having.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23904
+base-commit: a26c51116d681a2828ad836386b7698dc3876689
