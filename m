@@ -1,18 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Mlmmj fixes
-Date: Wed, 15 Mar 2017 17:03:40 +0000
-Message-ID: <23927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Mlmmj fixes
+Date: Wed, 15 Mar 2017 17:03:41 +0000
+Message-ID: <23927.c286810099@nixpkgs.nixlore.dev>
+In-Reply-To: <23927@nixpkgs.nixlore.dev>
+References: <23927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23927
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23927#issuecomment-286810099
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] runs on my server like that
-- [x] docs are in the output
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23927
-base-commit: 6505c6e3df519bbf800f302e9ba14923b9dabee5
+@Profpatsch, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edwtjo, @noqqe and @hrdinka to be potential reviewers.
