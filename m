@@ -1,24 +1,15 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cligh : init at 0.3, pyGithub : init at 1.32, python-jose : init at 1.3.2
-Date: Wed, 15 Mar 2017 14:26:42 +0000
-Message-ID: <23914.rc106178254@nixpkgs.nixlore.dev>
-In-Reply-To: <23914.rc106172076@nixpkgs.nixlore.dev>
-References: <23914@nixpkgs.nixlore.dev> <23914.rc106172076@nixpkgs.nixlore.dev>
+Subject: Re: cannot coerce a set to a string at nixos/modules/system/boot/systemd-lib.nix:65:8
+Date: Wed, 15 Mar 2017 14:30:57 +0000
+Message-ID: <23921.c286759279@nixpkgs.nixlore.dev>
+In-Reply-To: <23921@nixpkgs.nixlore.dev>
+References: <23921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23914#discussion_r106178254
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23921#issuecomment-286759279
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyGithub/default.nix b/pkgs/development/python-modules/pyGithub/default.nix
-> @@ -0,0 +1,24 @@
-> +{ stdenv, fetchFromGitHub
-> +, cacert
-> +, buildPythonPackage, python-jose }:
-> +
-> +buildPythonPackage rec {
-> +  name = "pyGithub-${version}";
-
-You're right. It is now capitalized.
+I'm guessing this is because `serviceConfig` isn't a submodule in the current systemd module, which prevents us from using module-like machinery like `mkForce` in it (as well as not giving us merge behavior and other niceties). Would be nice to convert it into a submodule...
