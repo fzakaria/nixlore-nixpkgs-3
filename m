@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "teh" <teh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] souper: 2017-01-05 -> 2017-03-07
-Date: Wed, 15 Mar 2017 12:39:57 +0000
-Message-ID: <22971.c286729321@nixpkgs.nixlore.dev>
-In-Reply-To: <22971@nixpkgs.nixlore.dev>
-References: <22971@nixpkgs.nixlore.dev>
+Subject: Re: Use EnvironmentFile when passing environment into systemd services
+Date: Wed, 15 Mar 2017 13:02:22 +0000
+Message-ID: <22829.c286734374@nixpkgs.nixlore.dev>
+In-Reply-To: <22829@nixpkgs.nixlore.dev>
+References: <22829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22971#issuecomment-286729321
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22829#issuecomment-286734374
+X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now with 100% less time-travelling.
+@copumpkin - can I hand this to you? My solution works but I don't need this urgently, I was trying to help with 17.03.
