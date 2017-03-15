@@ -1,36 +1,19 @@
-From: "Nick Novitski" <nicknovitski@gmail.com>
+From: "4e6" <4e6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entr: upgrade to 3.7
-Date: Wed, 15 Mar 2017 04:24:39 +0000
-Message-ID: <23908.patch.d546966d7db7@nixpkgs.nixlore.dev>
-In-Reply-To: <23908@nixpkgs.nixlore.dev>
-References: <23908@nixpkgs.nixlore.dev>
+Subject: Re: rq: build error when checking hashes
+Date: Wed, 15 Mar 2017 04:34:59 +0000
+Message-ID: <23899.c286638703@nixpkgs.nixlore.dev>
+In-Reply-To: <23899@nixpkgs.nixlore.dev>
+References: <23899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23908/commits/d546966d7db702c458e75b4ebab2ef2512bd2411
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23899#issuecomment-286638703
+X-GitHub-Login: 4e6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/entr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Oh, I see, I totally missed that. 
 
-diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
-index 8ba92990b536..a68e2be6aebe 100644
---- a/pkgs/tools/misc/entr/default.nix
-+++ b/pkgs/tools/misc/entr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "entr-${version}";
--  version = "3.6";
-+  version = "3.7";
- 
-   src = fetchurl {
-     url = "http://entrproject.org/code/${name}.tar.gz";
--    sha256 = "1sy81np6kgmq04kfn2ckf4fp7jcf5d1963shgmapx3al3kc4c9x4";
-+    sha256 = "0bx2ivx9hwixjwmk7aqlx20mwmn3cvryppnmc285d7byiw6dbvwl";
-   };
- 
-   postPatch = ''
+When the hashes are fixed, it fails later during v8-rs compilation. I also tried to bump version but wasn't able to get Cargo dependencies right.
+
+Since the package is marked broken, it's not an issue anymore.
