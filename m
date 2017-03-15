@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.zeep: init at 1.1.0
-Date: Wed, 15 Mar 2017 20:53:53 +0000
-Message-ID: <23934.c286875731@nixpkgs.nixlore.dev>
-In-Reply-To: <23934@nixpkgs.nixlore.dev>
-References: <23934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdap: 3.15.1 -> 3.18.3
+Date: Wed, 15 Mar 2017 20:56:21 +0000
+Message-ID: <23935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23934#issuecomment-286875731
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23935
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23935
+base-commit: c8ddac7c767b9d9fe1e5fcea5062a08c4c7a96b4
