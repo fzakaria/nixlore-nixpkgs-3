@@ -1,22 +1,15 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cligh : init at 0.3, pyGithub : init at 1.32, python-jose : init at 1.3.2
-Date: Wed, 15 Mar 2017 13:52:46 +0000
-Message-ID: <23914.rc106169331@nixpkgs.nixlore.dev>
-In-Reply-To: <23914.rc106139393@nixpkgs.nixlore.dev>
-References: <23914@nixpkgs.nixlore.dev> <23914.rc106139393@nixpkgs.nixlore.dev>
+Subject: Re: rq: build error when checking hashes
+Date: Wed, 15 Mar 2017 13:52:57 +0000
+Message-ID: <23899.c286747453@nixpkgs.nixlore.dev>
+In-Reply-To: <23899@nixpkgs.nixlore.dev>
+References: <23899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23914#discussion_r106169331
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23899#issuecomment-286747453
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/github/cligh/default.nix b/pkgs/development/tools/github/cligh/default.nix
-> @@ -0,0 +1,31 @@
-> +{ stdenv, fetchurl, pythonPackages }:
-> +
-> +with pythonPackages;
-> +buildPythonPackage rec {
-
-OK, done :)
+Yeah feel free to fix it but yeah, it's probably not straight-forward :)
