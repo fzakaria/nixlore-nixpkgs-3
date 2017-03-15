@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zero Hydra Failures for 17.03
-Date: Wed, 15 Mar 2017 15:56:32 +0000
-Message-ID: <23253.c286787800@nixpkgs.nixlore.dev>
-In-Reply-To: <23253@nixpkgs.nixlore.dev>
-References: <23253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: Adding a derivation for the 1.8 Go compiler
+Date: Wed, 15 Mar 2017 17:06:41 +0000
+Message-ID: <23122.c286811155@nixpkgs.nixlore.dev>
+In-Reply-To: <23122@nixpkgs.nixlore.dev>
+References: <23122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23253#issuecomment-286787800
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23122#issuecomment-286811155
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#23511 should fix blink once merged.
+@ixmatus I figured it out, and I'll push a fix soon. See https://github.com/golang/go/commit/91563ced5897faf729a34be7081568efcfedda31 for details 😄 
+
+luckily for us, the patch actually applies to older versions of Go as well, so the change to nixpkgs is pretty easy.
