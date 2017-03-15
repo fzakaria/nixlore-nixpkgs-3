@@ -1,34 +1,36 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libextractor: 1.2 -> 1.3
-Date: Wed, 15 Mar 2017 23:19:49 +0000
-Message-ID: <23941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libextractor: 1.2 -> 1.3
+Date: Wed, 15 Mar 2017 23:19:50 +0000
+Message-ID: <23941.patch.a89e9e999b7d@nixpkgs.nixlore.dev>
+In-Reply-To: <23941@nixpkgs.nixlore.dev>
+References: <23941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23941/commits/a89e9e999b7d88f3e08e4c70cb31beac712068ba
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libextractor/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23941
-base-commit: a8f269d014dde1eb60d81d0153602a204f95ff28
+diff --git a/pkgs/development/libraries/libextractor/default.nix b/pkgs/development/libraries/libextractor/default.nix
+index 6f1981d0ece7..0f21180f691c 100644
+--- a/pkgs/development/libraries/libextractor/default.nix
++++ b/pkgs/development/libraries/libextractor/default.nix
+@@ -7,11 +7,11 @@ assert gtkSupport -> glib != null && gtk3 != null;
+ assert videoSupport -> ffmpeg != null && libmpeg2 != null;
+ 
+ stdenv.mkDerivation rec {
+-  name = "libextractor-1.2";
++  name = "libextractor-1.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/libextractor/${name}.tar.gz";
+-    sha256 = "1n7z6s5ils6xmf6b0z1xda41maxj94c1n6wlyyxmacs5lrkh2a96";
++    sha256 = "0zvv7wd011npcx7yphw9bpgivyxz6mlp87a57n96nv85k96dd2l6";
+   };
+ 
+   preConfigure =
