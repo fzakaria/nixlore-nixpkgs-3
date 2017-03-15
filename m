@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.parsedatetime: 2.1 -> 2.3 (fixes certbot)
-Date: Wed, 15 Mar 2017 07:56:37 +0000
-Message-ID: <23746.closed.1489564597@nixpkgs.nixlore.dev>
-In-Reply-To: <23746@nixpkgs.nixlore.dev>
-References: <23746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entr: upgrade to 3.7
+Date: Wed, 15 Mar 2017 08:06:27 +0000
+Message-ID: <23908.merged.1489565187@nixpkgs.nixlore.dev>
+In-Reply-To: <23908@nixpkgs.nixlore.dev>
+References: <23908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23746
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23908
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 19cb65206f22dc90388667822f91b3a5892c97c2.
