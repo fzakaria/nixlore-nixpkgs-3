@@ -1,46 +1,17 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] icu: fix crash in firefox
-Date: Wed, 15 Mar 2017 11:50:43 +0000
-Message-ID: <23917.patch.1ea6860cc735@nixpkgs.nixlore.dev>
-In-Reply-To: <23917@nixpkgs.nixlore.dev>
-References: <23917@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_=C2=ABNightly_52.0=C2=BB_as_provided_by_the_`firefox`_packa?= =?utf-8?q?ge_crashes_on_master?=
+Date: Wed, 15 Mar 2017 11:52:01 +0000
+Message-ID: <23857.c286719735@nixpkgs.nixlore.dev>
+In-Reply-To: <23857@nixpkgs.nixlore.dev>
+References: <23857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23917/commits/1ea6860cc7352ad739c5a4ac2244c5895a60a21b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23857#issuecomment-286719735
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #23857
----
- pkgs/development/libraries/icu/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+@vcunat https://github.com/NixOS/nixpkgs/pull/23917
 
-diff --git a/pkgs/development/libraries/icu/default.nix b/pkgs/development/libraries/icu/default.nix
-index 1508f05db8b6..ea0919caa31f 100644
---- a/pkgs/development/libraries/icu/default.nix
-+++ b/pkgs/development/libraries/icu/default.nix
-@@ -3,6 +3,14 @@
- let
-   pname = "icu4c";
-   version = "58.2";
-+
-+  # this patch should no longer be needed in 58.3
-+  # https://bugs.gentoo.org/show_bug.cgi?id=599142#c14
-+  keywordFix = fetchurl {
-+    url = "http://bugs.icu-project.org/trac/changeset/39484?format=diff";
-+    name = "icu-changeset-39484.diff";
-+    sha256 = "0hxhpgydalyxacaaxlmaddc1sjwh65rsnpmg0j414mnblq74vmm8";
-+  };
- in
- stdenv.mkDerivation ({
-   name = pname + "-" + version;
-@@ -32,6 +40,7 @@ stdenv.mkDerivation ({
-   '';
-   postPatch = ''
-     popd
-+    patch -p4 < ${keywordFix}
-   '';
- 
-   patches = [
+This also has a fix for `debugBuild=true` in firefox.  If you run a debug build, do you get a similar call-stack to the one I posted?
