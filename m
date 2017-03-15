@@ -1,15 +1,15 @@
-From: "alexozer" <alexozer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Run NixOS inside LXC container on Ubuntu 14.04 as host
-Date: Sun, 05 Mar 2017 16:55:57 +0000
-Message-ID: <9735.c284242999@nixpkgs.nixlore.dev>
-In-Reply-To: <9735@nixpkgs.nixlore.dev>
-References: <9735@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox and VLC segfaults related to QT_PLUGIN_PATH
+Date: Wed, 15 Mar 2017 08:14:03 +0000
+Message-ID: <9732.c286669981@nixpkgs.nixlore.dev>
+In-Reply-To: <9732@nixpkgs.nixlore.dev>
+References: <9732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9735#issuecomment-284242999
-X-GitHub-Login: alexozer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9732#issuecomment-286669981
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexander255 Adding the entry to fstab (rather than the lxc config) seems to fix everything for me, thanks! (Although maybe I did something wrong before and adding to lxc config would work...)
+@ttuegel what is the state of this?
