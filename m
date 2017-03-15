@@ -1,15 +1,22 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jhhuh" <jhhuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.pycassa: init at 1.11.2
-Date: Wed, 15 Mar 2017 13:52:31 +0000
-Message-ID: <23920.c286747329@nixpkgs.nixlore.dev>
-In-Reply-To: <23920@nixpkgs.nixlore.dev>
-References: <23920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cligh : init at 0.3, pyGithub : init at 1.32, python-jose : init at 1.3.2
+Date: Wed, 15 Mar 2017 13:52:46 +0000
+Message-ID: <23914.rc106169331@nixpkgs.nixlore.dev>
+In-Reply-To: <23914.rc106139393@nixpkgs.nixlore.dev>
+References: <23914@nixpkgs.nixlore.dev> <23914.rc106139393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23920#issuecomment-286747329
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23914#discussion_r106169331
+X-GitHub-Login: jhhuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bjornfor, @peti and @FRidh to be potential reviewers.
+> diff --git a/pkgs/development/tools/github/cligh/default.nix b/pkgs/development/tools/github/cligh/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchurl, pythonPackages }:
+> +
+> +with pythonPackages;
+> +buildPythonPackage rec {
+
+OK, done :)
