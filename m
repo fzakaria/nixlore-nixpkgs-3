@@ -1,21 +1,15 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Request: tmpOnTmpfs size option
-Date: Wed, 15 Mar 2017 10:15:57 +0000
-Message-ID: <23912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vulnix: init at 1.2.2
+Date: Wed, 15 Mar 2017 10:18:33 +0000
+Message-ID: <23863.c286699350@nixpkgs.nixlore.dev>
+In-Reply-To: <23863@nixpkgs.nixlore.dev>
+References: <23863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23912
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23863#issuecomment-286699350
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`boot.tmpOnTmpfs` defaults to the tmpfs defaults: 50% of RAM.
-What do you think about making it configurable? tmpfs has no real overhead when not used and just like normal memory, it can be swapped out if memory gets tight.
-
-### Motivation:
-I have a hp microserver n40l with 8GB RAM and i can't rebuild the linux kernel with `nixos-rebuild boot -j 1 -I nixpkgs=$HOME/nixpkgs`, as my /tmp fills up even though i have a bit of RAM left.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23912
+I replaced most new python packages by packages already present in nixpkgs. Since tests are executed by vulnix, this should be a safe operation. ZODB in nixpkgs can be also upgraded, but I have not done this so far.
