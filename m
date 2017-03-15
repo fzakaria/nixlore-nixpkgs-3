@@ -1,27 +1,33 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cligh : init at 0.3, pyGithub : init at 1.32, python-jose : init at 1.3.2
-Date: Wed, 15 Mar 2017 13:56:59 +0000
-Message-ID: <23914.rc106170373@nixpkgs.nixlore.dev>
-In-Reply-To: <23914.rc106139461@nixpkgs.nixlore.dev>
-References: <23914@nixpkgs.nixlore.dev> <23914.rc106139461@nixpkgs.nixlore.dev>
+Subject: cannot coerce a set to a string at nixos/modules/system/boot/systemd-lib.nix:65:8
+Date: Wed, 15 Mar 2017 13:59:21 +0000
+Message-ID: <23921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23914#discussion_r106170373
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23921
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/github/cligh/default.nix b/pkgs/development/tools/github/cligh/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +buildPythonPackage rec {
-> +  name = "cligh-${version}";
-> +  version = "0.3";
-> +  
-> +  namePrefix = "";
-> + 
-> +  src = fetchurl {
-> +    url = "https://github.com/CMB/cligh/archive/v${version}.tar.gz";
+## Issue description
+Got error:
+```
+cannot coerce a set to a string at .../nixos/modules/system/boot/systemd-lib.nix:65:8
+```
+when trying to override `serviceConfig.Type` attribute:
+```
+systemd.services.tomcat.serviceConfig.Type = lib.mkForce "forking";
+```
+Inspecting source shows that some warning occured and warning generation crashed.
+Inspecting the warning shows that ` "Systemd ${group} field ${name} cannot have value ${attr.${name}}.";`
+But `"forking"` is a normal service type.
 
-OK. I changed it to fetchFromGiHub. I thought the release archive versions may have different contents so fetchurl was used, but now I see their release archives seem to have the same content as in the git repos.
+Looks like `mkForce` cannot be used here, which is very unintuitive.
+
+## Technical details
+
+* System: 17.03, was on 16.09 and 16.03 too
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23921
