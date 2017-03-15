@@ -1,17 +1,17 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "HeeL" <HeeL@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackage.firebase-tools: init at 3.9.1
-Date: Wed, 15 Mar 2017 20:48:06 +0000
-Message-ID: <23931.c286874105@nixpkgs.nixlore.dev>
-In-Reply-To: <23931@nixpkgs.nixlore.dev>
-References: <23931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add package sbt version 0.12.4
+Date: Wed, 15 Mar 2017 20:50:51 +0000
+Message-ID: <23933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23931#issuecomment-286874105
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23933
+X-GitHub-Login: HeeL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I should probably note that I am completely new to all this nodejs business (both nix-related and in general). I’m a little bit worried that this commit also updates lots of other packages and I don’t know how bad that is, but, well, I followed the README.
+This PR adds an older stable version of sbt, because starting from sbt 0.13 it depends on jdk8
 
-Speaking about firebase-tools, I verified that it properly communicates with the server, lists projects and successfully deployed my website.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23933
+base-commit: c8ddac7c767b9d9fe1e5fcea5062a08c4c7a96b4
