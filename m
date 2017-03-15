@@ -1,25 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: build error with hardware.bumblebee.driver = "nouveau";
-Date: Wed, 15 Mar 2017 22:06:09 +0000
-Message-ID: <23628.c286894693@nixpkgs.nixlore.dev>
-In-Reply-To: <23628@nixpkgs.nixlore.dev>
-References: <23628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redo-sh: init at 1.2.6
+Date: Wed, 15 Mar 2017 22:39:28 +0000
+Message-ID: <23726.rc106300583@nixpkgs.nixlore.dev>
+In-Reply-To: <23726.patch.f3bf3a431829@nixpkgs.nixlore.dev>
+References: <23726@nixpkgs.nixlore.dev> <23726.patch.f3bf3a431829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23628#issuecomment-286894693
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23726#discussion_r106300583
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can checkout your own nixpkgs tree:
+> diff --git a/pkgs/development/tools/build-managers/redo-sh/default.nix b/pkgs/development/tools/build-managers/redo-sh/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  sourceRoot = ".";
+> +  installPhase = ''
+> +    mkdir -p "$out/share"
+> +    mv man "$out/share"
+> +    mv bin "$out"
+> +    for p in $out/bin/*; do
+> +      wrapProgram "$p" --set PATH '$PATH:'"$out/bin"
 
-```
-$ git clone git://github.com/nixpkgs/nixpkgs
-$ cd nixpkgs
-$ git remote add channels git://github.com/nixpkgs/nixpkgs-channels
-$ git fetch channels
-$ git checkout nixos-unstable # or nixos-17.03
-$ git cherry-pick f36b72107c57f5a5c7cbd3a8f9cb63f5f0231e76
-# nixos-rebuild switch -I nixpkgs=$PWD
-```
+This can use `--suffix PATH : "$out/bin"`.
