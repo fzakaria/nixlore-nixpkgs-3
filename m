@@ -1,15 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot coerce a set to a string at nixos/modules/system/boot/systemd-lib.nix:65:8
-Date: Wed, 15 Mar 2017 14:30:57 +0000
-Message-ID: <23921.c286759279@nixpkgs.nixlore.dev>
-In-Reply-To: <23921@nixpkgs.nixlore.dev>
-References: <23921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mytetra: init at 1.42.2
+Date: Wed, 15 Mar 2017 14:44:23 +0000
+Message-ID: <23922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23921#issuecomment-286759279
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing this is because `serviceConfig` isn't a submodule in the current systemd module, which prevents us from using module-like machinery like `mkForce` in it (as well as not giving us merge behavior and other niceties). Would be nice to convert it into a submodule...
+###### Motivation for this change
+
+Add notes manager
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23922
+base-commit: 54aff5c3a72578c99ba767ecc6ff35ecdaa0e0e2
