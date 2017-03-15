@@ -1,15 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
-Date: Wed, 15 Mar 2017 21:16:05 +0000
-Message-ID: <23851.merged.1489612565@nixpkgs.nixlore.dev>
-In-Reply-To: <23851@nixpkgs.nixlore.dev>
-References: <23851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdc1394: 2.2.3 -> 2.2.5
+Date: Wed, 15 Mar 2017 21:16:22 +0000
+Message-ID: <23937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23937
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as da6619cffed4aae4da168a11ae46473ad397b07e.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23937
+base-commit: c8ddac7c767b9d9fe1e5fcea5062a08c4c7a96b4
