@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: statically linked GHC libraries on darwin still depend on haskell libraries
-Date: Wed, 15 Mar 2017 15:12:19 +0000
-Message-ID: <21200.c286772855@nixpkgs.nixlore.dev>
-In-Reply-To: <21200@nixpkgs.nixlore.dev>
-References: <21200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zdoom: Fix typo from 1cc9d9ef2ce80dee5c8f2ef9f8ae20ae76337d73
+Date: Wed, 15 Mar 2017 19:23:57 +0000
+Message-ID: <21254.c286851942@nixpkgs.nixlore.dev>
+In-Reply-To: <21254@nixpkgs.nixlore.dev>
+References: <21254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21200#issuecomment-286772855
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21254#issuecomment-286851942
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I doubt it. I'd just use that new utility function to strip all references to OSXPrivateSDK for now and file an issue that it's being used. Is that the last big part of the closure? I'll need to track down where and how it appeared.
+https://github.com/hercules-ci/hercules I hope will save the day, with sufficient build compute capacity. I see no solution build making sure everything in each (merge) commit builds before bumping the master ref.
