@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcouchbase: 2.5.2 -> 2.7.2
-Date: Wed, 15 Mar 2017 20:42:02 +0000
-Message-ID: <23932.c286872262@nixpkgs.nixlore.dev>
-In-Reply-To: <23932@nixpkgs.nixlore.dev>
-References: <23932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ripgrep: 0.4.0 -> 0.5.0
+Date: Wed, 15 Mar 2017 20:42:16 +0000
+Message-ID: <23864.r27192747@nixpkgs.nixlore.dev>
+In-Reply-To: <23864@nixpkgs.nixlore.dev>
+References: <23864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23932#issuecomment-286872262
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23864#pullrequestreview-27192747
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @pSub to be a potential reviewer.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
