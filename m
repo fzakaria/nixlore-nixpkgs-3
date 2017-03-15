@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: createHome does not set permissions
-Date: Wed, 15 Mar 2017 09:13:21 +0000
-Message-ID: <23619.c286682905@nixpkgs.nixlore.dev>
-In-Reply-To: <23619@nixpkgs.nixlore.dev>
-References: <23619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: Move catch_conflicts.py into subdirectory
+Date: Wed, 15 Mar 2017 09:46:09 +0000
+Message-ID: <23600.c286691386@nixpkgs.nixlore.dev>
+In-Reply-To: <23600@nixpkgs.nixlore.dev>
+References: <23600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23619#issuecomment-286682905
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23600#issuecomment-286691386
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I also backported it to 16.09. Sorry for not mentioning. ;)
+Since this is flagged as a mass rebuild, does it need special treatment in any way?
