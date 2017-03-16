@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iso-codes: 3.56 -> 3.74
-Date: Thu, 16 Mar 2017 19:20:59 +0000
-Message-ID: <23877.merged.1489692059@nixpkgs.nixlore.dev>
-In-Reply-To: <23877@nixpkgs.nixlore.dev>
-References: <23877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sublime3: 3114 -> 3126
+Date: Thu, 16 Mar 2017 19:21:18 +0000
+Message-ID: <23913.rc106508953@nixpkgs.nixlore.dev>
+In-Reply-To: <23913.patch.59282e158af7@nixpkgs.nixlore.dev>
+References: <23913@nixpkgs.nixlore.dev> <23913.patch.59282e158af7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23877
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23913#discussion_r106508953
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7967c4aacf56188181f1990451295cd6a5a97677.
+> diff --git a/pkgs/applications/editors/sublime3/default.nix b/pkgs/applications/editors/sublime3/default.nix
+> @@ -66,6 +66,7 @@ in stdenv.mkDerivation {
+>    phases = [ "installPhase" ];
+>    installPhase = ''
+>      mkdir -p $out/bin
+> +    ln -s ${sublime}/sublime_text $out/bin/subl
+
+Why?
