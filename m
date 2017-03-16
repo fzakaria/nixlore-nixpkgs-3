@@ -1,13 +1,13 @@
-From: "jagajaga" <jagajaga@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sublime3: 3114 -> 3126
-Date: Thu, 16 Mar 2017 19:21:18 +0000
-Message-ID: <23913.rc106508953@nixpkgs.nixlore.dev>
-In-Reply-To: <23913.patch.59282e158af7@nixpkgs.nixlore.dev>
-References: <23913@nixpkgs.nixlore.dev> <23913.patch.59282e158af7@nixpkgs.nixlore.dev>
+Date: Thu, 16 Mar 2017 19:42:38 +0000
+Message-ID: <23913.rc106513435@nixpkgs.nixlore.dev>
+In-Reply-To: <23913.rc106508953@nixpkgs.nixlore.dev>
+References: <23913@nixpkgs.nixlore.dev> <23913.rc106508953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23913#discussion_r106508953
-X-GitHub-Login: jagajaga
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23913#discussion_r106513435
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      mkdir -p $out/bin
 > +    ln -s ${sublime}/sublime_text $out/bin/subl
 
-Why?
+This is a common alias also found in other upstream packages (Mac OS X).
