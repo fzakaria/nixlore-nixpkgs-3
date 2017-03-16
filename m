@@ -1,15 +1,15 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unclutter-xfixes does not work on boot
-Date: Tue, 14 Mar 2017 15:24:12 +0000
-Message-ID: <23491.c286456190@nixpkgs.nixlore.dev>
-In-Reply-To: <23491@nixpkgs.nixlore.dev>
-References: <23491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quote paths in makeWrapper
+Date: Thu, 16 Mar 2017 14:16:35 +0000
+Message-ID: <23511.merged.1489673795@nixpkgs.nixlore.dev>
+In-Reply-To: <23511@nixpkgs.nixlore.dev>
+References: <23511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23491#issuecomment-286456190
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23511
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this works.
+Merged into staging as 7ff6eec5fd80ece0d634f1353c96f6ba4fb11ec6.
