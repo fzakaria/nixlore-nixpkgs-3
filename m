@@ -1,36 +1,51 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libgudev: 230 -> 231
-Date: Thu, 16 Mar 2017 22:00:24 +0000
-Message-ID: <23965@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libgudev: 230 -> 231
+Date: Thu, 16 Mar 2017 22:00:25 +0000
+Message-ID: <23965.patch.20d8dfdca102@nixpkgs.nixlore.dev>
+In-Reply-To: <23965@nixpkgs.nixlore.dev>
+References: <23965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23965/commits/20d8dfdca1023c4df437bfb59768008da9a9ea8f
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-Update 
-
-work in progress
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgudev/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23965
-base-commit: 9b049849bfc385604f240157e129f7a8e3530d7f
+diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+index e751c6ee6c04..4407a5e611af 100644
+--- a/pkgs/development/libraries/libgudev/default.nix
++++ b/pkgs/development/libraries/libgudev/default.nix
+@@ -1,21 +1,20 @@
+-{ lib, stdenv, fetchurl, pkgconfig, udev, glib }:
+-
+-let version = "230"; in
++{ stdenv, fetchurl, pkgconfig, udev, glib }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libgudev-${version}";
++  version = "231";
+ 
+   src = fetchurl {
+     url = "https://download.gnome.org/sources/libgudev/${version}/${name}.tar.xz";
+-    sha256 = "a2e77faced0c66d7498403adefcc0707105e03db71a2b2abd620025b86347c18";
++    sha256 = "15iz0qp57qy5pjrblsn36l0chlncqggqsg8h8i8c71499afzj7iv";
+   };
+ 
+   buildInputs = [ pkgconfig udev glib ];
+ 
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = https://wiki.gnome.org/Projects/libgudev;
+-    maintainers = [ lib.maintainers.eelco ];
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.lgpl2Plus;
++    maintainers = [ maintainers.eelco ];
++    platforms = platforms.linux;
++    license = licenses.lgpl2Plus;
+   };
+ }
