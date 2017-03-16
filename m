@@ -1,53 +1,31 @@
-From: "regellosigkeitsaxiom" <regellosigkeitsaxiom@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal-install: missing libgmp.so
-Date: Thu, 16 Mar 2017 16:18:22 +0000
-Message-ID: <23953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdfpc, libgee_0_8: Add darwin support
+Date: Thu, 16 Mar 2017 16:22:57 +0000
+Message-ID: <23954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23953
-X-GitHub-Login: regellosigkeitsaxiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23954
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-$ cabal --version
+###### Things done
 
-cabal: error while loading shared libraries: libgmp.so.10: cannot open shared object file: No such file or directory
-```
-### Steps to reproduce
-```
-$ nix-env -i cabal-install
-
-$ cabal --version
-```
-## Technical details
-```
-
-$ nix-env -q | grep cabal-install
-
-cabal-install-1.24.0.2
-
-```
-* System:
-```
-$ nixos-version
-
-17.09pre102667.2839b10 (Hummingbird)
-```
-* Nix version:
-```
-$ nix-env --version
-
-nix-env (Nix) 1.11.7
-```
-* Nixpkgs version:
-```
-$ nix-instantiate --eval -E '(import <nixpkgs> {}).lib.nixpkgsVersion'
-
-"17.09pre102667.2839b10"
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23953
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23954
+base-commit: 14315cf4f59daf6efde281ac2be2e27602d39b41
