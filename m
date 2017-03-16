@@ -1,15 +1,16 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "scealiontach" <scealiontach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfpc, libgee_0_8: Add darwin support
-Date: Thu, 16 Mar 2017 22:04:29 +0000
-Message-ID: <23954.c287205148@nixpkgs.nixlore.dev>
-In-Reply-To: <23954@nixpkgs.nixlore.dev>
-References: <23954@nixpkgs.nixlore.dev>
+Subject: dockerTools always copies closure content to root of image
+Date: Thu, 16 Mar 2017 22:05:43 +0000
+Message-ID: <23966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23954#issuecomment-287205148
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23966
+X-GitHub-Login: scealiontach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found it in [`all-packages.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L8200) as `libgee_0_8`.
+Currently, dockerTools ends up copying the contents of the derivations to the root of the docker container.  While broadly I agree this is a good thing, it isn't always appropriate.  For example using the wordpress package.  You end up with a pile of php and other stuff in the root of the container. That might lead one to think the next thing to do would be to point the document root of some server to the root of the container - which would be a bad thing, since you have, proc, dev, sys etc from there down.  Seems to me that we should be able to at minimum specify derivations which we do not want copied to the root, leaving just the closure under /nix/store.  Even better might be to be able to specify destination to copy derivation to other than root for some subset of derivations.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/23966
