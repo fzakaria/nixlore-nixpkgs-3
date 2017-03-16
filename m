@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: 4.3.1 -> 4.5.0
-Date: Thu, 16 Mar 2017 10:04:01 +0000
-Message-ID: <23943.rc106378073@nixpkgs.nixlore.dev>
-In-Reply-To: <23943.rc106347848@nixpkgs.nixlore.dev>
-References: <23943@nixpkgs.nixlore.dev> <23943.rc106347848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: init at 0.5.0
+Date: Thu, 16 Mar 2017 10:24:46 +0000
+Message-ID: <23942.rc106382230@nixpkgs.nixlore.dev>
+In-Reply-To: <23942.patch.2a65628826d2@nixpkgs.nixlore.dev>
+References: <23942@nixpkgs.nixlore.dev> <23942.patch.2a65628826d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23943#discussion_r106378073
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23942#discussion_r106382230
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-> @@ -2,18 +2,25 @@
+> diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
->  
->    # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
->    # then stops downstream builds (mariadb in particular) from detecting it. This
->    # option should remove the prefix and give us a working jemalloc.
->    configureFlags = stdenv.lib.optional stdenv.isDarwin "--with-jemalloc-prefix=";
->  
-> +  preInstall = ''
-> +    substituteInPlace bin/jeprof --replace '#! /usr/bin/env perl' '#!/run/current-system/sw/bin/perl'
+> +  src = fetchFromGitHub {
+> +    owner = "restic";
+> +    repo = "restic";
+> +    rev = "v${version}";
+> +    sha256 = "0dj6zg4b00pwgs6nj7w5s0jxm6cfavd9kdcq0z4spypwdf211cgl";
+> +  };
+> +
+> +  buildPhase = ''
 
-these shebangs are patched automatically if perl is in buildInputs.
+Did you tried to build it without default `buildPhase`/`installPhase`? It doesn't look like it needs custom ones.
