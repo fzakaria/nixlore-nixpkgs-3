@@ -1,17 +1,22 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "h2horn" <h2horn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cal --color doesn't show any colours
-Date: Tue, 07 Mar 2017 06:07:20 +0000
-Message-ID: <15616.c284631024@nixpkgs.nixlore.dev>
-In-Reply-To: <15616@nixpkgs.nixlore.dev>
-References: <15616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Seafile: service and refactor
+Date: Thu, 16 Mar 2017 08:41:52 +0000
+Message-ID: <15900.c286991773@nixpkgs.nixlore.dev>
+In-Reply-To: <15900@nixpkgs.nixlore.dev>
+References: <15900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15616#issuecomment-284631024
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15900#issuecomment-286991773
+X-GitHub-Login: h2horn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the problem is that utillinux is installed by default and lacks all curses support
+@uwap Hey, i'm not running seafile at the moment, so won't work on this anytime soon.
+I would however merge pull requests and help with improvements, so feel free to help.
 
-what you want is utillinuxCurses, but installing that causes collision warnings everywhere, and overriding will probably lead to a mass-rebuild
+@kampfschlaefer Thanks for the module test
+
+So open issues are:
+* update to current version of seafile
+* split python packages into seperate commits
