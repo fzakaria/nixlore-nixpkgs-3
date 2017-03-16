@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: darwin: scdaemon built with gnupg21 crashes on startup
-Date: Wed, 15 Mar 2017 19:41:33 +0000
-Message-ID: <20484.c286856252@nixpkgs.nixlore.dev>
+Date: Thu, 16 Mar 2017 08:34:20 +0000
+Message-ID: <20484.c286990181@nixpkgs.nixlore.dev>
 In-Reply-To: <20484@nixpkgs.nixlore.dev>
 References: <20484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20484#issuecomment-286856252
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20484#issuecomment-286990181
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only tested it on a machine without xcode so that was without pinentry, but I'm pretty sure `libusb1` was the problem.
+@matthewbauer & @LnL7 i am using gnupg with scdaemon 2.1.19 and pinentry-mac-0.9.4 from nixpkgs/master. It works like a charm without `DYLD_FRAMEWORK_PATH`.
