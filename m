@@ -1,27 +1,39 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] renderdoc: init at version 0.34pre
-Date: Thu, 16 Mar 2017 23:17:12 +0000
-Message-ID: <23769.rc106553853@nixpkgs.nixlore.dev>
-In-Reply-To: <23769.patch.17a6c1bc14b2@nixpkgs.nixlore.dev>
-References: <23769@nixpkgs.nixlore.dev> <23769.patch.17a6c1bc14b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inspectrum: 20160403 -> 20170218
+Date: Thu, 16 Mar 2017 23:37:27 +0000
+Message-ID: <23903.rc106556472@nixpkgs.nixlore.dev>
+In-Reply-To: <23903.rc106498916@nixpkgs.nixlore.dev>
+References: <23903@nixpkgs.nixlore.dev> <23903.rc106498916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23769#discussion_r106553853
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23903#discussion_r106556472
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
-> @@ -0,0 +1,54 @@
+> diff --git a/pkgs/development/libraries/liquid-dsp/default.nix b/pkgs/development/libraries/liquid-dsp/default.nix
+> @@ -0,0 +1,23 @@
 > [...]
-> +    ln -s $out/bin/.bin/renderdoccmd $out/bin/renderdoccmd
-> +    wrapProgram $out/bin/renderdoccmd --suffix LD_LIBRARY_PATH : $out/lib --suffix LD_LIBRARY_PATH : ${vulkan-loader}/lib
-> +  '';
-> +  enableParallelBuilding = true;
+> +stdenv.mkDerivation rec {
+> +  name = "liquid-dsp-${version}";
+> +  version = "20170307";
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "A single-frame graphics debugger";
-> +    homepage = "https://renderdoc.org/";
+> +  src = fetchFromGitHub {
+> +    owner = "jgaeddert";
+> +    repo = "liquid-dsp";
+> +    rev = "8c1978fa4f5662b8849fe712be716958f29cec0e";
 
-Can remove the quotes around url
+v1.3.0 fails to compile:
+
+```
+/nix/store/ndqahbwrnabiaszk0s8cblhgwhid5kn0-gcc-5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0/include/pmmintrin.h:50:1: error: inlining failed in call to always_inline '_mm_addsub_ps': target specific option mismatch
+ _mm_addsub_ps (__m128 __X, __m128 __Y)
+ ^
+src/dotprod/src/dotprod_cccf.mmx.c:255:11: error: called from here
+         s = _mm_addsub_ps( ci, cq );
+           ^
+In file included from src/dotprod/src/dotprod_cccf.mmx.c:49:0:
+```
+
+This seems to be fixed in the version I referenced.
