@@ -1,84 +1,105 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] irker: init at 2017-02-12
-Date: Thu, 16 Mar 2017 21:39:27 +0000
-Message-ID: <23963.patch.f9f15fff56c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] irkerd service: init
+Date: Thu, 16 Mar 2017 21:39:28 +0000
+Message-ID: <23963.patch.2807d75dca31@nixpkgs.nixlore.dev>
 In-Reply-To: <23963@nixpkgs.nixlore.dev>
 References: <23963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23963/commits/f9f15fff56c669282b3e19eb4f471765e0ca6e7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23963/commits/2807d75dca3121992a7857254727ce91228bc80e
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/irker/default.nix  | 45 +++++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/servers/irker/default.nix
+ nixos/modules/module-list.nix          |  1 +
+ nixos/modules/services/misc/irkerd.nix | 67 ++++++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 nixos/modules/services/misc/irkerd.nix
 
-diff --git a/pkgs/servers/irker/default.nix b/pkgs/servers/irker/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 627807edb900..740344dad369 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -273,6 +273,7 @@
+   ./services/misc/gogs.nix
+   ./services/misc/gpsd.nix
+   #./services/misc/ihaskell.nix
++  ./services/misc/irkerd.nix
+   ./services/misc/leaps.nix
+   ./services/misc/mantisbt.nix
+   ./services/misc/mathics.nix
+diff --git a/nixos/modules/services/misc/irkerd.nix b/nixos/modules/services/misc/irkerd.nix
 new file mode 100644
-index 000000000000..fb5d49849f87
+index 000000000000..993d77ba424c
 --- /dev/null
-+++ b/pkgs/servers/irker/default.nix
-@@ -0,0 +1,45 @@
-+{ stdenv, fetchFromGitLab, python, pkgconfig
-+, xmlto, docbook2x, docbook_xsl, docbook_xml_dtd_412 }:
++++ b/nixos/modules/services/misc/irkerd.nix
+@@ -0,0 +1,67 @@
++{ config, lib, pkgs, ... }:
 +
-+stdenv.mkDerivation rec {
-+  name = "irker-${version}";
-+  version = "2017-02-12";
++with lib;
 +
-+  src = fetchFromGitLab {
-+    owner = "esr";
-+    repo = "irker";
-+    rev = "dc0f65a7846a3922338e72d8c6140053fe914b54";
-+    sha256 = "1hslwqa0gqsnl3l6hd5hxpn0wlachxd51infifhlwhyhd6iwgx8p";
++let
++  cfg = config.services.irkerd;
++  ports = [ 6659 ];
++in
++{
++  options.services.irkerd = {
++    enable = mkOption {
++      description = "Whether to enable irker, an IRC notification daemon.";
++      default = false;
++      type = types.bool;
++    };
++
++    openPorts = mkOption {
++      description = "Open ports in the firewall for irkerd";
++      default = false;
++      type = types.bool;
++    };
++
++    listenAddress = mkOption {
++      default = "localhost";
++      example = "0.0.0.0";
++      type = types.str;
++      description = ''
++        Specifies the bind address on which the irker daemon listens.
++        The default is localhost.
++
++        Irker authors strongly warn about the risks of running this on
++        a publicly accessible interface, so change this with caution.
++      '';
++    };
++
++    nick = mkOption {
++      default = "irker";
++      type = types.str;
++      description = "Nick to use for irker";
++    };
 +  };
 +
-+  nativeBuildInputs = [ pkgconfig xmlto docbook2x ];
++  config = mkIf cfg.enable {
++    systemd.services.irkerd = {
++      description = "Internet Relay Chat (IRC) notification daemon";
++      documentation = [ "man:irkerd(8)" "man:irkerhook(1)" "man:irk(1)" ];
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = "${pkgs.irker}/bin/irkerd -H ${cfg.listenAddress} -n ${cfg.nick}";
++        User = "irkerd";
++      };
++    };
 +
-+  buildInputs = [
-+    python
-+    # Needed for proxy support I believe, which I haven't tested.
-+    # Probably needs to be propagated and some wrapPython magic
-+    # python.pkgs.pysocks
-+  ];
++    environment.systemPackages = [ pkgs.irker ];
 +
-+  preBuild = ''
-+    export XML_CATALOG_FILES='${docbook_xsl}/xml/xsl/docbook/catalog.xml ${docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml'
-+  '';
++    users.users.irkerd = {
++      description = "Irker daemon user";
++      isSystemUser = true;
++      group = "irkerd";
++    };
++    users.groups.irkerd = {};
 +
-+  postPatch = ''
-+    substituteInPlace Makefile \
-+      --replace '-o 0 -g 0' ""
-+  '';
-+
-+  installFlags = [
-+    "prefix=/"
-+    "DESTDIR=$$out"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "IRC client that runs as a daemon accepting notification requests";
-+    homepage = "https://gitlab.com/esr/irker";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ dtzWill ];
-+    platforms = platforms.unix;
++    networking.firewall.allowedTCPPorts = mkIf cfg.openPorts ports;
++    networking.firewall.allowedUDPPorts = mkIf cfg.openPorts ports;
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3d6ab328d22c..c5e24eef3c3e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2383,6 +2383,8 @@ with pkgs;
- 
-   ipxe = callPackage ../tools/misc/ipxe { };
- 
-+  irker = callPackage ../servers/irker { };
-+
-   ised = callPackage ../tools/misc/ised {};
- 
-   isl = isl_0_17;
