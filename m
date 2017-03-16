@@ -1,33 +1,27 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update default.nix
-Date: Thu, 16 Mar 2017 23:04:00 +0000
-Message-ID: <23967.patch.06db15a6cd6a@nixpkgs.nixlore.dev>
-In-Reply-To: <23967@nixpkgs.nixlore.dev>
-References: <23967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] irker: init at 2017-02-12
+Date: Thu, 16 Mar 2017 23:13:41 +0000
+Message-ID: <23963.rc106553419@nixpkgs.nixlore.dev>
+In-Reply-To: <23963.rc106546033@nixpkgs.nixlore.dev>
+References: <23963@nixpkgs.nixlore.dev> <23963.rc106546033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23967/commits/06db15a6cd6a663969887fca3a74211a70a99893
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23963#discussion_r106553419
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/umockdev/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/nixos/modules/services/misc/irkerd.nix b/nixos/modules/services/misc/irkerd.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +      description = "Nick to use for irker";
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.irkerd = {
+> +      description = "Internet Relay Chat (IRC) notification daemon";
+> +      requires = [ "network.target" ];
 
-diff --git a/pkgs/development/libraries/umockdev/default.nix b/pkgs/development/libraries/umockdev/default.nix
-index e4c22c1af5d0..fdf882ce817e 100644
---- a/pkgs/development/libraries/umockdev/default.nix
-+++ b/pkgs/development/libraries/umockdev/default.nix
-@@ -21,10 +21,6 @@ stdenv.mkDerivation rec {
-    sed -i 's|+=|=|g' docs/reference/Makefile.am
-    '';
- 
--  preConfigure = ''
--    #  sed -i 's|gobject-2.0 >= 2.32.0 gio-2.0 >= 2.32.0 gio-unix-2.0 >= 2.32.0)|gobject-2.0 >= 2.32.0, gio-2.0 >= 2.32.0, gio-unix-2.0 >= 2.32.0)|g' configure
--    '';
--
-   meta = with stdenv.lib; {
-     description = "Mock hardware devices for creating unit tests";
-     license = licenses.lgpl2;
+Pulling in `network.target` is likely always redundant for upper-layer service units. Specifying `after` is almost certainly correct, either way (dependency generally doesn't imply ordering).
