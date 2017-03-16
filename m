@@ -1,18 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package MirageOS
-Date: Thu, 16 Mar 2017 16:26:51 +0000
-Message-ID: <23955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcouchbase: 2.5.2 -> 2.7.2
+Date: Thu, 16 Mar 2017 16:34:08 +0000
+Message-ID: <23932.c287115035@nixpkgs.nixlore.dev>
+In-Reply-To: <23932@nixpkgs.nixlore.dev>
+References: <23932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23955
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23932#issuecomment-287115035
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to be able to play with [MirageOS](https://mirage.io/) and we have a decent amount of the underlying OCaml machinery and libraries already packaged. Would be cool to make carefully tailored MirageOS images inside Nix.
-
-cc @maurer @vbgl as OCaml users I know of
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/23955
+I also enabled the tests of this project.
