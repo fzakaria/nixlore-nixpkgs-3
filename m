@@ -1,42 +1,27 @@
-From: "VictorJava" <VictorJava@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gem: 2.6.8 -> 2.6.10
-Date: Thu, 16 Mar 2017 08:43:45 +0000
-Message-ID: <23902.c286992147@nixpkgs.nixlore.dev>
-In-Reply-To: <23902@nixpkgs.nixlore.dev>
-References: <23902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: 4.3.1 -> 4.5.0
+Date: Thu, 16 Mar 2017 10:04:01 +0000
+Message-ID: <23943.rc106378073@nixpkgs.nixlore.dev>
+In-Reply-To: <23943.rc106347848@nixpkgs.nixlore.dev>
+References: <23943@nixpkgs.nixlore.dev> <23943.rc106347848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23902#issuecomment-286992147
-X-GitHub-Login: VictorJava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23943#discussion_r106378073
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still cannot get what is wrong with all this.
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -2,18 +2,25 @@
+> [...]
+>  
+>    # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
+>    # then stops downstream builds (mariadb in particular) from detecting it. This
+>    # option should remove the prefix and give us a working jemalloc.
+>    configureFlags = stdenv.lib.optional stdenv.isDarwin "--with-jemalloc-prefix=";
+>  
+> +  preInstall = ''
+> +    substituteInPlace bin/jeprof --replace '#! /usr/bin/env perl' '#!/run/current-system/sw/bin/perl'
 
-I firstly install gems rainbow and rake explicitly. Then I run bundle install and there is error that rake cannot be found and also that rainbow failed to build.
-
-    An error occurred while installing rainbow (2.2.1), and Bundler cannot continue.
-    Make sure that `gem install rainbow -v '2.2.1'` succeeds before bundling.
-
-Whole stacktrace including ruby and gem version check:
-https://gist.github.com/VictorJava/f2c97a679036d0aec39d1dade561ae1e
-(Script is executed by Jenkins slave with ubuntu 16.04).
-
-My Gemfile:
-
-    source "https://rubygems.org"
-    gem 'fastlane'
-    plugins_path = File.join(File.dirname(__FILE__), 'fastlane', 'Pluginfile')
-    eval(File.read(plugins_path), binding) if File.exist?(plugins_path)
-
-Command are being executed:
-
-    gem install rake
-    gem install rainbow -v '2.2.1'
-    gem install rake
-    bundle install
-    gem install rake
-    bundle exec fastlane install_plugins
-
-(installed explicitly rake several times just to be sure).
+these shebangs are patched automatically if perl is in buildInputs.
