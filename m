@@ -1,27 +1,27 @@
 From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nghttp2: 1.19.0 -> 1.20.0
-Date: Thu, 16 Mar 2017 06:40:44 +0000
-Message-ID: <23944.rc106347740@nixpkgs.nixlore.dev>
-In-Reply-To: <23944.rc106313094@nixpkgs.nixlore.dev>
-References: <23944@nixpkgs.nixlore.dev> <23944.rc106313094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: 4.3.1 -> 4.5.0
+Date: Thu, 16 Mar 2017 06:41:53 +0000
+Message-ID: <23943.rc106347848@nixpkgs.nixlore.dev>
+In-Reply-To: <23943.patch.a4c68ace9cae@nixpkgs.nixlore.dev>
+References: <23943@nixpkgs.nixlore.dev> <23943.patch.a4c68ace9cae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23944#discussion_r106347740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23943#discussion_r106347848
 X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/nghttp2/default.nix b/pkgs/development/libraries/nghttp2/default.nix
-> @@ -17,27 +17,37 @@ with { inherit (stdenv.lib) optional; };
+> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+> @@ -2,18 +2,25 @@
 > [...]
-> +    sha256 = "fb29d0500b194f11680203aed21aafab241063ec1397cc51ab5cc0957341141b";
->    };
 >  
->    outputs = [ "out" "dev" "lib" ];
+>    # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
+>    # then stops downstream builds (mariadb in particular) from detecting it. This
+>    # option should remove the prefix and give us a working jemalloc.
+>    configureFlags = stdenv.lib.optional stdenv.isDarwin "--with-jemalloc-prefix=";
 >  
->    nativeBuildInputs = [ pkgconfig ];
-> -  buildInputs = [ openssl libev zlib libcares ]
-> +  buildInputs = [ openssl libev zlib c-ares systemd.dev ]
+> +  preInstall = ''
+> +    substituteInPlace bin/jeprof --replace '#! /usr/bin/env perl' '#!/run/current-system/sw/bin/perl'
 
-It is probably a good idea to avoid systemd as much as possible, as it is Linux-only.
+Same thing: this won’t work on non-NixOS.
