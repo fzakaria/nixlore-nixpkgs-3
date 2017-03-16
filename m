@@ -1,15 +1,15 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.11.0 -> 0.11.3
-Date: Thu, 16 Mar 2017 15:06:31 +0000
-Message-ID: <23898.c287086656@nixpkgs.nixlore.dev>
-In-Reply-To: <23898@nixpkgs.nixlore.dev>
-References: <23898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emem: 0.2.40 -> 0.2.41
+Date: Thu, 16 Mar 2017 15:18:36 +0000
+Message-ID: <23939.merged.1489677516@nixpkgs.nixlore.dev>
+In-Reply-To: <23939@nixpkgs.nixlore.dev>
+References: <23939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23898#issuecomment-287086656
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23939
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated ponyc to 0.11.3 + newest pony-stable-unstable 😃
+Merged into master as 7f6d92356ba10d0298bfdf044632747336c037cf.
