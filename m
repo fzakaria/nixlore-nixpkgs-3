@@ -1,35 +1,42 @@
 From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] rustRegistry: 2017-02-19 -> 2017-03-13
-Date: Fri, 17 Mar 2017 07:49:44 +0000
-Message-ID: <23978.patch.63dbd2edead7@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] ripgrep: 0.4.0 -> 0.5.0
+Date: Fri, 17 Mar 2017 07:49:45 +0000
+Message-ID: <23978.patch.008b49e66b42@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/63dbd2edead7f5413fdb8580d8d35fb381e0232c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/008b49e66b42e9a0abcef2ff07984f83424fa698
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
+ pkgs/tools/text/ripgrep/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index faed3a218fc5..1659208f76f2 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,9 +7,9 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
+index 786bcaa5334f..bc8b02ca2a8d 100644
+--- a/pkgs/tools/text/ripgrep/default.nix
++++ b/pkgs/tools/text/ripgrep/default.nix
+@@ -4,16 +4,16 @@ with rustPlatform;
  
- let
--  version = "2017-02-19";
--  rev = "d822c5853cb14caa5de84a71f6d4ed07ea5e31e1";
--  sha256 = "18m0smlqw3vkn0ljk01l333jj0x32m8rr1dgmpnq621vqvpk5mzp";
-+  version = "2017-03-13";
-+  rev = "e5b7b45fa4e1168715a1132a65ad89fbc1d5ed82";
-+  sha256 = "1glwd7b5ckiw2nzc28djyarml21cqdajc1jn03vzf4sl58bvahyb";
+ buildRustPackage rec {
+   name = "ripgrep-${version}";
+-  version = "0.4.0";
++  version = "0.5.0";
  
    src = fetchFromGitHub {
-       inherit rev;
+     owner = "BurntSushi";
+     repo = "ripgrep";
+     rev = "${version}";
+-    sha256 = "0y5d1n6hkw85jb3rblcxqas2fp82h3nghssa4xqrhqnz25l799pj";
++    sha256 = "13mg624867hqxp9pzpq1gn9kqkvbaqcphdjia3bz5wvff1cbxkfy";
+   };
+ 
+-  depsSha256 = "0q68qyl2h6i0qsz82z840myxlnjay8p1w5z7hfyr8fqp7wgwa9cx";
++  depsSha256 = "0glw8xk77w2h1xg6c451fg8cmwx3vz7dyzdrbf0i8d84yq8sh0i1";
+ 
+   preFixup = ''
+     mkdir -p "$out/man/man1"
