@@ -1,118 +1,44 @@
-From: "Shea Levy" <shea@shealevy.com>
+From: "Markus Schneider" <mschneider@linkdot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] terra{form,grunt}: Add some needed old versions
-Date: Fri, 17 Mar 2017 07:50:23 +0000
-Message-ID: <23978.patch.12548baf940c@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] granite: 0.3.0 -> 0.4.0.1
+Date: Fri, 17 Mar 2017 07:50:24 +0000
+Message-ID: <23978.patch.05ef1f43f347@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/12548baf940c0ff1b8a6976b8c9f16302de0a17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/05ef1f43f347799074e33a4b4ebc6dfa2e8e47e6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform/0.8.5.nix    | 34 +++++++++++++++++++
- .../networking/cluster/terragrunt/0.9.8.nix   | 31 +++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ++++
- 3 files changed, 71 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/terraform/0.8.5.nix
- create mode 100644 pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
+ pkgs/development/libraries/granite/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform/0.8.5.nix b/pkgs/applications/networking/cluster/terraform/0.8.5.nix
-new file mode 100644
-index 000000000000..7f927b586705
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/terraform/0.8.5.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
-+
-+buildGoPackage rec {
-+  name = "terraform-${version}";
-+  version = "0.8.5";
-+
-+  goPackagePath = "github.com/hashicorp/terraform";
-+
-+  src = fetchFromGitHub {
-+    owner  = "hashicorp";
-+    repo   = "terraform";
-+    rev    = "v${version}";
-+    sha256 = "1cxwv3652fpsbm2zk1akw356cd7w7vhny1623ighgbz9ha8gvg09";
-+  };
-+
-+  postInstall = ''
-+    # remove all plugins, they are part of the main binary now
-+    for i in $bin/bin/*; do
-+      if [[ $(basename $i) != terraform ]]; then
-+        rm "$i"
-+      fi
-+    done
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Tool for building, changing, and versioning infrastructure";
-+    homepage = "https://www.terraform.io/";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [
-+      jgeerds
-+      zimbatm
-+    ];
-+  };
-+}
-diff --git a/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix b/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
-new file mode 100644
-index 000000000000..54ca1a9d7d0f
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub, terraform, makeWrapper }:
-+
-+buildGoPackage rec {
-+  name = "terragrunt-${version}";
-+  version = "0.9.8";
-+
-+  goPackagePath = "github.com/gruntwork-io/terragrunt";
-+
-+  src = fetchFromGitHub {
-+    rev    = "v${version}";
-+    owner  = "gruntwork-io";
-+    repo   = "terragrunt";
-+    sha256 = "0aakr17yzh5jzvlmg3pzpnsfwl31njg27bpck541492shqcqmkiz";
-+  };
-+
-+  goDeps = ./deps.nix;
-+
-+  buildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    wrapProgram $bin/bin/terragrunt \
-+      --set TERRAGRUNT_TFPATH ${lib.getBin terraform}/bin/terraform
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A thin wrapper for Terraform that supports locking for Terraform state and enforces best practices.";
-+    homepage = https://github.com/gruntwork-io/terragrunt/;
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ peterhoeg ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 68edfc58e032..082d35a20c35 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17987,8 +17987,14 @@ with pkgs;
+diff --git a/pkgs/development/libraries/granite/default.nix b/pkgs/development/libraries/granite/default.nix
+index 4d011ddd4638..ee453963376f 100644
+--- a/pkgs/development/libraries/granite/default.nix
++++ b/pkgs/development/libraries/granite/default.nix
+@@ -1,15 +1,15 @@
+-{ stdenv, fetchurl, perl, cmake, vala_0_23, pkgconfig, gobjectIntrospection, glib, gtk3, gnome3, gettext }:
++{ stdenv, fetchurl, perl, cmake, vala, pkgconfig, gobjectIntrospection, glib, gtk3, gnome3, gettext }:
  
-   terraform = callPackage ../applications/networking/cluster/terraform {};
- 
-+  terraform_0_8_5 = callPackage ../applications/networking/cluster/terraform/0.8.5.nix {};
-+
-   terragrunt = callPackage ../applications/networking/cluster/terragrunt {};
- 
-+  terragrunt_0_9_8 = callPackage ../applications/networking/cluster/terragrunt/0.9.8.nix {
-+    terraform = terraform_0_8_5;
-+  };
-+
-   tetex = callPackage ../tools/typesetting/tex/tetex { libpng = libpng12; };
- 
-   tewi-font = callPackage ../data/fonts/tewi  {};
+ stdenv.mkDerivation rec {
+-  majorVersion = "0.3";
+-  minorVersion = "0";
++  majorVersion = "0.4";
++  minorVersion = "0.1";
+   name = "granite-${majorVersion}.${minorVersion}";
+   src = fetchurl {
+-    url = "https://code.launchpad.net/granite/${majorVersion}/${majorVersion}/+download/${name}.tar.gz";
+-    sha256 = "1laa109dz7kbd8zxddqw2p1b67yzva7cc5h3smqkj8a9jzbhv5fz";
++    url = "https://launchpad.net/granite/${majorVersion}/${majorVersion}.${minorVersion}/+download/${name}.tar.xz";
++    sha256 = "1pf4jkz3xyn1sqv70063im80ayb5kdsqwqwx11dc7vgypsl458cm";
+   };
+   cmakeFlags = "-DINTROSPECTION_GIRDIR=share/gir-1.0/ -DINTROSPECTION_TYPELIBDIR=lib/girepository-1.0";
+-  buildInputs = [perl cmake vala_0_23 pkgconfig gobjectIntrospection glib gtk3 gnome3.libgee gettext];
++  buildInputs = [perl cmake vala pkgconfig gobjectIntrospection glib gtk3 gnome3.libgee gettext];
+   meta = {
+     description = "An extension to GTK+ used by elementary OS";
+     longDescription = "An extension to GTK+ that provides several useful widgets and classes to ease application development. Designed for elementary OS.";
