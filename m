@@ -1,32 +1,49 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "Rommel M. Martinez" <ebzzry@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] sbt_0_12_4: Fix eval
-Date: Fri, 17 Mar 2017 07:51:06 +0000
-Message-ID: <23978.patch.d0a474675e30@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] emem: 0.2.35 -> 0.2.39
+Date: Fri, 17 Mar 2017 07:51:07 +0000
+Message-ID: <23978.patch.d69b40650e50@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/d0a474675e3024437de9669f34e0017c62383382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/d69b40650e500e37c03d78731c81521dc775d03b
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/misc/emem/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b18c0e7f1375..b36db750d62f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6765,8 +6765,8 @@ with pkgs;
+diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
+index 76f2f03d159f..3b0ac2e54c80 100644
+--- a/pkgs/applications/misc/emem/default.nix
++++ b/pkgs/applications/misc/emem/default.nix
+@@ -2,14 +2,14 @@
  
-   scons = callPackage ../development/tools/build-managers/scons { };
+ stdenv.mkDerivation rec {
+   pname = "emem";
+-  version = "0.2.35";
++  version = "0.2.39";
+   name = "${pname}-${version}";
  
--  sbt_0_12_4 = callPackage ../development/tools/build-managers/0.12.4.nix { };
-   sbt = callPackage ../development/tools/build-managers/sbt { };
-+  sbt_0_12_4 = callPackage ../development/tools/build-managers/sbt/0.12.4.nix { };
-   simpleBuildTool = sbt;
+   inherit jdk;
  
-   shards = callPackage ../development/tools/build-managers/shards { };
+   src = fetchurl {
+     url = "https://github.com/ebzzry/${pname}/releases/download/v${version}/${pname}.jar";
+-    sha256 = "0y1jwfmqmmff3kh82j07p9j0l2hc7dxhy8vij4lz8wrv6pnxng7f";
++    sha256 = "068x3gj7arnl5s45rickq6pr6qjcddfg54xn6ywd5c2i5zklb89p";
+   };
+ 
+   buildInputs = [ ];
+@@ -17,8 +17,7 @@ stdenv.mkDerivation rec {
+   phases = [ "buildPhase" "installPhase" ];
+ 
+   buildPhase = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/java
++    mkdir -p $out/bin $out/share/java
+   '';
+ 
+   installPhase = ''
