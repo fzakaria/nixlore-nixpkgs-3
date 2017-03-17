@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: how to mkDerivation with no srcs
-Date: Fri, 17 Mar 2017 17:29:14 +0000
-Message-ID: <23971.c287419782@nixpkgs.nixlore.dev>
-In-Reply-To: <23971@nixpkgs.nixlore.dev>
-References: <23971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tvheadend: fix typo in package description
+Date: Fri, 17 Mar 2017 17:33:20 +0000
+Message-ID: <23991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23971#issuecomment-287419782
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23991
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything related to a phase is void if you disable that phase or exchange its code &ndash; I'd think that doesn't need mentioning explicitly.
+steaming -> streaming
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23991
+base-commit: fa65cc067b3bbdf4d4cdfb21f24009c297334b28
