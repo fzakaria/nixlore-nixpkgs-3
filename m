@@ -1,17 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] irker: init at 2017-02-12
-Date: Fri, 17 Mar 2017 14:45:56 +0000
-Message-ID: <23963.c287373659@nixpkgs.nixlore.dev>
-In-Reply-To: <23963@nixpkgs.nixlore.dev>
-References: <23963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: reinit at 1.0.8
+Date: Fri, 17 Mar 2017 14:47:59 +0000
+Message-ID: <23985.rc106666083@nixpkgs.nixlore.dev>
+In-Reply-To: <23985.rc106652803@nixpkgs.nixlore.dev>
+References: <23985@nixpkgs.nixlore.dev> <23985.rc106652803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23963#issuecomment-287373659
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23985#discussion_r106666083
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes look great, thank you very much.  Appreciate the explanations and effort, I'll keep them in mind in the future!
+> diff --git a/pkgs/applications/altcoins/zcash/snark/default.nix b/pkgs/applications/altcoins/zcash/snark/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    "CURVE=ALT_BN128"
+> +    "NO_SUPERCOP=1"
+> +    "STATIC=1"
+> +  ];
+> +
+> +  buildPhase = ''
+> +    CXXFLAGS="-fPIC -DBINARY_OUTPUT -DNO_PT_COMPRESSION=1" \
+> +    make lib \
 
-I also went ahead and actually removed the systemd dependency and related patching-- this was only used to help install the service file which we ignore anyway.
+I'm going to move the flags to `buildPhase`
