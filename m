@@ -1,46 +1,45 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] pythonPackages.typed-ast: 1.0.1 -> 1.0.2
-Date: Fri, 17 Mar 2017 07:50:14 +0000
-Message-ID: <23978.patch.0a83d58172a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] pythonPackages.pygal: 2.0.10 -> 2.3.1
+Date: Fri, 17 Mar 2017 07:50:15 +0000
+Message-ID: <23978.patch.dc8475a12c29@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/0a83d58172a084096a148d796b499aecee5bc4aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/dc8475a12c290c5be0547bbd87385d5aa6a8fd6c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/typed-ast/default.nix        | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ pkgs/top-level/python-packages.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
-index 8d36d3c3a61f..02a603234205 100644
---- a/pkgs/development/python-modules/typed-ast/default.nix
-+++ b/pkgs/development/python-modules/typed-ast/default.nix
-@@ -1,13 +1,16 @@
--{ buildPythonPackage, fetchzip, isPy3k, lib, pythonOlder }:
-+{ buildPythonPackage, fetchPypi, isPy3k, lib, pythonOlder }:
- buildPythonPackage rec {
--  name = "typed-ast-${version}";
--  version = "1.0.1";
--  src = fetchzip {
--    url = "mirror://pypi/t/typed-ast/${name}.zip";
--    sha256 = "1q69czr9ghnbd81hay71kgynn6mqi5nsgand9yw6dyw5bim5l154";
-+  pname = "typed-ast";
-+  version = "1.0.2";
-+  name = "${pname}-${version}";
-+  src = fetchPypi{
-+    inherit pname version;
-+    sha256 = "13e02b10479ddff07eb546f9638743702ab9b175bfa3cdf2482688df91b5766d";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3412830ae528..100ba00a8de8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15287,16 +15287,15 @@ in {
    };
-   # Only works with Python 3.3 and newer;
--  disabled = !isPy3k && !(pythonOlder "3.3");
-+  disabled = pythonOlder "3.3";
-+  # No tests in archive
-+  doCheck = false;
-   meta = {
-     homepage = "https://pypi.python.org/pypi/typed-ast";
-     description = "a fork of Python 2 and 3 ast modules with type comment support";
+ 
+   pygal = buildPythonPackage rec {
+-    version = "2.0.10";
+-    name = "pygal-${version}";
++    pname = "pygal";
++    version = "2.3.1";
++    name = "${pname}-${version}";
+ 
+     doCheck = !isPyPy;  # one check fails with pypy
+ 
+-    src = pkgs.fetchFromGitHub {
+-      owner = "Kozea";
+-      repo = "pygal";
+-      rev = version;
+-      sha256 = "1j7qjgraapvfc80yp8xcbddqrw8379gqi7pwkvfml3qcqm0z0d33";
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "7ba5a191233d0c2d8bf4b4d26b06e42bd77483a59ba7d3e5b884d81d1a870667";
+     };
+ 
+     buildInputs = with self; [ flask pyquery pytest ];
