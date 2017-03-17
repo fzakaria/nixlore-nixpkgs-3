@@ -1,35 +1,38 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "michael bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qtmultimedia-5.7: disable alsa on darwin
-Date: Fri, 17 Mar 2017 02:18:14 +0000
-Message-ID: <23974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qtmultimedia-5.7: disable alsa on darwin
+Date: Fri, 17 Mar 2017 02:18:15 +0000
+Message-ID: <23974.patch.db05f414bd7e@nixpkgs.nixlore.dev>
+In-Reply-To: <23974@nixpkgs.nixlore.dev>
+References: <23974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23974/commits/db05f414bd7eb37d34fbc6e9009e11ce638a3a16
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-``error: Package ‘alsa-lib-1.1.2’ in ‘nixpkgs/pkgs/os-specific/linux/alsa-lib/default.nix:32’ is not supported on ‘x86_64-darwin’, refusing to evaluate.`` via qtmultimedia
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/5.7/qtmultimedia.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23974
-base-commit: 66e54f25a160ed1cd9d0a008c2c61f9c30a84eb1
+diff --git a/pkgs/development/libraries/qt-5/5.7/qtmultimedia.nix b/pkgs/development/libraries/qt-5/5.7/qtmultimedia.nix
+index 7c1cc5da07e3..a48dd38ae6d2 100644
+--- a/pkgs/development/libraries/qt-5/5.7/qtmultimedia.nix
++++ b/pkgs/development/libraries/qt-5/5.7/qtmultimedia.nix
+@@ -1,4 +1,4 @@
+-{ qtSubmodule, qtbase, qtdeclarative, pkgconfig
++{ stdenv, qtSubmodule, qtbase, qtdeclarative, pkgconfig
+ , alsaLib, gstreamer, gst-plugins-base, libpulseaudio
+ }:
+ 
+@@ -6,7 +6,7 @@ qtSubmodule {
+   name = "qtmultimedia";
+   qtInputs = [ qtbase qtdeclarative ];
+   buildInputs = [
+-    pkgconfig alsaLib gstreamer gst-plugins-base libpulseaudio
+-  ];
++    pkgconfig gstreamer gst-plugins-base libpulseaudio
++  ] ++ stdenv.lib.optional stdenv.isLinux alsaLib;
+   qmakeFlags = [ "GST_VERSION=1.0" ];
+ }
