@@ -1,37 +1,42 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] linux_4_9: 4.9.14 -> 4.9.15
-Date: Fri, 17 Mar 2017 07:50:56 +0000
-Message-ID: <23978.patch.db9b74bca763@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] go1.4: patch test to work with recent tzdata
+Date: Fri, 17 Mar 2017 07:50:57 +0000
+Message-ID: <23978.patch.7439655402eb@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/db9b74bca7633e74300f302e13391bcfe9f4acaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/7439655402ebc391fe5ea260e80f681e12c30df1
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/go/1.4.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 2327c882f2d0..18ac6b41c8cb 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/development/compilers/go/1.4.nix b/pkgs/development/compilers/go/1.4.nix
+index b703a92f3ea5..f60077e89621 100644
+--- a/pkgs/development/compilers/go/1.4.nix
++++ b/pkgs/development/compilers/go/1.4.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, tzdata, iana_etc, libcCross
++{ stdenv, lib, fetchurl, fetchpatch, tzdata, iana_etc, libcCross
+ , pkgconfig
+ , pcre
+ , Security }:
+@@ -114,6 +114,13 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./remove-tools-1.4.patch
+     ./creds-test-1.4.patch
++
++    # This test checks for the wrong thing with recent tzdata. It's been fixed in master but the patch
++    # actually works on old versions too.
++    (fetchpatch {
++      url    = "https://github.com/golang/go/commit/91563ced5897faf729a34be7081568efcfedda31.patch";
++      sha256 = "1ny5l3f8a9dpjjrnjnsplb66308a0x13sa0wwr4j6yrkc8j4qxqi";
++    })
+   ];
  
- import ./generic.nix (args // rec {
--  version = "4.9.14";
-+  version = "4.9.15";
-   extraMeta.branch = "4.9";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0h5nnf9h00fsd7q66rapvwmfxs4pi0vjljk92ir5vid59hzk8kak";
-+    sha256 = "14sfacaqkk9c66zrl8wkmy5331hczgz5j65yms6pnpwwi82sq3c2";
-   };
- 
-   kernelPatches = args.kernelPatches;
+   GOOS = if stdenv.isDarwin then "darwin" else "linux";
