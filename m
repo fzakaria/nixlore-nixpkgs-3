@@ -1,27 +1,15 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emem: 0.2.41 -> 0.2.42
-Date: Fri, 17 Mar 2017 21:29:46 +0000
-Message-ID: <23976.rc106749412@nixpkgs.nixlore.dev>
-In-Reply-To: <23976.rc106694726@nixpkgs.nixlore.dev>
-References: <23976@nixpkgs.nixlore.dev> <23976.rc106694726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 3.21 -> 3.41
+Date: Fri, 17 Mar 2017 21:42:12 +0000
+Message-ID: <23778.closed.1489786932@nixpkgs.nixlore.dev>
+In-Reply-To: <23778@nixpkgs.nixlore.dev>
+References: <23778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23976#discussion_r106749412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23778
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
-> @@ -2,14 +2,14 @@
-> [...]
->    pname = "emem";
-> -  version = "0.2.41";
-> +  version = "0.2.42";
->    name = "${pname}-${version}";
->  
->    inherit jdk;
->  
->    src = fetchurl {
-
-Not talking about jdk; talking about chaning fetchurl to fetchFromGitHub
+Closed without merging.
