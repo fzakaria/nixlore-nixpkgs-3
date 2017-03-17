@@ -1,31 +1,38 @@
-From: "Willi Butz" <wbutz@cyberfnord.de>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] spotify: get source via https instead of plain http
-Date: Fri, 17 Mar 2017 07:49:41 +0000
-Message-ID: <23978.patch.0c996a0fd31b@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] conky: 1.10.5 -> 1.10.6
+Date: Fri, 17 Mar 2017 07:49:42 +0000
+Message-ID: <23978.patch.59143f99b5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/0c996a0fd31b1dbc87a3e68070959814e7d137b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/59143f99b5a575d2b30be96521ffa278e16fea08
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/spotify/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/conky/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
-index affb574d60bd..6b4d8e33b503 100644
---- a/pkgs/applications/audio/spotify/default.nix
-+++ b/pkgs/applications/audio/spotify/default.nix
-@@ -52,7 +52,7 @@ stdenv.mkDerivation {
+diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
+index 674f3caa7653..9c2553dbf456 100644
+--- a/pkgs/os-specific/linux/conky/default.nix
++++ b/pkgs/os-specific/linux/conky/default.nix
+@@ -62,13 +62,13 @@ with stdenv.lib;
  
-   src =
-     fetchurl {
--      url = "http://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
-+      url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
-       sha256 = "0l008x06d257vcw6gq3q90hvv93cq6mxpj11by1np6bzzg61qv8x";
-     };
+ stdenv.mkDerivation rec {
+   name = "conky-${version}";
+-  version = "1.10.5";
++  version = "1.10.6";
  
+   src = fetchFromGitHub {
+     owner = "brndnmtthws";
+     repo = "conky";
+     rev = "v${version}";
+-    sha256 = "1x1b7h4s8f8qbiyas7sw5v2nq5h2wy3q7hsp1ah4l7191jjidqix";
++    sha256 = "15j8h251v9jpdg6h6wn1vb45pkk806pf9s5n3rdrps9r185w8hn8";
+   };
+ 
+   postPatch = ''
