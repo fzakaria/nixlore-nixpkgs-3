@@ -1,27 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emem: 0.2.41 -> 0.2.42
-Date: Fri, 17 Mar 2017 17:39:49 +0000
-Message-ID: <23976.rc106706537@nixpkgs.nixlore.dev>
-In-Reply-To: <23976.rc106694844@nixpkgs.nixlore.dev>
-References: <23976@nixpkgs.nixlore.dev> <23976.rc106694844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] KDE Applications: 16.12.2 -> 16.12.3
+Date: Fri, 17 Mar 2017 18:28:54 +0000
+Message-ID: <23992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23976#discussion_r106706537
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23992
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
-> @@ -2,14 +2,14 @@
-> [...]
->  
->    src = fetchurl {
->      url = "https://github.com/ebzzry/${pname}/releases/download/v${version}/${pname}.jar";
-> -    sha256 = "0pg7m4fyrcbm8d5nj96xvvh1cvml501rw34hniqq384waifr2kqs";
-> +    sha256 = "0zm3sqgbiaj44nkgkjiifxwwyrcjs42nry6zmbg3dnnpd0v82v8j";
->    };
->  
->    buildInputs = [ ];
+### Motivation for this change
 
-Fixed!
+Routine package updates.
+
+### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I will need to backport this to release-17.03.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23992
+base-commit: fa65cc067b3bbdf4d4cdfb21f24009c297334b28
