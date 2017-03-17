@@ -1,48 +1,84 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] pythonPackages.pytest-virtualenv: 1.1.0 -> 1.2.7
-Date: Fri, 17 Mar 2017 07:50:11 +0000
-Message-ID: <23978.patch.aca54aab337e@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pythonPackages.configparser: fix with namespace packages
+Date: Fri, 17 Mar 2017 07:50:12 +0000
+Message-ID: <23978.patch.a6c08bb0655c@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/aca54aab337efd68bc5c63d72b7fa666cb95115d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/a6c08bb0655c32b283f5e73a77e1f5304803c2ad
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../configparser/0001-namespace-fix.patch     | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 +++
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/configparser/0001-namespace-fix.patch
 
+diff --git a/pkgs/development/python-modules/configparser/0001-namespace-fix.patch b/pkgs/development/python-modules/configparser/0001-namespace-fix.patch
+new file mode 100644
+index 000000000000..e76fcff50047
+--- /dev/null
++++ b/pkgs/development/python-modules/configparser/0001-namespace-fix.patch
+@@ -0,0 +1,41 @@
++From daae1ae35e13bc8107dc97d9219dfb8e172d5d2a Mon Sep 17 00:00:00 2001
++From: Frederik Rietdijk <fridh@fridh.nl>
++Date: Tue, 14 Mar 2017 15:00:33 +0100
++Subject: [PATCH] namespace fix
++
++configparser broke other namespace packages
++https://github.com/NixOS/nixpkgs/issues/23855#issuecomment-286427428
++This patch seems to solve that issue.
++---
++ setup.py                  | 1 -
++ src/backports/__init__.py | 6 ------
++ 2 files changed, 7 deletions(-)
++
++diff --git a/setup.py b/setup.py
++index 3b07823..63ed25d 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -42,7 +42,6 @@ setup(
++     py_modules=modules,
++     package_dir={'': 'src'},
++     packages=find_packages('src'),
++-    namespace_packages=['backports'],
++     include_package_data=True,
++     zip_safe=False,
++     install_requires=requirements,
++diff --git a/src/backports/__init__.py b/src/backports/__init__.py
++index f84d25c..febdb2f 100644
++--- a/src/backports/__init__.py
+++++ b/src/backports/__init__.py
++@@ -3,9 +3,3 @@
++
++ from pkgutil import extend_path
++ __path__ = extend_path(__path__, __name__)
++-
++-try:
++-    import pkg_resources
++-    pkg_resources.declare_namespace(__name__)
++-except ImportError:
++-    pass
++--
++2.11.1
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 66ddd86f6e50..fc9f0fb7c31e 100644
+index fc9f0fb7c31e..aa4f2a28762e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5361,12 +5361,9 @@ in {
-       license = licenses.mit;
-     };
+@@ -4146,6 +4146,12 @@ in {
+     # No tests available
+     doCheck = false;
  
--
-     checkPhase = ''
-       py.test
-     '';
--    # Bunch of pickle errors
--    doCheck = false;
-   };
- 
-   pytestcov = buildPythonPackage (rec {
-@@ -5396,10 +5393,10 @@ in {
-   pytest-virtualenv = buildPythonPackage rec {
-     name = "${pname}-${version}";
-     pname = "pytest-virtualenv";
--    version = "1.1.0";
-+    version = "1.2.7";
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/${pname}/${name}.tar.gz";
--      sha256 = "093f5fa479ee6201e48db367c307531dc8b800609b0c3ddca9c01e0fd466a669";
-+      sha256 = "51fb6468670624b2315aecaf1a2bbd698509e3ea6a1e28b094984c45e1376755";
-     };
-     buildInputs = with self; [ pytest pytestcov mock cmdline ];
-     propagatedBuildInputs = with self; [ pytest-fixture-config pytest-shutil ];
++    # Fix issue when used together with other namespace packages
++    # https://github.com/NixOS/nixpkgs/issues/23855
++    patches = [
++      ./../development/python-modules/configparser/0001-namespace-fix.patch
++    ];
++
+     meta = {
+       maintainers = [ ];
+       platforms = platforms.all;
