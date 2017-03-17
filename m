@@ -1,17 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mytetra: init at 1.42.2
-Date: Fri, 17 Mar 2017 22:44:52 +0000
-Message-ID: <23922.c287489458@nixpkgs.nixlore.dev>
-In-Reply-To: <23922@nixpkgs.nixlore.dev>
-References: <23922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] owncloud-client: 2.2.3 -> 2.3.0
+Date: Fri, 17 Mar 2017 22:54:12 +0000
+Message-ID: <23998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922#issuecomment-287489458
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23998
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But tray icon is not visible - again svg is used for that, if I swap it with other format like png - then tray icon becomes visible
+###### Motivation for this change
+Update
 
-What tray are you using? It might not support SVG icons. In any case, it doesn't sound like a problem on the Qt side, if the rest of the SVG icons render correctly.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23998
+base-commit: 953616907493c5b81ba3ec9dd86f1422f4d1fcd3
