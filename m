@@ -1,31 +1,34 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: reinit at 1.0.8
-Date: Fri, 17 Mar 2017 15:32:44 +0000
-Message-ID: <23985.rc106677603@nixpkgs.nixlore.dev>
-In-Reply-To: <23985.rc106652803@nixpkgs.nixlore.dev>
-References: <23985@nixpkgs.nixlore.dev> <23985.rc106652803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openssh_hpn: build current version
+Date: Fri, 17 Mar 2017 16:23:43 +0000
+Message-ID: <23990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23985#discussion_r106677603
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23990
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/zcash/snark/default.nix b/pkgs/applications/altcoins/zcash/snark/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    "CURVE=ALT_BN128"
-> +    "NO_SUPERCOP=1"
-> +    "STATIC=1"
-> +  ];
-> +
-> +  buildPhase = ''
-> +    CXXFLAGS="-fPIC -DBINARY_OUTPUT -DNO_PT_COMPRESSION=1" \
-> +    make lib \
+###### Motivation for this change
+Needed an HPN build of openssh and the old patches no longer apply.
 
-> I'm going to move the flags to `buildPhase`
+###### Things done
 
-Just tested on that and the install failed.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In any case, the flags in `buildPhase` supersede `makeFlags`, so it should be fine on its own.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23990
+base-commit: ae002d6ecb592350ae0da1e614f5bd099f5aa3f3
