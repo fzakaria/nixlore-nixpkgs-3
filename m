@@ -1,38 +1,48 @@
-From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
+From: "Renaud" <c0bw3b@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] conky: 1.10.5 -> 1.10.6
-Date: Fri, 17 Mar 2017 07:49:42 +0000
-Message-ID: <23978.patch.59143f99b5a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] JBoss AS: list known vulnerability
+Date: Fri, 17 Mar 2017 07:49:43 +0000
+Message-ID: <23978.patch.456cbcd15860@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/59143f99b5a575d2b30be96521ffa278e16fea08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/456cbcd1586093d399e5322a3c62574fa0a3e198
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/conky/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+CVE-2015-7501
 
-diff --git a/pkgs/os-specific/linux/conky/default.nix b/pkgs/os-specific/linux/conky/default.nix
-index 674f3caa7653..9c2553dbf456 100644
---- a/pkgs/os-specific/linux/conky/default.nix
-+++ b/pkgs/os-specific/linux/conky/default.nix
-@@ -62,13 +62,13 @@ with stdenv.lib;
+Warning in JBoss module
+---
+ nixos/modules/services/web-servers/jboss/default.nix | 2 +-
+ pkgs/servers/http/jboss/default.nix                  | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-servers/jboss/default.nix b/nixos/modules/services/web-servers/jboss/default.nix
+index 583fe56eb5e2..d28724281a83 100644
+--- a/nixos/modules/services/web-servers/jboss/default.nix
++++ b/nixos/modules/services/web-servers/jboss/default.nix
+@@ -25,7 +25,7 @@ in
  
- stdenv.mkDerivation rec {
-   name = "conky-${version}";
--  version = "1.10.5";
-+  version = "1.10.6";
+       enable = mkOption {
+         default = false;
+-        description = "Whether to enable jboss";
++        description = "Whether to enable JBoss. WARNING : this package is outdated and is known to have vulnerabilities.";
+       };
  
-   src = fetchFromGitHub {
-     owner = "brndnmtthws";
-     repo = "conky";
-     rev = "v${version}";
--    sha256 = "1x1b7h4s8f8qbiyas7sw5v2nq5h2wy3q7hsp1ah4l7191jjidqix";
-+    sha256 = "15j8h251v9jpdg6h6wn1vb45pkk806pf9s5n3rdrps9r185w8hn8";
+       tempDir = mkOption {
+diff --git a/pkgs/servers/http/jboss/default.nix b/pkgs/servers/http/jboss/default.nix
+index 2dd9d544a03b..068053d71f09 100644
+--- a/pkgs/servers/http/jboss/default.nix
++++ b/pkgs/servers/http/jboss/default.nix
+@@ -22,5 +22,8 @@ stdenv.mkDerivation {
+     license = licenses.lgpl21;
+     maintainers = [ maintainers.sander ];
+     platforms = platforms.unix;
++    knownVulnerabilities = [
++      "CVE-2015-7501: remote code execution in apache-commons-collections: InvokerTransformer during deserialisation"
++    ];
    };
- 
-   postPatch = ''
+ }
