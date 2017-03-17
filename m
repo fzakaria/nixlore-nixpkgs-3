@@ -1,35 +1,40 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pythonPackages.pyzmq: 15.2.0 -> 16.0.2
-Date: Fri, 17 Mar 2017 07:50:00 +0000
-Message-ID: <23978.patch.b7881686efab@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] slack: 2.5.1 -> 2.5.2
+Date: Fri, 17 Mar 2017 07:50:01 +0000
+Message-ID: <23978.patch.a071a9be6f5b@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/b7881686efabf2830e4df33bfa2d9a9601de8e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/a071a9be6f5b89f1e6749913318f5343d7d90057
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
+ .../networking/instant-messengers/slack/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81070c60859a..a153b7e402b2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -28173,10 +28173,10 @@ EOF
-   };
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+index 59ce03cc0f45..c0d50a86c71f 100644
+--- a/pkgs/applications/networking/instant-messengers/slack/default.nix
++++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
+@@ -4,7 +4,7 @@
  
-   pyzmq = buildPythonPackage rec {
--    name = "pyzmq-15.2.0";
-+    name = "pyzmq-16.0.2";
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pyzmq/${name}.tar.gz";
--      sha256 = "2dafa322670a94e20283aba2a44b92134d425bd326419b68ad4db8d0831a26ec";
-+      sha256 = "0322543fff5ab6f87d11a8a099c4c07dd8a1719040084b6ce9162bcdf5c45c9d";
-     };
-     buildInputs = with self; [ pkgs.zeromq3 pytest tornado ];
-     propagatedBuildInputs = [ self.py ];
+ let
+ 
+-  version = "2.5.1";
++  version = "2.5.2";
+ 
+   rpath = stdenv.lib.makeLibraryPath [
+     alsaLib
+@@ -45,7 +45,7 @@ let
+     if stdenv.system == "x86_64-linux" then
+       fetchurl {
+         url = "https://downloads.slack-edge.com/linux_releases/slack-desktop-${version}-amd64.deb";
+-        sha256 = "1rrhgqmz0ajv2135bzykv3dq0mifzf5kiycgrisk2sfxn6nwyyvj";
++        sha256 = "0mg8js18lnnwyvqksrhpym7d04bin16bh7sdmxbm36iijb9ajxmi";
+       }
+     else
+       throw "Slack is not supported on ${stdenv.system}";
