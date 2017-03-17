@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh_hpn: build current version
-Date: Fri, 17 Mar 2017 16:23:46 +0000
-Message-ID: <23990.c287401874@nixpkgs.nixlore.dev>
-In-Reply-To: <23990@nixpkgs.nixlore.dev>
-References: <23990@nixpkgs.nixlore.dev>
+Subject: Re: boot.loader.grub.useOSProber doesn't seem to work.
+Date: Fri, 17 Mar 2017 16:32:54 +0000
+Message-ID: <23958.c287404503@nixpkgs.nixlore.dev>
+In-Reply-To: <23958@nixpkgs.nixlore.dev>
+References: <23958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23990#issuecomment-287401874
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23958#issuecomment-287404503
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @peti and @jbgi to be potential reviewers.
+This seems to come down to my system using EFI grub and `$grub` variable not being set in https://github.com/NixOS/nixpkgs/blob/427edf1e5d677795d20ebd8c8729a5f1bee20c96/nixos/modules/system/boot/loader/grub/install-grub.pl#L448 Switching that over to `$grubEfi` seems to fix the issue and the menu entries get updated.
