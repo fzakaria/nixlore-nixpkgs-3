@@ -1,19 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mytetra: init at 1.42.2
-Date: Fri, 17 Mar 2017 13:33:43 +0000
-Message-ID: <23922.c287354640@nixpkgs.nixlore.dev>
-In-Reply-To: <23922@nixpkgs.nixlore.dev>
-References: <23922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustNightlyBin: 2017-01-26 -> 2017-03-16
+Date: Fri, 17 Mar 2017 13:46:56 +0000
+Message-ID: <23988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922#issuecomment-287354640
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23988
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When I put PNG icon, it works, but not the SVG. @ttuegel please help! :) wrapQtProgram doesn't make any change.
+###### Motivation for this change
 
-You still need `wrapQtProgram` or your users will get segfaults randomly.
 
-I see you did include `qtsvg`, but is the `.pro` linking against it? If the PNG works, but not the SVG, that suggests qmake is building the PNG into the executable by mistake; you can check the `.pro` for that too, I believe.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23988
+base-commit: 8388cb8bff25f2e0689e7fed239d84c1da5ad5e6
