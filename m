@@ -1,15 +1,17 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyper: 0.8.3 -> 1.3.1
-Date: Fri, 17 Mar 2017 17:14:51 +0000
-Message-ID: <23969.c287415976@nixpkgs.nixlore.dev>
-In-Reply-To: <23969@nixpkgs.nixlore.dev>
-References: <23969@nixpkgs.nixlore.dev>
+Subject: Re: boot.loader.grub.useOSProber doesn't seem to work.
+Date: Fri, 17 Mar 2017 17:22:53 +0000
+Message-ID: <23958.c287418077@nixpkgs.nixlore.dev>
+In-Reply-To: <23958@nixpkgs.nixlore.dev>
+References: <23958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23969#issuecomment-287415976
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23958#issuecomment-287418077
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to make a source build, but without success. I looked to [nix-tour](https://github.com/NixOS/nixpkgs/blob/56904d7c423f2b13b37fbd29f39bbb4b52bc7824/pkgs/applications/misc/nix-tour/default.nix) as an example of an electron application, and also found the [yarn2nix](https://github.com/moretea/yarn2nix), which maybe helps with the build. Unfortunately I wasn't able to do a successful build, and chose the easy way of using the package for the update. If I have some time, I'll try again, but any guidance on how to build an electron app is appreciated.
+Apparently https://github.com/NixOS/nixpkgs/blob/427edf1e5d677795d20ebd8c8729a5f1bee20c96/nixos/modules/system/boot/loader/grub/install-grub.pl#L550 and https://github.com/NixOS/nixpkgs/blob/427edf1e5d677795d20ebd8c8729a5f1bee20c96/nixos/modules/system/boot/loader/grub/install-grub.pl#L567 don't seem incompatible.
+That suggest (I didn't check) that both grubEfi and grub can in some cases be installed at the same time.
+Then, your code would take none of the two branch.
