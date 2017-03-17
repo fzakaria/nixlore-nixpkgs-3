@@ -1,15 +1,19 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
-Date: Fri, 17 Mar 2017 08:41:02 +0000
-Message-ID: <23812.c287297621@nixpkgs.nixlore.dev>
-In-Reply-To: <23812@nixpkgs.nixlore.dev>
-References: <23812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform: use generic builder and add 0.9.0
+Date: Fri, 17 Mar 2017 09:05:12 +0000
+Message-ID: <23979.r27537906@nixpkgs.nixlore.dev>
+In-Reply-To: <23979@nixpkgs.nixlore.dev>
+References: <23979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#issuecomment-287297621
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23979#pullrequestreview-27537906
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej ping
+Approved.
+
+Nice
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
