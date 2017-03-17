@@ -1,42 +1,49 @@
 From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] buildGoModule: share the buildFlagsArray with the parallel subprocesses
-Date: Fri, 17 Mar 2017 07:50:52 +0000
-Message-ID: <23978.patch.1d27e9750501@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] terragrunt: Set the version variable properly
+Date: Fri, 17 Mar 2017 07:50:53 +0000
+Message-ID: <23978.patch.3357197e9eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/1d27e9750501235dcfb20a1b4e554549bece2027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/3357197e9eb5f7cbf0f313022dfd3c92b8c5b6f0
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/go-modules/generic/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/networking/cluster/terragrunt/0.9.8.nix   | 4 ++++
+ pkgs/applications/networking/cluster/terragrunt/default.nix | 4 ++++
+ 2 files changed, 8 insertions(+)
 
-diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-index c707592e4ae3..985b4c9b9db1 100644
---- a/pkgs/development/go-modules/generic/default.nix
-+++ b/pkgs/development/go-modules/generic/default.nix
-@@ -116,6 +116,7 @@ go.stdenv.mkDerivation (
-       local d; local cmd;
-       cmd="$1"
-       d="$2"
-+      . $TMPDIR/buildFlagsArray
-       echo "$d" | grep -q "\(/_\|examples\|Godeps\)" && return 0
-       [ -n "$excludedPackages" ] && echo "$d" | grep -q "$excludedPackages" && return 0
-       local OUT
-@@ -143,6 +144,11 @@ go.stdenv.mkDerivation (
-       fi
-     }
+diff --git a/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix b/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
+index 54ca1a9d7d0f..ec13cbe35bca 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/0.9.8.nix
+@@ -17,6 +17,10 @@ buildGoPackage rec {
  
-+    if [ ''${#buildFlagsArray[@]} -ne 0 ]; then
-+      declare -p buildFlagsArray > $TMPDIR/buildFlagsArray
-+    else
-+      touch $TMPDIR/buildFlagsArray
-+    fi
-     export -f buildGoDir # parallel needs to see the function
-     if [ -z "$enableParallelBuilding" ]; then
-         export NIX_BUILD_CORES=1
+   buildInputs = [ makeWrapper ];
+ 
++  preBuild = ''
++    buildFlagsArray+=("-ldflags" "-X main.VERSION=v${version}")
++  '';
++
+   postInstall = ''
+     wrapProgram $bin/bin/terragrunt \
+       --set TERRAGRUNT_TFPATH ${lib.getBin terraform}/bin/terraform
+diff --git a/pkgs/applications/networking/cluster/terragrunt/default.nix b/pkgs/applications/networking/cluster/terragrunt/default.nix
+index e2641b2d6571..28fc7fcc6662 100644
+--- a/pkgs/applications/networking/cluster/terragrunt/default.nix
++++ b/pkgs/applications/networking/cluster/terragrunt/default.nix
+@@ -17,6 +17,10 @@ buildGoPackage rec {
+ 
+   buildInputs = [ makeWrapper ];
+ 
++  preBuild = ''
++    buildFlagsArray+=("-ldflags" "-X main.VERSION=v${version}")
++  '';
++
+   postInstall = ''
+     wrapProgram $bin/bin/terragrunt \
+       --set TERRAGRUNT_TFPATH ${lib.getBin terraform}/bin/terraform
