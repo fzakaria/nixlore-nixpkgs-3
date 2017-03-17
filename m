@@ -1,34 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] mpop: 1.2.4 -> 1.2.6
-Date: Fri, 17 Mar 2017 20:22:30 +0000
-Message-ID: <23994@nixpkgs.nixlore.dev>
+Subject: Re: Little Printing/CUPS Documentation for Configuration as a Print Server
+Date: Fri, 17 Mar 2017 20:28:49 +0000
+Message-ID: <23993.c287462794@nixpkgs.nixlore.dev>
+In-Reply-To: <23993@nixpkgs.nixlore.dev>
+References: <23993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23994
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23993#issuecomment-287462794
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23994
-base-commit: a4d6e2cf163202b438b2b1af732fa47ea5db5cce
+Thank you very much for this. I kept running into the same problem.
