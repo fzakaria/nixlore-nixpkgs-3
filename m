@@ -1,40 +1,38 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] slack: 2.5.1 -> 2.5.2
-Date: Fri, 17 Mar 2017 07:50:01 +0000
-Message-ID: <23978.patch.a071a9be6f5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] esniper: 2.32.0 -> 2.33.0
+Date: Fri, 17 Mar 2017 07:50:02 +0000
+Message-ID: <23978.patch.486b2ddf894e@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/a071a9be6f5b89f1e6749913318f5343d7d90057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/486b2ddf894eb51f6243ee229371c24bc7459425
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/instant-messengers/slack/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/esniper/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-index 59ce03cc0f45..c0d50a86c71f 100644
---- a/pkgs/applications/networking/instant-messengers/slack/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/slack/default.nix
-@@ -4,7 +4,7 @@
+diff --git a/pkgs/applications/networking/esniper/default.nix b/pkgs/applications/networking/esniper/default.nix
+index bf6da8c207a0..b7bc2c6c67a0 100644
+--- a/pkgs/applications/networking/esniper/default.nix
++++ b/pkgs/applications/networking/esniper/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, openssl, curl, coreutils, gawk, bash, which }:
  
- let
+-stdenv.mkDerivation {
+-  name = "esniper-2.32.0";
++stdenv.mkDerivation rec {
++  name = "esniper-2.33.0";
  
--  version = "2.5.1";
-+  version = "2.5.2";
+   src = fetchurl {
+-    url    = "mirror://sourceforge/esniper/esniper-2-32-0.tgz";
+-    sha256 = "04lka4d0mnrwc369yzvq28n8qi1qbm8810ykx6d0a4kaghiybqsy";
++    url    = "mirror://sourceforge/esniper/${stdenv.lib.replaceStrings ["."] ["-"] name}.tgz";
++    sha256 = "1pck2x7mp7ip0b21v2sjvq86fz12gzw6kig4vvbrghz5xw5b3f69";
+   };
  
-   rpath = stdenv.lib.makeLibraryPath [
-     alsaLib
-@@ -45,7 +45,7 @@ let
-     if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "https://downloads.slack-edge.com/linux_releases/slack-desktop-${version}-amd64.deb";
--        sha256 = "1rrhgqmz0ajv2135bzykv3dq0mifzf5kiycgrisk2sfxn6nwyyvj";
-+        sha256 = "0mg8js18lnnwyvqksrhpym7d04bin16bh7sdmxbm36iijb9ajxmi";
-       }
-     else
-       throw "Slack is not supported on ${stdenv.system}";
+   buildInputs = [ openssl curl ];
