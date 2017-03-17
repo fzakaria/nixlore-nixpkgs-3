@@ -1,39 +1,31 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Leon Isenberg" <leon.isenberg@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] terraform: use generic builder and add 0.9.0
-Date: Fri, 17 Mar 2017 07:49:29 +0000
-Message-ID: <23978@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] haskell: ghcjs shims: dc034a0 -> b970152
+Date: Fri, 17 Mar 2017 07:49:30 +0000
+Message-ID: <23978.patch.ac32ec9baf41@nixpkgs.nixlore.dev>
+In-Reply-To: <23978@nixpkgs.nixlore.dev>
+References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/ac32ec9baf41e15c3061bf26ddc56853d86e3bcb
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-terraform is project that changes quite quickly and some people may be needing older versions (@shlevy) so this PR introduces a generic builder that allows us to easily have multiple versions.
-
-We also lock terragrunt to v0.8 due to the breaking changes in 0.9.
-
-Supersedes #23977
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ghcjs/shims.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/23978
-base-commit: 6f226a87251711577bbddf58cceaf4350a2c5b15
+diff --git a/pkgs/development/compilers/ghcjs/shims.nix b/pkgs/development/compilers/ghcjs/shims.nix
+index 0da50570bf59..fa706699449a 100644
+--- a/pkgs/development/compilers/ghcjs/shims.nix
++++ b/pkgs/development/compilers/ghcjs/shims.nix
+@@ -2,6 +2,6 @@
+ fetchFromGitHub {
+   owner = "ghcjs";
+   repo = "shims";
+-  rev = "dc034a035aa73db2c5be34145732090bd74c1b57";
+-  sha256 = "18r8kf7g7d2n0rhwcgiz9gsgdmgln1nmwwyj347bpn4zh17qlkqa";
++  rev = "b97015229c58eeab7c1d0bb575794b14a9f6efca";
++  sha256 = "1p5adkqvmb1gsv9hnn3if0rdpnaq3v9a1zkfdy282yw05jaaaggz";
+ }
