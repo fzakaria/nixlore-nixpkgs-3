@@ -1,54 +1,89 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Sergii Paryzhskyi" <parizhskiy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] openjdk-darwin: use a sensible crypto policy
-Date: Fri, 17 Mar 2017 07:51:03 +0000
-Message-ID: <23978.patch.e8312d424fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] sbt-0.12.4: add an older stable version (#23933)
+Date: Fri, 17 Mar 2017 07:51:04 +0000
+Message-ID: <23978.patch.a2222397de80@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/e8312d424fb168c567a4c4b573b8af3b370075b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/a2222397de803b272ff997f3da32fd59a660e661
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should really move to a source build of openjdk on Darwin, but that's
-tricky so for now we continue to hack around it and do stuff like this,
-even though crypto export polices are stupid and make no sense. No, I'm
-not bitter at all that I need to do this 😩
 ---
- pkgs/development/compilers/openjdk-darwin/8.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ lib/maintainers.nix                           |  1 +
+ .../tools/build-managers/sbt/0.12.4.nix       | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ 3 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/tools/build-managers/sbt/0.12.4.nix
 
-diff --git a/pkgs/development/compilers/openjdk-darwin/8.nix b/pkgs/development/compilers/openjdk-darwin/8.nix
-index 1d12d59998a1..2f3391f70e0d 100644
---- a/pkgs/development/compilers/openjdk-darwin/8.nix
-+++ b/pkgs/development/compilers/openjdk-darwin/8.nix
-@@ -1,10 +1,16 @@
- { stdenv, fetchurl, unzip, setJavaClassPath, freetype }:
- let
-+  jce-policies = fetchurl {
-+    # Ugh, unversioned URLs... I hope this doesn't change often enough to cause pain before we move to a Darwin source build of OpenJDK!
-+    url    = "http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
-+    sha256 = "0nk7m0lgcbsvldq2wbfni2pzq8h818523z912i7v8hdcij5s48c0";
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index e7b8ff7bf101..a44f93e36cfa 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -204,6 +204,7 @@
+   havvy = "Ryan Scheel <ryan.havvy@gmail.com>";
+   hbunke = "Hendrik Bunke <bunke.hendrik@gmail.com>";
+   hce = "Hans-Christian Esperer <hc@hcesperer.org>";
++  heel = "Sergii Paryzhskyi <parizhskiy@gmail.com>";
+   henrytill = "Henry Till <henrytill@gmail.com>";
+   hinton = "Tom Hinton <t@larkery.com>";
+   hrdinka = "Christoph Hrdinka <c.nix@hrdinka.at>";
+diff --git a/pkgs/development/tools/build-managers/sbt/0.12.4.nix b/pkgs/development/tools/build-managers/sbt/0.12.4.nix
+new file mode 100644
+index 000000000000..9c02fcd0b3fb
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/sbt/0.12.4.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl, jre }:
++
++stdenv.mkDerivation rec {
++  name = "sbt-${version}";
++  version = "0.12.14";
++
++  src = fetchurl {
++    url = "https://dl.bintray.com/sbt/native-packages/sbt/${version}/${name}.tgz";
++    sha256 = "5907af5a3db5e9090024c91e8b6189cd2143841b08c4688542a2efbc9023ac1a";
 +  };
 +
-   jdk = stdenv.mkDerivation {
-     name = "zulu1.8.0_66-8.11.0.1";
- 
-     src = fetchurl {
--      url = http://cdn.azulsystems.com/zulu/bin/zulu1.8.0_66-8.11.0.1-macosx.zip;
-+      url = "http://cdn.azulsystems.com/zulu/bin/zulu1.8.0_66-8.11.0.1-macosx.zip";
-       sha256 = "0pvbpb3vf0509xm2x1rh0p0w4wmx50zf15604p28z1k8ai1a23sz";
-       curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/zulu-linux/";
-     };
-@@ -15,6 +21,9 @@ let
-       mkdir -p $out
-       mv * $out
- 
-+      unzip ${jce-policies}
-+      mv -f ZuluJCEPolicies/*.jar $out/jre/lib/security/
++  patchPhase = ''
++    echo -java-home ${jre.home} >>conf/sbtopts
++  '';
 +
-       # jni.h expects jni_md.h to be in the header search path.
-       ln -s $out/include/darwin/*_md.h $out/include/
-     '';
++  installPhase = ''
++    mkdir -p $out/share/sbt $out/bin
++    cp -ra . $out/share/sbt
++    ln -s $out/share/sbt/bin/sbt $out/bin/
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = http://www.scala-sbt.org/;
++    license = licenses.bsd3;
++    description = "A build tool for Scala, Java and more";
++    maintainers = with maintainers; [ heel ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f55fc5f54a6a..b18c0e7f1375 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4634,7 +4634,7 @@ with pkgs;
+   yaft = callPackage ../applications/misc/yaft { };
+ 
+   yarn = callPackage ../development/tools/yarn  { };
+-  
++
+   yasr = callPackage ../applications/audio/yasr { };
+ 
+   yank = callPackage ../tools/misc/yank { };
+@@ -6765,6 +6765,7 @@ with pkgs;
+ 
+   scons = callPackage ../development/tools/build-managers/scons { };
+ 
++  sbt_0_12_4 = callPackage ../development/tools/build-managers/0.12.4.nix { };
+   sbt = callPackage ../development/tools/build-managers/sbt { };
+   simpleBuildTool = sbt;
+ 
