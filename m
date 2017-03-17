@@ -1,17 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: boot.loader.grub.useOSProber doesn't seem to work.
-Date: Fri, 17 Mar 2017 17:22:53 +0000
-Message-ID: <23958.c287418077@nixpkgs.nixlore.dev>
-In-Reply-To: <23958@nixpkgs.nixlore.dev>
-References: <23958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/stdenv: how to mkDerivation with no srcs
+Date: Fri, 17 Mar 2017 17:29:14 +0000
+Message-ID: <23971.c287419782@nixpkgs.nixlore.dev>
+In-Reply-To: <23971@nixpkgs.nixlore.dev>
+References: <23971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23958#issuecomment-287418077
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23971#issuecomment-287419782
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently https://github.com/NixOS/nixpkgs/blob/427edf1e5d677795d20ebd8c8729a5f1bee20c96/nixos/modules/system/boot/loader/grub/install-grub.pl#L550 and https://github.com/NixOS/nixpkgs/blob/427edf1e5d677795d20ebd8c8729a5f1bee20c96/nixos/modules/system/boot/loader/grub/install-grub.pl#L567 don't seem incompatible.
-That suggest (I didn't check) that both grubEfi and grub can in some cases be installed at the same time.
-Then, your code would take none of the two branch.
+Anything related to a phase is void if you disable that phase or exchange its code &ndash; I'd think that doesn't need mentioning explicitly.
