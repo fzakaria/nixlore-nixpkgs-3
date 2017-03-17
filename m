@@ -1,35 +1,48 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] pythonPackages.pytest-shutil: 1.1.1 -> 1.2.8
-Date: Fri, 17 Mar 2017 07:50:10 +0000
-Message-ID: <23978.patch.7c304e050c25@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] pythonPackages.pytest-virtualenv: 1.1.0 -> 1.2.7
+Date: Fri, 17 Mar 2017 07:50:11 +0000
+Message-ID: <23978.patch.aca54aab337e@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/7c304e050c25f504117ab93af17a5e93b528e43f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/aca54aab337efd68bc5c63d72b7fa666cb95115d
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/python-packages.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab830487cebf..66ddd86f6e50 100644
+index 66ddd86f6e50..fc9f0fb7c31e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5346,10 +5346,10 @@ in {
- 
-   pytest-shutil = buildPythonPackage rec {
-     name = "pytest-shutil-${version}";
--    version = "1.1.1";
-+    version = "1.2.8";
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pytest-shutil/${name}.tar.gz";
--      sha256 = "bb3c4fc2dddaf70b38bd9bb7a710d07728fa14f88fbc89c2a07979b383ade5d4";
-+      sha256 = "924accaec3f3781416139e580386ab4f849cb8662bc1072405a81d3a5e56bf3d";
+@@ -5361,12 +5361,9 @@ in {
+       license = licenses.mit;
      };
-     buildInputs = with self; [ cmdline pytest ];
-     propagatedBuildInputs = with self; [ pytestcov coverage setuptools-git mock pathpy execnet contextlib2 ];
+ 
+-
+     checkPhase = ''
+       py.test
+     '';
+-    # Bunch of pickle errors
+-    doCheck = false;
+   };
+ 
+   pytestcov = buildPythonPackage (rec {
+@@ -5396,10 +5393,10 @@ in {
+   pytest-virtualenv = buildPythonPackage rec {
+     name = "${pname}-${version}";
+     pname = "pytest-virtualenv";
+-    version = "1.1.0";
++    version = "1.2.7";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "093f5fa479ee6201e48db367c307531dc8b800609b0c3ddca9c01e0fd466a669";
++      sha256 = "51fb6468670624b2315aecaf1a2bbd698509e3ea6a1e28b094984c45e1376755";
+     };
+     buildInputs = with self; [ pytest pytestcov mock cmdline ];
+     propagatedBuildInputs = with self; [ pytest-fixture-config pytest-shutil ];
