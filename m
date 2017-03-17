@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: mark as broken
-Date: Fri, 17 Mar 2017 11:28:33 +0000
-Message-ID: <23986.merged.1489750113@nixpkgs.nixlore.dev>
-In-Reply-To: <23986@nixpkgs.nixlore.dev>
-References: <23986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 0.10.6 -> 1.3.0
+Date: Fri, 17 Mar 2017 11:57:41 +0000
+Message-ID: <23850.c287336123@nixpkgs.nixlore.dev>
+In-Reply-To: <23850@nixpkgs.nixlore.dev>
+References: <23850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23986
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23850#issuecomment-287336123
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17eaa5fe25a3b3020b8c3d257e26660d9f29cd0a.
+Bugs happen, but which version is correct?
