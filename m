@@ -1,30 +1,31 @@
-From: "Ashley Gillman" <ashley.gillman@my.jcu.edu.au>
+From: "Andrzej Trzaska" <atrzaska2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] ITK build on darwin
-Date: Fri, 17 Mar 2017 07:50:50 +0000
-Message-ID: <23978.patch.4d1f33177dce@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Use gem 2.6.10 (#23902)
+Date: Fri, 17 Mar 2017 07:50:51 +0000
+Message-ID: <23978.patch.8eb41a060162@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/4d1f33177dce82e3b2cc420200036031bc6c844d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/8eb41a06016200c49c58fe2304e074002be8e295
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/itk/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/ruby/rubygems-src.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/itk/default.nix b/pkgs/development/libraries/itk/default.nix
-index ae1f9996b78a..fab14e5d8b3c 100644
---- a/pkgs/development/libraries/itk/default.nix
-+++ b/pkgs/development/libraries/itk/default.nix
-@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
-     homepage = http://www.itk.org/;
-     license = stdenv.lib.licenses.asl20;
-     maintainers = with stdenv.lib.maintainers; [viric];
--    platforms = with stdenv.lib.platforms; linux;
-+    platforms = with stdenv.lib.platforms; linux ++ darwin;
-   };
- }
+diff --git a/pkgs/development/interpreters/ruby/rubygems-src.nix b/pkgs/development/interpreters/ruby/rubygems-src.nix
+index 7ea52185d77b..7658c303a1e9 100644
+--- a/pkgs/development/interpreters/ruby/rubygems-src.nix
++++ b/pkgs/development/interpreters/ruby/rubygems-src.nix
+@@ -1,6 +1,6 @@
+ { fetchurl
+-, version ? "2.6.8"
+-, sha256 ? "1v6n6s8cq5l0xyf1fbm1w4752b9vdk3p130ar59ig72p9vqvkbl1"
++, version ? "2.6.10"
++, sha256 ? "364c0eee8e0c9e8ab4879c5035832e5a27f0c97292d2264af5ae0020585280f0"
+ }:
+ fetchurl {
+   url = "http://production.cf.rubygems.org/rubygems/rubygems-${version}.tgz";
