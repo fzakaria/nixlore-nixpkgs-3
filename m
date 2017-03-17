@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox crashes when opening file selection dialog
-Date: Fri, 17 Mar 2017 22:35:59 +0000
-Message-ID: <23785.c287488129@nixpkgs.nixlore.dev>
-In-Reply-To: <23785@nixpkgs.nixlore.dev>
-References: <23785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mytetra: init at 1.42.2
+Date: Fri, 17 Mar 2017 22:44:52 +0000
+Message-ID: <23922.c287489458@nixpkgs.nixlore.dev>
+In-Reply-To: <23922@nixpkgs.nixlore.dev>
+References: <23922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23785#issuecomment-287488129
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922#issuecomment-287489458
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's because of https://github.com/NixOS/nixpkgs/issues/23474 -- Qt 5 uses GTK3's file dialogs now, so it needs `gsettings_desktop_schemas`. Let's close this as duplicate?
+> But tray icon is not visible - again svg is used for that, if I swap it with other format like png - then tray icon becomes visible
+
+What tray are you using? It might not support SVG icons. In any case, it doesn't sound like a problem on the Qt side, if the rest of the SVG icons render correctly.
