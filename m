@@ -1,36 +1,34 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libibmad: 1.3.12 -> 1.3.13
-Date: Fri, 17 Mar 2017 00:43:28 +0000
-Message-ID: <23968.patch.c7826f4c9df8@nixpkgs.nixlore.dev>
-In-Reply-To: <23968@nixpkgs.nixlore.dev>
-References: <23968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyper: 0.8.3 -> 1.3.1
+Date: Fri, 17 Mar 2017 00:59:10 +0000
+Message-ID: <23969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23968/commits/c7826f4c9df876324cbc6ee8a048ca0c270950f6
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23969
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libibmad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/libraries/libibmad/default.nix b/pkgs/development/libraries/libibmad/default.nix
-index fad5c5d73f42..6a8af9ccac6d 100644
---- a/pkgs/development/libraries/libibmad/default.nix
-+++ b/pkgs/development/libraries/libibmad/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, libibumad }:
- 
- stdenv.mkDerivation rec {
--  name = "libibmad-1.3.12";
-+  name = "libibmad-1.3.13";
- 
-   src = fetchurl {
-     url = "https://www.openfabrics.org/downloads/management/${name}.tar.gz";
--    sha256 = "0ywkz0rskci414r6h6jd4iz4qjbj37ga2k91z1mlj9xrnl9bbgzi";
-+    sha256 = "02sj8k2jpcbiq8s0l2lqk4vwji2dbb2lc730cv1yzv0zr0hxgk8p";
-   };
- 
-   buildInputs = [ libibumad ];
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23969
+base-commit: 66e54f25a160ed1cd9d0a008c2c61f9c30a84eb1
