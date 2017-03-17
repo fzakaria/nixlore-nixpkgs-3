@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Fri, 17 Mar 2017 16:36:48 +0000
-Message-ID: <22014.c287405590@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: `zfs-mount.service` doesn't have the correct dependencies
+Date: Fri, 17 Mar 2017 17:16:36 +0000
+Message-ID: <21929.c287416454@nixpkgs.nixlore.dev>
+In-Reply-To: <21929@nixpkgs.nixlore.dev>
+References: <21929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-287405590
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21929#issuecomment-287416454
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed it as well. I tracked down into an bug in either U-Boot or the mainline DTBs. (Basically U-Boot currently doesn't recognize `aliases { ethernet = <&whatever>; }`, it wants the alias name to be `ethernet0` or similar.)
+This is indeed fixed in master and 17.03. And @wizeman confirmed it on 16.09. I think we can close this.
