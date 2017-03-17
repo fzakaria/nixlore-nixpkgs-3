@@ -1,51 +1,69 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Christopher League" <league@contrapunctus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] wireshark-gtk: wrap properly
-Date: Fri, 17 Mar 2017 07:51:08 +0000
-Message-ID: <23978.patch.ea07df6a1501@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] clips: init at 6.30
+Date: Fri, 17 Mar 2017 07:51:09 +0000
+Message-ID: <23978.patch.fe42a9dd9f86@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/ea07df6a15013a2d7f00944548e4ef01ae3fe5ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/fe42a9dd9f86f9a336b3b5a8803c97a8d899270c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CLIPS is a language for building expert systems.
 ---
- .../networking/sniffers/wireshark/default.nix      | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../interpreters/clips/default.nix            | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/interpreters/clips/default.nix
 
-diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
-index fd709aa76603..375a948c1f20 100644
---- a/pkgs/applications/networking/sniffers/wireshark/default.nix
-+++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, lib, fetchurl, pkgconfig, pcre, perl, flex, bison, gettext, libpcap, libnl, c-ares
- , gnutls, libgcrypt, libgpgerror, geoip, openssl, lua5, makeDesktopItem, python, libcap, glib
- , libssh, zlib, cmake, extra-cmake-modules
--, withGtk ? false, gtk3 ? null, pango ? null, cairo ? null, gdk_pixbuf ? null
-+, withGtk ? false, gtk3 ? null, librsvg ? null, gsettings_desktop_schemas ? null, wrapGAppsHook ? null
- , withQt ? false, qt5 ? null
- , ApplicationServices, SystemConfiguration, gmp
- }:
-@@ -23,11 +23,15 @@ in stdenv.mkDerivation {
-     sha256 = "049r5962yrajhhz9r4dsnx403dab50d6091y2mw298ymxqszp9s2";
-   };
- 
-+  nativeBuildInputs = [
-+    bison cmake extra-cmake-modules flex
-+  ] ++ optional withGtk wrapGAppsHook;
+diff --git a/pkgs/development/interpreters/clips/default.nix b/pkgs/development/interpreters/clips/default.nix
+new file mode 100644
+index 000000000000..cf923d409172
+--- /dev/null
++++ b/pkgs/development/interpreters/clips/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchurl }:
 +
-   buildInputs = [
--    bison cmake extra-cmake-modules flex gettext pcre perl pkgconfig libpcap lua5 libssh openssl libgcrypt libgpgerror gnutls
--    geoip c-ares python glib zlib
--  ] ++ (optionals withQt  (with qt5; [ qtbase qtmultimedia qtsvg qttools ]))
--    ++ (optionals withGtk [ gtk3 pango cairo gdk_pixbuf ])
-+    gettext pcre perl pkgconfig libpcap lua5 libssh openssl libgcrypt
-+    libgpgerror gnutls geoip c-ares python glib zlib
-+  ] ++ optionals withQt  (with qt5; [ qtbase qtmultimedia qtsvg qttools ])
-+    ++ optionals withGtk [ gtk3 librsvg gsettings_desktop_schemas ]
-     ++ optionals stdenv.isLinux  [ libcap libnl ]
-     ++ optionals stdenv.isDarwin [ SystemConfiguration ApplicationServices gmp ];
++stdenv.mkDerivation rec {
++  version = "6.30";
++  name = "clips-${version}";
++  src = fetchurl {
++    url = "mirror://sourceforge/clipsrules/CLIPS/6.30/clips_core_source_630.tar.Z";
++    sha256 = "1r0m59l3mk9cwzq3nmyr5qxrlkzp3njls4hfv8ml85dmqh7n3ysy";
++  };
++  buildPhase = ''
++    make -C core -f ../makefiles/makefile.gcc
++  '';
++  installPhase = ''
++    install -D -t $out/bin core/clips
++  '';
++  meta = with stdenv.lib; {
++    description = "A Tool for Building Expert Systems";
++    homepage = "http://www.clipsrules.net/";
++    longDescription = ''
++      Developed at NASA's Johnson Space Center from 1985 to 1996,
++      CLIPS is a rule-based programming language useful for creating
++      expert systems and other programs where a heuristic solution is
++      easier to implement and maintain than an algorithmic solution.
++    '';
++    license = licenses.publicDomain;
++    maintainers = [maintainers.league];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b36db750d62f..2f0ffdd7de2f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5656,6 +5656,8 @@ with pkgs;
+ 
+   ceptre = callPackage ../development/interpreters/ceptre { };
+ 
++  clips = callPackage ../development/interpreters/clips { };
++
+   clisp = callPackage ../development/interpreters/clisp { };
+   clisp-tip = callPackage ../development/interpreters/clisp/hg.nix { };
  
