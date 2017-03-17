@@ -1,41 +1,53 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] qt57.full: add missing modules
-Date: Fri, 17 Mar 2017 07:50:26 +0000
-Message-ID: <23978.patch.37aa8e3acadf@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] linux_testing: 4.11-rc1 -> 4.11-rc2
+Date: Fri, 17 Mar 2017 07:50:27 +0000
+Message-ID: <23978.patch.247b21c61a6a@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/37aa8e3acadf8d1b3a8758727dcb9f25c94aa561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/247b21c61a6ad791d60bae0fe5071fec4419acca
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qtquickcontrols2, qtwebchannel, qtwebengine, qtwebkit.
-
-Added in the same order as the modules are listed in default.nix (and
-then reformatted the block).
 ---
- pkgs/development/libraries/qt-5/5.7/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/common-config.nix | 2 +-
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.7/default.nix b/pkgs/development/libraries/qt-5/5.7/default.nix
-index f468670674f0..f387a242101b 100644
---- a/pkgs/development/libraries/qt-5/5.7/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.7/default.nix
-@@ -98,10 +98,11 @@ let
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 329f80d0e67e..c02b8209f2fe 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -456,7 +456,7 @@ with stdenv.lib;
+   FTRACE_SYSCALLS y
+   SCHED_TRACER y
+   STACK_TRACER y
+-  UPROBE_EVENT y
++  UPROBE_EVENT? y
+   ${optionalString (versionAtLeast version "4.4") ''
+     BPF_SYSCALL y
+     BPF_EVENTS y
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index 124486606637..b9f5d152bf6b 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
-       env = callPackage ../qt-env.nix {};
-       full = env "qt-${qtbase.version}" [
--        qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
--        qtimageformats qtlocation qtmultimedia qtquickcontrols qtscript
-+        qtconnectivity qtdeclarative qtdoc qtgraphicaleffects qtimageformats
-+        qtlocation qtmultimedia qtquickcontrols qtquickcontrols2 qtscript
-         qtsensors qtserialport qtsvg qttools qttranslations qtwayland
--        qtwebsockets qtx11extras qtxmlpatterns
-+        qtwebchannel qtwebengine qtwebkit qtwebsockets qtx11extras
-+        qtxmlpatterns
-       ];
+ import ./generic.nix (args // rec {
+-  version = "4.11-rc1";
+-  modDirVersion = "4.11.0-rc1";
++  version = "4.11-rc2";
++  modDirVersion = "4.11.0-rc2";
+   extraMeta.branch = "4.11";
  
-       makeQtWrapper =
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/testing/linux-${version}.tar.xz";
+-    sha256 = "19zcyjqiw255d48k1mk33i1wgbiwv58nn3dw9i9079hfb843s28l";
++    sha256 = "1rfdnx7klrb8z9372ydmrsw6bk3i6xqa0am3vjqy75mjp54063vx";
+   };
+ 
+   features.iwlwifi = true;
