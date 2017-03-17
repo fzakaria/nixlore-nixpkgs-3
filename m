@@ -1,84 +1,128 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] flashplayer: 24.0.0.221 -> 25.0.0.127 (#23889)
-Date: Fri, 17 Mar 2017 07:50:07 +0000
-Message-ID: <23978.patch.ba4b986d3f2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] wordpress: security upgrade: 4.7.2 -> 4.7.3 & other improvements (#23837)
+Date: Fri, 17 Mar 2017 07:50:08 +0000
+Message-ID: <23978.patch.0b80aaed9936@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/ba4b986d3f2db7241bbc85825227b4e7bcfa2f4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/0b80aaed993685b6af3f3e45a58237e96f592e7c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../browsers/mozilla-plugins/flashplayer/default.nix | 12 ++++++------
- .../mozilla-plugins/flashplayer/standalone.nix       | 10 +++++-----
- 2 files changed, 11 insertions(+), 11 deletions(-)
+* Moved the wordpress sources derivation to the attribute pkgs.wordpress. This
+  makes it easier to override.
 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-index 9e0b0852bf8a..72a1f171dec6 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-@@ -73,25 +73,25 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "flashplayer-${version}";
--  version = "24.0.0.221";
-+  version = "25.0.0.127";
+* Also introduce the `package` option for the wordpress virtual host config which
+  defaults to pkgs.wordpress.
+
+* Also fixed the test in nixos/tests/wordpress.nix.
+---
+ .../web-servers/apache-httpd/wordpress.nix    | 20 +++++++++----------
+ nixos/tests/wordpress.nix                     | 12 ++++-------
+ pkgs/servers/web-apps/wordpress/default.nix   | 12 +++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 4 files changed, 27 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/servers/web-apps/wordpress/default.nix
+
+diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+index a5b6548d3c53..b94ec14308be 100644
+--- a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
++++ b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+@@ -4,11 +4,6 @@
+ with lib;
  
-   src = fetchurl {
-     url =
-       if debug then
--        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_npapi_linux_debug.${arch}.tar.gz"
-+        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/25/flash_player_npapi_linux_debug.${arch}.tar.gz"
-       else
-         "https://fpdownload.adobe.com/get/flashplayer/pdc/${version}/flash_player_npapi_linux.${arch}.tar.gz";
-     sha256 =
-       if debug then
-         if arch == "x86_64" then
--          "10f8m5zc8p4xbhihbl785lws1kpv6smnbhx4ydzf8ai3mlv3y241"
-+          "0d37rwbqszl593pggph8pm8jwn05fppys7q8vk1jrk9jaz262iva"
-         else
--          "1rz9rkbvln8wdkfmsnnq936xs6969qma141jc4qx408419q7v3hg"
-+          "0lhngdx1q51kfpw3a961h9p9n1fnspk9pmg21i069hvd0h143arx"
-       else
-         if arch == "x86_64" then
--          "1cb4mvslphj3bcchgr7lcswz8kk8si0s60rl5266mi53byplhw08"
-+          "1yasj9xzmb6ly9209b1hmrqrzxrr1bafsfjszsr3yf994hql6nzn"
-         else
--          "1vcyp9041171xkcnz05dlk3n7bnbcb9qbh4sy5wfgjkqsyd6i5bl";
-+          "02vs12cm6fpl2fif1lij9y15m89wk6aizc8sbjiw6w59wixn3p9d";
-   };
+ let
+-
+-  # Upgrading? We have a test! nix-build ./nixos/tests/wordpress.nix
+-  version = "4.7.2";
+-  fullversion = "${version}";
+-
+   # Our bare-bones wp-config.php file using the above settings
+   wordpressConfig = pkgs.writeText "wp-config.php" ''
+     <?php
+@@ -71,12 +66,7 @@ let
+   # The wordpress package itself
+   wordpressRoot = pkgs.stdenv.mkDerivation rec {
+     name = "wordpress";
+-    src = pkgs.fetchFromGitHub {
+-      owner = "WordPress";
+-      repo = "WordPress";
+-      rev = "${fullversion}";
+-      sha256 = "0vph12708drf8ww0xd05hpdvbyy7n5gj9ca598lhdhy2i1j6wy32";
+-    };
++    src = config.package;
+     installPhase = ''
+       mkdir -p $out
+       # copy all the wordpress files we downloaded
+@@ -122,6 +112,14 @@ in
+   enablePHP = true;
  
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index 248fe63ab0c6..178b86b61c66 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -57,19 +57,19 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "flashplayer-standalone-${version}";
--  version = "24.0.0.221";
-+  version = "25.0.0.127";
+   options = {
++    package = mkOption {
++      type = types.path;
++      default = pkgs.wordpress;
++      description = ''
++        Path to the wordpress sources.
++        Upgrading? We have a test! nix-build ./nixos/tests/wordpress.nix
++      '';
++    };
+     dbHost = mkOption {
+       default = "localhost";
+       description = "The location of the database server.";
+diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
+index afee1f7f6dd4..c51306a8c7a0 100644
+--- a/nixos/tests/wordpress.nix
++++ b/nixos/tests/wordpress.nix
+@@ -10,14 +10,10 @@ import ./make-test.nix ({ pkgs, ... }:
+     { web =
+         { config, pkgs, ... }:
+         {
+-          services.mysql.enable = true;
+-          services.mysql.package = pkgs.mysql;
+-          services.mysql.initialScript = pkgs.writeText "start.sql" ''
+-            CREATE DATABASE wordpress;
+-	    CREATE USER 'wordpress'@'localhost' IDENTIFIED BY 'wordpress';
+-            GRANT ALL on wordpress.* TO 'wordpress'@'localhost';
+-          '';
+-
++          services.mysql = {
++            enable = true;
++            package = pkgs.mysql;
++          };
+           services.httpd = {
+             enable = true;
+             logPerVirtualHost = true;
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+new file mode 100644
+index 000000000000..2d247148aee6
+--- /dev/null
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -0,0 +1,12 @@
++  # Upgrading? We have a test! nix-build ./nixos/tests/wordpress.nix
++{ fetchFromGitHub, lib } : fetchFromGitHub {
++  owner = "WordPress";
++  repo = "WordPress";
++  rev = "4.7.3";
++  sha256 = "05gggm40065abylp6bdc0zn0q6ahcggyh4q6rk0ak242q8v5fm5b";
++  meta = {
++    homepage = https://wordpress.org;
++    description = "WordPress is open source software you can use to create a beautiful website, blog, or app.";
++    license = lib.licenses.gpl2;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d035f78afa6..68edfc58e032 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18125,6 +18125,8 @@ with pkgs;
  
-   src = fetchurl {
-     url =
-       if debug then
--        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_sa_linux_debug.x86_64.tar.gz"
-+        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/25/flash_player_sa_linux_debug.x86_64.tar.gz"
-       else
--        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/24/flash_player_sa_linux.x86_64.tar.gz";
-+        "https://fpdownload.macromedia.com/pub/flashplayer/updaters/25/flash_player_sa_linux.x86_64.tar.gz";
-     sha256 =
-       if debug then
--        "0cy81cml72ayx2wa0fd9vgp2wzny866jasahndg01v0jfxcxw5rz"
-+        "07a8x1n997lmkxj74bkygh60shwzxzcvfxpz07pxj1nmvakmin51"
-       else
--        "0xgiycd47mzmwvmhbi0ig3rd7prksfdpcd4h62as1m9gs1ax4d7l";
-+        "0rzxfcvjjwbd1m6pyby8km4g5834zy5d5sih7xq3czds9x0a2jp2";
-   };
+   wmutils-opt = callPackage ../tools/X11/wmutils-opt { };
  
-   nativeBuildInputs = [ unzip ];
++  wordpress = callPackage ../servers/web-apps/wordpress { };
++
+   wraith = callPackage ../applications/networking/irc/wraith { };
+ 
+   wxmupen64plus = callPackage ../misc/emulators/wxmupen64plus { };
