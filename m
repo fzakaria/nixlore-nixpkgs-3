@@ -1,42 +1,48 @@
-From: "mimadrid" <mimadrid@ucm.es>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] ripgrep: 0.4.0 -> 0.5.0
-Date: Fri, 17 Mar 2017 07:49:45 +0000
-Message-ID: <23978.patch.008b49e66b42@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] htmlcxx: 0.85 -> 0.86
+Date: Fri, 17 Mar 2017 07:49:46 +0000
+Message-ID: <23978.patch.c9a7f7c929c3@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/008b49e66b42e9a0abcef2ff07984f83424fa698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/c9a7f7c929c34e1489825079353ecaff33a8c489
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/ripgrep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/htmlcxx/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index 786bcaa5334f..bc8b02ca2a8d 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -4,16 +4,16 @@ with rustPlatform;
+diff --git a/pkgs/development/libraries/htmlcxx/default.nix b/pkgs/development/libraries/htmlcxx/default.nix
+index 6557d8f80410..1537f9cc480b 100644
+--- a/pkgs/development/libraries/htmlcxx/default.nix
++++ b/pkgs/development/libraries/htmlcxx/default.nix
+@@ -2,19 +2,19 @@
  
- buildRustPackage rec {
-   name = "ripgrep-${version}";
--  version = "0.4.0";
-+  version = "0.5.0";
+ stdenv.mkDerivation rec {
+   name = "htmlcxx-${version}";
+-  version = "0.85";
++  version = "0.86";
  
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = "ripgrep";
-     rev = "${version}";
--    sha256 = "0y5d1n6hkw85jb3rblcxqas2fp82h3nghssa4xqrhqnz25l799pj";
-+    sha256 = "13mg624867hqxp9pzpq1gn9kqkvbaqcphdjia3bz5wvff1cbxkfy";
+   src = fetchurl {
+     url = "mirror://sourceforge/htmlcxx/htmlcxx/${version}/${name}.tar.gz";
+-    sha256 = "1rdsjrcjkf7mi3182lq4v5wn2wncw0ziczagaqnzi0nwmp2a00mb";
++    sha256 = "1hgmyiad3qgbpf2dvv2jygzj6jpz4dl3n8ds4nql68a4l9g2nm07";
    };
  
--  depsSha256 = "0q68qyl2h6i0qsz82z840myxlnjay8p1w5z7hfyr8fqp7wgwa9cx";
-+  depsSha256 = "0glw8xk77w2h1xg6c451fg8cmwx3vz7dyzdrbf0i8d84yq8sh0i1";
+   patches = [ ./ptrdiff.patch ];
  
-   preFixup = ''
-     mkdir -p "$out/man/man1"
+-  meta = {
++  meta = with stdenv.lib; {
+     homepage = http://htmlcxx.sourceforge.net/;
+-    description = "htmlcxx is a simple non-validating css1 and html parser for C++";
+-    license = stdenv.lib.licenses.lgpl2;
+-    platforms = stdenv.lib.platforms.linux;
++    description = "A simple non-validating css1 and html parser for C++";
++    license = licenses.lgpl2;
++    platforms = platforms.linux;
+   };
+ }
