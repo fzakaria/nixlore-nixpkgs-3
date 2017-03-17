@@ -1,48 +1,35 @@
-From: "Renaud" <c0bw3b@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] JBoss AS: list known vulnerability
-Date: Fri, 17 Mar 2017 07:49:43 +0000
-Message-ID: <23978.patch.456cbcd15860@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] rustRegistry: 2017-02-19 -> 2017-03-13
+Date: Fri, 17 Mar 2017 07:49:44 +0000
+Message-ID: <23978.patch.63dbd2edead7@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/456cbcd1586093d399e5322a3c62574fa0a3e198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/63dbd2edead7f5413fdb8580d8d35fb381e0232c
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2015-7501
-
-Warning in JBoss module
 ---
- nixos/modules/services/web-servers/jboss/default.nix | 2 +-
- pkgs/servers/http/jboss/default.nix                  | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/jboss/default.nix b/nixos/modules/services/web-servers/jboss/default.nix
-index 583fe56eb5e2..d28724281a83 100644
---- a/nixos/modules/services/web-servers/jboss/default.nix
-+++ b/nixos/modules/services/web-servers/jboss/default.nix
-@@ -25,7 +25,7 @@ in
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index faed3a218fc5..1659208f76f2 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,9 +7,9 @@
+ { runCommand, fetchFromGitHub, git }:
  
-       enable = mkOption {
-         default = false;
--        description = "Whether to enable jboss";
-+        description = "Whether to enable JBoss. WARNING : this package is outdated and is known to have vulnerabilities.";
-       };
+ let
+-  version = "2017-02-19";
+-  rev = "d822c5853cb14caa5de84a71f6d4ed07ea5e31e1";
+-  sha256 = "18m0smlqw3vkn0ljk01l333jj0x32m8rr1dgmpnq621vqvpk5mzp";
++  version = "2017-03-13";
++  rev = "e5b7b45fa4e1168715a1132a65ad89fbc1d5ed82";
++  sha256 = "1glwd7b5ckiw2nzc28djyarml21cqdajc1jn03vzf4sl58bvahyb";
  
-       tempDir = mkOption {
-diff --git a/pkgs/servers/http/jboss/default.nix b/pkgs/servers/http/jboss/default.nix
-index 2dd9d544a03b..068053d71f09 100644
---- a/pkgs/servers/http/jboss/default.nix
-+++ b/pkgs/servers/http/jboss/default.nix
-@@ -22,5 +22,8 @@ stdenv.mkDerivation {
-     license = licenses.lgpl21;
-     maintainers = [ maintainers.sander ];
-     platforms = platforms.unix;
-+    knownVulnerabilities = [
-+      "CVE-2015-7501: remote code execution in apache-commons-collections: InvokerTransformer during deserialisation"
-+    ];
-   };
- }
+   src = fetchFromGitHub {
+       inherit rev;
