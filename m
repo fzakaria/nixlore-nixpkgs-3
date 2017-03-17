@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: how to mkDerivation with no srcs
-Date: Fri, 17 Mar 2017 01:18:13 +0000
-Message-ID: <23971.c287240056@nixpkgs.nixlore.dev>
-In-Reply-To: <23971@nixpkgs.nixlore.dev>
-References: <23971@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/0]_ppsspp:_1.1.0_=E2=86=92_1.3?=
+Date: Fri, 17 Mar 2017 01:18:53 +0000
+Message-ID: <23970.rc106567534@nixpkgs.nixlore.dev>
+In-Reply-To: <23970.r27496381@nixpkgs.nixlore.dev>
+References: <23970@nixpkgs.nixlore.dev> <23970.r27496381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23971#issuecomment-287240056
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23970#discussion_r106567534
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @Ericson2314 and @pSub to be potential reviewers.
+> diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+> @@ -14,9 +14,9 @@ stdenv.mkDerivation rec{
+>  
+>    src = fetchgit {
+
+fetchFromGitHub is preferred over fetchgit
