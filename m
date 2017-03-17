@@ -1,76 +1,50 @@
-From: "Mogria" <m0gr14@gmail.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] sublime3: fix hardcoded /bin/bash when executing commands for build systems (#23561)
-Date: Fri, 17 Mar 2017 07:50:45 +0000
-Message-ID: <23978.patch.8e758207080a@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] physlock: fix issue 21935
+Date: Fri, 17 Mar 2017 07:50:46 +0000
+Message-ID: <23978.patch.dfe7517fc09d@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/8e758207080a555aad26fb9d7bd5c5dddd233a46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/dfe7517fc09d1c22667cafa35867fbca2ba3d7a6
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* sublime3: replace hardcoded /bin/bash with /usr/bin/env
-
-exec.py in Default.package-sublime calls /bin/bash with subprocess.
-See Issue #12011. Because of this builds could not be started from
-withtin Sublime Text.
-
-* sublime3: use wrapped of bash to fix internal build system
-
-Without the wrapped version of bash (a symlink to $bash/bin/bash)
-with LD_PRELOAD to glibc an relocation error occurs when trying
-to run builds from within Sublime Text 3.  See Issue #12011.
 ---
- .../applications/editors/sublime3/default.nix | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ nixos/modules/services/security/physlock.nix | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/editors/sublime3/default.nix b/pkgs/applications/editors/sublime3/default.nix
-index 8912aca0711d..0b8ecda62302 100644
---- a/pkgs/applications/editors/sublime3/default.nix
-+++ b/pkgs/applications/editors/sublime3/default.nix
-@@ -1,6 +1,6 @@
- { fetchurl, stdenv, glib, xorg, cairo, gtk2, pango, makeWrapper, openssl, bzip2,
-   pkexecPath ? "/run/wrappers/bin/pkexec", libredirect,
--  gksuSupport ? false, gksu}:
-+  gksuSupport ? false, gksu, unzip, zip, bash }:
+diff --git a/nixos/modules/services/security/physlock.nix b/nixos/modules/services/security/physlock.nix
+index 34d0be3b1beb..0881483967c6 100644
+--- a/nixos/modules/services/security/physlock.nix
++++ b/nixos/modules/services/security/physlock.nix
+@@ -26,17 +26,7 @@ in
+           This will switch to a new virtual terminal, turn off console
+           switching and disable SysRq mechanism (when
+           <option>services.physlock.disableSysRq</option> is set)
+-          until the root or <option>services.physlock.user</option>
+-          password is given.
+-        '';
+-      };
+-
+-      user = mkOption {
+-        type = types.nullOr types.str;
+-        default = null;
+-        description = ''
+-          User whose password will be used to unlock the screen on par
+-          with the root password.
++          until the root or user password is given.
+         '';
+       };
  
- assert stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux";
- assert gksuSupport -> gksu != null;
-@@ -33,6 +33,21 @@ in let
-     dontPatchELF = true;
-     buildInputs = [ makeWrapper ];
+@@ -105,7 +95,7 @@ in
+               ++ cfg.lockOn.extraTargets;
+       serviceConfig.Type = "forking";
+       script = ''
+-        ${pkgs.physlock}/bin/physlock -d${optionalString cfg.disableSysRq "s"}${optionalString (cfg.user != null) " -u ${cfg.user}"}
++        ${pkgs.physlock}/bin/physlock -d${optionalString cfg.disableSysRq "s"}
+       '';
+     };
  
-+    # make exec.py in Default.sublime-package use own bash with
-+    # an LD_PRELOAD instead of "/bin/bash"
-+    patchPhase = ''
-+      mkdir Default.sublime-package-fix
-+      ( cd Default.sublime-package-fix
-+        ${unzip}/bin/unzip ../Packages/Default.sublime-package > /dev/null
-+        substituteInPlace "exec.py" --replace \
-+          "[\"/bin/bash\"" \
-+          "[\"$out/sublime_bash\""
-+      )
-+      ${zip}/bin/zip -j Default.sublime-package.zip Default.sublime-package-fix/* > /dev/null
-+      mv Default.sublime-package.zip Packages/Default.sublime-package
-+      rm -r Default.sublime-package-fix
-+    '';
-+
-     buildPhase = ''
-       for i in sublime_text plugin_host crash_reporter; do
-         patchelf \
-@@ -52,6 +67,12 @@ in let
-       mkdir -p $out
-       cp -prvd * $out/
- 
-+      # We can't just call /usr/bin/env bash because a relocation error occurs
-+      # when trying to run a build from within Sublime Text
-+      ln -s ${bash}/bin/bash $out/sublime_bash
-+      wrapProgram $out/sublime_bash \
-+        --set LD_PRELOAD "${stdenv.cc.cc.lib}/lib${stdenv.lib.optionalString stdenv.is64bit "64"}/libgcc_s.so.1"
-+
-       wrapProgram $out/sublime_text \
-         --set LD_PRELOAD "${libredirect}/lib/libredirect.so" \
-         --set NIX_REDIRECTS ${builtins.concatStringsSep ":" redirects}
