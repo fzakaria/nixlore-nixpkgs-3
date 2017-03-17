@@ -1,43 +1,40 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] callCabal2nix: Fixed indentation
-Date: Fri, 17 Mar 2017 08:33:32 +0000
-Message-ID: <23982.patch.934c8c7a9312@nixpkgs.nixlore.dev>
-In-Reply-To: <23982@nixpkgs.nixlore.dev>
-References: <23982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kmod: 23 -> 24 and update kmod-blacklist-ubuntu to zesty
+Date: Fri, 17 Mar 2017 08:33:59 +0000
+Message-ID: <23983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23982/commits/934c8c7a93126090f786f9d061190cf84e7d4473
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23983
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
-index 6d15d5966245..7205f777bcf2 100644
---- a/pkgs/development/haskell-modules/default.nix
-+++ b/pkgs/development/haskell-modules/default.nix
-@@ -85,13 +85,13 @@ let
- 
-         # Creates a Haskell package from a source package by calling cabal2nix on the source.
-         callCabal2nix = name: src: args:
--	  let
--	    # Filter out files other than the cabal file. This ensures
--	    # that we don't create new derivations even when the cabal
--	    # file hasn't changed.
--	    justCabal = builtins.filterSource (path: type: pkgs.lib.hasSuffix ".cabal" path) src;
--	    drv = self.callPackage (haskellSrc2nix { inherit name; src = justCabal; }) args;
--	  in overrideCabal drv (drv': { inherit src; }); # Restore the desired src.
-+          let
-+            # Filter out files other than the cabal file. This ensures
-+            # that we don't create new derivations even when the cabal
-+            # file hasn't changed.
-+            justCabal = builtins.filterSource (path: type: pkgs.lib.hasSuffix ".cabal" path) src;
-+            drv = self.callPackage (haskellSrc2nix { inherit name; src = justCabal; }) args;
-+          in overrideCabal drv (drv': { inherit src; }); # Restore the desired src.
- 
-         ghcWithPackages = selectFrom: withPackages (selectFrom self);
- 
+- kmod was out of date.
+- kmod-blacklist-ubuntu was very out of date
+
+Further to #23890.
+
+I haven't tried this on stable.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/23983
+base-commit: 47dd221e052b9fc9cd33bdb527f34e37a2028266
