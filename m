@@ -1,32 +1,32 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Leon Isenberg" <leon.isenberg@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos/users-groups: chown home on createHome
-Date: Fri, 17 Mar 2017 07:49:31 +0000
-Message-ID: <23978.patch.4e616ecc773d@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] haskell: ghcjs packages: fix ghcjs-dom-jsffi with newer Cabal
+Date: Fri, 17 Mar 2017 07:49:32 +0000
+Message-ID: <23978.patch.72ab5fb81597@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/4e616ecc773df63b1761447254e730c722ed4fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/72ab5fb815975923604c0dc6df9535e113906592
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #23619.
 ---
- nixos/modules/config/update-users-groups.pl | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-ghcjs.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/config/update-users-groups.pl b/nixos/modules/config/update-users-groups.pl
-index cbbe216e5a17..4ca8a83554ad 100644
---- a/nixos/modules/config/update-users-groups.pl
-+++ b/nixos/modules/config/update-users-groups.pl
-@@ -177,7 +177,7 @@ foreach my $u (@{$spec->{users}}) {
-     }
+diff --git a/pkgs/development/haskell-modules/configuration-ghcjs.nix b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+index e4a4f74907a8..bea914354de0 100644
+--- a/pkgs/development/haskell-modules/configuration-ghcjs.nix
++++ b/pkgs/development/haskell-modules/configuration-ghcjs.nix
+@@ -126,7 +126,8 @@ self: super:
+   });
  
-     # Create a home directory.
--    if ($u->{createHome} && ! -e $u->{home}) {
-+    if ($u->{createHome}) {
-         make_path($u->{home}, { mode => 0700 }) if ! -e $u->{home};
-         chown $u->{uid}, $u->{gid}, $u->{home};
-     }
+   ghcjs-dom-jsffi = overrideCabal super.ghcjs-dom-jsffi (drv: {
+-    libraryHaskellDepends = [ self.ghcjs-base self.text ];
++    setupHaskellDepends = (drv.setupHaskellDepends or []) ++ [ self.Cabal_1_24_2_0 ];
++    libraryHaskellDepends = (drv.libraryHaskellDepends or []) ++ [ self.ghcjs-base self.text ];
+     isLibrary = true;
+   });
+ 
