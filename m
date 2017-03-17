@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Clementine refuses to install because dependency libplist-1.12 is marked as insecure
-Date: Fri, 17 Mar 2017 01:32:31 +0000
-Message-ID: <23696.closed.1489714351@nixpkgs.nixlore.dev>
-In-Reply-To: <23696@nixpkgs.nixlore.dev>
-References: <23696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-unifi-exporter: init at 0.4.0
+Date: Fri, 17 Mar 2017 14:41:23 +0000
+Message-ID: <23718.merged.1489761683@nixpkgs.nixlore.dev>
+In-Reply-To: <23718@nixpkgs.nixlore.dev>
+References: <23718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23696
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23718
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3728143cbcead48f387dd7297f76138a82ed04de.
