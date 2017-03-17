@@ -1,47 +1,61 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] darwin-frameworks: don't use pure CF
-Date: Fri, 17 Mar 2017 07:49:37 +0000
-Message-ID: <23978.patch.7963d255109f@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] ffms: 2.21 -> 2.22
+Date: Fri, 17 Mar 2017 07:49:38 +0000
+Message-ID: <23978.patch.207bf3fcf856@nixpkgs.nixlore.dev>
 In-Reply-To: <23978@nixpkgs.nixlore.dev>
 References: <23978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/7963d255109f28d00e39de72c29a3cc99c693249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23978/commits/207bf3fcf856e37acf8dca9319759122425cd109
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/darwin/apple-sdk/default.nix | 3 +++
- pkgs/top-level/all-packages.nix               | 3 ++-
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/ffms/default.nix | 27 ++++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
-index 1148fe5c4a16..338e02b9df3d 100644
---- a/pkgs/os-specific/darwin/apple-sdk/default.nix
-+++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
-@@ -119,6 +119,9 @@ let
+diff --git a/pkgs/development/libraries/ffms/default.nix b/pkgs/development/libraries/ffms/default.nix
+index 3fc3f37d2aad..5aa62a638fe8 100644
+--- a/pkgs/development/libraries/ffms/default.nix
++++ b/pkgs/development/libraries/ffms/default.nix
+@@ -1,23 +1,26 @@
+-{ stdenv, fetchurl, zlib, ffmpeg, pkgconfig }:
++{ stdenv, fetchFromGitHub, zlib, ffmpeg, pkgconfig }:
  
-     propagatedBuildInputs = deps;
+ stdenv.mkDerivation rec {
+-  name = "ffms-2.21";
++  name = "ffms-${version}";
++  version = "2.22";
  
-+    # don't use pure CF for dylibs that depend on frameworks
-+    setupHook = ../../../build-support/setup-hooks/fix-darwin-frameworks.sh;
-+
-     # allows building the symlink tree
-     __impureHostDeps = [ "/System/Library/Frameworks/${name}.framework" ];
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 77406b04d548..547b3a1dbb8d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8743,7 +8743,8 @@ with pkgs;
-   libusb = callPackage ../development/libraries/libusb {};
- 
-   libusb1 = callPackage ../development/libraries/libusb1 {
--    inherit (darwin) libobjc IOKit;
-+    inherit (darwin) libobjc;
-+    inherit (darwin.apple_sdk.frameworks) IOKit;
+-  src = fetchurl {
+-    url = https://codeload.github.com/FFMS/ffms2/tar.gz/2.21;
+-    name = "${name}.tar.gz";
+-    sha256 = "00h2a5yhvr1qzbrzwbjv1ybxrx25lchgral6yxv36aaf4pi3rhn2";
++  src = fetchFromGitHub {
++    owner = "FFMS";
++    repo = "ffms2";
++    rev = version;
++    sha256 = "1ywcx1f3q533qfrbck5qhik3l617qhm062l8zixv02gnla7w6rkm";
    };
  
-   libusbmuxd = callPackage ../development/libraries/libusbmuxd { };
+   NIX_CFLAGS_COMPILE = "-fPIC";
+ 
+-  buildInputs = [ zlib ffmpeg pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ zlib ffmpeg ];
+ 
+-  meta = {
+-    homepage = http://code.google.com/p/ffmpegsource/;
++  meta = with stdenv.lib; {
++    homepage = http://github.com/FFMS/ffms2/;
+     description = "Libav/ffmpeg based source library for easy frame accurate access";
+-    license = stdenv.lib.licenses.mit;
+-    maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
+-    platforms = with stdenv.lib.platforms; unix;
++    license = licenses.mit;
++    maintainers = with maintainers; [ fuuzetsu ];
++    platforms = platforms.unix;
+   };
+ }
