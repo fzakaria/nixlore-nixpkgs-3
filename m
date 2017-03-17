@@ -1,80 +1,35 @@
-From: "andymandias" <andymandias@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Little Printing/CUPS Documentation for Configuration as a Print Server
-Date: Fri, 17 Mar 2017 19:48:30 +0000
-Message-ID: <23993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mytetra: init at 1.42.2
+Date: Fri, 17 Mar 2017 20:05:54 +0000
+Message-ID: <23922.c287457839@nixpkgs.nixlore.dev>
+In-Reply-To: <23922@nixpkgs.nixlore.dev>
+References: <23922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23993
-X-GitHub-Login: andymandias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922#issuecomment-287457839
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Printing/CUPS documentation for configuration as a print server is opaque for novice users.
-
-The ~official documentation on printing I've found consist of:
-
-https://nixos.org/wiki/Printers
-https://nixos.org/nixos/options.html#printing
-
-The most useful unofficial documentation I found was issue https://github.com/NixOS/nixpkgs/issues/13901.
-
-The avahi options options required for sharing printers in particular were not readily apparent as a novice user.  Adding a note for print sharing configuration settings such as
-
-<pre>
-networking = {
- firewall = {
-   enable = true;
-   allowedTCPPorts = [ 631 ];
-   allowedUDPPorts = [ 631 ];
- };
-};
-
-services = {
- printing.enable = true;
- printing.browsing = true;
- printing.defaultShared = true;
-
- avahi.enable = true;
- avahi.publish.enable = true;
- avahi.publish.userServices = true;
-}
-</pre>
-
-would be helpful.  If `userServices` is not set as `true` - the option I originally neglected to set - then the problem shows up in `journalctl` as `DNS-SD registration of "<Printer Name>" failed: Not permitted`.
-
-Additionally, I have not been able to get the web interface working (when trying to access it from another computer on the local network) without adding this option
-
-<pre>
-      printing.extraConf = ''
-        &lt;Location /&gt;
-          Order allow,deny
-          Allow @LOCAL
-        &lt;/Location&gt;
-        &lt;Location /admin&gt;
-          Order allow,deny
-          Allow @LOCAL
-        &lt;/Location&gt;
-        &lt;Location /admin/conf&gt;
-          AuthType Default
-          Require user @SYSTEM
-          Order allow,deny
-          Allow @LOCAL
-        &lt;/Location&gt;
-      '';
-</pre>
-
-which may not be immediately obvious to users who are not already familiar with CUPS.  If there is a more Nix-like method to achieve the same result, I have not found it.
-
-And, in NixOS-16.09 at least, the `/etc/cups/ssl/` directory is not automatically created, preventing the creation of ssl certificate for CUPS use (preventing administration via the web interface, and connection with macOS CUPS client).  This manifests in `journalctl` as `Unable to encrypt connection: Unable to create server credentials`.  I think this may no longer necessary in NixOS-17.03+, as I cannot seem to reproduce the issue now that I've changed my channel to the unstable branch (and having one time manually created `/etc/cups/ssl/`).  If it's not meant to be created automatically, then some note of it would be helpful in the documentation.
-
-## Technical details
-
-* System: 17.09pre102667.2839b10 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: "17.09pre102667.2839b10"
+Can't get tray icon to show. The program uses the following code
+`src/views/mainWindow/MainWindow.cpp`
+```c++
+  QIcon icon = QIcon(":/resource/pic/logo.svg");
+  trayIcon->setIcon(icon);
+  setWindowIcon(icon);
+```
+When I put PNG icon, it works, but not the SVG. @ttuegel please help! :) wrapQtProgram doesn't make any change. Maybe it's just because I'm on 17.03-beta channel, and the package is built with the stuff from master, dunno.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/23993
+
+@ttuegel Thank you! It's linking:
+```
+$ ldd bin/mytetra | grep -i svg
+        libQt5Svg.so.5 => /nix/store/mr1l6i5wnvi1jlnm5f439jxyx51lcmfn-qt-5.7.1/lib/libQt5Svg.so.5 (0x00007f7700c39000)
+```
+libpng too, since some UI elements are png images
+```
+libpng16.so.16 => /nix/store/lbq1pdql98h7xh25j4rx8k7gyrvy77fa-libpng-apng-1.6.28/lib/libpng16.so.16 (0x00007f1a60d60000)
+```
+Also this program uses a lot of svg icons in the UI, they are rendered correctly. But tray icon is not visible - again svg is used for that, if I swap it with other format like png - then tray icon becomes visible
