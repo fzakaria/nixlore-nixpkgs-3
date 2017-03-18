@@ -1,22 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nix-shell -p pythonPackages.setuptools" not working
-Date: Sat, 18 Mar 2017 16:14:03 +0000
-Message-ID: <24011.c287556223@nixpkgs.nixlore.dev>
-In-Reply-To: <24011@nixpkgs.nixlore.dev>
-References: <24011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] update powerline 2.4 -> 2.5.2
+Date: Sat, 18 Mar 2017 16:24:57 +0000
+Message-ID: <24013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24011#issuecomment-287556223
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24013
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I find it weird that it worked with 'mechanize' (arbitrary package) but not 'setuptools' though...
+###### Motivation for this change
+fish shell 2.5 [broke certain syntax](https://groups.google.com/forum/#!topic/powerline-support/m94nK0Bmg28), and powerline with it. Powerline 2.5.1 fixed that. I'm not aware of any more visible change between 2.4 and 2.5.2.
 
-`mechanize` uses `buildPythonPackage` which adds `python`. `setuptools` is build differently.
+###### Things done
 
-> > We can add python to propagatedBuildInputs for consistency.
-> Yes please :-)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Let's wait till Hydra has catched up since this is a mass-rebuild.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24013
+base-commit: a8e259777271e0fe7e7d8b47dccfe4c266dc4860
