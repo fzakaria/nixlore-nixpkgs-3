@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transmission-remote-gtk: 1.2 -> 1.3.1
-Date: Sat, 18 Mar 2017 19:09:09 +0000
-Message-ID: <23997.merged.1489864149@nixpkgs.nixlore.dev>
-In-Reply-To: <23997@nixpkgs.nixlore.dev>
-References: <23997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LLVM 3.9 improvements
+Date: Sat, 18 Mar 2017 19:15:36 +0000
+Message-ID: <24018.c287568113@nixpkgs.nixlore.dev>
+In-Reply-To: <24018@nixpkgs.nixlore.dev>
+References: <24018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23997
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24018#issuecomment-287568113
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6959a1d156cdd5399116def80d6d446f679aa298.
+Would it be appropriate/neater to use `moveToOutput` here? Creates directories and is benign when pattern doesn't exist, so might be a bit neater.  Haven't used it much myself though so whatever you think is best :).
