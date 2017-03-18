@@ -1,16 +1,17 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: security upgrade: 4.7.2 -> 4.7.3 & other improvements
-Date: Sat, 18 Mar 2017 10:25:25 +0000
-Message-ID: <23837.c287533374@nixpkgs.nixlore.dev>
-In-Reply-To: <23837@nixpkgs.nixlore.dev>
-References: <23837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cfitsio: 3.21 -> 3.41
+Date: Sat, 18 Mar 2017 10:29:54 +0000
+Message-ID: <23778.r27721567@nixpkgs.nixlore.dev>
+In-Reply-To: <23778@nixpkgs.nixlore.dev>
+References: <23778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23837#issuecomment-287533374
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23778#pullrequestreview-27721567
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@basvandijk 
-16.09 and 17.03 have been patched and we are done here!
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
