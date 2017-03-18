@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrade default gcc to 6.x
-Date: Wed, 15 Mar 2017 21:19:21 +0000
-Message-ID: <19456.c286882763@nixpkgs.nixlore.dev>
-In-Reply-To: <19456@nixpkgs.nixlore.dev>
-References: <19456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] Openstack modules
+Date: Sat, 18 Mar 2017 18:00:12 +0000
+Message-ID: <19529.c287563258@nixpkgs.nixlore.dev>
+In-Reply-To: <19529@nixpkgs.nixlore.dev>
+References: <19529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19456#issuecomment-286882763
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19529#issuecomment-287563258
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I guess we might skip gcc-6 default, as gcc-7 is [expected in about a month](https://gcc.gnu.org/ml/gcc/2017-03/msg00066.html).  We've done at least one similar leap already, some time with 5.x.
+I will create new PRs regarding neutron and nova (as I did for keystone and glance). So I close this one mainly to clean the backlog;)
