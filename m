@@ -1,55 +1,37 @@
-From: "Winnie Quinn" <me@winniequinn.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 1.4.2 -> 1.11.4
-Date: Sat, 18 Mar 2017 19:39:30 +0000
-Message-ID: <24019.patch.7dccfd49aa6f@nixpkgs.nixlore.dev>
-In-Reply-To: <24019@nixpkgs.nixlore.dev>
-References: <24019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.libnacl: init at 1.5.0
+Date: Sat, 18 Mar 2017 19:49:49 +0000
+Message-ID: <24020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24019/commits/7dccfd49aa6f78b3c550564a0614605c5b35fcb3
-X-GitHub-Login: winniequinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24020
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.11.4 contains numerous improvements including ligatures and fixes to
-font weights.
+###### Motivation for this change
 
-I switched "default.nix" from using `fetchFromGitHub` to simply pulling
-down the release as a zip via `fetchurl`. This seems like the best
-approach given that the repositoriy no longer contains font files and
-the alternative would be to build them from scratch.
+To add libnacl to pythonPackages.
+This is needed to upgrade tribler to 7.0.0-beta (still working on it) and might be useful for other packages.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/data/fonts/iosevka/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+It might need another substitution in postPatch to work in macOS, i have no way to test it, but the current substitution affects linux only.
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index cbd963e903df..c8ce86b818bc 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -1,16 +1,18 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchurl, unzip }:
- 
- stdenv.mkDerivation rec {
-   name = "iosevka-${version}";
--  version = "1.4.2";
-+  version = "1.11.4";
- 
--  src = fetchFromGitHub {
--    owner  = "be5invis";
--    repo   = "Iosevka";
--    rev    = "v${version}";
--    sha256 = "1h1lmvjpjk0238bhdhnv2c149s98qpbndc8rxzlk6bhmxcy6rwsk";
-+  buildInputs = [ unzip ];
-+
-+  src = fetchurl {
-+    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/01-iosevka-${version}.zip";
-+    sha256 = "0mn9pqkambsal5cvz8hzlwx7qvcdfch8g1iy7mqhgghzflfhsy8x";
-   };
- 
-+  sourceRoot = ".";
-+
-   installPhase = ''
-     fontdir=$out/share/fonts/iosevka
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24020
+base-commit: 13447dde558dcf3ec5b2f131cab7228741672a93
