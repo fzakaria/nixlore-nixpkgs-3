@@ -1,15 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salut-a-toi: 0.2.0 -> 0.6.1
-Date: Sat, 18 Mar 2017 10:43:55 +0000
-Message-ID: <23999.merged.1489833835@nixpkgs.nixlore.dev>
-In-Reply-To: <23999@nixpkgs.nixlore.dev>
-References: <23999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mytetra: init at 1.42.2
+Date: Sat, 18 Mar 2017 10:54:08 +0000
+Message-ID: <23922.c287535438@nixpkgs.nixlore.dev>
+In-Reply-To: <23922@nixpkgs.nixlore.dev>
+References: <23922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23999
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922#issuecomment-287535438
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54aff5c3a72578c99ba767ecc6ff35ecdaa0e0e2.
+@ttuegel 
+Most other programs use either png icon for tray or QSvgRenderer
+To keep things simple, I'll just make it use png icon and mark this PR as ready
+Thanks
