@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: improve determinism
-Date: Fri, 17 Mar 2017 17:50:47 +0000
-Message-ID: <21123.c287425584@nixpkgs.nixlore.dev>
-In-Reply-To: <21123@nixpkgs.nixlore.dev>
-References: <21123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-snapshot: init at 7-20161211
+Date: Sat, 18 Mar 2017 16:46:10 +0000
+Message-ID: <21233.merged.1489855570@nixpkgs.nixlore.dev>
+In-Reply-To: <21233@nixpkgs.nixlore.dev>
+References: <21233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21123#issuecomment-287425584
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21233
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a PR to incorporate in CPython some of the modifications I made to our CPython.
-https://github.com/python/cpython/pull/296
+Merged into master as 24060a83e23c8ca1fded7368931ff08fd1fb5c8c.
