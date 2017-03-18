@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proselint: init at 0.8.0
-Date: Sat, 18 Mar 2017 17:29:20 +0000
-Message-ID: <23283.merged.1489858160@nixpkgs.nixlore.dev>
-In-Reply-To: <23283@nixpkgs.nixlore.dev>
-References: <23283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] init: pebble-sdk at 4.5
+Date: Sat, 18 Mar 2017 17:29:44 +0000
+Message-ID: <23445.c287561256@nixpkgs.nixlore.dev>
+In-Reply-To: <23445@nixpkgs.nixlore.dev>
+References: <23445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23283
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23445#issuecomment-287561256
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2bba743fbab7fd2f2f61b04351b0a00eefc4acf.
+I cleaned it up a bit, and thought it was better; I just noticed that travis-ci failed because I used "bsd" for one of the licenses instead of "bsd3"; I've fixed that and re-pushed.
+
+Aside from that, I think it's good, but would be happy to get more feedback if you have any suggestions.
