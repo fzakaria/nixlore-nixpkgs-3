@@ -1,45 +1,23 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos: Use xkbDir consistently so it has an effect
-Date: Sat, 18 Mar 2017 21:58:19 +0000
-Message-ID: <24026.patch.b79c28495213@nixpkgs.nixlore.dev>
-In-Reply-To: <24026@nixpkgs.nixlore.dev>
-References: <24026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: Define XCURSOR_PATH environment variable.
+Date: Sat, 18 Mar 2017 22:20:36 +0000
+Message-ID: <24005.rc106792669@nixpkgs.nixlore.dev>
+In-Reply-To: <24005.rc106786713@nixpkgs.nixlore.dev>
+References: <24005@nixpkgs.nixlore.dev> <24005.rc106786713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24026/commits/b79c28495213ce8b8038d7b85ac5ba850b378dc6
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24005#discussion_r106792669
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/desktop-managers/enlightenment.nix | 2 +-
- nixos/modules/services/x11/desktop-managers/plasma5.nix       | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+> @@ -42,6 +43,7 @@ in
+>          GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
+>          XDG_CONFIG_DIRS = [ "/etc/xdg" ];
+>          XDG_DATA_DIRS = [ "/share" ];
+> +        XCURSOR_PATH = [ "/share/icons" ];
+>          MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
 
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index 38e24e9b709a..b02eaf861a0d 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -64,7 +64,7 @@ in
-     security.wrappers.e_freqset.source = "${e.enlightenment.out}/bin/e_freqset";
- 
-     environment.etc = singleton
--      { source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-+      { source = xcfg.xkbDir;
-         target = "X11/xkb";
-       };
- 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index bc6e728169b4..993002a57795 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -176,7 +176,7 @@ in
-       environment.pathsToLink = [ "/share" ];
- 
-       environment.etc = singleton {
--        source = "${pkgs.xkeyboard_config}/etc/X11/xkb";
-+        source = xcfg.xkbDir;
-         target = "X11/xkb";
-       };
- 
+Well yes, that was my thinking too. There is already a TODO somewhere here that much of it is out of place. Probably it would be better if all desktops startup scripts use the desktop-specific environment definitions from a common place (or display managers?) . But I can't myself work on refactoring this.
