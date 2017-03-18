@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: firefox: enable pulseaudio by default in wrapper
-Date: Sat, 18 Mar 2017 15:47:34 +0000
-Message-ID: <24012.c287554495@nixpkgs.nixlore.dev>
-In-Reply-To: <24012@nixpkgs.nixlore.dev>
-References: <24012@nixpkgs.nixlore.dev>
+Subject: Re: "nix-shell -p pythonPackages.setuptools" not working
+Date: Sat, 18 Mar 2017 16:00:27 +0000
+Message-ID: <24011.c287555287@nixpkgs.nixlore.dev>
+In-Reply-To: <24011@nixpkgs.nixlore.dev>
+References: <24011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24012#issuecomment-287554495
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24011#issuecomment-287555287
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @edolstra and @vcunat to be potential reviewers.
+Add the `--pure` flag and see what happens.
+
+Spoiler: `setuptools` doesn't propagate `python` so you're using your system Python.
