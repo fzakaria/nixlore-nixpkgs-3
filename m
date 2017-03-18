@@ -1,35 +1,37 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] erlangR19: update maintainers
-Date: Sat, 18 Mar 2017 05:27:20 +0000
-Message-ID: <24003.patch.a91afef89e61@nixpkgs.nixlore.dev>
-In-Reply-To: <24003@nixpkgs.nixlore.dev>
-References: <24003@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hexRegistrySnapshot: 2016-11-23 -> 2017-03-18
+Date: Sat, 18 Mar 2017 07:43:51 +0000
+Message-ID: <24004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24003/commits/a91afef89e611cbdb3c26507d9115904177a3095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24004
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the list of direct committers:
-https://github.com/NixOS/nixpkgs/commits/master/pkgs/development/interpreters/erlang/R19.nix
+###### Motivation for this change
 
-Originally, I just copied and pasted from R18.nix, I think.
+Update the [Hex](https://hex.pm) registry snapshot.
+
+Related (depends on?): https://github.com/erlang-nix/hex-pm-registry-snapshots/pull/3
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/interpreters/erlang/R19.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R19.nix b/pkgs/development/interpreters/erlang/R19.nix
-index a8777f8f01f1..11f50b40fb36 100644
---- a/pkgs/development/interpreters/erlang/R19.nix
-+++ b/pkgs/development/interpreters/erlang/R19.nix
-@@ -92,7 +92,7 @@ stdenv.mkDerivation rec {
-     '';
- 
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ the-kenny sjmackenzie couchemar ];
-+    maintainers = with maintainers; [ yurrriq couchemar DerTim1 mdaiter ];
-     license = licenses.asl20;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24004
+base-commit: ee20e8964429288df5f8186c4d6b0771633be86d
