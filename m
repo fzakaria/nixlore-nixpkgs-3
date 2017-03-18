@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm-4: small improvements on Darwin and elsewhere
-Date: Sat, 18 Mar 2017 19:00:29 +0000
-Message-ID: <24014.c287567172@nixpkgs.nixlore.dev>
-In-Reply-To: <24014@nixpkgs.nixlore.dev>
-References: <24014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: init at 0.5.0
+Date: Sat, 18 Mar 2017 19:01:15 +0000
+Message-ID: <23942.merged.1489863675@nixpkgs.nixlore.dev>
+In-Reply-To: <23942@nixpkgs.nixlore.dev>
+References: <23942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24014#issuecomment-287567172
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23942
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* LLVM 4 as default Darwin stdenv :+1: 
-* In my research branch I've nuked the same to reduce runtime deps on python and libxml2 (c-index-test).  I think you gave me the idea O:).
-* Probably should move `$out/share/scan-view` as well? Contains various python scripts....
+Merged into master as 4707ac31f1a8406aaa6b8d892512fe59388349a5.
