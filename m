@@ -1,15 +1,27 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox, firefox-bin: 52.0 -> 52.0.1, firefox-esr: 52.0esr -> 52.0.1esr [Critical security fix]
-Date: Sat, 18 Mar 2017 02:18:35 +0000
-Message-ID: <24000.c287509785@nixpkgs.nixlore.dev>
-In-Reply-To: <24000@nixpkgs.nixlore.dev>
-References: <24000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emem: 0.2.41 -> 0.2.42
+Date: Sat, 18 Mar 2017 02:35:10 +0000
+Message-ID: <23976.rc106770960@nixpkgs.nixlore.dev>
+In-Reply-To: <23976.rc106694726@nixpkgs.nixlore.dev>
+References: <23976@nixpkgs.nixlore.dev> <23976.rc106694726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24000#issuecomment-287509785
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23976#discussion_r106770960
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24,000th issue!
+> diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
+> @@ -2,14 +2,14 @@
+> [...]
+>    pname = "emem";
+> -  version = "0.2.41";
+> +  version = "0.2.42";
+>    name = "${pname}-${version}";
+>  
+>    inherit jdk;
+>  
+>    src = fetchurl {
+
+On the other hand, I’m experimenting with a source build! :)
