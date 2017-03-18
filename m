@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc: 1.6.4 -> 1.6.5
-Date: Sat, 18 Mar 2017 08:29:23 +0000
-Message-ID: <23959.merged.1489825763@nixpkgs.nixlore.dev>
-In-Reply-To: <23959@nixpkgs.nixlore.dev>
-References: <23959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexRegistrySnapshot: 2016-11-23 -> 2017-03-18
+Date: Sat, 18 Mar 2017 08:45:59 +0000
+Message-ID: <24004.c287526606@nixpkgs.nixlore.dev>
+In-Reply-To: <24004@nixpkgs.nixlore.dev>
+References: <24004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23959
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24004#issuecomment-287526606
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0ba94310d7a45babc16d2c676fb5c45e789d499.
+N.B. This breaks things for me, namely `rebar3` is looking for `erlware_commons-1.0.0` and with this I get `erlware_commons_0.21.0`.
