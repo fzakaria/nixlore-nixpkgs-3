@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alistairbill" <alistairbill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dateutil: 2.5.3 -> 2.6.0
-Date: Sat, 18 Mar 2017 17:44:41 +0000
-Message-ID: <23436.merged.1489859081@nixpkgs.nixlore.dev>
-In-Reply-To: <23436@nixpkgs.nixlore.dev>
-References: <23436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proselint: init at 0.8.0
+Date: Sat, 18 Mar 2017 17:53:23 +0000
+Message-ID: <23283.rc106786775@nixpkgs.nixlore.dev>
+In-Reply-To: <23283.rc106786424@nixpkgs.nixlore.dev>
+References: <23283@nixpkgs.nixlore.dev> <23283.rc106786424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23436
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23283#discussion_r106786775
+X-GitHub-Login: alistairbill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9683c2155f1a3d78f8fe341a9e673cc02f8055a.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -18901,6 +18901,8 @@ in {
+>       };
+>    };
+>  
+> +  proselint = callPackage ../tools/text/proselint { };
+
+As this is already merged, would you like me to create another pull request? I don't seem to be able to submit further revisions on this one.
