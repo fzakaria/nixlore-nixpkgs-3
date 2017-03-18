@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: albert is not working: no result for queries
-Date: Sat, 18 Mar 2017 18:24:55 +0000
-Message-ID: <23710.closed.1489861495@nixpkgs.nixlore.dev>
-In-Reply-To: <23710@nixpkgs.nixlore.dev>
-References: <23710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] psi-plus: init at 0.16.572.639
+Date: Sat, 18 Mar 2017 21:25:23 +0000
+Message-ID: <23597.c287575952@nixpkgs.nixlore.dev>
+In-Reply-To: <23597@nixpkgs.nixlore.dev>
+References: <23597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23710
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23597#issuecomment-287575952
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It was an issue with parallel building. It has been fixed upstream, and I updated the package version in the pull request.
