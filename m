@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Reduce Elm closure
-Date: Thu, 16 Mar 2017 14:36:38 +0000
-Message-ID: <15800.c287077035@nixpkgs.nixlore.dev>
-In-Reply-To: <15800@nixpkgs.nixlore.dev>
-References: <15800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildEnv: respect user-chosen output even with extraOutputsToInstall
+Date: Sat, 18 Mar 2017 22:28:12 +0000
+Message-ID: <15816.c287579487@nixpkgs.nixlore.dev>
+In-Reply-To: <15816@nixpkgs.nixlore.dev>
+References: <15816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15800#issuecomment-287077035
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15816#issuecomment-287579487
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.19 is going to be great for us and allow really simple change to achieve this: https://groups.google.com/forum/#!topic/elm-dev/qdu3NqOqGrY
+@abbradar so are you going to document this? Should this be merged? closed? I guess you can merge it youself…
