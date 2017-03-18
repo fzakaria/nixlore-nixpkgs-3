@@ -1,39 +1,44 @@
 From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] Web interface starts up!
-Date: Sat, 18 Mar 2017 12:10:10 +0000
-Message-ID: <24008.patch.588c7738807f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] Use 7.9.0 tarball
+Date: Sat, 18 Mar 2017 12:10:11 +0000
+Message-ID: <24008.patch.ad88df249c8d@nixpkgs.nixlore.dev>
 In-Reply-To: <24008@nixpkgs.nixlore.dev>
 References: <24008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24008/commits/588c7738807f8db2916c8cc7c3a811c529139b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24008/commits/ad88df249c8d0054106bf680ad5237ce19770276
 X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/slimserver/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/servers/slimserver/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/servers/slimserver/default.nix b/pkgs/servers/slimserver/default.nix
-index 5a3d7d3fb133..8f11fe0afca0 100644
+index 8f11fe0afca0..1d9a16656a70 100644
 --- a/pkgs/servers/slimserver/default.nix
 +++ b/pkgs/servers/slimserver/default.nix
-@@ -47,6 +47,7 @@ buildPerlPackage rec {
-     perlPackages.NetHTTP
-     perlPackages.ProcBackground
-     perlPackages.SubName
-+    perlPackages.TemplateToolkit
-     perlPackages.TextUnidecode
-     perlPackages.TieCacheLRU
-     perlPackages.TieCacheLRUExpires
-@@ -63,7 +64,7 @@ buildPerlPackage rec {
+@@ -1,16 +1,14 @@
+-{ stdenv, buildPerlPackage, fetchFromGitHub
++{ stdenv, buildPerlPackage, fetchurl
+ #, sqlite, expat, mp4v2, flac, spidermonkey_1_8_5, taglib, libexif, curl, ffmpeg, file
+ , perl, perlPackages }:
  
-   prePatch = ''
-     mkdir CPAN_used
--    mv CPAN/DBIx CPAN/SQL CPAN/Template* CPAN_used
-+    mv CPAN/DBIx CPAN/SQL CPAN_used
-     rm -rf CPAN
-     rm -rf Bin
-     touch Makefile.PL
+ buildPerlPackage rec {
+   name = "slimserver-${version}";
+-  version = "7.9";
++  version = "7.9.0";
+ 
+-  src = fetchFromGitHub {
+-    owner  = "Logitech";
+-    repo   = "slimserver";
+-    rev    = "095dd886a01e56a1ffe1b2ea31bb290d17c83948";
+-    sha256 = "06s945spxh6j4g0l1k6cxpq04011ad4swgqd2in87c86sf6bm445";
++  src = fetchurl {
++    url = "https://github.com/Logitech/slimserver/archive/${version}.tar.gz";
++    sha256 = "07rhqipg7m28x0nqdd83nyzi88dp9cf8rr2pamdyrfcwyp1h1b44";
+   };
+ 
+   buildInputs = [
