@@ -1,10 +1,12 @@
-From: "stebulus" <stebulus@users.noreply.github.com>
+From: "Steven Taschuk" <steven@amotlpaa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spambayes: Add bsddb3 build input
-Date: Sat, 18 Mar 2017 12:35:53 +0000
-Message-ID: <24009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spambayes: Add bsddb build input
+Date: Sat, 18 Mar 2017 12:35:54 +0000
+Message-ID: <24009.patch.3edf45526901@nixpkgs.nixlore.dev>
+In-Reply-To: <24009@nixpkgs.nixlore.dev>
+References: <24009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24009/commits/3edf45526901ce33d43f774dff2eb36d6e283f96
 X-GitHub-Login: stebulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,25 +25,20 @@ Before this commit, this fails with
 AttributeError: 'NoneType' object has no attribute 'hashopen'
 ```
 After this commit, it doesn't.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24009
-base-commit: 7d81be90c2aad2544e369dd1b09cfb53bad43d4d
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5e67aac39602..231d496f9d4b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -23922,7 +23922,7 @@ in {
+       sha256 = "0kqvjb89b02wp41p650ydfspi1s8d7akx1igcrw62diidqbxp04n";
+     };
+ 
+-    propagatedBuildInputs = with self; [ pydns lockfile ];
++    propagatedBuildInputs = with self; [ bsddb3 pydns lockfile ];
+ 
+     meta = {
+       description = "Statistical anti-spam filter, initially based on the work of Paul Graham";
