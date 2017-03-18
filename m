@@ -1,20 +1,27 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Many i686 packages are not build with large file support
-Date: Sat, 18 Mar 2017 18:40:04 +0000
-Message-ID: <24016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libp11: 0.2.7 -> 0.4.4
+Date: Sat, 18 Mar 2017 18:40:13 +0000
+Message-ID: <23802.rc106788041@nixpkgs.nixlore.dev>
+In-Reply-To: <23802.patch.1a47f967112b@nixpkgs.nixlore.dev>
+References: <23802@nixpkgs.nixlore.dev> <23802.patch.1a47f967112b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24016
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23802#discussion_r106788041
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the comments of https://github.com/NixOS/nixpkgs/pull/10181 for previous discussion.
+> diff --git a/pkgs/development/libraries/libp11/default.nix b/pkgs/development/libraries/libp11/default.nix
+> @@ -1,21 +1,25 @@
+> [...]
+>    nativeBuildInputs = [ autoreconfHook pkgconfig libtool ];
+>    buildInputs = [ openssl ];
+>  
+> -  meta = {
+> -    homepage = http://www.opensc-project.org/libp11/;
+> +  meta = with stdenv.lib; {
+> +    homepage = https://github.com/OpenSC/libp11;
+>      license = "LGPL";
 
-In short, 32-bit programs that are not built with largefile support break in spectacular ways when executed on a 64-bit system running on a filesystem containing inode numbers above 32 bits. In particular, ext4 seems to be generally safe from this issue but e.g. XFS is not.
-
-This issue isn't easy to solve. I suggest that we ignore the problem and wait until nobody cares about i686 support, then drop i686.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24016
+The license ended up not cleaned up?
