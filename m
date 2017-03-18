@@ -1,37 +1,79 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "Marti Serra" <marti.serra.coscollano@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.libnacl: init at 1.5.0
-Date: Sat, 18 Mar 2017 19:49:49 +0000
-Message-ID: <24020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.libnacl: init at 1.5.0
+Date: Sat, 18 Mar 2017 19:49:50 +0000
+Message-ID: <24020.patch.c883cefc6fa6@nixpkgs.nixlore.dev>
+In-Reply-To: <24020@nixpkgs.nixlore.dev>
+References: <24020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24020/commits/c883cefc6fa60feba83615bb7d77090855e12733
 X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To add libnacl to pythonPackages.
-This is needed to upgrade tribler to 7.0.0-beta (still working on it) and might be useful for other packages.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-It might need another substitution in postPatch to work in macOS, i have no way to test it, but the current substitution affects linux only.
+ lib/maintainers.nix                           |  1 +
+ .../python-modules/libnacl/default.nix        | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 3 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libnacl/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24020
-base-commit: 13447dde558dcf3ec5b2f131cab7228741672a93
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index e7b8ff7bf101..88a051cb57f5 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -538,6 +538,7 @@
+   wscott = "Wayne Scott <wsc9tt@gmail.com>";
+   wyvie = "Elijah Rum <elijahrum@gmail.com>";
+   xnwdd = "Guillermo NWDD <nwdd+nixos@no.team>";
++  xvapx = "Marti Serra <marti.serra.coscollano@gmail.com>";
+   xwvvvvwx = "David Terry <davidterry@posteo.de>";
+   yarr = "Dmitry V. <savraz@gmail.com>";
+   yochai = "Yochai <yochai@titat.info>";
+diff --git a/pkgs/development/python-modules/libnacl/default.nix b/pkgs/development/python-modules/libnacl/default.nix
+new file mode 100644
+index 000000000000..09d834c85687
+--- /dev/null
++++ b/pkgs/development/python-modules/libnacl/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, buildPythonPackage, fetchPypi, pkgs }:
++
++buildPythonPackage rec {
++  pname = "libnacl";
++  version = "1.5.0";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1ph042x0cfysj16mmjif40pxn505rg5c9n94s972dgc0mfgvrwhs";
++  };
++
++  propagatedBuildInputs = [ pkgs.libsodium ];
++
++  postPatch = ''
++    substituteInPlace "./libnacl/__init__.py" --replace "ctypes.cdll.LoadLibrary('libsodium.so')" "ctypes.cdll.LoadLibrary('${pkgs.libsodium}/lib/libsodium.so')"
++  '';
++
++  meta = {
++    maintainers = with stdenv.lib.maintainers; [ xvapx ];
++    description = "Python bindings for libsodium based on ctypes";
++    homepage = "https://pypi.python.org/pypi/libnacl";
++    license = stdenv.lib.licenses.asl20;
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9a3debdf48b7..a8edf1e7616c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13867,6 +13867,8 @@ in {
+     clblas = pkgs.clblas-cuda;
+   };
+ 
++  libnacl = callPackage ../development/python-modules/libnacl/default.nix { };
++
+   libplist = if isPy3k then throw "libplist not supported for interpreter ${python.executable}" else
+     (pkgs.libplist.override{python2Packages=self; }).py;
+ 
