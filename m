@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] potrace: 1.13 -> 1.14
-Date: Sun, 19 Mar 2017 08:59:18 +0000
-Message-ID: <24043.merged.1489913958@nixpkgs.nixlore.dev>
-In-Reply-To: <24043@nixpkgs.nixlore.dev>
-References: <24043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.zeep: init at 1.1.0
+Date: Sun, 19 Mar 2017 08:59:38 +0000
+Message-ID: <23934.c287603265@nixpkgs.nixlore.dev>
+In-Reply-To: <23934@nixpkgs.nixlore.dev>
+References: <23934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24043
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23934#issuecomment-287603265
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d860d9aedf67ea4a4288436cd09793a468729f61.
+Thanks @Mic92 & @7c6f434c
