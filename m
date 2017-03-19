@@ -1,27 +1,17 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] debian-patches.sh: clean up maintainer script
-Date: Sun, 19 Mar 2017 19:23:34 +0000
-Message-ID: <23759.rc106815785@nixpkgs.nixlore.dev>
-In-Reply-To: <23759.rc106813254@nixpkgs.nixlore.dev>
-References: <23759@nixpkgs.nixlore.dev> <23759.rc106813254@nixpkgs.nixlore.dev>
+Subject: Re: We have a ton of Erlang interpreters and even more top-level attributes for them
+Date: Sun, 19 Mar 2017 19:24:08 +0000
+Message-ID: <24047.c287640286@nixpkgs.nixlore.dev>
+In-Reply-To: <24047@nixpkgs.nixlore.dev>
+References: <24047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23759#discussion_r106815785
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24047#issuecomment-287640286
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/debian-patches.sh b/maintainers/scripts/debian-patches.sh
-> @@ -22,11 +22,11 @@ in
-> [...]
-> -    echo "  {"
-> +    url=${prefix}/${deb_patches[$i]}
-> +    sha256=$(nix-prefetch-url "$url") &&
-> +    echo '  {'
->      echo "    url = \"\${prefix}/${deb_patches[$i]}\";"
->      echo "    sha256 = \"$sha256\";"
-> -    echo "  }"
-> +    echo '  }'
+I drafted some cleanup in https://github.com/NixOS/nixpkgs/pull/17240 but never finished it.
 
-Because it's a constant.
+As for the versions, I think we should remove all the versions with overrides unless there's a good reason not to. People can use `.override` if they need it. We should probably also use `lowPrio` for the older versions.
