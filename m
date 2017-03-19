@@ -1,19 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default.nix: Provide correct instructions how to upgrade Nix
-Date: Sun, 19 Mar 2017 13:28:31 +0000
-Message-ID: <24017.r27747907@nixpkgs.nixlore.dev>
-In-Reply-To: <24017@nixpkgs.nixlore.dev>
-References: <24017@nixpkgs.nixlore.dev>
+Subject: Re: Rebuilt and switched to NixOS 17.03 and rebooting results in "Unsupported bzimage"
+Date: Sun, 19 Mar 2017 13:39:39 +0000
+Message-ID: <24055.c287617341@nixpkgs.nixlore.dev>
+In-Reply-To: <24055@nixpkgs.nixlore.dev>
+References: <24055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24017#pullrequestreview-27747907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24055#issuecomment-287617341
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-A long-standing UX bug!
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+If the process got interrupted, perhaps some of the files in there are broken.  If possible, I'd personally try to clear the boot stuff and reinstall it anew by `nixos-rebuild`.
