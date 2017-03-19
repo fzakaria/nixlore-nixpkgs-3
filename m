@@ -1,27 +1,29 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] colort: init at unstable-2017-03-13
-Date: Sun, 19 Mar 2017 19:37:11 +0000
-Message-ID: <24041.rc106816094@nixpkgs.nixlore.dev>
-In-Reply-To: <24041.patch.14d676dfcf74@nixpkgs.nixlore.dev>
-References: <24041@nixpkgs.nixlore.dev> <24041.patch.14d676dfcf74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
+Date: Sun, 19 Mar 2017 19:43:59 +0000
+Message-ID: <24002.rc106816289@nixpkgs.nixlore.dev>
+In-Reply-To: <24002.patch.03ddb417c3f6@nixpkgs.nixlore.dev>
+References: <24002@nixpkgs.nixlore.dev> <24002.patch.03ddb417c3f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24041#discussion_r106816094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#discussion_r106816289
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/colort/default.nix b/pkgs/applications/misc/colort/default.nix
-> @@ -0,0 +1,23 @@
+> diff --git a/pkgs/development/tools/vogl/default.nix b/pkgs/development/tools/vogl/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +    make install PREFIX=$out
 > +  '';
+> +  cmakeFlags = '' -DCMAKE_VERBOSE=On -DCMAKE_BUILD_TYPE=Release -DBUILD_X64=On'';
 > +
-> +  meta = {
-> +    description = "A program for 'tinting' color values";
-> +    homepage = https://github.com/neeasade/colort;
-> +    license = stdenv.lib.licenses.mit;
-> +    platforms = stdenv.lib.platforms.all;
+> +  meta = with stdenv.lib; {
+> +    description = "OpenGL capture / playback debugger.";
+> +    homepage = https://github.com/ValveSoftware/vogl;
+> +    license = licenses.bsd3;
+> +    maintainers = maintainers.deepfire;
 
-Can you also add yourself as a maintainer here?
+```
+maintainers = [maintainers.deepfire];
+```
