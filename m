@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Improve lib/trivial and lib/lists docs
-Date: Sun, 19 Mar 2017 20:20:25 +0000
-Message-ID: <23929.rc106817400@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 20:22:08 +0000
+Message-ID: <23929.rc106817453@nixpkgs.nixlore.dev>
 In-Reply-To: <23929.rc106292741@nixpkgs.nixlore.dev>
 References: <23929@nixpkgs.nixlore.dev> <23929.rc106292741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23929#discussion_r106817400
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23929#discussion_r106817453
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,7 @@ Content-Transfer-Encoding: 8bit
 > +  # FIXME(Profpatsch): deprecate?
 > +  fold = foldr;
 
-But commutativity is what matters wrt whether foldr and foldl return the same result, no?
+Nope:
+
+`((10 − 5) − 1) = 4`
+`(10 − (5 − 1)) = 6`
