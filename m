@@ -1,50 +1,34 @@
-From: "neeasade" <nathanisom27@gmail.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mpvc: add maintainer
-Date: Sun, 19 Mar 2017 01:17:17 +0000
-Message-ID: <24037.patch.7a9a9066a4dc@nixpkgs.nixlore.dev>
-In-Reply-To: <24037@nixpkgs.nixlore.dev>
-References: <24037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openimageio: 1.6.11 -> 1.7.12
+Date: Sun, 19 Mar 2017 01:23:31 +0000
+Message-ID: <24038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24037/commits/7a9a9066a4dce8957b90e7bd05645750573d826d
-X-GitHub-Login: neeasade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24038
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                     | 1 +
- pkgs/applications/misc/mpvc/default.nix | 7 ++++---
- 2 files changed, 5 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 0c90d2cadd28..e8d6293ea97e 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -344,6 +344,7 @@
-   nathan-gs = "Nathan Bijnens <nathan@nathan.gs>";
-   nckx = "Tobias Geerinckx-Rice <tobias.geerinckx.rice@gmail.com>";
-   ndowens = "Nathan Owens <ndowens04@gmail.com>";
-+  neeasade = "Nathan Isom <nathanisom27@gmail.com>";
-   nequissimus = "Tim Steinbach <tim@nequissimus.com>";
-   nfjinjing = "Jinjing Wang <nfjinjing@gmail.com>";
-   nhooyr = "Anmol Sethi <anmol@aubble.com>";
-diff --git a/pkgs/applications/misc/mpvc/default.nix b/pkgs/applications/misc/mpvc/default.nix
-index 95c86bb22f82..fffa95952622 100644
---- a/pkgs/applications/misc/mpvc/default.nix
-+++ b/pkgs/applications/misc/mpvc/default.nix
-@@ -19,10 +19,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ socat makeWrapper ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A mpc-like control interface for mpv";
-     homepage = https://github.com/wildefyr/mpvc;
--    license = stdenv.lib.licenses.mit;
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.mit;
-+    maintainers = [ maintainers.neeasade ];
-+    platforms = platforms.linux;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24038
+base-commit: 203e8fa205770fc6bbb9cb48d45e281d9f628710
