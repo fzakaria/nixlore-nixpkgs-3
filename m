@@ -1,34 +1,37 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] joe: 4.2 -> 4.4
-Date: Sun, 19 Mar 2017 20:41:52 +0000
-Message-ID: <24075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] joe: 4.2 -> 4.4
+Date: Sun, 19 Mar 2017 20:41:53 +0000
+Message-ID: <24075.patch.876dead5b6c3@nixpkgs.nixlore.dev>
+In-Reply-To: <24075@nixpkgs.nixlore.dev>
+References: <24075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24075/commits/876dead5b6c3732642d3c70e2d071f2923372d0e
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/joe/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24075
-base-commit: d80a7210bb8ec1344796cce057e420ed46fb5e77
+diff --git a/pkgs/applications/editors/joe/default.nix b/pkgs/applications/editors/joe/default.nix
+index 323059417ea8..d6c87c4991b9 100644
+--- a/pkgs/applications/editors/joe/default.nix
++++ b/pkgs/applications/editors/joe/default.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl } :
+ 
+ stdenv.mkDerivation rec {
+-  version = "4.2";
++  version = "4.4";
+   name = "joe-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/joe-editor/${name}.tar.gz";
+-    sha256 = "0x39x0qrwdbhl45wd8r8cpzigsip6m5j2crajsrbffk8qm5scpdw";
++    sha256 = "0y898r1xlrv75m00y598rvwwsricabplyh80wawsqafapcl4hw55";
+   };
+ 
+   meta = with stdenv.lib; {
