@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The Talos Principle (steam) can't find Vulkan drivers
-Date: Sun, 19 Mar 2017 19:30:33 +0000
-Message-ID: <24056.c287640722@nixpkgs.nixlore.dev>
-In-Reply-To: <24056@nixpkgs.nixlore.dev>
-References: <24056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bevelbar: init at 16.11
+Date: Sun, 19 Mar 2017 19:36:21 +0000
+Message-ID: <24072.c287641164@nixpkgs.nixlore.dev>
+In-Reply-To: <24072@nixpkgs.nixlore.dev>
+References: <24072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24056#issuecomment-287640722
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24072#issuecomment-287641164
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't remember if it's supposed to affect old GPUs in any way.
+Did you also add yourself to lib/maintainers.nix?
