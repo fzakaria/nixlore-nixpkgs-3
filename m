@@ -1,13 +1,13 @@
-From: "neeasade" <neeasade@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meh: init at 0.3
-Date: Sun, 19 Mar 2017 00:07:46 +0000
-Message-ID: <24027.rc106794421@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 00:10:46 +0000
+Message-ID: <24027.rc106794471@nixpkgs.nixlore.dev>
 In-Reply-To: <24027.rc106794319@nixpkgs.nixlore.dev>
 References: <24027@nixpkgs.nixlore.dev> <24027.rc106794319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24027#discussion_r106794421
-X-GitHub-Login: neeasade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24027#discussion_r106794471
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = stdenv.lib.licenses.mit;
 > +    platforms = with stdenv.lib.platforms; unix;
 
-confirming -- if only linus appropriate edit is?:
-`    platforms = with stdenv.lib.platforms; linux;`
+yep or `platforms = stdenv.lib.platforms.linux;`
