@@ -1,13 +1,13 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "neeasade" <neeasade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bevelbar: init at 16.11
-Date: Sun, 19 Mar 2017 19:23:53 +0000
-Message-ID: <24072.rc106815789@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 19:27:00 +0000
+Message-ID: <24072.rc106815862@nixpkgs.nixlore.dev>
 In-Reply-To: <24072.rc106815692@nixpkgs.nixlore.dev>
 References: <24072@nixpkgs.nixlore.dev> <24072.rc106815692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24072#discussion_r106815789
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24072#discussion_r106815862
+X-GitHub-Login: neeasade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "An X11 status bar with fancy schmancy 1985-ish beveled borders";
 > +    homepage = "https://github.com/${repoOwner}/${repo}";
 
-@neeasade Reason I asked this is because, it just seems weird to me, but wanted clarification; I looked at tint2 and it is in applications/misc; @Mic92 will know :)
+@Mic92 does `inherit (src.meta) homepage;` get it's value from fetchFromGitHub or something?
