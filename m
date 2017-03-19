@@ -1,15 +1,34 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mg: 20110905 -> 20161005; Remove un-needed configure patch
-Date: Sun, 19 Mar 2017 21:31:59 +0000
-Message-ID: <24076.merged.1489959119@nixpkgs.nixlore.dev>
-In-Reply-To: <24076@nixpkgs.nixlore.dev>
-References: <24076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 2.7.3 -> 2.7.5
+Date: Sun, 19 Mar 2017 21:37:16 +0000
+Message-ID: <24079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24079
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ceabb62e2f5d73778337b12a54603815af1ffb6.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24079
+base-commit: 6ceabb62e2f5d73778337b12a54603815af1ffb6
