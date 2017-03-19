@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gargoyle: init at 2017-03-12
-Date: Sun, 19 Mar 2017 13:49:21 +0000
-Message-ID: <24032.c287617932@nixpkgs.nixlore.dev>
-In-Reply-To: <24032@nixpkgs.nixlore.dev>
-References: <24032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qtbase: fix patches
+Date: Sun, 19 Mar 2017 13:53:31 +0000
+Message-ID: <24036.c287618170@nixpkgs.nixlore.dev>
+In-Reply-To: <24036@nixpkgs.nixlore.dev>
+References: <24036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24032#issuecomment-287617932
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24036#issuecomment-287618170
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`jam` with darwin support has been merged, I updated this pull request.
+Right, pushed.
