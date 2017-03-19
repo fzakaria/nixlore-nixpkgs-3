@@ -1,15 +1,34 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joe: 4.2 -> 4.4
-Date: Sun, 19 Mar 2017 20:42:11 +0000
-Message-ID: <24075.merged.1489956131@nixpkgs.nixlore.dev>
-In-Reply-To: <24075@nixpkgs.nixlore.dev>
-References: <24075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mg: 20110905 -> 20161005; Remove un-needed configure patch
+Date: Sun, 19 Mar 2017 21:10:22 +0000
+Message-ID: <24076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24076
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f2a2898f8dce3e6523d17af7be2d3d654e10a38.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24076
+base-commit: 4f2a2898f8dce3e6523d17af7be2d3d654e10a38
