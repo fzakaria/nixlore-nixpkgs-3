@@ -1,19 +1,21 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: We have a ton of Erlang interpreters and even more top-level attributes for them
-Date: Sun, 19 Mar 2017 16:35:29 +0000
-Message-ID: <24047.c287628865@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 16:41:08 +0000
+Message-ID: <24047.c287629255@nixpkgs.nixlore.dev>
 In-Reply-To: <24047@nixpkgs.nixlore.dev>
 References: <24047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24047#issuecomment-287628865
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24047#issuecomment-287629255
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As you say, the problem is a lack of a policy.
+As the maintainer of the basho fork of Erlang, I can attest that Riak, Riak CS and Stanchion officially list that specific fork of the interpreter to function properly.
+There is a massive shift between R17 and R18 that breaks and deprecates large portions of the os namespace functionality in terms of API naming and arity of functions. We should be hesitant when removing either of these.
+I haven't personally seen a package need R15 or R14 specifically.
 
-A policy which can be automated is to determine a set of different distributions to use as a baseline (for example CentOS <current version - 2 major versions>) in the case of a singleton set and then keep all the versions which are compatible with the operating systems in the earlier mentioned set.
+Maybe a general game plan for the time being would be to review all packages in 'top-level/all-packages.nix' and see which packages specifically need R14. If no packages require it, then we can safely remove it. We can do this for R15 as well, so on so forth.
 
-Above is my proposal for a policy, but feel free to suggest others or to even open an issue specifically for this. I am in favor of a policy where a machine can decide the answer such that we eliminate discussion in the project regarding specific packages; if at some later point in time there might be a reason to discuss the policy, because of a changed environment, then that would be of later concern.
+I would be extremely hesitant when removing specific versions of the interpreter. The community created those packages for a reason, and we don't want to remove these packages unless that reason is null and void.
