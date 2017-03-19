@@ -1,31 +1,34 @@
-From: "Kosyrev Serge" <_deepfire@feelingofgreen.ru>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nvidia-x11: $bin can be empty
-Date: Sun, 19 Mar 2017 02:34:18 +0000
-Message-ID: <24045.patch.d860a68fd0f2@nixpkgs.nixlore.dev>
-In-Reply-To: <24045@nixpkgs.nixlore.dev>
-References: <24045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gthumb: 3.4.4 -> 3.5.1
+Date: Sun, 19 Mar 2017 02:52:26 +0000
+Message-ID: <24046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24045/commits/d860a68fd0f203983a734094ef6eb78707c586c2
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24046
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/builder.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/builder.sh b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-index 24a2e2cf06ff..99813d38236b 100755
---- a/pkgs/os-specific/linux/nvidia-x11/builder.sh
-+++ b/pkgs/os-specific/linux/nvidia-x11/builder.sh
-@@ -78,7 +78,7 @@ installPhase() {
-     fi
- 
-     # All libs except GUI-only are installed now, so fixup them.
--    for libname in `find "$out/lib/" -name '*.so.*'` `find "$bin/lib/" -name '*.so.*'`
-+    for libname in `find "$out/lib/" -name '*.so.*'` `test -z "$bin" || find "$bin/lib/" -name '*.so.*'`
-     do
-       # I'm lazy to differentiate needed libs per-library, as the closure is the same.
-       # Unfortunately --shrink-rpath would strip too much.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24046
+base-commit: 0f4d515834ca8639daeab1982341d465e5778118
