@@ -1,13 +1,13 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "neeasade" <neeasade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bevelbar: init at 16.11
-Date: Sun, 19 Mar 2017 19:20:15 +0000
-Message-ID: <24072.rc106815707@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 19:22:38 +0000
+Message-ID: <24072.rc106815764@nixpkgs.nixlore.dev>
 In-Reply-To: <24072.rc106815692@nixpkgs.nixlore.dev>
 References: <24072@nixpkgs.nixlore.dev> <24072.rc106815692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24072#discussion_r106815707
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24072#discussion_r106815764
+X-GitHub-Login: neeasade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "An X11 status bar with fancy schmancy 1985-ish beveled borders";
 > +    homepage = "https://github.com/${repoOwner}/${repo}";
 
-@Mic92 Does this even belong in window managers?
+ I placed it there because I saw lemonbar also in there.
