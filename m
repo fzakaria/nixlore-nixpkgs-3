@@ -1,34 +1,38 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Head
-Date: Sun, 19 Mar 2017 19:08:53 +0000
-Message-ID: <24070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] highlight: Add support for darwin, suspecting needs gcc
+Date: Sun, 19 Mar 2017 19:08:54 +0000
+Message-ID: <24070.patch.44e654bb0645@nixpkgs.nixlore.dev>
+In-Reply-To: <24070@nixpkgs.nixlore.dev>
+References: <24070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24070/commits/44e654bb06455fe5639c8e27ff461394437d9348
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+highlight: Fixed isDarwin [gcc]
 ---
+ pkgs/tools/text/highlight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24070
-base-commit: 13447dde558dcf3ec5b2f131cab7228741672a93
+diff --git a/pkgs/tools/text/highlight/default.nix b/pkgs/tools/text/highlight/default.nix
+index 3d8bfbf03f82..e368a65af480 100644
+--- a/pkgs/tools/text/highlight/default.nix
++++ b/pkgs/tools/text/highlight/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, getopt, lua, boost, pkgconfig }:
++{ stdenv, fetchurl, getopt, lua, boost, pkgconfig, gcc }:
+ 
+ stdenv.mkDerivation rec {
+   name = "highlight-${version}";
+@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
+     sha256 = "8a14b49f5e0c07daa9f40b4ce674baa00bb20061079473a5d386656f6d236d05";
+   };
+ 
+-  nativeBuildInputs = [ pkgconfig ];
++  nativeBuildInputs = [ pkgconfig ] ++ stdenv.lib.optional stdenv.isDarwin  gcc ;
+ 
+   buildInputs = [ getopt lua boost ];
+ 
