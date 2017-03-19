@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvidia-x11: rewrite build
-Date: Sat, 18 Mar 2017 18:56:32 +0000
-Message-ID: <13950.closed.1489863392@nixpkgs.nixlore.dev>
-In-Reply-To: <13950@nixpkgs.nixlore.dev>
-References: <13950@nixpkgs.nixlore.dev>
+Subject: Re: cadaver does not read from /etc/ssl on NixOS
+Date: Sun, 19 Mar 2017 06:54:20 +0000
+Message-ID: <13626.c287598576@nixpkgs.nixlore.dev>
+In-Reply-To: <13626@nixpkgs.nixlore.dev>
+References: <13626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/13950
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13626#issuecomment-287598576
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[triage] this can be closed now right?
