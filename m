@@ -1,27 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Cleanup maintainer script gnome.sh
-Date: Sun, 19 Mar 2017 17:39:27 +0000
-Message-ID: <23750.rc106813195@nixpkgs.nixlore.dev>
-In-Reply-To: <23750.rc106787708@nixpkgs.nixlore.dev>
-References: <23750@nixpkgs.nixlore.dev> <23750.rc106787708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashpay: 0.12.055 -> 0.12.1.3
+Date: Sun, 19 Mar 2017 17:41:36 +0000
+Message-ID: <23761.merged.1489945296@nixpkgs.nixlore.dev>
+In-Reply-To: <23761@nixpkgs.nixlore.dev>
+References: <23761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23750#discussion_r106813195
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23761
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/gnome.sh b/maintainers/scripts/gnome.sh
-> @@ -170,23 +170,23 @@ if [ "$action" == "update-all" ]; then
-> [...]
-> +      update_project "$project" "$majorVersion"
->        echo >&2
->      fi
->    done
->  else
-> -  project="$2"
-> -  majorVersion="$3"
-> +  project=$2
-
-Well, because if you start caring about the quoting, it is bad style not to quote multi-word variable anywhere? Even if it happens to work in the specific case.
+Merged into master as 736ee614422a9333e71a844ead8f9d2504c58e95.
