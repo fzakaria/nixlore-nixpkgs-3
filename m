@@ -1,46 +1,50 @@
-From: "Leandro Lisboa Penz" <lpenz@lpenz.org>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnu global: set path of default gtags.conf in wrapper
-Date: Sun, 19 Mar 2017 14:29:09 +0000
-Message-ID: <24057.patch.bd0d64730a90@nixpkgs.nixlore.dev>
-In-Reply-To: <24057@nixpkgs.nixlore.dev>
-References: <24057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: use NIX_SSL_CERT_FILE for crypto/x509
+Date: Sun, 19 Mar 2017 15:01:21 +0000
+Message-ID: <24058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24057/commits/bd0d64730a90c8447245e415a2d10982ca95ba35
-X-GitHub-Login: lpenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24058
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNU global's gtags and global tools were unable to find the default
-gtags.conf, necessary to use gtagslabels. The error could be seen
-when gtags was invoked with -v:
-$ gtags -v --gtagslabel=pygments
-[Sun Mar 19 14:13:17 UTC 2017] Gtags started.
- Using default configuration.
- GTAGSLABEL(--gtagslabel) ignored since configuration file not found.
- Using 'gtags.files' as a file list.
-[Sun Mar 19 14:13:17 UTC 2017] Creating 'GTAGS' and 'GRTAGS'.
-[Sun Mar 19 14:13:17 UTC 2017] Done.
+###### Motivation for this change
 
-The wrapper now points to the default gtags.conf using the
-GTAGSCONF environment variable.
+Fixes issues with crypto/x509 since `SSL_CERT_FILE` was renamed to `NIX_SSL_CERT_FILE`, eg.
+
+```
+$ go get -v gopkg.in/yaml/v1
+Fetching https://gopkg.in/yaml/v1?go-get=1
+fatal error: unexpected signal during runtime execution
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x178a91f]
+
+runtime stack:
+runtime.throw(0x149e811, 0x2a)
+	/nix/store/w1990ccmglr59q6aqj60gf6fz63619nq-go-1.8/share/go/src/runtime/panic.go:596 +0x95
+runtime.sigpanic()
+	/nix/store/w1990ccmglr59q6aqj60gf6fz63619nq-go-1.8/share/go/src/runtime/signal_unix.go:274 +0x2db
+```
+
+/cc @zimbatm 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/misc/global/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/global/default.nix b/pkgs/development/tools/misc/global/default.nix
-index bd111c4ffbbd..62d96b2158f9 100644
---- a/pkgs/development/tools/misc/global/default.nix
-+++ b/pkgs/development/tools/misc/global/default.nix
-@@ -34,8 +34,10 @@ stdenv.mkDerivation rec {
-     cp -v *.el "$out/share/emacs/site-lisp"
- 
-     wrapProgram $out/bin/gtags \
-+      --prefix GTAGSCONF : "$out/share/gtags/gtags.conf" \
-       --prefix PYTHONPATH : "$(toPythonPath ${pythonPackages.pygments})"
-     wrapProgram $out/bin/global \
-+      --prefix GTAGSCONF : "$out/share/gtags/gtags.conf" \
-       --prefix PYTHONPATH : "$(toPythonPath ${pythonPackages.pygments})"
-   '';
- 
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24058
+base-commit: 1b3dda03c70a0f9b887113bfa1350a22fa94e4b2
