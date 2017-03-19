@@ -1,15 +1,34 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calcurse: 4.0.0 -> 4.2.2
-Date: Sun, 19 Mar 2017 23:36:12 +0000
-Message-ID: <24087.merged.1489966572@nixpkgs.nixlore.dev>
-In-Reply-To: <24087@nixpkgs.nixlore.dev>
-References: <24087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiled: 0.17.0 -> 0.18.2
+Date: Sun, 19 Mar 2017 23:36:25 +0000
+Message-ID: <24088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24088
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2e799ba1ebede051bdecf78e909a473351baf73.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24088
+base-commit: d2e799ba1ebede051bdecf78e909a473351baf73
