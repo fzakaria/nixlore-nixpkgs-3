@@ -1,15 +1,58 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesomewm: 4.0 -> 4.1
+Subject: [PATCH 1/1] awesomewm: 4.0 -> 4.1
 Date: Sun, 19 Mar 2017 15:27:02 +0000
-Message-ID: <24060.c287624126@nixpkgs.nixlore.dev>
+Message-ID: <24060.patch.6a851cde9419@nixpkgs.nixlore.dev>
 In-Reply-To: <24060@nixpkgs.nixlore.dev>
 References: <24060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24060#issuecomment-287624126
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24060/commits/6a851cde94194abddf5d9ccfaa1b596e22fc8dd4
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rasendubi, @vcunat and @aristidb to be potential reviewers.
+---
+ .../window-managers/awesome/default.nix         | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
+index 0a1256d67a48..8a088daec1ac 100644
+--- a/pkgs/applications/window-managers/awesome/default.nix
++++ b/pkgs/applications/window-managers/awesome/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, luaPackages, cairo, cmake, imagemagick, pkgconfig, gdk_pixbuf
++{ stdenv, fetchFromGitHub, luaPackages, cairo, cmake, imagemagick, pkgconfig, gdk_pixbuf
+ , xorg, libstartup_notification, libxdg_basedir, libpthreadstubs
+ , xcb-util-cursor, makeWrapper, pango, gobjectIntrospection, unclutter
+ , compton, procps, iproute, coreutils, curl, alsaUtils, findutils, xterm
+@@ -9,10 +9,13 @@
+ 
+ with luaPackages; stdenv.mkDerivation rec {
+   name = "awesome-${version}";
+-  version = "4.0";
+-  src = fetchurl {
+-    url    = "http://github.com/awesomeWM/awesome-releases/raw/master/${name}.tar.xz";
+-    sha256 = "0czkcz67sab63gf5m2p2pgg05yinjx60hfb9rfyzdkkg28q9f02w";
++  version = "4.1";
++  
++  src = fetchFromGitHub {
++    owner = "awesomewm";
++    repo = "awesome";
++    rev = "v${version}";
++    sha256 = "1qik8h5nwjq4535lpdpal85vas1k7am3s6l5r763kpdzxhfcyyaj";
+   };
+ 
+   nativeBuildInputs = [
+@@ -22,8 +25,10 @@ with luaPackages; stdenv.mkDerivation rec {
+     imagemagick
+     makeWrapper
+     pkgconfig
+-    xmlto docbook_xml_dtd_45 docbook_xsl findXMLCatalogs
++    xmlto docbook_xml_dtd_45 
++    docbook_xsl findXMLCatalogs
+   ];
++   
+   propagatedUserEnvPkgs = [ hicolor_icon_theme ];
+   buildInputs = [ cairo dbus gdk_pixbuf gobjectIntrospection
+                   git lgi libpthreadstubs libstartup_notification
