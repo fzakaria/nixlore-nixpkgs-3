@@ -1,15 +1,17 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiled: 0.17.0 -> 0.18.2
-Date: Sun, 19 Mar 2017 23:37:27 +0000
-Message-ID: <24088.merged.1489966647@nixpkgs.nixlore.dev>
-In-Reply-To: <24088@nixpkgs.nixlore.dev>
-References: <24088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-diff.sh maintainer script: update usage message for new flags
+Date: Sun, 19 Mar 2017 23:41:08 +0000
+Message-ID: <24089.r27762743@nixpkgs.nixlore.dev>
+In-Reply-To: <24089@nixpkgs.nixlore.dev>
+References: <24089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24088
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24089#pullrequestreview-27762743
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a289b03412f9c444318505fea7353bc003fe5e1b.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
