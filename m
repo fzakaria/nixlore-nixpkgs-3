@@ -1,15 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 2.18.1 -> 2.18.2
-Date: Sun, 19 Mar 2017 09:45:52 +0000
-Message-ID: <24028.merged.1489916752@nixpkgs.nixlore.dev>
-In-Reply-To: <24028@nixpkgs.nixlore.dev>
-References: <24028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.libnacl: init at 1.5.0
+Date: Sun, 19 Mar 2017 09:52:04 +0000
+Message-ID: <24020.rc106802376@nixpkgs.nixlore.dev>
+In-Reply-To: <24020.rc106789723@nixpkgs.nixlore.dev>
+References: <24020@nixpkgs.nixlore.dev> <24020.rc106789723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24028
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24020#discussion_r106802376
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 705b2d9b66ec361b3f0a1a0c9e8d3050409f9bac.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13867,6 +13867,30 @@ in {
+>      clblas = pkgs.clblas-cuda;
+>    };
+>  
+> +    libnacl = buildPythonPackage rec {
+
+Done, it will be included in next push. 
+There is now only `libnacl = callPackage ../development/python-modules/libnacl/default.nix { };` in `python-packages.nix`
