@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] htmldoc: add darwin support
-Date: Sun, 19 Mar 2017 21:39:36 +0000
-Message-ID: <24050.merged.1489959576@nixpkgs.nixlore.dev>
-In-Reply-To: <24050@nixpkgs.nixlore.dev>
-References: <24050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
+Date: Sun, 19 Mar 2017 21:45:30 +0000
+Message-ID: <24002.c287650231@nixpkgs.nixlore.dev>
+In-Reply-To: <24002@nixpkgs.nixlore.dev>
+References: <24002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24050
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#issuecomment-287650231
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52c6d6770ff4f1ef57c3ae7f2a3f32a805f61267.
+@ndowens, how does the `qt5base` problem manifest itself?  Better yet -- what is the issue #? : -)
