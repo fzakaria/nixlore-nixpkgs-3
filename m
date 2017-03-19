@@ -1,58 +1,15 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awesomewm: 4.0 -> 4.1
-Date: Sun, 19 Mar 2017 15:27:02 +0000
-Message-ID: <24060.patch.6a851cde9419@nixpkgs.nixlore.dev>
-In-Reply-To: <24060@nixpkgs.nixlore.dev>
-References: <24060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use NIX_SSL_CERT_FILE for crypto/x509
+Date: Sun, 19 Mar 2017 15:38:47 +0000
+Message-ID: <24058.c287624946@nixpkgs.nixlore.dev>
+In-Reply-To: <24058@nixpkgs.nixlore.dev>
+References: <24058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24060/commits/6a851cde94194abddf5d9ccfaa1b596e22fc8dd4
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24058#issuecomment-287624946
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/awesome/default.nix         | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/window-managers/awesome/default.nix b/pkgs/applications/window-managers/awesome/default.nix
-index 0a1256d67a48..8a088daec1ac 100644
---- a/pkgs/applications/window-managers/awesome/default.nix
-+++ b/pkgs/applications/window-managers/awesome/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, luaPackages, cairo, cmake, imagemagick, pkgconfig, gdk_pixbuf
-+{ stdenv, fetchFromGitHub, luaPackages, cairo, cmake, imagemagick, pkgconfig, gdk_pixbuf
- , xorg, libstartup_notification, libxdg_basedir, libpthreadstubs
- , xcb-util-cursor, makeWrapper, pango, gobjectIntrospection, unclutter
- , compton, procps, iproute, coreutils, curl, alsaUtils, findutils, xterm
-@@ -9,10 +9,13 @@
- 
- with luaPackages; stdenv.mkDerivation rec {
-   name = "awesome-${version}";
--  version = "4.0";
--  src = fetchurl {
--    url    = "http://github.com/awesomeWM/awesome-releases/raw/master/${name}.tar.xz";
--    sha256 = "0czkcz67sab63gf5m2p2pgg05yinjx60hfb9rfyzdkkg28q9f02w";
-+  version = "4.1";
-+  
-+  src = fetchFromGitHub {
-+    owner = "awesomewm";
-+    repo = "awesome";
-+    rev = "v${version}";
-+    sha256 = "1qik8h5nwjq4535lpdpal85vas1k7am3s6l5r763kpdzxhfcyyaj";
-   };
- 
-   nativeBuildInputs = [
-@@ -22,8 +25,10 @@ with luaPackages; stdenv.mkDerivation rec {
-     imagemagick
-     makeWrapper
-     pkgconfig
--    xmlto docbook_xml_dtd_45 docbook_xsl findXMLCatalogs
-+    xmlto docbook_xml_dtd_45 
-+    docbook_xsl findXMLCatalogs
-   ];
-+   
-   propagatedUserEnvPkgs = [ hicolor_icon_theme ];
-   buildInputs = [ cairo dbus gdk_pixbuf gobjectIntrospection
-                   git lgi libpthreadstubs libstartup_notification
+I would say yes. A single user install only sets `NIX_SSL_CERT_FILE` so go would not use the cert bundle from nixpkgs unlike other tools like curl, git, ...
