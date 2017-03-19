@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The Talos Principle (steam) can't find Vulkan drivers
-Date: Sun, 19 Mar 2017 18:21:06 +0000
-Message-ID: <24056.c287636030@nixpkgs.nixlore.dev>
-In-Reply-To: <24056@nixpkgs.nixlore.dev>
-References: <24056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use NIX_SSL_CERT_FILE for crypto/x509
+Date: Sun, 19 Mar 2017 18:23:45 +0000
+Message-ID: <24058.c287636196@nixpkgs.nixlore.dev>
+In-Reply-To: <24058@nixpkgs.nixlore.dev>
+References: <24058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24056#issuecomment-287636030
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24058#issuecomment-287636196
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you try https://github.com/abbradar/nixpkgs/commit/2d8c09fe1388e61b46072ee721c0c14db54cb2f2?
+In that case I would rather have this patch, if not necessary (on linux).
