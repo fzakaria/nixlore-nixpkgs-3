@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clog-cli: 0.9.2 -> 0.9.3
-Date: Sun, 19 Mar 2017 14:01:41 +0000
-Message-ID: <24054.merged.1489932101@nixpkgs.nixlore.dev>
-In-Reply-To: <24054@nixpkgs.nixlore.dev>
-References: <24054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] LLVM 3.9 improvements
+Date: Sun, 19 Mar 2017 14:02:00 +0000
+Message-ID: <24018.c287618720@nixpkgs.nixlore.dev>
+In-Reply-To: <24018@nixpkgs.nixlore.dev>
+References: <24018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24054
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24018#issuecomment-287618720
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6952848d20ddfebb27696dc6bf24553480378871.
+Note that it supports wildcards (but you have to quote them so they're not destroyed by bash immediately).
