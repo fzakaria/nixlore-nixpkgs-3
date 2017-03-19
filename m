@@ -1,40 +1,37 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] openpgp-ca: pin nettle_3
-Date: Sat, 12 Dec 2026 15:20:52 +0000
-Message-ID: <601400.patch.9d5451145c0c@nixpkgs.nixlore.dev>
-In-Reply-To: <601400@nixpkgs.nixlore.dev>
-References: <601400@nixpkgs.nixlore.dev>
+Subject: The Talos Principle (steam) can't find Vulkan drivers
+Date: Sun, 19 Mar 2017 14:15:56 +0000
+Message-ID: <24056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601400/commits/9d5451145c0c1ce248723a1c158cbfcf07351d7d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24056
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openpgp-ca/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+The Talos Principle fails to launch when configured to use its Vulkan renderer:
+```
+ERR:  Cannot set requested display mode 3840x2160: GfxAPI error: 
+ERR:  Vulkan error: Cannot find a compatible Vulkan ICD!
+```
 
-diff --git a/pkgs/by-name/op/openpgp-ca/package.nix b/pkgs/by-name/op/openpgp-ca/package.nix
-index 1e310229002f..013b7f9b5b2b 100644
---- a/pkgs/by-name/op/openpgp-ca/package.nix
-+++ b/pkgs/by-name/op/openpgp-ca/package.nix
-@@ -1,7 +1,7 @@
- {
-   fetchFromGitLab,
-   lib,
--  nettle,
-+  nettle_3,
-   nix-update-script,
-   rustPlatform,
-   pkg-config,
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     openssl
-     sqlite
-     pcsclite
--    nettle
-+    nettle_3 # nettle-sys crate via sequoia-openpgp
-   ];
- 
-   # Most tests rely on gnupg being able to write to /run/user
+
+### Steps to reproduce
+1. Install The Talos Principle from steam.
+2. Launch steam from a terminal.
+3. Launch it and in GRAPHICS OPTIONS set RENDERER to VULKAN (BETA)
+4. The game restarts and pops up a messagebox saying "Fatal error: Cannot set display mode". The terminal shows further information, including the message about being  unable to find an ICD.
+
+
+## Technical details
+
+* System: NixOS 17.09pre102667.2839b10 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.7
+* Nixpkgs version: 17.09pre102667.2839b10
+* services.xserver.videoDrivers = [ "nvidia" ];
+* vulkan-loader is installed system-wide
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24056
