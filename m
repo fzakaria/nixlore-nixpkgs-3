@@ -1,29 +1,27 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "neeasade" <neeasade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] meh: init at 0.3
-Date: Sat, 18 Mar 2017 23:59:51 +0000
-Message-ID: <24027.c287584017@nixpkgs.nixlore.dev>
-In-Reply-To: <24027@nixpkgs.nixlore.dev>
-References: <24027@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 00:05:57 +0000
+Message-ID: <24027.rc106794399@nixpkgs.nixlore.dev>
+In-Reply-To: <24027.rc106794319@nixpkgs.nixlore.dev>
+References: <24027@nixpkgs.nixlore.dev> <24027.rc106794319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24027#issuecomment-287584017
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24027#discussion_r106794399
+X-GitHub-Login: neeasade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I get this on darwin
+> diff --git a/pkgs/applications/graphics/meh/default.nix b/pkgs/applications/graphics/meh/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  buildInputs = [ libXext libX11 libjpeg libpng giflib ];
+> +
+> +  meta = {
+> +    description = "A minimal image viewer using raw XLib";
+> +    homepage = http://www.johnhawthorn.com/meh/;
+> +    license = stdenv.lib.licenses.mit;
+> +    platforms = with stdenv.lib.platforms; unix;
 
-```
-clang -O3 -DNDEBUG -MMD -MP -MT "src/gif.d" -c -o src/gif.o src/gif.c
-clang -O3 -DNDEBUG -MMD -MP -MT "src/netpbm.d" -c -o src/netpbm.o src/netpbm.c
-In file included from src/netpbm.c:6:
-src/meh.h:50:15: error: unknown type name 'fd_set'
-int setup_fds(fd_set *fds);
-              ^
-src/meh.h:51:17: error: unknown type name 'fd_set'
-int process_fds(fd_set *fds);
-                ^
-2 errors generated.
-make: *** [Makefile:34: src/netpbm.o] Error 1
-```
+ah, nope. will amend and repush
