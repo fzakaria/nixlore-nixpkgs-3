@@ -1,35 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] iana-etc: 2.30 -> 20170317
-Date: Sun, 19 Mar 2017 12:00:31 +0000
-Message-ID: <24053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] iana-etc: 2.30 -> 20170328
+Date: Sun, 19 Mar 2017 12:00:32 +0000
+Message-ID: <24053.patch.50527dbd0ef2@nixpkgs.nixlore.dev>
+In-Reply-To: <24053@nixpkgs.nixlore.dev>
+References: <24053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24053/commits/50527dbd0ef248008ee50b1e3df2024e314df611
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-builds on #23621
-Uses new upstream repo to get iana protocols as the previous one is unmaintained.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/misc/iana-etc/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24053
-base-commit: c9ecc70880c00239b9ea5f1bbf3a9930886c9ad8
+diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+index f20b992ab727..01203f9b0bd0 100644
+--- a/pkgs/data/misc/iana-etc/default.nix
++++ b/pkgs/data/misc/iana-etc/default.nix
+@@ -1,17 +1,21 @@
+ {stdenv, fetchurl}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "iana-etc-2.30";
++  name = "iana-etc-${version}";
++  version = "20170328";
+ 
+   src = fetchurl {
+-    url = "http://sethwklein.net/${name}.tar.bz2";
+-    sha256 = "03gjlg5zlwsdk6qyw3v85l129rna5bpm4m7pzrp864h0n97qg9mr";
++    url = "https://github.com/Mic92/iana-etc/releases/download/${version}/iana-etc-${version}.tar.gz";
++    sha256 = "0c0zgijmh035wan3pvz8ykkmkdbraml4b9kx36b4j1lj9fhgy1yk";
+   };
+ 
+-  preInstall = "installFlags=\"PREFIX=$out\"";
++  installPhase = ''
++    mkdir -p $out/etc
++    cp services protocols $out/etc/
++  '';
+ 
+   meta = {
+-    homepage = http://sethwklein.net/iana-etc;
++    homepage = https://github.com/Mic92/iana-etc;
+     description = "IANA protocol and port number assignments (/etc/protocols and /etc/services)";
+     platforms = stdenv.lib.platforms.unix;
+   };
