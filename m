@@ -1,36 +1,32 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "Drew Hess" <src@drewhess.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs25Macport: fix for new macOS 10.10 frameworks.
-Date: Sun, 19 Mar 2017 03:27:21 +0000
-Message-ID: <24048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs25Macport: fix for new macOS 10.10 frameworks.
+Date: Sun, 19 Mar 2017 03:27:22 +0000
+Message-ID: <24048.patch.b800655639b4@nixpkgs.nixlore.dev>
+In-Reply-To: <24048@nixpkgs.nixlore.dev>
+References: <24048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24048/commits/b800655639b468fc0abe191de021b717245c060b
 X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 See https://github.com/NixOS/nixpkgs/pull/23907#issuecomment-286627100.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/macport.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24048
-base-commit: 26187da45cf403e3eb70807dc45d5e4402be1d48
+diff --git a/pkgs/applications/editors/emacs/macport.nix b/pkgs/applications/editors/emacs/macport.nix
+index 9169c12417ae..90812fb802c5 100644
+--- a/pkgs/applications/editors/emacs/macport.nix
++++ b/pkgs/applications/editors/emacs/macport.nix
+@@ -59,7 +59,7 @@ stdenv.mkDerivation rec {
+     "--enable-mac-app=$$out/Applications"
+   ];
+ 
+-  CFLAGS = "-O3 -DMAC_OS_X_VERSION_MAX_ALLOWED=1090 -DMAC_OS_X_VERSION_MIN_REQUIRED=1090";
++  CFLAGS = "-O3 -DMAC_OS_X_VERSION_MAX_ALLOWED=MAC_OS_X_VERSION_10_10 -DMAC_OS_X_VERSION_MIN_REQUIRED=MAC_OS_X_VERSION_10_10";
+   LDFLAGS = "-O3 -L${ncurses.out}/lib";
+ 
+   postInstall = ''
