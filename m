@@ -1,26 +1,18 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve lib/trivial and lib/lists docs
-Date: Sun, 19 Mar 2017 20:28:21 +0000
-Message-ID: <23929.rc106817638@nixpkgs.nixlore.dev>
-In-Reply-To: <23929.rc106292741@nixpkgs.nixlore.dev>
-References: <23929@nixpkgs.nixlore.dev> <23929.rc106292741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iana-etc: 2.30 -> 20170317
+Date: Sun, 19 Mar 2017 20:57:41 +0000
+Message-ID: <24053.c287646950@nixpkgs.nixlore.dev>
+In-Reply-To: <24053@nixpkgs.nixlore.dev>
+References: <24053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23929#discussion_r106817638
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24053#issuecomment-287646950
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/lists.nix b/lib/lists.nix
-> @@ -35,13 +40,25 @@ rec {
->          else op (elemAt list n) (fold' (n + 1));
->      in fold' 0;
->  
-> -  /* Left fold: `fold op nul [x_1 x_2 ... x_n] == op (... (op (op nul
-> -     x_1) x_2) ... x_n)'.
-> +  /* fold is an alias of foldr for historic reasons */
-> +  # FIXME(Profpatsch): deprecate?
-> +  fold = foldr;
-
-Okay, I see what you mean. Carry on :)
+* the package does not install xml into the nix store (I want to keep the xml as the project might be interesting for other people as well) 
+* Duplicate entries are fixed. 
+* This pull request does not contain python code, just data (and tries not to win a code golfing challenge)
+* The travis job is not pointless as it make it easier to track updates and I get emails if things start failing.
