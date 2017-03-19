@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubikey-manager: init at 0.3.1
-Date: Sun, 19 Mar 2017 10:25:12 +0000
-Message-ID: <24052.merged.1489919112@nixpkgs.nixlore.dev>
-In-Reply-To: <24052@nixpkgs.nixlore.dev>
-References: <24052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nvidia x11 fixes
+Date: Sun, 19 Mar 2017 10:52:55 +0000
+Message-ID: <24045.c287608305@nixpkgs.nixlore.dev>
+In-Reply-To: <24045@nixpkgs.nixlore.dev>
+References: <24045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24052
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24045#issuecomment-287608305
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e16c5a82549bf63abddad34bfb7d577654ba46ae.
+The failure is `error: a ‘aarch64-linux’ is required to build ‘/nix/store/2ssy7xzn086xdbb5lpwhg611ksbmmmvr-options-db.xml.drv’, but I am a ‘x86_64-linux’`, which seems unrelated.
