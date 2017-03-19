@@ -1,15 +1,32 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
-Date: Sun, 19 Mar 2017 00:38:36 +0000
-Message-ID: <24002.c287585614@nixpkgs.nixlore.dev>
-In-Reply-To: <24002@nixpkgs.nixlore.dev>
-References: <24002@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qtbase: fix patches
+Date: Sun, 19 Mar 2017 00:48:47 +0000
+Message-ID: <24036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#issuecomment-287585614
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24036
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, no idea, but seems unlikely.. the qt5-based `vogleditor64` binary runs fine here, though.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24036
+base-commit: 203e8fa205770fc6bbb9cb48d45e281d9f628710
