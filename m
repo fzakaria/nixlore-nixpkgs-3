@@ -1,12 +1,12 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] feh: 2.18.1 -> 2.18.2
-Date: Sun, 19 Mar 2017 10:54:46 +0000
-Message-ID: <24028.rc106803542@nixpkgs.nixlore.dev>
+Date: Sun, 19 Mar 2017 10:59:44 +0000
+Message-ID: <24028.rc106803612@nixpkgs.nixlore.dev>
 In-Reply-To: <24028.patch.de0352788e4b@nixpkgs.nixlore.dev>
 References: <24028@nixpkgs.nixlore.dev> <24028.patch.de0352788e4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24028#discussion_r106803542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24028#discussion_r106803612
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  libPath = makeLibraryPath ([ imlib2 curl xorg.libXinerama libjpeg libpng libexif xorg.libX11 ]);
 
-I don't think the parentheses do anything here. Should work fine without them.
+I'm a bit curious why the `libPath` field is required here. Did something change in 2.18.2 to need it or was there a problem with earlier versions as well?
