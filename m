@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.libnacl: init at 1.5.0
-Date: Sun, 19 Mar 2017 20:02:06 +0000
-Message-ID: <24020.c287643194@nixpkgs.nixlore.dev>
-In-Reply-To: <24020@nixpkgs.nixlore.dev>
-References: <24020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iana-etc: 2.30 -> 20170317
+Date: Sun, 19 Mar 2017 20:03:08 +0000
+Message-ID: <24053.c287643267@nixpkgs.nixlore.dev>
+In-Reply-To: <24053@nixpkgs.nixlore.dev>
+References: <24053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24020#issuecomment-287643194
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24053#issuecomment-287643267
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also added the tests of this project
+Oh ok just seen version
+
+Sent from my iphone
+
+On Mar 19, 2017, 2:52 PM -0500, Jörg Thalheim <notifications@github.com>, wrote:
+>
+> no, my one is newer and does things different.
+>
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/24053#issuecomment-287642441), or mute the thread (https://github.com/notifications/unsubscribe-auth/AAHL79I0-CteCpcGL31pIietn5WoK7hnks5rnYdogaJpZM4Mhtj5).
+>
+>
+>
