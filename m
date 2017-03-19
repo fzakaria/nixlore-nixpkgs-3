@@ -1,27 +1,15 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.libnacl: init at 1.5.0
-Date: Sun, 19 Mar 2017 09:53:38 +0000
-Message-ID: <24020.rc106802420@nixpkgs.nixlore.dev>
-In-Reply-To: <24020.rc106789738@nixpkgs.nixlore.dev>
-References: <24020@nixpkgs.nixlore.dev> <24020.rc106789738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
+Date: Sun, 19 Mar 2017 09:58:12 +0000
+Message-ID: <23851.c287605745@nixpkgs.nixlore.dev>
+In-Reply-To: <23851@nixpkgs.nixlore.dev>
+References: <23851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24020#discussion_r106802420
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851#issuecomment-287605745
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13867,6 +13867,30 @@ in {
-> [...]
-> +    propagatedBuildInputs = with self; [ pkgs.libsodium ];
-> +
-> +    patchPhase = ''
-> +      substituteInPlace "./libnacl/__init__.py" --replace "ctypes.cdll.LoadLibrary('libsodium.so')" "ctypes.cdll.LoadLibrary('${pkgs.libsodium}/lib/libsodium.so')"
-> +    '';
-> +    #doCheck = false;
-> +
-> +    meta = with stdenv.lib; {
-
-I'm pretty inexperienced, but i am willing to do it if it's ok.
+All problems are probably fixed now.
