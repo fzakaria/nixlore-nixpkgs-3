@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
-Date: Sun, 19 Mar 2017 12:55:49 +0000
-Message-ID: <23851.c287614724@nixpkgs.nixlore.dev>
-In-Reply-To: <23851@nixpkgs.nixlore.dev>
-References: <23851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrq: init at d5dc19c63881ebdd1287a02968e3a1447dde14a9
+Date: Sun, 19 Mar 2017 13:13:47 +0000
+Message-ID: <24031.r27747624@nixpkgs.nixlore.dev>
+In-Reply-To: <24031@nixpkgs.nixlore.dev>
+References: <24031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851#issuecomment-287614724
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24031#pullrequestreview-27747624
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you're the best @vcunat
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
