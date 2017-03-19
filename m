@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve lib/trivial and lib/lists docs
-Date: Sun, 19 Mar 2017 21:09:04 +0000
-Message-ID: <23929.c287647720@nixpkgs.nixlore.dev>
-In-Reply-To: <23929@nixpkgs.nixlore.dev>
-References: <23929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
+Date: Sun, 19 Mar 2017 21:22:19 +0000
+Message-ID: <24002.rc106819079@nixpkgs.nixlore.dev>
+In-Reply-To: <24002.rc106792926@nixpkgs.nixlore.dev>
+References: <24002@nixpkgs.nixlore.dev> <24002.rc106792926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23929#issuecomment-287647720
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#discussion_r106819079
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, removed the vanity changes and changed everything over to the strange code quoting syntax @zimbatm.
+> diff --git a/pkgs/development/tools/vogl/default.nix b/pkgs/development/tools/vogl/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +let
+> +  ver = "2016-05-13";
+> +in
+> +stdenv.mkDerivation {
+> +  name = "vogl-${ver}";
+> +  version = "${ver}";
+> +
+> +  src = fetchgit {
+
+Done.
