@@ -1,34 +1,23 @@
-From: "sboosali" <sboosali@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dwarf-fortress won't start
-Date: Mon, 20 Mar 2017 18:22:42 +0000
-Message-ID: <24104.c287852545@nixpkgs.nixlore.dev>
-In-Reply-To: <24104@nixpkgs.nixlore.dev>
-References: <24104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] couchdb: R16 -> R17
+Date: Mon, 20 Mar 2017 18:58:58 +0000
+Message-ID: <24123.rc106987661@nixpkgs.nixlore.dev>
+In-Reply-To: <24123.rc106920975@nixpkgs.nixlore.dev>
+References: <24123@nixpkgs.nixlore.dev> <24123.rc106920975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24104#issuecomment-287852545
-X-GitHub-Login: sboosali
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24123#discussion_r106987661
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, dang. if it can't be reproduced, no worries. I'll take another look at
-this myself later, might just be something weird with my config then.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10531,7 +10531,7 @@ with pkgs;
+>      spidermonkey = spidermonkey_1_8_5;
+>      python = python27;
+>      sphinx = python27Packages.sphinx;
+> -    erlang = erlangR16;
+> +    erlang = erlangR17;
 
-On Mon, Mar 20, 2017 at 7:14 AM Robin Gloster <notifications@github.com>
-wrote:
-
-> Also cannot reproduce on release-16.09 nor on release-17.03.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/24104#issuecomment-287771338>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ACNoMeDPwj1g9hAbxvfe4e46tGM-5oagks5rnonUgaJpZM4Mh9U4>
-> .
->
---
-
-*(this message was composed with dictation: charitably interpret typos)Sam
-Boosalis*
+`couchdb2` uses R18, not sure if they will update v1.
