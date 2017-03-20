@@ -1,27 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "adelbertc" <adelbertc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update src
-Date: Mon, 20 Mar 2017 04:33:35 +0000
-Message-ID: <24107.rc106834040@nixpkgs.nixlore.dev>
-In-Reply-To: <24107.patch.6e587c29dc78@nixpkgs.nixlore.dev>
-References: <24107@nixpkgs.nixlore.dev> <24107.patch.6e587c29dc78@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] coursier: init at 1.0.0-M15
+Date: Mon, 20 Mar 2017 04:47:37 +0000
+Message-ID: <24108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24107#discussion_r106834040
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24108
+X-GitHub-Login: adelbertc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/src/default.nix b/pkgs/applications/version-management/src/default.nix
-> @@ -1,25 +1,32 @@
-> [...]
->    '';
->  
->    makeFlags = [ "prefix=$(out)" ];
->  
-> -  meta = {
-> +  postInstall = ''
-> +  wrapProgram $out/bin/src \
-> +    --set PATH "$PATH:${rcs}"
+###### Motivation for this change
+New package: [coursier](https://github.com/coursier/coursier#command-line) command line
 
-I'd use `--prepend` or `--append` here, since $PATH here will expand to be your build-time path.
+###### Things done
+
+- [x] ~~Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)~~ (Apparently not working for `nix-darwin` at the moment)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24108
+base-commit: 93446a20600cd3b6c19182ea3f653a1ea2b2d305
