@@ -1,27 +1,20 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rmilter: Fix a couple of bugs
-Date: Sat, 18 Mar 2017 18:40:19 +0000
-Message-ID: <21866.rc106788045@nixpkgs.nixlore.dev>
-In-Reply-To: <21866.rc106755127@nixpkgs.nixlore.dev>
-References: <21866@nixpkgs.nixlore.dev> <21866.rc106755127@nixpkgs.nixlore.dev>
+Subject: Re: nginx recommends mainline as default branch
+Date: Mon, 20 Mar 2017 18:52:54 +0000
+Message-ID: <21665.c287861477@nixpkgs.nixlore.dev>
+In-Reply-To: <21665@nixpkgs.nixlore.dev>
+References: <21665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21866#discussion_r106788045
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21665#issuecomment-287861477
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/rmilter.nix b/nixos/modules/services/mail/rmilter.nix
-> @@ -157,13 +176,9 @@ in
-> [...]
->            default = ''
-> -smtpd_milters = ${head allSockets}
-> -# or for TCP socket
-> -# # smtpd_milters = inet:localhost:9900
-> -milter_protocol = 6
-> -milter_mail_macros = i {mail_addr} {client_addr} {client_name} {auth_authen}
-> -# skip mail without checks if milter will die
-> -milter_default_action = accept
+To summarize:
 
-For what it's worth, I don't use this feature of the package.  I add the milter stuff to postfix by hand because my needs are a bit different.
+ * On release branches, we update only to minor `nginxStable` versions (like 1.10.x, not 1.10 -> 1.12) but major `nginxMainline` versions (like 1.11 -> 1.13)
+ * On the master branch, we update `nginxStable` & `nginxMainline` normally with breaking changes
+
+Documentation update is coming up.
