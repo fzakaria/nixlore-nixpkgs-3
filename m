@@ -1,57 +1,37 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fwknop: init at 2.6.9
-Date: Mon, 20 Mar 2017 17:03:54 +0000
-Message-ID: <24132@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpgme: Drop multiple outputs (dev and info)
+Date: Mon, 20 Mar 2017 17:03:55 +0000
+Message-ID: <24132.patch.872770286d04@nixpkgs.nixlore.dev>
+In-Reply-To: <24132@nixpkgs.nixlore.dev>
+References: <24132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24132/commits/872770286d04cadb9816cd1665d3d5f17adce456
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~**Please don't merge this yet (should be fine but I didn't test the final executables yet, at least not enough).**~
+This shouldn't break anything as currently neither dev nor info will be
+generated anyway (since both directories don't actually exist at the
+install phase - "mv bin dev" would produce the dev output).
 
-~(TODO: Patch `sysconfdir` and `localstatedir`.)~
-
-###### Motivation for this change
-
-Add a great tool for SPA (think of it as an advanced/improved version of port knocking) :smile:
-
-Most (hopefully all) things should be ok, but since I'm still a relatively new to NixOS I thought it would be great if someone could double check it. I guess a quick look over the code/changes should be enough, I can take the responsibility for the building and final executables. Feel free to drop a note if you want to merge this (for some reason :D) if not I can merge it myself after I've finished testing the executables.
-
-@Fuuzetsu - I guess the change for `gpgme` is ok but please let me know if I missed anything - thanks :smile:
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This change is required for building fwknop with GnuPG support.
 ---
+ pkgs/development/libraries/gpgme/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-- [x] (same location as e.g. fail2ban) package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package build on AMD64
-- [x] executables tested on AMD64
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] (limited to Linux (iptables) for now) `meta.platforms` is set
-- [x] `meta.maintainers` is set
-- [x] build time only dependencies are declared in `nativeBuildInputs`
-- [x] source is fetched using the appropriate function
-- [x] phases are respected
-- [x] (no patches used) patches that are remotely available are fetched with `fetchpatch`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24132
-base-commit: f9e688e8a14425c098cf1ccf4fa982750fbab676
+diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
+index 2ab0977004c4..e4bb0c52c771 100644
+--- a/pkgs/development/libraries/gpgme/default.nix
++++ b/pkgs/development/libraries/gpgme/default.nix
+@@ -16,9 +16,6 @@ stdenv.mkDerivation rec {
+     sha256 = "0csx3qnycwm0n90ql6gs65if5xi4gqyzzy21fxs2xqicghjrfq2r";
+   };
+ 
+-  outputs = [ "out" "dev" "info" ];
+-  outputBin = "dev"; # gpgme-config; not so sure about gpgme-tool
+-
+   propagatedBuildInputs = [ libgpgerror glib libassuan pth ];
+ 
+   nativeBuildInputs = [ pkgconfig gnupg ];
