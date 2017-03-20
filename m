@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Reintroduce pijul (at 0.3.0)
-Date: Mon, 20 Mar 2017 13:12:22 +0000
-Message-ID: <24113.c287754659@nixpkgs.nixlore.dev>
-In-Reply-To: <24113@nixpkgs.nixlore.dev>
-References: <24113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git, openssl, curl: Respect $NIX_SSL_CERT_FILE
+Date: Mon, 20 Mar 2017 13:12:40 +0000
+Message-ID: <24121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24113#issuecomment-287754659
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PIJUL RETURNS!!
+Fixes #23605
+
+cc @edolstra @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24121
+base-commit: 72dc9c7f80101a6b5d02bbdde707c814f323fa96
