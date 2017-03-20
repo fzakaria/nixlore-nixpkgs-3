@@ -1,15 +1,15 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve lib/trivial and lib/lists docs
-Date: Mon, 20 Mar 2017 14:42:59 +0000
-Message-ID: <23929.merged.1490020979@nixpkgs.nixlore.dev>
-In-Reply-To: <23929@nixpkgs.nixlore.dev>
-References: <23929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
+Date: Mon, 20 Mar 2017 15:05:41 +0000
+Message-ID: <23851.c287787889@nixpkgs.nixlore.dev>
+In-Reply-To: <23851@nixpkgs.nixlore.dev>
+References: <23851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851#issuecomment-287787889
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bbab1757510de86d8062684f8c92d231265b934.
+@butterflya I'm not sure of what you're complaining about. Do you mean that you want to change the semantic so that `strings.splitString "." "a..b"` returns `["a" ".b"]`?
