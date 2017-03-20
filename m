@@ -1,36 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: clang multilib? "clang -m32" on 64bit NixOS?
-Date: Mon, 20 Mar 2017 19:19:17 +0000
-Message-ID: <24136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypi2nix: add python3packages.setuptool buildinput
+Date: Mon, 20 Mar 2017 19:25:34 +0000
+Message-ID: <24117.c287870428@nixpkgs.nixlore.dev>
+In-Reply-To: <24117@nixpkgs.nixlore.dev>
+References: <24117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24136
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24117#issuecomment-287870428
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Does NixOS support creating (perhaps with a wrapper/override) a multilib-capable 'clang'?
-
-### Steps to reproduce
-
-No steps to reproduce, but my steps were something like:
-
-* Want to build 32bit code on 64bit system
-* Notice that "gcc_multi" exists
-* Notice that "clang_multi" does not
-* Try and fail a few times to convince clang to find multilib bits (bonus points if this can be done by putting together appreciate environment instead of recompiling)
-* Hope someone has sorted this out previously and file an issue to discuss
-
-:innocent:
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24136
+@nlewo can you please open a PR here: https://github.com/garbas/pypi2nix
