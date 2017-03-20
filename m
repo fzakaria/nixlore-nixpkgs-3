@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add elastic beat shippers
-Date: Mon, 20 Mar 2017 22:03:40 +0000
-Message-ID: <23227.merged.1490047420@nixpkgs.nixlore.dev>
-In-Reply-To: <23227@nixpkgs.nixlore.dev>
-References: <23227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sway: module
+Date: Mon, 20 Mar 2017 22:17:22 +0000
+Message-ID: <23059.closed.1490048242@nixpkgs.nixlore.dev>
+In-Reply-To: <23059@nixpkgs.nixlore.dev>
+References: <23059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23227
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23059
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b74866953b80a93a7107138398dff49fb946dc3d.
+Closed without merging.
