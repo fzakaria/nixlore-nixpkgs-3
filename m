@@ -1,34 +1,39 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Rommel M. Martinez" <ebzzry@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emem: 0.2.44 -> 0.2.45
-Date: Mon, 20 Mar 2017 01:25:01 +0000
-Message-ID: <24103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emem: 0.2.44 -> 0.2.45
+Date: Mon, 20 Mar 2017 01:25:02 +0000
+Message-ID: <24103.patch.8cf11d9c1cec@nixpkgs.nixlore.dev>
+In-Reply-To: <24103@nixpkgs.nixlore.dev>
+References: <24103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24103/commits/8cf11d9c1cecacc5f768848b899f1305a8fc465c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new options
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/emem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24103
-base-commit: 0f1297ed8cae93ad16e716956159c9f4d447833e
+diff --git a/pkgs/applications/misc/emem/default.nix b/pkgs/applications/misc/emem/default.nix
+index 706f39ad2a1f..b3424f367f1a 100644
+--- a/pkgs/applications/misc/emem/default.nix
++++ b/pkgs/applications/misc/emem/default.nix
+@@ -2,14 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "emem";
+-  version = "0.2.44";
++  version = "0.2.45";
+   name = "${pname}-${version}";
+ 
+   inherit jdk;
+ 
+   src = fetchurl {
+     url = "https://github.com/ebzzry/${pname}/releases/download/v${version}/${pname}.jar";
+-    sha256 = "1n91j0hd43nnc1bg2qyrx8kfzc2zkw6dvsf494aa82107r0rqbmf";
++    sha256 = "1qjlz0sqjhx11vw8cc39h0sjgnfkrhgh94pv84z37b8hn42qingb";
+   };
+ 
+   phases = [ "buildPhase" "installPhase" ];
