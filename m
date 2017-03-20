@@ -1,22 +1,21 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to build with clang 4.0?
-Date: Mon, 20 Mar 2017 09:03:26 +0000
-Message-ID: <24115@nixpkgs.nixlore.dev>
+Subject: enabling texture floats in Mesa
+Date: Mon, 20 Mar 2017 09:11:42 +0000
+Message-ID: <24116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24115
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24116
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a program with a [default.nix](https://github.com/raptorjit/raptorjit/blob/master/default.nix) that builds using the `clang` C compiler. I would like to pin this to always use a specific version of `clang` (4.0 for now but subject to change). Can somebody tell me how to do this please?
+## Issue description
+The GL_ARB_texture_floats OpenGL extension is disabled by default in Mesa due to patent concern (US  #6,650,327). Without texture floats the radeonsi drived is severely limited (OpenGL 2.1 vs 4.5).
+It can be enabled with `mesa_noglu.override { enableTextureFloats = true; }` but this requires a significant amount of compiling on every update.
 
-Just now I am using `import <nixpkgs>` to get `clangStdenv` but the problem is that this builds with clang 3.8 on my NixOS machine and clang 3.9 on Travis-CI but I want clang 4.0 on both.
-
-Relatedly: I would also like to ensure that clang and other build dependencies are available from a binary cache. Can somebody tell me how to do that too please? (I have a Hydra instance at my disposal if that helps.)
-
-See also https://github.com/raptorjit/raptorjit/pull/50#issuecomment-287704071 where I have a CI job failing due to nixpkgs mismatch between developer machine and CI machine.
+Other distros are already building mesa with it: [arch linux](https://git.archlinux.org/svntogit/packages.git/tree/trunk/PKGBUILD?h=packages/mesa#n75) and [debian](https://anonscm.debian.org/cgit/pkg-xorg/lib/mesa.git/tree/debian/rules#n126) for example.
+Can we enable it as well? What do you think?
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24115
+GitHub: https://github.com/NixOS/nixpkgs/issues/24116
