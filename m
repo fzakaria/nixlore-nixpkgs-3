@@ -1,21 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm has cmake in its runtime closure
-Date: Mon, 20 Mar 2017 16:42:48 +0000
-Message-ID: <24126.c287820177@nixpkgs.nixlore.dev>
-In-Reply-To: <24126@nixpkgs.nixlore.dev>
-References: <24126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scalafmt: 0.6.2 -> 0.6.6
+Date: Mon, 20 Mar 2017 16:52:37 +0000
+Message-ID: <24130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24126#issuecomment-287820177
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24130
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Automatically adding everything with a share directory to the wrapper seems pretty drastic BTW.
+Update scalafmt to 0.6.6
 
-KDE upstream is slightly careless about implicit runtime dependencies. I spent hours trying to figure out which runtime dependencies needed to be in `XDG_DATA_DIRS`. By the way, you have to guess at this because SDDM doesn't log error messages. 🙄 
-
-Could we drop `extra-cmake-modules`? Probably. Can I answer that question for any of the other dependencies? Not a chance. So I nuked it from orbit. Guessing the correct `XDG_DATA_DIRS` setting would be a good project for a first-time contributor with a lot of free time.
-
-At the moment, I'm trying to get rid of `makeQtWrapper` entirely. This problem may go away as a happy accident, but that won't help this release. I'm open to other suggestions.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24130
+base-commit: 659ea1e24a9807c4fdfc2c307e740e0de7481b91
