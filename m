@@ -1,30 +1,34 @@
-From: "jpdoyle" <jpdoyle@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnome_mplayer fails with format string build warning
-Date: Mon, 20 Mar 2017 00:20:49 +0000
-Message-ID: <24096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chirp: 20161018 -> 20170311
+Date: Mon, 20 Mar 2017 00:24:42 +0000
+Message-ID: <24097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24096
-X-GitHub-Login: jpdoyle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24097
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Update
 
-gnome_mplayer fails to build with a warning about a pretty bad-looking format string vulnerability:
-[gnome-mplayer-fail.txt](https://github.com/NixOS/nixpkgs/files/853707/gnome-mplayer-fail.txt)
+###### Things done
 
-
-### Steps to reproduce
-Install gnome_mplayer.
-
-
-## Technical details
-
-* System: (NixOS: 16.09.1836.067e66a (Flounder))
-* Nix version: 16.09.1836.067e66a (Flounder)
-* Nixpkgs version: "16.09.1836.067e66a"
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24096
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24097
+base-commit: 18cf03314ab5c6d5442bc00e9a9080e532106694
