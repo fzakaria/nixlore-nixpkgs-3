@@ -1,45 +1,19 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "rizary" <rizary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: generalize beam related interpreters and packages
-Date: Sat, 18 Mar 2017 07:24:11 +0000
-Message-ID: <17240.c287522499@nixpkgs.nixlore.dev>
-In-Reply-To: <17240@nixpkgs.nixlore.dev>
-References: <17240@nixpkgs.nixlore.dev>
+Subject: Re: Illegal Instruction: 4 on macOS 10.12 Sierra
+Date: Mon, 20 Mar 2017 23:38:10 +0000
+Message-ID: <17372.c287931798@nixpkgs.nixlore.dev>
+In-Reply-To: <17372@nixpkgs.nixlore.dev>
+References: <17372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17240#issuecomment-287522499
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17372#issuecomment-287931798
+X-GitHub-Login: rizary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm working on getting this going with the latest changes from master, while adding a generic LFE builder and updating R18, R19 and Elixir versions, but I'm having some trouble wrt changes to `hex-packages.nix`.
+Hi,
 
-It looks like the changes from this PR to master are basically this at beginning:
-```diff
-< { pkgs, stdenv, callPackage }:
-> { stdenv, pkgs, callPackage, overrides ? (self: super: {}) }:
+I got this error posted in here when try building my project: https://github.com/reflex-frp/reflex-platform/issues/106
 
-< self: rec {
-> let
->   packages = self: rec {
-```
-and this at the end:
-```diff
-< }
->   };
-> in stdenv.lib.fix' (stdenv.lib.extends overrides packages)
-```
-I don't immediately understand what that last change does... but when I try to build, e.g. R19 with my fork, I get the following:
-```fish
-nix-build \
-  -I darwin-config=~/.nixpkgs/darwin-configuration.nix \
-  ~/.nix-defexpr/nixpkgs \
-  -A beam.packages.erlangR19
-```
-> error: attempt to call something which is not a function but a set, at ~/.nix-defexpr/nixpkgs/pkgs/development/beam-modules/default.nix:19:8
-
-Any ideas?
-
-/cc @LnL7, @ericbmerritt
-
-**Edit**: I've pushed my fork now: https://github.com/NixOS/nixpkgs/compare/master...yurrriq:generalize-beam-erlang
+i'm using macos sierra..
