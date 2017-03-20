@@ -1,17 +1,29 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add ODROID-XU{3,4} support
-Date: Mon, 20 Mar 2017 08:19:45 +0000
-Message-ID: <24112.c287697876@nixpkgs.nixlore.dev>
-In-Reply-To: <24112@nixpkgs.nixlore.dev>
-References: <24112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Reintroduce pijul (at 0.3.0)
+Date: Mon, 20 Mar 2017 08:26:12 +0000
+Message-ID: <24113.rc106848901@nixpkgs.nixlore.dev>
+In-Reply-To: <24113.patch.ea80c91bd3ed@nixpkgs.nixlore.dev>
+References: <24113@nixpkgs.nixlore.dev> <24113.patch.ea80c91bd3ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24112#issuecomment-287697876
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24113#discussion_r106848901
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I don't add any of those bootloaders that want to be located in random sectors of the boot device to the multiplatform image, but rather expect the users to do that themselves. Reason being that there will be conflicts once multiple boards with the same SoC, and increases the risk of running some incorrect U-Boot accidentally, which could potentially (but probably unlikely) cause hardware damage.
+> diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +with rustPlatform;
+> +
+> +buildRustPackage rec {
+> +  name = "pijul-${version}";
+> +  version = "0.3.0";
+> +
+> +  src = fetchurl {
+> +    url = https://pijul.org/releases/pijul-0.3.tar.gz;
 
-Packaging the boot blobs separately sounds good to me.
+```
+url = "https://pijul.org/releases/pijul-${version}.tar.gz";
+```
