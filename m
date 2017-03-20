@@ -1,35 +1,69 @@
 From: "Florent Becker" <florent.becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] update rustPackages
-Date: Mon, 20 Mar 2017 08:16:29 +0000
-Message-ID: <24113.patch.031332ca9d86@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pijul: init at 0.3.0 (re-init)
+Date: Mon, 20 Mar 2017 08:16:30 +0000
+Message-ID: <24113.patch.ea80c91bd3ed@nixpkgs.nixlore.dev>
 In-Reply-To: <24113@nixpkgs.nixlore.dev>
 References: <24113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24113/commits/031332ca9d864528ac1f0c75121b4be4a911e2f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24113/commits/ea80c91bd3ed42f74dee05a9d3c4866f1ba8cede
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../version-management/pijul/default.nix      | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/version-management/pijul/default.nix
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 1659208f76f2..ad147179f68f 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,9 +7,9 @@
- { runCommand, fetchFromGitHub, git }:
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+new file mode 100644
+index 000000000000..3bbb9ba1bbf6
+--- /dev/null
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, fetchurl, rustPlatform, perl, darwin }:
++
++with rustPlatform;
++
++buildRustPackage rec {
++  name = "pijul-${version}";
++  version = "0.3";
++
++  src = fetchurl {
++    url = "https://pijul.org/releases/${name}.tar.gz";
++    sha256 = "2c7b354b4ab142ac50a85d70c80949ff864377b37727b862d103d3407e2c7818";
++  };
++
++  sourceRoot = "pijul/pijul";
++
++  buildInputs = [ perl ]++ stdenv.lib.optionals stdenv.isDarwin
++    (with darwin.apple_sdk.frameworks; [ Security ]);
++
++  doCheck = false;
++  
++  depsSha256 = "03bb92mn16d38l49x4p1z21k7gvq3l3ki10brr13p7yv45rwvmzc";
++
++  meta = with stdenv.lib; {
++    description = "A distributed version control system";
++    homepage = https://pijul.org;
++    license = with licenses; [ gpl2Plus ];
++    maintainers = [ maintainers.gal_bolle ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 63821dedc2b1..3a7e73cc6f91 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14713,6 +14713,8 @@ with pkgs;
  
- let
--  version = "2017-03-13";
--  rev = "e5b7b45fa4e1168715a1132a65ad89fbc1d5ed82";
--  sha256 = "1glwd7b5ckiw2nzc28djyarml21cqdajc1jn03vzf4sl58bvahyb";
-+  version = "2017-03-19";
-+  rev = "6ac4724ed839594a132f5199d70d40fa15bd6b7a";
-+  sha256 = "159b82zma3y0kcg55c6zm6ddsw4jm0c4y85b6l1ny108l9k3hy79";
+   pig = callPackage ../applications/networking/cluster/pig { };
  
-   src = fetchFromGitHub {
-       inherit rev;
++  pijul = callPackage ../applications/version-management/pijul {};
++
+   planner = callPackage ../applications/office/planner { };
+ 
+   playonlinux = callPackage ../applications/misc/playonlinux {
