@@ -1,15 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] friday-juicypixels: disable tests
-Date: Mon, 20 Mar 2017 16:39:27 +0000
-Message-ID: <24099.c287819100@nixpkgs.nixlore.dev>
+Date: Mon, 20 Mar 2017 16:39:31 +0000
+Message-ID: <24099.merged.1490027971@nixpkgs.nixlore.dev>
 In-Reply-To: <24099@nixpkgs.nixlore.dev>
 References: <24099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24099#issuecomment-287819100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24099
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as 659ea1e24a9807c4fdfc2c307e740e0de7481b91.
