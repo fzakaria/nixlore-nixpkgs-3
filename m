@@ -1,15 +1,28 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.9.4 -> 0.10.0
-Date: Mon, 20 Mar 2017 14:58:39 +0000
-Message-ID: <24120.merged.1490021919@nixpkgs.nixlore.dev>
-In-Reply-To: <24120@nixpkgs.nixlore.dev>
-References: <24120@nixpkgs.nixlore.dev>
+Subject: Re: Make gem config overridable by version
+Date: Mon, 20 Mar 2017 15:08:45 +0000
+Message-ID: <24080.c287788892@nixpkgs.nixlore.dev>
+In-Reply-To: <24080@nixpkgs.nixlore.dev>
+References: <24080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24120
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24080#issuecomment-287788892
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bfc30ca1251e7760c6ef26e57181c0da5b47430.
+Hmm. I don't remember by heart, is `attrs.version` available? If yes we could switch based on the version.
+
+Pseudo code:
+```
+tzinfo = attrs: if lib.versionGreaterThan attrs.version, "1.3" then 
+  {
+    dontBuild = false;
+    postPatch = ''
+      substituteInPlace lib/tzinfo/zoneinfo_data_source.rb \
+        --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo"
+    '';
+  }
+ else {};
+```
