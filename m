@@ -1,15 +1,36 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to build with clang 4.0?
-Date: Mon, 20 Mar 2017 09:34:39 +0000
-Message-ID: <24115.c287711240@nixpkgs.nixlore.dev>
-In-Reply-To: <24115@nixpkgs.nixlore.dev>
-References: <24115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pypi2nix: add python3packages.setuptool buildinput
+Date: Mon, 20 Mar 2017 09:46:01 +0000
+Message-ID: <24117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24115#issuecomment-287711240
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24117
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @dezgeg. I think that I also need to somehow specify a suitable version of `nixpkgs` to use to avoid a dependency on the user's own setup of `nix`? (Thinking that in practice today most of the machines I am working on will not have `llvmPackages_4` available in their default `nixpkgs`.)
+Fix #24111
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24117
+base-commit: 7151e7488378e8b23de8623a11524139939a30fb
