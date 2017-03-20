@@ -1,17 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: We have a ton of Erlang interpreters and even more top-level attributes for them
-Date: Mon, 20 Mar 2017 13:40:19 +0000
-Message-ID: <24047.c287761584@nixpkgs.nixlore.dev>
-In-Reply-To: <24047@nixpkgs.nixlore.dev>
-References: <24047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: reenable ALSA backend
+Date: Mon, 20 Mar 2017 13:59:33 +0000
+Message-ID: <23989.merged.1490018373@nixpkgs.nixlore.dev>
+In-Reply-To: <23989@nixpkgs.nixlore.dev>
+References: <23989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24047#issuecomment-287761584
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23989
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin I just compiled yaws on Erlang R18, and all seems to work. Furthermore, the yaws project page states that the project can be compiled with any version of Erlang past R16B01. Therefore, we could remove R17 if we switch over yaws to R18.
-
-A PR is open here: https://github.com/NixOS/nixpkgs/pull/24122
+Merged into master as 8150455f6a3332ad5e2066240d7252cc5fb41995.
