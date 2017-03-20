@@ -1,15 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] martyr: fixed build, removed builder.sh, added meta (see #23253)
-Date: Mon, 20 Mar 2017 22:01:14 +0000
-Message-ID: <24140.merged.1490047274@nixpkgs.nixlore.dev>
-In-Reply-To: <24140@nixpkgs.nixlore.dev>
-References: <24140@nixpkgs.nixlore.dev>
+Subject: Re: enabling texture floats in Mesa
+Date: Mon, 20 Mar 2017 22:12:27 +0000
+Message-ID: <24116.c287914526@nixpkgs.nixlore.dev>
+In-Reply-To: <24116@nixpkgs.nixlore.dev>
+References: <24116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24140
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24116#issuecomment-287914526
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bfde8f5b47895af68823fc8600d230813f4473d.
+Personally I think we can allow (potentially) patented stuff even into the default drivers.  Most users should be at no risk, especially within the EU.  Note that in case of freetype we do include code with patent risks.  With mesa we've been dragging the default for many years now, since ee0822153a.
+
+But, to be sure, we already have `hardware.opengl.s3tcSupport` option so we can do it similarly.  (Or perhaps generalize it to both/all mesa patent risks.)
