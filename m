@@ -1,15 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openocd: externalize jimtcl and libjaylink dependencies
-Date: Mon, 20 Mar 2017 10:18:04 +0000
-Message-ID: <18492.closed.1490005084@nixpkgs.nixlore.dev>
-In-Reply-To: <18492@nixpkgs.nixlore.dev>
-References: <18492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add ex
+Date: Mon, 20 Mar 2017 16:42:00 +0000
+Message-ID: <18109.c287819927@nixpkgs.nixlore.dev>
+In-Reply-To: <18109@nixpkgs.nixlore.dev>
+References: <18109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18492
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18109#issuecomment-287819927
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I don't even know which one to keep, so I'll close this unmerged I guess.
