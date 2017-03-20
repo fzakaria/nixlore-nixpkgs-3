@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rebuilt and switched to NixOS 17.03 and rebooting results in "Unsupported bzimage"
-Date: Mon, 20 Mar 2017 17:28:05 +0000
-Message-ID: <24055.c287835085@nixpkgs.nixlore.dev>
-In-Reply-To: <24055@nixpkgs.nixlore.dev>
-References: <24055@nixpkgs.nixlore.dev>
+Subject: Re: When /boot is full, system rebuilds fail
+Date: Mon, 20 Mar 2017 17:33:26 +0000
+Message-ID: <23926.c287836874@nixpkgs.nixlore.dev>
+In-Reply-To: <23926@nixpkgs.nixlore.dev>
+References: <23926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24055#issuecomment-287835085
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-287836874
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`systemd-boot` has worked for me flawlessly on 17.03
+They may be present and they may be even alive through some other GC root, but I can't see a good reason either.
