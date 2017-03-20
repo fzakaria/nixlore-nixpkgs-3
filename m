@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emem: 0.2.42 -> 0.2.43
-Date: Sun, 19 Mar 2017 23:48:33 +0000
-Message-ID: <24039.c287658180@nixpkgs.nixlore.dev>
-In-Reply-To: <24039@nixpkgs.nixlore.dev>
-References: <24039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] inspectrum: 20160403 -> 20170218
+Date: Mon, 20 Mar 2017 00:06:32 +0000
+Message-ID: <23903.merged.1489968392@nixpkgs.nixlore.dev>
+In-Reply-To: <23903@nixpkgs.nixlore.dev>
+References: <23903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24039#issuecomment-287658180
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23903
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 12e0e67ed09b9a4d704f5c1f4377b0b56ab05e26.
