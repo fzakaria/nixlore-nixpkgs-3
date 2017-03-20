@@ -1,15 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "butterflya" <butterflya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package MirageOS
-Date: Mon, 20 Mar 2017 15:14:12 +0000
-Message-ID: <23955.c287790554@nixpkgs.nixlore.dev>
-In-Reply-To: <23955@nixpkgs.nixlore.dev>
-References: <23955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libs: make splitString also split last separator
+Date: Mon, 20 Mar 2017 15:18:10 +0000
+Message-ID: <23851.c287791872@nixpkgs.nixlore.dev>
+In-Reply-To: <23851@nixpkgs.nixlore.dev>
+References: <23851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23955#issuecomment-287790554
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23851#issuecomment-287791872
+X-GitHub-Login: butterflya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done but a bit messy on my local machine. I'll clean it up then push it up later.
+@zimbatm No, the point I was trying to make is that the Haskell implementation is composed of other functions and is a one liner. The version in Nix is the complete opposite of that.
+
+I don't think we should unmerge it again (for the sake of progress), but I am saying that there is *much* room for improvement.
