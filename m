@@ -1,62 +1,56 @@
-From: "Maxwell Huang-Hobbs" <mhuan13@gmail.com>
+From: "adelbertc" <adelbertc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glm@0.9.6.1 -> 0.9.8.4, include built glm.pc
-Date: Mon, 20 Mar 2017 15:34:52 +0000
-Message-ID: <24129.patch.a40d752044fd@nixpkgs.nixlore.dev>
-In-Reply-To: <24129@nixpkgs.nixlore.dev>
-References: <24129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coursier: init at 1.0.0-M15
+Date: Mon, 20 Mar 2017 16:17:57 +0000
+Message-ID: <24108.c287811975@nixpkgs.nixlore.dev>
+In-Reply-To: <24108@nixpkgs.nixlore.dev>
+References: <24108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24129/commits/a40d752044fda6da5705d414a12c8ca7dc2b8aba
-X-GitHub-Login: Adjective-Object
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24108#issuecomment-287811975
+X-GitHub-Login: adelbertc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glm/default.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+**EDIT**: Scratch that, I forgot since I'm not in `nix-shell` it still has my system PATH set.
 
-diff --git a/pkgs/development/libraries/glm/default.nix b/pkgs/development/libraries/glm/default.nix
-index 0841990fa95d..1f7d8595c218 100644
---- a/pkgs/development/libraries/glm/default.nix
-+++ b/pkgs/development/libraries/glm/default.nix
-@@ -1,18 +1,29 @@
--{ stdenv, fetchurl, unzip }:
-+{ stdenv, fetchurl, unzip, cmake }:
- 
+@NeQuissimus So I added the changes suggested above, ran `nix-build -A coursier -K` and it seems to work. I tested this by creating a `in/foo.md` with a tut shed in it and running the following command (taken from [here](https://github.com/tpolecat/tut#quick-start-standalone)):
+
+```
+$ ./result/bin/coursier launch -r "https://dl.bintray.com/tpolecat/maven/" org.tpolecat:tut-core_2.11:0.4.8 -- in out '.*\.md$' -classpath $(./result/bin/coursier fetch -p com.chuusai:shapeless_2.11:2.3.1)
+```
+
+and I do see it saying "compiling: in/foo.md" (and if I purposefully make the code in the file tut indeed does fail)
+
+Then out of curiosity I decided to see what happens if I removed `makeWrapper` and the `jre`:
+
+```diff
+diff --git a/pkgs/development/tools/coursier/default.nix b/pkgs/development/tools/coursier/default.nix
+index 7a2b3e8e1d..17cd828a64 100644
+--- a/pkgs/development/tools/coursier/default.nix
++++ b/pkgs/development/tools/coursier/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper, jre }:
++{ stdenv, fetchurl }:
+
  stdenv.mkDerivation rec {
--  name = "glm-0.9.6.1";
-+  version = "0.9.8.4";
-+  name = "glm-${version}";
- 
-   src = fetchurl {
--    url = "mirror://sourceforge/project/ogl-math/${name}/${name}.zip";
--    sha256 = "1s1kpf9hpyq6bdf87nhlkxyr2ay0ip9wqicdma9h8yz4vs20r2hs";
-+    url = "https://github.com/g-truc/glm/releases/download/${version}/${name}.zip";
-+    sha256 = "1c9cflvx0b16qxh3izk6siqldp9q8qlrznk14br3jdyhnr2gbdx9";
+   name    = "coursier-${version}";
+@@ -9,15 +9,12 @@ stdenv.mkDerivation rec {
+     sha256 = "610c5fc08d0137c5270cefd14623120ab10cd81b9f48e43093893ac8d00484c9";
    };
- 
--  buildInputs = [ unzip ];
-+  buildInputs = [ unzip cmake ];
- 
-   outputs = [ "out" "doc" ];
- 
-+  phases = [ "unpackPhase" "buildPhase" "installPhase" ];
-+
-+  buildPhase = ''
-+    set -x
-+    cmake CMakeLists.txt -DCMAKE_INSTALL_PREFIX:PATH=$out
-+  '';
-+
+
+-  nativeBuildInputs = [ makeWrapper ];
+-
+   phases = "installPhase";
+
    installPhase = ''
-+    mkdir -p $out/lib/pkgconfig
-+    cp glm.pc $out/lib/pkgconfig
-+
-     mkdir -p "$out/include"
-     cp -r glm "$out/include"
- 
-@@ -33,3 +44,4 @@ stdenv.mkDerivation rec {
-     maintainers = with stdenv.lib.maintainers; [ fuuzetsu ];
-   };
- }
-+
+     mkdir -p $out/bin
+     cp ${src} $out/bin/coursier
+     chmod +x $out/bin/coursier
+-    wrapProgram $out/bin/coursier --prefix PATH ":" ${jre}/bin ;
+   '';
+
+   meta = with stdenv.lib; {
+```
+
+I confirmed `./result/bin` now only contains `coursier` instead of both the wrapper and unwrapper version. Yet when I run the same command above it continues to work.. does this mean `tut` doesn't need the JRE? And if not, then where is it coming from? I downloaded the `coursier` script and looked inside and the first thing it does is call `exec java`..
