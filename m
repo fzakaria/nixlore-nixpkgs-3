@@ -1,16 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Go's interface to macOS's keychain certificate store is currently broken
-Date: Mon, 20 Mar 2017 14:57:05 +0000
-Message-ID: <24127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.9.4 -> 0.10.0
+Date: Mon, 20 Mar 2017 14:58:39 +0000
+Message-ID: <24120.merged.1490021919@nixpkgs.nixlore.dev>
+In-Reply-To: <24120@nixpkgs.nixlore.dev>
+References: <24120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24127
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24120
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #24058 #24124 for context. Basically Go programs should be able to check the system keychain for certificates but they currently segfault when trying to.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24127
+Merged into master as 2bfc30ca1251e7760c6ef26e57181c0da5b47430.
