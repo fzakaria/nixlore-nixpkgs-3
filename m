@@ -1,23 +1,23 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] couchdb: R16 -> R17
-Date: Mon, 20 Mar 2017 14:53:12 +0000
-Message-ID: <24123.rc106921274@nixpkgs.nixlore.dev>
-In-Reply-To: <24123.rc106920975@nixpkgs.nixlore.dev>
-References: <24123@nixpkgs.nixlore.dev> <24123.rc106920975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use NIX_SSL_CERT_FILE for crypto/x509
+Date: Mon, 20 Mar 2017 14:53:22 +0000
+Message-ID: <24058.rc106921324@nixpkgs.nixlore.dev>
+In-Reply-To: <24058.patch.f36f21c65053@nixpkgs.nixlore.dev>
+References: <24058@nixpkgs.nixlore.dev> <24058.patch.f36f21c65053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24123#discussion_r106921274
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24058#discussion_r106921324
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10531,7 +10531,7 @@ with pkgs;
->      spidermonkey = spidermonkey_1_8_5;
->      python = python27;
->      sphinx = python27Packages.sphinx;
-> -    erlang = erlangR16;
-> +    erlang = erlangR17;
+> diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
+> @@ -116,7 +116,7 @@ stdenv.mkDerivation rec {
+>        })
+>      ];
+>  
+> -  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+> +  NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
 
-Can't build against R18. The internal build script throws an error if it detects an Erlang version higher than 17.
+Why does this need to be set in the build env?
