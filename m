@@ -1,15 +1,21 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iana-etc: 2.30 -> 20170317
-Date: Mon, 20 Mar 2017 12:18:56 +0000
-Message-ID: <24053.c287743431@nixpkgs.nixlore.dev>
-In-Reply-To: <24053@nixpkgs.nixlore.dev>
-References: <24053@nixpkgs.nixlore.dev>
+Subject: Re: Spideroak GUI does not work in unstable
+Date: Mon, 20 Mar 2017 13:33:45 +0000
+Message-ID: <23960.c287759876@nixpkgs.nixlore.dev>
+In-Reply-To: <23960@nixpkgs.nixlore.dev>
+References: <23960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24053#issuecomment-287743431
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23960#issuecomment-287759876
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks good to me. It seems preferable over #23621, which adds a 120 Kloc source file (https://github.com/NixOS/nixpkgs/pull/23621/files#diff-07b8b5731748622cee5bb9a2f6a73bd3) to the repository.
+Python uses the default zlib which is currently 1.2.11.
+
+I see the following options:
+- override Python expression and use an older version of zlib
+- let spideroak use our version of libpng.
+
+cc @vcunat @Fuuzetsu
