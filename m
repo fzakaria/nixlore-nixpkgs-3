@@ -1,48 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Fix GTK dependencies in wrappers
-Date: Mon, 20 Mar 2017 17:25:01 +0000
-Message-ID: <24133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] dconf: split outputs
+Date: Mon, 20 Mar 2017 17:25:02 +0000
+Message-ID: <24133.patch.f13517433db5@nixpkgs.nixlore.dev>
+In-Reply-To: <24133@nixpkgs.nixlore.dev>
+References: <24133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133/commits/f13517433db5e42570d8b0cfe698a4c9b44d0bcb
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a minimal patchset to fix #23474 without introducing some new wrappers infrastructure (so that we can cherry-pick this into release too). It also should make GTK respect system configuration for native GTK packages (because of dconf). Given that `dconf` is now used much more extensively I've split it (`gtk3` is also to go but it's harder).
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnome-3/3.22/core/dconf/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-This is not yet tested! I wanted to test with `okular` but it won't work because it needs Qt dependencies (they are usually added by `makeQtWrapper`, aren't they?). Given that it works on KDE I must mislook something:
-```
-This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
-
-Available platform plugins are: minimal, offscreen, xcb, vnc.
-
-Reinstalling the application may fix this problem.
-[1]    1542 abort      result/bin/okular
-```
-
-cc @ttuegel
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24133
-base-commit: 017332fb74935a5f22aa1eda82b4b2f706910150
+diff --git a/pkgs/desktops/gnome-3/3.22/core/dconf/default.nix b/pkgs/desktops/gnome-3/3.22/core/dconf/default.nix
+index 02c60256e15b..f67dc7e32ae0 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/dconf/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/dconf/default.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
+     sha256 = "1jaqsr1r0grpd25rbsc2v3vb0sc51lia9w31wlqswgqsncp2k0w6";
+   };
+ 
++  outputs = [ "out" "lib" "dev" ];
++
+   buildInputs = [ vala_0_32 libxslt pkgconfig glib dbus_glib gnome3.gtk libxml2
+                   intltool docbook_xsl docbook_xsl_ns makeWrapper ];
+ 
