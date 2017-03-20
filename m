@@ -1,41 +1,17 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/plasma5: do not set kimpanel as default IBus panel
-Date: Mon, 20 Mar 2017 14:34:55 +0000
-Message-ID: <24125.patch.d709cdd8291c@nixpkgs.nixlore.dev>
-In-Reply-To: <24125@nixpkgs.nixlore.dev>
-References: <24125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: use NIX_SSL_CERT_FILE for crypto/x509
+Date: Mon, 20 Mar 2017 14:39:35 +0000
+Message-ID: <24058.c287779177@nixpkgs.nixlore.dev>
+In-Reply-To: <24058@nixpkgs.nixlore.dev>
+References: <24058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24125/commits/d709cdd8291cdab2e3fbfc979025e1de2005d332
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24058#issuecomment-287779177
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kimpanel does not show installed IBus engines or allow switching input
-methods. kimpanel does show configured keyboard layouts through kxkb, so I
-believe there is some problem communicating with IBus. No error messages are
-produced in the log and I have been unable to discover the cause. I have no
-intention of continuing to work on kimpanel at this time, so it should be
-disabled. The GTK+ 3-based panel provided by IBus is perfectly serviceable in
-the interim.
----
- nixos/modules/services/x11/desktop-managers/plasma5.nix | 5 -----
- 1 file changed, 5 deletions(-)
+This seems to be related to our issue: https://github.com/golang/go/issues/17972 . Basically Go's interface to the native Mac TLS/CA library is not very stable.
 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index bc6e728169b4..f923d86265f2 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -225,11 +225,6 @@ in
-       security.pam.services.sddm.enableKwallet = true;
-       security.pam.services.slim.enableKwallet = true;
- 
--      # use kimpanel as the default IBus panel
--      i18n.inputMethod.ibus.panel =
--        lib.mkDefault
--        "${plasma5.plasma-desktop}/lib/libexec/kimpanel-ibus-panel";
--
-     })
-   ];
- 
+~~I agree that the patch could be applied only on Darwin as it's a workaround just for that platform.~~ Actually it could also come in handy in a nix sandbox fetcher environment
