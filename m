@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: okular: missing gschemas
-Date: Mon, 20 Mar 2017 20:07:56 +0000
-Message-ID: <23474.c287881936@nixpkgs.nixlore.dev>
-In-Reply-To: <23474@nixpkgs.nixlore.dev>
-References: <23474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drbd: fix output file location
+Date: Mon, 20 Mar 2017 21:25:10 +0000
+Message-ID: <23541.merged.1490045110@nixpkgs.nixlore.dev>
+In-Reply-To: <23541@nixpkgs.nixlore.dev>
+References: <23541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23474#issuecomment-287881936
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23541
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But I'm not sure if we would be able to get this into release so I wanted to make something minimal meanwhile. Is that a good idea or maybe we should just pursue more fundamental solution?
-
-No, you're absolutely right, a minimal solution is what we want for the release.
+Merged into master as 8c0074dd9f02daffe7b11b5ce427fd899e189b09.
