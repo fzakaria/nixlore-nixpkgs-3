@@ -1,15 +1,32 @@
-From: "aljones15" <aljones15@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: no package for powerDNS
-Date: Sun, 19 Mar 2017 15:36:07 +0000
-Message-ID: <18703.c287624752@nixpkgs.nixlore.dev>
-In-Reply-To: <18703@nixpkgs.nixlore.dev>
-References: <18703@nixpkgs.nixlore.dev>
+Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
+Date: Mon, 20 Mar 2017 05:31:34 +0000
+Message-ID: <19022.c287681305@nixpkgs.nixlore.dev>
+In-Reply-To: <19022@nixpkgs.nixlore.dev>
+References: <19022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18703#issuecomment-287624752
-X-GitHub-Login: aljones15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-287681305
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the response. I actually ended up doing it in ubuntu. Glad to know it will be available in the future.
+Just thought Id share that libinput does the middle button scroll by default so
+```nix
+{
+  services.xserver = {
+    libinput.enable = true;
+    synaptics.enable = false;
+
+    config = ''
+      Section "InputClass"
+        Identifier     "Enable libinput for TrackPoint"
+        MatchIsPointer "on"
+        Driver         "libinput"
+      EndSection
+    '';
+  };
+}
+```
+Is sufficient
