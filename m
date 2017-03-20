@@ -1,13 +1,13 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] couchdb: R16 -> R17
-Date: Mon, 20 Mar 2017 14:52:09 +0000
-Message-ID: <24123.rc106920975@nixpkgs.nixlore.dev>
-In-Reply-To: <24123.patch.82969c69d3b2@nixpkgs.nixlore.dev>
-References: <24123@nixpkgs.nixlore.dev> <24123.patch.82969c69d3b2@nixpkgs.nixlore.dev>
+Date: Mon, 20 Mar 2017 14:53:12 +0000
+Message-ID: <24123.rc106921274@nixpkgs.nixlore.dev>
+In-Reply-To: <24123.rc106920975@nixpkgs.nixlore.dev>
+References: <24123@nixpkgs.nixlore.dev> <24123.rc106920975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24123#discussion_r106920975
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24123#discussion_r106921274
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    erlang = erlangR16;
 > +    erlang = erlangR17;
 
-Can't it build against 18? Would be nice to not lock to particular versions as much as we can get away with it.
+Can't build against R18. The internal build script throws an error if it detects an Erlang version higher than 17.
