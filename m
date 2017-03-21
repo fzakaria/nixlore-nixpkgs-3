@@ -1,19 +1,15 @@
-From: "adnelson" <adnelson@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfortran/gcc: simplify & clean up on Darwin
-Date: Tue, 21 Mar 2017 05:41:29 +0000
-Message-ID: <24152.r28027143@nixpkgs.nixlore.dev>
-In-Reply-To: <24152@nixpkgs.nixlore.dev>
-References: <24152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scalafmt: 0.6.2 -> 0.6.6
+Date: Tue, 21 Mar 2017 06:43:13 +0000
+Message-ID: <24130.merged.1490078593@nixpkgs.nixlore.dev>
+In-Reply-To: <24130@nixpkgs.nixlore.dev>
+References: <24130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24152#pullrequestreview-28027143
-X-GitHub-Login: adnelson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24130
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-looks like a big win 👍
-
-Reviewed-by: adnelson <adnelson@users.noreply.github.com>
+Merged into master as 2adb9f8e1bd129bc43311422b998f8ed476cece2.
