@@ -1,13 +1,13 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git, openssl, curl: Respect $NIX_SSL_CERT_FILE
-Date: Tue, 21 Mar 2017 09:12:23 +0000
-Message-ID: <24121.rc107104161@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2017 09:14:16 +0000
+Message-ID: <24121.rc107104557@nixpkgs.nixlore.dev>
 In-Reply-To: <24121.rc107102843@nixpkgs.nixlore.dev>
 References: <24121@nixpkgs.nixlore.dev> <24121.rc107102843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121#discussion_r107104161
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121#discussion_r107104557
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > ++	else
 > ++	  set_from_env(&ssl_cainfo, "SSL_CERT_FILE");
 
-If so, `NIX_SSL_CERT_FILE` is tried by the patched openssl as well...
+Yes, it is.
