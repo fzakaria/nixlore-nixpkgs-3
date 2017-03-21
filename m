@@ -1,25 +1,34 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.4 -> 0.9.5
-Date: Tue, 21 Mar 2017 18:47:50 +0000
-Message-ID: <24131.rc107243085@nixpkgs.nixlore.dev>
-In-Reply-To: <24131.rc107209113@nixpkgs.nixlore.dev>
-References: <24131@nixpkgs.nixlore.dev> <24131.rc107209113@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Tue, 21 Mar 2017 18:49:21 +0000
+Message-ID: <24172.c288181082@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24131#discussion_r107243085
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-288181082
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-> @@ -92,10 +92,7 @@ in {
->        workers = mkOption {
->          type = types.listOf types.str;
->          description = "List of Workers.";
-> -        default = [
-> -          "worker.Worker('example-worker', 'pass')"
-> -        ];
-> -        example = [ "worker.LocalWorker('example-worker')" ];
+I suppose this is the most interesting part:
+```
+(WW) xf86OpenConsole: VT_ACTIVATE failed: Operation not permitted              
+(EE)                                                                           
+Fatal server error:                                                            
+(EE) xf86OpenConsole: Switching VT failed                                      
+(EE)                                                                           
+Please consult the The X.Org Foundation support                                
+         at http://wiki.x.org                                                  
+ for help.                                                                     
+(EE) Please also check the log file at "/dev/null" for additional information. 
+(EE)                                                                           
+(WW) xf86CloseConsole: KDSETMODE failed: Operation not permitted               
+(WW) xf86CloseConsole: VT_SETMODE failed: Operation not permitted              
+(WW) xf86CloseConsole: VT_ACTIVATE failed: Operation not permitted             
+(EE) Server terminated with error (1). Closing log file.                       
+Unable to run X server                                                         
+```
 
-i thought it was redundant, as default serves as an example.  This follows the pattern with other vars in which this is the case, such as "home", "user" and "port".
+... but that doesn't enlighten me in any way.
