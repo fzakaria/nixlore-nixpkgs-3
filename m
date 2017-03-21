@@ -1,17 +1,23 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix GTK dependencies in wrappers
-Date: Tue, 21 Mar 2017 20:35:50 +0000
-Message-ID: <24133.c288210209@nixpkgs.nixlore.dev>
-In-Reply-To: <24133@nixpkgs.nixlore.dev>
-References: <24133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt58: enable darwin compatibility
+Date: Tue, 21 Mar 2017 20:51:32 +0000
+Message-ID: <24139.rc107271790@nixpkgs.nixlore.dev>
+In-Reply-To: <24139.rc107064983@nixpkgs.nixlore.dev>
+References: <24139@nixpkgs.nixlore.dev> <24139.rc107064983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133#issuecomment-288210209
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24139#discussion_r107271790
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looking at strace logs: 5.8.0 loaded a platform plugin from my system environment and predictably crashed then.
+> diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
+> @@ -15,7 +17,8 @@
+>    cups ? null, mysql ? null, postgresql ? null,
+>  
+>    # options
+> -  mesaSupported, mesa,
+> +  mesaSupported ? (!stdenv.isDarwin),
 
-Yeah, I had a feeling about something like that. The disclaimer that should come with Qt-based applications on NixOS is like the standard FCC disclaimer "this device may not produce harmful impurities, but it must accept any impurities." I should really find a way to block off the system profile entirely...
+Yes, it seems OK to go without mesa support here for now.
