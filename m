@@ -1,37 +1,45 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atomicparsley: fix build with llvm 4
-Date: Tue, 21 Mar 2017 22:42:37 +0000
-Message-ID: <24185@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atomicparsley: fix build with llvm 4
+Date: Tue, 21 Mar 2017 22:42:38 +0000
+Message-ID: <24185.patch.2676d48ff8e7@nixpkgs.nixlore.dev>
+In-Reply-To: <24185@nixpkgs.nixlore.dev>
+References: <24185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24185/commits/2676d48ff8e7cd908d02a3b6668d8914c1d2b238
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The patch does not seem to be neccecary for clang and fails with llvm >=4.
-
-/cc @copumpkin 
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/video/atomicparsley/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24185
-base-commit: dec8fb077fdc06429c786ffe3cda21a6fdc7ba03
+diff --git a/pkgs/tools/video/atomicparsley/default.nix b/pkgs/tools/video/atomicparsley/default.nix
+index 835cacf0098c..b2eb53666181 100644
+--- a/pkgs/tools/video/atomicparsley/default.nix
++++ b/pkgs/tools/video/atomicparsley/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, pkgs, fetchurl }:
++{ stdenv, fetchurl, unzip, darwin }:
+ 
+ stdenv.mkDerivation rec {
+   name = "atomicparsley-${version}";
+@@ -10,10 +10,13 @@ stdenv.mkDerivation rec {
+     sha256 = "de83f219f95e6fe59099b277e3ced86f0430ad9468e845783092821dff15a72e";
+   };
+ 
+-  buildInputs = with pkgs; [ unzip ]
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
+-  patches = [ ./casts.patch ];
++  patches = stdenv.lib.optional (!stdenv.cc.isClang) ./casts.patch;
++
++  buildInputs = [ unzip ]
++    ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa;
++
+   setSourceRoot = "sourceRoot=${product}-source-${version}";
++
+   buildPhase = "bash build";
+   installPhase = "install -D AtomicParsley $out/bin/AtomicParsley";
+ 
