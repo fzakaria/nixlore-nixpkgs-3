@@ -1,53 +1,15 @@
-From: "Matthew Daiter" <matthew@nomoko.camera>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riak: switch interpreter version
-Date: Tue, 21 Mar 2017 10:34:24 +0000
-Message-ID: <24157.patch.8ebe71541f74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] riak: switch interpreter version
+Date: Tue, 21 Mar 2017 10:34:25 +0000
+Message-ID: <24157.c288037910@nixpkgs.nixlore.dev>
 In-Reply-To: <24157@nixpkgs.nixlore.dev>
 References: <24157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24157/commits/8ebe71541f74caa19ed075d70240ce30a19488c3
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24157#issuecomment-288037910
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/riak/2.2.0.nix | 4 ++--
- pkgs/top-level/all-packages.nix   | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/nosql/riak/2.2.0.nix b/pkgs/servers/nosql/riak/2.2.0.nix
-index b18650fbbca8..5ad1e9f7a37c 100644
---- a/pkgs/servers/nosql/riak/2.2.0.nix
-+++ b/pkgs/servers/nosql/riak/2.2.0.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, unzip, erlangR16, which, pam, coreutils }:
-+{ stdenv, lib, fetchurl, unzip, erlang, which, pam, coreutils }:
- 
- let
-   solrName = "solr-4.10.4-yz-2.tgz";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   name = "riak-2.2.0";
- 
-   buildInputs = [
--    which unzip erlangR16 pam
-+    which unzip erlang pam
-   ];
- 
-   src = srcs.riak;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e089956fdbf..ea51d9b53dbf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10801,7 +10801,9 @@ with pkgs;
- 
-   mongodb248 = callPackage ../servers/nosql/mongodb/2.4.8.nix { };
- 
--  riak = callPackage ../servers/nosql/riak/2.2.0.nix { };
-+  riak = callPackage ../servers/nosql/riak/2.2.0.nix { 
-+    erlang = erlang_basho_R16B02;
-+  };
- 
-   riak-cs = callPackage ../servers/nosql/riak-cs/2.1.1.nix {
-     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+@mdaiter, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cstrahan, @fpletz and @globin to be potential reviewers.
