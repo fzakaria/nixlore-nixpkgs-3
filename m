@@ -1,36 +1,27 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sonarr: 2.0.0.4613 -> 2.0.0.4645
-Date: Tue, 21 Mar 2017 21:02:25 +0000
-Message-ID: <24180.patch.8796b87a77c5@nixpkgs.nixlore.dev>
-In-Reply-To: <24180@nixpkgs.nixlore.dev>
-References: <24180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gmtp: init at 1.3.10
+Date: Tue, 21 Mar 2017 21:02:46 +0000
+Message-ID: <24178.rc107274446@nixpkgs.nixlore.dev>
+In-Reply-To: <24178.rc107267329@nixpkgs.nixlore.dev>
+References: <24178@nixpkgs.nixlore.dev> <24178.rc107267329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24180/commits/8796b87a77c56be3a434e11051585195616cccce
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24178#discussion_r107274446
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sonarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/gmtp/default.nix b/pkgs/applications/misc/gmtp/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +                  gsettings_desktop_schemas wrapGAppsHook];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = {
+> +    description = "A simple MP3 and Media player client for UNIX and UNIX like systems.";
+> +    homepage = "https://gmtp.sourceforge.io";
+> +    platforms = stdenv.lib.platforms.linux;
 
-diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
-index 1e7ddb53e23a..af0b17bfb3a4 100644
---- a/pkgs/servers/sonarr/default.nix
-+++ b/pkgs/servers/sonarr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "sonarr-${version}";
--  version = "2.0.0.4613";
-+  version = "2.0.0.4645";
- 
-   src = fetchurl {
-     url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
--    sha256 = "1a8wm50aw7yyigvywx7hgy58w60mi4s60dqvwwlgrbavl4z5jphl";
-+    sha256 = "13a1ly2rm0ha355h4q2x8v699d43arcq3iyn7nm921rkswajvvb8";
-   };
- 
-   buildInputs = [
+Thanks for taking time to review @Mic92 . I'm very new to nix / NixOS but would happy to maintain the package best I can.
