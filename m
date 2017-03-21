@@ -1,34 +1,33 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "Carlos D" <carlos.dagostino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] documentation: expand on creating USB bootable for OS X.
-Date: Tue, 21 Mar 2017 16:34:59 +0000
-Message-ID: <24175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Expand on creating USB bootable for OS X
+Date: Tue, 21 Mar 2017 16:35:00 +0000
+Message-ID: <24175.patch.e6a02918ce04@nixpkgs.nixlore.dev>
+In-Reply-To: <24175@nixpkgs.nixlore.dev>
+References: <24175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24175/commits/e6a02918ce04f5c2cdda0983626753cd06ec0d3d
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/installation/installing-usb.xml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24175
-base-commit: 1e1fe7840eff6454b72caf177e71e6cffdbb916c
+diff --git a/nixos/doc/manual/installation/installing-usb.xml b/nixos/doc/manual/installation/installing-usb.xml
+index a4b5dafbed16..dae733060569 100644
+--- a/nixos/doc/manual/installation/installing-usb.xml
++++ b/nixos/doc/manual/installation/installing-usb.xml
+@@ -11,7 +11,9 @@ a USB stick. You can use the <command>dd</command> utility to write the image:
+ <command>dd if=<replaceable>path-to-image</replaceable>
+ of=<replaceable>/dev/sdb</replaceable></command>. Be careful about specifying the
+ correct drive; you can use the <command>lsblk</command> command to get a list of
+-block devices.</para>
++block devices. If you're on OS X you can run <command>diskutil list</command>
++to see the list of devices; the device you'll use for the USB must be ejected
++before writing the image.</para>
+ 
+ <para>The <command>dd</command> utility will write the image verbatim to the drive,
+ making it the recommended option for both UEFI and non-UEFI installations. For
