@@ -1,37 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: enable texture floats by default
-Date: Tue, 21 Mar 2017 12:53:31 +0000
-Message-ID: <24162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: enable texture floats by default
+Date: Tue, 21 Mar 2017 12:53:32 +0000
+Message-ID: <24162.patch.261d7caed794@nixpkgs.nixlore.dev>
+In-Reply-To: <24162@nixpkgs.nixlore.dev>
+References: <24162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162/commits/261d7caed794c4e7e8346455e53a2f3a464e7935
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes https://github.com/NixOS/nixpkgs/issues/24116, see it for discussion.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I haven't tried to build it! Presuming it's okay since this is a used option.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24162
-base-commit: 94eb74eaade1f98361187b3c90738e41b184584e
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 1987bbd323ee..d79d9b2859e8 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -5,7 +5,8 @@
+ , libelf, libvdpau, python2
+ , grsecEnabled ? false
+ , enableRadv ? false
+-, enableTextureFloats ? false # Texture floats are patented, see docs/patents.txt
++# Texture floats are patented, see docs/patents.txt, but Debian enables them.
++, enableTextureFloats ? true
+ , galliumDrivers ? null
+ , driDrivers ? null
+ , vulkanDrivers ? null
