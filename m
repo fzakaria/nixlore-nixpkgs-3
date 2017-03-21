@@ -1,21 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak: adding Darwin support
-Date: Tue, 21 Mar 2017 18:58:10 +0000
-Message-ID: <24163.rc107245700@nixpkgs.nixlore.dev>
-In-Reply-To: <24163.patch.def5f990020f@nixpkgs.nixlore.dev>
-References: <24163@nixpkgs.nixlore.dev> <24163.patch.def5f990020f@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Tue, 21 Mar 2017 18:59:01 +0000
+Message-ID: <24172.c288183878@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24163#discussion_r107245700
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-288183878
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/riak/2.2.0.nix b/pkgs/servers/nosql/riak/2.2.0.nix
-> @@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [
->      which unzip erlang pam
+Same issue on a desktop with the proprietary Nvidia driver (no bumblebee, `pkgs.linuxPackages.nvidia_x11`), so might not be unique to a specific driver. 
 
-`pam` is a linux only dependency
+Switching to slim fixes my system.
