@@ -1,27 +1,50 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git, openssl, curl: Respect $NIX_SSL_CERT_FILE
-Date: Tue, 21 Mar 2017 09:19:25 +0000
-Message-ID: <24121.rc107105579@nixpkgs.nixlore.dev>
-In-Reply-To: <24121.rc107102843@nixpkgs.nixlore.dev>
-References: <24121@nixpkgs.nixlore.dev> <24121.rc107102843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Python: add buildPythonPackage.overridePythonPackage method.
+Date: Tue, 21 Mar 2017 09:21:04 +0000
+Message-ID: <24155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121#discussion_r107105579
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24155
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git/ssl-cert-file.patch b/pkgs/applications/version-management/git-and-tools/git/ssl-cert-file.patch
-> @@ -1,11 +1,14 @@
-> [...]
->   #if LIBCURL_VERSION_NUM >= 0x070908
->   	set_from_env(&ssl_capath, "GIT_SSL_CAPATH");
->   #endif
-> -+	set_from_env(&ssl_cainfo, "SSL_CERT_FILE");
-> ++	if (getenv("NIX_SSL_CERT_FILE"))
-> ++	  set_from_env(&ssl_cainfo, "NIX_SSL_CERT_FILE");
-> ++	else
-> ++	  set_from_env(&ssl_cainfo, "SSL_CERT_FILE");
+This allows one to always override the call to `buildPythonPackage`.
 
-Anyway, NIX_SSL_CERT_FILE should be a default value, not a global override. If someone knows better than us where to look for the CA bundle, let them have it their way.
+The following example renamed `pandas` to `foo`:
+```
+with import <nixpkgs> {};
+
+(let
+python = let
+    packageOverrides = self: super: {
+      pandas = super.pandas.overridePythonPackage(old: {name="foo";});
+    };
+in pkgs.python35.override {inherit packageOverrides;};
+
+in python.withPackages(ps: [ps.pandas])).env
+```
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Closes https://github.com/NixOS/nixpkgs/issues/24154.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24155
+base-commit: 8143413e590cf249b50047906d61eab2ce983c12
