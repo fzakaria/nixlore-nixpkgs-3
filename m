@@ -1,47 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.4 -> 0.9.5
-Date: Tue, 21 Mar 2017 16:33:09 +0000
-Message-ID: <24131.rc107205492@nixpkgs.nixlore.dev>
-In-Reply-To: <24131.patch.4ac06ea6a13b@nixpkgs.nixlore.dev>
-References: <24131@nixpkgs.nixlore.dev> <24131.patch.4ac06ea6a13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] documentation: expand on creating USB bootable for OS X.
+Date: Tue, 21 Mar 2017 16:34:59 +0000
+Message-ID: <24175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24131#discussion_r107205492
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24175
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-> @@ -225,16 +222,15 @@ in {
-> [...]
->        preStart = ''
-> -        ${pkgs.coreutils}/bin/mkdir -vp ${cfg.buildbotDir}
-> -        ${pkgs.coreutils}/bin/ln -sfv ${masterCfg} ${cfg.buildbotDir}/master.cfg
-> +        mkdir -vp ${cfg.buildbotDir}
-> +        ln -sfv ${masterCfg} ${cfg.buildbotDir}/master.cfg
-> +        rm -fv $cfg.buildbotDir}/buildbot.tac
->          ${cfg.package}/bin/buildbot create-master ${cfg.buildbotDir}
-> +        echo "import sys" >> ${cfg.buildbotDir}/buildbot.tac
+###### Motivation for this change
 
-This might be a bit more maintainable as a combination of
 
-```nix
-let
-  logExtension = pkgs.writeScript "stdout-logs.py" ''
-    import sys
-    from twisted.logger import textFileLogObserver, globalLogPublisher
-    globalLogPublisher.addObserver(textFileLogObserver(sys.stdout))
-  '';
-in {
-  preStart = ''
-    ln -sf ${logExtension} stdoutLogs.py
-    # TODO: check that it isn't already there
-    echo "import stdoutLogs" >> buildbot.tac
-  '';
-}
-```
+###### Things done
 
-Or something like that. Otherwise maintaining the log extension gets kind of awkward. Or maybe there's a more native way to get it to spit logs to stdio?
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I also think that with your current solution, every time you start the server you'll get a new round of logs getting dumped to stdout 😄
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24175
+base-commit: 1e1fe7840eff6454b72caf177e71e6cffdbb916c
