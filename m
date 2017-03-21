@@ -1,36 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emby: 3.2.5 -> 3.2.8
-Date: Tue, 21 Mar 2017 14:20:00 +0000
-Message-ID: <24168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emby: 3.2.5 -> 3.2.8
+Date: Tue, 21 Mar 2017 14:20:01 +0000
+Message-ID: <24168.patch.4764c2b72fad@nixpkgs.nixlore.dev>
+In-Reply-To: <24168@nixpkgs.nixlore.dev>
+References: <24168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24168/commits/4764c2b72fade0efd6e41239dc8c5838d9a0c6fc
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Several bugs fixed.
-
-Would be nice to include this in 17.03 (@globin)
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24168
-base-commit: 02129a8788423cb0b3dd4248c1ae342866d0d7ad
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index a9b1333fb0fa..780baa018a7b 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.2.5";
++  version = "3.2.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
+-    sha256 = "1vgn3k57pgj4prndhjshzkwchj9igpagmmlrbkvqdj4axw762i9g";
++    sha256 = "0jscbaznacp44cz9mjswd3fkyf2y9cx78mqm2dkf26rnfmwbx7vq";
+   };
+ 
+   buildInputs = with pkgs; [
