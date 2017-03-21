@@ -1,21 +1,15 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gdm crash on unstable
-Date: Tue, 21 Mar 2017 16:21:44 +0000
-Message-ID: <24172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: enable texture floats by default
+Date: Tue, 21 Mar 2017 16:22:46 +0000
+Message-ID: <24162.c288133855@nixpkgs.nixlore.dev>
+In-Reply-To: <24162@nixpkgs.nixlore.dev>
+References: <24162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162#issuecomment-288133855
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on current unstable gdm crashes on boot leaving the system unusable,
-im on a lenovo w541 , using bumblebee - this was discovered after #23628 
-
-[lastboot.log.txt](https://github.com/NixOS/nixpkgs/files/858845/lastboot.log.txt)
-
-im now using a other window manager, but would like to get my gnome back
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24172
+I thought to change this according to @vcunat's comment but it shouldn't be a problem anyway if this flag has no effect on core Mesa.
