@@ -1,67 +1,72 @@
 From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] Python: add buildPythonPackage.overridePythonPackage method.
-Date: Tue, 21 Mar 2017 09:21:05 +0000
-Message-ID: <24155.patch.cee96e472d36@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Python docs: overridePythonPackage
+Date: Tue, 21 Mar 2017 09:21:06 +0000
+Message-ID: <24155.patch.498c59571dd1@nixpkgs.nixlore.dev>
 In-Reply-To: <24155@nixpkgs.nixlore.dev>
 References: <24155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24155/commits/cee96e472d36aecd5153a657a58d9e3586fb37b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24155/commits/498c59571dd1e5511a77b5aa679d31bbc25c282f
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows one to always override the call to `buildPythonPackage`.
-
-The following example renamed `pandas` to `foo`:
-
-```
-with import <nixpkgs> {};
-
-(let
-python = let
-    packageOverrides = self: super: {
-      pandas = super.pandas.overridePythonPackage(old: {name="foo";});
-    };
-in pkgs.python35.override {inherit packageOverrides;};
-
-in python.withPackages(ps: [ps.pandas])).env
-```
 ---
- pkgs/top-level/python-packages.nix | 22 +++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ doc/languages-frameworks/python.md | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f91dd90a5a74..415ec68e9daa 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -27,7 +27,27 @@ let
+diff --git a/doc/languages-frameworks/python.md b/doc/languages-frameworks/python.md
+index cbb979e87881..8f42ca0cd1e2 100644
+--- a/doc/languages-frameworks/python.md
++++ b/doc/languages-frameworks/python.md
+@@ -545,6 +545,26 @@ All parameters from `mkDerivation` function are still supported.
+ * `catchConflicts` If `true`, abort package build if a package name appears more than once in dependency tree. Default is `true`.
+ * `checkInputs` Dependencies needed for running the `checkPhase`. These are added to `buildInputs` when `doCheck = true`.
  
-   mkPythonDerivation = makeOverridable( callPackage ../development/interpreters/python/mk-python-derivation.nix {
-   });
--  buildPythonPackage = makeOverridable (callPackage ../development/interpreters/python/build-python-package.nix {
++##### Overriding Python packages
 +
-+  makeOverridablePythonPackage = f: origArgs:
-+    let
-+      ff = f origArgs;
-+      overrideWith = newArgs: origArgs // (if builtins.isFunction newArgs then newArgs origArgs else newArgs);
-+    in
-+      if builtins.isAttrs ff then (ff // {
-+        overridePythonPackage = newArgs: makeOverridable f (overrideWith newArgs);
-+        overrideDerivation = fdrv:
-+          makeOverridable (args: overrideDerivation (f args) fdrv) origArgs;
-+        ${if ff ? overrideAttrs then "overrideAttrs" else null} = fdrv:
-+          makeOverridable (args: (f args).overrideAttrs fdrv) origArgs;
-+      })
-+      else if builtins.isFunction ff then {
-+        overridePythonPackage = newArgs: makeOverridable f (overrideWith newArgs);
-+        __functor = self: ff;
-+        overrideDerivation = throw "overrideDerivation not yet supported for functors";
-+      }
-+      else ff;
++The `buildPythonPackage` function has a `overridePythonPackage` attribute that
++can be used to override the package. The following example renamed the Pandas
++package to `foo`. We override first the Python interpreter and pass
++`packageOverrides` which contains the overrides for packages in the package set.
 +
-+  buildPythonPackage = makeOverridablePythonPackage (callPackage ../development/interpreters/python/build-python-package.nix {
-     inherit mkPythonDerivation;
-     inherit bootstrapped-pip;
-     flit = self.flit;
++```nix
++with import <nixpkgs> {};
++
++(let
++  python = let
++    packageOverrides = self: super: {
++      pandas = super.pandas.overridePythonPackage(old: {name="foo";});
++    };
++  in pkgs.python35.override {inherit packageOverrides;};
++
++in python.withPackages(ps: [ps.pandas])).env
++```
++
+ #### `buildPythonApplication` function
+ 
+ The `buildPythonApplication` function is practically the same as `buildPythonPackage`.
+@@ -751,17 +771,17 @@ In the following example we rename the `pandas` package and build it.
+ ```nix
+ with import <nixpkgs> {};
+ 
+-let
++(let
+   python = let
+     packageOverrides = self: super: {
+-      pandas = super.pandas.override {name="foo";};
++      pandas = super.pandas.overridePythonPackage(old: {name="foo";});
+     };
+   in pkgs.python35.override {inherit packageOverrides;};
+ 
+-in python.pkgs.pandas
++in python.withPackages(ps: [ps.pandas])).env
+ ```
+-Using `nix-build` on this expression will build the package `pandas`
+-but with the new name `foo`.
++Using `nix-build` on this expression will build an environment that contains the
++package `pandas` but with the new name `foo`.
+ 
+ All packages in the package set will use the renamed package.
+ A typical use case is to switch to another version of a certain package.
