@@ -1,45 +1,29 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] feh: Remove un-needed libPath
-Date: Tue, 21 Mar 2017 21:29:58 +0000
-Message-ID: <24181.patch.6b9471f32b5e@nixpkgs.nixlore.dev>
-In-Reply-To: <24181@nixpkgs.nixlore.dev>
-References: <24181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loccount: init
+Date: Tue, 21 Mar 2017 21:36:07 +0000
+Message-ID: <24106.rc107281949@nixpkgs.nixlore.dev>
+In-Reply-To: <24106.rc107260710@nixpkgs.nixlore.dev>
+References: <24106@nixpkgs.nixlore.dev> <24106.rc107260710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24181/commits/6b9471f32b5e2499d994096e8df12981a77220fc
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24106#discussion_r107281949
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/feh/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  name = "loccount-${version}";
+> +  version = "20170213-${stdenv.lib.strings.substring 0 7 rev}";
+> +  rev = "7c45bc55394cd065f6a966110f5f8c3478998e95"; # 1.0 release
+> +
+> +  goPackagePath = "gitlab.com/esr/loccount";
+> +  excludedPackages = "tests";
+> +
+> +  src = fetchgit {
 
-diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
-index 3208f4273ff2..035a275618cf 100644
---- a/pkgs/applications/graphics/feh/default.nix
-+++ b/pkgs/applications/graphics/feh/default.nix
-@@ -22,18 +22,17 @@ stdenv.mkDerivation rec {
- 
-   preBuild = ''
-     makeFlags="PREFIX=$out exif=1"
--  '';
--
--  libPath = makeLibraryPath ([ imlib2 curl xorg.libXinerama libjpeg libpng libexif xorg.libX11 ]);
-+      '';
- 
-   postInstall = ''
-     wrapProgram "$out/bin/feh" --prefix PATH : "${libjpeg.bin}/bin" \
-                                --add-flags '--theme=feh' 
--    '';
--
-+        '';
-+  
-   checkPhase = ''
-     PERL5LIB="${perlPackages.TestCommand}/lib/perl5/site_perl" make test
-   '';
-+
-   doCheck = true;
- 
-   meta = {
+ where are these fetch commands defined? I tried to find this one but could not...
+
+EDIT: I found them in all_packages.nix, but is there a way to generate a cheatsheet for these? it'd be very useful for all maintainers
