@@ -1,32 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Trackpoint stops working sporadically on Lenovo X1 Carbon
-Date: Mon, 20 Mar 2017 05:31:34 +0000
-Message-ID: <19022.c287681305@nixpkgs.nixlore.dev>
-In-Reply-To: <19022@nixpkgs.nixlore.dev>
-References: <19022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use machinectl shell for nixos-container run/root-login instead of nsenter+su
+Date: Tue, 21 Mar 2017 15:55:14 +0000
+Message-ID: <18825.c288124705@nixpkgs.nixlore.dev>
+In-Reply-To: <18825@nixpkgs.nixlore.dev>
+References: <18825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19022#issuecomment-287681305
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18825#issuecomment-288124705
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just thought Id share that libinput does the middle button scroll by default so
-```nix
-{
-  services.xserver = {
-    libinput.enable = true;
-    synaptics.enable = false;
-
-    config = ''
-      Section "InputClass"
-        Identifier     "Enable libinput for TrackPoint"
-        MatchIsPointer "on"
-        Driver         "libinput"
-      EndSection
-    '';
-  };
-}
-```
-Is sufficient
+I had to revert this because it broke NixOps (cb49c1432417f9576ed12613f0374b3bc23587c2). Apparently, `machinectl shell` mixes stdout and stderr, and doesn't return the command's exit status.
