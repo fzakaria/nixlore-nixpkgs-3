@@ -1,19 +1,21 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Tue, 21 Mar 2017 00:23:26 +0000
-Message-ID: <24146.c287939082@nixpkgs.nixlore.dev>
-In-Reply-To: <24146@nixpkgs.nixlore.dev>
-References: <24146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustfmt: 0.7.1 -> 0.8
+Date: Tue, 21 Mar 2017 02:14:07 +0000
+Message-ID: <24150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#issuecomment-287939082
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24150
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin I prefer to make users conscious about the safety of their keys. An option like `dbPassword` kind of hides the fact that the key is stored in the world-readable Nix store. Of course documentation can help but not everybody reads that. 
+This patch updates the `rustfmt` package from version 0.7.1 to version
+0.8.
 
-The `dbPasswordFile` option forces users to think where they are going to store the key. 
+I have tested this change per nixpkgs manual section 11.1 ("Making
+patches").
 
-Of course the old *unsafe* behaviour is easy to recreate using `pkgs.writeTextFile` as I [do in the test](https://github.com/NixOS/nixpkgs/pull/24146/files#diff-4f2d880218c011a3aa8ce640e167be5aR15).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24150
+base-commit: 497b34cb7ca3a87fbc39140a141d075fe2f64094
