@@ -1,20 +1,27 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iana-etc: 2.30 -> 20170321
-Date: Tue, 21 Mar 2017 00:38:31 +0000
-Message-ID: <23621.c287941689@nixpkgs.nixlore.dev>
-In-Reply-To: <23621@nixpkgs.nixlore.dev>
-References: <23621@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2017 00:49:48 +0000
+Message-ID: <23621.rc107051880@nixpkgs.nixlore.dev>
+In-Reply-To: <23621.patch.9a7934902ec0@nixpkgs.nixlore.dev>
+References: <23621@nixpkgs.nixlore.dev> <23621.patch.9a7934902ec0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23621#issuecomment-287941689
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23621#discussion_r107051880
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been reworked one last time to :
-1. fetch latest content directly from IANA
-2. use `curl` instead of `fetchurl` because it is not the right tool for the job : in this situation we want to fetch content from a trusted third-party over a secure channel rather than being able to check a hash
+> diff --git a/pkgs/data/misc/iana-etc/default.nix b/pkgs/data/misc/iana-etc/default.nix
+> @@ -1,17 +1,18 @@
+> [...]
+> +stdenv.mkDerivation rec {
+>  
+> +  name = "iana-etc-${version}";
+> +  version = "20170321";
+> +  
+> +  phases = [ "buildPhase" ];
+> +  buildInputs = [ cacert curl ];
+> +  builder = ./builder.sh;
 
-With this Nix(OS) won't rely on a third-party for the generation of system files (like the old _iana-etc_ package).
-Also : this needs virtually no maintenance. Once it runs on Hydra, it will continuously produce `etc` files from the most up-to-date information available at build time.
+You can only access the network with a fixed output drv when sandboxing is enabled, I'm pretty sure this will fail on hydra.
