@@ -1,34 +1,53 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Matthew Daiter" <matthew@nomoko.camera>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] riak: switch interpreter version
-Date: Tue, 21 Mar 2017 10:34:23 +0000
-Message-ID: <24157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] riak: switch interpreter version
+Date: Tue, 21 Mar 2017 10:34:24 +0000
+Message-ID: <24157.patch.8ebe71541f74@nixpkgs.nixlore.dev>
+In-Reply-To: <24157@nixpkgs.nixlore.dev>
+References: <24157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24157/commits/8ebe71541f74caa19ed075d70240ce30a19488c3
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The official Riak docs recommend using the Basho fork of the R16B02 interpreter. We should use this instead of the R16 interpreter.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/nosql/riak/2.2.0.nix | 4 ++--
+ pkgs/top-level/all-packages.nix   | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24157
-base-commit: 4263c53f668058e0f1a16ddc3703c2e3c72805fc
+diff --git a/pkgs/servers/nosql/riak/2.2.0.nix b/pkgs/servers/nosql/riak/2.2.0.nix
+index b18650fbbca8..5ad1e9f7a37c 100644
+--- a/pkgs/servers/nosql/riak/2.2.0.nix
++++ b/pkgs/servers/nosql/riak/2.2.0.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, unzip, erlangR16, which, pam, coreutils }:
++{ stdenv, lib, fetchurl, unzip, erlang, which, pam, coreutils }:
+ 
+ let
+   solrName = "solr-4.10.4-yz-2.tgz";
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+   name = "riak-2.2.0";
+ 
+   buildInputs = [
+-    which unzip erlangR16 pam
++    which unzip erlang pam
+   ];
+ 
+   src = srcs.riak;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1e089956fdbf..ea51d9b53dbf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10801,7 +10801,9 @@ with pkgs;
+ 
+   mongodb248 = callPackage ../servers/nosql/mongodb/2.4.8.nix { };
+ 
+-  riak = callPackage ../servers/nosql/riak/2.2.0.nix { };
++  riak = callPackage ../servers/nosql/riak/2.2.0.nix { 
++    erlang = erlang_basho_R16B02;
++  };
+ 
+   riak-cs = callPackage ../servers/nosql/riak-cs/2.1.1.nix {
+     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
