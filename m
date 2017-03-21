@@ -1,34 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sonarr: 2.0.0.4613 -> 2.0.0.4645
-Date: Tue, 21 Mar 2017 21:02:24 +0000
-Message-ID: <24180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sonarr: 2.0.0.4613 -> 2.0.0.4645
+Date: Tue, 21 Mar 2017 21:02:25 +0000
+Message-ID: <24180.patch.8796b87a77c5@nixpkgs.nixlore.dev>
+In-Reply-To: <24180@nixpkgs.nixlore.dev>
+References: <24180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24180/commits/8796b87a77c56be3a434e11051585195616cccce
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Many small fixes in newer release
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sonarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24180
-base-commit: f9e688e8a14425c098cf1ccf4fa982750fbab676
+diff --git a/pkgs/servers/sonarr/default.nix b/pkgs/servers/sonarr/default.nix
+index 1e7ddb53e23a..af0b17bfb3a4 100644
+--- a/pkgs/servers/sonarr/default.nix
++++ b/pkgs/servers/sonarr/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "sonarr-${version}";
+-  version = "2.0.0.4613";
++  version = "2.0.0.4645";
+ 
+   src = fetchurl {
+     url = "http://download.sonarr.tv/v2/master/mono/NzbDrone.master.${version}.mono.tar.gz";
+-    sha256 = "1a8wm50aw7yyigvywx7hgy58w60mi4s60dqvwwlgrbavl4z5jphl";
++    sha256 = "13a1ly2rm0ha355h4q2x8v699d43arcq3iyn7nm921rkswajvvb8";
+   };
+ 
+   buildInputs = [
