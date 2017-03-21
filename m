@@ -1,17 +1,27 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix GTK dependencies in wrappers
-Date: Tue, 21 Mar 2017 20:28:19 +0000
-Message-ID: <24133.c288208039@nixpkgs.nixlore.dev>
-In-Reply-To: <24133@nixpkgs.nixlore.dev>
-References: <24133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gmtp: init at 1.3.10
+Date: Tue, 21 Mar 2017 20:32:51 +0000
+Message-ID: <24178.rc107267329@nixpkgs.nixlore.dev>
+In-Reply-To: <24178.patch.0bfe8544383e@nixpkgs.nixlore.dev>
+References: <24178@nixpkgs.nixlore.dev> <24178.patch.0bfe8544383e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133#issuecomment-288208039
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24178#discussion_r107267329
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With removed `qt5.env` I don't have this path anymore.
+> diff --git a/pkgs/applications/misc/gmtp/default.nix b/pkgs/applications/misc/gmtp/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +                  gsettings_desktop_schemas wrapGAppsHook];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = {
+> +    description = "A simple MP3 and Media player client for UNIX and UNIX like systems.";
+> +    homepage = "https://gmtp.sourceforge.io";
+> +    platforms = stdenv.lib.platforms.linux;
 
-EDIT: looking at `strace` logs: 5.8.0 loaded a platform plugin from my system environment and predictably crashed then.
+do you want to maintain this package?
