@@ -1,29 +1,38 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loccount: init
-Date: Tue, 21 Mar 2017 21:36:07 +0000
-Message-ID: <24106.rc107281949@nixpkgs.nixlore.dev>
-In-Reply-To: <24106.rc107260710@nixpkgs.nixlore.dev>
-References: <24106@nixpkgs.nixlore.dev> <24106.rc107260710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] munin: 2.0.30 -> 2.0.33; for CVE-2017-6188
+Date: Tue, 21 Mar 2017 21:43:41 +0000
+Message-ID: <24182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24106#discussion_r107281949
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24182
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  name = "loccount-${version}";
-> +  version = "20170213-${stdenv.lib.strings.substring 0 7 rev}";
-> +  rev = "7c45bc55394cd065f6a966110f5f8c3478998e95"; # 1.0 release
-> +
-> +  goPackagePath = "gitlab.com/esr/loccount";
-> +  excludedPackages = "tests";
-> +
-> +  src = fetchgit {
+###### Motivation for this change
+Update; 
+Also to fix CVE: https://github.com/NixOS/security/issues/36
+Upstream Bug:
+https://github.com/munin-monitoring/munin/issues/721
 
- where are these fetch commands defined? I tried to find this one but could not...
+**Please test, as I am unsure how this app/program works**
+###### Things done
 
-EDIT: I found them in all_packages.nix, but is there a way to generate a cheatsheet for these? it'd be very useful for all maintainers
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24182
+base-commit: f9e688e8a14425c098cf1ccf4fa982750fbab676
