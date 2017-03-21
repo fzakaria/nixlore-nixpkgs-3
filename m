@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak: switch interpreter version
-Date: Tue, 21 Mar 2017 10:34:25 +0000
-Message-ID: <24157.c288037910@nixpkgs.nixlore.dev>
-In-Reply-To: <24157@nixpkgs.nixlore.dev>
-References: <24157@nixpkgs.nixlore.dev>
+Subject: When and why did NixOS stop keeping the booted-system bootable?
+Date: Tue, 21 Mar 2017 10:49:05 +0000
+Message-ID: <24158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24157#issuecomment-288037910
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24158
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdaiter, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cstrahan, @fpletz and @globin to be potential reviewers.
+I note that at [one point][1], NixOS apparently prevented
+garbage-collection from causing the system profile corresponding to
+`/run/booted-system` — a known-bootable system generation — to be
+removed from the list of system generations presented to the user from
+which to choose on boot.
+
+As I note that NixOS no longer seems to do this, and I've failed to
+find any seemingly relevant issues between the aforelinked one and the
+present, I'd like to ask: when and why did NixOS stop keeping the
+last-booted system generation available for booting?
+
+[1]: <https://github.com/NixOS/nixpkgs/issues/6175>
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24158
