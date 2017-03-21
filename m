@@ -1,15 +1,26 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installer tests fail with random errors
-Date: Mon, 20 Mar 2017 22:00:32 +0000
-Message-ID: <23020.c287911698@nixpkgs.nixlore.dev>
-In-Reply-To: <23020@nixpkgs.nixlore.dev>
-References: <23020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add nixos test for radicale
+Date: Tue, 21 Mar 2017 04:14:05 +0000
+Message-ID: <22683.rc107069829@nixpkgs.nixlore.dev>
+In-Reply-To: <22683.rc101714005@nixpkgs.nixlore.dev>
+References: <22683@nixpkgs.nixlore.dev> <22683.rc101714005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23020#issuecomment-287911698
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22683#discussion_r107069829
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Haven't had much response from LKML, guess time to ping again soon... https://patchwork.kernel.org/patch/9585901/ if we want to pick it to nixpkgs in the meantime.
+> diff --git a/pkgs/servers/radicale/default.nix b/pkgs/servers/radicale/default.nix
+> @@ -9,13 +9,7 @@ pythonPackages.buildPythonApplication rec {
+>      sha256 = "1c5lv8qca21mndkx350wxv34qypqh6gb4rhzms4anr642clq3jg2";
+>    };
+>  
+> -  propagatedBuildInputs = [
+> -    pythonPackages.flup
+> -    pythonPackages.ldap
+> -    pythonPackages.sqlalchemy
+> -  ];
+
+Done.
