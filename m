@@ -1,17 +1,25 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable texture floats by default
-Date: Tue, 21 Mar 2017 15:14:06 +0000
-Message-ID: <24162.c288110693@nixpkgs.nixlore.dev>
-In-Reply-To: <24162@nixpkgs.nixlore.dev>
-References: <24162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix GTK dependencies in wrappers
+Date: Tue, 21 Mar 2017 15:16:28 +0000
+Message-ID: <24133.c288111528@nixpkgs.nixlore.dev>
+In-Reply-To: <24133@nixpkgs.nixlore.dev>
+References: <24133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162#issuecomment-288110693
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133#issuecomment-288111528
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a good step for now.
+> Notice that okular is not wrapped by makeQtWrapper, rather by kdeWrapper which has different code (I wanted to unify them but let's skip this for minimal patch).
 
-Do we have any examples of things that are left to user choice, but are built in multiple configurations to the binary cache?  We could have some sort of global patent flag similar to the unfree one, except both versions would go in the cache.  Would we just have to add `mesa_drivers_nopatent` to all-packages?
+Agreed. I am trying to remove `makeQtWrapper` so we should revisit that issue later.
+
+That wrapper, though. That is all kinds of messed up. ☹️
+
+1. The Qt paths are not set correctly.
+2. `$0` is not quoted correctly.
+3. `extraFlagsArray` is not initialized.
+
+Something is seriously wrong with `kdeWrapper`. That's a separate issue; I think we need to put off fixing that for the moment.
