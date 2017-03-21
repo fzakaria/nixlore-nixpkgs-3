@@ -1,27 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git, openssl, curl: Respect $NIX_SSL_CERT_FILE
-Date: Tue, 21 Mar 2017 09:11:49 +0000
-Message-ID: <24121.rc107104064@nixpkgs.nixlore.dev>
-In-Reply-To: <24121.patch.c3c9412c7d65@nixpkgs.nixlore.dev>
-References: <24121@nixpkgs.nixlore.dev> <24121.patch.c3c9412c7d65@nixpkgs.nixlore.dev>
+Date: Tue, 21 Mar 2017 09:12:23 +0000
+Message-ID: <24121.rc107104161@nixpkgs.nixlore.dev>
+In-Reply-To: <24121.rc107102843@nixpkgs.nixlore.dev>
+References: <24121@nixpkgs.nixlore.dev> <24121.rc107102843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121#discussion_r107104064
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121#discussion_r107104161
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/nix-ssl-cert-file.patch b/pkgs/tools/networking/curl/nix-ssl-cert-file.patch
-> @@ -0,0 +1,14 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/ssl-cert-file.patch b/pkgs/applications/version-management/git-and-tools/git/ssl-cert-file.patch
+> @@ -1,11 +1,14 @@
 > [...]
-> +@@ -269,7 +269,9 @@
-> +         capath_from_env = true;
-> +       }
-> +       else {
-> +-        env = curlx_getenv("SSL_CERT_FILE");
-> ++        env = curlx_getenv("NIX_SSL_CERT_FILE");
-> ++        if(!env)
-> ++          env = curlx_getenv("SSL_CERT_FILE");
+>   #if LIBCURL_VERSION_NUM >= 0x070908
+>   	set_from_env(&ssl_capath, "GIT_SSL_CAPATH");
+>   #endif
+> -+	set_from_env(&ssl_cainfo, "SSL_CERT_FILE");
+> ++	if (getenv("NIX_SSL_CERT_FILE"))
+> ++	  set_from_env(&ssl_cainfo, "NIX_SSL_CERT_FILE");
+> ++	else
+> ++	  set_from_env(&ssl_cainfo, "SSL_CERT_FILE");
 
-Same as above, let SSL_CERT_FILE return to its rank of default value if none provided. We now use "NIX_SSL_CERT_FILE" as first priority override.
+If so, `NIX_SSL_CERT_FILE` is tried by the patched openssl as well...
