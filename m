@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable texture floats by default
-Date: Tue, 21 Mar 2017 16:52:23 +0000
-Message-ID: <24162.c288143528@nixpkgs.nixlore.dev>
-In-Reply-To: <24162@nixpkgs.nixlore.dev>
-References: <24162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] documentation: expand on creating USB bootable for OS X.
+Date: Tue, 21 Mar 2017 16:55:31 +0000
+Message-ID: <24175.merged.1490115331@nixpkgs.nixlore.dev>
+In-Reply-To: <24175@nixpkgs.nixlore.dev>
+References: <24175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162#issuecomment-288143528
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24175
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea if the patent risk applies to running the code or to having it on your drive or what...  (or even if this is in libGL or where)
+Merged into master as d4b296314621dc74dc2b040d70d5fe79869d08ef.
