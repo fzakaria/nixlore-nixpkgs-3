@@ -1,15 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lbrynet: init at 0.9.1
-Date: Tue, 21 Mar 2017 19:59:22 +0000
-Message-ID: <24110.r28220422@nixpkgs.nixlore.dev>
-In-Reply-To: <24110@nixpkgs.nixlore.dev>
-References: <24110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gmtp: init at 1.3.10
+Date: Tue, 21 Mar 2017 19:59:58 +0000
+Message-ID: <24178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24110#pullrequestreview-28220422
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24178
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+gmtp is currently not present in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is my first time adding a package so any feedback would be appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24178
+base-commit: 2bd9c8053fad7bc02b4021c0f3016e587454d72e
