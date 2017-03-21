@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable texture floats by default
-Date: Tue, 21 Mar 2017 16:22:46 +0000
-Message-ID: <24162.c288133855@nixpkgs.nixlore.dev>
-In-Reply-To: <24162@nixpkgs.nixlore.dev>
-References: <24162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix mkdir for fetchgx to not throw an exception
+Date: Tue, 21 Mar 2017 16:22:59 +0000
+Message-ID: <24166.merged.1490113379@nixpkgs.nixlore.dev>
+In-Reply-To: <24166@nixpkgs.nixlore.dev>
+References: <24166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162#issuecomment-288133855
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24166
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought to change this according to @vcunat's comment but it shouldn't be a problem anyway if this flag has no effect on core Mesa.
+Merged into master as 1e1fe7840eff6454b72caf177e71e6cffdbb916c.
