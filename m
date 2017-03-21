@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetch-*: remove md5 support
-Date: Tue, 21 Mar 2017 15:46:45 +0000
-Message-ID: <23838.c288121757@nixpkgs.nixlore.dev>
-In-Reply-To: <23838@nixpkgs.nixlore.dev>
-References: <23838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 2.18.1 -> 2.18.2
+Date: Tue, 21 Mar 2017 18:42:42 +0000
+Message-ID: <24028.c288179120@nixpkgs.nixlore.dev>
+In-Reply-To: <24028@nixpkgs.nixlore.dev>
+References: <24028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23838#issuecomment-288121757
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24028#issuecomment-288179120
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks!!
+Umm,  I would have appreciated some response to my comments.
