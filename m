@@ -1,35 +1,31 @@
-From: "HeeL" <HeeL@users.noreply.github.com>
+From: "HeeL" <parizhskiy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix mkdir for fetchgx to not throw an exception
-Date: Tue, 21 Mar 2017 13:30:25 +0000
-Message-ID: <24166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix mkdir for fetchgx to not throw an exception
+Date: Tue, 21 Mar 2017 13:30:26 +0000
+Message-ID: <24166.patch.cd2627da0dab@nixpkgs.nixlore.dev>
+In-Reply-To: <24166@nixpkgs.nixlore.dev>
+References: <24166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24166/commits/cd2627da0dabdb5e856c43299bbf4e1b2fd28bdf
 X-GitHub-Login: HeeL
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The problem appears when vendor directory already exists `mkdir`, it throw an exception and build fails. By having `-p` flag, it tries to create a directory and if its there, no exception will be thrown.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/fetchgx/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24166
-base-commit: 02129a8788423cb0b3dd4248c1ae342866d0d7ad
+diff --git a/pkgs/build-support/fetchgx/default.nix b/pkgs/build-support/fetchgx/default.nix
+index c72bbec66321..6d209cec2549 100644
+--- a/pkgs/build-support/fetchgx/default.nix
++++ b/pkgs/build-support/fetchgx/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation {
+ 
+   buildPhase = ''
+     export GOPATH=$(pwd)/vendor
+-    mkdir vendor
++    mkdir -p vendor
+     gx install
+   '';
+ 
