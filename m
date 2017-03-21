@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix GTK dependencies in wrappers
-Date: Tue, 21 Mar 2017 19:49:45 +0000
-Message-ID: <24133.c288197436@nixpkgs.nixlore.dev>
-In-Reply-To: <24133@nixpkgs.nixlore.dev>
-References: <24133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.15.1 -> 1.16.0, cargo: 1.16.0 -> 1.17.0, bootstrap: 1.14.0 -> 1.15.1
+Date: Tue, 21 Mar 2017 19:51:23 +0000
+Message-ID: <24141.c288197878@nixpkgs.nixlore.dev>
+In-Reply-To: <24141@nixpkgs.nixlore.dev>
+References: <24141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133#issuecomment-288197436
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24141#issuecomment-288197878
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar As for antimicro, I can't get X to start in a VM on master, so I'm trying to reproduce this on unstable channel. But, everything works fine on unstable (for me). If you can't reproduce it on unstable either, it is probably related to the Qt 5.8 update.
+does darwin use a different llvm version? `_LLVMInitializeNVPTXTargetInfo`
