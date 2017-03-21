@@ -1,27 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git, openssl, curl: Respect $NIX_SSL_CERT_FILE
-Date: Tue, 21 Mar 2017 09:25:55 +0000
-Message-ID: <24121.rc107106940@nixpkgs.nixlore.dev>
-In-Reply-To: <24121.rc107104064@nixpkgs.nixlore.dev>
-References: <24121@nixpkgs.nixlore.dev> <24121.rc107104064@nixpkgs.nixlore.dev>
+Subject: Re: Python: common method for overriding of libraries
+Date: Tue, 21 Mar 2017 09:25:58 +0000
+Message-ID: <24154.c288021484@nixpkgs.nixlore.dev>
+In-Reply-To: <24154@nixpkgs.nixlore.dev>
+References: <24154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24121#discussion_r107106940
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24154#issuecomment-288021484
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/curl/nix-ssl-cert-file.patch b/pkgs/tools/networking/curl/nix-ssl-cert-file.patch
-> @@ -0,0 +1,14 @@
-> [...]
-> +@@ -269,7 +269,9 @@
-> +         capath_from_env = true;
-> +       }
-> +       else {
-> +-        env = curlx_getenv("SSL_CERT_FILE");
-> ++        env = curlx_getenv("NIX_SSL_CERT_FILE");
-> ++        if(!env)
-> ++          env = curlx_getenv("SSL_CERT_FILE");
+cc @copumpkin @lsix @Mic92 @abbradar 
 
-I think this is intentional because of Darwin #23605.
+See also the implementation at https://github.com/NixOS/nixpkgs/issues/24155. Seems to work for me.
