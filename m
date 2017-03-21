@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex fails to start due to permissions problem
-Date: Tue, 21 Mar 2017 19:20:26 +0000
-Message-ID: <24090.c288189806@nixpkgs.nixlore.dev>
-In-Reply-To: <24090@nixpkgs.nixlore.dev>
-References: <24090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: enable texture floats by default
+Date: Tue, 21 Mar 2017 19:24:04 +0000
+Message-ID: <24162.c288190765@nixpkgs.nixlore.dev>
+In-Reply-To: <24162@nixpkgs.nixlore.dev>
+References: <24162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24090#issuecomment-288189806
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162#issuecomment-288190765
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cherry-picked onto local branch based on nixos-17.03-small, same error (and fails when run as a service).
-
-@pjones (or anyone with plex working) can you run "LD_DEBUG=libs /nix/store/.../usr/lib/plexmediaserver/Plex\ Media\ Server" to show what's different? Are you on NixOS?
+I guess so, done in 0c06c488f3b1aaca28f3dd3ff90f108b26c26545.
