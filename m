@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibcLocales: cleaner environment handling
-Date: Sat, 18 Mar 2017 22:26:40 +0000
-Message-ID: <4320.closed.1489876000@nixpkgs.nixlore.dev>
-In-Reply-To: <4320@nixpkgs.nixlore.dev>
-References: <4320@nixpkgs.nixlore.dev>
+Subject: Re: Get rid of md5 support for fixed-output derivations
+Date: Tue, 21 Mar 2017 12:27:52 +0000
+Message-ID: <4491.closed.1490099272@nixpkgs.nixlore.dev>
+In-Reply-To: <4491@nixpkgs.nixlore.dev>
+References: <4491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/4320
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4491
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
