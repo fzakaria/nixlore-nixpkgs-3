@@ -1,16 +1,37 @@
-From: "c0bw3b" <c0bw3b@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fwknop: init at 2.6.9
-Date: Tue, 21 Mar 2017 22:42:36 +0000
-Message-ID: <24132.c288242307@nixpkgs.nixlore.dev>
-In-Reply-To: <24132@nixpkgs.nixlore.dev>
-References: <24132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atomicparsley: fix build with llvm 4
+Date: Tue, 21 Mar 2017 22:42:37 +0000
+Message-ID: <24185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24132#issuecomment-288242307
-X-GitHub-Login: c0bw3b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24185
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signaled by @calvertvl on IRC and confirmed here :
-8727702 broke `fwupd` since it relies on gpgme.dev
+###### Motivation for this change
+
+The patch does not seem to be neccecary for clang and fails with llvm >=4.
+
+/cc @copumpkin 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24185
+base-commit: dec8fb077fdc06429c786ffe3cda21a6fdc7ba03
