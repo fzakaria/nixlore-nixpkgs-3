@@ -1,15 +1,23 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: enable texture floats by default
-Date: Tue, 21 Mar 2017 19:24:04 +0000
-Message-ID: <24162.c288190765@nixpkgs.nixlore.dev>
-In-Reply-To: <24162@nixpkgs.nixlore.dev>
-References: <24162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt58: enable darwin compatibility
+Date: Tue, 21 Mar 2017 19:29:16 +0000
+Message-ID: <24139.rc107253090@nixpkgs.nixlore.dev>
+In-Reply-To: <24139.rc107064983@nixpkgs.nixlore.dev>
+References: <24139@nixpkgs.nixlore.dev> <24139.rc107064983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24162#issuecomment-288190765
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24139#discussion_r107253090
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess so, done in 0c06c488f3b1aaca28f3dd3ff90f108b26c26545.
+> diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
+> @@ -15,7 +17,8 @@
+>    cups ? null, mysql ? null, postgresql ? null,
+>  
+>    # options
+> -  mesaSupported, mesa,
+> +  mesaSupported ? (!stdenv.isDarwin),
+
+`mesaSupported` and `mesaPlatforms` are just bad names.  On Darwin we do *not* support mesa itself, but there's the libGL* from the OS that we do support, provided at the same `mesa_noglu` attribute.
