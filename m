@@ -1,13 +1,13 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kubernetes-helm: 2.1.3 -> 2.2.3
-Date: Wed, 22 Mar 2017 22:02:40 +0000
-Message-ID: <24220.rc107544681@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2017 22:07:05 +0000
+Message-ID: <24220.rc107545565@nixpkgs.nixlore.dev>
 In-Reply-To: <24220.rc107540754@nixpkgs.nixlore.dev>
 References: <24220@nixpkgs.nixlore.dev> <24220.rc107540754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24220#discussion_r107544681
-X-GitHub-Login: rlupton20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24220#discussion_r107545565
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  stdenv.mkDerivation rec {
 >    pname = "helm";
 
-Reasonable, but I think I prefer the separation of package name and version (and hence sum of the two). Will change if that's really objectionable.
+I can see your point, but meh, looks same same to me
