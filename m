@@ -1,38 +1,73 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "Richard Lupton" <richard.lupton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cde: init at 0.1
-Date: Wed, 22 Mar 2017 22:54:00 +0000
-Message-ID: <24225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cde: init at 0.1
+Date: Wed, 22 Mar 2017 22:54:01 +0000
+Message-ID: <24225.patch.d09ed00e2ded@nixpkgs.nixlore.dev>
+In-Reply-To: <24225@nixpkgs.nixlore.dev>
+References: <24225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24225/commits/d09ed00e2ded5fe545402d347669baee47da7e70
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`CDE` was an attempt to capture a binary and all it's dependencies, to create a portable package - it works by monitoring system calls and grabbing any files that are mentioned. It's quite an old package and doesn't seem to have moved much recently, but it still works well.
-
-It works particularly well with `nix`, because you can use it along with `nix-shell` to create standalone tarballs for software that isn't available on old systems (which is more or less how I can across this - just installing `nix` wasn't an option).
-
-Allows a mini `nix` to be transported to other systems in a neat way.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/cde/default.nix | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/tools/package-management/cde/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24225
-base-commit: 3878242ed0984b546ef5d23fe5f7fa224d691b2a
+diff --git a/pkgs/tools/package-management/cde/default.nix b/pkgs/tools/package-management/cde/default.nix
+new file mode 100644
+index 000000000000..8261cc9e4cfa
+--- /dev/null
++++ b/pkgs/tools/package-management/cde/default.nix
+@@ -0,0 +1,34 @@
++{ stdenv, fetchgit }:
++
++stdenv.mkDerivation {
++  name = "cde-0.1";
++  src = fetchgit {
++    url = "https://github.com/pgbovine/CDE.git";
++    sha256 = "";
++    rev = "551e54d95eb3f8eefc698891f1b873fc4f02f360";
++  };
++
++  # The build is small, so there should be no problem
++  # running this locally. There is also a use case for
++  # older systems, where modern binaries might not be
++  # useful.
++  preferLocalBuild = true;
++
++  patchBuild = ''
++    sed '/install/d' $src/Makefile > $src/Makefile
++  '';
++  
++  installPhase = ''
++    mkdir -p $out/bin
++    cp cde $out/bin
++    cp cde-exec $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/pgbovine/CDE";
++    description = "A packaging tool for building portable packages";
++    license = licenses.gpl3;
++    maintainers = [ maintainers.rlupton20 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e086fd0b153e..489eddb0a151 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -736,6 +736,8 @@ with pkgs;
+ 
+   catclock = callPackage ../applications/misc/catclock { };
+ 
++  cde = callPackage ../tools/package-management/cde { };
++  
+   cdemu-daemon = callPackage ../misc/emulators/cdemu/daemon.nix { };
+ 
+   cdemu-client = callPackage ../misc/emulators/cdemu/client.nix { };
