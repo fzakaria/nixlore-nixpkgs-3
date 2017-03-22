@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssh_hpn: build current version
-Date: Wed, 22 Mar 2017 05:46:27 +0000
-Message-ID: <23990.c288304592@nixpkgs.nixlore.dev>
-In-Reply-To: <23990@nixpkgs.nixlore.dev>
-References: <23990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 0.10.6 -> 1.3.0
+Date: Wed, 22 Mar 2017 07:48:54 +0000
+Message-ID: <23850.c288322547@nixpkgs.nixlore.dev>
+In-Reply-To: <23850@nixpkgs.nixlore.dev>
+References: <23850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23990#issuecomment-288304592
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23850#issuecomment-288322547
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like there is a SSH-HPN release for the newly released 7.5p1 at https://github.com/rapier1/openssh-portable/releases, although I'm not sure if we should wait a few days for that to settle/any further changes to happen.
+OK
