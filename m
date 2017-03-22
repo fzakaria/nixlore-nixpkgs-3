@@ -1,13 +1,13 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Wed, 22 Mar 2017 17:41:47 +0000
-Message-ID: <24146.rc107483089@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2017 17:43:02 +0000
+Message-ID: <24146.rc107483438@nixpkgs.nixlore.dev>
 In-Reply-To: <24146.rc107480256@nixpkgs.nixlore.dev>
 References: <24146@nixpkgs.nixlore.dev> <24146.rc107480256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107483089
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107483438
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      type = types.str;
 > +      default = toString (pkgs.writeTextFile {
 
-Correct, otherwise the manual is rebuilt when `dbPassword` changes in your config.
+Also, where's the `config` attrset for this module?
