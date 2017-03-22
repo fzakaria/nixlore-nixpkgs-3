@@ -1,102 +1,97 @@
-From: "Volth" <volth@webmaster.ms>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/87] far2l: init at 2.1
-Date: Wed, 22 Mar 2017 01:13:27 +0000
-Message-ID: <24192.patch.f646d1606455@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/87] Revert "nixos-container: Use machinectl shell (#18825)"
+Date: Wed, 22 Mar 2017 01:13:28 +0000
+Message-ID: <24192.patch.cb49c1432417@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/f646d1606455d91685b56adda40ccc5d891bf494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/cb49c1432417f9576ed12613f0374b3bc23587c2
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/far2l/default.nix | 63 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 65 insertions(+)
- create mode 100644 pkgs/applications/misc/far2l/default.nix
+This reverts commit
+c37e76b4d2ac59139df8956cc2b1ec6921bea11d. Unfortunately, using
+"machinectl shell" has two bad side effects:
 
-diff --git a/pkgs/applications/misc/far2l/default.nix b/pkgs/applications/misc/far2l/default.nix
-new file mode 100644
-index 000000000000..de22e08c705e
---- /dev/null
-+++ b/pkgs/applications/misc/far2l/default.nix
-@@ -0,0 +1,63 @@
-+{ stdenv, fetchFromGitHub, makeWrapper, cmake, pkgconfig, wxGTK30, glib, pcre, m4, bash,
-+  xdg_utils, xterm, gvfs, zip, unzip, gzip, bzip2, gnutar, p7zip, xz }:
+* It sends the command's stderr to stdout.
+
+* It doesn't propagate the command's exit status.
+
+This broke NixOps.
+
+PR #18825.
+---
+ .../nixos-container/default.nix               |  2 ++
+ .../nixos-container/nixos-container.pl        | 23 +++++++++++++++++--
+ 2 files changed, 23 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/virtualization/nixos-container/default.nix b/pkgs/tools/virtualization/nixos-container/default.nix
+index 19394ea45d30..0763536533f0 100644
+--- a/pkgs/tools/virtualization/nixos-container/default.nix
++++ b/pkgs/tools/virtualization/nixos-container/default.nix
+@@ -6,6 +6,8 @@ substituteAll {
+     isExecutable = true;
+     src = ./nixos-container.pl;
+     perl = "${perl}/bin/perl -I${perlPackages.FileSlurp}/lib/perl5/site_perl";
++    su = "${shadow.su}/bin/su";
++    inherit utillinux;
+ 
+     postInstall = ''
+       t=$out/etc/bash_completion.d
+diff --git a/pkgs/tools/virtualization/nixos-container/nixos-container.pl b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+index 65a9c3f5814b..754715cddd0b 100755
+--- a/pkgs/tools/virtualization/nixos-container/nixos-container.pl
++++ b/pkgs/tools/virtualization/nixos-container/nixos-container.pl
+@@ -8,6 +8,9 @@ use Fcntl ':flock';
+ use Getopt::Long qw(:config gnu_getopt);
+ use Cwd 'abs_path';
+ 
++my $nsenter = "@utillinux@/bin/nsenter";
++my $su = "@su@";
 +
-+stdenv.mkDerivation rec {
-+  rev = "c2f2b89db31b1c3cb9bed53267873f4cd7bc996d";
-+  build = "2017-03-18-${builtins.substring 0 10 rev}";
-+  name = "far2l-2.1.${build}";
-+
-+  src = fetchFromGitHub {
-+    owner = "elfmz";
-+    repo = "far2l";
-+    rev = rev;
-+    sha256 = "1172ajg4n8g4ag14b6nb9lclwh2r6v7ccndmvhnj066w35ixnqgb";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkgconfig m4 makeWrapper ];
-+
-+  buildInputs = [ wxGTK30 glib pcre ];
-+
-+  postPatch = ''
-+    echo 'echo ${build}' > far2l/bootstrap/scripts/vbuild.sh
-+
-+    substituteInPlace far2l/bootstrap/open.sh              \
-+      --replace 'gvfs-trash'  '${gvfs}/bin/gvfs-trash'
-+    substituteInPlace far2l/bootstrap/open.sh              \
-+      --replace 'xdg-open'    '${xdg_utils}/bin/xdg-open'  \
-+      --replace 'xterm'       '${xterm}/bin/xterm'
-+    substituteInPlace far2l/vtcompletor.cpp                \
-+      --replace '"/bin/bash"' '"${bash}/bin/bash"'
-+    substituteInPlace multiarc/src/formats/zip/zip.cpp     \
-+      --replace '"unzip '     '"${unzip}/bin/unzip '       \
-+      --replace '"zip '       '"${zip}/bin/zip '
-+    substituteInPlace multiarc/src/formats/7z/7z.cpp       \
-+      --replace '"^7z '       '"^${p7zip}/lib/p7zip/7z '   \
-+      --replace '"7z '        '"${p7zip}/lib/p7zip/7z '
-+    substituteInPlace multiarc/src/formats/targz/targz.cpp \
-+      --replace '"xz '        '"${xz}/bin/xz '             \
-+      --replace '"gzip '      '"${gzip}/bin/gzip '         \
-+      --replace '"bzip2 '     '"${bzip2}/bin/bzip2 '       \
-+      --replace '"tar '       '"${gnutar}/bin/tar '
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/{bin,share}
-+    rm install/{far2l_askpass,far2l_sudoapp}
-+    mv install/far2l $out/bin/far2l
-+    mv install $out/share/far2l
-+    ln -s -r $out/bin/far2l $out/share/far2l/far2l_askpass
-+    ln -s -r $out/bin/far2l $out/share/far2l/far2l_sudoapp
-+  '';
-+
-+  stripDebugList = "bin share";
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with stdenv.lib; {
-+    description = "An orthodox file manager";
-+    homepage = http://github.com/elfmz/far2l;
-+    license = licenses.gpl2;
-+    maintainers = [ maintainers.volth ];
-+    platforms = platforms.all;
-+  };
+ # Ensure a consistent umask.
+ umask 0022;
+ 
+@@ -223,6 +226,22 @@ sub stopContainer {
+         or die "$0: failed to stop container\n";
+ }
+ 
++# Return the PID of the init process of the container.
++sub getLeader {
++    my $s = `machinectl show "$containerName" -p Leader`;
++    chomp $s;
++    $s =~ /^Leader=(\d+)$/ or die "unable to get container's main PID\n";
++    return int($1);
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f716234dea2b..7b90db47bd32 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7319,6 +7319,8 @@ with pkgs;
-     inherit (pkgs.gnome2) gtkglext;
-   };
- 
-+  far2l = callPackage ../applications/misc/far2l { };
 +
-   farbfeld = callPackage ../development/libraries/farbfeld { };
++# Run a command in the container.
++sub runInContainer {
++    my @args = @_;
++    my $leader = getLeader;
++    exec($nsenter, "-t", $leader, "-m", "-u", "-i", "-n", "-p", "--", @args);
++    die "cannot run ‘nsenter’: $!\n";
++}
++
+ # Remove a directory while recursively unmounting all mounted filesystems within
+ # that directory and unmounting/removing that directory afterwards as well.
+ #
+@@ -297,14 +316,14 @@ elsif ($action eq "login") {
+ }
  
-   farsight2 = callPackage ../development/libraries/farsight2 { };
+ elsif ($action eq "root-login") {
+-    exec("machinectl", "shell", $containerName, "/bin/sh", "-l");
++    runInContainer("@su@", "root", "-l");
+ }
+ 
+ elsif ($action eq "run") {
+     shift @ARGV; shift @ARGV;
+     # Escape command.
+     my $s = join(' ', map { s/'/'\\''/g; "'$_'" } @ARGV);
+-    exec("machinectl", "--quiet", "shell", $containerName, "/bin/sh", "-l", "-c", $s);
++    runInContainer("@su@", "root", "-l", "-c", "exec " . $s);
+ }
+ 
+ elsif ($action eq "show-ip") {
