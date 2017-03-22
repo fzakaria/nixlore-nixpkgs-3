@@ -1,66 +1,39 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Elmar Athmer" <elmar@athmer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/87] Allow attaching to non-child processes by default
-Date: Wed, 22 Mar 2017 01:13:45 +0000
-Message-ID: <24192.patch.86721a5f7871@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/87] vultr: 1.12.0 -> 1.13.0
+Date: Wed, 22 Mar 2017 01:13:46 +0000
+Message-ID: <24192.patch.5cfe361079c5@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/86721a5f78718caf10c578e9501f8b4d19c0eb44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/5cfe361079c5557afd2fe9a2a13bdd4e219e5b76
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The inability to run strace or gdb is the kind of
-developer-unfriendliness that we're used to from OS X, let's not do it
-on NixOS.
-
-This restriction can be re-enabled by setting
-
-  boot.kernel.sysctl."kernel.yama.ptrace_scope" = 1;
-
-It might be nice to have a NixOS module for enabling hardened defaults.
-
-Xref #14392.
-
-Thanks @abbradar.
 ---
- nixos/doc/manual/release-notes/rl-1703.xml | 9 ---------
- nixos/modules/config/sysctl.nix            | 4 ++++
- 2 files changed, 4 insertions(+), 9 deletions(-)
+ pkgs/development/tools/vultr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1703.xml b/nixos/doc/manual/release-notes/rl-1703.xml
-index 3697b69fcf50..cae46258b808 100644
---- a/nixos/doc/manual/release-notes/rl-1703.xml
-+++ b/nixos/doc/manual/release-notes/rl-1703.xml
-@@ -95,15 +95,6 @@ following incompatible changes:</para>
-     </para>
-   </listitem>
+diff --git a/pkgs/development/tools/vultr/default.nix b/pkgs/development/tools/vultr/default.nix
+index fe4b65846511..aac773b11e60 100644
+--- a/pkgs/development/tools/vultr/default.nix
++++ b/pkgs/development/tools/vultr/default.nix
+@@ -2,14 +2,14 @@
  
--  <listitem>
--    <para>
--      The Yama LSM is now enabled by default in the kernel,
--      which prevents ptracing non-child processes.
--      This means you will not be able to attach gdb to an existing process,
--      but will need to start that process from gdb (so it is a child).
--    </para>
--  </listitem>
--
-   <listitem>
-     <para>
-       The <literal>stripHash</literal> bash function in <literal>stdenv</literal>
-diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-index 61b02c5ffa6a..a3f7e8f722f0 100644
---- a/nixos/modules/config/sysctl.nix
-+++ b/nixos/modules/config/sysctl.nix
-@@ -64,5 +64,9 @@ in
-     # Removed under grsecurity.
-     boot.kernel.sysctl."kernel.kptr_restrict" =
-       if (config.boot.kernelPackages.kernel.features.grsecurity or false) then null else 1;
-+
-+    # Disable YAMA by default to allow easy debugging.
-+    boot.kernel.sysctl."kernel.yama.ptrace_scope" = mkDefault 0;
-+
+ buildGoPackage rec {
+   name = "vultr-${version}";
+-  version = "1.12.0";
++  version = "1.13.0";
+   goPackagePath = "github.com/JamesClonk/vultr";
+ 
+   src = fetchFromGitHub {
+     owner = "JamesClonk";
+     repo = "vultr";
+     rev = "${version}";
+-    sha256 = "0fzwzp0vhf3cgl9ij5zpdyn29w9rwwxghr50jjfbagpkfpy4g686";
++    sha256 = "0xjalxl2yncrhbh4m2gyg3cahv3wvq782qd668vim6qks676d9nx";
    };
- }
+ 
+   meta = {
