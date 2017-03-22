@@ -1,15 +1,15 @@
-From: "xvapx" <xvapx@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pyqt5 built with qt5.8 can't find or load the plugin xcb
-Date: Wed, 22 Mar 2017 00:40:52 +0000
-Message-ID: <24189.c288263642@nixpkgs.nixlore.dev>
-In-Reply-To: <24189@nixpkgs.nixlore.dev>
-References: <24189@nixpkgs.nixlore.dev>
+Subject: Re: Disabling pulseaudio headphone mic boost
+Date: Wed, 22 Mar 2017 00:44:02 +0000
+Message-ID: <24184.c288264133@nixpkgs.nixlore.dev>
+In-Reply-To: <24184@nixpkgs.nixlore.dev>
+References: <24184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24189#issuecomment-288263642
-X-GitHub-Login: xvapx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24184#issuecomment-288264133
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel @qknight
+I put things like that in my `xserver.displayManager.sessionCommands`. Probably has no business being there but works :)
