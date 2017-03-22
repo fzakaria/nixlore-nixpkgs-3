@@ -1,27 +1,34 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 2.1.3 -> 2.2.3
-Date: Wed, 22 Mar 2017 21:42:41 +0000
-Message-ID: <24220.rc107540754@nixpkgs.nixlore.dev>
-In-Reply-To: <24220.patch.8eb87d0f1a1e@nixpkgs.nixlore.dev>
-References: <24220@nixpkgs.nixlore.dev> <24220.patch.8eb87d0f1a1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gogs: 0.9.113 -> 0.10.18
+Date: Wed, 22 Mar 2017 21:53:53 +0000
+Message-ID: <24221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24220#discussion_r107540754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24221
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-> @@ -4,12 +4,12 @@ let
-> [...]
->    checksum = if stdenv.isLinux
-> -             then "8bb6f9d336ca7913556e463c5b65eb8d69778c518df2fab0d20be943fbf0efc1"
-> -             else "94c9f2d511aec3d4b7dcc5f0ce6f846506169b4eb7235e1dc137d08edf408098";
-> +             then "fa434644d1afd92637369a033fd65b717d8dfa910127d335e8a82c8fad74cc35"
-> +             else "64420d467e03ceb666a4f22b89e08b93c06f76f5917fe539860b04cd5e5e515f";
->  in
->  stdenv.mkDerivation rec {
->    pname = "helm";
+###### Motivation for this change
+Update
 
-pname is hardly used in the pkg; Seems un-needed to me
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24221
+base-commit: 040b86a96e8cc5125762f2b026734e9c760caad9
