@@ -1,24 +1,41 @@
 From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_amarok:_set_MY=5FBASEDIR=5FVERSION_to_avoid_DEF?= =?utf-8?q?AULT=5FMYSQL=5FHOME_/not/a/rea=E2=80=A6?=
-Date: Wed, 22 Mar 2017 01:47:48 +0000
-Message-ID: <16578.c288273818@nixpkgs.nixlore.dev>
-In-Reply-To: <16578@nixpkgs.nixlore.dev>
-References: <16578@nixpkgs.nixlore.dev>
+Subject: Re: Amarok not working with phonon + gstreamer + pulseaudio + kde5
+Date: Wed, 22 Mar 2017 02:01:39 +0000
+Message-ID: <16588.c288275883@nixpkgs.nixlore.dev>
+In-Reply-To: <16588@nixpkgs.nixlore.dev>
+References: <16588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16578#issuecomment-288273818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16588#issuecomment-288275883
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I agree, though it's hard to say for sure since #16588 still blocks using amarok at all for me.  At least, I can say that reverting this commit and running with the debug flags from that issue, I don't see the error reported in #15264, but instead see:
+Just an update on the current state: seems to be about the same as before.  On current `nixos-unstable` (@2839b101f9), `PHONON_BACKEND_DEBUG=3 PHONON_SUBSYSTEM_DEBUG=1 amarok --debug` still prints:
 
 ```
-amarok:           [CollectionManager] initializing "amarok_collection-mysqlecollection" 
-amarok:           [MySqlStorage] Connected to MySQL server 10.1.21-MariaDB-embedded 
-amarok:           Connected to MySQL server 10.1.21-MariaDB-embedded 
-amarok:           [MySqlStorage] Initialized thread, count== 1 
+amarok:     BEGIN: void EngineController::initializePhonon() 
+PHONON-GST       [WARNING] "Warning: You do not seem to have the base GStreamer plugins installed.
+          All audio and video support has been disabled" 
+PHONON-GST       [WARNING] "Warning: You do not seem to have the base GStreamer plugins installed.
+          All audio and video support has been disabled" 
+PHONON-GST       Using GStreamer 0.10.36 
+Phonon::GStreamer::Backend: Failed to initialize GStreamer
+PHONON-GST       [WARNING] Backend class 2 is not going to be created because GStreamer init failed. 
+PHONON-GST       [WARNING] Backend class 3 is not going to be created because GStreamer init failed. 
+PHONON-GST       [WARNING] Backend class 0 is not going to be created because GStreamer init failed. 
+WARNING: Phonon::createPath: Cannot connect  Phonon::MediaObject ( no objectName ) to  Phonon::AudioDataOutput ( no objectName ). 
+PHONON-GST       [WARNING] Backend class 0 is not going to be created because GStreamer init failed. 
+WARNING: Phonon::createPath: Cannot connect  Phonon::MediaObject ( no objectName ) to  Phonon::AudioOutput ( no objectName ). 
+PHONON-GST       [WARNING] Backend class 0 is not going to be created because GStreamer init failed. 
+PHONON-GST       [WARNING] Backend class 0 is not going to be created because GStreamer init failed. 
+PHONON-GST       [WARNING] Backend class 1 is not going to be created because GStreamer init failed. 
+PHONON-GST       [WARNING] Backend class 1 is not going to be created because GStreamer init failed. 
+PHONON-GST       [WARNING] Backend class 0 is not going to be created because GStreamer init failed. 
+amarok:       [EngineController] Tick Interval (actual):  100 
+PHONON-GST       [WARNING] Backend class 0 is not going to be created because GStreamer init failed. 
+amarok:     END__: void EngineController::initializePhonon() [Took: 0.076s] 
 ```
 
-... which looks right.
+... but the UI is responsive.  With the `environment.profileRelativeEnvVars` and `environment.systemPackages` changes from the description reapplied, amarok still hangs on startup.
