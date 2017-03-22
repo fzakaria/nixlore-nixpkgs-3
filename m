@@ -1,17 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Machine unbootable with ati_unfree driver
-Date: Wed, 22 Mar 2017 20:49:14 +0000
-Message-ID: <24210.c288534612@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2017 20:51:29 +0000
+Message-ID: <24210.c288535439@nixpkgs.nixlore.dev>
 In-Reply-To: <24210@nixpkgs.nixlore.dev>
 References: <24210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24210#issuecomment-288534612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24210#issuecomment-288535439
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see a patch for 4.9, which could be required: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=catalyst
+from pkgs/os-specific/linux/ati-drivers/default.nix:
 
-Otherwise we could set a constraint to not allow kernel 4.9.
+```
+# This derivation requires a maximum of gcc49, Linux kernel 4.1 and xorg.xserver 1.17
+# and will not build or run using versions newer
+```
+
+I do not have ATI cards, so I cannot help here.
