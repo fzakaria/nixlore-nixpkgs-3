@@ -1,21 +1,38 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "xvapx" <xvapx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] riak: adding Darwin support
-Date: Wed, 22 Mar 2017 10:48:16 +0000
-Message-ID: <24163.rc107382229@nixpkgs.nixlore.dev>
-In-Reply-To: <24163.rc107245700@nixpkgs.nixlore.dev>
-References: <24163@nixpkgs.nixlore.dev> <24163.rc107245700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tribler: from 6.4.3 to 7.0.0-beta
+Date: Wed, 22 Mar 2017 11:01:35 +0000
+Message-ID: <24202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24163#discussion_r107382229
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24202
+X-GitHub-Login: xvapx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nosql/riak/2.2.0.nix b/pkgs/servers/nosql/riak/2.2.0.nix
-> @@ -30,7 +31,7 @@ stdenv.mkDerivation rec {
->  
->    buildInputs = [
->      which unzip erlang pam
+removed old unused dependencies,
+changed enablePlayer to true by default,
+added myself as maintainer.
 
-Should be resolved now
+###### Motivation for this change
+to upgrade tribler from 6.4.3, wich was not working due to dependency in wxPython 2.8, to tribler 7.0.0 beta.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24202
+base-commit: a4b4cd0710c7d92f6e84ac5655c61154714f198a
