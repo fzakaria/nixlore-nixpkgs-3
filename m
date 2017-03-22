@@ -1,15 +1,17 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine: 2.1 -> 2.4
-Date: Wed, 22 Mar 2017 12:41:39 +0000
-Message-ID: <24187.c288386473@nixpkgs.nixlore.dev>
-In-Reply-To: <24187@nixpkgs.nixlore.dev>
-References: <24187@nixpkgs.nixlore.dev>
+Subject: Re: Strange issue with multiple outputs on gfortran (and maybe others?) in Darwin
+Date: Wed, 22 Mar 2017 12:42:23 +0000
+Message-ID: <24197.c288386651@nixpkgs.nixlore.dev>
+In-Reply-To: <24197@nixpkgs.nixlore.dev>
+References: <24197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24187#issuecomment-288386473
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24197#issuecomment-288386651
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 `hardware.opengl.driSupport32Bit`, I think
+Oh, now I feel silly for not noticing the builder.sh 😄 I saw the giant `gcc` expression and assumed the builder was inside the file without actually reading it.
+
+Anyway yes that seems wrong, and `moveToOutput "lib/*.dylib" "$lib"` seems like the right fix. Unfortunately it'll cause a mass rebuild on Linux 😦 are you saying you'd prefer a different way to do it?
