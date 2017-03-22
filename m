@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
-Date: Wed, 22 Mar 2017 09:50:39 +0000
-Message-ID: <24002.c288348420@nixpkgs.nixlore.dev>
-In-Reply-To: <24002@nixpkgs.nixlore.dev>
-References: <24002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcachegrind: init at 16.12.3
+Date: Wed, 22 Mar 2017 13:42:50 +0000
+Message-ID: <23812.c288401680@nixpkgs.nixlore.dev>
+In-Reply-To: <23812@nixpkgs.nixlore.dev>
+References: <23812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#issuecomment-288348420
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23812#issuecomment-288401680
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue we're hitting is https://github.com/NixOS/nixpkgs/issues/24200
+@orivej any other impediments to merge this?
