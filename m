@@ -1,74 +1,39 @@
-From: "Victor Calvert" <calvertvl@gmail.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/87] loccount: init at 1.0
-Date: Wed, 22 Mar 2017 01:14:00 +0000
-Message-ID: <24192.patch.4c4b91d54ea9@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/87] tnef: 1.4.12 - > 1.4.14; Advisory X41-2017-004
+Date: Wed, 22 Mar 2017 01:14:01 +0000
+Message-ID: <24192.patch.41abf78fc042@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/4c4b91d54ea9b3e8667f720f363ad7976e94d24c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/41abf78fc04215a44675a7b2c992ce4027d716ae
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/misc/loccount/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/tools/misc/loccount/default.nix
+ pkgs/applications/misc/tnef/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/loccount/default.nix b/pkgs/development/tools/misc/loccount/default.nix
-new file mode 100644
-index 000000000000..d0458c304679
---- /dev/null
-+++ b/pkgs/development/tools/misc/loccount/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitLab }:
-+buildGoPackage rec {
-+  name = "loccount-${version}";
-+  version = "1.0";
-+
-+  goPackagePath = "gitlab.com/esr/loccount";
-+  excludedPackages = "tests";
-+
-+  src = fetchFromGitLab {
-+    owner = "esr";
-+    repo = "loccount";
-+    rev = version;
-+    sha256 = "081wf7fckn76m4x0jwq4h2fsbhpb6f67dha77ni3p6wg7q6sihqx";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    description = "Re-implementation of sloccount in Go";
-+    longDescription = ''
-+      loccount is a re-implementation of David A. Wheeler's sloccount tool
-+      in Go.  It is faster and handles more different languages. Because
-+      it's one source file in Go, it is easier to maintain and extend than the
-+      multi-file, multi-language implementation of the original.
-+
-+      The algorithms are largely unchanged and can be expected to produce
-+      identical numbers for languages supported by both tools.  Python is
-+      an exception; loccount corrects buggy counting of single-quote multiline
-+      literals in sloccount 2.26.
-+    '';
-+    homepage="https://gitlab.com/esr/loccount";
-+    downloadPage="https://gitlab.com/esr/loccount/tree/master";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ calvertvl ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4d34feef0ab0..db34d4225eee 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -968,6 +968,8 @@ with pkgs;
+diff --git a/pkgs/applications/misc/tnef/default.nix b/pkgs/applications/misc/tnef/default.nix
+index 9e3cf011316a..604c9f59e601 100644
+--- a/pkgs/applications/misc/tnef/default.nix
++++ b/pkgs/applications/misc/tnef/default.nix
+@@ -1,14 +1,14 @@
+ { stdenv, fetchFromGitHub, lib, autoreconfHook }:
  
-   languagetool = callPackage ../tools/text/languagetool {  };
+ stdenv.mkDerivation rec {
+-  version = "1.4.12";
++  version = "1.4.14";
+   name = "tnef-${version}";
  
-+  loccount = callPackage ../development/tools/misc/loccount { };
-+
-   long-shebang = callPackage ../misc/long-shebang {};
+   src = fetchFromGitHub {
+     owner = "verdammelt";
+     repo = "tnef";
+     rev = "${version}";
+-    sha256 = "02hwdaaa3yk0lbzb40fgxlkyhc1wicl6ncajpvfcz888z6yxps2c";
++    sha256 = "0p7yji5hqq7k4pcba1cnv4jkl0fkg7jd77c1q164wk0vwinpmsc2";
+   };
  
-   iio-sensor-proxy = callPackage ../os-specific/linux/iio-sensor-proxy { };
+   doCheck = true;
