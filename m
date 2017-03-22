@@ -1,15 +1,18 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] munin: 2.0.30 -> 2.0.33; for CVE-2017-6188
-Date: Wed, 22 Mar 2017 20:35:48 +0000
-Message-ID: <24182.c288530659@nixpkgs.nixlore.dev>
-In-Reply-To: <24182@nixpkgs.nixlore.dev>
-References: <24182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clipster: 2017-02-17 -> 2017-02-27
+Date: Wed, 22 Mar 2017 20:36:36 +0000
+Message-ID: <24218.rc107525236@nixpkgs.nixlore.dev>
+In-Reply-To: <24218.patch.03aff3d22f7c@nixpkgs.nixlore.dev>
+References: <24218@nixpkgs.nixlore.dev> <24218.patch.03aff3d22f7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24182#issuecomment-288530659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24218#discussion_r107525236
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor here we go.
+> diff --git a/pkgs/tools/misc/clipster/default.nix b/pkgs/tools/misc/clipster/default.nix
+> @@ -2,13 +2,13 @@
+
+typo in commit message.
