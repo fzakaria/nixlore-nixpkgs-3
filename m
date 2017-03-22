@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fox: fix build with clang >=4 and possibly other versions
-Date: Wed, 22 Mar 2017 19:22:59 +0000
-Message-ID: <24216.c288510966@nixpkgs.nixlore.dev>
-In-Reply-To: <24216@nixpkgs.nixlore.dev>
-References: <24216@nixpkgs.nixlore.dev>
+Subject: Re: cmake default install prefix is wrong
+Date: Wed, 22 Mar 2017 19:29:44 +0000
+Message-ID: <24215.c288512705@nixpkgs.nixlore.dev>
+In-Reply-To: <24215@nixpkgs.nixlore.dev>
+References: <24215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24216#issuecomment-288510966
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24215#issuecomment-288512705
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bbenoist, @robberer and @matthewbauer to be potential reviewers.
+Right, that's what I did too (so I didn't have to use 'sudo').
+
+But that isn't a reason for deviating from upstream default value and "breaking" their documentation.
