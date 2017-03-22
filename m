@@ -1,27 +1,15 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Wed, 22 Mar 2017 17:43:02 +0000
-Message-ID: <24146.rc107483438@nixpkgs.nixlore.dev>
-In-Reply-To: <24146.rc107480256@nixpkgs.nixlore.dev>
-References: <24146@nixpkgs.nixlore.dev> <24146.rc107480256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: fix on darwin
+Date: Wed, 22 Mar 2017 17:56:01 +0000
+Message-ID: <24207.c288485034@nixpkgs.nixlore.dev>
+In-Reply-To: <24207@nixpkgs.nixlore.dev>
+References: <24207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107483438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24207#issuecomment-288485034
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
-> @@ -137,9 +137,33 @@ in
-> [...]
-> +        recommended to use the $dbPasswordFile option since that gives you control over
-> +        the security of the password. $dbPasswordFile also takes precedence over $dbPassword.
-> +      '';
->        example = "wordpress";
->      };
-> +    dbPasswordFile = mkOption {
-> +      type = types.str;
-> +      default = toString (pkgs.writeTextFile {
-
-Also, where's the `config` attrset for this module?
+@acowley Those fltk changes look fine to me, would you like to contribute those?
