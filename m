@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vdirsyncer: Update in stable nixos?
-Date: Wed, 22 Mar 2017 09:52:38 +0000
-Message-ID: <24199.c288348932@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2017 09:53:14 +0000
+Message-ID: <24199.c288349070@nixpkgs.nixlore.dev>
 In-Reply-To: <24199@nixpkgs.nixlore.dev>
 References: <24199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24199#issuecomment-288348932
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24199#issuecomment-288349070
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. Then I wonder why @unitaker said that there is an old version in nixpkgs. :curly_loop:
+Probably in 16.09 because 17.03 is in beta
