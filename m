@@ -1,40 +1,34 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: chromium build broken on release-16.09
-Date: Wed, 22 Mar 2017 19:33:41 +0000
-Message-ID: <24217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clipster: 2017-02-17 -> 2017-02-27
+Date: Wed, 22 Mar 2017 19:35:04 +0000
+Message-ID: <24218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24217
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24218
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nix-build -A chromium
-these derivations will be built:
-  /nix/store/238p7agibz37j3vaj7a9kxm87r543n7q-chromium-57.0.2987.98.drv
-  /nix/store/rjrhnhwi58cay847kmn6jj0jfzhzpn15-chromium-57.0.2987.98.drv
-building path(s) ‘/nix/store/943yw9187b8pwa74zkfxvf3pia4yvwz8-chromium-57.0.2987.98-sandbox’, ‘/nix/store/x80j3mjmpwiw6vdi1kgbnldf81jvmipm-chromium-57.0.2987.98’
-unpacking sources
-unpacking source archive /nix/store/8dbgf969vz3mxzbg0gfspcfb0l3s0v3p-chromium-57.0.2987.98.tar.xz
-source root is chromium-57.0.2987.98
-setting SOURCE_DATE_EPOCH to timestamp 1489089935 of file chromium-57.0.2987.98/skia/ext/skia_commit_hash.h
-patching sources
-applying patch /nix/store/f3iyq93w1sxan7nzgrw9157pkn7j4jvl-glibc-2.24.patch
-can't find file to patch at input line 3
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|--- old/third_party/WebKit/Source/wtf/allocator/PageAllocator.cpp	2016-08-03 21:02:37.000000000 +0200
-|+++ new/third_party/WebKit/Source/wtf/allocator/PageAllocator.cpp	2016-08-14 10:59:51.395354850 +0200
---------------------------
-File to patch: 
-Skip this patch? [y] 
-Skipping patch.
-1 out of 1 hunk ignored
-builder for ‘/nix/store/238p7agibz37j3vaj7a9kxm87r543n7q-chromium-57.0.2987.98.drv’ failed with exit code 1
-```
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24217
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24218
+base-commit: 632e81083caf8821c1c37e8476dac94910237d69
