@@ -1,45 +1,39 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 75/87] atomicparsley: fix build with llvm 4
-Date: Wed, 22 Mar 2017 01:14:04 +0000
-Message-ID: <24192.patch.2676d48ff8e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 76/87] qt5.qtwebengine: fix library paths
+Date: Wed, 22 Mar 2017 01:14:05 +0000
+Message-ID: <24192.patch.dec8fb077fdc@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/2676d48ff8e7cd908d02a3b6668d8914c1d2b238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/dec8fb077fdc06429c786ffe3cda21a6fdc7ba03
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/atomicparsley/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+Without this it would try to find files in qtbase
 
-diff --git a/pkgs/tools/video/atomicparsley/default.nix b/pkgs/tools/video/atomicparsley/default.nix
-index 835cacf0098c..b2eb53666181 100644
---- a/pkgs/tools/video/atomicparsley/default.nix
-+++ b/pkgs/tools/video/atomicparsley/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, pkgs, fetchurl }:
-+{ stdenv, fetchurl, unzip, darwin }:
+Ported to Qt 5.8.
+---
+ .../development/libraries/qt-5/5.8/qtwebengine/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
+index 9d63f848cba8..7b6660bf7668 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
++++ b/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
+@@ -35,6 +35,13 @@ qtSubmodule {
+     # fix default SSL bundle location
+     sed -i -e 's,/cert.pem,/certs/ca-bundle.crt,' src/3rdparty/chromium/third_party/boringssl/src/crypto/x509/x509_def.c
  
- stdenv.mkDerivation rec {
-   name = "atomicparsley-${version}";
-@@ -10,10 +10,13 @@ stdenv.mkDerivation rec {
-     sha256 = "de83f219f95e6fe59099b277e3ced86f0430ad9468e845783092821dff15a72e";
-   };
- 
--  buildInputs = with pkgs; [ unzip ]
--    ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
--  patches = [ ./casts.patch ];
-+  patches = stdenv.lib.optional (!stdenv.cc.isClang) ./casts.patch;
++    # Fix library paths
++    sed -i \
++      -e "s,QLibraryInfo::location(QLibraryInfo::DataPath),QLatin1String(\"$out\"),g" \
++      -e "s,QLibraryInfo::location(QLibraryInfo::TranslationsPath),QLatin1String(\"$out/translations\"),g" \
++      -e "s,QLibraryInfo::location(QLibraryInfo::LibraryExecutablesPath),QLatin1String(\"$out/libexec\"),g" \
++      src/core/web_engine_library_info.cpp
 +
-+  buildInputs = [ unzip ]
-+    ++ stdenv.lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Cocoa;
-+
-   setSourceRoot = "sourceRoot=${product}-source-${version}";
-+
-   buildPhase = "bash build";
-   installPhase = "install -D AtomicParsley $out/bin/AtomicParsley";
- 
+     configureFlags+="\
+         -plugindir $out/lib/qt5/plugins \
+         -importdir $out/lib/qt5/imports \
