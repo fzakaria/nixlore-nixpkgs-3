@@ -1,18 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipster: 2017-02-17 -> 2017-02-27
-Date: Wed, 22 Mar 2017 20:36:36 +0000
-Message-ID: <24218.rc107525236@nixpkgs.nixlore.dev>
-In-Reply-To: <24218.patch.03aff3d22f7c@nixpkgs.nixlore.dev>
-References: <24218@nixpkgs.nixlore.dev> <24218.patch.03aff3d22f7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
+Date: Wed, 22 Mar 2017 20:41:13 +0000
+Message-ID: <24146.rc107526325@nixpkgs.nixlore.dev>
+In-Reply-To: <24146.rc107480256@nixpkgs.nixlore.dev>
+References: <24146@nixpkgs.nixlore.dev> <24146.rc107480256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24218#discussion_r107525236
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107526325
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/clipster/default.nix b/pkgs/tools/misc/clipster/default.nix
-> @@ -2,13 +2,13 @@
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+> @@ -137,9 +137,33 @@ in
+> [...]
+> +        recommended to use the $dbPasswordFile option since that gives you control over
+> +        the security of the password. $dbPasswordFile also takes precedence over $dbPassword.
+> +      '';
+>        example = "wordpress";
+>      };
+> +    dbPasswordFile = mkOption {
+> +      type = types.str;
+> +      default = toString (pkgs.writeTextFile {
 
-typo in commit message.
+I see 😕. https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/apache-httpd/per-server-options.nix#L145
