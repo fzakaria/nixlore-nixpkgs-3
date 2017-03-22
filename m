@@ -1,37 +1,33 @@
-From: "Chris Martin" <ch.martin@gmail.com>
+From: "Carlos D" <carlos.dagostino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/87] idea.idea-community: 2016.3.4 -> 2016.3.5
-Date: Wed, 22 Mar 2017 01:13:34 +0000
-Message-ID: <24192.patch.a1b7dd62d4e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/87] Expand on creating USB bootable for OS X
+Date: Wed, 22 Mar 2017 01:13:35 +0000
+Message-ID: <24192.patch.e6a02918ce04@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/a1b7dd62d4e41cdd2155fa2d134d948a7ef7fdf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/e6a02918ce04f5c2cdda0983626753cd06ec0d3d
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/idea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/installation/installing-usb.xml | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
-index c9f5aa1e024a..6ea5590106b4 100644
---- a/pkgs/applications/editors/idea/default.nix
-+++ b/pkgs/applications/editors/idea/default.nix
-@@ -172,12 +172,12 @@ in
+diff --git a/nixos/doc/manual/installation/installing-usb.xml b/nixos/doc/manual/installation/installing-usb.xml
+index a4b5dafbed16..dae733060569 100644
+--- a/nixos/doc/manual/installation/installing-usb.xml
++++ b/nixos/doc/manual/installation/installing-usb.xml
+@@ -11,7 +11,9 @@ a USB stick. You can use the <command>dd</command> utility to write the image:
+ <command>dd if=<replaceable>path-to-image</replaceable>
+ of=<replaceable>/dev/sdb</replaceable></command>. Be careful about specifying the
+ correct drive; you can use the <command>lsblk</command> command to get a list of
+-block devices.</para>
++block devices. If you're on OS X you can run <command>diskutil list</command>
++to see the list of devices; the device you'll use for the USB must be ejected
++before writing the image.</para>
  
-   idea-community = buildIdea rec {
-     name = "idea-community-${version}";
--    version = "2016.3.4";
-+    version = "2016.3.5";
-     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
-     license = stdenv.lib.licenses.asl20;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
--      sha256 = "712dccd726b43e2187e8025a6effb711d35310b36d553dbf7bf85400ec1cec15";
-+      sha256 = "0v5wxjbzrax688knjsf7xd956i8pq5i4svkgnrrc4s390f0ixnl5";
-     };
-     wmClass = "jetbrains-idea-ce";
-   };
+ <para>The <command>dd</command> utility will write the image verbatim to the drive,
+ making it the recommended option for both UEFI and non-UEFI installations. For
