@@ -1,35 +1,15 @@
-From: "rlupton20" <rlupton20@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helm: 2.1.3 -> 2.2.3
-Date: Wed, 22 Mar 2017 21:38:19 +0000
-Message-ID: <24220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 2.1.3 -> 2.2.3
+Date: Wed, 22 Mar 2017 21:38:20 +0000
+Message-ID: <24220.c288548002@nixpkgs.nixlore.dev>
+In-Reply-To: <24220@nixpkgs.nixlore.dev>
+References: <24220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24220
-X-GitHub-Login: rlupton20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24220#issuecomment-288548002
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade package.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24220
-base-commit: 040b86a96e8cc5125762f2b026734e9c760caad9
+@rlupton20, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker to be a potential reviewer.
