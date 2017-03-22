@@ -1,22 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Machine unbootable with ati_unfree driver
-Date: Wed, 22 Mar 2017 20:51:29 +0000
-Message-ID: <24210.c288535439@nixpkgs.nixlore.dev>
-In-Reply-To: <24210@nixpkgs.nixlore.dev>
-References: <24210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitrokey-app: 0.5.1 -> 0.6.3
+Date: Wed, 22 Mar 2017 21:35:39 +0000
+Message-ID: <24219.rc107539246@nixpkgs.nixlore.dev>
+In-Reply-To: <24219.patch.891ca6be316b@nixpkgs.nixlore.dev>
+References: <24219@nixpkgs.nixlore.dev> <24219.patch.891ca6be316b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24210#issuecomment-288535439
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219#discussion_r107539246
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-from pkgs/os-specific/linux/ati-drivers/default.nix:
+> diff --git a/pkgs/tools/security/nitrokey-app/default.nix b/pkgs/tools/security/nitrokey-app/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>      owner = "Nitrokey";
+>      repo = "nitrokey-app";
+>      rev = "v${version}";
+> -    sha256 = "0acb2502r3wa0mry6h8sz1k16zaa4bgnhxwxqd1vd1y42xc6g9bw";
+> +    sha256 = "1l5l4lwxmyd3jrafw19g12sfc42nd43sv7h7i4krqxnkk6gfx11q";
+>    };
+>  
+>    buildInputs = [
 
-```
-# This derivation requires a maximum of gcc49, Linux kernel 4.1 and xorg.xserver 1.17
-# and will not build or run using versions newer
-```
-
-I do not have ATI cards, so I cannot help here.
+ cmake, pkgconfig should be in nativeBuildInputs
