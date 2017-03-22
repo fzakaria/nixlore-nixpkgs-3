@@ -1,12 +1,12 @@
 From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nitrokey-app: 0.5.1 -> 0.6.3
-Date: Wed, 22 Mar 2017 21:37:03 +0000
-Message-ID: <24219.rc107539568@nixpkgs.nixlore.dev>
+Date: Wed, 22 Mar 2017 21:38:11 +0000
+Message-ID: <24219.rc107539810@nixpkgs.nixlore.dev>
 In-Reply-To: <24219.rc107539246@nixpkgs.nixlore.dev>
 References: <24219@nixpkgs.nixlore.dev> <24219.rc107539246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219#discussion_r107539568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219#discussion_r107539810
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    buildInputs = [
 
-Remove stdenv.lib from license and maintainer and add it to meta like meta = with stdenv.lib; {   
-instead of writing it multiple times.
+Also, just curious, wouldn't it be some what simpler instead of using a patch to use substituteInPlace since there isn't that many changes?
