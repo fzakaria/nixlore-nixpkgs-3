@@ -1,15 +1,37 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tribler: from 6.4.3 to 7.0.0-beta
-Date: Wed, 22 Mar 2017 14:34:53 +0000
-Message-ID: <24202.merged.1490193293@nixpkgs.nixlore.dev>
-In-Reply-To: <24202@nixpkgs.nixlore.dev>
-References: <24202@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub module: fix useOSProber when installing grub as EFI
+Date: Wed, 22 Mar 2017 14:45:57 +0000
+Message-ID: <24206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24202
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24206
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8869816ed2c532b439173e58511b994d80d88ef9.
+###### Motivation for this change
+
+Fix issue #23958
+
+@pbogdan: can you test this ? I don't have any EFI machine.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24206
+base-commit: 8869816ed2c532b439173e58511b994d80d88ef9
