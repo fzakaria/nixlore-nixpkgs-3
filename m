@@ -1,53 +1,59 @@
-From: "Matthew Daiter" <matthew@nomoko.camera>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/87] riak: switch interpreter version
-Date: Wed, 22 Mar 2017 01:13:02 +0000
-Message-ID: <24192.patch.8ebe71541f74@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/87] elpa-packages: 2017-03-20
+Date: Wed, 22 Mar 2017 01:13:03 +0000
+Message-ID: <24192.patch.b71b1b6e9af5@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/8ebe71541f74caa19ed075d70240ce30a19488c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/b71b1b6e9af51c1103480d6f4c379ff447566469
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/riak/2.2.0.nix | 4 ++--
- pkgs/top-level/all-packages.nix   | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ .../editors/emacs-modes/elpa-generated.nix       | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/servers/nosql/riak/2.2.0.nix b/pkgs/servers/nosql/riak/2.2.0.nix
-index b18650fbbca8..5ad1e9f7a37c 100644
---- a/pkgs/servers/nosql/riak/2.2.0.nix
-+++ b/pkgs/servers/nosql/riak/2.2.0.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, unzip, erlangR16, which, pam, coreutils }:
-+{ stdenv, lib, fetchurl, unzip, erlang, which, pam, coreutils }:
- 
- let
-   solrName = "solr-4.10.4-yz-2.tgz";
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   name = "riak-2.2.0";
- 
-   buildInputs = [
--    which unzip erlangR16 pam
-+    which unzip erlang pam
-   ];
- 
-   src = srcs.riak;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1e089956fdbf..ea51d9b53dbf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10801,7 +10801,9 @@ with pkgs;
- 
-   mongodb248 = callPackage ../servers/nosql/mongodb/2.4.8.nix { };
- 
--  riak = callPackage ../servers/nosql/riak/2.2.0.nix { };
-+  riak = callPackage ../servers/nosql/riak/2.2.0.nix { 
-+    erlang = erlang_basho_R16B02;
-+  };
- 
-   riak-cs = callPackage ../servers/nosql/riak-cs/2.1.1.nix {
-     inherit (darwin.apple_sdk.frameworks) Carbon Cocoa;
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+index 400b1cd42468..e80e8db08f08 100644
+--- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+@@ -1058,27 +1058,29 @@
+           license = lib.licenses.free;
+         };
+       }) {};
+-    lmc = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
++    lmc = callPackage ({ cl-lib ? null, elpaBuild, emacs, fetchurl, lib }:
++    elpaBuild {
+         pname = "lmc";
+         version = "1.4";
+         src = fetchurl {
+           url = "https://elpa.gnu.org/packages/lmc-1.4.el";
+           sha256 = "0fm4sclx9gg0d0615smz105x320sk45y4ivpjk3nbc67c5l0sh2h";
+         };
+-        packageRequires = [];
++        packageRequires = [ cl-lib emacs ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/lmc.html";
+           license = lib.licenses.free;
+         };
+       }) {};
+-    load-dir = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
++    load-dir = callPackage ({ cl-lib ? null, elpaBuild, fetchurl, lib }:
++    elpaBuild {
+         pname = "load-dir";
+-        version = "0.0.3";
++        version = "0.0.5";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/load-dir-0.0.3.el";
+-          sha256 = "0w5rdc6gr7nm7r0d258mp5sc06n09mmz7kjg8bd3sqnki8iz7s32";
++          url = "https://elpa.gnu.org/packages/load-dir-0.0.5.el";
++          sha256 = "1575ipn155nzzb5yghblxc7v1vpq4i16w1ff7y56qw2498ligpc5";
+         };
+-        packageRequires = [];
++        packageRequires = [ cl-lib ];
+         meta = {
+           homepage = "https://elpa.gnu.org/packages/load-dir.html";
+           license = lib.licenses.free;
