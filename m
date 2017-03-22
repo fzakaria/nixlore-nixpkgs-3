@@ -1,20 +1,24 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: build-support: need a "fetch from git-repo"
-Date: Wed, 22 Mar 2017 23:52:50 +0000
-Message-ID: <24228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cde: init at 0.1
+Date: Wed, 22 Mar 2017 23:55:50 +0000
+Message-ID: <24225.rc107561265@nixpkgs.nixlore.dev>
+In-Reply-To: <24225.patch.16d2799af223@nixpkgs.nixlore.dev>
+References: <24225@nixpkgs.nixlore.dev> <24225.patch.16d2799af223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24228
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24225#discussion_r107561265
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Referring to [git-repo](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/git-repo/default.nix), not Git.
+> diff --git a/pkgs/tools/package-management/cde/default.nix b/pkgs/tools/package-management/cde/default.nix
+> @@ -0,0 +1,34 @@
+> +{ stdenv, fetchgit }:
+> +
+> +stdenv.mkDerivation {
+> +  name = "cde-0.1";
+> +  src = fetchgit {
+> +    url = "https://github.com/pgbovine/CDE.git";
 
-Should allow local manifests and specified repo repositories (who fucking decided repo was a good name for this tool?!)
-
-The problem is how to do it without wasting a huge amount of bandwidth/disk space...?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24228
+Use fetchFromGitHub
