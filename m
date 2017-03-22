@@ -1,16 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 0.10.6 -> 1.3.0
-Date: Wed, 22 Mar 2017 08:18:23 +0000
-Message-ID: <23850.c288327749@nixpkgs.nixlore.dev>
-In-Reply-To: <23850@nixpkgs.nixlore.dev>
-References: <23850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
+Date: Wed, 22 Mar 2017 09:50:39 +0000
+Message-ID: <24002.c288348420@nixpkgs.nixlore.dev>
+In-Reply-To: <24002@nixpkgs.nixlore.dev>
+References: <24002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23850#issuecomment-288327749
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#issuecomment-288348420
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, lost track of this. cherry-picking 4746530 will hopefully work :)
-Otherwise we could use github if the issue returns.
+The issue we're hitting is https://github.com/NixOS/nixpkgs/issues/24200
