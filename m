@@ -1,43 +1,35 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Wed, 22 Mar 2017 20:20:30 +0000
-Message-ID: <24146.rc107521182@nixpkgs.nixlore.dev>
-In-Reply-To: <24146.rc107480256@nixpkgs.nixlore.dev>
-References: <24146@nixpkgs.nixlore.dev> <24146.rc107480256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nitrokey-app: 0.5.1 -> 0.6.3
+Date: Wed, 22 Mar 2017 20:23:40 +0000
+Message-ID: <24219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107521182
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
-> @@ -137,9 +137,33 @@ in
-> [...]
-> +        recommended to use the $dbPasswordFile option since that gives you control over
-> +        the security of the password. $dbPasswordFile also takes precedence over $dbPassword.
-> +      '';
->        example = "wordpress";
->      };
-> +    dbPasswordFile = mkOption {
-> +      type = types.str;
-> +      default = toString (pkgs.writeTextFile {
+###### Motivation for this change
 
-@globin note that wordpress is not mentioned in the manual.
+Update to latest upstream version.
 
-@LnL7 `wordpress.nix` is not a traditional NixOS module and doesn't have a `config` attribute. It should be used as:
+###### Things done
 
-```nix
-{ 
-  services.httpd.extraSubservices = [
-    { serviceType = "wordpress";
-      dbName = "...";
-      themes = [];
-      plugins = [];
-    }
-  ];
-}
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So there's no need and no place to use `mkDefault`.
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24219
+base-commit: b2ba188656f1dcfbd339048da0c4702394a7f904
