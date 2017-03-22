@@ -1,23 +1,43 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub module: fix useOSProber when installing grub as EFI
-Date: Wed, 22 Mar 2017 20:16:48 +0000
-Message-ID: <24206.c288525443@nixpkgs.nixlore.dev>
-In-Reply-To: <24206@nixpkgs.nixlore.dev>
-References: <24206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
+Date: Wed, 22 Mar 2017 20:20:30 +0000
+Message-ID: <24146.rc107521182@nixpkgs.nixlore.dev>
+In-Reply-To: <24146.rc107480256@nixpkgs.nixlore.dev>
+References: <24146@nixpkgs.nixlore.dev> <24146.rc107480256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24206#issuecomment-288525443
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107521182
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm this works for me on the following system with os-prober and grub changes cherry-picked (had to switch to stable since opening the issue):
+> diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
+> @@ -137,9 +137,33 @@ in
+> [...]
+> +        recommended to use the $dbPasswordFile option since that gives you control over
+> +        the security of the password. $dbPasswordFile also takes precedence over $dbPassword.
+> +      '';
+>        example = "wordpress";
+>      };
+> +    dbPasswordFile = mkOption {
+> +      type = types.str;
+> +      default = toString (pkgs.writeTextFile {
 
-- System: 16.09.git.56f5338 (Flounder)
-- Nix version: nix-env (Nix) 1.11.7
-- Nixpkgs version: 16.09.1836.067e66a
+@globin note that wordpress is not mentioned in the manual.
 
-with my Debian and Windows installations being detected, added to grub menus and booting without any issues. I can also try testing against unstable with this pr merged in, just let me know.
+@LnL7 `wordpress.nix` is not a traditional NixOS module and doesn't have a `config` attribute. It should be used as:
 
-Thanks again for working on this!
+```nix
+{ 
+  services.httpd.extraSubservices = [
+    { serviceType = "wordpress";
+      dbName = "...";
+      themes = [];
+      plugins = [];
+    }
+  ];
+}
+```
+
+So there's no need and no place to use `mkDefault`.
