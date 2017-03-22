@@ -1,31 +1,35 @@
-From: "rizary" <rizary@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No Info.plist file in application bundle or no NSPrincipalClass in the Info.plist file on MacOS
-Date: Wed, 22 Mar 2017 16:22:36 +0000
-Message-ID: <24211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Pijul 0.3.3
+Date: Wed, 22 Mar 2017 16:34:40 +0000
+Message-ID: <24212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24211
-X-GitHub-Login: rizary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24212
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Hi, I'm finally able to build and compile my haskell project. But I got the following error:
+###### Motivation for this change
 
-`2017-03-22 21:07:20.683 frontend[79041:2235329] No Info.plist file in application bundle or no NSPrincipalClass in the Info.plist file, exiting`
+New release of pijul, fixes some major bugs.
 
-is there any way to know how to add info.plist to my program? is it in default.nix or else?
+###### Things done
 
-### Steps to reproduce
-
-build using webkitgtk-2.4.11
-
-## Technical details
-
-* System: (MacOs)
-* Nix version: (run `1.11.7`)
-* Nixpkgs version: (17.09pre-git)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24211
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24212
+base-commit: 9e95fb05c5b37fb10d8aa865390fd1a9e52b7175
