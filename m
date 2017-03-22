@@ -1,15 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: 1.15.1 -> 1.16.0, cargo: 1.16.0 -> 1.17.0, bootstrap: 1.14.0 -> 1.15.1
-Date: Wed, 22 Mar 2017 22:14:01 +0000
-Message-ID: <24141.c288556414@nixpkgs.nixlore.dev>
-In-Reply-To: <24141@nixpkgs.nixlore.dev>
-References: <24141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] recoll: 1.21.3 -> 1.23.1
+Date: Wed, 22 Mar 2017 22:15:12 +0000
+Message-ID: <24222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24141#issuecomment-288556414
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24222
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is with `llvm_39`, but I have not looked at it any further yet https://gist.github.com/LnL7/a03d121e7ceabbca7b7d2216aace4be4
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24222
+base-commit: 7accbbd7c6949d647465ff8fc4524a8fb29eeffe
