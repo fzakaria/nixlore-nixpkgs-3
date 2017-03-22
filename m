@@ -1,39 +1,62 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 76/87] qt5.qtwebengine: fix library paths
-Date: Wed, 22 Mar 2017 01:14:05 +0000
-Message-ID: <24192.patch.dec8fb077fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 77/87] mutter: fix on i686-linux
+Date: Wed, 22 Mar 2017 01:14:06 +0000
+Message-ID: <24192.patch.242031a34e27@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/dec8fb077fdc06429c786ffe3cda21a6fdc7ba03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/242031a34e27b626832ee86f884db27266b6c12e
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this it would try to find files in qtbase
-
-Ported to Qt 5.8.
 ---
- .../development/libraries/qt-5/5.8/qtwebengine/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/desktops/gnome-3/3.22/core/mutter/default.nix |  4 ++--
+ pkgs/desktops/gnome-3/3.22/core/mutter/x86.patch   | 13 -------------
+ 2 files changed, 2 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
-index 9d63f848cba8..7b6660bf7668 100644
---- a/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
-@@ -35,6 +35,13 @@ qtSubmodule {
-     # fix default SSL bundle location
-     sed -i -e 's,/cert.pem,/certs/ca-bundle.crt,' src/3rdparty/chromium/third_party/boringssl/src/crypto/x509/x509_def.c
+diff --git a/pkgs/desktops/gnome-3/3.22/core/mutter/default.nix b/pkgs/desktops/gnome-3/3.22/core/mutter/default.nix
+index 9fad1873fbd6..4818d05517ba 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/mutter/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/mutter/default.nix
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+   inherit (import ./src.nix fetchurl) name src;
  
-+    # Fix library paths
-+    sed -i \
-+      -e "s,QLibraryInfo::location(QLibraryInfo::DataPath),QLatin1String(\"$out\"),g" \
-+      -e "s,QLibraryInfo::location(QLibraryInfo::TranslationsPath),QLatin1String(\"$out/translations\"),g" \
-+      -e "s,QLibraryInfo::location(QLibraryInfo::LibraryExecutablesPath),QLatin1String(\"$out/libexec\"),g" \
-+      src/core/web_engine_library_info.cpp
-+
-     configureFlags+="\
-         -plugindir $out/lib/qt5/plugins \
-         -importdir $out/lib/qt5/imports \
+   # fatal error: gio/gunixfdlist.h: No such file or directory
+-  NIX_CFLAGS_COMPILE = "-I${gnome3.glib.dev}/include/gio-unix-2.0";
++  NIX_CFLAGS_COMPILE = "-I${gnome3.glib.dev}/include/gio-unix-2.0 -Wno-error=format -Wno-error=sign-compare";
+ 
+   configureFlags = "--with-x --disable-static --enable-shape --enable-sm --enable-startup-notification --enable-xsync --enable-verbose-mode --with-libcanberra --with-xwayland-path=${xwayland}/bin/Xwayland";
+ 
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   patches = [
+-  #./x86.patch ./math.patch
++    ./x86.patch # ./math.patch
+   ];
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/desktops/gnome-3/3.22/core/mutter/x86.patch b/pkgs/desktops/gnome-3/3.22/core/mutter/x86.patch
+index a997b27540ee..93df1e7f2831 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/mutter/x86.patch
++++ b/pkgs/desktops/gnome-3/3.22/core/mutter/x86.patch
+@@ -18,16 +18,3 @@
+    MetaRectangle unconstrained_rect;
+    MetaRectangle constrained_rect;
+    MetaMoveResizeResultFlags result = 0;
+---- a/src/core/startup-notification.c	2016-06-06 12:13:27.100251933 +0200
+-+++ b/src/core/startup-notification.c	2016-06-06 12:13:42.554956773 +0200
+-@@ -418,7 +418,7 @@
+-   elapsed = ctod->now - timestamp;
+- 
+-   meta_topic (META_DEBUG_STARTUP,
+--              "Sequence used %ld ms vs. %d max: %s\n",
+-+              "Sequence used %" G_GINT64_FORMAT " ms vs. %d max: %s\n",
+-               elapsed, STARTUP_TIMEOUT,
+-               meta_startup_notification_sequence_get_id (sequence));
+- 
+-[?25l[J[J[J[34h[?25h[?1049h[?1h=[1;44r[34l[34h[?25h[23m[24m[0m[H[J[?25l[2;1H[1m[34m~                                                                                              [3;1H~                                                                                              [4;1H~                                                                                              [5;1H~                                                                                              [6;1H~                                                                                              [7;1H~                                                                                              [8;1H~                                                                                              [9;1H~                                                                                              [10;1H~                                                                                              [11;1H~                                                                                              [12;1H~                                                                                              [13;1H~                                                                                              [14;1H~                                                                                              [15;1H~                                                                                              [16;1H~                                                                                              [17;1H~                                                                                              [18;1H~                                                                                              [19;1H~                                                                                              [20;1H~                                                                                              [21;1H~                                                                                              [22;1H~                                                                                              [23;1H~                                                                                              [24;1H~                                                                                              [25;1H~                                                                                              [26;1H~                                                                                              [27;1H~                                                                                              [28;1H~                                                                                              [29;1H~                                                                                              [30;1H~                                                                                              [31;1H~                                                                                              [32;1H~                                                                                              [33;1H~                                                                                              [34;1H~                                                                                              [35;1H~                                                                                              [36;1H~                                                                                              [37;1H~                                                                                              [38;1H~                                                                                              [39;1H~                                                                                              [40;1H~                                                                                              [41;1H~                                                                                              [42;1H~                                                                                              [43;1H~                                                                                              [1;1H[34h[?25h[?25l[0m[44;1HType  :quit<Enter>  to exit Vim[1;1H[34h[?25h[?25l[34h[?25h[?25l[34h[?25h[?25l[34h[?25h[?25l[34h[?25h[?25l[34h[?25h[?25l[34h[?25h[44;1H
+-[?1l>[?1049l
