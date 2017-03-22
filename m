@@ -1,33 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine: 2.1 -> 2.4
-Date: Wed, 22 Mar 2017 00:47:05 +0000
-Message-ID: <24187.c288264557@nixpkgs.nixlore.dev>
-In-Reply-To: <24187@nixpkgs.nixlore.dev>
-References: <24187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tokei: 4.0.0 -> 6.0.0
+Date: Wed, 22 Mar 2017 01:06:50 +0000
+Message-ID: <24190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24187#issuecomment-288264557
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24190
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Basic tests works, but it seems to not find the 32bit libraries of libgl on my 64bit system.
-This probably was already broken before.
+This patch updates the `tokei` package from version 4.0.0 to version
+6.0.0.
 
-```
-libGL error: unable to load driver: i965_dri.so
-libGL error: driver pointer missing
-libGL error: failed to load driver: i965
-libGL error: unable to load driver: i965_dri.so
-libGL error: driver pointer missing
-libGL error: failed to load driver: i965
-libGL error: unable to load driver: swrast_dri.so
-libGL error: failed to load driver: swrast
-X Error of failed request:  BadValue (integer parameter out of range for operation)
-  Major opcode of failed request:  155 (GLX)
-  Minor opcode of failed request:  3 (X_GLXCreateContext)
-  Value in failed request:  0x0
-  Serial number of failed request:  185
-  Current serial number in output stream:  189
-```
+I have tested this change per nixpkgs manual section 11.1 ("Making
+patches").
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24190
+base-commit: 50d77f18acca1342a2934d197c02300ad5005120
