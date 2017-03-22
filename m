@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "3noch" <3noch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pijul 0.3.3
-Date: Wed, 22 Mar 2017 16:46:27 +0000
-Message-ID: <24212.merged.1490201187@nixpkgs.nixlore.dev>
-In-Reply-To: <24212@nixpkgs.nixlore.dev>
-References: <24212@nixpkgs.nixlore.dev>
+Subject: nix-prefetch-url --unpack needs unzip or it fails
+Date: Wed, 22 Mar 2017 16:55:41 +0000
+Message-ID: <24213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24212
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24213
+X-GitHub-Login: 3noch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 017332fb74935a5f22aa1eda82b4b2f706910150.
+```bash
+$ nix-prefetch-url --unpack ...
+downloading ...
+unpacking...
+error: executing 'unzip': No such file or directory
+```
+
+It seems this is an oversight. `unzip` should be installed as a dependency of `nix-prefetch-url` either visibly or invisibly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24213
