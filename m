@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/87] pkgconfig: 0.29 -> 0.29.1
-Date: Wed, 22 Mar 2017 13:52:45 +0000
-Message-ID: <24192.c288404488@nixpkgs.nixlore.dev>
-In-Reply-To: <24192@nixpkgs.nixlore.dev>
-References: <24192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] munin: 2.0.30 -> 2.0.33; for CVE-2017-6188
+Date: Wed, 22 Mar 2017 13:58:18 +0000
+Message-ID: <24182.r28389454@nixpkgs.nixlore.dev>
+In-Reply-To: <24182@nixpkgs.nixlore.dev>
+References: <24182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192#issuecomment-288404488
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24182#pullrequestreview-28389454
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's just due to the switch of target branch (some commits from `staging..master`).
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
