@@ -1,31 +1,38 @@
-From: "Matthew Daiter" <matthew@nomoko.camera>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/87] riak: adding myself as maintainer
-Date: Wed, 22 Mar 2017 01:13:07 +0000
-Message-ID: <24192.patch.2a65244cce53@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/87] ponyc: segfaults on i686
+Date: Wed, 22 Mar 2017 01:13:08 +0000
+Message-ID: <24192.patch.37c31c635d77@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/2a65244cce534b5d853927b6733ec8ebd40da2f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/37c31c635d77c319c151905678983ae12789188e
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nosql/riak/2.2.0.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ponyc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/nosql/riak/2.2.0.nix b/pkgs/servers/nosql/riak/2.2.0.nix
-index 5ad1e9f7a37c..9998d34a2dae 100644
---- a/pkgs/servers/nosql/riak/2.2.0.nix
-+++ b/pkgs/servers/nosql/riak/2.2.0.nix
-@@ -89,7 +89,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index e70fee3605b6..f78eafa68afa 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -79,11 +79,11 @@ stdenv.mkDerivation ( rec {
+   # Stripping breaks linking for ponyc
+   dontStrip = true;
  
-   meta = with lib; {
--    maintainers = with maintainers; [ cstrahan ];
-+    maintainers = with maintainers; [ cstrahan mdaiter ];
-     description = "Dynamo inspired NoSQL DB by Basho";
-     platforms   = [ "x86_64-linux" ];
+-  meta = {
++  meta = with stdenv.lib; {
+     description = "Pony is an Object-oriented, actor-model, capabilities-secure, high performance programming language";
+     homepage = http://www.ponylang.org;
+-    license = stdenv.lib.licenses.bsd2;
+-    maintainers = with stdenv.lib.maintainers; [ doublec kamilchm ];
+-    platforms = stdenv.lib.platforms.unix;
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ doublec kamilchm ];
++    platforms = subtractLists platforms.i686 platforms.unix;
    };
+ })
