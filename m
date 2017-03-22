@@ -1,27 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Wed, 22 Mar 2017 20:41:13 +0000
-Message-ID: <24146.rc107526325@nixpkgs.nixlore.dev>
-In-Reply-To: <24146.rc107480256@nixpkgs.nixlore.dev>
-References: <24146@nixpkgs.nixlore.dev> <24146.rc107480256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] munin: 2.0.30 -> 2.0.33; for CVE-2017-6188
+Date: Wed, 22 Mar 2017 20:41:35 +0000
+Message-ID: <24182.c288532303@nixpkgs.nixlore.dev>
+In-Reply-To: <24182@nixpkgs.nixlore.dev>
+References: <24182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#discussion_r107526325
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24182#issuecomment-288532303
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/wordpress.nix b/nixos/modules/services/web-servers/apache-httpd/wordpress.nix
-> @@ -137,9 +137,33 @@ in
-> [...]
-> +        recommended to use the $dbPasswordFile option since that gives you control over
-> +        the security of the password. $dbPasswordFile also takes precedence over $dbPassword.
-> +      '';
->        example = "wordpress";
->      };
-> +    dbPasswordFile = mkOption {
-> +      type = types.str;
-> +      default = toString (pkgs.writeTextFile {
-
-I see 😕. https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/web-servers/apache-httpd/per-server-options.nix#L145
+@Mic92: Building my system on release-17.03 now. (First backporting to release-17.03, then 16.09)
