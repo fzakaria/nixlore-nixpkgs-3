@@ -1,24 +1,34 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No Info.plist file in application bundle or no NSPrincipalClass in the Info.plist file on MacOS
-Date: Wed, 22 Mar 2017 22:55:43 +0000
-Message-ID: <24211.c288565134@nixpkgs.nixlore.dev>
-In-Reply-To: <24211@nixpkgs.nixlore.dev>
-References: <24211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitcoin: 0.13.1 -> 0.14.0
+Date: Wed, 22 Mar 2017 23:08:31 +0000
+Message-ID: <24226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24211#issuecomment-288565134
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24226
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're going to have to create an [app](https://en.wikipedia.org/wiki/Bundle_(macOS)) [bundle](https://developer.apple.com/library/content/documentation/CoreFoundation/Conceptual/CFBundles/BundleTypes/BundleTypes.html#//apple_ref/doc/uid/10000123i-CH101-SW1). The basic structure is:
-```
-MyApp.app/
-   Contents/
-      Info.plist
-      MacOS/
-        <binary here>
-      Resources/
-```
-Info.plist is tricky, but you can find some examples looking in /Applications/. Here is the source from [Emacs](https://bitbucket.org/mituharu/emacs-mac/src/2c7094c3affa620011b762a7f93268fdf8a7f75e/mac/templates/Info.plist.in?at=master&fileviewer=file-view-default).
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24226
+base-commit: 3878242ed0984b546ef5d23fe5f7fa224d691b2a
