@@ -1,48 +1,36 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/87] python.pkgs.sockjs-tornado: init at 1.0.3
-Date: Wed, 22 Mar 2017 01:13:39 +0000
-Message-ID: <24192.patch.c7ee41bc136b@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/87] python.pkgs.websocket_client: 0.32.0 -> 0.40.0
+Date: Wed, 22 Mar 2017 01:13:40 +0000
+Message-ID: <24192.patch.6f884349e642@nixpkgs.nixlore.dev>
 In-Reply-To: <24192@nixpkgs.nixlore.dev>
 References: <24192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/c7ee41bc136bcb403b7699f7d2f3b6586951122c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24192/commits/6f884349e64220a5080e595c624a900b40252396
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index dac72011054d..168355d7c823 100644
+index 168355d7c823..d1d2a3983007 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -24609,6 +24609,25 @@ in {
+@@ -28477,11 +28477,11 @@ EOF
+ 
+ 
+   websocket_client = buildPythonPackage rec {
+-    name = "websocket_client-0.32.0";
++    name = "websocket_client-0.40.0";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/w/websocket-client/${name}.tar.gz";
+-      sha256 = "cb3ab95617ed2098d24723e3ad04ed06c4fde661400b96daa1859af965bfe040";
++      sha256 = "1yz67wdjijrvwpx0a0f6wdfy8ajsvr9xbj5514ld452fqnh19b20";
      };
-   };
  
-+  sockjs-tornado = buildPythonPackage rec {
-+    name = "sockjs-tornado-${version}";
-+    version = "1.0.3";
-+
-+    src = pkgs.fetchurl {
-+      url = "mirror://pypi/s/sockjs-tornado/${name}.tar.gz";
-+      sha256 = "16cff40nniqsyvda1pb2j3b4zwmrw7y2g1vqq78lp20xpmhnwwkd";
-+    };
-+
-+    propagatedBuildInputs = with self; [ tornado ];
-+
-+    meta = {
-+      homepage = "http://github.com/mrjoes/sockjs-tornado/";
-+      description = "SockJS python server implementation on top of Tornado framework";
-+      license = licenses.mit;
-+      maintainers = with maintainers; [ abbradar ];
-+    };
-+  };
-+
-   sorl_thumbnail = buildPythonPackage rec {
-     name = "sorl-thumbnail-11.12";
- 
+     propagatedBuildInputs = with self; [ six backports_ssl_match_hostname unittest2 argparse ];
