@@ -1,15 +1,30 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git, curl, openssl: Refactor $NIX_SSL_CERT_FILE handling
-Date: Wed, 22 Mar 2017 11:58:53 +0000
-Message-ID: <24203.c288377398@nixpkgs.nixlore.dev>
-In-Reply-To: <24203@nixpkgs.nixlore.dev>
-References: <24203@nixpkgs.nixlore.dev>
+Subject: golly: not drawing center area
+Date: Wed, 22 Mar 2017 12:00:55 +0000
+Message-ID: <24204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24203#issuecomment-288377398
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24204
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @shlevy
+## Issue description
+
+I can run golly just fine, it seems to compute, but it doesn't draw the playing field (center area) at all.
+
+
+### Steps to reproduce
+1. `nix-shell -p golly --run golly`
+2. center area not redrawn
+
+
+## Technical details
+
+* System: 17.09pre-git
+* Nix version: 1.11.7
+* Nixpkgs version: 17.09pre102667.2839b10
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24204
