@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt58: enable darwin compatibility
-Date: Wed, 22 Mar 2017 15:32:30 +0000
-Message-ID: <24139.c288437199@nixpkgs.nixlore.dev>
-In-Reply-To: <24139@nixpkgs.nixlore.dev>
-References: <24139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octave: fix on darwin
+Date: Wed, 22 Mar 2017 15:36:01 +0000
+Message-ID: <24207.merged.1490196961@nixpkgs.nixlore.dev>
+In-Reply-To: <24207@nixpkgs.nixlore.dev>
+References: <24207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24139#issuecomment-288437199
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24207
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fyi, qt 5.8 does not build with system-libpng anymore, further info [QT-Wiki](https://wiki.qt.io/Third_Party_In_Qt)
+Merged into master as ec2c337ec5c22b68154e3c0b5e8cbd297af32928.
