@@ -1,20 +1,34 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] galculator: 2.1.3 -> 2.1.4
-Date: Thu, 23 Mar 2017 01:25:32 +0000
-Message-ID: <24230.r28551257@nixpkgs.nixlore.dev>
-In-Reply-To: <24230@nixpkgs.nixlore.dev>
-References: <24230@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] get_iplayer: 2.97 -> 2.99
+Date: Thu, 23 Mar 2017 01:28:18 +0000
+Message-ID: <24231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24230#pullrequestreview-28551257
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24231
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update
 
-I have tested a little, and it os running OK here!
-If no one opposes, I will merge tomorrow at night.
+###### Things done
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24231
+base-commit: 94ab4932aee749da8b4045f3611886af88de924d
