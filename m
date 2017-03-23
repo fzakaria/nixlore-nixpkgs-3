@@ -1,27 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added fetchRepoProject
-Date: Thu, 23 Mar 2017 06:13:39 +0000
-Message-ID: <24239.rc107594612@nixpkgs.nixlore.dev>
-In-Reply-To: <24239.rc107591118@nixpkgs.nixlore.dev>
-References: <24239@nixpkgs.nixlore.dev> <24239.rc107591118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] get_iplayer: 2.97 -> 2.99
+Date: Thu, 23 Mar 2017 06:20:10 +0000
+Message-ID: <24231.merged.1490250010@nixpkgs.nixlore.dev>
+In-Reply-To: <24231@nixpkgs.nixlore.dev>
+References: <24231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107594612
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24231
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgitrepo/default.nix b/pkgs/build-support/fetchgitrepo/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  mkdir ./.repo/local_manifests
-> +  for local_manifest in ${concatMapStringsSep " " (x: "${x}") localManifests}
-> +  do
-> +    cp $local_manifest ./.repo/local_manifests/$(stripHash $local_manifest; echo $strippedName)
-> +  done
-> +
-> +  export HOME=.repo
-> +  repo init --manifest-url=${manifest} --manifest-branch=${rev} --depth=1 --no-clone-bundle''
-
-I think repo supports floating branch refs too, so that's a risk...
+Merged into master as e77d1aaca2326aa5e47f0d16b590b3c1162e6c19.
