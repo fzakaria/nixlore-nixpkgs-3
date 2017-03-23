@@ -1,15 +1,26 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darwin: cleanup obsolete sdks
-Date: Thu, 23 Mar 2017 21:19:16 +0000
-Message-ID: <24252.c288863437@nixpkgs.nixlore.dev>
-In-Reply-To: <24252@nixpkgs.nixlore.dev>
-References: <24252@nixpkgs.nixlore.dev>
+Subject: Re: update-locatedb service is not processing /nix/store
+Date: Thu, 23 Mar 2017 21:23:36 +0000
+Message-ID: <24249.c288864494@nixpkgs.nixlore.dev>
+In-Reply-To: <24249@nixpkgs.nixlore.dev>
+References: <24249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24252#issuecomment-288863437
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24249#issuecomment-288864494
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If nothing is using these, then a thousand 👍
+I think this is by design. From "man configuration.nix":
+
+```
+services.locate.includeStore
+           Whether to include /nix/store in the locate database.
+
+           Type: boolean
+
+           Default: false
+```
+
+If you think that is the wrong default, please open a PR.
