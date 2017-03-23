@@ -1,35 +1,17 @@
-From: "mwasilew2" <mwasilew2@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: running updatedb on the cli tries to write to /nix/store which is a read-only file system
-Date: Thu, 23 Mar 2017 20:50:55 +0000
-Message-ID: <24250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atanks: 6.2 -> 6.5
+Date: Thu, 23 Mar 2017 20:53:31 +0000
+Message-ID: <24247.c288856553@nixpkgs.nixlore.dev>
+In-Reply-To: <24247@nixpkgs.nixlore.dev>
+References: <24247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24250
-X-GitHub-Login: mwasilew2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24247#issuecomment-288856553
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Rebased into master in a4d285616dac3147529dac22fadc515435cd7e49. I also added a commit to remove the unnecessary patch phase as per @ndowens comment.
 
-updatedb tries to write to /nix/store which is a read-only file system:
-`/nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/var/locatedb.n: Read-only file system`
-
-this path comes from updatedb shell script: `/nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/updatedb`
-which was modified in nix (this line is different in the gnu sources):
-186: ${LOCATE_DB=/nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/var/locatedb}
-
-
-### Steps to reproduce
-
-run as root or normal user in a login shell: `updatedb`
-
-
-## Technical details
-
-* System: VERSION="16.09.1836.067e66a (Flounder)"
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: "16.09.1836.067e66a"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24250
+Many thanks to the both of you!
