@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmod: 23 -> 24 and update kmod-blacklist-ubuntu to zesty
-Date: Thu, 23 Mar 2017 09:49:02 +0000
-Message-ID: <23890.c288667734@nixpkgs.nixlore.dev>
-In-Reply-To: <23890@nixpkgs.nixlore.dev>
-References: <23890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
+Date: Thu, 23 Mar 2017 11:32:12 +0000
+Message-ID: <24002.c288691248@nixpkgs.nixlore.dev>
+In-Reply-To: <24002@nixpkgs.nixlore.dev>
+References: <24002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23890#issuecomment-288667734
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#issuecomment-288691248
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, I've completely forgotten 9f7d7adb052cee.
+@Mic92, that is by design -- the program assumes this location and breaks when it is located elsewhere.
