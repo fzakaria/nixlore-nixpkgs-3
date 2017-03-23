@@ -1,13 +1,13 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added fetchRepoProject
-Date: Thu, 23 Mar 2017 05:53:19 +0000
-Message-ID: <24239.rc107592467@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2017 06:13:39 +0000
+Message-ID: <24239.rc107594612@nixpkgs.nixlore.dev>
 In-Reply-To: <24239.rc107591118@nixpkgs.nixlore.dev>
 References: <24239@nixpkgs.nixlore.dev> <24239.rc107591118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107592467
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107594612
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  export HOME=.repo
 > +  repo init --manifest-url=${manifest} --manifest-branch=${rev} --depth=1 --no-clone-bundle''
 
-Yep (or at least, they're supposed to)
+I think repo supports floating branch refs too, so that's a risk...
