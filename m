@@ -1,34 +1,34 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux: build with initrd support by default
-Date: Thu, 23 Mar 2017 00:16:42 +0000
-Message-ID: <24229.patch.24cfebd9fa0b@nixpkgs.nixlore.dev>
-In-Reply-To: <24229@nixpkgs.nixlore.dev>
-References: <24229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] galculator: 2.1.3 -> 2.1.4
+Date: Thu, 23 Mar 2017 00:39:09 +0000
+Message-ID: <24230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24229/commits/24cfebd9fa0be7794f501271ecf7a9219c933048
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24230
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't require initrd in some cases but still most boot sequences including ARM use it.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 09e4d9e1ecdc..39c19ceeff7d 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -100,6 +100,10 @@ with stdenv.lib;
-   # Disable some expensive (?) features.
-   PM_TRACE_RTC n
- 
-+  # Enable initrd support.
-+  BLK_DEV_RAM y
-+  BLK_DEV_INITRD y
-+
-   # Enable various subsystems.
-   ACCESSIBILITY y # Accessibility support
-   AUXDISPLAY y # Auxiliary Display support
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24230
+base-commit: 94ab4932aee749da8b4045f3611886af88de924d
