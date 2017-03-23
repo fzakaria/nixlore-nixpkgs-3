@@ -1,15 +1,15 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unclutter-xfixes does not work on boot
-Date: Tue, 21 Mar 2017 21:34:29 +0000
-Message-ID: <23491.c288226230@nixpkgs.nixlore.dev>
-In-Reply-To: <23491@nixpkgs.nixlore.dev>
-References: <23491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] doc: Add rust documentation
+Date: Thu, 23 Mar 2017 11:01:12 +0000
+Message-ID: <23510.c288684748@nixpkgs.nixlore.dev>
+In-Reply-To: <23510@nixpkgs.nixlore.dev>
+References: <23510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23491#issuecomment-288226230
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23510#issuecomment-288684748
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's good to know. Thanks.
+yes
