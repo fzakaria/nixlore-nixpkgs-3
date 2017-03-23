@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gkrellm: 2.3.5 -> 2.3.10
-Date: Thu, 23 Mar 2017 01:36:49 +0000
-Message-ID: <24232.c288591425@nixpkgs.nixlore.dev>
-In-Reply-To: <24232@nixpkgs.nixlore.dev>
-References: <24232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpa: 0.9.9 -> 0.9.10
+Date: Thu, 23 Mar 2017 01:45:41 +0000
+Message-ID: <24233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24232#issuecomment-288591425
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24233
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aske, @matthewbauer and @fpletz to be potential reviewers.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24233
+base-commit: 94ab4932aee749da8b4045f3611886af88de924d
