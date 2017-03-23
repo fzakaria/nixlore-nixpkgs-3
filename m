@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-container tool is broken if $NIXOS_CONFIG environment variable is set
-Date: Wed, 22 Mar 2017 14:16:42 +0000
-Message-ID: <22948.closed.1490192202@nixpkgs.nixlore.dev>
-In-Reply-To: <22948@nixpkgs.nixlore.dev>
-References: <22948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bundlerEnv: add platforms + support `gemspec`
+Date: Thu, 23 Mar 2017 15:50:12 +0000
+Message-ID: <23000.rc107706468@nixpkgs.nixlore.dev>
+In-Reply-To: <23000.rc101925457@nixpkgs.nixlore.dev>
+References: <23000@nixpkgs.nixlore.dev> <23000.rc101925457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22948
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23000#discussion_r107706468
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+> @@ -67,25 +76,54 @@ let
+> [...]
+> +    cp ${gemfile'} $out/Gemfile || ls -l $out/Gemfile
+> +    cp ${lockfile'} $out/Gemfile.lock || ls -l $out/Gemfile.lock
+>    '';
+>  
+>    envPaths = lib.attrValues gems ++ lib.optional (!hasBundler) bundler;
+>  
+> -  binPaths = if mainGem != null then [ mainGem ] else envPaths;
+> +  binPaths = if mainGem != null then [ mainGem ] ++ envPaths else envPaths;
+
+As I understand this better: why would we add any executable apart from the main gem's? If I were foolish enough to `nix-env -i` a library gem whose Gemfile brought in Rake or RSpec, we'd have the same problem, right?
