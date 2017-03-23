@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to upgrade packages on ubuntu 16.04
-Date: Thu, 23 Mar 2017 10:31:52 +0000
-Message-ID: <24242.c288678031@nixpkgs.nixlore.dev>
-In-Reply-To: <24242@nixpkgs.nixlore.dev>
-References: <24242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added fetchRepoProject
+Date: Thu, 23 Mar 2017 10:47:58 +0000
+Message-ID: <24239.rc107637054@nixpkgs.nixlore.dev>
+In-Reply-To: <24239@nixpkgs.nixlore.dev>
+References: <24239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24242#issuecomment-288678031
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107637054
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is triggered by you setting `allowBroken = true` &ndash; bad `meta.platforms` is one way for packages to be considered broken.
+> diff --git a/pkgs/build-support/fetchgitrepo/default.nix b/pkgs/build-support/fetchgitrepo/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +localManifests ? [] }:
+> +
+> +assert repoRepoRev != "" -> repoRepoURL != "";
+> +
+> +stdenv.mkDerivation {
+> +  inherit name cacert;
+> +  buildCommand = with stdenv.lib; ''
+> +  mkdir ./.repo
 
-Our "macport" version of emacs has name `emacs` and version `25.1-mac-6.1`, and that's a rather fragile setup by itself.  /cc maintainer @jwiegley.  Suggestion: if regular emacs doesn't make sense on Darwin, re-use the same attribute; otherwise use a different name, e.g. `emacs-mac`.
+Indentation is wrong here.
