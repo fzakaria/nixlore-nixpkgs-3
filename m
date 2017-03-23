@@ -1,17 +1,32 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "mythmon" <mythmon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.18.1 -> 0.19
-Date: Thu, 23 Mar 2017 17:12:49 +0000
-Message-ID: <24238.r28718437@nixpkgs.nixlore.dev>
-In-Reply-To: <24238@nixpkgs.nixlore.dev>
-References: <24238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade mercrial and tortoisehg to 4.1.1
+Date: Thu, 23 Mar 2017 17:26:17 +0000
+Message-ID: <24244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24238#pullrequestreview-28718437
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24244
+X-GitHub-Login: mythmon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+To have a more up-to-date version of mercurial.
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24244
+base-commit: c2b9b8031f302d936ed798c716eecd01ae270f8b
