@@ -1,15 +1,16 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "sergei-mironov" <sergei-mironov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdiff3 lacks icons/themes
-Date: Thu, 23 Mar 2017 16:42:24 +0000
-Message-ID: <18655.c288782181@nixpkgs.nixlore.dev>
-In-Reply-To: <18655@nixpkgs.nixlore.dev>
-References: <18655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders.nix: add writeShellScriptBin builder
+Date: Thu, 23 Mar 2017 17:00:16 +0000
+Message-ID: <19050.c288788124@nixpkgs.nixlore.dev>
+In-Reply-To: <19050@nixpkgs.nixlore.dev>
+References: <19050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18655#issuecomment-288782181
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19050#issuecomment-288788124
+X-GitHub-Login: sergei-mironov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ever since i enabled plasma5 this works out, so i think there are system path elements missing for kdiff3 on its own
+OK.
+Travis build log looks unrelated to the patch. Should I do anything more on this topic before the merge?
