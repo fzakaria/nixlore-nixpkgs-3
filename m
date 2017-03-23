@@ -1,27 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added fetchRepoProject
-Date: Thu, 23 Mar 2017 07:02:25 +0000
-Message-ID: <24239.rc107599424@nixpkgs.nixlore.dev>
-In-Reply-To: <24239.rc107591118@nixpkgs.nixlore.dev>
-References: <24239@nixpkgs.nixlore.dev> <24239.rc107591118@nixpkgs.nixlore.dev>
+Subject: plasma tests are broken
+Date: Thu, 23 Mar 2017 07:45:13 +0000
+Message-ID: <24240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107599424
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24240
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgitrepo/default.nix b/pkgs/build-support/fetchgitrepo/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  mkdir ./.repo/local_manifests
-> +  for local_manifest in ${concatMapStringsSep " " (x: "${x}") localManifests}
-> +  do
-> +    cp $local_manifest ./.repo/local_manifests/$(stripHash $local_manifest; echo $strippedName)
-> +  done
-> +
-> +  export HOME=.repo
-> +  repo init --manifest-url=${manifest} --manifest-branch=${rev} --depth=1 --no-clone-bundle''
+- Last success on March 11, but we have about a week without evaluation after that http://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.plasma5.x86_64-linux (i686 looks the same)
+- Example log: http://hydra.nixos.org/build/50047287/nixlog/20/raw (newer ones look the same locally but Hydra doesn't show logs anymore for some reason)
+- Note that latest nixos-unstable is ~17 days old ATM.  All other tests seem fine now (or were during the last 24h).
 
-probably this could be decided from case to case. But a fair warning would helpful.
+/cc @ttuegel, just in case.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24240
