@@ -1,17 +1,17 @@
 From: "rlupton20" <rlupton20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Document embedding Emacs configuration inside of an emacsWithPackages
-Date: Thu, 23 Mar 2017 22:18:43 +0000
-Message-ID: <24243.c288877774@nixpkgs.nixlore.dev>
-In-Reply-To: <24243@nixpkgs.nixlore.dev>
-References: <24243@nixpkgs.nixlore.dev>
+Subject: Re: running updatedb on the cli tries to write to /nix/store which is a read-only file system
+Date: Thu, 23 Mar 2017 22:23:44 +0000
+Message-ID: <24250.c288878833@nixpkgs.nixlore.dev>
+In-Reply-To: <24250@nixpkgs.nixlore.dev>
+References: <24250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24243#issuecomment-288877774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24250#issuecomment-288878833
 X-GitHub-Login: rlupton20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agree - I have a completely different way to do this, which I'm not sure is particularly nice. I chuck my `.emacs` into `site-start.el`...
+Reproduces on my system - taking a look.
 
-Could probably write a nice wrapper for this kind of thing to make it cleaner.
+`locate` is quite a basic tool, so it would be good to get this working. Looking to aid investigation.
