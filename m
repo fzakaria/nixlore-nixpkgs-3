@@ -1,19 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm fails to start on 17.03, master
-Date: Thu, 23 Mar 2017 23:41:40 +0000
-Message-ID: <24246.c288893133@nixpkgs.nixlore.dev>
-In-Reply-To: <24246@nixpkgs.nixlore.dev>
-References: <24246@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox VMs unable to open Pulseaudio device
+Date: Thu, 23 Mar 2017 23:48:13 +0000
+Message-ID: <24259.c288894112@nixpkgs.nixlore.dev>
+In-Reply-To: <24259@nixpkgs.nixlore.dev>
+References: <24259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24246#issuecomment-288893133
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24259#issuecomment-288894112
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ttuegel it should complete on c458d7cf94ebe181665511a7daaa3cb337a04bc4, does it not?
-
-On current master/17.03 it does not complete, I didn't make it fail particularly gracefully -- it'll just look forever for SDDM to start (which it doesn't due to the QtQuick errors).
-
-If you've fixed those errors, it's possible the OCR isn't matching the theme used on newer nixpkgs.  You can check this by [running the test manually](https://nixos.org/nixos/manual/#sec-running-nixos-tests).
+Nevertheless:
+```
+nix-store --query --references /nix/store/c6fl86dss384rrppcv3rn5rnq6kf86nr-virtualbox-5.1.14 | grep pulse
+/nix/store/z8xq71fmsdam7ffnrr7fvwawbih9pdvi-libpulseaudio-10.0
+```
