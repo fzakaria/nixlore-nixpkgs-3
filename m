@@ -1,53 +1,56 @@
 From: "regnat" <rg@regnat.ovh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ocamlPackages.higlo: init at 0.6
-Date: Thu, 23 Mar 2017 09:02:20 +0000
-Message-ID: <24241.patch.06fbf60dfdec@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] stog: init at 0.17.0
+Date: Thu, 23 Mar 2017 09:02:21 +0000
+Message-ID: <24241.patch.48bc2f8eb45d@nixpkgs.nixlore.dev>
 In-Reply-To: <24241@nixpkgs.nixlore.dev>
 References: <24241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24241/commits/06fbf60dfdecfa6e924b45bd824956b93496a3e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24241/commits/48bc2f8eb45d115fb6bc02248c70fd4ed688c248
 X-GitHub-Login: thufschmitt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/higlo/default.nix           | 29 +++++++++++++++++++
- .../ocaml-modules/higlo/install.patch         | 14 +++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 3 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/higlo/default.nix
- create mode 100644 pkgs/development/ocaml-modules/higlo/install.patch
+ pkgs/applications/misc/stog/default.nix   | 31 +++++++++++++++++++++++
+ pkgs/applications/misc/stog/install.patch | 18 +++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ pkgs/top-level/ocaml-packages.nix         |  2 ++
+ 4 files changed, 53 insertions(+)
+ create mode 100644 pkgs/applications/misc/stog/default.nix
+ create mode 100644 pkgs/applications/misc/stog/install.patch
 
-diff --git a/pkgs/development/ocaml-modules/higlo/default.nix b/pkgs/development/ocaml-modules/higlo/default.nix
+diff --git a/pkgs/applications/misc/stog/default.nix b/pkgs/applications/misc/stog/default.nix
 new file mode 100644
-index 000000000000..1e3a9713406b
+index 000000000000..fa160c51fe23
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/higlo/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, fetchFromGitHub, ocaml, findlib, xtmpl, ulex }:
++++ b/pkgs/applications/misc/stog/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchFromGitHub, ocaml, findlib, ocf, ptime,
++  uutf, uri, ppx_blob, xtmpl, ocaml_lwt, higlo, camlp4, omd
++}:
 +
 +stdenv.mkDerivation rec {
-+  name = "higlo-${version}";
-+  version = "0.6";
++  name = "stog-${version}";
++  version = "0.17.0";
 +  src = fetchFromGitHub {
 +    owner = "zoggy";
-+    repo = "higlo";
++    repo = "stog";
 +    rev = "release-${version}";
-+    sha256 = "0m0qyk2ydivai54502s45sdw9w4xr0j3jpwyc4vqk62a7iz9ihxh";
++    sha256 = "06fnl3im0rycn05w39adfmm7w4s8l3jrj43h8f8h3b56grh21x0d";
 +  };
 +
-+  buildInputs = [ ocaml findlib ];
-+  propagatedBuildInputs = [ xtmpl ulex ];
++  buildInputs = [ ocaml camlp4 uutf ];
++  propagatedBuildInputs = [ findlib omd ppx_blob ocf ptime uri xtmpl ocaml_lwt higlo ];
 +
 +  createFindlibDestdir = true;
 +
-+  patches = ./install.patch;
++  patches = [ ./install.patch ];
 +
 +  meta = with stdenv.lib; {
-+    description = "OCaml library for syntax highlighting";
-+    homepage = "https://zoggy.github.io/higlo/";
++    description = "XML documents and web site compiler";
++    homepage = "https://zoggy.github.io/stog/";
 +    license = licenses.lgpl3;
 +    platforms = ocaml.meta.platforms or [];
 +    maintainers = with maintainers; [ regnat ];
@@ -55,36 +58,53 @@ index 000000000000..1e3a9713406b
 +}
 +
 +
-diff --git a/pkgs/development/ocaml-modules/higlo/install.patch b/pkgs/development/ocaml-modules/higlo/install.patch
+diff --git a/pkgs/applications/misc/stog/install.patch b/pkgs/applications/misc/stog/install.patch
 new file mode 100644
-index 000000000000..bbdaace293bf
+index 000000000000..a2407d3079f5
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/higlo/install.patch
-@@ -0,0 +1,14 @@
-+diff --git a/Makefile b/Makefile
-+index b8c2e01..fcd07ed 100644
-+--- a/Makefile
-++++ b/Makefile
-+@@ -149,7 +149,8 @@ webdoc:
-+ install: install-lib install-bin
++++ b/pkgs/applications/misc/stog/install.patch
+@@ -0,0 +1,18 @@
++diff --git a/src/Makefile b/src/Makefile
++index 736dd037..79a85b9c 100644
++--- a/src/Makefile
+++++ b/src/Makefile
++@@ -431,11 +431,12 @@ install-lib:
++ install-share:
 + 
 + install-bin:
-+-	$(CP) $(HIGLO) $(HIGLO_BYTE) $(MK_HIGLO) `dirname \`which ocamlfind\``/
-++	mkdir -p $(out)/bin
-++	$(CP) $(HIGLO) $(HIGLO_BYTE) $(MK_HIGLO) $(out)/bin
+++	mkdir $(out)/bin
++ 	$(CP) $(MAIN) $(MAIN_BYTE) $(TMPL) $(TMPL_BYTE) \
++ 		$(SERVER) $(SERVER_BYTE) $(OCAML_SESSION) \
++ 	  $(MK_STOG) $(MK_STOG_BYTE) $(MK_STOG_OCAML) \
++ 	  $(LATEX2STOG) $(LATEX2STOG_BYTE) \
++-		`dirname \`which $(OCAMLC)\``/
+++	  $(out)/bin
 + 
-+ install-lib: higlo.cmo higlo.cmx higlo.cmxs $(HIGLO) $(HIGLO_BYTE)
-+ 	ocamlfind install higlo META LICENSE \
++ uninstall: uninstall-lib uninstall-share uninstall-bin
++ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e086fd0b153e..80b4832589cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15543,6 +15543,8 @@ with pkgs;
+ 
+   stalonetray = callPackage ../applications/window-managers/stalonetray {};
+ 
++  inherit (ocamlPackages_4_03) stog;
++
+   stp = callPackage ../applications/science/logic/stp {};
+ 
+   stumpwm = callPackage ../applications/window-managers/stumpwm {
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 92fed3543a0b..b7ac009ceb35 100644
+index b7ac009ceb35..b1932bb5692c 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -208,6 +208,8 @@ let
+@@ -520,6 +520,8 @@ let
  
-     herelib = callPackage ../development/ocaml-modules/herelib { };
+     sqlite3EZ = callPackage ../development/ocaml-modules/sqlite3EZ { };
  
-+    higlo = callPackage ../development/ocaml-modules/higlo { };
++    stog = callPackage ../applications/misc/stog { };
 +
-     io-page = callPackage ../development/ocaml-modules/io-page { };
+     stringext = callPackage ../development/ocaml-modules/stringext { };
  
-     ipaddr_p4 = callPackage ../development/ocaml-modules/ipaddr/2.6.1.nix { };
+     topkg = callPackage ../development/ocaml-modules/topkg { };
