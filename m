@@ -1,15 +1,24 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Strange issue with multiple outputs on gfortran (and maybe others?) in Darwin
-Date: Thu, 23 Mar 2017 18:21:27 +0000
-Message-ID: <24197.c288815714@nixpkgs.nixlore.dev>
-In-Reply-To: <24197@nixpkgs.nixlore.dev>
-References: <24197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stog: init at 0.17.0
+Date: Thu, 23 Mar 2017 18:54:48 +0000
+Message-ID: <24241.rc107755101@nixpkgs.nixlore.dev>
+In-Reply-To: <24241.patch.48bc2f8eb45d@nixpkgs.nixlore.dev>
+References: <24241@nixpkgs.nixlore.dev> <24241.patch.48bc2f8eb45d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24197#issuecomment-288815714
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24241#discussion_r107755101
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I see, that's a bit awkward 😦
+> diff --git a/pkgs/applications/misc/stog/default.nix b/pkgs/applications/misc/stog/default.nix
+> @@ -0,0 +1,31 @@
+> +{ stdenv, fetchFromGitHub, ocaml, findlib, ocf, ptime,
+> +  uutf, uri, ppx_blob, xtmpl, ocaml_lwt, higlo, camlp4, omd
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "stog${version}";
+
+You may want to add a dash ‘-’ between `stog` and its version.
