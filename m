@@ -1,43 +1,64 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Build all kernel modules for ARM and Aarch64
-Date: Thu, 23 Mar 2017 00:16:39 +0000
-Message-ID: <24229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] linux: add kernelPreferBuiltin platform option
+Date: Thu, 23 Mar 2017 00:16:40 +0000
+Message-ID: <24229.patch.c7131c101e10@nixpkgs.nixlore.dev>
+In-Reply-To: <24229@nixpkgs.nixlore.dev>
+References: <24229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24229/commits/c7131c101e107bf45d92de9a42ffc3a2007b1848
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make all kernel modules available for ARM. This includes iptables, accounting (iotop), USB drivers and much more which was absent before.
-
-Also enable initrd in kernel by default (some configurations disable it while we rely on it for most boot sequences excluding containers).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows to use kernelAutoModules but still compile in any options that are set so in template config.
+It's helpful for ARM and maybe other platforms where defaul configurations are useful because they compile in
+modules that we and udev cannot autodetect now.
 ---
+ pkgs/os-specific/linux/kernel/generate-config.pl | 3 ++-
+ pkgs/os-specific/linux/kernel/generic.nix        | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
 
-My first approach was to just enable `kernelAutoModules`. However it turned out that a lot of modules is unknown to udev and it's a huge pain to get a board working. You need to figure out manually which storage (MMC in my case) modules you need, how to get USB working, LEDs etc. This would hugely degrade our multiplatformeness if done now.
-
-Therefore I did something else -- we can now specify that we want all options compiled as modules in a kernel, but if a template config (`armv7_multiplatform_defconfig`, for example) specifies that something should be compiled it it would be left as is. This gives us the best of both worlds.
-
-While I have tested this on an ARMv7 board I have _not_ tested it on Aarch44. I expect that since all modules now available it's not needed to compile in network adapter drivers for ThunderX -- but this should be tested.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24229
-base-commit: 94ab4932aee749da8b4045f3611886af88de924d
+diff --git a/pkgs/os-specific/linux/kernel/generate-config.pl b/pkgs/os-specific/linux/kernel/generate-config.pl
+index 5574cc937af7..5bce3af94293 100644
+--- a/pkgs/os-specific/linux/kernel/generate-config.pl
++++ b/pkgs/os-specific/linux/kernel/generate-config.pl
+@@ -17,6 +17,7 @@ my $wd = getcwd;
+ 
+ my $debug = $ENV{'DEBUG'};
+ my $autoModules = $ENV{'AUTO_MODULES'};
++my $preferBuiltin = $ENV{'PREFER_BUILTIN'};
+     
+ $SIG{PIPE} = 'IGNORE';
+ 
+@@ -73,7 +74,7 @@ sub runConfig {
+                 my $question = $1; my $name = $2; my $alts = $3;
+                 my $answer = "";
+                 # Build everything as a module if possible.
+-                $answer = "m" if $autoModules && $alts =~ /\/m/;
++                $answer = "m" if $autoModules && $alts =~ /\/m/ && !($preferBuiltin && $alts =~ /Y/);
+                 $answer = $answers{$name} if defined $answers{$name};
+                 print STDERR "QUESTION: $question, NAME: $name, ALTS: $alts, ANSWER: $answer\n" if $debug;
+                 print OUT "$answer\n";
+diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+index af14434b08f2..16b35e9aa3e2 100644
+--- a/pkgs/os-specific/linux/kernel/generic.nix
++++ b/pkgs/os-specific/linux/kernel/generic.nix
+@@ -55,6 +55,7 @@ let
+     kernelBaseConfig = stdenv.platform.kernelBaseConfig;
+     kernelTarget = stdenv.platform.kernelTarget;
+     autoModules = stdenv.platform.kernelAutoModules;
++    preferBuiltin = stdenv.platform.kernelPreferBuiltin or false;
+     arch = stdenv.platform.kernelArch;
+ 
+     crossAttrs = let
+@@ -92,7 +93,7 @@ let
+       echo "generating kernel configuration..."
+       echo "$kernelConfig" > kernel-config
+       DEBUG=1 ARCH=$arch KERNEL_CONFIG=kernel-config AUTO_MODULES=$autoModules \
+-           SRC=../$sourceRoot perl -w $generateConfig
++           PREFER_BUILTIN=$preferBuiltin SRC=../$sourceRoot perl -w $generateConfig
+     '';
+ 
+     installPhase = "mv .config $out";
