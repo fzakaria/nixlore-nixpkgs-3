@@ -1,29 +1,66 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "mwasilew2" <mwasilew2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitrokey-app: 0.5.1 -> 0.6.3
-Date: Thu, 23 Mar 2017 20:41:42 +0000
-Message-ID: <24219.rc107778279@nixpkgs.nixlore.dev>
-In-Reply-To: <24219.rc107539246@nixpkgs.nixlore.dev>
-References: <24219@nixpkgs.nixlore.dev> <24219.rc107539246@nixpkgs.nixlore.dev>
+Subject: update-locatedb service is not processing /nix/store
+Date: Thu, 23 Mar 2017 20:42:44 +0000
+Message-ID: <24249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219#discussion_r107778279
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24249
+X-GitHub-Login: mwasilew2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/nitrokey-app/default.nix b/pkgs/tools/security/nitrokey-app/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->      owner = "Nitrokey";
->      repo = "nitrokey-app";
->      rev = "v${version}";
-> -    sha256 = "0acb2502r3wa0mry6h8sz1k16zaa4bgnhxwxqd1vd1y42xc6g9bw";
-> +    sha256 = "1l5l4lwxmyd3jrafw19g12sfc42nd43sv7h7i4krqxnkk6gfx11q";
->    };
->  
->    buildInputs = [
+## Issue description
+systemd service for updating locatedb is not processing files in /nix/store
 
-I fixed the issues you mentioned, thanks for pointing out. 
+There are no error messages for /nix/store:
+```
+Mar 23 19:48:43 nixos systemd[1]: Started Update Locate Database.
+Mar 23 19:48:43 nixos su[4263]: Successful su for nobody by root
+Mar 23 19:48:43 nixos su[4263]: pam_unix(su:session): session opened for user nobody by (uid=0)
+Mar 23 19:48:43 nixos su[4265]: Successful su for nobody by root
+Mar 23 19:48:43 nixos su[4265]: pam_unix(su:session): session opened for user nobody by (uid=0)
+Mar 23 19:48:43 nixos su[4267]: Successful su for nobody by root
+Mar 23 19:48:43 nixos su[4267]: pam_unix(su:session): session opened for user nobody by (uid=0)
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/var/spool/exim/input’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/var/spool/exim/msglog’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/var/spool/exim/db’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/var/db/sudo’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/var/lib/NetworkManager’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/lost+found’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/root’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/boot’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/run/sudo’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/run/user/1000’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/run/systemd/ask-password-block’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/run/systemd/inaccessible’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/run/nix/remote-stores’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/run/keys’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/etc/NetworkManager/system-connections’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/home/guest’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/home/michal’: Permission denied
+Mar 23 19:48:43 nixos update-locatedb-start[4229]: /nix/store/95vfigaqdg8jg5bk961k1x06j86p5fh0-findutils-4.6.0/bin/find: ‘/home/lost+found’: Permission denied
+```
 
-I keep the patches for now. But I will keep in mind your recommendation and will reexamine my decision when updating to the next upstream version.
+
+### Steps to reproduce
+1. install any package: `nix-env -i wgetpaste`
+2. trigger db update: `systemctl start update-locatedb`
+3. `locate wgetpaste`
+
+works fine when run from cli:
+1. `updatedb --output=locatedb.file`
+2. `locate --database=locatedb.file firejail`
+3. `nix-env -i firejail`
+4. `updatedb --output=locatedb.file`
+5. `locate --database=locatedb.file firejail`
+
+
+## Technical details
+
+* System: VERSION="16.09.1836.067e66a (Flounder)"
+* Nix version: nix-env (Nix) 1.11.7
+* Nixpkgs version: "16.09.1836.067e66a"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24249
