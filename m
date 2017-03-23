@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "hedning" <hedning@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: build vmhgfs-fuse
-Date: Sun, 19 Mar 2017 00:11:38 +0000
-Message-ID: <22364.closed.1489882298@nixpkgs.nixlore.dev>
-In-Reply-To: <22364@nixpkgs.nixlore.dev>
-References: <22364@nixpkgs.nixlore.dev>
+Subject: Re: Enabling both kde5 and gnome3 breaks the build
+Date: Thu, 23 Mar 2017 16:03:09 +0000
+Message-ID: <22155.c288768572@nixpkgs.nixlore.dev>
+In-Reply-To: <22155@nixpkgs.nixlore.dev>
+References: <22155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22364
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22155#issuecomment-288768572
+X-GitHub-Login: hedning
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is fixed now: [commit](https://github.com/NixOS/nixpkgs/commit/6555ec03c30fe4221c3de8f6293a3e902c155c4c).
