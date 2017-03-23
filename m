@@ -1,15 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cde: init at 0.1
-Date: Thu, 23 Mar 2017 23:09:36 +0000
-Message-ID: <24225.c288887749@nixpkgs.nixlore.dev>
-In-Reply-To: <24225@nixpkgs.nixlore.dev>
-References: <24225@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Thu, 23 Mar 2017 23:28:26 +0000
+Message-ID: <24172.c288891005@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24225#issuecomment-288887749
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-288891005
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-😀
+Bisecting 8afdb9b..a40f20f8d47ee8f09914fc926d1ad7c45a3d6779
