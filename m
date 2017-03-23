@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Added fetchRepoProject
-Date: Thu, 23 Mar 2017 05:36:47 +0000
-Message-ID: <24239.rc107591118@nixpkgs.nixlore.dev>
-In-Reply-To: <24239@nixpkgs.nixlore.dev>
-References: <24239@nixpkgs.nixlore.dev>
+Date: Thu, 23 Mar 2017 05:53:19 +0000
+Message-ID: <24239.rc107592467@nixpkgs.nixlore.dev>
+In-Reply-To: <24239.rc107591118@nixpkgs.nixlore.dev>
+References: <24239@nixpkgs.nixlore.dev> <24239.rc107591118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107591118
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107592467
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  export HOME=.repo
 > +  repo init --manifest-url=${manifest} --manifest-branch=${rev} --depth=1 --no-clone-bundle''
 
-these manifests always points to fixed revisions in other repos?
+Yep (or at least, they're supposed to)
