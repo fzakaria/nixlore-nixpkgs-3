@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "rardiol" <rardiol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: statically linked GHC libraries on darwin still depend on haskell libraries
-Date: Wed, 22 Mar 2017 23:05:04 +0000
-Message-ID: <21200.c288566888@nixpkgs.nixlore.dev>
-In-Reply-To: <21200@nixpkgs.nixlore.dev>
-References: <21200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Worldengine
+Date: Thu, 23 Mar 2017 04:15:43 +0000
+Message-ID: <21321.c288612872@nixpkgs.nixlore.dev>
+In-Reply-To: <21321@nixpkgs.nixlore.dev>
+References: <21321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21200#issuecomment-288566888
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21321#issuecomment-288612872
+X-GitHub-Login: rardiol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know the details, but static linking + data dirs causing problems is not at all surprising to me.
+Enabled testing.
