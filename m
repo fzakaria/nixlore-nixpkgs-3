@@ -1,29 +1,41 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nox-review is broke
-Date: Fri, 24 Mar 2017 00:26:49 +0000
-Message-ID: <24261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: 17.0 -> 17.1
+Date: Fri, 24 Mar 2017 00:27:23 +0000
+Message-ID: <24262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24261
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24262
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I believe https://github.com/NixOS/nixpkgs/pull/24133 caused nox-review to break as it gives undefind variable gtk in qt-5/5.7.nix
+###### Motivation for this change
 
-When looking at the changes I see gtk3 defind, but below i see gnome3.gtk(which would be the undefind one)
+Stable point release so should go into 17.03 - it also now runs tests which we didn't do before.
 
-### Steps to reproduce
+I have it running here on 17.03 on our HTPC and it works fine.
 
-nox-review anything
+I have a separate patch that moves to cmake and fixes a bunch of missing dependencies but that is too late for 17.03.
 
-## Technical details
+cc: @globin 
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24261
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24262
+base-commit: 056db1c725be6d9db031dcc420c41cc30b36028b
