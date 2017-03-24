@@ -1,68 +1,35 @@
-From: "dyrnade" <gurescicem@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] native host connector for gnome extensions
-Date: Fri, 24 Mar 2017 11:27:10 +0000
-Message-ID: <24283.patch.f1ec6b99c993@nixpkgs.nixlore.dev>
-In-Reply-To: <24283@nixpkgs.nixlore.dev>
-References: <24283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geogebra: 5-0-338-0 -> 5-0-346-0
+Date: Fri, 24 Mar 2017 11:39:05 +0000
+Message-ID: <24284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24283/commits/f1ec6b99c9935528edf19b46abdbbc6cd8cac51e
-X-GitHub-Login: dyrnade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24284
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/chrome-gnome-shell/default.nix | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix b/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
-new file mode 100644
-index 000000000000..8a99932e8307
---- /dev/null
-+++ b/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix
-@@ -0,0 +1,31 @@
-+{stdenv, lib, python, dbus, fetchgit, cmake, coreutils, jq, gobjectIntrospection, python27Packages, makeWrapper, gnome3, wrapGAppsHook}:
-+
-+stdenv.mkDerivation rec {
-+name="chrome-gnome-shell";
-+  src = fetchgit {
-+    url = "git://git.gnome.org/chrome-gnome-shell";
-+    rev = "7d99523e90805cb65027cc2f5f1191a957dcf276";
-+    sha256 = "0qc34dbhsz5yf4z5bx6py08h561rcxw9928drgk9256g3vnygnbc";
-+  };
-+ 
-+ buildInputs = [ gnome3.gnome_shell makeWrapper jq dbus gobjectIntrospection
-+ python python27Packages.requests python27Packages.pygobject3 wrapGAppsHook];
-+
-+ preConfigure = ''
-+ mkdir build usr etc
-+ cd build
-+ ${cmake}/bin/cmake -DCMAKE_INSTALL_PREFIX=$out/usr -DBUILD_EXTENSION=OFF ../
-+ substituteInPlace cmake_install.cmake --replace "/etc" "$out/etc"  
-+ '';
-+
-+ postInstall = ''
-+    rm $out/etc/opt/chrome/policies/managed/chrome-gnome-shell.json
-+    rm $out/etc/chromium/policies/managed/chrome-gnome-shell.json
-+    wrapProgram $out/usr/bin/chrome-gnome-shell \
-+      --prefix PATH '"${dbus}/bin/dbus:$PATH"' \
-+      --prefix PATH '"${gnome3.gnome_shell}:$PATH"' \
-+      --prefix PYTHONPATH : "$PYTHONPATH" 
-+
-+  '';
-+
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8c9b87a3afe7..3fc72d252a09 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18404,5 +18404,6 @@ with pkgs;
- 
-   ghc-standalone-archive = callPackage ../os-specific/darwin/ghc-standalone-archive { inherit (darwin) cctools; };
- 
-+  chrome-gnome-shell = callPackage  ../desktops/gnome-3/extensions/chrome-gnome-shell {};
-   messenger-for-desktop = callPackage ../applications/networking/instant-messengers/messenger-for-desktop {};
- }
+The currently packaged version of GeoGebra (`5-0-338-0`) is removed from the download server of GeoGebra, so we need the latest available version for now...
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24284
+base-commit: 82adcd6cfb1c779b86c26e326a33728b316fa9c6
