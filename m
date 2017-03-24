@@ -1,17 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix GTK dependencies in wrappers
-Date: Fri, 24 Mar 2017 10:56:04 +0000
-Message-ID: <24133.c288992129@nixpkgs.nixlore.dev>
-In-Reply-To: <24133@nixpkgs.nixlore.dev>
-References: <24133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nix, Hydra: bump to 2017-03-21
+Date: Fri, 24 Mar 2017 11:01:35 +0000
+Message-ID: <24277.c288993298@nixpkgs.nixlore.dev>
+In-Reply-To: <24277@nixpkgs.nixlore.dev>
+References: <24277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133#issuecomment-288992129
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24277#issuecomment-288993298
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hm, it should (because Qt 5.7 supports GTK3 and has it in buildInputs).
-
-Qt 5.6 should be the default Qt version on the release branch.
+I don't see a reason to change the naming convention. Also your change would cause the version number to 1.122017...
