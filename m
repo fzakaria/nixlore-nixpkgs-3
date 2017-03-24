@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "kristoff3r" <kristoff3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Xfce4 panel plugins
-Date: Sun, 19 Mar 2017 17:36:30 +0000
-Message-ID: <20410.closed.1489944990@nixpkgs.nixlore.dev>
-In-Reply-To: <20410@nixpkgs.nixlore.dev>
-References: <20410@nixpkgs.nixlore.dev>
+Subject: Re: Add custom bluetooth configuration (bluez)
+Date: Fri, 24 Mar 2017 14:54:52 +0000
+Message-ID: <20377.c289045352@nixpkgs.nixlore.dev>
+In-Reply-To: <20377@nixpkgs.nixlore.dev>
+References: <20377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20410
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20377#issuecomment-289045352
+X-GitHub-Login: kristoff3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue can be closed now, as the feature has been merged.
