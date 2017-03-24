@@ -1,15 +1,18 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Fri, 24 Mar 2017 17:14:07 +0000
-Message-ID: <24288.c289085147@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocks: 13.12 -> 16.01
+Date: Fri, 24 Mar 2017 17:21:53 +0000
+Message-ID: <24074.c289087249@nixpkgs.nixlore.dev>
+In-Reply-To: <24074@nixpkgs.nixlore.dev>
+References: <24074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-289085147
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24074#issuecomment-289087249
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rnhmjoj regarding `namecoind`, would [cookie based authentication](https://github.com/namecoin/namecoin-core/blob/master/doc/release-notes/release-notes-0.12.0.md#rpc-random-cookie-rpc-authentication) work?
+>Beware in general, as e.g. some packages link against `${libtool.lib}/lib/libltld.so`.
+
+I really hope they don't do it in a complicated static way (there is no
+run-time dependency, at least)
