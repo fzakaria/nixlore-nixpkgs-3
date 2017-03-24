@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asciidoctor-pdf not accessible
-Date: Fri, 24 Mar 2017 17:39:16 +0000
-Message-ID: <24293.c289092303@nixpkgs.nixlore.dev>
-In-Reply-To: <24293@nixpkgs.nixlore.dev>
-References: <24293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 1.1.0 -> 1.3
+Date: Fri, 24 Mar 2017 17:41:11 +0000
+Message-ID: <24272.c289092983@nixpkgs.nixlore.dev>
+In-Reply-To: <24272@nixpkgs.nixlore.dev>
+References: <24272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24293#issuecomment-289092303
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24272#issuecomment-289092983
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And ping @zimbatm who was working on ruby infrastructure last IIRC.
+Cleaned up the maintainers field as you suggested. :-)
