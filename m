@@ -1,15 +1,18 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsMacport: name change and description
-Date: Fri, 24 Mar 2017 21:25:07 +0000
-Message-ID: <24303.c289146674@nixpkgs.nixlore.dev>
-In-Reply-To: <24303@nixpkgs.nixlore.dev>
-References: <24303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 2.2.0 -> 2.2.1
+Date: Fri, 24 Mar 2017 21:32:19 +0000
+Message-ID: <24301.rc108003538@nixpkgs.nixlore.dev>
+In-Reply-To: <24301.rc107999217@nixpkgs.nixlore.dev>
+References: <24301@nixpkgs.nixlore.dev> <24301.rc107999217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24303#issuecomment-289146674
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24301#discussion_r108003538
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `lowprio`, does `nix-env -u` properly upgrade an installed `emacs25Macport`?
+> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+> @@ -6,11 +6,11 @@
+
+Done as requested!
