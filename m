@@ -1,60 +1,35 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: callCabal2nix is failing
-Date: Fri, 24 Mar 2017 11:12:34 +0000
-Message-ID: <24245.c288995543@nixpkgs.nixlore.dev>
-In-Reply-To: <24245@nixpkgs.nixlore.dev>
-References: <24245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.phpstorm: 2016.3.2 -> 2017.1
+Date: Fri, 24 Mar 2017 11:14:03 +0000
+Message-ID: <24281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24245#issuecomment-288995543
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24281
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar I have just experienced another anomalie that might be related (?)
+###### Motivation for this change
 
-If I try to use `language-puppet_1_3_7` from hackage-packages.nix, it will work when using:
-```
-with import (fetchTarball https://github.com/NixOS/nixpkgs/archive/fff8cc79df5aa26e935f8ee30c06ef79368ad5dc.tar.gz) {};
+PHPStorm 2017.1 is newly released and contains some useful new features such as native support for PHPUnit 6 (see https://www.jetbrains.com/phpstorm/whatsnew/)
 
-let
-  hpkgs = pkgs.haskellPackages;
-  henv = hpkgs.ghcWithPackages (p: with p; [shake language-puppet_1_3_7 foldl]);
-in
-stdenv.mkDerivation {
-  name = "build-env";
-  buildInputs = [ henv puppet-env];
-}
-```
-but when I use `fetchFromGitHub` instead  :
-```
-let
-  _pkgs = import <nixpkgs> { };
-  src = _pkgs.fetchFromGitHub {
-    owner = "NixOS";
-    repo  = "nixpkgs";
-    rev   = "fff8cc79df5aa26e935f8ee30c06ef79368ad5dc";
-    sha256 = "0jlnx75zri3gblzxb0jibllqclki0ykwn8d9zsp5p8yzyvn70j44";
-  };
+###### Things done
 
-  pkgs = import src { };
-  hpkgs = pkgs.haskellPackages;
-  henv = hpkgs.ghcWithPackages (p: with p; [shake language-puppet_1_3_7 foldl]);
-in
-pkgs.stdenv.mkDerivation {
-  name = "build-env";
-  buildInputs = [ henv];
-}
-```
-then I goes forever doing
-```
-trying http://hackage.haskell.org/package/language-puppet-1.3.7.tar.gz
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-  0     0    0     0    0     0      0      0 --:--:--  0:06:42 --:--:--     0^Cerror: interrupted by the user
-```
-The hackage link from the hackage web site is actually
-http://hackage.haskell.org/package/language-puppet-1.3.7/language-puppet-1.3.7.tar.gz (and it does work)
-If this is another bug I will open a new issue.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24281
+base-commit: 82adcd6cfb1c779b86c26e326a33728b316fa9c6
