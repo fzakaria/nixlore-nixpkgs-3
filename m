@@ -1,28 +1,39 @@
 From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Virtualbox VMs unable to open Pulseaudio device
-Date: Fri, 24 Mar 2017 02:17:16 +0000
-Message-ID: <24259.c288914702@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2017 02:41:57 +0000
+Message-ID: <24259.c288917931@nixpkgs.nixlore.dev>
 In-Reply-To: <24259@nixpkgs.nixlore.dev>
 References: <24259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24259#issuecomment-288914702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24259#issuecomment-288917931
 X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Trying to patch directly into the per-guest process spawned by VBox:
+Seems like the proper place is this (didn't realise this before, due to broken syntax highlighting.. : -/):
 ```
 modified   pkgs/applications/virtualization/virtualbox/default.nix
-@@ -73,6 +73,9 @@ in stdenv.mkDerivation {
-     ls kBuild/bin/linux.x86/k* tools/linux.x86/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.glibc.out}/lib/ld-linux.so.2
-     ls kBuild/bin/linux.amd64/k* tools/linux.amd64/bin/* | xargs -n 1 patchelf --set-interpreter ${stdenv.glibc.out}/lib/ld-linux-x86-64.so.2
-     sed -i -e '
-+      s@"pthread m rt dl"@"pthread m rt dl ${optionalString (pulseSupport) ''pulse''}"@
-+    ' Config.kmk
-+    sed -i -e '
-       s@"libdbus-1\.so\.3"@"${dbus.lib}/lib/libdbus-1.so.3"@g
-       s@"libasound\.so\.2"@"${alsaLib.out}/lib/libasound.so.2"@g
-       ${optionalString pulseSupport ''
+@@ -80,6 +80,7 @@ in stdenv.mkDerivation {
+       ''}
+     ' src/VBox/Main/xml/Settings.cpp \
+       src/VBox/Devices/Audio/{alsa,pulse}_stubs.c \
++      src/VBox/Devices/Audio_50/pulse_stubs.c \
+       include/VBox/dbus-calls.h
+     export USER=nix
+     set +x
 ```
+..because:
+```
+deepfire@andromedae:~/tmp/VirtualBox-5.1.14$ ag libpulse.so
+src/VBox/Main/xml/Settings.cpp
+6785:            RTLdrIsLoadable("libpulse.so.0"))
+
+src/VBox/Devices/Audio_50/pulse_stubs.c
+27:#define VBOX_PULSE_LIB "libpulse.so.0"
+
+src/VBox/Devices/Audio/pulse_stubs.c
+27:#define VBOX_PULSE_LIB "libpulse.so.0"
+```
+..and `src/VBox/Devices/Audio_50/pulse_stubs.c` wasn't covered.
