@@ -1,32 +1,22 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haproxy: PCRE and LUA support as configurable options
-Date: Fri, 24 Mar 2017 06:48:51 +0000
-Message-ID: <24248.rc107843429@nixpkgs.nixlore.dev>
-In-Reply-To: <24248.rc107796299@nixpkgs.nixlore.dev>
-References: <24248@nixpkgs.nixlore.dev> <24248.rc107796299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin: cleanup obsolete sdks
+Date: Fri, 24 Mar 2017 06:59:24 +0000
+Message-ID: <24252.rc107844287@nixpkgs.nixlore.dev>
+In-Reply-To: <24252.rc107798991@nixpkgs.nixlore.dev>
+References: <24252@nixpkgs.nixlore.dev> <24252.rc107798991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24248#discussion_r107843429
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24252#discussion_r107844287
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
-> @@ -1,4 +1,8 @@
-> -{ stdenv, pkgs, fetchurl, openssl, zlib }:
-> +{ useLua ? false
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11263,7 +11262,6 @@ with pkgs;
+>  
+>      xcode = callPackage ../os-specific/darwin/xcode {};
+>  
+> -    osx_sdk = callPackage ../os-specific/darwin/osx-sdk {};
 
-Interesting, I haven't thought that this would be possible. But I haven't read up on scoping in nix.
-So this would result into a function header looking like this:
-``` nix
-{ useLua ? !stdenv.isDarwin
-, usePcre ? true
-, stdenv, fetchurl
-, openssl, zlib, lua5_3 ? null, pcre ? null
-}:
-# …
-```
-`lua5_3 ? null` and `pcre ? null` look a bit strange to me but it compiles alright.
-
-Is there anything additionally to do, to avoid recompilation when e.g. `pcre` changes although `usePcre = false`?
+right i missed to add this to the change-set
