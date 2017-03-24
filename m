@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Fri, 24 Mar 2017 14:08:31 +0000
-Message-ID: <24288.c289032210@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: SDDM can not find QtQuick module
+Date: Fri, 24 Mar 2017 14:13:41 +0000
+Message-ID: <24290.c289033503@nixpkgs.nixlore.dev>
+In-Reply-To: <24290@nixpkgs.nixlore.dev>
+References: <24290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-289032210
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24290#issuecomment-289033503
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, I didn't know the situation was this bad. All of these options should be removed really. It's almost as if people don't realize that the Nix store is world readable...
+This is fixed on master and the release branch, may not be in the channel yet.
