@@ -1,15 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm fails to start on 17.03, master
-Date: Fri, 24 Mar 2017 01:17:22 +0000
-Message-ID: <24246.c288906647@nixpkgs.nixlore.dev>
-In-Reply-To: <24246@nixpkgs.nixlore.dev>
-References: <24246@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox VMs unable to open Pulseaudio device
+Date: Fri, 24 Mar 2017 01:18:57 +0000
+Message-ID: <24259.c288906837@nixpkgs.nixlore.dev>
+In-Reply-To: <24259@nixpkgs.nixlore.dev>
+References: <24259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24246#issuecomment-288906647
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24259#issuecomment-288906837
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(FWIW now that release-17.03 evaluation has been fixed, I tested that and as expected works as well)
+http://lists.science.uu.nl/pipermail/nix-dev/2011-December/007413.html seems to be pertinent, and particularly:
+```
+Iirc, it works fine if you force a "-lthelib" in LDFLAGS, and have the libs in the
+buildInputs.
+```
