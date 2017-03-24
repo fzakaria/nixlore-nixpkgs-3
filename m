@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 915resolution: 0.5.2 -> 0.5.3
-Date: Fri, 24 Mar 2017 10:29:16 +0000
-Message-ID: <24266.merged.1490351356@nixpkgs.nixlore.dev>
-In-Reply-To: <24266@nixpkgs.nixlore.dev>
-References: <24266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Nix, Hydra: bump to 2017-03-21
+Date: Fri, 24 Mar 2017 10:29:22 +0000
+Message-ID: <24277.c288986647@nixpkgs.nixlore.dev>
+In-Reply-To: <24277@nixpkgs.nixlore.dev>
+References: <24277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24266
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24277#issuecomment-288986647
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83cd1b439a1fc5a30d4cce6419f89a6b7ec65d20.
+I think naming should follow our convention to include the date of the bump rather than commit, but otherwise I'll add brotli
