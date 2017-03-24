@@ -1,35 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea.phpstorm: 2016.3.2 -> 2017.1
-Date: Fri, 24 Mar 2017 11:14:03 +0000
-Message-ID: <24281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idea.phpstorm: 2016.3.2 -> 2017.1
+Date: Fri, 24 Mar 2017 11:14:04 +0000
+Message-ID: <24281.patch.bde3acbd2a25@nixpkgs.nixlore.dev>
+In-Reply-To: <24281@nixpkgs.nixlore.dev>
+References: <24281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24281/commits/bde3acbd2a253e61a1024a1dbde879cd43f19f74
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PHPStorm 2017.1 is newly released and contains some useful new features such as native support for PHPUnit 6 (see https://www.jetbrains.com/phpstorm/whatsnew/)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24281
-base-commit: 82adcd6cfb1c779b86c26e326a33728b316fa9c6
+diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+index 6ea5590106b4..17cdd2276d70 100644
+--- a/pkgs/applications/editors/idea/default.nix
++++ b/pkgs/applications/editors/idea/default.nix
+@@ -280,12 +280,12 @@ in
+ 
+   phpstorm = buildPhpStorm rec {
+     name = "phpstorm-${version}";
+-    version = "2016.3.2";
++    version = "2017.1";
+     description = "Professional IDE for Web and PHP developers";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/webide/PhpStorm-${version}.tar.gz";
+-      sha256 = "05ylhpn1mijjphcmv6ay3123xp72yypw19430dgr8101zpsnifa5";
++      sha256 = "1ynffm5x8fqq2r71rr9rbvdifbwbvbhqb2x1hkyy4az38gxal1bm";
+     };
+     wmClass = "jetbrains-phpstorm";
+   };
