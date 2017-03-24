@@ -1,18 +1,15 @@
-From: "winniequinn" <winniequinn@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 2.2.0 -> 2.2.1
-Date: Fri, 24 Mar 2017 21:32:19 +0000
-Message-ID: <24301.rc108003538@nixpkgs.nixlore.dev>
-In-Reply-To: <24301.rc107999217@nixpkgs.nixlore.dev>
-References: <24301@nixpkgs.nixlore.dev> <24301.rc107999217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsMacport: name change and description
+Date: Fri, 24 Mar 2017 21:35:38 +0000
+Message-ID: <24303.c289148806@nixpkgs.nixlore.dev>
+In-Reply-To: <24303@nixpkgs.nixlore.dev>
+References: <24303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24301#discussion_r108003538
-X-GitHub-Login: winniequinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24303#issuecomment-289148806
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-> @@ -6,11 +6,11 @@
-
-Done as requested!
+Good question actually, I can't test it, but based on the [nix source](https://github.com/NixOS/nix/blob/master/src/nix-env/nix-env.cc#L537) I suspect not. The naming scheme isn't really compatible with our version detection (first "-"-separated section with a number at the beginning marks the beginning of the version part). So maybe we should change the naming scheme to emacs-mac-25.1-6.1. If somebody decides that to be preferable I'll change the PR.
