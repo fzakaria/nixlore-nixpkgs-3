@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireguard: 0.0.20170320.1 -> 0.0.20170324
-Date: Fri, 24 Mar 2017 10:54:29 +0000
-Message-ID: <24270.merged.1490352869@nixpkgs.nixlore.dev>
-In-Reply-To: <24270@nixpkgs.nixlore.dev>
-References: <24270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix GTK dependencies in wrappers
+Date: Fri, 24 Mar 2017 10:56:04 +0000
+Message-ID: <24133.c288992129@nixpkgs.nixlore.dev>
+In-Reply-To: <24133@nixpkgs.nixlore.dev>
+References: <24133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24270
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24133#issuecomment-288992129
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64f96732bbd87172a154ed3d1c51d575b56e7340.
+> Hm, it should (because Qt 5.7 supports GTK3 and has it in buildInputs).
+
+Qt 5.6 should be the default Qt version on the release branch.
