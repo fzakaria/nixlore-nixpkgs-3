@@ -1,35 +1,36 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 1.3.2 -> 1.4.1
-Date: Fri, 24 Mar 2017 11:45:27 +0000
-Message-ID: <24285@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 1.3.2 -> 1.4.1
+Date: Fri, 24 Mar 2017 11:45:28 +0000
+Message-ID: <24285.patch.73edc1d5f875@nixpkgs.nixlore.dev>
+In-Reply-To: <24285@nixpkgs.nixlore.dev>
+References: <24285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24285/commits/73edc1d5f8756f478052d67ec1f761ac3ac2cd0f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Composer 1.4 contains some new, useful features such as improved memory usage and support for the BitBucket v2 API (https://github.com/composer/composer/releases/tag/1.4.0)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/php-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24285
-base-commit: 82adcd6cfb1c779b86c26e326a33728b316fa9c6
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index e07930a94db0..221427e08514 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -235,11 +235,11 @@ let
+ 
+   composer = pkgs.stdenv.mkDerivation rec {
+     name = "composer-${version}";
+-    version = "1.3.2";
++    version = "1.4.1";
+ 
+     src = pkgs.fetchurl {
+       url = "https://getcomposer.org/download/${version}/composer.phar";
+-      sha256 = "0s85zglzwx5i0hw9zlpwy1385jink1g1lhdwhv59zdjblcd7ckva";
++      sha256 = "1g2wsnjcx1ysbw1ps2xwyhgcl8kl3yfzxgwcnh5rigjk6k67glmb";
+     };
+ 
+     phases = [ "installPhase" ];
