@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: Move packages from all-packages.nix to python-packages.nix
-Date: Mon, 20 Mar 2017 22:29:59 +0000
-Message-ID: <11567.closed.1490048999@nixpkgs.nixlore.dev>
-In-Reply-To: <11567@nixpkgs.nixlore.dev>
-References: <11567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
+Date: Fri, 24 Mar 2017 12:19:55 +0000
+Message-ID: <11886.c289008362@nixpkgs.nixlore.dev>
+In-Reply-To: <11886@nixpkgs.nixlore.dev>
+References: <11886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11567
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-289008362
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+any update on this? would love to see this in master 👍
