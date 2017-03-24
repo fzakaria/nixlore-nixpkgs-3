@@ -1,17 +1,15 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libav: added pulseaudioSupport option
-Date: Fri, 24 Mar 2017 15:29:28 +0000
-Message-ID: <24291.r28933967@nixpkgs.nixlore.dev>
-In-Reply-To: <24291@nixpkgs.nixlore.dev>
-References: <24291@nixpkgs.nixlore.dev>
+Subject: Re: plasma tests are broken
+Date: Fri, 24 Mar 2017 15:43:07 +0000
+Message-ID: <24240.closed.1490370187@nixpkgs.nixlore.dev>
+In-Reply-To: <24240@nixpkgs.nixlore.dev>
+References: <24240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24291#pullrequestreview-28933967
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24240
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ryanartecona <ryanartecona@users.noreply.github.com>
+Closed.
