@@ -1,17 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/0]_ppsspp:_1.1.0_=E2=86=92_1.3?=
-Date: Thu, 23 Mar 2017 23:34:50 +0000
-Message-ID: <23970.c288892048@nixpkgs.nixlore.dev>
-In-Reply-To: <23970@nixpkgs.nixlore.dev>
-References: <23970@nixpkgs.nixlore.dev>
+Subject: Re: NixOS image for Google Compute Engine fails to build
+Date: Fri, 24 Mar 2017 01:09:24 +0000
+Message-ID: <23973.c288905533@nixpkgs.nixlore.dev>
+In-Reply-To: <23973@nixpkgs.nixlore.dev>
+References: <23973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23970#issuecomment-288892048
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23973#issuecomment-288905533
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, something happened with pushing changes to this; I was told it may have been because used pull instead of fetch. Reopen if you still want to submit it
-
-I couldn't get it to build correctly either, at first it was missing ffmpeg for dep and then it gave a can't find a file that the program should have provided it seems
+Thanks; I've filed pull request #24264 to apply the same change to the GCE image build.
