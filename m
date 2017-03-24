@@ -1,39 +1,26 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Virtualbox VMs unable to open Pulseaudio device
-Date: Fri, 24 Mar 2017 02:41:57 +0000
-Message-ID: <24259.c288917931@nixpkgs.nixlore.dev>
-In-Reply-To: <24259@nixpkgs.nixlore.dev>
-References: <24259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Added fetchRepoProject
+Date: Fri, 24 Mar 2017 02:44:14 +0000
+Message-ID: <24239.rc107825803@nixpkgs.nixlore.dev>
+In-Reply-To: <24239.patch.76e095c6c571@nixpkgs.nixlore.dev>
+References: <24239@nixpkgs.nixlore.dev> <24239.patch.76e095c6c571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24259#issuecomment-288917931
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107825803
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the proper place is this (didn't realise this before, due to broken syntax highlighting.. : -/):
-```
-modified   pkgs/applications/virtualization/virtualbox/default.nix
-@@ -80,6 +80,7 @@ in stdenv.mkDerivation {
-       ''}
-     ' src/VBox/Main/xml/Settings.cpp \
-       src/VBox/Devices/Audio/{alsa,pulse}_stubs.c \
-+      src/VBox/Devices/Audio_50/pulse_stubs.c \
-       include/VBox/dbus-calls.h
-     export USER=nix
-     set +x
-```
-..because:
-```
-deepfire@andromedae:~/tmp/VirtualBox-5.1.14$ ag libpulse.so
-src/VBox/Main/xml/Settings.cpp
-6785:            RTLdrIsLoadable("libpulse.so.0"))
+> diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
+> @@ -0,0 +1,42 @@
+> +{stdenv, git, gitRepo, gnupg ? null, cacert}:
+> +{name, manifest, rev ? "HEAD", sha256 ? "", repoRepoURL ? "", repoRepoRev ? "", referenceDir ? "", 
+> +localManifests ? [] }:
+> +
+> +assert repoRepoRev != "" -> repoRepoURL != "";
+> +
+> +stdenv.mkDerivation {
+> +    inherit name cacert;
 
-src/VBox/Devices/Audio_50/pulse_stubs.c
-27:#define VBOX_PULSE_LIB "libpulse.so.0"
-
-src/VBox/Devices/Audio/pulse_stubs.c
-27:#define VBOX_PULSE_LIB "libpulse.so.0"
-```
-..and `src/VBox/Devices/Audio_50/pulse_stubs.c` wasn't covered.
+Indentation seems kinda wonky across this file
