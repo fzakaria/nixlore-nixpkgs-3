@@ -1,57 +1,91 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/28] supercollider: pin to Qt 5.6
-Date: Fri, 24 Mar 2017 20:20:06 +0000
-Message-ID: <24299.patch.f87d3d6f80e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/28] openshot-qt: correct packaging errors and pin to Qt 5.6
+Date: Fri, 24 Mar 2017 20:20:07 +0000
+Message-ID: <24299.patch.f77e6d03e934@nixpkgs.nixlore.dev>
 In-Reply-To: <24299@nixpkgs.nixlore.dev>
 References: <24299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299/commits/f87d3d6f80e673542723ec530f72d12710e5bef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299/commits/f77e6d03e9342aab03a08917c1f3db7cbb136ade
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/supercollider/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix                         | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/video/openshot-qt/default.nix     | 9 +++------
+ pkgs/applications/video/openshot-qt/libopenshot.nix | 6 +++---
+ pkgs/top-level/all-packages.nix                     | 4 +++-
+ 3 files changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
-index f32cb9db02a8..f8c98c727f49 100644
---- a/pkgs/development/interpreters/supercollider/default.nix
-+++ b/pkgs/development/interpreters/supercollider/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, fetchurl, cmake, pkgconfig
- , libjack2, libsndfile, fftw, curl, gcc
--, libXt, qt55, readline
-+, libXt, qtbase, qttools, qtwebkit, readline
- , useSCEL ? false, emacs
+diff --git a/pkgs/applications/video/openshot-qt/default.nix b/pkgs/applications/video/openshot-qt/default.nix
+index ca44742b0461..a1d8cb0f01ea 100644
+--- a/pkgs/applications/video/openshot-qt/default.nix
++++ b/pkgs/applications/video/openshot-qt/default.nix
+@@ -1,11 +1,8 @@
+ {stdenv, fetchurl, fetchFromGitHub, callPackage, makeWrapper, doxygen
+-, ffmpeg, python3Packages, qt55}:
++, ffmpeg, python3Packages, libopenshot, qtbase, qtmultimedia }:
+ 
+ with stdenv.lib;
+ 
+-let
+-  libopenshot = callPackage ./libopenshot.nix {};
+-in
+ stdenv.mkDerivation rec {
+   name = "openshot-qt-${version}";
+   version = "2.1.0";
+@@ -20,8 +17,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [doxygen python3Packages.python makeWrapper ffmpeg];
+ 
+   propagatedBuildInputs = [
+-    qt55.qtbase
+-    qt55.qtmultimedia
++    qtbase
++    qtmultimedia
+     libopenshot
+   ];
+ 
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot.nix b/pkgs/applications/video/openshot-qt/libopenshot.nix
+index b0891a3d69f3..de4a0cf1dcdd 100644
+--- a/pkgs/applications/video/openshot-qt/libopenshot.nix
++++ b/pkgs/applications/video/openshot-qt/libopenshot.nix
+@@ -1,5 +1,5 @@
+-{stdenv, fetchurl, fetchFromGitHub, callPackage, cmake, doxygen
+-, imagemagick, ffmpeg, qt55, swig, python3, ruby, unittest-cpp
++{ stdenv, fetchurl, fetchFromGitHub, callPackage, cmake, doxygen
++, imagemagick, ffmpeg, qtbase, qtmultimedia, swig, python3, ruby, unittest-cpp
+ , cppzmq, czmqpp
  }:
  
-@@ -24,10 +24,10 @@ stdenv.mkDerivation rec {
-     -DSC_EL=${if useSCEL then "ON" else "OFF"}
-   '';
- 
--  nativeBuildInputs = [ cmake pkgconfig ];
-+  nativeBuildInputs = [ cmake pkgconfig qttools ];
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
  
    buildInputs = [
--    gcc libjack2 libsndfile fftw curl libXt qt55.qtwebkit qt55.qttools readline ]
-+    gcc libjack2 libsndfile fftw curl libXt qtbase qtwebkit readline ]
-       ++ optional useSCEL emacs;
+     cmake doxygen
+-    imagemagick ffmpeg qt55.qtbase qt55.qtmultimedia swig python3 ruby
++    imagemagick ffmpeg qtbase qtmultimedia swig python3 ruby
+     unittest-cpp cppzmq czmqpp
+   ];
  
-   meta = {
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51a4fbe38221..d9c3c7947dc0 100644
+index d9c3c7947dc0..598dd204ba1a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6112,7 +6112,7 @@ with pkgs;
+@@ -5335,7 +5335,7 @@ with pkgs;
+   jre = jre8;
+   jre_headless = jre8_headless;
  
-   ssm-agent = callPackage ../applications/networking/cluster/ssm-agent { };
+-  openshot-qt = callPackage ../applications/video/openshot-qt { };
++  openshot-qt = libsForQt56.callPackage ../applications/video/openshot-qt { };
  
--  supercollider = callPackage ../development/interpreters/supercollider {
-+  supercollider = libsForQt56.callPackage ../development/interpreters/supercollider {
-     fftw = fftwSinglePrec;
-   };
+   oraclejdk = pkgs.jdkdistro true false;
  
+@@ -9528,6 +9528,8 @@ with pkgs;
+ 
+     libktorrent = callPackage ../development/libraries/libktorrent { };
+ 
++    libopenshot = callPackage ../applications/video/openshot-qt/libopenshot.nix {};
++
+     mlt = callPackage ../development/libraries/mlt/qt-5.nix {
+       ffmpeg = ffmpeg_2;
+     };
