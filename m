@@ -1,15 +1,17 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: enableACME without SSL can result in wrong certificate being served
-Date: Fri, 24 Mar 2017 12:14:55 +0000
-Message-ID: <23711.c289007435@nixpkgs.nixlore.dev>
-In-Reply-To: <23711@nixpkgs.nixlore.dev>
-References: <23711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-classic: 0.11.2.cl1.b1 -> 1.2.1
+Date: Fri, 24 Mar 2017 15:52:47 +0000
+Message-ID: <23577.c289062450@nixpkgs.nixlore.dev>
+In-Reply-To: <23577@nixpkgs.nixlore.dev>
+References: <23577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23711#issuecomment-289007435
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23577#issuecomment-289062450
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb - You're right about enableACME and forceSSL being fine for letsencrypt; on a new test, the certificate was issued, it just wasn't being served.  So this ticket is just about confusing configuration options.
+Merged into `master` with a further update.
+
+I looked at the upstream, they are in enough flux that it's better to update…
