@@ -1,27 +1,26 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added fetchRepoProject
-Date: Fri, 24 Mar 2017 01:55:08 +0000
-Message-ID: <24239.rc107822070@nixpkgs.nixlore.dev>
-In-Reply-To: <24239.rc107591118@nixpkgs.nixlore.dev>
-References: <24239@nixpkgs.nixlore.dev> <24239.rc107591118@nixpkgs.nixlore.dev>
+Subject: Re: Virtualbox VMs unable to open Pulseaudio device
+Date: Fri, 24 Mar 2017 01:58:24 +0000
+Message-ID: <24259.c288912129@nixpkgs.nixlore.dev>
+In-Reply-To: <24259@nixpkgs.nixlore.dev>
+References: <24259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#discussion_r107822070
-X-GitHub-Login: spacekitteh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24259#issuecomment-288912129
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchgitrepo/default.nix b/pkgs/build-support/fetchgitrepo/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  mkdir ./.repo/local_manifests
-> +  for local_manifest in ${concatMapStringsSep " " (x: "${x}") localManifests}
-> +  do
-> +    cp $local_manifest ./.repo/local_manifests/$(stripHash $local_manifest; echo $strippedName)
-> +  done
-> +
-> +  export HOME=.repo
-> +  repo init --manifest-url=${manifest} --manifest-branch=${rev} --depth=1 --no-clone-bundle''
-
-How should the warning be presented?
+Trying this change:
+```
+modified   pkgs/applications/virtualization/virtualbox/default.nix
+@@ -96,6 +96,7 @@ in stdenv.mkDerivation {
+   # first line: ugly hack, and it isn't yet clear why it's a problem
+   configurePhase = ''
+     NIX_CFLAGS_COMPILE=$(echo "$NIX_CFLAGS_COMPILE" | sed 's,\-isystem ${lib.getDev stdenv.cc.libc}/include,,g')
++    NIX_LDFLAGS=$(echo "$NIX_LDFLAGS" ${optionalString (pulseSupport) "-lpulse"})
+ 
+     cat >> LocalConfig.kmk <<LOCAL_CONFIG
+     VBOX_WITH_TESTCASES            :=
+```
