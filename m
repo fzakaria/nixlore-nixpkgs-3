@@ -1,12 +1,12 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/28] lyx: pin to Qt 5.6
-Date: Fri, 24 Mar 2017 20:19:45 +0000
-Message-ID: <24299.patch.c84fbda57c2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/28] fdr: pin to Qt 5.6
+Date: Fri, 24 Mar 2017 20:19:46 +0000
+Message-ID: <24299.patch.25b3a8a96139@nixpkgs.nixlore.dev>
 In-Reply-To: <24299@nixpkgs.nixlore.dev>
 References: <24299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299/commits/c84fbda57c2f2f355b8b5607b19648f72c84f9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299/commits/25b3a8a961397bfc36ece5bcc6182717c572038b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 51dd9d3f5619..7c9fa253ee5b 100644
+index 7c9fa253ee5b..9263671fa8df 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -14454,7 +14454,7 @@ with pkgs;
+@@ -13532,7 +13532,7 @@ with pkgs;
  
-   lynx = callPackage ../applications/networking/browsers/lynx { };
+   fbreader = callPackage ../applications/misc/fbreader { };
  
--  lyx = libsForQt57.callPackage ../applications/misc/lyx { };
-+  lyx = libsForQt56.callPackage ../applications/misc/lyx { };
+-  fdr = qt57.callPackage ../applications/science/programming/fdr { };
++  fdr = libsForQt56.callPackage ../applications/science/programming/fdr { };
  
-   mail-notification = callPackage ../desktops/gnome-2/desktop/mail-notification {};
+   fehlstart = callPackage ../applications/misc/fehlstart { };
  
