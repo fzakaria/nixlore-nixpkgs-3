@@ -1,15 +1,106 @@
 From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: rstudio: issues with darwin frameworks
-Date: Fri, 24 Mar 2017 19:03:17 +0000
-Message-ID: <24237.c289116193@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2017 19:26:01 +0000
+Message-ID: <24237.c289121349@nixpkgs.nixlore.dev>
 In-Reply-To: <24237@nixpkgs.nixlore.dev>
 References: <24237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24237#issuecomment-289116193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24237#issuecomment-289121349
 X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One other thing I did was I depended on `darwin.cf-private`, what's the difference between that and `CoreFoundation`?
+I found the missing symbols in an object file located in `Foundation` using `nm`. Not sure how to include them.
+```
+$ nm /nix/store/w1czv7vzigwp1g3sg2zqzmfxf80iv27s-apple-framework-Foundation/Library/Frameworks/Foundation.framework/Foundation | grep "U _OBJC_CLASS_\$_"
+                 U _OBJC_CLASS_$_NSArray
+                 U _OBJC_CLASS_$_NSBlock
+                 U _OBJC_CLASS_$_NSBlockInvocation
+                 U _OBJC_CLASS_$_NSCache
+                 U _OBJC_CLASS_$_NSCachedURLResponse
+                 U _OBJC_CLASS_$_NSCalendar
+                 U _OBJC_CLASS_$_NSData
+                 U _OBJC_CLASS_$_NSDate
+                 U _OBJC_CLASS_$_NSDateComponents
+                 U _OBJC_CLASS_$_NSDictionary
+                 U _OBJC_CLASS_$_NSEnumerator
+                 U _OBJC_CLASS_$_NSException
+                 U _OBJC_CLASS_$_NSGZipDecoder
+                 U _OBJC_CLASS_$_NSHTTPCookie
+                 U _OBJC_CLASS_$_NSHTTPCookieStorage
+                 U _OBJC_CLASS_$_NSHTTPURLResponse
+                 U _OBJC_CLASS_$_NSHost
+                 U _OBJC_CLASS_$_NSInputStream
+                 U _OBJC_CLASS_$_NSInvocation
+                 U _OBJC_CLASS_$_NSLocale
+                 U _OBJC_CLASS_$_NSMethodSignature
+                 U _OBJC_CLASS_$_NSMutableArray
+                 U _OBJC_CLASS_$_NSMutableData
+                 U _OBJC_CLASS_$_NSMutableDictionary
+                 U _OBJC_CLASS_$_NSMutableOrderedSet
+                 U _OBJC_CLASS_$_NSMutableSet
+                 U _OBJC_CLASS_$_NSMutableURLRequest
+                 U _OBJC_CLASS_$_NSNetService
+                 U _OBJC_CLASS_$_NSNetServiceBrowser
+                 U _OBJC_CLASS_$_NSNull
+                 U _OBJC_CLASS_$_NSObject
+                 U _OBJC_CLASS_$_NSOrderedSet
+                 U _OBJC_CLASS_$_NSOutputStream
+                 U _OBJC_CLASS_$_NSRunLoop
+                 U _OBJC_CLASS_$_NSSet
+                 U _OBJC_CLASS_$_NSStream
+                 U _OBJC_CLASS_$_NSTimeZone
+                 U _OBJC_CLASS_$_NSTimer
+                 U _OBJC_CLASS_$_NSURL
+                 U _OBJC_CLASS_$_NSURLAuthenticationChallenge
+                 U _OBJC_CLASS_$_NSURLCache
+                 U _OBJC_CLASS_$_NSURLConnection
+                 U _OBJC_CLASS_$_NSURLCredential
+                 U _OBJC_CLASS_$_NSURLCredentialStorage
+                 U _OBJC_CLASS_$_NSURLDownload
+                 U _OBJC_CLASS_$_NSURLProtectionSpace
+                 U _OBJC_CLASS_$_NSURLProtocol
+                 U _OBJC_CLASS_$_NSURLRequest
+                 U _OBJC_CLASS_$_NSURLResponse
+                 U _OBJC_CLASS_$_NSURLSession
+                 U _OBJC_CLASS_$_NSURLSessionConfiguration
+                 U _OBJC_CLASS_$_NSURLSessionDataTask
+                 U _OBJC_CLASS_$_NSURLSessionDownloadTask
+                 U _OBJC_CLASS_$_NSURLSessionTask
+                 U _OBJC_CLASS_$_NSURLSessionUploadTask
+                 U _OBJC_CLASS_$_NSUserDefaults
+                 U _OBJC_CLASS_$__NSAutoCalendar
+                 U _OBJC_CLASS_$__NSChineseBigramKeySet
+                 U _OBJC_CLASS_$__NSJapaneseBigramKeySet
+                 U _OBJC_CLASS_$__NSKoreanBigramKeySet
+                 U _OBJC_CLASS_$__NSMostCommonChineseCharsKeySet
+                 U _OBJC_CLASS_$__NSMostCommonJapaneseCharsKeySet
+                 U _OBJC_CLASS_$__NSMostCommonKoreanCharsKeySet
+                 U _OBJC_CLASS_$___NSISO885911TrigramKeySet
+                 U _OBJC_CLASS_$___NSISO88595TrigramKeySet
+                 U _OBJC_CLASS_$___NSISO88596TrigramKeySet
+                 U _OBJC_CLASS_$___NSISO88597TrigramKeySet
+                 U _OBJC_CLASS_$___NSISO88598TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin10TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin1TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin2TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin3TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin4TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin5TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin6TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin7TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin8TrigramKeySet
+                 U _OBJC_CLASS_$___NSISOLatin9TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1250TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1251TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1252TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1253TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1254TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1255TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1256TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1257TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows1258TrigramKeySet
+                 U _OBJC_CLASS_$___NSWindows874TrigramKeySet
+```
