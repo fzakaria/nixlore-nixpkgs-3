@@ -1,35 +1,40 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sox: added enableLibpulseaudio option
-Date: Fri, 24 Mar 2017 14:54:41 +0000
-Message-ID: <24292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sox: added enableLibpulseaudio option
+Date: Fri, 24 Mar 2017 14:54:42 +0000
+Message-ID: <24292.patch.92a8c8664713@nixpkgs.nixlore.dev>
+In-Reply-To: <24292@nixpkgs.nixlore.dev>
+References: <24292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24292/commits/92a8c86647135502c6b48916b8403e7b83505020
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added libpulseaudio features to build so pulse sources can be used at runtime.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/audio/sox/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24292
-base-commit: f815a7697e09b0b72fe2d06fd29ae1aeee6cdb5a
+diff --git a/pkgs/applications/misc/audio/sox/default.nix b/pkgs/applications/misc/audio/sox/default.nix
+index b4f01bc642bf..2585b5545482 100644
+--- a/pkgs/applications/misc/audio/sox/default.nix
++++ b/pkgs/applications/misc/audio/sox/default.nix
+@@ -9,6 +9,7 @@
+ , enableLibsndfile ? true, libsndfile ? null
+ # amrnb and amrwb are unfree, disabled by default
+ , enableAMR ? false, amrnb ? null, amrwb ? null
++, enableLibpulseaudio ? true, libpulseaudio ? null
+ }:
+ 
+ with stdenv.lib;
+@@ -30,7 +31,8 @@ stdenv.mkDerivation rec {
+     optional enableFLAC flac ++
+     optional enablePNG libpng ++
+     optional enableLibsndfile libsndfile ++
+-    optionals enableAMR [ amrnb amrwb ];
++    optionals enableAMR [ amrnb amrwb ] ++
++    optional enableLibpulseaudio libpulseaudio;
+ 
+   meta = {
+     description = "Sample Rate Converter for audio";
