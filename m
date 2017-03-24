@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codeblocks: 13.12 -> 16.01
-Date: Fri, 24 Mar 2017 16:41:49 +0000
-Message-ID: <24074.c289076125@nixpkgs.nixlore.dev>
+Date: Fri, 24 Mar 2017 16:41:53 +0000
+Message-ID: <24074.closed.1490373713@nixpkgs.nixlore.dev>
 In-Reply-To: <24074@nixpkgs.nixlore.dev>
 References: <24074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24074#issuecomment-289076125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24074
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked, not in the closure.
+Closed without merging.
