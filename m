@@ -1,63 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Added fetchRepoProject
-Date: Fri, 24 Mar 2017 02:48:38 +0000
-Message-ID: <24239.c288918875@nixpkgs.nixlore.dev>
-In-Reply-To: <24239@nixpkgs.nixlore.dev>
-References: <24239@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualbox: fix pulseaudio device access: #24259
+Date: Fri, 24 Mar 2017 02:52:19 +0000
+Message-ID: <24268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24239#issuecomment-288918875
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24268
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see you asked earlier how it should look. This is how I'd do it, based on conventions I've seen elsewhere in nixpkgs:
+###### Motivation for this change
+Fix https://github.com/NixOS/nixpkgs/issues/24259
 
-```nix
-{stdenv, git, gitRepo, gnupg ? null, cacert}:
+###### Things done
 
-{name, manifest, rev ? "HEAD", sha256 ? "", repoRepoURL ? "", repoRepoRev ? "", referenceDir ? "",
-localManifests ? [] }:
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-assert repoRepoRev != "" -> repoRepoURL != "";
+---
 
-stdenv.mkDerivation {
-  inherit name cacert;
-  buildCommand = with stdenv.lib; ''
-    mkdir ./.repo
-    mkdir ./.repo/local_manifests
-    for local_manifest in ${concatMapStringsSep " " (x: "${x}") localManifests}
-    do
-      cp $local_manifest ./.repo/local_manifests/$(stripHash $local_manifest; echo $strippedName)
-    done
-
-    export HOME=.repo
-    repo init --manifest-url=${manifest} --manifest-branch=${rev} --depth=1 --no-clone-bundle
-    ${optionalString (repoRepoURL != "") " --repo-url=${repoRepoURL}"}
-    ${optionalString (repoRepoRev != "") " --repo-branch=${repoRepoRev}"}
-    ${optionalString (referenceDir != "") " --reference=${referenceDir}"}
-
-    repo sync --jobs=$NIX_BUILD_CORES --current-branch
-    rm -rf $out/.repo
-  '';
-
-  GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
-
-  impureEnvVars = stdenv.lib.fetchers.proxyImpureEnvVars ++ [
-    "GIT_PROXY_COMMAND" "SOCKS_SERVER"
-  ];
-
-  buildInputs = [git gitRepo cacert] ++ stdenv.lib.optional (gnupg != null) [gnupg] ;
-
-  outputHashAlgo = "sha256";
-  outputHashMode = "recursive";
-  outputHash = sha256;
-
-  preferLocalBuild = true;
-  enableParallelBuilding = true;
-  inherit manifest rev repoRepoURL repoRepoRev referenceDir;
-}
-```
-
-Edit: whoops, I screwed it up a bit by attempting to remove the string appends, but it shouldn't be hard to fix.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24268
+base-commit: c46600d47b12ba81f8cc88dc4240ac58cad467f3
