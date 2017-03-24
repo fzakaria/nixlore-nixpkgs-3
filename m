@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm fails to start on 17.03, master
-Date: Fri, 24 Mar 2017 12:41:36 +0000
-Message-ID: <24246.c289012507@nixpkgs.nixlore.dev>
-In-Reply-To: <24246@nixpkgs.nixlore.dev>
-References: <24246@nixpkgs.nixlore.dev>
+Subject: Re: emby: DLNA components fail to start/run
+Date: Fri, 24 Mar 2017 12:45:53 +0000
+Message-ID: <24093.c289013325@nixpkgs.nixlore.dev>
+In-Reply-To: <24093@nixpkgs.nixlore.dev>
+References: <24093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24246#issuecomment-289012507
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24093#issuecomment-289013325
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah yeah failing test cases sadly always take 15 minutes to time out..
+No response upstream yet, but I tried to reproduce the bug using a "known-good" copy of mono, so I tried it  with a few versions of the ('mono' docker image)[https://hub.docker.com/_/mono/] and all of them worked where ours does not.
+
+So maybe this is somehow a bug in how we build mono?
