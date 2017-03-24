@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sddm fails to start on 17.03, master
-Date: Fri, 24 Mar 2017 01:10:48 +0000
-Message-ID: <24246.c288905719@nixpkgs.nixlore.dev>
-In-Reply-To: <24246@nixpkgs.nixlore.dev>
-References: <24246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix store path copying in Google Compute Engine image build
+Date: Fri, 24 Mar 2017 01:14:11 +0000
+Message-ID: <24264.merged.1490318051@nixpkgs.nixlore.dev>
+In-Reply-To: <24264@nixpkgs.nixlore.dev>
+References: <24264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24246#issuecomment-288905719
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24264
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is that for the failing case, though? It is quite fast when it succeeds.
+Merged into master as e0e520a5191542ba6b204f1226bf97299b85b286.
