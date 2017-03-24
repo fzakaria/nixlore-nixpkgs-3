@@ -1,15 +1,34 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "frigatefreedom" <frigatefreedom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Fri, 24 Mar 2017 13:50:31 +0000
-Message-ID: <24288.c289027541@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: SDDM can not find QtQuick module
+Date: Fri, 24 Mar 2017 14:04:45 +0000
+Message-ID: <24290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-289027541
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24290
+X-GitHub-Login: frigatefreedom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect @fpletz is now the maintainer for gitlab (sorry, I see you'r name is in this list a lot!)
+## Issue description
+
+After system upgrade SDDM do not show interface, there is just black screen with white cursor. LightDM works properly.
+
+In journalctl a lot of errors like this:
+
+'мар 24 17:36:54 ASUS sddm-greeter[1022]: qrc:/theme/Main.qml:26:1: module "QtQuick" is not installed
+мар 24 17:36:54 ASUS sddm-greeter[1022]: Fallback to embedded theme'
+
+### Steps to reproduce
+
+Put in configuration.nix: 'services.xserver.displayManager.sddm.enable = true;'
+Upgrade system via 'nixos-rebuild switch --upgrade'
+
+## Technical details
+
+* System: 17.03beta667.6b9a2f6 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03beta667.6b9a2f6"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24290
