@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeblocks: 13.12 -> 16.01
-Date: Fri, 24 Mar 2017 17:52:16 +0000
-Message-ID: <24074.c289096962@nixpkgs.nixlore.dev>
-In-Reply-To: <24074@nixpkgs.nixlore.dev>
-References: <24074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 1.1.0 -> 1.3
+Date: Fri, 24 Mar 2017 17:54:09 +0000
+Message-ID: <24272.c289097675@nixpkgs.nixlore.dev>
+In-Reply-To: <24272@nixpkgs.nixlore.dev>
+References: <24272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24074#issuecomment-289096962
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24272#issuecomment-289097675
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, *if* someone attempted a real cross-compilation and we had this incorrectly, the linking should fail IIRC, whether it's static or dynamic (stuff compiled for different targets).
+Does it work? IIRC some old version of ppsspp started to segfault straight away on me (hence why it was in 1.0 for ages)
