@@ -1,18 +1,18 @@
-From: "bluescreen303" <bluescreen303@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression on 17.03: firefox 52 tabs keep on crashing
-Date: Fri, 24 Mar 2017 18:10:23 +0000
-Message-ID: <24295.c289102779@nixpkgs.nixlore.dev>
-In-Reply-To: <24295@nixpkgs.nixlore.dev>
-References: <24295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeblocks: 13.12 -> 16.01
+Date: Fri, 24 Mar 2017 18:11:14 +0000
+Message-ID: <24074.c289102990@nixpkgs.nixlore.dev>
+In-Reply-To: <24074@nixpkgs.nixlore.dev>
+References: <24074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24295#issuecomment-289102779
-X-GitHub-Login: bluescreen303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24074#issuecomment-289102990
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked. Still crashes.
+Well, it was obviously never attempted before, and linking `libltld.so`
+statically should be an interesting exercise in build systems anyway.
 
-are you sure you enabled e10s?
-I have this issue on 3 machines, so it would be strange if it's not reproducible.
+(I do know that arch mismatch would kill static linking)
