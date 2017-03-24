@@ -1,35 +1,66 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libav: added pulseaudioSupport option
-Date: Fri, 24 Mar 2017 14:52:45 +0000
-Message-ID: <24291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libav: added pulseaudioSupport option
+Date: Fri, 24 Mar 2017 14:52:46 +0000
+Message-ID: <24291.patch.16b93b19d3d0@nixpkgs.nixlore.dev>
+In-Reply-To: <24291@nixpkgs.nixlore.dev>
+References: <24291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24291/commits/16b93b19d3d0f23b522e3fc651007b1f60038c16
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Added libpulseaudio features to build so pulse sources can be used at runtime.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libav/default.nix | 25 +++++++++++---------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24291
-base-commit: f815a7697e09b0b72fe2d06fd29ae1aeee6cdb5a
+diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
+index 6d81a284040c..61e415207b6e 100644
+--- a/pkgs/development/libraries/libav/default.nix
++++ b/pkgs/development/libraries/libav/default.nix
+@@ -1,15 +1,16 @@
+ { stdenv, fetchurl, pkgconfig, yasm, bzip2, zlib, perl
+-, mp3Support    ? true,   lame      ? null
+-, speexSupport  ? true,   speex     ? null
+-, theoraSupport ? true,   libtheora ? null
+-, vorbisSupport ? true,   libvorbis ? null
+-, vpxSupport    ? true,   libvpx    ? null
+-, x264Support   ? false,  x264      ? null
+-, xvidSupport   ? true,   xvidcore  ? null
+-, faacSupport   ? false,  faac      ? null
+-, vaapiSupport  ? true,   libva     ? null
+-, vdpauSupport  ? true,   libvdpau  ? null
+-, freetypeSupport ? true, freetype  ? null # it's small and almost everywhere
++, mp3Support        ? true,  lame          ? null
++, speexSupport      ? true,  speex         ? null
++, theoraSupport     ? true,  libtheora     ? null
++, vorbisSupport     ? true,  libvorbis     ? null
++, vpxSupport        ? true,  libvpx        ? null
++, x264Support       ? false, x264          ? null
++, xvidSupport       ? true,  xvidcore      ? null
++, faacSupport       ? false, faac          ? null
++, vaapiSupport      ? true,  libva         ? null
++, vdpauSupport      ? true,  libvdpau      ? null
++, freetypeSupport   ? true,  freetype      ? null # it's small and almost everywhere
++, pulseaudioSupport ? true,  libpulseaudio ? null
+ , SDL # only for avplay in $bin, adds nontrivial closure to it
+ , enableGPL ? true # ToDo: some additional default stuff may need GPL
+ , enableUnfree ? faacSupport
+@@ -67,6 +68,7 @@ let
+       ++ optional vaapiSupport "--enable-vaapi"
+       ++ optional vdpauSupport "--enable-vdpau"
+       ++ optional freetypeSupport "--enable-libfreetype"
++      ++ optional pulseaudioSupport "--enable-libpulse"
+       ;
+ 
+     buildInputs = [ pkgconfig lame yasm zlib bzip2 SDL ]
+@@ -82,6 +84,7 @@ let
+       ++ optional vaapiSupport libva
+       ++ optional vdpauSupport libvdpau
+       ++ optional freetypeSupport freetype
++      ++ optional pulseaudioSupport libpulseaudio
+       ;
+ 
+     enableParallelBuilding = true;
