@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Fri, 24 Mar 2017 17:47:44 +0000
-Message-ID: <24146.c289095299@nixpkgs.nixlore.dev>
-In-Reply-To: <24146@nixpkgs.nixlore.dev>
-References: <24146@nixpkgs.nixlore.dev>
+Subject: Re: regression on 17.03: firefox 52 tabs keep on crashing
+Date: Fri, 24 Mar 2017 17:48:59 +0000
+Message-ID: <24295.c289095739@nixpkgs.nixlore.dev>
+In-Reply-To: <24295@nixpkgs.nixlore.dev>
+References: <24295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#issuecomment-289095299
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24295#issuecomment-289095739
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qknight thanks and I agree that `AUTH_KEY` and so forth should not be placed in the Nix store as well. However at the moment the wordpress module doesn't set these parameters so (apart from the `dbPassword` option) users aren't currently being forced to do something unsafe.
+Cannot reproduce with pulseaudio, could you check if that "fixes"/causes the crash?
