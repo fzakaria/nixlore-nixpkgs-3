@@ -1,28 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: init at 2.2.0
-Date: Fri, 24 Mar 2017 20:32:15 +0000
-Message-ID: <24278.rc107993634@nixpkgs.nixlore.dev>
-In-Reply-To: <24278.patch.e2e3036b33fc@nixpkgs.nixlore.dev>
-References: <24278@nixpkgs.nixlore.dev> <24278.patch.e2e3036b33fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Drop Qt 5.5 and Qt 5.7 from master
+Date: Fri, 24 Mar 2017 20:47:15 +0000
+Message-ID: <24299.c289138933@nixpkgs.nixlore.dev>
+In-Reply-To: <24299@nixpkgs.nixlore.dev>
+References: <24299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24278#discussion_r107993634
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299#issuecomment-289138933
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  checkPhase = ''
-> +    ctest -R "eccodes_t_(definitions|calendar|unit_tests|md5|uerra|grib_2nd_order_numValues|julian)" -VV
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://software.ecmwf.int/wiki/display/ECC/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ knedlsepp ];
-
-Since there is only one maintainer, should be:
-maintainers = [ maintainers.knedlseep ];
+Shouldn't we drop them in 17.03 then, too?
