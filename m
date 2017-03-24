@@ -1,22 +1,21 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] travis: sudo: true, to gain 4G of RAM, as per @domenkozar suggestion to fix #24200
-Date: Fri, 24 Mar 2017 16:39:43 +0000
-Message-ID: <24258.c289075513@nixpkgs.nixlore.dev>
-In-Reply-To: <24258@nixpkgs.nixlore.dev>
-References: <24258@nixpkgs.nixlore.dev>
+Subject: Re: emby: DLNA components fail to start/run
+Date: Fri, 24 Mar 2017 16:40:28 +0000
+Message-ID: <24093.c289075732@nixpkgs.nixlore.dev>
+In-Reply-To: <24093@nixpkgs.nixlore.dev>
+References: <24093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24258#issuecomment-289075513
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24093#issuecomment-289075732
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->> `GC_INITIAL_HEAP_SIZE=128k nix-env -qa`
+After a fair bit of debugging, I've got DLNA working now! :grinning: 
 
-May help with `-qa`, but `eval-release.nix` wants >4GiB virtual address
-space even with this option set.
+The problem originates with our currently outdated copy of "/etc/protocols", see my comment on one of the PR's addressing this issue for an explanation of how this broke things: https://github.com/NixOS/nixpkgs/pull/24053#issuecomment-289070420
 
->> `echo 1 > /proc/sys/vm/overcommit_memory`
+Just fired up my ps4 and it had no trouble seeing my Emby server right away \o/.
 
-Which requires root anyway, right?
+What a doozy!
