@@ -1,15 +1,34 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS Manual: Update version numbers
-Date: Sat, 25 Mar 2017 20:09:30 +0000
-Message-ID: <24334.c289236287@nixpkgs.nixlore.dev>
-In-Reply-To: <24334@nixpkgs.nixlore.dev>
-References: <24334@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jasper: 2.0.10 -> 2.0.12
+Date: Sat, 25 Mar 2017 20:11:27 +0000
+Message-ID: <24335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24334#issuecomment-289236287
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24335
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should merge this once 17.03 is officially released. Otherwise it could cause confusion.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24335
+base-commit: 827d48e6b383a47185c546fd1bf69296a92b02b8
