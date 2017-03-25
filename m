@@ -1,18 +1,15 @@
-From: "groxxda" <groxxda@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm crash on unstable
-Date: Sat, 25 Mar 2017 18:50:56 +0000
-Message-ID: <24172.c289231634@nixpkgs.nixlore.dev>
-In-Reply-To: <24172@nixpkgs.nixlore.dev>
-References: <24172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manticore: fix compiling pml sources
+Date: Sat, 25 Mar 2017 19:05:59 +0000
+Message-ID: <24332.merged.1490468759@nixpkgs.nixlore.dev>
+In-Reply-To: <24332@nixpkgs.nixlore.dev>
+References: <24332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-289231634
-X-GitHub-Login: groxxda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24332
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was there a change that switched gdm back to X (ronnys logs, globins test log)?
-When I touched this code gdm was started with wayland and not X.
-
-Debug information might help now (See https://github.com/NixOS/nixpkgs/pull/19742).
+Merged into master as 84c4ea38dc7d6e86e4d62178ba39d373b95ce7dc.
