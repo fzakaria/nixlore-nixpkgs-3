@@ -1,33 +1,31 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xdg-open in plasma5 fails when multiple desktop files for the same firefox exist and some are invalid
-Date: Sat, 25 Mar 2017 12:47:30 +0000
-Message-ID: <24316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] Drop Qt 5.5 and Qt 5.7 from master
+Date: Sat, 25 Mar 2017 12:51:55 +0000
+Message-ID: <24299.c289209869@nixpkgs.nixlore.dev>
+In-Reply-To: <24299@nixpkgs.nixlore.dev>
+References: <24299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24316
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299#issuecomment-289209869
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> Shouldn't we drop them in 17.03 then, too?
 
-i started with
-```
-$ ls .local/share/applications/userapp-
-userapp-Evolution-408OGY.desktop  userapp-Nightly-4M6KHY.desktop    userapp-Nightly-HJV0HY.desktop    userapp-Nightly-YSBYXY.desktop    
-userapp-Nightly-38WZGY.desktop    userapp-Nightly-5HOWVY.desktop    userapp-Nightly-PIFGHY.desktop 
-```
-and xdg-open would fail
+Maybe. We can safely drop Qt 5.7 because the packages I pinned to Qt 5.6 seem to work fine (there were only three).
 
-after i deleted them and restarted firefox, it asked for being the default again,
-xdg-open started to work, the file named `userapp-Nightly-QX3WXY.desktop` was created
+On the Qt 5.5 front, I fear I broke several packages upgrading them to Qt 5.6, like some of the proprietary packages. I will check this and see.
 
-## Technical details
+> The default was changed to 5.6, so this can be applied to release too. Yay!
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+Yes, sorry about that! I always intended 17.03 to be based on the Qt LTS release; I think that snuck into the release branch because I merged it to master right before the branch-off. 😄 
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24316
+> afaik there is an applied qt-5.7-patch which enables qtmultimedia on darwin. We should diff 5.7 and 5.8 for such patches and take them over to 5.8 in order to have proper darwin support.
+
+OK, I'll go back and pick that up. Thanks for pointing that out!
+
+> Very much yes for this, after it gets merged I want to make another attempt at unification of Qt builders (the lesser there are distinct versions the better).
+
+In one of my pending branches, I have eliminated the separation between Linux and Darwin setup hooks and the like. That doesn't address the differences between versions, but it's a start.
