@@ -1,31 +1,23 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "rzetterberg" <rzetterberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Drop Qt 5.5 and Qt 5.7 from master
-Date: Sat, 25 Mar 2017 12:51:55 +0000
-Message-ID: <24299.c289209869@nixpkgs.nixlore.dev>
-In-Reply-To: <24299@nixpkgs.nixlore.dev>
-References: <24299@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox fails to start due to Qt being unable to load "xcb" platform plugin
+Date: Sat, 25 Mar 2017 12:54:05 +0000
+Message-ID: <24315.c289209961@nixpkgs.nixlore.dev>
+In-Reply-To: <24315@nixpkgs.nixlore.dev>
+References: <24315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299#issuecomment-289209869
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24315#issuecomment-289209961
+X-GitHub-Login: rzetterberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't we drop them in 17.03 then, too?
+Thank you, @xvapx and @AndersonTorres 
 
-Maybe. We can safely drop Qt 5.7 because the packages I pinned to Qt 5.6 seem to work fine (there were only three).
+I found a solution to my problem. 
 
-On the Qt 5.5 front, I fear I broke several packages upgrading them to Qt 5.6, like some of the proprietary packages. I will check this and see.
+I had a similar problem with libEGL a while back that I couldn't solve even though I updated, rebuilt, rebooted, etc. The problem was that there was a linking mismatch between packages installed by `nix-env` and `systemPackages`. Running `nix-env -u` [solved that problem](https://github.com/NixOS/nixpkgs/issues/16779#issuecomment-245866236).
 
-> The default was changed to 5.6, so this can be applied to release too. Yay!
+So, I had a hunch that maybe there is some sort of interference between a `nix-env` installed package using Qt and the virtualbox system package after the last upgrade. So I removed (`nix-env -e $(nix-env -q)`) all `nix-env` packages because I did not use anyone of them. After that starting VirtualBox worked!
 
-Yes, sorry about that! I always intended 17.03 to be based on the Qt LTS release; I think that snuck into the release branch because I merged it to master right before the branch-off. 😄 
-
-> afaik there is an applied qt-5.7-patch which enables qtmultimedia on darwin. We should diff 5.7 and 5.8 for such patches and take them over to 5.8 in order to have proper darwin support.
-
-OK, I'll go back and pick that up. Thanks for pointing that out!
-
-> Very much yes for this, after it gets merged I want to make another attempt at unification of Qt builders (the lesser there are distinct versions the better).
-
-In one of my pending branches, I have eliminated the separation between Linux and Darwin setup hooks and the like. That doesn't address the differences between versions, but it's a start.
+However, I had already closed that terminal I ran the command in, so I don't know which packages I had installed :( Sorry for that.
