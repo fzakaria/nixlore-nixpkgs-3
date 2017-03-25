@@ -1,35 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim framework does not recognize "knownPlugins" anymore?
-Date: Sat, 25 Mar 2017 16:04:50 +0000
-Message-ID: <24328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: 1.1.0 -> 1.3
+Date: Sat, 25 Mar 2017 16:10:39 +0000
+Message-ID: <24272.c289221424@nixpkgs.nixlore.dev>
+In-Reply-To: <24272@nixpkgs.nixlore.dev>
+References: <24272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24328
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24272#issuecomment-289221424
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-When rebuilding nixos, it tells me that "vim-trailing-whitespace" is not known, though I have it in my "knownPlugins".
-
-### Steps to reproduce
-
-```nix
-vam = {
-    knownPlugins = pkgs.vimPlugins // # a plugin which is not in pkgs.vimPlugins;
-    pluginDictionaries = [
-        "the new plugin"
-    ];
-}
-```
-
-## Technical details
-
-* System: 17.09pre102667.2839b10 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.7
-* Nixpkgs version: "17.09pre104379.6e0b727"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24328
+It's better to exclude it. Well, I don't know the specific status of Darwin on NixOS/Nixpkgs, then I think it is better to not put so much worry trying to port anything to it (at least for now).
