@@ -1,34 +1,39 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "ndowens" <ndowens04@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzfse: 2016-06-21 -> 2017-03-08
-Date: Sat, 25 Mar 2017 15:10:30 +0000
-Message-ID: <24325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzfse: 2016-06-21 -> 2017-03-08
+Date: Sat, 25 Mar 2017 15:10:31 +0000
+Message-ID: <24325.patch.915e44e6d1ab@nixpkgs.nixlore.dev>
+In-Reply-To: <24325@nixpkgs.nixlore.dev>
+References: <24325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24325/commits/915e44e6d1ab18631aa74bbdc7b65e7cf5111a3e
 X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/lzfse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24325
-base-commit: 55d21cad95cf325e42c0919d1ed8a290d9207f4d
+diff --git a/pkgs/tools/compression/lzfse/default.nix b/pkgs/tools/compression/lzfse/default.nix
+index fca1a433ff33..0bf155807980 100644
+--- a/pkgs/tools/compression/lzfse/default.nix
++++ b/pkgs/tools/compression/lzfse/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lzfse-${version}";
+-  version = "2016-06-21";
++  version = "2017-03-08";
+ 
+   src = fetchFromGitHub {
+     owner = "lzfse";
+     repo = "lzfse";
+-    rev = "45912281e3945a09c6ebfa8c6629f6906a99fc29";
+-    sha256 = "1wbh3x874fjn548g1hw4bm7lkk60vlvy8ph0wsjkzcx8873hwj7h";
++    rev = "88e2d27";
++    sha256 = "1mfh6y6vpvxsdwmqmfbkqkwvxc0pz2dqqc72c6fk9sbsrxxaghd5";
+   };
+ 
+   makeFlags = [ "INSTALL_PREFIX=$(out)" ];
