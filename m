@@ -1,15 +1,17 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jasper: 2.0.10 -> 2.0.12
-Date: Sat, 25 Mar 2017 20:12:45 +0000
-Message-ID: <24335.c289236513@nixpkgs.nixlore.dev>
-In-Reply-To: <24335@nixpkgs.nixlore.dev>
-References: <24335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs-4_x: 4.6.0 -> 4.8.1
+Date: Sat, 25 Mar 2017 20:18:08 +0000
+Message-ID: <24329.r29055335@nixpkgs.nixlore.dev>
+In-Reply-To: <24329@nixpkgs.nixlore.dev>
+References: <24329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24335#issuecomment-289236513
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24329#pullrequestreview-29055335
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/security/issues/73
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
