@@ -1,15 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rzetterberg" <rzetterberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS Manual: Update version numbers
-Date: Sat, 25 Mar 2017 20:57:02 +0000
-Message-ID: <24334.c289239025@nixpkgs.nixlore.dev>
-In-Reply-To: <24334@nixpkgs.nixlore.dev>
-References: <24334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nftables service: Adds a heads-up regarding nftables and Docker incompability
+Date: Sat, 25 Mar 2017 20:59:30 +0000
+Message-ID: <24326.rc108045112@nixpkgs.nixlore.dev>
+In-Reply-To: <24326.rc108039623@nixpkgs.nixlore.dev>
+References: <24326@nixpkgs.nixlore.dev> <24326.rc108039623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24334#issuecomment-289239025
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24326#discussion_r108045112
+X-GitHub-Login: rzetterberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, you mean confusion due to giving 17.03 as a stable example?
+> diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
+> @@ -17,6 +17,17 @@ in
+> [...]
+> +          setup NAT for containers. This module disables the ip_tables kernel
+> +          module, however Docker automatically loads the module. Please see [1]
+> +          for more information.
+> +
+> +          There are other programs that use iptables internally too, such as
+> +          libvirt.
+> +
+> +          [1]: https://github.com/NixOS/nixpkgs/issues/24318#issuecomment-289216273
+
+Cool!
+
+Yeah, I went with that solution too :+1:
