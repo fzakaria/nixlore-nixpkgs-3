@@ -1,31 +1,34 @@
-From: "crocket" <crocket@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Suggestion of change to lib/maintainers.nix
-Date: Sat, 25 Mar 2017 02:37:29 +0000
-Message-ID: <24309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] advancecomp: 1.19 -> 1.23
+Date: Sat, 25 Mar 2017 02:38:54 +0000
+Message-ID: <24310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24309
-X-GitHub-Login: crocket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24310
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It currently accepts only real names with email addresses.
+###### Motivation for this change
+Update
 
-I propose two things.
+###### Things done
 
-* maintainers.nix should allow well-known pseudonyms.
-  * I believe most people have reasons to avoid revealing their real government identity.
-  * I feel really uncomfortable with revealing my real name online. My real name is a weakness that can be utilized by bad actors(hackers) or stalkers(Think about ex-boy friend). I don't want my real name to be floating on the public internet.
-  * There are plenty of ways to stop bad actors without knowing their real names. They are going to use fake names anyway, though.
-  * You can vet maintainers in pull requests without knowing their real names. Well-known pseudonyms are ok. Also, there is little or no danger of spamming.
-* Other convenient communication channels than email should be allowed
-  * Some people want to avoid exposing their email addresses on the public internet. Spammers will invariably scan lib/maintainers.nix.
-  * For example, a github issue tracker dedicated to package maintenance could be used. Each gentoo overlay is associated with a github repository.
-
-Those two things are important for online hygiene.
-Or, it should be possible to submit a package without listing me as a designated maintainer.
-If email has to be provided, it should be hidden from the general public and only accessible by a few moderators.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24309
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24310
+base-commit: 186cc512a68e228d8768f4c817f072b112b922d3
