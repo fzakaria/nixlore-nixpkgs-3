@@ -1,30 +1,31 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "crocket" <crocket@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sharutils: 4.11.1 -> 4.15.2
-Date: Sat, 25 Mar 2017 02:37:20 +0000
-Message-ID: <24305.c289182843@nixpkgs.nixlore.dev>
-In-Reply-To: <24305@nixpkgs.nixlore.dev>
-References: <24305@nixpkgs.nixlore.dev>
+Subject: Suggestion of change to lib/maintainers.nix
+Date: Sat, 25 Mar 2017 02:37:29 +0000
+Message-ID: <24309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24305#issuecomment-289182843
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24309
+X-GitHub-Login: crocket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I couldnt see if it was or not; I knew it might be, but couldn't test
-because nox-review was having fits
+It currently accepts only real names with email addresses.
 
-On Fri, Mar 24, 2017 at 9:35 PM, Joachim F. <notifications@github.com>
-wrote:
+I propose two things.
 
-> Quite a big rebuild via sharutils -> libarchive -> cmake.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/24305#issuecomment-289182757>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAHL72ls4DlVbovhmLIL68UsYF2QkLi4ks5rpH15gaJpZM4Mo0BX>
-> .
->
+* maintainers.nix should allow well-known pseudonyms.
+  * I believe most people have reasons to avoid revealing their real government identity.
+  * I feel really uncomfortable with revealing my real name online. My real name is a weakness that can be utilized by bad actors(hackers) or stalkers(Think about ex-boy friend). I don't want my real name to be floating on the public internet.
+  * There are plenty of ways to stop bad actors without knowing their real names. They are going to use fake names anyway, though.
+  * You can vet maintainers in pull requests without knowing their real names. Well-known pseudonyms are ok. Also, there is little or no danger of spamming.
+* Other convenient communication channels than email should be allowed
+  * Some people want to avoid exposing their email addresses on the public internet. Spammers will invariably scan lib/maintainers.nix.
+  * For example, a github issue tracker dedicated to package maintenance could be used. Each gentoo overlay is associated with a github repository.
+
+Those two things are important for online hygiene.
+Or, it should be possible to submit a package without listing me as a designated maintainer.
+If email has to be provided, it should be hidden from the general public and only accessible by a few moderators.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24309
