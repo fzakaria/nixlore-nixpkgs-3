@@ -1,17 +1,35 @@
-From: "crocket" <crocket@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Suggestion of change to lib/maintainers.nix
-Date: Sat, 25 Mar 2017 08:53:51 +0000
-Message-ID: <24309.c289198915@nixpkgs.nixlore.dev>
-In-Reply-To: <24309@nixpkgs.nixlore.dev>
-References: <24309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.11.3 -> 0.11.4
+Date: Sat, 25 Mar 2017 08:54:12 +0000
+Message-ID: <24312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24309#issuecomment-289198915
-X-GitHub-Login: crocket
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24312
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, the community policy is that people don't have to specify the maintainer field. Void Linux doesn't allow people from omitting the maintainer field. This is good. I've almost completely bought into NixOS. I'll definitely prepare to migrate from ArchLinux to NixOS within this year.
+###### Motivation for this change
 
-Do you think this issue is solved? If you think so, please close it.
+https://github.com/ponylang/ponyc/releases/tag/0.11.4
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24312
+base-commit: 7dc489d95ac9ce47ca07bfeafd4943a6af35e935
