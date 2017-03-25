@@ -1,15 +1,15 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asciidoctor-pdf not accessible
-Date: Sat, 25 Mar 2017 15:35:16 +0000
-Message-ID: <24293.c289219187@nixpkgs.nixlore.dev>
-In-Reply-To: <24293@nixpkgs.nixlore.dev>
-References: <24293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minikube 0.17.1 into 17.03
+Date: Sat, 25 Mar 2017 15:42:44 +0000
+Message-ID: <24327.c289219632@nixpkgs.nixlore.dev>
+In-Reply-To: <24327@nixpkgs.nixlore.dev>
+References: <24327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24293#issuecomment-289219187
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24327#issuecomment-289219632
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no idea why it does this. I'm going to investigate when I find some time.
+@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peterhoeg and @ebzzry to be potential reviewers.
