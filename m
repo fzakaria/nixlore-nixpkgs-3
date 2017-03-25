@@ -1,36 +1,50 @@
-From: "Stewart Mackenzie" <setori88@gmail.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] current rustRegistry doesn't have the clap 2.22.1
-Date: Sat, 25 Mar 2017 21:15:03 +0000
-Message-ID: <24338.patch.5cc45503f28e@nixpkgs.nixlore.dev>
-In-Reply-To: <24338@nixpkgs.nixlore.dev>
-References: <24338@nixpkgs.nixlore.dev>
+Subject: cups-config broken with b8685dd (nixos-unstable)
+Date: Sat, 25 Mar 2017 22:56:13 +0000
+Message-ID: <24339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24338/commits/5cc45503f28ef69cb83d41435fc152838df289cd
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24339
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update rustRegistry
----
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
+With the split of cups into more parts the tool cups-config which provides library paths etc stopped working. Cups filters use this command to pinpoint locations. Without a working cups-config for example `cups-dymo` stopped building ( http://sprunge.us/cTha )
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index 6fcd0fca17a0..f5d0d9a9f47f 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,9 +7,9 @@
- { runCommand, fetchFromGitHub, git }:
- 
- let
--  version = "2017-03-22";
--  rev = "2458be6157706b6c92e37baa19703c15d89f6b3a";
--  sha256 = "19ij0fqy5j4lz73w4p29wv4gsxhs345ajxm4bxpq6gx2h4x6qk06";
-+  version = "2017-03-26";
-+  rev = "ecfb98716ea731f30a869166f00194d58e1e5ab4";
-+  sha256 = "1ya8ivlcmnyyakdw3h9j9andqpy7f9vncbv1k2kfdkvsjg9kg53m";
- 
-   src = fetchFromGitHub {
-       inherit rev;
+It seems the setting of the configure flags in pkgs/misc/cups/default.nix#35 results in the hardcoded string `$(lib)` and `$(out)`:
+```
+~/nixpkgs /nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config 
+/nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config: line 19: lib: command not found
+/nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config: line 20: lib: command not found
+/nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config: line 25: out: command not found
+/nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config: line 26: out: command not found
+/nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config: line 28: out: command not found
+/nix/store/gfwpsv3vp9hvjkmg69schp5yxiyf4a4f-cups-2.2.2-dev/bin/cups-config: line 29: lib: command not found
+Usage: cups-config --api-version
+       cups-config --build
+       cups-config --cflags
+       cups-config --datadir
+       cups-config --help
+       cups-config --ldflags
+       cups-config [--image] [--static] --libs
+       cups-config --serverbin
+       cups-config --serverroot
+       cups-config --version
+```
+
+### Steps to reproduce
+
+`nix-shell -p cups --run cups-config`
+
+## Technical details
+
+* System: 17.03.git.53a2baa (Gorilla)
+* Nix version: nix-env (Nix) 1.11.6
+* Nixpkgs version: 64f96732bbd87172a154ed3d1c51d575b56e7340
+
+cc @vcunat
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24339
