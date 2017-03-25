@@ -1,19 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Drop Qt 5.5 and Qt 5.7 from master
-Date: Sat, 25 Mar 2017 10:06:08 +0000
-Message-ID: <24299.c289202130@nixpkgs.nixlore.dev>
-In-Reply-To: <24299@nixpkgs.nixlore.dev>
-References: <24299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iterm2: 3.0.4 -> 3.0.14 + fix build
+Date: Sat, 25 Mar 2017 10:10:13 +0000
+Message-ID: <24313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24299#issuecomment-289202130
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24313
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin In 17.03 5.7 is the default Qt so we can't drop it at least. Maybe we can kill 5.5. though.
+###### Motivation for this change
 
-Very much yes for this, after it gets merged I want to make another attempt at unification of Qt builders (the lesser there are distinct versions the better). Currently I make a patch for current Qt and run `git diff HEAD~1 HEAD | sed 's,current_version,some_version,g | patch -p1` which is error-prone when I amend later (see for example https://github.com/NixOS/nixpkgs/commit/dd385d94684e7c09afd6ab3bd9ca19dd95bb5404).
+* update to latest stable release + fix build
 
-EDIT: The default was changed to 5.6, so this can be applied to release too. Yay!
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24313
+base-commit: e3fd4ec6ceb8988c3d6bcace4d02073f63d73498
