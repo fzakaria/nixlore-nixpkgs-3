@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt58: enable darwin compatibility
-Date: Sat, 25 Mar 2017 13:50:01 +0000
-Message-ID: <24139.merged.1490449801@nixpkgs.nixlore.dev>
-In-Reply-To: <24139@nixpkgs.nixlore.dev>
-References: <24139@nixpkgs.nixlore.dev>
+Subject: Re: xdg-open in plasma5 fails when multiple desktop files for the same firefox exist and some are invalid
+Date: Sat, 25 Mar 2017 13:50:19 +0000
+Message-ID: <24316.c289212853@nixpkgs.nixlore.dev>
+In-Reply-To: <24316@nixpkgs.nixlore.dev>
+References: <24316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24139
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24316#issuecomment-289212853
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9172891d964c03a9d833cf0c5cf861ebaad9d35.
+cc @ttuegel, @layus
