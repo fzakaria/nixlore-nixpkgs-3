@@ -1,12 +1,12 @@
 From: "Sophie Taylor" <sophie@traumapony.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fetchRepoProject: fixup
-Date: Sun, 26 Mar 2017 10:15:40 +0000
-Message-ID: <24347.patch.69055ecb51ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] fetchRepoProject: typo
+Date: Sun, 26 Mar 2017 10:15:41 +0000
+Message-ID: <24347.patch.50d964d105d3@nixpkgs.nixlore.dev>
 In-Reply-To: <24347@nixpkgs.nixlore.dev>
 References: <24347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347/commits/69055ecb51ff6f52406ad1fb616c3d970e47d267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347/commits/50d964d105d3f9fa91e4f54c4a17302bdbde2064
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
-index 289171aa1ca4..e8ec0c1f4d46 100644
+index e8ec0c1f4d46..8c55db5372d9 100644
 --- a/pkgs/build-support/fetchrepoproject/default.nix
 +++ b/pkgs/build-support/fetchrepoproject/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation {
-     repo init ${concatStringsSep " " repoInitFlags}
- 
-     repo sync --jobs=$NIX_BUILD_CORES --current-branch
--    ${optionalString !createMirror "rm -rf $out/.repo"}
-+    ${optionalString (!createMirror) "rm -rf $out/.repo"}
-   '';
- 
-   GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+@@ -16,7 +16,7 @@ let
+     "--depth=1"
+     #TODO: fetching clone.bundle seems to fail spectacularly inside a sandbox.
+     "--no-clone-bundle"
+-    (optionalString (createMirror != "") "--mirror")
++    (optionalString createMirror "--mirror")
+     (optionalString useArchive "--archive")
+     (optionalString (repoRepoURL != "") "--repo-url=${repoRepoURL}")
+     (optionalString (repoRepoRev != "") "--repo-branch=${repoRepoRev}")
