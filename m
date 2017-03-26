@@ -1,19 +1,27 @@
-From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: user switching with sddm not possible on unstable, potentially master/17.03/
-Date: Sun, 26 Mar 2017 11:27:42 +0000
-Message-ID: <24349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadviser: add storageDriverPasswordFile option
+Date: Sun, 26 Mar 2017 11:32:15 +0000
+Message-ID: <24341.rc108058277@nixpkgs.nixlore.dev>
+In-Reply-To: <24341.rc108051038@nixpkgs.nixlore.dev>
+References: <24341@nixpkgs.nixlore.dev> <24341.rc108051038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24349
-X-GitHub-Login: RonnyPfannschmidt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24341#discussion_r108058277
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/monitoring/cadvisor.nix b/nixos/modules/services/monitoring/cadvisor.nix
+> @@ -54,7 +54,29 @@ in {
+> [...]
+> +
+> +          <option>storageDriverPasswordFile</option> takes precedence over <option>storageDriverPassword</option>
+> +
+> +          Warning: when <option>storageDriverPassword</option> is non-empty this defaults to a file in the
+> +          world-readable Nix store that contains the value of <option>storageDriverPassword</option>.
+> +
+> +          It's recommended to override this with a path not in the Nix store.
+> +          Tip: use <link xlink:href='https://nixos.org/nixops/manual/#idm140737318306400>nixops key management</link>
 
-i just switched from gdm to sddm * plasma5,
-so i tried to switch users, and viola, unlike with gdm i dont get to choose the 2nd user anymore, so user-switching turned not doable
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24349
+Thanks for the heads up.
