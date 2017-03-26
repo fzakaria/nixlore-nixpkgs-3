@@ -1,15 +1,15 @@
-From: "cfricke" <cfricke@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `who` and `w` doesn't show the X session and X consoles when using slim or SDDM for DM
-Date: Sun, 26 Mar 2017 19:00:24 +0000
-Message-ID: <19220.c289306523@nixpkgs.nixlore.dev>
-In-Reply-To: <19220@nixpkgs.nixlore.dev>
-References: <19220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sayonara player: init at 0.9.3
+Date: Sun, 26 Mar 2017 20:31:17 +0000
+Message-ID: <19509.c289312677@nixpkgs.nixlore.dev>
+In-Reply-To: <19509@nixpkgs.nixlore.dev>
+References: <19509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19220#issuecomment-289306523
-X-GitHub-Login: cfricke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19509#issuecomment-289312677
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using slim, services like physlock are also affected. The above comment does fix it.
+What remains to do on this?
