@@ -1,26 +1,39 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vis: 2016-10-09 -> 0.3
-Date: Sun, 26 Mar 2017 22:12:43 +0000
-Message-ID: <24356.c289320625@nixpkgs.nixlore.dev>
-In-Reply-To: <24356@nixpkgs.nixlore.dev>
-References: <24356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] longview service: don't write passwords to nix store
+Date: Sun, 26 Mar 2017 22:15:12 +0000
+Message-ID: <24366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24356#issuecomment-289320625
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24366
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I use:
+Adds `services.longview.{apiKeyFile,mysqlPasswordFile}` options as alternatives to `apiKey` and `mysqlPassword`, which still work, but are deprecated with a warning message.
 
-$ nix-shell --pure -p vis
+Related to #24288.
 
-it works.
+###### Motivation for this change
 
-Looks like awesome wm taints my environment with LUA_CPATH:
+Security.
 
-```
-LUA_CPATH=/nix/store/1vx62526wx0a78339217jp07py7yq8vw-lgi-0.9.1/lib/lua/5.2/?.so;/nix/store/dmjcdfdyr5plkcn7w2hhpifr75drwn0z-lua5.2-socket-3.0-rc1/lib/lua/5.2/?.so;/nix/store/dmjcdfdyr5plkcn7
-w2hhpifr75drwn0z-lua5.2-socket-3.0-rc1/share/lua/5.2/?.so
-```
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+*Testing note*: This PR is rebased to master branch but I actually did the testing on nixos-unstable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24366
+base-commit: eab30996bd6a8ed2b74f49276146fab8c6d17597
