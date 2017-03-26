@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cups-config broken with b8685dd (nixos-unstable)
-Date: Sun, 26 Mar 2017 09:57:28 +0000
-Message-ID: <24339.c289269826@nixpkgs.nixlore.dev>
-In-Reply-To: <24339@nixpkgs.nixlore.dev>
-References: <24339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] fetchRepoProject: fixes; more options
+Date: Sun, 26 Mar 2017 10:15:36 +0000
+Message-ID: <24347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24339#issuecomment-289269826
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry for that.  It's a bit complicated.  Hopefully fixing that script will be enough.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24347
+base-commit: 09c91f5fea73746c2ea85b37834e7ec450923d18
