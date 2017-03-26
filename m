@@ -1,15 +1,20 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "crocket" <crocket@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.49.125.g72ee7853-111 -> 1.0.52.717.g2f08534a-47
-Date: Sun, 26 Mar 2017 08:31:00 +0000
-Message-ID: <24342.merged.1490517060@nixpkgs.nixlore.dev>
-In-Reply-To: <24342@nixpkgs.nixlore.dev>
-References: <24342@nixpkgs.nixlore.dev>
+Subject: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Sun, 26 Mar 2017 08:44:53 +0000
+Message-ID: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24342
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346
+X-GitHub-Login: crocket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61c43a0f8650ae42d49554d0e0c127fa556598c7.
+I'd like to dive into NixOS right away, but systemd makes me hesitate.
+Gentoo comes with OpenRC and presents systemd as **an option**.
+To avoid systemd, I could install Nix on Gentoo or Void Linux, but that's not a proven track to me, yet.
+
+I'd like to know whether it doesn't involve too much work for a poor user without a lot of time to replace systemd with OpenRC or runit on NixOS.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24346
