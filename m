@@ -1,36 +1,37 @@
-From: "Victor Calvert" <calvertvl@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groovy: 2.4.8 -> 2.4.10
-Date: Sun, 26 Mar 2017 15:29:39 +0000
-Message-ID: <24354.patch.2fcc32f42bff@nixpkgs.nixlore.dev>
-In-Reply-To: <24354@nixpkgs.nixlore.dev>
-References: <24354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libcxx-4: add pthread_mach_thread_np patch
+Date: Sun, 26 Mar 2017 15:40:10 +0000
+Message-ID: <24355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24354/commits/2fcc32f42bffec94b53278288c2a29d50895fda4
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24355
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/groovy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/groovy/default.nix b/pkgs/development/interpreters/groovy/default.nix
-index b4a9282e1851..1928d51d3e58 100644
---- a/pkgs/development/interpreters/groovy/default.nix
-+++ b/pkgs/development/interpreters/groovy/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "groovy-${version}";
--  version = "2.4.8";
-+  version = "2.4.10";
- 
-   src = fetchurl {
-     url = "http://dl.bintray.com/groovy/maven/apache-groovy-binary-${version}.zip";
--    sha256 = "1zcdkarz9mbx9k5sl69nbphjjcy0xd15zjicjnhp2wq32zm6b2k6";
-+    sha256 = "1a8pqcrm014h4x54gqqyxp7r1vkwhphqwrfa7gnqr6nzdqxzyk8w";
-   };
- 
-   buildInputs = [ unzip makeWrapper ];
+Removes reference to pthread_mach_thread_np() in libcxx headers, fixes one of the build issues of `nix` when using an llvm-4 based stdenv.
+
+/cc @copumpkin
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24355
+base-commit: 955b79f4629dd7ea8ba6b234c043b97e4ed5e5f5
