@@ -1,31 +1,19 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dropbox-cli: include dropbox icon
-Date: Sun, 26 Mar 2017 23:30:10 +0000
-Message-ID: <24368.patch.f6dbbc7eaaa1@nixpkgs.nixlore.dev>
-In-Reply-To: <24368@nixpkgs.nixlore.dev>
-References: <24368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix store path copying in Google Compute Engine image build
+Date: Sun, 26 Mar 2017 23:40:13 +0000
+Message-ID: <24264.c289326010@nixpkgs.nixlore.dev>
+In-Reply-To: <24264@nixpkgs.nixlore.dev>
+References: <24264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24368/commits/f6dbbc7eaaa112c19abc0d6bbd53b98030b31b36
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24264#issuecomment-289326010
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/dropbox-cli/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Given @clefru's comment [here](https://github.com/NixOS/nixops/issues/590#issuecomment-288738666) —
 
-diff --git a/pkgs/applications/networking/dropbox-cli/default.nix b/pkgs/applications/networking/dropbox-cli/default.nix
-index 892d8fa33009..18c55c80fc08 100644
---- a/pkgs/applications/networking/dropbox-cli/default.nix
-+++ b/pkgs/applications/networking/dropbox-cli/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation {
-   installPhase = ''
-     mkdir -p "$out/bin/" "$out/share/applications"
-     cp data/dropbox.desktop "$out/share/applications"
-+    cp -a data/icons "$out/share/icons"
-+    find "$out/share/icons" -type f \! -name '*.png' -delete
-     substitute "dropbox.in" "$out/bin/dropbox" \
-       --replace '@PACKAGE_VERSION@' ${version} \
-       --replace '@DESKTOP_FILE_DIR@' "$out/share/applications" \
+> […] the kernel used during the QEMU build phase will corrupt data when talking to /nix/store via 9p. You suffer from this bug if your "cp" command complains about hard-links in /nix/store.
+
+— it seems my patch here was only fixing a symptom without addressing the underlying problem?
