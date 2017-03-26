@@ -1,16 +1,27 @@
-From: "uwap" <uwap@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quassel-webserver: 2.1.1 -> 2.2.8
-Date: Sun, 26 Mar 2017 21:52:34 +0000
-Message-ID: <24271.c289319403@nixpkgs.nixlore.dev>
-In-Reply-To: <24271@nixpkgs.nixlore.dev>
-References: <24271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchRepoProject: fixes; more options
+Date: Sun, 26 Mar 2017 21:52:42 +0000
+Message-ID: <24347.rc108072730@nixpkgs.nixlore.dev>
+In-Reply-To: <24347.rc108064457@nixpkgs.nixlore.dev>
+References: <24347@nixpkgs.nixlore.dev> <24347.rc108064457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24271#issuecomment-289319403
-X-GitHub-Login: uwap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347#discussion_r108072730
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because npm2nix is still not a good tool. Is there a better way to package npm projects?
-Edit: And because of npm. Everything has like 200 dependencies. :D
+> diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
+> @@ -1,10 +1,31 @@
+> [...]
+> +with stdenv.lib;
+> +
+> +let
+> +  repoInitFlags = [
+> +    "--manifest-url=${manifest}"
+> +    "--manifest-branch=${rev}"
+> +    "--depth=1"
+> +    #TODO: fetching clone.bundle seems to fail spectacularly inside a sandbox.
+
+But if this is a fixed-output derivation it should get network access?
