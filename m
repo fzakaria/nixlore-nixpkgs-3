@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "crocket" <crocket@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.49.125.g72ee7853-111 -> 1.0.52.717.g2f08534a-47
-Date: Sun, 26 Mar 2017 00:14:30 +0000
-Message-ID: <24342.c289248740@nixpkgs.nixlore.dev>
-In-Reply-To: <24342@nixpkgs.nixlore.dev>
-References: <24342@nixpkgs.nixlore.dev>
+Subject: Re: Suggestion of change to lib/maintainers.nix
+Date: Sun, 26 Mar 2017 00:15:35 +0000
+Message-ID: <24309.c289248784@nixpkgs.nixlore.dev>
+In-Reply-To: <24309@nixpkgs.nixlore.dev>
+References: <24309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24342#issuecomment-289248740
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24309#issuecomment-289248784
+X-GitHub-Login: crocket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@WilliButz, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rickynils, @aske and @edolstra to be potential reviewers.
+`must` should be removed. People should have freedom to not expose their email addresses on the public internet. They should have a choice to protect themselves from spammers.
+
+Since this repository allows anyone to modify any package, maintenance doesn't have to be done by designated maintainers. Maintenance workload can be shared by people who use the packages.
