@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "deepfire" <deepfire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-receiver: 13.4.0 -> 13.5.0
-Date: Fri, 24 Mar 2017 23:44:35 +0000
-Message-ID: <23975.c289168841@nixpkgs.nixlore.dev>
-In-Reply-To: <23975@nixpkgs.nixlore.dev>
-References: <23975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vogl: init at 2016-05-13
+Date: Sun, 26 Mar 2017 07:41:46 +0000
+Message-ID: <24002.c289264280@nixpkgs.nixlore.dev>
+In-Reply-To: <24002@nixpkgs.nixlore.dev>
+References: <24002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23975#issuecomment-289168841
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24002#issuecomment-289264280
+X-GitHub-Login: deepfire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz Aha. Thank you!
+Alright, now it works on SteamOS as well!
+
+The only quirk is the requirement to tick the `Use vogl tool` checkbox during trace capture.
