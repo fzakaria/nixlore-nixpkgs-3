@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm crash on unstable
-Date: Sun, 26 Mar 2017 06:30:15 +0000
-Message-ID: <24172.c289261635@nixpkgs.nixlore.dev>
-In-Reply-To: <24172@nixpkgs.nixlore.dev>
-References: <24172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bup: 0.28.1 -> 0.29
+Date: Sun, 26 Mar 2017 07:19:36 +0000
+Message-ID: <24344.merged.1490512776@nixpkgs.nixlore.dev>
+In-Reply-To: <24344@nixpkgs.nixlore.dev>
+References: <24344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-289261635
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24344
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I'm having the issue with the Nvidia proprietary driver, so as far as I'm aware there is no Wayland involved. LightDM/Slim works fine. GDM doesn't start at all, it gets stuck in a systemd restart loop.
-
-Doubt it's a false positive.
+Merged into master as f876727005b800353336f0025c8043c8a5d7cb4e.
