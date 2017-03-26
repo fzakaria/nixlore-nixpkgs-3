@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Volume control with media keys not working for regular user account.
-Date: Sun, 26 Mar 2017 18:44:30 +0000
-Message-ID: <24297.closed.1490553870@nixpkgs.nixlore.dev>
-In-Reply-To: <24297@nixpkgs.nixlore.dev>
-References: <24297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] way-cooler: init at 0.5.2
+Date: Sun, 26 Mar 2017 18:50:08 +0000
+Message-ID: <24361.merged.1490554208@nixpkgs.nixlore.dev>
+In-Reply-To: <24361@nixpkgs.nixlore.dev>
+References: <24361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24297
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24361
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f46cb4fb77c4c2fb4c16165a36d3fb6922a05606.
