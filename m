@@ -1,15 +1,16 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "uwap" <uwap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse and keyboard doesn't work with X.Org after update
-Date: Sun, 26 Mar 2017 21:46:00 +0000
-Message-ID: <24348.c289318918@nixpkgs.nixlore.dev>
-In-Reply-To: <24348@nixpkgs.nixlore.dev>
-References: <24348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel-webserver: 2.1.1 -> 2.2.8
+Date: Sun, 26 Mar 2017 21:52:34 +0000
+Message-ID: <24271.c289319403@nixpkgs.nixlore.dev>
+In-Reply-To: <24271@nixpkgs.nixlore.dev>
+References: <24271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348#issuecomment-289318918
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24271#issuecomment-289319403
+X-GitHub-Login: uwap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It didn't solve the problem unfortunately, I still get the same kernel error. By the way I am using Gnome shell with gdm, maybe relevant?
+Because npm2nix is still not a good tool. Is there a better way to package npm projects?
+Edit: And because of npm. Everything has like 200 dependencies. :D
