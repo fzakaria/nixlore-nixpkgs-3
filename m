@@ -1,19 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
-Date: Sun, 26 Mar 2017 14:06:26 +0000
-Message-ID: <24346.c289286780@nixpkgs.nixlore.dev>
-In-Reply-To: <24346@nixpkgs.nixlore.dev>
-References: <24346@nixpkgs.nixlore.dev>
+Subject: Re: Have git ask password in the terminal as the default option.
+Date: Sun, 26 Mar 2017 14:10:57 +0000
+Message-ID: <24311.c289287030@nixpkgs.nixlore.dev>
+In-Reply-To: <24311@nixpkgs.nixlore.dev>
+References: <24311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-289286780
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24311#issuecomment-289287030
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You definitely have the qualification to use and to meaningfully 
-contribute (there are many one-off things requiring an hour or so in all
-the Nix* projects…), but I agree it is a good idea for you to check 
-carefully which of the similar projects would take less effort for you
-to start using.
+I am also using XMonad and definitely don't have this.
+I do have a global username set in my `~/.gitconfig`, so I can only speak to the password part.
+Does `ssh-add` do the same thing?
