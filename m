@@ -1,19 +1,27 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix store path copying in Google Compute Engine image build
-Date: Sun, 26 Mar 2017 23:40:13 +0000
-Message-ID: <24264.c289326010@nixpkgs.nixlore.dev>
-In-Reply-To: <24264@nixpkgs.nixlore.dev>
-References: <24264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchRepoProject: fixes; more options
+Date: Sun, 26 Mar 2017 23:53:10 +0000
+Message-ID: <24347.rc108076117@nixpkgs.nixlore.dev>
+In-Reply-To: <24347.rc108064457@nixpkgs.nixlore.dev>
+References: <24347@nixpkgs.nixlore.dev> <24347.rc108064457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24264#issuecomment-289326010
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347#discussion_r108076117
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given @clefru's comment [here](https://github.com/NixOS/nixops/issues/590#issuecomment-288738666) —
+> diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
+> @@ -1,10 +1,31 @@
+> [...]
+> +with stdenv.lib;
+> +
+> +let
+> +  repoInitFlags = [
+> +    "--manifest-url=${manifest}"
+> +    "--manifest-branch=${rev}"
+> +    "--depth=1"
+> +    #TODO: fetching clone.bundle seems to fail spectacularly inside a sandbox.
 
-> […] the kernel used during the QEMU build phase will corrupt data when talking to /nix/store via 9p. You suffer from this bug if your "cp" command complains about hard-links in /nix/store.
-
-— it seems my patch here was only fixing a symptom without addressing the underlying problem?
+The problem is because of https://github.com/NixOS/nixpkgs/issues/24345
