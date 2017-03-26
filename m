@@ -1,15 +1,18 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "crocket" <crocket@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression on 17.03: firefox 52 tabs keep on crashing
-Date: Sun, 26 Mar 2017 13:12:24 +0000
-Message-ID: <24295.c289282486@nixpkgs.nixlore.dev>
-In-Reply-To: <24295@nixpkgs.nixlore.dev>
-References: <24295@nixpkgs.nixlore.dev>
+Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Sun, 26 Mar 2017 13:27:08 +0000
+Message-ID: <24346.c289284469@nixpkgs.nixlore.dev>
+In-Reply-To: <24346@nixpkgs.nixlore.dev>
+References: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24295#issuecomment-289282486
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-289284469
+X-GitHub-Login: crocket
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this. I must force e10s on though, it's disabled by default and for a good reason (it makes several addons go nuts).
+> skills in medium-complexity system administration
+
+@7c6f434c Can you define this?
+Also, even if doing non-standard things was possible, it could continually cost a lot of time.
