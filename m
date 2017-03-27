@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Upgrading replaced ghc-with-packages with ghc
-Date: Mon, 27 Mar 2017 10:19:55 +0000
-Message-ID: <23237.c289413042@nixpkgs.nixlore.dev>
-In-Reply-To: <23237@nixpkgs.nixlore.dev>
-References: <23237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docopt.cpp: init at 0.6.2
+Date: Mon, 27 Mar 2017 10:34:58 +0000
+Message-ID: <23400.c289416184@nixpkgs.nixlore.dev>
+In-Reply-To: <23400@nixpkgs.nixlore.dev>
+References: <23400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23237#issuecomment-289413042
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23400#issuecomment-289416184
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What we *could* do is call the GHC derivation `ghc-with-package-8.0.2` instead. Not sure whether that's ultimately an improvement, but it would prevent this particular surprise from occurring.
+@joachifm: Oh. Thanks for pointing that out!
