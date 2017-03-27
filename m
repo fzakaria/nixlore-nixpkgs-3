@@ -1,35 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql-haskell: dontCheck because check requires running server
-Date: Mon, 27 Mar 2017 07:37:46 +0000
-Message-ID: <24379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql-haskell: dontCheck because check requires running server
+Date: Mon, 27 Mar 2017 07:37:47 +0000
+Message-ID: <24379.patch.39af068aba15@nixpkgs.nixlore.dev>
+In-Reply-To: <24379@nixpkgs.nixlore.dev>
+References: <24379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24379/commits/39af068aba15cd63387f27437be52f9d63dc817a
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mysql-haskell requires a running server. Running a server + checking would be nice but at least this makes the package available.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24379
-base-commit: 50cce50143c8395738702e735c682e4afd965f1c
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index b2d678edada9..fe11b9901564 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -55,6 +55,7 @@ self: super: {
+ 
+   # check requires mysql server
+   mysql-simple = dontCheck super.mysql-simple;
++  mysql-haskell = dontCheck super.mysql-haskell;
+ 
+   # Link the proper version.
+   zeromq4-haskell = super.zeromq4-haskell.override { zeromq = pkgs.zeromq4; };
