@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into clickhouse
-Date: Mon, 27 Mar 2017 01:14:49 +0000
-Message-ID: <24371.patch.90ce1aa28a0e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clickhouse: init at 1.1.54190
+Date: Mon, 27 Mar 2017 01:14:50 +0000
+Message-ID: <24371.c289332326@nixpkgs.nixlore.dev>
 In-Reply-To: <24371@nixpkgs.nixlore.dev>
 References: <24371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24371/commits/90ce1aa28a0efe7b1d8c705cc029bb610cc29306
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24371#issuecomment-289332326
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 90ce1aa28a0efe7b1d8c705cc029bb610cc29306 is a merge and has no patch of its own.]
+@orivej, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @joachifm and @offlinehacker to be potential reviewers.
