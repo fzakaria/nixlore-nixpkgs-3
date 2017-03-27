@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: fix pulseaudio device access: #24259
-Date: Mon, 27 Mar 2017 22:32:12 +0000
-Message-ID: <24268.merged.1490653932@nixpkgs.nixlore.dev>
-In-Reply-To: <24268@nixpkgs.nixlore.dev>
-References: <24268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-loader: demos: fix cube/cubepp
+Date: Mon, 27 Mar 2017 22:32:40 +0000
+Message-ID: <24381.c289605967@nixpkgs.nixlore.dev>
+In-Reply-To: <24381@nixpkgs.nixlore.dev>
+References: <24381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24268
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24381#issuecomment-289605967
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c3138e6021dbca615d1f0efd0f3c6a2558d6f48.
+Yes, smoketest runs fine as is. cube, cubepp and smoketest are the only binaries in the demos output.
