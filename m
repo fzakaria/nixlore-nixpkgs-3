@@ -1,15 +1,15 @@
-From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haproxy: PCRE and LUA support as configurable options
-Date: Mon, 27 Mar 2017 09:47:09 +0000
-Message-ID: <24248.c289405637@nixpkgs.nixlore.dev>
-In-Reply-To: <24248@nixpkgs.nixlore.dev>
-References: <24248@nixpkgs.nixlore.dev>
+Subject: Re: regression on 17.03: firefox 52 tabs keep on crashing
+Date: Mon, 27 Mar 2017 09:56:16 +0000
+Message-ID: <24295.c289407729@nixpkgs.nixlore.dev>
+In-Reply-To: <24295@nixpkgs.nixlore.dev>
+References: <24295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24248#issuecomment-289405637
-X-GitHub-Login: fuzzy-id
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24295#issuecomment-289407729
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise. I haven't known this option before.
+I think we should fix the RPATHs anyway, to avoid surprises.
