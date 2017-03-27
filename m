@@ -1,27 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchRepoProject: fixes; more options
-Date: Mon, 27 Mar 2017 06:15:27 +0000
-Message-ID: <24347.rc108096786@nixpkgs.nixlore.dev>
-In-Reply-To: <24347.rc108064396@nixpkgs.nixlore.dev>
-References: <24347@nixpkgs.nixlore.dev> <24347.rc108064396@nixpkgs.nixlore.dev>
+Subject: bitmap fonts renamed with FreeType 2.7 update
+Date: Mon, 27 Mar 2017 06:18:15 +0000
+Message-ID: <24377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347#discussion_r108096786
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24377
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
-> @@ -18,19 +39,21 @@ in
-> [...]
-> +    mkdir .repo
-> +    ${optionalString (local_manifests != []) ''
->      mkdir ./.repo/local_manifests
-> -    for local_manifest in ${concatMapStringsSep " " toString localManifests}
-> +    for local_manifest in ${concatMapStringsSep " " toString local_manifests}
-> +
->      do
->        cp $local_manifest ./.repo/local_manifests/$(stripHash $local_manifest; echo $strippedName)
+## Issue description
+I use gohufont in many applications. On the latest unstable channel update Firefox, different gtk applications and slim stopped using gohu and display another truetype font instead.
+However other programs like urxvt are not affected.
 
-True. Then it is only a matter of taste, what loop is preferred.
+I'm bisecting to figure out what caused it but there are still ~8 steps to check.
+
+### Steps to reproduce
+For example try setting
+```
+displayManager.slim.theme = pkgs.fetchurl {
+  url = "https://github.com/rnhmjoj/nix-slim/archive/0.3.0.tar.gz";
+  sha256 = "0qhha3pggh444s5ba4kcgdxv6d2fmrc7cvvii44c779vinb5wis6";
+};
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24377
