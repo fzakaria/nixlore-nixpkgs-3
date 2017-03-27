@@ -1,106 +1,37 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-dymo: patch upstream for cups 2.2
-Date: Mon, 27 Mar 2017 21:32:32 +0000
-Message-ID: <24392.patch.892c418f5d52@nixpkgs.nixlore.dev>
-In-Reply-To: <24392@nixpkgs.nixlore.dev>
-References: <24392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] OCaml Package Updates
+Date: Mon, 27 Mar 2017 21:44:10 +0000
+Message-ID: <24393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24392/commits/892c418f5d52424d15bbe0a2d6908c876a49bbe9
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24393
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/drivers/dymo/default.nix       |  2 +
- .../misc/cups/drivers/dymo/fix-includes.patch | 67 +++++++++++++++++++
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/misc/cups/drivers/dymo/fix-includes.patch
+###### Motivation for this change
+* Keep our OCaml ecosystem up to date
+* Pave the way for release of [BAP](https://github.com/BinaryAnalysisPlatform/bap) on NixOS (this brings all its dependencies up to date for my [branch](https://github.com/maurer/nixpkgs/tree/bap) which will introduce it)
 
-diff --git a/pkgs/misc/cups/drivers/dymo/default.nix b/pkgs/misc/cups/drivers/dymo/default.nix
-index b2801c7ae671..9c187a8f378d 100644
---- a/pkgs/misc/cups/drivers/dymo/default.nix
-+++ b/pkgs/misc/cups/drivers/dymo/default.nix
-@@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
-   };
- 
-   buildInputs = [ cups ];
-+  patches = [ ./fix-includes.patch ];
-+
-   makeFlags = [ "cupsfilterdir=$(out)/lib/cups/filter" "cupsmodeldir=$(out)/share/cups/model" ];
- 
-   meta = {
-diff --git a/pkgs/misc/cups/drivers/dymo/fix-includes.patch b/pkgs/misc/cups/drivers/dymo/fix-includes.patch
-new file mode 100644
-index 000000000000..fa7df5591dda
---- /dev/null
-+++ b/pkgs/misc/cups/drivers/dymo/fix-includes.patch
-@@ -0,0 +1,67 @@
-+diff -rp dymo-cups-drivers-1.4.0.5/src/common/CupsFilter.h dymo-cups-drivers-1.4.0.5-fix/src/common/CupsFilter.h
-+*** dymo-cups-drivers-1.4.0.5/src/common/CupsFilter.h	2012-02-07 14:22:37.000000000 +0100
-+--- dymo-cups-drivers-1.4.0.5-fix/src/common/CupsFilter.h	2017-03-27 23:10:17.638976126 +0200
-+***************
-+*** 22,29 ****
-+--- 22,31 ----
-+  #define hfc4bbdea_8a1b_427c_9ab5_50b84576b19e
-+  
-+  #include <cups/cups.h>
-++ #include <cups/ppd.h>
-+  #include <cups/raster.h>
-+  #include <memory>
-++ #include <stdio.h>
-+  #include <string>
-+  #include "CupsPrintEnvironment.h"
-+  #include "ErrorDiffusionHalftoning.h"
-+diff -rp dymo-cups-drivers-1.4.0.5/src/common/CupsPrintEnvironment.h dymo-cups-drivers-1.4.0.5-fix/src/common/CupsPrintEnvironment.h
-+*** dymo-cups-drivers-1.4.0.5/src/common/CupsPrintEnvironment.h	2012-02-07 14:22:37.000000000 +0100
-+--- dymo-cups-drivers-1.4.0.5-fix/src/common/CupsPrintEnvironment.h	2017-03-27 23:10:17.638976126 +0200
-+***************
-+*** 22,27 ****
-+--- 22,28 ----
-+  #define h952b1c81_8931_433a_8479_7ae6d8e85a86
-+  
-+  #include "PrinterDriver.h"
-++ #include <stdio.h>
-+  
-+  namespace DymoPrinterDriver
-+  {
-+diff -rp dymo-cups-drivers-1.4.0.5/src/lm/CupsFilterLabelManager.h dymo-cups-drivers-1.4.0.5-fix/src/lm/CupsFilterLabelManager.h
-+*** dymo-cups-drivers-1.4.0.5/src/lm/CupsFilterLabelManager.h	2012-02-07 14:22:38.000000000 +0100
-+--- dymo-cups-drivers-1.4.0.5-fix/src/lm/CupsFilterLabelManager.h	2017-03-27 23:10:17.635976126 +0200
-+***************
-+*** 22,27 ****
-+--- 22,28 ----
-+  #define he780684b_6efc_428d_bfdb_c5422b1ed982
-+  
-+  #include <cups/cups.h>
-++ #include <cups/ppd.h>
-+  #include <cups/raster.h>
-+  #include "LabelManagerDriver.h"
-+  #include "LabelManagerLanguageMonitor.h"
-+*************** public:
-+*** 50,53 ****
-+  
-+  /*
-+   * End of "$Id: CupsFilterLabelManager.h 14880 2011-03-31 16:29:05Z aleksandr $".
-+!  */
-+\ No newline at end of file
-+--- 51,54 ----
-+  
-+  /*
-+   * End of "$Id: CupsFilterLabelManager.h 14880 2011-03-31 16:29:05Z aleksandr $".
-+!  */
-+diff -rp dymo-cups-drivers-1.4.0.5/src/lw/CupsFilterLabelWriter.h dymo-cups-drivers-1.4.0.5-fix/src/lw/CupsFilterLabelWriter.h
-+*** dymo-cups-drivers-1.4.0.5/src/lw/CupsFilterLabelWriter.h	2012-02-07 14:22:37.000000000 +0100
-+--- dymo-cups-drivers-1.4.0.5-fix/src/lw/CupsFilterLabelWriter.h	2017-03-27 23:10:17.632976126 +0200
-+***************
-+*** 22,27 ****
-+--- 22,28 ----
-+  #define hd8574b83_b264_47b2_8d33_a46ae75691d2
-+  
-+  #include <cups/cups.h>
-++ #include <cups/ppd.h>
-+  #include <cups/raster.h>
-+  #include "LabelWriterDriver.h"
-+  #include "LabelWriterLanguageMonitor.h"
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This is a batch update of OCaml packages. If you want I can split it up, but most of it is fairly straightforward version bumps/bugfixes.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24393
+base-commit: af33b23de3144b2c2085dda19dc223369683a495
