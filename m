@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse and keyboard doesn't work with X.Org after update
-Date: Mon, 27 Mar 2017 15:45:21 +0000
-Message-ID: <24348.c289494680@nixpkgs.nixlore.dev>
-In-Reply-To: <24348@nixpkgs.nixlore.dev>
-References: <24348@nixpkgs.nixlore.dev>
+Subject: Re: Cross Compiling linux_latest fails with 'crossDrv' missing.
+Date: Mon, 27 Mar 2017 16:10:07 +0000
+Message-ID: <24388.c289502133@nixpkgs.nixlore.dev>
+In-Reply-To: <24388@nixpkgs.nixlore.dev>
+References: <24388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348#issuecomment-289494680
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24388#issuecomment-289502133
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meaning this input issue has been fixed recently, right?
+cc @Ericson2314 who was working on cross compiling stuff and should know "everything" ;)
