@@ -1,18 +1,27 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsMacport: name change and description
-Date: Mon, 27 Mar 2017 07:58:49 +0000
-Message-ID: <24303.c289380771@nixpkgs.nixlore.dev>
-In-Reply-To: <24303@nixpkgs.nixlore.dev>
-References: <24303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eccodes: init at 2.2.0
+Date: Mon, 27 Mar 2017 08:19:16 +0000
+Message-ID: <24278.rc108112606@nixpkgs.nixlore.dev>
+In-Reply-To: <24278.rc107993634@nixpkgs.nixlore.dev>
+References: <24278@nixpkgs.nixlore.dev> <24278.rc107993634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24303#issuecomment-289380771
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24278#discussion_r108112606
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ljli i am builing it right know, sorry got late yesterday. But it fails:
-```
-/nix/store/aqy8w29hac5dp5lm6hskgsglw65vaakd-stdenv-darwin/setup: line 71: patch-mac: No such file or directory
-```
+> diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  checkPhase = ''
+> +    ctest -R "eccodes_t_(definitions|calendar|unit_tests|md5|uerra|grib_2nd_order_numValues|julian)" -VV
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://software.ecmwf.int/wiki/display/ECC/";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ knedlsepp ];
+
+Is this in any style guide? I've actually seen this form quite often here.
