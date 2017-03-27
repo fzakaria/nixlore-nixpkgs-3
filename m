@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse and keyboard doesn't work with X.Org after update
-Date: Mon, 27 Mar 2017 15:22:21 +0000
-Message-ID: <24348.c289487459@nixpkgs.nixlore.dev>
-In-Reply-To: <24348@nixpkgs.nixlore.dev>
-References: <24348@nixpkgs.nixlore.dev>
+Subject: Re: Strange issue with multiple outputs on gfortran (and maybe others?) in Darwin
+Date: Mon, 27 Mar 2017 15:23:04 +0000
+Message-ID: <24197.c289487691@nixpkgs.nixlore.dev>
+In-Reply-To: <24197@nixpkgs.nixlore.dev>
+References: <24197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348#issuecomment-289487459
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24197#issuecomment-289487691
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gnome3 works with gdm as of master a few secons ago :)
+It was done via the multiple-output split.  (But it only moves so-files due to an oversight, apparently.)
