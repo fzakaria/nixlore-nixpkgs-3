@@ -1,27 +1,20 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: init at 2.2.0
-Date: Mon, 27 Mar 2017 09:57:44 +0000
-Message-ID: <24278.rc108131527@nixpkgs.nixlore.dev>
-In-Reply-To: <24278.rc107993634@nixpkgs.nixlore.dev>
-References: <24278@nixpkgs.nixlore.dev> <24278.rc107993634@nixpkgs.nixlore.dev>
+Subject: Is linuxPackages.perf dependable on non-NixOS hosts?
+Date: Mon, 27 Mar 2017 09:59:59 +0000
+Message-ID: <24382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24278#discussion_r108131527
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24382
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  checkPhase = ''
-> +    ctest -R "eccodes_t_(definitions|calendar|unit_tests|md5|uerra|grib_2nd_order_numValues|julian)" -VV
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://software.ecmwf.int/wiki/display/ECC/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ knedlsepp ];
+Question: Is it safe to use the package `linuxPackages.perf` in Nix expressions that will run on non-NixOS Linux hosts (for example Ubuntu or RHEL)?
 
-The way you have it is generally used for multiple people. My suggestion is how I do it when I update packages and also seen this recommendation in other reviews
+My concern is that perf may interface with the kernel using an unstable private interface and be sensitive to the exact running kernel version i.e. be an impure dependency that will be prone to breakage.
+
+Great if that is not a problem in practice but I don't have the platforms available to test with so I am looking for crowdsourced wisdom...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24382
