@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsMacport: name change and description
-Date: Mon, 27 Mar 2017 20:12:21 +0000
-Message-ID: <24303.c289571229@nixpkgs.nixlore.dev>
-In-Reply-To: <24303@nixpkgs.nixlore.dev>
-References: <24303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.15.1 -> 1.16.0, cargo: 1.16.0 -> 1.17.0, bootstrap: 1.14.0 -> 1.15.1
+Date: Mon, 27 Mar 2017 20:12:57 +0000
+Message-ID: <24141.c289571411@nixpkgs.nixlore.dev>
+In-Reply-To: <24141@nixpkgs.nixlore.dev>
+References: <24141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24303#issuecomment-289571229
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24141#issuecomment-289571411
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It will be considered if you `allowBroken`.  I took the picking on myself :-)
+I don't have a Mac to test unfortunately so I can't comment on that, but I did notice in the nix expression that there are 2 tests that were disabled due to them being specific to LLVM 3.9. I re-enabled them since LLVM 3.9 is now used with Rust.
