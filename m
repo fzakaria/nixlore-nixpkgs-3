@@ -1,15 +1,15 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsMacport: name change and description
-Date: Mon, 27 Mar 2017 08:37:12 +0000
-Message-ID: <24303.c289389067@nixpkgs.nixlore.dev>
-In-Reply-To: <24303@nixpkgs.nixlore.dev>
-References: <24303@nixpkgs.nixlore.dev>
+Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
+Date: Mon, 27 Mar 2017 08:38:11 +0000
+Message-ID: <24346.c289389281@nixpkgs.nixlore.dev>
+In-Reply-To: <24346@nixpkgs.nixlore.dev>
+References: <24346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24303#issuecomment-289389067
-X-GitHub-Login: ljli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-289389281
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I hope it's fixed now.
+Well, maybe if you skip the image → squashfs step… Will look at it at some point.
