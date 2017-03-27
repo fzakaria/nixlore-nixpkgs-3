@@ -1,15 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ljli" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can I replace systemd with OpenRC or runit on NixOS?
-Date: Mon, 27 Mar 2017 08:38:11 +0000
-Message-ID: <24346.c289389281@nixpkgs.nixlore.dev>
-In-Reply-To: <24346@nixpkgs.nixlore.dev>
-References: <24346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vulkan-loader: demos: fix cube/cubepp
+Date: Mon, 27 Mar 2017 08:46:24 +0000
+Message-ID: <24381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24346#issuecomment-289389281
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24381
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, maybe if you skip the image → squashfs step… Will look at it at some point.
+###### Motivation for this change
+Working dir needs to be at the binary location, otherwise some assets aren't found.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24381
+base-commit: 8d2ca14e1731dcd9592ac9e9d9f26bd2c62af54d
