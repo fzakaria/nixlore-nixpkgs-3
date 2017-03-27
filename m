@@ -1,15 +1,15 @@
-From: "the-kenny" <the-kenny@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dropbox-cli: include dropbox icon
-Date: Mon, 27 Mar 2017 09:28:55 +0000
-Message-ID: <24368.merged.1490606935@nixpkgs.nixlore.dev>
-In-Reply-To: <24368@nixpkgs.nixlore.dev>
-References: <24368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haproxy: PCRE and LUA support via configurable options
+Date: Mon, 27 Mar 2017 09:31:20 +0000
+Message-ID: <24380.c289401831@nixpkgs.nixlore.dev>
+In-Reply-To: <24380@nixpkgs.nixlore.dev>
+References: <24380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24368
-X-GitHub-Login: the-kenny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24380#issuecomment-289401831
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c116b86ebab9b0975e625fa99b49b73239c8529.
+@fuzzy-id would you be willing to take over the maintenance of this package? In the past I used haproxy a lot, now I'm doing different work.
