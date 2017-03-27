@@ -1,27 +1,35 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eccodes: init at 2.2.0
-Date: Mon, 27 Mar 2017 08:19:16 +0000
-Message-ID: <24278.rc108112606@nixpkgs.nixlore.dev>
-In-Reply-To: <24278.rc107993634@nixpkgs.nixlore.dev>
-References: <24278@nixpkgs.nixlore.dev> <24278.rc107993634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] haproxy: PCRE and LUA support via configurable options
+Date: Mon, 27 Mar 2017 08:23:47 +0000
+Message-ID: <24380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24278#discussion_r108112606
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24380
+X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/eccodes/default.nix b/pkgs/development/libraries/eccodes/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  checkPhase = ''
-> +    ctest -R "eccodes_t_(definitions|calendar|unit_tests|md5|uerra|grib_2nd_order_numValues|julian)" -VV
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://software.ecmwf.int/wiki/display/ECC/";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ knedlsepp ];
+###### Motivation for this change
 
-Is this in any style guide? I've actually seen this form quite often here.
+This solves #23806 and is a follow up to #23901 and #24248. PCRE and LUA support are added via configurable options. Both are enabled by default, apart from LUA on Darwin where compilation breaks.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24380
+base-commit: 8b512b10c7169deb4a0158718de95c04e93eac15
