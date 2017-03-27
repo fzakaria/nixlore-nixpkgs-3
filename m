@@ -1,15 +1,15 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea-community: 2016.3.5 -> 2017.1
-Date: Mon, 27 Mar 2017 09:07:36 +0000
-Message-ID: <24286.c289395995@nixpkgs.nixlore.dev>
-In-Reply-To: <24286@nixpkgs.nixlore.dev>
-References: <24286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox-cli: include dropbox icon
+Date: Mon, 27 Mar 2017 09:28:55 +0000
+Message-ID: <24368.merged.1490606935@nixpkgs.nixlore.dev>
+In-Reply-To: <24368@nixpkgs.nixlore.dev>
+References: <24368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24286#issuecomment-289395995
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24368
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, Thanks!
+Merged into master as 6c116b86ebab9b0975e625fa99b49b73239c8529.
