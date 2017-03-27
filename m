@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] FreeType 2.7.1 and Fontconfig defaults
-Date: Mon, 27 Mar 2017 15:06:13 +0000
-Message-ID: <23819.c289482418@nixpkgs.nixlore.dev>
-In-Reply-To: <23819@nixpkgs.nixlore.dev>
-References: <23819@nixpkgs.nixlore.dev>
+Subject: Re: When /boot is full, system rebuilds fail
+Date: Mon, 27 Mar 2017 18:25:08 +0000
+Message-ID: <23926.c289541230@nixpkgs.nixlore.dev>
+In-Reply-To: <23926@nixpkgs.nixlore.dev>
+References: <23926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23819#issuecomment-289482418
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23926#issuecomment-289541230
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe think of some generic mechanism to find out how the font is named now? So that we can recommend "use `fc-foo old-font`, search for `Name: new-font` there" or something.
-
-EDIT: this doesn't seem possible without pulling the whole `fontconfig-ultimate` to the user's machine and conjuring a script to find and report differences. So maybe a generic warning is good enough...
+also of note to prevent future issues, there are options like ``boot.loader.grub.configurationLimit`` to limit how many generations actually get copied to /boot
