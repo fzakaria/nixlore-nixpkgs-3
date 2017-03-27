@@ -1,19 +1,15 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos unstable will not build firefox or firefox-esr
-Date: Mon, 27 Mar 2017 11:56:32 +0000
-Message-ID: <23720.c289431949@nixpkgs.nixlore.dev>
-In-Reply-To: <23720@nixpkgs.nixlore.dev>
-References: <23720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: use GHCJS to build Setup.hs for GHCJS packages
+Date: Mon, 27 Mar 2017 12:12:09 +0000
+Message-ID: <23614.c289435166@nixpkgs.nixlore.dev>
+In-Reply-To: <23614@nixpkgs.nixlore.dev>
+References: <23614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23720#issuecomment-289431949
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23614#issuecomment-289435166
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If tests block the channel, how could FF 52 get into the channel when it wouldn't even build?
-
-Were the segfaults related to #23857 ?
-
-Anyway, seems fixed now. Latest channel update has nss 3.28.3 and updated icu and sqlite, and FF is available from hydra.
+Thank you very much for the effort you've put into this PR! I've merged it to `haskell-updates` in 7387bd6bc2e863f134746f0a272fa9b0063dc006 to get some test builds on Hydra, and then it should arrive on `master` within the next day or two.
