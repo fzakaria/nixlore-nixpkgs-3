@@ -1,33 +1,43 @@
 From: "Matthew Maurer" <matthew.r.maurer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] functoria: Disable for ocaml < 4.03
-Date: Mon, 27 Mar 2017 21:44:17 +0000
-Message-ID: <24393.patch.bb417ab1ace3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] piqi: missed propagated dependency
+Date: Mon, 27 Mar 2017 21:44:18 +0000
+Message-ID: <24393.patch.c0d2fe279cd8@nixpkgs.nixlore.dev>
 In-Reply-To: <24393@nixpkgs.nixlore.dev>
 References: <24393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24393/commits/bb417ab1ace3480391e4104fe2312eea25b4cd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24393/commits/c0d2fe279cd85e79bc30090e8d24905604b36127
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/ocaml-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/piqi/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 714b882a641c..e02722d7d2d6 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -198,7 +198,9 @@ let
+diff --git a/pkgs/development/ocaml-modules/piqi/default.nix b/pkgs/development/ocaml-modules/piqi/default.nix
+index 273cd8f1862c..f8126f91d876 100644
+--- a/pkgs/development/ocaml-modules/piqi/default.nix
++++ b/pkgs/development/ocaml-modules/piqi/default.nix
+@@ -9,13 +9,18 @@ stdenv.mkDerivation rec {
+     sha256 = "1whqr2bb3gds2zmrzqnv8vqka9928w4lx6mi6g244kmbwb2h8d8l";
+   };
  
-     fpath = callPackage ../development/ocaml-modules/fpath { };
+-  buildInputs = [ocaml findlib camlp4 which ocaml_optcomp base64];
+-  propagatedBuildInputs = [ulex xmlm easy-format];
++  buildInputs = [ocaml findlib camlp4 which ocaml_optcomp];
++  propagatedBuildInputs = [ulex xmlm easy-format base64];
  
--    functoria = callPackage ../development/ocaml-modules/functoria { };
-+    functoria = if lib.versionOlder "4.03" ocaml.version
-+      then callPackage ../development/ocaml-modules/functoria { }
-+      else null;
+   patches = [ ./no-ocamlpath-override.patch ];
  
-     functory = callPackage ../development/ocaml-modules/functory { };
+   createFindlibDestdir = true;
  
++  buildPhase = ''
++    make
++    make -C piqilib piqilib.cma
++  '';
++
+   installPhase = ''
+     make install;
+     make ocaml-install;
