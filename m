@@ -1,17 +1,19 @@
-From: "sargon" <sargon@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshguard + service: init at 2.0.0
-Date: Sun, 26 Mar 2017 12:55:30 +0000
-Message-ID: <23697.c289281481@nixpkgs.nixlore.dev>
-In-Reply-To: <23697@nixpkgs.nixlore.dev>
-References: <23697@nixpkgs.nixlore.dev>
+Subject: Re: nixos unstable will not build firefox or firefox-esr
+Date: Mon, 27 Mar 2017 11:56:32 +0000
+Message-ID: <23720.c289431949@nixpkgs.nixlore.dev>
+In-Reply-To: <23720@nixpkgs.nixlore.dev>
+References: <23720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23697#issuecomment-289281481
-X-GitHub-Login: sargon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23720#issuecomment-289431949
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another fixup from my side. 
+If tests block the channel, how could FF 52 get into the channel when it wouldn't even build?
 
-Leaving creation of the ipsets to sshguards fw scripts seems no good idea. Sometimes the post startup actions gets started so fast, on some of my systems, that the first run of the sshguard firewall scripts hasn't happened. Hence the startup failed and systemd is immediately restarting the service. So we run into a classic timing problem here. So now the problematic system is starting the service correctly during boot. @fpletz merge?
+Were the segfaults related to #23857 ?
+
+Anyway, seems fixed now. Latest channel update has nss 3.28.3 and updated icu and sqlite, and FF is available from hydra.
