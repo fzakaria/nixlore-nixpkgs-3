@@ -1,17 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-loader: demos: fix cube/cubepp
-Date: Mon, 27 Mar 2017 22:29:24 +0000
-Message-ID: <24381.c289605306@nixpkgs.nixlore.dev>
-In-Reply-To: <24381@nixpkgs.nixlore.dev>
-References: <24381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualbox: fix pulseaudio device access: #24259
+Date: Mon, 27 Mar 2017 22:32:07 +0000
+Message-ID: <24268.c289605852@nixpkgs.nixlore.dev>
+In-Reply-To: <24268@nixpkgs.nixlore.dev>
+References: <24268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24381#issuecomment-289605306
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24268#issuecomment-289605852
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.  This looks good to me.  I assume these are the only two demo executables that need this in the current sdk?  There used to be 'tri', but I think that got removed.
-
-Also, 'smoketest' doesn't need cwd set, does it?
+Tested locally. Thanks for your work!
