@@ -1,17 +1,32 @@
-From: "adelbertc" <adelbertc@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Haskell dependency when installing a haskellPackage
-Date: Tue, 28 Mar 2017 16:25:46 +0000
-Message-ID: <24398.c289825817@nixpkgs.nixlore.dev>
-In-Reply-To: <24398@nixpkgs.nixlore.dev>
-References: <24398@nixpkgs.nixlore.dev>
+Subject: The switch-to-configuration.pl logic is hard to follow and not really documented
+Date: Tue, 28 Mar 2017 16:26:57 +0000
+Message-ID: <24409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24398#issuecomment-289825817
-X-GitHub-Login: adelbertc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24409
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm right, [`msgpack`](https://hackage.haskell.org/package/msgpack) wants `binary (==0.7.*)` whereas the latest [`binary`](https://hackage.haskell.org/package/binary) is 0.9.0.0.
+I'm trying to figure out which variable I need to set if I don't want switch-to-configuration to stop my service. Poking around [switch-to-configuration.pl](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/activation/switch-to-configuration.pl), I find several variables that seem relevant, buried in a sea of nested conditionals in perl that make it rather hard to figure out when it makes sense to use each variable.
 
-That being said, does Nixpkgs only ever keep the latest version (at the time of the channel update) of a Haskell library around? Or equivalently, does that mean any Haskell package that currently is installable through Nixpkgs that uses binary is compatible with binary 0.9.0.0?
+Here's a few of those variables:
+
+* `X-StopOnRemoval`
+* `X-StopOnReconfiguration`
+* `X-ReloadIfChanged`
+* `X-RestartIfChanged`
+* `X-StopIfChanged`
+* `RefuseManualStop`
+* `RefuseManualStart`
+
+It also seems like the suggested possible "space of variation" of these variables is larger than you'll actually benefit from. For example, eyeballing the logic, it seems like setting `X-ReloadIfChanged` means that `X-RestartIfChanged`, `RefuseManualStop`, and `X-StopIfChanged` will be ignored.
+
+Not fully understanding the logic enough to have a strong opinion on this, it seems at first glance like some of those variables would be easier to follow if they turned into e.g., `X-ActionIfChanged` (which could take on values like `Reload`, `Restart`, or `Stop`). Either way I'm still having trouble distinguishing semantic differences between "changed" and "reconfiguration".
+
+cc @edolstra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24409
