@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgconfig: 0.29 -> 0.29.1
-Date: Mon, 27 Mar 2017 23:34:20 +0000
-Message-ID: <24394.c289617300@nixpkgs.nixlore.dev>
-In-Reply-To: <24394@nixpkgs.nixlore.dev>
-References: <24394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fetchRepoProject: fixes; more options
+Date: Tue, 28 Mar 2017 00:33:36 +0000
+Message-ID: <24347.merged.1490661216@nixpkgs.nixlore.dev>
+In-Reply-To: <24347@nixpkgs.nixlore.dev>
+References: <24347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24394#issuecomment-289617300
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @vcunat and @wkennington to be potential reviewers.
+Merged into master as 8a919af23b7ff2bb6783f173c18250adb5aba9b1.
