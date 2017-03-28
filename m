@@ -1,17 +1,15 @@
-From: "clemensmanert" <clemensmanert@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mate: update packages to version 1.18.0
-Date: Tue, 28 Mar 2017 16:13:57 +0000
-Message-ID: <24397.r29499107@nixpkgs.nixlore.dev>
-In-Reply-To: <24397@nixpkgs.nixlore.dev>
-References: <24397@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Tue, 28 Mar 2017 16:14:17 +0000
+Message-ID: <24172.c289822282@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24397#pullrequestreview-29499107
-X-GitHub-Login: clemensmanert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-289822282
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: clemensmanert <clemensmanert@users.noreply.github.com>
+Works with slim + gnome3 btw on my hardware...
