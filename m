@@ -1,62 +1,54 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] mate-desktop: 1.17.2 -> 1.18.0
-Date: Tue, 28 Mar 2017 02:32:33 +0000
-Message-ID: <24397.patch.8844d9b8667a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] mate-terminal: 1.17.0 -> 1.18.0
+Date: Tue, 28 Mar 2017 02:32:34 +0000
+Message-ID: <24397.patch.d9672293c268@nixpkgs.nixlore.dev>
 In-Reply-To: <24397@nixpkgs.nixlore.dev>
 References: <24397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24397/commits/8844d9b8667a01392cc421e77ae8353a886dc1f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24397/commits/d9672293c2681ee867cc9288b68b91c4fa2efc05
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/mate/mate-desktop/default.nix | 41 +++++++++++----------
- 1 file changed, 22 insertions(+), 19 deletions(-)
+ pkgs/desktops/mate/mate-terminal/default.nix | 28 +++++++++++---------
+ 1 file changed, 15 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/desktops/mate/mate-desktop/default.nix b/pkgs/desktops/mate/mate-desktop/default.nix
-index fcb66c9ad799..2afd700d9333 100644
---- a/pkgs/desktops/mate/mate-desktop/default.nix
-+++ b/pkgs/desktops/mate/mate-desktop/default.nix
-@@ -1,33 +1,36 @@
+diff --git a/pkgs/desktops/mate/mate-terminal/default.nix b/pkgs/desktops/mate/mate-terminal/default.nix
+index dd380f39477a..fd907c562806 100644
+--- a/pkgs/desktops/mate/mate-terminal/default.nix
++++ b/pkgs/desktops/mate/mate-terminal/default.nix
+@@ -1,19 +1,17 @@
 -{ stdenv, fetchurl, pkgs, pkgconfig, wrapGAppsHook }:
-+{ stdenv, fetchurl, pkgconfig, intltool, gnome3, wrapGAppsHook }:
++{ stdenv, fetchurl, pkgconfig, intltool, glib, itstool, libxml2, mate, gnome3, wrapGAppsHook }:
  
  stdenv.mkDerivation rec {
--  name      = "mate-desktop-${version}";
+-  name      = "mate-terminal-${version}";
 -  version   = "${major-ver}.${minor-ver}";
 -  major-ver = "1.17";
--  minor-ver = "2";
-+  name = "mate-desktop-${version}";
++  name = "mate-terminal-${version}";
 +  version = "${major-ver}.${minor-ver}";
 +  major-ver = "1.18";
-+  minor-ver = "0";
+   minor-ver = "0";
  
    src = fetchurl {
 -    url    = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
--    sha256 = "1l7aih9hvmnmddwjwyafhz87drd5vdkmjr41m7f24bn5k7abl90g";
+-    sha256 = "0sbncykjf0ifj87rwpdw2ln0wavykiki4zqsw60vch7agh49fw0f";
 +    url = "http://pub.mate-desktop.org/releases/${major-ver}/${name}.tar.xz";
-+    sha256 = "12iv2y4dan962fs7vkkxbjkp77pbvjnwfa43ggr0zkdsc3ydjbbg";
++    sha256 = "07z8g8zkc8k6d7xqdlg18cjnwg7zzv5hbgwma5y9mh8zx9xsqz92";
    };
  
--  propagatedUserEnvPkgs = [ pkgs.gnome3.gnome_themes_standard ];
--
 -  buildInputs = with pkgs; [
--      intltool
--      pkgconfig
-+  propagatedUserEnvPkgs = [
-+    gnome3.gnome_themes_standard
-+  ];
- 
--      gnome3.dconf
--      gnome3.gtk
--      gnome3.defaultIconTheme
+-     intltool
+-     pkgconfig
 +  buildInputs = [
-+    gnome3.dconf
-+    gnome3.gtk
-+    gnome3.defaultIconTheme
+      glib
+      itstool
+      libxml2
+@@ -25,12 +23,16 @@ stdenv.mkDerivation rec {
+      gnome3.dconf
    ];
  
 -  nativeBuildInputs = [ pkgconfig wrapGAppsHook ];
@@ -67,12 +59,12 @@ index fcb66c9ad799..2afd700d9333 100644
 +  ];
  
    meta = with stdenv.lib; {
-     description = "Library with common API for various MATE modules";
+     description = "The MATE Terminal Emulator";
 -    homepage    = "http://mate-desktop.org";
--    license     = licenses.gpl2;
+-    license     = licenses.gpl3;
 -    platforms   = platforms.unix;
 +    homepage = "http://mate-desktop.org";
-+    license = licenses.gpl2;
++    license = licenses.gpl3;
 +    platforms = platforms.unix;
    };
  }
