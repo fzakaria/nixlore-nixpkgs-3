@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdc1394: patch bugs on darwin
-Date: Tue, 28 Mar 2017 23:29:29 +0000
-Message-ID: <24428.c289936169@nixpkgs.nixlore.dev>
-In-Reply-To: <24428@nixpkgs.nixlore.dev>
-References: <24428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgconfig: 0.29 -> 0.29.1
+Date: Tue, 28 Mar 2017 23:30:51 +0000
+Message-ID: <24394.c289936405@nixpkgs.nixlore.dev>
+In-Reply-To: <24394@nixpkgs.nixlore.dev>
+References: <24394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24428#issuecomment-289936169
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24394#issuecomment-289936405
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@acowley, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ndowens and @spwhitt to be potential reviewers.
+@globin It has been rebased for staging
