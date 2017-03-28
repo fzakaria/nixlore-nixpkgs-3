@@ -1,15 +1,37 @@
-From: "OCmylife" <OCmylife@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse and keyboard doesn't work with X.Org after update
-Date: Tue, 28 Mar 2017 13:21:38 +0000
-Message-ID: <24348.c289767401@nixpkgs.nixlore.dev>
-In-Reply-To: <24348@nixpkgs.nixlore.dev>
-References: <24348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Firefox bin 52.0.2
+Date: Tue, 28 Mar 2017 13:37:26 +0000
+Message-ID: <24407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348#issuecomment-289767401
-X-GitHub-Login: OCmylife
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24407
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gdm seems to be the culprit, as I have no issues with my keyboard and mouse using lightdm as my loginmanager
+###### Motivation for this change
+
+- Bug fixes
+
+https://www.mozilla.org/en-US/firefox/52.0.2/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24407
+base-commit: 31399937404884e76c409487fd8db9abfb10fca1
