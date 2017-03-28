@@ -1,25 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross Compiling linux_latest fails with 'crossDrv' missing.
-Date: Tue, 28 Mar 2017 13:45:02 +0000
-Message-ID: <24388.c289774237@nixpkgs.nixlore.dev>
-In-Reply-To: <24388@nixpkgs.nixlore.dev>
-References: <24388@nixpkgs.nixlore.dev>
+Subject: Re: bitmap fonts renamed with FreeType 2.7 update
+Date: Tue, 28 Mar 2017 14:10:08 +0000
+Message-ID: <24377.c289782025@nixpkgs.nixlore.dev>
+In-Reply-To: <24377@nixpkgs.nixlore.dev>
+References: <24377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24388#issuecomment-289774237
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24377#issuecomment-289782025
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TomSmeets probably means changing [this line](https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/generic.nix#L74) (from your original error message) from
-
-```
-inherit (kernel.crossDrv) src patches preUnpack;
-```
-
-to
-
-```
-inherit (kernel) src patches preUnpack;
-```
+Thanks! We don't even need that commit per-se, we can just forcibly disable the configuration option to prevent changes in the future. (It is fairly simple to enable or disable FreeType options with `sed`.) I can take care of this, but it will have to go into staging because it's a mass-rebuild.
