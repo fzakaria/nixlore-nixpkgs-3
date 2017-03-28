@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos unstable will not build firefox or firefox-esr
-Date: Mon, 27 Mar 2017 12:42:01 +0000
-Message-ID: <23720.closed.1490618521@nixpkgs.nixlore.dev>
-In-Reply-To: <23720@nixpkgs.nixlore.dev>
-References: <23720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshguard + service: init at 2.0.0
+Date: Tue, 28 Mar 2017 17:57:39 +0000
+Message-ID: <23697.c289852742@nixpkgs.nixlore.dev>
+In-Reply-To: <23697@nixpkgs.nixlore.dev>
+References: <23697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23720
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23697#issuecomment-289852742
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@sargon You have pushed the wrong commit. This seems to be a module for nullmailer. :)
