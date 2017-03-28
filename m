@@ -1,30 +1,39 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LUKS single-password unlock
-Date: Tue, 28 Mar 2017 23:25:47 +0000
-Message-ID: <24386.c289935501@nixpkgs.nixlore.dev>
-In-Reply-To: <24386@nixpkgs.nixlore.dev>
-References: <24386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdc1394: patch bugs on darwin
+Date: Tue, 28 Mar 2017 23:29:26 +0000
+Message-ID: <24428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24386#issuecomment-289935501
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24428
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The way I do this, with an encrypted `/boot` on the same partition as `/`, is as follows:
-```
-  boot.initrd.luks.devices = [{
-    name = "cryptlvm"; device = "/dev/disk/by-uuid/<redacted>";
-    allowDiscards = true;
-    keyFile = "/crypto_keyfile.bin";
-  }];
-  boot.initrd.prepend = ["${/crypto_keyfile.cpio.gz}"];
-```
-Works fine on nixos unstable without the errors you're mentioning. You could set up secondary encrypted filesystems with `crypttab` if you wanted to.
+This should fix `ffmpeg-full` on darwin on hydra.
 
-iirc `crypto_keyfile.cpio.gz` is created with
-```
-cpio -o -H newc <<< "crypto_keyfile.bin" > crypto_keyfile.cpio
-gzip crypto_keyfile.cpio
-```
+One of these issues is in a platform-specific support file for darwin, the
+other may only be a breaker when using clang.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24428
+base-commit: 13007957e5bf8bf31f7c99a054e2f0bdb395e860
