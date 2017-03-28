@@ -1,15 +1,22 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix #21745, preserve container connectivity when the bridge changes
-Date: Sun, 26 Mar 2017 19:05:06 +0000
-Message-ID: <22850.merged.1490555106@nixpkgs.nixlore.dev>
-In-Reply-To: <22850@nixpkgs.nixlore.dev>
-References: <22850@nixpkgs.nixlore.dev>
+Subject: Re: PCF fonts no longer selectable via lxappearance or via termite config
+Date: Tue, 28 Mar 2017 15:11:09 +0000
+Message-ID: <22607.c289801923@nixpkgs.nixlore.dev>
+In-Reply-To: <22607@nixpkgs.nixlore.dev>
+References: <22607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22850
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22607#issuecomment-289801923
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7eb867794e05f861c439754c6f75a1c10d8382f0.
+I experienced the same thing today. I have a list like
+`fc-list | grep -i terminus` gives
+```
+/nix/store/znkxgnf6lbpxingn17190z3982l974l1-terminus-font-4.40/share/fonts/terminus/ter-x14n.pcf.gz: xos4 Terminus:style=Regular
+/nix/store/znkxgnf6lbpxingn17190z3982l974l1-terminus-font-4.40/share/fonts/terminus/ter-116n.pcf.gz: xos4 Terminus:style=Regular
+/nix/store/znkxgnf6lbpxingn17190z3982l974l1-terminus-font-4.40/share/fonts/terminus/ter-x24n.pcf.gz: xos4 Terminus:style=Regular
+```
+The correct font name to use is now `xos4 Terminus`.
