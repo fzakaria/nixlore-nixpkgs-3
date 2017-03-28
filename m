@@ -1,17 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 27.1.1 -> 27.2.1
-Date: Tue, 28 Mar 2017 14:54:16 +0000
-Message-ID: <24402.r29474925@nixpkgs.nixlore.dev>
-In-Reply-To: <24402@nixpkgs.nixlore.dev>
-References: <24402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
+Date: Tue, 28 Mar 2017 15:38:16 +0000
+Message-ID: <24146.merged.1490715496@nixpkgs.nixlore.dev>
+In-Reply-To: <24146@nixpkgs.nixlore.dev>
+References: <24146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24402#pullrequestreview-29474925
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Merged into master as 6f2eca1744b4ca74f456f77a1aa6e5b4ce937793.
