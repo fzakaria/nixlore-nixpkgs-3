@@ -1,36 +1,35 @@
-From: =?utf-8?q?James_=E2=80=98Twey=E2=80=99_Kay?= <twey@twey.co.uk>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] redprl: 2016-09-22 -> 2017-03-28
-Date: Tue, 28 Mar 2017 20:04:11 +0000
-Message-ID: <24416.patch.c54588d25039@nixpkgs.nixlore.dev>
-In-Reply-To: <24416@nixpkgs.nixlore.dev>
-References: <24416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix vim youcompleteme
+Date: Tue, 28 Mar 2017 20:09:34 +0000
+Message-ID: <24417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24416/commits/c54588d250394caf14a003470a3e70279cbe02d2
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24417
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/redprl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/logic/redprl/default.nix b/pkgs/applications/science/logic/redprl/default.nix
-index 0cbe1d1cb375..49245c73f2c4 100644
---- a/pkgs/applications/science/logic/redprl/default.nix
-+++ b/pkgs/applications/science/logic/redprl/default.nix
-@@ -1,10 +1,10 @@
- { stdenv, fetchgit, mlton }:
- stdenv.mkDerivation {
--  name = "redprl-2016-09-22";
-+  name = "redprl-2017-03-28";
-   src = fetchgit {
-     url = "https://github.com/RedPRL/sml-redprl.git";
--    rev = "3215faf0d494f4ac14d6e10172329a161df192c4";
--    sha256 = "0pcq4q9xy34j7ziwbly4qxccpkcrl92r9y11bv6hdkbzwm1g2a77";
-+    rev = "bdf027de732e4a8d10f9f954389dfff0c822f18b";
-+    sha256 = "0cihwnd78d3ksxp6mppifm7xpi3fsii5mixvicajy87ggw8z305c";
-     fetchSubmodules = true;
-   };
-   buildInputs = [ mlton ];
+#24336 - A mass vim plugin upgrade broke youcompleteme in combination with supertab.  It looks like this has since been fixed upstream, so upgrading to the newest version fixes it.  However, it also seemed to depend on a newer version of ycmd, the daemon backing the plugin, so that was upgraded as well.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24417
+base-commit: 03568b327e04ea07faac58a1d3466a537e508a3f
