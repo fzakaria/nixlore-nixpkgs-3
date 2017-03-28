@@ -1,27 +1,34 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "sdellysse" <sdellysse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fetchRepoProject: fixes; more options
-Date: Tue, 28 Mar 2017 00:36:05 +0000
-Message-ID: <24347.rc108312242@nixpkgs.nixlore.dev>
-In-Reply-To: <24347.rc108064396@nixpkgs.nixlore.dev>
-References: <24347@nixpkgs.nixlore.dev> <24347.rc108064396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] messenger-for-desktop: init at 2.0.6
+Date: Tue, 28 Mar 2017 00:36:16 +0000
+Message-ID: <24395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24347#discussion_r108312242
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24395
+X-GitHub-Login: sdellysse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchrepoproject/default.nix b/pkgs/build-support/fetchrepoproject/default.nix
-> @@ -18,19 +39,21 @@ in
-> [...]
-> +    mkdir .repo
-> +    ${optionalString (local_manifests != []) ''
->      mkdir ./.repo/local_manifests
-> -    for local_manifest in ${concatMapStringsSep " " toString localManifests}
-> +    for local_manifest in ${concatMapStringsSep " " toString local_manifests}
-> +
->      do
->        cp $local_manifest ./.repo/local_manifests/$(stripHash $local_manifest; echo $strippedName)
+###### Motivation for this change
+Messenger For Desktop package did not exist.
 
-I think technically a path with a space in `name` can exist in Nix. And the user can create it easily. I don't think NixPkgs is anywhere close to being space-clean, though…
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24395
+base-commit: 13007957e5bf8bf31f7c99a054e2f0bdb395e860
