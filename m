@@ -1,19 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haproxy: PCRE and LUA support via configurable options
-Date: Tue, 28 Mar 2017 17:29:59 +0000
-Message-ID: <24380.c289844612@nixpkgs.nixlore.dev>
-In-Reply-To: <24380@nixpkgs.nixlore.dev>
-References: <24380@nixpkgs.nixlore.dev>
+Subject: Re: Supertab (vim plugin) is broken in NixOS 17.03
+Date: Tue, 28 Mar 2017 17:56:09 +0000
+Message-ID: <24336.c289852242@nixpkgs.nixlore.dev>
+In-Reply-To: <24336@nixpkgs.nixlore.dev>
+References: <24336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24380#issuecomment-289844612
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24336#issuecomment-289852242
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fuzzy-id 👍 sounds great! You can add yourself to the list in this PR.
-
-(1) edit [this line](https://github.com/NixOS/nixpkgs/pull/24380/files#diff-0d82d81c0ca24733b4aa25c73920c342R57)
-(2) add yourself to the [maintainers list](https://github.com/NixOS/nixpkgs/blob/master/lib/maintainers.nix) (make sure you do it in alphabetic order since you never know when a person with severe OCD will look at it :smile:)
-(3) celebrate 🎉 🎉 🎉 🎉 🎉 🎉 🎉
+I took a quick look at this; it looks like it's actually an interaction between YouCompleteMe and Supertab (at least, Supertab alone didn't reproduce for me).  My guess is that NixOS 17.03 has a newer version of one or both, and it's actually an upstream problem, but will likely dig a bit more over the next couple days as I have time.
