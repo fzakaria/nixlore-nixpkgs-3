@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wordpress: replace the dbPassword option with dbPasswordFile
-Date: Tue, 28 Mar 2017 21:14:52 +0000
-Message-ID: <24146.c289907025@nixpkgs.nixlore.dev>
-In-Reply-To: <24146@nixpkgs.nixlore.dev>
-References: <24146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redprl: 2016-09-22 -> 2017-03-28
+Date: Tue, 28 Mar 2017 21:15:59 +0000
+Message-ID: <24416.c289907283@nixpkgs.nixlore.dev>
+In-Reply-To: <24416@nixpkgs.nixlore.dev>
+References: <24416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24146#issuecomment-289907025
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24416#issuecomment-289907283
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qknight thanks for the merge! Can this also be cherry-picked on `release-17.03`? I would like to use this in production.
+LGTM. Works on darwin.
