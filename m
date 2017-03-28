@@ -1,15 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgconfig: 0.29 -> 0.29.1
-Date: Tue, 28 Mar 2017 13:04:00 +0000
-Message-ID: <24394.c289762580@nixpkgs.nixlore.dev>
-In-Reply-To: <24394@nixpkgs.nixlore.dev>
-References: <24394@nixpkgs.nixlore.dev>
+Subject: Re: Build OpenJDK from source on Darwin
+Date: Tue, 28 Mar 2017 13:04:51 +0000
+Message-ID: <24406.c289762812@nixpkgs.nixlore.dev>
+In-Reply-To: <24406@nixpkgs.nixlore.dev>
+References: <24406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24394#issuecomment-289762580
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24406#issuecomment-289762812
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll rebase as soon as I can
+I actually gave this a shot a while back and you'll run into a few dependencies that are currently unavailable in Darwin (or at least were at the time). It'll be far more work than just making OpenJDK build :)
