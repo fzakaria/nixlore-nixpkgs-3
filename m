@@ -1,26 +1,29 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MySQL breaks when dataDir is set
-Date: Tue, 28 Mar 2017 12:08:01 +0000
-Message-ID: <24400.c289749040@nixpkgs.nixlore.dev>
-In-Reply-To: <24400@nixpkgs.nixlore.dev>
-References: <24400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgconfig: 0.29 -> 0.29.1
+Date: Tue, 28 Mar 2017 12:55:44 +0000
+Message-ID: <24394.c289760548@nixpkgs.nixlore.dev>
+In-Reply-To: <24394@nixpkgs.nixlore.dev>
+References: <24394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24400#issuecomment-289749040
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24394#issuecomment-289760548
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like [this snippet](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/databases/mysql.nix#L195-L200) is the culprit:
+I panicked a little. I was playing with git one two repos that doesn't even use the repo I use for pkging and it messed it up and didn't want someone to accidentally merge it
 
-```bash
-            if ! test -e ${cfg.dataDir}/mysql; then
-                mkdir -m 0700 -p ${cfg.dataDir}
-                chown -R ${cfg.user} ${cfg.dataDir}
-                ${mysql}/bin/mysql_install_db ${mysqldOptions}
-                touch /tmp/mysql_init
-            fi
-```
+Sent from my iphone
 
-So basically, if the `dataDir` isn't already set up it calls `mysql_install_db` with the same command-line options as it passes to the main daemon (which makes little sense to me), so `mysql_install_db` gets passed `--pid-file` which breaks it.
+On Mar 28, 2017, 6:51 AM -0500, Robin Gloster <notifications@github.com>, wrote:
+>
+> Please base mass-rebuilds on staging, and why didn't you just rebase the other PR?
+>
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/24394#issuecomment-289745515), or mute the thread (https://github.com/notifications/unsubscribe-auth/AAHL72Sxei2zeS6sSSMAFFOkH6B_Lqloks5rqPQsgaJpZM4Mq9Qe).
+>
+>
+>
