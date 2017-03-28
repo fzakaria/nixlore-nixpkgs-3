@@ -1,79 +1,41 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "lpenz" <lpenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] veracrypt: refactorings
-Date: Tue, 28 Mar 2017 21:32:43 +0000
-Message-ID: <24424.patch.2c81510a1aac@nixpkgs.nixlore.dev>
-In-Reply-To: <24424@nixpkgs.nixlore.dev>
-References: <24424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Set aspell's data-dir through ASPELL_CONF in a wrapper
+Date: Tue, 28 Mar 2017 21:57:48 +0000
+Message-ID: <24425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424/commits/2c81510a1aacce580a66912ab1b6c2a64c5d0bff
-X-GitHub-Login: dsferruzza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24425
+X-GitHub-Login: lpenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Conditionally add wxGTK30 to inputs to avoid
-  eval'ing it regardless of wxGUI
-- Patch full path to exe into desktop file
-- Move some inputs to native
-- Do not write intermediate tar file on unpack
----
- pkgs/applications/misc/veracrypt/default.nix | 21 ++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+This makes aspell find the dictionaries in the
+user directory, and is essentially what the
+documentation suggested.
 
-diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
-index 8e817b5a815b..a3fa8924df74 100644
---- a/pkgs/applications/misc/veracrypt/default.nix
-+++ b/pkgs/applications/misc/veracrypt/default.nix
-@@ -2,6 +2,8 @@
-   wxGUI ? true
- }:
- 
-+with stdenv.lib;
-+
- stdenv.mkDerivation rec {
-   name = "veracrypt-${version}";
-   version = "1.19";
-@@ -11,18 +13,17 @@ stdenv.mkDerivation rec {
-     sha256 = "111xs1zmic82lpn5spn0ca33q0g4za04a2k4cvjwdb7k3vcicq6v";
-   };
- 
--  # The source archive can't be extracted with "tar xfz"; I don't know why
--  # Using "gunzip" before "tar xf" works though
-+  # The source archive appears to be compressed twice ...
-   unpackPhase =
-     ''
--      gunzip -c $src > src.tar
--      tar xf src.tar
-+      gzip -dc $src | tar xz
-       cd Vera*/src
-     '';
- 
--  nativeBuildInputs = [ pkgconfig ];
--  buildInputs = [ fuse devicemapper wxGTK30 nasm makeself ];
--  makeFlags = if wxGUI then "" else "NOGUI=1";
-+  nativeBuildInputs = [ makeself nasm pkgconfig ];
-+  buildInputs = [ fuse devicemapper ]
-+    ++ optional wxGUI wxGTK30;
-+  makeFlags = optionalString (!wxGUI) "NOGUI=1";
- 
-   installPhase =
-     ''
-@@ -31,14 +32,14 @@ stdenv.mkDerivation rec {
-       mkdir -p $out/share/$name
-       cp License.txt $out/share/$name/LICENSE
-       mkdir -p $out/share/applications
--      sed 's/\/usr\/bin\/veracrypt/veracrypt/' Setup/Linux/veracrypt.desktop > $out/share/applications/veracrypt.desktop
-+      sed "s,Exec=.*,Exec=$out/bin/veracrypt," Setup/Linux/veracrypt.desktop > $out/share/applications/veracrypt.desktop
-     '';
- 
-   meta = {
-     description = "Free Open-Source filesystem on-the-fly encryption";
-     homepage = https://veracrypt.codeplex.com/;
-     license = "VeraCrypt License";
--    maintainers = with stdenv.lib.maintainers; [dsferruzza];
--    platforms = stdenv.lib.platforms.linux;
-+    maintainers = with maintainers; [ dsferruzza ];
-+    platforms = platforms.linux;
-   };
- }
+See NixOS/nixpkgs#1000
+
+###### Motivation for this change
+
+NixOS/nixpkgs#1000
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24425
+base-commit: 7813c9676a42f12d1aedbb73070aa2500072ad0c
