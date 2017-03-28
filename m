@@ -1,15 +1,34 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Supertab (vim plugin) is broken in NixOS 17.03
-Date: Tue, 28 Mar 2017 19:08:20 +0000
-Message-ID: <24336.c289873335@nixpkgs.nixlore.dev>
-In-Reply-To: <24336@nixpkgs.nixlore.dev>
-References: <24336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] corebird: 1.3.3 -> 1.4.2
+Date: Tue, 28 Mar 2017 19:09:02 +0000
+Message-ID: <24414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24336#issuecomment-289873335
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24414
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was right - commit 936a6c0f8f016f74425b2a6175f904d77b08df84 is the breaking commit; it switches a bunch of git fetch paths from git:// to http://, and also bumps a bunch of versions.  Notably for this, it bumps youcompleteme from 1d1a4f4cff04ed32ab924dda20666e67eabdefb4 to 39659caf34c664c7419cadb41cb813158e0749fa; switching back to the old version fixes it.  It looks like the newest version also works; I'll make sure of that and submit a PR to upgrade it if so.
+###### Motivation for this change
+Version update. Disabled the newly added feature spellchecking due to `Package `gspell-1' not found in specified Vala API directories or GObject-Introspection GIR directories`.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24414
+base-commit: f9f5bec50766a00e6fe47d7f84b0fae43b308f4b
