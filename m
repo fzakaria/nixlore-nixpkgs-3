@@ -1,13 +1,13 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "RonnyPfannschmidt" <RonnyPfannschmidt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] palemoon: 27.1.1 -> 27.2.1
-Date: Tue, 28 Mar 2017 08:15:53 +0000
-Message-ID: <24402.rc108359117@nixpkgs.nixlore.dev>
+Date: Tue, 28 Mar 2017 08:30:30 +0000
+Message-ID: <24402.rc108362010@nixpkgs.nixlore.dev>
 In-Reply-To: <24402.rc108356456@nixpkgs.nixlore.dev>
 References: <24402@nixpkgs.nixlore.dev> <24402.rc108356456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24402#discussion_r108359117
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24402#discussion_r108362010
+X-GitHub-Login: RonnyPfannschmidt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rev    = version + "_Release";
 >      sha256 = "0hns5993dh93brwz3z4xp1zp8n90x1hajxylv17zybpysax64jsk";
 
-No, it's fine. See how the release are tagged: https://github.com/MoonchildProductions/Pale-Moon/releases
+@rnhmjoj i meant the unchanged content hash making it confuse wrt the fixed output derivation
