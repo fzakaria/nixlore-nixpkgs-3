@@ -1,15 +1,33 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgconfig: 0.29 -> 0.29.1
-Date: Tue, 28 Mar 2017 11:51:07 +0000
-Message-ID: <24394.c289745515@nixpkgs.nixlore.dev>
-In-Reply-To: <24394@nixpkgs.nixlore.dev>
-References: <24394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.clion: 2016.3.3 -> 2017.1
+Date: Tue, 28 Mar 2017 12:05:27 +0000
+Message-ID: <24405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24394#issuecomment-289745515
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24405
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please base mass-rebuilds on staging, and why didn't you just rebase the other PR?
+###### Motivation for this change
+
+Update to version 2017.1. See [What's New in CLion](https://www.jetbrains.com/clion/whatsnew/).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24405
+base-commit: c5a99f89e635e42f0dbb9f04353cc8fd46cc184f
