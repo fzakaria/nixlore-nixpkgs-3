@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox bin 52.0.2
-Date: Tue, 28 Mar 2017 14:52:37 +0000
-Message-ID: <24407.c289795826@nixpkgs.nixlore.dev>
-In-Reply-To: <24407@nixpkgs.nixlore.dev>
-References: <24407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] palemoon: 27.1.1 -> 27.2.1
+Date: Tue, 28 Mar 2017 14:54:16 +0000
+Message-ID: <24402.r29474925@nixpkgs.nixlore.dev>
+In-Reply-To: <24402@nixpkgs.nixlore.dev>
+References: <24402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24407#issuecomment-289795826
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24402#pullrequestreview-29474925
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin Let's experiment…
+Approved.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
