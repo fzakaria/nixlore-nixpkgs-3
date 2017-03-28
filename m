@@ -1,15 +1,17 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "rehno-lindeque" <rehno-lindeque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Finding JetBrains IntelliJ IDEA easier
-Date: Mon, 27 Mar 2017 21:13:00 +0000
-Message-ID: <18241.closed.1490649180@nixpkgs.nixlore.dev>
-In-Reply-To: <18241@nixpkgs.nixlore.dev>
-References: <18241@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox nixos guest missing 3D acceleration
+Date: Tue, 28 Mar 2017 03:24:19 +0000
+Message-ID: <18457.c289651824@nixpkgs.nixlore.dev>
+In-Reply-To: <18457@nixpkgs.nixlore.dev>
+References: <18457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18241
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18457#issuecomment-289651824
+X-GitHub-Login: rehno-lindeque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> BTW, setting `videoDrivers = [ "virtualbox" ];` on the guest nixos config is supposed to do all this automatically.
+
+@vcunat @cgo To clarify, the expression above makes use of virtualbox's `VBoxOGL.so` for hardware acceleration. Without this you get software-only rendering for 3D graphics. Never-the-less I wouldn't recommend this ugly hack unless you specifically need it or want to submit a PR.
