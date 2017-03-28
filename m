@@ -1,15 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "OCmylife" <OCmylife@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: List-generations and rollback to any configuration
-Date: Tue, 28 Mar 2017 13:10:36 +0000
-Message-ID: <24374.c289764340@nixpkgs.nixlore.dev>
-In-Reply-To: <24374@nixpkgs.nixlore.dev>
-References: <24374@nixpkgs.nixlore.dev>
+Subject: Re: Mouse and keyboard doesn't work with X.Org after update
+Date: Tue, 28 Mar 2017 13:21:38 +0000
+Message-ID: <24348.c289767401@nixpkgs.nixlore.dev>
+In-Reply-To: <24348@nixpkgs.nixlore.dev>
+References: <24348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24374#issuecomment-289764340
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348#issuecomment-289767401
+X-GitHub-Login: OCmylife
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/24280 is a bit related. Strange part is `ln -s` works, but `ln -sf` - doesn't.
+gdm seems to be the culprit, as I have no issues with my keyboard and mouse using lightdm as my loginmanager
