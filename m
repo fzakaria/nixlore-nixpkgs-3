@@ -1,15 +1,17 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "clemensmanert" <clemensmanert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression on 17.03: firefox 52 tabs keep on crashing
-Date: Tue, 28 Mar 2017 15:58:17 +0000
-Message-ID: <24295.c289817459@nixpkgs.nixlore.dev>
-In-Reply-To: <24295@nixpkgs.nixlore.dev>
-References: <24295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mate: update packages to version 1.18.0
+Date: Tue, 28 Mar 2017 16:13:57 +0000
+Message-ID: <24397.r29499107@nixpkgs.nixlore.dev>
+In-Reply-To: <24397@nixpkgs.nixlore.dev>
+References: <24397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24295#issuecomment-289817459
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24397#pullrequestreview-29499107
+X-GitHub-Login: clemensmanert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got same error with 52.0.2 and 52.0.2esr. I use pulseaudio. `firefox-bin` works well with e10s.
+Approved.
+
+Reviewed-by: clemensmanert <clemensmanert@users.noreply.github.com>
