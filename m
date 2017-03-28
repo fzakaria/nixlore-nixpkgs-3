@@ -1,15 +1,15 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse and keyboard doesn't work with X.Org after update
-Date: Tue, 28 Mar 2017 22:31:45 +0000
-Message-ID: <24348.closed.1490740305@nixpkgs.nixlore.dev>
-In-Reply-To: <24348@nixpkgs.nixlore.dev>
-References: <24348@nixpkgs.nixlore.dev>
+Subject: Re: bitmap fonts renamed with FreeType 2.7 update
+Date: Tue, 28 Mar 2017 22:31:51 +0000
+Message-ID: <24377.c289924886@nixpkgs.nixlore.dev>
+In-Reply-To: <24377@nixpkgs.nixlore.dev>
+References: <24377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24377#issuecomment-289924886
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This actually requires backporting three patches, which I have done in 9b049849bfc385604f240157e129f7a8e3530d7f.
