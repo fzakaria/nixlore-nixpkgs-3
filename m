@@ -1,13 +1,13 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swift: init at 3.1
-Date: Tue, 28 Mar 2017 23:24:22 +0000
-Message-ID: <22098.rc108561465@nixpkgs.nixlore.dev>
-In-Reply-To: <22098.patch.ecae31a50cf1@nixpkgs.nixlore.dev>
-References: <22098@nixpkgs.nixlore.dev> <22098.patch.ecae31a50cf1@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2017 00:22:56 +0000
+Message-ID: <22098.rc108568882@nixpkgs.nixlore.dev>
+In-Reply-To: <22098.rc108561465@nixpkgs.nixlore.dev>
+References: <22098@nixpkgs.nixlore.dev> <22098.rc108561465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22098#discussion_r108561465
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22098#discussion_r108568882
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.asl20;
 > +    platforms = platforms.linux;
 
-Have you tried it on macOS?
+Nope! But since, for example, the current buildPhase explicitly refers to the linux build configuration I'm pretty sure it won't work :(.  Hopefully it's not too much trouble to make it work on Darwin, but I really don't know.
