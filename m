@@ -1,15 +1,17 @@
-From: "amosbird" <amosbird@users.noreply.github.com>
+From: "fuzzy-id" <fuzzy-id@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xgboost is only supported in python 3
-Date: Wed, 29 Mar 2017 10:06:28 +0000
-Message-ID: <24434.c290044509@nixpkgs.nixlore.dev>
-In-Reply-To: <24434@nixpkgs.nixlore.dev>
-References: <24434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haproxy: PCRE and LUA support via configurable options
+Date: Wed, 29 Mar 2017 10:31:02 +0000
+Message-ID: <24380.c290049959@nixpkgs.nixlore.dev>
+In-Reply-To: <24380@nixpkgs.nixlore.dev>
+References: <24380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24434#issuecomment-290044509
-X-GitHub-Login: amosbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24380#issuecomment-290049959
+X-GitHub-Login: fuzzy-id
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I just fixed it. Do you mind take a look?
+Done. So I guess it's time to celebrate. :)
+
+I also made a mistake with the default values of `useLua` and `usePcre` and forgot to use the proper library. This is fixed now in the cleaned up commits. I hope I got everything alright now.
