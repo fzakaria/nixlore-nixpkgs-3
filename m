@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "mucaho" <mucaho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swift: init at 3.1
-Date: Wed, 29 Mar 2017 01:21:31 +0000
-Message-ID: <22098.merged.1490750491@nixpkgs.nixlore.dev>
-In-Reply-To: <22098@nixpkgs.nixlore.dev>
-References: <22098@nixpkgs.nixlore.dev>
+Subject: Re: vscode packages are no longer downloadable
+Date: Wed, 29 Mar 2017 19:22:55 +0000
+Message-ID: <22465.c290197860@nixpkgs.nixlore.dev>
+In-Reply-To: <22465@nixpkgs.nixlore.dev>
+References: <22465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22098
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22465#issuecomment-290197860
+X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea6bfac1c2c73f228a077cdfdd12eabd8cd3633.
+Just for info: IIRC I got the revisions by looking at [vscode's github](https://github.com/Microsoft/vscode). Each release tag was associated with a commit revision. This revision could be used to generate the download url then.
