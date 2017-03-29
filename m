@@ -1,15 +1,15 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "eskimor" <eskimor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] non: 2016-12-07 -> 2017-03-29
-Date: Wed, 29 Mar 2017 10:55:16 +0000
-Message-ID: <24437.merged.1490784916@nixpkgs.nixlore.dev>
-In-Reply-To: <24437@nixpkgs.nixlore.dev>
-References: <24437@nixpkgs.nixlore.dev>
+Subject: Re: Errors with fwupd
+Date: Wed, 29 Mar 2017 11:08:09 +0000
+Message-ID: <24376.c290057738@nixpkgs.nixlore.dev>
+In-Reply-To: <24376@nixpkgs.nixlore.dev>
+References: <24376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24437
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24376#issuecomment-290057738
+X-GitHub-Login: eskimor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b87ebad40e70fc8987de776ea29dd9652995cdcb.
+@shlevy am I doing something wrong?
