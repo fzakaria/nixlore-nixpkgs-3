@@ -1,17 +1,18 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-dymo: patch upstream for cups 2.2
-Date: Wed, 29 Mar 2017 12:11:30 +0000
-Message-ID: <24392.c290070593@nixpkgs.nixlore.dev>
-In-Reply-To: <24392@nixpkgs.nixlore.dev>
-References: <24392@nixpkgs.nixlore.dev>
+Subject: Re: Improve organization of PHP ecosystem
+Date: Wed, 29 Mar 2017 12:13:00 +0000
+Message-ID: <24432.c290070902@nixpkgs.nixlore.dev>
+In-Reply-To: <24432@nixpkgs.nixlore.dev>
+References: <24432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24392#issuecomment-290070593
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-290070902
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat because it is only a couple of explicit includes it will not kill the build with old cups.
-Apparently there are more printer drivers which stop building, e.g. hplip (hear-say in IRC) .
-/cc @Mic92
+I'd be rather fond of such a change :+1: 
+
+I've solved the second issue with `makeWrapper` and passing a custom php config via the `-c` flag instead of using the environment variable:
+https://github.com/mogria/rhymebin/blob/master/default.nix
