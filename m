@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "amosbird" <amosbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix xgboost python 2.7 build.
-Date: Wed, 29 Mar 2017 10:05:55 +0000
-Message-ID: <24439.c290044384@nixpkgs.nixlore.dev>
-In-Reply-To: <24439@nixpkgs.nixlore.dev>
-References: <24439@nixpkgs.nixlore.dev>
+Subject: Re: xgboost is only supported in python 3
+Date: Wed, 29 Mar 2017 10:06:28 +0000
+Message-ID: <24434.c290044509@nixpkgs.nixlore.dev>
+In-Reply-To: <24434@nixpkgs.nixlore.dev>
+References: <24434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24439#issuecomment-290044384
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24434#issuecomment-290044509
+X-GitHub-Login: amosbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amosbird, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+@FRidh I just fixed it. Do you mind take a look?
