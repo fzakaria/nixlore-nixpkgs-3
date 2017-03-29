@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "noisecrew" <noisecrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups-dymo: patch upstream for cups 2.2
-Date: Wed, 29 Mar 2017 11:56:38 +0000
-Message-ID: <24392.c290067449@nixpkgs.nixlore.dev>
-In-Reply-To: <24392@nixpkgs.nixlore.dev>
-References: <24392@nixpkgs.nixlore.dev>
+Subject: Re: Adding fvwm to the list of available window managers. [needs attention]
+Date: Wed, 29 Mar 2017 11:58:06 +0000
+Message-ID: <24435.c290067778@nixpkgs.nixlore.dev>
+In-Reply-To: <24435@nixpkgs.nixlore.dev>
+References: <24435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24392#issuecomment-290067449
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24435#issuecomment-290067778
+X-GitHub-Login: noisecrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So this does actually work against current master, i.e. without that `cups-config` fixup?
+```
+rror: undefined variable ‘fvwm’ at /etc/nixos/services.nix:20:15
+(use ‘--show-trace’ to show detailed location information)
+building Nix...
+error: undefined variable ‘fvwm’ at /etc/nixos/services.nix:20:15
+(use ‘--show-trace’ to show detailed location information)
+building the system configuration...
+error: undefined variable ‘fvwm’ at /etc/nixos/services.nix:20:15
+(use ‘--show-trace’ to show detailed location information)
+```
