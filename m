@@ -1,15 +1,16 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "lpenz" <lpenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] chromium: 56.0.2924.87 -> 57.0.2987.110 [release 16.09]
-Date: Wed, 29 Mar 2017 19:55:13 +0000
-Message-ID: <24440.c290206303@nixpkgs.nixlore.dev>
-In-Reply-To: <24440@nixpkgs.nixlore.dev>
-References: <24440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Set aspell's data-dir through ASPELL_CONF in a wrapper
+Date: Wed, 29 Mar 2017 19:58:09 +0000
+Message-ID: <24425.c290207169@nixpkgs.nixlore.dev>
+In-Reply-To: <24425@nixpkgs.nixlore.dev>
+References: <24425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24440#issuecomment-290206303
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24425#issuecomment-290207169
+X-GitHub-Login: lpenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing currently
+How about an option to set ASPELL_CONF only if it's not set?
+(in no way implying that I would know how to do that...)
