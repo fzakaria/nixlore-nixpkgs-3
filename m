@@ -1,16 +1,15 @@
-From: "OCmylife" <OCmylife@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mouse and keyboard doesn't work with X.Org after update
-Date: Wed, 29 Mar 2017 07:19:41 +0000
-Message-ID: <24348.c290004916@nixpkgs.nixlore.dev>
-In-Reply-To: <24348@nixpkgs.nixlore.dev>
-References: <24348@nixpkgs.nixlore.dev>
+Subject: Re: networking.dnsExtensionMechanism = true as default breaks my DNS queries in 17.03
+Date: Wed, 29 Mar 2017 07:30:16 +0000
+Message-ID: <24433.c290007079@nixpkgs.nixlore.dev>
+In-Reply-To: <24433@nixpkgs.nixlore.dev>
+References: <24433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24348#issuecomment-290004916
-X-GitHub-Login: OCmylife
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24433#issuecomment-290007079
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found a workaround to set the Keyboard-Layout directly with ibus: ibus list-engine && ibus engine xkb.xx.yy.zz
-Ibus-setup doesn't work with Gnome, but there's already two bug reports open since last year. But unfortunately my workaround doesn't stick after a reboot. Maybe a script could help, that runs this command, after the boot process has finished
+Hmm, it's a bit off-topic, but I would be interested in how exactly the DNS breakage happens.  I wasn't really disappointed by a 15 € router breaking some DNS queries, but I see yours is much more expensive.  Would you try a few (k)dig commands for me, e.g. `dig @k.root-servers.net. . NS`? (If so, we should probably continue that over e-mail/XMPP/...)
