@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cups-dymo: patch upstream for cups 2.2
-Date: Wed, 29 Mar 2017 11:58:24 +0000
-Message-ID: <24392.merged.1490788704@nixpkgs.nixlore.dev>
+Date: Wed, 29 Mar 2017 11:59:01 +0000
+Message-ID: <24392.c290067987@nixpkgs.nixlore.dev>
 In-Reply-To: <24392@nixpkgs.nixlore.dev>
 References: <24392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24392#issuecomment-290067987
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 892c418f5d52424d15bbe0a2d6908c876a49bbe9.
+17.03 doesn't need this change, apparently.
