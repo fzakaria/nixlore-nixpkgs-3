@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Set aspell's data-dir through ASPELL_CONF in a wrapper
-Date: Wed, 29 Mar 2017 20:06:48 +0000
-Message-ID: <24425.c290209610@nixpkgs.nixlore.dev>
-In-Reply-To: <24425@nixpkgs.nixlore.dev>
-References: <24425@nixpkgs.nixlore.dev>
+Subject: Re: Wine is broken on NixOS 16.09
+Date: Wed, 29 Mar 2017 20:34:14 +0000
+Message-ID: <24446.c290217172@nixpkgs.nixlore.dev>
+In-Reply-To: <24446@nixpkgs.nixlore.dev>
+References: <24446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24425#issuecomment-290209610
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24446#issuecomment-290217172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How about an option to set ASPELL_CONF only if it's not set?
-
-Sounds good to me.
+I only found&used Debian's solution :-)
