@@ -1,15 +1,22 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_bitlbee-facebook:_2015-08-27_=E2=86=92_1.1.0?=
-Date: Wed, 29 Mar 2017 22:09:40 +0000
-Message-ID: <24454.c290241864@nixpkgs.nixlore.dev>
-In-Reply-To: <24454@nixpkgs.nixlore.dev>
-References: <24454@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustfmt: 0.8 -> 0.8.1
+Date: Wed, 29 Mar 2017 22:28:11 +0000
+Message-ID: <24455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24454#issuecomment-290241864
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24455
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalrus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @anderspapitto and @dezgeg to be potential reviewers.
+Update the `rustfmt` package from version 0.8 to version 0.8.1.
+Additionally, update the `rustRegistry` to a more recent version to
+provide the new `rustfmt` version's dependencies.
+
+I have tested these changes per nixpkgs manual section 11.1 ("Making
+patches").
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24455
+base-commit: 08c87eed00c7478a03d965570feb50c8f317ce5f
