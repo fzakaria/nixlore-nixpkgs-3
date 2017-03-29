@@ -1,33 +1,15 @@
-From: "noisecrew" <noisecrew@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Adding fvwm to the list of available window managers. [needs attention]
-Date: Wed, 29 Mar 2017 06:30:00 +0000
-Message-ID: <24435@nixpkgs.nixlore.dev>
+Subject: Re: Python3Packages.pyudev is broken (no module named pytest)
+Date: Wed, 29 Mar 2017 06:34:55 +0000
+Message-ID: <24415.c289996744@nixpkgs.nixlore.dev>
+In-Reply-To: <24415@nixpkgs.nixlore.dev>
+References: <24415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24435
-X-GitHub-Login: noisecrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24415#issuecomment-289996744
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello;
-trying to add 
-```
-    xserver.desktopManager.default = "none";
-    xserver.desktopManager.fvwm.enable = false;
-    xserver.windowManager.default = "fvwm";
-    xserver.windowManager.fvwm.enable = true;
-
-```
-
-causes to return errors about the service doesn't exist. So please add them.
-this option is needed to set fvwm for display-managers like lightdm or sddm.
-Thanks
-
-
-* Linux noisecrew 4.9.17 #1-NixOS SMP Wed Mar 22 11:44:07 UTC 2017 x86_64 GNU/Linux
-
-* nix-env (Nix) 1.11.8
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24435
+Fixed with 078412521e4fbbec261b3a1a0a8296bfad0a47c3
