@@ -1,33 +1,35 @@
-From: "bugereport" <bugereport@users.noreply.github.com>
+From: "polynomial" <polynomial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Wine is broken on NixOS 16.09
-Date: Wed, 29 Mar 2017 15:07:36 +0000
-Message-ID: <24446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opera: 43.0.2442.991 -> 44.0.2510.857
+Date: Wed, 29 Mar 2017 15:57:30 +0000
+Message-ID: <24447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24446
-X-GitHub-Login: bugereport
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24447
+X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-It fails after quite a time of  20min?? Of compilation with:
+###### Motivation for this change
 
-make[1]: *** [Makefile:293: schannel_gnutls.o] Error 1
-make[1]: Leaving directory '/tmp/nix-build-wine-1.8.3.drv-0/wine-1.8.3/dlls/secur32'
-make: *** [Makefile:16452: dlls/secur32] Error 2
-builder for ‘/nix/store/b9l7spdr22mj864lpm5iybxpfpdzcxjr-wine-1.8.3.drv’ failed with exit code 2
-cannot build derivation ‘/nix/store/gi5i3l23avrmbwih8c7xjlw8vp7jm1c8-playonlinux-4.2.10.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/gi5i3l23avrmbwih8c7xjlw8vp7jm1c8-playonlinux-4.2.10.drv’ failed
+Update to Opera 44
 
-### Steps to reproduce
-nix-env -i playonlinux 
+###### Things done
 
-## Technical details
-Linux huenix 4.4.56 #1-NixOS SMP Wed Mar 22 11:17:51 UTC 2017 x86_64 GNU/Linux
-16.09.1904.4da11d7 (Flounder)
-nix-env (Nix) 1.11.8
-"16.09.1904.4da11d7"
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24446
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24447
+base-commit: 35dfdc9277511351cb757317e9cac0dc47473596
