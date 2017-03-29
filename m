@@ -1,37 +1,37 @@
-From: "drdaeman" <drdaeman@users.noreply.github.com>
+From: "Aleksey Zhukov" <drdaeman@drdaeman.pp.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] PyCharm 2016.3.2 -> 2017.1
-Date: Wed, 29 Mar 2017 17:02:24 +0000
-Message-ID: <24449@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pycharm-community: 2016.3.2 -> 2017.1
+Date: Wed, 29 Mar 2017 17:02:25 +0000
+Message-ID: <24449.patch.5030fafdeeff@nixpkgs.nixlore.dev>
+In-Reply-To: <24449@nixpkgs.nixlore.dev>
+References: <24449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24449/commits/5030fafdeeffbe5e74413457767065e9441d951c
 X-GitHub-Login: drdaeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-PyCharm 2017.1 was released recently. I believe it's a good idea to upgrade.
-
-The commits are pretty much minimal - just version and src sha256 updates.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24449
-base-commit: 30449c5e36a3611af1d2d4867caed3c9682ef7e4
+diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+index e4589088e7ff..e914b6964b56 100644
+--- a/pkgs/applications/editors/idea/default.nix
++++ b/pkgs/applications/editors/idea/default.nix
+@@ -256,12 +256,12 @@ in
+ 
+   pycharm-community = buildPycharm rec {
+     name = "pycharm-community-${version}";
+-    version = "2016.3.2";
++    version = "2017.1";
+     description = "PyCharm Community Edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/python/${name}.tar.gz";
+-      sha256 = "0fag5ng9n953mnf3gmxpac1icnb1qz6dybhqwjbr13qij8v2s2g1";
++      sha256 = "14p6f15n0927awgpsdsdqgmdfbbwkykrw5xggz5hnfl7d05i4sb6";
+     };
+     wmClass = "jetbrains-pycharm-ce";
+   };
