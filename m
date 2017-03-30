@@ -1,18 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Best practice: nix derivation in nixpkgs or $project/default.nix?
-Date: Thu, 30 Mar 2017 22:57:58 +0000
-Message-ID: <24468.c290568609@nixpkgs.nixlore.dev>
-In-Reply-To: <24468@nixpkgs.nixlore.dev>
-References: <24468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3lock-color: 2.7-2016-09-17 -> 2.7-2017-04-01; Closes #24450
+Date: Thu, 30 Mar 2017 23:11:05 +0000
+Message-ID: <24493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24468#issuecomment-290568609
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24493
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not import nix expressions from external sources in nixpkgs. If you want get a package into nixos/nixpkgs, it should added directly to this repo. However a default.nix still makes sense in an upstream project, because it helps contributors/developers to get all build dependencies to get started with the project: 
+###### Motivation for this change
+Update Closes: #24450 
 
-The package manager nix itself is managed this way: https://github.com/NixOS/nix has a default.nix,
-while a separate expression is in https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/nix/default.nix
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24493
+base-commit: 0cc0f2d4657a2b724628b62910a1ada745dc7cfb
