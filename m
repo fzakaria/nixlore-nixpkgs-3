@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "srp" <srp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JetBrains IDEs are put under wrong scope
-Date: Thu, 30 Mar 2017 21:13:58 +0000
-Message-ID: <24453.c290546725@nixpkgs.nixlore.dev>
-In-Reply-To: <24453@nixpkgs.nixlore.dev>
-References: <24453@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slock needs suid privileges
+Date: Thu, 30 Mar 2017 21:37:48 +0000
+Message-ID: <24486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24453#issuecomment-290546725
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24486
+X-GitHub-Login: srp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you want to make a pull request?
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24486
+base-commit: 163668f6c4ca3db6690eeaba54afc1e755833b4e
