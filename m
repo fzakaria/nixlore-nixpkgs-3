@@ -1,28 +1,22 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pasystray icon not theming
-Date: Thu, 30 Mar 2017 20:28:38 +0000
-Message-ID: <24484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python-packages: add flask-openid package and dependencies
+Date: Thu, 30 Mar 2017 20:37:19 +0000
+Message-ID: <24458.rc109031060@nixpkgs.nixlore.dev>
+In-Reply-To: <24458.rc108876564@nixpkgs.nixlore.dev>
+References: <24458@nixpkgs.nixlore.dev> <24458.rc108876564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24484
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24458#discussion_r109031060
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have set to use the Numix icon theme in both my gtkrcs, but pasystray displays the default (adwaita, i assume) icon instead of the one that I have set.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8556,6 +8556,25 @@ in {
+>      };
+>    };
+>  
+> +  python-openid = buildPythonPackage rec {
 
-### Steps to reproduce
-- install pasystray
-- try to use an icon theme
-- ???
-
-## Technical details
-
-* System: NixOS 17.09pre104410.65593e6 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "17.09pre104410.65593e6"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24484
+- [x] will do
