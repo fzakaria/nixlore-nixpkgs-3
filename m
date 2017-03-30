@@ -1,17 +1,18 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] latte-dock: init at 0.5.98
-Date: Thu, 30 Mar 2017 22:53:34 +0000
-Message-ID: <24483.r30134192@nixpkgs.nixlore.dev>
-In-Reply-To: <24483@nixpkgs.nixlore.dev>
-References: <24483@nixpkgs.nixlore.dev>
+Subject: Re: Best practice: nix derivation in nixpkgs or $project/default.nix?
+Date: Thu, 30 Mar 2017 22:57:58 +0000
+Message-ID: <24468.c290568609@nixpkgs.nixlore.dev>
+In-Reply-To: <24468@nixpkgs.nixlore.dev>
+References: <24468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24483#pullrequestreview-30134192
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24468#issuecomment-290568609
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We do not import nix expressions from external sources in nixpkgs. If you want get a package into nixos/nixpkgs, it should added directly to this repo. However a default.nix still makes sense in an upstream project, because it helps contributors/developers to get all build dependencies to get started with the project: 
 
-Reviewed-by: ndowens <ndowens@users.noreply.github.com>
+The package manager nix itself is managed this way: https://github.com/NixOS/nix has a default.nix,
+while a separate expression is in https://github.com/NixOS/nixpkgs/blob/master/pkgs/stdenv/nix/default.nix
