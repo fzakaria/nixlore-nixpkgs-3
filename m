@@ -1,15 +1,15 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "andrewthad" <andrewthad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub: Bump to 2.02-rc2
-Date: Thu, 30 Mar 2017 13:08:04 +0000
-Message-ID: <24451.c290405204@nixpkgs.nixlore.dev>
-In-Reply-To: <24451@nixpkgs.nixlore.dev>
-References: <24451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make graphite do fewer recursive chowns when starting
+Date: Thu, 30 Mar 2017 13:09:12 +0000
+Message-ID: <24442.c290405476@nixpkgs.nixlore.dev>
+In-Reply-To: <24442@nixpkgs.nixlore.dev>
+References: <24442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24451#issuecomment-290405204
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24442#issuecomment-290405476
+X-GitHub-Login: andrewthad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I'll make sure to test that, and perhaps revert the deletion. Will check back in ~eight hours.
+Updated the `db-created` logic.
