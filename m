@@ -1,15 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] hdparm: 9.48 -> 9.51
-Date: Thu, 30 Mar 2017 22:02:04 +0000
-Message-ID: <24369.closed.1490911324@nixpkgs.nixlore.dev>
-In-Reply-To: <24369@nixpkgs.nixlore.dev>
-References: <24369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrk: use packaged openssl, luajit
+Date: Thu, 30 Mar 2017 22:09:42 +0000
+Message-ID: <24481.merged.1490911782@nixpkgs.nixlore.dev>
+In-Reply-To: <24481@nixpkgs.nixlore.dev>
+References: <24481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24369
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24481
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ae696ba3d6ffbd3c5c285363dbd0b0f9db846909.
