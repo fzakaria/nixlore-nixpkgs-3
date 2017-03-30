@@ -1,13 +1,13 @@
-From: "dsferruzza" <dsferruzza@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] veracrypt: init at 1.19
-Date: Thu, 30 Mar 2017 11:58:56 +0000
-Message-ID: <24424.rc108907069@nixpkgs.nixlore.dev>
-In-Reply-To: <24424.rc108906538@nixpkgs.nixlore.dev>
-References: <24424@nixpkgs.nixlore.dev> <24424.rc108906538@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2017 12:03:18 +0000
+Message-ID: <24424.rc108907767@nixpkgs.nixlore.dev>
+In-Reply-To: <24424.rc108872788@nixpkgs.nixlore.dev>
+References: <24424@nixpkgs.nixlore.dev> <24424.rc108872788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#discussion_r108907069
-X-GitHub-Login: dsferruzza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#discussion_r108907767
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
 > @@ -0,0 +1,44 @@
 > [...]
-> +  unpackPhase =
-> +    ''
-> +      gunzip -c $src > src.tar
-> +      tar xf src.tar
-> +      cd Vera*/src
+> +      sed 's/\/usr\/bin\/veracrypt/veracrypt/' Setup/Linux/veracrypt.desktop > $out/share/applications/veracrypt.desktop
 > +    '';
 > +
-> +  nativeBuildInput = [ pkgconfig ];
+> +  meta = {
+> +    description = "Free Open-Source filesystem on-the-fly encryption";
+> +    homepage = https://veracrypt.codeplex.com/;
+> +    license = "VeraCrypt License";
+> +    maintainers = null; # TO DEFINE
 
-Oh indeed! I fixed it
+It implies that you have some vested interest in the package; I don't think there's an implication of a certain level of commitment, really, but you can expect to be pinged if there's an issue.
