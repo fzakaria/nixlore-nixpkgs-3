@@ -1,18 +1,35 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve organization of PHP ecosystem
-Date: Thu, 30 Mar 2017 17:53:14 +0000
-Message-ID: <24432.c290489987@nixpkgs.nixlore.dev>
-In-Reply-To: <24432@nixpkgs.nixlore.dev>
-References: <24432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.11.4 -> 0.12.2
+Date: Thu, 30 Mar 2017 18:23:32 +0000
+Message-ID: <24478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-290489987
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24478
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great. I'll start some PRs. But I'm curious about some preferences:
+###### Motivation for this change
 
-  1. Do you want `php.packages`? or `phpPackages.php`? To mirror Haskell's system, I sort of prefer `php.packages` but even that isn't exactly the same.
-  2. Do you want to use `makeWrapper` or my weird thing? I don't know how to use `makeWrapper` but I can learn. I just want to preserve the ability for the end user to keep cascading more INI files, which is why I used the env var.
+https://github.com/ponylang/ponyc/issues/1786
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24478
+base-commit: 0848d1c2e1d36ecf3a78ee14ae8d393c050578e6
