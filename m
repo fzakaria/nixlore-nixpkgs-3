@@ -1,27 +1,33 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] projectlibre: init at 1.6.2
-Date: Thu, 30 Mar 2017 13:26:16 +0000
-Message-ID: <24466.rc108924739@nixpkgs.nixlore.dev>
-In-Reply-To: <24466.patch.6d961c3b8ff2@nixpkgs.nixlore.dev>
-References: <24466@nixpkgs.nixlore.dev> <24466.patch.6d961c3b8ff2@nixpkgs.nixlore.dev>
+Subject: Re: How to fix substitute stdenv command in setup.sh?
+Date: Thu, 30 Mar 2017 13:51:51 +0000
+Message-ID: <24372.c290417000@nixpkgs.nixlore.dev>
+In-Reply-To: <24372@nixpkgs.nixlore.dev>
+References: <24372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24466#discussion_r108924739
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24372#issuecomment-290417000
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/projectlibre/default.nix b/pkgs/applications/misc/projectlibre/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "projectlibre-${version}";
-> +  version = "1.6.2";
-> +
-> +  src = fetchgit {
-> +    url = "https://git.code.sf.net/p/projectlibre/code";
-> +    rev = "v${version}";
+I think awk is quite clean and capable for this. E.g. a quick `substituteAll` I came up with:
 
-Maybe try something like `refs/tags/v${version}` instead
+````
+{
+    split($0, literalParts, /@[a-z][a-zA-Z_0-9]*@/, variableParts);
+    for (i in literalParts) {
+        printf("%s", literalParts[i]);
+
+        varPart = variableParts[i];
+        if (varPart != "") {
+            gsub(/@/, "", varPart);
+            printf("%s", ENVIRON[varPart]);
+        }
+    }
+    printf("\n");
+}
+````
+
+That might use some GNU extensions, though.
