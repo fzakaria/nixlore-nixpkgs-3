@@ -1,10 +1,12 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "Christian Kauhaus" <kc@flyingcircus.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Rust: Remove "warning: file ... may be generated"
-Date: Thu, 30 Mar 2017 13:04:09 +0000
-Message-ID: <24471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove "warning: file ... may be generated"
+Date: Thu, 30 Mar 2017 13:04:10 +0000
+Message-ID: <24471.patch.86c48367797a@nixpkgs.nixlore.dev>
+In-Reply-To: <24471@nixpkgs.nixlore.dev>
+References: <24471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24471/commits/86c48367797a0d02c71462ae795c04186e5de4a7
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,29 +22,20 @@ warning: file cargo-6e0c18c/Cargo.lock may be generated; SOURCE_DATE_EPOCH may b
 The reason is that the dependencies are copied without preserving
 timestamps. Changing the build script to timestamp-preserving copy
 removes the warning.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested compilation of rustfmt, rustracer, rainicorn
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/rust/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-@anderspapitto @aristidb please review :-)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24471
-base-commit: e15b666f79a1e0c80abd36ca59fa734f6ba8be0a
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index a69ef5c6b07f..91569d0c070a 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -33,7 +33,7 @@ in stdenv.mkDerivation (args // {
+ 
+     echo "Using cargo deps from $cargoDeps"
+ 
+-    cp -r "$cargoDeps" deps
++    cp -a "$cargoDeps" deps
+     chmod +w deps -R
+ 
+     # It's OK to use /dev/null as the URL because by the time we do this, cargo
