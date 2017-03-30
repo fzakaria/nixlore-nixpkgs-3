@@ -1,15 +1,35 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 138.0.0 -> 148.0.1
-Date: Thu, 30 Mar 2017 19:20:14 +0000
-Message-ID: <24389.merged.1490901614@nixpkgs.nixlore.dev>
-In-Reply-To: <24389@nixpkgs.nixlore.dev>
-References: <24389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geogebra: 5-0-346-0 -> 5-0-350-0
+Date: Thu, 30 Mar 2017 19:56:13 +0000
+Message-ID: <24480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24389
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24480
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f609149d12e6e4c0d4f01b59216ba52c81cb4e5.
+###### Motivation for this change
+
+The GeoGebra package needs a fix (again) to avoid 404s when building...
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24480
+base-commit: 8f609149d12e6e4c0d4f01b59216ba52c81cb4e5
