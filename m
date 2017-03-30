@@ -1,46 +1,17 @@
-From: "bugereport" <bugereport@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gcc6.2 has -Wunused-result by default. Is this really a must?
-Date: Thu, 30 Mar 2017 09:44:00 +0000
-Message-ID: <24469@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_bitlbee-facebook:_2015-08-27_=E2=86=92_1.1.0?=
+Date: Thu, 30 Mar 2017 09:51:05 +0000
+Message-ID: <24454.c290360243@nixpkgs.nixlore.dev>
+In-Reply-To: <24454@nixpkgs.nixlore.dev>
+References: <24454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24469
-X-GitHub-Login: bugereport
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24454#issuecomment-290360243
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Compiling anything causes lots of warnings i have to turn of flag. Not a huge problem but caused little chaos. in the end you guys will decide should it stay or not. is there way to turn it out by your self (without  giving each time gcc -Wno-unused-result.
+@Mic92, possibly, yes. Because all older versions won’t work at all, after the protocol change.
 
-### Steps to reproduce
-
-gcc this.c -o this. Silly warning pops out.
-
-int main( void )  {
-  int i = 0;  
-  scanf( "%i", &i );
-  return 0;
-}
-
-## Technical details
-Linux huenix 4.4.56 #1-NixOS SMP Wed Mar 22 11:17:51 UTC 2017 x86_64 GNU/Linux
-
-* System: 16.09.1904.4da11d7 (Flounder)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "16.09.1904.4da11d7"
-
-gcc -v
-Using built-in specs.
-COLLECT_GCC=/nix/store/8f4rnl7x43vnxgj1ik76i1nazfigdzha-gcc-6.2.0/bin/gcc
-COLLECT_LTO_WRAPPER=/nix/store/8f4rnl7x43vnxgj1ik76i1nazfigdzha-gcc-6.2.0/libexec/gcc/x86_64-pc-linux-gnu/6.2.0/lto-wrapper
-Target: x86_64-pc-linux-gnu
-Configured with: 
-Thread model: posix
-gcc version 6.2.0 (GCC) 
-
-
-thx for answers.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24469
+Or you can copy my approach to `configuration.nix`: https://github.com/michalrus/dotfiles/blob/73b20f7a9069a162e925f9bd10e82cd74c67e0a5/.nixos-config.symlink/pkgs/default.nix#L44 :grin:
