@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mogria" <mogria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get rid of all `with { inherit... }` and just used `let inherit...`
-Date: Thu, 30 Mar 2017 07:06:33 +0000
-Message-ID: <24465.c290321567@nixpkgs.nixlore.dev>
-In-Reply-To: <24465@nixpkgs.nixlore.dev>
-References: <24465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] projectlibre: init at 1.6.2
+Date: Thu, 30 Mar 2017 07:07:37 +0000
+Message-ID: <24466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24465#issuecomment-290321567
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24466
+X-GitHub-Login: mogria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @MarcWeber and @cmfwyp to be potential reviewers.
+###### Motivation for this change
+
+Alternative to ganttproject with more features. More similar to MS-Project.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24466
+base-commit: 196e21a1606ee024f5228d2f83d72610aa495ed0
