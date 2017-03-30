@@ -1,26 +1,31 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Improve error message for (faulty) list in `buildInputs`
-Date: Thu, 30 Mar 2017 04:29:00 +0000
-Message-ID: <24462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim-elixir: 2017-02-21 -> 2017-03-29
+Date: Thu, 30 Mar 2017 06:19:38 +0000
+Message-ID: <24463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24462
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24463
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Issue described in
-http://unix.stackexchange.com/questions/350997/in-a-new-nixos-derivation-based-on-a-binary-distribution-why-am-i-getting-an-e?stw=2
+###### Things done
 
-The error message should be: 
-```
-'buildInputs' should contain only derivations. 'xorg' is a set, no a derivation 
-```
-Though I don't know how to introspect code and get that `xorg` string.
-
-I've hit this kind of problem myself several times in a past.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24462
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24463
+base-commit: 0843ad10fd5cf984b36cf7e6533a518cab299af4
