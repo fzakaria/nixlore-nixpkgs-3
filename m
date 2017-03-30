@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve error message for (faulty) list in `buildInputs`
-Date: Thu, 30 Mar 2017 23:12:32 +0000
-Message-ID: <24462.c290571061@nixpkgs.nixlore.dev>
-In-Reply-To: <24462@nixpkgs.nixlore.dev>
-References: <24462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python-packages: add flask-openid package and dependencies
+Date: Thu, 30 Mar 2017 23:18:51 +0000
+Message-ID: <24458.c290572139@nixpkgs.nixlore.dev>
+In-Reply-To: <24458@nixpkgs.nixlore.dev>
+References: <24458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24462#issuecomment-290571061
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24458#issuecomment-290572139
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A check could be added to `nixpkgs/pkgs/stdenv/default.nix`
+Ok should be good now.
