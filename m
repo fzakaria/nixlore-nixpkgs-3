@@ -1,31 +1,27 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] /lib/default.nix: Add file docstring & unit test hint
-Date: Thu, 30 Mar 2017 20:08:10 +0000
-Message-ID: <24482.patch.92456e4ed584@nixpkgs.nixlore.dev>
-In-Reply-To: <24482@nixpkgs.nixlore.dev>
-References: <24482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] latte-dock: init at 0.5.98
+Date: Thu, 30 Mar 2017 20:09:11 +0000
+Message-ID: <24483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24482/commits/92456e4ed584816fefe1b8627ce29dba3178b014
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24483
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/lib/default.nix b/lib/default.nix
-index cb9a9b0bd4d0..08d14f86949b 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -1,3 +1,8 @@
-+/* Library of low-level helper functions for nix expressions.
-+ *
-+ * Please implement (mostly) exhaustive unit tests
-+ * for new functions in `./tests.nix'.
-+ */
- let
- 
-   # trivial, often used functions
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24483
+base-commit: ae696ba3d6ffbd3c5c285363dbd0b0f9db846909
