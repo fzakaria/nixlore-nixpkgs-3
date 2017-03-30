@@ -1,19 +1,15 @@
-From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcalcli: fix notifications on linux
-Date: Thu, 30 Mar 2017 02:36:05 +0000
-Message-ID: <24461.r29888776@nixpkgs.nixlore.dev>
-In-Reply-To: <24461@nixpkgs.nixlore.dev>
-References: <24461@nixpkgs.nixlore.dev>
+Subject: Re: release-17.03 is currently broken, missing entry in lib/maintainers.nix
+Date: Thu, 30 Mar 2017 04:18:35 +0000
+Message-ID: <24457.c290298100@nixpkgs.nixlore.dev>
+In-Reply-To: <24457@nixpkgs.nixlore.dev>
+References: <24457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24461#pullrequestreview-29888776
-X-GitHub-Login: nocoolnametom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24457#issuecomment-290298100
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Awesome! Looks great. Thank you!
-
-Reviewed-by: nocoolnametom <nocoolnametom@users.noreply.github.com>
+fixed, thanks for pointing it out.
