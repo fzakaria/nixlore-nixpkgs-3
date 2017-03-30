@@ -1,15 +1,28 @@
-From: "dyrnade" <dyrnade@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] native host connector for gnome extensions: init at 7d99523e90805cb65027cc2f5f1191a957dcf276
-Date: Thu, 30 Mar 2017 20:20:03 +0000
-Message-ID: <24283.c290532821@nixpkgs.nixlore.dev>
-In-Reply-To: <24283@nixpkgs.nixlore.dev>
-References: <24283@nixpkgs.nixlore.dev>
+Subject: pasystray icon not theming
+Date: Thu, 30 Mar 2017 20:28:38 +0000
+Message-ID: <24484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24283#issuecomment-290532821
-X-GitHub-Login: dyrnade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24484
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Rebased.
+## Issue description
+I have set to use the Numix icon theme in both my gtkrcs, but pasystray displays the default (adwaita, i assume) icon instead of the one that I have set.
+
+### Steps to reproduce
+- install pasystray
+- try to use an icon theme
+- ???
+
+## Technical details
+
+* System: NixOS 17.09pre104410.65593e6 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.09pre104410.65593e6"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24484
