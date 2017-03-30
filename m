@@ -1,15 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "hemihydrate" <hemihydrate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge LLVM 4.0 Darwin stdenv
-Date: Thu, 30 Mar 2017 15:02:06 +0000
-Message-ID: <24294.c290438984@nixpkgs.nixlore.dev>
-In-Reply-To: <24294@nixpkgs.nixlore.dev>
-References: <24294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plan9port: 2016-04-18 -> 2017-02-10
+Date: Thu, 30 Mar 2017 15:07:54 +0000
+Message-ID: <24474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24294#issuecomment-290438984
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24474
+X-GitHub-Login: hemihydrate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`qt4` and friends fixed in https://github.com/NixOS/nixpkgs/commit/409fe12f7653bd1d9c20cf2759e32fc38f5c3ef4
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24474
+base-commit: 409fe12f7653bd1d9c20cf2759e32fc38f5c3ef4
