@@ -1,38 +1,40 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geogebra: 5-0-346-0 -> 5-0-350-0
-Date: Thu, 30 Mar 2017 19:56:14 +0000
-Message-ID: <24480.patch.1e295260e210@nixpkgs.nixlore.dev>
-In-Reply-To: <24480@nixpkgs.nixlore.dev>
-References: <24480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrk: use packaged openssl, luajit
+Date: Thu, 30 Mar 2017 19:56:26 +0000
+Message-ID: <24481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24480/commits/1e295260e2101ef33e475df28c3dcac3c3e6c950
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24481
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/geogebra/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This has the side effect of now building on darwin. Previously, the
+vendored luajit would fail to build.
 
-diff --git a/pkgs/applications/science/math/geogebra/default.nix b/pkgs/applications/science/math/geogebra/default.nix
-index 916f0dc360f3..d37d5c160915 100644
---- a/pkgs/applications/science/math/geogebra/default.nix
-+++ b/pkgs/applications/science/math/geogebra/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "geogebra-${version}";
--  version = "5-0-346-0";
-+  version = "5-0-350-0";
- 
-   preferLocalBuild = true;
- 
-   src = fetchurl {
-     url = "http://download.geogebra.org/installers/5.0/GeoGebra-Linux-Portable-${version}.tar.bz2";
--    sha256 = "13yiksdk5qwa7c5zp5l0h3czqq31qlf04ncgrh8mn7z70ng1f3l4";
-+    sha256 = "0lr2calglad5d17p5sl1jbjdfsdsmn4dxgy8s89lyh0d4aihy54d";
-   };
- 
-   srcIcon = fetchurl {
+###### Motivation for this change
+
+Want to build on darwin. Also using the nixpkgs luajit and openssl rather than the vendored copies included in wrk (the vendored luajit failed to compile on darwin).
+
+Note I included `luajit` in the function arguments, rather than `lua` combined with a `lua = luajit` in the `callPackage` because this package will only work with `luajit` and not other implementations. Happy to change that if that's the wrong style.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24481
+base-commit: 8f609149d12e6e4c0d4f01b59216ba52c81cb4e5
