@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] veracrypt: init at 1.19
-Date: Thu, 30 Mar 2017 12:03:18 +0000
-Message-ID: <24424.rc108907767@nixpkgs.nixlore.dev>
+Date: Thu, 30 Mar 2017 12:06:45 +0000
+Message-ID: <24424.rc108908358@nixpkgs.nixlore.dev>
 In-Reply-To: <24424.rc108872788@nixpkgs.nixlore.dev>
 References: <24424@nixpkgs.nixlore.dev> <24424.rc108872788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#discussion_r108907767
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#discussion_r108908358
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    license = "VeraCrypt License";
 > +    maintainers = null; # TO DEFINE
 
-It implies that you have some vested interest in the package; I don't think there's an implication of a certain level of commitment, really, but you can expect to be pinged if there's an issue.
+OK I understand!
+So I shall add myself in `lib/maintainers.nix` and update the field in the package, right?
