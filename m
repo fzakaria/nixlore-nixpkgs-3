@@ -1,15 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Automated Emacs package updates
-Date: Thu, 30 Mar 2017 11:58:39 +0000
-Message-ID: <24470.merged.1490875119@nixpkgs.nixlore.dev>
-In-Reply-To: <24470@nixpkgs.nixlore.dev>
-References: <24470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veracrypt: init at 1.19
+Date: Thu, 30 Mar 2017 11:58:56 +0000
+Message-ID: <24424.rc108907069@nixpkgs.nixlore.dev>
+In-Reply-To: <24424.rc108906538@nixpkgs.nixlore.dev>
+References: <24424@nixpkgs.nixlore.dev> <24424.rc108906538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24470
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#discussion_r108907069
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6b391791eea2df435c7e8f680d8af1f3a043bdc.
+> diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  unpackPhase =
+> +    ''
+> +      gunzip -c $src > src.tar
+> +      tar xf src.tar
+> +      cd Vera*/src
+> +    '';
+> +
+> +  nativeBuildInput = [ pkgconfig ];
+
+Oh indeed! I fixed it
