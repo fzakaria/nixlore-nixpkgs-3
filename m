@@ -1,15 +1,28 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve error message for (faulty) list in `buildInputs`
-Date: Thu, 30 Mar 2017 10:53:35 +0000
-Message-ID: <24462.c290376231@nixpkgs.nixlore.dev>
-In-Reply-To: <24462@nixpkgs.nixlore.dev>
-References: <24462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veracrypt: init at 1.19
+Date: Thu, 30 Mar 2017 11:04:03 +0000
+Message-ID: <24424.rc108897947@nixpkgs.nixlore.dev>
+In-Reply-To: <24424.rc108872788@nixpkgs.nixlore.dev>
+References: <24424@nixpkgs.nixlore.dev> <24424.rc108872788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24462#issuecomment-290376231
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#discussion_r108897947
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about printing set keys only?
+> diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +      sed 's/\/usr\/bin\/veracrypt/veracrypt/' Setup/Linux/veracrypt.desktop > $out/share/applications/veracrypt.desktop
+> +    '';
+> +
+> +  meta = {
+> +    description = "Free Open-Source filesystem on-the-fly encryption";
+> +    homepage = https://veracrypt.codeplex.com/;
+> +    license = "VeraCrypt License";
+> +    maintainers = null; # TO DEFINE
+
+What does it implies exactly?
+Updating the package when there is an update upstream?
