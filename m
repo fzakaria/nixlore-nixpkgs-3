@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can we undeprecate/unlock the wiki?
-Date: Fri, 31 Mar 2017 20:53:29 +0000
-Message-ID: <22599.c290827046@nixpkgs.nixlore.dev>
-In-Reply-To: <22599@nixpkgs.nixlore.dev>
-References: <22599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshot-qt: 2.1.0 -> 2.2.0
+Date: Fri, 31 Mar 2017 22:49:30 +0000
+Message-ID: <22710.c290850146@nixpkgs.nixlore.dev>
+In-Reply-To: <22710@nixpkgs.nixlore.dev>
+References: <22710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-290827046
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22710#issuecomment-290850146
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some had argued that incorrect docs are worse than none, and we do have various other docs.  I personally think it's better to peer-review even docs, but why not try the wiki again (with oauth).
+Many thanks, @peterhoeg !
