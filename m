@@ -1,27 +1,37 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
-Date: Fri, 31 Mar 2017 11:53:51 +0000
-Message-ID: <24476.rc109143950@nixpkgs.nixlore.dev>
-In-Reply-To: <24476.rc109113348@nixpkgs.nixlore.dev>
-References: <24476@nixpkgs.nixlore.dev> <24476.rc109113348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.2.8 -> 3.2.10
+Date: Fri, 31 Mar 2017 11:54:41 +0000
+Message-ID: <24504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#discussion_r109143950
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24504
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -415,19 +415,39 @@ in
-> [...]
-> +      reloadIfChanged = true;
->        serviceConfig = {
-> -        ExecStart = "${cfg.package}/bin/nginx -c ${configFile} -p ${cfg.stateDir}";
-> -        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +        ExecStart = "${cfg.package}/bin/nginx -c /run/nginx/config -p ${cfg.stateDir}";
->          Restart = "always";
-> -        RestartSec = "10s";
-> +        RestartSec = "1s";
+###### Motivation for this change
+Several bugfixes / new features:
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.9
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.10
 
-Yeah, the default should be fine. I just wanted to reduce the default time of 10s, because that would be an unnecessary wait. I'll change that.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24504
+base-commit: 889f5d170cb5380e7d74d9cbf0169d82c88911ab
