@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tilpner" <tilpner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: xelatex doesn't see fonts
-Date: Fri, 31 Mar 2017 18:28:59 +0000
-Message-ID: <24485.c290791669@nixpkgs.nixlore.dev>
-In-Reply-To: <24485@nixpkgs.nixlore.dev>
-References: <24485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: Fix relocation errors
+Date: Fri, 31 Mar 2017 18:32:47 +0000
+Message-ID: <24509.c290792686@nixpkgs.nixlore.dev>
+In-Reply-To: <24509@nixpkgs.nixlore.dev>
+References: <24509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24485#issuecomment-290791669
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24509#issuecomment-290792686
+X-GitHub-Login: tilpner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could be a subsection [in the manual](http://nixos.org/nixpkgs/manual/#sec-language-texlive) or perhaps a tutorial [in the cookbook](http://nix-cookbook.readthedocs.io/en/latest/).
+I'm not entirely sure if it was built in a sandbox. I'm on NixOS with `useSandbox = true;`, but I built it from nix-env, not nixos-rebuild
