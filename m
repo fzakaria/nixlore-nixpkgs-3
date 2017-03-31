@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: elm2nix
-Date: Fri, 24 Mar 2017 15:32:54 +0000
-Message-ID: <20601.c289056588@nixpkgs.nixlore.dev>
-In-Reply-To: <20601@nixpkgs.nixlore.dev>
-References: <20601@nixpkgs.nixlore.dev>
+Subject: Re: GWorkspace does not run: undefined symbol
+Date: Fri, 31 Mar 2017 09:35:01 +0000
+Message-ID: <20671.c290666333@nixpkgs.nixlore.dev>
+In-Reply-To: <20671@nixpkgs.nixlore.dev>
+References: <20671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20601#issuecomment-289056588
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20671#issuecomment-290666333
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll wait for Elm 0.19 before automating this, since it's going to help a lot: https://groups.google.com/forum/#!topic/elm-dev/qdu3NqOqGrY
+PR https://github.com/NixOS/nixpkgs/pull/24477 fixes this issue.
