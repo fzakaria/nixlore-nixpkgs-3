@@ -1,35 +1,43 @@
-From: "gkleen" <gkleen@users.noreply.github.com>
+From: "Gregor Kleen" <gkleen@yggdrasil.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: fix dispatcher scripts
-Date: Fri, 31 Mar 2017 15:24:22 +0000
-Message-ID: <24507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: use source as in environment.etc
+Date: Fri, 31 Mar 2017 15:24:23 +0000
+Message-ID: <24507.patch.4b43ecc35745@nixpkgs.nixlore.dev>
+In-Reply-To: <24507@nixpkgs.nixlore.dev>
+References: <24507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24507/commits/4b43ecc357458aa754c6336a39e577f8a8cde439
 X-GitHub-Login: gkleen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`networkmanager.nix` used `source` to mean `text` and wrote dispatcher scripts with the default mode (`0666`), which means networkmanager wouldn't call them.
-
-###### Things done
-Adjusted `networkmanager.dispatchScripts` to more closely match the behaviour of `environment.etc`, taking `source` to be a path.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/networkmanager.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24507
-base-commit: c923c6c7c5ca947ed27f95749885b9f7871e9a0f
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 7255ffc5af4b..7fb2be786980 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -162,9 +162,9 @@ in {
+         type = types.listOf (types.submodule {
+           options = {
+             source = mkOption {
+-              type = types.str;
++              type = types.path;
+               description = ''
+-                A script source.
++                A script.
+               '';
+             };
+ 
+@@ -224,7 +224,7 @@ in {
+              target = "NetworkManager/dispatcher.d/02overridedns";
+            }
+       ++ lib.imap (i: s: {
+-        text = s.source;
++        inherit (s) source;
+         target = "NetworkManager/dispatcher.d/${dispatcherTypesSubdirMap.${s.type}}03userscript${lib.fixedWidthNumber 4 i}";
+       }) cfg.dispatcherScripts;
+ 
