@@ -1,15 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: texlive: xelatex doesn't see fonts
-Date: Fri, 31 Mar 2017 08:19:22 +0000
-Message-ID: <24485.c290648207@nixpkgs.nixlore.dev>
-In-Reply-To: <24485@nixpkgs.nixlore.dev>
-References: <24485@nixpkgs.nixlore.dev>
+Subject: Cannot build python36Packages.pycairo
+Date: Fri, 31 Mar 2017 08:35:10 +0000
+Message-ID: <24501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24485#issuecomment-290648207
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24501
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might work with `FONTCONFIG_FILE = pkgs.makeFontsConf { ... }`.  See nixpkgs for non-TeX examples, but I sadly don't remember the state of fontconfig support in our `texlive`.  EDIT: I *think* this isn't Darwin-specific but completely general.
+## Issue description
+
+Trying to build `pycairo` fails with `AttributeError: Can't pickle local object 'Context.__init__.<locals>.node_class'`. This is a known issue as indicated [here](https://bugs.freedesktop.org/show_bug.cgi?id=76759) and [here](https://svnweb.freebsd.org/ports/head/graphics/py3-cairo/files/pycairo-1.10.0-waf-py3_5.patch?revision=401900&view=markup).
+
+### Steps to reproduce
+
+`nix-shell -p python36Packages.pycairo`
+
+## Technical details
+
+* System: 17.09pre104652.08c87ee (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.09pre104652.08c87ee"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24501
