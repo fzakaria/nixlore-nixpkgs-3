@@ -1,15 +1,22 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepalived: 1.3.4 -> 1.3.5
-Date: Fri, 31 Mar 2017 02:36:47 +0000
-Message-ID: <24260.merged.1490927807@nixpkgs.nixlore.dev>
-In-Reply-To: <24260@nixpkgs.nixlore.dev>
-References: <24260@nixpkgs.nixlore.dev>
+Subject: Re: Cannot create bootable config with systemd-boot and ZFS
+Date: Fri, 31 Mar 2017 02:46:39 +0000
+Message-ID: <24495.c290601029@nixpkgs.nixlore.dev>
+In-Reply-To: <24495@nixpkgs.nixlore.dev>
+References: <24495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24260
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24495#issuecomment-290601029
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f48cd9503dd0e56b7bde6a9d997acf5f8d2c1900.
+I don't know what the problem is, but [my configuration], which works
+as far as I know, doesn't mention `efiSysMountPoint` or the obsolete
+`gummiboot`, uses Boolean `false` rather than string `"false"` for
+`forceImportAll`/`forceImportRoot`, and has `"vfat"` in both
+`supportedFilesystems` options. Making these changes in your
+configuration *might* help, though I doubt it will solve your problem.
+
+[my configuration]: <https://github.com/8573/nixos-config/blob/master/sections/boot/default.nix>
