@@ -1,17 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gworkspace: 0.9.3 -> 0.9.4
-Date: Fri, 31 Mar 2017 05:46:23 +0000
-Message-ID: <24477.c290621951@nixpkgs.nixlore.dev>
-In-Reply-To: <24477@nixpkgs.nixlore.dev>
-References: <24477@nixpkgs.nixlore.dev>
+Subject: Re: Best practice: nix derivation in nixpkgs or $project/default.nix?
+Date: Fri, 31 Mar 2017 06:15:14 +0000
+Message-ID: <24468.c290626520@nixpkgs.nixlore.dev>
+In-Reply-To: <24468@nixpkgs.nixlore.dev>
+References: <24468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24477#issuecomment-290621951
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24468#issuecomment-290626520
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like good changes! Does this mean that you have fixed issue #20671?
-
-I haven't had a chance to work on a Linux box so can't test these changes right now.
+Thank you very much for explaining this.
