@@ -1,38 +1,37 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nss: 3.28.3 -> 3.29.3
-Date: Fri, 31 Mar 2017 15:49:46 +0000
-Message-ID: <24508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nss: 3.28.3 -> 3.29.3
+Date: Fri, 31 Mar 2017 15:49:47 +0000
+Message-ID: <24508.patch.4d7d5bad4b35@nixpkgs.nixlore.dev>
+In-Reply-To: <24508@nixpkgs.nixlore.dev>
+References: <24508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24508/commits/4d7d5bad4b3503384e56f02f6fbbae79c19d9ba5
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I actually need one of the updated certs :)
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/nss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-I built `firefox-bin` with this, everything looks good.
-
-This is a mass-rebuild according to `nox-review`, I did not have time to rebuild everything :)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24508
-base-commit: 4df59beb017ce23465862890ffe6f6848e3a8a1b
+diff --git a/pkgs/development/libraries/nss/default.nix b/pkgs/development/libraries/nss/default.nix
+index e378c5b8a8aa..4613b6fd3c86 100644
+--- a/pkgs/development/libraries/nss/default.nix
++++ b/pkgs/development/libraries/nss/default.nix
+@@ -9,11 +9,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "nss-${version}";
+-  version = "3.28.3";
++  version = "3.29.3";
+ 
+   src = fetchurl {
+-    url = "mirror://mozilla/security/nss/releases/NSS_3_28_3_RTM/src/${name}.tar.gz";
+-    sha256 = "1wrx2ig6yvgywjs25hzy4szgml21hwhd7ds0ghyfybhkiq7lyg6x";
++    url = "mirror://mozilla/security/nss/releases/NSS_3_29_3_RTM/src/${name}.tar.gz";
++    sha256 = "1sz1r2iml9bhd4iqiqz75gii855a25895vpy9scjky0y4lqwrp9m";
+   };
+ 
+   buildInputs = [ perl zlib sqlite ];
