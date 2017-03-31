@@ -1,37 +1,19 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.7-2016-09-17 -> 2.7-2017-04-01; Closes #24450
-Date: Fri, 31 Mar 2017 02:11:16 +0000
-Message-ID: <24493.c290596187@nixpkgs.nixlore.dev>
-In-Reply-To: <24493@nixpkgs.nixlore.dev>
-References: <24493@nixpkgs.nixlore.dev>
+Subject: Re: Google Compute Engine image fails to fetch SSH keys
+Date: Fri, 31 Mar 2017 02:12:45 +0000
+Message-ID: <24273.c290596380@nixpkgs.nixlore.dev>
+In-Reply-To: <24273@nixpkgs.nixlore.dev>
+References: <24273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24493#issuecomment-290596187
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24273#issuecomment-290596380
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crap didn't think about that will fix tomorrow
+It appears that the URLs whence the `fetch-ssh-keys` systemd service  [(1)]
+attempts to fetch SSH keys are obsolete [(2)].
 
-Sent from my iphone
-
-On Mar 30, 2017, 9:10 PM -0500, Tim Steinbach <notifications@github.com>, wrote:
->
-> @NeQuissimus requested changes on this pull request.
->
->
-> In pkgs/applications/window-managers/i3/lock-color.nix (https://github.com/NixOS/nixpkgs/pull/24493#discussion_r109075795):
->
-> > name = "i3lock-color-${version}"; - src = fetchFromGitHub {
->
-> Does this not turn this whole thing into a different piece of software?
-> Now you pull i3lock without the colour extensions from i3lock-color.
->
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/24493#pullrequestreview-30154133), or mute the thread (https://github.com/notifications/unsubscribe-auth/AAHL7yCvQIVB79TkFa2arLDM1mjMLJ8vks5rrGB8gaJpZM4MvCOs).
->
->
->
+[(1)]: <https://github.com/NixOS/nixpkgs/blob/a4ac5506f57f767fd53aebd0eeea8db4c911f83f/nixos/modules/virtualisation/google-compute-image.nix#L132-L196>
+[(2)]: <https://cloud.google.com/compute/docs/instances/ssh-keys#metadatavalues>
