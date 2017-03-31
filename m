@@ -1,31 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnuapl: 1.6 -> 1.7
-Date: Fri, 31 Mar 2017 10:35:30 +0000
-Message-ID: <24503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnuapl: 1.6 -> 1.7
+Date: Fri, 31 Mar 2017 10:35:31 +0000
+Message-ID: <24503.patch.4450fbc42ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <24503@nixpkgs.nixlore.dev>
+References: <24503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24503/commits/4450fbc42ed60b6466835228456e2bde8d5af56b
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-See changelog [here](https://lists.gnu.org/archive/html/bug-apl/2017-03/msg00037.html)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change (none)
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/gnu-apl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24503
-base-commit: 02f58311ec8f2ac376beaf6ef79f3ecad6ac1a15
+diff --git a/pkgs/development/interpreters/gnu-apl/default.nix b/pkgs/development/interpreters/gnu-apl/default.nix
+index bfb975f152a7..cd8723a4202d 100644
+--- a/pkgs/development/interpreters/gnu-apl/default.nix
++++ b/pkgs/development/interpreters/gnu-apl/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gnu-apl-${version}";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/apl/apl-${version}.tar.gz";
+-    sha256 = "057zwzvvgcrrwsl52a27w86hgy31jqq6avqq629xj7yq90qah3ay";
++    sha256 = "07xq8ddlmz8psvsmwr23gar108ri0lwmw0n6kpxcv8ypas1f5xlg";
+   };
+ 
+   buildInputs = [ readline gettext ncurses ];
