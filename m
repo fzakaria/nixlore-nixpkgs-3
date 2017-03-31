@@ -1,8 +1,8 @@
 From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] OCaml Package Updates
-Date: Fri, 31 Mar 2017 06:40:40 +0000
-Message-ID: <24393.closed.1490942440@nixpkgs.nixlore.dev>
+Date: Fri, 31 Mar 2017 06:40:53 +0000
+Message-ID: <24393.reopened.1490942453@nixpkgs.nixlore.dev>
 In-Reply-To: <24393@nixpkgs.nixlore.dev>
 References: <24393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
