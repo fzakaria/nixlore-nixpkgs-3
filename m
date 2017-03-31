@@ -1,36 +1,27 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emby: 3.2.8 -> 3.2.10
-Date: Fri, 31 Mar 2017 11:54:42 +0000
-Message-ID: <24504.patch.3b757b663de0@nixpkgs.nixlore.dev>
-In-Reply-To: <24504@nixpkgs.nixlore.dev>
-References: <24504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
+Date: Fri, 31 Mar 2017 11:55:10 +0000
+Message-ID: <24476.rc109144145@nixpkgs.nixlore.dev>
+In-Reply-To: <24476.rc109116750@nixpkgs.nixlore.dev>
+References: <24476@nixpkgs.nixlore.dev> <24476.rc109116750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24504/commits/3b757b663de01a3591c15fa69124da54e06a2c77
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#discussion_r109144145
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/emby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/nginx.nix b/nixos/tests/nginx.nix
+> @@ -1,42 +1,72 @@
+> [...]
+> +            '"connection":"$connection",'
+> +            '"remote_addr":"$remote_addr",'
+> +            '"host":"$host",'
+> +            '"timestamp":"$time_iso8601",'
+> +            '"request":"$request",'
+> +            '"http_referer":"$http_referer",'
+> +            '"upstream_addr":"$upstream_addr"}';
+> +          '';
 
-diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
-index 780baa018a7b..9e0de290143f 100644
---- a/pkgs/servers/emby/default.nix
-+++ b/pkgs/servers/emby/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "emby-${version}";
--  version = "3.2.8";
-+  version = "3.2.10";
- 
-   src = fetchurl {
-     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
--    sha256 = "0jscbaznacp44cz9mjswd3fkyf2y9cx78mqm2dkf26rnfmwbx7vq";
-+    sha256 = "0qqqaxlmcy3nfygbfy1bjc188x8k461nckj1sxfvy6wiv6jjfc25";
-   };
- 
-   buildInputs = with pkgs; [
+The test came originally from https://github.com/NixOS/nixpkgs/pull/23279. I agree that we could probably simplify it a bit.
