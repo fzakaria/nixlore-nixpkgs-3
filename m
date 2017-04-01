@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: 230 -> 231
-Date: Sat, 01 Apr 2017 10:26:37 +0000
-Message-ID: <23965.merged.1491042397@nixpkgs.nixlore.dev>
-In-Reply-To: <23965@nixpkgs.nixlore.dev>
-References: <23965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: reinit at 1.0.8
+Date: Sat, 01 Apr 2017 11:37:37 +0000
+Message-ID: <23985.c290914753@nixpkgs.nixlore.dev>
+In-Reply-To: <23985@nixpkgs.nixlore.dev>
+References: <23985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23965
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23985#issuecomment-290914753
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e109faa401e2892a6189ae1987ebcad18db3621f.
+Rebased! (feel free to message `zcbEEPyyHMeDPwDpnuQmzvvF3hug3dbD6SaEXni7ALma72BarFS9ECQXaBKTsqF2QtM4Q6TbzcbyfEmeLZTQZiwgzehM8Ji`)
