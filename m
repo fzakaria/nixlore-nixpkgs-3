@@ -1,15 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update vscode
-Date: Fri, 31 Mar 2017 20:59:45 +0000
-Message-ID: <23410.c290828495@nixpkgs.nixlore.dev>
-In-Reply-To: <23410@nixpkgs.nixlore.dev>
-References: <23410@nixpkgs.nixlore.dev>
+Subject: Re: emacs coredumps after update
+Date: Sat, 01 Apr 2017 00:18:01 +0000
+Message-ID: <23160.c290877348@nixpkgs.nixlore.dev>
+In-Reply-To: <23160@nixpkgs.nixlore.dev>
+References: <23160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23410#issuecomment-290828495
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23160#issuecomment-290877348
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-VS Code is currently at 1.10.2 so this PR would be downgrading. Can it be closed?
+I see the same issue with nixpkgs on Ubuntu 16.04 when using NXClient to connect remotely to my desktop.
