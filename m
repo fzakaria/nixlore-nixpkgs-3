@@ -1,15 +1,15 @@
-From: "mucaho" <mucaho@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode packages are no longer downloadable
-Date: Wed, 29 Mar 2017 19:22:55 +0000
-Message-ID: <22465.c290197860@nixpkgs.nixlore.dev>
-In-Reply-To: <22465@nixpkgs.nixlore.dev>
-References: <22465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Python: redo setuptools bootstrapping
+Date: Sat, 01 Apr 2017 09:33:53 +0000
+Message-ID: <22210.c290908866@nixpkgs.nixlore.dev>
+In-Reply-To: <22210@nixpkgs.nixlore.dev>
+References: <22210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22465#issuecomment-290197860
-X-GitHub-Login: mucaho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22210#issuecomment-290908866
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for info: IIRC I got the revisions by looking at [vscode's github](https://github.com/Microsoft/vscode). Each release tag was associated with a commit revision. This revision could be used to generate the download url then.
+@FRidh: is this still WIP? (I'm collecting some mass-rebuild stuff.)
