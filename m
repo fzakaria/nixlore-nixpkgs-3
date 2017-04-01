@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "a1russell" <a1russell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Python: redo setuptools bootstrapping
-Date: Sat, 01 Apr 2017 09:42:47 +0000
-Message-ID: <22210.c290909313@nixpkgs.nixlore.dev>
-In-Reply-To: <22210@nixpkgs.nixlore.dev>
-References: <22210@nixpkgs.nixlore.dev>
+Subject: Re: patchelf fails in chromium 56 build with widevine plugin
+Date: Sat, 01 Apr 2017 13:26:51 +0000
+Message-ID: <22333.c290920026@nixpkgs.nixlore.dev>
+In-Reply-To: <22333@nixpkgs.nixlore.dev>
+References: <22333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22210#issuecomment-290909313
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22333#issuecomment-290920026
+X-GitHub-Login: a1russell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yep, still WIP.
+Any update on this? I still experience this problem.
