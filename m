@@ -1,15 +1,15 @@
-From: "noisecrew" <noisecrew@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Define XCURSOR_PATH environment variable.
-Date: Sat, 01 Apr 2017 10:17:59 +0000
-Message-ID: <24005.c290911106@nixpkgs.nixlore.dev>
-In-Reply-To: <24005@nixpkgs.nixlore.dev>
-References: <24005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgudev: 230 -> 231
+Date: Sat, 01 Apr 2017 10:26:37 +0000
+Message-ID: <23965.merged.1491042397@nixpkgs.nixlore.dev>
+In-Reply-To: <23965@nixpkgs.nixlore.dev>
+References: <23965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24005#issuecomment-290911106
-X-GitHub-Login: noisecrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23965
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In only WM desktop setup. I can't change  the mouse theme.
+Merged into staging as e109faa401e2892a6189ae1987ebcad18db3621f.
