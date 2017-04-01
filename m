@@ -1,27 +1,20 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 1.11.4 -> 1.12.1
-Date: Sat, 01 Apr 2017 13:31:04 +0000
-Message-ID: <24527.rc109285031@nixpkgs.nixlore.dev>
-In-Reply-To: <24527.patch.176a59b24cdd@nixpkgs.nixlore.dev>
-References: <24527@nixpkgs.nixlore.dev> <24527.patch.176a59b24cdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [doc] improve "getting the sources" chapter
+Date: Sat, 01 Apr 2017 13:36:06 +0000
+Message-ID: <24533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24527#discussion_r109285031
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24533
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-> @@ -2,13 +2,13 @@
-> [...]
->    name = "iosevka-${version}";
-> -  version = "1.11.4";
-> +  version = "1.12.0";
->  
->    buildInputs = [ unzip ];
->  
->    src = fetchurl {
-> -    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/01-iosevka-${version}.zip";
+This commit contains three improvements:
+- the default channel used by `nixos-rebuild` is `nixos`, not `nixos-unstable` (am I right?)
+- fix an inconsistency between commit hashes in an example
+- a bit more info on what changing the links in `~/.nix-defexpr` implies (based on experience)
 
-Try to use fetchFromGitHub if you can; also wouldn't need unzip as a dep
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24533
+base-commit: 0a354c9ea55e2736307e279188ac341bc3b8d9e9
