@@ -1,31 +1,33 @@
-From: "Vanessa McHale" <tmchale@wisc.edu>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] added madlang
-Date: Sat, 01 Apr 2017 01:15:15 +0000
-Message-ID: <24518.patch.227d3009921c@nixpkgs.nixlore.dev>
-In-Reply-To: <24518@nixpkgs.nixlore.dev>
-References: <24518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subgit: 3.1.0 -> 3.2.4
+Date: Sat, 01 Apr 2017 01:39:18 +0000
+Message-ID: <24519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24518/commits/227d3009921cf5c537d08624c8ab261bbb7fa96a
-X-GitHub-Login: vmchale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24519
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6a33b712840e..016d6b1bee9d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5206,6 +5206,8 @@ with pkgs;
- 
-   tweet-hs = haskell.lib.justStaticExecutables haskellPackages.tweet-hs; 
- 
-+  madlang = haskell.lib.justStaticExecutables haskellPackages.madlang; 
-+
-   purescript = haskell.lib.justStaticExecutables haskellPackages.purescript;
- 
-   inherit (ocamlPackages) haxe;
+Old URL is not even served anymore.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24519
+base-commit: a41668f4412b75b65d65a46d352552546488c3c7
