@@ -1,15 +1,27 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clipster: 2017-02-17 -> 2017-02-27
-Date: Sat, 01 Apr 2017 15:24:39 +0000
-Message-ID: <24218.merged.1491060279@nixpkgs.nixlore.dev>
-In-Reply-To: <24218@nixpkgs.nixlore.dev>
-References: <24218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 1.11.4 -> 1.12.1
+Date: Sat, 01 Apr 2017 15:42:35 +0000
+Message-ID: <24527.rc109287480@nixpkgs.nixlore.dev>
+In-Reply-To: <24527.rc109285031@nixpkgs.nixlore.dev>
+References: <24527@nixpkgs.nixlore.dev> <24527.rc109285031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24218
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24527#discussion_r109287480
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a354c9ea55e2736307e279188ac341bc3b8d9e9.
+> diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>    name = "iosevka-${version}";
+> -  version = "1.11.4";
+> +  version = "1.12.0";
+>  
+>    buildInputs = [ unzip ];
+>  
+>    src = fetchurl {
+> -    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/01-iosevka-${version}.zip";
+
+fetchFromGitHub doesn't download pre-built assets
