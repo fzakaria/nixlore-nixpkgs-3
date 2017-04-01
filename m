@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.7-2016-09-17 -> 2.7-2017-04-01; Closes #24450
-Date: Sat, 01 Apr 2017 17:22:45 +0000
-Message-ID: <24493.merged.1491067365@nixpkgs.nixlore.dev>
-In-Reply-To: <24493@nixpkgs.nixlore.dev>
-References: <24493@nixpkgs.nixlore.dev>
+Subject: Re: terminal-server: change display resolution?
+Date: Sat, 01 Apr 2017 17:35:45 +0000
+Message-ID: <24536.c290935110@nixpkgs.nixlore.dev>
+In-Reply-To: <24536@nixpkgs.nixlore.dev>
+References: <24536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24493
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24536#issuecomment-290935110
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6f287e1e2702fc4ea475328faabbcbc57cad826.
+(Closing because on further inspection I suspect that switching from x11vnc to TigerVNC would support automatic resizing of the display based on the client window size. I'll look into that but it's outside the scope of this issue.)
