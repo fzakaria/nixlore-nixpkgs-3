@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python: Move catch_conflicts.py into subdirectory
-Date: Sat, 01 Apr 2017 10:24:32 +0000
-Message-ID: <23600.c290911394@nixpkgs.nixlore.dev>
-In-Reply-To: <23600@nixpkgs.nixlore.dev>
-References: <23600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sshguard + service: init at 2.0.0
+Date: Sat, 01 Apr 2017 10:56:56 +0000
+Message-ID: <23697.c290912858@nixpkgs.nixlore.dev>
+In-Reply-To: <23697@nixpkgs.nixlore.dev>
+References: <23697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23600#issuecomment-290911394
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23697#issuecomment-290912858
+X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't notice it was against master and had to "move" the commit to staging afterwards, creating a bit of mess.
+@fpletz may you have another look?
