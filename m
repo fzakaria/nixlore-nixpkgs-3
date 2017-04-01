@@ -1,24 +1,34 @@
-From: "noisecrew" <noisecrew@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting environment related options on non DE setups!
-Date: Sat, 01 Apr 2017 13:44:33 +0000
-Message-ID: <24534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] speedtest-cli: 1.0.2 -> 1.0.3
+Date: Sat, 01 Apr 2017 13:44:45 +0000
+Message-ID: <24535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24534
-X-GitHub-Login: noisecrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24535
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello;
-Running a fluxbox only system I face some problems setting basic things such as:
+###### Motivation for this change
 
-- Mouse/cursor Theme
-- Default (preferred) application (like changing something instead of xterm as default terminal)
-- Setting system wide values (like default  authentication agent line xdg-su or gksu).
-- managing system wide aliases (like ls -gpH and others)
-I am sure there are ways to set these; but I am on the dark. So please shed some light on these matters.
-Thank You :)
+Update
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24534
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24535
+base-commit: 8c38250a3e4bc9dc62b710a263ea85dabf14d235
