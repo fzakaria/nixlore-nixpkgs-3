@@ -1,15 +1,18 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "noisecrew" <noisecrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signing-party: 2.2 -> 2.5
-Date: Sun, 26 Mar 2017 19:22:34 +0000
-Message-ID: <21513.merged.1490556154@nixpkgs.nixlore.dev>
-In-Reply-To: <21513@nixpkgs.nixlore.dev>
-References: <21513@nixpkgs.nixlore.dev>
+Subject: Re: No cursor themes in Xfce
+Date: Sat, 01 Apr 2017 10:07:19 +0000
+Message-ID: <21442.c290910581@nixpkgs.nixlore.dev>
+In-Reply-To: <21442@nixpkgs.nixlore.dev>
+References: <21442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21513
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21442#issuecomment-290910581
+X-GitHub-Login: noisecrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef8c0d1388e17e0f8aa76f9623411f336f66dca5.
+I have the same problem with the Windows Manager Only setup. NO desktop environment.
+LXappearance did show the mouse themes not after I copy some Cursor themes manually into ~/.icons. but still refuse to change the theme.
+also I am not using XCURSOR_PATH environment variable.
+if there that is the solution how should i implement it?
