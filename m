@@ -1,37 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iosevka: 1.11.4 -> 1.12.1
-Date: Sat, 01 Apr 2017 09:43:10 +0000
-Message-ID: <24527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 1.11.4 -> 1.12.1
+Date: Sat, 01 Apr 2017 09:43:11 +0000
+Message-ID: <24527.c290909336@nixpkgs.nixlore.dev>
+In-Reply-To: <24527@nixpkgs.nixlore.dev>
+References: <24527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24527
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24527#issuecomment-290909336
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I switched the source to fetch the more complete font pack.
-
-###### Motivation for this change
-
-Hackernews-driven package update.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24527
-base-commit: 59b548069c1db00c5e37b4e9ee4027cbb125073b
+@zimbatm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ericsagnes, @cstrahan and @winniequinn to be potential reviewers.
