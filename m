@@ -1,40 +1,27 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka: 1.11.4 -> 1.12.1
-Date: Sat, 01 Apr 2017 09:43:11 +0000
-Message-ID: <24527.patch.176a59b24cdd@nixpkgs.nixlore.dev>
-In-Reply-To: <24527@nixpkgs.nixlore.dev>
-References: <24527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform: 0.9.1 -> 0.9.2
+Date: Sat, 01 Apr 2017 09:46:14 +0000
+Message-ID: <24505.rc109281938@nixpkgs.nixlore.dev>
+In-Reply-To: <24505.rc109191347@nixpkgs.nixlore.dev>
+References: <24505@nixpkgs.nixlore.dev> <24505.rc109191347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24527/commits/176a59b24cdd0da08819e10bcc14fb134cd59bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24505#discussion_r109281938
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use the pack that containes more variants of the font
----
- pkgs/data/fonts/iosevka/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+> @@ -48,8 +49,21 @@ in rec {
+> [...]
+> -    version = "0.9.1";
+> -    sha256 = "081p6dlvkg9mgaz49ichxzlk1ks0rxa7nvilaq8jj1gq3jvylqnh";
+> +  terraform_0_9_2 = generic {
+> +    version = "0.9.2";
+> +    sha256 = "1yj5x1d10028fm3v3gjyjdn128ps0as345hr50y8x3vn86n70lxl";
+> +
+> +    patches = [
+> +      (fetchurl {
 
-diff --git a/pkgs/data/fonts/iosevka/default.nix b/pkgs/data/fonts/iosevka/default.nix
-index c8ce86b818bc..ac7dcea31b13 100644
---- a/pkgs/data/fonts/iosevka/default.nix
-+++ b/pkgs/data/fonts/iosevka/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "iosevka-${version}";
--  version = "1.11.4";
-+  version = "1.12.1";
- 
-   buildInputs = [ unzip ];
- 
-   src = fetchurl {
--    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/01-iosevka-${version}.zip";
--    sha256 = "0mn9pqkambsal5cvz8hzlwx7qvcdfch8g1iy7mqhgghzflfhsy8x";
-+    url = "https://github.com/be5invis/Iosevka/releases/download/v${version}/iosevka-pack-${version}.zip";
-+    sha256 = "1rwg06fbizf2cmjwysx4ciz96nh80k48drsyr3rshppycajnaahj";
-   };
- 
-   sourceRoot = ".";
+Do you mean extract it into a function? The only `fetchPatch` I could find in nixpkgs was at pkgs/applications/networking/irc/bip/default.nix
