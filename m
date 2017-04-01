@@ -1,44 +1,92 @@
-From: "asppsa" <asppsa@users.noreply.github.com>
+From: "Alastair Pharo" <asppsa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Add Octave HG version, use with purePackages.octave
-Date: Sat, 01 Apr 2017 01:44:47 +0000
-Message-ID: <24520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] epstool: add package
+Date: Sat, 01 Apr 2017 01:44:48 +0000
+Message-ID: <24520.patch.f0ebcc64445b@nixpkgs.nixlore.dev>
+In-Reply-To: <24520@nixpkgs.nixlore.dev>
+References: <24520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24520/commits/f0ebcc64445bf009d781f494a2e583cbf67846c4
 X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Octave's embedding API has some issues in the current version (4.2.x) which causes `purePackages.octave` to segfault. Presumably this is an issue for other packages that use the embedding API also, although I am not really across this.    The issue is fixed in Octave's Mercurial repo, so I have worked on adding an HG version of Octave to nixpkgs.
-
-This set of patches does the following:
-
-- Adds a derivation for building Octave from Mercurial, and adds a listing for this to `all-packages.nix`.  This also required adding the `epstool` package.
-- Changes `purePackages.octave` to use the mercurial version of Octave
-- Changes the platforms to `none` for both the above packages so that they don't get built by Hydra.  I wasn't sure about this, so if you think it should be built on Hydra, I can change it.
-
-
-###### Things done
-
-I tried to test using sandboxing, but ran into a lot of errors with shebangs in packages that are needed to build (automake, etc.).  Not sure if it was something I was doing wrong, or if these packages are at fault.  Otherwise I did the bulk of my testing using `nix-shell --pure` on Archlinux.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/graphics/epstool/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/tools/graphics/epstool/gcc43.patch | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 3 files changed, 47 insertions(+)
+ create mode 100644 pkgs/tools/graphics/epstool/default.nix
+ create mode 100644 pkgs/tools/graphics/epstool/gcc43.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24520
-base-commit: 4e307b644a75b7f884e79a1f21d8c5ad177b6cdd
+diff --git a/pkgs/tools/graphics/epstool/default.nix b/pkgs/tools/graphics/epstool/default.nix
+new file mode 100644
+index 000000000000..9735adca53dc
+--- /dev/null
++++ b/pkgs/tools/graphics/epstool/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchurl }:
++
++stdenv.mkDerivation rec {
++  version = "3.08";
++  name = "epstool-${version}";
++
++  src = fetchurl {
++    url = "http://ftp.de.debian.org/debian/pool/main/e/epstool/epstool_${version}+repack.orig.tar.gz";
++    sha256 = "1pfgqbipwk36clhma2k365jkpvyy75ahswn8jczzys382jalpwgk";
++  };
++
++  installPhase = ''
++    make EPSTOOL_ROOT=$out install
++  '';
++
++  patches = [ ./gcc43.patch ];
++
++  meta = with stdenv.lib; {
++    description = "A utility to create or extract preview images in EPS files, fix bounding boxes and convert to bitmaps";
++    homepage = http://pages.cs.wisc.edu/~ghost/gsview/epstool.htm;
++    license = licenses.gpl2;
++    maintainers = [ maintainers.asppsa ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/graphics/epstool/gcc43.patch b/pkgs/tools/graphics/epstool/gcc43.patch
+new file mode 100644
+index 000000000000..398ce08c5182
+--- /dev/null
++++ b/pkgs/tools/graphics/epstool/gcc43.patch
+@@ -0,0 +1,20 @@
++--- epstool-3.08.orig/src/epstool.c	2005-06-10 04:41:00.000000000 -0500
+++++ epstool-3.08/src/epstool.c	2009-02-16 20:55:43.186140029 -0600
++@@ -2824,7 +2824,7 @@
++ 		code = -1;
++ 	}
++ 	if ((code==0) && stdout_name && (hChildStdoutWr == -1)) {
++-	    handle = open(stdout_name, O_WRONLY | O_CREAT);
+++	    handle = open(stdout_name, O_WRONLY | O_CREAT, 0644);
++ 	    hChildStdoutWr = dup2(handle, 1);
++ 	    if (handle != -1)
++ 		close(handle);
++@@ -2832,7 +2832,7 @@
++ 		code = -1;
++ 	}
++ 	if ((code==0) && stderr_name && (hChildStderrWr == -1)) {
++-	    handle = open(stderr_name, O_WRONLY | O_CREAT);
+++	    handle = open(stderr_name, O_WRONLY | O_CREAT, 0644);
++ 	    hChildStderrWr = dup2(handle, 2);
++ 	    if (handle != -1)
++ 		close(handle);
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7b888a7d06d0..eefdd2e786a8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1674,6 +1674,8 @@ with pkgs;
+ 
+   eplot = callPackage ../tools/graphics/eplot { };
+ 
++  epstool = callPackage ../tools/graphics/epstool { };
++
+   ethtool = callPackage ../tools/misc/ethtool { };
+ 
+   ettercap = callPackage ../applications/networking/sniffers/ettercap { };
