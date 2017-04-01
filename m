@@ -1,42 +1,19 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME breaks in 17.03 stable
-Date: Sat, 01 Apr 2017 12:07:34 +0000
-Message-ID: <24529.c290916092@nixpkgs.nixlore.dev>
-In-Reply-To: <24529@nixpkgs.nixlore.dev>
-References: <24529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Build all kernel modules for ARM and Aarch64
+Date: Sat, 01 Apr 2017 12:10:46 +0000
+Message-ID: <24229.r30381279@nixpkgs.nixlore.dev>
+In-Reply-To: <24229@nixpkgs.nixlore.dev>
+References: <24229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24529#issuecomment-290916092
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24229#pullrequestreview-30381279
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the question is where `User=nginx` comes from.
+Approved.
 
-[`acme.nix` defines:](https://github.com/NixOS/nixpkgs/blob/0c041520/nixos/modules/security/acme.nix#L30)
+Finally managed to compile for ARMv6 RPi, ARMv7 Jetson TK1, aarch64 RPi3 && the Cavium ThunderX box. Seems to work well.
 
-```nix
-      user = mkOption {
-        type = types.str;
-        default = "root";
-        description = "User running the ACME client.";
-      };
-```
-
-I haven't figured out yet where that gets set to nginx; in my settings, I use:
-
-```nix
-    services.nginx = {
-      enable = true;
-      recommendedGzipSettings = true;
-      recommendedOptimisation = true;
-      recommendedProxySettings = true;
-      recommendedTlsSettings = true;
-      virtualHosts."myhost.example.com" = {
-        enableACME = true;
-        forceSSL = true;
-        locations."/".proxyPass = "http://127.0.0.1:8080";
-      };
-    };
-```
+Reviewed-by: dezgeg <dezgeg@users.noreply.github.com>
