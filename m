@@ -1,118 +1,146 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "Alastair Pharo" <asppsa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] instead-launcher: init at 0.6.3
-Date: Sat, 01 Apr 2017 01:44:49 +0000
-Message-ID: <24521.patch.57a29cab6a39@nixpkgs.nixlore.dev>
-In-Reply-To: <24521@nixpkgs.nixlore.dev>
-References: <24521@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] octaveHg: add package
+Date: Sat, 01 Apr 2017 01:44:50 +0000
+Message-ID: <24520.patch.813eb41cf6a3@nixpkgs.nixlore.dev>
+In-Reply-To: <24520@nixpkgs.nixlore.dev>
+References: <24520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24521/commits/57a29cab6a3955e2f8795aed8142e51d73f7d26d
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24520/commits/813eb41cf6a3edcff719fad7d67193f7ca39faf7
+X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/instead-launcher/default.nix | 32 ++++++++++++++++++++
- pkgs/games/instead-launcher/path.patch  | 39 +++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix         |  2 ++
- 3 files changed, 73 insertions(+)
- create mode 100644 pkgs/games/instead-launcher/default.nix
- create mode 100644 pkgs/games/instead-launcher/path.patch
+ pkgs/development/interpreters/octave/hg.nix | 75 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             | 34 +++++++---
+ 2 files changed, 98 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/development/interpreters/octave/hg.nix
 
-diff --git a/pkgs/games/instead-launcher/default.nix b/pkgs/games/instead-launcher/default.nix
+diff --git a/pkgs/development/interpreters/octave/hg.nix b/pkgs/development/interpreters/octave/hg.nix
 new file mode 100644
-index 000000000000..6515db9dab32
+index 000000000000..a34834af48cb
 --- /dev/null
-+++ b/pkgs/games/instead-launcher/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, fetchFromGitHub, instead, qmake4Hook, zlib }:
++++ b/pkgs/development/interpreters/octave/hg.nix
+@@ -0,0 +1,75 @@
++args@{ stdenv, openblas, ghostscript ? null, texinfo
 +
-+stdenv.mkDerivation rec {
-+  name = "instead-launcher-${version}";
++     , # These are arguments that shouldn't be passed to the
++       # octave package.
++       texlive, tex ? texlive.combined.scheme-small
++     , epstool, pstoedit, transfig
++     , lib, fetchhg, callPackage
++     , autoconf, automake, libtool
++     , bison, librsvg, icoutils, gperf
 +
-+  version = "0.6.3";
++     , # These are options that can be passed in addition to the ones
++       # octave usually takes.
++       # - rev is the HG revision.  Use "tip" for the bleeding edge.
++       # - docs can be set to false to skip building documentation.
++       rev ? "23269", docs ? true
 +
-+  src = fetchFromGitHub {
-+    owner = "instead-hub";
-+    repo = "instead-launcher";
-+    rev = version;
-+    sha256 = "1q0hdgfy9pr48zvxr9x614ka6bd0g8sicdk2a673nwfdyd41p9cw";
++     , # All remaining arguments will be passed to the octave package.
++       ...
++     }:
++
++with stdenv.lib;
++let
++  octaveArgs = removeAttrs args
++    [ "texlive" "tex"
++      "epstool" "pstoedit" "transfig"
++      "lib" "fetchhg" "callPackage"
++      "autoconf" "automake" "libtool"
++      "bison" "librsvg" "icoutils" "gperf"
++      "rev" "docs"
++    ];
++  octave = callPackage ./default.nix octaveArgs;
++
++  # List of hashes for known HG revisions.
++  sha256s = {
++    "23269" = "87f560e873ad1454fdbcdd8aca65f9f0b1e605bdc00aebbdc4f9d862ca72ff1d";
 +  };
 +
-+  patches = [ ./path.patch ];
++in lib.overrideDerivation octave (attrs: rec {
++  version = "4.3.0pre${rev}";
++  name = "octave-${version}";
 +
-+  postPatch = ''
-+    substituteInPlace platform.cpp --subst-var-by instead ${instead}
-+  '';
++  src = fetchhg {
++    url = http://www.octave.org/hg/octave;
++    inherit rev;
 +
-+  nativeBuildInputs = [ qmake4Hook ];
++    sha256 =
++      if builtins.hasAttr rev sha256s
++      then builtins.getAttr rev sha256s
++      else null;
 +
-+  buildInputs = [ zlib ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://instead.syscall.ru/wiki/en/instead-launcher;
-+    description = "Install and play games from INSTEAD repository";
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ orivej ];
++    fetchSubrepos = true;
 +  };
-+}
-diff --git a/pkgs/games/instead-launcher/path.patch b/pkgs/games/instead-launcher/path.patch
-new file mode 100644
-index 000000000000..f63737bfb160
---- /dev/null
-+++ b/pkgs/games/instead-launcher/path.patch
-@@ -0,0 +1,39 @@
-+From c7460a7fc255ef4e8e0e37798605c4d8bb50633d Mon Sep 17 00:00:00 2001
-+From: Orivej Desh <orivej@gmx.fr>
-+Date: Sat, 1 Apr 2017 01:30:37 +0000
-+Subject: [PATCH] path
 +
-+---
-+ mainwindow.cpp | 2 +-
-+ platform.cpp   | 2 +-
-+ 2 files changed, 2 insertions(+), 2 deletions(-)
++  # Octave's test for including this flag seems to be broken in 4.3.
++  F77_INTEGER_8_FLAG = optional openblas.blas64 "-fdefault-integer-8";
 +
-+diff --git a/mainwindow.cpp b/mainwindow.cpp
-+index 9687c4e..234b176 100644
-+--- a/mainwindow.cpp
-++++ b/mainwindow.cpp
-+@@ -688,7 +688,7 @@ void MainWindow::loadConfig() {
-+     if ( args.contains( "default-gamespath" ) )
-+ 	defGamesPath = args["default-gamespath"].toString();
-+ 
-+-    QString insteadPath = conf.value("InsteadPath", defInsteadPath).toString();
-++    QString insteadPath = defInsteadPath;
-+     bool autoRefresh = conf.value("AutoRefresh", "false").toString() == "true";
-+     bool autoRefreshSW = conf.value("AutoRefreshSW", "false").toString() == "true";
-+     QString lang = conf.value( "Language", "*" ).toString();
-+diff --git a/platform.cpp b/platform.cpp
-+index bda86be..c356f1c 100644
-+--- a/platform.cpp
-++++ b/platform.cpp
-+@@ -22,7 +22,7 @@ QString getConfigPath() {
-+ }
-+ 
-+ QString getDefaultInterpreterPath() {
-+-    return "/usr/local/bin/sdl-instead";
-++    return "@instead@/bin/sdl-instead";
-+ }
-+ 
-+ #elif defined(Q_OS_WIN)
-+-- 
-+2.12.2
++  # This enables texinfo to find the files it needs.
++  TEXINPUTS = ".:build-aux:${texinfo}/texmf-dist/tex/generic/epsf:";
 +
++  disableDocs = !docs || ghostscript == null;
++
++  nativeBuildInputs = attrs.nativeBuildInputs
++    ++ [ autoconf automake libtool bison librsvg icoutils gperf ]
++    ++ optionals (!disableDocs) [ tex epstool pstoedit transfig ];
++
++  # Run bootstrap before any other patches, as other patches may refer
++  # to files that are generated by the bootstrap.
++  prePatch = ''
++    patchShebangs bootstrap
++    ./bootstrap
++  '' + attrs.prePatch;
++
++  configureFlags = attrs.configureFlags ++
++    optional disableDocs "--disable-docs";
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e403f303d126..6c04157b152c 100644
+index eefdd2e786a8..cffdc0addc5b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16586,6 +16586,8 @@ with pkgs;
-     lua = lua5;
+@@ -5943,17 +5943,29 @@ with pkgs;
+     git = gitMinimal;
    };
  
-+  instead-launcher = callPackage ../games/instead-launcher { };
+-  octave = callPackage ../development/interpreters/octave {
+-    qt = null;
+-    ghostscript = null;
+-    graphicsmagick = null;
+-    llvm = null;
+-    hdf5 = null;
+-    glpk = null;
+-    suitesparse = null;
+-    jdk = null;
+-    openblas = if stdenv.isDarwin then openblasCompat else openblas;
+-  };
++  inherit (
++    let
++      defaultOctaveOptions = {
++        qt = null;
++        ghostscript = null;
++        graphicsmagick = null;
++        llvm = null;
++        hdf5 = null;
++        glpk = null;
++        suitesparse = null;
++        jdk = null;
++        openblas = if stdenv.isDarwin then openblasCompat else openblas;
++      };
 +
-   ja2-stracciatella = callPackage ../games/ja2-stracciatella { };
- 
-   klavaro = callPackage ../games/klavaro {};
++      hgOctaveOptions =
++        (removeAttrs defaultOctaveOptions ["ghostscript"]) // {
++          overridePlatforms = stdenv.lib.platforms.none;
++        };
++    in {
++      octave = callPackage ../development/interpreters/octave defaultOctaveOptions;
++      octaveHg = lowPrio (callPackage ../development/interpreters/octave/hg.nix hgOctaveOptions);
++  }) octave octaveHg;
++
+   octaveFull = (lowPrio (callPackage ../development/interpreters/octave {
+     qt = qt4;
+     overridePlatforms = ["x86_64-linux" "x86_64-darwin"];
