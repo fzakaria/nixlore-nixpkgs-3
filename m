@@ -1,15 +1,24 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diff-so-fancy: 0.11.1 -> 0.11.4
-Date: Sun, 02 Apr 2017 20:22:35 +0000
-Message-ID: <24562.c291012202@nixpkgs.nixlore.dev>
-In-Reply-To: <24562@nixpkgs.nixlore.dev>
-References: <24562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
+Date: Sun, 02 Apr 2017 20:43:58 +0000
+Message-ID: <24573.rc109319490@nixpkgs.nixlore.dev>
+In-Reply-To: <24573.patch.35e0eea053d8@nixpkgs.nixlore.dev>
+References: <24573@nixpkgs.nixlore.dev> <24573.patch.35e0eea053d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24562#issuecomment-291012202
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r109319490
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Squashed to fix the commit message.
+> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
+>    };
+>  
+> +  # The hardcoded list of allowed system calls for seccomp is
+> +  # insufficient for NixOS, add more to make it work (issue #21136).
+> +  patches = [ ./seccomp.patch ];
+
+Can you also send this patch upstream?
