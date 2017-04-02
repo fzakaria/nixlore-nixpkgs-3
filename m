@@ -1,19 +1,15 @@
-From: "rydnr" <rydnr@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pharo broken on 17.03
-Date: Sun, 02 Apr 2017 20:50:29 +0000
-Message-ID: <24541.c291014129@nixpkgs.nixlore.dev>
-In-Reply-To: <24541@nixpkgs.nixlore.dev>
-References: <24541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 2.8 -> 2.10
+Date: Sun, 02 Apr 2017 21:26:29 +0000
+Message-ID: <24552.merged.1491168389@nixpkgs.nixlore.dev>
+In-Reply-To: <24552@nixpkgs.nixlore.dev>
+References: <24552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24541#issuecomment-291014129
-X-GitHub-Login: rydnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24552
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem, and filled-in an issue [1] in Pharo issue tracker. However, it's difficult to set up an environment to reproduce it, since it requires a NixOS installation.
-My plan is to prepare such an environment and help fixing the issue.
-Meanwhile, I launch pharo in a Docker environment, and sharing the X windows from the host.
-
-[1] https://pharo.fogbugz.com/f/cases/19729#BugEvent.184319
+Merged into master as a18ac4fd3535c9eee6f531ee518d55d647d243a0.
