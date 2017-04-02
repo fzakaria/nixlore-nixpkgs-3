@@ -1,13 +1,13 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] glyr: init at 1.0.10
-Date: Sun, 02 Apr 2017 00:34:51 +0000
-Message-ID: <24547.rc109297310@nixpkgs.nixlore.dev>
-In-Reply-To: <24547.patch.d2f3739c660f@nixpkgs.nixlore.dev>
-References: <24547@nixpkgs.nixlore.dev> <24547.patch.d2f3739c660f@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2017 00:47:55 +0000
+Message-ID: <24547.rc109297502@nixpkgs.nixlore.dev>
+In-Reply-To: <24547.rc109297310@nixpkgs.nixlore.dev>
+References: <24547@nixpkgs.nixlore.dev> <24547.rc109297310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24547#discussion_r109297310
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24547#discussion_r109297502
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [ cmake pkgconfig sqlite glib curl ];
 
-cmake pkgconfig belongs in nativeBuildInputs
+thx
