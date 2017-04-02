@@ -1,28 +1,34 @@
-From: "MDeltaX" <MDeltaX@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add services for Bitcoin, Dash, Parity and Monero
-Date: Sun, 02 Apr 2017 22:29:16 +0000
-Message-ID: <24576.rc109322111@nixpkgs.nixlore.dev>
-In-Reply-To: <24576.rc109321385@nixpkgs.nixlore.dev>
-References: <24576@nixpkgs.nixlore.dev> <24576.rc109321385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jp2a: 1.0.6 -> 1.0.7
+Date: Sun, 02 Apr 2017 22:33:28 +0000
+Message-ID: <24579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24576#discussion_r109322111
-X-GitHub-Login: MDeltaX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24579
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/blockchain/bitcoin-core-generic.nix b/nixos/modules/services/blockchain/bitcoin-core-generic.nix
-> @@ -0,0 +1,123 @@
-> [...]
-> +        type = types.package;
-> +      };
-> +
-> +      user = mkOption {
-> +         default = defaultUser;
-> +         description = userDescription;
-> +         type = types.str;
-> +      };
+###### Motivation for this change
 
-I don't really get what you mean. You can set user with services.bitcoind.user or services.dashd.user
-Static is only the default value.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24579
+base-commit: 49aa2483e0a6ced59b46655c523e1399e27220d1
