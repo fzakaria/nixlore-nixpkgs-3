@@ -1,75 +1,45 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nomacs: add gsettings for gtk open dialogs
-Date: Sun, 02 Apr 2017 23:34:16 +0000
-Message-ID: <24580.patch.d79f5aa9b20f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nomacs: use fetchurl instead of fetchFromGitHub
+Date: Sun, 02 Apr 2017 23:34:17 +0000
+Message-ID: <24580.patch.248b302a61ca@nixpkgs.nixlore.dev>
 In-Reply-To: <24580@nixpkgs.nixlore.dev>
 References: <24580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24580/commits/d79f5aa9b20f34901f8a4697fff849b8ffcbc29d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24580/commits/248b302a61cac814ca9057318636b006a35feff2
 X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/nomacs/default.nix | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ pkgs/applications/graphics/nomacs/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-index 091bb5dd9328..b6adb4a6fcc3 100644
+index b6adb4a6fcc3..0f0e0984a873 100644
 --- a/pkgs/applications/graphics/nomacs/default.nix
 +++ b/pkgs/applications/graphics/nomacs/default.nix
-@@ -3,6 +3,8 @@
+@@ -1,5 +1,5 @@
+ { stdenv
+-, fetchurl
++, fetchFromGitHub
  , cmake
  , makeWrapper
  , pkgconfig
-+, wrapGAppsHook
-+, gsettings_desktop_schemas
+@@ -19,10 +19,11 @@
  
- , qtbase
- , qttools
-@@ -27,13 +29,13 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
--  sourceRoot = "nomacs-3.4/ImageLounge";
-+  sourceRoot = "${name}/ImageLounge";
- 
-   patches = [./fix-appdata-install.patch];
- 
-   nativeBuildInputs = [cmake
--                       makeWrapper
--                       pkgconfig];
-+                       pkgconfig
-+                       wrapGAppsHook];
- 
-   buildInputs = [qtbase
-                  qttools
-@@ -42,7 +44,8 @@ stdenv.mkDerivation rec {
-                  opencv
-                  libraw
-                  libtiff
--                 quazip];
-+                 quazip
-+                 gsettings_desktop_schemas];
- 
- 
-   cmakeFlags = ["-DENABLE_OPENCV=ON"
-@@ -51,13 +54,11 @@ stdenv.mkDerivation rec {
-                 "-DENABLE_QUAZIP=ON"
-                 "-DUSE_SYSTEM_QUAZIP=ON"];
- 
--  preFixup = "wrapProgram $out/bin/nomacs";
--
--  meta = {
-+  meta = with stdenv.lib; {
-     homepage = https://nomacs.org;
-     description = "Qt-based image viewer";
--    maintainers = [stdenv.lib.maintainers.ahmedtd];
--    license = stdenv.lib.licenses.gpl3Plus;
-+    maintainers = [maintainers.ahmedtd];
-+    license = licenses.gpl3Plus;
-     repositories.git = https://github.com/nomacs/nomacs.git;
-     inherit (qtbase.meta) platforms;
+ stdenv.mkDerivation rec {
+   version = "3.4";
+-  src = fetchurl {
+-    url = "https://github.com/nomacs/nomacs/archive/${version}.tar.gz";
+-    sha256 = "552eda88aedea48831ce354095e3aad47892b4b5029f424171bedb68271c2a2f";
+-    sha512 = "67a1b57971dc373d5a3be75b7deaff6702893252568eef135903754b2465416a58b40f18f55cf2994c8c3853ae96b82506c1caf26b0e645c20179a9cd81c0d36";
++  src = fetchFromGitHub {
++    owner = "nomacs";
++    repo = "nomacs";
++    rev = "3.4";
++    sha256 = "1l7q85dsiss0ix25niybj27zx1ssd439mwj449rxixa351cg1r2z";
    };
+ 
+   name = "nomacs-${version}";
