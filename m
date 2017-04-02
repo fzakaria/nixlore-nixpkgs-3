@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntp: 4.2.8p9 -> 4.2.8p10; fix 10 medium/4 low CVEs
-Date: Sun, 02 Apr 2017 21:09:03 +0000
-Message-ID: <24574.c291015279@nixpkgs.nixlore.dev>
-In-Reply-To: <24574@nixpkgs.nixlore.dev>
-References: <24574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
+Date: Sun, 02 Apr 2017 21:11:14 +0000
+Message-ID: <24573.rc109320163@nixpkgs.nixlore.dev>
+In-Reply-To: <24573.rc109319490@nixpkgs.nixlore.dev>
+References: <24573@nixpkgs.nixlore.dev> <24573.rc109319490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24574#issuecomment-291015279
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r109320163
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @wkennington and @fpletz to be potential reviewers.
+> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
+> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+>      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
+>    };
+>  
+> +  # The hardcoded list of allowed system calls for seccomp is
+> +  # insufficient for NixOS, add more to make it work (issue #21136).
+> +  patches = [ ./seccomp.patch ];
+
+Does any other linux distribution enable this? It might be that seccomp in ntp is slightly unmaintained.
