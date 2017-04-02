@@ -1,43 +1,34 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some user-set aliases get ignored
-Date: Sun, 02 Apr 2017 10:36:36 +0000
-Message-ID: <24560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg xf86-video-amdgpu: 1.2.0 -> 1.3.0
+Date: Sun, 02 Apr 2017 13:32:21 +0000
+Message-ID: <24561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24560
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24561
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The shell aliases that get set inside [nixos/modules/programs/shell.nix](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/shell.nix#L17-L21')  will overide the user-set shellAliases.
+###### Motivation for this change
+I have no GPU capable of running on this.  It would better be tested a little by someone before merging.
 
-I think that this module should use `lib.mkDefault` for each seperate alias. But I did not get that working.
-### Steps to reproduce
-#### configuration.nix
-```nix
-{ ... }:
-{
-  environment.shellAliases = {
-    l = "ls -laXF --group-directories-first";
-  };
-}
-```
-#### bash
-```shell
-> alias
-l='ls -alh'
-ll='ls -l'
-ls='ls --color=tty'
-run-help=man
-which-command=whence
-```
-## Technical details
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-`17.09.git.03a969d (Hummingbird)`
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24560
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24561
+base-commit: 6bce07f87607fa84df7237b7b500c8a7398c7806
