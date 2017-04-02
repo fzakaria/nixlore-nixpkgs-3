@@ -1,27 +1,39 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "colescott" <colescott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Basename of current directory goes into derivation
-Date: Sun, 02 Apr 2017 22:18:36 +0000
-Message-ID: <24575.c291019266@nixpkgs.nixlore.dev>
-In-Reply-To: <24575@nixpkgs.nixlore.dev>
-References: <24575@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/17] arm-frc-linux-gnueabi-gcc: init at 4.9.4
+Date: Sun, 02 Apr 2017 22:23:06 +0000
+Message-ID: <24578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24575#issuecomment-291019266
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24578
+X-GitHub-Login: colescott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is because the basename of the directory is used in the default unpackPhase here.
+###### Motivation for this change
+This adds support for FIRST Robotics Competition compiling to nix by adding a cross compiler and all necessary packages. Normally the compiler will take a lot of work to build in the userspace, but with this package it is all automated and compatible with nix. 
 
-That is not related. It's happening on the `src` line in constructs like:
-````
-stdenv.mkDerivation {
-    name = "foo";
-    src = ./.;
-}
-````
+This package is based on the arch version of the package: https://aur.archlinux.org/packages/arm-frc-linux-gnueabi-gcc/
 
-... where when copying the `./.` reference to the store the current directory name is used.
+DOES NOT SUPPORT MACOS
+Support for macOS can be found here: http://first.wpi.edu/FRC/roborio/toolchains/
 
-Avoiding that needs some new Nix builtin.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] ~macOS~ 
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24578
+base-commit: 49aa2483e0a6ced59b46655c523e1399e27220d1
