@@ -1,27 +1,32 @@
-From: "colescott" <colescott@users.noreply.github.com>
+From: "ahmedtd" <ahmedtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] arm-frc-linux-gnueabi-gcc: init at 4.9.4
-Date: Sun, 02 Apr 2017 23:08:30 +0000
-Message-ID: <24578.rc109323095@nixpkgs.nixlore.dev>
-In-Reply-To: <24578.rc109322931@nixpkgs.nixlore.dev>
-References: <24578@nixpkgs.nixlore.dev> <24578.rc109322931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nomacs: init at 3.4
+Date: Sun, 02 Apr 2017 23:34:14 +0000
+Message-ID: <24580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24578#discussion_r109323095
-X-GitHub-Login: colescott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24580
+X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/arm-frc-linux-gnueabi-gcc/default.nix b/pkgs/development/compilers/arm-frc-linux-gnueabi-gcc/default.nix
-> @@ -0,0 +1,92 @@
-> [...]
-> +    sha256 = "6c11d292cd01b294f9f84c9a59c230d80e9e4a47e5c6355f046bb36d4f358092";
-> +  };
-> +
-> +  patches =
-> +  [
-> +    ./minorSOname.patch
-> +    ./no-nested-deprecated-warnings.patch
-> +    ./format-error-fix.patch
+###### Motivation for this change
 
-Fixed.
+Add nomacs-3.4, a Qt-based image viewer.
+
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24580
+base-commit: 49aa2483e0a6ced59b46655c523e1399e27220d1
