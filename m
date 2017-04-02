@@ -1,47 +1,27 @@
-From: "ndowens" <ndowens04@gmail.com>
+From: "MDeltaX" <MDeltaX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jp2a: 1.0.6 -> 1.0.7
-Date: Sun, 02 Apr 2017 22:33:29 +0000
-Message-ID: <24579.patch.dcdb66d88032@nixpkgs.nixlore.dev>
-In-Reply-To: <24579@nixpkgs.nixlore.dev>
-References: <24579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Add services for Bitcoin, Dash, Parity and Monero
+Date: Sun, 02 Apr 2017 22:43:36 +0000
+Message-ID: <24576.rc109322461@nixpkgs.nixlore.dev>
+In-Reply-To: <24576.rc109321396@nixpkgs.nixlore.dev>
+References: <24576@nixpkgs.nixlore.dev> <24576.rc109321396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24579/commits/dcdb66d88032ee7916ca61e848f93c6a91d4738d
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24576#discussion_r109322461
+X-GitHub-Login: MDeltaX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/jp2a/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+> diff --git a/nixos/modules/services/blockchain/parity.nix b/nixos/modules/services/blockchain/parity.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +      extraUsers = optionalAttrs (cfg.user == opts.user.default) (singleton {
+> +        name = opts.user.default;
+> +        uid = config.ids.uids.${opts.user.default};
+> +        group = opts.group.default;
+> +        description = opts.user.description;
+> +        home = cfg.dataDir;
+> +        createHome = true;
+> +      });
 
-diff --git a/pkgs/applications/misc/jp2a/default.nix b/pkgs/applications/misc/jp2a/default.nix
-index e552ac9777f2..138ee397d3fd 100644
---- a/pkgs/applications/misc/jp2a/default.nix
-+++ b/pkgs/applications/misc/jp2a/default.nix
-@@ -1,16 +1,19 @@
--{ stdenv, fetchurl, libjpeg }:
-+{ stdenv, fetchFromGitHub, libjpeg, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  version = "1.0.6";
-+  version = "1.0.7";
-   name = "jp2a-${version}";
- 
--  src = fetchurl {
--    url = "mirror://sourceforge/jp2a/${name}.tar.gz";
--    sha256 = "076frk3pa16s4r1b10zgy81vdlz0385zh3ykbnkaij25jn5aqc09";
-+  src = fetchFromGitHub {
-+    owner = "cslarsen";
-+    repo = "jp2a";
-+    rev = "v${version}";
-+    sha256 = "12a1z9ba2j16y67f41y8ax5sgv1wdjd71pg7circdxkj263n78ql";
-   };
- 
-   makeFlags = "PREFIX=$(out)";
- 
-+  nativeBuildInputs = [ autoreconfHook ];
-   buildInputs = [ libjpeg ];
- 
-   meta = with stdenv.lib; {
+And the reason I chose the data directory and not a path in /var/lib is that I'm used to have the data dir on an encrypted partition and don't want information to be leaked by ethash
