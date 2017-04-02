@@ -1,34 +1,15 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diff-so-fancy: 0.11.1 -> 0.11.4
-Date: Sun, 02 Apr 2017 13:40:38 +0000
-Message-ID: <24562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diff-so-fancy: 0.11.1 -> 0.11.4
+Date: Sun, 02 Apr 2017 13:40:39 +0000
+Message-ID: <24562.c290987116@nixpkgs.nixlore.dev>
+In-Reply-To: <24562@nixpkgs.nixlore.dev>
+References: <24562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24562
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24562#issuecomment-290987116
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24562
-base-commit: 6bce07f87607fa84df7237b7b500c8a7398c7806
+@ndowens, thanks for your PR! By analyzing the history of the files in this pull request, we identified @mimadrid and @binarin to be potential reviewers.
