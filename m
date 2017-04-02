@@ -1,29 +1,24 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "xNWDD" <xNWDD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: 1.18.1 -> 1.22.0
-Date: Sun, 02 Apr 2017 12:20:00 +0000
-Message-ID: <24545.c290982871@nixpkgs.nixlore.dev>
-In-Reply-To: <24545@nixpkgs.nixlore.dev>
-References: <24545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: add desktop entry
+Date: Sun, 02 Apr 2017 12:52:47 +0000
+Message-ID: <24543.c290984545@nixpkgs.nixlore.dev>
+In-Reply-To: <24543@nixpkgs.nixlore.dev>
+References: <24543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24545#issuecomment-290982871
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24543#issuecomment-290984545
+X-GitHub-Login: xNWDD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looked at it and also didn't compile with it. Also made sure paths were fine in the output and also installed it as I use light dm and it worked fine for me
+##### Reviewed points
 
-Sent from my iphone
+- [x] package built on sandboxed x86_64 Nix
+- [x] icon showing properly on fully clean xfce4
+- [x] executable basic functionality tested on x86_64 Nix
 
-On Apr 2, 2017, 4:09 AM -0500, obadz <notifications@github.com>, wrote:
->
-> hmmm @ndowens (https://github.com/ndowens), how did you get comfortable that the patch was no longer required?
->
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub (https://github.com/NixOS/nixpkgs/pull/24545#issuecomment-290974293), or mute the thread (https://github.com/notifications/unsubscribe-auth/AAHL7zYtLLNwZsyxfg6AZogeTM90MiDmks5rr2XBgaJpZM4Mwoww).
->
->
->
+##### Comments
+
+Because of my tiling addition I didn't even think about the icon xD
+But I can see this is a great improvement for most desktop users.
