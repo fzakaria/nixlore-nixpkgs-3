@@ -1,24 +1,35 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
-Date: Sun, 02 Apr 2017 20:43:58 +0000
-Message-ID: <24573.rc109319490@nixpkgs.nixlore.dev>
-In-Reply-To: <24573.patch.35e0eea053d8@nixpkgs.nixlore.dev>
-References: <24573@nixpkgs.nixlore.dev> <24573.patch.35e0eea053d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntp: 4.2.8p9 -> 4.2.8p10; fix 10 medium/4 low CVEs
+Date: Sun, 02 Apr 2017 21:09:01 +0000
+Message-ID: <24574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r109319490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24574
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
->      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
->    };
->  
-> +  # The hardcoded list of allowed system calls for seccomp is
-> +  # insufficient for NixOS, add more to make it work (issue #21136).
-> +  patches = [ ./seccomp.patch ];
+http://nwtime.org/network-time-foundation-publishes-ntp-4-2-8-p10/
 
-Can you also send this patch upstream?
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24574
+base-commit: fda2590abb81795e0e5b90d4f5fd5f40f2ce3242
