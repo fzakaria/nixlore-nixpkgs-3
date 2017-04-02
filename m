@@ -1,15 +1,34 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kodi: use kodi fork of libdvdnav/libdvdread. Fix #24153 (dvd playback)
-Date: Sun, 02 Apr 2017 21:35:02 +0000
-Message-ID: <24571.c291016930@nixpkgs.nixlore.dev>
-In-Reply-To: <24571@nixpkgs.nixlore.dev>
-References: <24571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gqrx: 2.5.3 -> 2.6.1
+Date: Sun, 02 Apr 2017 21:42:56 +0000
+Message-ID: <24577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24571#issuecomment-291016930
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24577
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason why you didn't pick the forked libdvdcss as well? Also, travis seems to fail building kodi due to some linking error. Can you double check? Thanks!
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24577
+base-commit: 3e7c485e195adbc383ddb28515b23142dc6cb774
