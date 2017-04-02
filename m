@@ -1,24 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntpd: Add patch to allow getpid syscall in seccomp filter.
-Date: Sun, 02 Apr 2017 21:11:14 +0000
-Message-ID: <24573.rc109320163@nixpkgs.nixlore.dev>
-In-Reply-To: <24573.rc109319490@nixpkgs.nixlore.dev>
-References: <24573@nixpkgs.nixlore.dev> <24573.rc109319490@nixpkgs.nixlore.dev>
+Date: Sun, 02 Apr 2017 21:15:32 +0000
+Message-ID: <24573.c291015680@nixpkgs.nixlore.dev>
+In-Reply-To: <24573@nixpkgs.nixlore.dev>
+References: <24573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#discussion_r109320163
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24573#issuecomment-291015680
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ntp/default.nix b/pkgs/tools/networking/ntp/default.nix
-> @@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
->      sha256 = "0whbyf82lrczbri4adbsa4hg1ppfa6c7qcj7nhjwdfp1g1vjh95p";
->    };
->  
-> +  # The hardcoded list of allowed system calls for seccomp is
-> +  # insufficient for NixOS, add more to make it work (issue #21136).
-> +  patches = [ ./seccomp.patch ];
-
-Does any other linux distribution enable this? It might be that seccomp in ntp is slightly unmaintained.
+Can't you anyways nowadays have systemd doing the seccomp thing instead of each app reimplementing the same thing (and poorly, as seems to be the case).
