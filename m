@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Add services for Bitcoin, Dash, Parity and Monero
-Date: Sun, 02 Apr 2017 22:00:33 +0000
-Message-ID: <24576.rc109321396@nixpkgs.nixlore.dev>
-In-Reply-To: <24576.patch.a4286743a2af@nixpkgs.nixlore.dev>
-References: <24576@nixpkgs.nixlore.dev> <24576.patch.a4286743a2af@nixpkgs.nixlore.dev>
+Subject: Re: Basename of current directory goes into derivation
+Date: Sun, 02 Apr 2017 22:18:36 +0000
+Message-ID: <24575.c291019266@nixpkgs.nixlore.dev>
+In-Reply-To: <24575@nixpkgs.nixlore.dev>
+References: <24575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24576#discussion_r109321396
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24575#issuecomment-291019266
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/blockchain/parity.nix b/nixos/modules/services/blockchain/parity.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +      extraUsers = optionalAttrs (cfg.user == opts.user.default) (singleton {
-> +        name = opts.user.default;
-> +        uid = config.ids.uids.${opts.user.default};
-> +        group = opts.group.default;
-> +        description = opts.user.description;
-> +        home = cfg.dataDir;
-> +        createHome = true;
-> +      });
+> This is because the basename of the directory is used in the default unpackPhase here.
 
-Does this really requires a home in "/home"? Usually system user a created in /var/lib/<service>. This directory can be created on service start.
+That is not related. It's happening on the `src` line in constructs like:
+````
+stdenv.mkDerivation {
+    name = "foo";
+    src = ./.;
+}
+````
+
+... where when copying the `./.` reference to the store the current directory name is used.
+
+Avoiding that needs some new Nix builtin.
