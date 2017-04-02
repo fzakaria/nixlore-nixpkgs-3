@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab cache directory
-Date: Sun, 02 Apr 2017 00:35:00 +0000
-Message-ID: <19828.c290956568@nixpkgs.nixlore.dev>
-In-Reply-To: <19828@nixpkgs.nixlore.dev>
-References: <19828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lighttpd: add Nextcloud sub-service
+Date: Sun, 02 Apr 2017 05:02:42 +0000
+Message-ID: <19703.c290964947@nixpkgs.nixlore.dev>
+In-Reply-To: <19703@nixpkgs.nixlore.dev>
+References: <19703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19828#issuecomment-290956568
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19703#issuecomment-290964947
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just set up a new gitlab instance and am still not able to reproduce this issue. :sob:
+whats still missing to solve this? remove this ids.nix conflict?
