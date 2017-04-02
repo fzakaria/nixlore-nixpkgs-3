@@ -1,19 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix geoclue build on macOS
-Date: Sun, 02 Apr 2017 03:58:04 +0000
-Message-ID: <24546.r30396096@nixpkgs.nixlore.dev>
-In-Reply-To: <24546@nixpkgs.nixlore.dev>
-References: <24546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cola: 2.8 -> 2.10
+Date: Sun, 02 Apr 2017 07:41:01 +0000
+Message-ID: <24552.c290970396@nixpkgs.nixlore.dev>
+In-Reply-To: <24552@nixpkgs.nixlore.dev>
+References: <24552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24546#pullrequestreview-30396096
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24552#issuecomment-290970396
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks good.
 
-Builds correctly for me!
-
-Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
+By the way, I think wrapPythonPrograms is called twice, once in the `fixupPhase` and once more in the `postFixup`.
