@@ -1,37 +1,19 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: openssl/libcrypto errors in various games
-Date: Sun, 02 Apr 2017 02:59:27 +0000
-Message-ID: <24555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix geoclue build on macOS
+Date: Sun, 02 Apr 2017 03:58:04 +0000
+Message-ID: <24546.r30396096@nixpkgs.nixlore.dev>
+In-Reply-To: <24546@nixpkgs.nixlore.dev>
+References: <24546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24555
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24546#pullrequestreview-30396096
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-Causes launch failure.
+Builds correctly for me!
 
-`
-./runner: relocation error: ./runner: symbol ENGINE_load_builtin_engines, version OPENSSL_1.0.0 not defined in file libcrypto.so.1.0.0 with link time reference
-`
-
-So far I've seen this error message in:
-
-- Life Is Strange
-- Cook, Serve, Delicious!
-
-### Steps to reproduce
-
-Install Steam. Install one of the above games.  Run steam in a terminal where you can see the log output.  Run one of those games.  See it fail.  Sadface.
-
-## Technical details
-
-* System: NixOS 17.03
-* Nix version: 1.11.8
-* Nixpkgs version: 0c041520c308057159ba806457c02432920f372f
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24555
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
