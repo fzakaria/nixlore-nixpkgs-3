@@ -1,15 +1,34 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src: 1.12 -> 1.13
-Date: Mon, 03 Apr 2017 03:23:42 +0000
-Message-ID: <24581.c291040827@nixpkgs.nixlore.dev>
-In-Reply-To: <24581@nixpkgs.nixlore.dev>
-References: <24581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] yoda: 1.6.5 -> 1.6.6, provide version with ROOT
+Date: Mon, 03 Apr 2017 03:28:08 +0000
+Message-ID: <24583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24581#issuecomment-291040827
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24583
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Many thanks, @calvertvl !
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24583
+base-commit: 09b1414acd7af2775414cbddd183db7b25697841
