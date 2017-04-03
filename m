@@ -1,83 +1,44 @@
 From: "Matthew Maurer" <matthew.r.maurer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bap: init at 1.2.0
-Date: Mon, 03 Apr 2017 05:27:25 +0000
-Message-ID: <24586.patch.7171d16fd40e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bap-python: init at 1.1.0
+Date: Mon, 03 Apr 2017 05:27:26 +0000
+Message-ID: <24586.patch.d022b4419cc2@nixpkgs.nixlore.dev>
 In-Reply-To: <24586@nixpkgs.nixlore.dev>
 References: <24586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586/commits/7171d16fd40ed53b29ef11125f23f0f68f672f51
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586/commits/d022b4419cc2f4528203b8840ee2f9481344e55e
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/ocaml-modules/bap/default.nix | 62 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/bap/default.nix
+ .../python-modules/bap/default.nix            | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bap/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/bap/default.nix b/pkgs/development/ocaml-modules/bap/default.nix
+diff --git a/pkgs/development/python-modules/bap/default.nix b/pkgs/development/python-modules/bap/default.nix
 new file mode 100644
-index 000000000000..25564a0a3009
+index 000000000000..9362729af447
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/bap/default.nix
-@@ -0,0 +1,62 @@
-+{stdenv, buildOcaml, fetchFromGitHub, fetchurl, camlp4, ocaml_oasis, bitstring, camlzip, cmdliner, core_kernel, ezjsonm, faillib, fileutils, ocaml_lwt, ocamlgraph, ocurl, re, uri, zarith, piqi, piqi-ocaml, uuidm, llvm_38, ulex, easy-format, xmlm, frontc, ounit, utop, which, makeWrapper, writeText, ocaml}:
++++ b/pkgs/development/python-modules/bap/default.nix
+@@ -0,0 +1,23 @@
++{stdenv, buildPythonPackage, fetchFromGitHub, bap, requests}:
 +
-+buildOcaml rec {
++buildPythonPackage rec {
 +  name = "bap";
-+  version = "1.2.0";
++  version = "1.1.0";
 +  src = fetchFromGitHub {
 +    owner = "BinaryAnalysisPlatform";
-+    repo = "bap";
++    repo = "bap-python";
 +    rev = "v${version}";
-+    sha256 = "0dn1gvj73pma0rsw8r50cmjddibnf42w1kbskb2vpzq0kb79jlkw";
++    sha256 = "0wd46ksxscgb2dci69sbndzxs6drq5cahraqq42cdk114hkrsxs3";
 +  };
 +
-+  sigs = fetchurl {
-+     url = "https://github.com/BinaryAnalysisPlatform/bap/releases/download/v${version}/sigs.zip";
-+     sha256 = "0mpsq2pinbrynlisnh8j3nrlamlsls7lza0bkqnm9szqjjdmcgfn";
-+  };
++  propagatedBuildInputs = [bap requests];
 +
-+  createFindlibDestdir = true;
-+
-+  setupHook = writeText "setupHook.sh" ''
-+    export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/${name}/"
-+    export CAML_LD_LIBRARY_PATH="''${CAML_LD_LIBRARY_PATH}''${CAML_LD_LIBRARY_PATH:+:}''$1/lib/ocaml/${ocaml.version}/site-lib/${name}-llvm-plugins/"
-+  '';
-+
-+  nativeBuildInputs = [ which makeWrapper ];
-+
-+  buildInputs = [ ocaml_oasis
-+                  llvm_38
-+                  utop ];
-+
-+  propagatedBuildInputs = [ bitstring camlzip cmdliner core_kernel ezjsonm faillib fileutils ocaml_lwt ocamlgraph ocurl re uri zarith piqi
-+                            piqi-ocaml uuidm frontc ounit ];
-+
-+  installPhase = ''
-+    export OCAMLPATH=$OCAMLPATH:$OCAMLFIND_DESTDIR;
-+    export PATH=$PATH:$out/bin
-+    export CAML_LD_LIBRARY_PATH=$CAML_LD_LIBRARY_PATH:$OCAMLFIND_DESTDIR/bap-plugin-llvm/:$OCAMLFIND_DESTDIR/bap/
-+    mkdir -p $out/lib/bap
-+    make install
-+    rm $out/bin/baptop
-+    makeWrapper ${utop}/bin/utop $out/bin/baptop --prefix OCAMLPATH : $OCAMLPATH --prefix PATH : $PATH --add-flags "-ppx ppx-bap -short-paths -require \"bap.top\""
-+    wrapProgram $out/bin/bapbuild --prefix OCAMLPATH : $OCAMLPATH --prefix PATH : $PATH
-+    ln -s $sigs $out/share/bap/sigs.zip
-+  '';
-+
-+  disableIda = "--disable-ida --disable-fsi-benchmark";
-+
-+  doCheck = true;
-+
-+  checkTarget = "check test";
-+
-+  configureFlags = "--enable-everything --enable-tests ${disableIda} --with-llvm-config=${llvm_38}/bin/llvm-config";
-+
-+  BAPBUILDFLAGS = "-j $(NIX_BUILD_CORES)";
++  doCheck = false;
 +
 +  meta = with stdenv.lib; {
 +    description = "Platform for binary analysis. It is written in OCaml, but can be used from other languages.";
@@ -86,16 +47,18 @@ index 000000000000..25564a0a3009
 +    license = licenses.mit;
 +  };
 +}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 232f13318651..cf2b676a5d4f 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -51,6 +51,8 @@ let
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5bb2b28d0019..22a3f56a6d46 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -175,6 +175,10 @@ in {
  
-     base64 = callPackage ../development/ocaml-modules/base64 { };
+   # packages defined elsewhere
  
-+    bap = callPackage ../development/ocaml-modules/bap { };
++  bap = callPackage ../development/python-modules/bap {
++    bap = pkgs.ocamlPackages_4_02.bap;
++  };
 +
-     bitstring = callPackage ../development/ocaml-modules/bitstring { };
+   blivet = callPackage ../development/python-modules/blivet { };
  
-     bolt = callPackage ../development/ocaml-modules/bolt { };
+   breathe = callPackage ../development/python-modules/breathe { };
