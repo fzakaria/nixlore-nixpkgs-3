@@ -1,17 +1,15 @@
-From: "vegai" <vegai@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh VerifyHostKeyDNS=yes can not verify sshfp-rr via dnssec
-Date: Wed, 29 Mar 2017 05:40:06 +0000
-Message-ID: <12470.c289988173@nixpkgs.nixlore.dev>
-In-Reply-To: <12470@nixpkgs.nixlore.dev>
-References: <12470@nixpkgs.nixlore.dev>
+Subject: Re: http-parser fails to build
+Date: Mon, 03 Apr 2017 02:39:25 +0000
+Message-ID: <12390.c291037001@nixpkgs.nixlore.dev>
+In-Reply-To: <12390@nixpkgs.nixlore.dev>
+References: <12390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12470#issuecomment-289988173
-X-GitHub-Login: vegai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12390#issuecomment-291037001
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps this is what peti meant: https://github.com/NixOS/nixpkgs/issues/24433 breaks for me :)
-
-Perhaps this can still be the new default, but it should be probably documented properly since the risk of breaking against consumer routers.
+It's currently building on Hydra, so I think this issue can be closed.
