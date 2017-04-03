@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nomacs: init at 3.4
-Date: Mon, 03 Apr 2017 07:41:47 +0000
-Message-ID: <24580.rc109355276@nixpkgs.nixlore.dev>
-In-Reply-To: <24580.patch.248b302a61ca@nixpkgs.nixlore.dev>
-References: <24580@nixpkgs.nixlore.dev> <24580.patch.248b302a61ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yoda: 1.6.5 -> 1.6.6, provide version with ROOT
+Date: Mon, 03 Apr 2017 07:44:20 +0000
+Message-ID: <24583.rc109355604@nixpkgs.nixlore.dev>
+In-Reply-To: <24583.rc109354837@nixpkgs.nixlore.dev>
+References: <24583@nixpkgs.nixlore.dev> <24583.rc109354837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24580#discussion_r109355276
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24583#discussion_r109355604
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
+> @@ -1,17 +1,17 @@
 > [...]
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "3.4";
-> +  src = fetchurl {
-> +    url = "https://github.com/nomacs/nomacs/archive/${version}.tar.gz";
-> +    sha256 = "552eda88aedea48831ce354095e3aad47892b4b5029f424171bedb68271c2a2f";
-> +    sha512 = "67a1b57971dc373d5a3be75b7deaff6702893252568eef135903754b2465416a58b40f18f55cf2994c8c3853ae96b82506c1caf26b0e645c20179a9cd81c0d36";
+> -    sha256 = "1i8lmj63cd3qnxl9k2cb1abap2pirhx7ffinm834wbpy9iszwxql";
+> +    sha256 = "088xx4q6b03bnj6xg5189m8wsznhal8aj3jk40sbj24idm4jl5yg";
+>    };
+>  
+>    pythonPath = []; # python wrapper support
+>  
+> -  buildInputs = with python2Packages; [ python numpy matplotlib makeWrapper ];
+> +  buildInputs = with python2Packages; [ python numpy matplotlib root makeWrapper ];
 
-There is no need for having both checksum. Only one checksum is evaluated at the moment.
+ROOT adds 433 mb to closure and the only practical reason to enable it is to have root2yoda and yoda2root utilities. The reverse dependencies of YODA don't care about those. So yoda-with-root is for using interactively when user need those extra conversion utilities (most often you don't need those, actually).
