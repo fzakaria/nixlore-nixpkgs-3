@@ -1,34 +1,34 @@
-From: "liamwigney" <liamwigney@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to debug "waiting for device to appear".
-Date: Mon, 03 Apr 2017 03:37:11 +0000
-Message-ID: <24584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kt: init at 11.1.0
+Date: Mon, 03 Apr 2017 04:06:32 +0000
+Message-ID: <24585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24584
-X-GitHub-Login: liamwigney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24585
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Just finished installing NixOS and when rebooting "waiting for device to appear" appears on the screen with the uuid of the disk. I thought that it might be due to it not existing but when I boot into the live cd the uuid is there. I've tried several times regenerating the config but it keeps happening.
+kt is a useful tool for interfacing Apache Kafka on command line.
 
-Weirdly I saw in another issue that the hardwareconfig.nix is supposed to list the disk in the way you mount it but I used the method in the manual ( by-label/nixos) and it still writes it as uuid.
+I only tested this on MacOS, but since it's just a standard Go package, it should work on all platforms as is.
 
-I'm trying to install on a Kaby Lake XPS 13 if that has an impact. I did have to change a setting from RAID to APCI or something to get the disk's visible in Linux.
+###### Things done
 
-### Steps to reproduce
-
-Install NixOS and try to boot on late 2016 XPS 13.
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-NixOS
-* Nix version: (run `nix-env --version`)
-Latest I assume
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-Whatever is on the latest
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24584
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24585
+base-commit: 9f34d1f19a34771b493d3bd5e3361a127bc10c98
