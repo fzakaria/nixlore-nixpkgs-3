@@ -1,35 +1,35 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix consul version being "unknown-unknown". Fixes #24606.
-Date: Mon, 03 Apr 2017 22:21:53 +0000
-Message-ID: <24608.patch.6d766d9375ac@nixpkgs.nixlore.dev>
-In-Reply-To: <24608@nixpkgs.nixlore.dev>
-References: <24608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: remove broken tests
+Date: Mon, 03 Apr 2017 22:48:04 +0000
+Message-ID: <24609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24608/commits/6d766d9375ac793ba41fa09a592b5b5f7057f853
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24609
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/hashicorp/consul/blob/v0.7.5/scripts/build.sh#L44
-for how consul's build script does it.
----
- pkgs/servers/consul/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 41a0bea1cddb..cc566e712c29 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -17,6 +17,10 @@ buildGoPackage rec {
-   # Keep consul.ui for backward compatability
-   passthru.ui = consul-ui;
- 
-+  preBuild = ''
-+    buildFlagsArray+=("-ldflags" "-X github.com/hashicorp/consul/version.GitDescribe=v${version} -X github.com/hashicorp/consul/version.Version=${version} -X github.com/hashicorp/consul/version.VersionPrerelease=")
-+  '';
-+
-   meta = with stdenv.lib; {
-     description = "Tool for service discovery, monitoring and configuration";
-     homepage = "https://www.consul.io/";
+Followup after #24505
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24609
+base-commit: d5a623cb39ee33ddb9589abe6bc640315437258f
