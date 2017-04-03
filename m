@@ -1,23 +1,23 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [doc] improve "getting the sources" chapter
-Date: Mon, 03 Apr 2017 12:34:45 +0000
-Message-ID: <24533.c291129678@nixpkgs.nixlore.dev>
-In-Reply-To: <24533@nixpkgs.nixlore.dev>
-References: <24533@nixpkgs.nixlore.dev>
+Subject: Re: LUKS single-password unlock
+Date: Mon, 03 Apr 2017 12:53:25 +0000
+Message-ID: <24386.c291133809@nixpkgs.nixlore.dev>
+In-Reply-To: <24386@nixpkgs.nixlore.dev>
+References: <24386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24533#issuecomment-291129678
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24386#issuecomment-291133809
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra
-> There is no nixos channel. See here for the list of channels: https://nixos.org/channels/
+There's no need to make the keyfile a block device, a simple file will suffice:
 
-This is what I mean by "nixos channel": the channel that is named "nixos" on your system. This exists by default.
+```
+dd bs=512 count=4 if=/dev/urandom of=/crypto_keyfile.bin
+cryptsetup luksAddKey /dev/sda1 /crypto_keyfile.bin
+chmod 000 /crypto_keyfile.bin
+```
 
-    # nix-channel --list
-    nixos https://nixos.org/channels/nixos-17.03
-
-Maybe my reformulation is confusing, but at least it seems to me that it is more accurate than what the manual currently says (since not everyone is following the unstable channel).
+Also, the kernel parameter defaults to look for `/crypto_keyfile.bin` in the root if it exists, otherwise it has to be specified with the `cryptkey` parameter on the kernel command line.
