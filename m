@@ -1,16 +1,34 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: is it OK to run "nixos-rebuild switch" during a dd disk dump?
-Date: Mon, 03 Apr 2017 19:34:40 +0000
-Message-ID: <24603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Ruby updates
+Date: Mon, 03 Apr 2017 19:41:01 +0000
+Message-ID: <24604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24603
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24604
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a disk dump running and curious if I should wait for it to complete before running nixos-rebuild switch or if it will remain unaffected and is OK to do so.  The dd is from one drive to another, neither is mounted or being used by nixos.
+###### Motivation for this change
+Updates
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24603
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24604
+base-commit: 75319eb2035e7c9ec0a8f45ab816dd34689fd77a
