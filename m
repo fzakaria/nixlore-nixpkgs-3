@@ -1,15 +1,15 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LUKS single-password unlock
-Date: Mon, 03 Apr 2017 14:57:43 +0000
-Message-ID: <24386.c291168943@nixpkgs.nixlore.dev>
-In-Reply-To: <24386@nixpkgs.nixlore.dev>
-References: <24386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] corebird: 1.3.3 -> 1.4.2
+Date: Mon, 03 Apr 2017 15:09:36 +0000
+Message-ID: <24414.merged.1491232176@nixpkgs.nixlore.dev>
+In-Reply-To: <24414@nixpkgs.nixlore.dev>
+References: <24414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24386#issuecomment-291168943
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24414
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a Linux default as far as I'm aware.
+Merged into master as c34db6e419763f97297f97e598d140bc36842eaf.
