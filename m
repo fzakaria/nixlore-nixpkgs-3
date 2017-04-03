@@ -1,36 +1,25 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] ruby: 2.0.0-p647 -> 2.0.0-p648
-Date: Mon, 03 Apr 2017 19:41:05 +0000
-Message-ID: <24604.patch.3535a6bf3c25@nixpkgs.nixlore.dev>
-In-Reply-To: <24604@nixpkgs.nixlore.dev>
-References: <24604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kodi: use kodi fork of libdvdnav/libdvdread. Fix #24153 (dvd playback)
+Date: Mon, 03 Apr 2017 20:10:01 +0000
+Message-ID: <24571.c291259006@nixpkgs.nixlore.dev>
+In-Reply-To: <24571@nixpkgs.nixlore.dev>
+References: <24571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24604/commits/3535a6bf3c25bf2893c070a8a0cb60445e02ea0e
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24571#issuecomment-291259006
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/ruby/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 52cae9bb64e6..a552b2719bb2 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -181,10 +181,10 @@ let
- 
- in {
-   ruby_2_0_0 = generic {
--    version = rubyVersion "2" "0" "0" "p647";
-+    version = rubyVersion "2" "0" "0" "p648";
-     sha256 = {
--      src = "1v2vbvydarcx5801gx9lc6gr6dfi0i7qbzwhsavjqbn79rdsz2n8";
--      git = "186pf4q9xymzn4zn1sjppl1skrl5f0159ixz5cz8g72dmmynq3g3";
-+      src = "1y3n4c6xw2wki7pyjpq5zpbgxnw5i3jc8mcpj6rk7hs995mvv446";
-+      git = "0ncjfq4hfqj9kcr8pbll6kypwnmcgs8w7l4466qqfyv7jj3yjd76";
-     };
-   };
- 
+Heh, that's what happens with master on my machine:
+```
+[ RUN      ] TestJobManager.AddJob
+/nix/store/fibk8jc2iwswn1q1d7aw98pcw2l3lzjf-bash-4.4-p12/bin/bash: line 1: 31312 Segmentation fault      /tmp/nix-build-kodi-17.1.drv-0/xbmc-17.1-Krypton/$check_program
+make: *** [Makefile:618: check] Error 139
+builder for ‘/nix/store/wj1a5rahrn40d3s4bgi3s9ljhx0g4zx3-kodi-17.1.drv’ failed with exit code 2
+error: build of ‘/nix/store/wj1a5rahrn40d3s4bgi3s9ljhx0g4zx3-kodi-17.1.drv’ failed
+The invocation of "nix-build -A kodiPlugins.pvr-hts -A kodiPlain -A kodi /home/page/dev/nixpkgs" failed
+```
+So it built kodi but segfaults in a test. Can you test on master and see what do you get?
+Also, would be nice if you can add a small comment making it clear that we're picking the forks cause otherwise dvd playback does not work.
