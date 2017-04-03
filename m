@@ -1,27 +1,23 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nomacs: init at 3.4
-Date: Mon, 03 Apr 2017 00:26:03 +0000
-Message-ID: <24580.rc109325070@nixpkgs.nixlore.dev>
-In-Reply-To: <24580.rc109324054@nixpkgs.nixlore.dev>
-References: <24580@nixpkgs.nixlore.dev> <24580.rc109324054@nixpkgs.nixlore.dev>
+Subject: Re: Basename of current directory goes into derivation
+Date: Mon, 03 Apr 2017 00:41:50 +0000
+Message-ID: <24575.c291026952@nixpkgs.nixlore.dev>
+In-Reply-To: <24575@nixpkgs.nixlore.dev>
+References: <24575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24580#discussion_r109325070
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24575#issuecomment-291026952
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/nomacs/default.nix b/pkgs/applications/graphics/nomacs/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  sourceRoot = "nomacs-3.4/ImageLounge";
-> +
-> +  patches = [./fix-appdata-install.patch];
-> +
-> +  buildInputs = [cmake
+~~OK I have a workaround!~~ **Doesn't work, see below**
 
-OK, done.
+Make symlink to the directory itself: `ln -s . code`.
+
+And then use `filterSource mypredicate ./code` instead of `filterSource mypredicate ./.`.
+
+That way, the basename will be `code`, independent of what the parent dir's basename is.
+
+**EDIT:** Wait, this fixes the derivation, but breaks my build, because `filterSource` doesn't actually follow symlinks.
