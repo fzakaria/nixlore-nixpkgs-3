@@ -1,46 +1,34 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "liamwigney" <liamwigney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] yoda: apply patches from tip
-Date: Mon, 03 Apr 2017 03:28:12 +0000
-Message-ID: <24583.patch.31a0f9378398@nixpkgs.nixlore.dev>
-In-Reply-To: <24583@nixpkgs.nixlore.dev>
-References: <24583@nixpkgs.nixlore.dev>
+Subject: How to debug "waiting for device to appear".
+Date: Mon, 03 Apr 2017 03:37:11 +0000
+Message-ID: <24584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24583/commits/31a0f937839893562111fbf0dde09425bce589ac
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24584
+X-GitHub-Login: liamwigney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/yoda/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+## Issue description
+Just finished installing NixOS and when rebooting "waiting for device to appear" appears on the screen with the uuid of the disk. I thought that it might be due to it not existing but when I boot into the live cd the uuid is there. I've tried several times regenerating the config but it keeps happening.
 
-diff --git a/pkgs/development/libraries/physics/yoda/default.nix b/pkgs/development/libraries/physics/yoda/default.nix
-index 46e2580bd0c3..e6d0f3c500ea 100644
---- a/pkgs/development/libraries/physics/yoda/default.nix
-+++ b/pkgs/development/libraries/physics/yoda/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, python2Packages, root, makeWrapper, withRootSupport ? false }:
-+{ stdenv, fetchurl, fetchpatch, python2Packages, root, makeWrapper, withRootSupport ? false }:
- 
- stdenv.mkDerivation rec {
-   name = "yoda-${version}";
-@@ -11,6 +11,17 @@ stdenv.mkDerivation rec {
- 
-   pythonPath = []; # python wrapper support
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://yoda.hepforge.org/hg/yoda/rev/3dbc8927e715?style=raw";
-+      sha256 = "02rm34z9lbab66p7gpij12qwdph5fddpksg80qz0m537wjwy2ddy";
-+    })
-+    (fetchpatch {
-+      url = "https://yoda.hepforge.org/hg/yoda/rev/669c2be582ef?style=raw";
-+      sha256 = "0s705cl3bazpvpvy46vv1k223knwxq2yy5na1c6lv217sq9w86wj";
-+    })
-+  ];
-+
-   buildInputs = with python2Packages; [ python numpy matplotlib makeWrapper ]
-     ++ stdenv.lib.optional withRootSupport root;
- 
+Weirdly I saw in another issue that the hardwareconfig.nix is supposed to list the disk in the way you mount it but I used the method in the manual ( by-label/nixos) and it still writes it as uuid.
+
+I'm trying to install on a Kaby Lake XPS 13 if that has an impact. I did have to change a setting from RAID to APCI or something to get the disk's visible in Linux.
+
+### Steps to reproduce
+
+Install NixOS and try to boot on late 2016 XPS 13.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+NixOS
+* Nix version: (run `nix-env --version`)
+Latest I assume
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+Whatever is on the latest
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24584
