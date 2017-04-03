@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: Export haskellSrc2nix and hackage2nix
-Date: Mon, 03 Apr 2017 12:23:35 +0000
-Message-ID: <24591.merged.1491222215@nixpkgs.nixlore.dev>
-In-Reply-To: <24591@nixpkgs.nixlore.dev>
-References: <24591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gammu: 1.33.0 -> 1.38.2
+Date: Mon, 03 Apr 2017 12:39:26 +0000
+Message-ID: <24582.rc109405905@nixpkgs.nixlore.dev>
+In-Reply-To: <24582.patch.c4d80e43af47@nixpkgs.nixlore.dev>
+References: <24582@nixpkgs.nixlore.dev> <24582.patch.c4d80e43af47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24591
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24582#discussion_r109405905
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04e3cf80057eeed4a16f73aed2e9f3d570b04936.
+> diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
+> @@ -8,14 +8,16 @@ with stdenv.lib;
+> [...]
+> +    rev = "49b0b19f59c740817a9582303b8814d8488dc725";
+> +    sha256 = "0nxb4k1lfsmfiricjfnyx5wdmw84sj3skxrsdkvrbimz2kz0qzs6";
+>    };
+>  
+> -  patches = [ ./bashcomp-dir.patch ];
+> +  patches = [ ./bashcomp-dir.patch ./systemd.patch ];
+>  
+>    buildInputs = [ python pkgconfig cmake bluez libusb1 curl gettext sqlite libiconv ]
+
+Pkgconfig cmake goes in nativeBuildInputs
