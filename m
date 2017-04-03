@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] veracrypt: init at 1.19
-Date: Mon, 03 Apr 2017 13:54:45 +0000
-Message-ID: <24424.c291150066@nixpkgs.nixlore.dev>
-In-Reply-To: <24424@nixpkgs.nixlore.dev>
-References: <24424@nixpkgs.nixlore.dev>
+Subject: Re: LUKS single-password unlock
+Date: Mon, 03 Apr 2017 13:57:30 +0000
+Message-ID: <24386.c291150968@nixpkgs.nixlore.dev>
+In-Reply-To: <24386@nixpkgs.nixlore.dev>
+References: <24386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#issuecomment-291150066
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24386#issuecomment-291150968
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's already in the unstable channel, but hasn't been picked to the release branch.
+I didn't know about that feature. That's very useful. What kernel parameter causes a defaulting to `/crypto_keyfile.bin`? Just wondering if this is a NixOS thing or a LUKs thing.
