@@ -1,49 +1,31 @@
-From: "makefu" <github@syntax-fehler.de>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapraid: 11.0 -> 11.1
-Date: Mon, 03 Apr 2017 08:42:51 +0000
-Message-ID: <24587.patch.1a0a60482bcf@nixpkgs.nixlore.dev>
-In-Reply-To: <24587@nixpkgs.nixlore.dev>
-References: <24587@nixpkgs.nixlore.dev>
+Subject: Xen-bridge sets incorrect netmask when using non default values for bridge adress/netmask
+Date: Mon, 03 Apr 2017 09:12:03 +0000
+Message-ID: <24588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24587/commits/1a0a60482bcf92d1ca87f709206904806dfa06d9
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24588
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build from source, not the release configure scripts already generated
----
- pkgs/tools/filesystems/snapraid/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+## Issue description
+The xen bridge configuration set both the address and the netmask as `virtualisation.xen.bridge.address = 172.16.0.1`  and `virtualisation.xen.bridge.prefixLength = 16`. However, modifying the default behaviour only works for the address, the mask alters strangely.
 
-diff --git a/pkgs/tools/filesystems/snapraid/default.nix b/pkgs/tools/filesystems/snapraid/default.nix
-index bbaad516ebe0..ccb20e9f1bd0 100644
---- a/pkgs/tools/filesystems/snapraid/default.nix
-+++ b/pkgs/tools/filesystems/snapraid/default.nix
-@@ -1,16 +1,20 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchFromGitHub, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
-   name = "snapraid-${version}";
--  version = "11.0";
-+  version = "11.1";
- 
--  src = fetchurl {
--    url = "https://github.com/amadvance/snapraid/releases/download/v${version}/snapraid-${version}.tar.gz";
--    sha256 = "0wapbi8ph7qcyh1jwyrn2r5slzsznlxvg137r4l02xgaaf42p9rh";
-+  src = fetchFromGitHub {
-+    owner = "amadvance";
-+    repo = "snapraid";
-+    rev = "v${version}";
-+    sha256 = "13v0gz22ng09gs87f7900z2sk2hg5543njl32rfn4cxxp0jncs3r";
-   };
- 
-   doCheck = true;
- 
-+  buildInputs = [ autoreconfHook ];
-+
-   meta = {
-     homepage = http://www.snapraid.it/;
-     description = "A backup program for disk arrays";
+
+### Steps to reproduce
+Set `virtualisation.xen.bridge.address` to `10.3.0.1`  - works
+Set `virtualisation.xen.bridge.prefixLength` to 23 gives 8 bit mask (255.0.0.0)
+
+
+## Technical details
+
+* System: 17.03.873.0c041520c3 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03.873.0c041520c3"
+
+Obs: this happens with the previous version of NixOS too (16.09).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24588
