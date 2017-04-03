@@ -1,17 +1,17 @@
-From: "vegai" <vegai@users.noreply.github.com>
+From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networking.dnsExtensionMechanism = true as default breaks my DNS queries in 17.03
-Date: Mon, 03 Apr 2017 14:30:33 +0000
-Message-ID: <24433.c291160675@nixpkgs.nixlore.dev>
-In-Reply-To: <24433@nixpkgs.nixlore.dev>
-References: <24433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsharp: init at 4.1.7
+Date: Mon, 03 Apr 2017 14:40:05 +0000
+Message-ID: <24385.c291163510@nixpkgs.nixlore.dev>
+In-Reply-To: <24385@nixpkgs.nixlore.dev>
+References: <24385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24433#issuecomment-291160675
-X-GitHub-Login: vegai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24385#issuecomment-291163510
+X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Huh. Take that back. I'm still seeing this issue even with an updated router. It's running dnsmasq (as is standard with LEDE). Perhaps that has some bugs.
+@ndowens I think I have completed the task... in terms of building and installing F# 4.1.7. Though I cannot understand why [it fails](https://s3.amazonaws.com/archive.travis-ci.org/jobs/218083287/log.txt). It seems the build script is trying to build some dotNet packages with using this F# and it fails (but I noticed that it is using old version of mono - 4.0.x).
 
-I'm on Freenode/IRC and Matrix. Username vegai. Email is fine too: @iki.fi
+Please advice how should I proceed from now.
