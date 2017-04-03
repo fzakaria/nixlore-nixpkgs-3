@@ -1,64 +1,70 @@
 From: "Matthew Maurer" <matthew.r.maurer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bap-python: init at 1.1.0
-Date: Mon, 03 Apr 2017 05:27:26 +0000
-Message-ID: <24586.patch.d022b4419cc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libbap: init at master-2017-02-08
+Date: Mon, 03 Apr 2017 05:27:27 +0000
+Message-ID: <24586.patch.e010c25ba41a@nixpkgs.nixlore.dev>
 In-Reply-To: <24586@nixpkgs.nixlore.dev>
 References: <24586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586/commits/d022b4419cc2f4528203b8840ee2f9481344e55e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586/commits/e010c25ba41a09787168afd4c343ad49a8515f56
 X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bap/default.nix            | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/bap/default.nix
+ pkgs/development/libraries/libbap/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 +++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/libraries/libbap/default.nix
 
-diff --git a/pkgs/development/python-modules/bap/default.nix b/pkgs/development/python-modules/bap/default.nix
+diff --git a/pkgs/development/libraries/libbap/default.nix b/pkgs/development/libraries/libbap/default.nix
 new file mode 100644
-index 000000000000..9362729af447
+index 000000000000..83bd81456c07
 --- /dev/null
-+++ b/pkgs/development/python-modules/bap/default.nix
-@@ -0,0 +1,23 @@
-+{stdenv, buildPythonPackage, fetchFromGitHub, bap, requests}:
++++ b/pkgs/development/libraries/libbap/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchFromGitHub, bap, ocaml, findlib, ctypes, autoreconfHook,
++  which }:
 +
-+buildPythonPackage rec {
-+  name = "bap";
-+  version = "1.1.0";
++stdenv.mkDerivation rec {
++  name = "libbap-${version}";
++  version = "master-2017-02-08";
++
 +  src = fetchFromGitHub {
 +    owner = "BinaryAnalysisPlatform";
-+    repo = "bap-python";
-+    rev = "v${version}";
-+    sha256 = "0wd46ksxscgb2dci69sbndzxs6drq5cahraqq42cdk114hkrsxs3";
++    repo = "bap-bindings";
++    rev = "b3da5bd5cdb3d646015ccdeb886b5ea8fd85a108";
++    sha256 = "0cwfyfpxbi9bm4kkpamyd7mgsm5b6j1rh217fqb5gi05wg45rkbb";
 +  };
 +
-+  propagatedBuildInputs = [bap requests];
++  nativeBuildInputs = [ autoreconfHook which ];
++  buildInputs = [ ocaml bap findlib ctypes ];
 +
-+  doCheck = false;
++  preInstall = ''
++    mkdir -p $out/lib
++    mkdir -p $out/include
++  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Platform for binary analysis. It is written in OCaml, but can be used from other languages.";
-+    homepage = https://github.com/BinaryAnalysisPlatform/bap/;
-+    maintainers = [ maintainers.maurer ];
-+    license = licenses.mit;
++  meta = {
++    homepage = http://github.com/binaryanalysisplatform/bap-bindings;
++    description = "A C library for interacting with BAP";
++    maintainers = [ stdenv.lib.maintainers.maurer ];
++    platforms = stdenv.lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5bb2b28d0019..22a3f56a6d46 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -175,6 +175,10 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1fb20dab34d7..665e78c004c5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8079,6 +8079,10 @@ with pkgs;
  
-   # packages defined elsewhere
+   libb2 = callPackage ../development/libraries/libb2 { };
  
-+  bap = callPackage ../development/python-modules/bap {
-+    bap = pkgs.ocamlPackages_4_02.bap;
++  libbap = callPackage ../development/libraries/libbap {
++    inherit (ocamlPackages_4_02) bap ocaml findlib ctypes;
 +  };
 +
-   blivet = callPackage ../development/python-modules/blivet { };
+   libbluedevil = callPackage ../development/libraries/libbluedevil { };
  
-   breathe = callPackage ../development/python-modules/breathe { };
+   libbdplus = callPackage ../development/libraries/libbdplus { };
