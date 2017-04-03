@@ -1,15 +1,27 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pharo broken on 17.03
-Date: Mon, 03 Apr 2017 18:39:25 +0000
-Message-ID: <24541.c291234309@nixpkgs.nixlore.dev>
-In-Reply-To: <24541@nixpkgs.nixlore.dev>
-References: <24541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt58: extend darwin compatibility
+Date: Mon, 03 Apr 2017 18:56:52 +0000
+Message-ID: <24340.rc109497490@nixpkgs.nixlore.dev>
+In-Reply-To: <24340.rc109481223@nixpkgs.nixlore.dev>
+References: <24340@nixpkgs.nixlore.dev> <24340.rc109481223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24541#issuecomment-291234309
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24340#discussion_r109497490
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rydnr You might want to mention to upstream that the problem seems to be related to compiling the VM with the GCC option `-fPIC`. I am not sure if this is supposed to be supported with Pharo or not.
+> diff --git a/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix b/pkgs/development/libraries/qt-5/5.8/qtwebengine/default.nix
+> @@ -41,18 +43,18 @@ qtSubmodule {
+> [...]
+>    '';
+>  
+> -  qmakeFlags = lib.optional enableProprietaryCodecs "WEBENGINE_CONFIG+=use_proprietary_codecs";
+> +  qmakeFlags = optional enableProprietaryCodecs "WEBENGINE_CONFIG+=use_proprietary_codecs";
+>  
+>    propagatedBuildInputs = [
+> -    dbus zlib minizip alsaLib snappy nss protobuf jsoncpp libevent
+> +    #dbus zlib minizip snappy nss protobuf jsoncpp libevent
+
+Wow, that sounds unusual, I look forward to seeing what's going on!
