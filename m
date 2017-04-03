@@ -1,15 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.4 -> 3.6.1
-Date: Mon, 03 Apr 2017 11:45:22 +0000
-Message-ID: <24589.c291119995@nixpkgs.nixlore.dev>
-In-Reply-To: <24589@nixpkgs.nixlore.dev>
-References: <24589@nixpkgs.nixlore.dev>
+Subject: Re: Derivation inputs determined by another derivation? (metaprogramming question)
+Date: Mon, 03 Apr 2017 11:55:53 +0000
+Message-ID: <24590.c291121979@nixpkgs.nixlore.dev>
+In-Reply-To: <24590@nixpkgs.nixlore.dev>
+References: <24590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24589#issuecomment-291119995
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24590#issuecomment-291121979
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Re fetchurl change, you're still using auto-generated tarballs, so it's equivalent to `fetchFromGitHub`.
+There is a feature that does just that, named "import from derivation": you can do `import "${foo}/bar.nix"`.
+
+EDIT: But there is a problem if the remote file changes dynamically. IFD works if you change the checksum, but in case you essentially need to check if the file changed each time you can't do this in Nix currently. [Intensional strore model](https://github.com/NixOS/nix/issues/296) would help I imagine, but it's a long way to go.
+
+EDIT2: Actually you can! `builtins.fetchurl "http://foo.bar"` will do just what you want (download the file each time).
