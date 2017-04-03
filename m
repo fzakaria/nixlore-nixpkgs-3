@@ -1,16 +1,15 @@
-From: "lprndn" <lprndn@users.noreply.github.com>
+From: "the-kenny" <the-kenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.4 -> 3.6.1
-Date: Mon, 03 Apr 2017 13:36:48 +0000
-Message-ID: <24589.c291144806@nixpkgs.nixlore.dev>
-In-Reply-To: <24589@nixpkgs.nixlore.dev>
-References: <24589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Pijul 0.4
+Date: Mon, 03 Apr 2017 13:50:03 +0000
+Message-ID: <24592.c291148465@nixpkgs.nixlore.dev>
+In-Reply-To: <24592@nixpkgs.nixlore.dev>
+References: <24592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24589#issuecomment-291144806
-X-GitHub-Login: lprndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24592#issuecomment-291148465
+X-GitHub-Login: the-kenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh my bad! Thanks for clarification.
-Anyway after investigation, when using `fetchFromGithub`, source root should apparently be `nomacs-${version}-src`. Depending of what is preferred between `fetchurl` and `fetchFromGithub`, I can adapt my commit so we can still update to 3.6.1.
+Works fine on my machine - can someone test this on macOS?
