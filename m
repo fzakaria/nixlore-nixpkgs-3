@@ -1,20 +1,37 @@
-From: "colescott" <colescott@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] arm-frc-linux-gnueabi-gcc: init at 4.9.4
-Date: Mon, 03 Apr 2017 05:08:48 +0000
-Message-ID: <24578.c291049805@nixpkgs.nixlore.dev>
-In-Reply-To: <24578@nixpkgs.nixlore.dev>
-References: <24578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add BAP to nixpkgs
+Date: Mon, 03 Apr 2017 05:27:24 +0000
+Message-ID: <24586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24578#issuecomment-291049805
-X-GitHub-Login: colescott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just for reference this is the "error" that is killing the build:
-```
-The log length has exceeded the limit of 4 MB (this usually means that the test suite is raising the same exception over and over).
+###### Motivation for this change
 
-The job has been terminated
-```
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Finally getting [BAP](https://github.com/BinaryAnalysisPlatform/bap) into nixpkgs.
+As supplementary info, see my [hydra](https://hydra.maurer.codes/build/6/log/raw) running the more extensive testsuite on it.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24586
+base-commit: 527512e5549c237010be421b14535c95f4f907ba
