@@ -1,25 +1,37 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pool not being exported properly when using ZFS
-Date: Mon, 03 Apr 2017 14:19:43 +0000
-Message-ID: <24556.c291157450@nixpkgs.nixlore.dev>
-In-Reply-To: <24556@nixpkgs.nixlore.dev>
-References: <24556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pharo-launcher: Add test case & myself as maintainer
+Date: Mon, 03 Apr 2017 14:28:56 +0000
+Message-ID: <24597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24556#issuecomment-291157450
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24597
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know, a ZFS pool is not supposed to be exported on shutdown or reboot. I believe it's supposed to be exported only when you need to move it between different machines.
+###### Motivation for this change
 
-See for example, the following email: http://git.net/ml/zfs-discuss/2011-06/msg00227.html
+Add a simple test case for the `pharo-launcher` package. This would be sufficient to catch a regression of #24541.
 
-I suspect your problem may be that the host id is not properly set on the Arch Linux side when booting.
+I also volunteer to maintain Pharo in nixpkgs and so I added myself as the maintainer.
 
-Specifically, when you set the host id on your Arch installation, are you sure that your new host ID has been copied into the initramfs?
+###### Things done
 
-Alternatively, you may try specifying the host ID as a kernel parameter, as specified in the link below.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-See https://wiki.archlinux.org/index.php/ZFS#Incorrect_hostid
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24597
+base-commit: b0d07aa894007a52466b06eced06c1eee469ee1c
