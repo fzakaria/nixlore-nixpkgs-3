@@ -1,16 +1,15 @@
-From: "lprndn" <lprndn@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.4 -> 3.6.1
-Date: Mon, 03 Apr 2017 09:16:34 +0000
-Message-ID: <24589.c291090115@nixpkgs.nixlore.dev>
-In-Reply-To: <24589@nixpkgs.nixlore.dev>
-References: <24589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] epdfview: Fixed SRC URL; Cosmetic Change
+Date: Mon, 03 Apr 2017 09:43:09 +0000
+Message-ID: <24568.merged.1491212589@nixpkgs.nixlore.dev>
+In-Reply-To: <24568@nixpkgs.nixlore.dev>
+References: <24568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24589#issuecomment-291090115
-X-GitHub-Login: lprndn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24568
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ahmedtd As maintainer of the package, hope modifications are ok for you. 
-I've been trying to build nomacs not long ago and never managed to deal with appdatas errors so thank you.
+Merged into master as 969ed8832c9897d57d7d1678efeea04beb20d1c6.
