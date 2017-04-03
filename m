@@ -1,15 +1,16 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "dsferruzza" <dsferruzza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pharo broken on 17.03
-Date: Mon, 03 Apr 2017 14:05:41 +0000
-Message-ID: <24541.c291153550@nixpkgs.nixlore.dev>
-In-Reply-To: <24541@nixpkgs.nixlore.dev>
-References: <24541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] veracrypt: init at 1.19
+Date: Mon, 03 Apr 2017 14:10:31 +0000
+Message-ID: <24424.c291154856@nixpkgs.nixlore.dev>
+In-Reply-To: <24424@nixpkgs.nixlore.dev>
+References: <24424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24541#issuecomment-291153550
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24424#issuecomment-291154856
+X-GitHub-Login: dsferruzza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Got it. The problem is `pic` hardening and I have pushed a fix at #24595.
+OK!
+So how does it work? Do I need to wait until the next release freeze or is there another way?
