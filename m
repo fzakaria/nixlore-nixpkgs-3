@@ -1,17 +1,15 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.4 -> 3.6.1
-Date: Mon, 03 Apr 2017 15:32:05 +0000
-Message-ID: <24589.c291179685@nixpkgs.nixlore.dev>
-In-Reply-To: <24589@nixpkgs.nixlore.dev>
-References: <24589@nixpkgs.nixlore.dev>
+Subject: Re: fontconfig warning when starting konsole
+Date: Mon, 03 Apr 2017 16:21:48 +0000
+Message-ID: <24596.c291194710@nixpkgs.nixlore.dev>
+In-Reply-To: <24596@nixpkgs.nixlore.dev>
+References: <24596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24589#issuecomment-291179685
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24596#issuecomment-291194710
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lprndn No problem.  Sorry for the delay in responding.
-
-My original merge request for 3.4 was based on `fetchUrl`, but was modified to use `fetchFromGithub` in the review process.  So we should probably stick with `fetchFromGithub`.
+Hmm, I think it's actually supposed to use `/etc/fonts/2.11/fonts.conf` which does not contain that section.  This error line actually doesn't happen for me on (older) 17.03.
