@@ -1,33 +1,15 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gammu: move pkgconfig and cmake to nativeBuildInputs
-Date: Mon, 03 Apr 2017 02:47:35 +0000
-Message-ID: <24582.patch.c4d80e43af47@nixpkgs.nixlore.dev>
-In-Reply-To: <24582@nixpkgs.nixlore.dev>
-References: <24582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src: 1.12 -> 1.13
+Date: Mon, 03 Apr 2017 03:23:22 +0000
+Message-ID: <24581.merged.1491189802@nixpkgs.nixlore.dev>
+In-Reply-To: <24581@nixpkgs.nixlore.dev>
+References: <24581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24582/commits/c4d80e43af476608ef51effb3da962fa11d9de64
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24581
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gammu/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/gammu/default.nix b/pkgs/applications/misc/gammu/default.nix
-index f44927beb98e..950ce210c063 100644
---- a/pkgs/applications/misc/gammu/default.nix
-+++ b/pkgs/applications/misc/gammu/default.nix
-@@ -19,7 +19,9 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./bashcomp-dir.patch ./systemd.patch ];
- 
--  buildInputs = [ python pkgconfig cmake bluez libusb1 curl gettext sqlite libiconv ]
-+  nativeBuildInputs = [ pkgconfig cmake ];
-+
-+  buildInputs = [ python bluez libusb1 curl gettext sqlite libiconv ]
-   ++ optionals dbiSupport [ libdbi libdbiDrivers ]
-   ++ optionals postgresSupport [ postgresql ];
- 
+Merged into master as f6ae3f62ee267551e4db911f23db1c4cb13e0d77.
