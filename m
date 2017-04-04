@@ -1,17 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 17.03.0 -> 17.03.1
-Date: Tue, 04 Apr 2017 17:42:05 +0000
-Message-ID: <24619.c291576930@nixpkgs.nixlore.dev>
-In-Reply-To: <24619@nixpkgs.nixlore.dev>
-References: <24619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add BAP to nixpkgs
+Date: Tue, 04 Apr 2017 17:48:50 +0000
+Message-ID: <24586.merged.1491328130@nixpkgs.nixlore.dev>
+In-Reply-To: <24586@nixpkgs.nixlore.dev>
+References: <24586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24619#issuecomment-291576930
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester Yeah, that is fine with me. I was going to introduce both, `docker-stable` and `docker-edge`, and then have `docker` always point at stable but that is just redundant, I suppose...
-
-Edit: Updated
+Merged into master as b04fb3ffcdc1b736a7f294557e21fab2a501d983.
