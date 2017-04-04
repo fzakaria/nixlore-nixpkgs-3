@@ -1,36 +1,191 @@
-From: "NWDD" <nwdd+nixos@no.team>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitkraken: 2.2.1 -> 2.3.1
-Date: Tue, 04 Apr 2017 19:13:29 +0000
-Message-ID: <24633.patch.f24c89a4d64d@nixpkgs.nixlore.dev>
-In-Reply-To: <24633@nixpkgs.nixlore.dev>
-References: <24633@nixpkgs.nixlore.dev>
+Subject: Re: Pool not being exported properly when using ZFS
+Date: Tue, 04 Apr 2017 19:22:41 +0000
+Message-ID: <24556.c291605238@nixpkgs.nixlore.dev>
+In-Reply-To: <24556@nixpkgs.nixlore.dev>
+References: <24556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24633/commits/f24c89a4d64dab1a52f7004bf17afb9a6dbd05c9
-X-GitHub-Login: xNWDD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24556#issuecomment-291605238
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/gitkraken/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here's NixOS, it looks like the hostid IS being set.
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 023343f59cbe..076a78bd5b6e 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -9,11 +9,11 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "gitkraken-${version}";
--  version = "2.2.1";
-+  version = "2.3.1";
- 
-   src = fetchurl {
-     url = "https://release.gitkraken.com/linux/v${version}.deb";
--    sha256 = "0ld5wdnrz4qpjl9af8hwmzli3201rfsh73lyy2zp8c98749a2zqn";
-+    sha256 = "ddb9eec34232e830646633c43bc9adc61afa0eee79500af29918b62780093b2a";
-   };
- 
-   libPath = makeLibraryPath [
+```
+zdb -l /dev/sda1                                              ~
+--------------------------------------------
+LABEL 0
+--------------------------------------------
+    version: 5000
+    name: 'vault'
+    state: 0
+    txg: 504216
+    pool_guid: 1357041183262611022
+    errata: 0
+    hostid: 346817044
+    hostname: '(none)'
+    top_guid: 10203073494137127831
+    guid: 14736833795846691026
+    vdev_children: 2
+    vdev_tree:
+        type: 'mirror'
+        id: 0
+        guid: 10203073494137127831
+        metaslab_array: 38
+        metaslab_shift: 32
+        ashift: 12
+        asize: 480088948736
+        is_log: 0
+        create_txg: 4
+        children[0]:
+            type: 'disk'
+            id: 0
+            guid: 14736833795846691026
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
+            whole_disk: 1
+            DTL: 4433
+            create_txg: 4
+        children[1]:
+            type: 'disk'
+            id: 1
+            guid: 13496783181990707449
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
+            whole_disk: 1
+            DTL: 4432
+            create_txg: 4
+    features_for_read:
+        com.delphix:hole_birth
+        com.delphix:embedded_data
+--------------------------------------------
+LABEL 1
+--------------------------------------------
+    version: 5000
+    name: 'vault'
+    state: 0
+    txg: 504216
+    pool_guid: 1357041183262611022
+    errata: 0
+    hostid: 346817044
+    hostname: '(none)'
+    top_guid: 10203073494137127831
+    guid: 14736833795846691026
+    vdev_children: 2
+    vdev_tree:
+        type: 'mirror'
+        id: 0
+        guid: 10203073494137127831
+        metaslab_array: 38
+        metaslab_shift: 32
+        ashift: 12
+        asize: 480088948736
+        is_log: 0
+        create_txg: 4
+        children[0]:
+            type: 'disk'
+            id: 0
+            guid: 14736833795846691026
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
+            whole_disk: 1
+            DTL: 4433
+            create_txg: 4
+        children[1]:
+            type: 'disk'
+            id: 1
+            guid: 13496783181990707449
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
+            whole_disk: 1
+            DTL: 4432
+            create_txg: 4
+    features_for_read:
+        com.delphix:hole_birth
+        com.delphix:embedded_data
+--------------------------------------------
+LABEL 2
+--------------------------------------------
+    version: 5000
+    name: 'vault'
+    state: 0
+    txg: 504216
+    pool_guid: 1357041183262611022
+    errata: 0
+    hostid: 346817044
+    hostname: '(none)'
+    top_guid: 10203073494137127831
+    guid: 14736833795846691026
+    vdev_children: 2
+    vdev_tree:
+        type: 'mirror'
+        id: 0
+        guid: 10203073494137127831
+        metaslab_array: 38
+        metaslab_shift: 32
+        ashift: 12
+        asize: 480088948736
+        is_log: 0
+        create_txg: 4
+        children[0]:
+            type: 'disk'
+            id: 0
+            guid: 14736833795846691026
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
+            whole_disk: 1
+            DTL: 4433
+            create_txg: 4
+        children[1]:
+            type: 'disk'
+            id: 1
+            guid: 13496783181990707449
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
+            whole_disk: 1
+            DTL: 4432
+            create_txg: 4
+    features_for_read:
+        com.delphix:hole_birth
+        com.delphix:embedded_data
+--------------------------------------------
+LABEL 3
+--------------------------------------------
+    version: 5000
+    name: 'vault'
+    state: 0
+    txg: 504216
+    pool_guid: 1357041183262611022
+    errata: 0
+    hostid: 346817044
+    hostname: '(none)'
+    top_guid: 10203073494137127831
+    guid: 14736833795846691026
+    vdev_children: 2
+    vdev_tree:
+        type: 'mirror'
+        id: 0
+        guid: 10203073494137127831
+        metaslab_array: 38
+        metaslab_shift: 32
+        ashift: 12
+        asize: 480088948736
+        is_log: 0
+        create_txg: 4
+        children[0]:
+            type: 'disk'
+            id: 0
+            guid: 14736833795846691026
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
+            whole_disk: 1
+            DTL: 4433
+            create_txg: 4
+        children[1]:
+            type: 'disk'
+            id: 1
+            guid: 13496783181990707449
+            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
+            whole_disk: 1
+            DTL: 4432
+            create_txg: 4
+    features_for_read:
+        com.delphix:hole_birth
+        com.delphix:embedded_data
+```
