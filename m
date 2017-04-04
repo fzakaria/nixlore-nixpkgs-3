@@ -1,26 +1,17 @@
 From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Derivation inputs determined by another derivation? (metaprogramming question)
-Date: Tue, 04 Apr 2017 04:03:36 +0000
-Message-ID: <24590.c291387616@nixpkgs.nixlore.dev>
-In-Reply-To: <24590@nixpkgs.nixlore.dev>
-References: <24590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pharo-vm: Disable "pic" hardening
+Date: Tue, 04 Apr 2017 04:21:50 +0000
+Message-ID: <24595.c291389530@nixpkgs.nixlore.dev>
+In-Reply-To: <24595@nixpkgs.nixlore.dev>
+References: <24595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24590#issuecomment-291387616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24595#issuecomment-291389530
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the info guys. Let me just check if I understand correctly before closing this issue.
+This seems to be only a partial fix. On the one hand it permits me to run `pharo-launcher` but on the other hand there is a different error when trying to run the latest Pharo image by downloading it and running `pharo-spur-vm-x Pharo-50771.image`.
 
-> There is a feature that does just that, named "import from derivation": you can do import "${foo}/bar.nix"
-
-Neat. So in my example I could have a first derivation (`d1`) that downloads the `foo.yaml` file and transforms it into a nix expression listing some sources, then a second derivation (`d2`) that loads this from the output of the first?
-
-```nix
-let d1 = mkDerivation { src = fetchurl "http://foo.com/foo.yaml"; ... };
-    d2 = mkDerivation { src = import "${d1}/inputs.nix"; ... }; in
-```
-
-and this would be perfectly valid nix code and nothing to be ashamed about? :-)
+nixpkgs is bundling two Pharo VMs and it could be that the traditional one is working while the new Spur VM is still broken. I'll dig a little more.
