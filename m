@@ -1,17 +1,25 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Derivation inputs determined by another derivation? (metaprogramming question)
-Date: Tue, 04 Apr 2017 11:38:18 +0000
-Message-ID: <24590.c291474018@nixpkgs.nixlore.dev>
-In-Reply-To: <24590@nixpkgs.nixlore.dev>
-References: <24590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Platform normalization
+Date: Tue, 04 Apr 2017 12:06:30 +0000
+Message-ID: <24610.rc109644254@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.rc109634610@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.rc109634610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24590#issuecomment-291474018
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r109644254
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukego We try to avoid it in nixpkgs because this makes determining and printing build plan impossible (Those will be built...., those will be fetched....), but that's completely okay in general!
+> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+> @@ -46,6 +46,11 @@ rec {
+>    pkgs_x86_64_cygwin = allPackages { system = "x86_64-cygwin"; };
+>  
+>  
+> +  assertTrue = bool:
+> +    if bool
+> +    then pkgs.runCommand "evaluated-to-true" {} "true"
+> +    then pkgs.runCommand "evaluated-to-false" {} "false";
 
-EDIT: I meant complete build plan: when IFD, `readFile`-from-derivation and other functions like this are used Nix first builds all those "imported" derivations and then makes the remaining plan.
+Well, I want each commit to stand on its own so that should be correct from the start!
