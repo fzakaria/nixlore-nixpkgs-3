@@ -1,50 +1,39 @@
-From: "ag91" <ag91@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [nix Mac OS X Sierra 10.12.4] mu-0.9.18 cannot install due to pmccabe-2.6 error
-Date: Tue, 04 Apr 2017 20:38:32 +0000
-Message-ID: <24636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gcc: include dylibs for darwin build
+Date: Tue, 04 Apr 2017 20:46:54 +0000
+Message-ID: <24637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24636
-X-GitHub-Login: ag91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24637
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Hello,
+*WIP:* libgfortran is currently not found correctly when using the wrapper, but csdp etc does work when using `gfortran.cc.lib` directly.
 
-Huge thanks for contributing to nix! I am trying to use this great package manager with a Mac, and I am having some issues trying to install my favourite email client. 
+Fixes https://github.com/NixOS/nixpkgs/issues/24197
 
-### Steps to reproduce
+/cc @copumpkin @vcunat 
 
-When I try to install mu with nix-env -I mu, I get the following error:
-```
-installing ‘mu-0.9.18’
-error: Package ‘pmccabe-2.6’ in ‘/nix/store/p95wisxzddaqm41921jg1x9imwfai5jv-nixpkgs-17.09pre104948.c34db6e419/nixpkgs/pkgs/development/tools/misc/pmccabe/default.nix:25’ is not supported on ‘x86_64-darwin’, refusing to evaluate.
+###### Things done
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
-
-(use ‘--show-trace’ to show detailed location information)
-```
-
-## Technical details
-
-I checked the pmccabe derivation, and it has indeed a constraint on the platform: platforms = platforms.linux;.
-Any way this derivation can work on Mac OS X x64?
-Thanks,
-
-Andrea
-
-* System: Mac OS X Sierra 10.12.4
-* Nix version: 1.11.8
-* Nixpkgs version: 17.09pre104948.c34db6e419
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24636
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24637
+base-commit: 969849acf876bb4e40d6fc7f488757886fe84ea9
