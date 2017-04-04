@@ -1,15 +1,15 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.4 -> 0.9.5
-Date: Tue, 04 Apr 2017 19:47:05 +0000
-Message-ID: <24131.c291611465@nixpkgs.nixlore.dev>
-In-Reply-To: <24131@nixpkgs.nixlore.dev>
-References: <24131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustc: 1.15.1 -> 1.16.0, cargo: 1.16.0 -> 1.17.0, bootstrap: 1.14.0 -> 1.15.1
+Date: Tue, 04 Apr 2017 22:29:11 +0000
+Message-ID: <24141.c291653856@nixpkgs.nixlore.dev>
+In-Reply-To: <24141@nixpkgs.nixlore.dev>
+References: <24141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24131#issuecomment-291611465
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24141#issuecomment-291653856
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 @FRidh @copumpkin ready_for_review
+That fixed the llvm issue, but the failing tests with `dlsym(__rustc_plugin_registrar): symbol not found` are still a problem. I've been working on some other stuff, but I should have some time to look into this now.
