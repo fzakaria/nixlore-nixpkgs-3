@@ -1,195 +1,33 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "xNWDD" <xNWDD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pool not being exported properly when using ZFS
-Date: Tue, 04 Apr 2017 19:10:09 +0000
-Message-ID: <24556.c291602001@nixpkgs.nixlore.dev>
-In-Reply-To: <24556@nixpkgs.nixlore.dev>
-References: <24556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 2.2.1 -> 2.3.1
+Date: Tue, 04 Apr 2017 19:13:28 +0000
+Message-ID: <24633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24556#issuecomment-291602001
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24633
+X-GitHub-Login: xNWDD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I mounted the nix store on arch and did a binary diff 
+###### Motivation for this change
 
-`
-cmp -l /mnt/nix/store/k9h2zrdchfq84adjqcpdbl76cjxzq12x-gen-hostid /etc/hostid
-`
-I got no output so apparently the files are the same.
+Updated gitkraken to the latest version (2.3.1)
 
-I also ran `zdb -l /dev/sda1` within arch and got the following, stand by for the same on nix:
+###### Things done
 
-```
-zdb -l /dev/sda1
---------------------------------------------
-LABEL 0
---------------------------------------------
-    version: 5000
-    name: 'vault'
-    state: 0
-    txg: 500291
-    pool_guid: 1357041183262611022
-    errata: 0
-    hostname: '(none)'
-    top_guid: 10203073494137127831
-    guid: 14736833795846691026
-    vdev_children: 2
-    vdev_tree:
-        type: 'mirror'
-        id: 0
-        guid: 10203073494137127831
-        metaslab_array: 38
-        metaslab_shift: 32
-        ashift: 12
-        asize: 480088948736
-        is_log: 0
-        create_txg: 4
-        children[0]:
-            type: 'disk'
-            id: 0
-            guid: 14736833795846691026
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
-            whole_disk: 1
-            DTL: 4433
-            create_txg: 4
-        children[1]:
-            type: 'disk'
-            id: 1
-            guid: 13496783181990707449
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
-            whole_disk: 1
-            DTL: 4432
-            create_txg: 4
-    features_for_read:
-        com.delphix:hole_birth
-        com.delphix:embedded_data
---------------------------------------------
-LABEL 1
---------------------------------------------
-    version: 5000
-    name: 'vault'
-    state: 0
-    txg: 500291
-    pool_guid: 1357041183262611022
-    errata: 0
-    hostname: '(none)'
-    top_guid: 10203073494137127831
-    guid: 14736833795846691026
-    vdev_children: 2
-    vdev_tree:
-        type: 'mirror'
-        id: 0
-        guid: 10203073494137127831
-        metaslab_array: 38
-        metaslab_shift: 32
-        ashift: 12
-        asize: 480088948736
-        is_log: 0
-        create_txg: 4
-        children[0]:
-            type: 'disk'
-            id: 0
-            guid: 14736833795846691026
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
-            whole_disk: 1
-            DTL: 4433
-            create_txg: 4
-        children[1]:
-            type: 'disk'
-            id: 1
-            guid: 13496783181990707449
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
-            whole_disk: 1
-            DTL: 4432
-            create_txg: 4
-    features_for_read:
-        com.delphix:hole_birth
-        com.delphix:embedded_data
---------------------------------------------
-LABEL 2
---------------------------------------------
-    version: 5000
-    name: 'vault'
-    state: 0
-    txg: 500291
-    pool_guid: 1357041183262611022
-    errata: 0
-    hostname: '(none)'
-    top_guid: 10203073494137127831
-    guid: 14736833795846691026
-    vdev_children: 2
-    vdev_tree:
-        type: 'mirror'
-        id: 0
-        guid: 10203073494137127831
-        metaslab_array: 38
-        metaslab_shift: 32
-        ashift: 12
-        asize: 480088948736
-        is_log: 0
-        create_txg: 4
-        children[0]:
-            type: 'disk'
-            id: 0
-            guid: 14736833795846691026
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
-            whole_disk: 1
-            DTL: 4433
-            create_txg: 4
-        children[1]:
-            type: 'disk'
-            id: 1
-            guid: 13496783181990707449
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
-            whole_disk: 1
-            DTL: 4432
-            create_txg: 4
-    features_for_read:
-        com.delphix:hole_birth
-        com.delphix:embedded_data
---------------------------------------------
-LABEL 3
---------------------------------------------
-    version: 5000
-    name: 'vault'
-    state: 0
-    txg: 500291
-    pool_guid: 1357041183262611022
-    errata: 0
-    hostname: '(none)'
-    top_guid: 10203073494137127831
-    guid: 14736833795846691026
-    vdev_children: 2
-    vdev_tree:
-        type: 'mirror'
-        id: 0
-        guid: 10203073494137127831
-        metaslab_array: 38
-        metaslab_shift: 32
-        ashift: 12
-        asize: 480088948736
-        is_log: 0
-        create_txg: 4
-        children[0]:
-            type: 'disk'
-            id: 0
-            guid: 14736833795846691026
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_152271401093-part1'
-            whole_disk: 1
-            DTL: 4433
-            create_txg: 4
-        children[1]:
-            type: 'disk'
-            id: 1
-            guid: 13496783181990707449
-            path: '/dev/disk/by-id/ata-SanDisk_SDSSDXPS480G_154501401266-part1'
-            whole_disk: 1
-            DTL: 4432
-            create_txg: 4
-    features_for_read:
-        com.delphix:hole_birth
-        com.delphix:embedded_data
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24633
+base-commit: 3f023c8989ffea5c378e251c176571ef6481af4b
