@@ -1,29 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: remove broken tests
-Date: Tue, 04 Apr 2017 07:43:06 +0000
-Message-ID: <24609.c291420588@nixpkgs.nixlore.dev>
-In-Reply-To: <24609@nixpkgs.nixlore.dev>
-References: <24609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmtp: fix the `Using the 'memory' GSettings backend` issue.
+Date: Tue, 04 Apr 2017 07:47:55 +0000
+Message-ID: <24602.c291421544@nixpkgs.nixlore.dev>
+In-Reply-To: <24602@nixpkgs.nixlore.dev>
+References: <24602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24609#issuecomment-291420588
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24602#issuecomment-291421544
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's related to sandboxing. The vsphere tests assume that there is a /tmp
-available and the other one networking.
-
-On Tue, 4 Apr 2017, 04:08 Daniel Peebles, <notifications@github.com> wrote:
-
-> Any idea why they're broken? Does upstream know?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/24609#issuecomment-291381648>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAAMsKXwA6HJqfimSvE5ttHmQn9HWyq_ks5rsbRCgaJpZM4MyL88>
-> .
->
+I was going to sleep and didn't notice that it _already_ uses `wrapGAppsHook`, sorry. We have recently made it so `wrapGAppsHook` automatically adds `dconf` as necessary; have you seen if the latest channel works for you?
