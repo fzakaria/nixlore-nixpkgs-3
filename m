@@ -1,15 +1,15 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 17.03.0 -> 17.03.1
-Date: Tue, 04 Apr 2017 12:09:31 +0000
-Message-ID: <24619.c291480434@nixpkgs.nixlore.dev>
-In-Reply-To: <24619@nixpkgs.nixlore.dev>
-References: <24619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Platform normalization
+Date: Tue, 04 Apr 2017 12:21:26 +0000
+Message-ID: <24610.c291482816@nixpkgs.nixlore.dev>
+In-Reply-To: <24610@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24619#issuecomment-291480434
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#issuecomment-291482816
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus should it be `docker` and `docker-edge` instead ? (so you choose to get the edge version, by default you would follow stable)
+Just quickly glanced through this, why are we using the module system type system here? This seems like a really complex change and it's not clear to me why we're doing it this way.
