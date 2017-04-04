@@ -1,124 +1,96 @@
 From: "Michal Rus" <m@michalrus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqlint: init at 0.1.4
-Date: Tue, 04 Apr 2017 18:01:57 +0000
-Message-ID: <24631.patch.6e0c4e09f337@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libpg_query: init at 9.5-1.4.2
+Date: Tue, 04 Apr 2017 18:01:58 +0000
+Message-ID: <24631.patch.e5ebdba49cce@nixpkgs.nixlore.dev>
 In-Reply-To: <24631@nixpkgs.nixlore.dev>
 References: <24631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24631/commits/6e0c4e09f337ca07de64333cff87824eaa27f405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24631/commits/e5ebdba49cce470bb1eb5ac49ec2bc21cff896af
 X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/sqlint/Gemfile      |  2 ++
- pkgs/development/tools/sqlint/Gemfile.lock | 17 ++++++++++++++
- pkgs/development/tools/sqlint/default.nix  | 16 +++++++++++++
- pkgs/development/tools/sqlint/gemset.nix   | 26 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 5 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/tools/sqlint/Gemfile
- create mode 100644 pkgs/development/tools/sqlint/Gemfile.lock
- create mode 100644 pkgs/development/tools/sqlint/default.nix
- create mode 100644 pkgs/development/tools/sqlint/gemset.nix
+ .../libraries/libpg_query/default.nix         | 30 +++++++++++++++++++
+ .../ruby-modules/gem-config/default.nix       |  8 ++++-
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 39 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/libraries/libpg_query/default.nix
 
-diff --git a/pkgs/development/tools/sqlint/Gemfile b/pkgs/development/tools/sqlint/Gemfile
+diff --git a/pkgs/development/libraries/libpg_query/default.nix b/pkgs/development/libraries/libpg_query/default.nix
 new file mode 100644
-index 000000000000..7f045baeaa01
+index 000000000000..b0f334301352
 --- /dev/null
-+++ b/pkgs/development/tools/sqlint/Gemfile
-@@ -0,0 +1,2 @@
-+source 'https://rubygems.org'
-+gem 'sqlint'
-diff --git a/pkgs/development/tools/sqlint/Gemfile.lock b/pkgs/development/tools/sqlint/Gemfile.lock
-new file mode 100644
-index 000000000000..7f7a9042ff7c
---- /dev/null
-+++ b/pkgs/development/tools/sqlint/Gemfile.lock
-@@ -0,0 +1,17 @@
-+GEM
-+  remote: https://rubygems.org/
-+  specs:
-+    json (1.8.6)
-+    pg_query (0.9.2)
-+      json (~> 1.8)
-+    sqlint (0.1.4)
-+      pg_query (~> 0.9.1)
++++ b/pkgs/development/libraries/libpg_query/default.nix
+@@ -0,0 +1,30 @@
++{ fetchFromGitHub, stdenv }:
 +
-+PLATFORMS
-+  ruby
++stdenv.mkDerivation rec {
++  name = "libpg_query-${version}";
++  version = "9.5-1.4.2";
 +
-+DEPENDENCIES
-+  sqlint
++  src = fetchFromGitHub {
++    owner  = "lfittl";
++    repo   = "libpg_query";
++    rev    = version;
++    sha256 = "0jd6c2ykfm1a32my4a6lqlvsk8flxjh2ma3rp1fxrzygzyinz4l3";
++  };
 +
-+BUNDLED WITH
-+   1.14.4
-diff --git a/pkgs/development/tools/sqlint/default.nix b/pkgs/development/tools/sqlint/default.nix
-new file mode 100644
-index 000000000000..206a01b97f02
---- /dev/null
-+++ b/pkgs/development/tools/sqlint/default.nix
-@@ -0,0 +1,16 @@
-+{ lib, bundlerEnv, ruby }:
++  installPhase = ''
++    mkdir -p $out/lib $out/include
++    cp libpg_query.a $out/lib
++    cp pg_query.h $out/include
++  '';
 +
-+bundlerEnv rec {
-+  name = "sqlint-${version}";
-+  version = (import ./gemset.nix).sqlint.version;
-+
-+  inherit ruby;
-+  gemdir = ./.;
-+
-+  meta = with lib; {
-+    description = "Simple SQL linter";
-+    homepage    = https://github.com/purcell/sqlint;
-+    license     = licenses.mit;
-+    platforms   = ruby.meta.platforms;
++  meta = {
++    homepage = https://github.com/lfittl/libpg_query;
++    description = "C library for accessing the PostgreSQL parser outside of the server environment";
++    longDescription = ''
++      This library uses the actual PostgreSQL server source to parse
++      SQL queries and return the internal PostgreSQL parse tree.
++    '';
++    license = stdenv.lib.licenses.bsd3;
++    platforms = stdenv.lib.platforms.unix;
 +  };
 +}
-diff --git a/pkgs/development/tools/sqlint/gemset.nix b/pkgs/development/tools/sqlint/gemset.nix
-new file mode 100644
-index 000000000000..cbf098082500
---- /dev/null
-+++ b/pkgs/development/tools/sqlint/gemset.nix
-@@ -0,0 +1,26 @@
-+{
-+  json = {
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0qmj7fypgb9vag723w1a49qihxrcf5shzars106ynw2zk352gbv5";
-+      type = "gem";
-+    };
-+    version = "1.8.6";
+diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+index 02fe9f50558e..7642fe265fe8 100644
+--- a/pkgs/development/ruby-modules/gem-config/default.nix
++++ b/pkgs/development/ruby-modules/gem-config/default.nix
+@@ -18,7 +18,7 @@
+ # (to make gems behave if necessary).
+ 
+ { lib, fetchurl, writeScript, ruby, kerberos, libxml2, libxslt, python, stdenv, which
+-, libiconv, postgresql, v8_3_16_14, clang, sqlite, zlib, imagemagick
++, libiconv, postgresql, libpg_query, v8_3_16_14, clang, sqlite, zlib, imagemagick
+ , pkgconfig , ncurses, xapian_1_2_22, gpgme, utillinux, fetchpatch, tzdata, icu, libffi
+ , cmake, libssh2, openssl, mysql, darwin, git, perl, gecode_3, curl
+ , libmsgpack, qt48, libsodium, snappy, libossp_uuid, lxc
+@@ -129,6 +129,12 @@ in
+     ];
+   };
+ 
++  pg_query = attrs: {
++    postPatch = ''
++      ln -s ${libpg_query}/lib ${libpg_query.name}
++    '';
 +  };
-+  pg_query = {
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "1mfpbda10scs5sidcc4wvs4k9mn8mjvr0cd3vanbzgvjmh0da7bc";
-+      type = "gem";
-+    };
-+    version = "0.9.2";
-+  };
-+  sqlint = {
-+    source = {
-+      remotes = ["https://rubygems.org"];
-+      sha256 = "0p9sm2r8jcgk88cgacwxgnxpv4bx4145ill99v0khd2wybvgcwzm";
-+      type = "gem";
-+    };
-+    version = "0.1.4";
-+  };
-+}
++
+   puma = attrs: {
+     buildInputs = [ openssl ];
+   };
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f1287a35767..2a9c07f9d7c8 100644
+index 2a9c07f9d7c8..8fa5bd89cbfc 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9808,6 +9808,8 @@ with pkgs;
+@@ -8685,6 +8685,8 @@ with pkgs;
  
-   stxxl = callPackage ../development/libraries/stxxl { parallel = true; };
+   libpgf = callPackage ../development/libraries/libpgf { };
  
-+  sqlint = callPackage ../development/tools/sqlint { };
++  libpg_query = callPackage ../development/libraries/libpg_query { };
 +
-   sqlite = lowPrio (callPackage ../development/libraries/sqlite { });
- 
-   sqlite3_analyzer = lowPrio (callPackage ../development/libraries/sqlite/sqlite3_analyzer.nix { });
+   libpng = callPackage ../development/libraries/libpng { };
+   libpng_apng = libpng.override { apngSupport = true; };
+   libpng12 = callPackage ../development/libraries/libpng/12.nix { };
