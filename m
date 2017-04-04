@@ -1,37 +1,46 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] networkmanager: 1.4.4 -> 1.6.4
-Date: Tue, 04 Apr 2017 15:05:20 +0000
-Message-ID: <24625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libproxy: fix compilation
+Date: Tue, 04 Apr 2017 15:05:21 +0000
+Message-ID: <24625.patch.43c0530ca601@nixpkgs.nixlore.dev>
+In-Reply-To: <24625@nixpkgs.nixlore.dev>
+References: <24625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24625/commits/43c0530ca6017dea25e0676cbcf4059dbb7e5d08
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://cgit.freedesktop.org/NetworkManager/NetworkManager/tree/NEWS?h=1.6.2
-
-fixes https://github.com/NixOS/nixpkgs/issues/24564
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+also use webkit backend (webkitgtk is also a more common gnome/gtk)
+Changelog: https://cgit.freedesktop.org/NetworkManager/NetworkManager/tree/NEWS?h=1.6.2
 ---
+ pkgs/development/libraries/libproxy/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24625
-base-commit: 9fc14f23b8cc5a4868bb3f78630f0aeb453883ff
+diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+index 97929d29b377..163357a0c0f8 100644
+--- a/pkgs/development/libraries/libproxy/default.nix
++++ b/pkgs/development/libraries/libproxy/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, fetchFromGitHub, pkgconfig, cmake
+-, dbus, networkmanager, spidermonkey_1_8_5 }:
++, dbus, networkmanager, webkitgtk214x, pcre, python2 }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libproxy-${version}";
+@@ -16,7 +16,13 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig cmake ];
+ 
+-  buildInputs = [ dbus networkmanager spidermonkey_1_8_5 ];
++  buildInputs = [ dbus networkmanager webkitgtk214x pcre ];
++
++  cmakeFlags = [
++    "-DWITH_WEBKIT3=ON"
++    "-DWITH_MOZJS=OFF"
++    "-DPYTHON_SITEPKG_DIR=$(out)/${python2.sitePackages}"
++  ];
+ 
+   meta = with stdenv.lib; {
+     platforms = platforms.linux;
