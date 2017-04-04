@@ -1,26 +1,37 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 45.8.0 -> 52.0
-Date: Tue, 04 Apr 2017 14:50:23 +0000
-Message-ID: <24623.rc109684364@nixpkgs.nixlore.dev>
-In-Reply-To: <24623.patch.ae7b33d21f2e@nixpkgs.nixlore.dev>
-References: <24623@nixpkgs.nixlore.dev> <24623.patch.ae7b33d21f2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] networkmanager: 1.4.4 -> 1.6.4
+Date: Tue, 04 Apr 2017 15:05:20 +0000
+Message-ID: <24625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24623#discussion_r109684364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24625
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-> @@ -146,6 +151,11 @@ stdenv.mkDerivation {
->        GenericName=Mail Reader
->        Categories=Application;Network;
->        EOF
-> +
-> +      wrapProgram "$out/bin/thunderbird" \
-> +        --argv0 "$out/bin/.thunderbird-wrapped" \
-> +        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:" \
-> +        --suffix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
+###### Motivation for this change
 
-I suppose `wrapGAppsHook` can be also used here, right @abbradar?
+https://cgit.freedesktop.org/NetworkManager/NetworkManager/tree/NEWS?h=1.6.2
+
+fixes https://github.com/NixOS/nixpkgs/issues/24564
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24625
+base-commit: 9fc14f23b8cc5a4868bb3f78630f0aeb453883ff
