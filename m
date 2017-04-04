@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Platform normalization
-Date: Tue, 04 Apr 2017 16:51:59 +0000
-Message-ID: <24610.c291562547@nixpkgs.nixlore.dev>
-In-Reply-To: <24610@nixpkgs.nixlore.dev>
-References: <24610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add BAP to nixpkgs
+Date: Tue, 04 Apr 2017 17:21:03 +0000
+Message-ID: <24586.c291570823@nixpkgs.nixlore.dev>
+In-Reply-To: <24586@nixpkgs.nixlore.dev>
+References: <24586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#issuecomment-291562547
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586#issuecomment-291570823
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok fixed the module tests (mistake in 2nd commit). Removing the "WIP" as this thing is no longer obviously broken, but it needs more review for style / objectives before merging.
+I reincorporated your changes (other than the `postInstall`, which breaks the installation) into the PR. (This version [passes](https://https://hydra.maurer.codes/build/17) tests.)
