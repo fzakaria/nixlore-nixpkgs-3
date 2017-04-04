@@ -1,17 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "maurer" <maurer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Platform normalization
-Date: Tue, 04 Apr 2017 16:33:01 +0000
-Message-ID: <24610.c291557021@nixpkgs.nixlore.dev>
-In-Reply-To: <24610@nixpkgs.nixlore.dev>
-References: <24610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add BAP to nixpkgs
+Date: Tue, 04 Apr 2017 16:39:58 +0000
+Message-ID: <24586.c291559028@nixpkgs.nixlore.dev>
+In-Reply-To: <24586@nixpkgs.nixlore.dev>
+References: <24586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#issuecomment-291557021
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24586#issuecomment-291559028
+X-GitHub-Login: maurer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Well, on some level, I used it because the code that already existed by @nbp and wanting to learn more about it :).
-
-But, assuming we indeed do want to have a white list of known components rather than plain strings, I don't actually think this could be simplified much.
+@Mic92 Your changes to bap break its [correctness](https://hydra.maurer.codes/build/12/nixlog/1)
+I can fix the indentation if you want, but those environment variables need to be set during `make install` or it does the wrong thing.
