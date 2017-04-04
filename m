@@ -1,22 +1,27 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: include dylibs for darwin build
-Date: Tue, 04 Apr 2017 21:19:56 +0000
-Message-ID: <24637.rc109780242@nixpkgs.nixlore.dev>
-In-Reply-To: <24637.patch.9896cf102896@nixpkgs.nixlore.dev>
-References: <24637@nixpkgs.nixlore.dev> <24637.patch.9896cf102896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtools: fix build on darwin
+Date: Tue, 04 Apr 2017 22:34:15 +0000
+Message-ID: <24559.rc109794284@nixpkgs.nixlore.dev>
+In-Reply-To: <24559.rc109770382@nixpkgs.nixlore.dev>
+References: <24559@nixpkgs.nixlore.dev> <24559.rc109770382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24637#discussion_r109780242
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24559#discussion_r109794284
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/builder.sh b/pkgs/development/compilers/gcc/builder.sh
-> @@ -251,6 +253,16 @@ postInstall() {
->          done
->      fi
+> diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
+> @@ -8,6 +8,13 @@ stdenv.mkDerivation rec {
+> [...]
+> +  patches = stdenv.lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
+> +
+> +  # fails to find X on darwin
+> +  configureFlags = stdenv.lib.optional stdenv.isDarwin "--without-x";
+> +
+>    doCheck = true;
 >  
-> +    if type "install_name_tool"; then
+>    meta = {
 
-Is this still necessary if you get the install name right the first time above?
+thanks, added
