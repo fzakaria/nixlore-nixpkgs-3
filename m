@@ -1,18 +1,18 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pool not being exported properly when using ZFS
-Date: Tue, 04 Apr 2017 18:23:15 +0000
-Message-ID: <24556.c291588916@nixpkgs.nixlore.dev>
-In-Reply-To: <24556@nixpkgs.nixlore.dev>
-References: <24556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 17.03.0 -> 17.03.1
+Date: Tue, 04 Apr 2017 18:29:30 +0000
+Message-ID: <24619.c291590793@nixpkgs.nixlore.dev>
+In-Reply-To: <24619@nixpkgs.nixlore.dev>
+References: <24619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24556#issuecomment-291588916
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24619#issuecomment-291590793
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@johnramsden I'm not exactly an Arch Linux expert, but according to [1]... yes, I believe that should work! The difference being that you are creating `/etc/hostid` yourself (by copying the value from NixOS), instead of calling `sethostid()` in a C program, like they suggest in the guide (of course, that wouldn't work in your case, because the hostid must be equal to the one you set in your NixOS configuration).
-Presumably, `mkinitcpio -p linux` will then copy the `/etc/hostid` file into the initramfs, so you should be good to go after that.
+@NeQuissimus sounds good to me then 👼 👍 
+We could open a `WIP` PR for 17.04 (I can do it if you want) quickly even though it's still RC and remove WIP when it's GA 😛 
 
-[1] https://wiki.archlinux.org/index.php/Installing_Arch_Linux_on_ZFS#After_the_first_boot
+Anyway, LGTM 👍 🦁 on this !
