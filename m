@@ -1,31 +1,23 @@
-From: "Dmitry Marakasov" <amdmi3@amdmi3.ru>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix schema, maintainers are usually an array
-Date: Tue, 04 Apr 2017 15:37:49 +0000
-Message-ID: <24629.patch.ac6ed1ee28e1@nixpkgs.nixlore.dev>
-In-Reply-To: <24629@nixpkgs.nixlore.dev>
-References: <24629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/searx: fix configFile type
+Date: Tue, 04 Apr 2017 15:44:33 +0000
+Message-ID: <24626.c291541650@nixpkgs.nixlore.dev>
+In-Reply-To: <24626@nixpkgs.nixlore.dev>
+References: <24626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24629/commits/ac6ed1ee28e12fbe3ce1888fac96906582c92975
-X-GitHub-Login: AMDmi3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24626#issuecomment-291541650
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/flam3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@Mic92 Doesn’t look like it
 
-diff --git a/pkgs/tools/graphics/flam3/default.nix b/pkgs/tools/graphics/flam3/default.nix
-index f4e0faffb0e1..e3c9cbf2e69f 100644
---- a/pkgs/tools/graphics/flam3/default.nix
-+++ b/pkgs/tools/graphics/flam3/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Cosmic recursive fractal flames";
-     homepage = http://flam3.com/;
--    maintainers = maintainers.nand0p;
-+    maintainers = [ maintainers.nand0p ];
-     platforms = platforms.linux;
-     license = licenses.cc-by-nc-sa-20;
-   };
+```
+> git branch --contains 540163e4a43f6e4b3bd509d148eedd2e01f8024c -a
+  remotes/remote/master
+  remotes/remote/python-wip
+  remotes/remote/qknight-overrideAttrs
+  remotes/remote/staging
+```
