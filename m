@@ -1,39 +1,19 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalafmt: 0.6.6 -> 0.6.7
-Date: Wed, 05 Apr 2017 18:48:01 +0000
-Message-ID: <24655.patch.471626e6fba8@nixpkgs.nixlore.dev>
-In-Reply-To: <24655@nixpkgs.nixlore.dev>
-References: <24655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] albert: 0.10.0 -> 0.10.2
+Date: Wed, 05 Apr 2017 18:48:17 +0000
+Message-ID: <24630.r31137205@nixpkgs.nixlore.dev>
+In-Reply-To: <24630@nixpkgs.nixlore.dev>
+References: <24630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24655/commits/471626e6fba855dae35df7b79787a0da04d408b8
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24630#pullrequestreview-31137205
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates scalafmt to 0.6.7
----
- pkgs/development/tools/scalafmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
-index 2c763072c294..b0d02cb8233a 100644
---- a/pkgs/development/tools/scalafmt/default.nix
-+++ b/pkgs/development/tools/scalafmt/default.nix
-@@ -1,13 +1,13 @@
- { stdenv, fetchurl, unzip, jre }:
- 
- stdenv.mkDerivation rec {
--  version = "0.6.6";
-+  version = "0.6.7";
-   baseName = "scalafmt";
-   name = "${baseName}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/scalameta/scalafmt/releases/download/v${version}/${baseName}.tar.gz";
--    sha256 = "143g288m6xr93pavbym2y6f8gvihsf53fnzjra6ln1s39n9h205n";
-+    sha256 = "122x4a5x8024s7qqqs7vx8kz1x18q2l6alcvpzvsqkc304ybhfmh";
-   };
- 
-   unpackPhase = "tar xvzf $src";
+Passed nox-review on NixOS with sandboxing enabled.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
