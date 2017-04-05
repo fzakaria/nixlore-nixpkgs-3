@@ -1,35 +1,38 @@
-From: "elasticdog" <elasticdog@users.noreply.github.com>
+From: "Aaron Bull Schaefer" <aaron@elasticdog.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] transcrypt: 1.0.1 -> 1.0.2
-Date: Wed, 05 Apr 2017 18:49:06 +0000
-Message-ID: <24656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] transcrypt: 1.0.1 -> 1.0.2
+Date: Wed, 05 Apr 2017 18:49:07 +0000
+Message-ID: <24656.patch.55d1237c6bae@nixpkgs.nixlore.dev>
+In-Reply-To: <24656@nixpkgs.nixlore.dev>
+References: <24656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24656/commits/55d1237c6bae4e7a32805f2bcf8c723475a0b282
 X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump to the latest upstream release version.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-and-tools/transcrypt/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24656
-base-commit: 8716698903508589042a3c941b729b4fa5e97d87
+diff --git a/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix b/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
+index 36d81ae9c441..6238cf9c9754 100644
+--- a/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/transcrypt/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "transcrypt-${version}";
+-  version = "1.0.1";
++  version = "1.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "elasticdog";
+     repo = "transcrypt";
+     rev = "v${version}";
+-    sha256 = "12n8714my9i93lysqa3dj1z5xgi10iv5y1mnsqki9zn5av3lgqkq";
++    sha256 = "05q0rgcsphrkavmcsm3qghsl1pkgshvhdf6zpwkn1qcj288h8gkc";
+   };
+ 
+   buildInputs = [ git makeWrapper openssl ];
