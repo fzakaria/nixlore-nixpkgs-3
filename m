@@ -1,46 +1,34 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nano: 2.7.5 -> 2.8.0
-Date: Wed, 05 Apr 2017 01:05:26 +0000
-Message-ID: <24640.patch.b4b95c668620@nixpkgs.nixlore.dev>
-In-Reply-To: <24640@nixpkgs.nixlore.dev>
-References: <24640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker-distribution: 2.5.1 -> 2.6.0
+Date: Wed, 05 Apr 2017 01:05:41 +0000
+Message-ID: <24641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24640/commits/b4b95c6686205c9589c160616a0adbf7fb81fb4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24641
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/nano/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index b1f581dc8417..3d089c1cec19 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -20,18 +20,18 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "nano-${version}";
--  version = "2.7.5";
--  
-+  version = "2.8.0";
-+
-   src = fetchurl {
-     url = "mirror://gnu/nano/${name}.tar.xz";
--    sha256 = "1r37gqx7hppqbgsbclchiis8wzzpb9srm3q3dlvlii2gpkk28kd6";
-+    sha256 = "1hjxr0kgq3q1fcns9y4lj0dbhjf33j3pa2wayrb3p3c8v3sbrh8m";
-   };
- 
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
-   buildInputs = [ ncurses ];
--  
-+
-   outputs = [ "out" "info" ];
--  
-+
-   configureFlags = ''
-     --sysconfdir=/etc
-     ${optionalString (!enableNls) "--disable-nls"}
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24641
+base-commit: 2aeafc16c851c499dbc250f0fde72e082875d1c2
