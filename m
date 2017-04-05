@@ -1,15 +1,35 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "elasticdog" <elasticdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] albert: 0.10.0 -> 0.10.2
-Date: Wed, 05 Apr 2017 18:48:21 +0000
-Message-ID: <24630.merged.1491418101@nixpkgs.nixlore.dev>
-In-Reply-To: <24630@nixpkgs.nixlore.dev>
-References: <24630@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] transcrypt: 1.0.1 -> 1.0.2
+Date: Wed, 05 Apr 2017 18:49:06 +0000
+Message-ID: <24656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24630
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24656
+X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8716698903508589042a3c941b729b4fa5e97d87.
+###### Motivation for this change
+
+Bump to the latest upstream release version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24656
+base-commit: 8716698903508589042a3c941b729b4fa5e97d87
