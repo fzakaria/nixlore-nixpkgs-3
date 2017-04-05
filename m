@@ -1,34 +1,60 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Linker errors when using base32-bytestring and bits-extras haskell packages on 17.03?
-Date: Wed, 05 Apr 2017 17:55:55 +0000
-Message-ID: <24647.c291943709@nixpkgs.nixlore.dev>
-In-Reply-To: <24647@nixpkgs.nixlore.dev>
-References: <24647@nixpkgs.nixlore.dev>
+Subject: Cannot run xpra using Xdummy in parallel with desktop X environment
+Date: Wed, 05 Apr 2017 18:01:35 +0000
+Message-ID: <24652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24647#issuecomment-291943709
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24652
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As, at least to my limited understanding, this is related to gcc's intrinsics I tried creating a haskell package set that would use a different gcc version. For 4.9 that attempt yielded:
+## Issue description
 
-```
-[1 of 1] Compiling Main             ( src/Main.hs, dist/build/otp-auth/otp-auth-tmp/Main.o )
-Linking dist/build/otp-auth/otp-auth ...
-/nix/store/zvmzav054zjz46wr7wi3gb9ll0zqc1w7-base32-bytestring-0.2.1.0/lib/ghc-8.0.1/base32-bytestring-0.2.1.0/libHSbase32-bytestring-0.2.1.0-3EHiASbWOSL28I6mxbBwBg.a(Internal__34.o):(.text+0x240): undefined reference to `bswap64'
-/nix/store/zvmzav054zjz46wr7wi3gb9ll0zqc1w7-base32-bytestring-0.2.1.0/lib/ghc-8.0.1/base32-bytestring-0.2.1.0/libHSbase32-bytestring-0.2.1.0-3EHiASbWOSL28I6mxbBwBg.a(Internal__34.o):(.text+0x38b): undefined reference to `bswap32'
-collect2: error: ld returned 1 exit status
-`cc' failed in phase `Linker'. (Exit code: 1)
-```
+My use case:
+I have a desktop X environment that I am happy with (slim autologin + xmonad). I am also on remote systems (e.g. laptop), and want to be able to share certain program instances between the two at times. For example, a web browser or LibreOffice session, graphical IRC client, etc. - basically anything that does not use 3D acceleration or video playback.
 
-and for 4.8 and 4.5:
-
+I want to be able to SSH into the server or open a terminal, and do the following:
 ```
-Setup: Missing dependency on a foreign library:
-* Missing C library: gcc_s
+$ xpra start :10
+$ DISPLAY=:10 ${CMD} & disown
 ```
+This sets up an application that I'm interested in using.
 
-during cabal configure stage :-(.
-In the end I modified my code to use a different library so not sure if this is worth keeping open.
+I can then connect to the xpra server to use the applications via one of the following commands:
+```
+$ xpra attach ssh:<hostname>:10 # remote access
+$ xpra attach :10 # local access
+```
+Yes, it would be nice to auto-start some of this, but that's relatively straightforward to  implement.
+
+The problem:
+* I can add `xpra` to `environment.systemPackages`; this installs fine.
+* If the server command is overridden to use the Xvfb variant provided in the config file, this works.
+* It **does not** work on NixOS with `xpra_Xdummy`. The logs indicate that it cannot find the `dummy` driver.
+
+@offlinehacker mentioned the xpra.nix module in this context on #24644. This functionality is something I hadn't noticed before, but If I'm following correctly, I can't have a machine host both a desktop X environment and xpra while using the Xorg server.
+
+Specifically, xpra is set up as a displayManager, and if I understand correctly, only one displayManager can be enabled on a NixOS system.
+
+There are actually multple use cases for xpra: It is effectively a combination of display manager and window manager, in that it can provide forwarding for entire desktops (display manager case) or for applications (window manager case).
+
+### Steps to reproduce
+I have `services.xserver.displayManager.slim.enable=true` in my configuration.nix.
+
+If I add `services.xserver.displayManager.xpra.enable=true` without disabling slim, I get the following error on rebuild attempts:
+```
+error: The unique option `services.xserver.displayManager.job.execCmd' is defined multiple times, in `.../nixpkgs/nixos/modules/services/x11/display-managers/xpra.nix' and `.../nixpkgs/nixos/modules/services/x11/display-managers/slim.nix'.
+(use ‘--show-trace’ to show detailed location information)
+```
+Disabling slim is not an acceptable solution as I need the desktop X environment...
+
+## Technical details
+
+* System: 17.09.git.6b5e5de (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.09.git.6b5e5de0ef"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24652
