@@ -1,15 +1,19 @@
 From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 0.6.6 -> 0.6.7
-Date: Wed, 05 Apr 2017 18:51:03 +0000
-Message-ID: <24655.merged.1491418263@nixpkgs.nixlore.dev>
-In-Reply-To: <24655@nixpkgs.nixlore.dev>
-References: <24655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-distribution: 2.5.1 -> 2.6.0
+Date: Wed, 05 Apr 2017 18:51:46 +0000
+Message-ID: <24641.r31138128@nixpkgs.nixlore.dev>
+In-Reply-To: <24641@nixpkgs.nixlore.dev>
+References: <24641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24641#pullrequestreview-31138128
 X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2555ad6ce3966ac7cdc42495368cde76a6e3554.
+Approved.
+
+Passed nox-review on NixOS with sandboxing enabled.
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
