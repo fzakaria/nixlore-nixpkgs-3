@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Stage-2 cleanup
-Date: Wed, 05 Apr 2017 19:42:46 +0000
-Message-ID: <24645.rc110009776@nixpkgs.nixlore.dev>
-In-Reply-To: <24645.patch.62c79a1de8e5@nixpkgs.nixlore.dev>
-References: <24645@nixpkgs.nixlore.dev> <24645.patch.62c79a1de8e5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/modules/tasks/filesystems.nix: Skip bindfs FS check
+Date: Wed, 05 Apr 2017 20:13:38 +0000
+Message-ID: <24657.r31157461@nixpkgs.nixlore.dev>
+In-Reply-To: <24657@nixpkgs.nixlore.dev>
+References: <24657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24645#discussion_r110009776
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24657#pullrequestreview-31157461
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-> @@ -61,45 +61,27 @@ echo "booting system configuration $systemConfig" > /dev/kmsg
-> [...]
-> -mkdir -m 0700 -p /root
-> -chmod 0700 /root
-> -mkdir -m 0755 -p /bin # for the /bin/sh symlink
-> -mkdir -m 0755 -p /home
-> -mkdir -m 0755 -p /etc/nixos
-> +mkdir -m 0755 -p /var{,log,lib,db} /nix/var /etc/nixos/ \
-> +    /run/lock /home /bin # for the /bin/sh symlink
-> +install -m 0700 -d /root
+Changes requested.
 
-fixed.
+Could you add a description on what this PR fixes to the commit message, please?
