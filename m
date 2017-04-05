@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: 0.11 -> 0.12.2
-Date: Wed, 05 Apr 2017 12:18:21 +0000
-Message-ID: <24639.c291843601@nixpkgs.nixlore.dev>
-In-Reply-To: <24639@nixpkgs.nixlore.dev>
-References: <24639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 2.2.1 -> 2.3.1
+Date: Wed, 05 Apr 2017 12:25:04 +0000
+Message-ID: <24633.merged.1491395104@nixpkgs.nixlore.dev>
+In-Reply-To: <24633@nixpkgs.nixlore.dev>
+References: <24633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24639#issuecomment-291843601
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24633
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should do the trick...
+Merged into master as 8cca37e58c1e89838ce7cd83d16edb0f6dbcd37a.
