@@ -1,35 +1,79 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fvwm module: init; now fvwm can be used as an xserver.windowManager
-Date: Wed, 05 Apr 2017 15:15:08 +0000
-Message-ID: <24651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fvwm module: init; now fvwm can be used as an xserver.windowManager
+Date: Wed, 05 Apr 2017 15:15:09 +0000
+Message-ID: <24651.patch.7a38b0858fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <24651@nixpkgs.nixlore.dev>
+References: <24651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24651/commits/7a38b0858fbed43e80f84a91da821eaaf657c5d7
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#24435.  Also I've been using fvwm as my window manager for years, but now that I understand nixos, I should really contribute it back.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../services/x11/window-managers/default.nix  |  1 +
+ .../services/x11/window-managers/fvwm.nix     | 41 +++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 nixos/modules/services/x11/window-managers/fvwm.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24651
-base-commit: 6b5e5de0ef2a040cab9af7388487b16030b877db
+diff --git a/nixos/modules/services/x11/window-managers/default.nix b/nixos/modules/services/x11/window-managers/default.nix
+index f005decfa33c..6d30fd3f4d67 100644
+--- a/nixos/modules/services/x11/window-managers/default.nix
++++ b/nixos/modules/services/x11/window-managers/default.nix
+@@ -14,6 +14,7 @@ in
+     ./dwm.nix
+     ./exwm.nix
+     ./fluxbox.nix
++    ./fvwm.nix
+     ./herbstluftwm.nix
+     ./i3.nix
+     ./jwm.nix
+diff --git a/nixos/modules/services/x11/window-managers/fvwm.nix b/nixos/modules/services/x11/window-managers/fvwm.nix
+new file mode 100644
+index 000000000000..9a51b9cd6602
+--- /dev/null
++++ b/nixos/modules/services/x11/window-managers/fvwm.nix
+@@ -0,0 +1,41 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.xserver.windowManager.fvwm;
++  fvwm = pkgs.fvwm.override { gestures = cfg.gestures; };
++in
++
++{
++
++  ###### interface
++
++  options = {
++    services.xserver.windowManager.fvwm = {
++      enable = mkEnableOption "Fvwm window manager";
++
++      gestures = mkOption {
++        default = false;
++        type = types.bool;
++        description = "Whether or not to enable libstroke for gesture support";
++      };
++    };
++  };
++
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++    services.xserver.windowManager.session = singleton
++      { name = "fvwm";
++        start =
++          ''
++            ${fvwm}/bin/fvwm &
++            waitPID=$!
++          '';
++      };
++
++    environment.systemPackages = [ fvwm ];
++  };
++}
