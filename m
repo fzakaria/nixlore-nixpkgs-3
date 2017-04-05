@@ -1,39 +1,34 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sway: Add xwayland build input
-Date: Wed, 05 Apr 2017 01:05:07 +0000
-Message-ID: <24639.patch.f911770acfaa@nixpkgs.nixlore.dev>
-In-Reply-To: <24639@nixpkgs.nixlore.dev>
-References: <24639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nano: 2.7.5 -> 2.8.0
+Date: Wed, 05 Apr 2017 01:05:25 +0000
+Message-ID: <24640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24639/commits/f911770acfaa6fd5a18e5236335ec7e2d3f34793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24640
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/sway/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 64899e555c7d..f392945b36dd 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchFromGitHub, pango, libinput
- , makeWrapper, cmake, pkgconfig, asciidoc, libxslt, docbook_xsl, cairo
- , wayland, wlc, libxkbcommon, pixman, fontconfig, pcre, json_c, dbus_libs, libcap
-+, xwayland
- }:
- 
- let
-@@ -18,7 +19,7 @@ in
- 
-     nativeBuildInputs = [ makeWrapper cmake pkgconfig asciidoc libxslt docbook_xsl ];
- 
--    buildInputs = [ wayland wlc libxkbcommon pixman fontconfig pcre json_c dbus_libs pango cairo libinput libcap ];
-+    buildInputs = [ wayland wlc libxkbcommon pixman fontconfig pcre json_c dbus_libs pango cairo libinput libcap xwayland ];
- 
-     patchPhase = ''
-       sed -i s@/etc/sway@$out/etc/sway@g CMakeLists.txt;
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24640
+base-commit: 2aeafc16c851c499dbc250f0fde72e082875d1c2
