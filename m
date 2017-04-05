@@ -1,15 +1,20 @@
-From: "ocharles" <ocharles@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build profiling libraries in 'haskellPackages' by default?
-Date: Wed, 05 Apr 2017 12:59:58 +0000
-Message-ID: <22340.c291853486@nixpkgs.nixlore.dev>
+Date: Wed, 05 Apr 2017 13:15:29 +0000
+Message-ID: <22340.c291857386@nixpkgs.nixlore.dev>
 In-Reply-To: <22340@nixpkgs.nixlore.dev>
 References: <22340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22340#issuecomment-291853486
-X-GitHub-Login: ocharles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22340#issuecomment-291857386
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think option 2 is really the way to go for now. The main drawback is really going to be the increased closure size. @basvandijk highlights a concern here due to the link to deployment machines being a bottleneck, but I wonder - do you compile into a static binary? At CircuitHub we have found the smallest closure is to build a statically linked executable and then strip it. In this case, I'm not sure the inflation of profiling libraries would make a difference, and they would become a development-only cost.
+@ocharles at LumiGuide I recently wrapped all our Haskell executables in [`justStaticExecutables`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/lib.nix#L83) and I was very happy with the results. For our image analysis server:
+
+* closure size went from 2490.53 MiB to 1668.72 MiB.
+* output size went from 26.70 MiB to 22.87 MiB.
+
+So I don't have a problem anymore with option 2.
