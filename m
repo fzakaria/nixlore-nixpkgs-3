@@ -1,42 +1,27 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] stage-2: shellsheck recommendations
-Date: Wed, 05 Apr 2017 07:40:49 +0000
-Message-ID: <24645.patch.62c79a1de8e5@nixpkgs.nixlore.dev>
-In-Reply-To: <24645@nixpkgs.nixlore.dev>
-References: <24645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luksroot: Wait for the header (device) to appear
+Date: Wed, 05 Apr 2017 08:19:14 +0000
+Message-ID: <24634.rc109855066@nixpkgs.nixlore.dev>
+In-Reply-To: <24634.rc109759829@nixpkgs.nixlore.dev>
+References: <24634@nixpkgs.nixlore.dev> <24634.rc109759829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24645/commits/62c79a1de8e5e65ead62816b7760e12a6804d44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24634#discussion_r109855066
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/stage-2-init.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -6,29 +6,38 @@ let
+> [...]
+> +                echo " - failure";
+> +            fi
+> +        fi
+> +    }
+> +
+> +    # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
+> +    # if on a USB drive.
+> +    wait_target "device" ${device}
 
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 2b89c888ac8f..46aed44bf10f 100644
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -6,7 +6,7 @@ export HOME=/root PATH="@path@"
- 
- 
- # Process the kernel command line.
--for o in $(cat /proc/cmdline); do
-+for o in $(</proc/cmdline); do
-     case $o in
-         boot.debugtrace)
-             # Show each command.
-@@ -107,8 +107,8 @@ fi
- 
- 
- # Use /etc/resolv.conf supplied by systemd-nspawn, if applicable.
--if [ -n "@useHostResolvConf@" -a -e /etc/resolv.conf ]; then
--    cat /etc/resolv.conf | resolvconf -m 1000 -a host
-+if [ -n "@useHostResolvConf@" ] && [ -e /etc/resolv.conf ]; then
-+    resolvconf -m 1000 -a host </etc/resolv.conf
- fi
- 
- # Log the script output to /dev/kmsg or /run/log/stage-2-init.log.
+We have a `waitDevice()` in stage-1 using udev. Is this applicable here?
