@@ -1,50 +1,33 @@
-From: "Matthias Herrmann" <matthias.mh.herrmann@googlemail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urbanterror: 4.3.1 -> 4.3.2
-Date: Wed, 05 Apr 2017 18:22:02 +0000
-Message-ID: <24654.patch.f1480038a467@nixpkgs.nixlore.dev>
-In-Reply-To: <24654@nixpkgs.nixlore.dev>
-References: <24654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luksroot: Wait for the header (device) to appear
+Date: Wed, 05 Apr 2017 18:34:53 +0000
+Message-ID: <24634.rc109994592@nixpkgs.nixlore.dev>
+In-Reply-To: <24634.rc109759829@nixpkgs.nixlore.dev>
+References: <24634@nixpkgs.nixlore.dev> <24634.rc109759829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24654/commits/f1480038a4675f467b8d977e99cf57c28e08d0a5
-X-GitHub-Login: 2chilled
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24634#discussion_r109994592
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/urbanterror/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
+> @@ -6,29 +6,38 @@ let
+> [...]
+> +                echo " - failure";
+> +            fi
+> +        fi
+> +    }
+> +
+> +    # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
+> +    # if on a USB drive.
+> +    wait_target "device" ${device}
 
-diff --git a/pkgs/games/urbanterror/default.nix b/pkgs/games/urbanterror/default.nix
-index 50b127fa9dc2..bc293a881079 100644
---- a/pkgs/games/urbanterror/default.nix
-+++ b/pkgs/games/urbanterror/default.nix
-@@ -2,21 +2,21 @@
- 
- stdenv.mkDerivation rec {
-   name = "urbanterror-${version}";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   srcs =
-     [ (fetchurl {
--         url = "http://cdn.fs1.urbanterror.info/urt/43/releases/zips/UrbanTerror431_full.zip";
--         sha256 = "1dfnyb2grf2fxxphwj7p2ff721j2l0gwrj76jzympr32sim5a6cw";
-+         url = "http://cdn.fs1.urbanterror.info/urt/43/releases/zips/UrbanTerror432_full.zip";
-+         sha256 = "192jwdyfy18cg413ysaklqc8yzmdnshljqc6dnr0xkd6dxbf3pkl";
-        })
-       (fetchurl {
--         url = "https://github.com/Barbatos/ioq3-for-UrbanTerror-4/archive/release-4.3.1.zip";
--         sha256 = "1rbiqa1ki73649np3af96cilavkgv66a0b6p0a5x26cxvpgg128k";
-+         url = "https://github.com/Barbatos/ioq3-for-UrbanTerror-4/archive/release-${version}.zip";
-+         sha256 = "0m376hdkk8vjnbdy8zakjazyag6jiw4n8zy4lxhv2ndn9mii8lcx";
-        })
-     ];
- 
-   buildInputs = [ unzip SDL mesa openal curl libXxf86vm ];
--  sourceRoot = "ioq3-for-UrbanTerror-4-release-4.3.1";
-+  sourceRoot = "ioq3-for-UrbanTerror-4-release-${version}";
- 
-   configurePhase = ''
-     echo "USE_OPENAL = 1" > Makefile.local
+Short answer: Yes (if we modify some stuff in `stage-1-init.sh`)
+
+Long answer: It's a bit more complicated... Currently the commands from `luksroot.nix` are executed before `waitDevice()` is declared, i.e. we should move the code to the top (which would probably make sense for all/most functions in there). Then I would suggest that we extend the function so that we can keep the current output and the amount of seconds to wait should probably be a parameter as well (better an optional parameter, if possible). And then we would need to think about the LVM stuff (we have `preLVMCommands` and `postDeviceCommands` (post LVM) - running `lvm vgchange -ay` as pre LVM command would destroy that separation).
+
+I thought about using `waitDevice()` but decided against it for the above reasons. Imho this commit/PR already does what it's supposed to do (imho) and improves the current situation - I hope you don't mind if I merge it :smile:.
+
+I agree that there are a lot of possible improvements for `stage-1-init.sh` but imho that should go into a separate commit/PR - actually I already thought about some (including using `waitDevice()`) but unfortunately that might have to wait for a while since I don't have enough time for that atm.
