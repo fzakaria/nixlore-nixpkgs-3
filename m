@@ -1,34 +1,76 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tensorflow: depend on cudatoolkit 8 and cudnn 5.1
-Date: Thu, 06 Apr 2017 18:56:15 +0000
-Message-ID: <24686@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tensorflow: depend on cudatoolkit 8 and cudnn 5.1
+Date: Thu, 06 Apr 2017 18:56:16 +0000
+Message-ID: <24686.patch.b659bdb557f8@nixpkgs.nixlore.dev>
+In-Reply-To: <24686@nixpkgs.nixlore.dev>
+References: <24686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24686/commits/b659bdb557f89789df000f4f1f5329d034c6668d
 X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-tensorflowWithCuda is currently broken in 17.03 as the postfixup is adding version 7.5 of CUDA to the rpath (it's a python package so it is done in the postfixup) while it attempts to use version 8.
-
-This is a cherry-pick of nessesary updates from the master branch.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md] https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tensorflow/default.nix            | 12 ++++++------
+ pkgs/top-level/python-packages.nix                   |  2 ++
+ 2 files changed, 8 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24686
-base-commit: 3603ca8ef3fa04061f6b303e652ab36c7e0633d1
+diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+index 9357ea90b405..04e820307a48 100644
+--- a/pkgs/development/python-modules/tensorflow/default.nix
++++ b/pkgs/development/python-modules/tensorflow/default.nix
+@@ -3,8 +3,8 @@
+ , buildPythonPackage
+ , isPy35, isPy27
+ , cudaSupport ? false
+-, cudatoolkit75 ? null
+-, cudnn5_cudatoolkit75 ? null
++, cudatoolkit ? null
++, cudnn ? null
+ , gcc49 ? null
+ , linuxPackages ? null
+ , numpy
+@@ -16,8 +16,8 @@
+ , zlib
+ }:
+ 
+-assert cudaSupport -> cudatoolkit75 != null
+-                   && cudnn5_cudatoolkit75 != null
++assert cudaSupport -> cudatoolkit != null
++                   && cudnn != null
+                    && gcc49 != null
+                    && linuxPackages != null;
+ 
+@@ -97,7 +97,7 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = with stdenv.lib;
+     [ numpy six protobuf3_2 swig mock ]
+-    ++ optionals cudaSupport [ cudatoolkit75 cudnn5_cudatoolkit75 gcc49 ];
++    ++ optionals cudaSupport [ cudatoolkit cudnn gcc49 ];
+ 
+   # Note that we need to run *after* the fixup phase because the
+   # libraries are loaded at runtime. If we run in preFixup then
+@@ -105,7 +105,7 @@ buildPythonPackage rec {
+   postFixup = let
+     rpath = stdenv.lib.makeLibraryPath
+       (if cudaSupport then
+-        [ gcc49.cc.lib zlib cudatoolkit75 cudnn5_cudatoolkit75
++        [ gcc49.cc.lib zlib cudatoolkit cudnn
+           linuxPackages.nvidia_x11 ]
+       else
+         [ gcc.cc.lib zlib ]
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33fc186c151b..7e7764d64554 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -31219,6 +31219,8 @@ EOF
+ 
+   tensorflowWithCuda = callPackage ../development/python-modules/tensorflow {
+     cudaSupport = true;
++    cudatoolkit = pkgs.cudatoolkit8;
++    cudnn = pkgs.cudnn51_cudatoolkit80;
+   };
+ 
+   tflearn = buildPythonPackage rec {
