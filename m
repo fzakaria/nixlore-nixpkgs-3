@@ -1,15 +1,19 @@
-From: "dhruvio" <dhruvio@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stencyl Nix package?
-Date: Thu, 06 Apr 2017 06:06:29 +0000
-Message-ID: <24487.c292077746@nixpkgs.nixlore.dev>
-In-Reply-To: <24487@nixpkgs.nixlore.dev>
-References: <24487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fsharp: init at 4.1.7
+Date: Thu, 06 Apr 2017 08:30:09 +0000
+Message-ID: <24385.c292105251@nixpkgs.nixlore.dev>
+In-Reply-To: <24385@nixpkgs.nixlore.dev>
+References: <24385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24487#issuecomment-292077746
-X-GitHub-Login: dhruvio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24385#issuecomment-292105251
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 you're right, Stencyl comes with its own java executable. However, I ran into a problem using it -- I kept getting an error `no such file or directory` with no other information. Changing to `java` fixed that problem and started Stencyl. However, trying to build a game inside Stencyl fails due to a similar error when running the bundled `haxe` and `haxelib` executables: `no such file or folder` with no further information. I'm not sure how to move forward -- `callPackage_i686` doesn't affect the outcome either. Any thoughts?
+This breaks F*, at least on darwin; the logs ends with:
+```
+cp: cannot stat '/nix/store/nijphlmsphkcacam191wpp2r1gczsqvy-fsharp-4.1.7/lib/mono/4.5/FSharp.Core.dll': No such file or directory
+builder for ‘/nix/store/ba2rg0i86m3d56aihqd5z1qkb6xz7fzh-fstar-0.9.2.0.drv’ failed with exit code 1
+```
