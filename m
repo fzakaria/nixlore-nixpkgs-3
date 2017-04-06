@@ -1,27 +1,17 @@
-From: "jpotier" <jpotier@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cups-toshiba-estudio: init at 7.51
-Date: Thu, 06 Apr 2017 13:26:55 +0000
-Message-ID: <24676.rc110160332@nixpkgs.nixlore.dev>
-In-Reply-To: <24676.rc110157579@nixpkgs.nixlore.dev>
-References: <24676@nixpkgs.nixlore.dev> <24676.rc110157579@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 17.03: infinite recursion with dynamic mount points.
+Date: Thu, 06 Apr 2017 13:26:58 +0000
+Message-ID: <24570.c292173994@nixpkgs.nixlore.dev>
+In-Reply-To: <24570@nixpkgs.nixlore.dev>
+References: <24570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24676#discussion_r110160332
-X-GitHub-Login: jpotier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24570#issuecomment-292173994
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/estudio/default.nix b/pkgs/misc/cups/drivers/estudio/default.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +  buildInputs = [ perl ];
-> +
-> +  phases = [ "unpackPhase"
-> +             "preInstall"
-> +             "installPhase" ];
-> +
-> +  preInstall = ''
+Correct; in fact, simply removing the `users.extraUsers.rpc` clause added in that commit is enough to build.
 
-Let's go for patchPhase
+But it sounds like, while that may be the first commit that broke this, the true bug may be something pulling in rpcbind when it shouldn't.  I'll dig deeper if I have some free time.
