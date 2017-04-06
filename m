@@ -1,17 +1,31 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 17.03: infinite recursion with dynamic mount points.
-Date: Thu, 06 Apr 2017 12:25:13 +0000
-Message-ID: <24570.c292157739@nixpkgs.nixlore.dev>
-In-Reply-To: <24570@nixpkgs.nixlore.dev>
-References: <24570@nixpkgs.nixlore.dev>
+Subject: Including full ubuntu kmod blacklist isn't customizable
+Date: Thu, 06 Apr 2017 12:37:15 +0000
+Message-ID: <24675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24570#issuecomment-292157739
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24675
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first glance I don't see anything which might produce this loop. The loop should be something between `fileSystems` and `users.users.*.home` and `rpcbind` doesn't touch file systems.
+## Issue description
 
-Do I understand correctly that reverting this commit makes the issue go away?
+We're using the i6300esb watchdog in our virtual machines and want the module loaded. When trying to customize this we noticed that normal distributions provide the blacklist and ask users to edit it and comment out the modules they want.
+
+This isn't a feasable approach for NixOS and we just resorted to overriding the full ubuntu etc object with our own copy. It would be nice if you could use a more fine-grained approach on the NixOS module/configuration level.
+
+### Steps to reproduce
+
+* Start VM with NixOS where the virtual hardware has the watchdog enabled
+* Check whether the kernel module (i6300esb) is loaded after boot
+
+## Technical details
+
+* System: 15.09 (but it still applies to master right now, just with a different version of the ubuntu list)
+* Nix version: n/a
+* Nixpkgs version: n/a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24675
