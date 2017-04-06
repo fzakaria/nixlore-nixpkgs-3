@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] strongswan: 5.5.1 -> 5.5.2
-Date: Thu, 06 Apr 2017 14:49:35 +0000
-Message-ID: <24677.c292198488@nixpkgs.nixlore.dev>
-In-Reply-To: <24677@nixpkgs.nixlore.dev>
-References: <24677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add a "hardened" profile
+Date: Thu, 06 Apr 2017 15:05:30 +0000
+Message-ID: <24680.c292203561@nixpkgs.nixlore.dev>
+In-Reply-To: <24680@nixpkgs.nixlore.dev>
+References: <24680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24677#issuecomment-292198488
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24680#issuecomment-292203561
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure thing!
+Any reason you're not including the grsecurity kernel in here?
