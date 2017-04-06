@@ -1,15 +1,37 @@
-From: "fooblahblah" <fooblahblah@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Slack blank window
-Date: Thu, 06 Apr 2017 18:59:18 +0000
-Message-ID: <24685.c292278010@nixpkgs.nixlore.dev>
-In-Reply-To: <24685@nixpkgs.nixlore.dev>
-References: <24685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: add libs to runtime
+Date: Thu, 06 Apr 2017 19:00:17 +0000
+Message-ID: <24687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24685#issuecomment-292278010
-X-GitHub-Login: fooblahblah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24687
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running slack-2.5.2 on NixOS 17.03 without issue, although I use unstable for my local user installs (nix-env). @zimbatm how long have you been on 17.09?
+Allow slack to load all the libraries dynamically as well
+
+###### Motivation for this change
+
+Fixes #24685 with a shotgun approach.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24687
+base-commit: 4984e7e0534c5f6c782a9914ddc47916f828de41
