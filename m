@@ -1,15 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "ip1981" <ip1981@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fvwm module: init; now fvwm can be used as an xserver.windowManager
-Date: Thu, 06 Apr 2017 13:29:29 +0000
-Message-ID: <24651.merged.1491485369@nixpkgs.nixlore.dev>
-In-Reply-To: <24651@nixpkgs.nixlore.dev>
-References: <24651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strongswan: 5.5.1 -> 5.5.2
+Date: Thu, 06 Apr 2017 13:43:06 +0000
+Message-ID: <24677.c292178391@nixpkgs.nixlore.dev>
+In-Reply-To: <24677@nixpkgs.nixlore.dev>
+References: <24677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24651
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24677#issuecomment-292178391
+X-GitHub-Login: ip1981
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8e71f296941c91b9b5ffba67723ca02d524e5b7.
+Ok.
