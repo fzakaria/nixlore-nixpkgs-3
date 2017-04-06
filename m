@@ -1,17 +1,15 @@
-From: "ppietrasa" <ppietrasa@users.noreply.github.com>
+From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Kadu for KDE 5
-Date: Mon, 03 Apr 2017 13:34:17 +0000
-Message-ID: <22956.c291144136@nixpkgs.nixlore.dev>
-In-Reply-To: <22956@nixpkgs.nixlore.dev>
-References: <22956@nixpkgs.nixlore.dev>
+Subject: Re: PCF fonts no longer selectable via lxappearance or via termite config
+Date: Thu, 06 Apr 2017 07:07:45 +0000
+Message-ID: <22607.c292087976@nixpkgs.nixlore.dev>
+In-Reply-To: <22607@nixpkgs.nixlore.dev>
+References: <22607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22956#issuecomment-291144136
-X-GitHub-Login: ppietrasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22607#issuecomment-292087976
+X-GitHub-Login: Soundtoxin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the info.
-
- Currently I'm not able to commit my private time to the upgrade. When is the deadline? Dec 2017?
+Just ran updates and noticed my fonts broke again. First thing I tried was changing 'lucy tewi' back to 'tewi' and all is well. Not sure if upstream reverted the change or if NixOS decided to go against upstream. Either way, it seems there's a chance the old font names are being used again, at least in the unstable branch.
