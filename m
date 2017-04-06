@@ -1,20 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "dhruvio" <dhruvio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix store path copying in Google Compute Engine image build
-Date: Wed, 05 Apr 2017 23:16:37 +0000
-Message-ID: <24264.c292024225@nixpkgs.nixlore.dev>
-In-Reply-To: <24264@nixpkgs.nixlore.dev>
-References: <24264@nixpkgs.nixlore.dev>
+Subject: Re: Stencyl Nix package?
+Date: Thu, 06 Apr 2017 06:06:29 +0000
+Message-ID: <24487.c292077746@nixpkgs.nixlore.dev>
+In-Reply-To: <24487@nixpkgs.nixlore.dev>
+References: <24487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24264#issuecomment-292024225
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24487#issuecomment-292077746
+X-GitHub-Login: dhruvio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin, @clefru: Now that the 9p fix has been applied (if I
-understand #24143 correctly), do you think that this patch and the
-corresponding patch for the Azure images (commit
-097ef6e435d5b3fcde92e67abbaaaaaf05c0723d) should be reverted, as they
-only masked the problem, and will do so again if the 9p issue
-reappears?
+@Mic92 you're right, Stencyl comes with its own java executable. However, I ran into a problem using it -- I kept getting an error `no such file or directory` with no other information. Changing to `java` fixed that problem and started Stencyl. However, trying to build a game inside Stencyl fails due to a similar error when running the bundled `haxe` and `haxelib` executables: `no such file or folder` with no further information. I'm not sure how to move forward -- `callPackage_i686` doesn't affect the outcome either. Any thoughts?
