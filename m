@@ -1,21 +1,34 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fvwm module: init; now fvwm can be used as an xserver.windowManager
-Date: Thu, 06 Apr 2017 09:26:21 +0000
-Message-ID: <24651.r31263195@nixpkgs.nixlore.dev>
-In-Reply-To: <24651@nixpkgs.nixlore.dev>
-References: <24651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/modules/tasks/filesystems.nix: Skip bindfs FS check
+Date: Thu, 06 Apr 2017 09:37:19 +0000
+Message-ID: <24671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24651#pullrequestreview-31263195
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24671
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+A bindfs is a trivial FS.
 
-Looks good.
+###### Things done
 
-BTW, would you like to become FVWM maintainer in nixpkgs? It currently doesn't have any :(
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24671
+base-commit: 0f9fd51b20c9d38a5f85851d41f08aa27486b09e
