@@ -1,27 +1,25 @@
-From: "tosmi" <tosmi@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davmail: 4.7.2 -> 4.8.0
-Date: Thu, 06 Apr 2017 19:42:01 +0000
-Message-ID: <24668.rc110250381@nixpkgs.nixlore.dev>
-In-Reply-To: <24668.patch.20fea7f44919@nixpkgs.nixlore.dev>
-References: <24668@nixpkgs.nixlore.dev> <24668.patch.20fea7f44919@nixpkgs.nixlore.dev>
+Subject: Re: texlive broken because mirrors are down
+Date: Thu, 06 Apr 2017 19:46:46 +0000
+Message-ID: <24683.c292293401@nixpkgs.nixlore.dev>
+In-Reply-To: <24683@nixpkgs.nixlore.dev>
+References: <24683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24668#discussion_r110250381
-X-GitHub-Login: tosmi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24683#issuecomment-292293401
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
-> @@ -1,10 +1,10 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
-> -  name = "davmail-4.7.2";
-> +  name = "davmail-4.8.0";
->    src = fetchurl {
-> -    url = "mirror://sourceforge/davmail/4.7.1/davmail-linux-x86_64-4.7.1-2416.tgz";
-> -    sha256 = "196jr44kksb197biz984z664llf9z3d8rlnjm2iqcmgkjhx1mgy3";
-> +    url = "mirror://sourceforge/davmail/4.7.1/davmail-linux-x86_64-4.8.0-2479.tgz";
+`lipa` was intended as a very short-term workaround.  It shouldn't really be used at all and it's not even a server.  Somehow, it has remained in the `fetchurl`, but the binary cache is supposed to be automatically used in preference, for example my log:
+```
+$ nix-store --realize /nix/store/j83d11699an5r07lfxvk7634rd0vnsam-texlive-20160523b-source.tar.xz.drv
+these paths will be fetched (43.82 MiB download, 43.81 MiB unpacked):
+  /nix/store/w0iflrjsl6ssqi4d4ml9jvnyyacwb62c-texlive-20160523b-source.tar.xz
+fetching path ‘/nix/store/w0iflrjsl6ssqi4d4ml9jvnyyacwb62c-texlive-20160523b-source.tar.xz’...
 
-oops, the mirror url seems to be wrong, still points to 4.7.1. building works never the less as i'm running 4.8.0. i will change the url, re-test and rebase my commits.
+*** Downloading ‘http://cache.nixos.org/nar/0hrcqnq6vccycj82h31ljr5hhpsgwmjaj2y7w01ww4yadgzsvwra.nar.xz’ (signed by ‘cache.nixos.org-1’) to ‘/nix/store/w0iflrjsl6ssqi4d4ml9jvnyyacwb62c-texlive-20160523b-source.tar.xz’...
+```
+
+I might try to think deeper of this (again), but I'm permanently overextended...
