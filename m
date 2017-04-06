@@ -1,29 +1,28 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "bugaev" <bugaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 17.03: infinite recursion with dynamic mount points.
-Date: Thu, 06 Apr 2017 22:54:27 +0000
-Message-ID: <24570.c292350512@nixpkgs.nixlore.dev>
-In-Reply-To: <24570@nixpkgs.nixlore.dev>
-References: <24570@nixpkgs.nixlore.dev>
+Subject: Re: hplip: "printer stopped, filter failed" status
+Date: Thu, 06 Apr 2017 23:06:43 +0000
+Message-ID: <24662.c292354867@nixpkgs.nixlore.dev>
+In-Reply-To: <24662@nixpkgs.nixlore.dev>
+References: <24662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24570#issuecomment-292350512
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24662#issuecomment-292354867
+X-GitHub-Login: bugaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I found the loop (and learned more about mkIf and NixOS modules in the process).  It turns out that rpcbind isn't actually enabled anywhere, but checking if it's enabled causes a loop.
-
-I believe the loop is as follows:
-
-- the configuration.nix given above sets the `fileSystems` config option to depend on `config.users.users.sillyb.home`
-- For reasons I don't fully understand, this is depending on all of `config.users.users`.
-- rpcbind.nix contains `mkIf config.services.rpcbind.enable { ... users.extraUsers.rpc = ... }`.  So in order to determine if the rpc user is in users.users, we need to determine if config.services.rpcbind.enable is set.
-- nixos/modules/tasks/filesystems/nfs.nix contains `mkIf (... config.boot.supportedFilesystems) { ... services.rpcbind.enable = true })`.  So to see if rpcbind.enable is set, we need to know what's in supportedFileSystems.
-- But `boot.supportedFilesystems` depends (through a couple function calls in modules/tasks/filesystems.nix) on config.fileSystems; this completes the loop.
-
-It seems like this is exactly the sort of thing mkIf is designed to prevent, but it's failing to do so here.  AFAICT, the only reasonable place to break the chain is config.users.users; we shouldn't need to know about other users in order to get sillyb's home directory.  But I don't see where that dependency is coming from; commenting out chucks of modules/config/user-groups.nix didn't seem to help, so I'm wondering if it's an artifact of how submodule options are computed.
-
-In any case, this is pretty far outside my comfort zone; it'd probably be good to have someone better versed in the configuration implementation take a look.
-
-(And as a workaround, if you can use "/home/sillyb" or similar instead of the computed home directroy, that solves the loop; I don't know if that's practical, but it certainly is the easiest quick fix.)
+@vcunat @jpotier: I have installed 17.03 on a different system, from scratch. The same error messages persist in both CUPS Web interface and in a log of "cups.service":
+```Apr 06 17:43:13 irene cupsd[929]: STATE: +connecting-to-device
+Apr 06 17:43:13 irene cupsd[929]: Traceback (most recent call last):
+Apr 06 17:43:13 irene cupsd[929]: File \"/nix/store/z14zvcilg3f44syrjnajzfqw2612c22i-hplip-3.16.5/lib/cups/filter/.hpps-wrapped\", line 204, in <module>
+Apr 06 17:43:13 irene cupsd[929]: p = subprocess.Popen([\'hostname\', \'-s\'], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+Apr 06 17:43:13 irene cupsd[929]: File \"/nix/store/4ka2jqn62q0nd9ilihihb2a12zp1ni7r-python-2.7.13/lib/python2.7/subprocess.py\", line 390, in __init__
+Apr 06 17:43:13 irene cupsd[929]: errread, errwrite)
+Apr 06 17:43:13 irene cupsd[929]: File \"/nix/store/4ka2jqn62q0nd9ilihihb2a12zp1ni7r-python-2.7.13/lib/python2.7/subprocess.py\", line 1024, in _execute_child
+Apr 06 17:43:13 irene cupsd[929]: raise child_exception
+Apr 06 17:43:13 irene cupsd[929]: OSError: [Errno 2] No such file or directory
+Apr 06 17:43:13 irene cupsd[929]: STATE: -connecting-to-device
+Apr 06 17:43:13 irene cupsd[929]: STATE: -media-empty-error,media-jam-error,hplip.plugin-error,cover-open-error,toner-empty-error,other
+Apr 06 17:43:13 irene cupsd[929]: PID 1659 (/nix/store/5v0sch1w3p8nspzx4frp8havqch2dlrx-cups-progs/lib/cups/filter/hpps) stopped with status 1.
+```
