@@ -1,28 +1,19 @@
-From: "mogria" <mogria@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'mail' from mailutils hardcodes /usr/sbin/sendmail
-Date: Thu, 06 Apr 2017 10:00:24 +0000
-Message-ID: <21008.c292127020@nixpkgs.nixlore.dev>
-In-Reply-To: <21008@nixpkgs.nixlore.dev>
-References: <21008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
+Date: Thu, 06 Apr 2017 21:00:17 +0000
+Message-ID: <20576.c292318598@nixpkgs.nixlore.dev>
+In-Reply-To: <20576@nixpkgs.nixlore.dev>
+References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21008#issuecomment-292127020
-X-GitHub-Login: mogria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-292318598
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i wasn't able to fix it, so go on :)
+messagelib in applications 16.12.3 still requires WebKitWidgets
 
-On 6 Apr 2017 11:16, "Peter Hoeg" <notifications@github.com> wrote:
+https://cgit.kde.org/messagelib.git/tree/CMakeLists.txt?h=v16.12.3
 
-Can I ask for this bug to be left alone until tomorrow as I'm giving a talk
-on NixOS and will be fixing this as part of it?
-
-—
-You are receiving this because you were mentioned.
-Reply to this email directly, view it on GitHub
-<https://github.com/NixOS/nixpkgs/issues/21008#issuecomment-292116033>, or mute
-the thread
-<https://github.com/notifications/unsubscribe-auth/AAuDUKlGaHLSj0wfQ7OMyAgyvyyGX_kzks5rtK1TgaJpZM4LIWxs>
-.
+This requirement is gone in v17.03.80.
