@@ -1,35 +1,30 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "Justin Bedo" <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] platypus: fix platforms metadata
-Date: Thu, 06 Apr 2017 05:23:10 +0000
-Message-ID: <24666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] platypus: fix platforms metadata
+Date: Thu, 06 Apr 2017 05:23:11 +0000
+Message-ID: <24666.patch.aac639d149a0@nixpkgs.nixlore.dev>
+In-Reply-To: <24666@nixpkgs.nixlore.dev>
+References: <24666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24666/commits/aac639d149a0844d66aa973daac2a4c38d7db5ac
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update metadata to address failed hydra build: https://hydra.nixos.org/build/49877642. x86-64 instructions are required to build this package.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/biology/platypus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24666
-base-commit: d95fb5f2ac340b8d5dda8bc36de32c88dbcc6ee3
+diff --git a/pkgs/applications/science/biology/platypus/default.nix b/pkgs/applications/science/biology/platypus/default.nix
+index 868540fcbc3b..2947515652e2 100644
+--- a/pkgs/applications/science/biology/platypus/default.nix
++++ b/pkgs/applications/science/biology/platypus/default.nix
+@@ -33,6 +33,6 @@ in stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     homepage = https://github.com/andyrimmer/Platypus;
+     maintainers = with maintainers; [ jbedo ];
+-    platforms = platforms.unix;
++    platforms = platforms.x86_64;
+   };
+ }
