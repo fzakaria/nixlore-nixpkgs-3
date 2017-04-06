@@ -1,15 +1,20 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg21: 2.1.19 -> 2.1.20
-Date: Thu, 06 Apr 2017 14:24:20 +0000
-Message-ID: <24649.c292190448@nixpkgs.nixlore.dev>
-In-Reply-To: <24649@nixpkgs.nixlore.dev>
-References: <24649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: add a "hardened" profile
+Date: Thu, 06 Apr 2017 14:25:30 +0000
+Message-ID: <24680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24649#issuecomment-292190448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24680
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I didn't notice that.  There are lots of out-of-space errors on aarch64 now, so this is most likely a false negative.
+###### Motivation for this change
+Something like this has been brought up in relation to yama; since nobody else has proposed anything concrete (i.e., with implementation), I thought I might as well do so.
+
+The idea is to provide a convenient way to enable most vanilla hardening features in one go.  The hardened profile, then, will serve as a place for features that enhance security but cannot be enabled for all deployments because they interfere with legitimate use cases (e.g., using ptrace to debug problems in an already running process).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24680
+base-commit: 09b1414acd7af2775414cbddd183db7b25697841
