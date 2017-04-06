@@ -1,19 +1,21 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature request] Extensible submodules
-Date: Thu, 06 Apr 2017 09:24:35 +0000
-Message-ID: <24653.c292118141@nixpkgs.nixlore.dev>
-In-Reply-To: <24653@nixpkgs.nixlore.dev>
-References: <24653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fvwm module: init; now fvwm can be used as an xserver.windowManager
+Date: Thu, 06 Apr 2017 09:26:21 +0000
+Message-ID: <24651.r31263195@nixpkgs.nixlore.dev>
+In-Reply-To: <24651@nixpkgs.nixlore.dev>
+References: <24651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24653#issuecomment-292118141
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24651#pullrequestreview-31263195
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nbp can probably provide better insight on this, but IIRC submodules by themselves are extensible, see how `fileSystems` are declared in mutiple modules for example.
+Approved.
 
-The main problem is when, like in the provided example, one wants to extend a submodule that is inside multiple level of `listOf`/`attrsOf` submodules.
+Looks good.
 
-For the moment, I think that [replacing the concerned module](https://github.com/NixOS/nixpkgs/pull/22764) can be a "reasonable" approach for such cases.
+BTW, would you like to become FVWM maintainer in nixpkgs? It currently doesn't have any :(
+
+Reviewed-by: rasendubi <rasendubi@users.noreply.github.com>
