@@ -1,27 +1,15 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add Source Han Serif font
-Date: Thu, 06 Apr 2017 11:37:48 +0000
-Message-ID: <24624.rc110139200@nixpkgs.nixlore.dev>
-In-Reply-To: <24624.rc109695288@nixpkgs.nixlore.dev>
-References: <24624@nixpkgs.nixlore.dev> <24624.rc109695288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guitarix: 0.35.2 -> 0.35.3
+Date: Thu, 06 Apr 2017 11:46:21 +0000
+Message-ID: <24673.merged.1491479181@nixpkgs.nixlore.dev>
+In-Reply-To: <24673@nixpkgs.nixlore.dev>
+References: <24673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24624#discussion_r110139200
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24673
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/source-han-serif/default.nix b/pkgs/data/fonts/source-han-serif/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +      cp $( find . -name '*.otf' ) $out/share/fonts/opentype
-> +    '';
-> +
-> +    meta = {
-> +      description = "${language} subset of an open source Pan-CJK serif typeface";
-> +      homepage = https://github.com/adobe-fonts/source-han-sans;
-> +      license = stdenv.lib.licenses.ofl;
-> +      platforms = stdenv.lib.platforms.unix;
-
-Amended.
+Merged into master as 5861ba39a3fc54605cb65006b725d9b45f8832b0.
