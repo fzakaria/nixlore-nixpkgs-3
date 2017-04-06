@@ -1,36 +1,150 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] autorandr: 53d29f9 -> 855c18b and module
-Date: Thu, 06 Apr 2017 08:34:45 +0000
-Message-ID: <24669@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] autorandr: 53d29f9 -> 855c18b and module
+Date: Thu, 06 Apr 2017 08:34:46 +0000
+Message-ID: <24669.patch.ca733de96448@nixpkgs.nixlore.dev>
+In-Reply-To: <24669@nixpkgs.nixlore.dev>
+References: <24669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24669/commits/ca733de96448d15d6da6fcdf9130ebc5d7333bbf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Module is for monitor hotplug. Both updated package and module do work fine for me
-To use add `services.autorandr.enable = true;` into `configuration.nix`
-Preconfiguration is needed as per https://github.com/phillipberndt/autorandr#how-to-use
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix             |  1 +
+ nixos/modules/services/misc/autorandr.nix | 43 +++++++++++++++++++++++
+ pkgs/tools/misc/autorandr/default.nix     | 42 +++++++++++++++-------
+ 3 files changed, 74 insertions(+), 12 deletions(-)
+ create mode 100644 nixos/modules/services/misc/autorandr.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24669
-base-commit: bb771e040556e5c78a864e4ff059fdc11dbe4151
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0035368273ca..cbcb73fc9f3f 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -247,6 +247,7 @@
+   ./services/mail/rmilter.nix
+   ./services/misc/apache-kafka.nix
+   ./services/misc/autofs.nix
++  ./services/misc/autorandr.nix
+   ./services/misc/bepasty.nix
+   ./services/misc/canto-daemon.nix
+   ./services/misc/calibre-server.nix
+diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+new file mode 100644
+index 000000000000..6746f3fec698
+--- /dev/null
++++ b/nixos/modules/services/misc/autorandr.nix
+@@ -0,0 +1,43 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.autorandr;
++
++in {
++
++  options = {
++
++    services.autorandr = {
++      enable = mkEnableOption "handling of hotplug and sleep events by autorandr";
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++
++    services.udev.packages = [ pkgs.autorandr ];
++
++    environment.systemPackages = [ pkgs.autorandr ];
++
++    # systemd.unitPackages = [ pkgs.autorandr ];
++    systemd.services.autorandr = {
++      unitConfig = {
++        Description = "autorandr execution hook";
++        After = [ "sleep.target" ];
++        StartLimitInterval = "5";
++        StartLimitBurst = "1";
++      };
++      serviceConfig = {
++        ExecStart = "${pkgs.autorandr}/bin/autorandr --batch --change --default default";
++        Type = "oneshot";
++        RemainAfterExit = false;
++      };
++      wantedBy = [ "sleep.target" ];
++    };
++
++  };
++
++}
+diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
+index da9a599714cb..d63819ade215 100644
+--- a/pkgs/tools/misc/autorandr/default.nix
++++ b/pkgs/tools/misc/autorandr/default.nix
+@@ -1,12 +1,12 @@
+-{ fetchgit
+-, stdenv
++{ stdenv
+ , python3Packages
+-, fetchFromGitHub }:
++, fetchFromGitHub
++, systemd }:
+ 
+ let
+   python = python3Packages.python;
+   wrapPython = python3Packages.wrapPython;
+-  date = "2016-11-23";
++  date = "2017-01-22";
+ in
+   stdenv.mkDerivation {
+     name = "autorandr-unstable-${date}";
+@@ -16,20 +16,38 @@ in
+     phases = [ "unpackPhase" "installPhase" ];
+ 
+     installPhase = ''
+-      # install bash completions
+-      mkdir -p $out/bin $out/libexec $out/etc/bash_completion.d
+-      cp -v contrib/bash_completion/autorandr $out/etc/bash_completion.d
+-
+-      # install autorandr bin
+-      cp autorandr.py $out/bin/autorandr
++      make install TARGETS='autorandr' PREFIX=$out
+       wrapPythonProgramsIn $out/bin/autorandr $out
++
++      make install TARGETS='bash_completion' DESTDIR=$out
++
++      make install TARGETS='autostart_config' PREFIX=$out DESTDIR=$out
++
++      ${if false then ''
++        # breaks systemd-udev-settle during boot so disabled
++        make install TARGETS='systemd udev' PREFIX=$out DESTDIR=$out \
++          SYSTEMD_UNIT_DIR=/lib/systemd/system \
++          UDEV_RULES_DIR=/etc/udev/rules.d
++        substituteInPlace $out/etc/udev/rules.d/40-monitor-hotplug.rules \
++          --replace /bin "${systemd}/bin"
++      '' else if systemd != null then ''
++        make install TARGETS='systemd' PREFIX=$out DESTDIR=$out \
++          SYSTEMD_UNIT_DIR=/lib/systemd/system
++        make install TARGETS='udev' PREFIX=$out DESTDIR=$out \
++          UDEV_RULES_DIR=/etc/udev/rules.d
++      '' else ''
++        make install TARGETS='pmutils' DESTDIR=$out \
++          PM_SLEEPHOOKS_DIR=/lib/pm-utils/sleep.d
++        make install TARGETS='udev' PREFIX=$out DESTDIR=$out \
++          UDEV_RULES_DIR=/etc/udev/rules.d
++      ''}
+     '';
+ 
+     src = fetchFromGitHub {
+       owner = "phillipberndt";
+       repo = "autorandr";
+-      rev = "53d29f99275aebf14240ea95f2d7022b305738d5";
+-      sha256 = "0pza4wfkzv7mmg2m4pf3n8wk0p7cy6bfqknn8ywz51r8ja16cqfj";
++      rev = "855c18b7f2cfd364d6f085d4301b5b98ba6e572a";
++      sha256 = "1yp1gns3lwa8796cb7par9czkc9i7paap2fkzf7wj6zqlkgjdvv0";
+     };
+ 
+     meta = {
