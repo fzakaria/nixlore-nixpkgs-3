@@ -1,20 +1,22 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Feature request] Extensible submodules
-Date: Thu, 06 Apr 2017 11:14:45 +0000
-Message-ID: <24653.c292142556@nixpkgs.nixlore.dev>
-In-Reply-To: <24653@nixpkgs.nixlore.dev>
-References: <24653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 45.8.0 -> 52.0
+Date: Thu, 06 Apr 2017 11:24:11 +0000
+Message-ID: <24623.rc110136950@nixpkgs.nixlore.dev>
+In-Reply-To: <24623.rc110004114@nixpkgs.nixlore.dev>
+References: <24623@nixpkgs.nixlore.dev> <24623.rc110004114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24653#issuecomment-292142556
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24623#discussion_r110136950
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Last two modules use options argument, which is marked "obsolete" in lib/options.nix.
+> diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+> @@ -116,6 +119,8 @@ stdenv.mkDerivation {
+>        stdenv.cc.cc
+>      ];
+>  
+> +  buildInputs = [ makeWrapper gtk3 defaultIconTheme ];
 
-Correct, but I think this remark is even more obsolete as it is refering to `types.optionSet`, that is the submodules ancestor and also obsolete :)
-If you are interested, the logic used to merge submodules is in [`mergeOptionDecls` in `lib/module.nix`](https://github.com/NixOS/nixpkgs/blob/212efab7ace3b6a42f7955bf48286c78e218bfa0/lib/modules.nix#L242-L280).
-
-I suppose that there might be something to do by moving the submodule merging logic to the the type level like done with [extensible option types](http://nixos.org/nixos/manual/index.html#sec-option-declarations-eot), but submodules are still a wild beast to me.
+Fixed. I will also fix `firefox-bin` after this PR is merged.
