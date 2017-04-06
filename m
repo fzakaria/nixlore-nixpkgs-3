@@ -1,15 +1,15 @@
-From: "Soundtoxin" <Soundtoxin@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PCF fonts no longer selectable via lxappearance or via termite config
-Date: Thu, 06 Apr 2017 07:07:45 +0000
-Message-ID: <22607.c292087976@nixpkgs.nixlore.dev>
-In-Reply-To: <22607@nixpkgs.nixlore.dev>
-References: <22607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] test all postgresql versions, test server restart (#1735)
+Date: Thu, 06 Apr 2017 19:49:47 +0000
+Message-ID: <22655.c292294520@nixpkgs.nixlore.dev>
+In-Reply-To: <22655@nixpkgs.nixlore.dev>
+References: <22655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22607#issuecomment-292087976
-X-GitHub-Login: Soundtoxin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22655#issuecomment-292294520
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran updates and noticed my fonts broke again. First thing I tried was changing 'lucy tewi' back to 'tewi' and all is well. Not sure if upstream reverted the change or if NixOS decided to go against upstream. Either way, it seems there's a chance the old font names are being used again, at least in the unstable branch.
+What's the status of this? I see @fpletz added the `merge conflict` label.  Does this mean it just needs to be rebased on the current `master`? @spinus could you try that and force-push your change? It would be nice to have your good work merged!
