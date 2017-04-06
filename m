@@ -1,27 +1,24 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "tex" <tex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt58: extend darwin compatibility
-Date: Thu, 06 Apr 2017 18:12:40 +0000
-Message-ID: <24340.rc110230546@nixpkgs.nixlore.dev>
-In-Reply-To: <24340.rc110221336@nixpkgs.nixlore.dev>
-References: <24340@nixpkgs.nixlore.dev> <24340.rc110221336@nixpkgs.nixlore.dev>
+Subject: Re: firejail: Error: cannot establish communication with the parent, exiting...
+Date: Thu, 06 Apr 2017 18:50:54 +0000
+Message-ID: <24542.c292274660@nixpkgs.nixlore.dev>
+In-Reply-To: <24542@nixpkgs.nixlore.dev>
+References: <24542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24340#discussion_r110230546
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24542#issuecomment-292274660
+X-GitHub-Login: tex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-5/5.8/qttools/default.nix b/pkgs/development/libraries/qt-5/5.8/qttools/default.nix
-> @@ -1,11 +1,28 @@
-> [...]
-> +  patches = copyPathsToStore (readPathsFromFile ./. ./series);
->    postFixup = ''
->      moveToOutput "bin/qdbus" "$out"
->      moveToOutput "bin/qtpaths" "$out"
->    '';
-> +
-> +  postInstall =   ''
-> +    wrapQtProgram $out/bin/qcollectiongenerator
+Failure:
+[milan@nixos nixpkgs]$ firejail --noprofile --whitelist=~/.nix-profile firefox                                                                                                                                 /etc/nixos/nixpkgs
+Parent pid 17347, child pid 17351
+Error: invalid whitelist path /home/milan/.nix-profile
+Error: cannot establish communication with the parent, exiting...
 
-No only the binaries that have dynamic library dependencies.
+Success:
+[milan@nixos nixpkgs]$ firejail --noprofile firefox                                                                                                                                                            /etc/nixos/nixpkgs
+Parent pid 17559, child pid 17560
+Child process initialized
