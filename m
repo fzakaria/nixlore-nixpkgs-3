@@ -1,26 +1,20 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird, thunderbird-bin: 45.8.0 -> 52.0
-Date: Thu, 06 Apr 2017 12:08:42 +0000
-Message-ID: <24623.rc110144664@nixpkgs.nixlore.dev>
-In-Reply-To: <24623.rc109684364@nixpkgs.nixlore.dev>
-References: <24623@nixpkgs.nixlore.dev> <24623.rc109684364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg21: 2.1.19 -> 2.1.20
+Date: Thu, 06 Apr 2017 12:10:17 +0000
+Message-ID: <24649.c292154496@nixpkgs.nixlore.dev>
+In-Reply-To: <24649@nixpkgs.nixlore.dev>
+References: <24649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24623#discussion_r110144664
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24649#issuecomment-292154496
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-> @@ -146,6 +151,11 @@ stdenv.mkDerivation {
->        GenericName=Mail Reader
->        Categories=Application;Network;
->        EOF
-> +
-> +      wrapProgram "$out/bin/thunderbird" \
-> +        --argv0 "$out/bin/.thunderbird-wrapped" \
-> +        --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH:" \
-> +        --suffix XDG_DATA_DIRS : "$XDG_ICON_DIRS"
+hmmmmmm, `libiconv` is a build input...
 
-Correct!
+Also, I would think it may have to do with all the messages about "No space left on device"
+```
+./configure: line 12191: cannot create temp file for here-document: No space left on device
+```
