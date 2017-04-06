@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell generic builder: Use ghcjs's hsc2hs.
-Date: Thu, 06 Apr 2017 01:11:11 +0000
-Message-ID: <24663.c292041006@nixpkgs.nixlore.dev>
-In-Reply-To: <24663@nixpkgs.nixlore.dev>
-References: <24663@nixpkgs.nixlore.dev>
+Subject: Re: power management is not loaded in plasma 5
+Date: Thu, 06 Apr 2017 01:14:42 +0000
+Message-ID: <24563.c292041482@nixpkgs.nixlore.dev>
+In-Reply-To: <24563@nixpkgs.nixlore.dev>
+References: <24563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24663#issuecomment-292041006
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24563#issuecomment-292041482
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti @ljli I'd rather revert #23614 , but this is needed if not (tests still running locally)
+@yochai I don't see commit 88da9ab anywhere in this repo ... maybe you have local commits?  Do you know what upstream commit you're based on?  (Will cut down the `git bisect` work ...)
