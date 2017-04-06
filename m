@@ -1,40 +1,15 @@
-From: "Laverne Schrock" <laverne@schrock.email>
+From: "colescott" <colescott@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shotwell: 0.25.90 -> 0.26.0
-Date: Thu, 06 Apr 2017 20:33:33 +0000
-Message-ID: <24689.patch.b70b1b1f0653@nixpkgs.nixlore.dev>
-In-Reply-To: <24689@nixpkgs.nixlore.dev>
-References: <24689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] arm-frc-linux-gnueabi-gcc: init at 4.9.4
+Date: Thu, 06 Apr 2017 20:45:22 +0000
+Message-ID: <24578.c292313534@nixpkgs.nixlore.dev>
+In-Reply-To: <24578@nixpkgs.nixlore.dev>
+References: <24578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24689/commits/b70b1b1f0653ef00205168fda29301c389d3d76b
-X-GitHub-Login: lverns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24578#issuecomment-292313534
+X-GitHub-Login: colescott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple version bump.
----
- pkgs/applications/graphics/shotwell/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
-index 8cd1a04e977d..0c77857e66b6 100644
---- a/pkgs/applications/graphics/shotwell/default.nix
-+++ b/pkgs/applications/graphics/shotwell/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   version = "${major}.${minor}";
--  major = "0.25";
--  minor = "90";
-+  major = "0.26";
-+  minor = "0";
-   name = "shotwell-${version}";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/shotwell/${major}/${name}.tar.xz";
--    sha256 = "1xlywhwr27n2q7xid19zzgf6rmmiyf4jq62rxn2af2as8rpkf1pm";
-+    sha256 = "090hvw9qcfs3irh05aji7pqh50j4v6xpwmsbl3r11svik7ag8p9h";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
+@Mic92 It won't pass Travis due to log size but it is ready to be merged.
