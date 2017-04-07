@@ -1,21 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Fri, 07 Apr 2017 23:41:28 +0000
-Message-ID: <24711.c292676563@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scala: 2.11.9 -> 2.11.10
+Date: Fri, 07 Apr 2017 23:55:04 +0000
+Message-ID: <24732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292676563
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24732
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pretty bummed. I thought you would be able to help! Hopefully we can figure this out together. 
+###### Motivation for this change
+Update
 
-I am willing to try various configs and break down this wall if you have the time and patience.
+###### Things done
 
-Again. I want to use the Nvidia GPU. I wouldn't mind bumblebee, but would prefer to nix the Intel side and just use Nvidia. I do this in most other distros.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What config ideas do you want me to try and what output logs do you want to see from them? I am ready!
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24732
+base-commit: 65be0b3a4b0555ebc634b28314175878c8c6ceeb
