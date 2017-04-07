@@ -1,27 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] robomongo: 0.8.4 -> 0.9.0
-Date: Fri, 07 Apr 2017 13:23:15 +0000
-Message-ID: <24705.rc110387791@nixpkgs.nixlore.dev>
-In-Reply-To: <24705.patch.668777f01d67@nixpkgs.nixlore.dev>
-References: <24705@nixpkgs.nixlore.dev> <24705.patch.668777f01d67@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: add libs to runtime
+Date: Fri, 07 Apr 2017 13:31:39 +0000
+Message-ID: <24687.rc110389648@nixpkgs.nixlore.dev>
+In-Reply-To: <24687.patch.b64faa9f7404@nixpkgs.nixlore.dev>
+References: <24687@nixpkgs.nixlore.dev> <24687.patch.b64faa9f7404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24705#discussion_r110387791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24687#discussion_r110389648
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/robomongo/default.nix b/pkgs/applications/misc/robomongo/default.nix
-> @@ -1,29 +1,50 @@
-> [...]
->  stdenv.mkDerivation {
-> -  name = "robomongo-0.8.4";
-> +  name = "robomongo-0.9.0";
+> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+> @@ -73,7 +73,8 @@ in stdenv.mkDerivation {
 >  
->    src = fetchurl {
-> -    url = https://github.com/paralect/robomongo/archive/v0.8.4.tar.gz;
-> -    sha256 = "199fb08701wrw3ky7gcqyvb3z4027qjcqdnzrx5y7yi3rb4gvkzc";
-> +    url = "https://download.robomongo.org/0.9.0/linux/robomongo-0.9.0-linux-x86_64-0786489.tar.gz";
+>      # Fix the symlink
+>      rm $out/bin/slack
+> -    ln -s $out/lib/slack/slack $out/bin/slack
+> +    makeWrapper $out/lib/slack/slack $out/bin/slack \
+> +      --set LD_LIBRARY_PATH ${rpath}
 
-What was the issue, when building from source?
+I always thought, that LD_LIBRARY_PATH and `rpath` in the elf file have the same semantic. Maybe the rpath is stripped afterwards in the `fixupPhase`. Have you tried moving `patchelf` to `postFixup`?
