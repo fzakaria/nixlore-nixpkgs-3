@@ -1,34 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scala: 2.11.9 -> 2.11.10
-Date: Fri, 07 Apr 2017 23:55:04 +0000
-Message-ID: <24732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scala: 2.11.9 -> 2.11.10
+Date: Fri, 07 Apr 2017 23:55:05 +0000
+Message-ID: <24732.c292678018@nixpkgs.nixlore.dev>
+In-Reply-To: <24732@nixpkgs.nixlore.dev>
+References: <24732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24732
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24732#issuecomment-292678018
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24732
-base-commit: 65be0b3a4b0555ebc634b28314175878c8c6ceeb
+@NeQuissimus, thanks for your PR! By analyzing the history of the files in this pull request, we identified @volth and @srp to be potential reviewers.
