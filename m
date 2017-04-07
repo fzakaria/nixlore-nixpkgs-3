@@ -1,17 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "iclanzan" <iclanzan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing man pages for packages with multiple outputs
-Date: Fri, 07 Apr 2017 20:01:54 +0000
-Message-ID: <24717.c292637752@nixpkgs.nixlore.dev>
-In-Reply-To: <24717@nixpkgs.nixlore.dev>
-References: <24717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix `fadeExclude` description.
+Date: Fri, 07 Apr 2017 20:07:43 +0000
+Message-ID: <24724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24717#issuecomment-292637752
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24724
+X-GitHub-Login: iclanzan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's intentional, as it's a little difficult to guess what parts a user wants.  Configurability for `nix-env` is missing ATM, though it wouldn't be difficult to add an option to `~/.nixpkgs/config.nix`.
+###### Motivation for this change
 
-You can `nix-env -iA nixpkgs.nix.man`, but that's not much convenient.
+The description for the `fadeExclude` options was wrongly mentioning shadows.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24724
+base-commit: 65be0b3a4b0555ebc634b28314175878c8c6ceeb
