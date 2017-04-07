@@ -1,10 +1,12 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "Evan Danaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bup: 0.29 -> 0.29.1
-Date: Fri, 07 Apr 2017 19:47:01 +0000
-Message-ID: <24723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bup: 0.29 -> 0.29.1
+Date: Fri, 07 Apr 2017 19:47:02 +0000
+Message-ID: <24723.patch.82a63385fb82@nixpkgs.nixlore.dev>
+In-Reply-To: <24723@nixpkgs.nixlore.dev>
+References: <24723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24723/commits/82a63385fb82f87efaf8456011fc5b296f50c196
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 This pretty much only has a single fix for gc --threshold 0:
 https://github.com/bup/bup/blob/master/note/0.29.1-from-0.29.md
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/bup/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24723
-base-commit: a5ee494046b4259a4a2dfea95776faa898d1bd26
+diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
+index baf9e4f4e394..8a81e737ccc8 100644
+--- a/pkgs/tools/backup/bup/default.nix
++++ b/pkgs/tools/backup/bup/default.nix
+@@ -5,7 +5,7 @@
+ 
+ assert par2Support -> par2cmdline != null;
+ 
+-let version = "0.29"; in
++let version = "0.29.1"; in
+ 
+ with stdenv.lib;
+ 
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     repo = "bup";
+     owner = "bup";
+     rev = version;
+-    sha256 = "1cc9kpq9bpln89m4ni6wqzh4c8zwxmgnhaibdxxfs5pk2mpl3ds5";
++    sha256 = "0wdr399jf64zzzsdvldhrwvnh5xpbghjvslr1j2cwr5y4i36znxf";
+   };
+ 
+   buildInputs = [ git python2Packages.python ];
