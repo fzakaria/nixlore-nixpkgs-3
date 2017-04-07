@@ -1,26 +1,34 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove duplicate `wrapperDir` PATH addition
-Date: Fri, 07 Apr 2017 11:05:53 +0000
-Message-ID: <24703.rc110366291@nixpkgs.nixlore.dev>
-In-Reply-To: <24703.patch.66018ff58520@nixpkgs.nixlore.dev>
-References: <24703@nixpkgs.nixlore.dev> <24703.patch.66018ff58520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sbt: 0.13.13 -> 0.13.14
+Date: Fri, 07 Apr 2017 12:22:35 +0000
+Message-ID: <24706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24703#discussion_r110366291
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24706
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-> @@ -168,9 +168,6 @@ in
->  
->           ${cfg.extraInit}
->  
-> -         # The setuid/setcap wrappers override other bin directories.
-> -         export PATH="${config.security.wrapperDir}:$PATH"
-> -
->           # ~/bin if it exists overrides other bin directories.
->           export PATH="$HOME/bin:$PATH"
+###### Motivation for this change
+Update
 
-Replace `export PATH="$HOME/bin:$PATH"` with `export PATH=$HOME/bin:$PATH`
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24706
+base-commit: 370452ef41eca6facdcb7d5a2728b33834694ff4
