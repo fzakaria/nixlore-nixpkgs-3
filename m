@@ -1,33 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Sean Haugh" <sean.haugh@vertivco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3: add separateDebugInfo
-Date: Fri, 07 Apr 2017 20:28:57 +0000
-Message-ID: <24725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3: add separateDebugInfo
+Date: Fri, 07 Apr 2017 20:28:58 +0000
+Message-ID: <24725.patch.30b6561982bc@nixpkgs.nixlore.dev>
+In-Reply-To: <24725@nixpkgs.nixlore.dev>
+References: <24725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24725/commits/30b6561982bc086a74261a8efe0ccddd178ba13a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to look at i3 with gdb for https://github.com/i3/i3/issues/2729.
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/window-managers/i3/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24725
-base-commit: 65be0b3a4b0555ebc634b28314175878c8c6ceeb
+diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
+index b6de07bff8ad..fded295b0ef1 100644
+--- a/pkgs/applications/window-managers/i3/default.nix
++++ b/pkgs/applications/window-managers/i3/default.nix
+@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  separateDebugInfo = true;
++
+   meta = with stdenv.lib; {
+     description = "A tiling window manager";
+     homepage    = "http://i3wm.org";
