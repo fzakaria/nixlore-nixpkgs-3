@@ -1,26 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "codyopel" <codyopel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlint: init at 0.1.4
-Date: Fri, 07 Apr 2017 09:40:08 +0000
-Message-ID: <24631.rc110352983@nixpkgs.nixlore.dev>
-In-Reply-To: <24631.rc109796970@nixpkgs.nixlore.dev>
-References: <24631@nixpkgs.nixlore.dev> <24631.rc109796970@nixpkgs.nixlore.dev>
+Subject: Re: ffmpeg + SDL
+Date: Fri, 07 Apr 2017 09:43:00 +0000
+Message-ID: <24658.c292491291@nixpkgs.nixlore.dev>
+In-Reply-To: <24658@nixpkgs.nixlore.dev>
+References: <24658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24631#discussion_r110352983
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24658#issuecomment-292491291
+X-GitHub-Login: codyopel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -129,6 +129,12 @@ in
->      ];
->    };
->  
-> +  pg_query = attrs: {
-> +    postPatch = ''
-> +      ln -s ${libpg_query}/lib ${libpg_query.name}
-
-the gem version in your project does not match the version on github: https://github.com/lfittl/pg_query/blob/v0.9.2/ext/pg_query/extconf.rb
-
-It uses a different version of libpg_query. And also expects the header.
+This is kinda ugly but is all that needs to be changed for SDL.
+```nix
+{ sdlSupport ? !stdenv.isArm, SDL, SDL2 }:
+{
+  buildInputs = optional sdlSupport (if minVer "3.2" then SDL2 else SDL);
+  configureFlags = [
+    (ifMinVer "2.5" (if ! minVer "3.2" && sdlSupport then "--enable-sdl" else null))
+    (ifMinVer "3.2" (if sdlSupport then "--enable-sdl2" else null))
+  ];
+}
+```
+I partially scrapped this build and rewrote it a while back, if you look back in the commit history before we dropped support for older versions it should give you some ideas for a cleaner generic build.  This build also merges ffmpeg and ffmpeg-full into a single derivation.
+https://github.com/triton/triton/tree/master/pkgs/all-pkgs/f/ffmpeg as well as the overrides in all-packages.nix
