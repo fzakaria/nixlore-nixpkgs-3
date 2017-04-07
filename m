@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "wkennington" <wkennington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackage.firebase-tools: init at 3.9.1
-Date: Thu, 06 Apr 2017 19:08:48 +0000
-Message-ID: <23931.c292280918@nixpkgs.nixlore.dev>
-In-Reply-To: <23931@nixpkgs.nixlore.dev>
-References: <23931@nixpkgs.nixlore.dev>
+Subject: Re: tinc service: host names from /etc/hosts don't work when chroot is used
+Date: Fri, 07 Apr 2017 09:09:23 +0000
+Message-ID: <23853.c292483808@nixpkgs.nixlore.dev>
+In-Reply-To: <23853@nixpkgs.nixlore.dev>
+References: <23853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23931#issuecomment-292280918
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23853#issuecomment-292483808
+X-GitHub-Login: wkennington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are node packages dead? That’s sad 😞.
+https://github.com/triton/triton/commit/da08fa64b3900a084a12744a94e3a552260d6bc9 if you create a patch similar to this it will work.
