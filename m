@@ -1,19 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Fri, 07 Apr 2017 18:49:19 +0000
-Message-ID: <24711.c292621148@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for macos
+Date: Fri, 07 Apr 2017 19:05:48 +0000
+Message-ID: <24700.c292625274@nixpkgs.nixlore.dev>
+In-Reply-To: <24700@nixpkgs.nixlore.dev>
+References: <24700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292621148
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#issuecomment-292625274
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, let's try the way it is _supposed_ to work (not always really works,
-of course)…
-
-If you load an X session with `modesetting` driver, what does
-`xrandr --listproviders` say?
+Ok I think I have the enhancements right now. @Mic92 I used `isLinux` for the `else` case.
