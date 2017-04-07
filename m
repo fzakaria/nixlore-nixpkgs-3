@@ -1,15 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textadept: 9.0 -> 9.3
-Date: Fri, 07 Apr 2017 13:08:40 +0000
-Message-ID: <24696.c292531612@nixpkgs.nixlore.dev>
-In-Reply-To: <24696@nixpkgs.nixlore.dev>
-References: <24696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlint: init at 0.1.4
+Date: Fri, 07 Apr 2017 13:10:46 +0000
+Message-ID: <24631.rc110385386@nixpkgs.nixlore.dev>
+In-Reply-To: <24631.rc109796970@nixpkgs.nixlore.dev>
+References: <24631@nixpkgs.nixlore.dev> <24631.rc109796970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24696#issuecomment-292531612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24631#discussion_r110385386
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -129,6 +129,12 @@ in
+>      ];
+>    };
+>  
+> +  pg_query = attrs: {
+> +    postPatch = ''
+> +      ln -s ${libpg_query}/lib ${libpg_query.name}
+
+How is this usually handled? @cstrahan
