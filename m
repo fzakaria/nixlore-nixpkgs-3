@@ -1,17 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to fix substitute stdenv command in setup.sh?
-Date: Fri, 07 Apr 2017 16:11:42 +0000
-Message-ID: <24372.c292580025@nixpkgs.nixlore.dev>
-In-Reply-To: <24372@nixpkgs.nixlore.dev>
-References: <24372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.3.3.3148 -> 1.5.5.3634
+Date: Fri, 07 Apr 2017 16:57:12 +0000
+Message-ID: <24138.c292591924@nixpkgs.nixlore.dev>
+In-Reply-To: <24138@nixpkgs.nixlore.dev>
+References: <24138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24372#issuecomment-292580025
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24138#issuecomment-292591924
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`sed` solution could be improved using some control character: `sed "$(echo -e "s\x01foo\x01bar\x01")"`. This still won't work with newlines however.
+New commit: Plex released another version since I submitted this PR so I updated the package again.  The previous version was corrupting my SQLite database so this bump also fixes that.
 
-I'm not good at reading awk; @dezgeg, does it have problems of that kind (i.e. will it work with newlines, special characters etc.)?
+This PR is ready to merge.
