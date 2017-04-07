@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textadept: 9.0 -> 9.3
-Date: Fri, 07 Apr 2017 01:55:21 +0000
-Message-ID: <24696.c292397383@nixpkgs.nixlore.dev>
-In-Reply-To: <24696@nixpkgs.nixlore.dev>
-References: <24696@nixpkgs.nixlore.dev>
+Subject: Using clang is impure
+Date: Fri, 07 Apr 2017 02:24:01 +0000
+Message-ID: <24697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24696#issuecomment-292397383
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24697
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mirrexagon, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c and @aske to be potential reviewers.
+## Issue description
+
+Clang has default linker search paths looking for `.so` files in `/usr/lib`. That makes builds impure and even fail if it picks up a library from `/usr/lib` that dynamically links a library to somewhere not in the default linker paths.
+
+It probably has the same problem for the include path.
+
+### Steps to reproduce
+
+`strings /nix/store/path/to/bin/clang | grep /usr/lib`
+
+## Possible solutions
+
+* Patch clang or provide a configure-time option to get rid of these default paths (they are not present in the `gcc` binary either)
+* Run clang with the `--sysroot=/nonexistent` argument which will make it not use the default search paths.
+
+Note that I couldn't find `--sysroot` in `man clang` or `clang --help` (but it works and is documented on https://clang.llvm.org/docs/CrossCompilation.html); I could only find `-isysroot` (note: single `-` here) in `--help`, which is likely the solution to the corresponding default include path problem.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24697
