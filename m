@@ -1,17 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ffmpeg + SDL
-Date: Fri, 07 Apr 2017 03:16:34 +0000
-Message-ID: <24658.c292416922@nixpkgs.nixlore.dev>
-In-Reply-To: <24658@nixpkgs.nixlore.dev>
-References: <24658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode: 1.10.2 -> 1.11.1
+Date: Fri, 07 Apr 2017 06:15:22 +0000
+Message-ID: <24695.merged.1491545722@nixpkgs.nixlore.dev>
+In-Reply-To: <24695@nixpkgs.nixlore.dev>
+References: <24695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24658#issuecomment-292416922
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24695
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partially fixed with PR #24698 
-
-the regular ffmpeg package will be a little bit trickier due to generic.nix
+Merged into master as 78adf1832f2bec0cb90141202262ca5f7b9a7a30.
