@@ -1,42 +1,15 @@
-From: "Evan Danaher" <github@edanaher.net>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bup: 0.29 -> 0.29.1
-Date: Fri, 07 Apr 2017 19:47:02 +0000
-Message-ID: <24723.patch.82a63385fb82@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bup: 0.29 -> 0.29.1
+Date: Fri, 07 Apr 2017 19:47:04 +0000
+Message-ID: <24723.c292634411@nixpkgs.nixlore.dev>
 In-Reply-To: <24723@nixpkgs.nixlore.dev>
 References: <24723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24723/commits/82a63385fb82f87efaf8456011fc5b296f50c196
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24723#issuecomment-292634411
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pretty much only has a single fix for gc --threshold 0:
-https://github.com/bup/bup/blob/master/note/0.29.1-from-0.29.md
----
- pkgs/tools/backup/bup/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/backup/bup/default.nix b/pkgs/tools/backup/bup/default.nix
-index baf9e4f4e394..8a81e737ccc8 100644
---- a/pkgs/tools/backup/bup/default.nix
-+++ b/pkgs/tools/backup/bup/default.nix
-@@ -5,7 +5,7 @@
- 
- assert par2Support -> par2cmdline != null;
- 
--let version = "0.29"; in
-+let version = "0.29.1"; in
- 
- with stdenv.lib;
- 
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     repo = "bup";
-     owner = "bup";
-     rev = version;
--    sha256 = "1cc9kpq9bpln89m4ni6wqzh4c8zwxmgnhaibdxxfs5pk2mpl3ds5";
-+    sha256 = "0wdr399jf64zzzsdvldhrwvnh5xpbghjvslr1j2cwr5y4i36znxf";
-   };
- 
-   buildInputs = [ git python2Packages.python ];
+@edanaher, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Phreedom, @peti and @bluescreen303 to be potential reviewers.
