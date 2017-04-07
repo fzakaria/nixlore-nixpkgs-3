@@ -1,75 +1,65 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Failing nixops deployment when using `boot.initrd.network.ssh`
-Date: Fri, 07 Apr 2017 21:51:21 +0000
-Message-ID: <24727@nixpkgs.nixlore.dev>
+Subject: services.mysqlBackup don't work with default settings
+Date: Fri, 07 Apr 2017 22:02:41 +0000
+Message-ID: <24728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24727
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24728
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I filed this here and not in the nixops repo, as the commit introducing the problem is in nixpkgs.
+## Issue description
 
-## Steps to reproduce
+the backup files get created but are empty.
 
-Using nixpkgs on 0a6a06346a, nixops from the same nixpkgs tree.
+### Steps to reproduce
 
-1. Create a nixops machine definition including a section for
-   `boot.initrd.network.ssh`.
-2. In that section, set the hostRSAKey to point to a raw (unquoted) path:
-   ```
-   boot.initrd.network.ssh = {
-     enable = true;
-     hostRSAKey = /some/path/to/a/key;
-     ...
-   };
-   ```
-3. `nixops deploy`
+1. configure mysqlBackup
 
-## Expected behavior
-
-nixops deploys the definition successfully.
-
-## Observed behavior
-
-The deployment fails with the following errors:
 ```
-$ nixops deploy
-building all machine configurations...
-host1> copying closure...
-testdeployment> closures copied successfully
-host1> cp: cannot stat '/some/path/to/a/key': No such file or directory
-host1> Traceback (most recent call last):
-host1>   File "/nix/store/nx0kav7cj0qy9s3hw0dvyb32rj94nrr5-systemd-boot-builder.py", line 149, in <module>
-host1>     main()
-host1>   File "/nix/store/nx0kav7cj0qy9s3hw0dvyb32rj94nrr5-systemd-boot-builder.py", line 144, in main
-host1>     write_entry(gen, machine_id)
-host1>   File "/nix/store/nx0kav7cj0qy9s3hw0dvyb32rj94nrr5-systemd-boot-builder.py", line 52, in write_entry
-host1>     subprocess.check_call([append_initrd_secrets, "/boot%s" % (initrd)])
-host1>   File "/nix/store/jmh1011sv7fwa9c3zgqgqgvvnz4nixkx-python3-3.5.3/lib/python3.5/subprocess.py", line 271, in check_call
-host1>     raise CalledProcessError(retcode, cmd)
-host1> subprocess.CalledProcessError: Command '['/nix/store/aii12czb6238vfi65pakwnch3lh9dqfw-append-initrd-secrets/bin/append-initrd-secrets', '/boot/efi/nixos/7i91ak3l5x049bp9wj0vl2xfl5mgkrkv-initrd-initrd.efi']' returned non-zero exit status 1
-host1> error: unable to activate new configuration
-error: activation of 1 of 1 machines failed (namely on ‘host1’)
+  services.mysqlBackup = {
+    enable = true;
+    databases = [ "mysql" "piwik" "satzgenerator" ];
+    location = "/var/backup/mysql";
+    period = "0 4 * * *";
+    singleTransaction = true;
+  };
 ```
-## Interpretation
 
-Instead of copying the key (defined with a raw path) from the orchestrating host to the target machine, the script on the target machine tries to copy that key from within its own filesystem. As the file does not exist there, this is not possible. 59c0977300..3a26d09e15 introduced a way to avoid storing the keys world-readable in the nix store. However, this only seems to work when the key points to a local path.
+2. wait one day
+3. see created archives
 
-## Possible solutions
+```
+[root@atomic:~]# ll /var/backup/mysql/
+insgesamt 12
+-rw-r--r-- 1 mysql mysql 20  7. Apr 04:00 mysql.gz
+-rw-r--r-- 1 mysql mysql 20  7. Apr 04:00 piwik.gz
+-rw-r--r-- 1 mysql mysql 20  7. Apr 04:00 satzgenerator.gz
+```
 
-I disussed those solutions with @shlevy, who introduced the initrd secret facility, on IRC.
+4. display content: `zcat /var/backup/mysql/mysql.gz` (nothing)
 
-* ~~Store the key in a nixops `deployment.keys` key, then point the `hostRSAKey` value to the `/run/keys/...` path.~~ --> `deployment.keys.<name>.text` can   only contain data, which is representable as a nix string. However, dropbear's privkey format is binary data.
-* ~~Use a base64 encoded version of the key for a `deployment.keys` key, then decode and use on the target.~~ --> not possible as there's no way to decode in between.
-* ~~Set `boot.loader.supportsInitrdSecrets = lib.mkForce false;`.~~ --> Activation script will still try to copy the key.
-* Make nixops transfer the key to the target machine, but store it outside of the nix store. Then copy from there and remove the data from the target machine. Seems complicated, too specific and "not quite right".
-* Allow supplying a standard openssh private key for `hostRSAKey` etc. (this could be checked) and if the privkey is in OpenSSH format, dropbearconvert it on the target machine before copying. This would eliminate having to figure out that the privkey is in a different format from OpenSSH, which can be confusing at first.
-* Allow `deployment.keys` to handle binary data. This seems like a simple solution, but I don't know if it can be done.
+running the cron command manually (as root) works.
 
-I'd be happy to hear your thoughts on this.
+`/nix/store/d2bkgmfk8q1ak2iz17bw5bk08gq8k44v-mariadb-10.1.21/bin/mysqldump --single-transaction mysql | /nix/store/w1vlvxlavmz39by5xpnhva36q2lbi9hf-gzip-1.8/bin/gzip -c > test.gz`
+
+i can't log in as user mysql, so maybe that is the problem?
+
+```
+[root@atomic:~]# su - mysql
+This account is currently not available.
+```
+
+/cc @rbvermaa (creator of module)
+
+## Technical details
+
+* System: NixOS 17.03.902.536d3cac2e (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: 17.03.902.536d3cac2e
+* MySQL is actually MariaDB 10.1.21
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24727
+GitHub: https://github.com/NixOS/nixpkgs/issues/24728
