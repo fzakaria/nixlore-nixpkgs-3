@@ -1,15 +1,19 @@
-From: "hamishmack" <hamishmack@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes for macos
-Date: Fri, 07 Apr 2017 19:05:48 +0000
-Message-ID: <24700.c292625274@nixpkgs.nixlore.dev>
-In-Reply-To: <24700@nixpkgs.nixlore.dev>
-References: <24700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove duplicate `wrapperDir` PATH addition
+Date: Fri, 07 Apr 2017 19:21:39 +0000
+Message-ID: <24703.c292628842@nixpkgs.nixlore.dev>
+In-Reply-To: <24703@nixpkgs.nixlore.dev>
+References: <24703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#issuecomment-292625274
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24703#issuecomment-292628842
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I think I have the enhancements right now. @Mic92 I used `isLinux` for the `else` case.
+Bjørn Forsman <notifications@github.com> writes:
+
+> @0xABAB, That's unrelated to this patch. But if in a separate commit, I don't care. (Although my personal preference is to quote too much than too little.)
+
+Agreed, leave the quotes, someone might have a space in $HOME, it's not prohibited.
