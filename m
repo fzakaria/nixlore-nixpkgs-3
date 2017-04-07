@@ -1,17 +1,19 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "techhazard" <techhazard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos copySystemConfiguration: enable by default
-Date: Thu, 06 Apr 2017 15:52:00 +0000
-Message-ID: <16922.c292218600@nixpkgs.nixlore.dev>
+Date: Fri, 07 Apr 2017 12:10:32 +0000
+Message-ID: <16922.c292520132@nixpkgs.nixlore.dev>
 In-Reply-To: <16922@nixpkgs.nixlore.dev>
 References: <16922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922#issuecomment-292218600
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922#issuecomment-292520132
+X-GitHub-Login: techhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi everyone, and thanks for the input.  With your explanations, it certainly makes sense why it's not enabled by default.  However, I still wonder if there is a way we can help beginners with this, since they're they ones most likely to need it and least likely to know about it.  Just today, there was [a post on the mailing list](http://lists.science.uu.nl/pipermail/nix-dev/2017-April/023379.html) where someone didn't know about this option until it was too late.
+I was the one that accidentally deleted my `/etc/nixops/configuration.nix` and asked on the mailing list if there was a way to restore it. Sadly, there wasn't but I was able to more-or-less restore it by snippets ([1](https://gist.github.com/awesomefireduck/1be07805081a4d7a51c527e452b87b26) and [2](https://gist.github.com/awesomefireduck/c763e168a62a0ef559a1fb9473261459)) and most of the remaining by memory. :smiley:
 
-@edolstra Perhaps it would make sense to change `nixos-generate-config` to set this option to `true`, while keeping the default as `false`.  That way, people following the instructions for their first install would get it, while NixOps and such would not be impacted.  I'm happy to figure it out and send a PR if this is a good solution.
+While I do see why it is set to `false` by default (because it would give a false sense of security[1]), I do agree with @ryantrinkle that it would be a good idea to have it set to true in newly generated configs. Perhaps with a comment that unambiguously states that only `/etc/nixos/configuration.nix` is backed-up.
+
+[1]: which can probably be solved with [#709 on Nix: deterministic evaluation of expressions/derivations](https://github.com/NixOS/nix/pull/709) which will make it possible to determine what files `configuration.nix` includes and to back those up as well.
