@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode: 1.10.2 -> 1.11.1
-Date: Fri, 07 Apr 2017 06:15:22 +0000
-Message-ID: <24695.merged.1491545722@nixpkgs.nixlore.dev>
-In-Reply-To: <24695@nixpkgs.nixlore.dev>
-References: <24695@nixpkgs.nixlore.dev>
+Subject: Re: hplip: "printer stopped, filter failed" status
+Date: Fri, 07 Apr 2017 06:22:28 +0000
+Message-ID: <24662.c292451789@nixpkgs.nixlore.dev>
+In-Reply-To: <24662@nixpkgs.nixlore.dev>
+References: <24662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24695
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24662#issuecomment-292451789
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78adf1832f2bec0cb90141202262ca5f7b9a7a30.
+Had the same issue with a HP Envy 5530, but upgrading to the latest unstable (17.09pre105060.0a6a06346a) fixed the problem.
