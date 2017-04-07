@@ -1,82 +1,83 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.django-compat: 1.0.13 -> 1.0.14
-Date: Fri, 07 Apr 2017 15:16:56 +0000
-Message-ID: <24712.patch.72966154b377@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.django_1_11: init at 1.11
+Date: Fri, 07 Apr 2017 15:16:57 +0000
+Message-ID: <24712.patch.e1a82bd39e56@nixpkgs.nixlore.dev>
 In-Reply-To: <24712@nixpkgs.nixlore.dev>
 References: <24712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24712/commits/72966154b3771e6c530596e450bcf4cbf9f2a702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24712/commits/e1a82bd39e567cecf7212a72687bc8c05a0d9ccd
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/django-compat/default.nix  | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------------
- 2 files changed, 24 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/django-compat/default.nix
+This it the LTS release and will receive security updates for 3 years.
 
-diff --git a/pkgs/development/python-modules/django-compat/default.nix b/pkgs/development/python-modules/django-compat/default.nix
+See https://docs.djangoproject.com/en/1.11/releases/1.11/
+---
+ .../python-modules/django/1_11.nix            | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  6 ++-
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/django/1_11.nix
+
+diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
 new file mode 100644
-index 000000000000..d8a314750ca1
+index 000000000000..3f7806bb34b2
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-compat/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchurl,
-+  django, django_nose, six
++++ b/pkgs/development/python-modules/django/1_11.nix
+@@ -0,0 +1,37 @@
++{ stdenv, buildPythonPackage, fetchurl, substituteAll,
++  pythonOlder,
++  geos, gdal, pytz
 +}:
 +buildPythonPackage rec {
-+  name = "django-compat-${version}";
-+  version = "1.0.14";
++  name = "Django-${version}";
++  version = "1.11";
++  disabled = pythonOlder "2.7";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/d/django-compat/${name}.tar.gz";
-+    sha256 = "18y5bxxmafcd4np42mzbalva5lpssq0b8ki7zckbzvdv2mnv43xj";
++    url = "http://www.djangoproject.com/m/releases/1.11/${name}.tar.gz";
++    sha256 = "0c1c2n05wv1br651hfbvnxw8ymcn4q8m56893pyv8xj2jijbiwxn";
 +  };
 +
++  patches = [
++    (substituteAll {
++      src = ./1.10-gis-libs.template.patch;
++      geos = geos;
++      gdal = gdal;
++    })
++  ];
++
++  # patch only $out/bin to avoid problems with starter templates (see #3134)
++  postFixup = ''
++    wrapPythonProgramsIn $out/bin "$out $pythonPath"
++  '';
++
++  propagatedBuildInputs = [ pytz ];
++
++  # too complicated to setup
 +  doCheck = false;
 +
-+  buildInputs = [ django_nose ];
-+  propagatedBuildInputs = [ django six ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Forward and backwards compatibility layer for Django 1.4, 1.7, 1.8, 1.9, 1.10 and 1.11";
-+    homepage = https://github.com/arteria/django-compat;
-+    license = licenses.mit;
++  meta = {
++    description = "A high-level Python Web framework";
++    homepage = https://www.djangoproject.com/;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 389e11e1d25f..6a366cf329f9 100644
+index 6a366cf329f9..adc198b6f444 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10514,27 +10514,7 @@ in {
+@@ -10368,7 +10368,11 @@ in {
      };
    };
  
--  django_compat = buildPythonPackage rec {
--    name = "django-compat-${version}";
--    version = "1.0.13";
--
--    # build process attempts to access a missing README.rst
--    disabled = isPy35;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/django-compat/${name}.tar.gz";
--      sha256 = "0s0z7cx0vv1kjsyzk24sg256hfnd09ssilc9rakhxrzr3firgx80";
--    };
--
--    buildInputs = with self; [ django_nose ];
--    propagatedBuildInputs = with self; [ django six ];
--
--    meta = {
--      description = "Forward and backwards compatibility layer for Django 1.4, 1.7, 1.8, 1.9 and 1.10";
--      homepage = https://github.com/arteria/django-compat;
--      license = licenses.mit;
--    };
--  };
-+  django_compat = callPackage ../development/python-modules/django-compat { };
+-  django = self.django_1_10;
++  django = self.django_1_11;
++
++  django_1_11 = callPackage ../development/python-modules/django/1_11.nix {
++    gdal = self.gdal;
++  };
  
-   django_environ = buildPythonPackage rec {
-     name = "django-environ-${version}";
+   django_1_10 = callPackage ../development/python-modules/django/1_10.nix {
+     gdal = self.gdal;
