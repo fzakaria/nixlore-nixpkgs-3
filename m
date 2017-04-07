@@ -1,15 +1,15 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earlyoom service: init
-Date: Thu, 06 Apr 2017 21:31:29 +0000
-Message-ID: <23135.merged.1491514289@nixpkgs.nixlore.dev>
-In-Reply-To: <23135@nixpkgs.nixlore.dev>
-References: <23135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi-daemon service: Add option to enable point-to-point interfaces.
+Date: Fri, 07 Apr 2017 10:35:05 +0000
+Message-ID: <23409.merged.1491561305@nixpkgs.nixlore.dev>
+In-Reply-To: <23409@nixpkgs.nixlore.dev>
+References: <23409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23135
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23409
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43880af56fa9f530fea380e10df6aee5f9d3ef89.
+Merged into master as 67d735e8dfeeecc3b4b42ea703c94e8012e0af68.
