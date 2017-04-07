@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bugaev" <bugaev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Fri, 07 Apr 2017 22:33:35 +0000
-Message-ID: <24711.c292667640@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: hplip: "printer stopped, filter failed" status
+Date: Fri, 07 Apr 2017 22:37:25 +0000
+Message-ID: <24662.c292668238@nixpkgs.nixlore.dev>
+In-Reply-To: <24662@nixpkgs.nixlore.dev>
+References: <24662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292667640
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24662#issuecomment-292668238
+X-GitHub-Login: bugaev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c 
-My configuration.nix currently has
-`boot.extraModprobeConfig = "install nouveau /run/current-system/sw/bin/false";`
+I have upgraded the system to
+```
+> nixos-version
+17.09pre105060.0a6a06346a (Hummingbird)
+```
+The error messages are the same.
 
-So I hope not. But let me check...
+Then I realized that the driver picker started by
+ `$(nix-build '<nixpkgs>' --no-out-link -A hplip)/bin/hp-setup`
+ offers **`hp-laserjet_500_color_m551-ps.ppd.gz`** exactly matching the model of my printer, which **is not offered by the CUPS Web interface**. That made me think that `hp-laserjet_500_color_m551-ps.ppd.gz` is tainted somehow and I better try some other driver that is in the options offered by the CUPS.
 
-lsmod has nothing. Double checked using lsmod | grep "nouveau", lsmod | grep nouveau, and I looked through it.
-
-/var/log/X.0.log has nothing about nouveau either. 
-
-But again, I currently don't have anything about nvidia enabled.
-
-Thanks for helping me solve this problem.
+I made a short in the dark and picked "HP Color LaserJet 5, hpcups 3.16.11" from the CUPS list.
+**The selected driver works fine with my printer**.
