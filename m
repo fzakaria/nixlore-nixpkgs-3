@@ -1,17 +1,19 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing dependency of mendeley on gconftool-2
-Date: Fri, 07 Apr 2017 15:18:07 +0000
-Message-ID: <24709.c292565654@nixpkgs.nixlore.dev>
-In-Reply-To: <24709@nixpkgs.nixlore.dev>
-References: <24709@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
+Date: Fri, 07 Apr 2017 15:19:08 +0000
+Message-ID: <24711.c292565929@nixpkgs.nixlore.dev>
+In-Reply-To: <24711@nixpkgs.nixlore.dev>
+References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24709#issuecomment-292565654
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292565929
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm this is a problem, and will look into fixing it. Starting with the GConf stuff--what does installing it accomplish that we're not?
+On most laptop versions, the intel GPU is integrated. It cannot be disabled in the BIOS. 
 
-I mean we /could/ include gconf2 in "propagatedUserEnvPkgs" but hopefully that's not necessary.
+Just triple checked the BIOS. Definitely no option for anything like that.
+
+Unfortunately :(
