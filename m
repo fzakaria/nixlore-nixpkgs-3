@@ -1,233 +1,712 @@
-From: "SLNOS" <anonymous@wired>
+From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] firefoxPackages: tor-browser: init at 6.5.2
-Date: Sat, 08 Apr 2017 00:12:06 +0000
-Message-ID: <24733.patch.471acd21d8b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] torbrowser: rename to tor-browser-bundle-bin
+Date: Sat, 08 Apr 2017 00:12:07 +0000
+Message-ID: <24733.patch.bbea75bcc75f@nixpkgs.nixlore.dev>
 In-Reply-To: <24733@nixpkgs.nixlore.dev>
 References: <24733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24733/commits/471acd21d8b0ea74b3ba602b9427cf5fa22d374b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24733/commits/bbea75bcc75f4668a60fec2620cec0a97508141b
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/firefox/common.nix    | 49 +++++++++++----
- .../networking/browsers/firefox/packages.nix  | 62 ++++++++++++++++++-
- pkgs/top-level/all-packages.nix               |  1 +
- 3 files changed, 100 insertions(+), 12 deletions(-)
+ .../tor-browser-bundle-bin/default.nix        | 329 ++++++++++++++++++
+ .../browsers/torbrowser/default.nix           | 329 ------------------
+ pkgs/top-level/all-packages.nix               |   9 +-
+ 3 files changed, 337 insertions(+), 330 deletions(-)
+ create mode 100644 pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+ delete mode 100644 pkgs/applications/networking/browsers/torbrowser/default.nix
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 51307272db26..e926822b42aa 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -1,5 +1,6 @@
- { pname, version, updateScript ? null
--, src, patches ? [], meta }:
-+, src, patches ? [], overrides ? {}, meta
-+, isTorBrowserLike ? false }:
- 
- { lib, stdenv, pkgconfig, pango, perl, python, zip, libIDL
- , libjpeg, zlib, dbus, dbus_glib, bzip2, xorg
-@@ -22,12 +23,13 @@
- 
- ## privacy-related options
- 
--, privacySupport ? false
-+, privacySupport ? isTorBrowserLike
- 
- # WARNING: NEVER set any of the options below to `true` by default.
- # Set to `privacySupport` or `false`.
- 
- , webrtcSupport ? !privacySupport
-+, loopSupport ? !privacySupport || !isTorBrowserLike
- , geolocationSupport ? !privacySupport
- , googleAPISupport ? geolocationSupport
- , crashreporterSupport ? false
-@@ -37,21 +39,22 @@
- 
- ## other
- 
--# If you want the resulting program to call itself "Firefox" instead
--# of "Nightly" or whatever, enable this option.  However, those
--# binaries may not be distributed without permission from the
--# Mozilla Foundation, see
-+# If you want the resulting program to call itself
-+# "Firefox"/"Torbrowser" instead of "Nightly" or whatever, enable this
-+# option. However, in Firefox's case, those binaries may not be
-+# distributed without permission from the Mozilla Foundation, see
- # http://www.mozilla.org/foundation/trademarks/.
- , enableOfficialBranding ? false
- }:
- 
- assert stdenv.cc ? libc && stdenv.cc.libc != null;
-+assert !isTorBrowserLike -> loopSupport; # can't be disabled on firefox :(
- 
- let
-   flag = tf: x: [(if tf then "--enable-${x}" else "--disable-${x}")];
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (rec {
-   name = "${pname}-unwrapped-${version}";
- 
-   inherit src patches meta;
-@@ -60,12 +63,14 @@ stdenv.mkDerivation rec {
-     gtk2 perl zip libIDL libjpeg zlib bzip2
-     dbus dbus_glib pango freetype fontconfig xorg.libXi
-     xorg.libX11 xorg.libXrender xorg.libXft xorg.libXt file
--    nss nspr libnotify xorg.pixman yasm mesa
-+    nspr libnotify xorg.pixman yasm mesa
-     xorg.libXScrnSaver xorg.scrnsaverproto
-     xorg.libXext xorg.xextproto sqlite unzip makeWrapper
-     hunspell libevent libstartup_notification libvpx /* cairo */
-     icu libpng jemalloc
-   ]
-+  ++ lib.optionals (!isTorBrowserLike) [ nss ]
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+new file mode 100644
+index 000000000000..4443c8480663
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -0,0 +1,329 @@
++{ stdenv
++, fetchurl
++, makeDesktopItem
 +
-   ++ lib.optional  alsaSupport alsaLib
-   ++ lib.optional  pulseaudioSupport libpulseaudio # only headers are needed
-   ++ lib.optionals ffmpegSupport [ gstreamer gst-plugins-base ]
-@@ -98,8 +103,6 @@ stdenv.mkDerivation rec {
-     "--with-system-jpeg"
-     "--with-system-zlib"
-     "--with-system-bz2"
--    "--with-system-nspr"
--    "--with-system-nss"
-     "--with-system-libevent"
-     "--with-system-libvpx"
-     "--with-system-png" # needs APNG support
-@@ -119,11 +122,33 @@ stdenv.mkDerivation rec {
-     "--disable-gconf"
-     "--enable-default-toolkit=cairo-gtk${if gtk3Support then "3" else "2"}"
-   ]
++# Common run-time dependencies
++, zlib
 +
-+  # TorBrowser patches these
-+  ++ lib.optionals (!isTorBrowserLike) [
-+    "--with-system-nss"
-+    "--with-system-nspr"
++# libxul run-time dependencies
++, alsaLib
++, atk
++, cairo
++, dbus
++, dbus_glib
++, fontconfig
++, freetype
++, gdk_pixbuf
++, glib
++, gtk2
++, libX11
++, libXext
++, libXrender
++, libXt
++, pango
++
++# Pulseaudio support
++, pulseaudioSupport ? mediaSupport
++, libpulseaudio
++
++# Media support (implies pulseaudio support)
++, mediaSupport ? false
++, gstreamer
++, gst-plugins-base
++, gst-plugins-good
++, gst-ffmpeg
++, gmp
++, ffmpeg
++
++# Pluggable transport dependencies
++, python27
++}:
++
++with stdenv.lib;
++
++let
++  libPath = makeLibraryPath ([
++    alsaLib
++    atk
++    cairo
++    dbus
++    dbus_glib
++    fontconfig
++    freetype
++    gdk_pixbuf
++    glib
++    gtk2
++    libX11
++    libXext
++    libXrender
++    libXt
++    pango
++    stdenv.cc.cc
++    zlib
 +  ]
++  ++ optionals pulseaudioSupport [ libpulseaudio ]
++  ++ optionals mediaSupport [
++    gstreamer
++    gst-plugins-base
++    gmp
++    ffmpeg
++  ]);
 +
-+  # and wants these
-+  ++ lib.optionals isTorBrowserLike [
-+    "--with-tor-browser-version=${version}"
-+    "--enable-signmar"
-+    "--enable-verify-mar"
++  gstPluginsPath = concatMapStringsSep ":" (x:
++    "${x}/lib/gstreamer-0.10") [
++      gstreamer
++      gst-plugins-base
++      gst-plugins-good
++      gst-ffmpeg
++    ];
 +
-+    # We opt out of TorBrowser's nspr because that patch is useless on
-+    # anything but Windows and produces zero fingerprinting
-+    # possibilities on other platforms.
-+    # Lets save some space instead.
-+    "--with-system-nspr"
-+  ]
++  # Library search path for the fte transport
++  fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
 +
-   ++ flag alsaSupport "alsa"
-   ++ flag pulseaudioSupport "pulseaudio"
-   ++ flag ffmpegSupport "ffmpeg"
-   ++ lib.optional (!ffmpegSupport) "--disable-gstreamer"
-   ++ flag webrtcSupport "webrtc"
-+  ++ lib.optionals isTorBrowserLike
-+       (flag loopSupport "loop")
-   ++ flag geolocationSupport "mozril-geoloc"
-   ++ lib.optional googleAPISupport "--with-google-api-keyfile=ga"
-   ++ flag crashreporterSupport "crashreporter"
-@@ -171,8 +196,10 @@ stdenv.mkDerivation rec {
-     browserName = "firefox";
-     inherit version updateScript;
-     isFirefox3Like = true;
-+    inherit isTorBrowserLike;
-     gtk = gtk2;
-     inherit nspr;
-     inherit ffmpegSupport;
-   };
--}
++  # Upstream source
++  version = "6.5.2";
 +
-+} // overrides)
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index fb038a5d6842..2c26b722a1d2 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -1,4 +1,4 @@
--{ lib, callPackage, fetchurl }:
-+{ lib, callPackage, fetchurl, fetchFromGitHub }:
- 
- let common = opts: callPackage (import ./common.nix opts); in
- 
-@@ -44,4 +44,64 @@ rec {
-     };
-   } {};
- 
-+  tor-browser = common rec {
-+    pname = "tor-browser";
-+    version = "6.5.2";
-+    isTorBrowserLike = true;
++  lang = "en-US";
 +
-+    # FIXME: fetchFromGitHub is not ideal, unpacked source is >900Mb
-+    src = fetchFromGitHub {
-+      owner = "SLNOS";
-+      repo  = "tor-browser";
-+      rev   = "tor-browser-45.8.0esr-6.5-2";
-+      sha256 = "0vbcp1qlxjlph0dqibylsyvb8iah3lnzdxc56hllpvbn51vrp39j";
++  srcs = {
++    "x86_64-linux" = fetchurl {
++      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
++      sha256 = "0jn98arczlgjigpmql1qg5b7izabv4zy4mji6vvcg3b8g1ma108r";
 +    };
 +
-+    overrides = {
-+      unpackPhase = ''
-+        # fetchFromGitHub produces ro sources, root dir gets a name that
-+        # is too long for shebangs. fixing
-+        cp -a $src .
-+        mv *-src tor-browser
-+        chmod -R +w tor-browser
-+        cd tor-browser
-+
-+        # set times for xpi archives
-+        find . -exec touch -d'2010-01-01 00:00' {} \;
-+      '';
++    "i686-linux" = fetchurl {
++      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
++      sha256 = "0micxgkbys0py4bj6csbc8xz4gq0x5v2zirgi38krnm5x5riqj3w";
 +    };
++  };
++in
 +
-+    meta = {
-+      description = "A web browser built from TorBrowser source tree";
-+      longDescription = ''
-+        This is a version of TorBrowser with bundle-related patches
-+        reverted.
++stdenv.mkDerivation rec {
++  name = "tor-browser-bundle-bin-${version}";
++  inherit version;
 +
-+        I.e. it's a variant of Firefox with less fingerprinting and
-+        some isolation features you can't get with any extensions.
++  src = srcs."${stdenv.system}" or (throw "unsupported system: ${stdenv.system}");
 +
-+        Or, alternatively, a variant of TorBrowser that works like any
-+        other UNIX program and doesn't expect you to run it from a
-+        bundle.
++  preferLocalBuild = true;
 +
-+        It will use your default Firefox profile if you're not careful
-+        even! Be careful!
-+
-+        It will clash with firefox binary if you install both. But its
-+        not a problem since you should run browsers in separate
-+        users/VMs anyway.
-+
-+        Create new profile by starting it as
-+
-+        $ firefox -ProfileManager
-+
-+        and then configure it to use your tor instance.
-+      '';
-+      homepage = https://www.torproject.org/projects/torbrowser.html;
-+      platforms = lib.platforms.linux;
-+    };
-+  } {
-+    ffmpegSupport = false;
++  desktopItem = makeDesktopItem {
++    name = "torbrowser";
++    exec = "tor-browser";
++    icon = "torbrowser";
++    desktopName = "Tor Browser";
++    genericName = "Web Browser";
++    comment = meta.description;
++    categories = "Network;WebBrowser;Security;";
 +  };
 +
- }
++  buildCommand = ''
++    # For convenience ...
++    TBB_IN_STORE=$out/share/tor-browser
++    interp=$(< $NIX_CC/nix-support/dynamic-linker)
++
++    # Unpack & enter
++    mkdir -p "$TBB_IN_STORE"
++    tar xf "${src}" -C "$TBB_IN_STORE" --strip-components=2
++    pushd "$TBB_IN_STORE"
++
++    # Set ELF interpreter
++    for exe in firefox TorBrowser/Tor/tor ; do
++      patchelf --set-interpreter "$interp" "$exe"
++    done
++
++    # The final libPath.  Note, we could split this into firefoxLibPath
++    # and torLibPath for accuracy, but this is more convenient ...
++    libPath=${libPath}:$TBB_IN_STORE:$TBB_IN_STORE/TorBrowser/Tor
++
++    # Fixup paths to pluggable transports.
++    sed -i TorBrowser/Data/Tor/torrc-defaults \
++        -e "s,./TorBrowser,$TBB_IN_STORE/TorBrowser,g"
++
++    # Fixup obfs transport.  Work around patchelf failing to set
++    # interpreter for pre-compiled Go binaries by invoking the interpreter
++    # directly.
++    sed -i TorBrowser/Data/Tor/torrc-defaults \
++        -e "s|\(ClientTransportPlugin obfs2,obfs3,obfs4,scramblesuit\) exec|\1 exec $interp|" \
++
++    # Fixup fte transport
++    #
++    # Note: the script adds its dirname to search path automatically
++    sed -i TorBrowser/Tor/PluggableTransports/fteproxy.bin \
++        -e "s,/usr/bin/env python,${python27.interpreter},"
++
++    patchelf --set-rpath "${fteLibPath}" TorBrowser/Tor/PluggableTransports/fte/cDFA.so
++
++    # Prepare for autoconfig.
++    #
++    # See https://developer.mozilla.org/en-US/Firefox/Enterprise_deployment
++    cat >defaults/pref/autoconfig.js <<EOF
++    //
++    pref("general.config.filename", "mozilla.cfg");
++    pref("general.config.obscure_value", 0);
++    EOF
++
++    # Hard-coded Firefox preferences.
++    cat >mozilla.cfg <<EOF
++    // First line must be a comment
++
++    // Always update via Nix
++    lockPref("app.update.auto", false);
++    lockPref("app.update.enabled", false);
++    lockPref("extensions.update.autoUpdateDefault", false);
++    lockPref("extensions.update.enabled", false);
++
++    // User should never change these.  Locking prevents these
++    // values from being written to prefs.js, avoiding Store
++    // path capture.
++    lockPref("extensions.torlauncher.torrc-defaults_path", "$TBB_IN_STORE/TorBrowser/Data/Tor/torrc-defaults");
++    lockPref("extensions.torlauncher.tor_path", "$TBB_IN_STORE/TorBrowser/Tor/tor");
++
++    // Reset pref that captures store paths.
++    clearPref("extensions.xpiState");
++
++    // Stop obnoxious first-run redirection.
++    lockPref("noscript.firstRunRedirection", false);
++    EOF
++
++    # Hard-code path to TBB fonts; see also FONTCONFIG_FILE in
++    # the wrapper below.
++    FONTCONFIG_FILE=$TBB_IN_STORE/TorBrowser/Data/fontconfig/fonts.conf
++    sed -i "$FONTCONFIG_FILE" \
++        -e "s,<dir>fonts</dir>,<dir>$TBB_IN_STORE/fonts</dir>,"
++
++    # Move default extension overrides into distribution dir, to avoid
++    # having to synchronize between local state and store.
++    mv TorBrowser/Data/Browser/profile.default/preferences/extension-overrides.js defaults/pref/torbrowser.js
++
++    # Hard-code paths to geoip data files.  TBB resolves the geoip files
++    # relative to torrc-defaults_path but if we do not hard-code them
++    # here, these paths end up being written to the torrc in the user's
++    # state dir.
++    cat >>TorBrowser/Data/Tor/torrc-defaults <<EOF
++    GeoIPFile $TBB_IN_STORE/TorBrowser/Data/Tor/geoip
++    GeoIPv6File $TBB_IN_STORE/TorBrowser/Data/Tor/geoip6
++    EOF
++
++    # Generate wrapper
++    mkdir -p $out/bin
++    cat > "$out/bin/tor-browser" << EOF
++    #! ${stdenv.shell}
++    set -o errexit -o nounset
++
++    # Enter local state directory.
++    REAL_HOME=\$HOME
++    TBB_HOME=\''${TBB_HOME:-''${XDG_DATA_HOME:-\$REAL_HOME/.local/share}/tor-browser}
++    HOME=\$TBB_HOME
++
++    mkdir -p "\$HOME"
++    cd "\$HOME"
++
++    # Initialize empty TBB local state directory hierarchy.  We
++    # intentionally mirror the layout that TBB would see if executed from
++    # the unpacked bundle dir.
++    mkdir -p "\$HOME/TorBrowser" "\$HOME/TorBrowser/Data"
++
++    # Initialize the Tor data directory.
++    mkdir -p "\$HOME/TorBrowser/Data/Tor"
++
++    # Initialize the browser profile state.  Note that the only data
++    # copied from the Store payload is the initial bookmark file, which is
++    # never updated once created.  All other files under user's profile
++    # dir are generated by TBB.
++    mkdir -p "\$HOME/TorBrowser/Data/Browser/profile.default"
++    cp -u --no-preserve=mode,owner "$TBB_IN_STORE/TorBrowser/Data/Browser/profile.default/bookmarks.html" \
++      "\$HOME/TorBrowser/Data/Browser/profile.default/bookmarks.html"
++
++    # Clear out some files that tend to capture store references but are
++    # easily generated by firefox at startup.
++    rm -f "\$HOME/TorBrowser/Data/Browser/profile.default"/{compatibility.ini,extensions.ini,extensions.json}
++
++    # Ensure that we're always using the up-to-date extensions.
++    ln -snf "$TBB_IN_STORE/TorBrowser/Data/Browser/profile.default/extensions" \
++      "\$HOME/TorBrowser/Data/Browser/profile.default/extensions"
++
++    ${optionalString pulseaudioSupport ''
++      # Figure out some envvars for pulseaudio
++      : "\''${XDG_RUNTIME_DIR:=/run/user/\$(id -u)}"
++      : "\''${XDG_CONFIG_HOME:=\$REAL_HOME/.config}"
++      : "\''${PULSE_SERVER:=\$XDG_RUNTIME_DIR/pulse/native}"
++      : "\''${PULSE_COOKIE:=\$XDG_CONFIG_HOME/pulse/cookie}"
++    ''}
++
++    # Font cache files capture store paths; clear them out on the off
++    # chance that TBB would continue using old font files.
++    rm -rf "\$HOME/.cache/fontconfig"
++
++    # Lift-off
++    #
++    # XAUTHORITY and DISPLAY are required for TBB to work at all.
++    #
++    # DBUS_SESSION_BUS_ADDRESS is inherited to avoid auto-launch; to
++    # prevent that, set it to an empty/invalid value prior to running
++    # tor-browser.
++    #
++    # PULSE_SERVER is necessary for audio playback.
++    #
++    # Setting FONTCONFIG_FILE is required to make fontconfig read the TBB
++    # fonts.conf; upstream uses FONTCONFIG_PATH, but FC_DEBUG=1024
++    # indicates the system fonts.conf being used instead.
++    exec env -i \
++      HOME="\$HOME" \
++      XAUTHORITY="\$XAUTHORITY" \
++      DISPLAY="\$DISPLAY" \
++      DBUS_SESSION_BUS_ADDRESS="\$DBUS_SESSION_BUS_ADDRESS" \
++      \
++      PULSE_SERVER="\''${PULSE_SERVER:-}" \
++      PULSE_COOKIE="\''${PULSE_COOKIE:-}" \
++      \
++      GST_PLUGIN_SYSTEM_PATH="${optionalString mediaSupport gstPluginsPath}" \
++      GST_REGISTRY="/dev/null" \
++      GST_REGISTRY_UPDATE="no" \
++      \
++      FONTCONFIG_FILE="$FONTCONFIG_FILE" \
++      \
++      LD_LIBRARY_PATH="$libPath" \
++      \
++      "$TBB_IN_STORE/firefox" \
++        --class "Tor Browser" \
++        -no-remote \
++        -profile "\$HOME/TorBrowser/Data/Browser/profile.default" \
++        "\''${@}"
++    EOF
++    chmod +x $out/bin/tor-browser
++
++    # Easier access to docs
++    mkdir -p $out/share/doc
++    ln -s $TBB_IN_STORE/TorBrowser/Docs $out/share/doc/tor-browser
++
++    # Install .desktop item
++    mkdir -p $out/share/applications
++    cp $desktopItem/share/applications"/"* $out/share/applications
++    sed -i $out/share/applications/torbrowser.desktop \
++        -e "s,Exec=.*,Exec=$out/bin/tor-browser,"
++
++    # Install icons
++    mkdir -p $out/share/pixmaps
++    cp browser/icons/mozicon128.png $out/share/pixmaps/torbrowser.png
++
++    # Check installed apps
++    echo "Checking bundled Tor ..."
++    LD_LIBRARY_PATH=$libPath $TBB_IN_STORE/TorBrowser/Tor/tor --version >/dev/null
++
++    echo "Checking tor-browser wrapper ..."
++    DISPLAY="" XAUTHORITY="" DBUS_SESSION_BUS_ADDRESS="" TBB_HOME=$(mktemp -d) \
++      $out/bin/tor-browser --version >/dev/null
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Tor Browser Bundle";
++    homepage = https://www.torproject.org/;
++    platforms = attrNames srcs;
++    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm ];
++    hydraPlatforms = [];
++    # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
++    # the compound is "libre" in a strict sense (some components place certain
++    # restrictions on redistribution), it's free enough for our purposes.
++    license = licenses.free;
++  };
++}
+diff --git a/pkgs/applications/networking/browsers/torbrowser/default.nix b/pkgs/applications/networking/browsers/torbrowser/default.nix
+deleted file mode 100644
+index 9bf8a184e72a..000000000000
+--- a/pkgs/applications/networking/browsers/torbrowser/default.nix
++++ /dev/null
+@@ -1,329 +0,0 @@
+-{ stdenv
+-, fetchurl
+-, makeDesktopItem
+-
+-# Common run-time dependencies
+-, zlib
+-
+-# libxul run-time dependencies
+-, alsaLib
+-, atk
+-, cairo
+-, dbus
+-, dbus_glib
+-, fontconfig
+-, freetype
+-, gdk_pixbuf
+-, glib
+-, gtk2
+-, libX11
+-, libXext
+-, libXrender
+-, libXt
+-, pango
+-
+-# Pulseaudio support
+-, pulseaudioSupport ? mediaSupport
+-, libpulseaudio
+-
+-# Media support (implies pulseaudio support)
+-, mediaSupport ? false
+-, gstreamer
+-, gst-plugins-base
+-, gst-plugins-good
+-, gst-ffmpeg
+-, gmp
+-, ffmpeg
+-
+-# Pluggable transport dependencies
+-, python27
+-}:
+-
+-with stdenv.lib;
+-
+-let
+-  libPath = makeLibraryPath ([
+-    alsaLib
+-    atk
+-    cairo
+-    dbus
+-    dbus_glib
+-    fontconfig
+-    freetype
+-    gdk_pixbuf
+-    glib
+-    gtk2
+-    libX11
+-    libXext
+-    libXrender
+-    libXt
+-    pango
+-    stdenv.cc.cc
+-    zlib
+-  ]
+-  ++ optionals pulseaudioSupport [ libpulseaudio ]
+-  ++ optionals mediaSupport [
+-    gstreamer
+-    gst-plugins-base
+-    gmp
+-    ffmpeg
+-  ]);
+-
+-  gstPluginsPath = concatMapStringsSep ":" (x:
+-    "${x}/lib/gstreamer-0.10") [
+-      gstreamer
+-      gst-plugins-base
+-      gst-plugins-good
+-      gst-ffmpeg
+-    ];
+-
+-  # Library search path for the fte transport
+-  fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+-
+-  # Upstream source
+-  version = "6.5.2";
+-
+-  lang = "en-US";
+-
+-  srcs = {
+-    "x86_64-linux" = fetchurl {
+-      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "0jn98arczlgjigpmql1qg5b7izabv4zy4mji6vvcg3b8g1ma108r";
+-    };
+-
+-    "i686-linux" = fetchurl {
+-      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "0micxgkbys0py4bj6csbc8xz4gq0x5v2zirgi38krnm5x5riqj3w";
+-    };
+-  };
+-in
+-
+-stdenv.mkDerivation rec {
+-  name = "tor-browser-${version}";
+-  inherit version;
+-
+-  src = srcs."${stdenv.system}" or (throw "unsupported system: ${stdenv.system}");
+-
+-  preferLocalBuild = true;
+-
+-  desktopItem = makeDesktopItem {
+-    name = "torbrowser";
+-    exec = "tor-browser";
+-    icon = "torbrowser";
+-    desktopName = "Tor Browser";
+-    genericName = "Web Browser";
+-    comment = meta.description;
+-    categories = "Network;WebBrowser;Security;";
+-  };
+-
+-  buildCommand = ''
+-    # For convenience ...
+-    TBB_IN_STORE=$out/share/tor-browser
+-    interp=$(< $NIX_CC/nix-support/dynamic-linker)
+-
+-    # Unpack & enter
+-    mkdir -p "$TBB_IN_STORE"
+-    tar xf "${src}" -C "$TBB_IN_STORE" --strip-components=2
+-    pushd "$TBB_IN_STORE"
+-
+-    # Set ELF interpreter
+-    for exe in firefox TorBrowser/Tor/tor ; do
+-      patchelf --set-interpreter "$interp" "$exe"
+-    done
+-
+-    # The final libPath.  Note, we could split this into firefoxLibPath
+-    # and torLibPath for accuracy, but this is more convenient ...
+-    libPath=${libPath}:$TBB_IN_STORE:$TBB_IN_STORE/TorBrowser/Tor
+-
+-    # Fixup paths to pluggable transports.
+-    sed -i TorBrowser/Data/Tor/torrc-defaults \
+-        -e "s,./TorBrowser,$TBB_IN_STORE/TorBrowser,g"
+-
+-    # Fixup obfs transport.  Work around patchelf failing to set
+-    # interpreter for pre-compiled Go binaries by invoking the interpreter
+-    # directly.
+-    sed -i TorBrowser/Data/Tor/torrc-defaults \
+-        -e "s|\(ClientTransportPlugin obfs2,obfs3,obfs4,scramblesuit\) exec|\1 exec $interp|" \
+-
+-    # Fixup fte transport
+-    #
+-    # Note: the script adds its dirname to search path automatically
+-    sed -i TorBrowser/Tor/PluggableTransports/fteproxy.bin \
+-        -e "s,/usr/bin/env python,${python27.interpreter},"
+-
+-    patchelf --set-rpath "${fteLibPath}" TorBrowser/Tor/PluggableTransports/fte/cDFA.so
+-
+-    # Prepare for autoconfig.
+-    #
+-    # See https://developer.mozilla.org/en-US/Firefox/Enterprise_deployment
+-    cat >defaults/pref/autoconfig.js <<EOF
+-    //
+-    pref("general.config.filename", "mozilla.cfg");
+-    pref("general.config.obscure_value", 0);
+-    EOF
+-
+-    # Hard-coded Firefox preferences.
+-    cat >mozilla.cfg <<EOF
+-    // First line must be a comment
+-
+-    // Always update via Nix
+-    lockPref("app.update.auto", false);
+-    lockPref("app.update.enabled", false);
+-    lockPref("extensions.update.autoUpdateDefault", false);
+-    lockPref("extensions.update.enabled", false);
+-
+-    // User should never change these.  Locking prevents these
+-    // values from being written to prefs.js, avoiding Store
+-    // path capture.
+-    lockPref("extensions.torlauncher.torrc-defaults_path", "$TBB_IN_STORE/TorBrowser/Data/Tor/torrc-defaults");
+-    lockPref("extensions.torlauncher.tor_path", "$TBB_IN_STORE/TorBrowser/Tor/tor");
+-
+-    // Reset pref that captures store paths.
+-    clearPref("extensions.xpiState");
+-
+-    // Stop obnoxious first-run redirection.
+-    lockPref("noscript.firstRunRedirection", false);
+-    EOF
+-
+-    # Hard-code path to TBB fonts; see also FONTCONFIG_FILE in
+-    # the wrapper below.
+-    FONTCONFIG_FILE=$TBB_IN_STORE/TorBrowser/Data/fontconfig/fonts.conf
+-    sed -i "$FONTCONFIG_FILE" \
+-        -e "s,<dir>fonts</dir>,<dir>$TBB_IN_STORE/fonts</dir>,"
+-
+-    # Move default extension overrides into distribution dir, to avoid
+-    # having to synchronize between local state and store.
+-    mv TorBrowser/Data/Browser/profile.default/preferences/extension-overrides.js defaults/pref/torbrowser.js
+-
+-    # Hard-code paths to geoip data files.  TBB resolves the geoip files
+-    # relative to torrc-defaults_path but if we do not hard-code them
+-    # here, these paths end up being written to the torrc in the user's
+-    # state dir.
+-    cat >>TorBrowser/Data/Tor/torrc-defaults <<EOF
+-    GeoIPFile $TBB_IN_STORE/TorBrowser/Data/Tor/geoip
+-    GeoIPv6File $TBB_IN_STORE/TorBrowser/Data/Tor/geoip6
+-    EOF
+-
+-    # Generate wrapper
+-    mkdir -p $out/bin
+-    cat > "$out/bin/tor-browser" << EOF
+-    #! ${stdenv.shell}
+-    set -o errexit -o nounset
+-
+-    # Enter local state directory.
+-    REAL_HOME=\$HOME
+-    TBB_HOME=\''${TBB_HOME:-''${XDG_DATA_HOME:-\$REAL_HOME/.local/share}/tor-browser}
+-    HOME=\$TBB_HOME
+-
+-    mkdir -p "\$HOME"
+-    cd "\$HOME"
+-
+-    # Initialize empty TBB local state directory hierarchy.  We
+-    # intentionally mirror the layout that TBB would see if executed from
+-    # the unpacked bundle dir.
+-    mkdir -p "\$HOME/TorBrowser" "\$HOME/TorBrowser/Data"
+-
+-    # Initialize the Tor data directory.
+-    mkdir -p "\$HOME/TorBrowser/Data/Tor"
+-
+-    # Initialize the browser profile state.  Note that the only data
+-    # copied from the Store payload is the initial bookmark file, which is
+-    # never updated once created.  All other files under user's profile
+-    # dir are generated by TBB.
+-    mkdir -p "\$HOME/TorBrowser/Data/Browser/profile.default"
+-    cp -u --no-preserve=mode,owner "$TBB_IN_STORE/TorBrowser/Data/Browser/profile.default/bookmarks.html" \
+-      "\$HOME/TorBrowser/Data/Browser/profile.default/bookmarks.html"
+-
+-    # Clear out some files that tend to capture store references but are
+-    # easily generated by firefox at startup.
+-    rm -f "\$HOME/TorBrowser/Data/Browser/profile.default"/{compatibility.ini,extensions.ini,extensions.json}
+-
+-    # Ensure that we're always using the up-to-date extensions.
+-    ln -snf "$TBB_IN_STORE/TorBrowser/Data/Browser/profile.default/extensions" \
+-      "\$HOME/TorBrowser/Data/Browser/profile.default/extensions"
+-
+-    ${optionalString pulseaudioSupport ''
+-      # Figure out some envvars for pulseaudio
+-      : "\''${XDG_RUNTIME_DIR:=/run/user/\$(id -u)}"
+-      : "\''${XDG_CONFIG_HOME:=\$REAL_HOME/.config}"
+-      : "\''${PULSE_SERVER:=\$XDG_RUNTIME_DIR/pulse/native}"
+-      : "\''${PULSE_COOKIE:=\$XDG_CONFIG_HOME/pulse/cookie}"
+-    ''}
+-
+-    # Font cache files capture store paths; clear them out on the off
+-    # chance that TBB would continue using old font files.
+-    rm -rf "\$HOME/.cache/fontconfig"
+-
+-    # Lift-off
+-    #
+-    # XAUTHORITY and DISPLAY are required for TBB to work at all.
+-    #
+-    # DBUS_SESSION_BUS_ADDRESS is inherited to avoid auto-launch; to
+-    # prevent that, set it to an empty/invalid value prior to running
+-    # tor-browser.
+-    #
+-    # PULSE_SERVER is necessary for audio playback.
+-    #
+-    # Setting FONTCONFIG_FILE is required to make fontconfig read the TBB
+-    # fonts.conf; upstream uses FONTCONFIG_PATH, but FC_DEBUG=1024
+-    # indicates the system fonts.conf being used instead.
+-    exec env -i \
+-      HOME="\$HOME" \
+-      XAUTHORITY="\$XAUTHORITY" \
+-      DISPLAY="\$DISPLAY" \
+-      DBUS_SESSION_BUS_ADDRESS="\$DBUS_SESSION_BUS_ADDRESS" \
+-      \
+-      PULSE_SERVER="\''${PULSE_SERVER:-}" \
+-      PULSE_COOKIE="\''${PULSE_COOKIE:-}" \
+-      \
+-      GST_PLUGIN_SYSTEM_PATH="${optionalString mediaSupport gstPluginsPath}" \
+-      GST_REGISTRY="/dev/null" \
+-      GST_REGISTRY_UPDATE="no" \
+-      \
+-      FONTCONFIG_FILE="$FONTCONFIG_FILE" \
+-      \
+-      LD_LIBRARY_PATH="$libPath" \
+-      \
+-      "$TBB_IN_STORE/firefox" \
+-        --class "Tor Browser" \
+-        -no-remote \
+-        -profile "\$HOME/TorBrowser/Data/Browser/profile.default" \
+-        "\''${@}"
+-    EOF
+-    chmod +x $out/bin/tor-browser
+-
+-    # Easier access to docs
+-    mkdir -p $out/share/doc
+-    ln -s $TBB_IN_STORE/TorBrowser/Docs $out/share/doc/tor-browser
+-
+-    # Install .desktop item
+-    mkdir -p $out/share/applications
+-    cp $desktopItem/share/applications"/"* $out/share/applications
+-    sed -i $out/share/applications/torbrowser.desktop \
+-        -e "s,Exec=.*,Exec=$out/bin/tor-browser,"
+-
+-    # Install icons
+-    mkdir -p $out/share/pixmaps
+-    cp browser/icons/mozicon128.png $out/share/pixmaps/torbrowser.png
+-
+-    # Check installed apps
+-    echo "Checking bundled Tor ..."
+-    LD_LIBRARY_PATH=$libPath $TBB_IN_STORE/TorBrowser/Tor/tor --version >/dev/null
+-
+-    echo "Checking tor-browser wrapper ..."
+-    DISPLAY="" XAUTHORITY="" DBUS_SESSION_BUS_ADDRESS="" TBB_HOME=$(mktemp -d) \
+-      $out/bin/tor-browser --version >/dev/null
+-  '';
+-
+-  meta = with stdenv.lib; {
+-    description = "Tor Browser Bundle";
+-    homepage = https://www.torproject.org/;
+-    platforms = attrNames srcs;
+-    maintainers = with maintainers; [ offline matejc doublec thoughtpolice joachifm ];
+-    hydraPlatforms = [];
+-    # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
+-    # the compound is "libre" in a strict sense (some components place certain
+-    # restrictions on redistribution), it's free enough for our purposes.
+-    license = licenses.free;
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index be36356d90e8..024d658560d8 100644
+index 024d658560d8..ba7eaa5009ad 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13787,6 +13787,7 @@ with pkgs;
+@@ -4225,7 +4225,14 @@ with pkgs;
  
-   firefox-unwrapped = firefoxPackages.firefox;
-   firefox-esr-unwrapped = firefoxPackages.firefox-esr;
-+  tor-browser-unwrapped = firefoxPackages.tor-browser;
+   tor-arm = callPackage ../tools/security/tor/tor-arm.nix { };
  
-   firefox = wrapFirefox firefox-unwrapped { };
-   firefox-esr = wrapFirefox firefox-esr-unwrapped { };
+-  torbrowser = callPackage ../applications/networking/browsers/torbrowser { };
++  # added 2017-04-05
++  torbrowser = builtins.trace ''
++    [1;31mWARNING[0m: torbrowser package was renamed to tor-browser-bundle-bin.
++
++    Also, consider using nix-built tor-browser-unwrapped package instead. Read its longDescription.
++  '' tor-browser-bundle-bin;
++
++  tor-browser-bundle-bin = callPackage ../applications/networking/browsers/tor-browser-bundle-bin { };
+ 
+   touchegg = callPackage ../tools/inputmethods/touchegg { };
+ 
