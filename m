@@ -1,15 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM 4.0 coming soon!
-Date: Fri, 07 Apr 2017 21:07:10 +0000
-Message-ID: <22630.c292651973@nixpkgs.nixlore.dev>
-In-Reply-To: <22630@nixpkgs.nixlore.dev>
-References: <22630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-update-source: init at 0.3.0
+Date: Sat, 08 Apr 2017 16:15:43 +0000
+Message-ID: <22660.r31704655@nixpkgs.nixlore.dev>
+In-Reply-To: <22660@nixpkgs.nixlore.dev>
+References: <22660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22630#issuecomment-292651973
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22660#pullrequestreview-31704655
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin is now using 4 by default (as of earlier today in staging)
+Approved.
+
+I guess I am in favour of that, and I think it generally fixes the exact points @edolstra raised about the previous version, not completely sure if there are more complicated issues that will get raised with this one…
+
+Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
