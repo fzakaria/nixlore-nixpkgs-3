@@ -1,36 +1,38 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scala: 2.11.9 -> 2.11.10
-Date: Fri, 07 Apr 2017 23:55:05 +0000
-Message-ID: <24732.patch.4151bf5fd4b6@nixpkgs.nixlore.dev>
-In-Reply-To: <24732@nixpkgs.nixlore.dev>
-References: <24732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] firefox: refactor, add options; tor-browser: package a version directly usable via nix
+Date: Sat, 08 Apr 2017 00:12:02 +0000
+Message-ID: <24733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24732/commits/4151bf5fd4b60d53f5c5c973bec13457a6e6605a
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24733
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/scala/2.11.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/scala/2.11.nix b/pkgs/development/compilers/scala/2.11.nix
-index 9af3431b8c60..404c469b86dd 100644
---- a/pkgs/development/compilers/scala/2.11.nix
-+++ b/pkgs/development/compilers/scala/2.11.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, makeWrapper, jre, gnugrep, coreutils }:
- 
- stdenv.mkDerivation rec {
--  name = "scala-2.11.9";
-+  name = "scala-2.11.10";
- 
-   src = fetchurl {
-     url = "http://www.scala-lang.org/files/archive/${name}.tgz";
--    sha256 = "02rpx0pzr98vla2mgkgf6s8blccnrji5bxw05z36m1iwqmpryx5r";
-+    sha256 = "10rs8ak3qyxggw24ga3gjcpl3x8r1b3ykrdfrym1n154b1rrs904";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+I wanted to have options in firefox expression.
+Anonymous overlords wanted to have fun and TorBrowser that builds via nix.
+We collaborated. It works.
+
+TorBrowser build is not ideal (doesn't have any plugins bundled), but it works!
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] Linux (some "not NixOS")
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24733
+base-commit: 852813689a335399e30f83e0659666f3e312716e
