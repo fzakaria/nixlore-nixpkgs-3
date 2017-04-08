@@ -1,15 +1,15 @@
-From: "wkennington" <wkennington@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tinc service: host names from /etc/hosts don't work when chroot is used
-Date: Fri, 07 Apr 2017 09:09:23 +0000
-Message-ID: <23853.c292483808@nixpkgs.nixlore.dev>
-In-Reply-To: <23853@nixpkgs.nixlore.dev>
-References: <23853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] slimserver: Init at 7.9.0 (pkg + module)
+Date: Sat, 08 Apr 2017 15:43:39 +0000
+Message-ID: <24008.c292726020@nixpkgs.nixlore.dev>
+In-Reply-To: <24008@nixpkgs.nixlore.dev>
+References: <24008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23853#issuecomment-292483808
-X-GitHub-Login: wkennington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24008#issuecomment-292726020
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/triton/triton/commit/da08fa64b3900a084a12744a94e3a552260d6bc9 if you create a patch similar to this it will work.
+OK, looks good enough, and isolated enough, so that merging instead of forgetting seems net-positive regardless of what's going on with the service…
