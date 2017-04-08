@@ -1,15 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yochai" <yochai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hy: 0.11.1 -> 0.12.1
-Date: Sat, 08 Apr 2017 14:05:49 +0000
-Message-ID: <24735.c292720258@nixpkgs.nixlore.dev>
-In-Reply-To: <24735@nixpkgs.nixlore.dev>
-References: <24735@nixpkgs.nixlore.dev>
+Subject: Re: power management is not loaded in plasma 5
+Date: Sat, 08 Apr 2017 14:23:33 +0000
+Message-ID: <24563.c292721333@nixpkgs.nixlore.dev>
+In-Reply-To: <24563@nixpkgs.nixlore.dev>
+References: <24563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24735#issuecomment-292720258
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24563#issuecomment-292721333
+X-GitHub-Login: yochai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, just make a pull request against release-17.03 and refer to 106214a7c98bd382b313551f315a2f12d329c056. Usually we just cherry-pick commits from master, but in this case the commit also contains a major version upgrade.
+The libraries tab:
+```
+KDE Frameworks 5.32.0
+Qt 5.8.0 (built against 5.8.0)
+The xcb windowing system
+```
+It seems to be working on 5.9.4 after moved the file.
+```
+ps aux | grep powerdevil
+yochai    4155  0.0  0.1 663732 16908 ?        Sl   09:43   0:02 /nix/store/sy061mgy5bdr1938r6bylcxcyrrh1ysx-powerdevil-5.9.4/lib/libexec/org_kde_powerdevil
+```
+```
+ls -l /run/current-system/sw/bin/systemsettings5
+lrwxrwxrwx 1 root root 84 Jan  1  1970 /run/current-system/sw/bin/systemsettings5 -> /nix/store/0w3v1s6inyx1kb40aw0w2b1gsnk7xn1n-systemsettings-5.9.4/bin/systemsettings5
+```
