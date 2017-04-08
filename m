@@ -1,15 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ssmtp: use the authPassFile option instead of authPass
-Date: Sat, 08 Apr 2017 13:58:14 +0000
-Message-ID: <24331.c292719802@nixpkgs.nixlore.dev>
-In-Reply-To: <24331@nixpkgs.nixlore.dev>
-References: <24331@nixpkgs.nixlore.dev>
+Subject: Re: Qt applications fail due to xcb plugin mismatch
+Date: Sat, 08 Apr 2017 14:31:10 +0000
+Message-ID: <24256.c292721758@nixpkgs.nixlore.dev>
+In-Reply-To: <24256@nixpkgs.nixlore.dev>
+References: <24256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24331#issuecomment-292719802
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24256#issuecomment-292721758
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any chance this can be merged? I would like to make some progress on #24288.
+I am working on making Qt packages entirely insensitive to their environment.
