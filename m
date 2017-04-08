@@ -1,34 +1,37 @@
-From: "tripokey" <tripokey@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kakoune connection breaks due changed TMPDIR inside nix-shell
-Date: Sat, 08 Apr 2017 07:02:51 +0000
-Message-ID: <24738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purple-facebook: 0.9.0 -> 0.9.3
+Date: Sat, 08 Apr 2017 07:06:08 +0000
+Message-ID: <24739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24738
-X-GitHub-Login: tripokey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24739
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-kakoune fails to create new splits when run inside a nix-shell.
+Fixes `Null value for $.viewer.message_threads.sync_sequence_id` error preventing the plugin from working.
 
-kakoune uses the TMPDIR environment variable when deciding where to create its session sockets and nix-shell changes TMPDIR rendering it unable to find the session socket to connect to after creating a new tmux split.
+Confirmed that it builds, runs and fixes the issue.
 
-### Steps to reproduce
-```
-$ tmux
-$ nix-shell -p hello
-$ kak
-```
-While in kakoune type :new and press <CR>.
+###### Things done
 
-## Technical details
-
-* System: 17.03.902.536d3cac2e (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "17.03.902.536d3cac2e"
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24738
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24739
+base-commit: efe12d665812e2c5f7c20513a829edff5b8b1977
