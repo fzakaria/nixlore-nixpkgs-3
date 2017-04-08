@@ -1,36 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LLD linker does not have required nixpkgs wrapper script and flags
-Date: Sat, 08 Apr 2017 15:25:30 +0000
-Message-ID: <24744@nixpkgs.nixlore.dev>
+Subject: Re: Is it still worth splitting up gcc/gfortran/etc. into completely separate derivations?
+Date: Sat, 08 Apr 2017 15:25:35 +0000
+Message-ID: <24708.c292724927@nixpkgs.nixlore.dev>
+In-Reply-To: <24708@nixpkgs.nixlore.dev>
+References: <24708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24744
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24708#issuecomment-292724927
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently using the `lld` linker in nix doesn't work correctly.
+Yeah, you're right that I could've put up some data. The way I was thinking about this was admittedly less useful on a broadly available bug tracker, and assumed knowledge on the part of certain recipients. If you notice above, I highlighted specifically a few people that I know have experience with this particular expression. I had a hypothesis and figured it would be easier to rely on their experience with the expression rather than spend several hours of my day experimenting with it. Indeed, we see above that @vcunat adds some useful information that `gfortran` can probably be shared trivially, based on his knowledge from working with it.
 
-Executables that it produces have entries in `lld` being `not found` (rpaths are missing).
+When each individual build ends up taking at least a couple of hours, I figured it would a better use of everyone's time to just ping people who probably knew off the top of their head, rather than bother "making a big case" for why this was the right or wrong thing to do. If I knew for sure, I'd probably just make the change myself.
 
-That's because `ld` and `gold` have wrappers that do the following:
+I'm not saying that I should be exempt from the rules. I'm saying that you're referencing a rule that doesn't really exist. Sure, it's always better to file issues with as much concrete information as possible, but given the extensive shared context between various team members, in many cases it seems easier for me to rely on that. In an ideal world that wouldn't happen but we're all doing this in our free time and this seemed like a better trade-off. To put it differently, given scarce time, these feel like the options to me:
 
-https://github.com/NixOS/nixpkgs/blob/593b46fd1dcbbd0e963e9aee13d738ae6bdb3d08/pkgs/build-support/cc-wrapper/ld-wrapper.sh#L133
+1. I have this thought (that the structure of the `gcc` expression is doing a lot of unnecessary work), but keep it to myself because I don't have (or am unwilling to spend) time to build a watertight case for it.
+2. I have this thought and spend hours of my time figuring it out, either leading to an improvement in the expression or leading to nothing, which means I just wasted several hours of time.
+3. I do what I did above, which is to throw a quick thought out to the community to see what others think. That takes a few minutes of my time and asks experts in this area to voluntarily contribute a few minutes of their time to chime in. If they say it sounds promising, I (or someone else) can invest more time into actually improving the expression.
 
-```
- # First, find all -L... switches.
-
-    # Second, for each directory in the library search path (-L...),
-    # see if it contains a dynamic library used by a -l... flag.  If
-    # so, add the directory to the rpath.
-```
-
-But `lld` currently doesn't have such a wrapper.
-
-(I found this via See also https://github.com/NixOS/nixpkgs/pull/24692#issuecomment-292690266.)
-
-Also [this type of patch or setting to `--enable-new-dtags`](https://github.com/NixOS/nixpkgs/blob/4c0d7da1837356047aabfed4661daf4307821b75/pkgs/development/tools/misc/binutils/default.nix#L18-L21) will likely be needed, and potentially other changes nixpkgs makes to `ld` and `gold`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24744
+It sounds like you're advocating #1. Either way, if you'd like to take this to the broader community, may I suggest the mailing list? I'd really prefer this issue not to be bogged down with meta-issues, since I do actually care about what I'm asking about in here.
