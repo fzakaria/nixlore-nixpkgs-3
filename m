@@ -1,15 +1,18 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "tripokey" <tripokey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autorandr: 53d29f9 -> 855c18b and module
-Date: Sat, 08 Apr 2017 10:17:58 +0000
-Message-ID: <24669.merged.1491646678@nixpkgs.nixlore.dev>
-In-Reply-To: <24669@nixpkgs.nixlore.dev>
-References: <24669@nixpkgs.nixlore.dev>
+Subject: Re: kakoune connection breaks due changed TMPDIR inside nix-shell
+Date: Sat, 08 Apr 2017 10:18:29 +0000
+Message-ID: <24738.c292708718@nixpkgs.nixlore.dev>
+In-Reply-To: <24738@nixpkgs.nixlore.dev>
+References: <24738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24669
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24738#issuecomment-292708718
+X-GitHub-Login: tripokey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ca22140d9e4054752b0609ab82ca26578fe55e9.
+Thanks!
+
+Considering that TMPDIR might differ for tmux and kakoune regardless of wether NixOS is used or not I filed an issue for this in the kakoune repository:
+https://github.com/mawww/kakoune/issues/1319
