@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] brackets: 1.8 -> 1.9
-Date: Sun, 09 Apr 2017 20:40:35 +0000
-Message-ID: <24775.rc110552249@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2017 20:42:30 +0000
+Message-ID: <24775.rc110552284@nixpkgs.nixlore.dev>
 In-Reply-To: <24775.rc110550400@nixpkgs.nixlore.dev>
 References: <24775@nixpkgs.nixlore.dev> <24775.rc110550400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552249
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552284
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  stdenv.mkDerivation rec {
 
-I usually just rebase onto master (or whatever branch I'm targeting), as in `git fetch upstream master && git rebase -i upstream/master`. That's much easier than having to work out how many steps to jump back &c.
+THat doesnt work either; Just shows latest commit. if I do HEAD~3 which is all three, it just shows latest one, which instead should show all three so i can s the last two
