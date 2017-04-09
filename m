@@ -1,18 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Please package patchwork
-Date: Sun, 09 Apr 2017 21:46:46 +0000
-Message-ID: <24784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firejail update 0.9.44.10
+Date: Sun, 09 Apr 2017 22:19:04 +0000
+Message-ID: <24778.c292817715@nixpkgs.nixlore.dev>
+In-Reply-To: <24778@nixpkgs.nixlore.dev>
+References: <24778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24784
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24778#issuecomment-292817715
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Thanks for reminding about the update!
 
-I'm not a npm/js/node/whatever guy, so I cannot do this, but I really would love to have this packaged for nixpkgs: https://github.com/ssbc/patchwork. Can someone please do that?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24784
+In the current expression the version is mentioned multiple times, and you pushed before changing the one that goes into the name, so it was easier for me to just regenerate the expression using the update script, sorry.
