@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] brackets: 1.8 -> 1.9
-Date: Sun, 09 Apr 2017 20:25:02 +0000
-Message-ID: <24775.rc110551981@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2017 20:34:17 +0000
+Message-ID: <24775.rc110552133@nixpkgs.nixlore.dev>
 In-Reply-To: <24775.rc110550400@nixpkgs.nixlore.dev>
 References: <24775@nixpkgs.nixlore.dev> <24775.rc110550400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110551981
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552133
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  stdenv.mkDerivation rec {
 
-I don't follow? The patch seems like it shifts everything to the right, including lines which should not be indented.
+Fixed it, seen what you were talking about; and also I do not know what is going on with git rebase with me lately, I can't squish the commits. I asked in IRC but no one answered
