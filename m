@@ -1,13 +1,13 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] notmuch: fix homepage and notmuch-mutt license
-Date: Sun, 09 Apr 2017 18:43:30 +0000
-Message-ID: <24777.rc110549941@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2017 18:47:53 +0000
+Message-ID: <24777.rc110550064@nixpkgs.nixlore.dev>
 In-Reply-To: <24777.rc110549886@nixpkgs.nixlore.dev>
 References: <24777@nixpkgs.nixlore.dev> <24777.rc110549886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24777#discussion_r110549941
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24777#discussion_r110550064
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      description = "Mail indexer";
 > +    homepage    = http://notmuchmmail.org/;
 
-Fixed, thanks :+1: 
-
-Should I squash?
+We can squash on merge :)
