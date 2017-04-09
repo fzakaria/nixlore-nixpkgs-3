@@ -1,15 +1,34 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove duplicate `wrapperDir` PATH addition
-Date: Sun, 09 Apr 2017 20:04:15 +0000
-Message-ID: <24703.c292809260@nixpkgs.nixlore.dev>
-In-Reply-To: <24703@nixpkgs.nixlore.dev>
-References: <24703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texstudio: 2.11.2 > 2.12.4
+Date: Sun, 09 Apr 2017 20:18:34 +0000
+Message-ID: <24781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24703#issuecomment-292809260
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24781
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor Persistent insistence on sharing incompetence can elicit such a response.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24781
+base-commit: da4fd5ef41c548c83461bee53c8d4b19ac4d6a78
