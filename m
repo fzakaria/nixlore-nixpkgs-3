@@ -1,35 +1,30 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: actually make imap optional
-Date: Sun, 09 Apr 2017 18:20:42 +0000
-Message-ID: <24776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: actually make imap optional
+Date: Sun, 09 Apr 2017 18:20:43 +0000
+Message-ID: <24776.patch.d2073dd07dfa@nixpkgs.nixlore.dev>
+In-Reply-To: <24776@nixpkgs.nixlore.dev>
+References: <24776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24776/commits/d2073dd07dfafb3386042d375fcbf3a0a35788d8
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Previously, IMAP support was enabled even if the user had set `imapSupport = false`.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24776
-base-commit: b520bed83442a5c5a1853f62f1bc869051379efa
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index e5cb54723d3e..92d1a3446c0d 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -45,7 +45,6 @@ stdenv.mkDerivation rec {
+     (enableFeature withSidebar  "sidebar")
+     "--enable-smtp"
+     "--enable-pop"
+-    "--enable-imap"
+     "--with-mailpath="
+ 
+     # Look in $PATH at runtime, instead of hardcoding /usr/bin/sendmail
