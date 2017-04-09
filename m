@@ -1,13 +1,13 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] brackets: 1.8 -> 1.9
-Date: Sun, 09 Apr 2017 20:56:15 +0000
-Message-ID: <24775.rc110552620@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2017 21:02:14 +0000
+Message-ID: <24775.rc110552731@nixpkgs.nixlore.dev>
 In-Reply-To: <24775.rc110550400@nixpkgs.nixlore.dev>
 References: <24775@nixpkgs.nixlore.dev> <24775.rc110550400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552620
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552731
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  stdenv.mkDerivation rec {
 
-@joachifm me neither; as I am in the branch and yours didnt work either; lately it has been doing that for other packages too
+The only explanation that makes sense to me is that you're rebasing onto the wrong tip somehow. For example, have you verified that the upstream remote points to NixOS/nixpkgs and not your own fork?
