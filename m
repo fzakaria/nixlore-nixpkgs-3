@@ -1,33 +1,38 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] zstmdt: fix macOS build
-Date: Sun, 09 Apr 2017 04:30:20 +0000
-Message-ID: <24762.patch.06716f310ab8@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] rrdtool: fix macOS build
+Date: Sun, 09 Apr 2017 04:30:21 +0000
+Message-ID: <24762.patch.65d9a8e4fb6f@nixpkgs.nixlore.dev>
 In-Reply-To: <24762@nixpkgs.nixlore.dev>
 References: <24762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762/commits/06716f310ab8e037ffbccc3c3a993c8cdfbab18a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762/commits/65d9a8e4fb6fc889b52e94cdbface3a21f051e8a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/zstdmt/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/tools/misc/rrdtool/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/compression/zstdmt/default.nix b/pkgs/tools/compression/zstdmt/default.nix
-index 14dd4f21b2dc..5cf88e68c64b 100644
---- a/pkgs/tools/compression/zstdmt/default.nix
-+++ b/pkgs/tools/compression/zstdmt/default.nix
-@@ -17,9 +17,7 @@ stdenv.mkDerivation rec {
-     zstd lz4
-   ];
+diff --git a/pkgs/tools/misc/rrdtool/default.nix b/pkgs/tools/misc/rrdtool/default.nix
+index de4c97731ef5..3d2666add420 100644
+--- a/pkgs/tools/misc/rrdtool/default.nix
++++ b/pkgs/tools/misc/rrdtool/default.nix
+@@ -1,5 +1,5 @@
+ { fetchurl, stdenv, gettext, perl, pkgconfig, libxml2, pango, cairo, groff
+-, tcl-8_5 }:
++, tcl-8_5, darwin }:
  
--  buildPhase = ''
--    make zstdmt lz4mt
--  '';
-+  makeFlags = [ "CC=cc" "zstdmt" "lz4mt" ];
+ stdenv.mkDerivation rec {
+   name = "rrdtool-1.6.0";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkgconfig ];
  
-   installPhase = ''
-     mkdir -p $out/bin/
+   buildInputs = [ gettext perl libxml2 pango cairo groff ]
+-    ++ stdenv.lib.optional stdenv.isDarwin tcl-8_5;
++    ++ stdenv.lib.optionals stdenv.isDarwin [ tcl-8_5 darwin.apple_sdk.frameworks.ApplicationServices ];
+ 
+   postInstall = ''
+     # for munin and rrdtool support
