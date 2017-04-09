@@ -1,48 +1,35 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] users-groups service: make shell a package or a string path
-Date: Sun, 09 Apr 2017 23:40:04 +0000
-Message-ID: <24786.patch.81fad5ab2894@nixpkgs.nixlore.dev>
-In-Reply-To: <24786@nixpkgs.nixlore.dev>
-References: <24786@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] GTK3 by default in Firefox and Thunderbird
+Date: Sun, 09 Apr 2017 23:44:52 +0000
+Message-ID: <24787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24786/commits/81fad5ab28945477e004ea8820b5b2db392b92ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24787
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/utils.nix                   | 6 +++---
- nixos/modules/config/users-groups.nix | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 1ef915d40612..3b86be78e02c 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -21,8 +21,8 @@ rec {
-   toShellPath = shell:
-     if types.shellPackage.check shell then
-       "/run/current-system/sw${shell.shellPath}"
--    else if types.package.check shell then
--      throw "${shell} is not a shell package"
-+    else if types.stringPath.check shell then
-+      shell
-     else
--      shell;
-+      throw "${shell} is not a shell package";
- }
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index 57e4940378ba..f9ccc9e47bdb 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -117,7 +117,7 @@ let
-       };
- 
-       shell = mkOption {
--        type = types.either types.shellPackage types.path;
-+        type = types.either types.shellPackage types.stringPath;
-         default = pkgs.nologin;
-         defaultText = "pkgs.nologin";
-         example = literalExample "pkgs.bashInteractive";
+https://github.com/NixOS/nixpkgs/issues/18559. I remember that there were problems at least with Firefox before; what were they?
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24787
+base-commit: b023370f3757a76acb244e647f29e388e076cab0
