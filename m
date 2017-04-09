@@ -1,21 +1,23 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: refactor, add options; tor-browser: package a version directly usable via nix
-Date: Sun, 09 Apr 2017 10:53:41 +0000
-Message-ID: <24733.rc110538273@nixpkgs.nixlore.dev>
-In-Reply-To: <24733.patch.471acd21d8b0@nixpkgs.nixlore.dev>
-References: <24733@nixpkgs.nixlore.dev> <24733.patch.471acd21d8b0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapi: fix macos
+Date: Sun, 09 Apr 2017 11:09:59 +0000
+Message-ID: <24761.rc110538537@nixpkgs.nixlore.dev>
+In-Reply-To: <24761.patch.cba6e287660f@nixpkgs.nixlore.dev>
+References: <24761@nixpkgs.nixlore.dev> <24761.patch.cba6e287660f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24733#discussion_r110538273
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24761#discussion_r110538537
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-> @@ -0,0 +1,107 @@
-> +{ lib, callPackage, fetchurl, fetchFromGitHub }:
-> +
-> +let common = opts: callPackage (import ./common.nix opts); in
+> diff --git a/pkgs/development/libraries/hidapi/default.nix b/pkgs/development/libraries/hidapi/default.nix
+> @@ -10,7 +11,9 @@ stdenv.mkDerivation rec {
+>      sha256 = "13d5jkmh9nh4c2kjch8k8amslnxapa9vkqzrk1z6rqmw8qgvzbkj";
+>    };
+>  
+> -  buildInputs = [ autoreconfHook pkgconfig udev libusb ];
+> +  buildInputs = [ autoreconfHook pkgconfig fox ]
 
-Please keep common.nix and packages.nix in one file. That keeps life simple.
+What's the `fox` dependency for, the current linux build works fine without it.
