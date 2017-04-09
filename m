@@ -1,17 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Is it still worth splitting up gcc/gfortran/etc. into completely separate derivations?
-Date: Sun, 09 Apr 2017 12:50:44 +0000
-Message-ID: <24708.c292783963@nixpkgs.nixlore.dev>
-In-Reply-To: <24708@nixpkgs.nixlore.dev>
-References: <24708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-terminal: Init at 2.3.3
+Date: Sun, 09 Apr 2017 13:05:26 +0000
+Message-ID: <24768.rc110540837@nixpkgs.nixlore.dev>
+In-Reply-To: <24768.patch.273f1e56af04@nixpkgs.nixlore.dev>
+References: <24768@nixpkgs.nixlore.dev> <24768.patch.273f1e56af04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24708#issuecomment-292783963
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24768#discussion_r110540837
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What I wrote wasn't much about my knowledge but about looking into our current expression and seeing how the `langFortran` switch is used.
+> diff --git a/pkgs/applications/misc/deepin-terminal/default.nix b/pkgs/applications/misc/deepin-terminal/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    rev = "${version}";
+> +    sha256 = "0qam34g1rannv8kvw1zbps763a9ii9vbrkxyxxdk737hlpxdzg8h";
+> +  };
+> +
+> +  patchPhase = ''
+> +  substituteInPlace project_path.c --replace __FILE__ \"$out/share/deepin-terminal/\"
+> +  '';
+> +  buildInputs = [ unzip gtk3 pkgconfig bash vala cmake vte gee wnck gettext libsecret json_glib ];
 
-My personal feeling is that doing more in a single derivation might bring additional complications, as we would need to add fortran executables and fortran libs as additional outputs, probably forcing us to move them from the place where install scripts put them.  Still, it *may* go OK.
+`bash` should be redundant; it's already in the standard environment.
