@@ -1,25 +1,34 @@
-From: "ThibaultRiviere" <ThibaultRiviere@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Segfault using nmtui
-Date: Sun, 09 Apr 2017 17:39:31 +0000
-Message-ID: <24774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] brackets: 1.8 -> 1.9
+Date: Sun, 09 Apr 2017 18:08:51 +0000
+Message-ID: <24775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24774
-X-GitHub-Login: ThibaultRiviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Segfault using ```nmtui```
-kernel: nmtui[4819]: segfault at 0 ip 00007f9cf6a7dc3a sp 00007ffdd40a4158 error 4 in libc-2.23.so[7f9cf69f1000+194000]
 
-## Technical details
+###### Things done
 
-* System: (NixOS)
-* Nix version: (nix-env (Nix) 1.11.8)
-* Nixpkgs version: (17.09pre105258.01a8de97eb)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24774
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24775
+base-commit: faa5d22231063783959473594e3932f8d337a7ec
