@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Merge LLVM 4.0 Darwin stdenv
-Date: Sun, 09 Apr 2017 07:58:34 +0000
-Message-ID: <24294.c292770831@nixpkgs.nixlore.dev>
-In-Reply-To: <24294@nixpkgs.nixlore.dev>
-References: <24294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lambda-mod-zsh-theme: init at eceee68cf46bba9f7f42887c2128b48e8861e31b
+Date: Sun, 09 Apr 2017 11:53:49 +0000
+Message-ID: <24479.c292781232@nixpkgs.nixlore.dev>
+In-Reply-To: <24479@nixpkgs.nixlore.dev>
+References: <24479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24294#issuecomment-292770831
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24479#issuecomment-292781232
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bootstrapping is still failing on Hydra: http://hydra.nixos.org/build/51386512 (which is after 72d9016b8b)
+rebased onto current master and modified the behavior to make it possible to use `${lambda-mod-zsh-theme}/share` as `ZSH_CUSTOM` path when working with `oh-my-zsh`.
+
+Am I missing something or is this ready to be merged after that?
