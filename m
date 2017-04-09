@@ -1,15 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "puffnfresh" <puffnfresh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes for macos
-Date: Sun, 09 Apr 2017 07:04:49 +0000
-Message-ID: <24700.c292768631@nixpkgs.nixlore.dev>
-In-Reply-To: <24700@nixpkgs.nixlore.dev>
-References: <24700@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
+Date: Sun, 09 Apr 2017 07:08:22 +0000
+Message-ID: <24711.c292768789@nixpkgs.nixlore.dev>
+In-Reply-To: <24711@nixpkgs.nixlore.dev>
+References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#issuecomment-292768631
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292768789
+X-GitHub-Login: puffnfresh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also: make sure your commit messages meet [the contributing guideles](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+I have a working Bumblebee config. It took me a few hours to debug.
+
+https://github.com/puffnfresh/nix-files/blob/master/precision-m3800/configuration.nix#L80-L87
+
+The problem I had was that I was specifying "nvidia" in videoDrivers.
