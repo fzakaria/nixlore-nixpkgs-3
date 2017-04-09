@@ -1,31 +1,33 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] sysdig: fix macOS build
-Date: Sun, 09 Apr 2017 04:30:19 +0000
-Message-ID: <24762.patch.1953cb5f714e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] zstmdt: fix macOS build
+Date: Sun, 09 Apr 2017 04:30:20 +0000
+Message-ID: <24762.patch.06716f310ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <24762@nixpkgs.nixlore.dev>
 References: <24762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762/commits/1953cb5f714e0f11e1dae2477ae0a835df40bd58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762/commits/06716f310ab8e037ffbccc3c3a993c8cdfbab18a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/sysdig/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/compression/zstdmt/default.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index b23da5451d1c..27a0d301acf9 100644
---- a/pkgs/os-specific/linux/sysdig/default.nix
-+++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
-     stdenv.cc.cc
+diff --git a/pkgs/tools/compression/zstdmt/default.nix b/pkgs/tools/compression/zstdmt/default.nix
+index 14dd4f21b2dc..5cf88e68c64b 100644
+--- a/pkgs/tools/compression/zstdmt/default.nix
++++ b/pkgs/tools/compression/zstdmt/default.nix
+@@ -17,9 +17,7 @@ stdenv.mkDerivation rec {
+     zstd lz4
    ];
  
--  postInstall = ''
-+  postInstall = optionalString (!stdenv.isDarwin) ''
-     patchelf --set-rpath "$libPath" "$out/bin/sysdig"
-     patchelf --set-rpath "$libPath" "$out/bin/csysdig"
-   '' + optionalString (kernel != null) ''
+-  buildPhase = ''
+-    make zstdmt lz4mt
+-  '';
++  makeFlags = [ "CC=cc" "zstdmt" "lz4mt" ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin/
