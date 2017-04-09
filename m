@@ -1,27 +1,19 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove duplicate `wrapperDir` PATH addition
-Date: Sun, 09 Apr 2017 11:17:45 +0000
-Message-ID: <24703.c292779609@nixpkgs.nixlore.dev>
-In-Reply-To: <24703@nixpkgs.nixlore.dev>
-References: <24703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: Correct dependencies for haskell-tools-*_0_6_0_0
+Date: Sun, 09 Apr 2017 11:35:17 +0000
+Message-ID: <24743.c292780382@nixpkgs.nixlore.dev>
+In-Reply-To: <24743@nixpkgs.nixlore.dev>
+References: <24743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24703#issuecomment-292779609
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24743#issuecomment-292780382
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@oxij You should learn to recognize a superior force when you meet one. 
+That is a good point. In general though, `configuration-nix` is really for things like native dependencies that aren't found without help etc and not for changing how the set of haskell packages is composed. 
 
-From 1996: http://www.fnal.gov/docs/products/bash/bashref.htm, we read:
+I wonder if `cabal2nix` / `hackage2nix` could do a better job here though. I will investigate this later. It feels hard though, as the whole package set must be coherent so `hackage2nix` cannot just let a single binary use a different version. It *could* do it for executables though, but then it would have to generate an `overrideScope` for executables which sounds hard.
 
-```
-If value is not given, the variable is assigned the null string. All values undergo tilde expansion, parameter and variable expansion, command substitution, arithmetic expansion, and quote removal (detailed below). If the variable has its `-i' attribute set (see the description of the declare builtin in section Bash Builtin Commands), then value is subject to arithmetic expansion even if the $((...)) syntax does not appear (see section Arithmetic Expansion). Word splitting is not performed, with the exception of "$@" as explained below. Filename expansion is not performed.
-```
-
-Sure, I know that bash semantics changes over time, but you are just using that to hide your mistake from other ignorant people who do not understand this is irrelevant in this case. 
-
-I understand why autoconf does what it does; you apparently do not. I am not going to give another free lecture, btw.   
-
-When will you figure out that it's better to just not say anything, because of the difficulty you have with producing true statements?
+Anyway, thanks very much for the PR!
