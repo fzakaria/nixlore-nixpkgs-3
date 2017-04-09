@@ -1,27 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "mateon1" <mateon1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] brackets: 1.8 -> 1.9
-Date: Sun, 09 Apr 2017 20:50:25 +0000
-Message-ID: <24775.rc110552454@nixpkgs.nixlore.dev>
-In-Reply-To: <24775.rc110550400@nixpkgs.nixlore.dev>
-References: <24775@nixpkgs.nixlore.dev> <24775.rc110550400@nixpkgs.nixlore.dev>
+Subject: ffmpeg-full: ffplay is missing
+Date: Sun, 09 Apr 2017 20:55:41 +0000
+Message-ID: <24783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552454
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24783
+X-GitHub-Login: mateon1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/brackets/default.nix b/pkgs/applications/editors/brackets/default.nix
-> @@ -9,55 +11,56 @@ let
-> [...]
-> -  version = "1.8";
-> -
-> -  src = fetchurl {
-> -    url = "https://github.com/adobe/brackets/releases/download/release-${version}/Brackets.Release.${version}.64-bit.deb";
-> -    sha256 = "0b2k0vv1qwmsg1wckp71yrb86zp8zisskmzzvx9ir19bma9jzr42";
-> -    name = "${name}.deb";
-> -  };
-> +  stdenv.mkDerivation rec {
+## Issue description
 
-Hm, and you're doing the rebase with the PR branch checked out? If so, and it my command doesn't work, then I have no idea ...
+ffplay seems to be missing in Nixpkgs. Installing packages `ffmpeg` and/or `ffmpeg-full` does not provide `ffplay` to the user.
+
+### Steps to reproduce
+
+1. Install `ffmpeg-full`
+2. Observe that trying to run `ffplay` gives `ffplay: command not found`.
+
+## Technical details
+
+* System: NixOS: 17.03beta240.5c1fdb1 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.7
+* Nixpkgs version: 17.03beta240.5c1fdb1
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24783
