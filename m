@@ -1,35 +1,38 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glfw: fix darwin build
-Date: Sun, 09 Apr 2017 05:24:37 +0000
-Message-ID: <24763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glfw: fix darwin build
+Date: Sun, 09 Apr 2017 05:24:38 +0000
+Message-ID: <24763.patch.23d8b4f10c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <24763@nixpkgs.nixlore.dev>
+References: <24763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24763/commits/23d8b4f10c3ea8a9a463b026070451046118bf1b
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes glfw builds on Darwin.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/glfw/3.x.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24763
-base-commit: ec674a63720969a016091171282f9ea014e5f45a
+diff --git a/pkgs/development/libraries/glfw/3.x.nix b/pkgs/development/libraries/glfw/3.x.nix
+index feb769229c02..1500718c737d 100644
+--- a/pkgs/development/libraries/glfw/3.x.nix
++++ b/pkgs/development/libraries/glfw/3.x.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchFromGitHub, cmake, mesa, libXrandr, libXi, libXxf86vm, libXfixes, xlibsWrapper
+ , libXinerama, libXcursor
++, darwin
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -18,7 +19,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     cmake mesa libXrandr libXi libXxf86vm libXfixes xlibsWrapper
+     libXinerama libXcursor
+-  ];
++  ] ++ stdenv.lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [ Cocoa Kernel ]);
+ 
+   cmakeFlags = "-DBUILD_SHARED_LIBS=ON";
+ 
