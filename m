@@ -1,35 +1,15 @@
-From: "Nikolay Amiantov" <ab@fmap.me>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] types: make shellPackage accept only derivations
-Date: Sun, 09 Apr 2017 23:40:02 +0000
-Message-ID: <24786.patch.89bf2ba0636b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Accept strings with Nix paths as proper shells
+Date: Sun, 09 Apr 2017 23:40:03 +0000
+Message-ID: <24786.c292821824@nixpkgs.nixlore.dev>
 In-Reply-To: <24786@nixpkgs.nixlore.dev>
 References: <24786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24786/commits/89bf2ba0636b377332b85d060ef53d3ba6509f43
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24786#issuecomment-292821824
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/types.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/lib/types.nix b/lib/types.nix
-index c834cc8e6534..c82fa996180d 100644
---- a/lib/types.nix
-+++ b/lib/types.nix
-@@ -158,8 +158,10 @@ rec {
-         in if isDerivation res then res else toDerivation res;
-     };
- 
--    shellPackage = package // {
--      check = x: (package.check x) && (hasAttr "shellPath" x);
-+    shellPackage = mkOptionType {
-+      name = "shellPackage";
-+      check = x: isDerivation x && hasAttr "shellPath" x;
-+      merge = mergeOneOption;
-     };
- 
-     path = mkOptionType {
+@abbradar, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @ericsagnes and @nbp to be potential reviewers.
