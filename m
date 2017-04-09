@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: include dylibs for darwin build
-Date: Sun, 09 Apr 2017 06:45:50 +0000
-Message-ID: <24637.c292767840@nixpkgs.nixlore.dev>
-In-Reply-To: <24637@nixpkgs.nixlore.dev>
-References: <24637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pbr: 1.8.1 -> 2.0.0
+Date: Sun, 09 Apr 2017 07:02:56 +0000
+Message-ID: <24765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24637#issuecomment-292767840
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24765
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:sweat: Just found this! I've made many of the same changes in a working branch and it seems to work well. It also seems like a lot of packages that fail on Hydra are built on top of Fortran so hopefully this fixes that !
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24765
+base-commit: 08abe4fe936f5700900e9e009ead7d703ea76d5f
