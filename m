@@ -1,35 +1,40 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] darwin: miscellaneous fixes
-Date: Sun, 09 Apr 2017 04:30:13 +0000
-Message-ID: <24762@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] djview: fix macOS build
+Date: Sun, 09 Apr 2017 04:30:14 +0000
+Message-ID: <24762.patch.c344f46321a6@nixpkgs.nixlore.dev>
+In-Reply-To: <24762@nixpkgs.nixlore.dev>
+References: <24762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762/commits/c344f46321a66965876101338bafdfbbec4faa38
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is a bunch of miscellaneous fixes to Darwin. I can split them up into multiple prs if necessary, but hopefully it won't be necessary.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/graphics/djview/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24762
-base-commit: ec674a63720969a016091171282f9ea014e5f45a
+diff --git a/pkgs/applications/graphics/djview/default.nix b/pkgs/applications/graphics/djview/default.nix
+index 85c0f58174a4..2b0dde210c58 100644
+--- a/pkgs/applications/graphics/djview/default.nix
++++ b/pkgs/applications/graphics/djview/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv, fetchurl, pkgconfig
+-, djvulibre, qt4, xorg, libtiff }:
++, djvulibre, qt4, xorg, libtiff
++, darwin }:
+ 
+ stdenv.mkDerivation rec {
+   name = "djview-${version}";
+@@ -12,7 +13,8 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig ];
+ 
+-  buildInputs = [ djvulibre qt4 xorg.libXt libtiff ];
++  buildInputs = [ djvulibre qt4 xorg.libXt libtiff ]
++  ++ stdenv.lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.AGL ];
+ 
+   passthru = {
+     mozillaPlugin = "/lib/netscape/plugins";
