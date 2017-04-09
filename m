@@ -1,25 +1,35 @@
-From: "hamishmack" <hamishmack@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fixes for macos
-Date: Sun, 09 Apr 2017 05:10:51 +0000
-Message-ID: <24700.rc110533079@nixpkgs.nixlore.dev>
-In-Reply-To: <24700.rc110520766@nixpkgs.nixlore.dev>
-References: <24700@nixpkgs.nixlore.dev> <24700.rc110520766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glfw: fix darwin build
+Date: Sun, 09 Apr 2017 05:24:37 +0000
+Message-ID: <24763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#discussion_r110533079
-X-GitHub-Login: hamishmack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24763
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webkitgtk/2.14.nix b/pkgs/development/libraries/webkitgtk/2.14.nix
-> @@ -32,29 +47,54 @@ stdenv.mkDerivation rec {
->  
->    # see if we can clean this up....
->  
-> -  patches = [ ./finding-harfbuzz-icu.patch ];
-> +  patches = [ ./finding-harfbuzz-icu.patch ]
-> +  	++ optionals stdenv.isDarwin [
-> +    ./PR-152650-2.patch
+###### Motivation for this change
 
-I don't think we can fetch them directly from macports if that is what you were suggesting.  I had to modify them slightly.  The macports patches are designed to work with `patch -p0`.  I had to add an extra directory to the paths to make them work with `patches` in nix (https://github.com/NixOS/nixpkgs/pull/24700/commits/90f4361fa0dc783c91b8bf2cdf1aefb204ce4893#diff-7e2407d988a384c067352687b99c845e is the commit with that change).
+Fixes glfw builds on Darwin.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24763
+base-commit: ec674a63720969a016091171282f9ea014e5f45a
