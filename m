@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verbiste: init at 0.1.44
-Date: Sun, 09 Apr 2017 21:19:37 +0000
-Message-ID: <24729.merged.1491772777@nixpkgs.nixlore.dev>
-In-Reply-To: <24729@nixpkgs.nixlore.dev>
-References: <24729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] darwin: miscellaneous fixes
+Date: Sun, 09 Apr 2017 21:22:24 +0000
+Message-ID: <24762.c292813995@nixpkgs.nixlore.dev>
+In-Reply-To: <24762@nixpkgs.nixlore.dev>
+References: <24762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24729
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762#issuecomment-292813995
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2db5b5a0093d3e9ac55bfb948aa44feb7312504a.
+Oh it's actually `nix-build -A cwebbin.cweb --check` not the src, that has a different hash for me.
