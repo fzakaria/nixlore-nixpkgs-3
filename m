@@ -1,34 +1,54 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Mark linux-only pkgs
-Date: Sun, 09 Apr 2017 04:23:56 +0000
-Message-ID: <24760@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] yasr: make linux-only
+Date: Sun, 09 Apr 2017 04:23:57 +0000
+Message-ID: <24760.patch.94acb5b7806a@nixpkgs.nixlore.dev>
+In-Reply-To: <24760@nixpkgs.nixlore.dev>
+References: <24760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24760/commits/94acb5b7806ae95b3e3b78de1ea713ae3560a226
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-All of these packages were broken on Darwin and probably won't ever work without huge changes in codebases.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/yasr/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24760
-base-commit: ec674a63720969a016091171282f9ea014e5f45a
+diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
+index b700cc0bd83d..1008d3e8e983 100644
+--- a/pkgs/applications/audio/yasr/default.nix
++++ b/pkgs/applications/audio/yasr/default.nix
+@@ -2,26 +2,26 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "yasr-${version}";
+-  
++
+   version = "0.6.9";
+-  
++
+   src = fetchurl {
+     url = "https://sourceforge.net/projects/yasr/files/yasr/${version}/${name}.tar.gz";
+     sha256 = "1prv9r9y6jb5ga5578ldiw507fa414m60xhlvjl29278p3x7rwa1";
+   };
+-  
++
+   patches = [
+     ./10_fix_openpty_forkpty_declarations
+     ./20_maxpathlen
+     ./30_conf
+     ./40_dectalk_extended_chars
+   ]; # taken from the debian yasr package
+-  
++
+   meta = {
+     homepage = "http://yasr.sourceforge.net";
+     description = "A general-purpose console screen reader";
+     longDescription = "Yasr is a general-purpose console screen reader for GNU/Linux and other Unix-like operating systems.";
+-    platforms = stdenv.lib.platforms.unix;
++    platforms = stdenv.lib.platforms.linux;
+     license = stdenv.lib.licenses.gpl2;
+     maintainers = with stdenv.lib.maintainers; [ jhhuh ];
+   };
