@@ -1,15 +1,32 @@
-From: "snyh" <snyh@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deepin-terminal: Init at 2.3.3
-Date: Sun, 09 Apr 2017 15:14:32 +0000
-Message-ID: <24768.c292791957@nixpkgs.nixlore.dev>
-In-Reply-To: <24768@nixpkgs.nixlore.dev>
-References: <24768@nixpkgs.nixlore.dev>
+Subject: nzbget config WebDir contains garbage collectable path
+Date: Sun, 09 Apr 2017 15:45:32 +0000
+Message-ID: <24769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24768#issuecomment-292791957
-X-GitHub-Login: snyh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24769
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm  thanks your help.  I have adjusted the PR
+## Issue description
+Ran garbage collection this morning. Later I noticed that the nzbget webinterface only returns a 404 error.
+nzbget.conf contains
+`WebDir=/nix/store/aj6qgqyxaw2ggb31fi37shackxipzsxh-nzbget-17.0-r1686/share/nzbget/webui`
+which no longer exists (and apparently is from an old version)
+
+
+### Steps to reproduce
+* enable nzbget service
+* wait until new version is available
+* update system
+* garbage collect
+* try to access nzbget webinterface
+
+
+### notes
+This can probably fixed by extending the preStart script at (https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/nzbget.nix#L59) to configure a fallback.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24769
