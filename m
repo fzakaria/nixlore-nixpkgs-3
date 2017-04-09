@@ -1,34 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.dogpile_cache: 0.5.4 -> 0.6.2
-Date: Sun, 09 Apr 2017 07:30:59 +0000
-Message-ID: <24766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dogpile_cache: 0.5.4 -> 0.6.2
+Date: Sun, 09 Apr 2017 07:31:00 +0000
+Message-ID: <24766.c292769684@nixpkgs.nixlore.dev>
+In-Reply-To: <24766@nixpkgs.nixlore.dev>
+References: <24766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24766
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24766#issuecomment-292769684
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24766
-base-commit: e662e035f9ed4d125c7534bc65e01fc73a0b0f62
+@nlewo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
