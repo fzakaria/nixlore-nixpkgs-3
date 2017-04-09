@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] brackets: 1.8 -> 1.9
-Date: Sun, 09 Apr 2017 21:10:42 +0000
-Message-ID: <24775.rc110552898@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2017 21:13:44 +0000
+Message-ID: <24775.rc110552969@nixpkgs.nixlore.dev>
 In-Reply-To: <24775.rc110550400@nixpkgs.nixlore.dev>
 References: <24775@nixpkgs.nixlore.dev> <24775.rc110550400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552898
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552969
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  stdenv.mkDerivation rec {
 
-and `upstream/master` is synchronized with upstream? If so I literally have no idea how it is that rebasing onto it wouldn't work. It certainly does for me ...
+AFAIK it is, I keep my repo up2date from upstream too; so I am unsure what is going on :\
