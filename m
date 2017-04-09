@@ -1,19 +1,15 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avahi-daemon: refactored using some abstraction
-Date: Sun, 09 Apr 2017 00:10:40 +0000
-Message-ID: <24758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avahi-daemon: refactored using some abstraction
+Date: Sun, 09 Apr 2017 00:10:41 +0000
+Message-ID: <24758.c292754326@nixpkgs.nixlore.dev>
+In-Reply-To: <24758@nixpkgs.nixlore.dev>
+References: <24758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24758
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24758#issuecomment-292754326
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just some refactoring to make the code a bit more readable.
-
-Tested by configuring my system to enable avahi and checking the builded configuration file.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24758
-base-commit: ff1e372849c74ed60eac1969d57c487c0042296a
+@basvandijk, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @florianjacob and @nbp to be potential reviewers.
