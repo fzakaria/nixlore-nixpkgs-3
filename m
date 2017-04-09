@@ -1,17 +1,25 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-mac build is impure when it probably doesn't need to be
-Date: Sun, 09 Apr 2017 09:31:09 +0000
-Message-ID: <24734.c292774922@nixpkgs.nixlore.dev>
-In-Reply-To: <24734@nixpkgs.nixlore.dev>
-References: <24734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for macos
+Date: Sun, 09 Apr 2017 09:50:48 +0000
+Message-ID: <24700.rc110537355@nixpkgs.nixlore.dev>
+In-Reply-To: <24700.rc110520766@nixpkgs.nixlore.dev>
+References: <24700@nixpkgs.nixlore.dev> <24700.rc110520766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24734#issuecomment-292774922
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#discussion_r110537355
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's a wip branch for setting up ibtool:
+> diff --git a/pkgs/development/libraries/webkitgtk/2.14.nix b/pkgs/development/libraries/webkitgtk/2.14.nix
+> @@ -32,29 +47,54 @@ stdenv.mkDerivation rec {
+>  
+>    # see if we can clean this up....
+>  
+> -  patches = [ ./finding-harfbuzz-icu.patch ];
+> +  patches = [ ./finding-harfbuzz-icu.patch ]
+> +  	++ optionals stdenv.isDarwin [
+> +    ./PR-152650-2.patch
 
-https://github.com/NixOS/nixpkgs/compare/master...matthewbauer:ibtool
+Alright
