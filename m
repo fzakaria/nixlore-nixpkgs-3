@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django_1_7: remove
-Date: Sun, 09 Apr 2017 19:59:08 +0000
-Message-ID: <24780.r31733232@nixpkgs.nixlore.dev>
-In-Reply-To: <24780@nixpkgs.nixlore.dev>
-References: <24780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: remove duplicate `wrapperDir` PATH addition
+Date: Sun, 09 Apr 2017 20:04:15 +0000
+Message-ID: <24703.c292809260@nixpkgs.nixlore.dev>
+In-Reply-To: <24703@nixpkgs.nixlore.dev>
+References: <24703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24780#pullrequestreview-31733232
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24703#issuecomment-292809260
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-cc @lsix
-
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+@bjornfor Persistent insistence on sharing incompetence can elicit such a response.
