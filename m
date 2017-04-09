@@ -1,54 +1,39 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] yasr: make linux-only
-Date: Sun, 09 Apr 2017 04:23:57 +0000
-Message-ID: <24760.patch.94acb5b7806a@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] libx86emu: make linux-only
+Date: Sun, 09 Apr 2017 04:23:58 +0000
+Message-ID: <24760.patch.04f8199e5b04@nixpkgs.nixlore.dev>
 In-Reply-To: <24760@nixpkgs.nixlore.dev>
 References: <24760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24760/commits/94acb5b7806ae95b3e3b78de1ea713ae3560a226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24760/commits/04f8199e5b0441a8c6d341afa5f9164077601fcf
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/yasr/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libx86emu/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/yasr/default.nix b/pkgs/applications/audio/yasr/default.nix
-index b700cc0bd83d..1008d3e8e983 100644
---- a/pkgs/applications/audio/yasr/default.nix
-+++ b/pkgs/applications/audio/yasr/default.nix
-@@ -2,26 +2,26 @@
+diff --git a/pkgs/development/libraries/libx86emu/default.nix b/pkgs/development/libraries/libx86emu/default.nix
+index a1471766516a..ee32d9418dd9 100644
+--- a/pkgs/development/libraries/libx86emu/default.nix
++++ b/pkgs/development/libraries/libx86emu/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     sed -i 's|/usr/|/|g' Makefile
+   '';
  
- stdenv.mkDerivation rec {
-   name = "yasr-${version}";
--  
-+
-   version = "0.6.9";
--  
-+
-   src = fetchurl {
-     url = "https://sourceforge.net/projects/yasr/files/yasr/${version}/${name}.tar.gz";
-     sha256 = "1prv9r9y6jb5ga5578ldiw507fa414m60xhlvjl29278p3x7rwa1";
+-  makeFlags = "shared";
++  makeFlags = [ "shared" ];
+ 
+   installPhase = ''
+     make install DESTDIR=$out/ LIBDIR=lib
+@@ -28,6 +28,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     homepage = https://github.com/wfeldt/libx86emu;
+     maintainers = with maintainers; [ bobvanderlinden ];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
    };
--  
-+
-   patches = [
-     ./10_fix_openpty_forkpty_declarations
-     ./20_maxpathlen
-     ./30_conf
-     ./40_dectalk_extended_chars
-   ]; # taken from the debian yasr package
--  
-+
-   meta = {
-     homepage = "http://yasr.sourceforge.net";
-     description = "A general-purpose console screen reader";
-     longDescription = "Yasr is a general-purpose console screen reader for GNU/Linux and other Unix-like operating systems.";
--    platforms = stdenv.lib.platforms.unix;
-+    platforms = stdenv.lib.platforms.linux;
-     license = stdenv.lib.licenses.gpl2;
-     maintainers = with stdenv.lib.maintainers; [ jhhuh ];
-   };
+ }
