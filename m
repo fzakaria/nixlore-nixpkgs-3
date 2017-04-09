@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django_1_7: remove
-Date: Sun, 09 Apr 2017 19:48:36 +0000
-Message-ID: <24780.c292808263@nixpkgs.nixlore.dev>
-In-Reply-To: <24780@nixpkgs.nixlore.dev>
-References: <24780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mutt: actually make imap optional
+Date: Sun, 09 Apr 2017 19:55:28 +0000
+Message-ID: <24776.merged.1491767728@nixpkgs.nixlore.dev>
+In-Reply-To: <24776@nixpkgs.nixlore.dev>
+References: <24776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24780#issuecomment-292808263
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24776
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cko, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Merged into master as da4fd5ef41c548c83461bee53c8d4b19ac4d6a78.
