@@ -1,13 +1,13 @@
-From: "ndowens" <ndowens@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] brackets: 1.8 -> 1.9
-Date: Sun, 09 Apr 2017 20:42:30 +0000
-Message-ID: <24775.rc110552284@nixpkgs.nixlore.dev>
+Date: Sun, 09 Apr 2017 20:50:25 +0000
+Message-ID: <24775.rc110552454@nixpkgs.nixlore.dev>
 In-Reply-To: <24775.rc110550400@nixpkgs.nixlore.dev>
 References: <24775@nixpkgs.nixlore.dev> <24775.rc110550400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552284
-X-GitHub-Login: ndowens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24775#discussion_r110552454
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  };
 > +  stdenv.mkDerivation rec {
 
-THat doesnt work either; Just shows latest commit. if I do HEAD~3 which is all three, it just shows latest one, which instead should show all three so i can s the last two
+Hm, and you're doing the rebase with the PR branch checked out? If so, and it my command doesn't work, then I have no idea ...
