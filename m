@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hy: Fix build inputs
-Date: Sat, 08 Apr 2017 23:11:11 +0000
-Message-ID: <24747.merged.1491693071@nixpkgs.nixlore.dev>
-In-Reply-To: <24747@nixpkgs.nixlore.dev>
-References: <24747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avahi-daemon: refactored using some abstraction
+Date: Sun, 09 Apr 2017 00:10:40 +0000
+Message-ID: <24758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24747
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24758
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.03 as ec7865b525bf7a52a0cf14951077b952561a2388.
+Just some refactoring to make the code a bit more readable.
+
+Tested by configuring my system to enable avahi and checking the builded configuration file.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24758
+base-commit: ff1e372849c74ed60eac1969d57c487c0042296a
