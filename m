@@ -1,15 +1,15 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add aggregate job for a forthcoming nixpkgs-darwin-unstable channel
-Date: Mon, 10 Apr 2017 19:34:40 +0000
-Message-ID: <24799.c293055250@nixpkgs.nixlore.dev>
-In-Reply-To: <24799@nixpkgs.nixlore.dev>
-References: <24799@nixpkgs.nixlore.dev>
+Subject: Re: List of all supported video drivers?
+Date: Mon, 10 Apr 2017 19:36:45 +0000
+Message-ID: <24801.c293055786@nixpkgs.nixlore.dev>
+In-Reply-To: <24801@nixpkgs.nixlore.dev>
+References: <24801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24799#issuecomment-293055250
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24801#issuecomment-293055786
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In particular, packages I depended on were broken for extended periods of time after being included in `nixpkgs-unstable`. I would be happy if `nixpkgs-unstable` only included packages that at least built correctly on OS X, but that might slow the channel down as a whole.
+I should add that having multiple `videoDrivers` at once also doesn't always work as one might expect, in the current implementation.  There's only one `/run/opengl-drivers*` provider in one config, so you won't e.g. (fully) have unfree+free libGL in one config.
