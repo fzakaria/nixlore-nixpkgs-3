@@ -1,34 +1,15 @@
 From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] trayer: 1.1.6 -> 1.1.7
-Date: Mon, 10 Apr 2017 09:38:17 +0000
-Message-ID: <24791@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #24649 from lsix/update_gnupg21
+Date: Mon, 10 Apr 2017 09:38:18 +0000
+Message-ID: <24791.patch.c8526ba36017@nixpkgs.nixlore.dev>
+In-Reply-To: <24791@nixpkgs.nixlore.dev>
+References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/c8526ba36017a05920c3dbeb6a80f3dd4755b7d6
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Released new version, update the derivation.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24791
-base-commit: 451478c14fea52402efcb718b1c6992b8554909b
+[nixlore: commit c8526ba36017a05920c3dbeb6a80f3dd4755b7d6 is a merge and has no patch of its own.]
