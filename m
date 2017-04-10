@@ -1,22 +1,75 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "husnoo" <husnoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add aggregate job for a forthcoming nixpkgs-darwin-unstable channel
-Date: Mon, 10 Apr 2017 21:01:35 +0000
-Message-ID: <24799.c293077785@nixpkgs.nixlore.dev>
-In-Reply-To: <24799@nixpkgs.nixlore.dev>
-References: <24799@nixpkgs.nixlore.dev>
+Subject: cartopy cannot find geos library
+Date: Mon, 10 Apr 2017 21:16:58 +0000
+Message-ID: <24805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24799#issuecomment-293077785
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24805
+X-GitHub-Login: husnoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar @edolstra I think it's more about disentangling the two concerns, as @TikhonJelvis suggests:
+## Issue description
 
-1. We could add several more jobs to `nixpkgs-unstable`, but then if something on the Darwin side breaks, it holds up Linux channel release
-2. We fundamentally (and for the foreseeable future) have a much smaller work force on Darwin than we do on Linux, so fixing those things is almost guaranteed to be slower
-3. So if we stick more jobs into `nixpkgs-unstable`, we'll likely have more Linux users breathing down our necks about broken builds, which is good for awareness but if we have a fundamental limit on person-hours to contribute, the channel will still be slowed down by macOS's jobs
-4. macOS users still want a reasonably well tested channel where they can expect stuff to work. I doubt they care about it being super recently up to date (so e.g., if the last time all jobs passed was a month ago, that isn't the end of the world), but stuff should work.
+Following this: http://nixos.org/nixpkgs/manual/#handling-dependencies, `propagatedBuildInputs` should link in run time dependencies.
 
-To put it another way, Linux users always have NixOS releases they can pin to if they want stuff that works. macOS users have no such thing, so either we start making periodic nixpkgs releases for macOS, or we have a rolling release with lots of jobs, specifically geared at macOS. Does that make sense? I don't know how else to give Mac users a good experience here, but I'd love suggestions.
+### Steps to reproduce
+default.nix:
+```
+with import <nixpkgs> {};
+
+(let cartopy = pkgs.pythonPackages.buildPythonPackage rec{
+  name = "cartopy-${version}";
+  version = "";
+
+  src = pkgs.fetchurl{
+  url = "mirror://pypi/c/cartopy/cartopy-0.11.0.tar.gz";
+    sha256 = "85eb55d6ce16be5f7e745fcc2870b3fa7450db3a77899daade8b18711532be45";
+  };
+  doCheck = false;
+  
+  propagatedBuildInputs =  [ gcc pkgs.geos proj pythonPackages.numpy  pythonPackages.cffi pythonPackages.cython];
+};
+in python.buildEnv.override {
+  extraLibs = [
+    cartopy
+    pkgs.geos
+    proj
+];
+  ignoreCollisions = true;
+}).env
+```
+Running it:
+```
+$ nix-shell
+[nix-shell:~/]$ python
+Python 2.7.13 (default, Dec 17 2016, 20:05:07) 
+[GCC 5.4.0] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import cartopy
+Failed `CDLL(libgeos_c.so.1)`
+>>> 
+>>> 
+[nix-shell:~/]$ LD_LIBRARY_PATH=/nix/store/6ln1621k5rmnvc92dmcyf18614py37va-geos-3.6.1/lib/ python
+Python 2.7.13 (default, Dec 17 2016, 20:05:07) 
+[GCC 5.4.0] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import cartopy
+>>> 
+```
+## Technical details
+```
+[nix-shell:~/]$ nixos-version
+17.03.git.ac3cae0 (Gorilla)
+
+[nix-shell:~/]$ nix-env --version
+nix-env (Nix) 1.11.8
+
+[nix-shell:~/]$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"17.03.git.ac3cae0631"
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24805
