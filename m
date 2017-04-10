@@ -1,32 +1,70 @@
-From: "Marius Bergmann" <marius@yeai.de>
+From: "Hamish Mackenzie" <Hamish.K.Mackenzie@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] mopidy: Add gst-plugins-bad to buildInputs
-Date: Mon, 10 Apr 2017 09:39:14 +0000
-Message-ID: <24791.patch.e94437d1ed76@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] Fix geoclue build on Darwin
+Date: Mon, 10 Apr 2017 09:39:15 +0000
+Message-ID: <24791.patch.bde6e3da6f19@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/e94437d1ed7616f0e3dfa90498d81e191652cba8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/bde6e3da6f19f75a2b1f44094fabc7139be63c6d
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for processing .m4a files.
 ---
- pkgs/applications/audio/mopidy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/geoclue/2.0.nix | 22 ++++++++++++++++------
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/mopidy/default.nix b/pkgs/applications/audio/mopidy/default.nix
-index 856da9f742e4..7dae614a8f78 100644
---- a/pkgs/applications/audio/mopidy/default.nix
-+++ b/pkgs/applications/audio/mopidy/default.nix
-@@ -17,7 +17,7 @@ pythonPackages.buildPythonApplication rec {
-   nativeBuildInputs = [ wrapGAppsHook ];
+diff --git a/pkgs/development/libraries/geoclue/2.0.nix b/pkgs/development/libraries/geoclue/2.0.nix
+index 0c22cc9ff9fd..8cc06f9269eb 100644
+--- a/pkgs/development/libraries/geoclue/2.0.nix
++++ b/pkgs/development/libraries/geoclue/2.0.nix
+@@ -1,7 +1,9 @@
+-{ fetchurl, stdenv, intltool, pkgconfig, glib, json_glib, libsoup, geoip
++{ fetchurl, stdenv, intltool, libintlOrEmpty, pkgconfig, glib, json_glib, libsoup, geoip
+ , dbus, dbus_glib, modemmanager, avahi
+ }:
  
-   buildInputs = with gst_all_1; [
--    gst-plugins-base gst-plugins-good gst-plugins-ugly
-+    gst-plugins-base gst-plugins-good gst-plugins-ugly gst-plugins-bad
-     glib_networking gobjectIntrospection
-   ];
++with stdenv.lib;
++
+ stdenv.mkDerivation rec {
+   name = "geoclue-2.4.3";
  
+@@ -10,23 +12,31 @@ stdenv.mkDerivation rec {
+     sha256 = "0pk07k65dlw37nz8z5spksivsv5nh96xmbi336rf2yfxf2ldpadd";
+   };
+ 
+-  buildInputs =
++  buildInputs = libintlOrEmpty ++
+    [ intltool pkgconfig glib json_glib libsoup geoip
+-     dbus dbus_glib modemmanager avahi
+-   ];
++     dbus dbus_glib avahi
++   ] ++ optionals (!stdenv.isDarwin) [ modemmanager ];
+ 
+   preConfigure = ''
+      substituteInPlace configure --replace "-Werror" ""
+   '';
+ 
+-  configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system" ];
++  configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system" ] ++
++                   optionals stdenv.isDarwin [
++                       "--disable-silent-rules"
++                       "--disable-3g-source"
++                       "--disable-cdma-source"
++                       "--disable-modem-gps-source"
++                       "--disable-nmea-source" ];
++
++  NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl";
+ 
+   propagatedBuildInputs = [ dbus dbus_glib glib ];
+ 
+   meta = with stdenv.lib; {
+     description = "Geolocation framework and some data providers";
+     maintainers = with maintainers; [ raskin garbas ];
+-    platforms = platforms.linux;
++    platforms = with platforms; linux ++ darwin;
+     license = licenses.lgpl2;
+   };
+ }
