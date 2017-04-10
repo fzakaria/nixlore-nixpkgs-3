@@ -1,38 +1,36 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] p7zip: fix purity on Darwin
-Date: Mon, 10 Apr 2017 09:39:55 +0000
-Message-ID: <24791.patch.9ae3f39e8ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] scala: 2.11.9 -> 2.11.10
+Date: Mon, 10 Apr 2017 09:39:56 +0000
+Message-ID: <24791.patch.4151bf5fd4b6@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/9ae3f39e8ec9d27e23e3dd8453181da833a4cc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/4151bf5fd4b60d53f5c5c973bec13457a6e6605a
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should (I hope) get Hydra to build it. Fixes #24714
 ---
- pkgs/tools/archivers/p7zip/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/compilers/scala/2.11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
-index 2b61b5b2679f..8e9db09147ed 100644
---- a/pkgs/tools/archivers/p7zip/default.nix
-+++ b/pkgs/tools/archivers/p7zip/default.nix
-@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/development/compilers/scala/2.11.nix b/pkgs/development/compilers/scala/2.11.nix
+index 9af3431b8c60..404c469b86dd 100644
+--- a/pkgs/development/compilers/scala/2.11.nix
++++ b/pkgs/development/compilers/scala/2.11.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, makeWrapper, jre, gnugrep, coreutils }:
  
-+  # Default makefile is full of impurities on Darwin. The patch doesn't hurt Linux so I'm leaving it unconditional
-+  postPatch = ''
-+    sed -i '/CC=\/usr/d' makefile.macosx_llvm_64bits
-+
-+    # I think this is a typo and should be CXX? Either way let's kill it
-+    sed -i '/XX=\/usr/d' makefile.macosx_llvm_64bits
-+  '';
-+
-   preConfigure = ''
-     makeFlagsArray=(DEST_HOME=$out)
-     buildFlags=all3
+ stdenv.mkDerivation rec {
+-  name = "scala-2.11.9";
++  name = "scala-2.11.10";
+ 
+   src = fetchurl {
+     url = "http://www.scala-lang.org/files/archive/${name}.tgz";
+-    sha256 = "02rpx0pzr98vla2mgkgf6s8blccnrji5bxw05z36m1iwqmpryx5r";
++    sha256 = "10rs8ak3qyxggw24ga3gjcpl3x8r1b3ykrdfrym1n154b1rrs904";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
