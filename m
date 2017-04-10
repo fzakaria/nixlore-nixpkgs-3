@@ -1,31 +1,38 @@
-From: "Sean Haugh" <sean.haugh@vertivco.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] i3: add separateDebugInfo
-Date: Mon, 10 Apr 2017 09:39:54 +0000
-Message-ID: <24791.patch.30b6561982bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] p7zip: fix purity on Darwin
+Date: Mon, 10 Apr 2017 09:39:55 +0000
+Message-ID: <24791.patch.9ae3f39e8ec9@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/30b6561982bc086a74261a8efe0ccddd178ba13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/9ae3f39e8ec9d27e23e3dd8453181da833a4cc32
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This should (I hope) get Hydra to build it. Fixes #24714
 ---
- pkgs/applications/window-managers/i3/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/archivers/p7zip/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/applications/window-managers/i3/default.nix b/pkgs/applications/window-managers/i3/default.nix
-index b6de07bff8ad..fded295b0ef1 100644
---- a/pkgs/applications/window-managers/i3/default.nix
-+++ b/pkgs/applications/window-managers/i3/default.nix
-@@ -58,6 +58,8 @@ stdenv.mkDerivation rec {
-     done
-   '';
+diff --git a/pkgs/tools/archivers/p7zip/default.nix b/pkgs/tools/archivers/p7zip/default.nix
+index 2b61b5b2679f..8e9db09147ed 100644
+--- a/pkgs/tools/archivers/p7zip/default.nix
++++ b/pkgs/tools/archivers/p7zip/default.nix
+@@ -16,6 +16,14 @@ stdenv.mkDerivation rec {
+     })
+   ];
  
-+  separateDebugInfo = true;
++  # Default makefile is full of impurities on Darwin. The patch doesn't hurt Linux so I'm leaving it unconditional
++  postPatch = ''
++    sed -i '/CC=\/usr/d' makefile.macosx_llvm_64bits
 +
-   meta = with stdenv.lib; {
-     description = "A tiling window manager";
-     homepage    = "http://i3wm.org";
++    # I think this is a typo and should be CXX? Either way let's kill it
++    sed -i '/XX=\/usr/d' makefile.macosx_llvm_64bits
++  '';
++
+   preConfigure = ''
+     makeFlagsArray=(DEST_HOME=$out)
+     buildFlags=all3
