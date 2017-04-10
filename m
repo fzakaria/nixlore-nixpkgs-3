@@ -1,17 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vitvakatu" <vitvakatu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Amarok is unusable
-Date: Thu, 23 Mar 2017 15:06:09 +0000
-Message-ID: <15264.c288748813@nixpkgs.nixlore.dev>
-In-Reply-To: <15264@nixpkgs.nixlore.dev>
-References: <15264@nixpkgs.nixlore.dev>
+Subject: Re: Missing WiFi driver while installing NixOS 16.03 on my Mac Mini 7,1
+Date: Mon, 10 Apr 2017 06:57:26 +0000
+Message-ID: <15162.c292865199@nixpkgs.nixlore.dev>
+In-Reply-To: <15162@nixpkgs.nixlore.dev>
+References: <15162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15264#issuecomment-288748813
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15162#issuecomment-292865199
+X-GitHub-Login: vitvakatu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I closed this just as I would close any duplicate issue.  It seems counter-productive to have two of them, and the current problems seemed to be better described in the other one.
-
-It's possible I misunderstand the status.  @ocharles: you can reopen (technically) and I won't mind at all if you do it.  (It's also possible to edit the issue description to reflect current status, etc.)
+Hello! I want to try nixos on my laptop. Unfortunately, I have BCM43142 WiFi module, which is not working without proprietary drivers. I suppose, `broadcom_sta` will make it working.
+But I don't have opportunity to use wired connection during installation.
+Perhaps, someone can make custom installation ISO for me?
