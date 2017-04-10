@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Mon, 10 Apr 2017 14:55:13 +0000
-Message-ID: <24711.c292974587@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2017 14:56:53 +0000
+Message-ID: <24711.c292975129@nixpkgs.nixlore.dev>
 In-Reply-To: <24711@nixpkgs.nixlore.dev>
 References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292974587
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-292975129
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The problem is probably earlier.  I suspect the `nvidia` kernel module doesn't load for some reason.  BTW, adding `"nvidia"` into `videoDrivers` (like you do) should blacklist nouveau by itself IIRC.
+Have you checked that your GPU model is in the list for the driver
+NixPkgs ship?
+
+The fix… Well, Linus Torvalds seems to have promoted one fix for the
+situation, but it is not a short-term solution for your problem.
