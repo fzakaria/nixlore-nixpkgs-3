@@ -1,15 +1,15 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tig: 2.2 -> 2.2.1
-Date: Mon, 10 Apr 2017 01:24:17 +0000
-Message-ID: <24770.c292828736@nixpkgs.nixlore.dev>
-In-Reply-To: <24770@nixpkgs.nixlore.dev>
-References: <24770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] darwin: miscellaneous fixes
+Date: Mon, 10 Apr 2017 02:11:47 +0000
+Message-ID: <24762.c292833348@nixpkgs.nixlore.dev>
+In-Reply-To: <24762@nixpkgs.nixlore.dev>
+References: <24762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24770#issuecomment-292828736
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24762#issuecomment-292833348
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, not sure what's going on with the OSX build (which works in my own setup)
+@LnL7 Ok got it now, I think. How do you feel about these kind of "miscellaneous" pull requests? I can definitely open separate PRs for each commit but these are mostly unused, tiny packages that I think can be grouped together.
