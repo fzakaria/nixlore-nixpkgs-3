@@ -1,48 +1,40 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Laverne Schrock" <laverne@schrock.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] gitlab: 8.17.4 -> 8.17.5
-Date: Mon, 10 Apr 2017 09:39:10 +0000
-Message-ID: <24791.patch.d3ef8dc63353@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] shotwell: 0.25.90 -> 0.26.0
+Date: Mon, 10 Apr 2017 09:39:11 +0000
+Message-ID: <24791.patch.b70b1b1f0653@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/d3ef8dc63353736679c10bbcc879b3a5252fe237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/b70b1b1f0653ef00205168fda29301c389d3d76b
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes security issues:
-
-  https://about.gitlab.com/2017/04/05/gitlab-9-dot-0-dot-4-security-release/
+Simple version bump.
 ---
- pkgs/applications/version-management/gitlab/default.nix | 6 +++---
+ pkgs/applications/graphics/shotwell/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/default.nix b/pkgs/applications/version-management/gitlab/default.nix
-index f04d0c89da35..442edc04fa27 100644
---- a/pkgs/applications/version-management/gitlab/default.nix
-+++ b/pkgs/applications/version-management/gitlab/default.nix
-@@ -18,11 +18,11 @@ let
-     };
+diff --git a/pkgs/applications/graphics/shotwell/default.nix b/pkgs/applications/graphics/shotwell/default.nix
+index 8cd1a04e977d..0c77857e66b6 100644
+--- a/pkgs/applications/graphics/shotwell/default.nix
++++ b/pkgs/applications/graphics/shotwell/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   version = "${major}.${minor}";
+-  major = "0.25";
+-  minor = "90";
++  major = "0.26";
++  minor = "0";
+   name = "shotwell-${version}";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/shotwell/${major}/${name}.tar.xz";
+-    sha256 = "1xlywhwr27n2q7xid19zzgf6rmmiyf4jq62rxn2af2as8rpkf1pm";
++    sha256 = "090hvw9qcfs3irh05aji7pqh50j4v6xpwmsbl3r11svik7ag8p9h";
    };
  
--  version = "8.17.4";
-+  version = "8.17.5";
- 
-   gitlabDeb = fetchurl {
-     url = "https://packages.gitlab.com/gitlab/gitlab-ce/packages/debian/jessie/gitlab-ce_${version}-ce.0_amd64.deb/download";
--    sha256 = "1fd6y9lyavzsm2ac10sip01dnvcd73ymcn2rqdljr4sq4f222mry";
-+    sha256 = "1ga5ki1bh66sdk5yizjy0dqcg85hrzkdp0ag3si942yv28sjy1xk";
-   };
- 
- in
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     owner = "gitlabhq";
-     repo = "gitlabhq";
-     rev = "v${version}";
--    sha256 = "1yrbbf55pz7863xngl2mxwj9w4imdlqvmqywd1zpnswdsjqxa5xj";
-+    sha256 = "0wvszxm28c80qwx6np5mi36saxzzg4n7jcp4ckvhhr3jvczn9m8g";
-   };
- 
-   patches = [
+   NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/glib-2.0 -I${glib.out}/lib/glib-2.0/include";
