@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GTK3 by default in Firefox and Thunderbird
-Date: Mon, 10 Apr 2017 16:11:07 +0000
-Message-ID: <24787.merged.1491840667@nixpkgs.nixlore.dev>
-In-Reply-To: <24787@nixpkgs.nixlore.dev>
-References: <24787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpv: we package waf, no reason to inline it
+Date: Mon, 10 Apr 2017 16:23:04 +0000
+Message-ID: <24790.c293001987@nixpkgs.nixlore.dev>
+In-Reply-To: <24790@nixpkgs.nixlore.dev>
+References: <24790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24787
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24790#issuecomment-293001987
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e0e7c1a8f89279a154881d78ed67f05b7b50817.
+@peterhoeg: I've just removed the attribute from buildInputs to prevent setup hooks being run, causing a build failure. Also, I'm not a maintainer of `mpv`, but from the URL @AndersonTorres provided above, I'd probably leave it as it is, because while it may save a few lines of Nix code, it might break `mpv` as soon as the `waf` package in `<nixpkgs>` is updated.
