@@ -1,40 +1,62 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] podofo: fix on LLVM 4
-Date: Mon, 10 Apr 2017 09:39:26 +0000
-Message-ID: <24791.patch.1be61d192137@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] vscode: Add libxkbfile to rpath
+Date: Mon, 10 Apr 2017 09:39:27 +0000
+Message-ID: <24791.patch.987cafe5e041@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/1be61d192137ad022a9e1b8fd5d1f3d76fc5bbfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/987cafe5e041489ef530b4f8c55d0d5080e1de3e
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if the things I made optional on Darwin are really worth keeping
-at all, but I don't have a Linux box handy so I'm minimizing potential
-damage.
+Otherwise vscode complains about it.
 ---
- pkgs/development/libraries/podofo/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/vscode/default.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
-index 5f5dcfb71e6a..1ba823540334 100644
---- a/pkgs/development/libraries/podofo/default.nix
-+++ b/pkgs/development/libraries/podofo/default.nix
-@@ -10,8 +10,12 @@ stdenv.mkDerivation rec {
-   };
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index a2854208a493..b6734d09d0e7 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, lib, callPackage, fetchurl, unzip, atomEnv, makeDesktopItem,
+-  makeWrapper, libXScrnSaver }:
++  makeWrapper, libXScrnSaver, libxkbfile }:
  
-   propagatedBuildInputs = [ zlib freetype libjpeg libtiff fontconfig openssl libpng libidn expat ];
--  nativeBuildInputs = [ cmake gcc5 pkgconfig ];
--  buildInputs = [ lua5 stdenv.cc.libc ];
-+
-+  # Does Linux really need gcc5? Darwin doesn't seem to...
-+  nativeBuildInputs = [ cmake pkgconfig ] ++ stdenv.lib.optional stdenv.isLinux gcc5;
-+
-+  # Does Linux really need libc here? Darwin doesn't seem to...
-+  buildInputs = [ lua5 ] ++ stdenv.lib.optional stdenv.isLinux stdenv.cc.libc;
+ let
+   version = "1.11.1";
+@@ -19,6 +19,13 @@ let
  
-   crossAttrs = {
-     propagatedBuildInputs = [ zlib.crossDrv freetype.crossDrv libjpeg.crossDrv
+   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
+ 
++  rpath = lib.concatStringsSep ":" [
++    atomEnv.libPath
++    "${lib.makeLibraryPath [libXScrnSaver]}/libXss.so.1"
++    "${lib.makeLibraryPath [libxkbfile]}/libxkbfile.so.1"
++    "$out/lib/vscode"
++  ];
++
+ in
+   stdenv.mkDerivation rec {
+     name = "vscode-${version}";
+@@ -41,7 +48,7 @@ in
+ 
+     buildInputs = if stdenv.system == "x86_64-darwin"
+       then [ unzip makeWrapper libXScrnSaver ]
+-      else [ makeWrapper libXScrnSaver ];
++      else [ makeWrapper libXScrnSaver libxkbfile ];
+ 
+     installPhase =
+       if stdenv.system == "x86_64-darwin" then ''
+@@ -63,7 +70,7 @@ in
+     postFixup = lib.optionalString (stdenv.system == "i686-linux" || stdenv.system == "x86_64-linux") ''
+       patchelf \
+         --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-        --set-rpath "${atomEnv.libPath}:${stdenv.lib.makeLibraryPath [libXScrnSaver]}/libXss.so.1:$out/lib/vscode" \
++        --set-rpath "${rpath}" \
+         $out/lib/vscode/code
+     '';
+ 
