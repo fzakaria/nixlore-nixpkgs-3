@@ -1,15 +1,34 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpv: we package waf, no reason to inline it
-Date: Mon, 10 Apr 2017 09:01:22 +0000
-Message-ID: <24790.c292890603@nixpkgs.nixlore.dev>
-In-Reply-To: <24790@nixpkgs.nixlore.dev>
-References: <24790@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] trayer: 1.1.6 -> 1.1.7
+Date: Mon, 10 Apr 2017 09:38:17 +0000
+Message-ID: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24790#issuecomment-292890603
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791
+X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mpv will try to download waf and then run it, which obviously doesn't work for us. The workaround introduced was to have nix pull it down instead, but as it is already available in nixpkgs, we might as well just use that.
+###### Motivation for this change
+Released new version, update the derivation.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24791
+base-commit: 451478c14fea52402efcb718b1c6992b8554909b
