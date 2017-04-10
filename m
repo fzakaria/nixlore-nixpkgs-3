@@ -1,23 +1,15 @@
 From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gpsbabel: fix darwin build
-Date: Mon, 10 Apr 2017 20:54:19 +0000
-Message-ID: <23572.rc110760958@nixpkgs.nixlore.dev>
-In-Reply-To: <23572.rc110759872@nixpkgs.nixlore.dev>
-References: <23572@nixpkgs.nixlore.dev> <23572.rc110759872@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2017 20:56:30 +0000
+Message-ID: <23572.c293076431@nixpkgs.nixlore.dev>
+In-Reply-To: <23572@nixpkgs.nixlore.dev>
+References: <23572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23572#discussion_r110760958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23572#issuecomment-293076431
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gpsbabel/default.nix b/pkgs/applications/misc/gpsbabel/default.nix
-> @@ -43,6 +44,8 @@ stdenv.mkDerivation rec {
->    '' + (
->      # The raymarine and gtm tests fail on i686 despite -ffloat-store.
->      if stdenv.isi686 then "rm -v testo.d/raymarine.test testo.d/gtm.test;"
-> +    # The tomtom asc test fails on darwin, see PR #23572.
-> +    else if stdenv.isDarwin then "rm -v testo.d/tomtom_asc.test;"
-
-Switched to `optionalString`.
+Hmm, I won't attempt to fix the llvm-4 issue since it seems like it would need some more work and I'm unfortunately not having more time to spend.
