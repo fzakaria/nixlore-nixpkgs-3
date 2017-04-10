@@ -1,42 +1,40 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] stage-2: shellsheck recommendations
-Date: Mon, 10 Apr 2017 09:38:36 +0000
-Message-ID: <24791.patch.62c79a1de8e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] pkgconfig: 0.29.1 -> 0.29.2
+Date: Mon, 10 Apr 2017 09:38:37 +0000
+Message-ID: <24791.patch.d42dccf0290a@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/62c79a1de8e5e65ead62816b7760e12a6804d44b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/d42dccf0290a377f06833108c5c2533feacca003
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-2-init.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/misc/pkgconfig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/stage-2-init.sh b/nixos/modules/system/boot/stage-2-init.sh
-index 2b89c888ac8f..46aed44bf10f 100644
---- a/nixos/modules/system/boot/stage-2-init.sh
-+++ b/nixos/modules/system/boot/stage-2-init.sh
-@@ -6,7 +6,7 @@ export HOME=/root PATH="@path@"
+diff --git a/pkgs/development/tools/misc/pkgconfig/default.nix b/pkgs/development/tools/misc/pkgconfig/default.nix
+index 7b7bbc279aa2..10358df69c22 100644
+--- a/pkgs/development/tools/misc/pkgconfig/default.nix
++++ b/pkgs/development/tools/misc/pkgconfig/default.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
  
+ stdenv.mkDerivation rec {
+-name = "pkg-config-0.29.1";
++  name = "pkg-config-0.29.2";
  
- # Process the kernel command line.
--for o in $(cat /proc/cmdline); do
-+for o in $(</proc/cmdline); do
-     case $o in
-         boot.debugtrace)
-             # Show each command.
-@@ -107,8 +107,8 @@ fi
+   setupHook = ./setup-hook.sh;
  
- 
- # Use /etc/resolv.conf supplied by systemd-nspawn, if applicable.
--if [ -n "@useHostResolvConf@" -a -e /etc/resolv.conf ]; then
--    cat /etc/resolv.conf | resolvconf -m 1000 -a host
-+if [ -n "@useHostResolvConf@" ] && [ -e /etc/resolv.conf ]; then
-+    resolvconf -m 1000 -a host </etc/resolv.conf
- fi
- 
- # Log the script output to /dev/kmsg or /run/log/stage-2-init.log.
+@@ -12,7 +12,7 @@ name = "pkg-config-0.29.1";
+       "https://pkgconfig.freedesktop.org/releases/${name}.tar.gz"
+       "http://fossies.org/linux/misc/${name}.tar.gz"
+     ];
+-    sha256 = "00dh1jn8rbppmgbhhgqhmbh3c58b0gccy39rsjdlcma50sg3rd5y";
++    sha256 = "14fmwzki1rlz8bs2p810lk6jqdxsk966d8drgsjmi54cd00rrikg";
+   };
+     # Process Requires.private properly, see
+     # http://bugs.freedesktop.org/show_bug.cgi?id=4738.
