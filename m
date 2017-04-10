@@ -1,35 +1,48 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv: we package waf, no reason to inline it
-Date: Mon, 10 Apr 2017 06:36:33 +0000
-Message-ID: <24790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv: we package waf, no reason to inline it
+Date: Mon, 10 Apr 2017 06:36:34 +0000
+Message-ID: <24790.patch.99e42dd06048@nixpkgs.nixlore.dev>
+In-Reply-To: <24790@nixpkgs.nixlore.dev>
+References: <24790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24790/commits/99e42dd06048475d799bab5f5e6ec4a5da630312
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@aszlig, you inlined this ages ago (fdd9d132ca0802e08adbaa0d947fc353f633dee1), but it seems to work fine with the one we carry in nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/default.nix | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24790
-base-commit: 7701cbca6b55eb9dee6e61766376dba42a8b32f2
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 3a5313b78279..b58c00e91e69 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, fetchFromGitHub, makeWrapper
+ , docutils, perl, pkgconfig, python3, which, ffmpeg_3_2
+-, freefont_ttf, freetype, libass, libpthreadstubs
++, freefont_ttf, freetype, libass, libpthreadstubs, waf
+ , lua, lua5_sockets, libuchardet, libiconv ? null, darwin
+ 
+ , x11Support ? true,
+@@ -68,16 +68,7 @@ assert jackaudioSupport   -> available libjack2;
+ assert vaapiSupport       -> available libva;
+ assert drmSupport         -> available libdrm;
+ 
+-let
+-  # Purity: Waf is normally downloaded by bootstrap.py, but
+-  # for purity reasons this behavior should be avoided.
+-  wafVersion = "1.8.12";
+-  waf = fetchurl {
+-    urls = [ "http://waf.io/waf-${wafVersion}"
+-             "http://www.freehackers.org/~tnagy/release/waf-${wafVersion}" ];
+-    sha256 = "12y9c352zwliw0zk9jm2lhynsjcf5jy0k1qch1c1av8hnbm2pgq1";
+-  };
+-in stdenv.mkDerivation rec {
++stdenv.mkDerivation rec {
+   name = "mpv-${version}";
+   version = "0.24.0";
+ 
