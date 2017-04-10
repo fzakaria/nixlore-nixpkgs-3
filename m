@@ -1,78 +1,59 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] vscode: Revamp URL generation scheme
-Date: Mon, 10 Apr 2017 09:39:23 +0000
-Message-ID: <24791.patch.4a08528b4aad@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] ffmpeg-full: replace SDL support with SDL2 support
+Date: Mon, 10 Apr 2017 09:39:24 +0000
+Message-ID: <24791.patch.5b6b1100f303@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/4a08528b4aad94332006ad4c190c3f2fa207d630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/5b6b1100f303190604f919d1a0dfde21e1e3856a
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This ought to be way easier to maintain! Now just the version number
-and sha256 hashes need to be updated for an update, and there are no
-more manual cmdline steps to get version hashes and timestamps.
-
-Related to #22465
+ffmpeg 3.2 dropped support for SDL1 completely, so migrate to SDL2
 ---
- pkgs/applications/editors/vscode/default.nix | 34 ++++++++------------
- 1 file changed, 13 insertions(+), 21 deletions(-)
+ pkgs/development/libraries/ffmpeg-full/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
-index bdd8bd441678..a2854208a493 100644
---- a/pkgs/applications/editors/vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/default.nix
-@@ -3,37 +3,29 @@
- 
- let
-   version = "1.11.1";
--  rev = "d9484d12b38879b7f4cdd1150efeb2fd2c1fbf39";
-   channel = "stable";
- 
--  # The revision and build timestamps can be obtained with the following
--  # command (see https://github.com/NixOS/nixpkgs/issues/22465):
--  # for a in x64 ia32; do
--  #   curl -w "%{url_effective}\n" -I -L -s -S -o /dev/null \
--  #     "https://vscode-update.azurewebsites.net/latest/linux-${arch}/stable" \
--  # done
-+  plat = {
-+    "i686-linux" = "linux-ia32";
-+    "x86_64-linux" = "linux-x64";
-+    "x86_64-darwin" = "darwin";
-+  }.${stdenv.system};
- 
--  sha256 = if stdenv.system == "i686-linux"    then "14wdblh7q3m5qdsm34dpg5p7qk6llrbqk60md8wd0fb4chpvrq94"
--      else if stdenv.system == "x86_64-linux"  then "0rmzvaiar3y062mbrggiwjbwxs7izcih5333rn208ax4jxmbk4pc"
--      else if stdenv.system == "x86_64-darwin" then "1f3zdwsz0l6r7c2k25a7j5m0dl78219jzg4axcmbfa2qcs2hw0x6"
--      else throw "Unsupported system: ${stdenv.system}";
-+  sha256 = {
-+    "i686-linux" = "14wdblh7q3m5qdsm34dpg5p7qk6llrbqk60md8wd0fb4chpvrq94";
-+    "x86_64-linux" = "0rmzvaiar3y062mbrggiwjbwxs7izcih5333rn208ax4jxmbk4pc";
-+    "x86_64-darwin" = "1f3zdwsz0l6r7c2k25a7j5m0dl78219jzg4axcmbfa2qcs2hw0x6";
-+  }.${stdenv.system};
- 
--  urlBase = "https://az764295.vo.msecnd.net/${channel}/${rev}/";
-+  archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
- 
--  urlStr = if stdenv.system == "i686-linux" then
--        urlBase + "code-${channel}-code_${version}-1491487843_i386.tar.gz"
--      else if stdenv.system == "x86_64-linux" then
--        urlBase + "code-${channel}-code_${version}-1491486998_amd64.tar.gz"
--      else if stdenv.system == "x86_64-darwin" then
--        urlBase + "VSCode-darwin-${channel}.zip"
--      else throw "Unsupported system: ${stdenv.system}";
- in
-   stdenv.mkDerivation rec {
-     name = "vscode-${version}";
--    inherit version;
- 
-     src = fetchurl {
--      url = urlStr;
-+      name = "VSCode_${version}_${plat}.${archive_fmt}";
-+      url = "https://vscode-update.azurewebsites.net/${version}/${plat}/${channel}";
-       inherit sha256;
-     };
- 
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 47fcd76240b2..9a5c228ac82f 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -110,7 +110,7 @@
+ #, libquvi ? null # Quvi input support
+ , samba ? null # Samba protocol
+ #, schroedinger ? null # Dirac de/encoder
+-, SDL ? null
++, SDL2 ? null
+ #, shine ? null # Fixed-point MP3 encoder
+ , soxr ? null # Resampling via soxr
+ , speex ? null # Speex de/encoder
+@@ -199,7 +199,7 @@ assert ffplayProgram -> avcodecLibrary
+                      && avformatLibrary
+                      && swscaleLibrary
+                      && swresampleLibrary
+-                     && SDL != null;
++                     && SDL2 != null;
+ assert ffprobeProgram -> avcodecLibrary && avformatLibrary;
+ assert ffserverProgram -> avformatLibrary;
+ /*
+@@ -368,7 +368,7 @@ stdenv.mkDerivation rec {
+     #(enableFeature (schroedinger != null) "libschroedinger")
+     #(enableFeature (shine != null) "libshine")
+     (enableFeature (samba != null && gplLicensing && version3Licensing) "libsmbclient")
+-    (enableFeature (SDL != null) "sdl") # Only configurable since 2.5, auto detected before then
++    (enableFeature (SDL2 != null) "sdl2")
+     (enableFeature (soxr != null) "libsoxr")
+     (enableFeature (speex != null) "libspeex")
+     #(enableFeature (twolame != null) "libtwolame")
+@@ -401,7 +401,7 @@ stdenv.mkDerivation rec {
+     libjack2 ladspaH lame libass libbluray libbs2b libcaca libdc1394 libmodplug
+     libogg libopus libssh libtheora libvdpau libvorbis libvpx libwebp libX11
+     libxcb libXext libXfixes libXv lzma openal openjpeg_1 libpulseaudio rtmpdump
+-    samba SDL soxr speex vid-stab wavpack x264 x265 xavs xvidcore zeromq4 zlib
++    samba SDL2 soxr speex vid-stab wavpack x264 x265 xavs xvidcore zeromq4 zlib
+   ] ++ optional openglExtlib mesa
+     ++ optionals x11grabExtlib [ libXext libXfixes ]
+     ++ optionals nonfreeLicensing [ fdk_aac openssl ]
