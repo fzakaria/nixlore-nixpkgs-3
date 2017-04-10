@@ -1,23 +1,16 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineUnstable: 2.4 -> 2.5
-Date: Mon, 10 Apr 2017 18:59:19 +0000
-Message-ID: <24798.c293046125@nixpkgs.nixlore.dev>
-In-Reply-To: <24798@nixpkgs.nixlore.dev>
-References: <24798@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
+Date: Mon, 10 Apr 2017 19:10:09 +0000
+Message-ID: <24711.c293048884@nixpkgs.nixlore.dev>
+In-Reply-To: <24711@nixpkgs.nixlore.dev>
+References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24798#issuecomment-293046125
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-293048884
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Mon, Apr 10, 2017 at 11:03:16AM -0700, Herwig Hochleitner wrote:
-
-> LGTM, did you also check for winetricks?
-> 
-
-No.
-
-Will do next time (altough not sure, if be able to test winetricks
-properly). Want this one merged, before wine release 2.6 this friday ;)
+>``` compiled for 4.0.2, module version = 1.0.0 ```
+This is about X version, I think, although the number seems very high.
