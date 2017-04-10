@@ -1,17 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Mon, 10 Apr 2017 17:24:17 +0000
-Message-ID: <24711.c293019329@nixpkgs.nixlore.dev>
+Date: Mon, 10 Apr 2017 17:26:07 +0000
+Message-ID: <24711.c293019801@nixpkgs.nixlore.dev>
 In-Reply-To: <24711@nixpkgs.nixlore.dev>
 References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-293019329
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-293019801
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+modprobe nvidia runs fine on the nvidia build, but it doesn't do anything.
 
-Can you manually `modprobe` it? Does X start with nvidia driver
-afterwards?
+is there a way to load that into my configuration.nix to see if that works?
