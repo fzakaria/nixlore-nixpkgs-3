@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] django_1_7: remove
-Date: Mon, 10 Apr 2017 10:37:48 +0000
-Message-ID: <24780.rc110623426@nixpkgs.nixlore.dev>
-In-Reply-To: <24780.rc110622033@nixpkgs.nixlore.dev>
-References: <24780@nixpkgs.nixlore.dev> <24780.rc110622033@nixpkgs.nixlore.dev>
+Subject: Re: Rename the httpd module to apache
+Date: Mon, 10 Apr 2017 10:38:31 +0000
+Message-ID: <24670.c292913263@nixpkgs.nixlore.dev>
+In-Reply-To: <24670@nixpkgs.nixlore.dev>
+References: <24670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24780#discussion_r110623426
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24670#issuecomment-292913263
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -10597,7 +10572,7 @@ in {
->        sha256 = "0wxvpmjdzk0aajk33y4himn3wqjx7k0aqlka9j8ay3yfav78bdq0";
->      };
->  
-> -    propagatedBuildInputs = with self; [ django_1_7 ];
-> +    propagatedBuildInputs = with self; [ django_1_8 ];
-
-The reason being we don't want risking multiple versions of a package in the same closure.
+This is kind of an arbitrary thing. Some distributions such as Debian and Ubuntu call it apache, but others call it httpd. I think changing the name to something like apacheHttpd would be silly as its quite long and nonstandard. I feel `httpd` is fine as other distributions use this so its pretty familiar to users of Red Hat like distributions.
