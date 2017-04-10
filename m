@@ -1,15 +1,15 @@
-From: "TikhonJelvis" <TikhonJelvis@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add aggregate job for a forthcoming nixpkgs-darwin-unstable channel
-Date: Mon, 10 Apr 2017 17:27:50 +0000
-Message-ID: <24799.c293020283@nixpkgs.nixlore.dev>
-In-Reply-To: <24799@nixpkgs.nixlore.dev>
-References: <24799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for macos
+Date: Mon, 10 Apr 2017 17:35:06 +0000
+Message-ID: <24700.c293022356@nixpkgs.nixlore.dev>
+In-Reply-To: <24700@nixpkgs.nixlore.dev>
+References: <24700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24799#issuecomment-293020283
-X-GitHub-Login: TikhonJelvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#issuecomment-293022356
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks great. I'd be happy to help with the `nixpkgs-darwin-unstable` channel.
+It's preferred to format the first like `webkgitgtk: fix 2.14 on macOS`. Not mandatory, but it makes it easier for people to read the changelog if everything is formatted consistently.
