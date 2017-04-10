@@ -1,88 +1,39 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Markus Hauck" <markus1189@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] luksroot: Wait for the header (device) to appear
-Date: Mon, 10 Apr 2017 09:38:27 +0000
-Message-ID: <24791.patch.a6420e13a2ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] scalafmt: 0.6.6 -> 0.6.7
+Date: Mon, 10 Apr 2017 09:38:28 +0000
+Message-ID: <24791.patch.471626e6fba8@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/a6420e13a2ed7a6dfe4463db5d92cd45b2bfa6a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/471626e6fba855dae35df7b79787a0da04d408b8
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LUKS header can be on another device (e.g. a USB stick). In my case
-it can take up to two seconds until the partition on my USB stick is
-available (i.e. the decryption fails without this patch). This will also
-remove some redundancy by providing the shell function `wait_target` and
-slightly improve the output (one "." per second and a success/failure
-indication after 10 seconds instead of always printing "ok").
+Updates scalafmt to 0.6.7
 ---
- nixos/modules/system/boot/luksroot.nix | 51 +++++++++++++++-----------
- 1 file changed, 30 insertions(+), 21 deletions(-)
+ pkgs/development/tools/scalafmt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 8978b73749b7..6e867b674398 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -6,29 +6,38 @@ let
-   luks = config.boot.initrd.luks;
+diff --git a/pkgs/development/tools/scalafmt/default.nix b/pkgs/development/tools/scalafmt/default.nix
+index 2c763072c294..b0d02cb8233a 100644
+--- a/pkgs/development/tools/scalafmt/default.nix
++++ b/pkgs/development/tools/scalafmt/default.nix
+@@ -1,13 +1,13 @@
+ { stdenv, fetchurl, unzip, jre }:
  
-   openCommand = name': { name, device, header, keyFile, keyFileSize, allowDiscards, yubikey, ... }: assert name' == name; ''
--    # Wait for luksRoot to appear, e.g. if on a usb drive.
--    # XXX: copied and adapted from stage-1-init.sh - should be
--    # available as a function.
--    if ! test -e ${device}; then
--        echo -n "waiting 10 seconds for device ${device} to appear..."
--        for try in $(seq 10); do
--            sleep 1
--            if test -e ${device}; then break; fi
--            echo -n .
--        done
--        echo "ok"
--    fi
-+
-+    # Wait for a target (e.g. device, keyFile, header, ...) to appear.
-+    wait_target() {
-+        local name="$1"
-+        local target="$2"
-+
-+        if [ ! -e $target ]; then
-+            echo -n "Waiting 10 seconds for $name $target to appear"
-+            local success=false;
-+            for try in $(seq 10); do
-+                echo -n "."
-+                sleep 1
-+                if [ -e $target ]; then success=true break; fi
-+            done
-+            if [ $success = true ]; then
-+                echo " - success";
-+            else
-+                echo " - failure";
-+            fi
-+        fi
-+    }
-+
-+    # Wait for luksRoot (and optionally keyFile and/or header) to appear, e.g.
-+    # if on a USB drive.
-+    wait_target "device" ${device}
+ stdenv.mkDerivation rec {
+-  version = "0.6.6";
++  version = "0.6.7";
+   baseName = "scalafmt";
+   name = "${baseName}-${version}";
  
-     ${optionalString (keyFile != null) ''
--    if ! test -e ${keyFile}; then
--        echo -n "waiting 10 seconds for key file ${keyFile} to appear..."
--        for try in $(seq 10); do
--            sleep 1
--            if test -e ${keyFile}; then break; fi
--            echo -n .
--        done
--        echo "ok"
--    fi
-+      wait_target "key file" ${keyFile}
-+    ''}
-+
-+    ${optionalString (header != null) ''
-+      wait_target "header" ${header}
-     ''}
+   src = fetchurl {
+     url = "https://github.com/scalameta/scalafmt/releases/download/v${version}/${baseName}.tar.gz";
+-    sha256 = "143g288m6xr93pavbym2y6f8gvihsf53fnzjra6ln1s39n9h205n";
++    sha256 = "122x4a5x8024s7qqqs7vx8kz1x18q2l6alcvpzvsqkc304ybhfmh";
+   };
  
-     open_normally() {
+   unpackPhase = "tar xvzf $src";
