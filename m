@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keychain: add sigma as maintainer
-Date: Mon, 10 Apr 2017 05:33:35 +0000
-Message-ID: <24789.c292853675@nixpkgs.nixlore.dev>
-In-Reply-To: <24789@nixpkgs.nixlore.dev>
-References: <24789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpv: we package waf, no reason to inline it
+Date: Mon, 10 Apr 2017 06:36:33 +0000
+Message-ID: <24790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24789#issuecomment-292853675
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24790
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy and @edolstra to be potential reviewers.
+###### Motivation for this change
+
+@aszlig, you inlined this ages ago (fdd9d132ca0802e08adbaa0d947fc353f633dee1), but it seems to work fine with the one we carry in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24790
+base-commit: 7701cbca6b55eb9dee6e61766376dba42a8b32f2
