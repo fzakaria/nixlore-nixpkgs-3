@@ -1,15 +1,30 @@
-From: "sargon" <sargon@users.noreply.github.com>
+From: =?utf-8?q?Justin_Bed=C5=91?= <cu@cua0.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge pull request #24582 from jerith666/gammu-1-37
-Date: Mon, 10 Apr 2017 09:38:51 +0000
-Message-ID: <24791.patch.5b2d1784c248@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] platypus: fix platforms metadata (#24666)
+Date: Mon, 10 Apr 2017 09:38:52 +0000
+Message-ID: <24791.patch.c5015b77afef@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/5b2d1784c248d8f99726812db297f26a9573632d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/c5015b77afefd8ce9c25a08b8c9147d7a350c525
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5b2d1784c248d8f99726812db297f26a9573632d is a merge and has no patch of its own.]
+---
+ pkgs/applications/science/biology/platypus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/biology/platypus/default.nix b/pkgs/applications/science/biology/platypus/default.nix
+index 868540fcbc3b..2947515652e2 100644
+--- a/pkgs/applications/science/biology/platypus/default.nix
++++ b/pkgs/applications/science/biology/platypus/default.nix
+@@ -33,6 +33,6 @@ in stdenv.mkDerivation rec {
+     license = licenses.gpl3;
+     homepage = https://github.com/andyrimmer/Platypus;
+     maintainers = with maintainers; [ jbedo ];
+-    platforms = platforms.unix;
++    platforms = platforms.x86_64;
+   };
+ }
