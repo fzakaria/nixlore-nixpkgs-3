@@ -1,15 +1,35 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "xNWDD" <xNWDD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tig: 2.2 -> 2.2.1
-Date: Mon, 10 Apr 2017 00:04:25 +0000
-Message-ID: <24770.c292823178@nixpkgs.nixlore.dev>
-In-Reply-To: <24770@nixpkgs.nixlore.dev>
-References: <24770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] jucipp: init at 1.2.3
+Date: Mon, 10 Apr 2017 00:17:08 +0000
+Message-ID: <24788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24770#issuecomment-292823178
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24788
+X-GitHub-Login: xNWDD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens that was a little bit more involved than I thought (turns out the .tar.gz was a pre-configured version of the sources), but I think it should be ok now.
+###### Motivation for this change
+
+This pr adds "juCi++" a mit-licensed, lightweight, modern c++ pretty complete ide.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24788
+base-commit: 29b415dcdb9bca8655f09f7fee46be268bb9af87
