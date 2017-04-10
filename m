@@ -1,70 +1,43 @@
-From: "Hamish Mackenzie" <Hamish.K.Mackenzie@googlemail.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] Fix geoclue build on Darwin
-Date: Mon, 10 Apr 2017 09:39:15 +0000
-Message-ID: <24791.patch.bde6e3da6f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] cups: fix on Darwin
+Date: Mon, 10 Apr 2017 09:39:16 +0000
+Message-ID: <24791.patch.aa31d4b803c5@nixpkgs.nixlore.dev>
 In-Reply-To: <24791@nixpkgs.nixlore.dev>
 References: <24791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/bde6e3da6f19f75a2b1f44094fabc7139be63c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791/commits/aa31d4b803c50d727b24bfd5a24176f067490f9a
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Kinda fix, anyway. Enough to proceed with other stuff :)
 ---
- pkgs/development/libraries/geoclue/2.0.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ pkgs/misc/cups/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/geoclue/2.0.nix b/pkgs/development/libraries/geoclue/2.0.nix
-index 0c22cc9ff9fd..8cc06f9269eb 100644
---- a/pkgs/development/libraries/geoclue/2.0.nix
-+++ b/pkgs/development/libraries/geoclue/2.0.nix
-@@ -1,7 +1,9 @@
--{ fetchurl, stdenv, intltool, pkgconfig, glib, json_glib, libsoup, geoip
-+{ fetchurl, stdenv, intltool, libintlOrEmpty, pkgconfig, glib, json_glib, libsoup, geoip
- , dbus, dbus_glib, modemmanager, avahi
- }:
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index a8f7d00b6b62..1f8e559b4152 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -53,6 +53,11 @@ stdenv.mkDerivation rec {
+     "--disable-launchd"
+   ];
  
-+with stdenv.lib;
++  # XXX: Hackery until https://github.com/NixOS/nixpkgs/issues/24693
++  preBuild = if stdenv.isDarwin then ''
++    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
++  '' else null;
 +
- stdenv.mkDerivation rec {
-   name = "geoclue-2.4.3";
- 
-@@ -10,23 +12,31 @@ stdenv.mkDerivation rec {
-     sha256 = "0pk07k65dlw37nz8z5spksivsv5nh96xmbi336rf2yfxf2ldpadd";
-   };
- 
--  buildInputs =
-+  buildInputs = libintlOrEmpty ++
-    [ intltool pkgconfig glib json_glib libsoup geoip
--     dbus dbus_glib modemmanager avahi
--   ];
-+     dbus dbus_glib avahi
-+   ] ++ optionals (!stdenv.isDarwin) [ modemmanager ];
- 
-   preConfigure = ''
-      substituteInPlace configure --replace "-Werror" ""
-   '';
- 
--  configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system" ];
-+  configureFlags = [ "--with-systemdsystemunitdir=$(out)/etc/systemd/system" ] ++
-+                   optionals stdenv.isDarwin [
-+                       "--disable-silent-rules"
-+                       "--disable-3g-source"
-+                       "--disable-cdma-source"
-+                       "--disable-modem-gps-source"
-+                       "--disable-nmea-source" ];
-+
-+  NIX_CFLAGS_COMPILE = optionalString stdenv.isDarwin " -lintl";
- 
-   propagatedBuildInputs = [ dbus dbus_glib glib ];
- 
-   meta = with stdenv.lib; {
-     description = "Geolocation framework and some data providers";
-     maintainers = with maintainers; [ raskin garbas ];
+   installFlags =
+     [ # Don't try to write in /var at build time.
+       "CACHEDIR=$(TMPDIR)/dummy"
+@@ -109,6 +114,6 @@ stdenv.mkDerivation rec {
+     description = "A standards-based printing system for UNIX";
+     license = licenses.gpl2; # actually LGPL for the library and GPL for the rest
+     maintainers = with maintainers; [ jgeerds ];
 -    platforms = platforms.linux;
-+    platforms = with platforms; linux ++ darwin;
-     license = licenses.lgpl2;
++    platforms = platforms.unix;
    };
  }
