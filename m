@@ -1,15 +1,35 @@
 From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] trayer: 1.1.6 -> 1.1.7
-Date: Mon, 10 Apr 2017 11:30:48 +0000
-Message-ID: <24791.closed.1491823848@nixpkgs.nixlore.dev>
-In-Reply-To: <24791@nixpkgs.nixlore.dev>
-References: <24791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trayer: 1.1.6 -> 1.1.7
+Date: Mon, 10 Apr 2017 11:32:22 +0000
+Message-ID: <24793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24791
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24793
 X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+Released new version, update the derivation.
+
+ReCreate #24791
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24793
+base-commit: 045ecd11f829c79abaef8cbf64cd579b566b9dc5
