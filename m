@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "cko" <cko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-7_x: 7.7.3 -> 7.8.0
-Date: Mon, 10 Apr 2017 13:25:50 +0000
-Message-ID: <24779.c292948457@nixpkgs.nixlore.dev>
-In-Reply-To: <24779@nixpkgs.nixlore.dev>
-References: <24779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] django_1_7: remove
+Date: Mon, 10 Apr 2017 13:26:48 +0000
+Message-ID: <24780.c292948675@nixpkgs.nixlore.dev>
+In-Reply-To: <24780@nixpkgs.nixlore.dev>
+References: <24780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24779#issuecomment-292948457
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24780#issuecomment-292948675
+X-GitHub-Login: cko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cko Happens to a lot of builds, no worries :)
+updated the PR so that `django_classytags` depends on `django` instead `django_1_8`
