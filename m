@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
-Date: Mon, 10 Apr 2017 17:19:40 +0000
-Message-ID: <24711.c293018065@nixpkgs.nixlore.dev>
-In-Reply-To: <24711@nixpkgs.nixlore.dev>
-References: <24711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for macos
+Date: Mon, 10 Apr 2017 17:19:41 +0000
+Message-ID: <24700.c293018071@nixpkgs.nixlore.dev>
+In-Reply-To: <24700@nixpkgs.nixlore.dev>
+References: <24700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-293018065
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24700#issuecomment-293018071
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrong lsmod posted. Please see below.
+@matthewbauer I have merged the `Use nix idiomatic patch and replace functions` commit into the first commit and added some detail of on the second commit message.
