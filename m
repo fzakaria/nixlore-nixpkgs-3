@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Accept strings with Nix paths as proper shells
-Date: Mon, 10 Apr 2017 08:16:55 +0000
-Message-ID: <24786.c292880517@nixpkgs.nixlore.dev>
-In-Reply-To: <24786@nixpkgs.nixlore.dev>
-References: <24786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tig: 2.2 -> 2.2.1
+Date: Mon, 10 Apr 2017 08:25:32 +0000
+Message-ID: <24770.c292882314@nixpkgs.nixlore.dev>
+In-Reply-To: <24770@nixpkgs.nixlore.dev>
+References: <24770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24786#issuecomment-292880517
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24770#issuecomment-292882314
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar , I am not sure to understand the use case, can you provide an example.
+@peterhoeg thanks, that seems to do the trick. @ndowens am I missing something?
