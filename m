@@ -1,34 +1,43 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "Philipp Steinpass" <philipp@xndr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] steam: move libpciaccess as non-runtime dependencies
-Date: Mon, 10 Apr 2017 16:45:46 +0000
-Message-ID: <24800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steam: move libpciaccess as non-runtime dependencies
+Date: Mon, 10 Apr 2017 16:45:47 +0000
+Message-ID: <24800.patch.8e9f97ff04f8@nixpkgs.nixlore.dev>
+In-Reply-To: <24800@nixpkgs.nixlore.dev>
+References: <24800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24800/commits/8e9f97ff04f82b43813965cf042cca31dd60a9d2
 X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Some Eugen systems games need libpciaccess and since it doesn't overwrite anything it should be harmless for anything that doesn't need it.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/steam/chrootenv.nix       | 1 +
+ pkgs/games/steam/runtime-wrapped.nix | 1 -
+ 2 files changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24800
-base-commit: 1bb8a47803ea5015de2fcc3f99fd2323e7de1d91
+diff --git a/pkgs/games/steam/chrootenv.nix b/pkgs/games/steam/chrootenv.nix
+index 125566b8428c..1fbf5a9dd1aa 100644
+--- a/pkgs/games/steam/chrootenv.nix
++++ b/pkgs/games/steam/chrootenv.nix
+@@ -63,6 +63,7 @@ in buildFHSUserEnv rec {
+     libdrm
+     mono
+     xorg.xkeyboardconfig
++    xlibs.libpciaccess
+ 
+     (steamPackages.steam-runtime-wrapped.override {
+       inherit nativeOnly runtimeOnly newStdcpp;
+diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
+index 5cf55535db1b..6274a91625fa 100644
+--- a/pkgs/games/steam/runtime-wrapped.nix
++++ b/pkgs/games/steam/runtime-wrapped.nix
+@@ -50,7 +50,6 @@ let
+     # Verified games requirements
+     xlibs.libXmu
+     xlibs.libxcb
+-    xlibs.libpciaccess
+     mesa_glu
+     libuuid
+     libogg
