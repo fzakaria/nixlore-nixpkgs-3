@@ -1,36 +1,39 @@
-From: "techhazard" <techhazard@users.noreply.github.com>
+From: "Vince v. Oosten" <vince@vince.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] add disk type storage to libvirt
-Date: Tue, 11 Apr 2017 11:12:15 +0000
-Message-ID: <24822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add disk storage to libvirt
+Date: Tue, 11 Apr 2017 11:12:16 +0000
+Message-ID: <24822.patch.39e95aa159ec@nixpkgs.nixlore.dev>
+In-Reply-To: <24822@nixpkgs.nixlore.dev>
+References: <24822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24822/commits/39e95aa159ec002f1c1f4bfa28e0eb944e80da5c
 X-GitHub-Login: techhazard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`libvirt` is currently compiled without support for the `disk` type storage resulting in an error when attempting to add one (the option is still available in `virt-manager`).
-
-This adds a flag to the compile steps (i.e. to `./configure`) to enable the `disk` storage type. Since this requires `parted`, I've also added that. (try running this without `parted` in the arguments list, you'll see).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS:
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libvirt/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24822
-base-commit: 7f8202bf839e150b3824dbbcba585725a076bed2
+diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
+index 96649a0927ee..9eb4c1164850 100644
+--- a/pkgs/development/libraries/libvirt/default.nix
++++ b/pkgs/development/libraries/libvirt/default.nix
+@@ -4,7 +4,7 @@
+ , iproute, iptables, readline, lvm2, utillinux, systemd, libpciaccess, gettext
+ , libtasn1, ebtables, libgcrypt, yajl, pmutils, libcap_ng, libapparmor
+ , dnsmasq, libnl, libpcap, libxslt, xhtml1, numad, numactl, perlPackages
+-, curl, libiconv, gmp, xen, zfs
++, curl, libiconv, gmp, xen, zfs, parted
+ }:
+ 
+ with stdenv.lib;
+@@ -50,6 +50,7 @@ stdenv.mkDerivation rec {
+     "--with-test"
+     "--with-esx"
+     "--with-remote"
++    "--with-storage-disk"
+   ] ++ optionals stdenv.isLinux [
+     "--with-attr"
+     "--with-apparmor"
