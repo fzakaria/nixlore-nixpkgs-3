@@ -1,27 +1,27 @@
 From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Platform normalization
-Date: Tue, 11 Apr 2017 16:23:00 +0000
-Message-ID: <24610.rc110948738@nixpkgs.nixlore.dev>
-In-Reply-To: <24610.patch.3efc661a1de6@nixpkgs.nixlore.dev>
-References: <24610@nixpkgs.nixlore.dev> <24610.patch.3efc661a1de6@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2017 16:25:38 +0000
+Message-ID: <24610.rc110949320@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.rc110934877@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.rc110934877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r110948738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r110949320
 X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -2,4 +2,22 @@ rec {
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -0,0 +1,167 @@
 > [...]
-> +  #
-> +  # `parsed` is inferred from args, both because there are two options with one
-> +  # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
-> +  # always just used `final.*` would fail on both counts.
-> +  elaborate = args: let
-> +    final = {
-> +      # Prefer to parse `config` as it is strictly more informative.
-> +      parsed = parse.mkSystemFromString (if args ? config then args.config else args.system);
+> +  # This should revert the job done by config.guess from the gcc compiler.
+> +  mkSystemFromSkeleton = { cpu
+> +                         , vendor ? assert false; null # optional, but fallback too complex for here
+> +                         , kernel
+> +                         , abi    ? assert false; null # ditto
+> +                         } @ args: let
+> +    getCpu = name:
+> +      attrByPath [name] (throw "Unknow cpuType `${name}'.")
 
-What is this `config` attribute and from where does it come from?
+@edolstra the backtick-quote used to be the way names were reported by Nix tools.
