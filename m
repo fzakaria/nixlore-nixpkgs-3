@@ -1,15 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pypi2nix: 1.6.0 -> 1.8.0
-Date: Tue, 11 Apr 2017 12:26:07 +0000
-Message-ID: <24823.c293244254@nixpkgs.nixlore.dev>
-In-Reply-To: <24823@nixpkgs.nixlore.dev>
-References: <24823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] stdenv package updates
+Date: Tue, 11 Apr 2017 12:30:03 +0000
+Message-ID: <24825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24823#issuecomment-293244254
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-well i'll just push pypi2nix with checkPhase disabled
+A pile of minor version bumps for mass-rebuildy packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24825
+base-commit: 52797fc600c9cd5c9dd8c14bfea8cc52518fe5c1
