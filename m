@@ -1,19 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use boolToString function
-Date: Tue, 11 Apr 2017 17:37:10 +0000
-Message-ID: <24830.r32176227@nixpkgs.nixlore.dev>
-In-Reply-To: <24830@nixpkgs.nixlore.dev>
-References: <24830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Add composeExtensions for composing extension functions
+Date: Tue, 11 Apr 2017 18:57:04 +0000
+Message-ID: <24716.c293366632@nixpkgs.nixlore.dev>
+In-Reply-To: <24716@nixpkgs.nixlore.dev>
+References: <24716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24830#pullrequestreview-32176227
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24716#issuecomment-293366632
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think something like that should be reviewed before being merged. cc @peti @nbp 
 
-Lovely, thanks
-
-Reviewed-by: copumpkin <copumpkin@users.noreply.github.com>
+It would also be nice to have tests for this function, in `lib/tests.nix`.
