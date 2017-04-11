@@ -1,15 +1,35 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "plumps" <plumps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mastodon
-Date: Tue, 11 Apr 2017 20:21:18 +0000
-Message-ID: <24600.c293388598@nixpkgs.nixlore.dev>
-In-Reply-To: <24600@nixpkgs.nixlore.dev>
-References: <24600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] perl5: 5.22.2 -> 5.22.3
+Date: Tue, 11 Apr 2017 20:32:48 +0000
+Message-ID: <24832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24600#issuecomment-293388598
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24832
+X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it feasible to half-ass the JS/Ruby dependencies by just pulling them at runtime when the server starts?
+###### Motivation for this change
+
+Fix CVEs and introduce 5.24
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24832
+base-commit: d55ab1a6b93b28188f3cc136f794325dd9391604
