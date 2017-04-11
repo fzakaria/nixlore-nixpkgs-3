@@ -1,30 +1,21 @@
-From: "steveej" <steveej@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mendeley: problems with read-only gconf path
-Date: Tue, 11 Apr 2017 09:43:31 +0000
-Message-ID: <24821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add aggregate job for a forthcoming nixpkgs-darwin-unstable channel
+Date: Tue, 11 Apr 2017 09:54:38 +0000
+Message-ID: <24799.c293209355@nixpkgs.nixlore.dev>
+In-Reply-To: <24799@nixpkgs.nixlore.dev>
+References: <24799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24821
-X-GitHub-Login: steveej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24799#issuecomment-293209355
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-A recent update broke mendeleydesktop for me so I can't start it anymore.
+@copumpkin @edolstra I think we have to be very careful fragmenting our community. I am obviously biased here, someone who uses macOS and Linux for many different environments nowadays.
 
-### Steps to reproduce
-```
-$ mendeleydesktop 
-Error setting value: Can't overwrite existing read-only value: Can't overwrite existing read-only value: Value for `/desktop/gnome/url-handlers/mendeley/command' set in a read-only source at the front of your configuration path
-Error setting value: Can't overwrite existing read-only value: Can't overwrite existing read-only value: Value for `/desktop/gnome/url-handlers/mendeley/enabled' set in a read-only source at the front of your configuration path
-```
+I'm very much for having nixpkgs (macOS/Linux) channel with lots of tests that stop the update on failures.
 
-## Technical details
-* System: 17.03.917.12a39478fd (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: 17.03.917.12a39478fd
-* Channel: nixos https://nixos.org/channels/nixos-17.03
+Since we already have NixOS stable channels that get security fixes, I would add macOS support for them. I think we have enough infrastructure to get that going, including enough macOS users.
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24821
+TL;DR I'm for not splitting up channels.
