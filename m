@@ -1,34 +1,27 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Platform normalization
-Date: Tue, 11 Apr 2017 15:52:45 +0000
-Message-ID: <24610.c293308083@nixpkgs.nixlore.dev>
-In-Reply-To: <24610@nixpkgs.nixlore.dev>
-References: <24610@nixpkgs.nixlore.dev>
+Date: Tue, 11 Apr 2017 15:54:14 +0000
+Message-ID: <24610.rc110941524@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.patch.8c99aab3ea4a@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.patch.8c99aab3ea4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#issuecomment-293308083
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r110941524
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be honest I've never understood what `lib/systems.nix` etc. are for. Can anybody explain what the goal is?
+> diff --git a/lib/systems/parse.nix b/lib/systems/parse.nix
+> @@ -26,101 +25,143 @@ rec {
+> [...]
+> -      netbsd =  { execFormat = elf; };
+> -      none =    { execFormat = unknow; };
+> -      openbsd = { execFormat = elf; };
+> -      win32 =   { execFormat = pe; };
+> -    };
+> +  isKernel = x: isType "kernel" x
+> +    && isExecFormat x.execFormat
+> +    && all isKernelFamily (attrValues x.families);
 
-If the goal is to provide a handful of properties of platforms, it would be simpler to just enumerate them, given that we only support something like 6 platforms. E.g.
-```
-platformProperties = {
-  "i686-linux" = {
-    is64Bit = false;
-    execFormat = "elf";
-    ...
-  };
-  "x86_64-darwin" = {
-    is64Bit = true;
-    execFormat = "macho";
-    ...    
-  };
-}
-```
-Though some properties seem questionable. For example, why do we care whether a platform is 64 bit or big endian? (What do we even mean with 64 bit? LP64, LLP64, ...?)
-
-The other thing I've never understood is why `pkgs/top-level/platforms.nix` (`nixpkgs/lib/systems/platforms.nix` in this PR) contains Linux kernel configuration. Kernel configuration should really be moved to `pkgs/os-specific/linux/kernel` (maybe just added to `common-config.nix`), and most can be eliminated (e.g. lines like `IPV6 m` are not platform-specific).
+These conditions should be assertions at the creation of anything with `_type = "kernel"`, otherwise this assertion would be checked every time these sets are accessed instead of the only time these sets are created.  Thus the type `"kernel"` would imply that these assertions are valid as well, without recursively going down in the set.
