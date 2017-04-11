@@ -1,21 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME with multiple certificates for a single domain
-Date: Tue, 11 Apr 2017 16:26:19 +0000
-Message-ID: <24731.c293318244@nixpkgs.nixlore.dev>
-In-Reply-To: <24731@nixpkgs.nixlore.dev>
-References: <24731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add aggregate job for a forthcoming nixpkgs-darwin-unstable channel
+Date: Tue, 11 Apr 2017 16:27:22 +0000
+Message-ID: <24799.c293318581@nixpkgs.nixlore.dev>
+In-Reply-To: <24799@nixpkgs.nixlore.dev>
+References: <24799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24731#issuecomment-293318244
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24799#issuecomment-293318581
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your analysis and the PR. :+1: I've been sharing the main certificate between services by placing the service users in a new group.
-
-Regarding the challenge directory, I think your first suggestion makes a lot of sense. :+1: 
-
-We have some more issues with our current ACME module. For instance, because we are using simp_le, we don't support dns-01 challenges yet. I've been thinking about replacing simp_le with dehydrated or acme.sh. Do you maybe have an opinion on that?
-
-This would mean a major refactoring of the module, though, and the certificates and keys will probably be placed in different files/directories.
+Some questions:
+* Should Nix default to the `nixpkgs-darwin-unstable` channel on OS X?
+* Should `nixpkgs-unstable` include Darwin builds?
+* Should `nixpkgs-darwin-unstable` include Linux builds?
+* If I have a Hydra jobset that I want to test on both Linux and OS X (like Nix or patchelf), should I now include both `nixpkgs` and `nixpkgs-darwin` as jobset inputs?
