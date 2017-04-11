@@ -1,36 +1,36 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] gawk: 4.1.3 -> 4.1.4
-Date: Tue, 11 Apr 2017 12:30:04 +0000
-Message-ID: <24825.patch.c7e1a25765d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] gmp: 6.1.1 -> 6.1.2
+Date: Tue, 11 Apr 2017 12:30:05 +0000
+Message-ID: <24825.patch.5de624e437ae@nixpkgs.nixlore.dev>
 In-Reply-To: <24825@nixpkgs.nixlore.dev>
 References: <24825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825/commits/c7e1a25765d403bb352b07cc44c2110d25b654c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825/commits/5de624e437ae7207f29429cad3920748040b53d1
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gawk/default.nix | 4 ++--
+ pkgs/development/libraries/gmp/6.x.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
-index 271a89b784d9..1a1590b82d4f 100644
---- a/pkgs/tools/text/gawk/default.nix
-+++ b/pkgs/tools/text/gawk/default.nix
-@@ -5,11 +5,11 @@ let
-   inherit (stdenv.lib) optional;
- in
- stdenv.mkDerivation rec {
--  name = "gawk-4.1.3";
-+  name = "gawk-4.1.4";
+diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
+index bb4e40dd3a7e..e30c15e629ef 100644
+--- a/pkgs/development/libraries/gmp/6.x.nix
++++ b/pkgs/development/libraries/gmp/6.x.nix
+@@ -3,11 +3,11 @@
+ let inherit (stdenv.lib) optional optionalString; in
  
-   src = fetchurl {
-     url = "mirror://gnu/gawk/${name}.tar.xz";
--    sha256 = "09d6pmx6h3i2glafm0jd1v1iyrs03vcyv2rkz12jisii3vlmbkz3";
-+    sha256 = "0rn2mmjxm767zliqzd67j7h2ncjn4j0321c60y9fy3grs3i89qak";
+ let self = stdenv.mkDerivation rec {
+-  name = "gmp-6.1.1";
++  name = "gmp-6.1.2";
+ 
+   src = fetchurl { # we need to use bz2, others aren't in bootstrapping stdenv
+     urls = [ "mirror://gnu/gmp/${name}.tar.bz2" "ftp://ftp.gmplib.org/pub/${name}/${name}.tar.bz2" ];
+-    sha256 = "1mpzprdzkgfpdc1v2lf4dxlxps4x8bvmzvd8n1ri6gw9y9jrh458";
++    sha256 = "1clg7pbpk6qwxj5b2mw0pghzawp2qlm3jf9gdd8i6fl6yh2bnxaj";
    };
  
-   # When we do build separate interactive version, it makes sense to always include man.
+   #outputs TODO: split $cxx due to libstdc++ dependency
