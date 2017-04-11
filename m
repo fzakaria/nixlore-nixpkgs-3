@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use boolToString function
-Date: Tue, 11 Apr 2017 16:16:35 +0000
-Message-ID: <24830.c293315436@nixpkgs.nixlore.dev>
-In-Reply-To: <24830@nixpkgs.nixlore.dev>
-References: <24830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Platform normalization
+Date: Tue, 11 Apr 2017 16:23:00 +0000
+Message-ID: <24610.rc110948738@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.patch.3efc661a1de6@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.patch.3efc661a1de6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24830#issuecomment-293315436
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r110948738
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Ralith, @roblabla and @eqyiel to be potential reviewers.
+> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+> @@ -2,4 +2,22 @@ rec {
+> [...]
+> +  #
+> +  # `parsed` is inferred from args, both because there are two options with one
+> +  # clearly prefered, and to prevent cycles. A simpler fixed point where the RHS
+> +  # always just used `final.*` would fail on both counts.
+> +  elaborate = args: let
+> +    final = {
+> +      # Prefer to parse `config` as it is strictly more informative.
+> +      parsed = parse.mkSystemFromString (if args ? config then args.config else args.system);
+
+What is this `config` attribute and from where does it come from?
