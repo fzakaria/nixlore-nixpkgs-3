@@ -1,19 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "johbo" <johbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bonnie: Update Darwin patch
-Date: Tue, 11 Apr 2017 13:09:18 +0000
-Message-ID: <24826.rc110896845@nixpkgs.nixlore.dev>
-In-Reply-To: <24826.patch.4f61dd7581a8@nixpkgs.nixlore.dev>
-References: <24826@nixpkgs.nixlore.dev> <24826.patch.4f61dd7581a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Trytond dependencies updates
+Date: Tue, 11 Apr 2017 13:10:06 +0000
+Message-ID: <24827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24826#discussion_r110896845
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24827
+X-GitHub-Login: johbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/bonnie/bonnie-homebrew.patch b/pkgs/tools/filesystems/bonnie/bonnie-homebrew.patch
-> @@ -1,3 +1,6 @@
-> +Derivied from a patch distributed with a Homebrew formula.
+###### Motivation for this change
 
-Perhaps a link to the upstream patch?
+While working on the integration of trytond I have found that some packages need to be updated. I've grouped the updates into this PR.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24827
+base-commit: 0d86c0692fcf353bb8fd12d213db292ebb7651e4
