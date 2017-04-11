@@ -1,36 +1,36 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] libsigsegv: 2.10 -> 2.11
-Date: Tue, 11 Apr 2017 12:30:06 +0000
-Message-ID: <24825.patch.72b2cbe3b7c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] lzma: 5.2.2 -> 5.2.3
+Date: Tue, 11 Apr 2017 12:30:07 +0000
+Message-ID: <24825.patch.6b84ee9f965a@nixpkgs.nixlore.dev>
 In-Reply-To: <24825@nixpkgs.nixlore.dev>
 References: <24825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825/commits/72b2cbe3b7c2ecc97203d04eedade5722359817d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825/commits/6b84ee9f965a7787cdbe4e2e82aa3f305c478098
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libsigsegv/default.nix | 4 ++--
+ pkgs/tools/compression/xz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libsigsegv/default.nix b/pkgs/development/libraries/libsigsegv/default.nix
-index 3353fbf9e8d9..1cbd5bb52f55 100644
---- a/pkgs/development/libraries/libsigsegv/default.nix
-+++ b/pkgs/development/libraries/libsigsegv/default.nix
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index 3092bd840c4f..55ab89993c7c 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
 @@ -1,11 +1,11 @@
- { fetchurl, stdenv }:
+ { stdenv, fetchurl }:
  
  stdenv.mkDerivation rec {
--  name = "libsigsegv-2.10";
-+  name = "libsigsegv-2.11";
+-  name = "xz-5.2.2";
++  name = "xz-5.2.3";
  
    src = fetchurl {
-     url = "mirror://gnu/libsigsegv/${name}.tar.gz";
--    sha256 = "16hrs8k3nmc7a8jam5j1fpspd6sdpkamskvsdpcw6m29vnis8q44";
-+    sha256 = "063swdvq7mbmc1clv0rnh20grwln1zfc2qnm0sa1hivcxyr2wz6x";
+     url = "http://tukaani.org/xz/${name}.tar.bz2";
+-    sha256 = "1da071wyx921pyx3zkxlnbpp14p6km98pnp66mg1arwi9dxgbxbg";
++    sha256 = "1ha08wxcldgcl81021x5nhknr47s1p95ljfkka4sqah5w5ns377x";
    };
  
-   # Based on https://github.com/davidgfnet/buildroot-Os/blob/69fe6065b9dd1cb4dcc0a4b554e42cc2e5bd0d60/package/libsigsegv/libsigsegv-0002-fix-aarch64-build.patch
+   outputs = [ "bin" "dev" "out" "man" "doc" ];
