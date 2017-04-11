@@ -1,36 +1,39 @@
 From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] patchutils: 0.3.3 -> 0.3.4
-Date: Tue, 11 Apr 2017 12:30:09 +0000
-Message-ID: <24825.patch.d550c9071206@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] procps: 3.3.11 -> 3.3.12
+Date: Tue, 11 Apr 2017 12:30:10 +0000
+Message-ID: <24825.patch.1ccd871fde18@nixpkgs.nixlore.dev>
 In-Reply-To: <24825@nixpkgs.nixlore.dev>
 References: <24825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825/commits/d550c9071206013cb90ee9317080db82e286f69b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24825/commits/1ccd871fde18054e7abed0d76f197cbc196fef9b
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/patchutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/procps-ng/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/text/patchutils/default.nix b/pkgs/tools/text/patchutils/default.nix
-index 75922a6c830c..28b3b6ed5b73 100644
---- a/pkgs/tools/text/patchutils/default.nix
-+++ b/pkgs/tools/text/patchutils/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
+diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
+index afe1a4388600..c52dfbe461ae 100644
+--- a/pkgs/os-specific/linux/procps-ng/default.nix
++++ b/pkgs/os-specific/linux/procps-ng/default.nix
+@@ -1,11 +1,12 @@
+ { lib, stdenv, fetchurl, ncurses }:
  
- stdenv.mkDerivation rec {
--  name = "patchutils-0.3.3";
-+  name = "patchutils-0.3.4";
+-stdenv.mkDerivation {
+-  name = "procps-3.3.11";
++stdenv.mkDerivation rec {
++  name = "procps-${version}";
++  version = "3.3.12";
  
    src = fetchurl {
-     url = "http://cyberelk.net/tim/data/patchutils/stable/${name}.tar.xz";
--    sha256 = "0g5df00cj4nczrmr4k791l7la0sq2wnf8rn981fsrz1f3d2yix4i";
-+    sha256 = "0xp8mcfyi5nmb5a2zi5ibmyshxkb1zv1dgmnyn413m7ahgdx8mfg";
+-    url = mirror://sourceforge/procps-ng/procps-ng-3.3.11.tar.xz;
+-    sha256 = "1va4n0mpsq327ca9dqp4hnrpgs6821rp0f2m0jyc1bfjl9lk2jg9";
++    url = "mirror://sourceforge/procps-ng/procps-ng-${version}.tar.xz";
++    sha256 = "1m57w6jmry84njd5sgk5afycbglql0al80grx027kwqqcfw5mmkf";
    };
  
-   patches = [ ./drop-comments.patch ]; # we would get into a cycle when using fetchpatch on this one
+   buildInputs = [ ncurses ];
