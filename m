@@ -1,35 +1,33 @@
-From: "plumps" <plumps@users.noreply.github.com>
+From: "Maksim Bronsky" <maks.bronsky@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] perl5: 5.22.2 -> 5.22.3
-Date: Tue, 11 Apr 2017 20:32:48 +0000
-Message-ID: <24832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] updated to php-5.22.3
+Date: Tue, 11 Apr 2017 20:32:49 +0000
+Message-ID: <24832.patch.f937a63a17e1@nixpkgs.nixlore.dev>
+In-Reply-To: <24832@nixpkgs.nixlore.dev>
+References: <24832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24832/commits/f937a63a17e19d6f261921c31378fcfe95f61423
 X-GitHub-Login: plumps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix CVEs and introduce 5.24
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/perl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24832
-base-commit: d55ab1a6b93b28188f3cc136f794325dd9391604
+diff --git a/pkgs/development/interpreters/perl/default.nix b/pkgs/development/interpreters/perl/default.nix
+index f013f6ec3727..6ff6dc20eb50 100644
+--- a/pkgs/development/interpreters/perl/default.nix
++++ b/pkgs/development/interpreters/perl/default.nix
+@@ -130,8 +130,8 @@ in rec {
+   };
+ 
+   perl522 = common {
+-    version = "5.22.2";
+-    sha256 = "1hl3v85ggm027v9h2ycas4z5i3401s2k2l3qpnw8q5mahmiikbc1";
++    version = "5.22.3";
++    sha256 = "10q087l1ffdy3gpryr8z540jcnsr0dhm37raicyfqqkyvys1yd8v";
+   };
+ 
+ }
