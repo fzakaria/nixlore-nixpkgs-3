@@ -1,21 +1,28 @@
-From: "husnoo" <husnoo@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cartopy cannot find geos library
-Date: Tue, 11 Apr 2017 17:08:32 +0000
-Message-ID: <24805.c293331232@nixpkgs.nixlore.dev>
-In-Reply-To: <24805@nixpkgs.nixlore.dev>
-References: <24805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add aggregate job for a forthcoming nixpkgs-darwin-unstable channel
+Date: Tue, 11 Apr 2017 17:15:05 +0000
+Message-ID: <24799.c293333413@nixpkgs.nixlore.dev>
+In-Reply-To: <24799@nixpkgs.nixlore.dev>
+References: <24799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24805#issuecomment-293331232
-X-GitHub-Login: husnoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24799#issuecomment-293333413
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/husnoo/nixpkgs/commit/ac3cae063135b1010d118b8d1dd643b422e64465
+> Should Nix default to the nixpkgs-darwin-unstable channel on OS X?
 
-I only removed the system images from android, as not everyone has a 1 TB hdd.
+I think so, yeah.
 
-I did have a few more libraries installed, I'll check later.
+> Should nixpkgs-unstable include Darwin builds?
+> Should nixpkgs-darwin-unstable include Linux builds?
 
-so I need to patch cartopy at  build time? it's that in the let.. clause above?
+I can see these going either way. Probably a good start would be to say no to both (except the tarball in `nixpkgs-darwin-unstable` but if `nixpkgs-darwin-unstable` (which will almost certainly lag behind `nixpkgs-unstable`) turns out to regularly be super broken on linux we may want to change this (so e.g. groups can peg the same nixpkgs rev on darwin and linux based on the channel)
+
+> If I have a Hydra jobset that I want to test on both Linux and OS X (like Nix or patchelf), should I now include both nixpkgs and nixpkgs-darwin as jobset inputs?
+
+I think the answer to this is the same as whether you test against both unstable and 17.03. But I'm not completely sure.
+
+@copumpkin thoughts?
