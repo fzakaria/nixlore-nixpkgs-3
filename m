@@ -1,38 +1,35 @@
-From: "alunduil" <alunduil@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.scheduling.fcron broken in 17.03
-Date: Tue, 11 Apr 2017 03:13:55 +0000
-Message-ID: <24814@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add gtk3 to clutter buildInputs
+Date: Tue, 11 Apr 2017 03:46:53 +0000
+Message-ID: <24815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24814
-X-GitHub-Login: alunduil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24815
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-After upgrading to NixOS 17.03, I've found a small issue in the running of fcron.  Jobs don't run if crontabs existed during a restart of fcron.  This is due to ownership of the generated files in the fcron spool (should be root not fcron).  This is due to the ownership change in the systemd unit in the fcron module.  This permission change needs to be restricted to `/var/spool/fcron/*.orig`.  I've verified this by changing the ownership of the appropriate files (those not ending in orig) to `root:root` and fcron loads the jobs upon start.
+`gnome3.sushi` is broken. With this change, it seems to work again. This is similar to the change made in PR #12996. Fixes #21509.
 
-### Steps to reproduce
+###### Things done
 
-1. Use NixOS 17.03
-2. Enable fcron (services.scheduling.fcron.enable = true)
-3. Use fcrontab -e to create a crontab
-4. Restart fcron (systemctl restart fcron)
-5. Check that the jobs are not scheduled to run (fcrondyn -x ls)
-
-journalctl contains the following statements:
-
-```
-Apr 10 21:37:57 elijah.laptops.alunduil.com fcron[6281]: Non-new file alunduil owned by someone else than root
-```
-
-## Technical details
-
-* System: 17.03.928.69d9061908 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: 17.03.928.69d9061908
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24814
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24815
+base-commit: d77e29815c3138cc97fad5c1238fe6dfc3411232
