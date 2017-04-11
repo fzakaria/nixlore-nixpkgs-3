@@ -1,15 +1,25 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ACME with multiple certificates for a single domain
-Date: Tue, 11 Apr 2017 16:28:57 +0000
-Message-ID: <24731.closed.1491928137@nixpkgs.nixlore.dev>
-In-Reply-To: <24731@nixpkgs.nixlore.dev>
-References: <24731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Platform normalization
+Date: Tue, 11 Apr 2017 16:30:12 +0000
+Message-ID: <24610.rc110950455@nixpkgs.nixlore.dev>
+In-Reply-To: <24610.rc110934683@nixpkgs.nixlore.dev>
+References: <24610@nixpkgs.nixlore.dev> <24610.rc110934683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24731
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#discussion_r110950455
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/top-level/release-lib.nix b/pkgs/top-level/release-lib.nix
+> @@ -43,6 +46,11 @@ rec {
+>    pkgs_x86_64_cygwin = allPackages { system = "x86_64-cygwin"; };
+>  
+>  
+> +  assertTrue = bool:
+> +    if bool
+> +    then pkgs.runCommand "evaluated-to-true" {} "touch $out"
+> +    else pkgs.runCommand "evaluated-to-false" {} "false";
+
+This is basically what the module tests are doing, they basically spawn multiple Nix expressions tests within one job which contains all module tests.
