@@ -1,15 +1,30 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "steveej" <steveej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Accept strings with Nix paths as proper shells
-Date: Tue, 11 Apr 2017 09:33:33 +0000
-Message-ID: <24786.c293204135@nixpkgs.nixlore.dev>
-In-Reply-To: <24786@nixpkgs.nixlore.dev>
-References: <24786@nixpkgs.nixlore.dev>
+Subject: mendeley: problems with read-only gconf path
+Date: Tue, 11 Apr 2017 09:43:31 +0000
+Message-ID: <24821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24786#issuecomment-293204135
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24821
+X-GitHub-Login: steveej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Option (2) is just a clean-up, and not a solution, it would not solve the problem you are facing. Option (1) is from what I understand the proper way to fix this issue.
+## Issue description
+A recent update broke mendeleydesktop for me so I can't start it anymore.
+
+### Steps to reproduce
+```
+$ mendeleydesktop 
+Error setting value: Can't overwrite existing read-only value: Can't overwrite existing read-only value: Value for `/desktop/gnome/url-handlers/mendeley/command' set in a read-only source at the front of your configuration path
+Error setting value: Can't overwrite existing read-only value: Can't overwrite existing read-only value: Value for `/desktop/gnome/url-handlers/mendeley/enabled' set in a read-only source at the front of your configuration path
+```
+
+## Technical details
+* System: 17.03.917.12a39478fd (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: 17.03.917.12a39478fd
+* Channel: nixos https://nixos.org/channels/nixos-17.03
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24821
