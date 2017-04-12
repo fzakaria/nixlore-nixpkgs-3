@@ -1,13 +1,13 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] thunderbird: add option to enable calendar
-Date: Wed, 12 Apr 2017 18:03:50 +0000
-Message-ID: <24851.rc111220224@nixpkgs.nixlore.dev>
+Date: Wed, 12 Apr 2017 18:04:41 +0000
+Message-ID: <24851.rc111220386@nixpkgs.nixlore.dev>
 In-Reply-To: <24851.rc111218264@nixpkgs.nixlore.dev>
 References: <24851@nixpkgs.nixlore.dev> <24851.rc111218264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24851#discussion_r111220224
-X-GitHub-Login: laMudri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24851#discussion_r111220386
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -, debugBuild ? false
 > +, debugBuild ? false, config
 
-Okay, sure. Should I do a fixup commit, rebase -i, and force push? Or just add more commits?
+Force-push is usually okay (and we'll need to squash it in the end anyway). Thanks!
