@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.18.1 -> 0.20
-Date: Wed, 12 Apr 2017 21:36:48 +0000
-Message-ID: <24859.c293714962@nixpkgs.nixlore.dev>
-In-Reply-To: <24859@nixpkgs.nixlore.dev>
-References: <24859@nixpkgs.nixlore.dev>
+Subject: Re: haskellPackages.dbus-core fails to build
+Date: Wed, 12 Apr 2017 21:39:27 +0000
+Message-ID: <24856.c293715580@nixpkgs.nixlore.dev>
+In-Reply-To: <24856@nixpkgs.nixlore.dev>
+References: <24856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24859#issuecomment-293714962
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24856#issuecomment-293715580
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @schneefux and @kamilchm to be potential reviewers.
+Ignore, this appears to be a defunct package.
