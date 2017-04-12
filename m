@@ -1,50 +1,36 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] Revert "xcbuild: try to fix sdk not found"
-Date: Wed, 12 Apr 2017 08:10:28 +0000
-Message-ID: <24838.patch.3d1d805245c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] pinentry_mac: use precompiled .nib's
+Date: Wed, 12 Apr 2017 08:10:29 +0000
+Message-ID: <24838.patch.4672fe6998c0@nixpkgs.nixlore.dev>
 In-Reply-To: <24838@nixpkgs.nixlore.dev>
 References: <24838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/3d1d805245c1b0788e1ce4a01d8455e30ac15739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/4672fe6998c04b7f8b56785b7bc42efc9f013d2f
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 87e6b2c50fb4520d9ef910418f3c686d830dc3df.
+sadly, xib2nib hasn't been working like i though. I've just
+precompiled into our modified pinentry_mac. Eventually we can get this
+fixed but it's not as easy as first thought.
 ---
- pkgs/development/tools/xcbuild/platform.nix | 2 +-
- pkgs/development/tools/xcbuild/wrapper.nix  | 4 ----
- 2 files changed, 1 insertion(+), 5 deletions(-)
+ pkgs/tools/security/pinentry-mac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/xcbuild/platform.nix b/pkgs/development/tools/xcbuild/platform.nix
-index cacf9467356b..31692d9bee68 100644
---- a/pkgs/development/tools/xcbuild/platform.nix
-+++ b/pkgs/development/tools/xcbuild/platform.nix
-@@ -228,6 +228,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/security/pinentry-mac/default.nix b/pkgs/tools/security/pinentry-mac/default.nix
+index 6aa14ab90e74..4cba1c7e6172 100644
+--- a/pkgs/tools/security/pinentry-mac/default.nix
++++ b/pkgs/tools/security/pinentry-mac/default.nix
+@@ -6,8 +6,8 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner = "matthewbauer";
+     repo = "pinentry-mac";
+-    rev = "77fc993d1040ed2319d9e53af78146be318c1fdd";
+-    sha256 = "0rkmp6wb8wvmhipavn1bdmbw6564hc2b99dxqysr6yxr2xqs6fcz";
++    rev = "d60aa902644a1f0126ec50e79937423a3a7c3bc4";
++    sha256 = "0xp4rdyj0mw6gg1z1wraggb1qlkjb5845mibrz3nj0l692da52nq";
+   };
  
-     mkdir -p $out/Developer/SDKs/
-     cd $out/Developer/SDKs/
--    ln -s ${sdk} macosx10.10.sdk
-+    ln -s ${sdk}
-   '';
- }
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index 3dfc7f363439..ab6605e91b10 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -60,13 +60,9 @@ stdenv.mkDerivation {
-       --add-flags "DERIVED_DATA_DIR=." \
-       --set DEVELOPER_DIR "$out"
-     wrapProgram $out/bin/xcrun \
--      --add-flags "-sdk macosx10.10" \
-       --set DEVELOPER_DIR "$out"
-     wrapProgram $out/bin/xcode-select \
-       --set DEVELOPER_DIR "$out"
--
--    mkdir -p $out/usr/bin/
--    ln -s $out/bin/xcrun $out/usr/bin/xcrun
-   '';
- 
-   inherit (xcbuild) meta;
+   buildInputs = [ xcbuild libiconv Cocoa ncurses ];
