@@ -1,15 +1,20 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Pulseaudio Not Working in KDE on NixOS
-Date: Wed, 12 Apr 2017 07:04:56 +0000
-Message-ID: <24836.closed.1491980696@nixpkgs.nixlore.dev>
-In-Reply-To: <24836@nixpkgs.nixlore.dev>
-References: <24836@nixpkgs.nixlore.dev>
+Subject: "NIX_CFLAGS" doesn't do anything
+Date: Wed, 12 Apr 2017 07:08:00 +0000
+Message-ID: <24837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24836
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24837
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## Issue description
+
+A few packages have "NIX_CFLAGS" set even though it should be "NIX_CFLAGS_COMPILE". Here is the search:
+
+https://github.com/NixOS/nixpkgs/search?utf8=✓&q=nix_cflags&type=
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24837
