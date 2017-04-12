@@ -1,28 +1,26 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: closure size: network-manager module pulls in nm-applet
-Date: Wed, 12 Apr 2017 22:08:52 +0000
-Message-ID: <24860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Lib doc improvements
+Date: Wed, 12 Apr 2017 22:12:53 +0000
+Message-ID: <24835.rc111272669@nixpkgs.nixlore.dev>
+In-Reply-To: <24835.rc111255116@nixpkgs.nixlore.dev>
+References: <24835@nixpkgs.nixlore.dev> <24835.rc111255116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24860
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24835#discussion_r111272669
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-What the title says; this brings in both gtk2 and gtk3 along with all the X11 baggage which may not be desired.
+> diff --git a/lib/tests.nix b/lib/tests.nix
+> @@ -278,3 +248,45 @@ runTests {
+>    };
+>  
+>  }
+> +
+> +
+> +# MISC
+> +
+> +  testOverridableDelayableArgsTest = {
 
-
-### Steps to reproduce
-Enable network-manager on a system with no GUI. The rebuild will result in a significantly larger system closure.
-
-
-## Technical details
-
-- System: 17.03.899.c87abfae79 (Gorilla)
-- Nix version: nix-env (Nix) 1.11.8
-- Nixpkgs version: "17.03.939.33bd699008"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24860
+Good catch, this looked like a GH formatting hickup to me, but I had to merge a syntax change in the function to get to master again and screwed up the positioning.
