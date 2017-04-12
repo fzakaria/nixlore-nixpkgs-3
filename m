@@ -1,36 +1,72 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] pinentry_mac: use precompiled .nib's
-Date: Wed, 12 Apr 2017 08:10:29 +0000
-Message-ID: <24838.patch.4672fe6998c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] xib2nib: add meta
+Date: Wed, 12 Apr 2017 08:10:30 +0000
+Message-ID: <24838.patch.9e5fe7738a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <24838@nixpkgs.nixlore.dev>
 References: <24838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/4672fe6998c04b7f8b56785b7bc42efc9f013d2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/9e5fe7738a5abdd2357c3d72899ca1712a36de3a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sadly, xib2nib hasn't been working like i though. I've just
-precompiled into our modified pinentry_mac. Eventually we can get this
-fixed but it's not as easy as first thought.
+also:
+- NSPlist
+- PlistCpp
 ---
- pkgs/tools/security/pinentry-mac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/NSPlist/default.nix  | 7 +++++++
+ pkgs/development/libraries/PlistCpp/default.nix | 8 ++++++++
+ pkgs/development/tools/xib2nib/default.nix      | 7 +++++++
+ 3 files changed, 22 insertions(+)
 
-diff --git a/pkgs/tools/security/pinentry-mac/default.nix b/pkgs/tools/security/pinentry-mac/default.nix
-index 6aa14ab90e74..4cba1c7e6172 100644
---- a/pkgs/tools/security/pinentry-mac/default.nix
-+++ b/pkgs/tools/security/pinentry-mac/default.nix
-@@ -6,8 +6,8 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "matthewbauer";
-     repo = "pinentry-mac";
--    rev = "77fc993d1040ed2319d9e53af78146be318c1fdd";
--    sha256 = "0rkmp6wb8wvmhipavn1bdmbw6564hc2b99dxqysr6yxr2xqs6fcz";
-+    rev = "d60aa902644a1f0126ec50e79937423a3a7c3bc4";
-+    sha256 = "0xp4rdyj0mw6gg1z1wraggb1qlkjb5845mibrz3nj0l692da52nq";
+diff --git a/pkgs/development/libraries/NSPlist/default.nix b/pkgs/development/libraries/NSPlist/default.nix
+index c06d98876de8..bfee99619840 100644
+--- a/pkgs/development/libraries/NSPlist/default.nix
++++ b/pkgs/development/libraries/NSPlist/default.nix
+@@ -11,4 +11,11 @@ stdenv.mkDerivation {
    };
  
-   buildInputs = [ xcbuild libiconv Cocoa ncurses ];
+   buildInputs = [ cmake ];
++
++  meta = with stdenv.lib; {
++    maintainers = with maintainers; [ matthewbauer ];
++    description = "Parses .plist files";
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
+ }
+diff --git a/pkgs/development/libraries/PlistCpp/default.nix b/pkgs/development/libraries/PlistCpp/default.nix
+index 511915be39f5..f7703b731b99 100644
+--- a/pkgs/development/libraries/PlistCpp/default.nix
++++ b/pkgs/development/libraries/PlistCpp/default.nix
+@@ -11,4 +11,12 @@ stdenv.mkDerivation {
+   };
+ 
+   buildInputs = [ cmake boost NSPlist pugixml ];
++
++
++  meta = with stdenv.lib; {
++    maintainers = with maintainers; [ matthewbauer ];
++    description = "CPP bindings for Plist";
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
+ }
+diff --git a/pkgs/development/tools/xib2nib/default.nix b/pkgs/development/tools/xib2nib/default.nix
+index 5f516ee97cbe..d585a35b0bc5 100644
+--- a/pkgs/development/tools/xib2nib/default.nix
++++ b/pkgs/development/tools/xib2nib/default.nix
+@@ -12,4 +12,11 @@ stdenv.mkDerivation {
+ 
+   buildInputs = [ PlistCpp pugixml boost ];
+   makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with stdenv.lib; {
++    maintainers = with maintainers; [ matthewbauer ];
++    description = "Compiles CocoaTouch .xib files into .nib";
++    license = licenses.mit;
++    platforms = platforms.unix;
++  };
+ }
