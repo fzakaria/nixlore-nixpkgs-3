@@ -1,51 +1,59 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/15] xcbuild: try to fix sdk not found
-Date: Wed, 12 Apr 2017 08:10:20 +0000
-Message-ID: <24838.patch.87e6b2c50fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/15] pugixml: fixup darwin
+Date: Wed, 12 Apr 2017 08:10:21 +0000
+Message-ID: <24838.patch.f1fdc9888449@nixpkgs.nixlore.dev>
 In-Reply-To: <24838@nixpkgs.nixlore.dev>
 References: <24838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/87e6b2c50fb4520d9ef910418f3c686d830dc3df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/f1fdc988844926f90c855f55b66955d61034569a
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an attempt to get rid of the issues with sdk not found in
-xcbuild when building pinentry_mac.
 ---
- pkgs/development/tools/xcbuild/platform.nix | 2 +-
- pkgs/development/tools/xcbuild/wrapper.nix  | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ .../development/libraries/pugixml/default.nix |  3 ---
+ .../libraries/pugixml/no-long-long.patch      | 19 -------------------
+ 2 files changed, 22 deletions(-)
+ delete mode 100644 pkgs/development/libraries/pugixml/no-long-long.patch
 
-diff --git a/pkgs/development/tools/xcbuild/platform.nix b/pkgs/development/tools/xcbuild/platform.nix
-index a1f4eed8e605..01693ce8e5b9 100644
---- a/pkgs/development/tools/xcbuild/platform.nix
-+++ b/pkgs/development/tools/xcbuild/platform.nix
-@@ -241,6 +241,6 @@ stdenv.mkDerivation {
- 
-     mkdir -p $out/Developer/SDKs/
-     cd $out/Developer/SDKs/
--    ln -s ${sdk}
-+    ln -s ${sdk} macosx10.10.sdk
-   '';
- }
-diff --git a/pkgs/development/tools/xcbuild/wrapper.nix b/pkgs/development/tools/xcbuild/wrapper.nix
-index ab6605e91b10..3dfc7f363439 100644
---- a/pkgs/development/tools/xcbuild/wrapper.nix
-+++ b/pkgs/development/tools/xcbuild/wrapper.nix
-@@ -60,9 +60,13 @@ stdenv.mkDerivation {
-       --add-flags "DERIVED_DATA_DIR=." \
-       --set DEVELOPER_DIR "$out"
-     wrapProgram $out/bin/xcrun \
-+      --add-flags "-sdk macosx10.10" \
-       --set DEVELOPER_DIR "$out"
-     wrapProgram $out/bin/xcode-select \
-       --set DEVELOPER_DIR "$out"
-+
-+    mkdir -p $out/usr/bin/
-+    ln -s $out/bin/xcrun $out/usr/bin/xcrun
+diff --git a/pkgs/development/libraries/pugixml/default.nix b/pkgs/development/libraries/pugixml/default.nix
+index 8c40ff2be20b..d9d0afa2bde8 100644
+--- a/pkgs/development/libraries/pugixml/default.nix
++++ b/pkgs/development/libraries/pugixml/default.nix
+@@ -18,9 +18,6 @@ stdenv.mkDerivation rec {
+     sed -ire '/PUGIXML_HAS_LONG_LONG/ s/^\/\///' src/pugiconfig.hpp
    '';
  
-   inherit (xcbuild) meta;
+-  patches = []
+-    ++ stdenv.lib.optionals stdenv.isDarwin [ ./no-long-long.patch ];
+-
+   meta = with stdenv.lib; {
+     description = "Light-weight, simple and fast XML parser for C++ with XPath support";
+     homepage = http://pugixml.org/;
+diff --git a/pkgs/development/libraries/pugixml/no-long-long.patch b/pkgs/development/libraries/pugixml/no-long-long.patch
+deleted file mode 100644
+index 46c54e85a1d0..000000000000
+--- a/pkgs/development/libraries/pugixml/no-long-long.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-Get rid of long-long feature. This breaks on AppleClang compilers.
+----
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 40a7ab0..c84f0f7 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -26,9 +26,9 @@ else()
+- endif()
+- 
+- # Enable C++11 long long for compilers that are capable of it
+--if(NOT ${CMAKE_MAJOR_VERSION}.${CMAKE_MINOR_VERSION} STRLESS 3.1)
+--	target_compile_features(pugixml PUBLIC cxx_long_long_type)
+--endif()
+-+# if(NOT ${CMAKE_MAJOR_VERSION}.${CMAKE_MINOR_VERSION} STRLESS 3.1)
+-+# 	target_compile_features(pugixml PUBLIC cxx_long_long_type)
+-+# endif()
+- 
+- set_target_properties(pugixml PROPERTIES VERSION 1.7 SOVERSION 1)
+- 
