@@ -1,37 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Smart wrapProgram
-Date: Wed, 12 Apr 2017 21:32:04 +0000
-Message-ID: <24858@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] makeWrapper: search for free unwrapped file name
+Date: Wed, 12 Apr 2017 21:32:05 +0000
+Message-ID: <24858.patch.e7c76d3c2588@nixpkgs.nixlore.dev>
+In-Reply-To: <24858@nixpkgs.nixlore.dev>
+References: <24858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24858/commits/e7c76d3c25883139f4c86b2afb181868b074ded7
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make `wrapProgram` search for the first available name for wrapped executables. This allows us to nest them, simplifying a lot things like Python-Qt applications.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/make-wrapper.sh | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Tested with `blueman` and `qutebrowser`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24858
-base-commit: eb750f9a7b22620a9bafc1ff3c498e062b3bd5b2
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index 96e50773138b..eebde886a884 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -132,6 +132,9 @@ wrapProgram() {
+     local prog="$1"
+     local hidden
+     hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
++    while [ -e "$hidden" ]; do
++      hidden="${hidden}_"
++    done
+     mv "$prog" "$hidden"
+     # Silence warning about unexpanded $0:
+     # shellcheck disable=SC2016
