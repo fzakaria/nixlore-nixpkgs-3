@@ -1,34 +1,38 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gradle: 3.4.1 -> 3.5
-Date: Wed, 12 Apr 2017 23:40:36 +0000
-Message-ID: <24864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gradle: 3.4.1 -> 3.5
+Date: Wed, 12 Apr 2017 23:40:37 +0000
+Message-ID: <24864.patch.47e82ef817a1@nixpkgs.nixlore.dev>
+In-Reply-To: <24864@nixpkgs.nixlore.dev>
+References: <24864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24864/commits/47e82ef817a170186037fa4294d8c858fc9e2b06
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/build-managers/gradle/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24864
-base-commit: 75f1a55fbe8a98b497828fd77f6c117d587a62da
+diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
+index 28b6601cab6f..51aaf5e6a79a 100644
+--- a/pkgs/development/tools/build-managers/gradle/default.nix
++++ b/pkgs/development/tools/build-managers/gradle/default.nix
+@@ -52,12 +52,12 @@ rec {
+   };
+ 
+   gradle_latest = gradleGen rec {
+-    name = "gradle-3.4.1";
+-    nativeVersion = "0.13";
++    name = "gradle-3.5";
++    nativeVersion = "0.14";
+ 
+     src = fetchurl {
+       url = "http://services.gradle.org/distributions/${name}-bin.zip";
+-      sha256 = "1cpria3qry4778pxcmqvnaqcyq36abj1fgw4pq115k3rsj9v27fv";
++      sha256 = "046i268zkg89ps7c1sq8yx9lbn9kighh4gcskxmzf3qriiwm0x0b";
+     };
+   };
+ 
