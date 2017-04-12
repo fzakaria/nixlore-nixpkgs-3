@@ -1,15 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "NIX_CFLAGS" doesn't do anything
-Date: Wed, 12 Apr 2017 18:12:40 +0000
-Message-ID: <24837.closed.1492020760@nixpkgs.nixlore.dev>
-In-Reply-To: <24837@nixpkgs.nixlore.dev>
-References: <24837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird: add option to enable calendar
+Date: Wed, 12 Apr 2017 18:16:10 +0000
+Message-ID: <24851.c293663488@nixpkgs.nixlore.dev>
+In-Reply-To: <24851@nixpkgs.nixlore.dev>
+References: <24851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24837
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24851#issuecomment-293663488
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I changed it to be enabled by default, with no `config` option.
