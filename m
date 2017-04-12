@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link to libraries through absolute paths?
-Date: Wed, 12 Apr 2017 18:53:58 +0000
-Message-ID: <24844.c293673913@nixpkgs.nixlore.dev>
-In-Reply-To: <24844@nixpkgs.nixlore.dev>
-References: <24844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepin-terminal: Init at 2.3.3
+Date: Wed, 12 Apr 2017 19:27:44 +0000
+Message-ID: <24768.c293682338@nixpkgs.nixlore.dev>
+In-Reply-To: <24768@nixpkgs.nixlore.dev>
+References: <24768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-293673913
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24768#issuecomment-293682338
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg True! That leaves us with `libGL` (`libglvnd` to the rescue but AMD proprietary drivers don't support it currently), `libEGL`, `libGLES` and others (some of those are still not supported by` libglvnd`, I don't remember exactly which, but they are planned) and, last but not least, cases when people want to force their library paths. Not sure about latter but it definitely could happen.
+The `nix` command is currently only available in `nixUnstable`, afaik.
