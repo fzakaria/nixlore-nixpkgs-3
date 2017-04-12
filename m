@@ -1,25 +1,108 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diamond: init at 0.8.36
-Date: Wed, 12 Apr 2017 11:07:30 +0000
-Message-ID: <24840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diamond: init at 0.8.36
+Date: Wed, 12 Apr 2017 11:07:31 +0000
+Message-ID: <24840.patch.6239da6ade41@nixpkgs.nixlore.dev>
+In-Reply-To: <24840@nixpkgs.nixlore.dev>
+References: <24840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24840/commits/6239da6ade413ce89503d608c9b827ac17359e64
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-#23111 done with nice history.
-
-###### Things done
-
-Nothing, except cherry-picking and vim `retab!` to remove tab indentation!
-
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/24840
-base-commit: ffa2bc2382a82994755c60f8bab1193dc62fd3fa
+ .../science/biology/diamond/default.nix       | 41 +++++++++++++++++++
+ .../diamond/diamond-0.8.36-no-warning.patch   | 20 +++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 63 insertions(+)
+ create mode 100644 pkgs/applications/science/biology/diamond/default.nix
+ create mode 100644 pkgs/applications/science/biology/diamond/diamond-0.8.36-no-warning.patch
+
+diff --git a/pkgs/applications/science/biology/diamond/default.nix b/pkgs/applications/science/biology/diamond/default.nix
+new file mode 100644
+index 000000000000..a45e5df2f528
+--- /dev/null
++++ b/pkgs/applications/science/biology/diamond/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchurl, cmake, gcc, zlib }:
++
++stdenv.mkDerivation rec {
++  name = "diamond-0.8.36";
++
++  src = fetchurl {
++    url = "https://github.com/bbuchfink/diamond/archive/v0.8.36.tar.gz";
++    sha256 = "092smzzjcg51n3x4h84k52ijpz9m40ri838j9k2i463ribc3c8rh";
++  };
++
++  patches = [
++    ./diamond-0.8.36-no-warning.patch
++  ];
++
++  nativeBuildInputs = [ cmake ];
++  buildInputs = [ zlib ];
++
++  meta = with stdenv.lib; {
++    description = "Accelerated BLAST compatible local sequence aligner";
++    longDescription = ''
++      A sequence aligner for protein and translated DNA
++      searches and functions as a drop-in replacement for the NCBI BLAST
++      software tools. It is suitable for protein-protein search as well as
++      DNA-protein search on short reads and longer sequences including contigs
++      and assemblies, providing a speedup of BLAST ranging up to x20,000.
++
++      DIAMOND is developed by Benjamin Buchfink. Feel free to contact him for support (Email Twitter).
++
++      If you use DIAMOND in published research, please cite
++      B. Buchfink, Xie C., D. Huson,
++      "Fast and sensitive protein alignment using DIAMOND",
++      Nature Methods 12, 59-60 (2015).
++        '';
++    homepage = https://github.com/bbuchfink/diamond;
++    license = {
++      fullName = "University of Tuebingen, Benjamin Buchfink";
++      url = https://raw.githubusercontent.com/bbuchfink/diamond/master/src/COPYING;
++    };
++    maintainers = [ maintainers.metabar ];
++  };
++}
+diff --git a/pkgs/applications/science/biology/diamond/diamond-0.8.36-no-warning.patch b/pkgs/applications/science/biology/diamond/diamond-0.8.36-no-warning.patch
+new file mode 100644
+index 000000000000..a16d475c5564
+--- /dev/null
++++ b/pkgs/applications/science/biology/diamond/diamond-0.8.36-no-warning.patch
+@@ -0,0 +1,20 @@
++diff -u -r diamond-0.8.36/src/dp/scalar_traceback.h diamond-0.8.36-patched/src/dp/scalar_traceback.h
++--- diamond-0.8.36/src/dp/scalar_traceback.h	2017-02-06 16:32:05.000000000 +0100
+++++ diamond-0.8.36-patched/src/dp/scalar_traceback.h	2017-02-23 15:13:24.000000000 +0100
++@@ -19,6 +19,7 @@
++ #ifndef SCALAR_TRACEBACK_H_
++ #define SCALAR_TRACEBACK_H_
++ 
+++#include <cmath>
++ #include <exception>
++ #include "../basic/score_matrix.h"
++ 
++@@ -31,7 +32,7 @@
++ template<>
++ inline bool almost_equal<float>(float x, float y)
++ {
++-	return abs(x - y) < 0.001f;
+++	return std::abs(x - y) < 0.001f;
++ }
++ 
++ template<typename _score>
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 800ed948c27d..74c99f7fa57b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17192,6 +17192,8 @@ with pkgs;
+ 
+   bcftools = callPackage ../applications/science/biology/bcftools { };
+ 
++  diamond = callPackage ../applications/science/biology/diamond { };
++
+   ecopcr = callPackage ../applications/science/biology/ecopcr { };
+ 
+   emboss = callPackage ../applications/science/biology/emboss { };
