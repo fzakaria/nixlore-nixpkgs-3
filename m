@@ -1,36 +1,38 @@
-From: "laMudri" <laMudri@users.noreply.github.com>
+From: "laMudri" <lamudri@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird: add option to enable calendar
-Date: Wed, 12 Apr 2017 17:52:40 +0000
-Message-ID: <24851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird: add option to enable calendar
+Date: Wed, 12 Apr 2017 17:52:41 +0000
+Message-ID: <24851.patch.f94e0a0dc72d@nixpkgs.nixlore.dev>
+In-Reply-To: <24851@nixpkgs.nixlore.dev>
+References: <24851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24851/commits/f94e0a0dc72dc718c424d2992ce17ccc2eacbab2
 X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The [Lightning](https://addons.mozilla.org/en-US/thunderbird/addon/lightning/) addon for Thunderbird appears to have been deprecated in favour of the built-in version of the same thing. This change allows the `thunderbird` package to be built with calendar support via the option `thunderbird.enableCalendar`.
-
-I currently have it disabled by default. Possibly it should be enabled by default, given that official builds come with the calendar. I don't know whether there are any best practices for this sort of thing.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../applications/networking/mailreaders/thunderbird/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24851
-base-commit: ce4c9c4d863b41a879a32734b09a090eaaab5280
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 661d499d34e6..69286202823b 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -7,6 +7,7 @@
+ , autoconf213, which, m4
+ , writeScript, xidel, common-updater-scripts, coreutils, gnused, gnugrep, curl
+ , enableGTK3 ? false, gtk3, wrapGAppsHook
++, enableCalendar ? true
+ , debugBuild ? false
+ , # If you want the resulting program to call itself "Thunderbird" instead
+   # of "Earlybird" or whatever, enable this option.  However, those
+@@ -77,6 +78,7 @@ stdenv.mkDerivation rec {
+       "--disable-gconf"
+       "--enable-default-toolkit=cairo-gtk${if enableGTK3 then "3" else "2"}"
+     ]
++      ++ lib.optional enableCalendar "--enable-calendar"
+       ++ (if debugBuild then [ "--enable-debug" "--enable-profiling"]
+                         else [ "--disable-debug" "--enable-release"
+                                "--disable-debug-symbols"
