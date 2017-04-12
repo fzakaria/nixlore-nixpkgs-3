@@ -1,41 +1,82 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] pinentry_mac: use xcbuild
-Date: Wed, 12 Apr 2017 08:10:18 +0000
-Message-ID: <24838.patch.38fa9910642b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/15] ibtool: add to toolchain
+Date: Wed, 12 Apr 2017 08:10:19 +0000
+Message-ID: <24838.patch.34422f428d58@nixpkgs.nixlore.dev>
 In-Reply-To: <24838@nixpkgs.nixlore.dev>
 References: <24838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/38fa9910642bc819484726aec596f4827b10ba2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838/commits/34422f428d583f57b3cbdaf6bbcc1e0ca61662c4
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- init package
+- add into xcbuild/toolchain.nix
 ---
- pkgs/tools/security/pinentry-mac/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/xcbuild/toolchain.nix |  5 ++++-
+ pkgs/os-specific/darwin/ibtool/default.nix   | 20 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 3 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/ibtool/default.nix
 
-diff --git a/pkgs/tools/security/pinentry-mac/default.nix b/pkgs/tools/security/pinentry-mac/default.nix
-index 7116d1777d6d..ba3e8b1818d0 100644
---- a/pkgs/tools/security/pinentry-mac/default.nix
-+++ b/pkgs/tools/security/pinentry-mac/default.nix
-@@ -1,4 +1,4 @@
--{ fetchurl, stdenv }:
-+{ fetchurl, stdenv, xcbuild }:
+diff --git a/pkgs/development/tools/xcbuild/toolchain.nix b/pkgs/development/tools/xcbuild/toolchain.nix
+index 4313f0051473..cdf4a673cc5f 100644
+--- a/pkgs/development/tools/xcbuild/toolchain.nix
++++ b/pkgs/development/tools/xcbuild/toolchain.nix
+@@ -1,6 +1,7 @@
+ {stdenv, writeText, toolchainName, xcbuild, fetchurl
+ , llvm, cctools, gcc, bootstrap_cmds, binutils
+-, yacc, flex, m4, unifdef, gperf, indent, ctags, makeWrapper}:
++, yacc, flex, m4, unifdef, gperf, indent, ctags, makeWrapper
++, ibtool}:
  
- stdenv.mkDerivation rec {
-   name = "pinentry-mac-0.9.4";
-@@ -8,9 +8,9 @@ stdenv.mkDerivation rec {
-     sha256 = "037ebb010377d3a3879ae2a832cefc4513f5c397d7d887d7b86b4e5d9a628271";
-   };
+ let
  
--  postPatch = ''
--    substituteInPlace ./Makefile --replace "xcodebuild" "/usr/bin/xcodebuild"
--  '';
-+  buildInputs = [ xcbuild ];
+@@ -89,6 +90,8 @@ stdenv.mkDerivation {
+     ln -s ${cctools}/bin/pagestuff
+     ln -s ${cctools}/bin/ranlib
+     ln -s ${cctools}/bin/redo_prebinding
 +
-+  dontUseXcbuild = true;
++    ln -s ${ibtool}/bin/ibtool
+   '' +
+     # No point including the entire gcc closure if we don't already have it
+     (if stdenv.cc.isClang then ''
+diff --git a/pkgs/os-specific/darwin/ibtool/default.nix b/pkgs/os-specific/darwin/ibtool/default.nix
+new file mode 100644
+index 000000000000..556426ac62d9
+--- /dev/null
++++ b/pkgs/os-specific/darwin/ibtool/default.nix
+@@ -0,0 +1,20 @@
++{ stdenv }:
++
++assert stdenv.isDarwin;
++
++stdenv.mkDerivation {
++  name = "ibtool";
++  src = "/usr/bin/ibtool";
++
++  unpackPhase = "true";
++  dontBuild = true;
++
++  installPhase = ''
++    mkdir -p "$out"/bin
++    ln -s "$src" "$out"/bin
++  '';
++
++  meta = with stdenv.lib; {
++    platforms   = platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca033e4ffdc1..30f6598f975c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18407,4 +18407,6 @@ with pkgs;
+   ghc-standalone-archive = callPackage ../os-specific/darwin/ghc-standalone-archive { inherit (darwin) cctools; };
  
-   installPhase = ''
-     mkdir -p $out/Applications
+   messenger-for-desktop = callPackage ../applications/networking/instant-messengers/messenger-for-desktop {};
++
++  ibtool = callPackage ../os-specific/darwin/ibtool {};
+ }
