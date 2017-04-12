@@ -1,10 +1,12 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "edanaher" <github@edanaher.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] acme: Add "domain" option to separate domain from name
-Date: Wed, 12 Apr 2017 20:18:10 +0000
-Message-ID: <24854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] acme: Add "domain" option to separate domain from name
+Date: Wed, 12 Apr 2017 20:18:11 +0000
+Message-ID: <24854.patch.a2fb1ef1e974@nixpkgs.nixlore.dev>
+In-Reply-To: <24854@nixpkgs.nixlore.dev>
+References: <24854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24854/commits/a2fb1ef1e97494ecee6a4121100b6e3659d726f8
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +18,36 @@ Fixes #24731.
 This is useful on servers like mine, which often prefer to stay on stable
 releases.  Since there's no impact if you're not using the new option, this
 should be safe to pull in.
-
-###### Motivation for this change
-
-See the issue for overall description, but as noted in the commit message, it seems reasonable to add to stable so it can be used on servers running 17.03 without any extra work.
-
-(This is my first PR for a release branch; hopefully it's reasonable ;) )
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/security/acme.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24854
-base-commit: 7ad99e9fc8c1977f4d51ba8531386fce7276d300
+diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
+index ada198e0e586..5301ac14805d 100644
+--- a/nixos/modules/security/acme.nix
++++ b/nixos/modules/security/acme.nix
+@@ -19,6 +19,12 @@ let
+         '';
+       };
+ 
++      domain = mkOption {
++        type = types.nullOr types.str;
++        default = null;
++        description = "Domain to fetch certificate for (defaults to the entry name)";
++      };
++
+       email = mkOption {
+         type = types.nullOr types.str;
+         default = null;
+@@ -157,9 +163,10 @@ in
+           servicesLists = mapAttrsToList certToServices cfg.certs;
+           certToServices = cert: data:
+               let
++                domain = if data.domain != null then data.domain else cert;
+                 cpath = "${cfg.directory}/${cert}";
+                 rights = if data.allowKeysForGroup then "750" else "700";
+-                cmdline = [ "-v" "-d" cert "--default_root" data.webroot "--valid_min" cfg.validMin ]
++                cmdline = [ "-v" "-d" domain "--default_root" data.webroot "--valid_min" cfg.validMin ]
+                           ++ optionals (data.email != null) [ "--email" data.email ]
+                           ++ concatMap (p: [ "-f" p ]) data.plugins
+                           ++ concatLists (mapAttrsToList (name: root: [ "-d" (if root == null then name else "${name}:${root}")]) data.extraDomains);
