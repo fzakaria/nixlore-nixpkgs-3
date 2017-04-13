@@ -1,26 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hivemind: init at git-2017-04-13
-Date: Thu, 13 Apr 2017 08:23:20 +0000
-Message-ID: <24867.rc111334880@nixpkgs.nixlore.dev>
-In-Reply-To: <24867.patch.42d7fa2c7160@nixpkgs.nixlore.dev>
-References: <24867@nixpkgs.nixlore.dev> <24867.patch.42d7fa2c7160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gce/create-gce.sh: rewrite using nix-shell shebang and bash
+Date: Thu, 13 Apr 2017 08:32:10 +0000
+Message-ID: <24869.rc111336476@nixpkgs.nixlore.dev>
+In-Reply-To: <24869.patch.c83b091ebe56@nixpkgs.nixlore.dev>
+References: <24869@nixpkgs.nixlore.dev> <24869.patch.c83b091ebe56@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24867#discussion_r111334880
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24869#discussion_r111336476
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/hivemind.nix b/pkgs/applications/altcoins/hivemind.nix
-> @@ -0,0 +1,39 @@
-> +{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, openssl, db48, boost
-> +, zlib, miniupnpc, qt4, utillinux, protobuf, qrencode, libevent
-> +, withGui }:
+> diff --git a/nixos/maintainers/scripts/gce/create-gce.sh b/nixos/maintainers/scripts/gce/create-gce.sh
+> @@ -1,15 +1,27 @@
+> [...]
+> -BUCKET_NAME=${BUCKET_NAME:-nixos-images}
+> -export NIX_PATH=nixpkgs=../../../..
+> -export NIXOS_CONFIG=$(dirname $(readlink -f $0))/../../../modules/virtualisation/google-compute-image.nix
+> -export TIMESTAMP=$(date +%Y%m%d%H%M)
+> +set -euo pipefail
 > +
-> +with stdenv.lib;
-> +stdenv.mkDerivation rec {
-> +  name = "hivemind" + (toString (optional (!withGui) "d")) + "-" + version;
-> +  version = "git-2017-04-13";
+> +DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
+> +NIXPKGS_ROOT="$DIR/../../../../"
 
-We use `unstable` as a suffix instead of `git` per convention to denote unreleased versions. Is their a good reason not to use a released version?
+I think it's better to simply use `nixpkgs` from $NIX_PATH, similar to `nixos/maintainers/scripts/ec2/create-amis.sh`. I often need to tweak `create-amis.sh` temporarily (e.g. upload to one region first) but I do want to ensure that the Nixpkgs used to build the image corresponds cleanly to a channel, rather than my working directory. So I do `NIX_PATH=nixpkgs=channel:nixos-17.03 ./nixos/maintainers/scripts/ec2/create-amis.sh`.
