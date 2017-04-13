@@ -1,15 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] digikam: add video support through libqtav
-Date: Thu, 13 Apr 2017 02:57:42 +0000
-Message-ID: <24866.c293764615@nixpkgs.nixlore.dev>
-In-Reply-To: <24866@nixpkgs.nixlore.dev>
-References: <24866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] pinentry_mac: use xcbuild
+Date: Thu, 13 Apr 2017 03:10:59 +0000
+Message-ID: <24838.c293766687@nixpkgs.nixlore.dev>
+In-Reply-To: <24838@nixpkgs.nixlore.dev>
+References: <24838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24866#issuecomment-293764615
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838#issuecomment-293766687
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@the-kenny
+@matthewbauer have you looked at gorm at all, from GNUstep? It looks like it understands nibs and xibs, but it might not understand the cocoa stuff
