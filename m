@@ -1,27 +1,27 @@
 From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Thu, 13 Apr 2017 02:36:08 +0000
-Message-ID: <23026.rc111300950@nixpkgs.nixlore.dev>
-In-Reply-To: <23026.patch.d990aa716327@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev> <23026.patch.d990aa716327@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2017 02:39:26 +0000
+Message-ID: <23026.rc111301227@nixpkgs.nixlore.dev>
+In-Reply-To: <23026.rc102092801@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev> <23026.rc102092801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111300950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111301227
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -130,120 +98,58 @@ if [ ! -e "$mountPoint/$NIXOS_CONFIG" ] && [ -z "$closure" ]; then
+> diff --git a/nixos/modules/installer/tools/nixos-prepare-root.sh b/nixos/modules/installer/tools/nixos-prepare-root.sh
+> @@ -0,0 +1,120 @@
 > [...]
-> +    # nix-store --export $base_closure $build_closure > $system_closure
->  else
-> -    nixpkgs=""
-> -    nixEnvAction="--set $closure"
-> +    system_root=$closure
-> +    # Create a temporary file ending in .closure (so nixos-prepare-root knows to --import it) to transport the store closure
-> +    # to the filesytem we're preparing. Also delete it on exit!
-> +    nix-store --export $closure > $system_closure
+> +# We copy the Nix closure first because we need to invoke its tools  to register store path validity
+> +for i in $nix_closure $other_closures; do
+> +    # We support closures both in the format produced by `nix-store --export` and by `exportReferencesGraph`,
+> +    # mostly because there doesn't seem to be a single format that can be produced outside of a nix build and
+> +    # inside one. See https://github.com/NixOS/nix/issues/1242 for more discussion.
+> +    if [[ "$i" =~ \.closure$ ]]; then
+> +        echo "importing serialized closure $i to $mountPoint..."
+> +        fakechroot -- chroot $mountPoint nix-store --import < $i
 
-I think you may want `nix-store --export $(nix-store -qR $closure)` here
+FYI, with `1.12` I think you can just set the store to be a store at a different root without `fakechroot`
