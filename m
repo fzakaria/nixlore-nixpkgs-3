@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt4: enable gtk2 by default
-Date: Thu, 13 Apr 2017 15:03:50 +0000
-Message-ID: <24861.c293921764@nixpkgs.nixlore.dev>
-In-Reply-To: <24861@nixpkgs.nixlore.dev>
-References: <24861@nixpkgs.nixlore.dev>
+Subject: Re: arm64: firefox install is very slow on pre-alpha NixOS Packet 2A if you don't explicitly use --cores 96 -j 96
+Date: Thu, 13 Apr 2017 15:06:08 +0000
+Message-ID: <24876.c293922428@nixpkgs.nixlore.dev>
+In-Reply-To: <24876@nixpkgs.nixlore.dev>
+References: <24876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24861#issuecomment-293921764
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24876#issuecomment-293922428
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Indeed, we don't need any wrapping. My point was that Qt 5 currently depends on GTK 3 for theming (sad but necessary), so we may as well have Qt 4 depend on GTK 2. I don't think there is any other way to make this work D:
+Well, of course, if you don't use `--cores` or equivalent, there's no make-level parallelism.  On nixos you can e.g. set `nix.buildCores = 0;`.  The default `= 1` is perhaps questionable...
