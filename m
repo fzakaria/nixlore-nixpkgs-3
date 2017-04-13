@@ -1,22 +1,19 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Thu, 13 Apr 2017 15:53:44 +0000
-Message-ID: <23026.c293936400@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2017 16:45:29 +0000
+Message-ID: <23026.c293956890@nixpkgs.nixlore.dev>
 In-Reply-To: <23026@nixpkgs.nixlore.dev>
 References: <23026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-293936400
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-293956890
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone following, @edolstra and I hashed out our concerns on IRC, and I'd summarize them as follows:
+My position: separating phases in multiple scripts that do almost the same as the current script but have clearer functionality is a nice thing to have.
 
-* @edolstra (understandably) wants the image build process to be as similar to the normal install process as possible, and this PR is my first step towards making them diverge more than they do today.
-* My concern is speed, efficiency, and portability of the image build process (i.e., I want it to work in more places, and do so efficiently). I'm happy to have slight discrepancies (although I'll try to minimize them) if I can get image builds working efficiently on virtualized platforms (major examples being EC2, other cloud providers, and macOS local VMs). I too strive for the two processes to be as similar as possible but contend that "as possible" should scale back a bit if it's actively breaking the process (or making it slow to the point of being impractical) on some platforms.
+My personal interests: I am currently using something that reuses parts of NixOS code but has significant differences (NixPkgs is still the main package source). Personally, I am obviously interested in maximal separation of concern in NixOS code. Basically, I can help people on IRC with parts of NixOS that are useful or at least runnable outside literal NixOS, and being able to help people is nice…
 
-I actually think that in the slightly longer term, there's a good resolution that will make `nixos-install` look more like an "image" (not literally) build rather than today's approach of making an image build look like `nixos-install`.
-
-Until then, @edolstra has said he won't veto this PR if others think this is worthwhile. I'm going to post to the mailing list and see if we can get a sample of opinions. I know of at least a few people who have been bitten by the virtualization issues, but it'd be nice to hear more. If you have thoughts on the matter, please chime in here, either with 👍 (if you support merging this PR) or 👎 (if you don't) on this comment, and if you have thoughts to add in support of your thumb, please do.
+[Ideally I would also hope that eventually there can be explicit support for convenient booting NixOS and non-NixOS Nix-based systems sharing a store and updating different profiles. This would allow to create handcoded proof-of-concept bootscripts to show off a single feature and then integrate them into NixOS if anyone cares. This is not in scope of the current PR, though.]
