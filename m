@@ -1,15 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Thu, 13 Apr 2017 18:08:06 +0000
-Message-ID: <23026.c293977999@nixpkgs.nixlore.dev>
-In-Reply-To: <23026@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2017 19:20:31 +0000
+Message-ID: <23026.rc111466821@nixpkgs.nixlore.dev>
+In-Reply-To: <23026.rc102092801@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev> <23026.rc102092801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-293977999
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111466821
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be fair this script didn't even invoke `nixos-install` before my 24f8cf08cc. I think it's an OK state to revert to if there's a good reason for it and we specifically design to make this relatively painless. So :+1:
+> diff --git a/nixos/modules/installer/tools/nixos-prepare-root.sh b/nixos/modules/installer/tools/nixos-prepare-root.sh
+> @@ -0,0 +1,120 @@
+> [...]
+> +# We copy the Nix closure first because we need to invoke its tools  to register store path validity
+> +for i in $nix_closure $other_closures; do
+> +    # We support closures both in the format produced by `nix-store --export` and by `exportReferencesGraph`,
+> +    # mostly because there doesn't seem to be a single format that can be produced outside of a nix build and
+> +    # inside one. See https://github.com/NixOS/nix/issues/1242 for more discussion.
+> +    if [[ "$i" =~ \.closure$ ]]; then
+> +        echo "importing serialized closure $i to $mountPoint..."
+> +        fakechroot -- chroot $mountPoint nix-store --import < $i
+
+Nope, trying that out now 😄
