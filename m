@@ -1,15 +1,15 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.18.1 -> 0.20
-Date: Thu, 13 Apr 2017 02:04:49 +0000
-Message-ID: <24859.reopened.1492049089@nixpkgs.nixlore.dev>
-In-Reply-To: <24859@nixpkgs.nixlore.dev>
-References: <24859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] pinentry_mac: use xcbuild
+Date: Thu, 13 Apr 2017 02:20:48 +0000
+Message-ID: <24838.c293758640@nixpkgs.nixlore.dev>
+In-Reply-To: <24838@nixpkgs.nixlore.dev>
+References: <24838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24859
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24838#issuecomment-293758640
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Aha, `InterfaceBuilderKit.framework` is yuuuge! This is going to be interesting 😄
