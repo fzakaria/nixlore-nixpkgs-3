@@ -1,34 +1,33 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Various small crossDrv fixes
-Date: Thu, 13 Apr 2017 09:06:55 +0000
-Message-ID: <24871@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] netcat-openbsd: pkgconfig is a nativeBuildInput
+Date: Thu, 13 Apr 2017 09:06:56 +0000
+Message-ID: <24871.patch.6b73c0f198c5@nixpkgs.nixlore.dev>
+In-Reply-To: <24871@nixpkgs.nixlore.dev>
+References: <24871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871/commits/6b73c0f198c59dd1e67aac39076c3076517c9d38
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixed and tested for armv5 cross builds.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/netcat-openbsd/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24871
-base-commit: cdbcaa56b6dd06d2d7f215ccbcab966a9a902773
+diff --git a/pkgs/tools/networking/netcat-openbsd/default.nix b/pkgs/tools/networking/netcat-openbsd/default.nix
+index 9933b512006f..ef539cbb51fd 100644
+--- a/pkgs/tools/networking/netcat-openbsd/default.nix
++++ b/pkgs/tools/networking/netcat-openbsd/default.nix
+@@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  buildInputs = [ pkgconfig libbsd ];
++  nativeBuildInputs = [ pkgconfig ];
++  buildInputs = [ libbsd ];
++
+   sourceRoot = name;
+   patches = [ "../debian/patches/*.patch" ];
+ 
