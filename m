@@ -1,15 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: include dylibs for darwin build
-Date: Thu, 13 Apr 2017 22:35:33 +0000
-Message-ID: <24637.c294039162@nixpkgs.nixlore.dev>
-In-Reply-To: <24637@nixpkgs.nixlore.dev>
-References: <24637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] latte-dock: 0.5.98 -> 0.6.0
+Date: Thu, 13 Apr 2017 22:38:11 +0000
+Message-ID: <24886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24637#issuecomment-294039162
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24886
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The *.dylib changes are definitely good! All of the install_name_tool makes me nervous though because it doesn't seem like gcc should be needing it. There are still lots of times with go packages that this same kind of cycle-avoidance needs to be done. I start to wonder if something is off with our linker/compiler system that the Linux stdenv doesn't have. I probably shouldn't be complaining because I was the one that originally put the ```darwin.usr-include``` in here which is super ugly but I still can't find a way around it.
+###### Motivation for this change
+
+Stable release.  This also makes it actually _work_
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24886
+base-commit: d77e29815c3138cc97fad5c1238fe6dfc3411232
