@@ -1,15 +1,15 @@
-From: "vielmetti" <vielmetti@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: arm64: firefox install is very slow on pre-alpha NixOS Packet 2A if you don't explicitly use --cores 96 -j 96
-Date: Thu, 13 Apr 2017 15:07:40 +0000
-Message-ID: <24876.c293922878@nixpkgs.nixlore.dev>
-In-Reply-To: <24876@nixpkgs.nixlore.dev>
-References: <24876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt4: enable gtk2 by default
+Date: Thu, 13 Apr 2017 15:08:22 +0000
+Message-ID: <24861.c293923105@nixpkgs.nixlore.dev>
+In-Reply-To: <24861@nixpkgs.nixlore.dev>
+References: <24861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24876#issuecomment-293922878
-X-GitHub-Login: vielmetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24861#issuecomment-293923105
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Where do I do that setting, @vcunat ? That seems like a sensible default to change on a manycore machine.
+Yes, I see no other easy and correct way.  We don't yet have a good solution for plugin-like dependencies.
