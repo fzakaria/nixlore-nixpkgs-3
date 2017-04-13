@@ -1,27 +1,23 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Thu, 13 Apr 2017 19:39:41 +0000
-Message-ID: <23026.rc111470492@nixpkgs.nixlore.dev>
-In-Reply-To: <23026.rc111300747@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev> <23026.rc111300747@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2017 23:33:49 +0000
+Message-ID: <23026.c294047877@nixpkgs.nixlore.dev>
+In-Reply-To: <23026@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111470492
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-294047877
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -130,120 +98,58 @@ if [ ! -e "$mountPoint/$NIXOS_CONFIG" ] && [ -z "$closure" ]; then
-> [...]
-> -ln -sf @shell@ $mountPoint/bin/sh
-> +# TODO: do I need to set NIX_SUBSTITUTERS here or is the --option binary-caches above enough?
-> 
-> -# Build hooks likely won't function correctly in the minimal chroot; just disable them.
-> -unset NIX_BUILD_HOOK
-> +# A place to drop temporary closures
-> +tmpdir="$(mktemp -d)"
-> +trap "rm -rf $tmpdir" EXIT
+I've been (intermittently) following this PR with much anticipation.
 
-Dammit you thwarted my evil attempts to subvert everything. Fine, I'll add quotes there too!
+> Just to reiterate, I literally cannot build disk images on several platforms. Either they take half an hour on EC2, or simply do not work under at least two local virtualization solutions.
+
+This is huge to me. I think the costs in terms of discrepancies can be minimized, and what's left is made up for in speed and portability.
+
+In concept, I'm a big :+1: on this. It looks like we have a path forward without using `fakechroot`, and I'm sure we'll come up with a solution to the problem of bootloader installation.
+
+(Where "we" mostly means @copumpkin, I suspect -- I'll mostly be cheering from the sidelines on this one)
