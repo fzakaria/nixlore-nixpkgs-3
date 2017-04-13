@@ -1,33 +1,39 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] netcat-openbsd: pkgconfig is a nativeBuildInput
-Date: Thu, 13 Apr 2017 09:06:56 +0000
-Message-ID: <24871.patch.6b73c0f198c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] buildEnv: use buildPackages.perl so crossDrv works
+Date: Thu, 13 Apr 2017 09:06:57 +0000
+Message-ID: <24871.patch.bd45ec6416d9@nixpkgs.nixlore.dev>
 In-Reply-To: <24871@nixpkgs.nixlore.dev>
 References: <24871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871/commits/6b73c0f198c59dd1e67aac39076c3076517c9d38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871/commits/bd45ec6416d9560b050cf098c4eccc1051df0900
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/netcat-openbsd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/build-support/buildenv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/networking/netcat-openbsd/default.nix b/pkgs/tools/networking/netcat-openbsd/default.nix
-index 9933b512006f..ef539cbb51fd 100644
---- a/pkgs/tools/networking/netcat-openbsd/default.nix
-+++ b/pkgs/tools/networking/netcat-openbsd/default.nix
-@@ -15,7 +15,9 @@ stdenv.mkDerivation rec {
-     })
-   ];
+diff --git a/pkgs/build-support/buildenv/default.nix b/pkgs/build-support/buildenv/default.nix
+index dc05ec1678cb..47e2c1b904c3 100644
+--- a/pkgs/build-support/buildenv/default.nix
++++ b/pkgs/build-support/buildenv/default.nix
+@@ -2,7 +2,7 @@
+ # a fork of the buildEnv in the Nix distribution.  Most changes should
+ # eventually be merged back into the Nix distribution.
  
--  buildInputs = [ pkgconfig libbsd ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ libbsd ];
-+
-   sourceRoot = name;
-   patches = [ "../debian/patches/*.patch" ];
+-{ perl, runCommand, lib }:
++{ buildPackages, runCommand, lib }:
  
+ { name
+ 
+@@ -66,6 +66,6 @@ runCommand name
+     passAsFile = if builtins.stringLength pkgs >= 128*1024 then [ "pkgs" ] else null;
+   }
+   ''
+-    ${perl}/bin/perl -w ${./builder.pl}
++    ${buildPackages.perl}/bin/perl -w ${./builder.pl}
+     eval "$postBuild"
+   ''
