@@ -1,35 +1,75 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] latte-dock: 0.5.98 -> 0.6.0
-Date: Thu, 13 Apr 2017 22:38:11 +0000
-Message-ID: <24886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] latte-dock: 0.5.98 -> 0.6.0
+Date: Thu, 13 Apr 2017 22:38:12 +0000
+Message-ID: <24886.patch.77c8470e0a76@nixpkgs.nixlore.dev>
+In-Reply-To: <24886@nixpkgs.nixlore.dev>
+References: <24886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24886/commits/77c8470e0a76607f32b290b263fad5e3ecc0f2d6
 X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Stable release.  This also makes it actually _work_
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/latte-dock/default.nix | 45 +++++++++++--------
+ 1 file changed, 26 insertions(+), 19 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24886
-base-commit: d77e29815c3138cc97fad5c1238fe6dfc3411232
+diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
+index 8792a07e3e9b..cdde0beb8270 100644
+--- a/pkgs/applications/misc/latte-dock/default.nix
++++ b/pkgs/applications/misc/latte-dock/default.nix
+@@ -1,26 +1,33 @@
+-{ stdenv, lib, cmake, plasma-framework, fetchFromGitHub }:
++{ stdenv, lib, cmake, xorg, plasma-framework, fetchFromGitHub, kdeWrapper }:
+ 
+-let version = "0.5.98"; in
++let version = "0.6.0";
+ 
+-stdenv.mkDerivation {
+-  name = "latte-dock-${version}";
++    unwrapped = stdenv.mkDerivation {
++      name = "latte-dock-${version}";
+ 
+-  src = fetchFromGitHub {
+-    owner = "psifidotos";
+-    repo = "Latte-Dock";
+-    rev = version;
+-    sha256 = "0z02ipbbv0dmcxs2g3dq5h62klhijni1i4ikq903hjg0j2cqg5xh";
+-  };
++      src = fetchFromGitHub {
++        owner = "psifidotos";
++        repo = "Latte-Dock";
++        rev = "v${version}";
++        sha256 = "1967hx4lavy96vvik8d5m2c6ycd2mlf9cmhrv40zr0784ni0ikyv";
++      };
+ 
+-  buildInputs = [ plasma-framework ];
++      buildInputs = [ plasma-framework xorg.libpthreadstubs xorg.libXdmcp ];
+ 
+-  nativeBuildInputs = [ cmake ];
++      nativeBuildInputs = [ cmake ];
+ 
+-  meta = with stdenv.lib; {
+-    description = "Dock-style app launcher based on Plasma frameworks";
+-    homepage = https://github.com/psifidotos/Latte-Dock;
+-    license = licenses.gpl2;
+-    platforms = platforms.unix;
+-    maintainers = [ maintainers.benley ];
+-  };
++      enableParallelBuilding = true;
++
++      meta = with stdenv.lib; {
++        description = "Dock-style app launcher based on Plasma frameworks";
++        homepage = https://github.com/psifidotos/Latte-Dock;
++        license = licenses.gpl2;
++        platforms = platforms.unix;
++        maintainers = [ maintainers.benley ];
++      };
++    };
++
++in kdeWrapper {
++  inherit unwrapped;
++  targets = [ "bin/latte-dock" ];
+ }
