@@ -1,39 +1,35 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: remove duplicate `wrapperDir` PATH addition
-Date: Thu, 13 Apr 2017 14:26:37 +0000
-Message-ID: <24703.c293911042@nixpkgs.nixlore.dev>
-In-Reply-To: <24703@nixpkgs.nixlore.dev>
-References: <24703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform: 0.9.2 -> 0.9.3
+Date: Thu, 13 Apr 2017 14:28:50 +0000
+Message-ID: <24874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24703#issuecomment-293911042
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24874
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0xABAB <notifications@github.com> writes:
+###### Motivation for this change
 
-> @oxij You should learn to recognize a superior force when you meet one.
+Package update, getting rid of the patches. Builds fine on OSX but needs testing with a proper sandbox.
 
-Yes, master!
+###### Things done
 
->>> So, now you are saying that tooling which is as old as UNIX itself has
->>> changed semantics
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> Sure, I know that bash semantics changes over time
+---
 
-Okay. I forgive.
-
->>> that in 1998 you didn't know what you were doing (something which is
->>> ostensibly true in 2017)? Bold, very bold.
-
->> Maybe, maybe not.
-
-Wasn't okay? No forgiveness?
-
->> But how exactly does it hurt to have quotes in there?
-
-> [a wall funny text that dosn't answer the question]
-
-You are always welcome to 4chan!
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24874
+base-commit: 1f32d4b4eb50a78613cc9a3866c4d50d03fbe2b0
