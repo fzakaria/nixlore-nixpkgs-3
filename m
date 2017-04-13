@@ -1,25 +1,26 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openshot-qt: 2.2.0 -> 2.3.1
-Date: Thu, 13 Apr 2017 08:16:51 +0000
-Message-ID: <24868.c293823810@nixpkgs.nixlore.dev>
-In-Reply-To: <24868@nixpkgs.nixlore.dev>
-References: <24868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hivemind: init at git-2017-04-13
+Date: Thu, 13 Apr 2017 08:23:20 +0000
+Message-ID: <24867.rc111334880@nixpkgs.nixlore.dev>
+In-Reply-To: <24867.patch.42d7fa2c7160@nixpkgs.nixlore.dev>
+References: <24867@nixpkgs.nixlore.dev> <24867.patch.42d7fa2c7160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24868#issuecomment-293823810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24867#discussion_r111334880
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I simplified the wrapper code a little bit, but loading the xcb plugins remains an error on master.
-When applying `export QT_DEBUG_PLUGINS=1` in my shell, I get the following error:
+> diff --git a/pkgs/applications/altcoins/hivemind.nix b/pkgs/applications/altcoins/hivemind.nix
+> @@ -0,0 +1,39 @@
+> +{ stdenv, fetchFromGitHub, pkgconfig, autoreconfHook, openssl, db48, boost
+> +, zlib, miniupnpc, qt4, utillinux, protobuf, qrencode, libevent
+> +, withGui }:
+> +
+> +with stdenv.lib;
+> +stdenv.mkDerivation rec {
+> +  name = "hivemind" + (toString (optional (!withGui) "d")) + "-" + version;
+> +  version = "git-2017-04-13";
 
-https://gist.github.com/Mic92/7c73214090560627222040abc9a48545
-
-```
-QLibraryPrivate::loadPlugin failed on "/nix/store/6jc5hqvbszzkdmb3q2qgxydlny6ivjrg-qtbase-5.6.2/lib/qt5/plugins/platforms/libqxcb.so" : "Cannot load library /nix/store/6jc5hqvbszzkdmb3q2qgxydlny6ivjrg-qtbase-5.6.2/lib/qt5/plugins/platforms/libqxcb.so: (/nix/store/6jc5hqvbszzkdmb3q2qgxydlny6ivjrg-qtbase-5.6.2/lib/libQt5XcbQpa.so.5: symbol _ZNK14QPlatformTheme14fileIconPixmapERK9QFileInfoRK6QSizeF6QFlagsINS_10IconOptionEE, version Qt_5 not defined in file libQt5Gui.so.5 with link time reference)"
-```
-
-looks like version mismatch, but i cannot tell why.
-@ttuegel Do you have more insights?
+We use `unstable` as a suffix instead of `git` per convention to denote unreleased versions. Is their a good reason not to use a released version?
