@@ -1,31 +1,25 @@
-From: "Andrew Cann" <shum@canndrew.org>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hivemind: rename unstable package
-Date: Thu, 13 Apr 2017 04:52:16 +0000
-Message-ID: <24867.patch.42d7fa2c7160@nixpkgs.nixlore.dev>
-In-Reply-To: <24867@nixpkgs.nixlore.dev>
-References: <24867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plasma-nm: Fix cipher discovery by setting path to openvpn
+Date: Thu, 13 Apr 2017 05:37:53 +0000
+Message-ID: <24816.rc111314503@nixpkgs.nixlore.dev>
+In-Reply-To: <24816.rc110832229@nixpkgs.nixlore.dev>
+References: <24816@nixpkgs.nixlore.dev> <24816.rc110832229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24867/commits/42d7fa2c7160d513c9e043b9f6e1ba6b58b4deaa
-X-GitHub-Login: canndrew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24816#discussion_r111314503
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/altcoins/hivemind.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
+> @@ -14,6 +14,10 @@ plasmaPackage {
+>        src = ./0001-mobile-broadband-provider-info-path.patch;
+>        inherit mobile_broadband_provider_info;
+>      })
+> +    (substituteAll {
+> +      src = ./0002-openvpn-binary-path.patch;
+> +      inherit openvpn;
+> +    })
 
-diff --git a/pkgs/applications/altcoins/hivemind.nix b/pkgs/applications/altcoins/hivemind.nix
-index 179a96c04499..1b2682f7d4c0 100644
---- a/pkgs/applications/altcoins/hivemind.nix
-+++ b/pkgs/applications/altcoins/hivemind.nix
-@@ -5,7 +5,7 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "hivemind" + (toString (optional (!withGui) "d")) + "-" + version;
--  version = "git-2017-04-13";
-+  version = "unstable";
- 
-   src = fetchFromGitHub {
-     owner = "bitcoin-hivemind";
+OK - which one is it going to be?  The only approach that I know will reliably work is patching the source.  If updating the patch becomes irritating over time, maybe we can find a way to do it with sed or something instead of a patch?
