@@ -1,27 +1,38 @@
-From: "plumps" <plumps@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added macOS compatibility to portmidi-3.17
-Date: Thu, 13 Apr 2017 22:46:50 +0000
-Message-ID: <24855.rc111502608@nixpkgs.nixlore.dev>
-In-Reply-To: <24855.rc111498178@nixpkgs.nixlore.dev>
-References: <24855@nixpkgs.nixlore.dev> <24855.rc111498178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 57.0.2987.110 -> 57.0.2987.133 [security]
+Date: Thu, 13 Apr 2017 23:01:02 +0000
+Message-ID: <24887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24855#discussion_r111502608
-X-GitHub-Login: plumps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24887
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/portmidi/default.nix b/pkgs/development/libraries/portmidi/default.nix
-> @@ -23,11 +25,11 @@ stdenv.mkDerivation rec {
-> [...]
->    # XXX: This is to deactivate Java support.
-> -  patches = stdenv.lib.singleton (fetchurl rec {
-> +  patches = singleton (fetchurl rec {
->      url = "https://raw.github.com/Rogentos/argent-gentoo/master/media-libs/"
->          + "portmidi/files/portmidi-217-cmake-libdir-java-opts.patch";
->      sha256 = "1jbjwan61iqq9fqfpq2a4fd30k3clg7a6j0gfgsw87r8c76kqf6h";
-> -  });
-> +  }) ++ optional stdenv.isDarwin ./darwin.patch;
+###### Motivation for this change
 
-you are so right o.O., fixed that
+CVE-2017-5055: Use after free in printing. Credit to Wadih Matar
+CVE-2017-5054: Heap buffer overflow in V8. Credit to Nicolas Trippar of Zimperium zLabs
+CVE-2017-5052: Bad cast in Blink. Credit to JeongHoon Shin
+CVE-2017-5056: Use after free in Blink. Credit to anonymous
+CVE-2017-5053: Out of bounds memory access in V8. Credit to Team Sniper (Keen Lab and PC Mgr) reported through ZDI (ZDI-CAN-4587)
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24887
+base-commit: d77e29815c3138cc97fad5c1238fe6dfc3411232
