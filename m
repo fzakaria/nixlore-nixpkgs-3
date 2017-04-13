@@ -1,23 +1,17 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Various small crossDrv fixes
-Date: Thu, 13 Apr 2017 21:20:48 +0000
-Message-ID: <24871.rc111489927@nixpkgs.nixlore.dev>
-In-Reply-To: <24871.patch.980ced505fd4@nixpkgs.nixlore.dev>
-References: <24871@nixpkgs.nixlore.dev> <24871.patch.980ced505fd4@nixpkgs.nixlore.dev>
+Date: Thu, 13 Apr 2017 21:22:28 +0000
+Message-ID: <24871.r32741929@nixpkgs.nixlore.dev>
+In-Reply-To: <24871@nixpkgs.nixlore.dev>
+References: <24871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871#discussion_r111489927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871#pullrequestreview-32741929
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-> @@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
->        ++ optional aclSupport acl.crossDrv
->        ++ optional attrSupport attr.crossDrv
->        ++ optionals selinuxSupport [ libselinux.crossDrv libsepol.crossDrv ]
-> -      ++ optional (stdenv.ccCross.libc ? libiconv)
-> +      ++ optional (stdenv.ccCross or {} ? libc.libiconv)
+Changes requested.
 
-Nice trick :)
+Right idea, but in 2 places there's a more idiomatic way to acomplish the same thing --- sorry these idioms aren't very obvious in the future it should be better.
