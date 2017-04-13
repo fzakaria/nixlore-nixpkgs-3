@@ -1,17 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use boolToString function
-Date: Thu, 13 Apr 2017 13:29:06 +0000
-Message-ID: <24830.r32630908@nixpkgs.nixlore.dev>
-In-Reply-To: <24830@nixpkgs.nixlore.dev>
-References: <24830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Jetbrains Idea-Ultimate 2016.3.4 -> 2017.1
+Date: Thu, 13 Apr 2017 13:29:55 +0000
+Message-ID: <24870.c293895564@nixpkgs.nixlore.dev>
+In-Reply-To: <24870@nixpkgs.nixlore.dev>
+References: <24870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24830#pullrequestreview-32630908
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24870#issuecomment-293895564
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: globin <globin@users.noreply.github.com>
+@Mic92 Oh okay... Did not know that... The merge is probably fine then
