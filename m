@@ -1,67 +1,60 @@
-From: "Fernando J Pando" <fernando.pando@stelligent.com>
+From: "mucaho" <mucaho@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.distro: init 1.0.3
-Date: Thu, 13 Apr 2017 00:14:36 +0000
-Message-ID: <24865.patch.80c295f50fe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pythonPackages.pluginbase: init at 0.5
+Date: Thu, 13 Apr 2017 00:14:37 +0000
+Message-ID: <24865.patch.acf45e0f9ce2@nixpkgs.nixlore.dev>
 In-Reply-To: <24865@nixpkgs.nixlore.dev>
 References: <24865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24865/commits/80c295f50fe42a6df48d4504b0bd8420ed04e75d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24865/commits/acf45e0f9ce28107b1218414d05c93287b97f59b
 X-GitHub-Login: mucaho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- tested on darwin
-- tested on nixos
 ---
- .../python-modules/distro/default.nix         | 26 +++++++++++++++++++
+ .../python-modules/pluginbase/default.nix     | 21 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/distro/default.nix
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pluginbase/default.nix
 
-diff --git a/pkgs/development/python-modules/distro/default.nix b/pkgs/development/python-modules/distro/default.nix
+diff --git a/pkgs/development/python-modules/pluginbase/default.nix b/pkgs/development/python-modules/pluginbase/default.nix
 new file mode 100644
-index 000000000000..9b79d82328f7
+index 000000000000..9d90c617fc16
 --- /dev/null
-+++ b/pkgs/development/python-modules/distro/default.nix
-@@ -0,0 +1,26 @@
-+{ stdenv, fetchPypi, buildPythonPackage, pytest, pytestcov, tox }:
++++ b/pkgs/development/python-modules/pluginbase/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchPypi, buildPythonPackage, pytest, tox }:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "distro";
-+  version = "1.0.3";
++  version = "0.5";
++  pname = "pluginbase";
 +
-+  buildInputs = [ pytest pytestcov tox];
-+
-+  checkPhase = ''
-+    touch tox.ini
-+    tox
-+  '';
++  buildInputs = [ pytest tox ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1kmjdz1kxspsmps73m2kzhxz86jj43ikx825hmgmwbx793ywv69d";
++    sha256 = "1palagrlszs4f4f5j6npzl4d195vclrlza3qr524z2h758j31y5l";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/nir0s/distro;
-+    description = "Linux Distribution - a Linux OS platform information API.";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ nand0p ];
++    homepage = https://github.com/mitsuhiko/pluginbase;
++    description = "A support library for building plugins sytems in Python";
++    license = licenses.bsd3;
++    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e13978469345..7c5a1d06f377 100644
+index 7c5a1d06f377..a16f9342cb01 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -32191,6 +32191,8 @@ EOF
  
    nitpick = callPackage ../applications/version-management/nitpick { };
  
-+  distro = callPackage ../development/python-modules/distro { };
++  pluginbase = callPackage ../development/python-modules/pluginbase { };
 +
- });
+   distro = callPackage ../development/python-modules/distro { };
  
- in fix' (extends overrides packages)
+ });
