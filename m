@@ -1,15 +1,15 @@
-From: "vielmetti" <vielmetti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 17.03 is broken on ARM
-Date: Thu, 13 Apr 2017 13:57:01 +0000
-Message-ID: <24594.c293902748@nixpkgs.nixlore.dev>
-In-Reply-To: <24594@nixpkgs.nixlore.dev>
-References: <24594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openshot-qt: 2.2.0 -> 2.3.1
+Date: Thu, 13 Apr 2017 14:04:41 +0000
+Message-ID: <24868.c293904883@nixpkgs.nixlore.dev>
+In-Reply-To: <24868@nixpkgs.nixlore.dev>
+References: <24868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24594#issuecomment-293902748
-X-GitHub-Login: vielmetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24868#issuecomment-293904883
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm bringing up NixOS on Packet's type 2A server right now, which is aarch64.
+Looks like using `buildPythonApplication` works fine. Can you confirm that video editing still works?
