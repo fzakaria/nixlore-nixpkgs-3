@@ -1,23 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: 7.1 -> git
-Date: Fri, 14 Apr 2017 14:50:36 +0000
-Message-ID: <24829.rc111583583@nixpkgs.nixlore.dev>
-In-Reply-To: <24829.rc111387962@nixpkgs.nixlore.dev>
-References: <24829@nixpkgs.nixlore.dev> <24829.rc111387962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: fix php-config header file paths
+Date: Fri, 14 Apr 2017 14:51:41 +0000
+Message-ID: <24648.rc111583743@nixpkgs.nixlore.dev>
+In-Reply-To: <24648.patch.b330329768cc@nixpkgs.nixlore.dev>
+References: <24648@nixpkgs.nixlore.dev> <24648.patch.b330329768cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24829#discussion_r111583583
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24648#discussion_r111583743
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
-> @@ -2,11 +2,11 @@
+> diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+> @@ -267,26 +262,40 @@ let
+> [...]
+>        postInstall = ''
+>          cp php.ini-production $out/etc/php.ini
+>        '';
 >  
->  stdenv.mkDerivation rec {
->    name = "apitrace-${version}";
-> -  version = "7.1";
-> +  version = "7.1-git-20170411";
+> +      postFixup = ''
+> +        mkdir -p $dev/bin $dev/share/man/man1
+> +        mv $out/bin/phpize $out/bin/php-config $dev/bin/
+> +        mv $out/share/man/man1/phpize.1.gz \
 
-I think a ```git describe```-like version scheme works best for unstable releases of upstream projects that do releases. (I think the point about using date as version was for projects that didn't do releases at all.) Using ```pre``` assumes you know the next version number. Using ```git describe```-like doesn't assume anything.
+~~Building php71 on NixOs master, for me there is no $out/share/man/man1/phpize.1.gz but a $out/php/man/man1/phpize.1 likewise for php-config~~
+edit: nevermind -- it is allright
