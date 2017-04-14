@@ -1,24 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Accept strings with Nix paths as proper shells
-Date: Fri, 14 Apr 2017 14:25:07 +0000
-Message-ID: <24786.rc111579919@nixpkgs.nixlore.dev>
-In-Reply-To: <24786.rc111572709@nixpkgs.nixlore.dev>
-References: <24786@nixpkgs.nixlore.dev> <24786.rc111572709@nixpkgs.nixlore.dev>
+Subject: Re: Link to libraries through absolute paths?
+Date: Fri, 14 Apr 2017 14:25:30 +0000
+Message-ID: <24844.c294162437@nixpkgs.nixlore.dev>
+In-Reply-To: <24844@nixpkgs.nixlore.dev>
+References: <24844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24786#discussion_r111579919
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-294162437
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-> @@ -21,8 +21,8 @@ rec {
->    toShellPath = shell:
->      if types.shellPackage.check shell then
->        "/run/current-system/sw${shell.shellPath}"
-> -    else if types.package.check shell then
-> -      throw "${shell} is not a shell package"
-> +    else if isString shell && types.path.check shell then
-
-Now that I think of it the proper way here might be to refine the type instead so that it accepts only string paths or `shellPackage`s.
+No!  Now I can't patent the technique ;-)
