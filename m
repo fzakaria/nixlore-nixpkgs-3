@@ -1,15 +1,15 @@
-From: "bdimcheff" <bdimcheff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system-config-printer: No GSettings schemas are installed on the system
-Date: Fri, 14 Apr 2017 15:36:20 +0000
-Message-ID: <24880.c294175619@nixpkgs.nixlore.dev>
-In-Reply-To: <24880@nixpkgs.nixlore.dev>
-References: <24880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Icoutils 0.31.3
+Date: Fri, 14 Apr 2017 16:16:30 +0000
+Message-ID: <24897.c294182842@nixpkgs.nixlore.dev>
+In-Reply-To: <24897@nixpkgs.nixlore.dev>
+References: <24897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24880#issuecomment-294175619
-X-GitHub-Login: bdimcheff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24897#issuecomment-294182842
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both chrome and chromium stable, at ref efe12d6658 in nixpkgs.  Firefox (not-bin) also crashes when trying to print... I can't actually load a page successfully, but it'll still pull up the print dialog and crash immediately if I try to print the tab crashed page.
+You say it as if Git config can have a non-messed up state!
