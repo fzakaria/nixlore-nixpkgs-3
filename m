@@ -1,15 +1,35 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link to libraries through absolute paths?
-Date: Fri, 14 Apr 2017 08:34:34 +0000
-Message-ID: <24844.c294116306@nixpkgs.nixlore.dev>
-In-Reply-To: <24844@nixpkgs.nixlore.dev>
-References: <24844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hugo: 0.20 -> 0.20.1
+Date: Fri, 14 Apr 2017 08:39:24 +0000
+Message-ID: <24891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-294116306
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24891
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, exactly. Although I'm not sure your statistics for hits are correct though — It's possible that all of the `open` calls result in the FD 3 but not guaranteed I think, so rather than `grep "open.*so.*= 3.*"` you'd probably want to `grep "open.*so.*= [^-].*"` so that every non-negative return value is considered a success.
+###### Motivation for this change
+
+bugfix release. No deps changed
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24891
+base-commit: 24444513fb5cc0cf1f56c6b3b87bcdd36db8b101
