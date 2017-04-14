@@ -1,15 +1,15 @@
 From: "kuznero" <kuznero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fsharp: init at 4.1.7
-Date: Fri, 14 Apr 2017 18:35:54 +0000
-Message-ID: <24385.c294210325@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2017 19:06:24 +0000
+Message-ID: <24385.c294216094@nixpkgs.nixlore.dev>
 In-Reply-To: <24385@nixpkgs.nixlore.dev>
 References: <24385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24385#issuecomment-294210325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24385#issuecomment-294216094
 X-GitHub-Login: kuznero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ended up introducing new package `fsharp41` based on `mono46`.
+@ndowens I think it is ok to remove WIP tag now.
