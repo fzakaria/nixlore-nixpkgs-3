@@ -1,15 +1,34 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross-compilers should be supported better/more available
-Date: Fri, 14 Apr 2017 20:25:21 +0000
-Message-ID: <24899.c294229884@nixpkgs.nixlore.dev>
-In-Reply-To: <24899@nixpkgs.nixlore.dev>
-References: <24899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] speedtest-cli: 1.0.3 > 1.0.4
+Date: Fri, 14 Apr 2017 20:43:38 +0000
+Message-ID: <24905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24899#issuecomment-294229884
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24905
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat maybe you’re misunderstanding? I want cross compilers to be available, not cross-compiled packages or cross-compilation of packages themselves.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24905
+base-commit: 91d2dc00bb12dc5b3aa51ea5391b7ba12b38269d
