@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross-compilers should be supported better/more available
-Date: Fri, 14 Apr 2017 20:20:56 +0000
-Message-ID: <24899.c294229181@nixpkgs.nixlore.dev>
-In-Reply-To: <24899@nixpkgs.nixlore.dev>
-References: <24899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] latte-dock: backport to 17.03
+Date: Fri, 14 Apr 2017 20:23:34 +0000
+Message-ID: <24904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24899#issuecomment-294229181
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24904
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's too bad, really.  Some targets work a bit, even if it's not that well documented.  In my experience it's often about finding patches to individual packages to make them cross-compile, and I think there's still very few nixpkgs users/contributors of cross-compiling stuff.  We do CI of a few examples: http://hydra.nixos.org/jobset/nixpkgs/cross-trunk#tabs-jobs
+###### Motivation for this change
+
+I want to use latte-dock on my laptop :-)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24904
+base-commit: 77145531e1a2d1f74f1d3fbd8b54a21010b935c3
