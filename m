@@ -1,17 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: system-config-printer: No GSettings schemas are installed on the system
-Date: Fri, 14 Apr 2017 15:22:21 +0000
-Message-ID: <24880.c294173046@nixpkgs.nixlore.dev>
-In-Reply-To: <24880@nixpkgs.nixlore.dev>
-References: <24880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Icoutils 0.31.3
+Date: Fri, 14 Apr 2017 15:23:46 +0000
+Message-ID: <24897.c294173329@nixpkgs.nixlore.dev>
+In-Reply-To: <24897@nixpkgs.nixlore.dev>
+References: <24897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24880#issuecomment-294173046
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24897#issuecomment-294173329
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bdimcheff This should be fixed now that Firefox uses GTK3; what version of NixOS are you using?
-
-EDIT: Not sure about Chrome...
+I hadn't noticed you were back! Does my cherry-pick correctly correspond to your intent? (also added the accidentally missing package name in the commit message)
