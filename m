@@ -1,35 +1,37 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "armijn" <armijn@localhost.localdomain>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] Icoutils 0.31.3
-Date: Fri, 14 Apr 2017 13:14:52 +0000
-Message-ID: <24897@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] * update to 1.9.0 * use direct download instea of sourceforge mirror which no longer works
+Date: Fri, 14 Apr 2017 13:14:53 +0000
+Message-ID: <24897.patch.a66ce6b886ae@nixpkgs.nixlore.dev>
+In-Reply-To: <24897@nixpkgs.nixlore.dev>
+References: <24897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24897/commits/a66ce6b886aea09e12396c09167ffc489966ba38
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream version
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/scummvm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24897
-base-commit: 46403f57b032d657afe48dcdccc2eec23bdd8b9a
+diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+index 603e0b0e9e4e..29ba75f9aa24 100644
+--- a/pkgs/games/scummvm/default.nix
++++ b/pkgs/games/scummvm/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, SDL, zlib, libmpeg2, libmad, libogg, libvorbis, flac, alsaLib, mesa }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "scummvm-1.8.0";
++  name = "scummvm-1.9.0";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/scummvm/${name}.tar.bz2";
+-    sha256 = "0f3zgvz886lk9ps0v333aq74vx6grlx68hg14gfaxcvj55g73v01";
++    url = "http://scummvm.org/frs/scummvm/1.9.0/scummvm-1.9.0.tar.bz2";
++    sha256 = "813d7d8a76e3d05b45001d37451368711dadc32899ecf907df1cc7abfb1754d2";
+   };
+   
+   buildInputs = [ SDL zlib libmpeg2 libmad libogg libvorbis flac alsaLib mesa ];
