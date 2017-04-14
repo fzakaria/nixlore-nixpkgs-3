@@ -1,15 +1,15 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nitrokey-app: 0.5.1 -> 0.6.3
-Date: Fri, 14 Apr 2017 13:28:49 +0000
-Message-ID: <24219.c294153568@nixpkgs.nixlore.dev>
-In-Reply-To: <24219@nixpkgs.nixlore.dev>
-References: <24219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.3.3.3148 -> 1.5.5.3634
+Date: Fri, 14 Apr 2017 18:02:12 +0000
+Message-ID: <24138.c294203655@nixpkgs.nixlore.dev>
+In-Reply-To: <24138@nixpkgs.nixlore.dev>
+References: <24138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219#issuecomment-294153568
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24138#issuecomment-294203655
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything that prevents this change from being merged? @ndowens
+@colemickens or @Forkk Can we get this merged?  Thanks.
