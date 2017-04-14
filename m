@@ -1,15 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Icoutils 0.31.3
-Date: Fri, 14 Apr 2017 15:25:29 +0000
-Message-ID: <24897.c294173631@nixpkgs.nixlore.dev>
-In-Reply-To: <24897@nixpkgs.nixlore.dev>
-References: <24897@nixpkgs.nixlore.dev>
+Subject: Re: system-config-printer: No GSettings schemas are installed on the system
+Date: Fri, 14 Apr 2017 15:25:54 +0000
+Message-ID: <24880.c294173710@nixpkgs.nixlore.dev>
+In-Reply-To: <24880@nixpkgs.nixlore.dev>
+References: <24880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24897#issuecomment-294173631
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24880#issuecomment-294173710
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes it does. Sorry for the noise, I had messed up my Git config and...well...sigh... ;-)
+This might be an issue with `firefox-bin`, I'll check this and Chrome (Chrome or Chromium?) later.
