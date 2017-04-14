@@ -1,18 +1,17 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
-Date: Fri, 14 Apr 2017 17:15:02 +0000
-Message-ID: <20576.c294194247@nixpkgs.nixlore.dev>
-In-Reply-To: <20576@nixpkgs.nixlore.dev>
-References: <20576@nixpkgs.nixlore.dev>
+Subject: Re: "octaveFull" fails to build
+Date: Fri, 14 Apr 2017 22:39:37 +0000
+Message-ID: <20589.c294249947@nixpkgs.nixlore.dev>
+In-Reply-To: <20589@nixpkgs.nixlore.dev>
+References: <20589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-294194247
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20589#issuecomment-294249947
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only comments I have are:
+Doesn't this package just build fine now?
 
-1. Try to remove extraneous imports like `kdeWrapper` (which is not needed for the libraries).
-1. Please add the libraries to the list in [all-packages.nix](https://github.com/NixOS/nixpkgs/blob/master/pkgs/top-level/all-packages.nix#L9531).
+https://hydra.nixos.org/build/51591799
