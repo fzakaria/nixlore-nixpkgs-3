@@ -1,23 +1,25 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Thu, 13 Apr 2017 23:33:49 +0000
-Message-ID: <23026.c294047877@nixpkgs.nixlore.dev>
-In-Reply-To: <23026@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev>
+Date: Fri, 14 Apr 2017 06:31:13 +0000
+Message-ID: <23026.rc111535266@nixpkgs.nixlore.dev>
+In-Reply-To: <23026.patch.d990aa716327@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev> <23026.patch.d990aa716327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-294047877
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111535266
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been (intermittently) following this PR with much anticipation.
+> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+> @@ -123,6 +123,9 @@ let
+>        $machine->succeed("type -tP ps | tee /dev/stderr") =~ /.nix-profile/
+>            or die "nix-env failed";
+>  
+> +      # This should do nothing
+> +      $machine->succeed("nixos-rebuild switch >&2");
 
-> Just to reiterate, I literally cannot build disk images on several platforms. Either they take half an hour on EC2, or simply do not work under at least two local virtualization solutions.
+FYI, `nixos-rebuild switch` does not do nothing.  In all cases, even if this is the same as the previous system, it will still create a new generation to the system profile, update the symbolic link, and run the activation script.
 
-This is huge to me. I think the costs in terms of discrepancies can be minimized, and what's left is made up for in speed and portability.
-
-In concept, I'm a big :+1: on this. It looks like we have a path forward without using `fakechroot`, and I'm sure we'll come up with a solution to the problem of bootloader installation.
-
-(Where "we" mostly means @copumpkin, I suspect -- I'll mostly be cheering from the sidelines on this one)
+Maybe, what you should be testing is the the `current-system` still targets the same path in the `/nix/store`, to check the the output is the same.
