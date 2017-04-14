@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Smart wrapProgram
-Date: Fri, 14 Apr 2017 10:27:38 +0000
-Message-ID: <24858.r32813265@nixpkgs.nixlore.dev>
-In-Reply-To: <24858@nixpkgs.nixlore.dev>
-References: <24858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: include dylibs for darwin build
+Date: Fri, 14 Apr 2017 10:32:00 +0000
+Message-ID: <24637.merged.1492165920@nixpkgs.nixlore.dev>
+In-Reply-To: <24637@nixpkgs.nixlore.dev>
+References: <24637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24858#pullrequestreview-32813265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24637
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into staging as 9896cf10289628a2098cd99bdd96cfb092916b27.
