@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bdimcheff" <bdimcheff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Icoutils 0.31.3
-Date: Fri, 14 Apr 2017 15:23:46 +0000
-Message-ID: <24897.c294173329@nixpkgs.nixlore.dev>
-In-Reply-To: <24897@nixpkgs.nixlore.dev>
-References: <24897@nixpkgs.nixlore.dev>
+Subject: Re: system-config-printer: No GSettings schemas are installed on the system
+Date: Fri, 14 Apr 2017 15:24:57 +0000
+Message-ID: <24880.c294173546@nixpkgs.nixlore.dev>
+In-Reply-To: <24880@nixpkgs.nixlore.dev>
+References: <24880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24897#issuecomment-294173329
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24880#issuecomment-294173546
+X-GitHub-Login: bdimcheff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hadn't noticed you were back! Does my cherry-pick correctly correspond to your intent? (also added the accidentally missing package name in the commit message)
+17.03 for my system, unstable as of yesterday for nixpkgs for my user, though I tried firefox from a fresh user that was using 17.03 packages and it still had the problem  (firefox-bin btw, I can't use firefox nightly because of #24295 currently)
