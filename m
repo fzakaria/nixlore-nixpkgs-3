@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea-{community,ultimate}: 2017.1 -> 2017.1.1
-Date: Fri, 14 Apr 2017 19:24:26 +0000
-Message-ID: <24902.c294219143@nixpkgs.nixlore.dev>
-In-Reply-To: <24902@nixpkgs.nixlore.dev>
-References: <24902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atomicparsley: 0.9.0 -> 0.9.6
+Date: Fri, 14 Apr 2017 19:36:59 +0000
+Message-ID: <24903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24902#issuecomment-294219143
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24903
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@chris-martin, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edwtjo, @miltador and @stesie to be potential reviewers.
+###### Motivation for this change
+
+Fix [build errors](https://hydra.nixos.org/build/51348416) and update to a maintained fork.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24903
+base-commit: 81589bff4c8e1ee7e2fceafb605e3b92ecb15c94
