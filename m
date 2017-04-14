@@ -1,15 +1,17 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "tholzschuh" <tholzschuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] GTK3 by default in Firefox and Thunderbird
-Date: Fri, 14 Apr 2017 12:41:59 +0000
-Message-ID: <24787.c294147265@nixpkgs.nixlore.dev>
-In-Reply-To: <24787@nixpkgs.nixlore.dev>
-References: <24787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lxqt: fix packaging errors
+Date: Fri, 14 Apr 2017 12:43:08 +0000
+Message-ID: <24896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24787#issuecomment-294147265
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24896
+X-GitHub-Login: tholzschuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by `wrapGAppsHook` maybe (BTW recently I needed to install `gnome3.gnome_themes_standard` to get Adwaita on XFCE back; it was there before. Don't think it's a bug though).
+the current lxqt expression doesn't work in 17.03 because of the missing 'pkgs'.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24896
+base-commit: 464c237acb28d9671b6cf0ee6cb9f03e883072da
