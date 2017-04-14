@@ -1,23 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apitrace: 7.1 -> git
-Date: Fri, 14 Apr 2017 10:07:20 +0000
-Message-ID: <24829.rc111556991@nixpkgs.nixlore.dev>
-In-Reply-To: <24829.rc111387962@nixpkgs.nixlore.dev>
-References: <24829@nixpkgs.nixlore.dev> <24829.rc111387962@nixpkgs.nixlore.dev>
+Subject: glibc manual is not available
+Date: Fri, 14 Apr 2017 10:09:33 +0000
+Message-ID: <24893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24829#discussion_r111556991
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24893
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/apitrace/default.nix b/pkgs/applications/graphics/apitrace/default.nix
-> @@ -2,11 +2,11 @@
->  
->  stdenv.mkDerivation rec {
->    name = "apitrace-${version}";
-> -  version = "7.1";
-> +  version = "7.1-git-20170411";
+## Issue description
+It is not possible to use the glibc manual with info.
 
-This was taken from our package naming convention as it would refer to an unreleased package after the 7.1 release: https://nixos.org/nixpkgs/manual/#sec-package-naming adding 7.1 or 7.1-pre would indicate the release 7.1 or a prelease of it, which this commit is not. We would take the convention suggested by @edolstra, if a  7.1 release would follow afterwards.
+## Technical details
+The make target info builds the manual, but it is not called.
+
+## Workaround
+Download info files from https://www.gnu.org/software/libc/manual/ and install it by our own.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24893
