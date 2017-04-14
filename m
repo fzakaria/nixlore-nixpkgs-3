@@ -1,15 +1,15 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "ndowens" <ndowens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsharp: init at 4.1.7
-Date: Fri, 14 Apr 2017 19:06:24 +0000
-Message-ID: <24385.c294216094@nixpkgs.nixlore.dev>
-In-Reply-To: <24385@nixpkgs.nixlore.dev>
-References: <24385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nitrokey-app: 0.5.1 -> 0.6.3
+Date: Fri, 14 Apr 2017 20:34:37 +0000
+Message-ID: <24219.merged.1492202077@nixpkgs.nixlore.dev>
+In-Reply-To: <24219@nixpkgs.nixlore.dev>
+References: <24219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24385#issuecomment-294216094
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24219
+X-GitHub-Login: ndowens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ndowens I think it is ok to remove WIP tag now.
+Merged into master as 91d2dc00bb12dc5b3aa51ea5391b7ba12b38269d.
