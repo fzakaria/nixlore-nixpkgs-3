@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "edef1c" <edef1c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-bindgen: 0.22.1 -> 0.23.0
-Date: Sat, 15 Apr 2017 21:54:11 +0000
-Message-ID: <24939.c294320012@nixpkgs.nixlore.dev>
-In-Reply-To: <24939@nixpkgs.nixlore.dev>
-References: <24939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] etcd module: fix extraConf manual link
+Date: Sat, 15 Apr 2017 22:29:27 +0000
+Message-ID: <24940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24939#issuecomment-294320012
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24940
+X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build failure is on darwin, which looks to be timing out building rust.  Not sure that rust works on darwin via nixpkgs anyway?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24940
+base-commit: f0fac3b578086066b47360de17618448d066b30e
