@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-open: init at 1.3.0
-Date: Sat, 15 Apr 2017 19:35:01 +0000
-Message-ID: <24938.rc111671797@nixpkgs.nixlore.dev>
-In-Reply-To: <24938.patch.cb624198e8a0@nixpkgs.nixlore.dev>
-References: <24938@nixpkgs.nixlore.dev> <24938.patch.cb624198e8a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-bindgen: 0.22.1 -> 0.23.0
+Date: Sat, 15 Apr 2017 19:51:53 +0000
+Message-ID: <24939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24938#discussion_r111671797
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24939
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-and-tools/git-open/default.nix b/pkgs/applications/version-management/git-and-tools/git-open/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    cp git-open $out/bin
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    homepage = https://github.com/paulirish/git-open;
-> +    description = "Open the GitHub page or website for a repository in your browser";
-> +    license = licenses.mit;
-> +    platforms = platforms.all;
+###### Motivation for this change
 
-Do you want to maintain this package?
+Version bump, project I'm using wants bindgen 0.23.0.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24939
+base-commit: f0fac3b578086066b47360de17618448d066b30e
