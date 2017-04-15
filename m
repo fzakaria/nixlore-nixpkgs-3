@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gparted reports incorrect partition schemes when zfs is present
-Date: Sat, 15 Apr 2017 11:43:57 +0000
-Message-ID: <24912.c294288209@nixpkgs.nixlore.dev>
-In-Reply-To: <24912@nixpkgs.nixlore.dev>
-References: <24912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php: fix php-config header file paths
+Date: Sat, 15 Apr 2017 11:55:33 +0000
+Message-ID: <24648.c294288689@nixpkgs.nixlore.dev>
+In-Reply-To: <24648@nixpkgs.nixlore.dev>
+References: <24648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24912#issuecomment-294288209
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24648#issuecomment-294288689
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last parted release (3.2) is relatively old (almost 3 years), so I suppose we would better apply some patches, e.g. https://anonscm.debian.org/cgit/parted/debian/parted.git/tree/debian/patches/zfs.patch
+Though extension are building fine with this patch, i dislike the fact somehow that the binaries php-config and phpize will not show up in $PATH like that.
