@@ -1,15 +1,27 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psc-package: init at 0.1.1
-Date: Sat, 15 Apr 2017 14:10:14 +0000
-Message-ID: <24834.merged.1492265414@nixpkgs.nixlore.dev>
-In-Reply-To: <24834@nixpkgs.nixlore.dev>
-References: <24834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdrive: init at 2.1.0
+Date: Sat, 15 Apr 2017 14:26:46 +0000
+Message-ID: <24848.rc111666103@nixpkgs.nixlore.dev>
+In-Reply-To: <24848.rc111369442@nixpkgs.nixlore.dev>
+References: <24848@nixpkgs.nixlore.dev> <24848.rc111369442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24834
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24848#discussion_r111666103
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7df8e53d288915d2623479e117ce3c855bc3df7c.
+> diff --git a/pkgs/applications/networking/gdrive/default.nix b/pkgs/applications/networking/gdrive/default.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +    inherit rev;
+> +  };
+> +
+> +  meta = with stdenv.lib; {
+> +    homepage    = https://github.com/prasmussen/gdrive;
+> +    description = "A command line utility for interacting with Google Drive";
+> +    platforms   = platforms.linux;
+> +    license     = licenses.mit;
+
+Just do it in this one.
