@@ -1,15 +1,20 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: fix interpolation error and move services to own target
-Date: Sat, 15 Apr 2017 08:55:21 +0000
-Message-ID: <24921.c294281012@nixpkgs.nixlore.dev>
-In-Reply-To: <24921@nixpkgs.nixlore.dev>
-References: <24921@nixpkgs.nixlore.dev>
+Subject: 17.03 fails to boot the installer
+Date: Sat, 15 Apr 2017 09:29:55 +0000
+Message-ID: <24923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24921#issuecomment-294281012
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24923
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah yes, of course, tnx
+Using the `dd` method, `nixos-minimal-17.03.976.76c63133c5-x86_64-linux.iso` doesn't boot (mounting root timeouts).
+
+Using `nixos-minimal-16.09.1932.f2bde3c7df-x86_64-linux.iso` works.
+
+I'll add more as I figure out the details.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24923
