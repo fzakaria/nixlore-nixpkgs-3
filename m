@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wiki: Lynx
-Date: Sat, 08 Apr 2017 10:28:07 +0000
-Message-ID: <13256.c292709211@nixpkgs.nixlore.dev>
-In-Reply-To: <13256@nixpkgs.nixlore.dev>
-References: <13256@nixpkgs.nixlore.dev>
+Subject: Re: wiki: Rust
+Date: Sat, 15 Apr 2017 11:24:08 +0000
+Message-ID: <13242.c294287330@nixpkgs.nixlore.dev>
+In-Reply-To: <13242@nixpkgs.nixlore.dev>
+References: <13242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13256#issuecomment-292709211
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13242#issuecomment-294287330
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue title is wrong: the wiki page is about Lyx the graphical LaTeX editor, not Lynx, the text web-browser.
+fixed in https://github.com/NixOS/nixpkgs/pull/23510
