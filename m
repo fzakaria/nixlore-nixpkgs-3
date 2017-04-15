@@ -1,19 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: How to build with clang 4.0?
-Date: Sat, 15 Apr 2017 08:59:41 +0000
-Message-ID: <24115.c294281176@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2017 09:05:35 +0000
+Message-ID: <24115.c294281419@nixpkgs.nixlore.dev>
 In-Reply-To: <24115@nixpkgs.nixlore.dev>
 References: <24115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24115#issuecomment-294281176
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24115#issuecomment-294281419
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar Follow-on question, if you will excuse me following up on a closed issue, and risking this being lost:
+@lukego Nix 1.12 will [support specifying sha256](https://github.com/NixOS/nix/commit/06bbfb6004942bfcddd930e746ee7a2bfe5c3872), but it's in development for more than a year. Lots of new changes, we are slowly pushing for a release.
 
-You have a [nice trick](https://github.com/hercules-ci/hercules/blob/master/pkgs.nix) for downloading a pinned version of nixpkgs with `fetchTarball`. Question is, could this be optimized by somehow supplying the expected sha256 hash? This way nix could reuse a local copy without having to make any network request.
-
-Looks like `fetchTarball` cannot take a sha256 hash so perhaps one would rebuild that on `fetchurl` somehow?
+Meanwhile there aren't many alternatives. Upgrading to Nix 1.12 trivial, but it's not trivial to downgrade (due to sqlite schema changes).
