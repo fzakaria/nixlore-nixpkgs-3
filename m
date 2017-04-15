@@ -1,13 +1,13 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Fri, 14 Apr 2017 23:55:16 +0000
-Message-ID: <23026.rc111651345@nixpkgs.nixlore.dev>
-In-Reply-To: <23026.patch.d990aa716327@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev> <23026.patch.d990aa716327@nixpkgs.nixlore.dev>
+Date: Sat, 15 Apr 2017 07:53:54 +0000
+Message-ID: <23026.rc111660632@nixpkgs.nixlore.dev>
+In-Reply-To: <23026.rc111651345@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev> <23026.rc111651345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111651345
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111660632
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +# TODO: move this back
 > +# chown @root_uid@:@nixbld_gid@ $mountPoint/nix/store
 
-I welcome thoughts about this. My sense is that it should go into `nixos-install`, but I'm not sure.
+If sandboxing is enabled, is `root:root` more sensible ownership for the store than `root:nixbld`?
