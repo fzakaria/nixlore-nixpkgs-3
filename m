@@ -1,23 +1,21 @@
-From: "dpkp" <dpkp@users.noreply.github.com>
+From: "boxofrox" <boxofrox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python on Nix claims to be manylinux compatible
-Date: Tue, 11 Apr 2017 06:00:59 +0000
-Message-ID: <18484.c293158916@nixpkgs.nixlore.dev>
-In-Reply-To: <18484@nixpkgs.nixlore.dev>
-References: <18484@nixpkgs.nixlore.dev>
+Subject: Re: Support declarative container options in imperative setup
+Date: Sat, 15 Apr 2017 03:13:38 +0000
+Message-ID: <18355.c294268490@nixpkgs.nixlore.dev>
+In-Reply-To: <18355@nixpkgs.nixlore.dev>
+References: <18355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18484#issuecomment-293158916
-X-GitHub-Login: dpkp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18355#issuecomment-294268490
+X-GitHub-Login: boxofrox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it makes little sense to disable manylinux1 compatibility in the name of trying to avoid inconsistent linking / external dependencies. The practical reality is that any package installed with pip -- whether manylinux1 or not -- could link to external libraries. If a user intends to use pip, they are already exiting the comfort of nix-managed packaging and should be treated as assuming those risks.
+I stumbled upon this while trying to learn how to define bind mounts in an imperative container.  I tried looking at @johbo's commits, but I'm new to Nix and it's all gibberish to me at this point.
 
-Nonetheless, for users looking for a workaround, the compatibility flag can be overridden manually within a virtualenv (though perhaps not with python3.5's native `venv` module):
-```
-python3.5 -m virtualenv venv
-echo "manylinux1_compatible = True" > venv/lib/python3.5/_manylinux.py
-source venv/bin/activate
-python -c 'import _manylinux; print(_manylinux.manylinux1_compatible)'
-```
+I want to mention a concern that @johbo's commits may or may not take into account (if it even should).  I noticed that I'm editing settings for my imperative container in `/var/lib/containers/<name>/etc/nixos/configuration.nix`, and this file appears to be inside the container.  If bindMounts and such are specified in this config file, is there no concern that a compromised container might edit the `configuration.nix`, change the bindMounts, and trigger a restart of the container by killing all processes, and gain access to portions of the filesystem that should never have been accessible?
+
+Declarative containers, on the other hand, do not have a `/var/lib/containers/<name>/etc/nixos/configuration.nix`, AFAICT, and if the settings aren't exposed inside the container in a writable fashion, I find this preferable.
+
+Perhaps dropping privileges inside the container is sufficient (I still need to determine how this is achieved), or perhaps Nix is so awesome it already handles this, but if configuring bindMounts inside a container is the direction this solution is heading, consider moving the `configuration.nix` outside the container (or lock down writes even from root) as you move forward.
