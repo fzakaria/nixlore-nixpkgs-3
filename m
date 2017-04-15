@@ -1,15 +1,34 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simgrid: 3.11.1 -> 3.15
-Date: Sat, 15 Apr 2017 03:09:29 +0000
-Message-ID: <24915.c294268302@nixpkgs.nixlore.dev>
-In-Reply-To: <24915@nixpkgs.nixlore.dev>
-References: <24915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghq: init at 0.7.4
+Date: Sat, 15 Apr 2017 04:37:15 +0000
+Message-ID: <24916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24915#issuecomment-294268302
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24916
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sophia-Gold, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @bjornfor and @Fuuzetsu to be potential reviewers.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24916
+base-commit: cdbcaa56b6dd06d2d7f215ccbcab966a9a902773
