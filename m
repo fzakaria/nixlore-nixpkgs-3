@@ -1,18 +1,35 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Link to libraries through absolute paths?
-Date: Sat, 15 Apr 2017 16:46:19 +0000
-Message-ID: <24844.c294304590@nixpkgs.nixlore.dev>
-In-Reply-To: <24844@nixpkgs.nixlore.dev>
-References: <24844@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] abcde: add glyr as dep to enable getalbumart
+Date: Sat, 15 Apr 2017 17:00:30 +0000
+Message-ID: <24934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-294304590
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24934
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wrote a WIP patch for haskellPackages, using @dezgeg’s patch for `patchelf`.
-https://github.com/Profpatsch/nixpkgs/commit/93cfe6eb53364d3b8ca617fb9323c6f1b46ad284
+###### Motivation for this change
 
-It fails because of broken ELF binaries, though. Probably a bug in the patchelf `.dynstr` size handling.
+Don't fail with a error message if `-a getalbumart` is specified.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24934
+base-commit: 5b065a5ba580480f9a714380d53102835743b7fb
