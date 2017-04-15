@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lftp: 4.7.6 -> 4.7.7
-Date: Sat, 15 Apr 2017 04:49:25 +0000
-Message-ID: <24918.c294272185@nixpkgs.nixlore.dev>
-In-Reply-To: <24918@nixpkgs.nixlore.dev>
-References: <24918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Various small crossDrv fixes
+Date: Sat, 15 Apr 2017 05:27:06 +0000
+Message-ID: <24871.merged.1492234026@nixpkgs.nixlore.dev>
+In-Reply-To: <24871@nixpkgs.nixlore.dev>
+References: <24871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24918#issuecomment-294272185
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24871
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @fpletz and @c0bw3b to be potential reviewers.
+Merged into master as 3bff114d95da3c9f1d5a438c61cdc8b422676af3.
