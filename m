@@ -1,15 +1,37 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbvisualizer: 9.5 -> 9.5.7
-Date: Sun, 16 Apr 2017 21:54:52 +0000
-Message-ID: <24960.merged.1492379692@nixpkgs.nixlore.dev>
-In-Reply-To: <24960@nixpkgs.nixlore.dev>
-References: <24960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Thunderbird: Fix default mail client detection
+Date: Sun, 16 Apr 2017 22:20:30 +0000
+Message-ID: <24961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24960
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24961
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fedd4d495a6779022119e0548d5c400e4d35828.
+###### Motivation for this change
+
+fix regression from https://github.com/NixOS/nixpkgs/commit/b023370f3757a76acb244e647f29e388e076cab0, and default mail reader detection (see also #23516)
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - macOS
+   - Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24961
+base-commit: aeaa79dc82980869a88a5955ea3cd3e1944b7d80
