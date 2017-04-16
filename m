@@ -1,17 +1,15 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: improve reproducibility of layers
-Date: Sun, 16 Apr 2017 23:30:17 +0000
-Message-ID: <24947.r32953435@nixpkgs.nixlore.dev>
-In-Reply-To: <24947@nixpkgs.nixlore.dev>
-References: <24947@nixpkgs.nixlore.dev>
+Subject: Re: Desktop manager "none" is getting replaced by desktopManager.default
+Date: Sun, 16 Apr 2017 23:39:54 +0000
+Message-ID: <24958.c294380723@nixpkgs.nixlore.dev>
+In-Reply-To: <24958@nixpkgs.nixlore.dev>
+References: <24958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24947#pullrequestreview-32953435
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24958#issuecomment-294380723
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: puffnfresh <puffnfresh@users.noreply.github.com>
+(Temporarily) closing this due to missing/wrong information (just noticed I was looking at the wrong place... :o). I might be able to solve this on my own.
