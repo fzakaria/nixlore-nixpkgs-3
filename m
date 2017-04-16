@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.django-raster: 0.3 -> 0.3.1
-Date: Thu, 13 Apr 2017 18:20:26 +0000
-Message-ID: <23701.c293981089@nixpkgs.nixlore.dev>
-In-Reply-To: <23701@nixpkgs.nixlore.dev>
-References: <23701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xserver: check that selected layout exists
+Date: Sun, 16 Apr 2017 09:59:44 +0000
+Message-ID: <23709.c294343590@nixpkgs.nixlore.dev>
+In-Reply-To: <23709@nixpkgs.nixlore.dev>
+References: <23709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23701#issuecomment-293981089
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23709#issuecomment-294343590
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Y'know you can probably get rid of `billiard_33` following this too.
+Any more issues with this?
