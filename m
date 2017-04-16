@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: logcheck's homepage contains questionable links
-Date: Sun, 16 Apr 2017 13:19:16 +0000
-Message-ID: <24952.c294351430@nixpkgs.nixlore.dev>
-In-Reply-To: <24952@nixpkgs.nixlore.dev>
-References: <24952@nixpkgs.nixlore.dev>
+Subject: Re: Missing man pages for packages with multiple outputs
+Date: Sun, 16 Apr 2017 13:20:27 +0000
+Message-ID: <24717.c294351473@nixpkgs.nixlore.dev>
+In-Reply-To: <24717@nixpkgs.nixlore.dev>
+References: <24717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24952#issuecomment-294351430
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24717#issuecomment-294351473
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The obvious alternative in logcheck's case is to link to https://packages.debian.org/sid/logcheck instead; debian.org seems to do all the hosting for source, mailing lists, &c, anyway, so I don't know what the current homepage site owners are really providing.
+It's not as easy as I imagined.  I somehow didn't implement the explicit choice of outputs into `nix-env` (e.g. `nix-env -iA nixpkgs.nix.man`);  I don't remember why.  Still, I don't think that part is important and there seem to be enough tools in Nix to handle this purely from nixpkgs, though it's all complicated by our various ways of using `buildEnv` &ndash; we probably don't want this choice in nixpkgs config to affect all `buildEnv` occurrences in nixpkgs...
