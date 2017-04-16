@@ -1,15 +1,15 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
-Date: Sat, 15 Apr 2017 20:50:51 +0000
-Message-ID: <6899.c294317151@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2017 07:18:43 +0000
+Message-ID: <6899.c294337833@nixpkgs.nixlore.dev>
 In-Reply-To: <6899@nixpkgs.nixlore.dev>
 References: <6899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-294317151
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-294337833
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see @ttuegel . That's actually what I have already done. I wonder if an option that lets you install all of them should be looked into?
+@johnramsden the applications are actually available as a set, `kdeApplications`. But, as @ttuegel mentioned it is not supported so who knows how long that set will remain available. Because this set currently exists you could append the values with `environment.systemPackages = [ ... ] ++ lib.attrsets pkgs.kdeApplications;`
