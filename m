@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Sun, 16 Apr 2017 07:11:54 +0000
-Message-ID: <24944.c294337565@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2017 07:22:57 +0000
+Message-ID: <24944.rc111679647@nixpkgs.nixlore.dev>
 In-Reply-To: <24944@nixpkgs.nixlore.dev>
 References: <24944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#issuecomment-294337565
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r111679647
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm okay with the changes in `pkgs/development/interpreters/python/wrapper.nix`. I have no opinion on the other changes.
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+> @@ -36,9 +36,12 @@ wrapGAppsHook() {
+> [...]
+>    if [ -z "$dontWrapGApps" ]; then
+> -    for i in $prefix/bin/* $prefix/libexec/*; do
+> -      echo "Wrapping app $i"
+> -      wrapProgram "$i" "${gappsWrapperArgs[@]}"
+> +    # Loop over files, without falling prey to filenames containing
+> +    # newlines, backslashes, or other horrible things.
+> +    find "${prefix}/bin" "${prefix}/libexec" -type f -executable -print0 \
+> +    | while IFS= read -r -d '' file; do
+
+Are you sure `-d ''` is correct here and not `-d $'\0'`?
