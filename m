@@ -1,23 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "seelmann" <seelmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: improve reproducibility of layers
-Date: Sun, 16 Apr 2017 21:09:05 +0000
-Message-ID: <24947.rc111692185@nixpkgs.nixlore.dev>
-In-Reply-To: <24947.rc111687425@nixpkgs.nixlore.dev>
-References: <24947@nixpkgs.nixlore.dev> <24947.rc111687425@nixpkgs.nixlore.dev>
+Subject: Re: 17.03 fails to boot the installer
+Date: Sun, 16 Apr 2017 21:12:38 +0000
+Message-ID: <24923.c294374564@nixpkgs.nixlore.dev>
+In-Reply-To: <24923@nixpkgs.nixlore.dev>
+References: <24923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24947#discussion_r111692185
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24923#issuecomment-294374564
+X-GitHub-Login: seelmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-> @@ -209,7 +209,7 @@ rec {
->  
->        postMount = ''
->          echo "Packing raw image..."
-> -        tar -C mnt --mtime=0 -cf $out .
-> +        tar -C mnt --mtime='@1' -cf $out .
-
-how about using `SOURCE_DATE_EPOCH` instead of setting the value?
+I used `nixos-minimal-17.03.934.a56392363e-x86_64-linux.iso` which worked for me, both legacy BIOS and UEFI. Downloaded April 11.
