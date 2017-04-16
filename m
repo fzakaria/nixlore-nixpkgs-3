@@ -1,40 +1,33 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.20.1 -> 0.20.2
-Date: Sun, 16 Apr 2017 17:28:11 +0000
-Message-ID: <24956.patch.07dff62ac4fd@nixpkgs.nixlore.dev>
-In-Reply-To: <24956@nixpkgs.nixlore.dev>
-References: <24956@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 1.12.1 -> 1.12.5
+Date: Sun, 16 Apr 2017 17:31:50 +0000
+Message-ID: <24957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24956/commits/07dff62ac4fd81d3def9e520073144b63dd31896
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24957
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 5702b858d6aa..57b844de97b8 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "hugo-${version}";
--  version = "0.20.1";
-+  version = "0.20.2";
- 
-   goPackagePath = "github.com/spf13/hugo";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "spf13";
-     repo = "hugo";
-     rev = "v${version}";
--    sha256 = "1mxg9mp98n32q1qsqd9f9izsq1s18a7jsw8gcyh9vbspdnyghb7q";
-+    sha256 = "1dvd9kiqp87cbf027kvyqb282pxs8qm16r1dk74l5drranfvkszy";
-   };
- 
-   goDeps = ./deps.nix;
+1.12.2–1.12.5 contains numerous fixes related to ligation.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24957
+base-commit: 851b58458179915be77f8198c1aa33fbb769f47a
