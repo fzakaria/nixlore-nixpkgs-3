@@ -1,15 +1,15 @@
-From: "alecmev" <alecmev@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to patch a program which relies on /proc/[pid]/exe?
-Date: Sun, 16 Apr 2017 18:53:49 +0000
-Message-ID: <24955.c294367810@nixpkgs.nixlore.dev>
-In-Reply-To: <24955@nixpkgs.nixlore.dev>
-References: <24955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jucipp: init at 1.2.3
+Date: Sun, 16 Apr 2017 18:56:09 +0000
+Message-ID: <24788.merged.1492368969@nixpkgs.nixlore.dev>
+In-Reply-To: <24788@nixpkgs.nixlore.dev>
+References: <24788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24955#issuecomment-294367810
-X-GitHub-Login: alecmev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24788
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, you aren't, I'm just new to Nix, learning the tricks. So, replacing [this line](https://github.com/joejulian/xterm/blob/defc6dd5684a12dc8e56cb6973ef973e7a32caa3/misc.c#L794) with `child_exe = "<whatever $out/bin/xterm evaluates to>";` before compilation is the way to go? What would be preferred, a `sed` or a `.patch`? I was also thinking that maybe the behavior of `/proc/[pid]/exe` could be adjusted (to point at the wrapping script), but it appears that's an infeasible task.
+Merged into master as 73a21ae6c93f1d37d68e21c31768f4df6e92e403.
