@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluetooth: use upstream's recommendation for enabling interfaces
-Date: Sun, 16 Apr 2017 16:09:52 +0000
-Message-ID: <24948.merged.1492358992@nixpkgs.nixlore.dev>
-In-Reply-To: <24948@nixpkgs.nixlore.dev>
-References: <24948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buildRustPackage: cargoBuildFlags + standarized hooks
+Date: Sun, 16 Apr 2017 16:13:30 +0000
+Message-ID: <24926.merged.1492359210@nixpkgs.nixlore.dev>
+In-Reply-To: <24926@nixpkgs.nixlore.dev>
+References: <24926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24926
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f5bc07f80d8b8e549fff305dd3212ccec43fe4.
+Merged into master as 3fae96f0562ab640bdbbd2c9c2ec8e5174e4ee9d.
