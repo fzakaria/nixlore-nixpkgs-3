@@ -1,17 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: logcheck's homepage contains questionable links
-Date: Sun, 16 Apr 2017 13:14:17 +0000
-Message-ID: <24952@nixpkgs.nixlore.dev>
+Subject: Re: Gparted reports incorrect partition schemes when zfs is present
+Date: Sun, 16 Apr 2017 13:15:46 +0000
+Message-ID: <24912.c294351262@nixpkgs.nixlore.dev>
+In-Reply-To: <24912@nixpkgs.nixlore.dev>
+References: <24912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24952
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24912#issuecomment-294351262
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I happened to notice that the site we point people to for [logcheck's homepage](https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/system/logcheck/default.nix#L39) contains links to gambling services. Now, I understand people need to make money, but I wonder if we really want to be complicit in driving traffic to this stuff ... More generally, should we actively "censor" upstream homepages with "bad" content?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24952
+16.09, sorry :p
