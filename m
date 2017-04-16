@@ -1,27 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dale: init at 20170416
-Date: Sun, 16 Apr 2017 12:19:49 +0000
-Message-ID: <24941.rc111683264@nixpkgs.nixlore.dev>
-In-Reply-To: <24941.patch.da9a147b7bf8@nixpkgs.nixlore.dev>
-References: <24941@nixpkgs.nixlore.dev> <24941.patch.da9a147b7bf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clac: init at 2017-04-16
+Date: Sun, 16 Apr 2017 12:21:25 +0000
+Message-ID: <24950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24941#discussion_r111683264
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24950
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dale/default.nix b/pkgs/development/compilers/dale/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  checkTarget = "tests";
-> +
-> +  enableParallelBuilding = true;
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "Lisp-flavoured C";
-> +    longDescription = "Dale is a system (no GC) programming language that uses S-expressions for syntax and supports syntactic macros";
+###### Things done
 
-Nit: please use an indented string for the `longDescription`.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24950
+base-commit: 9fc61d0db5016b6b2c220b1bd7c2348d5449aaf7
