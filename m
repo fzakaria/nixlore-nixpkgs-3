@@ -1,15 +1,15 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Sun, 16 Apr 2017 05:58:40 +0000
-Message-ID: <24944.c294335441@nixpkgs.nixlore.dev>
-In-Reply-To: <24944@nixpkgs.nixlore.dev>
-References: <24944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: 0.22.1 -> 0.23.0
+Date: Sun, 16 Apr 2017 06:16:02 +0000
+Message-ID: <24939.c294335955@nixpkgs.nixlore.dev>
+In-Reply-To: <24939@nixpkgs.nixlore.dev>
+References: <24939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#issuecomment-294335441
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24939#issuecomment-294335955
+X-GitHub-Login: amiloradovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm, it looks like the set of packages that `nox-review pr 24944` wants to build is a little large for me to be comfortable doing so from my laptop.  If need be, I can spin up a VM somewhere to crank it out.
+Maybe simply disable the MacOS port? i.e. set the `platforms` attribute to `platforms.linux`.
