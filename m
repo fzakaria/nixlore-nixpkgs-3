@@ -1,45 +1,64 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "Taahir Ahmed" <ahmed.taahir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Sun, 16 Apr 2017 05:38:17 +0000
-Message-ID: <24944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeWrapper: Only wrap normal executable files
+Date: Sun, 16 Apr 2017 05:38:18 +0000
+Message-ID: <24944.patch.e1d46c0c4d3b@nixpkgs.nixlore.dev>
+In-Reply-To: <24944@nixpkgs.nixlore.dev>
+References: <24944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944/commits/e1d46c0c4d3bdb0aa42a04bc2bfcadc641b4ac05
 X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+`makeWrapper` and `wrapProgram` are being invoked on all kinds of
+wacky things (usually with the help of bash globs or other machine
+assistance).
 
-On Wednesday, I tried to run `hexl-mode` in emacs, and four days later, here I am.
+So far, I have come across `wrapProgram` being invoked on a directory,
+as well as on the empty string.
 
-This pull request does two things to `makeWrapper` and `wrapProgram`:
-  - First, `makeWrapper` checks that the file it is trying to wrap is a normal, executable file.  If not, it dies with a (sometimes) useful backtrace.  This prevents us from trying to wrap insane things like directories and `.pyc` files.
-  - Secondly, `makeWrapper` dies with a backtrace on unsupported arguments.
-
-Additionally, there are some follow-on commits that resolve misuses of `makeWrapper` that I ran into while getting emacs to build.
-
-This pull request resolves #24445 and #3277.
-
-Open question: This pull request will convert a lot of currently-silent breakage into build failures.  Will `nox-review wip` be sufficient to shake all of these issues out?
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+As far as I can tell, it's only valid to invoke these utilities on a
+normal (non-directory, non-device) executable file.  This commit
+enforces that precondition.
 ---
+ pkgs/build-support/setup-hooks/make-wrapper.sh | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/24944
-base-commit: 3e981b9e33141ec8bafd8ecf36cde9cbafaac180
+diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+index eebde886a884..5429bc41272a 100644
+--- a/pkgs/build-support/setup-hooks/make-wrapper.sh
++++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
+@@ -1,3 +1,12 @@
++# Assert that FILE exists and is executable
++#
++# assertExecutable FILE
++assertExecutable() {
++    local file="$1"
++    [[ -f "${file}" && -x "${file}" ]] || \
++        die "Cannot wrap ${file} because it is not an executable file"
++}
++
+ # construct an executable file that wraps the actual executable
+ # makeWrapper EXECUTABLE ARGS
+ 
+@@ -24,6 +33,8 @@ makeWrapper() {
+     local params varName value command separator n fileNames
+     local argv0 flagsBefore flags
+ 
++    assertExecutable "${file}"
++
+     mkdir -p "$(dirname "$wrapper")"
+ 
+     echo "#! $SHELL -e" > "$wrapper"
+@@ -131,6 +142,9 @@ filterExisting() {
+ wrapProgram() {
+     local prog="$1"
+     local hidden
++
++    assertExecutable "${prog}"
++
+     hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
+     while [ -e "$hidden" ]; do
+       hidden="${hidden}_"
