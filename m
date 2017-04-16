@@ -1,27 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Sun, 16 Apr 2017 15:29:56 +0000
-Message-ID: <23026.rc111686164@nixpkgs.nixlore.dev>
-In-Reply-To: <23026.rc111651345@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev> <23026.rc111651345@nixpkgs.nixlore.dev>
+Date: Sun, 16 Apr 2017 16:14:46 +0000
+Message-ID: <23026.c294359971@nixpkgs.nixlore.dev>
+In-Reply-To: <23026@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r111686164
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-294359971
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-prepare-root.sh b/nixos/modules/installer/tools/nixos-prepare-root.sh
-> @@ -0,0 +1,108 @@
-> [...]
-> +    $mountPoint/nix/var/nix/profiles \
-> +    $mountPoint/nix/var/nix/db \
-> +    $mountPoint/nix/var/log/nix/drvs
-> +
-> +mkdir -m 1775 -p $mountPoint/nix/store
-> +
-> +# TODO: move this back
-> +# chown @root_uid@:@nixbld_gid@ $mountPoint/nix/store
+I've moved the `chown` of the Nix store back to `nixos-install.sh` for now. My hesitation comes from the recent user namespace work in Nix builders and I think we use seccomp to prevent `chown`/`chgrp` calls from inside builders. I have another way to change ownership inside LKL for the image builder, but until we resolve whether builders should be able to `chown` (in temporary build folders; obviously the store has one owner) I'm going to leave the `chown` call in `nixos-install` and the upcoming image script.
 
-I am not sure that all the bind mounts will give the desired effect even with sandboxing enabled, mind you. If you don't assume sandboxing, then `nixos-prepare-root.sh` should create a non-broken Nix situation that includes performing `chown`, so moving `chown` back from the specific installation script makes a lot of sense…
+I also added some other checks to the installer tests to make sure other things are being done properly. For a while we generated images with invalid Nix registration data, so I added a verify, and I also added a non-root user to make sure that the daemon is set up correctly and that users can use it to run builds.
