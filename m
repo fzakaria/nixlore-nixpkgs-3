@@ -1,17 +1,41 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
-Date: Sun, 16 Apr 2017 16:14:46 +0000
-Message-ID: <23026.c294359971@nixpkgs.nixlore.dev>
-In-Reply-To: <23026@nixpkgs.nixlore.dev>
-References: <23026@nixpkgs.nixlore.dev>
+Subject: Re: Configure Global Cursor Theme - Breeze, Paper, etc...
+Date: Sun, 16 Apr 2017 19:11:23 +0000
+Message-ID: <22652.c294368621@nixpkgs.nixlore.dev>
+In-Reply-To: <22652@nixpkgs.nixlore.dev>
+References: <22652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#issuecomment-294359971
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22652#issuecomment-294368621
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've moved the `chown` of the Nix store back to `nixos-install.sh` for now. My hesitation comes from the recent user namespace work in Nix builders and I think we use seccomp to prevent `chown`/`chgrp` calls from inside builders. I have another way to change ownership inside LKL for the image builder, but until we resolve whether builders should be able to `chown` (in temporary build folders; obviously the store has one owner) I'm going to leave the `chown` call in `nixos-install` and the upcoming image script.
+@srhb I tried installing `breeze-gtk`, `breeze-icons` and `breeze-gnome` and it doesn't look like any of those contain any custom cursors :-(. I could be wrong but it looks like only `breeze-qt5` has them but it pulls in a ton of qt / kde dependencies and I'm assuming you are not running a DE like KDE or GNOME. Also - how are you setting the active theme?
 
-I also added some other checks to the installer tests to make sure other things are being done properly. For a while we generated images with invalid Nix registration data, so I added a verify, and I also added a non-root user to make sure that the daemon is set up correctly and that users can use it to run builds.
+@erlandsona you can see my lightdm changes here https://github.com/pbogdan/nixpkgs/commit/dfe9a1522928ea02df36712b953b171a8bbb055f They are applied on top of 17.03 channel so not sure if they would work with unstable or master. With those in place cursor theme in lightdm can be set in same way as theme / icon theme:
+
+```
+services.xserver = {
+   ...
+   displayManager = {
+     lightdm = {
+       enable = true;
+         greeters = {
+           gtk = {
+             enable = true;
+             cursorTheme = {
+               package = pkgs.gnome3.defaultIconTheme;
+               name = "Adwaita";
+               size = 32;
+           };
+         };
+       };
+    };
+    ...
+  };
+};
+```
+It would need some refining but I guess the changes could be submitted to nixpkgs though still not sure if that's a good idea. But in any case it seems to work for me.
+And it seems like a bit of a pain, I'm guessing particularly when not using a full DE like GNOME / KDE. Needed some additional fiddling as well for urxvt :-(.
