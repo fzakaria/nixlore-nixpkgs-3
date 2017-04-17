@@ -1,29 +1,48 @@
-From: "kuznero" <kuznero@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fsharp: init at 4.1.7
-Date: Mon, 17 Apr 2017 07:01:37 +0000
-Message-ID: <24385.rc111712861@nixpkgs.nixlore.dev>
-In-Reply-To: <24385.rc111712468@nixpkgs.nixlore.dev>
-References: <24385@nixpkgs.nixlore.dev> <24385.rc111712468@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Mon, 17 Apr 2017 14:29:33 +0000
+Message-ID: <24172.c294496026@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24385#discussion_r111712861
-X-GitHub-Login: kuznero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-294496026
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/fsharp41/default.nix b/pkgs/development/compilers/fsharp41/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    substituteInPlace src/fsharp/Fsc-proto/Fsc-proto.fsproj --replace "<FSharpCoreOptSigFiles Include=\"\$(FSharpCoreLkgPath)\\FSharp.Core.xml\" />" ""
-> +
-> +    rm -rf packages
-> +    mkdir packages
-> +
-> +    ln -s ${dotnetPackages.FsCheck262}/lib/dotnet/FsCheck packages/FsCheck.2.6.2
-> +    ln -s ${dotnetPackages.FSharpCompilerTools}/lib/dotnet/FSharp.Compiler.Tools packages/FSharp.Compiler.Tools.4.1.4
-> +    ln -s ${dotnetPackages.FSharpCore}/lib/dotnet/FSharp.Core/ packages/FSharp.Core.4.0.0.1
+Regarding my previous comment:
 
-In this case it might not be critical as `FSharp.Core` of that particular version is used to build a new version of the same library that this package is then producing. So, in a sense when all the versions of NuGet dependencies are listed like this in just one place, it is easier to handle when one will need to upgrade for example.
+While disabling `getty@tty1.service` fixed the issue on my ThinkPad T420 with Intel Graphics (NVIDIA dGPU disabled in the BIOS), it hasn't fixed it on my desktop with an NVIDIA GTX 970 and `nvidia_x11_beta`. 
 
-Please let me know if I misunderstood your comment.
+I'm still using lightdm, unfortunately it breaks lock screen/session management stuff in GNOME that seems to depend on gdm (why?). I have to manually run `gnome-session-quit` to log out. `light-locker-command -l` does nothing.
+
+```
+Apr 16 16:04:50 pegasus gdm[3262]: Child process 8289 was already dead.
+Apr 16 16:04:50 pegasus gdm[3262]: Unable to kill session worker process
+Apr 16 16:04:51 pegasus gdm[3262]: GdmDisplay: display lasted 0.427778 seconds
+Apr 16 16:04:51 pegasus gdm[3262]: Child process -8341 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Child process 8318 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Unable to kill session worker process
+Apr 16 16:04:51 pegasus gdm[3262]: Child process -8380 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Child process 8356 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Unable to kill session worker process
+Apr 16 16:04:51 pegasus gdm[3262]: GdmDisplay: display lasted 0.426663 seconds
+Apr 16 16:04:51 pegasus gdm[3262]: Child process -8408 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Child process 8384 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Unable to kill session worker process
+Apr 16 16:04:51 pegasus gdm[3262]: Child process -8447 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Child process 8423 was already dead.
+Apr 16 16:04:51 pegasus gdm[3262]: Unable to kill session worker process
+Apr 16 16:04:52 pegasus systemd[1]: Stopping X11 Server...
+Apr 16 16:04:52 pegasus gdm[3262]: GdmDisplay: display lasted 0.264471 seconds
+Apr 16 16:04:52 pegasus gdm[3262]: Failed to contact accountsservice: Error calling StartServiceByName for org.freedesktop.Accounts: GDBus.Error:org.freedesktop.systemd1.ShuttingDown: Refusing activati
+Apr 16 16:04:52 pegasus gdm[3262]: Child process -8475 was already dead.
+Apr 16 16:04:52 pegasus gdm[3262]: Child process 8451 was already dead.
+Apr 16 16:04:52 pegasus gdm[3262]: Unable to kill session worker process
+Apr 16 16:04:52 pegasus gdm[3262]: gdm_display_finish: assertion 'GDM_IS_DISPLAY (self)' failed
+Apr 16 16:04:52 pegasus systemd[1]: Stopped X11 Server.
+```
+
+There might be two separate issues affecting people here.
