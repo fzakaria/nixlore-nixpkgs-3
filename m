@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-manager: fix argument handling of sddm
-Date: Mon, 17 Apr 2017 23:42:19 +0000
-Message-ID: <23264.closed.1492472539@nixpkgs.nixlore.dev>
-In-Reply-To: <23264@nixpkgs.nixlore.dev>
-References: <23264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] idea.*: remove old versions
+Date: Mon, 17 Apr 2017 23:56:24 +0000
+Message-ID: <23297.c294630002@nixpkgs.nixlore.dev>
+In-Reply-To: <23297@nixpkgs.nixlore.dev>
+References: <23297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23297#issuecomment-294630002
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@chris-martin you can just copy the nix expression and put into packagesOverride. That way java version would be up to date.
