@@ -1,88 +1,54 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocker: init at 1.3.0
-Date: Mon, 17 Apr 2017 13:31:22 +0000
-Message-ID: <24966.patch.0171e66493d8@nixpkgs.nixlore.dev>
-In-Reply-To: <24966@nixpkgs.nixlore.dev>
-References: <24966@nixpkgs.nixlore.dev>
+Subject: `/etc` handling (`overlayfs`, with case study on a non-NixOS Nix-based system)
+Date: Mon, 17 Apr 2017 13:31:54 +0000
+Message-ID: <24967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24966/commits/0171e66493d876fea2ca2853f9f5dd50aaa061d2
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24967
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/rocker/default.nix | 40 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  4 +-
- 2 files changed, 43 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/virtualization/rocker/default.nix
+### Current NixOS practice
 
-diff --git a/pkgs/tools/virtualization/rocker/default.nix b/pkgs/tools/virtualization/rocker/default.nix
-new file mode 100644
-index 000000000000..f1bf0d9fb651
---- /dev/null
-+++ b/pkgs/tools/virtualization/rocker/default.nix
-@@ -0,0 +1,40 @@
-+{ stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.3.0";
-+  name = "rocker-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/grammarly/rocker/releases/download/${version}/rocker_linux_amd64.tar.gz";
-+    sha256 = "0jcxphkarzicxif2virdr7d7kym0961ca5l59cxmaqxa46l6k5x0";
-+  };
-+
-+  outputs = [ "out" "bin" ];
-+  dontBuild = true;
-+
-+  unpackPhase = ''
-+    tar xfz $src
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p {$bin,$out}
-+    mv rocker $bin/rocker
-+    chmod +x $bin/rocker
-+    ln -s $bin $out/bin
-+
-+    interpreter="$(echo ${stdenv.glibc.out}/lib/ld-linux*)"
-+    patchelf --interpreter "$interpreter" "$bin/rocker"
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Rocker breaks the limits of Dockerfile";
-+    longDescription = ''
-+      Rocker breaks the limits of Dockerfile.
-+      It adds some crucial features that are missing while keeping Docker’s original design and idea.
-+    '';
-+    homepage = https://github.com/grammarly/rocker;
-+    license = licenses.asl20;
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ maintainers.nequissimus ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 70172e9e102a..15844261060f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -491,6 +491,8 @@ with pkgs;
- 
-   ec2_ami_tools = callPackage ../tools/virtualization/ec2-ami-tools { };
- 
-+  rocker = callPackage ../tools/virtualization/rocker { };
-+
-   altermime = callPackage ../tools/networking/altermime {};
- 
-   amule = callPackage ../tools/networking/p2p/amule { };
-@@ -771,7 +773,7 @@ with pkgs;
-   cfdyndns = callPackage ../applications/networking/dyndns/cfdyndns { };
- 
-   ckbcomp = callPackage ../tools/X11/ckbcomp { };
--  
-+
-   clac = callPackage ../tools/misc/clac {};
- 
-   clasp = callPackage ../tools/misc/clasp { };
+Currently, NixOS activation spends non-negligible amount of time traversing `/etc` for dangling `/etc/static` links. Also, when new entries are added, `/etc` is refilled non-atomically.
+
+### Proposed solution
+
+What I use on my current system (which is not NixOS but uses NixPkgs and reuses some parts of the NixOS tooling) is the following construction:
+
+`/bin`, `/usr`, `/etc/` are symlinks into `/run/current-system/global`
+
+`/run/current-system/global/{bin,usr,etc-static}` are just statically built somehow.
+
+`/run/current-system/global/etc` (target of `/etc` symlink) is again a symbolic link to (say) `/var/etc-overlay/[system-hash]/`
+
+`/var/etc-overlay/[system-hash]/` is an `overlayfs` union mount of the corresponding system's `global/etc-static` from Nix store and `/var/etc` that keeps the non-Nix-managed parts. `overlayfs` also wants a so-called `workdir` which I put into `/var/etc-workdir/[system-hash]/`. Maybe putting the `overlayfs` magic into `/run` is a better idea long term, though.
+
+During activation, an `-t overlay` mount is established before the `current-system` link switch, and when the link gets updated, the new mount becomes the current one automatically.
+
+### Drawbacks
+
+Currently, I don't see any append-only mode for `overlayfs` (`aufs` does have one). So, opening one of the read-only files as root will create a copy in `/var/etc` and allow changes.
+
+Also, if there is a pre-existing copy in `/var/etc`, it will take precedence (again, `aufs` can be configured otherwise, but has its own drawbacks)
+
+The current solution requires explicit replacement of the symlink (slightly more resilient), but cannot stop such replacement.
+
+### Pitfalls of a wrong implementation
+
+Two layers of `/etc` link are actually necessary in this construction as-is. One could just use a mountpoint inside store, but `nix-store --gc` will happily recursively remove files on an `overlayfs` mounted inside the store path it collects (should Nix behaviour be changed here, too?)
+
+Another option would be using a staging ground in `/run` or `/var` per-system-generation and point `/run/current-system` link there, but having `/run/current-system` point into store simplifies GC root management.
+
+### Side benefits for Nix-based system coexistence
+
+Multiple Nix-based systems having different ideas about proper `/etc/` management but agreeing that `/etc/` is a symlink to `/run/current-system/global/etc` can be used on the same store and the same root FS without interfering too much; `/etc/` management as done by NixOS right now has more state.
+
+### People who pushed me to write it as an issue as is
+
+@copumpkin @grahamc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/24967
