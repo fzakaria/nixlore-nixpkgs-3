@@ -1,15 +1,15 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] streamlink: 0.3.0 -> 0.5.0
-Date: Mon, 17 Apr 2017 14:16:09 +0000
-Message-ID: <24884.c294493541@nixpkgs.nixlore.dev>
-In-Reply-To: <24884@nixpkgs.nixlore.dev>
-References: <24884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
+Date: Mon, 17 Apr 2017 14:21:36 +0000
+Message-ID: <24964.c294494508@nixpkgs.nixlore.dev>
+In-Reply-To: <24964@nixpkgs.nixlore.dev>
+References: <24964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24884#issuecomment-294493541
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#issuecomment-294494508
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh They were committed: 62b1bd1 51770c8 It just doesn't show up for some reason.
+How long does the build take on EC2 with this PR?
