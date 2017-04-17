@@ -1,19 +1,45 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS manual: docbook schema configuration uses missing path
-Date: Mon, 17 Apr 2017 13:38:25 +0000
-Message-ID: <24959.c294487076@nixpkgs.nixlore.dev>
-In-Reply-To: <24959@nixpkgs.nixlore.dev>
-References: <24959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor command-not-found
+Date: Mon, 17 Apr 2017 13:44:23 +0000
+Message-ID: <24962.rc111743170@nixpkgs.nixlore.dev>
+In-Reply-To: <24962.patch.5a5db609e5bd@nixpkgs.nixlore.dev>
+References: <24962@nixpkgs.nixlore.dev> <24962.patch.5a5db609e5bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24959#issuecomment-294487076
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24962#discussion_r111743170
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the file `/run/current-system/sw/share/xml/docbook-5.0/rng/docbookxi.rnc`.
+> diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
+> @@ -8,64 +8,87 @@
+> [...]
+>  
+>  in
+>  
+>  {
+> +  options.programs.command-not-found = {
+> +
+> +    enable = mkOption {
+> +      default = true;
 
-When I remove `pkgs.docbook5` from `environment.systemPackages` and `nixos-rebuild switch`, the directory `/run/current-system/sw/share/xml/docbook-5.0` disappears.
+I would even argue to disable this at the moment, because the sqlite database is almost empty since 16.09:
 
-Is docbook5 in the list when you run `nixos-option environment.systemPackages | grep --color docbook5`?
+16.03:
+```
+$ sqlite3 /nix/var/nix/profiles/per-user/joerg/channels/nixos/programs.sqlite "select count(*) from Programs;"
+23209
+```
+
+16.09:
+```
+$ sqlite3 /nix/var/nix/profiles/per-user/joerg/channels/nixos/programs.sqlite "select count(*) from Programs;"
+653
+```
+
+17.03:
+```
+$ sqlite3 /nix/var/nix/profiles/per-user/joerg/channels/nixos/programs.sqlite "select count(*) from Programs;"
+343
+```
