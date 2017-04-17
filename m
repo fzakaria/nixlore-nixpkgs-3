@@ -1,17 +1,15 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Difficulties installing kdeApps_latest or kdeApps_stable
-Date: Sun, 16 Apr 2017 20:15:37 +0000
-Message-ID: <6899.c294371778@nixpkgs.nixlore.dev>
-In-Reply-To: <6899@nixpkgs.nixlore.dev>
-References: <6899@nixpkgs.nixlore.dev>
+Subject: Re: Does the EC2 image builder need to run in a VM?
+Date: Mon, 17 Apr 2017 17:11:05 +0000
+Message-ID: <6956.c294531100@nixpkgs.nixlore.dev>
+In-Reply-To: <6956@nixpkgs.nixlore.dev>
+References: <6956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6899#issuecomment-294371778
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6956#issuecomment-294531100
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I get the following when I try that.
-
-> error: attempt to call something which is not a function but a set
+#24964 is going to fix this.
