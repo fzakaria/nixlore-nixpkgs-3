@@ -1,27 +1,36 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "dsprenkels" <dsprenkels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zsh option 'interactiveShellInit' not respecting set value
-Date: Mon, 17 Apr 2017 21:58:43 +0000
-Message-ID: <24963.c294606417@nixpkgs.nixlore.dev>
-In-Reply-To: <24963@nixpkgs.nixlore.dev>
-References: <24963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpDris2: 0.6 -> 0.7
+Date: Mon, 17 Apr 2017 22:17:03 +0000
+Message-ID: <24977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24963#issuecomment-294606417
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24977
+X-GitHub-Login: dsprenkels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann as I thought it's declared by:
+###### Motivation for this change
+Version bump.
 
-```
-Declared by:
-  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/programs/zsh/zsh.nix"
+###### Things done
 
-Defined by:
-  "/etc/nixos/users/shells/oh-my-zsh"
-  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/programs/zsh/zsh.nix"
-  "/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs/nixos/modules/programs/command-not-found/command-not-found.nix"
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against upstream/master"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-So i'm not sure why it's being appended to.
+---
+
+@yorickvP I you like, could you perhaps test this on NixOS for me?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24977
+base-commit: 91ad6b35970b1378ac99de209b4ec48318704b07
