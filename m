@@ -1,27 +1,32 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
-Date: Mon, 17 Apr 2017 21:29:52 +0000
-Message-ID: <24964.rc111826393@nixpkgs.nixlore.dev>
-In-Reply-To: <24964.rc111821174@nixpkgs.nixlore.dev>
-References: <24964@nixpkgs.nixlore.dev> <24964.rc111821174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkscape: add potrace
+Date: Mon, 17 Apr 2017 21:34:01 +0000
+Message-ID: <24975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#discussion_r111826393
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24975
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -33,117 +33,155 @@
-> [...]
-> -        [ "closure" config.system.build.toplevel ];
-> -      inherit postVM;
-> +    { preVM = prepareImage;
-> +      buildInputs = with pkgs; [ utillinux e2fsprogs ];
-> +      exportReferencesGraph = [ "closure" metaClosure ];
-> +      postVM = ''
-> +        ${if format == "raw" then ''
-> +          mv $diskImage $out/nixos.img
+###### Motivation for this change
+Allows tracing bitmap images in inkscape.
 
-Okay, I can build an OVA fine in the latest push. Takes about a minute to build on my machine.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24975
+base-commit: f0b634c7e838cdd65ac6f73933c99af3f38d0fa8
