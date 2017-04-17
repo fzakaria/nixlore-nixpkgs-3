@@ -1,15 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Platform normalization
-Date: Mon, 17 Apr 2017 21:28:05 +0000
-Message-ID: <24610.c294598480@nixpkgs.nixlore.dev>
-In-Reply-To: <24610@nixpkgs.nixlore.dev>
-References: <24610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
+Date: Mon, 17 Apr 2017 21:29:52 +0000
+Message-ID: <24964.rc111826393@nixpkgs.nixlore.dev>
+In-Reply-To: <24964.rc111821174@nixpkgs.nixlore.dev>
+References: <24964@nixpkgs.nixlore.dev> <24964.rc111821174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24610#issuecomment-294598480
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#discussion_r111826393
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've addressed all concerns but the nature of the tests. There is some future worked blocked on this I'd like to get to, so I am merging now. @edolstra if you'd like me to redo the tests to match what @nbp did, just ping and I'll make another PR doing that.
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -33,117 +33,155 @@
+> [...]
+> -        [ "closure" config.system.build.toplevel ];
+> -      inherit postVM;
+> +    { preVM = prepareImage;
+> +      buildInputs = with pkgs; [ utillinux e2fsprogs ];
+> +      exportReferencesGraph = [ "closure" metaClosure ];
+> +      postVM = ''
+> +        ${if format == "raw" then ''
+> +          mv $diskImage $out/nixos.img
+
+Okay, I can build an OVA fine in the latest push. Takes about a minute to build on my machine.
