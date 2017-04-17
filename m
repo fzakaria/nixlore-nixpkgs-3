@@ -1,27 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
-Date: Mon, 17 Apr 2017 21:44:30 +0000
-Message-ID: <24964.rc111829039@nixpkgs.nixlore.dev>
-In-Reply-To: <24964.rc111821174@nixpkgs.nixlore.dev>
-References: <24964@nixpkgs.nixlore.dev> <24964.rc111821174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] defaultIconTheme: Enable darwin support
+Date: Mon, 17 Apr 2017 21:44:47 +0000
+Message-ID: <24976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#discussion_r111829039
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24976
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -33,117 +33,155 @@
-> [...]
-> -        [ "closure" config.system.build.toplevel ];
-> -      inherit postVM;
-> +    { preVM = prepareImage;
-> +      buildInputs = with pkgs; [ utillinux e2fsprogs ];
-> +      exportReferencesGraph = [ "closure" metaClosure ];
-> +      postVM = ''
-> +        ${if format == "raw" then ''
-> +          mv $diskImage $out/nixos.img
+###### Motivation for this change
+Make gnome3.defaultIconTheme work on macOS
 
-I also tested that `novaImage` works fine, which seems to be the only other thing that uses `make-disk-image.nix`. An upcoming PR will consolidate all the other image builders (GCE, Azure, etc.) to use this script (making adjustments here to accommodate variations)
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24976
+base-commit: f0b634c7e838cdd65ac6f73933c99af3f38d0fa8
