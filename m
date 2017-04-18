@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc for Platform Normalization
-Date: Tue, 18 Apr 2017 17:34:57 +0000
-Message-ID: <24980.merged.1492536897@nixpkgs.nixlore.dev>
-In-Reply-To: <24980@nixpkgs.nixlore.dev>
-References: <24980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub module: efiInstallAsRemovable description wrap <para> in <note>
+Date: Tue, 18 Apr 2017 17:55:41 +0000
+Message-ID: <24987.c294928630@nixpkgs.nixlore.dev>
+In-Reply-To: <24987@nixpkgs.nixlore.dev>
+References: <24987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24980
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24987#issuecomment-294928630
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eabc2396145cfed08d9937ce6d1cc2501b9bd8e.
+Looking at it some more, I think the issue is with the website. Before the xml is parsed it gets wrapped in a ``  instead of a `<para>` so during parsing the `` gets ignored and it tries to close a non existent `<para>`.
