@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Tue, 18 Apr 2017 11:38:43 +0000
-Message-ID: <24986.c294798623@nixpkgs.nixlore.dev>
-In-Reply-To: <24986@nixpkgs.nixlore.dev>
-References: <24986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introducing mkRustCrate
+Date: Tue, 18 Apr 2017 11:40:54 +0000
+Message-ID: <24991.c294799597@nixpkgs.nixlore.dev>
+In-Reply-To: <24991@nixpkgs.nixlore.dev>
+References: <24991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-294798623
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-294799597
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have the function `python3.pkgs.buildPythonApplication` for building Python packages. See the Nixpkgs manual.
+In case I want to contribute changes back. For instances VCS support is a major pain point of the current buildRustPackage function
