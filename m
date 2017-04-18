@@ -1,23 +1,15 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Tue, 18 Apr 2017 20:46:33 +0000
-Message-ID: <24986.c294976805@nixpkgs.nixlore.dev>
-In-Reply-To: <24986@nixpkgs.nixlore.dev>
-References: <24986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidgin-carbons: init at 0.1.3
+Date: Tue, 18 Apr 2017 20:46:51 +0000
+Message-ID: <25001.merged.1492548411@nixpkgs.nixlore.dev>
+In-Reply-To: <25001@nixpkgs.nixlore.dev>
+References: <25001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-294976805
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25001
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After cloning the repo and setting up my package:
-
-[Step 5](https://nixos.org/nixpkgs/manual/#chap-quick-start):
-
-run the following command from the root of the nixpkgs source tree:
-
-$ nix-build -A  -K onboard
-
-> error: getting status of ‘/home/john/Workspace/Packaging/NixOS/nixpkgs/onboard’: No such file or directory
+Merged into master as dc017e634cc7c9283ca24b825ddec622fc86328c.
