@@ -1,17 +1,39 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MinGW-W64 cross-compilation bug roundup
-Date: Tue, 18 Apr 2017 14:40:58 +0000
-Message-ID: <24984.c294866345@nixpkgs.nixlore.dev>
-In-Reply-To: <24984@nixpkgs.nixlore.dev>
-References: <24984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] efibootmgr: 13 -> 15
+Date: Tue, 18 Apr 2017 14:56:46 +0000
+Message-ID: <24997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-294866345
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24997
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] Get `std::future` working.
+###### Motivation for this change
 
-The last time I checked, the C++ `std::future` class was not working in the mingw-w64 toolchain from nixpkgs.  There was a compile-time error due to the class being disabled.  I think you need to build winpthreads and install it at the same as the mingw-crt, and then use `--enable-threads=posix` when building the final GCC toolchain.  Then GCC's libstdc++ will use winpthreads to implement `std::future` and things like that.  I got it working in [nixcrpkgs](https://github.com/DavidEGrayson/nixcrpkgs) if you want to take a look.
+- Update to efibootmgr 15
+- Add dependency on pkgconfig (listed as required in INSTALL)
+- Remove dependency on perl, pciutils and zlib
+- Set EFIDIR to 'nixos'  (the same used in fwupdate)
+- Update homepage
+
+[Changes](https://github.com/rhinstaller/efibootmgr/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24997
+base-commit: b2ed3db94aea937fc77fcbd4e1ce4a51fd18def9
