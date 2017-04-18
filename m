@@ -1,63 +1,25 @@
-From: "romildo" <malaquias@gmail.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] efibootmgr: 13 -> 15
-Date: Tue, 18 Apr 2017 14:56:47 +0000
-Message-ID: <24997.patch.86b853e2750f@nixpkgs.nixlore.dev>
-In-Reply-To: <24997@nixpkgs.nixlore.dev>
-References: <24997@nixpkgs.nixlore.dev>
+Subject: Re: Unable to mount nfs shares as user in dolphin using KDE
+Date: Tue, 18 Apr 2017 15:06:26 +0000
+Message-ID: <24913.c294874630@nixpkgs.nixlore.dev>
+In-Reply-To: <24913@nixpkgs.nixlore.dev>
+References: <24913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24997/commits/86b853e2750fbb6a03290ee0cf5c108f7b0cc4a9
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24913#issuecomment-294874630
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Update to efibootmgr 15
-- Add dependency on pkgconfig (listed as required in INSTALL)
-- Remove dependency on perl, pciutils and zlib
-- Set EFIDIR to 'nixos' (the same used in fwupdate)
-- Update homepage
----
- pkgs/tools/system/efibootmgr/default.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+I think the issue here is that mount isn't installed setuid; the Linux standard is that mount is setuid root, and then mount enforces permissions itself by only allowing non-root users to mount filesystems that are defined in /etc/fstab with the user option.  But Nix doesn't do that, so anything not running as root just can't mount filesystems.
 
-diff --git a/pkgs/tools/system/efibootmgr/default.nix b/pkgs/tools/system/efibootmgr/default.nix
-index 11418919e413..31be8ab63f41 100644
---- a/pkgs/tools/system/efibootmgr/default.nix
-+++ b/pkgs/tools/system/efibootmgr/default.nix
-@@ -1,26 +1,29 @@
--{ stdenv, fetchFromGitHub, perl, efivar, pciutils, zlib, popt }:
-+{ stdenv, fetchFromGitHub, pkgconfig, efivar, popt }:
- 
- stdenv.mkDerivation rec {
-   name = "efibootmgr-${version}";
--  version = "13";
-+  version = "15";
- 
--  buildInputs = [ perl efivar pciutils zlib popt ];
-+  nativeBuildInputs = [ pkgconfig ];
-+  
-+  buildInputs = [ efivar popt ];
- 
-   src = fetchFromGitHub {
-     owner = "rhinstaller";
-     repo = "efibootmgr";
-     rev = version;
--    sha256 = "1kwmvx111c3a5783kx3az76mkhpr1nsdx0yv09gp4k0hgzqlqj96";
-+    sha256 = "0z7h1dirp8za6lbbf4f3dzn7l1px891rdymhkbqc10yj6gi1jpqp";
-   };
- 
-   NIX_CFLAGS_COMPILE = "-I${efivar}/include/efivar";
--  NIX_LDFLAGS = "-lefiboot -lefivar -lpopt";
-+
-+  makeFlags = [ "EFIDIR=nixos" ];
- 
-   installFlags = [ "prefix=$(out)" ];
- 
-   meta = with stdenv.lib; {
-     description = "A Linux user-space application to modify the Intel Extensible Firmware Interface (EFI) Boot Manager";
--    homepage = http://linux.dell.com/efibootmgr/;
-+    homepage = https://github.com/rhinstaller/efibootmgr;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
-   };
+~~I should try to figure out if there's a reason why Nix is nonstandard here.~~  See my next comment
+
+In the meantime, you can add setuid mount/umount wrappers by putting the following in configuration.nix:
+```nix
+  security.wrappers = {
+    mount.source = "${pkgs.utillinux}/bin/mount";
+    umount.source = "${pkgs.utillinux}/bin/umount";
+  };
+```
