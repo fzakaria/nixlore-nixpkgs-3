@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mate-themes: 3.22.7 -> 3.22.10, mate-icon-theme: 1.18.0 -> 1.18.1
-Date: Tue, 18 Apr 2017 20:09:02 +0000
-Message-ID: <24992.merged.1492546142@nixpkgs.nixlore.dev>
-In-Reply-To: <24992@nixpkgs.nixlore.dev>
-References: <24992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elementary-icon-theme: 4.0.1.1 -> 4.0.3
+Date: Tue, 18 Apr 2017 20:09:15 +0000
+Message-ID: <24993.merged.1492546155@nixpkgs.nixlore.dev>
+In-Reply-To: <24993@nixpkgs.nixlore.dev>
+References: <24993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24993
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6231781930e7e50de56d075fb9bc6c0884118e63.
+Merged into master as f27206c9527587d3748fb579a6eea7202b2b28c5.
