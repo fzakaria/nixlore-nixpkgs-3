@@ -1,17 +1,39 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Refactor command-not-found
-Date: Tue, 18 Apr 2017 09:20:45 +0000
-Message-ID: <24962.c294742385@nixpkgs.nixlore.dev>
-In-Reply-To: <24962@nixpkgs.nixlore.dev>
-References: <24962@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Introducing mkRustCrate
+Date: Tue, 18 Apr 2017 09:45:09 +0000
+Message-ID: <24991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24962#issuecomment-294742385
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991
+X-GitHub-Login: P-E-Meunier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin This PR only provides a way to enable and disable `command-not-found` hooks for both bash and zsh. Replacing the tool which does the lookup itself is trivial in the future. Also dbPath can be reused i guess because somehow the information about available programs will be cached in some kind of artifact.
+###### Motivation for this change
+mkRustCrate is an alternative to Cargo for building Rust crates. It is especially useful when using NixOps, as an increasing number of web services (proxies, HTTP(S) servers, SSH servers…) are using Rust, and NixOps recompiles the world on each deployment.
 
-I'd really like to see my PR being merged to avoid having to maintain a fork of nixpkgs with this commit cherry-picked on top for the rest of eternity ;)
+My own current usage of this is with a companion tool called generate-nix-expr, which generates a Nix expression calling out mkRustCrate to keep build products between builds.
+
+This does not replace the version and features resolution algorithm in Cargo, and hence does not yet allow build products to be cached in channels, but that is clearly a foreseeable future of this project.
+
+The maturity level is alpha. I use it successfully to compile and deploy nest.pijul.com, which depends on more than 120 crates, including some that are non-trivial to compile, such as \*ring\*.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24991
+base-commit: 28cc2642f09419b0a8345d6349329b851d11ad98
