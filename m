@@ -1,27 +1,17 @@
-From: "Twey" <Twey@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-lfs: 1.3.1 -> 2.0.2
-Date: Tue, 18 Apr 2017 19:55:54 +0000
-Message-ID: <25004.rc112048181@nixpkgs.nixlore.dev>
-In-Reply-To: <25004.rc112025947@nixpkgs.nixlore.dev>
-References: <25004@nixpkgs.nixlore.dev> <25004.rc112025947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qemu module: add virtualisation.cores option
+Date: Tue, 18 Apr 2017 20:03:50 +0000
+Message-ID: <24999.r33336071@nixpkgs.nixlore.dev>
+In-Reply-To: <24999@nixpkgs.nixlore.dev>
+References: <24999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25004#discussion_r112048181
-X-GitHub-Login: Twey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24999#pullrequestreview-33336071
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/git-lfs/default.nix b/pkgs/applications/version-management/git-lfs/default.nix
-> @@ -2,29 +2,27 @@
-> [...]
-> +    pushd go/src/github.com/git-lfs/git-lfs
->        go generate ./commands
->      popd
->    '';
->  
->    postInstall = ''
-> -    rm -v $bin/bin/{man,script}
-> +    rm -v $bin/bin/{man,script,genmakefile}
+Approved.
 
-A directory would require `-r`.
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
