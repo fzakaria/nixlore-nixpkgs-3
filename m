@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] Cross compilation changes, with enphasis on (haskell) GHC HEAD
-Date: Tue, 18 Apr 2017 01:49:32 +0000
-Message-ID: <24983.c294648912@nixpkgs.nixlore.dev>
-In-Reply-To: <24983@nixpkgs.nixlore.dev>
-References: <24983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: improve reproducibility of layers
+Date: Tue, 18 Apr 2017 02:16:33 +0000
+Message-ID: <24947.merged.1492481793@nixpkgs.nixlore.dev>
+In-Reply-To: <24947@nixpkgs.nixlore.dev>
+References: <24947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24983#issuecomment-294648912
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24947
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @bgamari, @bjornfor, @LnL7 and @copumpkin to be potential reviewers.
+Merged into master as 8cf393bf481b1b11be6491787a1efce21414a990.
