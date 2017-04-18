@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-recent: init at 1.0.3
-Date: Tue, 18 Apr 2017 09:13:40 +0000
-Message-ID: <24990.c294740277@nixpkgs.nixlore.dev>
-In-Reply-To: <24990@nixpkgs.nixlore.dev>
-References: <24990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
+Date: Tue, 18 Apr 2017 09:19:14 +0000
+Message-ID: <24964.c294741950@nixpkgs.nixlore.dev>
+In-Reply-To: <24964@nixpkgs.nixlore.dev>
+References: <24964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24990#issuecomment-294740277
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#issuecomment-294741950
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jlesquembre, thanks for your PR! By analyzing the history of the files in this pull request, we identified @benley, @MarcWeber and @abbradar to be potential reviewers.
+@copumpkin probably not until this weekend, sorry
