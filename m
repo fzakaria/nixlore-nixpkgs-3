@@ -1,17 +1,33 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Thunderbird: Fix default mail client detection
-Date: Tue, 18 Apr 2017 16:18:27 +0000
-Message-ID: <24961.c294897457@nixpkgs.nixlore.dev>
-In-Reply-To: <24961@nixpkgs.nixlore.dev>
-References: <24961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin-carbons: init at 0.1.3
+Date: Tue, 18 Apr 2017 16:27:37 +0000
+Message-ID: <25001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24961#issuecomment-294897457
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25001
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is hacky because 
-1. we do not want to use wrapProgram (which wrapGAppsHook uses), because it would wrap a symlink, leading to one extra useless resolve step.
-2. it allows to factorize the code for gtk3 & wrapGAppsHook and gtk2 (without the hook) into one execution flow.
+Implements XMPP extension XEP-0280: Message Carbons for pidgin
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25001
+base-commit: b2ed3db94aea937fc77fcbd4e1ce4a51fd18def9
