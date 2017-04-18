@@ -1,15 +1,35 @@
-From: "b123400" <b123400@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghost: init at 0.11.9
-Date: Tue, 18 Apr 2017 15:10:05 +0000
-Message-ID: <24936.c294875842@nixpkgs.nixlore.dev>
-In-Reply-To: <24936@nixpkgs.nixlore.dev>
-References: <24936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] percona-server56: init at 5.6.35-80.0
+Date: Tue, 18 Apr 2017 15:16:42 +0000
+Message-ID: <24998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24936#issuecomment-294875842
-X-GitHub-Login: b123400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24998
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to use node-packages.json
+###### Motivation for this change
+
+Init percona-server, a free, fully compatible, enhanced, open source drop-in replacement for MySQL that provides superior performance, scalability and instrumentation.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24998
+base-commit: 07cc3eb0d005938fa44a0580688400f0129efbd7
