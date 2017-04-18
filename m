@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] release-cross: Fix more typos---this is embarrising
-Date: Tue, 18 Apr 2017 01:06:23 +0000
-Message-ID: <24982.c294641028@nixpkgs.nixlore.dev>
+Date: Tue, 18 Apr 2017 01:06:35 +0000
+Message-ID: <24982.merged.1492477595@nixpkgs.nixlore.dev>
 In-Reply-To: <24982@nixpkgs.nixlore.dev>
 References: <24982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24982#issuecomment-294641028
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24982
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @rbvermaa and @aszlig to be potential reviewers.
+Merged into master as 9239bc6c9680950abf49ace083f64590aff97bed.
