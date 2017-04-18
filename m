@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Python: update numpy and scipy
-Date: Tue, 18 Apr 2017 17:02:38 +0000
-Message-ID: <24989.c294911483@nixpkgs.nixlore.dev>
-In-Reply-To: <24989@nixpkgs.nixlore.dev>
-References: <24989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] greybird: 2017-02-26 -> 3.22.3
+Date: Tue, 18 Apr 2017 17:05:13 +0000
+Message-ID: <25003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24989#issuecomment-294911483
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25003
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anyway, i push this eventually to staging
+###### Motivation for this change
+
+Update to version 3.22.3.
+
+[Changes](https://github.com/shimmerproject/Greybird/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25003
+base-commit: eb1e63505ac0fccfb99e381989e22455ea67550e
