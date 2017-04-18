@@ -1,37 +1,35 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Automated Emacs package updates
-Date: Tue, 18 Apr 2017 11:46:28 +0000
-Message-ID: <24979.c294801969@nixpkgs.nixlore.dev>
-In-Reply-To: <24979@nixpkgs.nixlore.dev>
-References: <24979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] UPX: 3.91 -> 3.93
+Date: Tue, 18 Apr 2017 11:49:07 +0000
+Message-ID: <24995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24979#issuecomment-294801969
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24995
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, the Travis failure is an unrelated issue with the manual:
+###### Motivation for this change
 
-```
-Writing /nix/store/n7nqqixhpq1d7vyn6dhid43hlhva37fa-manual-olinkdb/manual.db for book(book-nixos-manual)
+new version, moved from sourceforge to GitHub, changed build process
 
-./man-pages.xml:628: element para: Relax-NG validity error : Did not expect element para there
+###### Things done
 
-./man-pages.xml:3: element variablelist: Relax-NG validity error : Element refsection has extra content: variablelist
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-./man-pages.xml:29: element refsection: Relax-NG validity error : Element refentry has extra content: refsection
+---
 
-./man-pages.xml:3: element reference: Relax-NG validity error : Element reference failed to validate content
-
-./man-pages.xml fails to validate
-
-builder for ‘/nix/store/yz3pdci127qwy2g4cjbw5vlpc37bns2g-manual-olinkdb.drv’ failed with exit code 3
-
-cannot build derivation ‘/nix/store/m782k2h35wvzrdqagvcc81zf59svpq25-nixos-manual.drv’: 1 dependencies couldn't be built
-
-killing process 7003
-
-error: build of ‘/nix/store/m782k2h35wvzrdqagvcc81zf59svpq25-nixos-manual.drv’ failed
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24995
+base-commit: c275158f0617f006286bb6bb3aa941c27990e503
