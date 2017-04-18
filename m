@@ -1,15 +1,15 @@
-From: "mogria" <mogria@users.noreply.github.com>
+From: "dermetfan" <dermetfan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] projectlibre: init at 1.6.2
-Date: Tue, 18 Apr 2017 14:45:26 +0000
-Message-ID: <24466.c294867812@nixpkgs.nixlore.dev>
-In-Reply-To: <24466@nixpkgs.nixlore.dev>
-References: <24466@nixpkgs.nixlore.dev>
+Subject: Re: znapzend service: reload is broken
+Date: Tue, 18 Apr 2017 22:08:52 +0000
+Message-ID: <24438.c294998633@nixpkgs.nixlore.dev>
+In-Reply-To: <24438@nixpkgs.nixlore.dev>
+References: <24438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24466#issuecomment-294867812
-X-GitHub-Login: mogria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24438#issuecomment-294998633
+X-GitHub-Login: dermetfan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there still any issue with this?
+Yes, looks like you're experiencing the same problem. When you activate the new configuration the service is started and then reloaded, killing it.
