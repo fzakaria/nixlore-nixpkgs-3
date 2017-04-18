@@ -1,39 +1,40 @@
 From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: MinGW-W64 cross-compilation bug roundup
-Date: Tue, 18 Apr 2017 06:44:52 +0000
-Message-ID: <24984@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Upgraded MinGW-W64 to stable version 5.0.3
+Date: Tue, 18 Apr 2017 06:58:32 +0000
+Message-ID: <24985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24985
 X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I'm going to use this issue as a dumping ground for any bugs I find while fixing stuff related to the MinGW-W64 cross-compilation feature of nixpkgs.
+There is a new version of MinGW-W64, so I updated the package to use that.
 
-### Bugs
+I also refactored the package a bit and added the `--enable-idl` and `--enable-secure-api`
+flags which I found necessary when hacking on MinGW cross compilation last October.
 
-- [x] #24985 `mingw-w64` should be upgraded to the latest version ~~5.0.2~~ 5.0.3
-  - I am currently working on a pull request for this. @angerman did this...somewhere.
-- [ ] `coreutils` build is broken because `attr` needs `sys/resource.h`.
-  - Since it doesn't make sense to cross-build `attr` for Windows (it's only needed for displaying extended file attributes in `ls`), we should just set `attr = null` when building with MinGW-W64.
-  - I tried building `(coreutils.override { attr = null; })` in vanilla (non-cross) nixpkgs and it worked, so `attr` really is an optional dependency here.
-  - Cross-building `coreutils` for `Windows` is not particularly useful anyway, but since I've already figured out a fix for it I thought I should write it down _somewhere_, in case someone really does need it to build.
-- [ ] `libsigsegv` fails to build with the following error:
-  ```
-  handler-win32.c:218:43: error: 'struct _CONTEXT' has no member named 'Esp'
-  handler-win32.c:220:43: error: 'struct _CONTEXT' has no member named 'Eip'
-  ```
-- [x] Get `std::future` working. See https://github.com/NixOS/nixpkgs/issues/24984#issuecomment-294866345
-### Other notes
+I tested all the packages in `crossMingwW64` and they all compile except for `coreutils`, `guile_1_8` (because `libsigsegv` fails), and `windows.wxMSW`. See #24984 for more details. Note that all three of those packages were broken before this change.
 
-If you currently use the MinGW-W64 cross-compilation support in nixpkgs, please let me know if there are any specific packages I should try to keep working.
+###### Things done
 
-cc @DavidEGrayson 
-cc @cleverca22
+- [ ] Tested using sandboxing ([nix.useSandbox][useSandbox] or `build-use-sandbox` in [`nix.conf`][nix.conf])
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all modified pkgs using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/24984
+
+[useSandbox]: http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox
+[nix.conf]: http://nixos.org/nix/manual/#sec-conf-file
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24985
+base-commit: dceb9ee3939c1ad3639d99b31fcd7fb9dd4b214d
