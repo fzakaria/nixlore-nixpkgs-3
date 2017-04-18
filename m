@@ -1,44 +1,29 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: KDE desktop effects not working
-Date: Tue, 18 Apr 2017 08:42:47 +0000
-Message-ID: <24988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
+Date: Tue, 18 Apr 2017 08:54:19 +0000
+Message-ID: <24964.rc111901498@nixpkgs.nixlore.dev>
+In-Reply-To: <24964.rc111821174@nixpkgs.nixlore.dev>
+References: <24964@nixpkgs.nixlore.dev> <24964.rc111821174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24988
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#discussion_r111901498
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
+> @@ -33,117 +33,155 @@
+> [...]
+> -        [ "closure" config.system.build.toplevel ];
+> -      inherit postVM;
+> +    { preVM = prepareImage;
+> +      buildInputs = with pkgs; [ utillinux e2fsprogs ];
+> +      exportReferencesGraph = [ "closure" metaClosure ];
+> +      postVM = ''
+> +        ${if format == "raw" then ''
+> +          mv $diskImage $out/nixos.img
 
-None of the keyboard shortcuts for my KDE desktop effects are working. For instance, I have enabled "Desktop Grid" for Ctrl+F8 but nothing happens when I press Ctrl+F8. Similar issue with all desktop effects I tried.
+So you figured everything yourself. Nice :-).
 
-### Steps to reproduce
-
-Enable KDE in nix configuration:
-```
-services.xserver.desktopManager.plasma5.enable = true;
-```
-In System Settings -> Desktop Effects, enable Desktop Grid. Apply the changes. Try using Ctrl+F8, nothing happens.
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-```
-$ nixos-version
-17.09pre104410.65593e6 (Hummingbird)
-```
-* Nix version: (run `nix-env --version`)
-```
-$ nix-env --version
-nix-env (Nix) 1.11.8
-```
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-```
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"17.09pre104410.65593e6"
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/24988
+Some years ago, I tried to build a VBox image using Nix{,OS}. It took one hour to make a trivial image. Now I took me about 8min, download included. There are still three copies where one would be optimal, but it's already way faster.
