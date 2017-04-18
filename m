@@ -1,34 +1,35 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introducing mkRustCrate
-Date: Tue, 18 Apr 2017 10:17:07 +0000
-Message-ID: <24991.c294765335@nixpkgs.nixlore.dev>
-In-Reply-To: <24991@nixpkgs.nixlore.dev>
-References: <24991@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slock: add configFile support
+Date: Tue, 18 Apr 2017 10:24:39 +0000
+Message-ID: <24994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-294765335
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24994
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just uploaded the generate-nix-pkg tool to crates.io: https://crates.io/crates/generate-nix-pkg
+###### Motivation for this change
 
-Here is an example hello, world (on this particular example, there is no difference with compiling with cargo):
-```bash
-cargo new hello
-cd hello
-echo "fn main() { println!(\"Hello, world\") }" > src/main.rs
-```
-Then, start a new file, hello,nix, in the same directory:
-```nix
-with import <nixpkgs> {};
-rec {
-  hello = (mkRustCrate {
-    crateName = "hello";
-    version = "0.1.0";
-    src = ./.;
-  }) pkgs.rustc;
-}
-```
-Call `nix-build hello.nix`, and voilà! No Cargo involved, the compilation is done purely in Nix. The goal is *not* to replace cargo, though, just to allow projects using the same crates to share compilation products, and avoid recompiling hundreds of packages when deploying web services with nixops.
+allows configuration of slock.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24994
+base-commit: 8cc5530a73339a6b5044243895f9886da512154d
