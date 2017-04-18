@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] UPX: 3.91 -> 3.93
-Date: Tue, 18 Apr 2017 11:49:09 +0000
-Message-ID: <24995.c294803095@nixpkgs.nixlore.dev>
-In-Reply-To: <24995@nixpkgs.nixlore.dev>
-References: <24995@nixpkgs.nixlore.dev>
+Subject: Re: 17.03 fails to boot the installer
+Date: Tue, 18 Apr 2017 11:53:19 +0000
+Message-ID: <24923.c294804907@nixpkgs.nixlore.dev>
+In-Reply-To: <24923@nixpkgs.nixlore.dev>
+References: <24923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24995#issuecomment-294803095
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24923#issuecomment-294804907
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@armijnhemel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @viric, @edolstra and @Fuuzetsu to be potential reviewers.
+Did you use the same USB stick / whatever for both images? Given that others (+ tests on hydra) report it working, it sounds like there's some kernel module missing from the initrd for you.
