@@ -1,29 +1,35 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
-Date: Tue, 18 Apr 2017 08:54:19 +0000
-Message-ID: <24964.rc111901498@nixpkgs.nixlore.dev>
-In-Reply-To: <24964.rc111821174@nixpkgs.nixlore.dev>
-References: <24964@nixpkgs.nixlore.dev> <24964.rc111821174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Python: update numpy and scipy
+Date: Tue, 18 Apr 2017 09:02:37 +0000
+Message-ID: <24989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#discussion_r111901498
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24989
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/make-disk-image.nix b/nixos/lib/make-disk-image.nix
-> @@ -33,117 +33,155 @@
-> [...]
-> -        [ "closure" config.system.build.toplevel ];
-> -      inherit postVM;
-> +    { preVM = prepareImage;
-> +      buildInputs = with pkgs; [ utillinux e2fsprogs ];
-> +      exportReferencesGraph = [ "closure" metaClosure ];
-> +      postVM = ''
-> +        ${if format == "raw" then ''
-> +          mv $diskImage $out/nixos.img
+###### Motivation for this change
 
-So you figured everything yourself. Nice :-).
+Regular updates. Unfortunately we cannot merge yet because there's quite a lot of test failures. Therefore, I think we need to wait for at least a Pandas update but possibly also a Cython update.
 
-Some years ago, I tried to build a VBox image using Nix{,OS}. It took one hour to make a trivial image. Now I took me about 8min, download included. There are still three copies where one would be optimal, but it's already way faster.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/24989
+base-commit: 643f7343ba3146e398dd16afd5c4d000d82516b5
