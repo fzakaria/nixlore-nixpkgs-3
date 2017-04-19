@@ -1,22 +1,34 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages: Add `hpack` to configure phase
-Date: Wed, 19 Apr 2017 02:33:52 +0000
-Message-ID: <25010.c295045504@nixpkgs.nixlore.dev>
-In-Reply-To: <25010@nixpkgs.nixlore.dev>
-References: <25010@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oraclejdk: 8u121 -> 8u131
+Date: Wed, 19 Apr 2017 04:15:46 +0000
+Message-ID: <25011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25010#issuecomment-295045504
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25011
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, the manual patch of packages that only have an `hpack` file currently looks like this:
+###### Motivation for this change
+Oracle has removed the downloads for 8u121.
 
-```
-          buildTools = [ self.hpack ];
-          preConfigure = ''hpack'';
-```
+###### Things done
 
-So it shouldn’t be a lot of work to integrate it into `generic-builder.nix`.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25011
+base-commit: b0179351036a870da8c1a89c991a359a73aab0e2
