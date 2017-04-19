@@ -1,55 +1,27 @@
-From: "rbasso" <rbasso@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox: Not respecting 'services.xserver.dpi' after moving to GTK3
-Date: Wed, 19 Apr 2017 15:17:22 +0000
-Message-ID: <25023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.dkimpy: init -> 0.6.1
+Date: Wed, 19 Apr 2017 15:22:34 +0000
+Message-ID: <25021.rc112233069@nixpkgs.nixlore.dev>
+In-Reply-To: <25021.r33531730@nixpkgs.nixlore.dev>
+References: <25021@nixpkgs.nixlore.dev> <25021.r33531730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25023
-X-GitHub-Login: rbasso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25021#discussion_r112233069
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/tools/security/dkimpy/default.nix b/pkgs/tools/security/dkimpy/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  postInstall = ''
+> +    mkdir -p $out/bin $out/libexec
+> +    mv $out/bin/*.py $out/libexec
+> +    makeWrapper "$out/libexec/dkimverify.py" $out/bin/dkimverify
+> +    makeWrapper "$out/libexec/dkimsign.py" $out/bin/dkimsign
+> +    makeWrapper "$out/libexec/arcverify.py" $out/bin/arcverify
+> +    makeWrapper "$out/libexec/arcsign.py" $out/bin/arcsign
+> +    makeWrapper "$out/libexec/dknewkey.py" $out/bin/dknewkey
 
-Firefox is not being affected by the `services.xserver.dpi` settings anymore.
-
-I don't understand it well enough to identify the cause, but I **partially** bisected the problem and it seems to be cause by enabling GTK3 as default:
-
-```diff
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13714,7 +13714,7 @@ with pkgs;
-   inherit (callPackages ../applications/networking/browsers/firefox {
-     inherit (gnome2) libIDL;
-     libpng = libpng_apng;
--    enableGTK3 = false;
-+    enableGTK3 = true;
-     python = python2;
-     gnused = gnused_422;
-   }) firefox-unwrapped firefox-esr-unwrapped;
-```
-
-- 2017-04-09 - commit dd25b6da62ca6bb6a28a87a39e3505cf6b6a933a - **OK**
-- 2017-04-10 - commit 999cf98de9fadf368aa8eb160ecbc929e6e5499d  - Possible origin
-- 2017-04-10 - commit 0e0e7c1a8f89279a154881d78ed67f05b7b50817 - **NOT OK**
-
-### Steps to reproduce
-
-- Close all open Firefox instances
-
-- Run firefox in KDE having `services.xserver.dpi` set.
-    ```
-    nix-shell -p firefox --run firefox
-    ```
-
-- Check if Firefox correctly adjusted its resolution to match your DPI settings.
-
-## Technical details
-
-* System: `17.09.git.f0fac3b (Hummingbird)`
-* Nix version: `nix-env (Nix) 1.11.8`
-* Nixpkgs version: `"17.09.git.f0fac3b578"`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25023
+The packages for other distributions don't seem to have this renaming stuff (neither the included `.spec` in upstream nor the one one ArchLinux AUR). I think it would be better to not derivate from upstream here unless absolutely necessary.
