@@ -1,41 +1,36 @@
 From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] platforms: add pogoplug4 (armv5tel softfloat)
-Date: Wed, 19 Apr 2017 20:50:23 +0000
-Message-ID: <25035.patch.c3eca1f8dc19@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] platforms: add CompuLab Utilite (armv7)
+Date: Wed, 19 Apr 2017 20:50:24 +0000
+Message-ID: <25035.patch.127347f1fd69@nixpkgs.nixlore.dev>
 In-Reply-To: <25035@nixpkgs.nixlore.dev>
 References: <25035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25035/commits/c3eca1f8dc19b27a6c0b55f24f5ac9baab395221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25035/commits/127347f1fd6995ea8b85c27deb53aff0755d9ca8
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/platforms.nix                     | 33 +++++++++++++++++++
- .../linux/make-bootstrap-tools-cross.nix      | 16 +++++++++
- 2 files changed, 49 insertions(+)
+ lib/systems/platforms.nix       | 29 +++++++++++++++++++++++++++++
+ pkgs/misc/uboot/default.nix     | 14 ++++++++++++++
+ pkgs/top-level/all-packages.nix |  1 +
+ 3 files changed, 44 insertions(+)
 
 diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 24634f83a495..ccf3380e1f69 100644
+index ccf3380e1f69..0bea38ab4195 100644
 --- a/lib/systems/platforms.nix
 +++ b/lib/systems/platforms.nix
-@@ -21,6 +21,39 @@ rec {
-     kernelAutoModules = false;
+@@ -348,6 +348,35 @@ rec {
+     };
    };
  
-+  pogoplug4 = {
-+    name = "pogoplug4";
-+
-+    gcc = {
-+      arch = "armv5te";
-+      float = "soft";
-+    };
-+
++  utilite = {
++    name = "utilite";
 +    kernelMajor = "2.6";
-+    kernelHeadersBaseConfig = "multi_v5_defconfig";
-+    kernelBaseConfig = "multi_v5_defconfig";
++    kernelHeadersBaseConfig = "multi_v7_defconfig";
++    kernelBaseConfig = "multi_v7_defconfig";
 +    kernelArch = "arm";
 +    kernelAutoModules = false;
 +    kernelExtraConfig =
@@ -49,50 +44,54 @@ index 24634f83a495..ccf3380e1f69 100644
 +        UBIFS_FS_ZLIB y
 +        UBIFS_FS_DEBUG n
 +      '';
-+    kernelMakeFlags = [ "LOADADDR=0x8000" ];
++    kernelMakeFlags = [ "LOADADDR=0x10800000" ];
 +    kernelTarget = "uImage";
-+    # TODO reenable once manual-config's config actually builds a .dtb and this is checked to be working
-+    #kernelDTB = true;
-+
-+    # XXX can be anything non-null, pkgs actually only cares if it is set or not
-+    uboot = "pogoplug4";
++    kernelDTB = true;
++    uboot = true; #XXX: any non-null value here is needed so that mkimage is present to build kernelTarget uImage
++    gcc = {
++      cpu = "cortex-a9";
++      fpu = "neon";
++      float = "hard";
++    };
 +  };
 +
-   sheevaplug = {
-     name = "sheevaplug";
-     kernelMajor = "2.6";
-diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-index 3eb902c890db..1e488601276b 100644
---- a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-+++ b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-@@ -68,9 +68,24 @@ let
-     inherit (gcc) fpu;
+   guruplug = sheevaplug // {
+     # Define `CONFIG_MACH_GURUPLUG' (see
+     # <http://kerneltrap.org/mailarchive/git-commits-head/2010/5/19/33618>)
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index d2fadad8852e..4c14581e3311 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -123,6 +123,20 @@ in rec {
+     filesToInstall = ["u-boot.bin"];
    };
  
-+  pogoplug4-crossSystem.crossSystem = {
-+    arch = "armv5tel";
-+    config = "armv5tel-softfloat-linux-gnueabi";
-+    float = "soft";
-+
-+    platform = pkgsNoParams.platforms.pogoplug4;
-+
-+    inherit (pkgsNoParams.platforms.pogoplug4) gcc;
-+    libc = "glibc";
-+
-+    withTLS = true;
-+    openssl.system = "linux-generic32";
++  ubootUtilite = buildUBoot rec {
++    defconfig = "cm_fx6_defconfig";
++    targetPlatforms = ["armv7l-linux"];
++    filesToInstall = ["u-boot-with-nand-spl.imx"];
++    buildFlags = "u-boot-with-nand-spl.imx";
++    postConfigure = ''
++      cat >> .config << EOF
++      CONFIG_CMD_SETEXPR=y
++      EOF
++    '';
++    # sata init; load sata 0 $loadaddr u-boot-with-nand-spl.imx
++    # sf probe; sf update $loadaddr 0 80000
 +  };
 +
-   selectedCrossSystem =
-     if toolsArch == "armv5tel" then sheevaplugCrossSystem else
-     if toolsArch == "scaleway" then scaleway-c1-crossSystem else
-+    if toolsArch == "pogoplug4" then pogoplug4-crossSystem else
-     if toolsArch == "armv6l" then raspberrypiCrossSystem else
-     if toolsArch == "armv7l" then armv7l-hf-multiplatform-crossSystem else
-     if toolsArch == "aarch64" then aarch64-multiplatform-crossSystem else null;
-@@ -285,4 +300,5 @@ rec {
-     armv7l = buildFor "armv7l";
-     aarch64 = buildFor "aarch64";
-     scaleway = buildFor "scaleway";
-+    pogoplug4 = buildFor "pogoplug4";
- }
+   ubootWandboard = buildUBoot rec {
+     defconfig = "wandboard_defconfig";
+     targetPlatforms = ["armv7l-linux"];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 690ca4c0bd43..3ac3299a232e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12232,6 +12232,7 @@ with pkgs;
+     ubootRaspberryPi2
+     ubootRaspberryPi3_32bit
+     ubootRaspberryPi3_64bit
++    ubootUtilite
+     ubootWandboard
+     ;
+ 
