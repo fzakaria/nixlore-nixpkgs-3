@@ -1,33 +1,37 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-esr: 52.0.2esr -> 52.1.0esr
-Date: Wed, 19 Apr 2017 23:20:00 +0000
-Message-ID: <25043.patch.acf12543a500@nixpkgs.nixlore.dev>
-In-Reply-To: <25043@nixpkgs.nixlore.dev>
-References: <25043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libiconv: 1.14 -> 1.15
+Date: Wed, 19 Apr 2017 23:30:49 +0000
+Message-ID: <25044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25043/commits/acf12543a500916673b4bb3e23fa9f1ede63cf9c
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25044
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/default.nix b/pkgs/applications/networking/browsers/firefox/default.nix
-index 86f6f995bdbd..8e7b6ae198fe 100644
---- a/pkgs/applications/networking/browsers/firefox/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox/default.nix
-@@ -161,8 +161,8 @@ in {
- 
-   firefox-esr-unwrapped = common {
-     pname = "firefox-esr";
--    version = "52.0.2esr";
--    sha512 = "a0f31479e5265c7f40d3013c3dc8368c6bdf03f21f1c9054fb2ae5557065584da433b288b493680d6147a3b11155f41bd33ad2a5d53c6eaa507258c7e00d7335";
-+    version = "52.1.0esr";
-+    sha512 = "ba833904654eda347f83df77e04c8e81572772e8555f187b796ecc30e498b93fb729b6f60935731d9584169adc9d61329155364fddf635cbd11abebe4a600247";
-     updateScript = import ./update.nix {
-       attrPath = "firefox-esr-unwrapped";
-       versionSuffix = "esr";
+The new version fixes a bunch of build errors for ~iOS~ android cross compilation. The old patches seemed to still apply.
+
+I'd merge this myself, but I'm not sure whether it constitutes a mass-darwin-rebuild.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25044
+base-commit: e662e035f9ed4d125c7534bc65e01fc73a0b0f62
