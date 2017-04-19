@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dimatomp" <dimatomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] perl5: 5.22.2 -> 5.22.3
-Date: Wed, 19 Apr 2017 07:08:48 +0000
-Message-ID: <24832.c295133194@nixpkgs.nixlore.dev>
-In-Reply-To: <24832@nixpkgs.nixlore.dev>
-References: <24832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broadcom-sta: fix linux-4.8 patch sha
+Date: Wed, 19 Apr 2017 07:31:01 +0000
+Message-ID: <24969.c295138880@nixpkgs.nixlore.dev>
+In-Reply-To: <24969@nixpkgs.nixlore.dev>
+References: <24969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24832#issuecomment-295133194
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24969#issuecomment-295138880
+X-GitHub-Login: dimatomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new perl won't configure on darwin as it is, causing a mass failure. Any ideas? http://hydra.nixos.org/build/51761485
-
-EDIT: version-detection seems dangerous, as we intend to support multiple Mac OS versions by a single set of binaries.
+Now the sha256 has changed back to "1g1gazxx67kxyw242cli6bf62il7ikzmf0w6v14k44j6b4bihcax"...
