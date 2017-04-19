@@ -1,15 +1,27 @@
-From: "erlandsona" <erlandsona@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configure Global Cursor Theme - Breeze, Paper, etc...
-Date: Wed, 19 Apr 2017 20:42:14 +0000
-Message-ID: <22652.c295432534@nixpkgs.nixlore.dev>
-In-Reply-To: <22652@nixpkgs.nixlore.dev>
-References: <22652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Refactor nixos-install to separate out filesystem build logic
+Date: Wed, 19 Apr 2017 23:35:55 +0000
+Message-ID: <23026.rc112337863@nixpkgs.nixlore.dev>
+In-Reply-To: <23026.rc111692416@nixpkgs.nixlore.dev>
+References: <23026@nixpkgs.nixlore.dev> <23026.rc111692416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22652#issuecomment-295432534
-X-GitHub-Login: erlandsona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23026#discussion_r112337863
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan Forking projects in git yes... under the context of nix & channels and what not, no 😕
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -131,12 +131,13 @@ in rec {
+> [...]
+> -    # we move to a higher version. I'd pull the specific patch from upstream but it doesn't apply cleanly.
+> +    # Until 1.11.9 is released, we do this :)
+>      patchPhase = ''
+>        substituteInPlace src/libexpr/json-to-value.cc \
+>          --replace 'std::less<Symbol>, gc_allocator<Value *>' \
+>                    'std::less<Symbol>, gc_allocator<std::pair<const Symbol, Value *> >'
+> +
+> +      sed -i '/if (settings.readOnlyMode) {/a curSchema = getSchema();' src/libstore/local-store.cc
+
+I was hoping for a 1.11.9 to go out, but I'll add a comment until then
