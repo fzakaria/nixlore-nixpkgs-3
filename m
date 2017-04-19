@@ -1,15 +1,25 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot run xpra using Xdummy in parallel with desktop X environment
-Date: Wed, 19 Apr 2017 00:07:22 +0000
-Message-ID: <24652.c295021517@nixpkgs.nixlore.dev>
-In-Reply-To: <24652@nixpkgs.nixlore.dev>
-References: <24652@nixpkgs.nixlore.dev>
+Subject: haskellPackages: Add `hpack` to configure phase
+Date: Wed, 19 Apr 2017 02:29:06 +0000
+Message-ID: <25010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24652#issuecomment-295021517
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25010
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw one unrelated question. What is latency with running applications remotely? I'm running xpra in vms, where I also enabled mmap(so it's zero copy) and still experience some minor latency, that sometimes is annoying if I code fast or want to browse web smoothly.
+Since more and more projects are switching to https://github.com/sol/hpack for their default package description and stack already supports it out of the box, should we add an optional `hpack` step?
+
+The simple logic would be like this:
+- If `<package>.cabal` exists, use that
+- Else run `hpack` and continue as always
+
+`hpack` has pretty sane deps, except `yaml` is a Snoyman library and therefore depends on `conduit`.
+It would be nicest to use a nixexpr-level-if so hpack would never land in the closure if no package uses it, but afaik conditions based on files existing in src-paths don’t exist on that level.
+
+cc @peti, @cstrahan, @shlevy, @domenkozar, thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25010
