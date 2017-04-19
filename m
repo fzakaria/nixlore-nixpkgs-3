@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broadcom-sta: fix linux-4.8 patch sha
-Date: Wed, 19 Apr 2017 08:12:35 +0000
-Message-ID: <24969.c295155086@nixpkgs.nixlore.dev>
-In-Reply-To: <24969@nixpkgs.nixlore.dev>
-References: <24969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dale: 20170416 -> 20170419
+Date: Wed, 19 Apr 2017 08:22:16 +0000
+Message-ID: <25013.merged.1492590136@nixpkgs.nixlore.dev>
+In-Reply-To: <25013@nixpkgs.nixlore.dev>
+References: <25013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24969#issuecomment-295155086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25013
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pull request was also back ported here https://github.com/NixOS/nixpkgs/commit/058b89992b801a590dea0cc282b52da3783f5680
+Merged into master as 3a8a027c445c2b70aacb1ea6d9c4e7397e231ae2.
