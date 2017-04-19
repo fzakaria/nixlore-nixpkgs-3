@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Disable parallel building
-Date: Wed, 19 Apr 2017 20:23:01 +0000
-Message-ID: <25032.merged.1492633381@nixpkgs.nixlore.dev>
-In-Reply-To: <25032@nixpkgs.nixlore.dev>
-References: <25032@nixpkgs.nixlore.dev>
+Subject: admadl-sdk: required file ADL_SDK_6.0.zip is no longer available for download
+Date: Wed, 19 Apr 2017 20:27:46 +0000
+Message-ID: <25033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25032
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25033
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 124c4b10c4d0df6ad061ee4951db49faae772241.
+`pkgs/development/misc/amdadl-sdk` requires `ADL_SDK_6.0.zip` from http://developer.amd.com/tools-and-sdks/graphics-development/display-library-adl-sdk/, but the oldest version available to download from that page is `7.0`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25033
