@@ -1,21 +1,17 @@
-From: "seanparsons" <seanparsons@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broadcom-sta: fix linux-4.8 patch sha
-Date: Wed, 19 Apr 2017 19:37:49 +0000
-Message-ID: <24969.c295406678@nixpkgs.nixlore.dev>
-In-Reply-To: <24969@nixpkgs.nixlore.dev>
-References: <24969@nixpkgs.nixlore.dev>
+Subject: Re: Reorganization of "altcoins"
+Date: Wed, 19 Apr 2017 19:41:17 +0000
+Message-ID: <25025.c295407985@nixpkgs.nixlore.dev>
+In-Reply-To: <25025@nixpkgs.nixlore.dev>
+References: <25025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24969#issuecomment-295406678
-X-GitHub-Login: seanparsons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25025#issuecomment-295407985
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm seeing this as well:
+Sounds pretty reasonable. We do have the related problem that ```all-packages.nix``` has gotten really huge. I don't know of a good solution to it but probably we'll need to split up in some way. Anyway, I don't think 10-20 extra lines is going to make anything much worse.
 
-```
-trying https://git.archlinux.org/svntogit/community.git/plain/trunk/004-linux48.patch?h=packages/broadcom-wl-dkms&id=8c6d80fc77eb20cbb4fd0eca71fa8a03b9447c3f
-output path ‘/nix/store/i8cnagilc4sh06vaw3bsj2lyyrpvs3ia-linux-4.8.patch’ has sha256 hash ‘1g1gazxx67kxyw242cli6bf62il7ikzmf0w6v14k44j6b4bihcax’ when ‘0b963540gaj06q6ynfg47z8k5y3k2503yahbwawclfq4cxhl472a’ was expected
-cannot build derivation ‘/nix/store/3azw7nv7s0rhfml2wlimgy7idc8filw1-broadcom-sta-6.30.223.271-4.9.23.drv’: 1 dependencies couldn't be built
-```
+I do find the naming of some of the directories a little hard to remember. For instance games go in ```pkgs/games```, but emulators go in ```pkgs/misc/emulators```. Both emulators and games are almost always considered "applications" but they don't live in ```pkgs/applications``` even though we even have a directory names ```pkgs/applications/misc```. Does anyone know of any standard for directory names in nixpkgs? I couldn't find anything.
