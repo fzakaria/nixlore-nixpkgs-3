@@ -1,19 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.dkimpy: init -> 0.6.1
-Date: Wed, 19 Apr 2017 17:02:43 +0000
-Message-ID: <25021.rc112258923@nixpkgs.nixlore.dev>
-In-Reply-To: <25021.rc112234854@nixpkgs.nixlore.dev>
-References: <25021@nixpkgs.nixlore.dev> <25021.rc112234854@nixpkgs.nixlore.dev>
+Subject: Re: Pool not being exported properly when using ZFS
+Date: Wed, 19 Apr 2017 17:17:14 +0000
+Message-ID: <24556.c295351877@nixpkgs.nixlore.dev>
+In-Reply-To: <24556@nixpkgs.nixlore.dev>
+References: <24556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25021#discussion_r112258923
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24556#issuecomment-295351877
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/dkimpy/default.nix b/pkgs/tools/security/dkimpy/default.nix
-> @@ -0,0 +1,44 @@
-> +{ stdenv, pythonPackages, fetchurl, openssl, makeWrapper }:
+@johnramsden: The code to write `/etc/hostid` during boot (before the SPL/ZFS modules are loaded) is here: https://github.com/NixOS/nixpkgs/blob/149656581df421eb4773bb5719652cd19cdabb00/nixos/modules/system/boot/stage-1.nix#L219-L227
 
-`callPackage` from `python-packages.nix` to an expression outside `/development/python-modules` is wrong. If this is an application then it should be called straight from `all-packages.nix` (in which case we DO pass `pythonPackages`)
+That code gets called from here: https://github.com/NixOS/nixpkgs/blob/149656581df421eb4773bb5719652cd19cdabb00/nixos/modules/system/boot/stage-1-init.sh#L160-L162
+
+That said, I'm pretty sure that Arch does things quite differently, so I think you would have more luck getting help for that issue in the Arch community...
