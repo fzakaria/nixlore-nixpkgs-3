@@ -1,15 +1,15 @@
 From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] unclutter: Fix default value of $DISPLAY
-Date: Wed, 19 Apr 2017 16:40:38 +0000
-Message-ID: <24601.c295337824@nixpkgs.nixlore.dev>
+Date: Wed, 19 Apr 2017 16:40:43 +0000
+Message-ID: <24601.merged.1492620043@nixpkgs.nixlore.dev>
 In-Reply-To: <24601@nixpkgs.nixlore.dev>
 References: <24601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24601#issuecomment-295337824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24601
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok then I will merge this for now. We already have an issue for improving the general situation.
+Merged into master as 149656581df421eb4773bb5719652cd19cdabb00.
