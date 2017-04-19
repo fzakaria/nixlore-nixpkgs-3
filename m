@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "basvandijk" <basvandijk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.typeguard: init at 2.3.1
-Date: Wed, 19 Apr 2017 21:54:34 +0000
-Message-ID: <25040.c295460868@nixpkgs.nixlore.dev>
-In-Reply-To: <25040@nixpkgs.nixlore.dev>
-References: <25040@nixpkgs.nixlore.dev>
+Subject: Re: hydra tests fail on nixos-17.03
+Date: Wed, 19 Apr 2017 22:00:45 +0000
+Message-ID: <25016.c295463263@nixpkgs.nixlore.dev>
+In-Reply-To: <25016@nixpkgs.nixlore.dev>
+References: <25016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25040#issuecomment-295460868
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25016#issuecomment-295463263
+X-GitHub-Login: basvandijk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well looks like I had contributed 44157c6da4 too but that was eons ago…
+This has now been fixed in the latest nixos-17.03.
