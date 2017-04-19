@@ -1,15 +1,15 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add libgme
-Date: Wed, 19 Apr 2017 07:48:41 +0000
-Message-ID: <24872.c295145747@nixpkgs.nixlore.dev>
-In-Reply-To: <24872@nixpkgs.nixlore.dev>
-References: <24872@nixpkgs.nixlore.dev>
+Subject: Re: zsh option 'interactiveShellInit' not respecting set value
+Date: Wed, 19 Apr 2017 07:49:33 +0000
+Message-ID: <24963.c295146125@nixpkgs.nixlore.dev>
+In-Reply-To: <24963@nixpkgs.nixlore.dev>
+References: <24963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24872#issuecomment-295145747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24963#issuecomment-295146125
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, forgot about that. Thanks.
+What does your omz config look like?
