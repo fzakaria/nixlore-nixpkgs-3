@@ -1,78 +1,21 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doit: init at 0.30.3
-Date: Wed, 19 Apr 2017 19:19:31 +0000
-Message-ID: <25029.patch.70a5b53a2713@nixpkgs.nixlore.dev>
-In-Reply-To: <25029@nixpkgs.nixlore.dev>
-References: <25029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broadcom-sta: fix linux-4.8 patch sha
+Date: Wed, 19 Apr 2017 19:37:49 +0000
+Message-ID: <24969.c295406678@nixpkgs.nixlore.dev>
+In-Reply-To: <24969@nixpkgs.nixlore.dev>
+References: <24969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25029/commits/70a5b53a2713341e20bf33319f736ebfaf57a19d
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24969#issuecomment-295406678
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-doit is a task management & automation tool.
----
- .../tools/build-managers/doit/default.nix     | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/tools/build-managers/doit/default.nix
+I'm seeing this as well:
 
-diff --git a/pkgs/development/tools/build-managers/doit/default.nix b/pkgs/development/tools/build-managers/doit/default.nix
-new file mode 100644
-index 000000000000..61f6a402cab7
---- /dev/null
-+++ b/pkgs/development/tools/build-managers/doit/default.nix
-@@ -0,0 +1,38 @@
-+{ stdenv, fetchurl, python3Packages }:
-+
-+let
-+
-+  name = "doit";
-+  version = "0.30.3";
-+
-+in python3Packages.buildPythonApplication {
-+  name = "${name}-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://pypi/d/${name}/${name}-${version}.tar.gz";
-+    sha256 = "1fcsslc3mc4bszq5xdqbxv37720s1s31d6pbfwc2iyxk1x2wi219";
-+  };
-+
-+  buildInputs = with python3Packages; [ mock pytest ];
-+
-+  propagatedBuildInputs = with python3Packages; [ cloudpickle pyinotify ];
-+
-+  # Tests fail due to mysterious gdbm.open() resource temporarily
-+  # unavailable errors.
-+  doCheck = false;
-+  checkPhase = "py.test";
-+
-+  meta = {
-+    homepage = "http://pydoit.org/";
-+    description = "A task management & automation tool";
-+    license = stdenv.lib.licenses.mit;
-+    longDescription = ''
-+      doit is a modern open-source build-tool written in python
-+      designed to be simple to use and flexible to deal with complex
-+      work-flows. It is specially suitable for building and managing
-+      custom work-flows where there is no out-of-the-box solution
-+      available.
-+    '';
-+    platforms = stdenv.lib.platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 690ca4c0bd43..f5f79b12bcb4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6543,6 +6543,8 @@ with pkgs;
- 
-   doctl = callPackage ../development/tools/doctl { };
- 
-+  doit = callPackage ../development/tools/build-managers/doit { };
-+
-   dot2tex = pythonPackages.dot2tex;
- 
-   doxygen = callPackage ../development/tools/documentation/doxygen {
+```
+trying https://git.archlinux.org/svntogit/community.git/plain/trunk/004-linux48.patch?h=packages/broadcom-wl-dkms&id=8c6d80fc77eb20cbb4fd0eca71fa8a03b9447c3f
+output path ‘/nix/store/i8cnagilc4sh06vaw3bsj2lyyrpvs3ia-linux-4.8.patch’ has sha256 hash ‘1g1gazxx67kxyw242cli6bf62il7ikzmf0w6v14k44j6b4bihcax’ when ‘0b963540gaj06q6ynfg47z8k5y3k2503yahbwawclfq4cxhl472a’ was expected
+cannot build derivation ‘/nix/store/3azw7nv7s0rhfml2wlimgy7idc8filw1-broadcom-sta-6.30.223.271-4.9.23.drv’: 1 dependencies couldn't be built
+```
