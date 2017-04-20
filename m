@@ -1,34 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] util-linux: fix path to umount in eject
-Date: Thu, 20 Apr 2017 07:47:30 +0000
-Message-ID: <25056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] util-linux: fix path to umount in eject
+Date: Thu, 20 Apr 2017 07:47:31 +0000
+Message-ID: <25056.patch.7e34a9c397b8@nixpkgs.nixlore.dev>
+In-Reply-To: <25056@nixpkgs.nixlore.dev>
+References: <25056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25056/commits/7e34a9c397b8950aeaedb1a11ae76536a979bc5f
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#24456 
-
-###### Things done
-
-I have **not** tested this change because it causes a huge amount of rebuilds for me.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/25056
-base-commit: 8b09dea578428285c7d71b039d1e12ab340d514c
+ pkgs/os-specific/linux/util-linux/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
+index 872a1897457c..9126a1cdec3d 100644
+--- a/pkgs/os-specific/linux/util-linux/default.nix
++++ b/pkgs/os-specific/linux/util-linux/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+   postPatch = ''
+     substituteInPlace include/pathnames.h \
+       --replace "/bin/login" "${shadow}/bin/login"
++    substituteInPlace sys-utils/eject.c \
++      --replace "/bin/umount" "$out/bin/umount"
+   '';
+ 
+   crossAttrs = {
