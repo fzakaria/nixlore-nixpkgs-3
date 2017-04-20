@@ -1,33 +1,17 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] release-cross: Add more packages to Darwin ARM tests
-Date: Thu, 20 Apr 2017 00:51:01 +0000
-Message-ID: <25047.patch.e5574dd8ca91@nixpkgs.nixlore.dev>
-In-Reply-To: <25047@nixpkgs.nixlore.dev>
-References: <25047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Cross compilation changes, with enphasis on (haskell) GHC HEAD
+Date: Thu, 20 Apr 2017 00:52:12 +0000
+Message-ID: <24983.c295518703@nixpkgs.nixlore.dev>
+In-Reply-To: <24983@nixpkgs.nixlore.dev>
+References: <24983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047/commits/e5574dd8ca9173177fbfea1ef29667a0086d325d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24983#issuecomment-295518703
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/release-cross.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@elitak indeed it is too big -- I mean this more to be a progress log as I rebase than something to actually merge. 
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 94c1e6c7ad2e..a2321a954f44 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -45,6 +45,10 @@ let
- 
-   darwinCommon = {
-     buildPackages.binutils = darwin;
-+    gmp = darwin;
-+    ncurses = darwin;
-+    libiconv = darwin;
-+    libffi = darwin;
-   };
- 
- in
+https://github.com/NixOS/nixpkgs/pull/25047 is my first attempt to break off a bit and clean it up. Do you think that is small enough?
