@@ -1,40 +1,31 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/33] vte: supports darwin
-Date: Thu, 20 Apr 2017 21:48:02 +0000
-Message-ID: <25066.patch.6d9ca46317f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/33] extra-cmake-modules: supports darwin
+Date: Thu, 20 Apr 2017 21:48:03 +0000
+Message-ID: <25066.patch.9f4f4f006b45@nixpkgs.nixlore.dev>
 In-Reply-To: <25066@nixpkgs.nixlore.dev>
 References: <25066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/6d9ca46317f2026b0a2dc3d4006fb3efb18352e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/9f4f4f006b45116bddf5e82fde46d183640db381
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.22/core/vte/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../libraries/kde-frameworks/extra-cmake-modules/default.nix    | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/core/vte/default.nix b/pkgs/desktops/gnome-3/3.22/core/vte/default.nix
-index 50aef658713a..3181348d843c 100644
---- a/pkgs/desktops/gnome-3/3.22/core/vte/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/core/vte/default.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
+index b2e3a371e965..f8a774b68555 100644
+--- a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
+@@ -12,7 +12,7 @@ kdeFramework {
+   setupHook = ./setup-hook.sh;
  
-   preConfigure = "patchShebangs .";
- 
--  configureFlags = [ "--enable-introspection" ];
-+  configureFlags = [ "--enable-introspection" "--disable-Bsymbolic" ];
- 
-   enableParallelBuilding = true;
- 
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
-     '';
-     license = licenses.lgpl2;
-     maintainers = with maintainers; [ astsmtl antono lethalman ];
--    platforms = platforms.linux;
+   meta = with lib; {
+-    platforms = lib.platforms.linux;
 +    platforms = platforms.linux ++ platforms.darwin;
-   };
- }
- 
+     homepage = "http://www.kde.org";
+     license = licenses.bsd2;
+     maintainers = [ maintainers.ttuegel ];
