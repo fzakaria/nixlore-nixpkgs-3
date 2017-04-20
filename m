@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdiff3: fix with git mergetool
-Date: Thu, 20 Apr 2017 13:39:19 +0000
-Message-ID: <25059.c295741825@nixpkgs.nixlore.dev>
-In-Reply-To: <25059@nixpkgs.nixlore.dev>
-References: <25059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: fix path to umount in eject
+Date: Thu, 20 Apr 2017 14:40:30 +0000
+Message-ID: <25056.c295761980@nixpkgs.nixlore.dev>
+In-Reply-To: <25056@nixpkgs.nixlore.dev>
+References: <25056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25059#issuecomment-295741825
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25056#issuecomment-295761980
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only used kdiff3 for diffing - never to actually merge anything so thanks for spotting and fixing this! 👍
+Can you repoint this at staging if it's a mass rebuild?
