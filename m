@@ -1,55 +1,34 @@
-From: "sid-kap" <sid-kap@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Error in texlive-combined-2016
-Date: Thu, 20 Apr 2017 15:21:45 +0000
-Message-ID: <25061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imager (r-modules): add pkgs.x11, unmark imager/ForestTools as broken
+Date: Thu, 20 Apr 2017 18:19:53 +0000
+Message-ID: <25062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25061
-X-GitHub-Login: sid-kap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25062
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I try to build `pkgs.texlive.combined.scheme-medium`, I get the following output:
-```
-nix-build
-these derivations will be built:
-  /nix/store/c52c73h9g3yqyhglvyafch6llzykzgc4-texlive-dvisvgm.bin-2016.drv
-  /nix/store/pf8423inffania0nbzbl85x5ih9i8a84-texlive-dvipng.bin-2016.drv
-  /nix/store/syly1fzgpas0lmbjrilkldcxnsb383p1-texlive-bibtex-x.bin-2016.drv
-  /nix/store/4mdkzj7x413siq784bswzwx3j6w6pj2v-texlive-combined-2016.drv
-  /nix/store/zxcwf0v8sssyq5g4pjkpmgssb98xnmkx-texlive-xindy.bin-2016.drv
-  /nix/store/1k52a1ss0sli1vfazw3slav1si90k61n-texlive-combined-medium-2016.drv
-building path(s) ‘/nix/store/9c2dd12b1n3v85va6f8qvzkz7ll5s24a-texlive-bibtex-x.bin-2016’
-building path(s) ‘/nix/store/s8c6r2idiiq2m76ijkghxiqkp61442bv-texlive-dvipng.bin-2016’
-building path(s) ‘/nix/store/k9f8syh1gkyf6r2h5p969xp9rb8yr7ly-texlive-dvisvgm.bin-2016’
-building path(s) ‘/nix/store/wvh0wn30a54aa204xh0nspnxk3lv824a-texlive-combined-2016’
-unpacking sources
-unpacking source archive /nix/store/w0iflrjsl6ssqi4d4ml9jvnyyacwb62c-texlive-20160523b-source.tar.xz
-unpacking sources
-unpacking source archive /nix/store/w0iflrjsl6ssqi4d4ml9jvnyyacwb62c-texlive-20160523b-source.tar.xz
-created 22 symlinks in user environment
-unpacking sources
-unpacking source archive /nix/store/w0iflrjsl6ssqi4d4ml9jvnyyacwb62c-texlive-20160523b-source.tar.xz
-rm: cannot remove 'texlinks.sh': No such file or directory
-Hmm...  Looks like a unified diff to me...
-patching file texlinks.sh
-Using Plan A...
-Hunk #1 FAILED at 157.
-patch: **** Can't reopen file texlinks.sh : No such file or directory
-builder for ‘/nix/store/4mdkzj7x413siq784bswzwx3j6w6pj2v-texlive-combined-2016.drv’ failed with exit code 1
-cannot build derivation ‘/nix/store/zxcwf0v8sssyq5g4pjkpmgssb98xnmkx-texlive-xindy.bin-2016.drv’: 1 dependencies couldn't be built
-cannot build derivation ‘/nix/store/1k52a1ss0sli1vfazw3slav1si90k61n-texlive-combined-medium-2016.drv’: 1 dependencies couldn't be built
-error: build of ‘/nix/store/1k52a1ss0sli1vfazw3slav1si90k61n-texlive-combined-medium-2016.drv’ failed
-```# steps to reproduce
-Create a file called `default.nix` containing the following:
-```
-let 
-  pkgs = import <nixpkgs> {};
-in
-  pkgs.texlive.combined.scheme-medium
-```
-and then run `nix-build`.
+###### Motivation for this change
+The R module `imager` is broken (the build complains of missing X11), and this change addresses that issue to allow the module to build. In the process, the R module `ForestTools` (which was marked as broken due to depending on `imager`) also now builds, so both were removed from `brokenPackages`.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25061
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25062
+base-commit: 8402585c398a5b0fabb9ce0cbf2bc2a7fc2984d9
