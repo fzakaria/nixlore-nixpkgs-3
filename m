@@ -1,31 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/33] qwt: supports darwin
-Date: Thu, 20 Apr 2017 21:48:26 +0000
-Message-ID: <25066.patch.bd33551e06e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/33] tesseract: supports darwin
+Date: Thu, 20 Apr 2017 21:48:27 +0000
+Message-ID: <25066.patch.f1346f58543c@nixpkgs.nixlore.dev>
 In-Reply-To: <25066@nixpkgs.nixlore.dev>
 References: <25066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/bd33551e06e68f05eb85dfc10fb620e1c1bf0f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/f1346f58543c87d6e1fe2f0d942cd1a3552a2ac6
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/qwt/6_qt4.nix | 2 +-
+ pkgs/applications/graphics/tesseract/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/qwt/6_qt4.nix b/pkgs/development/libraries/qwt/6_qt4.nix
-index 7774ab7df9ec..0315ae72709e 100644
---- a/pkgs/development/libraries/qwt/6_qt4.nix
-+++ b/pkgs/development/libraries/qwt/6_qt4.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-     homepage = http://qwt.sourceforge.net/;
-     # LGPL 2.1 plus a few exceptions (more liberal)
-     license = stdenv.lib.licenses.qwt;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = [ maintainers.bjornfor ];
-     branch = "6";
+diff --git a/pkgs/applications/graphics/tesseract/default.nix b/pkgs/applications/graphics/tesseract/default.nix
+index 14335a4c2a9d..a5643da8c3a8 100644
+--- a/pkgs/applications/graphics/tesseract/default.nix
++++ b/pkgs/applications/graphics/tesseract/default.nix
+@@ -58,6 +58,6 @@ stdenv.mkDerivation rec {
+     homepage = http://code.google.com/p/tesseract-ocr/;
+     license = stdenv.lib.licenses.asl20;
+     maintainers = with stdenv.lib.maintainers; [viric];
+-    platforms = with stdenv.lib.platforms; linux;
++    platforms = with stdenv.lib.platforms; linux ++ darwin;
    };
+ }
