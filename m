@@ -1,15 +1,17 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "alecmev" <alecmev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The URL mentioned in default.nix when Nix is too old is broken
-Date: Sat, 15 Apr 2017 01:01:09 +0000
-Message-ID: <15344.c294262492@nixpkgs.nixlore.dev>
-In-Reply-To: <15344@nixpkgs.nixlore.dev>
-References: <15344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/xserver: Changed xrandrHeads to support corresponding monitor section configuration in Xorg
+Date: Thu, 20 Apr 2017 20:44:39 +0000
+Message-ID: <15353.c295903788@nixpkgs.nixlore.dev>
+In-Reply-To: <15353@nixpkgs.nixlore.dev>
+References: <15353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15344#issuecomment-294262492
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15353#issuecomment-295903788
+X-GitHub-Login: alecmev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be closed? also for issue #23013.
+I think comment edits don't trigger mention alerts.
+
+@domenkozar Can you take a look look at @CMCDragonkai's question, please?
