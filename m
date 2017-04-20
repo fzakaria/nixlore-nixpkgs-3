@@ -1,15 +1,15 @@
-From: "seanparsons" <seanparsons@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrong hash of linux-4.8.patch
-Date: Wed, 19 Apr 2017 19:32:37 +0000
-Message-ID: <20409.c295404603@nixpkgs.nixlore.dev>
-In-Reply-To: <20409@nixpkgs.nixlore.dev>
-References: <20409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dobi: init at 0.8
+Date: Thu, 20 Apr 2017 09:26:56 +0000
+Message-ID: <20124.closed.1492680416@nixpkgs.nixlore.dev>
+In-Reply-To: <20124@nixpkgs.nixlore.dev>
+References: <20124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20409#issuecomment-295404603
-X-GitHub-Login: seanparsons
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20124
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus I've just had this after doing a `nixos-rebuild switch` on 17.03...
+Closed without merging.
