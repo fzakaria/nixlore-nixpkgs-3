@@ -1,28 +1,35 @@
-From: "tsaeger" <tsaeger@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: trivial spelling fixes
-Date: Thu, 20 Apr 2017 00:26:16 +0000
-Message-ID: <25031.c295509007@nixpkgs.nixlore.dev>
-In-Reply-To: <25031@nixpkgs.nixlore.dev>
-References: <25031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tint2: 0.12.12 -> 0.14.1
+Date: Thu, 20 Apr 2017 00:44:05 +0000
+Message-ID: <25046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25031#issuecomment-295509007
-X-GitHub-Login: tsaeger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25046
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok I will fix the iff's
+###### Motivation for this change
 
-On Apr 19, 2017 5:28 PM, "Joachim F." <notifications@github.com> wrote:
+Update to version 0.14.1
 
-Having scanned it briefly, looks okay to me apart from the iff -> if
-change, which is incorrect.
+[Changes](https://gitlab.com/o9000/tint2/blob/0.14.1/ChangeLog)
 
-—
-You are receiving this because you were mentioned.
-Reply to this email directly, view it on GitHub
-<https://github.com/NixOS/nixpkgs/pull/25031#issuecomment-295473360>, or mute
-the thread
-<https://github.com/notifications/unsubscribe-auth/AAbykbzQ7Zt-n_CXFBPakaRamNEx5SoZks5rxoqkgaJpZM4NCMRB>
-.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25046
+base-commit: e662e035f9ed4d125c7534bc65e01fc73a0b0f62
