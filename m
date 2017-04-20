@@ -1,40 +1,54 @@
-From: "Tomas Hlavaty" <tom@logand.com>
+From: "lambdax-x" <lambdax-x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] cmucl: 21a -> 21b
-Date: Thu, 20 Apr 2017 22:02:22 +0000
-Message-ID: <25067.patch.8162ee9b60e1@nixpkgs.nixlore.dev>
-In-Reply-To: <25067@nixpkgs.nixlore.dev>
-References: <25067@nixpkgs.nixlore.dev>
+Subject: login manager (slim, lightdm) does not start the window manager
+Date: Thu, 20 Apr 2017 22:05:01 +0000
+Message-ID: <25068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25067/commits/8162ee9b60e1d070d4d1922d31142a70bbddd123
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25068
+X-GitHub-Login: lambdax-x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/cmucl/binary.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/compilers/cmucl/binary.nix b/pkgs/development/compilers/cmucl/binary.nix
-index 63290735f414..2833c5378c1d 100644
---- a/pkgs/development/compilers/cmucl/binary.nix
-+++ b/pkgs/development/compilers/cmucl/binary.nix
-@@ -2,7 +2,7 @@
- 
- let
-   inherit (stdenv) system;
--  version = "21a";
-+  version = "21b";
-   downloadUrl = arch:
-     "http://common-lisp.net/project/cmucl/downloads/release/" +
-     "${version}/cmucl-${version}-${arch}.tar.bz2";
-@@ -13,7 +13,7 @@ let
-   dist =
-     if system == "i686-linux" then fetchDist {
-         arch = "x86-linux";
--        sha256 = "0w8dcaiasfd4fbj340zaf6wcjfgc4wzkvr24gbxa5rr3aw10rl02";
-+        sha256 = "13k3b5ygnbsq6n2i3r5i4ljw3r1qlskn2p5f4x9hrx6vfvbb3k7a";
-       }
-     else throw "Unsupported platform for cmucl.";
- in
+Login from slim or lightdm won't start the window manager since the last upgrade on my system. The session is instantly closed and throws me back to the login manager.
+
+Apparently lightdm does not find xmonad (from journalctl):
+
+```
+Apr 20 23:46:13 shannon systemd[1]: Started User Manager for UID 1000.
+Apr 20 23:46:14 shannon xsession[1269]: /nix/store/yr6xa4hrmai4n85sg1mbjjd4r540hw68-xsession: Window manager 'xmonad'' not found.
+Apr 20 23:46:14 shannon xsession[1269]: /nix/store/yr6xa4hrmai4n85sg1mbjjd4r540hw68-xsession: Desktop manager '/nix/store/yr6xa4hrmai4n85sg1mbjjd4r540hw68-xsession 'none' not found.
+Apr 20 23:46:14 shannon lightdm[1118]: pam_unix(lightdm:session): session closed for user * 
+Apr 20 23:46:14 shannon lightdm[858]: g_object_unref: assertion 'G_IS_OBJECT (object)' failed
+Apr 20 23:46:14 shannon lightdm[1327]: pam_unix(lightdm-greeter:session): session opened for user lightdm by (uid=0)
+Apr 20 23:46:14 shannon systemd[1]: Created slice User Slice of lightdm.
+```
+
+Here is the configuration I use:
+
+```
+services.xserver = {
+  enable = true;
+  synaptics.enable = false;
+  displayManager.lightdm.enable = true;
+  desktopManager.xterm.enable = false;
+  windowManager.xmonad.enable = true;
+  windowManager.xmonad.enableContribAndExtras = true;
+};
+```
+
+### Steps to reproduce
+
+- login via slim or lightdm
+- get kicked
+
+## Technical details
+
+* System: NixOS: 17.03.1016.c558d093ab (Gorilla)
+* Nix version: 1.11.8
+* Nixpkgs version: 17.03.1016.c558d093ab
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25068
