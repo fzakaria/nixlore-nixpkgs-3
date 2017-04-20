@@ -1,36 +1,38 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] libpst: 0.6.68 -> 0.6.70
-Date: Thu, 20 Apr 2017 22:02:19 +0000
-Message-ID: <25067.patch.c2306a2ff407@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] mlt: 6.2.0 -> 6.4.1
+Date: Thu, 20 Apr 2017 22:02:20 +0000
+Message-ID: <25067.patch.2b4ad8d34e4c@nixpkgs.nixlore.dev>
 In-Reply-To: <25067@nixpkgs.nixlore.dev>
 References: <25067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25067/commits/c2306a2ff4075dd44b85c3d91ae8200e2d95afab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25067/commits/2b4ad8d34e4c96675e637c2a29b48e02435fb145
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpst/default.nix | 4 ++--
+ pkgs/development/libraries/mlt/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpst/default.nix b/pkgs/development/libraries/libpst/default.nix
-index 0a7eb618b184..9eb3d345ecb7 100644
---- a/pkgs/development/libraries/libpst/default.nix
-+++ b/pkgs/development/libraries/libpst/default.nix
-@@ -2,11 +2,11 @@
-   pkgconfig, bzip2, xmlto, gettext, imagemagick, doxygen }:
+diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
+index a28936fee491..15a62f264148 100644
+--- a/pkgs/development/libraries/mlt/default.nix
++++ b/pkgs/development/libraries/mlt/default.nix
+@@ -6,13 +6,13 @@
  
  stdenv.mkDerivation rec {
--  name = "libpst-0.6.68";
-+  name = "libpst-0.6.70";
+   name = "mlt-${version}";
+-  version = "6.2.0";
++  version = "6.4.1";
  
-   src = fetchurl {
-       url = "http://www.five-ten-sg.com/libpst/packages/${name}.tar.gz";
--      sha256 = "06mcaga36i65n1ifr5pw6ghcb1cjfqwrmm1xmaw1sckqf2iqx2by";
-+      sha256 = "1m378vxh1sf9ry8k11x773xpy5f6cab5gkzqglz0jp9hc431r60r";
-     };
+   src = fetchFromGitHub {
+     owner = "mltframework";
+     repo = "mlt";
+     rev = "v${version}";
+-    sha256 = "17jwz1lf9ilaxvgvhg7z86dhcsk95m4wlszy4gn7wab2ns5zhdm7";
++    sha256 = "0k9vj21n6qxdjd0vvj22cwi35igajjzh5fbjza766izdbijv2i2w";
+   };
  
-   buildInputs = [ autoreconfHook boost python2 libgsf pkgconfig bzip2
+   buildInputs = [
