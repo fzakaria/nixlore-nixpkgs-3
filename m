@@ -1,46 +1,30 @@
 From: "Matthew Bauer" <mjbauer95@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/33] desktop-file-utils: support darwin
-Date: Thu, 20 Apr 2017 21:48:15 +0000
-Message-ID: <25066.patch.bd07af92ec8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/33] icoutils: already supports darwin
+Date: Thu, 20 Apr 2017 21:48:16 +0000
+Message-ID: <25066.patch.fe9b9e7f3899@nixpkgs.nixlore.dev>
 In-Reply-To: <25066@nixpkgs.nixlore.dev>
 References: <25066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/bd07af92ec8ce30a7b99cfa8e91a6ba8e01dad93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/fe9b9e7f38999ca219ad9e6b4cf6447320ec9b70
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/desktop-file-utils/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/graphics/icoutils/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/misc/desktop-file-utils/default.nix b/pkgs/tools/misc/desktop-file-utils/default.nix
-index 7c84d913157c..039ec27947af 100644
---- a/pkgs/tools/misc/desktop-file-utils/default.nix
-+++ b/pkgs/tools/misc/desktop-file-utils/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, pkgconfig, glib }:
-+{ stdenv, fetchurl, pkgconfig, glib, libintlOrEmpty }:
-+
-+with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "desktop-file-utils-0.22";
-@@ -8,11 +10,13 @@ stdenv.mkDerivation rec {
-     sha256 = "1ianvr2a69yjv4rpyv30w7yjsmnsb23crrka5ndqxycj4rkk4dc4";
-   };
- 
--  buildInputs = [ pkgconfig glib ];
-+  buildInputs = [ pkgconfig glib libintlOrEmpty ];
-+
-+  NIX_LDFLAGS = optionalString stdenv.isDarwin "-lintl";
- 
-   meta = {
-     homepage = http://www.freedesktop.org/wiki/Software/desktop-file-utils;
-     description = "Command line utilities for working with .desktop files";
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
+diff --git a/pkgs/tools/graphics/icoutils/default.nix b/pkgs/tools/graphics/icoutils/default.nix
+index 8b26f4ce3c83..720af4622c78 100644
+--- a/pkgs/tools/graphics/icoutils/default.nix
++++ b/pkgs/tools/graphics/icoutils/default.nix
+@@ -27,6 +27,6 @@ stdenv.mkDerivation rec {
+     homepage = http://www.nongnu.org/icoutils/;
+     description = "Set of programs to deal with Microsoft Windows(R) icon and cursor files";
+     license = stdenv.lib.licenses.gpl3Plus;
+-    platforms = with stdenv.lib.platforms; linux;
++    platforms = with stdenv.lib.platforms; linux ++ darwin;
    };
  }
