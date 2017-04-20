@@ -1,15 +1,15 @@
 From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala: 2.11.10 -> 2.11.11
-Date: Thu, 20 Apr 2017 21:15:59 +0000
-Message-ID: <25051.merged.1492722959@nixpkgs.nixlore.dev>
-In-Reply-To: <25051@nixpkgs.nixlore.dev>
-References: <25051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjdk: 8u121-13 -> 8u131-11
+Date: Thu, 20 Apr 2017 21:16:15 +0000
+Message-ID: <25049.merged.1492722975@nixpkgs.nixlore.dev>
+In-Reply-To: <25049@nixpkgs.nixlore.dev>
+References: <25049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25049
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b3907d15375de21813ea8a1eade6cf92aad2e0d.
+Merged into master as 75b4bec6fb2b85be299d9bf246ebcdcad843e079.
