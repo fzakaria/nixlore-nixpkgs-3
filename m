@@ -1,34 +1,36 @@
 From: "Tomas Hlavaty" <tom@logand.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] sbclBootstrap.aarch64-linux: init at 1.3.16
-Date: Thu, 20 Apr 2017 22:02:17 +0000
-Message-ID: <25067.patch.053edc068935@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] stunnel: 5.39 -> 5.41
+Date: Thu, 20 Apr 2017 22:02:18 +0000
+Message-ID: <25067.patch.6878d0661bec@nixpkgs.nixlore.dev>
 In-Reply-To: <25067@nixpkgs.nixlore.dev>
 References: <25067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25067/commits/053edc0689357d03a6d51ea2f468eee8205370f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25067/commits/6878d0661becfbf62b5746bac5ca4ca3d582559e
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/sbcl/bootstrap.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/networking/stunnel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/sbcl/bootstrap.nix b/pkgs/development/compilers/sbcl/bootstrap.nix
-index 04eda583f282..1fe2bb90ad92 100644
---- a/pkgs/development/compilers/sbcl/bootstrap.nix
-+++ b/pkgs/development/compilers/sbcl/bootstrap.nix
-@@ -17,6 +17,11 @@ let
-       system = "x86-linux";
-       sha256 = "07f3bz4br280qvn85i088vpzj9wcz8wmwrf665ypqx181pz2ai3j";
-     };
-+    aarch64-linux = rec {
-+      version = "1.3.16";
-+      system = "arm64-linux";
-+      sha256 = "0q1brz9c49xgdljzfx8rpxxnlwhadxkcy5kg0mcd9wnxygind1cl";
-+    };
-     armv7l-linux = rec {
-       version = "1.2.14";
-       system = "armhf-linux";
+diff --git a/pkgs/tools/networking/stunnel/default.nix b/pkgs/tools/networking/stunnel/default.nix
+index cf930769b861..fbebba21dbd6 100644
+--- a/pkgs/tools/networking/stunnel/default.nix
++++ b/pkgs/tools/networking/stunnel/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name    = "stunnel-${version}";
+-  version = "5.39";
++  version = "5.41";
+ 
+   src = fetchurl {
+     url    = "http://www.stunnel.org/downloads/${name}.tar.gz";
+-    sha256 = "1vjdn32iw11zqsygwxbjmqgs4644dk3ql1h8ap890ls6a1x0i318";
++    sha256 = "13qld0b8w2yfs2kfwnqvhcg98warh8hcyk13rjxdwv8zxqhn6p7h";
+   };
+ 
+   buildInputs = [ openssl ];
