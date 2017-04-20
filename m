@@ -1,42 +1,35 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/33] libgtop: supports darwin
-Date: Thu, 20 Apr 2017 21:48:31 +0000
-Message-ID: <25066.patch.2060f5b1fc28@nixpkgs.nixlore.dev>
-In-Reply-To: <25066@nixpkgs.nixlore.dev>
-References: <25066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] update sbcl and stunnel and more
+Date: Thu, 20 Apr 2017 22:02:13 +0000
+Message-ID: <25067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066/commits/2060f5b1fc2897e4fe2c48f9da3048865f5764c6
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25067
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libgtop/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libgtop/default.nix b/pkgs/development/libraries/libgtop/default.nix
-index ee4f9401bbb7..de72072e48be 100644
---- a/pkgs/development/libraries/libgtop/default.nix
-+++ b/pkgs/development/libraries/libgtop/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, glib, pkgconfig, perl, intltool, gobjectIntrospection }:
-+{ stdenv, fetchurl, glib, pkgconfig, perl, intltool, gobjectIntrospection, libintlOrEmpty }:
- stdenv.mkDerivation rec {
-   name = "libgtop-${version}";
-   major = "2.34";
-@@ -10,9 +10,12 @@ stdenv.mkDerivation rec {
-   };
- 
-   propagatedBuildInputs = [ glib ];
-+  buildInputs = libintlOrEmpty;
-   nativeBuildInputs = [ pkgconfig perl intltool gobjectIntrospection ];
- 
-+  NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isDarwin "-lintl";
-+
-   meta = {
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = with stdenv.lib.platforms; linux ++ darwin;
-   };
- }
+updated sbcl and stunnel and more
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25067
+base-commit: 75b4bec6fb2b85be299d9bf246ebcdcad843e079
