@@ -1,15 +1,17 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildRustPackage is not very nix-ish
-Date: Wed, 19 Apr 2017 05:03:17 +0000
-Message-ID: <11144.c295092942@nixpkgs.nixlore.dev>
-In-Reply-To: <11144@nixpkgs.nixlore.dev>
-References: <11144@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Swift
+Date: Thu, 20 Apr 2017 22:06:36 +0000
+Message-ID: <11463.c295936626@nixpkgs.nixlore.dev>
+In-Reply-To: <11463@nixpkgs.nixlore.dev>
+References: <11463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11144#issuecomment-295092942
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11463#issuecomment-295936626
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the relevant nixpkgs issue ticket: #24991.
+Can we close this one? @dtzWill @jb55
+
+At some point I want to get Swift working on OS X but for now I think we can at least close this issue.
