@@ -1,31 +1,49 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] gmp 6: Fix for darwin cross
-Date: Thu, 20 Apr 2017 00:50:58 +0000
-Message-ID: <25047.patch.3bc4042dfb16@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] ncurses: Fix for darwin cross
+Date: Thu, 20 Apr 2017 00:50:59 +0000
+Message-ID: <25047.patch.473d1a43e41f@nixpkgs.nixlore.dev>
 In-Reply-To: <25047@nixpkgs.nixlore.dev>
 References: <25047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047/commits/3bc4042dfb16445d0078a4d961b083b0bbd90ff5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047/commits/473d1a43e41f8e89d85ee6e68800a1dcbc5f8af4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gmp/6.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/ncurses/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gmp/6.x.nix b/pkgs/development/libraries/gmp/6.x.nix
-index 92dd602fc4d8..016cc0ef7c2c 100644
---- a/pkgs/development/libraries/gmp/6.x.nix
-+++ b/pkgs/development/libraries/gmp/6.x.nix
-@@ -22,6 +22,8 @@ let self = stdenv.mkDerivation rec {
-   nativeBuildInputs = [ m4 ]
-     ++ stdenv.lib.optional (buildPlatform != hostPlatform) buildPackages.stdenv.cc;
+diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+index e6db7af6ee2d..91ca0abfdebe 100644
+--- a/pkgs/development/libraries/ncurses/default.nix
++++ b/pkgs/development/libraries/ncurses/default.nix
+@@ -14,6 +14,7 @@ let
+   sha256 = if abiVersion == "5"
+     then "0fsn7xis81za62afan0vvm38bvgzg5wfmv1m86flqcj0nj7jjilh"
+     else "0q3jck7lna77z5r42f13c4xglc7azd19pxfrjrpgp2yf615w4lgm";
++  confusingIosHost = hostPlatform.isDarwin && hostPlatform.isArm64;
+ in
+ stdenv.mkDerivation rec {
+   name = "ncurses-${version}";
+@@ -28,12 +29,17 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "dev" "man" ];
+   setOutputFlags = false; # some aren't supported
  
-+  ${if hostPlatform != buildPlatform then "configurePlatforms" else null} = [];
++  ${if confusingIosHost then "configurePlatforms" else null} = [
++    "build"
++  ];
 +
-   configureFlags =
-     # Build a "fat binary", with routines for several sub-architectures
-     # (x86), except on Solaris where some tests crash with "Memory fault".
+   configureFlags = [
+     "--with-shared"
+     "--without-debug"
+     "--enable-pc-files"
+     "--enable-symlinks"
+-  ] ++ lib.optional unicode "--enable-widec";
++  ] ++ lib.optional unicode "--enable-widec"
++    ++ lib.optional confusingIosHost "--host=arm-apple-darwin";
+ 
+   # Only the C compiler, and explicitly not C++ compiler needs this flag on solaris:
+   CFLAGS = lib.optionalString stdenv.isSunOS "-D_XOPEN_SOURCE_EXTENDED";
