@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "diegs" <diegs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrade mercrial and tortoisehg to 4.1.1
-Date: Thu, 20 Apr 2017 06:34:17 +0000
-Message-ID: <24244.merged.1492670057@nixpkgs.nixlore.dev>
-In-Reply-To: <24244@nixpkgs.nixlore.dev>
-References: <24244@nixpkgs.nixlore.dev>
+Subject: Re: gdm crash on unstable
+Date: Thu, 20 Apr 2017 08:00:07 +0000
+Message-ID: <24172.c295619952@nixpkgs.nixlore.dev>
+In-Reply-To: <24172@nixpkgs.nixlore.dev>
+References: <24172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24244
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24172#issuecomment-295619952
+X-GitHub-Login: diegs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c16f669b9c6db2c614904f6444814cc6b30503c.
+FWIW `systemd.targets."multi-user".conflicts = [ "getty@tty1.service" ]` worked on my laptop with an Intel GPU. Thank you for that fix!
