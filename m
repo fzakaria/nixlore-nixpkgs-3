@@ -1,34 +1,59 @@
-From: "Mesh33" <Mesh33@users.noreply.github.com>
+From: "Unknown" <vincent.turrin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildtorrent: init at 0.8
-Date: Thu, 20 Apr 2017 01:46:02 +0000
-Message-ID: <25053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildtorrent: init at 0.8
+Date: Thu, 20 Apr 2017 01:46:03 +0000
+Message-ID: <25053.patch.2f6667016237@nixpkgs.nixlore.dev>
+In-Reply-To: <25053@nixpkgs.nixlore.dev>
+References: <25053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25053/commits/2f6667016237634a1b84e1af2eb0ec716f80e38c
 X-GitHub-Login: Mesh33
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adding buildtorrent, which is a simple tool to create .torrent files. Even if mktorrent exists, I personally prefer this one.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/buildtorrent/default.nix | 19 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/tools/misc/buildtorrent/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25053
-base-commit: e662e035f9ed4d125c7534bc65e01fc73a0b0f62
+diff --git a/pkgs/tools/misc/buildtorrent/default.nix b/pkgs/tools/misc/buildtorrent/default.nix
+new file mode 100644
+index 000000000000..064c836f843e
+--- /dev/null
++++ b/pkgs/tools/misc/buildtorrent/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchurl }:
++
++let version = "0.8"; in
++
++stdenv.mkDerivation rec {
++	name = "buildtorrent";
++
++	src = fetchurl {
++		url = "http://mathr.co.uk/blog/code/${name}-${version}.tar.gz";
++		sha256 = "e8e27647bdb38873ac570d46c1a9689a92b01bb67f59089d1cdd08784f7052d0";
++	};
++
++	meta = {
++		description = "A simple commandline torrent creator";
++		homepage = http://mathr.co.uk/blog/torrent.html;
++		license = stdenv.lib.licenses.gpl3Plus;
++		platforms = stdenv.lib.platforms.all;
++	};
++}
+\ No newline at end of file
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 690ca4c0bd43..3e7db8866c0f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -707,6 +707,8 @@ with pkgs;
+ 
+   btrbk = callPackage ../tools/backup/btrbk { };
+ 
++  buildtorrent = callPackage ../tools/misc/buildtorrent { };
++
+   bwm_ng = callPackage ../tools/networking/bwm-ng { };
+ 
+   byobu = callPackage ../tools/misc/byobu {
