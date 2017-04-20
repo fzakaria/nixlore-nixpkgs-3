@@ -1,21 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Upgrade mercrial and tortoisehg to 4.1.1
-Date: Wed, 19 Apr 2017 20:47:55 +0000
-Message-ID: <24244.r33615472@nixpkgs.nixlore.dev>
+Date: Thu, 20 Apr 2017 06:34:17 +0000
+Message-ID: <24244.merged.1492670057@nixpkgs.nixlore.dev>
 In-Reply-To: <24244@nixpkgs.nixlore.dev>
 References: <24244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24244#pullrequestreview-33615472
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24244
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested TortoiseHG, works OK.
-
-ping @FRidh , @grahamc , @7c6f434c
-
-Reviewed-by: danbst <danbst@users.noreply.github.com>
+Merged into master as 9c16f669b9c6db2c614904f6444814cc6b30503c.
