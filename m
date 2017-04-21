@@ -1,21 +1,35 @@
-From: "4levels" <4levels@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
-Date: Fri, 21 Apr 2017 11:30:46 +0000
-Message-ID: <25057.c296167161@nixpkgs.nixlore.dev>
-In-Reply-To: <25057@nixpkgs.nixlore.dev>
-References: <25057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] albert: 0.10.2 -> 0.11.1
+Date: Fri, 21 Apr 2017 11:40:51 +0000
+Message-ID: <25083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-296167161
-X-GitHub-Login: 4levels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25083
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @domenkozar,
+###### Motivation for this change
 
-Exactly what I thought as well! I just found the same line in the same file by searching the NixOps repository..
+Update `albert` to version 0.11.1.
 
-But how to resolve?  It seems like all closures are joined as a string, but how to work around that?
+[Changes](https://albertlauncher.github.io/news/).
 
-Fiew, now I'm diving into Python code as well, more uncharted territories..
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25083
+base-commit: 100919ab5b69cbbb26886421aacc692467c7fec4
