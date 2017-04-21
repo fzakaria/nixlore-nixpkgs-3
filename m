@@ -1,25 +1,43 @@
-From: "4levels" <4levels@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
-Date: Fri, 21 Apr 2017 09:25:37 +0000
-Message-ID: <25057.c296141118@nixpkgs.nixlore.dev>
-In-Reply-To: <25057@nixpkgs.nixlore.dev>
-References: <25057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: Expose interactive shell scripts
+Date: Fri, 21 Apr 2017 09:35:22 +0000
+Message-ID: <25080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-296141118
-X-GitHub-Login: 4levels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25080
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Domen,
+Note that while those scripts have `completion` in their name, they
+are not a completion scripts that should be added to
+`bash-completion.d` and friends.
 
-I'm just from trying this out: I forked the nixpkgs-channels repo, adjusted the file in https://github.com/4levels/nixpkgs-channels/blob/nixos-16.09/nixos/modules/system/activation/top-level.nix#L105
+Explicitly listing `outputsToInstall` is necessary so we can have all
+the goodies (vim-plugin, shell scripts) in our `~/.nix-profile` when
+using `nix-env`. See
+https://github.com/NixOS/nixpkgs/issues/24717#issuecomment-294351473
 
-and used `-I nixpkgs=https://github.com/4levels/nixpkgs-channels/archive/nixos-16.09.tar.gz` but to no avail :-(
+###### Motivation for this change
 
-I'm just running `nix-collect-garbage -d` to try if that has an effect since my local nixops call might be reusing the existing derivations..
 
-I verified the contents of the tar.gz archive and the file inside `nixos/modules/system/activation/top-level.nix` is the correct one (with the passAsFile addition).
+###### Things done
 
-So either I'm still doing something wrong, or the previous derivation is still in use, or the passAsFile command doesn't seem to help
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25080
+base-commit: 100919ab5b69cbbb26886421aacc692467c7fec4
