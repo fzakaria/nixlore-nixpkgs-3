@@ -1,17 +1,15 @@
-From: "phile314" <phile314@users.noreply.github.com>
+From: "alexandergall" <alexandergall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] cloud-init: 0.7.6 -> 0.7.9 + module improvements
-Date: Fri, 21 Apr 2017 11:08:24 +0000
-Message-ID: <23024.c296163333@nixpkgs.nixlore.dev>
+Date: Fri, 21 Apr 2017 13:26:20 +0000
+Message-ID: <23024.c296189977@nixpkgs.nixlore.dev>
 In-Reply-To: <23024@nixpkgs.nixlore.dev>
 References: <23024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024#issuecomment-296163333
-X-GitHub-Login: phile314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024#issuecomment-296189977
+X-GitHub-Login: alexandergall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `growpart` support should now work, but is untested as there is no nixos test case for it and I don't have any other test VMs at hand right now. But I tested that cloud-init itself still works, so it doesn't do any harm.
-
-I think this PR should be merged as-is, the hostname problem can be solved in a separate PR. It's broken with the current cloud-init package in NixOS too anyway, so there is no regression here, only improvements.
+`growpart` runs into at least one of the problems I've fixed in my build rules, i.e. it doesn't find `gnused` in its search path. I also had to fix up the reference to `awk`. And maybe you should check whether `cloud-utils-0.29` has the two patches applied to make it work with `sfdisk` and `partx`.
