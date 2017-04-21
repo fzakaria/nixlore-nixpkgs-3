@@ -1,34 +1,21 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radarr: 0.2.0.535 -> 0.2.0.654
-Date: Fri, 21 Apr 2017 09:53:15 +0000
-Message-ID: <25081@nixpkgs.nixlore.dev>
+Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
+Date: Fri, 21 Apr 2017 09:53:16 +0000
+Message-ID: <25057.c296147989@nixpkgs.nixlore.dev>
+In-Reply-To: <25057@nixpkgs.nixlore.dev>
+References: <25057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25081
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-296147989
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bugfixes: https://github.com/Radarr/Radarr/releases/tag/v0.2.0.654
+Hi @domenkozar,
 
-###### Things done
+even after running nix-collect-garbage -d (it took about 20 minutes to regenerate all direvations) the same error still pops up :-(
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+Am I doing something wrong or is the passAsFile option not the correct one?
 
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25081
-base-commit: 100919ab5b69cbbb26886421aacc692467c7fec4
+Kind regards and thanks again already!
