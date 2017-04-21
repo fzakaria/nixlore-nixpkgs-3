@@ -1,16 +1,15 @@
-From: "techhazard" <techhazard@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos copySystemConfiguration: enable by default
-Date: Mon, 10 Apr 2017 21:22:26 +0000
-Message-ID: <16922.c293083020@nixpkgs.nixlore.dev>
-In-Reply-To: <16922@nixpkgs.nixlore.dev>
-References: <16922@nixpkgs.nixlore.dev>
+Subject: Re: gcc fails to build on OS X
+Date: Fri, 21 Apr 2017 06:33:39 +0000
+Message-ID: <16806.c296092057@nixpkgs.nixlore.dev>
+In-Reply-To: <16806@nixpkgs.nixlore.dev>
+References: <16806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16922#issuecomment-293083020
-X-GitHub-Login: techhazard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16806#issuecomment-296092057
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat fair enough, but it's probably useful for other situations as well.  
-Regardless, lets see if we can find a proper nutcracker for this one. 😄
+We fixed this in recent master I believe.
