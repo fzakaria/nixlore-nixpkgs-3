@@ -1,25 +1,15 @@
-From: "4levels" <4levels@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
-Date: Fri, 21 Apr 2017 09:59:40 +0000
-Message-ID: <25057.c296149345@nixpkgs.nixlore.dev>
-In-Reply-To: <25057@nixpkgs.nixlore.dev>
-References: <25057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: Expose interactive shell scripts
+Date: Fri, 21 Apr 2017 10:16:25 +0000
+Message-ID: <25080.c296153232@nixpkgs.nixlore.dev>
+In-Reply-To: <25080@nixpkgs.nixlore.dev>
+References: <25080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-296149345
-X-GitHub-Login: 4levels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25080#issuecomment-296153232
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @domenkozar ,
-
-I just added 1 single line, in the branch nixos-16.09 as that's the one I'm using..
-
-```
-passAsFile = [ "buildCommand" ];
-```
-
-here: https://github.com/4levels/nixpkgs-channels/blob/nixos-16.09/nixos/modules/system/activation/top-level.nix#L105
-
-Or was I supposed to replace "buildCommand" with something else?  I'm on totally uncharted territory here ;-)
+Don't install them to out but rather to `$bin`. Then this `outputsToInstall` hackery isn't needed.
