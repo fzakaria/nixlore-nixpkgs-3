@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: change default to `python3`
-Date: Tue, 18 Apr 2017 13:10:15 +0000
-Message-ID: <19626.closed.1492521015@nixpkgs.nixlore.dev>
-In-Reply-To: <19626@nixpkgs.nixlore.dev>
-References: <19626@nixpkgs.nixlore.dev>
+Subject: Re: Allow specifying custom "site start" in Emacs
+Date: Fri, 21 Apr 2017 06:40:23 +0000
+Message-ID: <19956.c296093912@nixpkgs.nixlore.dev>
+In-Reply-To: <19956@nixpkgs.nixlore.dev>
+References: <19956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19626
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19956#issuecomment-296093912
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ok this is the issue that caused the reversion: #17853
