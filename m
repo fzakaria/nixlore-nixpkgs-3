@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "alexozer" <alexozer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Fri, 21 Apr 2017 15:27:53 +0000
-Message-ID: <22014.c296222613@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: impure path when trying to build opencv with cuda
+Date: Fri, 21 Apr 2017 22:53:50 +0000
+Message-ID: <21994.c296323294@nixpkgs.nixlore.dev>
+In-Reply-To: <21994@nixpkgs.nixlore.dev>
+References: <21994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-296222613
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21994#issuecomment-296323294
+X-GitHub-Login: alexozer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It certainly works for me, though it certainly stays there for several seconds. Maybe you have a slow(er) card.
+Status? No matter how I run `nix-shell` or modify `shell.nix` opencv always finds libz.so and fails
