@@ -1,32 +1,26 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dino: disable parallel build
-Date: Fri, 21 Apr 2017 14:27:06 +0000
-Message-ID: <25089.patch.95d9b582f1b8@nixpkgs.nixlore.dev>
-In-Reply-To: <25089@nixpkgs.nixlore.dev>
-References: <25089@nixpkgs.nixlore.dev>
+Subject: perl 5.24.1 fails to build on darwin on staging
+Date: Fri, 21 Apr 2017 14:35:20 +0000
+Message-ID: <25090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25089/commits/95d9b582f1b82312c0309452ba819b9dc8fa8330
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25090
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-attempt to fix hydra build: https://hydra.nixos.org/build/51816616/nixlog/1
----
- .../applications/networking/instant-messengers/dino/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-index 750cf504c601..7ea19f35fe7c 100644
---- a/pkgs/applications/networking/instant-messengers/dino/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
-@@ -52,8 +52,6 @@ stdenv.mkDerivation rec {
-     gettext
-   ];
- 
--  enableParallelBuilding = true;
--
-   meta = with stdenv.lib; {
-     description = "Modern Jabber/XMPP Client using GTK+/Vala";
-     homepage = https://github.com/dino/dino;
+Perl fails and therefore also Clang it seems.
+
+Commit https://github.com/NixOS/nixpkgs/commit/f78c0329340172aa0819d7a2fdc36b0a8fbb6d2a
+Hydra log https://nix-cache.s3.amazonaws.com/log/a7bc859lhc4bd0mmswccxzq7b9xc4jzv-perl-5.24.1.drv
+
+cc @Mic92 and @plumps 
+and for Darwin cc @LnL7 @copumpkin 
+
+Issue was also brought up by @vcunat at https://github.com/NixOS/nixpkgs/pull/24832#issuecomment-295133194
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25090
