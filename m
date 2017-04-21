@@ -1,62 +1,65 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "rqcy" <rqcy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Declarative_systemd-nspawn_container_service_(Debian)_fails?= =?utf-8?q?_to_build_with_error:_attribute_=E2=80=98instances=E2=80=99_mis?= =?utf-8?q?sing?=
-Date: Fri, 21 Apr 2017 21:45:35 +0000
-Message-ID: <25097.c296312790@nixpkgs.nixlore.dev>
-In-Reply-To: <25097@nixpkgs.nixlore.dev>
-References: <25097@nixpkgs.nixlore.dev>
+Subject: PATH not set in mksh (or sh) over non-interactive SSH connection
+Date: Fri, 21 Apr 2017 22:13:18 +0000
+Message-ID: <25100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25097#issuecomment-296312790
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25100
+X-GitHub-Login: rqcy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't related to your configuration, that's bug in nspawn module. I have an evaluation fix, sharing it, but note I'm not very familiar with logic behind nspawn (and systemd) module.
-```
-diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
-index f765db2..aa417e8 100644
---- a/nixos/modules/system/boot/systemd-nspawn.nix
-+++ b/nixos/modules/system/boot/systemd-nspawn.nix
-@@ -41,7 +41,7 @@ let
-   ];
+## Issue description
 
-   instanceOptions = {
--    options = {
-+    options = (import ./systemd-unit-options.nix { inherit config lib; }).sharedOptions // {
+I have a user with `shell = "/run/current-system/sw/bin/mksh"` and
+openssh enabled.
 
-       execConfig = mkOption {
-         default = {};
-@@ -82,7 +82,8 @@ let
+I'm not able to execute almost any command with:
 
-   };
+    ssh nixhost command
 
--  instanceToUnit = name: def:
-+  instanceToUnit = name: def:
-+    let base =
-     { text = ''
-       [Exec]
-       ${attrsToSection def.execConfig}
-@@ -92,8 +93,9 @@ let
+e.g.,
 
-       [Network]
-       ${attrsToSection def.networkConfig}
--    '';
--    };
-+      '';
-+    } // def;
-+    in base // { unit = makeUnit name base; };
+    $ ssh nixhost ls
+    mksh: ls: not found
 
- in {
+because PATH env variable does not seem to be set correctly:
 
-@@ -109,7 +111,7 @@ in {
+    $ ssh nixhost 'echo $PATH'
+    /usr/bin:/bin:/usr/sbin:/sbin:/nix/store/wk90g951ybhh67qmbzq6g2y867356rcq-openssh-7.4p1/bin
 
-   config =
-     let
--      units = mapAttrs' (n: v: nameValuePair "${n}.nspawn" (instanceToUnit n v)) cfg.instances;
-+      units = mapAttrs' (n: v: nameValuePair "${n}.nspawn" (instanceToUnit n v)) cfg;
-     in mkIf (cfg != {}) {
+It's particularly problematic for git-fetch:
 
-       environment.etc."systemd/nspawn".source = generateUnits "nspawn" units [] [];
-```
-You may try to apply this patch to your's checkout of nixpkgs
+    $ git fetch me@nixhost:some/repo
+    mksh: git-upload-pack: not found
+    fatal: Could not read from remote repository.
+
+    Please make sure you have the correct access rights
+    and the repository exists.
+
+There's the same issue with `sh`, but `zsh` and `bash` seem to work
+correctly.
+
+### Steps to reproduce
+
+1. Set mksh as the loging shell
+2. Enable openssh
+3. Execute non-interactively a command over ssh: `ssh nixhost ls`
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+      $ nixos-version
+      17.03.1016.c558d093ab (Gorilla)
+
+* Nix version: (run `nix-env --version`)
+
+      $ nix-env --version
+      nix-env (Nix) 1.11.8
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25100
