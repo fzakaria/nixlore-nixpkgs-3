@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] libqmlbind: init at 0.2.0
-Date: Mon, 17 Apr 2017 02:44:20 +0000
-Message-ID: <23547.closed.1492397060@nixpkgs.nixlore.dev>
-In-Reply-To: <23547@nixpkgs.nixlore.dev>
-References: <23547@nixpkgs.nixlore.dev>
+Subject: Re: Is travis broken?
+Date: Fri, 21 Apr 2017 06:05:54 +0000
+Message-ID: <23524.c296084536@nixpkgs.nixlore.dev>
+In-Reply-To: <23524@nixpkgs.nixlore.dev>
+References: <23524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23547
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23524#issuecomment-296084536
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This seems to have improved as much as we can. Ok to close this issue?
