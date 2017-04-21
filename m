@@ -1,15 +1,15 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS 17.03 is broken on ARM
-Date: Fri, 21 Apr 2017 13:29:29 +0000
-Message-ID: <24594.closed.1492781369@nixpkgs.nixlore.dev>
-In-Reply-To: <24594@nixpkgs.nixlore.dev>
-References: <24594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-packages: factor package set construction into new file
+Date: Fri, 21 Apr 2017 14:27:16 +0000
+Message-ID: <24850.closed.1492784836@nixpkgs.nixlore.dev>
+In-Reply-To: <24850@nixpkgs.nixlore.dev>
+References: <24850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24594
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24850
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
