@@ -1,26 +1,15 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kdeapps 17.04
-Date: Fri, 21 Apr 2017 20:52:48 +0000
-Message-ID: <25094.c296302917@nixpkgs.nixlore.dev>
-In-Reply-To: <25094@nixpkgs.nixlore.dev>
-References: <25094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libbsd: fixup on darwin
+Date: Fri, 21 Apr 2017 20:55:09 +0000
+Message-ID: <25069.merged.1492808109@nixpkgs.nixlore.dev>
+In-Reply-To: <25069@nixpkgs.nixlore.dev>
+References: <25069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25094#issuecomment-296302917
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25069
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It compiles but applications fail to start on my system:
-```
-dolphin(6995)/default unknown: This application failed to start because it could not find or load the Qt platform plugin "xcb"
-in "".
-
-Available platform plugins are: wayland-org.kde.kwin.qpa, minimal, offscreen, xcb, vnc.
-
-Reinstalling the application may fix this problem.
-Aborted
-```
-
-The versions on the 17.03 branch did work fine.
+Merged into master as 5238b85207aa46f03f33c3a14a1ff7c219320388.
