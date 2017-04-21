@@ -1,36 +1,41 @@
-From: "James Earl Douglas" <james@earldouglas.com>
+From: "alunduil" <alunduil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.53 -> 2.55
-Date: Fri, 21 Apr 2017 00:39:45 +0000
-Message-ID: <25071.patch.f5eef2c10d8f@nixpkgs.nixlore.dev>
-In-Reply-To: <25071@nixpkgs.nixlore.dev>
-References: <25071@nixpkgs.nixlore.dev>
+Subject: fcron systab not loaded
+Date: Fri, 21 Apr 2017 00:41:42 +0000
+Message-ID: <25072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25071/commits/f5eef2c10d8f4dcc244058abefc79eb3d9a0df13
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25072
+X-GitHub-Login: alunduil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 5a0cb4911e10..548f6feb6c32 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "jenkins-${version}";
--  version = "2.53";
-+  version = "2.55";
- 
-   src = fetchurl {
-     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
--    sha256 = "16lgwgp4n161j4vjwkzzdz4v2d6vv62rrqmcfmb6zalyvp6wpj9r";
-+    sha256 = "1ms3sns87afnbdlww93fhp25pkbxz7z4z0kr4qh94n3njfbw2zp7";
-   };
- 
-   buildCommand = ''
+When using fcron, the systab gets generated from the system cron commands just like any of the other crons but the logic that updates that in fcron appears to have stopped working in 17.03.  Looking in the module I see a commented out line that attempts to do it but when I run it by hand I receive an error about the file not being a regular file.
+
+### Steps to reproduce
+
+1. enable fcron—`services.fcron.enable; services.cron.disable;`
+2. add a system cron entry—`services.cron.systemCronJobs = ...;`
+3. after ensuring fcrontab is started check systab—`fcrontab -l -u systab`
+4. use the systab loading command in the fcron unit to attempt to install systab
+5. receive errors about not being a regular file
+
+```
+[root@elijah:~]# fcrontab -u systab /nix/store/zfcjd0hdl3slayqkghib8p5xnzx7c8c6-systab
+2017-04-20 19:40:50 ERROR open_as_user(): file /nix/store/zfcjd0hdl3slayqkghib8p5xnzx7c8c6-systab is not a regular file: Success
+2017-04-20 19:40:50 ERROR Could not open file /nix/store/zfcjd0hdl3slayqkghib8p5xnzx7c8c6-systab: Success
+2017-04-20 19:40:50 ERROR fcron child aborted: this does not affect the main fcron daemon, but this may prevent a job from being run or an email from being sent.
+```
+
+Copying the file to another location via cat does make this work correctly so I'm not sure what the solution might be.
+
+## Technical details
+
+* System: 17.03.1016.c558d093ab (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03.1016.c558d093ab"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25072
