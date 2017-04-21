@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "binarin" <binarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce4-whiskermenu-plugin: 1.6.2 -> 1.7.2
-Date: Fri, 21 Apr 2017 13:17:22 +0000
-Message-ID: <25084.c296187819@nixpkgs.nixlore.dev>
-In-Reply-To: <25084@nixpkgs.nixlore.dev>
-References: <25084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: Expose interactive shell scripts
+Date: Fri, 21 Apr 2017 13:29:13 +0000
+Message-ID: <25080.c296190699@nixpkgs.nixlore.dev>
+In-Reply-To: <25080@nixpkgs.nixlore.dev>
+References: <25080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25084#issuecomment-296187819
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25080#issuecomment-296190699
+X-GitHub-Login: binarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+@dezgeg But then it's logical to drop multiple outputs altogether, isn't it?
