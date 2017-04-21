@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kdeapps 17.04
-Date: Fri, 21 Apr 2017 17:35:39 +0000
-Message-ID: <25094.c296255184@nixpkgs.nixlore.dev>
-In-Reply-To: <25094@nixpkgs.nixlore.dev>
-References: <25094@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] efl: 1.18.4 -> 1.19.0
+Date: Fri, 21 Apr 2017 17:54:06 +0000
+Message-ID: <25095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25094#issuecomment-296255184
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25095
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this will go in 17.03. Instead, it should go in `staging`. Best to rebase on current `nixpkgs-unstable`.
+###### Motivation for this change
+
+Update to version 1.19.0.
+
+[Changes](https://www.enlightenment.org/news/efl-1.19.0)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25095
+base-commit: 20647f8a8e90624c4a8e30a6779ec12f3b984a34
