@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "alecmev" <alecmev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-packages: factor package set construction into new file
-Date: Fri, 21 Apr 2017 11:33:03 +0000
-Message-ID: <24850.c296167598@nixpkgs.nixlore.dev>
-In-Reply-To: <24850@nixpkgs.nixlore.dev>
-References: <24850@nixpkgs.nixlore.dev>
+Subject: Re: How to patch a program which relies on /proc/[pid]/exe?
+Date: Fri, 21 Apr 2017 12:45:53 +0000
+Message-ID: <24955.c296180949@nixpkgs.nixlore.dev>
+In-Reply-To: <24955@nixpkgs.nixlore.dev>
+References: <24955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24850#issuecomment-296167598
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24955#issuecomment-296180949
+X-GitHub-Login: alecmev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged to `haskell-updates` for build-testing in c48ebe36c60d79a0fa9a6c6d2ab47bcf8c5436d5.
+Thanks for the replies! XTerm had too many quirks to my liking, and I'm now using Termite instead, so there's no incentive for me to fix this anymore. I suppose if somebody else needs this, they can open a separate issue.
