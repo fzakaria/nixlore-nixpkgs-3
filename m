@@ -1,16 +1,43 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages: Add `hpack` to configure phase
-Date: Fri, 21 Apr 2017 07:27:29 +0000
-Message-ID: <25010.c296106935@nixpkgs.nixlore.dev>
-In-Reply-To: <25010@nixpkgs.nixlore.dev>
-References: <25010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onboard: 1.4.1
+Date: Fri, 21 Apr 2017 07:50:48 +0000
+Message-ID: <24986.c296114062@nixpkgs.nixlore.dev>
+In-Reply-To: <24986@nixpkgs.nixlore.dev>
+References: <24986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25010#issuecomment-296106935
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-296114062
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I know, the number of Nixpkgs builds that need to run `hpack` to generate a Cabal file is zero, exactly, therefore I don't see a compelling reason to add `hpack` as an unconditional dependency to the generic builder -- which would trigger a complete re-build of all packages every time an update comes out. 
-Adding a combinator function that implements the changes from https://github.com/NixOS/nixpkgs/issues/25010#issuecomment-295045504 seems like a good idea, though. I also believe that adding support for `hpack` in the way @shlevy suggested above would be fine.
+So, [I was told](https://answers.launchpad.net/onboard/+question/625302) the 'attic directory wasn't necesary anyway and removed it in the preBuild.
+
+``` shell
+    preBuild = ''
+      rm -r Onboard/pypredict/attic
+      sed -i 's:/bin/bash:${bash}/bin/bash:' ./setup.py
+    '';
+```
+> [marmuta (marmuta)](https://launchpad.net/~marmuta) said 1 hour ago:	1
+> This is probably DistUtilsExtra trying to make sense of the attic files and failing. I'm not sure what exactly happens, you would have to look at auto.py for that.
+> However the easy fix is to simply delete the offending file(s). Nothing in the attic folder is even used. We should probably remove the whole folder, just to be safe.
+> 
+> [marmuta (marmuta)](https://launchpad.net/~marmuta) said 45 minutes ago:	2
+> OK, Onboard/pypredict/attic is gone in trunk. The next release won't have it anymore.
+> 
+
+Now i'm getting:
+
+```
+running build_scripts
+creating build/scripts-3.5
+copying and adjusting onboard -> build/scripts-3.5
+copying and adjusting onboard-settings -> build/scripts-3.5
+changing mode of build/scripts-3.5/onboard from 644 to 755
+changing mode of build/scripts-3.5/onboard-settings from 644 to 755
+running build_i18n
+intltool-update -p -g onboard
+error: [Errno 2] No such file or directory: 'Onboard/pypredict/tools/model_info.py'
+```
