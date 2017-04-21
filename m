@@ -1,15 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchurl: fixed typo in error message
-Date: Fri, 21 Apr 2017 15:54:07 +0000
-Message-ID: <25091.merged.1492790047@nixpkgs.nixlore.dev>
-In-Reply-To: <25091@nixpkgs.nixlore.dev>
-References: <25091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] binder and pybind11 packages
+Date: Fri, 21 Apr 2017 16:12:31 +0000
+Message-ID: <25065.c296234432@nixpkgs.nixlore.dev>
+In-Reply-To: <25065@nixpkgs.nixlore.dev>
+References: <25065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25091
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25065#issuecomment-296234432
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20647f8a8e90624c4a8e30a6779ec12f3b984a34.
+I got binder to build, and it seems to be working. The next issue I have is having it find headers. One can pass -I for includes and such. 
+
+Ideally, I would like it to support NIX_CFLAGS_COMPILE, making it more useful in a Nix expression. Therefore, I used wrapCC. Unfortunately, that seems to unset `-fexceptions` again.
