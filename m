@@ -1,24 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "rszibele" <rszibele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.pyspread: init at 1.1 (and fix wxPython to inject required dependencies)
-Date: Sat, 22 Apr 2017 07:23:27 +0000
-Message-ID: <25102.rc112804602@nixpkgs.nixlore.dev>
-In-Reply-To: <25102.patch.a5cb00e884d3@nixpkgs.nixlore.dev>
-References: <25102@nixpkgs.nixlore.dev> <25102.patch.a5cb00e884d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] curlcpp: 20160901 -> 1.0
+Date: Sat, 22 Apr 2017 07:48:27 +0000
+Message-ID: <25104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25102#discussion_r112804602
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25104
+X-GitHub-Login: rszibele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wxPython/3.0.nix b/pkgs/development/python-modules/wxPython/3.0.nix
-> @@ -43,6 +45,15 @@ buildPythonPackage rec {
->      # this check is supposed to only return false on older systems running non-framework python
->      substituteInPlace src/osx_cocoa/_core_wrap.cpp \
->        --replace "return wxPyTestDisplayAvailable();" "return true;"
-> +  '' + lib.optionalString (!stdenv.isDarwin) ''
-> +    substituteInPlace wx/lib/wxcairo.py \
-> +      --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
+###### Motivation for this change
 
-Darwin (typically) needs `.dylib` instead of `.so`. It would be nice if there was a `stdenv.libextension` attribute that would return the correct extension for the current arch.
+Version bump and updated my maintainer info.
+
+For changes in curlcpp see https://github.com/JosephP91/curlcpp/compare/98286da1d6c9f6158344a8e272eae5030cbf6c0e...f3c5499b312ba649b87f205e8c1f771958227a05 .
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25104
+base-commit: b72d4e13c72f5761642e8a664e21bb83e4b11dd9
