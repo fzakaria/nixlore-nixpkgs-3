@@ -1,19 +1,24 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Experimental (preview) Pharo packaging
-Date: Sat, 22 Apr 2017 07:22:52 +0000
-Message-ID: <25058.c296354528@nixpkgs.nixlore.dev>
-In-Reply-To: <25058@nixpkgs.nixlore.dev>
-References: <25058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python2Packages.pyspread: init at 1.1 (and fix wxPython to inject required dependencies)
+Date: Sat, 22 Apr 2017 07:23:27 +0000
+Message-ID: <25102.rc112804602@nixpkgs.nixlore.dev>
+In-Reply-To: <25102.patch.a5cb00e884d3@nixpkgs.nixlore.dev>
+References: <25102@nixpkgs.nixlore.dev> <25102.patch.a5cb00e884d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25058#issuecomment-296354528
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25102#discussion_r112804602
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the encouragement, @DamienCassou :).
+> diff --git a/pkgs/development/python-modules/wxPython/3.0.nix b/pkgs/development/python-modules/wxPython/3.0.nix
+> @@ -43,6 +45,15 @@ buildPythonPackage rec {
+>      # this check is supposed to only return false on older systems running non-framework python
+>      substituteInPlace src/osx_cocoa/_core_wrap.cpp \
+>        --replace "return wxPyTestDisplayAvailable();" "return true;"
+> +  '' + lib.optionalString (!stdenv.isDarwin) ''
+> +    substituteInPlace wx/lib/wxcairo.py \
+> +      --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
 
-I will come back to this in a month or so after the Pharo 6.0 release when people upstream will have more bandwidth to discuss packaging.
-
-I also need to better understand the Pharo Launcher (didn't realize that you wrote that, btw) and what the intended vm*image compatibility matrix is supposed to be.
+Darwin (typically) needs `.dylib` instead of `.so`. It would be nice if there was a `stdenv.libextension` attribute that would return the correct extension for the current arch.
