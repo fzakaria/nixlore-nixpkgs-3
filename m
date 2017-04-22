@@ -1,17 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] planner: 0.14.6 -> 20170429
-Date: Sat, 22 Apr 2017 12:11:57 +0000
-Message-ID: <25109.c296369149@nixpkgs.nixlore.dev>
-In-Reply-To: <25109@nixpkgs.nixlore.dev>
-References: <25109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Gitlab runner update
+Date: Sat, 22 Apr 2017 12:12:44 +0000
+Message-ID: <25111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25109#issuecomment-296369149
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25111
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amiloradovsky: Ok, I see now. So you first proposed some patches to planner in Nixpkgs, to fix some bugs. It was suggested instead to apply those patches upstream. You proposed the patches upstream and they integrated them.
+###### Motivation for this change
 
-Now upstream has 5+ years of features and bug fixes since the latest release, but still have no plans of a release? That's crazy. You should definitely suggest they make a release :-)
+Update to latest upstram version
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25111
+base-commit: 5cdf1928273742e050e98ff6e969eb4d98de07c7
