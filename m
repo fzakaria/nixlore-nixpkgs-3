@@ -1,68 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Sat, 22 Apr 2017 15:34:31 +0000
-Message-ID: <22014.c296381206@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchBower: fold arg in all-packages into the nix file
+Date: Sat, 22 Apr 2017 23:01:29 +0000
+Message-ID: <21906.c296407109@nixpkgs.nixlore.dev>
+In-Reply-To: <21906@nixpkgs.nixlore.dev>
+References: <21906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-296381206
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21906#issuecomment-296407109
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did you try upgrading channel? I think it's fixed in the latest kernel builds.
-
-How can I upgrade the channel?
-
-There isn't seem to be any by default and when I add one, it cannot
-unpack the channels.
-
-Tomas
-
-===
-
-[root@nixos:~]# nix-channel --list
-
-[root@nixos:~]# nix-channel --add https://nixos.org/channels/nixos-unstable
-nixos
-
-[root@nixos:~]# nix-channel --list
-nixos https://nixos.org/channels/nixos-unstable
-
-[root@nixos:~]# nix-channel --update
-downloading Nix expressions from
-‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre105622.f0fac3b578/nixexprs.tar.xz’...
-downloading
-‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre105622.f0fac3b578/nixexprs.tar.xz’... [8009/8486
-KiB, 1136.6 KiB/s]
-unpacking channels...
-builder for
-‘/nix/store/s8kvq42vx1dxl8d3n5kcsymipw2ahig0-user-environment.drv’
-failed to produce output path
-‘/nix/store/9vgcjy5xgn2yjclp66k4kpad99npm11c-user-environment’
-error: build of
-‘/nix/store/s8kvq42vx1dxl8d3n5kcsymipw2ahig0-user-environment.drv’
-failed
-cannot unpack the channels at /run/current-system/sw/bin/nix-channel
-line 169.
-
-
-
-[root@nixos:~]# nixos-rebuild switch --upgrade
-downloading Nix expressions from
-‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre105622.f0fac3b578/nixexprs.tar.xz’...
-downloading
-‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre105622.f0fac3b578/nixexprs.tar.xz’... [8006/8486
-KiB, 1136.5 KiB/s]
-unpacking channels...
-builder for
-‘/nix/store/s8kvq42vx1dxl8d3n5kcsymipw2ahig0-user-environment.drv’
-failed to produce output path
-‘/nix/store/9vgcjy5xgn2yjclp66k4kpad99npm11c-user-environment’
-error: build of
-‘/nix/store/s8kvq42vx1dxl8d3n5kcsymipw2ahig0-user-environment.drv’
-failed
-cannot unpack the channels at /run/current-system/sw/bin/nix-channel
-line 169.
+Thank you for your contribution. For the time being, I don't know of any plans to make `all-packages.nix` auto-generatable. I think both versions (old a new) of this code are acceptable, so I will close this for now as I believe that the current version is acceptable, this PR has had no activity for a long time and now has merge conflicts. If you feel like I have missed an important issue here, please feel free to re-open this pull request.
