@@ -1,24 +1,39 @@
-From: "sid-kap" <sid-kap@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error in texlive-combined-2016
-Date: Sat, 22 Apr 2017 15:26:01 +0000
-Message-ID: <25061.c296380637@nixpkgs.nixlore.dev>
-In-Reply-To: <25061@nixpkgs.nixlore.dev>
-References: <25061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crystal: 0.21.0 -> 0.22.0
+Date: Sat, 22 Apr 2017 16:05:53 +0000
+Message-ID: <25115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25061#issuecomment-296380637
-X-GitHub-Login: sid-kap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25115
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jokogr Thanks for looking into this! I tried again and the test case I used earlier is actually fine. However, the following still fails for me:
-```
-let 
-  pkgs = import <nixpkgs> {};
-in
-  (pkgs.texlive.combine {
-    inherit (pkgs.texlive)
-    scheme-medium;
-  })
-```
+###### Motivation for this change
+
+Update the package.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Edit: rebased against master
+
+Note: travis build failed because crystal compilation needs about 30 min and there is no output during compilation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25115
+base-commit: e30b5c198ad375a33741957f462b0891dec829f6
