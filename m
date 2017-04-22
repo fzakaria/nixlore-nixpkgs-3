@@ -1,41 +1,50 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "Patrick Mahoney" <pat@polycrystal.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] ocamlPackages.utop: fix environment variables
-Date: Sat, 22 Apr 2017 19:23:40 +0000
-Message-ID: <25122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.ocaml_lwt: use buildOcaml
+Date: Sat, 22 Apr 2017 19:23:41 +0000
+Message-ID: <25122.patch.02682e509389@nixpkgs.nixlore.dev>
+In-Reply-To: <25122@nixpkgs.nixlore.dev>
+References: <25122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25122/commits/02682e509389a6de23a2614da3b43abebf45a4f2
 X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Given a `nix-shell` with `ocamlPackages.core` on `OCAMLPATH`, `utop` is unable to load Core.Std. The error was:
-
-    findlib: [WARNING] cannot read directory $OCAMLPATH: No such file or directory
-
-This is because the wrapper script inserts a literal `$OCAMLPATH` into the `$OCAMLPATH` environment variable, rather than expanding the existing value.
-
-This has not received extensive testing, but does solve my immediate problem. I'd like to get feedback from @vbgl or @FlorentBecker. Would also like to test on Linux at least, possibly NixOS.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] (utop and utop-full only) Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This adds the shared objects setup hook to prepare
+CAML_LD_LIBRARY_PATH.
 ---
+ pkgs/development/ocaml-modules/lwt/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25122
-base-commit: 69250aa4ee246b9657fdf8c48be2c55e7804ed88
+diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
+index 53d5a25a39eb..d450a877517e 100644
+--- a/pkgs/development/ocaml-modules/lwt/default.nix
++++ b/pkgs/development/ocaml-modules/lwt/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchzip, which, cryptopp, ocaml, findlib, ocamlbuild, camlp4
++{ stdenv, buildOcaml, fetchzip, which, cryptopp, ocaml, findlib, ocamlbuild, camlp4
+ , ocaml_react, ocaml_ssl, libev, pkgconfig, ncurses, ocaml_oasis, glib
+ , ppx_tools, result, cppo
+ , ppxSupport ? stdenv.lib.versionAtLeast ocaml.version "4.02"
+@@ -15,8 +15,8 @@ let param =
+   };
+ in
+ 
+-stdenv.mkDerivation rec {
+-  name = "ocaml-lwt-${version}";
++buildOcaml rec {
++  name = "lwt";
+   inherit (param) version;
+ 
+   src = fetchzip {
+@@ -36,6 +36,8 @@ stdenv.mkDerivation rec {
+ 
+   createFindlibDestdir = true;
+ 
++  hasSharedObjects = true;
++
+   meta = with stdenv.lib; {
+     homepage = http://ocsigen.org/lwt;
+     description = "Lightweight thread library for Objective Caml";
