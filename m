@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Basic Darwin->Darwin cross support
-Date: Fri, 21 Apr 2017 22:10:17 +0000
-Message-ID: <25047.c296317102@nixpkgs.nixlore.dev>
-In-Reply-To: <25047@nixpkgs.nixlore.dev>
-References: <25047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Kodi: use kodi fork of libdvdnav/libdvdread. Fix #24153 (dvd playback)
+Date: Sat, 22 Apr 2017 06:35:07 +0000
+Message-ID: <24571.c296352246@nixpkgs.nixlore.dev>
+In-Reply-To: <24571@nixpkgs.nixlore.dev>
+References: <24571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047#issuecomment-296317102
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24571#issuecomment-296352246
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out https://github.com/NixOS/nixpkgs/pull/25099, which is merged. *edit* merged.
+Done, thanks
