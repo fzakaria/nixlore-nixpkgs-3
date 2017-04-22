@@ -1,50 +1,34 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gogs service: add option for enabling "secure" cookies
-Date: Sat, 22 Apr 2017 16:16:36 +0000
-Message-ID: <25116.patch.ced172010ac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] gogs: improve cookieSecure documentation
+Date: Sat, 22 Apr 2017 16:16:37 +0000
+Message-ID: <25116.patch.036e0f114a83@nixpkgs.nixlore.dev>
 In-Reply-To: <25116@nixpkgs.nixlore.dev>
 References: <25116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116/commits/ced172010ac7ddee063a55c67da4cd6b443d02cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116/commits/036e0f114a83da8b90c620677d14fc8d0e05f64d
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gogs.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ nixos/modules/services/misc/gogs.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-index e966a50b9ec9..d42367761ab2 100644
+index d42367761ab2..ad2e36d04d53 100644
 --- a/nixos/modules/services/misc/gogs.nix
 +++ b/nixos/modules/services/misc/gogs.nix
-@@ -26,6 +26,10 @@ let
-     HTTP_PORT = ${toString cfg.httpPort}
-     ROOT_URL = ${cfg.rootUrl}
- 
-+    [session]
-+    COOKIE_NAME = session
-+    COOKIE_SECURE = ${boolToString cfg.cookieSecure}
-+
-     [security]
-     SECRET_KEY = #secretkey#
-     INSTALL_LOCK = true
-@@ -162,6 +166,16 @@ in
-         description = "HTTP listen port.";
+@@ -170,9 +170,8 @@ in
+         type = types.bool;
+         default = false;
+         description = ''
+-          Marks session cookies as "secure," which means browsers may
+-          ensure that the cookie is only sent under an HTTPS connection.
+-          It's good to enable this if Gogs is being served over HTTPS.
++          Marks session cookies as "secure" as a hint for browsers to only send
++          them via HTTPS. This option is recommend, if Gogs is being served over HTTPS.
+         '';
        };
  
-+      cookieSecure = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Marks session cookies as "secure," which means browsers may
-+          ensure that the cookie is only sent under an HTTPS connection.
-+          It's good to enable this if Gogs is being served over HTTPS.
-+        '';
-+      };
-+
-       extraConfig = mkOption {
-         type = types.str;
-         default = "";
