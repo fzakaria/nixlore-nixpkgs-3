@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "amiloradovsky" <amiloradovsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] planner: 0.14.6 -> 20170429
-Date: Sat, 22 Apr 2017 11:25:35 +0000
-Message-ID: <25109.c296366816@nixpkgs.nixlore.dev>
+Date: Sat, 22 Apr 2017 11:31:04 +0000
+Message-ID: <25109.c296367091@nixpkgs.nixlore.dev>
 In-Reply-To: <25109@nixpkgs.nixlore.dev>
 References: <25109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25109#issuecomment-296366816
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25109#issuecomment-296367091
+X-GitHub-Login: amiloradovsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amiloradovsky: I don't understand that quote at all. (If they don't make releases, the releases will _never_ reach distributions. What is upstreamed?)
+@bjornfor Sorry, here's some context:
+
+- https://github.com/NixOS/nixpkgs/pull/21012
+- https://github.com/GNOME/planner/pulls?q=is%3Apr+is%3Aclosed
+- https://mail.gnome.org/archives/planner-dev-list/2017-April/thread.html
