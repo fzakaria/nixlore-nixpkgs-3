@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-bin: 52.0.2 -> 53.0, firefox-esr: 52.0.2esr -> 52.1.0esr [Critical security fixes]
-Date: Sat, 22 Apr 2017 10:01:29 +0000
-Message-ID: <25043.merged.1492855289@nixpkgs.nixlore.dev>
-In-Reply-To: <25043@nixpkgs.nixlore.dev>
-References: <25043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethrun: init at 0.1.0
+Date: Sat, 22 Apr 2017 11:52:13 +0000
+Message-ID: <24819.c296368120@nixpkgs.nixlore.dev>
+In-Reply-To: <24819@nixpkgs.nixlore.dev>
+References: <24819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24819#issuecomment-296368120
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acf12543a500916673b4bb3e23fa9f1ede63cf9c.
+@mbrock I think the current rust infrastructure is broken in various ways. I'll try to replace it with a better one.
+
+To be honest, I don't know how it even works correclty most of the time right now. Are you using sandboxed builds?
