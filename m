@@ -1,43 +1,52 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] perlPackages.GDGraph: init at 1.54
-Date: Sat, 22 Apr 2017 20:23:40 +0000
-Message-ID: <25126.patch.38574a5878bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] perlPackages.MIMETools: init at 5.509
+Date: Sat, 22 Apr 2017 20:23:41 +0000
+Message-ID: <25126.patch.b48ea664f596@nixpkgs.nixlore.dev>
 In-Reply-To: <25126@nixpkgs.nixlore.dev>
 References: <25126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25126/commits/38574a5878bfd260e6e2135f5ebcf5ffca7c854d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25126/commits/b48ea664f596e153fbe6388d704142356a3f6166
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index a8848b8f4724..073205bec9cb 100644
+index 073205bec9cb..3554c02b5583 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -5719,6 +5719,20 @@ let self = _self // overrides; _self = with self; {
-     makeMakerFlags = "--lib_png_path=${pkgs.libpng.out} --lib_jpeg_path=${pkgs.libjpeg.out} --lib_zlib_path=${pkgs.zlib.out} --lib_ft_path=${pkgs.freetype.out} --lib_fontconfig_path=${pkgs.fontconfig.lib} --lib_xpm_path=${pkgs.xorg.libXpm.out}";
+@@ -8290,6 +8290,29 @@ let self = _self // overrides; _self = with self; {
+     buildInputs = [ ProcWaitStat ];
    };
  
-+  GDGraph = buildPerlPackage rec {
-+    name = "GDGraph-1.54";
++  MIMETools = buildPerlPackage rec {
++    name = "MIME-tools-5.509";
 +    src = fetchurl {
-+      url = "https://cpan.metacpan.org/authors/id/R/RU/RUZ/GDGraph-1.54.tar.gz";
-+      sha256 = "0kzsdc07ycxjainmz0dnsclb15w2j1y7g8b5mcb7vhannq85qvxr";
++      url = "https://cpan.metacpan.org/authors/id/D/DS/DSKOLL/MIME-tools-5.509.tar.gz";
++      sha256 = "0wv9rzx5j1wjm01c3dg48qk9wlbm6iyf91j536idk09xj869ymv4";
 +    };
-+    propagatedBuildInputs = [ GD GDText ];
-+    buildInputs = [ TestException CaptureTiny ];
++    propagatedBuildInputs = [
++      MailTools
++      FilePath
++      FileTemp
++      MIMEBase64
++    ];
++    buildInputs = [
++      TestDeep
++      TestPod
++      TestPodCoverage
++    ];
 +    meta = {
-+      description = "Graph Plotting Module for Perl 5";
++      description = "class for parsed-and-decoded MIME message";
 +      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
 +    };
 +  };
 +
-   GDSecurityImage = buildPerlPackage {
-     name = "GD-SecurityImage-1.72";
+   MIMELite = buildPerlPackage rec {
+     name = "MIME-Lite-3.030";
      src = fetchurl {
