@@ -1,45 +1,33 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Declarative_systemd-nspawn_container_service_(Debian)_fails?= =?utf-8?q?_to_build_with_error:_attribute_=E2=80=98instances=E2=80=99_mis?= =?utf-8?q?sing?=
-Date: Sat, 22 Apr 2017 05:33:32 +0000
-Message-ID: <25097.c296349503@nixpkgs.nixlore.dev>
-In-Reply-To: <25097@nixpkgs.nixlore.dev>
-References: <25097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Kdeapps 17.04
+Date: Sat, 22 Apr 2017 07:19:38 +0000
+Message-ID: <25094.c296354335@nixpkgs.nixlore.dev>
+In-Reply-To: <25094@nixpkgs.nixlore.dev>
+References: <25094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25097#issuecomment-296349503
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25094#issuecomment-296354335
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try
+I ran the update myself and have a working system. Of the applications I
+installed I only had to fix ark which got a new dependency.
 
-systemd.nspawn.<name>.enable = true;
+On Sat, Apr 22, 2017 at 2:54 AM, Thomas Tuegel <notifications@github.com>
+wrote:
 
-2017-04-22 2:45 GMT+03:00 aeph6Ee0 <notifications@github.com>:
-
-> The patch seems to work:
-> No error during building and a service file (symlink!) is being created (
-> /etc/systemd/nspawn/myDebian).
-> Starting the container via systemctl start systemd-nspawn@myDebian.service
-> also works.
-> ------------------------------
+> I've to note that my NixOS is still 16.09 because I need kmail which is
+> not yet present in 17.03.
 >
-> What's not working is to start the container service at boot:
->
-> $ systemctl enable systemd-nspawn@myDebian.service
-> Failed to enable unit: Refusing to operate on linked unit file systemd-nspawn@myDebian.service
->
-> Maybe there should be a Nix option that would set the required symlink
-> (like for nixos-containers):
->
-> systemd.nspawn.<name>.autoStart = true;
+> You cannot run newer Qt applications on an older NixOS.
 >
 > —
-> You are receiving this because you commented.
+> You are receiving this because you were mentioned.
 > Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/25097#issuecomment-296329432>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/AAtWkY5VTv8Na9OMQBkVsJj-c5FCGQkBks5ryT-hgaJpZM4NErVh>
+> <https://github.com/NixOS/nixpkgs/pull/25094#issuecomment-296335563>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/ACB87ykPh8LEKRLXty1IAy1sz27zlwQRks5ryU-vgaJpZM4NEkrz>
 > .
 >
