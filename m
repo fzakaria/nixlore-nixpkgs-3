@@ -1,19 +1,15 @@
-From: "mbrock" <mbrock@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethrun: init at 0.1.0
-Date: Sat, 22 Apr 2017 09:12:04 +0000
-Message-ID: <24819.c296359814@nixpkgs.nixlore.dev>
-In-Reply-To: <24819@nixpkgs.nixlore.dev>
-References: <24819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-bin: 52.0.2 -> 53.0, firefox-esr: 52.0.2esr -> 52.1.0esr [Critical security fixes]
+Date: Sat, 22 Apr 2017 10:01:29 +0000
+Message-ID: <25043.merged.1492855289@nixpkgs.nixlore.dev>
+In-Reply-To: <25043@nixpkgs.nixlore.dev>
+References: <25043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24819#issuecomment-296359814
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25043
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, interesting!
-
-In my own investigations, I actually got this same error as on Hydra but only sometimes -- rerunning the exact same build (`<up> <enter>` in bash) would yield the `basename: no operand` error very roughly 50% of the time.
-
-I didn't investigate further because I'm quite ignorant of exactly how Cargo works, and this seemed very mysterious.
+Merged into master as acf12543a500916673b4bb3e23fa9f1ede63cf9c.
