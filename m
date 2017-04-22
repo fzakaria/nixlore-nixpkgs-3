@@ -1,24 +1,35 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.pyspread: init at 1.1 (and fix wxPython to inject required dependencies)
-Date: Sat, 22 Apr 2017 15:06:15 +0000
-Message-ID: <25102.rc112811575@nixpkgs.nixlore.dev>
-In-Reply-To: <25102.rc112804602@nixpkgs.nixlore.dev>
-References: <25102@nixpkgs.nixlore.dev> <25102.rc112804602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdal: Add optional SQLite & Spatialite support
+Date: Sat, 22 Apr 2017 15:08:51 +0000
+Message-ID: <25114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25102#discussion_r112811575
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25114
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wxPython/3.0.nix b/pkgs/development/python-modules/wxPython/3.0.nix
-> @@ -43,6 +45,15 @@ buildPythonPackage rec {
->      # this check is supposed to only return false on older systems running non-framework python
->      substituteInPlace src/osx_cocoa/_core_wrap.cpp \
->        --replace "return wxPyTestDisplayAvailable();" "return true;"
-> +  '' + lib.optionalString (!stdenv.isDarwin) ''
-> +    substituteInPlace wx/lib/wxcairo.py \
-> +      --replace 'cairoLib = None' 'cairoLib = ctypes.CDLL("${cairo}/lib/libcairo.so")'
+###### Motivation for this change
 
-Sounds reasonable but out of scope for this PR no ? :)
+gdal supports reading and writing from SQLite with and without Spatialite, but this requires that the libraries be present. This commit adds optional support for those libraries, leaving them disabled by default.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25114
+base-commit: 01ba1a40d3a6f1ce72341215b3b2a636455c913a
