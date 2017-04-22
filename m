@@ -1,48 +1,50 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] gogs service: generate the secret key only once, then reuse
-Date: Sat, 22 Apr 2017 16:16:35 +0000
-Message-ID: <25116.patch.0e90a05a526b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] gogs service: add option for enabling "secure" cookies
+Date: Sat, 22 Apr 2017 16:16:36 +0000
+Message-ID: <25116.patch.ced172010ac7@nixpkgs.nixlore.dev>
 In-Reply-To: <25116@nixpkgs.nixlore.dev>
 References: <25116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116/commits/0e90a05a526be87ecf8c3d8d3849bd42d1cd4539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116/commits/ced172010ac7ddee063a55c67da4cd6b443d02cb
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gogs.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ nixos/modules/services/misc/gogs.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
 diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-index 76e6254856b9..e966a50b9ec9 100644
+index e966a50b9ec9..d42367761ab2 100644
 --- a/nixos/modules/services/misc/gogs.nix
 +++ b/nixos/modules/services/misc/gogs.nix
-@@ -180,17 +180,23 @@ in
+@@ -26,6 +26,10 @@ let
+     HTTP_PORT = ${toString cfg.httpPort}
+     ROOT_URL = ${cfg.rootUrl}
  
-       preStart = let
-         runConfig = "${cfg.stateDir}/custom/conf/app.ini";
-+        secretKey = "${cfg.stateDir}/custom/conf/secret_key";
-       in ''
-         # copy custom configuration and generate a random secret key if needed
-         ${optionalString (cfg.useWizard == false) ''
-           mkdir -p ${cfg.stateDir}/custom/conf
-           cp -f ${configFile} ${runConfig}
--          KEY=$(head -c 16 /dev/urandom | base64)
++    [session]
++    COOKIE_NAME = session
++    COOKIE_SECURE = ${boolToString cfg.cookieSecure}
 +
-+          if [ ! -e ${secretKey} ]; then
-+              head -c 16 /dev/urandom | base64 > ${secretKey}
-+          fi
-+
-+          KEY=$(head -n1 ${secretKey})
-           DBPASS=$(head -n1 ${cfg.database.passwordFile})
-           sed -e "s,#secretkey#,$KEY,g" \
-               -e "s,#dbpass#,$DBPASS,g" \
-               -i ${runConfig}
--          chmod 440 ${runConfig}
-+          chmod 440 ${runConfig} ${secretKey}
-         ''}
+     [security]
+     SECRET_KEY = #secretkey#
+     INSTALL_LOCK = true
+@@ -162,6 +166,16 @@ in
+         description = "HTTP listen port.";
+       };
  
-         mkdir -p ${cfg.repositoryRoot}
++      cookieSecure = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Marks session cookies as "secure," which means browsers may
++          ensure that the cookie is only sent under an HTTPS connection.
++          It's good to enable this if Gogs is being served over HTTPS.
++        '';
++      };
++
+       extraConfig = mkOption {
+         type = types.str;
+         default = "";
