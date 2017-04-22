@@ -1,26 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Cross lib foundation
-Date: Sat, 22 Apr 2017 07:21:39 +0000
-Message-ID: <25099.rc112804582@nixpkgs.nixlore.dev>
-In-Reply-To: <25099.rc112789201@nixpkgs.nixlore.dev>
-References: <25099@nixpkgs.nixlore.dev> <25099.rc112789201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Experimental (preview) Pharo packaging
+Date: Sat, 22 Apr 2017 07:22:52 +0000
+Message-ID: <25058.c296354528@nixpkgs.nixlore.dev>
+In-Reply-To: <25058@nixpkgs.nixlore.dev>
+References: <25058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25099#discussion_r112804582
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25058#issuecomment-296354528
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-> @@ -49,6 +49,13 @@
->    # be defined internally as the produced package set as itself.
->    buildPackages
->  
-> +, # The package set used in the next stage. If null, `__targetPackages` will be
-> +  # defined internally as the produced package set as itself.
-> +  #
-> +  # THIS IS A HACK for compilers that don't think critically about cross-
-> +  # compilation. Please do *not* use unless you really know what you are doing.
+Thanks for the encouragement, @DamienCassou :).
 
-GHC, certain GCC stages as exists, cc-wrapper with libc.
+I will come back to this in a month or so after the Pharo 6.0 release when people upstream will have more bandwidth to discuss packaging.
+
+I also need to better understand the Pharo Launcher (didn't realize that you wrote that, btw) and what the intended vm*image compatibility matrix is supposed to be.
