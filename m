@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "uwap" <uwap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsv: init at 0.11.0
-Date: Fri, 21 Apr 2017 22:26:11 +0000
-Message-ID: <24473.merged.1492813571@nixpkgs.nixlore.dev>
-In-Reply-To: <24473@nixpkgs.nixlore.dev>
-References: <24473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quassel-webserver: 2.1.1 -> 2.2.8
+Date: Sat, 22 Apr 2017 01:33:07 +0000
+Message-ID: <24271.c296338165@nixpkgs.nixlore.dev>
+In-Reply-To: <24271@nixpkgs.nixlore.dev>
+References: <24271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24473
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24271#issuecomment-296338165
+X-GitHub-Login: uwap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfcceaee271b1ca12073b35080b5df2101e58d7e.
+@joachifm @mic92 ping?
