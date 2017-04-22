@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlcpp: 20160901 -> 1.0
-Date: Sat, 22 Apr 2017 07:48:31 +0000
-Message-ID: <25104.c296355702@nixpkgs.nixlore.dev>
-In-Reply-To: <25104@nixpkgs.nixlore.dev>
-References: <25104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: static ids for jackett, radarr, sonarr
+Date: Sat, 22 Apr 2017 08:03:48 +0000
+Message-ID: <25105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25104#issuecomment-296355702
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25105
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rszibele, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rvl, @zimbatm and @zraexy to be potential reviewers.
+###### Motivation for this change
+
+Missing static ids for nixos services.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25105
+base-commit: da2518fe250f1d5a6dd2a7d7e33a49db944e8c88
