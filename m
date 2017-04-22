@@ -1,70 +1,124 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] perlPackages.DataPagePageset: init at 1.02
-Date: Sat, 22 Apr 2017 20:23:42 +0000
-Message-ID: <25126.patch.46f952371ee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] rt: improve packaging, with a progress note
+Date: Sat, 22 Apr 2017 20:23:43 +0000
+Message-ID: <25126.patch.55d4d50cd32a@nixpkgs.nixlore.dev>
 In-Reply-To: <25126@nixpkgs.nixlore.dev>
 References: <25126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25126/commits/46f952371ee587cb820095e2662ad0a4cb10d170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25126/commits/55d4d50cd32afa2304327b379adc93f93663a31e
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
+ pkgs/servers/rt/default.nix | 88 ++++++++++++++++++++++++++++++++++---
+ 1 file changed, 81 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 3554c02b5583..bd28201bb66a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -3022,6 +3022,20 @@ let self = _self // overrides; _self = with self; {
-     propagatedBuildInputs = [TestException ClassAccessorChained];
-   };
+diff --git a/pkgs/servers/rt/default.nix b/pkgs/servers/rt/default.nix
+index deec6589dbb2..82818037072a 100644
+--- a/pkgs/servers/rt/default.nix
++++ b/pkgs/servers/rt/default.nix
+@@ -1,5 +1,35 @@
+-{ stdenv, fetchurl, perl }:
++{ stdenv, buildEnv, fetchurl, perl, perlPackages, makeWrapper }:
  
-+  DataPagePageset = buildPerlPackage rec {
-+    name = "Data-Page-Pageset-1.02";
-+    src = fetchurl {
-+      url = "https://cpan.metacpan.org/authors/id/C/CH/CHUNZI/Data-Page-Pageset-1.02.tar.gz";
-+      sha256 = "142isi8la383dbjxj7lfgcbmmrpzwckcc4wma6rdl8ryajsipb6f";
-+    };
-+    buildInputs = [ TestPod TestPodCoverage ];
-+    propagatedBuildInputs = [ DataPage ];
-+    meta = {
-+      description = "change long page list to be shorter and well navigate";
-+      license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
++# This package isn't extremely useful as it is, but is getting close.
++# After running:
++#
++#   nix-build . -A rt
++#
++# I created a config file named myconfig.pm with:
++#
++#   use utf8;
++#   Set($rtname, '127.0.0.1');
++#   # These dirs need to be pre-created:
++#   Set($MasonSessionDir, '/home/grahamc/foo/sessiondir/');
++#   Set($MasonDataDir, '/home/grahamc/foo/localstate/');
++#   Set($WebPort, 8080);
++#
++#   Set($DatabaseType, "SQLite");
++#   Set( $DatabaseName, '/home/grahamc/projects/foo/my.db' );
++#
++#   1;
++#
++# and ran
++#
++#  RT_SITE_CONFIG=$(pwd)/myconfig.pm ./result/bin/rt-setup-database --action init
++#
++# Then:
++#
++#   RT_SITE_CONFIG=$(pwd)/myconfig.pm ./result/bin/rt-server
++#
++# Make sure to check out result/etc/RT_Config.pm
++#
++# Good luck.
+ stdenv.mkDerivation rec {
+   name = "rt-${version}";
+ 
+@@ -12,14 +42,58 @@ stdenv.mkDerivation rec {
+ 
+   patches = [ ./override-generated.patch ];
+ 
+-  buildInputs = [ perl ];
++  buildInputs = [
++    makeWrapper
++    perl
++    (buildEnv {
++      name = "rt-perl-deps";
++      paths = (with perlPackages; [
++        ApacheSession BusinessHours CGIEmulatePSGI CGIPSGI
++        CSSMinifierXP CSSSquish ConvertColor CryptEksblowfish
++        CryptSSLeay DBDSQLite DBDmysql DBIxSearchBuilder DataGUID
++        DataICal DataPagePageset DateExtract DateManip
++        DateTimeFormatNatural DevelGlobalDestruction EmailAddress
++        EmailAddressList FCGI FCGIProcManager FileShareDir FileWhich
++        GD GDGraph GnuPGInterface GraphViz HTMLFormatTextWithLinks
++        HTMLFormatTextWithLinksAndTables HTMLMason
++        HTMLMasonPSGIHandler HTMLQuoted HTMLRewriteAttributes
++        HTMLScrubber IPCRun IPCRun3 JSON JavaScriptMinifierXS LWP
++        LWPProtocolHttps LocaleMaketextFuzzy LocaleMaketextLexicon
++        LogDispatch MIMETools MIMETypes MailTools ModuleRefresh
++        ModuleVersionsReport MozillaCA NetCIDR NetIP PerlIOeol Plack
++        RegexpCommon RegexpCommonnetCIDR RegexpIPv6 RoleBasic
++        ScopeUpper Starlet SymbolGlobalName TermReadKey
++        TextPasswordPronounceable TextQuoted TextTemplate
++        TextWikiFormat TextWrapper TimeParseDate TreeSimple
++        UNIVERSALrequire XMLRSS
++      ]);
++    })
++  ];
+ 
+-  dontBuild = true;
++  preConfigure = ''
++    configureFlags="$configureFlags --with-web-user=$UID"
++    configureFlags="$configureFlags --with-web-group=$(id -g)"
++    configureFlags="$configureFlags --with-rt-group=$(id -g)"
++    configureFlags="$configureFlags --with-bin-owner=$UID"
++    configureFlags="$configureFlags --with-libs-owner=$UID"
++    configureFlags="$configureFlags --with-libs-group=$(id -g)"
++  '';
++  configureFlags = [
++    "--enable-graphviz"
++    "--enable-gd"
++    "--enable-gpg"
++    "--with-db-type=SQLite"
++  ];
 +
-   DataPassword = buildPerlPackage {
-     name = "Data-Password-1.12";
-     src = fetchurl {
-@@ -6883,7 +6897,7 @@ let self = _self // overrides; _self = with self; {
-       sha256 = "74d22c44b5ad2e7190e2786e8a17d74bbf4cef89b4d1157ba33598b5a2720dad";
-     };
-   };
--  
-+
-   IOPager = buildPerlPackage {
-     name = "IO-Pager-0.06";
-     src = fetchurl {
-@@ -12419,7 +12433,7 @@ let self = _self // overrides; _self = with self; {
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-   };
-- 
-+
-   TaskFreecellSolverTesting = buildPerlModule rec {
-     name = "Task-FreecellSolver-Testing-v0.0.10";
-     src = fetchurl {
-@@ -13641,7 +13655,7 @@ let self = _self // overrides; _self = with self; {
-       license = with stdenv.lib.licenses; [ artistic1 gpl1Plus ];
-     };
-   };
-- 
-+
-   TestTrailingSpace = buildPerlPackage rec {
-     name = "Test-TrailingSpace-0.0301";
-     src = fetchurl {
++  buildPhase = ''
++    make testdeps | grep -i missing | sort
++  '';
+ 
+-  installPhase = ''
+-    mkdir $out
+-    cp -a {bin,docs,etc,lib,sbin,share} $out
+-    find $out -name '*.in' -exec rm '{}' \;
++  preFixup = ''
++    for i in $(find $out/bin -type f; find $out/sbin -type f); do
++      wrapProgram $i \
++          --prefix PERL5LIB ':' $PERL5LIB
++    done
+   '';
+ 
+   meta = {
