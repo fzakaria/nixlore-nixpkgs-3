@@ -1,43 +1,31 @@
-From: "Jason A. Donenfeld" <Jason@zx2c4.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wireguard: 0.0.20170409 -> 0.0.20170421
-Date: Sat, 22 Apr 2017 21:35:25 +0000
-Message-ID: <25127.patch.75608e1bb3d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wireguard: make myself maintainer
+Date: Sat, 22 Apr 2017 21:35:26 +0000
+Message-ID: <25127.patch.600a2f2746a7@nixpkgs.nixlore.dev>
 In-Reply-To: <25127@nixpkgs.nixlore.dev>
 References: <25127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25127/commits/75608e1bb3d26daeebe7a166813e648cffebd151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25127/commits/600a2f2746a7c91fd53309e9810fff8a54c1c0a0
 X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/wireguard/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/wireguard/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/os-specific/linux/wireguard/default.nix b/pkgs/os-specific/linux/wireguard/default.nix
-index 641fb046c6d0..ef31cd9cbb5e 100644
+index ef31cd9cbb5e..bf306364b8bf 100644
 --- a/pkgs/os-specific/linux/wireguard/default.nix
 +++ b/pkgs/os-specific/linux/wireguard/default.nix
-@@ -1,16 +1,16 @@
- { stdenv, fetchurl, libmnl, kernel ? null }:
- 
--# module requires Linux >= 3.18 https://www.wireguard.io/install/#kernel-requirements
--assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.18";
-+# module requires Linux >= 3.10 https://www.wireguard.io/install/#kernel-requirements
-+assert kernel != null -> stdenv.lib.versionAtLeast kernel.version "3.10";
- 
- let
-   name = "wireguard-${version}";
- 
--  version = "0.0.20170409";
-+  version = "0.0.20170421";
- 
-   src = fetchurl {
-     url    = "https://git.zx2c4.com/WireGuard/snapshot/WireGuard-${version}.tar.xz";
--    sha256 = "065vxxvdsnxk9paqbafi0c622b4qayfh3ps6zzb853qp2i6kniri";
-+    sha256 = "03c82af774224cd171d000ee4a519b5e474cc6842ac04967773cf77b26750000";
+@@ -17,7 +17,7 @@ let
+     homepage     = https://www.wireguard.io/;
+     downloadPage = https://git.zx2c4.com/WireGuard/refs/;
+     description  = "A prerelease of an experimental VPN tunnel which is not to be depended upon for security";
+-    maintainers  = with maintainers; [ ericsagnes ];
++    maintainers  = with maintainers; [ ericsagnes mic92 ];
+     license      = licenses.gpl2;
+     platforms    = platforms.linux;
    };
- 
-   meta = with stdenv.lib; {
