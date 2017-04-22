@@ -1,17 +1,17 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "vegai" <vegai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Provide options for storing secrets outside the Nix store
-Date: Sat, 22 Apr 2017 12:02:34 +0000
-Message-ID: <24288.c296368661@nixpkgs.nixlore.dev>
-In-Reply-To: <24288@nixpkgs.nixlore.dev>
-References: <24288@nixpkgs.nixlore.dev>
+Subject: Re: networking.dnsExtensionMechanism = true as default breaks my DNS queries in 17.03
+Date: Sat, 22 Apr 2017 12:54:29 +0000
+Message-ID: <24433.c296371344@nixpkgs.nixlore.dev>
+In-Reply-To: <24433@nixpkgs.nixlore.dev>
+References: <24433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24288#issuecomment-296368661
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24433#issuecomment-296371344
+X-GitHub-Login: vegai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If anyone has a module listed here and no time to fix it, I could do a couple.
+I guess the culprit could be one of the other components in the network, too? The DNS query gets forwarded from a router to the modem, and then to the ISP, and who knows what they do to it before handing it over to the authorities automatically? Every one of those nodes need to support it well, right?
 
-Can you take a look at [gogs](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/gogs.nix#L102)' database configuration?  Thanks 😃
+The default is fine; I have no trouble with breaking things when they deserve to. But perhaps include a single-line comment in the generated configuration.nix about it, since this is such a potential breaker and people will be confused about it.
