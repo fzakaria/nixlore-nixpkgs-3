@@ -1,33 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Kdeapps 17.04
-Date: Sat, 22 Apr 2017 07:19:38 +0000
-Message-ID: <25094.c296354335@nixpkgs.nixlore.dev>
-In-Reply-To: <25094@nixpkgs.nixlore.dev>
-References: <25094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Cross lib foundation
+Date: Sat, 22 Apr 2017 07:20:21 +0000
+Message-ID: <25099.rc112804566@nixpkgs.nixlore.dev>
+In-Reply-To: <25099.rc112788844@nixpkgs.nixlore.dev>
+References: <25099@nixpkgs.nixlore.dev> <25099.rc112788844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25094#issuecomment-296354335
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25099#discussion_r112804566
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran the update myself and have a working system. Of the applications I
-installed I only had to fix ark which got a new dependency.
+> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+> @@ -167,6 +167,11 @@
+>        Because of this, a best-of-both-worlds solution is in the works with no splicing or explicit access of <varname>buildPackages</varname> needed.
+>        For now, feel free to use either method.
+>      </para>
+> +    <note><para>
+> +      There is also a "backlink" <varname>__targetPackages</varname>, yielding a package set which whose <varname>buildPackages</varname> is the current package set.
 
-On Sat, Apr 22, 2017 at 2:54 AM, Thomas Tuegel <notifications@github.com>
-wrote:
-
-> I've to note that my NixOS is still 16.09 because I need kmail which is
-> not yet present in 17.03.
->
-> You cannot run newer Qt applications on an older NixOS.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/25094#issuecomment-296335563>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/ACB87ykPh8LEKRLXty1IAy1sz27zlwQRks5ryU-vgaJpZM4NEkrz>
-> .
->
+Yeah should just be "whose".
