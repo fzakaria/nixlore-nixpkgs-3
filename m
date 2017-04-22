@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "phile314" <phile314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Configure Global Cursor Theme - Breeze, Paper, etc...
-Date: Fri, 21 Apr 2017 18:43:36 +0000
-Message-ID: <22652.c296271335@nixpkgs.nixlore.dev>
-In-Reply-To: <22652@nixpkgs.nixlore.dev>
-References: <22652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] cloud-init: 0.7.6 -> 0.7.9 + module improvements
+Date: Sat, 22 Apr 2017 11:31:52 +0000
+Message-ID: <23024.c296367130@nixpkgs.nixlore.dev>
+In-Reply-To: <23024@nixpkgs.nixlore.dev>
+References: <23024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22652#issuecomment-296271335
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024#issuecomment-296367130
+X-GitHub-Login: phile314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@erlandsona sorry for delay, I added some instructions based on how I work with my fork [here](https://gist.github.com/pbogdan/f6b75dc8ba7ca3b4741ed2e249ec98f2)
+@alexandergall I don't follow, what has the `cloud-image.nix` to do with cloud-init? This PR is about updating/improving the cloud-init servcie, not about the image generation itself.
