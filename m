@@ -1,15 +1,17 @@
-From: "fkz" <fkz@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: postfix module: service doesn't start because of postalias: fatal: open database /var/lib/postfix/conf/aliases.db: Permission denied
-Date: Sat, 22 Apr 2017 14:57:55 +0000
-Message-ID: <25113.reopened.1492873075@nixpkgs.nixlore.dev>
-In-Reply-To: <25113@nixpkgs.nixlore.dev>
-References: <25113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curlcpp: 20160901 -> 1.0
+Date: Sat, 22 Apr 2017 15:02:43 +0000
+Message-ID: <25104.r34159171@nixpkgs.nixlore.dev>
+In-Reply-To: <25104@nixpkgs.nixlore.dev>
+References: <25104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25113
-X-GitHub-Login: fkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25104#pullrequestreview-34159171
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: rvl <rvl@users.noreply.github.com>
