@@ -1,15 +1,15 @@
-From: "pmahoney" <pmahoney@users.noreply.github.com>
+From: "jokogr" <jokogr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Merge branch 'master' into ocaml-utop
-Date: Sat, 22 Apr 2017 19:23:44 +0000
-Message-ID: <25122.patch.9ae5487b196e@nixpkgs.nixlore.dev>
-In-Reply-To: <25122@nixpkgs.nixlore.dev>
-References: <25122@nixpkgs.nixlore.dev>
+Subject: Re: Error in texlive-combined-2016
+Date: Sat, 22 Apr 2017 19:50:20 +0000
+Message-ID: <25061.c296397211@nixpkgs.nixlore.dev>
+In-Reply-To: <25061@nixpkgs.nixlore.dev>
+References: <25061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25122/commits/9ae5487b196ed3ec442aff504839dc8fff1aa36b
-X-GitHub-Login: pmahoney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25061#issuecomment-296397211
+X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 9ae5487b196ed3ec442aff504839dc8fff1aa36b is a merge and has no patch of its own.]
+This also works for me and everything is stored in `/nix/store/5cm162xlz2nqhjbx6s6s578g6i1vwv7b-texlive-combined-2016`. Are you overriding anything or using a different branch?
