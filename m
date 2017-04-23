@@ -1,23 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] franz, rambox: cleanup
-Date: Sun, 23 Apr 2017 13:36:46 +0000
-Message-ID: <25020.rc112834226@nixpkgs.nixlore.dev>
-In-Reply-To: <25020.rc112833821@nixpkgs.nixlore.dev>
-References: <25020@nixpkgs.nixlore.dev> <25020.rc112833821@nixpkgs.nixlore.dev>
+Subject: Re: system-config-printer: No GSettings schemas are installed on the system
+Date: Sun, 23 Apr 2017 13:38:25 +0000
+Message-ID: <24880.c296444014@nixpkgs.nixlore.dev>
+In-Reply-To: <24880@nixpkgs.nixlore.dev>
+References: <24880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25020#discussion_r112834226
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24880#issuecomment-296444014
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/franz/default.nix b/pkgs/applications/networking/instant-messengers/franz/default.nix
-> @@ -42,19 +45,20 @@ in stdenv.mkDerivation rec {
->  
->    installPhase = ''
->      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" Franz
-> -    patchelf --set-rpath "$out/share/franz:${stdenv.lib.makeLibraryPath deps}" Franz
-> +    patchelf --set-rpath "$out/opt/franz:${stdenv.lib.makeLibraryPath deps}" Franz
-
-@zimbatm That's where e.g. Arch and Debian packages install them
+@bdimcheff `firefox` should be fixed since 56ca347872ea8fd6e52d9cca19d42cc738e5569d and `firefox-bin` since 6df350ffc81e2a5891daa4962f68014378308c1c; native print dialog works for me in `chromium` and I'm not sure whether it needs `wrapGAppsHook`.
