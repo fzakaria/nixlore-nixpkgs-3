@@ -1,27 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gogs service password handling improvements
-Date: Sun, 23 Apr 2017 16:13:06 +0000
-Message-ID: <25116.rc112838351@nixpkgs.nixlore.dev>
-In-Reply-To: <25116.rc112833072@nixpkgs.nixlore.dev>
-References: <25116@nixpkgs.nixlore.dev> <25116.rc112833072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "ipfs: 0.4.6 -> 0.4.8"
+Date: Sun, 23 Apr 2017 16:37:30 +0000
+Message-ID: <25149.merged.1492965450@nixpkgs.nixlore.dev>
+In-Reply-To: <25149@nixpkgs.nixlore.dev>
+References: <25149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116#discussion_r112838351
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25149
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-> @@ -164,13 +178,19 @@ in
-> [...]
->          # copy custom configuration and generate a random secret key if needed
->          ${optionalString (cfg.useWizard == false) ''
->            mkdir -p ${cfg.stateDir}/custom/conf
-> -          cp -f ${configFile} ${cfg.stateDir}/custom/conf/app.ini
-> -          KEY=$(head -c 16 /dev/urandom | tr -dc A-Za-z0-9)
-> -          sed -i "s,#secretkey#,$KEY,g" ${cfg.stateDir}/custom/conf/app.ini
-> +          cp -f ${configFile} ${runConfig}
-> +          KEY=$(head -c 16 /dev/urandom | base64)
-
-OK, the `SECRET_KEY` setting isn't used for session cookies. There seem to be two session cookies and two different ways of generating them. One encrypts with the user's password, the other I'm not sure.
+Merged into master as c44be81d3898386282a88ad3ca07a6558e654bf0.
