@@ -1,19 +1,15 @@
-From: "rqcy" <rqcy@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PATH not set in mksh (or sh) over non-interactive SSH connection
-Date: Sun, 23 Apr 2017 13:00:40 +0000
-Message-ID: <25100.c296441779@nixpkgs.nixlore.dev>
-In-Reply-To: <25100@nixpkgs.nixlore.dev>
-References: <25100@nixpkgs.nixlore.dev>
+Subject: Re: Remove linux-chromiumos-3.14.nix
+Date: Sun, 23 Apr 2017 13:04:12 +0000
+Message-ID: <25145.c296441940@nixpkgs.nixlore.dev>
+In-Reply-To: <25145@nixpkgs.nixlore.dev>
+References: <25145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25100#issuecomment-296441779
-X-GitHub-Login: rqcy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25145#issuecomment-296441940
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So the issue is that with a users having bash or zsh as default login
-> shells, sshd sets the PATH correctly, but when the default shells are sh
-> or mksh.
-
-should be: […], but *not* when the default shells are sh or mksh
+It's not maintained by kernel.org anymore. However, if you'd alternatively prefer to switch the .nix here to a more recent commit from the chromeos people, and then make sure to track their git repo carefully, that'd be a satisfactory solution to me. But IMHO it's easier and probably better to just get rid of ancient kernels.
