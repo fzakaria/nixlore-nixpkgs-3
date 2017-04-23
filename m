@@ -1,42 +1,39 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add channel-critical tests for all display managers
-Date: Sun, 23 Apr 2017 01:54:29 +0000
-Message-ID: <25131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] ffmpeg(and -full) updates, use SDL2 instead of SDL for versions >3.2
+Date: Sun, 23 Apr 2017 01:59:02 +0000
+Message-ID: <25132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25131
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25132
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
+###### Motivation for this change
+ffmpeg released version 3.3 recently so this updates both ffmpeg and ffmpeg-full, this PR also addresses issue #24658 
 
-Add channel-critical tests for all display managers in order to prevent unnecessary breakage through side effects, mistakes, etc.
+ffmpeg-full had 2 options removed, '--enable-memalign-hack' and '--enable-x11grab'.
 
-## TODO (volunteers wanted :smile:)
+x11grab was deprecated and removed in favor of libxcb, the memalign hacks configure option was fully removed from ffmpeg
 
-Add tests for the following display managers
-- [ ] lightdm
-- [x] slim (dc87b5587e3fb39e96e6b965a26f324daf7508f8 added a test)
+as a side note, should older ffmpeg 3.x releases get removed?
+###### Things done
 
-Fix the tests for the following DMs:
-- [ ] gdm
-
-## Current situation (2017-04-29)
-
-- [x] SDDM
-  - [x] Test: [sddm.nix](https://github.com/NixOS/nixpkgs/blob/352e335f3d643b84f34d5c102a4828712924a267/nixos/tests/sddm.nix)
-  - [x] Release-critical: [release-combined.nix#L95](https://github.com/NixOS/nixpkgs/blob/352e335f3d643b84f34d5c102a4828712924a267/nixos/release-combined.nix#L95)
-- [ ] LightDM
-  - [x] Test: [lightdm.nix](https://github.com/NixOS/nixpkgs/blob/9153d8ed640e4df38422cad89a72a43c9df9f057/nixos/tests/lightdm.nix)
-  - [ ] Release-critical: [release-combined.nix#L69](https://github.com/NixOS/nixpkgs/blob/9153d8ed640e4df38422cad89a72a43c9df9f057/nixos/release-combined.nix#L69) (disabled)
-- [x] SLiM
-  - [x] Test: [slim.nix](https://github.com/NixOS/nixpkgs/blob/dc87b5587e3fb39e96e6b965a26f324daf7508f8/nixos/tests/slim.nix)
-  - [x] Release-critical: [release-combined.nix#L97](https://github.com/NixOS/nixpkgs/blob/dc87b5587e3fb39e96e6b965a26f324daf7508f8/nixos/release-combined.nix#L97)
-- [ ] GDM
-  - [x] Test: [gnome3-gdm.nix](https://github.com/NixOS/nixpkgs/blob/ce953d0bc90f17dfc35f0e498cfe192bfad0cc20/nixos/tests/gnome3-gdm.nix)
-  - [ ] Release-critical: no (only a `Gnome` test with the fake/auto DM)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25131
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25132
+base-commit: e1244f6e8a34ce7d0c96fce398e02938bc4f13d5
