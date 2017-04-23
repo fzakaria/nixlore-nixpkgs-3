@@ -1,25 +1,25 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add skypeforlinux client
-Date: Sun, 23 Apr 2017 15:08:07 +0000
-Message-ID: <25152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: fix startup issue
+Date: Sun, 23 Apr 2017 15:18:17 +0000
+Message-ID: <25128.rc112837010@nixpkgs.nixlore.dev>
+In-Reply-To: <25128.rc112832239@nixpkgs.nixlore.dev>
+References: <25128@nixpkgs.nixlore.dev> <25128.rc112832239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25152
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25128#discussion_r112837010
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Microsoft has released a beta version of skypeforlinux software which will eventually replace old qt based linux client. Besides adding new features such as new smiles and formatting new client also fixes some compatibility issues.
+> diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
+> @@ -91,7 +91,7 @@ in
+>          # Copy the database skeleton files to /var/lib/plex/.skeleton
+>          # See the the Nix expression for Plex's package for more information on
+>          # why this is done.
+> -        test -d "${cfg.dataDir}/.skeleton" || mkdir "${cfg.dataDir}/.skeleton"
+> +        test -d "${cfg.dataDir}/.skeleton" || (mkdir "${cfg.dataDir}/.skeleton" && chown ${cfg.user}:${cfg.group} "${cfg.dataDir}/.skeleton")
 
-## Technical details
-Right now Microsoft provides only deb and rpm packages on their [official website](https://www.skype.com/en/download-skype/skype-for-linux/)
-Although it is called 'beta' I have successfully used it for about a year (it was alpha then), it supports almost all features that windows client provides and has far fewer problems then linux qt client.
+I think the 'install' version will reset owner/group on the ".skeleton" directory should they be changed after creation.  Similar to running the chown part of the command unconditionally.
 
-* System: NixOS: 17.03
-* Nix version: 1.11.8
-* Nixpkgs version: 17.03.1033.99dfb6dce3"
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25152
+I don't remember the details of how this is used but I seem to recall not changing permissions of existing directory might be important? Dunno.
