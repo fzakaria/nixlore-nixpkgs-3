@@ -1,27 +1,35 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gogs service password handling improvements
-Date: Sun, 23 Apr 2017 14:11:15 +0000
-Message-ID: <25116.rc112835037@nixpkgs.nixlore.dev>
-In-Reply-To: <25116.rc112833072@nixpkgs.nixlore.dev>
-References: <25116@nixpkgs.nixlore.dev> <25116.rc112833072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kile: build with okular for embedded viewer
+Date: Sun, 23 Apr 2017 14:53:44 +0000
+Message-ID: <25151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116#discussion_r112835037
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25151
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
-> @@ -164,13 +178,19 @@ in
-> [...]
->          # copy custom configuration and generate a random secret key if needed
->          ${optionalString (cfg.useWizard == false) ''
->            mkdir -p ${cfg.stateDir}/custom/conf
-> -          cp -f ${configFile} ${cfg.stateDir}/custom/conf/app.ini
-> -          KEY=$(head -c 16 /dev/urandom | tr -dc A-Za-z0-9)
-> -          sed -i "s,#secretkey#,$KEY,g" ${cfg.stateDir}/custom/conf/app.ini
-> +          cp -f ${configFile} ${runConfig}
-> +          KEY=$(head -c 16 /dev/urandom | base64)
+###### Motivation for this change
 
-I have pushed a fix to generate the key first time, but am now slightly concerned that the `SECRET_KEY` setting isn't being used.
+Build with okular libraries so the embedded viewer works.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25151
+base-commit: 6565ef0ab94bfcdfbab76086d1383920b0a18fab
