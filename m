@@ -1,21 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] Add Darwin as platform to various "broken" packages that actually build
-Date: Sun, 23 Apr 2017 22:20:48 +0000
-Message-ID: <25066.c296493060@nixpkgs.nixlore.dev>
-In-Reply-To: <25066@nixpkgs.nixlore.dev>
-References: <25066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Quakespasm: init at 0.92.1
+Date: Sun, 23 Apr 2017 22:42:33 +0000
+Message-ID: <25160.rc112846627@nixpkgs.nixlore.dev>
+In-Reply-To: <25160.patch.bbf114cf228b@nixpkgs.nixlore.dev>
+References: <25160@nixpkgs.nixlore.dev> <25160.patch.bbf114cf228b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066#issuecomment-296493060
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25160#discussion_r112846627
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so a rundown on those 3:
+> diff --git a/pkgs/games/quakespasm/default.nix b/pkgs/games/quakespasm/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  preInstall = ''
+> +    mkdir -p "$out/bin"
+> +    substituteInPlace Makefile --replace "/usr/local/games" "$out/bin"
+> +  '';
+> +  
+> +  enableParallelBuilding = true;
+> +  
+> +  platforms = ["x86_64-linux"];
 
-- fbida doesn't seem to ever have worked. I'm not sure why I had it in there. I just reverted it.
-- pkgs.corn should be pkgs.cron, I messed up the name in the commit message, I can rework it if you want but I've been trying not to rebase unless absolutely necessary
-- pkgs.vte should be pkgs.gnome3.vte
-
-I can also squash the 2 reverted commits if you want but again I'm trying to avoid modifying commit hashes just in case you were working off of them.
+this should be moved to `meta`. also, you probably want to use `stdenv.lib.platforms.linux` instead of hardcoding `x86_64-linux`, to allow the package to be built on 32 bit as well.
