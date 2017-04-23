@@ -1,35 +1,36 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Armijn Hemel" <armijn@tjaldur.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ucommon: 6.3.1 -> 7.0.0
-Date: Sun, 23 Apr 2017 20:47:16 +0000
-Message-ID: <25161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ucommon: 6.3.1 -> 7.0.0
+Date: Sun, 23 Apr 2017 20:47:17 +0000
+Message-ID: <25161.patch.1601bf5cfcb8@nixpkgs.nixlore.dev>
+In-Reply-To: <25161@nixpkgs.nixlore.dev>
+References: <25161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25161/commits/1601bf5cfcb823ac5ff4964903d19e67a9f8dc44
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update to new version, not tested in depth.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/ucommon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25161
-base-commit: 5c7f4669a7880bc2f929271ae4fdbdc2ba8e2a8b
+diff --git a/pkgs/development/libraries/ucommon/default.nix b/pkgs/development/libraries/ucommon/default.nix
+index 64afde3c53bd..315566851fb5 100644
+--- a/pkgs/development/libraries/ucommon/default.nix
++++ b/pkgs/development/libraries/ucommon/default.nix
+@@ -10,11 +10,11 @@ assert xor (openssl != null) (gnutls != null);
+ assert !(xor (openssl != null) (zlib != null));
+ 
+ stdenv.mkDerivation rec {
+-  name = "ucommon-6.3.1";
++  name = "ucommon-7.0.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/commoncpp/${name}.tar.gz";
+-    sha256 = "1marbwbqnllhm9nh22lvyfjy802pgy1wx7j7kkpkasbm9r0sb6mm";
++    sha256 = "6ac9f76c2af010f97e916e4bae1cece341dc64ca28e3881ff4ddc3bc334060d7";
+   };
+ 
+   buildInputs = [ pkgconfig ];
