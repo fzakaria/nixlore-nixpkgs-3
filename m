@@ -1,16 +1,15 @@
-From: "DonManley" <DonManley@users.noreply.github.com>
+From: "wanggang1" <wanggang1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X won't start with Nvidia or Nouveau drivers on GTX 860M
-Date: Tue, 29 Nov 2016 23:21:28 +0000
-Message-ID: <7696.c263732524@nixpkgs.nixlore.dev>
-In-Reply-To: <7696@nixpkgs.nixlore.dev>
-References: <7696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs: added ArangoDB 2.5.2
+Date: Sun, 23 Apr 2017 12:16:27 +0000
+Message-ID: <7647.c296439261@nixpkgs.nixlore.dev>
+In-Reply-To: <7647@nixpkgs.nixlore.dev>
+References: <7647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7696#issuecomment-263732524
-X-GitHub-Login: DonManley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/7647#issuecomment-296439261
+X-GitHub-Login: wanggang1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yamafaktory Holy Bajesus! That was a fast reply and everything works perfectly. Thanks!
-So, the solution is to also add `intel` like `services.xserver.videoDrivers = [ "intel" "nvidea" ]`.
+@flosse any plan to add a package for ArangoDB 3.x?
