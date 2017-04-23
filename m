@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i2pd: service fails to start automatically
-Date: Sun, 23 Apr 2017 10:18:27 +0000
-Message-ID: <24925.c296433211@nixpkgs.nixlore.dev>
-In-Reply-To: <24925@nixpkgs.nixlore.dev>
-References: <24925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt4: enable gtk2 by default
+Date: Sun, 23 Apr 2017 12:13:03 +0000
+Message-ID: <24861.c296439102@nixpkgs.nixlore.dev>
+In-Reply-To: <24861@nixpkgs.nixlore.dev>
+References: <24861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24925#issuecomment-296433211
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24861#issuecomment-296439102
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @edwtjo
+I'll merge this in few days unless anyone objects.
