@@ -1,23 +1,41 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-chromiumos: remove 3.14
-Date: Sun, 23 Apr 2017 13:50:18 +0000
-Message-ID: <25146.c296444676@nixpkgs.nixlore.dev>
-In-Reply-To: <25146@nixpkgs.nixlore.dev>
-References: <25146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "ipfs: 0.4.6 -> 0.4.8"
+Date: Sun, 23 Apr 2017 13:51:58 +0000
+Message-ID: <25149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25146#issuecomment-296444676
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25149
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mic92 wrote:
-> Seems to be still actively maintained (last commit yesterday).
-> https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.14
+This reverts commit a3098900448544a084cb0ab0d83d9caadd19bbca.
 
-It's not maintained by kernel.org anymore. However, if you'd alternatively prefer to switch the .nix here to a more recent commit from the chromeos people, and then make sure to track their git repo carefully, that'd be a satisfactory solution to me. But IMHO it's easier and probably better to just get rid of ancient kernels.
+###### Motivation for this change
 
-> Maybe we can increase the patch level version, if we can identify a compatibility with the corresponding lts release.
+Solves #24704 
 
-If you go this route, be very very certain you do this perfectly, since a lot of #ifdef hackery relies on you getting it perfect. O_o
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I tested to upgrade ipfs to 0.4.7 but it resulted in the same error as reported by #24704 - so I simply rolled back the update.
+
+I think it is more important to have a IPFS running than running none because the update failed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25149
+base-commit: a02b18998fabaa43e31aa133ce83b4d5558c7f59
