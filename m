@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python2Packages.pyspread: init at 1.1 (and fix wxPython to inject required dependencies)
-Date: Sun, 23 Apr 2017 16:55:37 +0000
-Message-ID: <25102.c296456756@nixpkgs.nixlore.dev>
-In-Reply-To: <25102@nixpkgs.nixlore.dev>
-References: <25102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Add Darwin as platform to various "broken" packages that actually build
+Date: Sun, 23 Apr 2017 17:03:23 +0000
+Message-ID: <25066.c296457250@nixpkgs.nixlore.dev>
+In-Reply-To: <25066@nixpkgs.nixlore.dev>
+References: <25066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25102#issuecomment-296456756
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066#issuecomment-296457250
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh thx
+Tesseract, wordnet, anti word and libdvdread will probably have the same issue.
