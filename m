@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-managers: Fix the xsession parameters
-Date: Sun, 23 Apr 2017 10:51:34 +0000
-Message-ID: <25138.c296434750@nixpkgs.nixlore.dev>
-In-Reply-To: <25138@nixpkgs.nixlore.dev>
-References: <25138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Add configuration params for oh-my-zsh
+Date: Sun, 23 Apr 2017 11:10:56 +0000
+Message-ID: <25140.c296435784@nixpkgs.nixlore.dev>
+In-Reply-To: <25140@nixpkgs.nixlore.dev>
+References: <25140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25138#issuecomment-296434750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25140#issuecomment-296435784
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not fix the problem with sddm. I actually find the current `display-manager` script too complex and would actually prefer to have a script per desktop file instead of relying on shell scripts parsing.
+I would prefer to have a dedicated module and an own scope for oh my zsh (so `zsh.ohMyZshEnable` would become `zsh.oh-my-zsh.enable`).
