@@ -1,30 +1,27 @@
-From: "zohl" <zohl@users.noreply.github.com>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-chromiumos: remove 3.14
-Date: Sun, 23 Apr 2017 13:40:18 +0000
-Message-ID: <25146.c296444131@nixpkgs.nixlore.dev>
-In-Reply-To: <25146@nixpkgs.nixlore.dev>
-References: <25146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Gogs service password handling improvements
+Date: Sun, 23 Apr 2017 13:48:00 +0000
+Message-ID: <25116.rc112834521@nixpkgs.nixlore.dev>
+In-Reply-To: <25116.rc112833072@nixpkgs.nixlore.dev>
+References: <25116@nixpkgs.nixlore.dev> <25116.rc112833072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25146#issuecomment-296444131
-X-GitHub-Login: zohl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116#discussion_r112834521
+X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, yes, I still use this kernel, but I don't mind of removing it.
+> diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
+> @@ -164,13 +178,19 @@ in
+> [...]
+>          # copy custom configuration and generate a random secret key if needed
+>          ${optionalString (cfg.useWizard == false) ''
+>            mkdir -p ${cfg.stateDir}/custom/conf
+> -          cp -f ${configFile} ${cfg.stateDir}/custom/conf/app.ini
+> -          KEY=$(head -c 16 /dev/urandom | tr -dc A-Za-z0-9)
+> -          sed -i "s,#secretkey#,$KEY,g" ${cfg.stateDir}/custom/conf/app.ini
+> +          cp -f ${configFile} ${runConfig}
+> +          KEY=$(head -c 16 /dev/urandom | base64)
 
-There are at least two alternatives to `v3.14` kernel:
-- chromiumos kernel `v3.18` [1]
-- linux-samus kernel [2]
-
-The first one builds and runs fine, but there is no sound support at all.
-The second one requires some adjustments as when I tried it, not everything worked as smoothly as in chromuim's `v3.14`. I think this is the only proper alternative.
-
-Fortunately, soon I'll have enough free time to look closely at it and finally get rid of `v3.14` on my machine. This PR is a good call to action :)
-
-FWIW, I still use very old version of `nixpkgs` as there were some changes in hardware detection at stage 1. And since I load the system from an external hard drive, it becomes unusable for me. (Loading from the internal drive should be fine.) That is another reason against `v3.14` kernel.
-
-
-[1] https://chromium.googlesource.com/chromiumos/third_party/kernel/+/chromeos-3.18
-[2] https://github.com/raphael/linux-samus
+This is an oversight by me, the key should only be written once.
