@@ -1,52 +1,77 @@
 From: "Cray Elliott" <MP2E@archlinux.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ffmpeg: use SDL2 instead of SDL for 3.2 and above
-Date: Sun, 23 Apr 2017 01:59:05 +0000
-Message-ID: <25132.patch.dce2c52dcae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] remove ffmpeg_3_2 and ffmpeg_3_1
+Date: Sun, 23 Apr 2017 01:59:06 +0000
+Message-ID: <25132.patch.bc532af396b2@nixpkgs.nixlore.dev>
 In-Reply-To: <25132@nixpkgs.nixlore.dev>
 References: <25132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25132/commits/dce2c52dcae45cad24bb6df0d584a249b26afb21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25132/commits/bc532af396b221dc696126435d11a5fb49d1ea94
 X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addresses issue #24658
-
-special thanks to codyopel who suggested this solution!
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ffmpeg/3.1.nix | 13 -------------
+ pkgs/development/libraries/ffmpeg/3.2.nix | 13 -------------
+ pkgs/top-level/all-packages.nix           |  6 ------
+ 3 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/development/libraries/ffmpeg/3.1.nix
+ delete mode 100644 pkgs/development/libraries/ffmpeg/3.2.nix
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 0ac82f98a24b..8c74abc57094 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -6,7 +6,7 @@
- # Build options
- , runtimeCpuDetectBuild ? true # Detect CPU capabilities at runtime
- , multithreadBuild ? true # Multithreading via pthreads/win32 threads
--, sdlSupport ? !stdenv.isArm, SDL ? null
-+, sdlSupport ? !stdenv.isArm, SDL ? null, SDL2 ? null
- , vdpauSupport ? !stdenv.isArm, libvdpau ? null
- # Developer options
- , debugDeveloper ? false
-@@ -128,7 +128,7 @@ stdenv.mkDerivation rec {
-       (ifMinVer "2.4" "--enable-lzma")
-       (ifMinVer "2.2" (enableFeature openglSupport "opengl"))
-       (disDarwinOrArmFix (ifMinVer "0.9" "--enable-libpulse") "0.9" "--disable-libpulse")
--      (ifMinVer "2.5" (if sdlSupport then "--enable-sdl" else "")) # Only configurable since 2.5, auto detected before then
-+      (ifMinVer "2.5" (if sdlSupport && reqMin "3.2" then "--enable-sdl2" else if sdlSupport then "--enable-sdl" else null)) # autodetected before 2.5, SDL1 support removed in 3.2 for SDL2
-       (ifMinVer "1.2" "--enable-libsoxr")
-       "--enable-libx264"
-       "--enable-libxvid"
-@@ -155,7 +155,7 @@ stdenv.mkDerivation rec {
-     ++ optional isLinux alsaLib
-     ++ optionals isDarwin darwinFrameworks
-     ++ optional vdpauSupport libvdpau
--    ++ optional sdlSupport SDL;
-+    ++ optional sdlSupport (if reqMin "3.2" then SDL2 else SDL);
- 
- 
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/ffmpeg/3.1.nix b/pkgs/development/libraries/ffmpeg/3.1.nix
+deleted file mode 100644
+index 8e79d1ad0e11..000000000000
+--- a/pkgs/development/libraries/ffmpeg/3.1.nix
++++ /dev/null
+@@ -1,13 +0,0 @@
+-{ stdenv, callPackage
+-# Darwin frameworks
+-, Cocoa, CoreMedia
+-, ...
+-}@args:
+-
+-callPackage ./generic.nix (args // rec {
+-  version = "${branch}.7";
+-  branch = "3.1";
+-  sha256 = "0ldf484r3waslv0sjx3vcwlkfgh28bd1wqcj26snfhav7zkf10kl";
+-  darwinFrameworks = [ Cocoa CoreMedia ];
+-  patches = stdenv.lib.optional stdenv.isDarwin ./sdk_detection.patch;
+-})
+diff --git a/pkgs/development/libraries/ffmpeg/3.2.nix b/pkgs/development/libraries/ffmpeg/3.2.nix
+deleted file mode 100644
+index 17ed6fb0e4ba..000000000000
+--- a/pkgs/development/libraries/ffmpeg/3.2.nix
++++ /dev/null
+@@ -1,13 +0,0 @@
+-{ stdenv, callPackage
+-# Darwin frameworks
+-, Cocoa, CoreMedia
+-, ...
+-}@args:
+-
+-callPackage ./generic.nix (args // rec {
+-  version = "${branch}.4";
+-  branch = "3.2";
+-  sha256 = "194n8hwmz2rpgh2rz8bc3mnxjyj3jh090mqp7k76msg9la9kbyn0";
+-  darwinFrameworks = [ Cocoa CoreMedia ];
+-  patches = stdenv.lib.optional stdenv.isDarwin ./sdk_detection.patch;
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6651938d9bd5..ba6dcda52869 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7438,12 +7438,6 @@ with pkgs;
+   ffmpeg_2_8 = callPackage ../development/libraries/ffmpeg/2.8.nix {
+     inherit (darwin.apple_sdk.frameworks) Cocoa;
+   };
+-  ffmpeg_3_1 = callPackage ../development/libraries/ffmpeg/3.1.nix {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia;
+-  };
+-  ffmpeg_3_2 = callPackage ../development/libraries/ffmpeg/3.2.nix {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia;
+-  };
+   ffmpeg_3_3 = callPackage ../development/libraries/ffmpeg/3.3.nix {
+     inherit (darwin.apple_sdk.frameworks) Cocoa CoreMedia;
+   };
