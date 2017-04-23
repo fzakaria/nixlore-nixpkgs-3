@@ -1,20 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error in texlive-combined-2016
-Date: Sun, 23 Apr 2017 22:44:08 +0000
-Message-ID: <25061.c296494406@nixpkgs.nixlore.dev>
-In-Reply-To: <25061@nixpkgs.nixlore.dev>
-References: <25061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] Add Darwin as platform to various "broken" packages that actually build
+Date: Sun, 23 Apr 2017 22:53:49 +0000
+Message-ID: <25066.c296494894@nixpkgs.nixlore.dev>
+In-Reply-To: <25066@nixpkgs.nixlore.dev>
+References: <25066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25061#issuecomment-296494406
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066#issuecomment-296494894
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix-build -E 'with import <nixpkgs> {}; texlive.combined.scheme-medium'` and `
-nix-build -E 'with import <nixpkgs> {}; texlive.combine {inherit (texlive) scheme-medium;}'` both work for me.
+Looks good now, you can rebase/squash.
 
-- System: 17.03.981.a7ebf59aa7 (Gorilla)
-- Nix version: nix-env (Nix) 1.11.8
-- Nixpkgs version: "17.03.1033.99dfb6dce3"
+ps. having a list of attribute paths for a batch pr like this would be pretty useful for me, I have some hydra configuration that I usually use to build a set of packages for a pr.
