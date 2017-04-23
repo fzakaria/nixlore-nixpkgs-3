@@ -1,34 +1,28 @@
-From: "William Casarin" <jb55@jb55.com>
+From: "nicknovitski" <nicknovitski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plex: fix startup issue
-Date: Sat, 22 Apr 2017 23:02:31 +0000
-Message-ID: <25128.patch.35eeb08dc675@nixpkgs.nixlore.dev>
-In-Reply-To: <25128@nixpkgs.nixlore.dev>
-References: <25128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundix: 2.0.8 -> 2.1.0
+Date: Sun, 23 Apr 2017 01:02:28 +0000
+Message-ID: <25129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25128/commits/35eeb08dc675a89d8f4c18da59f5c8995311b925
-X-GitHub-Login: jb55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25129
+X-GitHub-Login: nicknovitski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes an issue with plex on startup
+###### Motivation for this change
+It adds an option I'm interested in using.
 
-Fixes #24090
+###### Things done
+
+- Built on platform(s)
+   - [x] macOS
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/plex.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/plex.nix b/nixos/modules/services/misc/plex.nix
-index 9c0bea8d3bff..ecd9a6f52da2 100644
---- a/nixos/modules/services/misc/plex.nix
-+++ b/nixos/modules/services/misc/plex.nix
-@@ -91,7 +91,7 @@ in
-         # Copy the database skeleton files to /var/lib/plex/.skeleton
-         # See the the Nix expression for Plex's package for more information on
-         # why this is done.
--        test -d "${cfg.dataDir}/.skeleton" || mkdir "${cfg.dataDir}/.skeleton"
-+        install --owner ${cfg.user} --group ${cfg.group} -d "${cfg.dataDir}/.skeleton"
-         for db in "com.plexapp.plugins.library.db"; do
-             if [ ! -e  "${cfg.dataDir}/.skeleton/$db" ]; then
-               cp "${cfg.package}/usr/lib/plexmediaserver/Resources/base_$db" "${cfg.dataDir}/.skeleton/$db"
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25129
+base-commit: e019978d027b60440119a5906041991866325621
