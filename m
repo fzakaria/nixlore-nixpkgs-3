@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 1.7 -> 1.7.1
-Date: Sun, 23 Apr 2017 12:03:38 +0000
-Message-ID: <25144.merged.1492949018@nixpkgs.nixlore.dev>
-In-Reply-To: <25144@nixpkgs.nixlore.dev>
-References: <25144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coyim: init at 0.3.7_1
+Date: Sun, 23 Apr 2017 12:06:34 +0000
+Message-ID: <25093.rc112832141@nixpkgs.nixlore.dev>
+In-Reply-To: <25093.rc112832067@nixpkgs.nixlore.dev>
+References: <25093@nixpkgs.nixlore.dev> <25093.rc112832067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25093#discussion_r112832141
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f22d331279d9d31741f5ee6df5d23b4dc1608983.
+> diff --git a/pkgs/applications/networking/instant-messengers/coyim/default.nix b/pkgs/applications/networking/instant-messengers/coyim/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "twstrike";
+> +    repo = "coyim";
+> +    rev = "df2c52fe865d38fa27e8a7af1d87612e8c048805";
+> +    sha256 = "1sna1n9dz1crws6cb1yjhy2kznbngjlbiw2diycshvbfigf7y7xl";
+> +  };
+> +
+> +  nativeBuildInputs = [ pkgconfig glib cairo gdk_pixbuf gnome3.gtk ];
+
+Then adding `hicolor_icon_theme` to buildInputs should also just works.
