@@ -1,31 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] programs.zsh: document BC break introduced by moving zsh-syntax-completion into its own module
-Date: Sun, 23 Apr 2017 15:36:47 +0000
-Message-ID: <25153.patch.d1be75450d72@nixpkgs.nixlore.dev>
-In-Reply-To: <25153@nixpkgs.nixlore.dev>
-References: <25153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: fix startup issue
+Date: Sun, 23 Apr 2017 15:41:13 +0000
+Message-ID: <25128.c296451981@nixpkgs.nixlore.dev>
+In-Reply-To: <25128@nixpkgs.nixlore.dev>
+References: <25128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25153/commits/d1be75450d7225a10b319f02448c49937bd0dda0
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25128#issuecomment-296451981
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/rename.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Same, but that only happened by running the old version of this commit.
 
-diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
-index 0174fe544e35..8a313f6c7fca 100644
---- a/nixos/modules/rename.nix
-+++ b/nixos/modules/rename.nix
-@@ -204,5 +204,8 @@ with lib;
-       "Set the option `services.xserver.displayManager.sddm.package' instead.")
-     (mkRemovedOptionModule [ "fonts" "fontconfig" "forceAutohint" ] "")
-     (mkRemovedOptionModule [ "fonts" "fontconfig" "renderMonoTTFAsBitmap" ] "")
-+
-+    # ZSH
-+    (mkRenamedOptionModule [ "programs" "zsh" "enableSyntaxHighlighting" ] [ "programs" "zsh" "syntax-highlighting" "enable" ])
-   ];
- }
+Anyway I thought for some reason preserving existing permissions might be useful for some reason, but nevermind :).
