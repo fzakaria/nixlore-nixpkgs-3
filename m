@@ -1,13 +1,13 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Gogs service password handling improvements
-Date: Sun, 23 Apr 2017 13:48:00 +0000
-Message-ID: <25116.rc112834521@nixpkgs.nixlore.dev>
+Date: Sun, 23 Apr 2017 13:49:15 +0000
+Message-ID: <25116.rc112834552@nixpkgs.nixlore.dev>
 In-Reply-To: <25116.rc112833072@nixpkgs.nixlore.dev>
 References: <25116@nixpkgs.nixlore.dev> <25116.rc112833072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116#discussion_r112834521
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116#discussion_r112834552
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          cp -f ${configFile} ${runConfig}
 > +          KEY=$(head -c 16 /dev/urandom | base64)
 
-This is an oversight by me, the key should only be written once.
+I was thinking the same thing, so I tried restarting gogs but didn't lose my login session. Let us knwo @Unknwon
