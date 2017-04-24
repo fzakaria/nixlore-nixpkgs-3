@@ -1,15 +1,15 @@
-From: "indiscipline" <indiscipline@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'master' into aria2.service
-Date: Mon, 24 Apr 2017 15:59:45 +0000
-Message-ID: <25181.patch.64a7be7f3c74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement aria2 service for controlling a daemon via rpc.
+Date: Mon, 24 Apr 2017 15:59:48 +0000
+Message-ID: <25181.c296718854@nixpkgs.nixlore.dev>
 In-Reply-To: <25181@nixpkgs.nixlore.dev>
 References: <25181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181/commits/64a7be7f3c746bb1bae85a48c05dc8333a4e2053
-X-GitHub-Login: indiscipline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181#issuecomment-296718854
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 64a7be7f3c746bb1bae85a48c05dc8333a4e2053 is a merge and has no patch of its own.]
+@indiscipline, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ehmry, @edolstra and @joachifm to be potential reviewers.
