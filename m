@@ -1,31 +1,15 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix makewrapper unsupported args
-Date: Mon, 24 Apr 2017 18:10:07 +0000
-Message-ID: <25185.c296775364@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2017 18:11:22 +0000
+Message-ID: <25185.c296775891@nixpkgs.nixlore.dev>
 In-Reply-To: <25185@nixpkgs.nixlore.dev>
 References: <25185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25185#issuecomment-296775364
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25185#issuecomment-296775891
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I thought commits went to staging after passing Hydra on master.  Is
-there some documentation that lays out which branches are what?
-
-On Apr 24, 2017 1:08 PM, "John Ericson" <notifications@github.com> wrote:
-
-> @ahmedtd <https://github.com/ahmedtd> Ok that's cool. I guess I don't
-> know whether the policy is to submit known mass-rebuilds to staging or
-> master.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/25185#issuecomment-296774797>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AA-FcgXlya4m1aCKr67k-3wuuJxuvf9gks5rzOUugaJpZM4NGaZN>
-> .
->
+I'm not sure, but the point of staging is to queue up mass rebuilds so they cancel out a bit for master. There is something about not just merging any old untested thing to staging, but I think that means test locally. This stuff indeed ought to be documented better :).
