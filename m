@@ -1,32 +1,33 @@
-From: "kristoff3r" <kristoff3r@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.capstone is broken
-Date: Mon, 24 Apr 2017 11:33:00 +0000
-Message-ID: <25176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-compute-image: switch to use the common make-disk-image.nix
+Date: Mon, 24 Apr 2017 12:00:47 +0000
+Message-ID: <25165.c296639003@nixpkgs.nixlore.dev>
+In-Reply-To: <25165@nixpkgs.nixlore.dev>
+References: <25165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25176
-X-GitHub-Login: kristoff3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25165#issuecomment-296639003
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The capstone python package is broken, because the patch applied to it has a different hash value than expected. Changing the hash seems to fix the issue, but I'm hesitant to make a pull request when I don't know why it changed.
+@domenkozar yeah, haven't had time to do Azure one yet but as @Mic92 says,
+I already did Brightbox
 
-ping @bennofs.
+@Mic92 thanks! I'll add the info back to the name and merge. Not sure what
+the size diff is but it doesn't seem too concerning
+On Mon, Apr 24, 2017 at 06:34 Jörg Thalheim <notifications@github.com>
+wrote:
 
-### Steps to reproduce
-nix-shell -p python27Packages.capstone
-
-```
-output` path ‘/nix/store/jvzqbfqbz88bwg4wib1y30qzr3x34iaj-23fe9f36622573c747e2bab6119ff245437bf276.patch’ has sha256 hash ‘0gsj1sdzcprv1ha026f897qa2xzb8cm9d0gdyiax94ardp07dqpc’ when ‘0yizqrdlxqxn16873593kdx2vrr7gvvilhgcf9xy6hr0603d3m5r’ was expected
-cannot build derivation ‘/nix/store/jxpyzi51b7j0b2jicdaxpgpccq0a1vck-python3.5-capstone-3.0.4.drv’: 1 dependencies couldn't be built
-```
-## Technical details
-
-* System: 17.09pre105622.f0fac3b578 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: 17.09pre105622.f0fac3b578
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25176
+> brightbox is already addressed here: #25166
+> <https://github.com/NixOS/nixpkgs/pull/25166>
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/25165#issuecomment-296612052>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAAKP7zlQmsB-rnS4zfg-eOnoxKFpwfUks5rzHqfgaJpZM4NFpAl>
+> .
+>
