@@ -1,27 +1,27 @@
 From: "ahmedtd" <ahmedtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Mon, 24 Apr 2017 14:48:45 +0000
-Message-ID: <24944.rc112966423@nixpkgs.nixlore.dev>
-In-Reply-To: <24944.rc112961375@nixpkgs.nixlore.dev>
-References: <24944@nixpkgs.nixlore.dev> <24944.rc112961375@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2017 14:50:09 +0000
+Message-ID: <24944.rc112966812@nixpkgs.nixlore.dev>
+In-Reply-To: <24944.rc112960827@nixpkgs.nixlore.dev>
+References: <24944@nixpkgs.nixlore.dev> <24944.rc112960827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r112966423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#discussion_r112966812
 X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-> @@ -23,17 +23,29 @@ let
-> [...]
-> -        if [ -d "$path/bin" ]; then
-> -          cd "$path/bin"
-> -          for prg in *; do
-> -            if [ -f "$prg" ]; then
-> -              rm -f "$out/bin/$prg"
-> -              makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set PYTHONHOME "$out"
-> -            fi
-> +      # Generate new wrapper scripts for the all the executables found in our
+> diff --git a/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh b/pkgs/build-support/setup-hooks/wrap-gapps-hook.sh
+> @@ -36,9 +36,12 @@ wrapGAppsHook() {
+>    done
+>  
+>    if [ -z "$dontWrapGApps" ]; then
+> -    for i in $prefix/bin/* $prefix/libexec/*; do
+> -      echo "Wrapping app $i"
+> -      wrapProgram "$i" "${gappsWrapperArgs[@]}"
+> +    # Loop over files, without falling prey to filenames containing
 
-Sorry, it wouldn't try to wrap directories, but it would ignore any files in subdirectories of `$path/bin` (strange, but some packages do this).
+Before, it was attempting to wrap all files in `$prefix/bin` and `$prefix/libexec`, including non-executable files and directories.  Additionally, it ignored files in subdirectories of these roots.
+
+`emacs`, in particular, was broken because of the attempt to wrap directories.
