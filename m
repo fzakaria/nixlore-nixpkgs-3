@@ -1,24 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu module: add virtualisation.cores option
-Date: Mon, 24 Apr 2017 19:28:08 +0000
-Message-ID: <24999.rc113035231@nixpkgs.nixlore.dev>
-In-Reply-To: <24999.rc112060384@nixpkgs.nixlore.dev>
-References: <24999@nixpkgs.nixlore.dev> <24999.rc112060384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: use pkgsi686Linux for pkgs_i686
+Date: Mon, 24 Apr 2017 19:39:00 +0000
+Message-ID: <24772.c296800048@nixpkgs.nixlore.dev>
+In-Reply-To: <24772@nixpkgs.nixlore.dev>
+References: <24772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24999#discussion_r113035231
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24772#issuecomment-296800048
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -244,6 +245,17 @@ in
->            '';
->        };
->  
-> +    virtualisation.cores =
-> +      mkOption {
-> +        default = 1;
-
-Added. LGTY?
+@vcunat @abbradar I'm interested in your feedback on this, since we've talked about gfx drivers in the past.
