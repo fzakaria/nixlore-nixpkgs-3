@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level: common subexpression elimination for cc-wrapper usage
-Date: Mon, 24 Apr 2017 18:59:03 +0000
-Message-ID: <25186.c296790185@nixpkgs.nixlore.dev>
-In-Reply-To: <25186@nixpkgs.nixlore.dev>
-References: <25186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
+Date: Mon, 24 Apr 2017 19:04:45 +0000
+Message-ID: <25075.c296791713@nixpkgs.nixlore.dev>
+In-Reply-To: <25075@nixpkgs.nixlore.dev>
+References: <25075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25186#issuecomment-296790185
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-296791713
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is really trivial, and tests, passed, so I'm just going to merge myself.
+SDDM still doesn't stay open. Not sure if it's a problem with the driver or something else. https://gist.github.com/jansol/3c88efb903bec9df3e578b942eb82eff
