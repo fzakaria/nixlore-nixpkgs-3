@@ -1,15 +1,15 @@
-From: "ahmedtd" <ahmedtd@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeWrapper: Fail loudly when misused
-Date: Mon, 24 Apr 2017 16:37:26 +0000
-Message-ID: <24944.c296734232@nixpkgs.nixlore.dev>
-In-Reply-To: <24944@nixpkgs.nixlore.dev>
-References: <24944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Basic Darwin->Darwin cross support
+Date: Mon, 24 Apr 2017 18:07:11 +0000
+Message-ID: <25047.c296774181@nixpkgs.nixlore.dev>
+In-Reply-To: <25047@nixpkgs.nixlore.dev>
+References: <25047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24944#issuecomment-296734232
-X-GitHub-Login: ahmedtd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047#issuecomment-296774181
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, everything is separated.  This PR now depends on https://github.com/NixOS/nixpkgs/pull/25185, for the `die` utility function.
+Split out tiny cleanup https://github.com/NixOS/nixpkgs/pull/25186 which also doesn't change any hashes.
