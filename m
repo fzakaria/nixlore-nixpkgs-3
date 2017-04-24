@@ -1,27 +1,35 @@
-From: "PanAeon" <PanAeon@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add skypeforlinux beta (new)
-Date: Mon, 24 Apr 2017 19:58:51 +0000
-Message-ID: <25155.rc113041435@nixpkgs.nixlore.dev>
-In-Reply-To: <25155.rc112840408@nixpkgs.nixlore.dev>
-References: <25155@nixpkgs.nixlore.dev> <25155.rc112840408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crossStdenv on iphone: Just get info from `targetPlatform`
+Date: Mon, 24 Apr 2017 20:17:33 +0000
+Message-ID: <25190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25155#discussion_r113041435
-X-GitHub-Login: PanAeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25190
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +    rm -rf $out/opt $out/usr
-> +
-> +    # Otherwise it looks "suspicious"
-> +    chmod -R g-w $out
-> +
-> +    for file in $(find $out -type f \( -perm /0111 -o -name \*.so\* \) ); do
-> +      patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" "$file" || true
-> +      patchelf --set-rpath ${rpath}:$out/share/skypeforlinux $file || true
+###### Motivation for this change
 
-@Mic92  I have added `postFixup` phase. I'm new to nix so could have done something stupid. Please review the new changes. Thnx
+Less indirection; Part of https://github.com/NixOS/nixpkgs/pull/25047
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25190
+base-commit: d965e119f2a3bced33b7eb56d7235159d57306d9
