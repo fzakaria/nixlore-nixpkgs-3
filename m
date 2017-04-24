@@ -1,52 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Musl dynamic linked binary use glibc dynamic linker (not musl)
-Date: Mon, 24 Apr 2017 13:42:08 +0000
-Message-ID: <25178@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acct: 6.6.2 -> 6.6.3
+Date: Mon, 24 Apr 2017 13:51:56 +0000
+Message-ID: <25179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25178
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25179
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-musl has it's own dynamic linker, but it seems that builds with Nix/nixpkgs ends up using the glibc linker. Building with musl-gcc on Ubuntu (no Nix) uses the correct (musl) linker.
+###### Motivation for this change
 
-### Steps to reproduce
-```
-{ pkgs ? import <nixpkgs> {} }:
+new version
 
-with pkgs;
+###### Things done
 
-stdenv.mkDerivation rec {
-  name = "musl-test";
-  buildInputs = [ musl ];
-  buildCommand = ''
-    mkdir -p "$out/bin"
-
-    cat >> main.c << EOF
-    #include <stdio.h>
-    int main(int argc, char *argv[])
-    {
-        printf("Hello Musl world\n");
-    }
-    EOF
-
-    musl-gcc main.c -o "$out/bin/musl-dynamic-test"
-    musl-gcc -static main.c -o "$out/bin/musl-static-test"
-  '';
-}
-```
-```
-$ file $(nix-build test.nix)/bin/musl-dynamic-test
-/nix/store/7kvcmxzv8vcwdjpba7cs9hwncdjdgly2-musl-test/bin/musl-dynamic-test: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/ld-linux-x86-64.so.2, not stripped
-```
-In the above output, I expect to see "*musl*", not "*glibc*".
-
-## Technical details
-
-* System: NixOS 17.03
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25178
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25179
+base-commit: 7369fd0b51f4cfb4e47b19d4bdaf6809f099e747
