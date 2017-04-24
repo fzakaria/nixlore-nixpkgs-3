@@ -1,15 +1,15 @@
-From: "res0nat0r" <res0nat0r@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X server not listening even with xserver.enableTCP
-Date: Mon, 24 Apr 2017 22:30:15 +0000
-Message-ID: <25125.c296840433@nixpkgs.nixlore.dev>
-In-Reply-To: <25125@nixpkgs.nixlore.dev>
-References: <25125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-compute-image: switch to use the common make-disk-image.nix
+Date: Mon, 24 Apr 2017 22:30:23 +0000
+Message-ID: <25165.c296840455@nixpkgs.nixlore.dev>
+In-Reply-To: <25165@nixpkgs.nixlore.dev>
+References: <25165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25125#issuecomment-296840433
-X-GitHub-Login: res0nat0r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25165#issuecomment-296840455
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @pbogdan that is working for me. 👍
+Will merge and we can adjust the name a bit if needed later.
