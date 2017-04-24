@@ -1,23 +1,15 @@
-From: "scolobb" <scolobb@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: changed example command
-Date: Mon, 24 Apr 2017 13:31:38 +0000
-Message-ID: <25163.rc112946020@nixpkgs.nixlore.dev>
-In-Reply-To: <25163.rc112909793@nixpkgs.nixlore.dev>
-References: <25163@nixpkgs.nixlore.dev> <25163.rc112909793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] R 3.4.0 and package set updates
+Date: Mon, 24 Apr 2017 13:41:36 +0000
+Message-ID: <25096.merged.1493041296@nixpkgs.nixlore.dev>
+In-Reply-To: <25096@nixpkgs.nixlore.dev>
+References: <25096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25163#discussion_r112946020
-X-GitHub-Login: scolobb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25096
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/oh-my-zsh/default.nix b/pkgs/shells/oh-my-zsh/default.nix
-> @@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
->    To copy the Oh My Zsh configuration file to your home directory, run
->    the following command:
->  
-> -    $ cp -v $(nix-env -q --out-path oh-my-zsh-git | cut -d' ' -f3)/share/oh-my-zsh/templates/zshrc.zsh-template ~/.zshrc
-> +    $ cp -v $(nix-env -q --out-path oh-my-zsh | cut -d' ' -f3)/share/oh-my-zsh/templates/zshrc.zsh-template ~/.zshrc
-
-Ah, OK, I wasn't attentive enough :-( Thanks for pointing out @Mic92!
+Merged into master as 7369fd0b51f4cfb4e47b19d4bdaf6809f099e747.
