@@ -1,8 +1,8 @@
 From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Fix imperative container code examples
-Date: Mon, 24 Apr 2017 20:30:53 +0000
-Message-ID: <25180.closed.1493065853@nixpkgs.nixlore.dev>
+Date: Mon, 24 Apr 2017 20:30:56 +0000
+Message-ID: <25180.reopened.1493065856@nixpkgs.nixlore.dev>
 In-Reply-To: <25180@nixpkgs.nixlore.dev>
 References: <25180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
