@@ -1,32 +1,37 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: X server not listening even with xserver.enableTCP
-Date: Mon, 24 Apr 2017 17:50:07 +0000
-Message-ID: <25125.c296767953@nixpkgs.nixlore.dev>
-In-Reply-To: <25125@nixpkgs.nixlore.dev>
-References: <25125@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] top-level: common subexpression elimination for cc-wrapper usage
+Date: Mon, 24 Apr 2017 17:56:18 +0000
+Message-ID: <25186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25125#issuecomment-296767953
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25186
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I was able to get this working on 17.03 by adding:
+###### Motivation for this change
 
-```
-services.xserver.displayManager.lightdm.extraSeatDefaults = ''
-xserver-allow-tcp=true
-'';
-services.xserver.displayManager.xserverArgs = [ "-listen tcp" ];
-```
+ - `ccWrapperFun` can be used in a few more places instead of duplicating its definition.
 
-```
-~  ps uax | grep bin/X
-root      9779  2.3  0.3 441276 64512 tty7     Ssl+ 18:42   0:04 /nix/store/bf2rschjnypqvq0lx2xfxhcyjvmkhhjh-xorg-server-1.19.2/bin/X -terminate -config /nix/store/b11pxm9z613zx0zq2v138is8ak8ymxzp-xserver.conf -xkbdir /nix/store/syrngcziqwii2qhvs4nfgv28xxmr5c96-xkeyboard-config-2.20/etc/X11/xkb -verbose 3 -logfile /dev/null -dpi 192 -listen tcp -logfile /var/log/X.0.log :0 -seat seat0 -auth /run/root/:0 vt7 -novtswitch
-~  sudo netstat -tlpn| grep X
-tcp        0      0 0.0.0.0:6000            0.0.0.0:*               LISTEN      9779/X
-tcp6       0      0 :::6000                 :::*                    LISTEN      9779/X
-```
+ - `ccWrapper` parameter on `wrapCC` is always substituted with `ccWrapperFun` so just get rid of that parameter.
 
-which seems a bit convoluted but would appear to be working for me. Haven't tested this on unstable but you could give it a try. HTH.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25186
+base-commit: 9437c36f19d39c11d0bd3f1c526d7f84265d2c04
