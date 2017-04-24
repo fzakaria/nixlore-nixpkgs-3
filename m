@@ -1,15 +1,22 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Basic Darwin->Darwin cross support
-Date: Mon, 24 Apr 2017 18:07:11 +0000
-Message-ID: <25047.c296774181@nixpkgs.nixlore.dev>
-In-Reply-To: <25047@nixpkgs.nixlore.dev>
-References: <25047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-server56: init at 5.6.35-80.0
+Date: Mon, 24 Apr 2017 19:21:40 +0000
+Message-ID: <24998.rc113033929@nixpkgs.nixlore.dev>
+In-Reply-To: <24998.rc112047447@nixpkgs.nixlore.dev>
+References: <24998@nixpkgs.nixlore.dev> <24998.rc112047447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047#issuecomment-296774181
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24998#discussion_r113033929
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split out tiny cleanup https://github.com/NixOS/nixpkgs/pull/25186 which also doesn't change any hashes.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10898,6 +10898,8 @@ with pkgs;
+>  
+>    mongodb248 = callPackage ../servers/nosql/mongodb/2.4.8.nix { };
+>  
+> +  percona-server56 = callPackage ../servers/sql/percona/5.6.x.nix { };
+
+Done, thanks!
