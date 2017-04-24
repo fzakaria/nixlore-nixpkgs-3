@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broadcom-sta: fix linux-4.8 patch sha
-Date: Mon, 24 Apr 2017 07:45:45 +0000
-Message-ID: <24969.c296561231@nixpkgs.nixlore.dev>
-In-Reply-To: <24969@nixpkgs.nixlore.dev>
-References: <24969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-disk-image: change to be less VM-centric
+Date: Mon, 24 Apr 2017 07:48:17 +0000
+Message-ID: <24964.c296561895@nixpkgs.nixlore.dev>
+In-Reply-To: <24964@nixpkgs.nixlore.dev>
+References: <24964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24969#issuecomment-296561231
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24964#issuecomment-296561895
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gilligan it seems the channel seems is not up to date.
+I'll test this shortly. Thanks!
