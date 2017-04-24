@@ -1,54 +1,45 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "ahmedtd" <ahmedtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ACME cert renewal overwrites ownership for other certs, breaking services
-Date: Mon, 24 Apr 2017 16:23:15 +0000
-Message-ID: <25182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wrapGAppsHook: Correct `wrapProgram` invocations
+Date: Mon, 24 Apr 2017 16:26:44 +0000
+Message-ID: <25183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25182
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25183
+X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-If you have multiple acme certs with different user/group ownership, whenever the renew timer for one fires (even if the cert doesn't need to be renewed), it will overwrite the ownership for all the other certs.
+This change fixes several defects in the way `wrapGAppsHook` selected
+the executable to wrap.
 
-The root cause is [this line](https://github.com/nh2/nixpkgs/blob/ee0f3e7ad9aa61f02283eb1c18f670703eea20ca/nixos/modules/security/acme.nix#L181), introduced in #24532; it resets the ownership for *everything* under `cfg.directory` -- /var/lib/acme by default -- including other certs that have other ownership configured.
+Previously, it would wrap any top-level files in the target `/bin` and
+`/libexec` directories, including directories and non-executable
+files.  In addition, it failed to wrap files in subdirectories.
 
-This is at best an outage (your mail certs get reset to `nginx:nginx` and now your mail server can't read them and rejects all incoming connections because it can't SSL) and at worst a security risk (your webserver cert gets reset to `nginx:something` and is now visible to a bunch of things that aren't the webserver).
+Now, it uses `find` to iterate over these directory hierarchies,
+selecting only executable files for wrapping.
 
-### Steps to reproduce
-```
-  security.acme.certs."mail.example.ca" = {
-    email = "postmaster@example.ca";
-    group = "mail";
-    allowKeysForGroup = true;
-  };
+###### Motivation for this change
 
-  services.nginx = {
-    enable = true;
-    virtualHosts = {
-      "mail.example.ca" = {
-        forceSSL = true;
-        enableACME = true;
-      };
-      "kittens.example.ca" = {
-        forceSSL = true;
-        enableACME = true;
-        locations."/".root = "/srv/kittens";
-      };
-    };
-  };
+Wrapping directories inside `libexec` broke `emacs`.
 
-```
+###### Things done
 
-Note that the `acme-mail.example.com.service` PreStart opens with `chown -R 'nginx:mail' '/var/lib/acme'`, while the `acme-kittens.example.com.service` PreStart has `chown -R 'nginx:nginx' '/var/lib/acme'`; whichever one runs last will "win", overwriting the permissions for all the other certs.
-
-## Technical details
-
-* System: 17.09pre105553.da20d0e488 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: 17.09pre105622.f0fac3b578
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25182
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25183
+base-commit: 9f11d17ed28397e3c53c15d97537510f7f08ed39
