@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] Add Darwin as platform to various "broken" packages that actually build
-Date: Mon, 24 Apr 2017 06:14:22 +0000
-Message-ID: <25066.merged.1493014462@nixpkgs.nixlore.dev>
-In-Reply-To: <25066@nixpkgs.nixlore.dev>
-References: <25066@nixpkgs.nixlore.dev>
+Subject: Re: shellAliases are not properly escaped (also escapeShellArg does not handle newlines)
+Date: Mon, 24 Apr 2017 07:38:13 +0000
+Message-ID: <25143.c296558876@nixpkgs.nixlore.dev>
+In-Reply-To: <25143@nixpkgs.nixlore.dev>
+References: <25143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25066
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25143#issuecomment-296558876
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 80828429d70e2cfd6bc41c9f2dd5e364c9ab706c.
+Actually in this case they aren't newlines — they aren't handled by the shell parsing, but by the program (or builtin) the text is getting passed to, as you can see by running `echo '\n'`. So what's happening here is that *nix* is interpreting the escape sequence too early, and you want to pass the literal characters `\` and `n` to `time` — so you'll want to put `\\n` in the nix expression.
