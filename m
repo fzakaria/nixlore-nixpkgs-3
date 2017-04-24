@@ -1,15 +1,15 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "res0nat0r" <res0nat0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ffmpeg(and -full) updates, use SDL2 instead of SDL for versions >3.2
-Date: Mon, 24 Apr 2017 21:49:36 +0000
-Message-ID: <25132.c296832168@nixpkgs.nixlore.dev>
-In-Reply-To: <25132@nixpkgs.nixlore.dev>
-References: <25132@nixpkgs.nixlore.dev>
+Subject: Re: X server not listening even with xserver.enableTCP
+Date: Mon, 24 Apr 2017 22:30:15 +0000
+Message-ID: <25125.c296840433@nixpkgs.nixlore.dev>
+In-Reply-To: <25125@nixpkgs.nixlore.dev>
+References: <25125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25132#issuecomment-296832168
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25125#issuecomment-296840433
+X-GitHub-Login: res0nat0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Travis found some programs that were depending on ffmpeg_3_2, changed those to use ffmpeg
+Thanks @pbogdan that is working for me. 👍
