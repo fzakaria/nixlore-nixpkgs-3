@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-compute-image: switch to use the common make-disk-image.nix
-Date: Mon, 24 Apr 2017 22:30:26 +0000
-Message-ID: <25165.merged.1493073026@nixpkgs.nixlore.dev>
-In-Reply-To: <25165@nixpkgs.nixlore.dev>
-References: <25165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Host vs. target unconfuse
+Date: Mon, 24 Apr 2017 23:07:48 +0000
+Message-ID: <25194.merged.1493075268@nixpkgs.nixlore.dev>
+In-Reply-To: <25194@nixpkgs.nixlore.dev>
+References: <25194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25165
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25194
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2d1aa05de4d925998d67b5ac9b6512a3cb67d81.
+Merged into master as 75441dd64ac0a7f87ad9ee44574d829263792fef.
