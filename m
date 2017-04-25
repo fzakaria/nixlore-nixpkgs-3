@@ -1,29 +1,29 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] pytest-httpbin: init at 0.2.3
-Date: Tue, 25 Apr 2017 10:43:22 +0000
-Message-ID: <25207.patch.47403cf3866c@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] pythonPackages.coveralls: init at 1.1
+Date: Tue, 25 Apr 2017 10:43:23 +0000
+Message-ID: <25207.patch.87ce1e73a5e0@nixpkgs.nixlore.dev>
 In-Reply-To: <25207@nixpkgs.nixlore.dev>
 References: <25207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25207/commits/47403cf3866c1bb5498b7fe9f1758f379d9d58ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25207/commits/87ce1e73a5e032b1b6874266fb4086f9809a97b9
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-httpbin/default.nix | 30 +++++++++++++++++++
+ .../python-modules/coveralls/default.nix      | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-httpbin/default.nix
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/coveralls/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-httpbin/default.nix b/pkgs/development/python-modules/pytest-httpbin/default.nix
+diff --git a/pkgs/development/python-modules/coveralls/default.nix b/pkgs/development/python-modules/coveralls/default.nix
 new file mode 100644
-index 000000000000..8818fd04fa17
+index 000000000000..d2c621de43cf
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-httpbin/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/coveralls/default.nix
+@@ -0,0 +1,35 @@
 +{ buildPythonPackage
 +, lib
 +, fetchurl
@@ -31,17 +31,21 @@ index 000000000000..8818fd04fa17
 +}:
 +
 +let
-+  pname = "pytest-httpbin";
-+  version = "0.2.3";
++  pname = "coveralls";
++  version = "1.1";
 +in buildPythonPackage rec {
 +  name = "${pname}-${version}";
 +
 +  src = fetchurl {
 +    url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
-+    sha256 = "1y0v2v7xpzpyd4djwp7ad8ifnlxp8r1y6dfbxg5ckzvllkgridn5";
++    sha256 = "0238hgdwbvriqxrj22zwh0rbxnhh9c6hh75i39ll631vq62h65il";
 +  };
 +
-+  buildInputs = with pythonPackages; [ pytest httpbin ];
++  buildInputs = with pythonPackages; [
++    coverage
++    docopt
++    requests
++  ];
 +  propagatedBuildInputs = [];
 +
 +  # Tests in neither the archive nor the repo
@@ -54,16 +58,17 @@ index 000000000000..8818fd04fa17
 +  };
 +}
 +
++
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 756351110493..4ab2229ab7e7 100644
+index 4ab2229ab7e7..c9a3da94894b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5191,6 +5191,8 @@ in {
+@@ -4388,6 +4388,8 @@ in {
      };
    };
  
-+  pytest-httpbin = callPackage ../development/python-modules/pytest-httpbin { };
++  coveralls = callPackage ../development/python-modules/coveralls { };
 +
-   pytestcache = buildPythonPackage rec {
-     name = "pytest-cache-1.0";
-     src = pkgs.fetchurl {
+   coverage = buildPythonPackage rec {
+     name = "coverage-4.0.1";
+ 
