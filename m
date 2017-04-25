@@ -1,23 +1,34 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix cross compilation of LLVM-3.9
-Date: Tue, 25 Apr 2017 20:14:57 +0000
-Message-ID: <25218.rc113298669@nixpkgs.nixlore.dev>
-In-Reply-To: <25218.patch.ad778a64d7c8@nixpkgs.nixlore.dev>
-References: <25218@nixpkgs.nixlore.dev> <25218.patch.ad778a64d7c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv3: Enable darwin build
+Date: Tue, 25 Apr 2017 20:24:29 +0000
+Message-ID: <25219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218#discussion_r113298669
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25219
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-> @@ -88,6 +97,9 @@ in stdenv.mkDerivation rec {
->      ++ stdenv.lib.optionals (isDarwin) [
->      "-DLLVM_ENABLE_LIBCXX=ON"
->      "-DCAN_TARGET_i386=false"
-> +  ] ++ stdenv.lib.optionals (buildPlatform != hostPlatform) [
-> +    "-DCMAKE_CROSSCOMPILING=True"
+###### Motivation for this change
+This should make opencv3 build on darwin.
 
-Hmm, this is a general cmake thing? This could be generalized to be so added for all derivations with `cmakeFlags` I suppose.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25219
+base-commit: 700d6186a30e9e8118a6b319f12cb5cfb9d086bd
