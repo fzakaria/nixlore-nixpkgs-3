@@ -1,31 +1,29 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] pythonPackages.kitchen: fix evaluation error
-Date: Tue, 25 Apr 2017 10:43:32 +0000
-Message-ID: <25207.patch.9079676fe1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <25207@nixpkgs.nixlore.dev>
-References: <25207@nixpkgs.nixlore.dev>
+Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
+Date: Tue, 25 Apr 2017 10:47:07 +0000
+Message-ID: <25057.c296992454@nixpkgs.nixlore.dev>
+In-Reply-To: <25057@nixpkgs.nixlore.dev>
+References: <25057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25207/commits/9079676fe1dda3624b77536200653fb25b541cf2
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-296992454
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/kitchen/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hi @dezgeg,
 
-diff --git a/pkgs/development/python-modules/kitchen/default.nix b/pkgs/development/python-modules/kitchen/default.nix
-index 6464696ff8f0..895cdedcb6e8 100644
---- a/pkgs/development/python-modules/kitchen/default.nix
-+++ b/pkgs/development/python-modules/kitchen/default.nix
-@@ -11,7 +11,7 @@ buildPythonPackage rec {
- 
-   meta = with stdenv.lib; {
-     description = "Kitchen contains a cornucopia of useful code";
--    license = license.lgpl;
-+    license = licenses.lgpl2;
-     maintainers = with maintainers; [ mornfall ];
-   };
- }
+your fix doesn't seem to change anything, the copying closure call still fails with
+[Error 7] Argument list too long
+
+I'm currently checking if I can adjust the copy closure part just as you did adjusted the activationScript
+
+Edit: It seems like I'll have to dig into the python code in nixops/backends/__init__.py and / or nixops/backends/container.py :-(
+
+Edit2: As far as I can tell, https://github.com/NixOS/nixops/blob/master/nixops/backends/__init__.py#L340 is the line where all closures are joined with a space and added to the env var  NIX_SSHOPTS, probably triggering the bash argument list error further down the road.
+
+
+Kind regards,
+
+Erik
