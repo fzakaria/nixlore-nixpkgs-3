@@ -1,15 +1,18 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bc: 1.06 -> 1.07.1
-Date: Tue, 25 Apr 2017 12:08:37 +0000
-Message-ID: <25158.merged.1493122117@nixpkgs.nixlore.dev>
-In-Reply-To: <25158@nixpkgs.nixlore.dev>
-References: <25158@nixpkgs.nixlore.dev>
+Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
+Date: Tue, 25 Apr 2017 12:10:15 +0000
+Message-ID: <25057.c297010181@nixpkgs.nixlore.dev>
+In-Reply-To: <25057@nixpkgs.nixlore.dev>
+References: <25057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25158
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-297010181
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5530755a53eb4e22384d05f5b2fb7a0a9b1e584.
+HI @domenkozar ,
+
+I collected all garbage so now the rebuild takes a while.  As soon as it's done, I'll create a gist with the results.  You ment adding "--debug" to the file __init__.py right? (not the nixops --debug switch)
+Or do I need to do both?  Adding --debug to the nixops deploy call generates a huge XML file.
