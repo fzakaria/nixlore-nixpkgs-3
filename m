@@ -1,36 +1,19 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] blas: fix darwin library id
-Date: Tue, 25 Apr 2017 19:53:27 +0000
-Message-ID: <25217.patch.f240276000a0@nixpkgs.nixlore.dev>
-In-Reply-To: <25217@nixpkgs.nixlore.dev>
-References: <25217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Fix cross compilation of LLVM-3.9
+Date: Tue, 25 Apr 2017 20:01:19 +0000
+Message-ID: <25218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25217/commits/f240276000a03fe91c840ce8a48c0ca7f56b17ec
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/math/blas/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+~~Although LLVM now cross compiles successfully the executable do not run, the
+`RUNPATH` of the resultant executables in incorrect, it does not contain the
+LLVM lib output.~~
 
-diff --git a/pkgs/development/libraries/science/math/blas/default.nix b/pkgs/development/libraries/science/math/blas/default.nix
-index ce35743e8bc6..6f729e8a0b2a 100644
---- a/pkgs/development/libraries/science/math/blas/default.nix
-+++ b/pkgs/development/libraries/science/math/blas/default.nix
-@@ -46,6 +46,13 @@ stdenv.mkDerivation rec {
-     ln -s libblas.so.${version} "$out/lib/libblas.so"
-   '';
- 
-+  preFixup = stdenv.lib.optionalString stdenv.isDarwin ''
-+    for fn in $(find $out/lib -name "*.so*"); do
-+      if [ -L "$fn" ]; then continue; fi
-+      install_name_tool -id "$fn" "$fn"
-+    done
-+  '';
-+
-   meta = {
-     description = "Basic Linear Algebra Subprograms";
-     license = stdenv.lib.licenses.publicDomain;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25218
+base-commit: 1bcd56b6e659f22c89ac6ec0411c9dd30866f68f
