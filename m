@@ -1,23 +1,33 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix cross compilation of LLVM-3.9
-Date: Tue, 25 Apr 2017 22:26:40 +0000
-Message-ID: <25218.rc113327025@nixpkgs.nixlore.dev>
-In-Reply-To: <25218.rc113298669@nixpkgs.nixlore.dev>
-References: <25218@nixpkgs.nixlore.dev> <25218.rc113298669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] facetimehd: disable aarch64 builds
+Date: Tue, 25 Apr 2017 22:35:30 +0000
+Message-ID: <25223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218#discussion_r113327025
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25223
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-> @@ -88,6 +97,9 @@ in stdenv.mkDerivation rec {
->      ++ stdenv.lib.optionals (isDarwin) [
->      "-DLLVM_ENABLE_LIBCXX=ON"
->      "-DCAN_TARGET_i386=false"
-> +  ] ++ stdenv.lib.optionals (buildPlatform != hostPlatform) [
-> +    "-DCMAKE_CROSSCOMPILING=True"
+###### Motivation for this change
 
-Looks like it https://cmake.org/cmake/help/v3.0/variable/CMAKE_CROSSCOMPILING.html
+* package does not work on arm
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25223
+base-commit: 4c171319f56ab1b9fb50d8fd0afb422046adc636
