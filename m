@@ -1,19 +1,15 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx service: reload instead of restart
-Date: Tue, 25 Apr 2017 11:19:58 +0000
-Message-ID: <24476.r34532426@nixpkgs.nixlore.dev>
-In-Reply-To: <24476@nixpkgs.nixlore.dev>
-References: <24476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] make graphite do fewer recursive chowns when starting
+Date: Tue, 25 Apr 2017 19:00:42 +0000
+Message-ID: <24442.c297132007@nixpkgs.nixlore.dev>
+In-Reply-To: <24442@nixpkgs.nixlore.dev>
+References: <24442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24476#pullrequestreview-34532426
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24442#issuecomment-297132007
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-As far as I understand, user overrides of `config.systemd.services.nginx.*` won't trigger service restart anymore. This should be noted in release notes.
-
-Thought, I don't know of wild uses of such overrides for nginx.
+One problem preventing me merging this (in looking for easy things to merge,) is the commit messages don't follow the commit format: https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes
