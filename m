@@ -1,27 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ezdxf (Python package): init at 0.8.1
-Date: Tue, 25 Apr 2017 06:19:45 +0000
-Message-ID: <25192.rc113114636@nixpkgs.nixlore.dev>
-In-Reply-To: <25192.patch.244b575a1d88@nixpkgs.nixlore.dev>
-References: <25192@nixpkgs.nixlore.dev> <25192.patch.244b575a1d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in trivial.nix
+Date: Tue, 25 Apr 2017 06:39:49 +0000
+Message-ID: <25201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25192#discussion_r113114636
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25201
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6990,6 +6990,28 @@ in {
-> [...]
-> +    propagatedBuildInputs = [ self.pyparsing ];
-> +
-> +    meta = with pkgs.stdenv.lib; {
-> +      description = "Python package to read and write DXF drawings (interface to the DXF file format)";
-> +      homepage = https://github.com/mozman/ezdxf/;
-> +      license = licenses.mit;
-> +      platforms = platforms.unix;
-> +    };
+###### Motivation for this change
+- fix a typo in the examples
 
-and will you maintain this package?
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25201
+base-commit: bd47d042949711a16935f71df71ce29ff1c496a7
