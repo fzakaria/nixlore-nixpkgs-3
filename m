@@ -1,13 +1,13 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cupsd: new option for specifying `printers.conf` declaratively.
-Date: Sat, 22 Apr 2017 22:46:05 +0000
-Message-ID: <23684.rc112820546@nixpkgs.nixlore.dev>
-In-Reply-To: <23684.patch.04e08388b260@nixpkgs.nixlore.dev>
-References: <23684@nixpkgs.nixlore.dev> <23684.patch.04e08388b260@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2017 01:09:57 +0000
+Message-ID: <23684.rc113089474@nixpkgs.nixlore.dev>
+In-Reply-To: <23684.rc112820546@nixpkgs.nixlore.dev>
+References: <23684@nixpkgs.nixlore.dev> <23684.rc112820546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#discussion_r112820546
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#discussion_r113089474
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            fi
 > +
 
-So the difference to what is done in the following lines is that we do a backup here?
+Not exactly. The difference that matters is that for this particular file we now systematically / always do the linking even when the file exist (in which case we do a backup).
