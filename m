@@ -1,44 +1,17 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] programs.zsh.syntax-highlighting: refactor `highlighters` option for proper validation
-Date: Tue, 25 Apr 2017 14:10:24 +0000
-Message-ID: <25210.patch.baa3b3effff5@nixpkgs.nixlore.dev>
-In-Reply-To: <25210@nixpkgs.nixlore.dev>
-References: <25210@nixpkgs.nixlore.dev>
+Subject: Re: plamashell does not load correctly [latest 17.03]
+Date: Tue, 25 Apr 2017 14:10:56 +0000
+Message-ID: <25087.c297042542@nixpkgs.nixlore.dev>
+In-Reply-To: <25087@nixpkgs.nixlore.dev>
+References: <25087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25210/commits/baa3b3effff51d9aea43ee524329f8bbcbdaf3ec
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25087#issuecomment-297042542
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right now the `programs.zsh.syntax-highlighting.highlighters` option
-lacks appropriate validation which can cause confusing things when
-mistyping a higlighter for zsh-syntax-highlighting.
----
- .../modules/programs/zsh/zsh-syntax-highlighting.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+> I'm not sure if this is the intended behaviour or if it is a failure of isolating plasmashell from other packages.
 
-diff --git a/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix b/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
-index 962c1f920a86..fde241ca3ce3 100644
---- a/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
-+++ b/nixos/modules/programs/zsh/zsh-syntax-highlighting.nix
-@@ -18,7 +18,17 @@ in
- 
-         highlighters = mkOption {
-           default = [ "main" ];
--          type = types.listOf(types.str);
-+
-+          # https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters.md
-+          type = types.listOf(types.enum([
-+            "main"
-+            "brackets"
-+            "pattern"
-+            "cursor"
-+            "root"
-+            "line"
-+          ]));
-+
-           description = ''
-             Specifies the highlighters to be used by zsh-syntax-highlighting.
- 
+It's both. ☹️ If Plasma were completely isolated from the environment, then you wouldn't be able to install new Plasmoids or KCMs, i.e. neither `kde-gtk-config` or `kdeconnect` would be very useful. On the other hand, if even one package gets installed with the wrong Qt version, it will poison Plasma.
