@@ -1,15 +1,15 @@
-From: "sid-kap" <sid-kap@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Error in texlive-combined-2016
-Date: Tue, 25 Apr 2017 15:13:30 +0000
-Message-ID: <25061.c297062657@nixpkgs.nixlore.dev>
-In-Reply-To: <25061@nixpkgs.nixlore.dev>
-References: <25061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
+Date: Tue, 25 Apr 2017 15:59:57 +0000
+Message-ID: <25075.c297078176@nixpkgs.nixlore.dev>
+In-Reply-To: <25075@nixpkgs.nixlore.dev>
+References: <25075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25061#issuecomment-297062657
-X-GitHub-Login: sid-kap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-297078176
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure what you mean? I'm just using the standard nixpkgs, I don't have any local overrides.
+With that it works and vdpauinfo output matches what's mentioned here!
