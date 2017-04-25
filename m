@@ -1,40 +1,69 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "4levels" <4levels@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.20.2 -> 0.20.5
-Date: Tue, 25 Apr 2017 09:21:25 +0000
-Message-ID: <25204.patch.e514114811fd@nixpkgs.nixlore.dev>
-In-Reply-To: <25204@nixpkgs.nixlore.dev>
-References: <25204@nixpkgs.nixlore.dev>
+Subject: Re: NixOps deploy build fails when using +1000 keys - bash argument list too long
+Date: Tue, 25 Apr 2017 09:33:23 +0000
+Message-ID: <25057.c296974048@nixpkgs.nixlore.dev>
+In-Reply-To: <25057@nixpkgs.nixlore.dev>
+References: <25057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25204/commits/e514114811fd17816d221619b136b0c50c5034fb
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25057#issuecomment-296974048
+X-GitHub-Login: 4levels
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/hugo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hi All,
 
-diff --git a/pkgs/applications/misc/hugo/default.nix b/pkgs/applications/misc/hugo/default.nix
-index 57b844de97b8..e134b3d79a2d 100644
---- a/pkgs/applications/misc/hugo/default.nix
-+++ b/pkgs/applications/misc/hugo/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "hugo-${version}";
--  version = "0.20.2";
-+  version = "0.20.5";
- 
-   goPackagePath = "github.com/spf13/hugo";
- 
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     owner = "spf13";
-     repo = "hugo";
-     rev = "v${version}";
--    sha256 = "1dvd9kiqp87cbf027kvyqb282pxs8qm16r1dk74l5drranfvkszy";
-+    sha256 = "0gsxsxri5jivvc862a1dapij667726vs55vjqas84lsg1066q5p2";
-   };
- 
-   goDeps = ./deps.nix;
+I've been trying really hard to get my version of Nixops in my local nixos machine running, but I'm failing miserably.  Everything I try results in failures, wrong packages being downloaded and what more, sigh
+
+Even when I try this (from the manual):
+
+file: **my-nixops.nix**
+```
+with import <nixpkgs> {}; # bring all of Nixpkgs into scope
+
+stdenv.mkDerivation rec {
+  name = "nixops";
+  src = fetchurl {
+    url = "https://github.com/4levels/nixops/archive/master.tar.gz";
+    sha256 = "02p19r970dg3xyskicml5v2vps2r5mms2s8sv596ij3g33ym7jhc";
+  };
+}
+```
+Then this fails:
+```
+$ nix-build my-nixops.nix`
+these derivations will be built:
+  /nix/store/7am2z9w20b0ryp751sb8nziy8y8lzk38-master.tar.gz.drv
+  /nix/store/17vnz9and9qii2rkqbm8vdlf3ysxlhkq-nixops.drv
+building path(s) ‘/nix/store/jibakjw535nxgqwz2krcik8xfyvh5ky0-master.tar.gz’
+
+trying https://github.com/4levels/nixops/archive/master.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100   122    0   122    0     0    198      0 --:--:-- --:--:-- --:--:--   198
+100  268k  100  268k    0     0   102k      0  0:00:02  0:00:02 --:--:--  220k
+building path(s) ‘/nix/store/kwdfrr02pzyyvkaxmx6a6gfsdd5x14g1-nixops’
+unpacking sources
+unpacking source archive /nix/store/jibakjw535nxgqwz2krcik8xfyvh5ky0-master.tar.gz
+source root is nixops-master
+setting SOURCE_DATE_EPOCH to timestamp 1493112297 of file nixops-master/tests/unit/test_split_openssh_args.py
+warning: file nixops-master/tests/unit/test_split_openssh_args.py may be generated; SOURCE_DATE_EPOCH may be non-deterministic
+patching sources
+configuring
+no configure script, doing nothing
+building
+no Makefile, doing nothing
+installing
+install flags: install    
+make: *** No rule to make target 'install'.  Stop.
+```
+The documentation in the Nixops readme seems very outdated as well: eg, the installation instructions link leads to a 404 and the Google groups seems very dead.
+
+Hope someone can help, I'm really close to solving this issue!
+
+As a sidenote: isn't it a good change to have the nixops-keys script always use a file based process as suggested by @dezgeg? If this change would make it in the official repo, I wouldn't even have to go through this struggle..
+
+Kind regards,
+
+Erik aka 4levels
