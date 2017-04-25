@@ -1,8 +1,8 @@
 From: "sid-kap" <sid-kap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Error in texlive-combined-2016
-Date: Tue, 25 Apr 2017 14:37:15 +0000
-Message-ID: <25061.closed.1493131035@nixpkgs.nixlore.dev>
+Date: Tue, 25 Apr 2017 14:37:17 +0000
+Message-ID: <25061.reopened.1493131037@nixpkgs.nixlore.dev>
 In-Reply-To: <25061@nixpkgs.nixlore.dev>
 References: <25061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
