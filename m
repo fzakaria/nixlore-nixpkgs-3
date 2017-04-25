@@ -1,70 +1,30 @@
 From: "Masayuki Takeda" <mtakeda.enigsol@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] 3to2: init at 1.1.1
-Date: Tue, 25 Apr 2017 06:46:42 +0000
-Message-ID: <25202.patch.ec1f146fced5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] add myself to maintainer list
+Date: Tue, 25 Apr 2017 06:46:43 +0000
+Message-ID: <25202.patch.5f7e6f60a03a@nixpkgs.nixlore.dev>
 In-Reply-To: <25202@nixpkgs.nixlore.dev>
 References: <25202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25202/commits/ec1f146fced54e1c00949c9ff215960036af8776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25202/commits/5f7e6f60a03a214f2952c3c72fc96cb286b58cf9
 X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/3to2/default.nix           | 31 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/3to2/default.nix
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/3to2/default.nix b/pkgs/development/python-modules/3to2/default.nix
-new file mode 100644
-index 000000000000..0aec53aed322
---- /dev/null
-+++ b/pkgs/development/python-modules/3to2/default.nix
-@@ -0,0 +1,31 @@
-+{ lib
-+, buildPythonPackage
-+, fetchurl
-+, pytest
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "3to2";
-+  version = "1.1.1";
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "https://files.pythonhosted.org/packages/8f/ab/58a363eca982c40e9ee5a7ca439e8ffc5243dde2ae660ba1ffdd4868026b/${pname}-${version}.zip";
-+    sha256 = "fef50b2b881ef743f269946e1090b77567b71bb9a9ce64b7f8e699b562ff685c";
-+  };
-+
-+  checkInputs = [ pytest ];
-+
-+  checkPhase = ''
-+    py.test lib3to2/tests
-+  '';
-+
-+  # Test failing due to upstream issue (https://bitbucket.org/amentajo/lib3to2/issues/50/testsuite-fails-with-new-python-35)
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = https://bitbucket.org/amentajo/lib3to2;
-+    description = "Refactors valid 3.x syntax into valid 2.x syntax, if a syntactical conversion is possible";
-+    license = lib.licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3222e4f1155e..669e0d48f34b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -97,6 +97,8 @@ in {
-     };
-   };
- 
-+  "3to2" = callPackage ../development/python-modules/3to2 { };
-+
-   aenum = callPackage ../development/python-modules/aenum { };
- 
-   agate = buildPythonPackage rec {
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 2fa7ca882e1a..af67d6e945c5 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -347,6 +347,7 @@
+   msackman = "Matthew Sackman <matthew@wellquite.org>";
+   mschristiansen = "Mikkel Christiansen <mikkel@rheosystems.com>";
+   msteen = "Matthijs Steen <emailmatthijs@gmail.com>";
++  mt-caret = "Masayuki Takeda <mtakeda.enigsol@gmail.com>";
+   mtreskin = "Max Treskin <zerthurd@gmail.com>";
+   mudri = "James Wood <lamudri@gmail.com>";
+   muflax = "Stefan Dorn <mail@muflax.com>";
