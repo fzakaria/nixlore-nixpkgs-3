@@ -1,43 +1,26 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "Hodapp87" <Hodapp87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linuxPackages_custom does not compile linux with parallelism
-Date: Tue, 25 Apr 2017 12:20:49 +0000
-Message-ID: <25208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ezdxf (Python package): init at 0.8.1
+Date: Tue, 25 Apr 2017 12:28:36 +0000
+Message-ID: <25192.rc113181086@nixpkgs.nixlore.dev>
+In-Reply-To: <25192.rc113114570@nixpkgs.nixlore.dev>
+References: <25192@nixpkgs.nixlore.dev> <25192.rc113114570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25208
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25192#discussion_r113181086
+X-GitHub-Login: Hodapp87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6990,6 +6990,28 @@ in {
+>      };
+>    };
+>  
+> +  ezdxf = buildPythonPackage rec {
+> +    version = "0.8.1";
+> +    name = "ezdxf-${version}";
+> +
+> +    src = pkgs.fetchurl {
 
-Despite of `nix.buildCores` being set to `16` or `0`, kernel make is run with `-j1` explicitly when a custom linux kernel is specified.
-
-### Steps to reproduce
-
-Set
-
-```
-  boot.kernelPackages = pkgs.linuxPackages_custom {
-    version = "4.11.0-rc8";
-    src = pkgs.fetchurl {
-      url = "mirror://kernel/linux/kernel/v4.x/testing/linux-4.11-rc8.tar.xz";
-      sha256 = "acda201845186cb347b036f23f9bea4990f03f4f604e3bf30837284d99567348";
-    };
-    configfile = /etc/nixos/kernel.config;
-  };
-
-  nix.maxJobs = 16;
-  nix.buildCores = 0;
-```
-
-and run `sudo nixos-rebuild switch`. Observe the `make -j` being run.
-
-## Technical details
-
-* System: 17.09pre105622.f0fac3b578 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.8
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25208
+`fetchPypi` isn't working here because the URL is a `.zip`, not a `.tar.gz`.
