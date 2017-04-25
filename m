@@ -1,24 +1,32 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rPackages: IRKernel
-Date: Tue, 25 Apr 2017 18:03:53 +0000
-Message-ID: <25211.c297115525@nixpkgs.nixlore.dev>
-In-Reply-To: <25211@nixpkgs.nixlore.dev>
-References: <25211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quoting "$vars" in xsession
+Date: Tue, 25 Apr 2017 18:07:02 +0000
+Message-ID: <25199.rc113269084@nixpkgs.nixlore.dev>
+In-Reply-To: <25199.patch.0ad2ba698f12@nixpkgs.nixlore.dev>
+References: <25199@nixpkgs.nixlore.dev> <25199.patch.0ad2ba698f12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25211#issuecomment-297115525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25199#discussion_r113269084
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why it was removed (quote from the commit message):
+> diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+> @@ -33,7 +33,7 @@ let
+>        #! ${pkgs.bash}/bin/bash
+>  
+>        # Handle being called by SDDM.
+> -      if test "''${1:0:1}" = / ; then eval exec $1 $2 ; fi
+> +      if test "''${1:0:1}" = / ; then eval exec "$1" "$2" ; fi
+
+~~this one also handles multiple arguments (more then three) correctly:~~
 
 ```
-r-modules: drop broken irkernel package set
-
-We can no longer update that package set since, apparently, it has moved
-to a different packaging scheme.
+if test "''${1:0:1}" = / ; then
+  shift;
+  eval exec "$@";
+fi
 ```
 
-Will it be back? It will be added back, if someone fix the expression and opens a pull request.
+it did not work.
