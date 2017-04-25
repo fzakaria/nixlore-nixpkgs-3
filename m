@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mytetra: init at 1.42.2
-Date: Sat, 22 Apr 2017 20:06:44 +0000
-Message-ID: <23922.merged.1492891604@nixpkgs.nixlore.dev>
-In-Reply-To: <23922@nixpkgs.nixlore.dev>
-References: <23922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: nix snowflake logo for the nixos manual launcher
+Date: Tue, 25 Apr 2017 19:01:42 +0000
+Message-ID: <23964.c297132269@nixpkgs.nixlore.dev>
+In-Reply-To: <23964@nixpkgs.nixlore.dev>
+References: <23964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23922
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23964#issuecomment-297132269
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e019978d027b60440119a5906041991866325621.
+Hmmm how can I test this?
