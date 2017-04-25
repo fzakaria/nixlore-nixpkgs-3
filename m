@@ -1,60 +1,37 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] llvm-3.9: Fix cross compilation
-Date: Tue, 25 Apr 2017 20:01:22 +0000
-Message-ID: <25218.patch.12bbc630247f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] LLVM-3.9: Fix RPATH in cross compile builds
+Date: Tue, 25 Apr 2017 20:01:23 +0000
+Message-ID: <25218.patch.fea424fea33b@nixpkgs.nixlore.dev>
 In-Reply-To: <25218@nixpkgs.nixlore.dev>
 References: <25218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218/commits/12bbc630247f85f4fa84c100d856a712b6d7cf4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218/commits/fea424fea33b7b71dfc43b3297ad2d1d2da36f5a
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's now possible to cross compile llvm:
-
-`nix-build -E '(import ./. { crossSystem = import ./platform.nix; }).pkgs.llvm'`
+This error was cause by multiple-outputs.sh not setting
+NIX_CROSS_LDFLAGS
 ---
- pkgs/development/compilers/llvm/3.9/llvm.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/3.9/llvm.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-index 2c47ec5127f9..0408b9413c8a 100644
+index 0408b9413c8a..6c86ac0c2942 100644
 --- a/pkgs/development/compilers/llvm/3.9/llvm.nix
 +++ b/pkgs/development/compilers/llvm/3.9/llvm.nix
-@@ -17,6 +17,9 @@
- , debugVersion ? false
- , enableSharedLibraries ? true
- , darwin
-+, buildPackages
-+, buildPlatform
-+, hostPlatform
- }:
+@@ -81,6 +81,12 @@ in stdenv.mkDerivation rec {
+   preBuild = ''
+     mkdir -p $out/
+     ln -sv $PWD/lib $out
++  ''
++  + # This is a good candidate for using the `placeholder` primitive when it's released
++    # This should hopefully be unnecessary once
++    # https://github.com/NixOS/nixpkgs/pull/25047 is merged
++    stdenv.lib.optionalString (buildPlatform != hostPlatform && enableSharedLibraries) ''
++    export NIX_CROSS_LDFLAGS="-rpath $lib/lib -rpath $lib/lib64 $NIX_CROSS_LDFLAGS"
+   '';
  
- let
-@@ -39,7 +42,13 @@ in stdenv.mkDerivation rec {
- 
-   outputs = [ "out" ] ++ stdenv.lib.optional enableSharedLibraries "lib";
- 
--  buildInputs = [ perl groff cmake libxml2 python libffi ]
-+  buildInputs = [
-+    buildPackages.perl
-+    buildPackages.buildPackages.cmake
-+    buildPackages.python
-+    groff
-+    libxml2
-+    libffi ]
-     ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi ];
- 
-   propagatedBuildInputs = [ ncurses zlib ];
-@@ -88,6 +97,9 @@ in stdenv.mkDerivation rec {
-     ++ stdenv.lib.optionals (isDarwin) [
-     "-DLLVM_ENABLE_LIBCXX=ON"
-     "-DCAN_TARGET_i386=false"
-+  ] ++ stdenv.lib.optionals (buildPlatform != hostPlatform) [
-+    "-DCMAKE_CROSSCOMPILING=True"
-+    "-DLLVM_TABLEGEN=${buildPackages.llvmPackages_39.llvm}/bin/llvm-tblgen"
-   ];
- 
-   postBuild = ''
+   cmakeFlags = with stdenv; [
