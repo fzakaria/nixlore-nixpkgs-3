@@ -1,27 +1,59 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sid-kap" <sid-kap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Fix cross compilation of LLVM-3.9
-Date: Tue, 25 Apr 2017 23:05:11 +0000
-Message-ID: <25218.rc113332603@nixpkgs.nixlore.dev>
-In-Reply-To: <25218.patch.ad778a64d7c8@nixpkgs.nixlore.dev>
-References: <25218@nixpkgs.nixlore.dev> <25218.patch.ad778a64d7c8@nixpkgs.nixlore.dev>
+Subject: Issue using pandoc and pdflatex
+Date: Tue, 25 Apr 2017 23:13:02 +0000
+Message-ID: <25224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218#discussion_r113332603
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25224
+X-GitHub-Login: sid-kap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
-> @@ -39,7 +42,16 @@ in stdenv.mkDerivation rec {
-> [...]
-> +    cmake
-> +    python
-> +  ];
-> +
-> +  buildInputs = [
-> +    groff
-> +    libxml2
-> +    libffi ]
+## Issue description
+It fails with the following error:
+```
+these derivations will be built:
+  /nix/store/vi2h9y86habvy1f93v5fwv8j40yfnrvg-test.drv
+building path(s) ‘/nix/store/695xy91z65qhqiwyf224588n9ybdfada-test’
+! LaTeX Error: File `article.cls' not found.
 
-Not to be a big nit, but `]` on the line below before `++` I think would be more idiomatic.
+Type X to quit or <RETURN> to proceed,
+or enter new name. (Default extension: cls)
+
+Enter file name: 
+! Emergency stop.
+<read *> 
+         
+l.2 \usepackage
+
+pandoc: Error producing PDF
+builder for ‘/nix/store/vi2h9y86habvy1f93v5fwv8j40yfnrvg-test.drv’ failed with exit code 43
+error: build of ‘/nix/store/vi2h9y86habvy1f93v5fwv8j40yfnrvg-test.drv’ failed
+```
+### Steps to reproduce
+
+In `test.md`, add some text.
+```nix
+let
+  pkgs = import <nixpkgs> {};
+in
+  pkgs.runCommand "test" {
+    buildInputs = [
+      pkgs.pandoc
+      pkgs.texlive.combined.scheme-basic
+    ];
+    rootFile = ./test.md;
+  } ''
+    mkdir -p $out
+    pandoc $rootFile -o $out/test.pdf
+  ''
+```
+## Technical details
+
+* System: 17.03.1033.99dfb6dce3 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03.1033.99dfb6dce3"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25224
