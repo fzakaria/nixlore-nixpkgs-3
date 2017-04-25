@@ -1,39 +1,60 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] groff: use buildPackages to fix cross compile
-Date: Tue, 25 Apr 2017 20:01:21 +0000
-Message-ID: <25218.patch.3eee6ea7c17a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] llvm-3.9: Fix cross compilation
+Date: Tue, 25 Apr 2017 20:01:22 +0000
+Message-ID: <25218.patch.12bbc630247f@nixpkgs.nixlore.dev>
 In-Reply-To: <25218@nixpkgs.nixlore.dev>
 References: <25218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218/commits/3eee6ea7c17aea50b8a1e04b95e9ee226591e38f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218/commits/12bbc630247f85f4fa84c100d856a712b6d7cf4d
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/groff/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+It's now possible to cross compile llvm:
 
-diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-index df6a1119800e..aa9ece8955b4 100644
---- a/pkgs/tools/text/groff/default.nix
-+++ b/pkgs/tools/text/groff/default.nix
-@@ -1,6 +1,7 @@
- { stdenv, fetchurl, perl, groff
- , ghostscript #for postscript and html output
- , psutils, netpbm #for html output
+`nix-build -E '(import ./. { crossSystem = import ./platform.nix; }).pkgs.llvm'`
+---
+ pkgs/development/compilers/llvm/3.9/llvm.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/llvm/3.9/llvm.nix b/pkgs/development/compilers/llvm/3.9/llvm.nix
+index 2c47ec5127f9..0408b9413c8a 100644
+--- a/pkgs/development/compilers/llvm/3.9/llvm.nix
++++ b/pkgs/development/compilers/llvm/3.9/llvm.nix
+@@ -17,6 +17,9 @@
+ , debugVersion ? false
+ , enableSharedLibraries ? true
+ , darwin
 +, buildPackages
++, buildPlatform
++, hostPlatform
  }:
  
- stdenv.mkDerivation rec {
-@@ -49,7 +50,7 @@ stdenv.mkDerivation rec {
-     # Trick to get the build system find the proper 'native' groff
-     # http://www.mail-archive.com/bug-groff@gnu.org/msg01335.html
-     preBuild = ''
--      makeFlags="GROFF_BIN_PATH=${groff}/bin GROFFBIN=${groff}/bin/groff"
-+      makeFlags="GROFF_BIN_PATH=${buildPackages.groff}/bin GROFFBIN=${buildPackages.groff}/bin/groff"
-     '';
-   };
+ let
+@@ -39,7 +42,13 @@ in stdenv.mkDerivation rec {
  
+   outputs = [ "out" ] ++ stdenv.lib.optional enableSharedLibraries "lib";
+ 
+-  buildInputs = [ perl groff cmake libxml2 python libffi ]
++  buildInputs = [
++    buildPackages.perl
++    buildPackages.buildPackages.cmake
++    buildPackages.python
++    groff
++    libxml2
++    libffi ]
+     ++ stdenv.lib.optionals stdenv.isDarwin [ libcxxabi ];
+ 
+   propagatedBuildInputs = [ ncurses zlib ];
+@@ -88,6 +97,9 @@ in stdenv.mkDerivation rec {
+     ++ stdenv.lib.optionals (isDarwin) [
+     "-DLLVM_ENABLE_LIBCXX=ON"
+     "-DCAN_TARGET_i386=false"
++  ] ++ stdenv.lib.optionals (buildPlatform != hostPlatform) [
++    "-DCMAKE_CROSSCOMPILING=True"
++    "-DLLVM_TABLEGEN=${buildPackages.llvmPackages_39.llvm}/bin/llvm-tblgen"
+   ];
+ 
+   postBuild = ''
