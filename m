@@ -1,35 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] csdp: fix darwin build
-Date: Tue, 25 Apr 2017 19:53:25 +0000
-Message-ID: <25217@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] csdp: fix darwin build
+Date: Tue, 25 Apr 2017 19:53:26 +0000
+Message-ID: <25217.patch.2bd39ab0136e@nixpkgs.nixlore.dev>
+In-Reply-To: <25217@nixpkgs.nixlore.dev>
+References: <25217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25217/commits/2bd39ab0136e967ff32af0616f651798630c5682
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes build failure introduced by https://github.com/NixOS/nixpkgs/pull/24152
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+the build sets CC=clang causing it to essentially ignore the cc wrapper
 ---
+ pkgs/applications/science/math/csdp/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25217
-base-commit: 2282a5774cd80567644a44d31585bf965a55f9ec
+diff --git a/pkgs/applications/science/math/csdp/default.nix b/pkgs/applications/science/math/csdp/default.nix
+index 7aafe9da41e4..796e8b7264fb 100644
+--- a/pkgs/applications/science/math/csdp/default.nix
++++ b/pkgs/applications/science/math/csdp/default.nix
+@@ -8,7 +8,7 @@ stdenv.mkDerivation {
+     sha256 = "1f9ql6cjy2gwiyc51ylfan24v1ca9sjajxkbhszlds1lqmma8n05";
+   };
+ 
+-  buildInputs = [ blas gfortran liblapack ];
++  buildInputs = [ blas gfortran.cc.lib liblapack ];
+ 
+   postPatch = ''
+     substituteInPlace Makefile --replace /usr/local/bin $out/bin
