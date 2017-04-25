@@ -1,21 +1,15 @@
-From: "LebedevRI" <LebedevRI@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darktable: Removed unneeded dependencies, update Lua to 5.3
-Date: Tue, 25 Apr 2017 13:02:15 +0000
-Message-ID: <25133.c297022637@nixpkgs.nixlore.dev>
-In-Reply-To: <25133@nixpkgs.nixlore.dev>
-References: <25133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib: Consolidate tests into one meta job
+Date: Tue, 25 Apr 2017 13:17:35 +0000
+Message-ID: <25196.c297026564@nixpkgs.nixlore.dev>
+In-Reply-To: <25196@nixpkgs.nixlore.dev>
+References: <25196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25133#issuecomment-297022637
-X-GitHub-Login: LebedevRI
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25196#issuecomment-297026564
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 
-Hi.
-
-As darktable dev, i can say that i'm quite sure that darktable itself does not directly use any of those deps which are being suggested in https://github.com/NixOS/nixpkgs/pull/25133#issuecomment-296440654, namely: pcre, libpthreadstubs, epoxy, udev
-I'm not too sure about libpthreadstubs, we do hard-require pthreads...
-
-Is the default.nix supposed to contain only the application's direct dependencies, or all the transitive deps too?
+Oh heh I didn't even see that. Maybe I'll just make the lib tests a sub job instead.
