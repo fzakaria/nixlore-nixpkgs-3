@@ -1,23 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Cross binutils
-Date: Wed, 26 Apr 2017 06:10:32 +0000
-Message-ID: <25232.rc113371931@nixpkgs.nixlore.dev>
-In-Reply-To: <25232.patch.bfa8f3049989@nixpkgs.nixlore.dev>
-References: <25232@nixpkgs.nixlore.dev> <25232.patch.bfa8f3049989@nixpkgs.nixlore.dev>
+Subject: ipython broken on python2.7
+Date: Wed, 26 Apr 2017 06:25:23 +0000
+Message-ID: <25234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25232#discussion_r113371931
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25234
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
-> @@ -14,7 +14,7 @@ let
->        float = "soft";
->        withTLS = true;
->        libc = "glibc";
-> -      platform = lib.systems.platforms.sheevaplug;
-> +      platform = pkgsNoParams.platforms.sheevaplug;
+## Issue description
 
-Didn't you just merge a PR to master that did the opposite change (pkgsNoParame -> lib.systems)?
+The ipython update introduced in 60eaa476ab only supports for python3.
+
+/cc @FRidh
+
+### Steps to reproduce
+
+```
+$ nix-shell -p pythonPackages.ipython
+error: ipython-6.0.0 not supported for interpreter python2.7
+```
+
+## Technical details
+
+* Nixpkgs version: (9e764af72f)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25234
