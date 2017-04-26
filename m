@@ -1,74 +1,43 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-bundle: init at 0.1.1
-Date: Wed, 26 Apr 2017 06:54:44 +0000
-Message-ID: <25236.patch.30ea4f08075f@nixpkgs.nixlore.dev>
-In-Reply-To: <25236@nixpkgs.nixlore.dev>
-References: <25236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fcitx-engines.mozc: 2.17.2313.102.1 -> 2.18.2612.102.1 and other minor fcitx packages updates
+Date: Wed, 26 Apr 2017 06:58:53 +0000
+Message-ID: <25237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25236/commits/30ea4f08075f655fa6baaff717d5ece05d3db6ed
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25237
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the nix-bundle derivation from https://github.com/matthewbauer/nix-bundle
----
- .../package-management/nix-bundle/default.nix | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/tools/package-management/nix-bundle/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/tools/package-management/nix-bundle/default.nix b/pkgs/tools/package-management/nix-bundle/default.nix
-new file mode 100644
-index 000000000000..b01836e1eb87
---- /dev/null
-+++ b/pkgs/tools/package-management/nix-bundle/default.nix
-@@ -0,0 +1,34 @@
-+{ stdenv, lib, fetchFromGitHub, nix, makeWrapper }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "nix-bundle";
-+  name = "${pname}-${version}";
-+  version = "0.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "matthewbauer";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "13730rfnqjv1m2mky2g0cq77yzp2j215zrvy3lhpiwgmh97vviih";
-+  };
-+
-+  buildInputs = [ nix makeWrapper ];
-+
-+  binPath = lib.makeBinPath [ nix ];
-+
-+  makeFlags = [ "PREFIX=$(out)" ];
-+
-+  postInstall = ''
-+    mkdir -p $out/bin
-+    makeWrapper $out/share/nix-bundle/nix-bundle.sh $out/bin/nix-bundle \
-+      --prefix PATH : ${binPath}
-+  '';
-+
-+  meta = with lib; {
-+    maintainers = [ maintainers.matthewbauer ];
-+    platforms = platforms.all;
-+    description = "Create bundles from Nixpkgs attributes";
-+    license = licenses.mit;
-+    homepage = https://github.com/matthewbauer/nix-bundle;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab9b8c2f3a12..c532a9e02a5e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18085,6 +18085,8 @@ with pkgs;
- 
-   nixui = callPackage ../tools/package-management/nixui { node_webkit = nwjs_0_12; };
- 
-+  nix-bundle = callPackage ../tools/package-management/nix-bundle { nix = nixStable; };
-+
-   inherit (callPackages ../tools/package-management/nix-prefetch-scripts { })
-     nix-prefetch-bzr
-     nix-prefetch-cvs
+_Should_ fix #25228 by updating `fcitx-engines.mozc` to a recent version.
+Also introduce a few minor upgrades for other fcitx related packages, namely:
+
+- fcitx-qt5
+- fcitx-configtool
+
+Tested in a NixOS VM with a few applications (qutebrowser & chromium).
+
+@mt-caret Could you test this PR and check if it solves the problem you had in chromium?
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25237
+base-commit: 90b9719f4fc95e54400a66bffcc8044c568cfa4b
