@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux cross stdenv: Pull platforms from lib to cut eval time
-Date: Wed, 26 Apr 2017 00:01:17 +0000
-Message-ID: <25225.c297199368@nixpkgs.nixlore.dev>
+Date: Wed, 26 Apr 2017 00:01:47 +0000
+Message-ID: <25225.merged.1493164907@nixpkgs.nixlore.dev>
 In-Reply-To: <25225@nixpkgs.nixlore.dev>
 References: <25225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25225#issuecomment-297199368
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25225
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314, thanks for your PR! By analyzing the history of the files in this pull request, we identified @dezgeg, @ambrop72 and @viric to be potential reviewers.
+Merged into master as 6cb0f0bcd9758a1c68f2acd564f329476c2365ea.
