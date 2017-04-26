@@ -1,15 +1,21 @@
-From: "luite" <luite@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchdarcs: add SSL_CERT_FILE environment variable (master)
-Date: Wed, 26 Apr 2017 20:37:31 +0000
-Message-ID: <25250.c297533776@nixpkgs.nixlore.dev>
-In-Reply-To: <25250@nixpkgs.nixlore.dev>
-References: <25250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hledger(-web): move to all-packages with static build
+Date: Wed, 26 Apr 2017 20:51:29 +0000
+Message-ID: <25252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25250#issuecomment-297533776
-X-GitHub-Login: luite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25252
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the problem for me on Linux (Ubuntu 16.04), `nixpkgs 17.03`
+Since they are executables they should be at top-level.
+We build statically to shorten invocation time (at the moment haskell packages
+have the problem of too large RPATHs).
+
+- [x] execute
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25252
+base-commit: bdd89faebb2c3d7c291776643de65efbc5172b44
