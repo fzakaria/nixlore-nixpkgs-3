@@ -1,91 +1,57 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] pythonPackages.txaio: 2.5.2 -> 2.7.0
-Date: Wed, 26 Apr 2017 14:09:14 +0000
-Message-ID: <25243.patch.687fe19a0437@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] pythonPackages.constantly: init at 15.1.0
+Date: Wed, 26 Apr 2017 14:09:15 +0000
+Message-ID: <25243.patch.df79a196386b@nixpkgs.nixlore.dev>
 In-Reply-To: <25243@nixpkgs.nixlore.dev>
 References: <25243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/687fe19a04375e432b9baa9115a17255d1b3c458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/df79a196386b210a8bc1508471f420c28cf05edb
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/txaio/default.nix          | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +----------------
- 2 files changed, 29 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/txaio/default.nix
+ .../python-modules/constantly/default.nix      | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/constantly/default.nix
 
-diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
+diff --git a/pkgs/development/python-modules/constantly/default.nix b/pkgs/development/python-modules/constantly/default.nix
 new file mode 100644
-index 000000000000..66b01d61094d
+index 000000000000..44fbeb6d39f5
 --- /dev/null
-+++ b/pkgs/development/python-modules/txaio/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, buildPythonPackage, fetchurl,
-+  pytest, mock, six, twisted
++++ b/pkgs/development/python-modules/constantly/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, buildPythonPackage, fetchurl
 +}:
 +buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "txaio";
-+  version = "2.7.0";
-+
-+  buildInputs = [ pytest mock ];
-+  propagatedBuildInputs = [ six twisted ];
-+
-+  checkPhase = ''
-+    py.test -k "not test_sdist"
-+  '';
++  name = "constantly-${version}";
++  version = "15.1.0";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/t/${pname}/${name}.tar.gz";
-+    sha256 = "0hwd6jx6hb44p40id9r0m42y07rav5jvddf0f1bcm269i3dnwr47";
++    url = "mirror://pypi/c/constantly/${name}.tar.gz";
++    sha256 = "0dgwdla5kfpqz83hfril716inm41hgn9skxskvi77605jbmp4qsq";
 +  };
 +
 +  meta = with stdenv.lib; {
-+    description = "Utilities to support code that runs unmodified on Twisted and asyncio.";
-+    homepage    = "https://github.com/crossbario/txaio";
-+    license     = licenses.mit;
-+    maintainers = with maintainers; [ nand0p ];
-+    platforms   = platforms.all;
++    homepage = https://github.com/twisted/constantly;
++    description = "symbolic constant support";
++    license = licenses.mit;
++    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 115bc296fff5..2963d99d0b63 100644
+index 2963d99d0b63..f90d2f2d9332 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -31467,31 +31467,7 @@ EOF
-     '';
+@@ -2560,6 +2560,8 @@ in {
+     };
    };
  
--  txaio = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "txaio";
--    version = "2.5.2";
--
--    meta = {
--      description = "Utilities to support code that runs unmodified on Twisted and asyncio.";
--      homepage    = "https://github.com/crossbario/txaio";
--      license     = licenses.mit;
--      maintainers = with maintainers; [ nand0p ];
--      platforms   = platforms.all;
--    };
--
--    buildInputs = with self; [ pytest mock ];
--    propagatedBuildInputs = with self; [ six twisted ];
--
--    checkPhase = ''
--      py.test -k "not test_sdist"
--    '';
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/${pname}/${name}.tar.gz";
--      sha256 = "321d441b336447b72dbe81a4d73470414454baf0543ec701fcfecbf4dcbda0fe";
--    };
--  };
-+  txaio = callPackage ../development/python-modules/txaio { };
- 
-   ramlfications = buildPythonPackage rec {
-     name = "${pname}-${version}";
++  constantly = callPackage ../development/python-modules/constantly { };
++
+   cornice = buildPythonPackage rec {
+     name = "cornice-${version}";
+     version = "1.2.1";
