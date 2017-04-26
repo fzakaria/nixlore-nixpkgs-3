@@ -1,19 +1,33 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fcitx-engines.mozc: 2.17.2313.102.1 -> 2.18.2612.102.1 and other minor fcitx packages updates
-Date: Wed, 26 Apr 2017 11:26:41 +0000
-Message-ID: <25237.c297367174@nixpkgs.nixlore.dev>
-In-Reply-To: <25237@nixpkgs.nixlore.dev>
-References: <25237@nixpkgs.nixlore.dev>
+Subject: perlPackages.version test failures after update to perl 5.24.1
+Date: Wed, 26 Apr 2017 11:32:48 +0000
+Message-ID: <25242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25237#issuecomment-297367174
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25242
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-after cloning 'ericsagnes:pkg-update/fcitx-related' and running `sudo nixos-rebuild switch -I /path/to/repo`, switching input methods still doesn't work in chromium with the same error:
+## Issue description
+Test failures that, apparently, should pass trivially.  For example:
+
 ```
-Apr 26 20:20:47 dn xsession[1520]: [1766:1766:0426/202047.687897:ERROR:browser_main_loop.cc(279)] Gtk: GModule (/nix/store/5a65dlh0pbnyszq7y2q63ykqq84g08qz-fcitx-with-plugins-4.2.9.1/lib/gt
-Apr 26 20:20:47 dn xsession[1520]: [1766:1766:0426/202047.687930:ERROR:browser_main_loop.cc(279)] Gtk: Loading IM context type 'fcitx' faile
+#   Failed test '"$version" eq "v1.2.3_4"'
+#   at t/coretests.pm line 351.
+#          got: 'v1.2.3_4'
+#     expected: 'v1.2.3_4'
+
+#   Failed test '"$version" eq "v1.2.3_4" (from eval)'
+#   at t/coretests.pm line 353.
+#          got: 'v1.2.3_4'
+#     expected: 'v1.2.3_4'
 ```
+
+### Steps to reproduce
+
+I bisected this down to being caused by https://github.com/NixOS/nixpkgs/commit/f78c0329340172aa0819d7a2fdc36b0a8fbb6d2a "perl: init 5.24.1 and set as default perl", so CC'ing @plumps & @Mic92.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25242
