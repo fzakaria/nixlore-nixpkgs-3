@@ -1,27 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meson: 0.35.0 -> 0.40.0
-Date: Wed, 26 Apr 2017 14:49:50 +0000
-Message-ID: <25244.rc113473326@nixpkgs.nixlore.dev>
-In-Reply-To: <25244.patch.0ee8160aa457@nixpkgs.nixlore.dev>
-References: <25244@nixpkgs.nixlore.dev> <25244.patch.0ee8160aa457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: pass all proxy variables to docker daemon
+Date: Wed, 26 Apr 2017 15:00:34 +0000
+Message-ID: <25245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25244#discussion_r113473326
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25245
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/meson/default.nix b/pkgs/development/tools/build-managers/meson/default.nix
-> @@ -1,13 +1,23 @@
-> [...]
-> +    sha256 = "1hb6y5phzd5738rlpz78w8hfzk7sbxj81551mb7bbkkqz8ql1gjw";
->    };
->  
-> +  postFixup = ''
-> +    pushd $out/bin
-> +    # undo shell wrapper as meson tools are called with python
-> +    for i in *; do
-> +      mv ".$i-wrapped" "$i"
+###### Motivation for this change
 
-this looks hacky too me, but I did not find a better solution.
+This makes things as noProxy work too as all proxy related variables are passed to the docker daemon.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25245
+base-commit: 120f017646e6cf2ad83d2de300c68f3d4c461112
