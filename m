@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Basic Darwin->Darwin cross support
-Date: Wed, 26 Apr 2017 05:06:25 +0000
-Message-ID: <25047.c297239132@nixpkgs.nixlore.dev>
-In-Reply-To: <25047@nixpkgs.nixlore.dev>
-References: <25047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos: add a "hardened" profile
+Date: Wed, 26 Apr 2017 05:40:32 +0000
+Message-ID: <24680.c297243479@nixpkgs.nixlore.dev>
+In-Reply-To: <24680@nixpkgs.nixlore.dev>
+References: <24680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25047#issuecomment-297239132
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24680#issuecomment-297243479
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And also peeled off https://github.com/NixOS/nixpkgs/pull/25232
+@copumpkin what I had in mind was to simply condition on `config.security.grsecurity.enable` as necessary :)
