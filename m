@@ -1,17 +1,35 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-image: switch to use the common make-disk-image.nix
-Date: Wed, 26 Apr 2017 23:33:42 +0000
-Message-ID: <25197.c297570276@nixpkgs.nixlore.dev>
-In-Reply-To: <25197@nixpkgs.nixlore.dev>
-References: <25197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quoting "$vars" in xsession
+Date: Wed, 26 Apr 2017 23:55:03 +0000
+Message-ID: <25199.c297573432@nixpkgs.nixlore.dev>
+In-Reply-To: <25199@nixpkgs.nixlore.dev>
+References: <25199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25197#issuecomment-297570276
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25199#issuecomment-297573432
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@colemickens To put it differently, is there a simple open source tool/incantation we can run against a VHD file to see if Azure will consider it to have a non-integer size?
+Something like:
+```
+{ config, pkgs, ... }:
+{
+  services = {
+    xserver = {
+      enable = true;
+      exportConfiguration = true;
+      
+      displayManager.sddm.enable = true;
+      windowManager = {
+        i3.enable = true;
+        xmonad.enable = true;
+        default = "i3";
+      };
+    };
+}
+```
+should be sufficient.
 
-I see some people in the launchpad issue using `stat` on the raw image file, but is that the actual issue, or is it complaining about the size of the volume encoded inside the image file?
+Selecting from the session options on login doesn't work - IIRC you get i3 + xterm every time. (Or else xsession crashes entirely...) I'm not sure how to test it automatically.
