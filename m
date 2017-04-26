@@ -1,15 +1,15 @@
-From: "ThibaultRiviere" <ThibaultRiviere@users.noreply.github.com>
+From: "ocharles" <ocharles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Segfault using nmtui
-Date: Wed, 26 Apr 2017 09:42:59 +0000
-Message-ID: <24774.closed.1493199779@nixpkgs.nixlore.dev>
-In-Reply-To: <24774@nixpkgs.nixlore.dev>
-References: <24774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apitrace: 7.1 -> git
+Date: Wed, 26 Apr 2017 10:10:48 +0000
+Message-ID: <24829.c297333748@nixpkgs.nixlore.dev>
+In-Reply-To: <24829@nixpkgs.nixlore.dev>
+References: <24829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24774
-X-GitHub-Login: ThibaultRiviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24829#issuecomment-297333748
+X-GitHub-Login: ocharles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm a little confused as to the state of this PR.  Are we all onboard with the current naming?
