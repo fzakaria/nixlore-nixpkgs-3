@@ -1,15 +1,15 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update asterisk-stable and asterisk-lts
-Date: Wed, 26 Apr 2017 12:06:55 +0000
-Message-ID: <25241.c297382899@nixpkgs.nixlore.dev>
-In-Reply-To: <25241@nixpkgs.nixlore.dev>
-References: <25241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add a fake uname implementation to the Linux stdenv (that returns hardcoded values)
+Date: Wed, 26 Apr 2017 12:10:41 +0000
+Message-ID: <25240.c297384361@nixpkgs.nixlore.dev>
+In-Reply-To: <25240@nixpkgs.nixlore.dev>
+References: <25240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25241#issuecomment-297382899
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25240#issuecomment-297384361
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At first look, seems fine. Out of curiosity, why disable the md5 verification in the makefile?
+Apparently that's not easy, as glibc build just auto-generates some wrappers from a system call list instead of having `uname()` written in C code...
