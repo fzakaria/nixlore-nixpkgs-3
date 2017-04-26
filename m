@@ -1,81 +1,124 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] pythonPackages.asgi_redis: 1.0.0 -> 1.3.0
-Date: Wed, 26 Apr 2017 14:09:21 +0000
-Message-ID: <25243.patch.d965c8e6e98b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] pythonPackages.twisted: 16.4.1 -> 17.1.0
+Date: Wed, 26 Apr 2017 14:09:22 +0000
+Message-ID: <25243.patch.528a4520430d@nixpkgs.nixlore.dev>
 In-Reply-To: <25243@nixpkgs.nixlore.dev>
 References: <25243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/d965c8e6e98be22b01ba2e1716093d989651e57f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/528a4520430dceb34a510377e36bd2fca4a7fc35
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/asgi_redis/default.nix     | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +----------------
- 2 files changed, 24 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/asgi_redis/default.nix
+ .../python-modules/twisted/default.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 42 +----------------
+ 2 files changed, 46 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/development/python-modules/twisted/default.nix
 
-diff --git a/pkgs/development/python-modules/asgi_redis/default.nix b/pkgs/development/python-modules/asgi_redis/default.nix
+diff --git a/pkgs/development/python-modules/twisted/default.nix b/pkgs/development/python-modules/twisted/default.nix
 new file mode 100644
-index 000000000000..5576fc0e68b2
+index 000000000000..0cfb00c48b86
 --- /dev/null
-+++ b/pkgs/development/python-modules/asgi_redis/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchurl,
-+  asgiref, asgi_ipc, msgpack, six, redis, cryptography
++++ b/pkgs/development/python-modules/twisted/default.nix
+@@ -0,0 +1,45 @@
++{ stdenv, buildPythonPackage, fetchurl, python,
++  zope_interface, incremental, automat, constantly
 +}:
 +buildPythonPackage rec {
-+  name = "asgi_redis-${version}";
-+  version = "1.3.0";
++
++  name = "Twisted-${version}";
++  version = "17.1.0";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/a/asgi_redis/${name}.tar.gz";
-+    sha256 = "0zhv51w0fx3i8m0032nk9v00l6mxaswyi95yzy7p7fjww4q74ncl";
++    url = "mirror://pypi/T/Twisted/${name}.tar.bz2";
++    sha256 = "1p245mg15hkxp7hy5cyq2fgvlgjkb4cg0gwkwd148nzy1bbi3wnv";
 +  };
 +
-+  # Requires a redis server available
++  propagatedBuildInputs = [ zope_interface incremental automat constantly ];
++
++  # Patch t.p._inotify to point to libc. Without this,
++  # twisted.python.runtime.platform.supportsINotify() == False
++  patchPhase = stdenv.lib.optionalString stdenv.isLinux ''
++    substituteInPlace src/twisted/python/_inotify.py --replace \
++      "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
++  '';
++
++  # Generate Twisted's plug-in cache.  Twisted users must do it as well.  See
++  # http://twistedmatrix.com/documents/current/core/howto/plugin.html#auto3
++  # and http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=477103 for
++  # details.
++  postInstall = "$out/bin/twistd --help > /dev/null";
++
++  checkPhase = ''
++    ${python.interpreter} -m unittest discover -s twisted/test
++  '';
++  # Tests require network
 +  doCheck = false;
 +
-+  propagatedBuildInputs = [ asgiref asgi_ipc msgpack six redis cryptography ];
-+
 +  meta = with stdenv.lib; {
-+    description = "Redis-backed ASGI channel layer implementation";
-+    license = licenses.bsd3;
-+    homepage = http://github.com/django/asgi_redis/;
++    homepage = http://twistedmatrix.com/;
++    description = "Twisted, an event-driven networking engine written in Python";
++    longDescription = ''
++      Twisted is an event-driven networking engine written in Python
++      and licensed under the MIT license.
++    '';
++    license = licenses.mit;
++    maintainers = [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 722deb388124..618da9099759 100644
+index 618da9099759..701c418bf9d7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -812,26 +812,7 @@ in {
+@@ -26035,47 +26035,7 @@ in {
+     };
+   };
  
-   asgi_ipc = callPackage ../development/python-modules/asgi_ipc { };
- 
--  asgi_redis = buildPythonPackage rec {
--    name = "asgi_redis-${version}";
--    version = "1.0.0";
+-  twisted = buildPythonPackage rec {
 -
+-    name = "Twisted-${version}";
+-    version = "16.4.1";
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/asgi_redis/${name}.tar.gz";
--      sha256 = "1pdzxannmgb0as2x6xy0rk4xi8ygnsggpsa0z31pzpwbk6jsgwxd";
+-      url = "mirror://pypi/T/Twisted/${name}.tar.bz2";
+-      sha256 = "1d8d73f006c990744effb35588359fd44d43608649ac0b6b7edc71176e88e816";
 -    };
 -
--    # Requires a redis server available
+-    propagatedBuildInputs = with self; [ zope_interface ];
+-
+-    # Patch t.p._inotify to point to libc. Without this,
+-    # twisted.python.runtime.platform.supportsINotify() == False
+-    patchPhase = optionalString stdenv.isLinux ''
+-      substituteInPlace twisted/python/_inotify.py --replace \
+-        "ctypes.util.find_library('c')" "'${stdenv.glibc.out}/lib/libc.so.6'"
+-    '';
+-
+-    # Generate Twisted's plug-in cache.  Twisted users must do it as well.  See
+-    # http://twistedmatrix.com/documents/current/core/howto/plugin.html#auto3
+-    # and http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=477103 for
+-    # details.
+-    postInstall = "$out/bin/twistd --help > /dev/null";
+-
+-    checkPhase = ''
+-      ${python.interpreter} -m unittest discover -s twisted/test
+-    '';
+-    # Tests require network
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self ; [ asgiref asgi_ipc msgpack six redis cryptography ];
--
 -    meta = {
--      description = "Redis-backed ASGI channel layer implementation";
--      license = licenses.bsd3;
--      homepage = http://github.com/django/asgi_redis/;
+-      homepage = http://twistedmatrix.com/;
+-      description = "Twisted, an event-driven networking engine written in Python";
+-      longDescription = ''
+-        Twisted is an event-driven networking engine written in Python
+-        and licensed under the MIT license.
+-      '';
+-      license = licenses.mit;
+-      maintainers = [ ];
 -    };
 -  };
-+  asgi_redis = callPackage ../development/python-modules/asgi_redis { };
++  twisted = callPackage ../development/python-modules/twisted { };
  
-   python-editor = buildPythonPackage rec {
-     name = "python-editor-${version}";
+   tzlocal = buildPythonPackage rec {
+     name = "tzlocal-1.2.2";
