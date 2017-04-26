@@ -1,17 +1,15 @@
-From: "aloiscochard" <aloiscochard@users.noreply.github.com>
+From: "taktoa" <taktoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to install `displaylink`.
-Date: Wed, 26 Apr 2017 08:41:52 +0000
-Message-ID: <25169.c297296288@nixpkgs.nixlore.dev>
-In-Reply-To: <25169@nixpkgs.nixlore.dev>
-References: <25169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Cross binutils
+Date: Wed, 26 Apr 2017 09:11:29 +0000
+Message-ID: <25232.c297310186@nixpkgs.nixlore.dev>
+In-Reply-To: <25232@nixpkgs.nixlore.dev>
+References: <25232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25169#issuecomment-297296288
-X-GitHub-Login: aloiscochard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25232#issuecomment-297310186
+X-GitHub-Login: taktoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay makes sense, thanks for deciphering the log, I'll give it a try if I succeed at understanding the culprit.
-
-Pinging @abbradar and @chris-martin, in case they are still using it or/and can help fixing this.
+@Ericson2314 I never bothered to fix the parser for mingw32, and am fairly busy with other stuff at the moment. It should be easy though.
