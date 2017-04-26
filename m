@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn2: 0.16 -> 2.0.1
-Date: Wed, 26 Apr 2017 21:03:16 +0000
-Message-ID: <25171.c297540487@nixpkgs.nixlore.dev>
-In-Reply-To: <25171@nixpkgs.nixlore.dev>
-References: <25171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quoting "$vars" in xsession
+Date: Wed, 26 Apr 2017 21:38:57 +0000
+Message-ID: <25199.c297549042@nixpkgs.nixlore.dev>
+In-Reply-To: <25199@nixpkgs.nixlore.dev>
+References: <25199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25171#issuecomment-297540487
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25199#issuecomment-297549042
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix @vcunat oh, I see, thanks!
+Can you provide a configuration which reproduces the problem? I'm not sure how to test in _your_ use case.
