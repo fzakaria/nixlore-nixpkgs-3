@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux cross stdenv: Pull platforms from lib to cut eval time
-Date: Wed, 26 Apr 2017 00:01:47 +0000
-Message-ID: <25225.merged.1493164907@nixpkgs.nixlore.dev>
-In-Reply-To: <25225@nixpkgs.nixlore.dev>
-References: <25225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] facetimehd: disable aarch64 builds
+Date: Wed, 26 Apr 2017 00:09:25 +0000
+Message-ID: <25223.merged.1493165365@nixpkgs.nixlore.dev>
+In-Reply-To: <25223@nixpkgs.nixlore.dev>
+References: <25223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25225
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25223
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cb0f0bcd9758a1c68f2acd564f329476c2365ea.
+Merged into master as e57bcc710667a76a1d17f3eee0d022b1159e9106.
