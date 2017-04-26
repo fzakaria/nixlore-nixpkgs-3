@@ -1,48 +1,19 @@
-From: "Kranium Gikos Mendoza" <kranium@gikos.net>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] asterisk-lts: 13.13.1 -> 13.15.0
-Date: Wed, 26 Apr 2017 11:16:15 +0000
-Message-ID: <25241.patch.03fde7a34d51@nixpkgs.nixlore.dev>
-In-Reply-To: <25241@nixpkgs.nixlore.dev>
-References: <25241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx-engines.mozc: 2.17.2313.102.1 -> 2.18.2612.102.1 and other minor fcitx packages updates
+Date: Wed, 26 Apr 2017 11:26:41 +0000
+Message-ID: <25237.c297367174@nixpkgs.nixlore.dev>
+In-Reply-To: <25237@nixpkgs.nixlore.dev>
+References: <25237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25241/commits/03fde7a34d517993bfbaf12da7e5264a2836a754
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25237#issuecomment-297367174
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/asterisk/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/servers/asterisk/default.nix b/pkgs/servers/asterisk/default.nix
-index bca7aea94bfd..e6102c84f134 100644
---- a/pkgs/servers/asterisk/default.nix
-+++ b/pkgs/servers/asterisk/default.nix
-@@ -73,11 +73,6 @@ let
-     };
-   };
- 
--  pjproject-255 = fetchurl {
--    url = http://www.pjsip.org/release/2.5.5/pjproject-2.5.5.tar.bz2;
--    sha256 = "1wq8lpfcd4dfrbl7bgy2yzgp3ldjzq5430fqkhcqad0xfrxj0fdb";
--  };
--
-   pjproject-26 = fetchurl {
-     url = http://www.pjsip.org/release/2.6/pjproject-2.6.tar.bz2;
-     sha256 = "1d67c58jn22f7h6smkykk5vwl3sqpc7xi2vm3j3lbn3lq6hisnig";
-@@ -93,10 +88,10 @@ in
- {
- 
-   asterisk-lts = common {
--    version = "13.13.1";
--    sha256 = "0yh097rrp1i681qclvwyh7l1gg2i5wx5pjrcvwpbj6g949mc98vd";
-+    version = "13.15.0";
-+    sha256 = "0i2qzfa1iyh66nma39kdigb9lp5gz3sn46znd2djz24wgmamb2lb";
-     externals = {
--      "externals_cache/pjproject-2.5.5.tar.bz2" = pjproject-255;
-+      "externals_cache/pjproject-2.6.tar.bz2" = pjproject-26;
-       "addons/mp3" = mp3-202;
-     };
-   };
+after cloning 'ericsagnes:pkg-update/fcitx-related' and running `sudo nixos-rebuild switch -I /path/to/repo`, switching input methods still doesn't work in chromium with the same error:
+```
+Apr 26 20:20:47 dn xsession[1520]: [1766:1766:0426/202047.687897:ERROR:browser_main_loop.cc(279)] Gtk: GModule (/nix/store/5a65dlh0pbnyszq7y2q63ykqq84g08qz-fcitx-with-plugins-4.2.9.1/lib/gt
+Apr 26 20:20:47 dn xsession[1520]: [1766:1766:0426/202047.687930:ERROR:browser_main_loop.cc(279)] Gtk: Loading IM context type 'fcitx' faile
+```
