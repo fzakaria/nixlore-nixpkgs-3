@@ -1,27 +1,17 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchdarcs: add SSL_CERT_FILE environment variable
-Date: Wed, 26 Apr 2017 21:00:17 +0000
-Message-ID: <25251.rc113561338@nixpkgs.nixlore.dev>
-In-Reply-To: <25251.patch.aa0383397a9f@nixpkgs.nixlore.dev>
-References: <25251@nixpkgs.nixlore.dev> <25251.patch.aa0383397a9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-image: switch to use the common make-disk-image.nix
+Date: Wed, 26 Apr 2017 21:02:42 +0000
+Message-ID: <25197.c297540357@nixpkgs.nixlore.dev>
+In-Reply-To: <25197@nixpkgs.nixlore.dev>
+References: <25197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25251#discussion_r113561338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25197#issuecomment-297540357
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchdarcs/default.nix b/pkgs/build-support/fetchdarcs/default.nix
-> @@ -1,10 +1,13 @@
-> [...]
-> +{url, rev ? null, context ? null, md5 ? "", sha256 ? ""}:
->  
->  if md5 != "" then
->    throw "fetchdarcs does not support md5 anymore, please use sha256"
->  else
->  stdenv.mkDerivation {
->    name = "fetchdarcs";
-> +  SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+@colemickens alright, so I guess in theory we should emulate that rounding logic in our (eventual) VM test for this image so we don't break it in future? Either way, @fadenb says the current state works, so I'm inclined to leave out all the arcane arithmetic until the issue presents itself again.
 
-Shouldn't this be `NIX_SSL_CERT_FILE` nowadays? @edolstra is there central guidance on how the variable should be used across the repo?
+The change you're describing sounds straightforward but I'm reluctant to make changes that I can't test, so I'm inclined to leave it to someone who can test it.
