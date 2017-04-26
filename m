@@ -1,15 +1,57 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to pass crossSystem as an argument to nix-build
-Date: Wed, 26 Apr 2017 02:27:58 +0000
-Message-ID: <25215.c297219539@nixpkgs.nixlore.dev>
-In-Reply-To: <25215@nixpkgs.nixlore.dev>
-References: <25215@nixpkgs.nixlore.dev>
+Subject: mozc on fcitx fails to work on Chromium
+Date: Wed, 26 Apr 2017 02:39:45 +0000
+Message-ID: <25228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25215#issuecomment-297219539
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25228
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting... 281e690be6832f46f28dd8f22c7f2e6119ea44b4 is a temporary fix for that but I wonder if  there is an open issue for this in Nix? At the very least it needs to be mentioned in documentation. I peaked around in Nix internals before giving up. But the bad logic is probably right here: https://github.com/NixOS/nix/blob/master/src/libexpr/eval.cc#L1110
+## Issue description
+
+after a `nixos-rebuild switch --upgrade`, fcitx cannot switch to mozc __only in chromium__.
+journalctl gives me
+```
+Apr 26 11:15:59 dn xsession[1721]: [1964:1964:0426/111559.859723:ERROR:browser_main_loop.cc(279)] Gtk: GModule (/nix/store/9phpwkfbpfp7cwjm00lxz6vy6qbrnkpx fcitx-with-plugins-4.2.9.1/lib/gtk-2.0/2.10.0/immodules/im-fcitx.so) initialization check failed: GLib version too old (micro mismatch)
+Apr 26 11:15:59 dn xsession[1721]: [1964:1964:0426/111559.859743:ERROR:browser_main_loop.cc(279)] Gtk: Loading IM context type 'fcitx' failed
+```
+### Steps to reproduce
+```nix
+...
+i18n.inputMethod = {
+  enabled = "fcitx";
+  fcitx.engines = with pkgs.fcitx-engines; [ mozc ];
+}
+...
+programs.chromium.enable = true;
+...
+```
+`nixos-rebuild switch --upgrade # with nixos-unstable`
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+17.09pre106117.c90998d5cf (Hummingbird)
+
+* Nix version: (run `nix-env --version`)
+
+nix-env (Nix) 1.11.8
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+"17.09pre106117.c90998d5cf"
+
+* `fcitx --version`
+
+fcitx version: 4.2.9.1
+
+* `chromium --version`
+
+Chromium 57.0.2987.133
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25228
