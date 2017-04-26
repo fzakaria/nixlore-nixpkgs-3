@@ -1,63 +1,91 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] pythonPackages.m2r: init at 0.1.5
-Date: Wed, 26 Apr 2017 14:09:13 +0000
-Message-ID: <25243.patch.91b5290412bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] pythonPackages.txaio: 2.5.2 -> 2.7.0
+Date: Wed, 26 Apr 2017 14:09:14 +0000
+Message-ID: <25243.patch.687fe19a0437@nixpkgs.nixlore.dev>
 In-Reply-To: <25243@nixpkgs.nixlore.dev>
 References: <25243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/91b5290412bf2c3d386bf8b0ce0adcb33c1a008d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/687fe19a04375e432b9baa9115a17255d1b3c458
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/m2r/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/m2r/default.nix
+ .../python-modules/txaio/default.nix          | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +----------------
+ 2 files changed, 29 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/txaio/default.nix
 
-diff --git a/pkgs/development/python-modules/m2r/default.nix b/pkgs/development/python-modules/m2r/default.nix
+diff --git a/pkgs/development/python-modules/txaio/default.nix b/pkgs/development/python-modules/txaio/default.nix
 new file mode 100644
-index 000000000000..49f1e2da5ba4
+index 000000000000..66b01d61094d
 --- /dev/null
-+++ b/pkgs/development/python-modules/m2r/default.nix
-@@ -0,0 +1,24 @@
++++ b/pkgs/development/python-modules/txaio/default.nix
+@@ -0,0 +1,28 @@
 +{ stdenv, buildPythonPackage, fetchurl,
-+  mistune, docutils } :
++  pytest, mock, six, twisted
++}:
 +buildPythonPackage rec {
-+  name = "m2r-${version}";
-+  version = "0.1.5";
++  name = "${pname}-${version}";
++  pname = "txaio";
++  version = "2.7.0";
++
++  buildInputs = [ pytest mock ];
++  propagatedBuildInputs = [ six twisted ];
++
++  checkPhase = ''
++    py.test -k "not test_sdist"
++  '';
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/m/m2r/${name}.tar.gz";
-+    sha256 = "08rjn3x1qag60wawjnq95wmgijrn33apr4fhj01s2p6hmrqgfj1l";
++    url = "mirror://pypi/t/${pname}/${name}.tar.gz";
++    sha256 = "0hwd6jx6hb44p40id9r0m42y07rav5jvddf0f1bcm269i3dnwr47";
 +  };
 +
-+  propagatedBuildInputs = [ mistune docutils ];
-+
-+  # Some tests interfeere with each other (test.md and test.rst are
-+  # deleted by some tests and not properly regenerated)
-+  doCheck = false;
-+
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/miyakogi/m2r;
-+    description = "converts a markdown file including reST markups to a valid reST format";
-+    license = licenses.mit;
-+    maintainers = [ ];
++    description = "Utilities to support code that runs unmodified on Twisted and asyncio.";
++    homepage    = "https://github.com/crossbario/txaio";
++    license     = licenses.mit;
++    maintainers = with maintainers; [ nand0p ];
++    platforms   = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3c23c911c70d..115bc296fff5 100644
+index 115bc296fff5..2963d99d0b63 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8296,6 +8296,8 @@ in {
-     };
+@@ -31467,31 +31467,7 @@ EOF
+     '';
    };
  
-+  m2r = callPackage ../development/python-modules/m2r { };
-+
-   mailchimp = buildPythonPackage rec {
-     version = "2.0.9";
-     name = "mailchimp-${version}";
+-  txaio = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "txaio";
+-    version = "2.5.2";
+-
+-    meta = {
+-      description = "Utilities to support code that runs unmodified on Twisted and asyncio.";
+-      homepage    = "https://github.com/crossbario/txaio";
+-      license     = licenses.mit;
+-      maintainers = with maintainers; [ nand0p ];
+-      platforms   = platforms.all;
+-    };
+-
+-    buildInputs = with self; [ pytest mock ];
+-    propagatedBuildInputs = with self; [ six twisted ];
+-
+-    checkPhase = ''
+-      py.test -k "not test_sdist"
+-    '';
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/t/${pname}/${name}.tar.gz";
+-      sha256 = "321d441b336447b72dbe81a4d73470414454baf0543ec701fcfecbf4dcbda0fe";
+-    };
+-  };
++  txaio = callPackage ../development/python-modules/txaio { };
+ 
+   ramlfications = buildPythonPackage rec {
+     name = "${pname}-${version}";
