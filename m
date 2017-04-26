@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Purge binutilsCross
-Date: Wed, 26 Apr 2017 05:24:06 +0000
-Message-ID: <25227.c297241237@nixpkgs.nixlore.dev>
-In-Reply-To: <25227@nixpkgs.nixlore.dev>
-References: <25227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Cross binutils
+Date: Wed, 26 Apr 2017 06:10:32 +0000
+Message-ID: <25232.rc113371931@nixpkgs.nixlore.dev>
+In-Reply-To: <25232.patch.bfa8f3049989@nixpkgs.nixlore.dev>
+References: <25232@nixpkgs.nixlore.dev> <25232.patch.bfa8f3049989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25227#issuecomment-297241237
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25232#discussion_r113371931
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This one should be utterly ready to go.
+> diff --git a/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix b/pkgs/stdenv/linux/make-bootstrap-tools-cross.nix
+> @@ -14,7 +14,7 @@ let
+>        float = "soft";
+>        withTLS = true;
+>        libc = "glibc";
+> -      platform = lib.systems.platforms.sheevaplug;
+> +      platform = pkgsNoParams.platforms.sheevaplug;
+
+Didn't you just merge a PR to master that did the opposite change (pkgsNoParame -> lib.systems)?
