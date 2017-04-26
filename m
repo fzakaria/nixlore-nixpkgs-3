@@ -1,39 +1,63 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] Update pythonPackages.channels and dependencies
-Date: Wed, 26 Apr 2017 14:09:12 +0000
-Message-ID: <25243@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] pythonPackages.m2r: init at 0.1.5
+Date: Wed, 26 Apr 2017 14:09:13 +0000
+Message-ID: <25243.patch.91b5290412bf@nixpkgs.nixlore.dev>
+In-Reply-To: <25243@nixpkgs.nixlore.dev>
+References: <25243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/91b5290412bf2c3d386bf8b0ce0adcb33c1a008d
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Sorry for the amount of changes in one PR, updating one component triggered many required related updates.
-
-Some package have invalid syntax for python3 and caused `nox-review` to failed. I have disabled them for python3, to get nox pass properly.
-
-cc @FRidh 
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/m2r/default.nix            | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/m2r/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25243
-base-commit: 033f2a6ca513a7be9d1b4fbd0a65b4dee5b94e4d
+diff --git a/pkgs/development/python-modules/m2r/default.nix b/pkgs/development/python-modules/m2r/default.nix
+new file mode 100644
+index 000000000000..49f1e2da5ba4
+--- /dev/null
++++ b/pkgs/development/python-modules/m2r/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchurl,
++  mistune, docutils } :
++buildPythonPackage rec {
++  name = "m2r-${version}";
++  version = "0.1.5";
++
++  src = fetchurl {
++    url = "mirror://pypi/m/m2r/${name}.tar.gz";
++    sha256 = "08rjn3x1qag60wawjnq95wmgijrn33apr4fhj01s2p6hmrqgfj1l";
++  };
++
++  propagatedBuildInputs = [ mistune docutils ];
++
++  # Some tests interfeere with each other (test.md and test.rst are
++  # deleted by some tests and not properly regenerated)
++  doCheck = false;
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/miyakogi/m2r;
++    description = "converts a markdown file including reST markups to a valid reST format";
++    license = licenses.mit;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 3c23c911c70d..115bc296fff5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8296,6 +8296,8 @@ in {
+     };
+   };
+ 
++  m2r = callPackage ../development/python-modules/m2r { };
++
+   mailchimp = buildPythonPackage rec {
+     version = "2.0.9";
+     name = "mailchimp-${version}";
