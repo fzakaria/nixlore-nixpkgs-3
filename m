@@ -1,15 +1,22 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
-Date: Tue, 25 Apr 2017 23:41:00 +0000
-Message-ID: <25075.c297196095@nixpkgs.nixlore.dev>
-In-Reply-To: <25075@nixpkgs.nixlore.dev>
-References: <25075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux cross stdenv: Pull platforms from lib to cut eval time
+Date: Wed, 26 Apr 2017 00:01:15 +0000
+Message-ID: <25225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-297196095
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25225
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz, any thoughts/commens on this?
+###### Motivation for this change
+
+
+###### Things done
+
+Tested no hashes were changed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25225
+base-commit: 5dd731b801ac6a0203204a7eed19afddee93fe85
