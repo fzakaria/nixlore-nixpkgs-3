@@ -1,42 +1,36 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/15] pythonPackages.daphne: 1.0.3 -> 1.2.0
-Date: Wed, 26 Apr 2017 14:09:23 +0000
-Message-ID: <25243.patch.519d3d04511b@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/15] pythonPackages.channels: 1.0.3 -> 1.1.3
+Date: Wed, 26 Apr 2017 14:09:24 +0000
+Message-ID: <25243.patch.6bf20f95d925@nixpkgs.nixlore.dev>
 In-Reply-To: <25243@nixpkgs.nixlore.dev>
 References: <25243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/519d3d04511b2bb705f9412b8fd328bfecb65808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243/commits/6bf20f95d9255d9027fe4cc5351c2d37b2e34741
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/daphne/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/channels/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/daphne/default.nix b/pkgs/development/python-modules/daphne/default.nix
-index 6e19d9d9e864..34cc597ede95 100644
---- a/pkgs/development/python-modules/daphne/default.nix
-+++ b/pkgs/development/python-modules/daphne/default.nix
-@@ -1,15 +1,16 @@
- { stdenv, buildPythonPackage, fetchurl,
--  asgiref, autobahn, twisted
-+  asgiref, autobahn, twisted, hypothesis
+diff --git a/pkgs/development/python-modules/channels/default.nix b/pkgs/development/python-modules/channels/default.nix
+index c7466d242c75..a589369210da 100644
+--- a/pkgs/development/python-modules/channels/default.nix
++++ b/pkgs/development/python-modules/channels/default.nix
+@@ -3,11 +3,11 @@
  }:
  buildPythonPackage rec {
-   name = "daphne-${version}";
+   name = "channels-${version}";
 -  version = "1.0.3";
-+  version = "1.2.0";
++  version = "1.1.3";
  
    src = fetchurl {
-     url = "mirror://pypi/d/daphne/${name}.tar.gz";
--    sha256 = "1bpavq3sxr66mqwnnfg67pcchyaq7siqyin2r89aqadf6nab58d2";
-+    sha256 = "084216isw7rwy693i62rbd8kvpqx418jvf1q72cplv833wz3in7l";
+     url = "mirror://pypi/c/channels/${name}.tar.gz";
+-    sha256 = "1bwlqnfc27p1qnjmdl8jnr941gpl8ggnxxfy8anh9qgmg20q9pfd";
++    sha256 = "182war437i6wsxwf2v4szn8ig0nkpinpn4n27fxhh5q8w832hj93";
    };
  
-+  buildInputs = [ hypothesis ];
-   propagatedBuildInputs = [ asgiref autobahn twisted ];
- 
-   meta = with stdenv.lib; {
+   # Files are missing in the distribution
