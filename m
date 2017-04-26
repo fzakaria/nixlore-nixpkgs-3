@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchdarcs: add SSL_CERT_FILE environment variable (master)
-Date: Wed, 26 Apr 2017 20:27:27 +0000
-Message-ID: <25250.c297531298@nixpkgs.nixlore.dev>
-In-Reply-To: <25250@nixpkgs.nixlore.dev>
-References: <25250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchdarcs: add SSL_CERT_FILE environment variable
+Date: Wed, 26 Apr 2017 20:28:47 +0000
+Message-ID: <25251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25250#issuecomment-297531298
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25251
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@k0001, thanks for your PR! By analyzing the history of the files in this pull request, we identified @kosmikus, @globin and @bennofs to be potential reviewers.
+This is the same as #25250 but against `release-1703`
+
+cc @shlevy @luite
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25251
+base-commit: 090ffd5fab1c378d0cb7ce62652678528b3683b0
