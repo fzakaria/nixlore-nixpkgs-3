@@ -1,33 +1,50 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: pass all proxy variables to docker daemon
-Date: Wed, 26 Apr 2017 15:00:34 +0000
-Message-ID: <25245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: pass all proxy variables to docker daemon
+Date: Wed, 26 Apr 2017 15:00:35 +0000
+Message-ID: <25245.patch.846f36203c99@nixpkgs.nixlore.dev>
+In-Reply-To: <25245@nixpkgs.nixlore.dev>
+References: <25245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25245/commits/846f36203c99090c3f455dcf07aba64825f7c4b8
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This makes things as noProxy work too as all proxy related variables are passed to the docker daemon.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This makes things as noProxy work too.
 ---
+ nixos/modules/virtualisation/docker.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25245
-base-commit: 120f017646e6cf2ad83d2de300c68f3d4c461112
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index f1101d7ea66e..c26cae06cd1d 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -7,8 +7,7 @@ with lib;
+ let
+ 
+   cfg = config.virtualisation.docker;
+-  pro = config.networking.proxy.default;
+-  proxy_env = optionalAttrs (pro != null) { Environment = "\"http_proxy=${pro}\""; };
++  proxy_env = config.networking.proxy.envVars;
+ 
+ in
+ 
+@@ -106,6 +105,7 @@ in
+ 
+       systemd.services.docker = {
+         wantedBy = optional cfg.enableOnBoot "multi-user.target";
++        environment = proxy_env;
+         serviceConfig = {
+           ExecStart = [
+             ""
+@@ -122,7 +122,7 @@ in
+             ""
+             "${pkgs.procps}/bin/kill -s HUP $MAINPID"
+           ];
+-        } // proxy_env;
++        };
+ 
+         path = [ pkgs.kmod ] ++ (optional (cfg.storageDriver == "zfs") pkgs.zfs);
+       };
