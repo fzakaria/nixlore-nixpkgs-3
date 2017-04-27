@@ -1,12 +1,12 @@
 From: "jammerful" <jammerful@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xml-tooling-c: init at 1.6.0
-Date: Thu, 27 Apr 2017 03:01:49 +0000
-Message-ID: <25255.patch.7267ae5e1dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] opensaml-cpp: init at 2.6.0
+Date: Thu, 27 Apr 2017 03:01:50 +0000
+Message-ID: <25255.patch.d169a9c6192f@nixpkgs.nixlore.dev>
 In-Reply-To: <25255@nixpkgs.nixlore.dev>
 References: <25255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25255/commits/7267ae5e1dbf3b6077ebf9be2a269c9d6efa8529
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25255/commits/d169a9c6192f154b0c0fec11f85af344544b6b24
 X-GitHub-Login: jammerful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,47 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Required by the Shibboleth Service Provider
 ---
- .../libraries/xml-tooling-c/default.nix       | 20 +++++++++++++++++++
+ .../libraries/opensaml-cpp/default.nix        | 23 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/libraries/xml-tooling-c/default.nix
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/opensaml-cpp/default.nix
 
-diff --git a/pkgs/development/libraries/xml-tooling-c/default.nix b/pkgs/development/libraries/xml-tooling-c/default.nix
+diff --git a/pkgs/development/libraries/opensaml-cpp/default.nix b/pkgs/development/libraries/opensaml-cpp/default.nix
 new file mode 100644
-index 000000000000..cc9b479a89c4
+index 000000000000..7a154c74239c
 --- /dev/null
-+++ b/pkgs/development/libraries/xml-tooling-c/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchgit, autoreconfHook, boost, curl, openssl, log4shib, xercesc, xml-security-c }:
++++ b/pkgs/development/libraries/opensaml-cpp/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, fetchgit, autoreconfHook, boost, openssl, log4shib, xercesc, xml-security-c, xml-tooling-c, zlib }:
 +
 +stdenv.mkDerivation rec {
-+  name = "xml-tooling-c-${version}";
-+  version = "1.6.0";
++  name = "opensaml-cpp-${version}";
++  version = "2.6.0";
 +
 +  src = fetchgit {
-+    url = "https://git.shibboleth.net/git/cpp-xmltooling.git";
-+    rev = "db08101c3854518a59096be95ed6564838381744";
-+    sha256 = "0rhzvxm4z3pm28kpk34hayhm12bjjms2kygv1z68vnz8ijzgcinq";
++    url = "https://git.shibboleth.net/git/cpp-opensaml.git";
++    rev = "61193de29e4c9f1ccff7ed7e1f42c2748c62be77";
++    sha256 = "1jlxa1f2qn0kd15fzjqp80apxn42v47wg3mx1vk424m31rhi00xr";
 +  };
 +
-+  buildInputs = [ boost curl openssl log4shib xercesc xml-security-c ];
++  buildInputs = [ boost openssl log4shib xercesc xml-security-c xml-tooling-c zlib ];
 +  nativeBuildInputs = [ autoreconfHook ];
 +
++  configureFlags = [ "--with-xmltooling=${xml-tooling-c}" ];
++
 +  meta = {
-+    description = "A low-level library that provides a high level interface to XML processing for OpenSAML 2";
++    home = https://shibboleth.net/products/opensaml-cpp.html;
++    description = "A low-level library written in C++ that provides support for producing and consuming SAML messages";
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c77d29e225c0..c4200bb61377 100644
+index c4200bb61377..610e85a73341 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -10286,6 +10286,8 @@ with pkgs;
+@@ -9312,6 +9312,8 @@ with pkgs;
+   openjpeg_2_1 = callPackage ../development/libraries/openjpeg/2.1.nix { };
+   openjpeg = openjpeg_2_1;
  
-   xml-security-c = callPackage ../development/libraries/xml-security-c { };
- 
-+  xml-tooling-c = callPackage ../development/libraries/xml-tooling-c { };
++  opensaml-cpp = callPackage ../development/libraries/opensaml-cpp { };
 +
-   xlslib = callPackage ../development/libraries/xlslib { };
+   openscenegraph = callPackage ../development/libraries/openscenegraph { };
  
-   xvidcore = callPackage ../development/libraries/xvidcore { };
+   openslp = callPackage ../development/libraries/openslp {};
