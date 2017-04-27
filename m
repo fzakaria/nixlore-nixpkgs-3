@@ -1,17 +1,17 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: optionally preserve directory symlinks
-Date: Thu, 27 Apr 2017 15:49:21 +0000
-Message-ID: <25148.c297755281@nixpkgs.nixlore.dev>
-In-Reply-To: <25148@nixpkgs.nixlore.dev>
-References: <25148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesos: update to 1.1.1
+Date: Thu, 27 Apr 2017 15:50:21 +0000
+Message-ID: <25258.c297755578@nixpkgs.nixlore.dev>
+In-Reply-To: <25258@nixpkgs.nixlore.dev>
+References: <25258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25148#issuecomment-297755281
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25258#issuecomment-297755578
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@puffnfresh I think certain setup scripts might depend on the existing behavior; plus, I don't totally understand the benefit of the existing behavior, but it looks like it was intentional, so I didn't want to mess with it.
+Backported to 17.03 in c545296adc2d2e4c17090e87eeec2d0e872c10d2.
 
-It does look like the `-k` may have been added in error, though: [this commit](https://github.com/NixOS/nixpkgs/commit/186ed3bf8f2ef0454991025d0d09c2872580d63d) says `rsync contents with -keep-dirlinks`, but `--keep-dirlinks` is `-K`, not `-k`, at least according to my rsync's docs.
+Thanks!
