@@ -1,22 +1,36 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: weechat no longer includes guile plugin on master
-Date: Thu, 27 Apr 2017 16:41:44 +0000
-Message-ID: <25270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Cleanup tahoe module
+Date: Thu, 27 Apr 2017 16:44:09 +0000
+Message-ID: <25271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25270
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25271
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`lib/weechat/plugins/guile.so`, present on 17.03, is missing from master since guile was upgraded to 2.2 (5498dd6364f102e1d5a15433f49c97447da45e65).
+###### Motivation for this change
 
-At least for now we have this issue to document it; nobody seems to be missing it (yet!).
+- Remove useless escape of question mark
+- Add proper escaping for correctness
 
-### Steps to reproduce
-(on master) `nix-build '<nixpkgs>' -A weechat`
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25270
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25271
+base-commit: a3b9dbd0bed5a81af46b4c48a8ee9f93a0b14cf7
