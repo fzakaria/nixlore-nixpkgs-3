@@ -1,60 +1,27 @@
-From: "lambdax-x" <lambdax-x@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Statically linking readline fails
-Date: Thu, 27 Apr 2017 14:43:51 +0000
-Message-ID: <25267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Shibboleth Service Provider
+Date: Thu, 27 Apr 2017 14:43:55 +0000
+Message-ID: <25255.rc113714313@nixpkgs.nixlore.dev>
+In-Reply-To: <25255.patch.dfcc8dd48c06@nixpkgs.nixlore.dev>
+References: <25255@nixpkgs.nixlore.dev> <25255.patch.dfcc8dd48c06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25267
-X-GitHub-Login: lambdax-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25255#discussion_r113714313
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +  src = fetchgit {
+> +    url = "https://git.shibboleth.net/git/cpp-sp.git";
+> +    rev = "9ebba5c3a16d03769f436e383e4c4cdaa33f5509";
+> +    sha256 = "1b5r4nd098lnjwr2g13f04ycqv5fvbrhpwg6fsdk8xy9cigvfzxj";
+> +  };
+> +
+> +  # Needs pkgconfig to find systemd
 
-Statically linking a binary with static readline library fails: `undefined reference to 'readline'` with `LDFLAGS=-static -lreadline`.
-
-### Steps to reproduce
-
-shell.nix:
-```nix
-with import <nixpkgs> {};
-let
-  static = makeStaticLibraries stdenv;
-  readline = pkgs.readline.override { stdenv = static; };
-in
-stdenv.mkDerivation {
-  name = "project";
-  hardeningDisable = [ "all" ];
-  buildInputs = [ glibc.static readline ];
-}
-```
-main.c:
-```C
-#include <stdlib.h>
-#include <stdio.h>
-#include <readline/readline.h>
-
-int main(int argc, char *argv[])
-{
-	char *line = NULL;
-	line = readline("");
-	free(line);
-	return EXIT_SUCCESS;
-}
-```
-```bash
-nix-shell
-gcc -static -lreadline main.c 
-/run/user/1000/ccKRapZ8.o: In function `main':
-main.c:(.text+0x1d): undefined reference to `readline'
-collect2: error: ld returned 1 exit status
-```
-## Technical details
-
-* System: NixOS: 17.03.1051.090ffd5fab (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: 17.03.1051.090ffd5fa
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25267
+You say it wants `systemd` but then I don't see `systemd` in the `buildInputs`. It also seems to build fine without `systemd` on Darwin if I force it to ignore the bogus `apxs` it finds.
