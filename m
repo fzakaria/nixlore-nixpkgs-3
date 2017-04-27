@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "DerTim1" <DerTim1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rtv: 1.14.1 -> 1.15.1
-Date: Thu, 27 Apr 2017 07:17:21 +0000
-Message-ID: <25207.c297632162@nixpkgs.nixlore.dev>
-In-Reply-To: <25207@nixpkgs.nixlore.dev>
-References: <25207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] update asterisk-stable and asterisk-lts
+Date: Thu, 27 Apr 2017 08:00:17 +0000
+Message-ID: <25241.r35040060@nixpkgs.nixlore.dev>
+In-Reply-To: <25241@nixpkgs.nixlore.dev>
+References: <25241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25207#issuecomment-297632162
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25241#pullrequestreview-35040060
+X-GitHub-Login: DerTim1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please check your templates next time for python packages more carefully, when creating new packages.
+Approved.
+
++1
+Built and tested.
+
+Reviewed-by: DerTim1 <DerTim1@users.noreply.github.com>
