@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ajarara" <ajarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lib platform parsing: Fix windows support to conform to LLVM
-Date: Thu, 27 Apr 2017 20:27:25 +0000
-Message-ID: <25275.merged.1493324845@nixpkgs.nixlore.dev>
-In-Reply-To: <25275@nixpkgs.nixlore.dev>
-References: <25275@nixpkgs.nixlore.dev>
+Subject: Re: Add piwik package and service
+Date: Thu, 27 Apr 2017 20:45:51 +0000
+Message-ID: <25266.c297834324@nixpkgs.nixlore.dev>
+In-Reply-To: <25266@nixpkgs.nixlore.dev>
+References: <25266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25275
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25266#issuecomment-297834324
+X-GitHub-Login: ajarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2282a5774cd80567644a44d31585bf965a55f9ec.
+This is great! I was just thinking this would be nice to have. I'm new at packaging and don't know if I'd be able to help, but I figured I should post just to thank you for taking the initiative.
