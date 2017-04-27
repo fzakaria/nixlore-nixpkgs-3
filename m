@@ -1,12 +1,12 @@
 From: "indiscipline" <indiscipline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Implement aria2 service for controlling a daemon via rpc.
-Date: Thu, 27 Apr 2017 14:15:20 +0000
-Message-ID: <25181.rc113706473@nixpkgs.nixlore.dev>
-In-Reply-To: <25181.rc113684396@nixpkgs.nixlore.dev>
-References: <25181@nixpkgs.nixlore.dev> <25181.rc113684396@nixpkgs.nixlore.dev>
+Date: Thu, 27 Apr 2017 14:15:26 +0000
+Message-ID: <25181.rc113706499@nixpkgs.nixlore.dev>
+In-Reply-To: <25181.rc113684742@nixpkgs.nixlore.dev>
+References: <25181@nixpkgs.nixlore.dev> <25181.rc113684742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181#discussion_r113706473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181#discussion_r113706499
 X-GitHub-Login: indiscipline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,137 @@
 > [...]
 > +
-> +    systemd.services.aria2 = {
-> +      description = "aria2 Service";
-> +      after = [ "local-fs.target" "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = ''
-> +        mkdir -m 0770 -p "${homeDir}"
-> +				chown aria2:aria2 "${homeDir}"
+> +      serviceConfig = {
+> +        Restart = "on-abort";
+> +        ExecStart = "${pkgs.aria2}/bin/aria2c --enable-rpc --conf-path=${settingsDir}/aria2.conf ${config.services.aria2.extraArguments} --save-session=${sessionFile}";
+> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+> +        User = "aria2";
+> +        Group = "aria2";
+> +				PermissionsStartOnly = true;
 
 Fixed.
