@@ -1,34 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat: fix guile plugin
-Date: Thu, 27 Apr 2017 16:49:15 +0000
-Message-ID: <25272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weechat: fix guile plugin
+Date: Thu, 27 Apr 2017 16:49:16 +0000
+Message-ID: <25272.patch.15e1c05a9d8a@nixpkgs.nixlore.dev>
+In-Reply-To: <25272@nixpkgs.nixlore.dev>
+References: <25272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25272/commits/15e1c05a9d8af3e1a3b224a1210ce68281a12c62
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#25270 
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #25270
 ---
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25272
-base-commit: a3b9dbd0bed5a81af46b4c48a8ee9f93a0b14cf7
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 867190d3845d..0a86f2409838 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16100,6 +16100,7 @@ with pkgs;
+   weechat = callPackage ../applications/networking/irc/weechat {
+     inherit (darwin) libobjc;
+     inherit (darwin) libresolv;
++    guile = guile_2_0;
+   };
+ 
+   westonLite = callPackage ../applications/window-managers/weston {
