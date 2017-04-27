@@ -1,25 +1,22 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "indiscipline" <indiscipline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add piwik package and service
-Date: Thu, 27 Apr 2017 14:11:45 +0000
-Message-ID: <25266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement aria2 service for controlling a daemon via rpc.
+Date: Thu, 27 Apr 2017 14:15:03 +0000
+Message-ID: <25181.rc113706386@nixpkgs.nixlore.dev>
+In-Reply-To: <25181.rc113683159@nixpkgs.nixlore.dev>
+References: <25181@nixpkgs.nixlore.dev> <25181.rc113683159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25266
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181#discussion_r113706386
+X-GitHub-Login: indiscipline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I'm working on a piwik package for Nix and service for NixOS . I turns out it's not trivial to split state files from the other parts of piwik, so it's taking time. I asked piwik devs for help, see https://github.com/piwik/piwik/issues/11654 .
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -547,6 +548,7 @@
+>        #rpc = 271; # unused
+>        #geoip = 272; # unused
+>        fcron = 273;
+> +	  aria2 = 274;
 
-My current progress with the package can be viewed here:
-https://github.com/florianjacob/nixpkgs/tree/piwik-package
-
-This is mainly for others to see to avoid duplicate work or to join my efforts. I'll create a pull request as soon as I was able to resolve the problems.
-
-
-**UPDATE:** Pull Request at #26073
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25266
+Fixed.
