@@ -1,16 +1,22 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enable autologin for tty consoles
-Date: Thu, 27 Apr 2017 11:47:07 +0000
-Message-ID: <25262.c297691116@nixpkgs.nixlore.dev>
-In-Reply-To: <25262@nixpkgs.nixlore.dev>
-References: <25262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement aria2 service for controlling a daemon via rpc.
+Date: Thu, 27 Apr 2017 12:32:31 +0000
+Message-ID: <25181.rc113683159@nixpkgs.nixlore.dev>
+In-Reply-To: <25181.patch.31c4498a471f@nixpkgs.nixlore.dev>
+References: <25181@nixpkgs.nixlore.dev> <25181.patch.31c4498a471f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25262#issuecomment-297691116
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181#discussion_r113683159
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The installers enable it like this: 
-https://github.com/NixOS/nixpkgs/blob/a6968ad43c1b6ab7fc341ddba4ed0a082a24229b/nixos/modules/profiles/installation-device.nix#L36
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -547,6 +548,7 @@
+>        #rpc = 271; # unused
+>        #geoip = 272; # unused
+>        fcron = 273;
+> +	  aria2 = 274;
+
+Indentation level.
