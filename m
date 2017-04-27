@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualisation-xen: Fix xendomains startup
-Date: Thu, 27 Apr 2017 08:12:07 +0000
-Message-ID: <25257.c297644597@nixpkgs.nixlore.dev>
-In-Reply-To: <25257@nixpkgs.nixlore.dev>
-References: <25257@nixpkgs.nixlore.dev>
+Subject: Re: [QUESTION] acpid handlers not working
+Date: Thu, 27 Apr 2017 08:34:20 +0000
+Message-ID: <25248.c297649656@nixpkgs.nixlore.dev>
+In-Reply-To: <25248@nixpkgs.nixlore.dev>
+References: <25248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25257#issuecomment-297644597
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25248#issuecomment-297649656
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalpalka, thanks for your PR! By analyzing the history of the files in this pull request, we identified @oxij, @edolstra and @7c6f434c to be potential reviewers.
+Hmm, after a thought last night, I woke up this morning and replaced the power button even command with a simple echo to file:
+```
+  services.acpid = {
+    powerEventCommands = ''
+    echo "Power button pressed" > /tmp/pwrbtn
+    '';
+  };
+```
+And, alas; the file is there after pressing the power button... so obviously this is in fact an error on my part with the scripts! I'll close this off.
