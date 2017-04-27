@@ -1,27 +1,15 @@
-From: "indiscipline" <indiscipline@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Implement aria2 service for controlling a daemon via rpc.
-Date: Thu, 27 Apr 2017 14:15:26 +0000
-Message-ID: <25181.rc113706499@nixpkgs.nixlore.dev>
-In-Reply-To: <25181.rc113684742@nixpkgs.nixlore.dev>
-References: <25181@nixpkgs.nixlore.dev> <25181.rc113684742@nixpkgs.nixlore.dev>
+Subject: Re: When fish is login shell `env: command not found` is printed on login
+Date: Thu, 27 Apr 2017 14:16:14 +0000
+Message-ID: <25141.c297726323@nixpkgs.nixlore.dev>
+In-Reply-To: <25141@nixpkgs.nixlore.dev>
+References: <25141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25181#discussion_r113706499
-X-GitHub-Login: indiscipline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25141#issuecomment-297726323
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/aria2.nix b/nixos/modules/services/networking/aria2.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +
-> +      serviceConfig = {
-> +        Restart = "on-abort";
-> +        ExecStart = "${pkgs.aria2}/bin/aria2c --enable-rpc --conf-path=${settingsDir}/aria2.conf ${config.services.aria2.extraArguments} --save-session=${sessionFile}";
-> +        ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +        User = "aria2";
-> +        Group = "aria2";
-> +				PermissionsStartOnly = true;
-
-Fixed.
+I don't have this on 17.09.git.e993880, but I don't have fish included in environment.systemPackages. Could that be the problem? programs.fish.enable should be enough, I had many issues with fish while I added fish via systemPackages in the past.
