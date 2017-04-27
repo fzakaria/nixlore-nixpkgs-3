@@ -1,62 +1,49 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Tahoe-LAFS service module is broken
-Date: Thu, 27 Apr 2017 16:59:28 +0000
-Message-ID: <25273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Weechat plugin split
+Date: Thu, 27 Apr 2017 17:03:43 +0000
+Message-ID: <25274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25273
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-In the generated  pre-start script for introducers, the command
-```
-tahoe create-introducer /var/db/tahoe-lafs/<foo>
-```
-is executed. However, doing this manually returns:
-```
-tahoe create-introducer /var/db/tahoe-lafs/a
-Usage:  tahoe [global-options] create-introducer [options] NODEDIR
-(use 'tahoe --help' to view global options)
+###### Motivation for this change
+#22746 
 
-Options:
-      --hide-ip            prohibit any configuration that would reveal the
-                           node's IP address
-      --tor-launch         Launch a tor instead of connecting to a tor control
-                           port.
-      --i2p-launch         (future) Launch an I2P router instead of connecting
-                           to a SAM API port.
-  -C, --basedir=           Specify which Tahoe base directory should be used.
-      --location=          Server location to advertise (e.g.
-                           tcp:example.org:12345)
-      --port=              Server endpoint to listen on (e.g. tcp:12345, or
-                           tcp:12345:interface=127.0.0.1.
-      --hostname=          Hostname to automatically set --location/--port when
-                           --listen=tcp
-      --listen=            Comma-separated list of listener types
-                           (tcp,tor,i2p,none). [default: tcp]
-      --tor-control-port=  Tor's control port endpoint descriptor string (e.g.
-                           tcp:127.0.0.1:9051 or unix:/var/run/tor/control)
-      --tor-executable=    The 'tor' executable to run (default is to search
-                           $PATH).
-      --i2p-sam-port=      I2P's SAM API port endpoint descriptor string (e.g.
-                           tcp:127.0.0.1:7656)
-      --i2p-executable=    (future) The 'i2prouter' executable to run (default
-                           is to search $PATH).
-      --version            
-      --help               Display this help and exit.
+This change moves each language plugin into a separate output, significantly reducing weechat's closure size. It also adds a `withPlugins` function to weechat, which generates a wrapper for adding the plugins.
 
-Create a Tahoe-LAFS introducer.
+This relies on weechat/weechat#971 and so probably shouldn't be merged until the next stable release which will (hopefully!) include that change.
 
-/nix/store/d1i72m7mj3cbs0p0lawfalkfvzp29dxr-tahoe-lafs-1.12.1/bin/tahoe:  --listen=tcp requires --hostname=
-```
-As the error specifies, apparently --listen=tcp implies that one needs to specify `--hostname` with some valid value.
+This is probably my biggest nixpkgs change yet, so I'm PRing it now in search of feedback — any input would be highly appreciated! Particularly, the way in which I add the `withPlugins` function to weechat. This should allow using it like `weechat.withPlugins [weechat.ruby weechat.guile]`, but is there a more elegant way of adding it than the set union I'm doing here? I'd also like to know what people think about the mechanism as a whole, i.e. how this runtime composition is implemented.
 
-## Technical details
+Checklist before this can be merged:
 
-* System: 17.03.git.aa03833 (Gorilla)
+- [x] ~~weechat/weechat#971 merged and incorporated into a release~~ patch added to expression instead
+- [x] Remove references from main weechat derivation to python and perl packages — these should be in the wrapper as well
+- [x] Document it — but where? This isn't specific to NixOS (so probably not the NixOS manual), nor is it only applicable to people intending to contribute to nixpkgs (so probably not the nixpkgs manual). Do we have an "end-user's guide" to nixpkgs?
+
+Ideas:
+ - [x] Potentially handle the plugins in a more unified way; I'll be experimenting with this a bit.
+ - [ ] Allow managing user config as well as plugins
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25273
+GitHub: https://github.com/NixOS/nixpkgs/pull/25274
+base-commit: 4b15ca22488a3f29c4a7d281855df5818b82afd4
