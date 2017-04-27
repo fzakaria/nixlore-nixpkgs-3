@@ -1,31 +1,35 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] release-cross: Add final "-gnu" to fuloong triple
-Date: Thu, 27 Apr 2017 17:45:15 +0000
-Message-ID: <25275.patch.92887cb46636@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cross mingw: Enable C++ on i686
+Date: Thu, 27 Apr 2017 17:45:16 +0000
+Message-ID: <25275.patch.ab298085d4e1@nixpkgs.nixlore.dev>
 In-Reply-To: <25275@nixpkgs.nixlore.dev>
 References: <25275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25275/commits/92887cb46636d91eb5cfc1afbc3536b5c757f6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25275/commits/ab298085d4e13f0ba9009616775bf5a8ac7a13bc
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Actually the old check wasn't being hit because a slightly different
+target triple was being used.
 ---
- pkgs/top-level/release-cross.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index e199c232aba7..b22eff33dc07 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -127,7 +127,7 @@ in
-   /* Linux on the fuloong */
-   fuloongminipc = let
-     crossSystem = {
--      config = "mips64el-unknown-linux";
-+      config = "mips64el-unknown-linux-gnu";
-       bigEndian = false;
-       arch = "mips";
-       float = "hard";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6021ab67b097..48bc89633dc0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5008,10 +5008,6 @@ with pkgs;
+       cross = targetPlatform;
+       crossStageStatic = false;
+ 
+-      # XXX: We have troubles cross-compiling libstdc++ on MinGW (see
+-      # <http://hydra.nixos.org/build/4268232>), so don't even try.
+-      langCC = !(lib.systems.parse.isi686  targetPlatform.parsed &&
+-                 lib.systems.parse.isMinGW targetPlatform.parsed);
+       # Why is this needed?
+       inherit (forcedNativePackages) binutils;
+     };
