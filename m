@@ -1,63 +1,68 @@
 From: "jammerful" <jammerful@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] opensaml-cpp: init at 2.6.0
-Date: Thu, 27 Apr 2017 03:01:50 +0000
-Message-ID: <25255.patch.d169a9c6192f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] shibboleth-sp: init at 2.6.0
+Date: Thu, 27 Apr 2017 03:01:51 +0000
+Message-ID: <25255.patch.dfcc8dd48c06@nixpkgs.nixlore.dev>
 In-Reply-To: <25255@nixpkgs.nixlore.dev>
 References: <25255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25255/commits/d169a9c6192f154b0c0fec11f85af344544b6b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25255/commits/dfcc8dd48c06ec130bcc9d46be461513ad687d66
 X-GitHub-Login: jammerful
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required by the Shibboleth Service Provider
 ---
- .../libraries/opensaml-cpp/default.nix        | 23 +++++++++++++++++++
+ .../libraries/shibboleth-sp/default.nix       | 29 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/libraries/opensaml-cpp/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/libraries/shibboleth-sp/default.nix
 
-diff --git a/pkgs/development/libraries/opensaml-cpp/default.nix b/pkgs/development/libraries/opensaml-cpp/default.nix
+diff --git a/pkgs/development/libraries/shibboleth-sp/default.nix b/pkgs/development/libraries/shibboleth-sp/default.nix
 new file mode 100644
-index 000000000000..7a154c74239c
+index 000000000000..05b12c317696
 --- /dev/null
-+++ b/pkgs/development/libraries/opensaml-cpp/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, fetchgit, autoreconfHook, boost, openssl, log4shib, xercesc, xml-security-c, xml-tooling-c, zlib }:
++++ b/pkgs/development/libraries/shibboleth-sp/default.nix
+@@ -0,0 +1,29 @@
++{ stdenv, fetchgit, autoreconfHook, boost, fcgi, openssl, opensaml-cpp, log4shib, pkgconfig, xercesc, xml-security-c, xml-tooling-c }:
 +
 +stdenv.mkDerivation rec {
-+  name = "opensaml-cpp-${version}";
++  name = "shibboleth-sp-${version}";
 +  version = "2.6.0";
 +
 +  src = fetchgit {
-+    url = "https://git.shibboleth.net/git/cpp-opensaml.git";
-+    rev = "61193de29e4c9f1ccff7ed7e1f42c2748c62be77";
-+    sha256 = "1jlxa1f2qn0kd15fzjqp80apxn42v47wg3mx1vk424m31rhi00xr";
++    url = "https://git.shibboleth.net/git/cpp-sp.git";
++    rev = "9ebba5c3a16d03769f436e383e4c4cdaa33f5509";
++    sha256 = "1b5r4nd098lnjwr2g13f04ycqv5fvbrhpwg6fsdk8xy9cigvfzxj";
 +  };
 +
-+  buildInputs = [ boost openssl log4shib xercesc xml-security-c xml-tooling-c zlib ];
++  # Needs pkgconfig to find systemd
++  buildInputs = [ boost fcgi openssl opensaml-cpp log4shib pkgconfig xercesc xml-security-c xml-tooling-c ];
 +  nativeBuildInputs = [ autoreconfHook ];
 +
-+  configureFlags = [ "--with-xmltooling=${xml-tooling-c}" ];
++  configureFlags = [
++    "--without-apxs"
++    "--with-xmltooling=${xml-tooling-c}"
++    "--with-saml=${opensaml-cpp}"
++    "--with-fastcgi"
++  ];
 +
 +  meta = {
-+    home = https://shibboleth.net/products/opensaml-cpp.html;
-+    description = "A low-level library written in C++ that provides support for producing and consuming SAML messages";
++    home = https://shibboleth.net/products/service-provider.html;
++    description = "Enables SSO and Federation web applications written with any programming language or framework";
 +  };
 +
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c4200bb61377..610e85a73341 100644
+index 610e85a73341..7616e0b4ac23 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9312,6 +9312,8 @@ with pkgs;
-   openjpeg_2_1 = callPackage ../development/libraries/openjpeg/2.1.nix { };
-   openjpeg = openjpeg_2_1;
+@@ -9839,6 +9839,8 @@ with pkgs;
  
-+  opensaml-cpp = callPackage ../development/libraries/opensaml-cpp { };
+   shapelib = callPackage ../development/libraries/shapelib { };
+ 
++  shibboleth-sp = callPackage ../development/libraries/shibboleth-sp { };
 +
-   openscenegraph = callPackage ../development/libraries/openscenegraph { };
+   skalibs = callPackage ../development/libraries/skalibs { };
  
-   openslp = callPackage ../development/libraries/openslp {};
+   slang = callPackage ../development/libraries/slang { };
