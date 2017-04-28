@@ -1,66 +1,102 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/32] qt58.qtbase: Fix QTCOMPOSE search patch
-Date: Fri, 28 Apr 2017 11:02:45 +0000
-Message-ID: <25285.patch.12c981d4b748@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/32] qt58: ignore NIX_PROFILES environment variable
+Date: Fri, 28 Apr 2017 11:02:46 +0000
+Message-ID: <25285.patch.6169bd98f514@nixpkgs.nixlore.dev>
 In-Reply-To: <25285@nixpkgs.nixlore.dev>
 References: <25285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25285/commits/12c981d4b7486147f8c00a504409ac957b9511ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25285/commits/6169bd98f51429d7da4f2fc296357d8e6d828751
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/qt-5/5.8/qtbase/compose-search-path.patch     | 6 ++++--
- pkgs/development/libraries/qt-5/5.8/qtbase/default.nix      | 5 +----
- 2 files changed, 5 insertions(+), 6 deletions(-)
+ .../qtbase/nix-profiles-library-paths.patch   | 22 -------------------
+ .../libraries/qt-5/5.6/qtbase/series          |  1 -
+ .../qtbase/nix-profiles-library-paths.patch   | 22 -------------------
+ .../libraries/qt-5/5.8/qtbase/series          |  1 -
+ 4 files changed, 46 deletions(-)
+ delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
 
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/compose-search-path.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/compose-search-path.patch
-index 5b212c099650..d0bea4afaa32 100644
---- a/pkgs/development/libraries/qt-5/5.8/qtbase/compose-search-path.patch
-+++ b/pkgs/development/libraries/qt-5/5.8/qtbase/compose-search-path.patch
-@@ -2,7 +2,7 @@ Index: qtbase-opensource-src-5.8.0/src/plugins/platforminputcontexts/compose/gen
- ===================================================================
- --- qtbase-opensource-src-5.8.0.orig/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp
- +++ qtbase-opensource-src-5.8.0/src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp
--@@ -258,10 +258,7 @@ void TableGenerator::initPossibleLocatio
-+@@ -258,12 +258,9 @@ void TableGenerator::initPossibleLocatio
-      m_possibleLocations.reserve(7);
-      if (qEnvironmentVariableIsSet("QTCOMPOSE"))
-          m_possibleLocations.append(QString::fromLocal8Bit(qgetenv("QTCOMPOSE")));
-@@ -10,7 +10,9 @@ Index: qtbase-opensource-src-5.8.0/src/plugins/platforminputcontexts/compose/gen
- -    m_possibleLocations.append(QStringLiteral("/usr/local/share/X11/locale"));
- -    m_possibleLocations.append(QStringLiteral("/usr/lib/X11/locale"));
- -    m_possibleLocations.append(QStringLiteral("/usr/local/lib/X11/locale"));
--+    m_possibleLocations.append(QStringLiteral("${libX11}/share/X11/locale"));
-      m_possibleLocations.append(QStringLiteral(X11_PREFIX "/share/X11/locale"));
-      m_possibleLocations.append(QStringLiteral(X11_PREFIX "/lib/X11/locale"));
-++    m_possibleLocations.append(QStringLiteral(NIXPKGS_QTCOMPOSE));
-  }
-+ 
-+ QString TableGenerator::findComposeFile()
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
-index 570d61b4420e..11e5119ce134 100644
---- a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
-@@ -66,10 +66,6 @@ stdenv.mkDerivation {
- 
-       substituteInPlace src/dbus/qdbus_symbols.cpp \
-         --replace "@dbus_libs@" "${dbus.lib}"
--
--      substituteInPlace \
--        src/plugins/platforminputcontexts/compose/generator/qtablegenerator.cpp \
--        --replace "@libX11@" "${libX11.out}"
-     ''
-     + lib.optionalString mesaSupported ''
-       substituteInPlace \
-@@ -232,6 +228,7 @@ stdenv.mkDerivation {
-   NIX_CFLAGS_COMPILE =
-     [
-       "-Wno-error=sign-compare"
-+      ''-DNIXPKGS_QTCOMPOSE="${libX11.out}/share/X11/locale"''
-     ]
-     ++ lib.optionals stdenv.isDarwin
-     [
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch b/pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch
+deleted file mode 100644
+index d454a74109ae..000000000000
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-Index: qtbase-opensource-src-5.6.0/src/corelib/kernel/qcoreapplication.cpp
+-===================================================================
+---- qtbase-opensource-src-5.6.0.orig/src/corelib/kernel/qcoreapplication.cpp
+-+++ qtbase-opensource-src-5.6.0/src/corelib/kernel/qcoreapplication.cpp
+-@@ -2533,7 +2533,17 @@ QStringList QCoreApplication::libraryPat
+-         QStringList *app_libpaths = new QStringList;
+-         coreappdata()->app_libpaths.reset(app_libpaths);
+- 
+-+        // Add library paths derived from NIX_PROFILES.
+-+        const QByteArrayList profiles = qgetenv("NIX_PROFILES").split(' ');
+-+        const QString plugindir = QString::fromLatin1("/lib/qt5/plugins");
+-+        Q_FOREACH (const QByteArray &profile, profiles) {
+-+            if (!profile.isEmpty()) {
+-+                app_libpaths->append(QFile::decodeName(profile) + plugindir);
+-+            }
+-+        }
+-+
+-         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
+-+        qunsetenv("QT_PLUGIN_PATH"); // do not propagate to child processes
+-         if (!libPathEnv.isEmpty()) {
+-             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
+-             for (QStringList::const_iterator it = paths.constBegin(); it != paths.constEnd(); ++it) {
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/series b/pkgs/development/libraries/qt-5/5.6/qtbase/series
+index 2196d8383752..9ef8c998c661 100644
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/series
++++ b/pkgs/development/libraries/qt-5/5.6/qtbase/series
+@@ -4,6 +4,5 @@ dlopen-libXcursor.patch
+ dlopen-openssl.patch
+ dlopen-dbus.patch
+ xdg-config-dirs.patch
+-nix-profiles-library-paths.patch
+ compose-search-path.patch
+ libressl.patch
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
+deleted file mode 100644
+index c5d91066d8f6..000000000000
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
++++ /dev/null
+@@ -1,22 +0,0 @@
+-Index: qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
+-===================================================================
+---- qtbase-opensource-src-5.8.0.orig/src/corelib/kernel/qcoreapplication.cpp
+-+++ qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
+-@@ -2476,7 +2476,17 @@ QStringList QCoreApplication::libraryPat
+-         QStringList *app_libpaths = new QStringList;
+-         coreappdata()->app_libpaths.reset(app_libpaths);
+- 
+-+        // Add library paths derived from NIX_PROFILES.
+-+        const QByteArrayList profiles = qgetenv("NIX_PROFILES").split(' ');
+-+        const QString plugindir = QString::fromLatin1("/lib/qt5/plugins");
+-+        for (const QByteArray &profile: profiles) {
+-+            if (!profile.isEmpty()) {
+-+                app_libpaths->append(QFile::decodeName(profile) + plugindir);
+-+            }
+-+        }
+-+
+-         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
+-+        qunsetenv("QT_PLUGIN_PATH"); // do not propagate to child processes
+-         if (!libPathEnv.isEmpty()) {
+-             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
+-             for (QStringList::const_iterator it = paths.constBegin(); it != paths.constEnd(); ++it) {
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/series b/pkgs/development/libraries/qt-5/5.8/qtbase/series
+index 72882a47942c..f0b1bfa674d8 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/series
++++ b/pkgs/development/libraries/qt-5/5.8/qtbase/series
+@@ -4,7 +4,6 @@ dlopen-libXcursor.patch
+ dlopen-openssl.patch
+ dlopen-dbus.patch
+ xdg-config-dirs.patch
+-nix-profiles-library-paths.patch
+ compose-search-path.patch
+ libressl.patch
+ qpa-plugin-path.patch
