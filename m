@@ -1,34 +1,31 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Periklis Tsirakidis" <periklis.tsirakidis@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emscripten: fix closure-compiler path
-Date: Fri, 28 Apr 2017 16:56:59 +0000
-Message-ID: <25291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emscripten: fix closure-compiler path
+Date: Fri, 28 Apr 2017 16:57:00 +0000
+Message-ID: <25291.patch.db6ba4dee7ec@nixpkgs.nixlore.dev>
+In-Reply-To: <25291@nixpkgs.nixlore.dev>
+References: <25291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25291/commits/db6ba4dee7eccb3c7c9a493243eb1fb196bd6c2f
 X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Emscripten uses closure-compiler for optimizations of the output js-files. The current path to the closure-compiler jar file did not adhere to the naming convention of the closure-compiler package. 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/emscripten/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25291
-base-commit: 752351e889ebdf458eddcf22d31ffcecb39c75e5
+diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
+index f7e8d1be67d2..ad1cd437ffab 100644
+--- a/pkgs/development/compilers/emscripten/default.nix
++++ b/pkgs/development/compilers/emscripten/default.nix
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+     echo "NODE_JS = '${nodejs}/bin/node'" >> $out/${appdir}/config
+     echo "JS_ENGINES = [NODE_JS]" >> $out/${appdir}/config
+     echo "COMPILER_ENGINE = NODE_JS" >> $out/${appdir}/config
+-    echo "CLOSURE_COMPILER = '${closurecompiler}/share/java/compiler.jar'" >> $out/${appdir}/config
++    echo "CLOSURE_COMPILER = '${closurecompiler}/share/java/closure-compiler-v${closurecompiler.version}.jar'" >> $out/${appdir}/config
+     echo "JAVA = '${jre}/bin/java'" >> $out/${appdir}/config
+   '';
+ 
