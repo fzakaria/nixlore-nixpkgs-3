@@ -1,15 +1,15 @@
-From: "butterflya" <butterflya@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fontconfig warning when starting konsole
-Date: Thu, 27 Apr 2017 19:47:02 +0000
-Message-ID: <24596.c297819689@nixpkgs.nixlore.dev>
-In-Reply-To: <24596@nixpkgs.nixlore.dev>
-References: <24596@nixpkgs.nixlore.dev>
+Subject: Re: Document haskell package update process
+Date: Fri, 28 Apr 2017 01:54:15 +0000
+Message-ID: <24849.c297886199@nixpkgs.nixlore.dev>
+In-Reply-To: <24849@nixpkgs.nixlore.dev>
+References: <24849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24596#issuecomment-297819689
-X-GitHub-Login: butterflya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24849#issuecomment-297886199
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat Agreed.
+@peti You copy the whole state of `haskell-modules`? Won't that bump the LTS version and everything?
