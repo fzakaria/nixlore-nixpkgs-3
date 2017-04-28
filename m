@@ -1,40 +1,39 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "michalpalka" <michalpalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lxd: fails to launch containers
-Date: Fri, 28 Apr 2017 07:36:58 +0000
-Message-ID: <25280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen service: fix xen-bridge not setting the configured netmask
+Date: Fri, 28 Apr 2017 08:00:36 +0000
+Message-ID: <25281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25280
-X-GitHub-Login: mt-caret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25281
+X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The `xen-bridge` service accepts the option `prefixLength`, but does not
+use it to set the actual netmask on the bridge. This commit makes
+it set the correct netmask.
 
-Trying to launch a container produces an error.
+###### Motivation for this change
 
-`$ lxc info --show-log test | grep ERROR`
-```
-lxc 20170428072645.996 ERROR    lxc_conf - conf.c:instantiate_veth:2669 - failed to attach 'veth3H0S6D' to the bridge 'lxdbr0': Operation not permitted
-lxc 20170428072646.944 ERROR    lxc_conf - conf.c:lxc_create_network:2962 - failed to create netdev
-lxc 20170428072646.945 ERROR    lxc_start - start.c:lxc_spawn:1088 - Failed to create the network.
-lxc 20170428072646.946 ERROR    lxc_start - start.c:__lxc_start:1346 - Failed to spawn container "test"
-```
-### Steps to reproduce
+As mentioned in #24588, the `xen-bridge` service does not set the correct netmask on the bridge interface when the `prefixLength` option is used. Instead, the default netmask for the network class seems to be set.
 
-set `virtualisation.lxd.enable = true;` and add use to group `"lxd"`, then run `$ lxc launch ubuntu:16.04 test`
+###### Things done
 
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-17.09pre106117.c90998d5cf (Hummingbird)
-* Nix version: (run `nix-env --version`)
-nix-env (Nix) 1.11.8
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-"17.09pre106117.c90998d5cf"
-* lxd version
-2.0.2
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25280
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25281
+base-commit: 7f3b857d0d08c5e7d8d0ecdb2a53f06cc48a9cdf
