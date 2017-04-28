@@ -1,58 +1,52 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.FileSlurp: silence perl 5.24.1 warnings
-Date: Fri, 28 Apr 2017 09:41:33 +0000
-Message-ID: <25283.patch.f67f3acc0a48@nixpkgs.nixlore.dev>
-In-Reply-To: <25283@nixpkgs.nixlore.dev>
-References: <25283@nixpkgs.nixlore.dev>
+Subject: Cannot link to binary
+Date: Fri, 28 Apr 2017 09:47:18 +0000
+Message-ID: <25284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25283/commits/f67f3acc0a48c733c5f7b1960d8b45a5fe2c342d
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25284
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this silence annoying warnings happens in nixos-rebuild
+## Issue description
 
-activating the configuration...
-setting up /etc...
-syswrite() is deprecated on :utf8 handles at /nix/store/d51apm4c8mr5hiwh134vdkzgivf4hrl7-perl-File-Slurp-9999.19/lib/perl5/site_perl/5.24.1/File/Slurp.pm line 506.
-syswrite() is deprecated on :utf8 handles at /nix/store/d51apm4c8mr5hiwh134vdkzgivf4hrl7-perl-File-Slurp-9999.19/lib/perl5/site_perl/5.24.1/File/Slurp.pm line 506.
-...
-syswrite() is deprecated on :utf8 handles at /nix/store/d51apm4c8mr5hiwh134vdkzgivf4hrl7-perl-File-Slurp-9999.19/lib/perl5/site_perl/5.24.1/File/Slurp.pm line 506.
-setting up tmpfiles
+I've been trying for days to figure this out and I figured if I asked here someone might be able to point out what is going wrong.
+
 ---
- .../perl-modules/File-Slurp/silence-deprecation.patch  | 10 ++++++++++
- pkgs/top-level/perl-packages.nix                       |  2 ++
- 2 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch
 
-diff --git a/pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch b/pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch
-new file mode 100644
-index 000000000000..7b513f21a29f
---- /dev/null
-+++ b/pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch
-@@ -0,0 +1,10 @@
-+--- File-Slurp-9999.19.orig/lib/File/Slurp.pm	2011-05-30 21:58:53.000000000 +0200
-++++ File-Slurp-9999.19/lib/File/Slurp.pm	2017-04-28 10:05:59.047681755 +0200
-+@@ -4,6 +4,7 @@
-+ 
-+ use strict;
-+ use warnings ;
-++no warnings 'deprecated';
-+ 
-+ use Carp ;
-+ use Exporter ;
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 4faea93ec47b..86159714a40a 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -5537,6 +5537,8 @@ let self = _self // overrides; _self = with self; {
- 
-   FileSlurp = buildPerlPackage {
-     name = "File-Slurp-9999.19";
-+    # WARNING: check on next update if deprecation warning is gone
-+    patches = [ ../development/perl-modules/File-Slurp/silence-deprecation.patch ];
-     src = fetchurl {
-       url = mirror://cpan/authors/id/U/UR/URI/File-Slurp-9999.19.tar.gz;
-       sha256 = "0hrn4nipwx40d6ji8ssgr5nw986z9iqq8cn0kdpbszh9jplynaff";
+So my original problem below with libxkb has been solved thanks to @pbogdan, and now I'm having problems with the keyring. 
+
+I went into detail [below](https://github.com/NixOS/nixpkgs/issues/25284#issuecomment-298204970) but basically I'm unable to figure out how to register this application with the gnome keyring. Preferably I would register it with my kde kwallet, but I think it will only work with a gnome keyring. Maybe someone could correct me if this is wrong.
+
+---
+
+I've  patched a package with patchelf, nylas-mail and all of the libraries have been linked normally except for one, libxkbfile. When I run ldd it's missing, I even tried adding it explicitly with: `patchelf --set-rpath $ffrp:$out/lib:${stdenv.cc.cc.lib}/lib:${xorg.libxkbfile.out}/lib:${lib.makeLibraryPath propagatedBuildInputs }` and it won't add it. 
+
+Here's the full [config](https://github.com/johnramsden/NixOS/blob/dev/software/packages/nylas-mail/default.nix).
+
+### Steps to reproduce
+
+Patch a binary using patchelf, when attempting to run I end up with. 
+
+> Error: libxkbfile.so.1: cannot open shared object file: No such file or directory
+
+The full error can be seen [here](https://github.com/johnramsden/NixOS/commit/2a76db505b7d5c55779d449cfda422e8c02d2e24).
+
+Running ldd on the binary you can see it is clearly not linking to it properly.
+
+```
+ldd /nix/store/nxr2gh88biadc7p5qsz43dx8j6yjfanp-packaged-nylas-mail-2.0.16/usr/bin/nylas-mail | grep libxkbfile
+```
+
+It brings up nothing.
+
+## Technical details
+
+* System: (NixOS: 17.03.928.69d9061908 (Gorilla))
+* Nix version: (nix-env (Nix) 1.11.8)
+* Nixpkgs version: ("17.03.928.69d9061908")
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25284
