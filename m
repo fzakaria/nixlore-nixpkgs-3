@@ -1,38 +1,37 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/32] Qt: purify plugin paths, unify Linux and Darwin builders
-Date: Fri, 28 Apr 2017 11:02:40 +0000
-Message-ID: <25285@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/32] kwin: install service type aliases for broken packages
+Date: Fri, 28 Apr 2017 11:02:41 +0000
+Message-ID: <25285.patch.a53f129c45d3@nixpkgs.nixlore.dev>
+In-Reply-To: <25285@nixpkgs.nixlore.dev>
+References: <25285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25285
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25285/commits/a53f129c45d32752502faef2f649e95ec0f77a56
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
-1. Qt applications are quite fragile in the face of mis-versioned plugins installed to the system or user environment. This is a particular problem with platform plugins because Qt attempts to load every platform plugin it can find. This problem is mitigated by allowing Qt to search only its installation path and explicitly specified paths for platform plugins.
-2. The Linux and Darwin builders have diverged significantly. This is remedied in part by unifying the patchsets used by each system.
-
-### Testing
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Some package(s) refer to kwin service types by the wrong names. I would prefer
+to patch those packages, but I cannot find them!
 ---
+ pkgs/desktops/plasma-5/kwin/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-I have no ability to test these changes on Darwin. If I recall correctly, @copumpkin and @acowley have worked on Qt-on-Darwin in the past; could you take a look?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25285
-base-commit: 32b8512e54b864ecf8c2b1e115c1a3f18e90a8c3
+diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
+index 01f90664276e..a14b6433a76e 100644
+--- a/pkgs/desktops/plasma-5/kwin/default.nix
++++ b/pkgs/desktops/plasma-5/kwin/default.nix
+@@ -30,4 +30,12 @@ plasmaPackage {
+         --subst-var-by xwayland ${lib.getBin xwayland}/bin/Xwayland
+   '';
+   cmakeFlags = [ "-DCMAKE_SKIP_BUILD_RPATH=OFF" ];
++  postInstall = ''
++    # Some package(s) refer to these service types by the wrong name.
++    # I would prefer to patch those packages, but I cannot find them!
++    ln -s $out/share/kservicetypes5/kwineffect.desktop \
++          $out/share/kservicetypes5/kwin-effect.desktop
++    ln -s $out/share/kservicetypes5/kwinscript.desktop \
++          $out/share/kservicetypes5/kwin-script.desktop
++  '';
+ }
