@@ -1,15 +1,35 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapGAppsHook: Correct `wrapProgram` invocations
-Date: Fri, 28 Apr 2017 21:50:15 +0000
-Message-ID: <25299.c298114824@nixpkgs.nixlore.dev>
-In-Reply-To: <25299@nixpkgs.nixlore.dev>
-References: <25299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sbcl updates
+Date: Fri, 28 Apr 2017 21:54:59 +0000
+Message-ID: <25303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25299#issuecomment-298114824
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25303
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing locally this fixes build failure reported here https://github.com/NixOS/nixpkgs/commit/edcff000d4947a45616ea7d53d243f982f92e2fb#commitcomment-21950339 Haven't tested beyond that.
+###### Motivation for this change
+
+sbcl updates
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25303
+base-commit: ce6eb0cbbe5398329a490b54dc2d259d9d48007b
