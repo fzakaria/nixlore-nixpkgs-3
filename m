@@ -1,39 +1,40 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Pa=C5=82ka?= <michal.palka@chalmers.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xen service: fix xen-bridge not setting the configured netmask
-Date: Fri, 28 Apr 2017 08:00:36 +0000
-Message-ID: <25281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen service: fix xen-bridge not setting the configured netmask The xen-bridge service accepts the option prefixLength, but does not use it to set the actual netmask on the bridge. This commit makes it set the correct netmask.
+Date: Fri, 28 Apr 2017 08:00:37 +0000
+Message-ID: <25281.patch.2fcb8714bac1@nixpkgs.nixlore.dev>
+In-Reply-To: <25281@nixpkgs.nixlore.dev>
+References: <25281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25281/commits/2fcb8714bac1076e2614ea7e024ca52f82269ff2
 X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `xen-bridge` service accepts the option `prefixLength`, but does not
-use it to set the actual netmask on the bridge. This commit makes
-it set the correct netmask.
-
-###### Motivation for this change
-
-As mentioned in #24588, the `xen-bridge` service does not set the correct netmask on the bridge interface when the `prefixLength` option is used. Instead, the default netmask for the network class seems to be set.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/xen-dom0.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25281
-base-commit: 7f3b857d0d08c5e7d8d0ecdb2a53f06cc48a9cdf
+diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
+index 1f5b6bd1d808..1567b1753481 100644
+--- a/nixos/modules/virtualisation/xen-dom0.nix
++++ b/nixos/modules/virtualisation/xen-dom0.nix
+@@ -331,6 +331,9 @@ in
+         IFS='-' read -a data <<< `${pkgs.sipcalc}/bin/sipcalc ${cfg.bridge.address}/${toString cfg.bridge.prefixLength} | grep Network\ address`
+         export XEN_BRIDGE_NETWORK_ADDRESS="${"\${data[1]//[[:blank:]]/}"}"
+ 
++        IFS='-' read -a data <<< `${pkgs.sipcalc}/bin/sipcalc ${cfg.bridge.address}/${toString cfg.bridge.prefixLength} | grep Network\ mask`
++        export XEN_BRIDGE_NETMASK="${"\${data[1]//[[:blank:]]/}"}"
++
+         echo "${cfg.bridge.address} host gw dns" > /var/run/xen/dnsmasq.hostsfile
+ 
+         cat <<EOF > /var/run/xen/dnsmasq.conf
+@@ -369,6 +372,7 @@ in
+ 
+         ${pkgs.bridge-utils}/bin/brctl addbr ${cfg.bridge.name}
+         ${pkgs.inetutils}/bin/ifconfig ${cfg.bridge.name} ${cfg.bridge.address}
++        ${pkgs.inetutils}/bin/ifconfig ${cfg.bridge.name} netmask $XEN_BRIDGE_NETMASK
+         ${pkgs.inetutils}/bin/ifconfig ${cfg.bridge.name} up
+       '';
+       serviceConfig.ExecStart = "${pkgs.dnsmasq}/bin/dnsmasq --conf-file=/var/run/xen/dnsmasq.conf";
