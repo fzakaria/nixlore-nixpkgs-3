@@ -1,17 +1,38 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grsecurity: discontinue support
-Date: Fri, 28 Apr 2017 19:07:07 +0000
-Message-ID: <25277.c298081969@nixpkgs.nixlore.dev>
-In-Reply-To: <25277@nixpkgs.nixlore.dev>
-References: <25277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libidn2: 2.0.1 -> 2.0.2
+Date: Fri, 28 Apr 2017 19:51:54 +0000
+Message-ID: <25298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25277#issuecomment-298081969
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25298
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm strongly in favor of just deleting everything, TBH. Supporting dead code for use-cases barely anyone will have (not just using NixOS but also paying a grsec license) only has negative effects, IMO.
+See https://lists.gnu.org/archive/html/info-gnu/2017-04/msg00011.html
+for release information
 
-I agree with Micay from the Arch list: there are no good answers here and nothing is comparable. It's best to just drop it now, since it's going to be nothing but dead weight in the future.
+###### Motivation for this change
+
+Bugfix release
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25298
+base-commit: 5c25c33a05720f6bf947970f142b72e991e05366
