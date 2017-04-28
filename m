@@ -1,15 +1,15 @@
-From: "mboisson" <mboisson@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x2go server
-Date: Fri, 28 Apr 2017 12:38:18 +0000
-Message-ID: <25253.c297987091@nixpkgs.nixlore.dev>
-In-Reply-To: <25253@nixpkgs.nixlore.dev>
-References: <25253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Weechat plugin split
+Date: Fri, 28 Apr 2017 12:38:47 +0000
+Message-ID: <25274.c297987191@nixpkgs.nixlore.dev>
+In-Reply-To: <25274@nixpkgs.nixlore.dev>
+References: <25274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25253#issuecomment-297987091
-X-GitHub-Login: mboisson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#issuecomment-297987191
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know `xrdp`. Does it use SSH/PAM/LDAP to authenticate ? This is for a public server, security is an issue that x2go solves, but VNC does not for example.
+This definitely isn't ready for merging yet — for instance, `fish.py` from the official scripts repo doesn't work with it
