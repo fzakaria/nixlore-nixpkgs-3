@@ -1,15 +1,19 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] factorio-demo: init at 0.14.23
-Date: Fri, 28 Apr 2017 12:11:07 +0000
-Message-ID: <25265.c297982064@nixpkgs.nixlore.dev>
-In-Reply-To: <25265@nixpkgs.nixlore.dev>
-References: <25265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Weechat plugin split
+Date: Fri, 28 Apr 2017 12:11:58 +0000
+Message-ID: <25274.r35344948@nixpkgs.nixlore.dev>
+In-Reply-To: <25274@nixpkgs.nixlore.dev>
+References: <25274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25265#issuecomment-297982064
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#pullrequestreview-35344948
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elitak How can it fail for you and not for me ? This is scarier than the issue itself.
+Approved.
+
+@lheckemann 💯 on the change. I would just squash the commits before we merge this to nixpkgs.
+
+Reviewed-by: garbas <garbas@users.noreply.github.com>
