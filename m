@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.FileSlurp: silence perl 5.24.1 warnings
-Date: Fri, 28 Apr 2017 09:41:32 +0000
-Message-ID: <25283@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.FileSlurp: silence perl 5.24.1 warnings
+Date: Fri, 28 Apr 2017 09:41:33 +0000
+Message-ID: <25283.patch.f67f3acc0a48@nixpkgs.nixlore.dev>
+In-Reply-To: <25283@nixpkgs.nixlore.dev>
+References: <25283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25283/commits/f67f3acc0a48c733c5f7b1960d8b45a5fe2c342d
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,29 +21,38 @@ syswrite() is deprecated on :utf8 handles at /nix/store/d51apm4c8mr5hiwh134vdkzg
 ...
 syswrite() is deprecated on :utf8 handles at /nix/store/d51apm4c8mr5hiwh134vdkzgivf4hrl7-perl-File-Slurp-9999.19/lib/perl5/site_perl/5.24.1/File/Slurp.pm line 506.
 setting up tmpfiles
-
-###### Motivation for this change
-
-The only thing I am worried about is, what happens on a future perl upgrade.
-There is an upstream issue: https://rt.cpan.org/Public/Bug/Display.html?id=117005
-which states, that a proper fix is not trivial in this case.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../perl-modules/File-Slurp/silence-deprecation.patch  | 10 ++++++++++
+ pkgs/top-level/perl-packages.nix                       |  2 ++
+ 2 files changed, 12 insertions(+)
+ create mode 100644 pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25283
-base-commit: a012b15f87ee5c181399af955beab8a437e675a2
+diff --git a/pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch b/pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch
+new file mode 100644
+index 000000000000..7b513f21a29f
+--- /dev/null
++++ b/pkgs/development/perl-modules/File-Slurp/silence-deprecation.patch
+@@ -0,0 +1,10 @@
++--- File-Slurp-9999.19.orig/lib/File/Slurp.pm	2011-05-30 21:58:53.000000000 +0200
+++++ File-Slurp-9999.19/lib/File/Slurp.pm	2017-04-28 10:05:59.047681755 +0200
++@@ -4,6 +4,7 @@
++ 
++ use strict;
++ use warnings ;
+++no warnings 'deprecated';
++ 
++ use Carp ;
++ use Exporter ;
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4faea93ec47b..86159714a40a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -5537,6 +5537,8 @@ let self = _self // overrides; _self = with self; {
+ 
+   FileSlurp = buildPerlPackage {
+     name = "File-Slurp-9999.19";
++    # WARNING: check on next update if deprecation warning is gone
++    patches = [ ../development/perl-modules/File-Slurp/silence-deprecation.patch ];
+     src = fetchurl {
+       url = mirror://cpan/authors/id/U/UR/URI/File-Slurp-9999.19.tar.gz;
+       sha256 = "0hrn4nipwx40d6ji8ssgr5nw986z9iqq8cn0kdpbszh9jplynaff";
