@@ -1,40 +1,15 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix 'command-not-found: is a directory' error
-Date: Sat, 29 Apr 2017 03:16:06 +0000
-Message-ID: <25310.patch.48a3e1a88d0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix 'command-not-found: is a directory' error
+Date: Sat, 29 Apr 2017 03:16:07 +0000
+Message-ID: <25310.c298143581@nixpkgs.nixlore.dev>
 In-Reply-To: <25310@nixpkgs.nixlore.dev>
 References: <25310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25310/commits/48a3e1a88d0ab4e154a7b0a649136605eaefd32c
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25310#issuecomment-298143581
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/programs/command-not-found/command-not-found.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/programs/command-not-found/command-not-found.nix b/nixos/modules/programs/command-not-found/command-not-found.nix
-index 6fb926fe1d5f..55529d73cb60 100644
---- a/nixos/modules/programs/command-not-found/command-not-found.nix
-+++ b/nixos/modules/programs/command-not-found/command-not-found.nix
-@@ -44,7 +44,7 @@ in
-       ''
-         # This function is called whenever a command is not found.
-         command_not_found_handle() {
--          local p=${commandNotFound}
-+          local p=${commandNotFound}/bin/command-not-found
-           if [ -x $p -a -f ${cfg.dbPath} ]; then
-             # Run the helper program.
-             $p "$@"
-@@ -65,7 +65,7 @@ in
-       ''
-         # This function is called whenever a command is not found.
-         command_not_found_handler() {
--          local p=${commandNotFound}
-+          local p=${commandNotFound}/bin/command-not-found
-           if [ -x $p -a -f ${cfg.dbPath} ]; then
-             # Run the helper program.
-             $p "$@"
+@jerith666, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @makefu and @spwhitt to be potential reviewers.
