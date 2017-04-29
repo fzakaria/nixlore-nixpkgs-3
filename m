@@ -1,37 +1,48 @@
-From: "igsha" <igsha@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Can't install pyside for python3
-Date: Sat, 29 Apr 2017 15:42:30 +0000
-Message-ID: <25328@nixpkgs.nixlore.dev>
+Subject: Re: Cannot link to binary
+Date: Sat, 29 Apr 2017 16:00:47 +0000
+Message-ID: <25284.c298177506@nixpkgs.nixlore.dev>
+In-Reply-To: <25284@nixpkgs.nixlore.dev>
+References: <25284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25328
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25284#issuecomment-298177506
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Someone will hopefully correct me if I'm wrong but I believe the issue here is that some of the libraries are being loaded dynamically at runtime via `dlopen()` which doesn't search through `RUNPATH`. One solution is to wrap the original binary while setting `$LD_LIBRARY_PATH` as needed:
 
-The dependent package `pyside-apiextractor-0.10.10` for `pyside` uses `libxml2` which is not supported for `python3`.
+```diff
+--- default.orig.nix    2017-04-29 15:09:38.386806062 +0100
++++ default.nix 2017-04-29 16:38:36.801235529 +0100
+@@ -27,6 +27,7 @@
+ , udev
+ , libxkbcommon
+ , xorg
++, makeWrapper
+ }:
 
-### Steps to reproduce
+ stdenv.mkDerivation rec {
+@@ -79,6 +80,8 @@
+      xorg.libxkbfile
+    ];
 
-Just install `python3Package.pyside`:
-```sh
-[18:36] igor@nixos-pc .nixpkgs (master *) $ nix-shell -p python3Packages.pyside --show-trace
-error: while evaluating the attribute ‘buildInputs’ of the derivation ‘shell’ at /nix/store/dvxlg0zbpvkn8qv9dpqvia56cbvknipj-nixos-17.09pre106299.7f3b857d0d/nixos/pkgs/build-support/trivial-builders.nix:7:14:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘python3.5-pyside-1.2.4’ at /nix/store/dvxlg0zbpvkn8qv9dpqvia56cbvknipj-nixos-17.09pre106299.7f3b857d0d/nixos/pkgs/development/interpreters/python/mk-python-derivation.nix:56:3:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘pyside-generatorrunner-0.6.16’ at /nix/store/dvxlg0zbpvkn8qv9dpqvia56cbvknipj-nixos-17.09pre106299.7f3b857d0d/nixos/pkgs/development/python-modules/pyside/generatorrunner.nix:4:3:
-while evaluating the attribute ‘buildInputs’ of the derivation ‘pyside-apiextractor-0.10.10’ at /nix/store/dvxlg0zbpvkn8qv9dpqvia56cbvknipj-nixos-17.09pre106299.7f3b857d0d/nixos/pkgs/development/python-modules/pyside/apiextractor.nix:4:3:
-while evaluating ‘getOutput’ at /nix/store/dvxlg0zbpvkn8qv9dpqvia56cbvknipj-nixos-17.09pre106299.7f3b857d0d/nixos/lib/attrsets.nix:450:23, called from undefined position:
-while evaluating ‘getCrossDrv’ at /nix/store/dvxlg0zbpvkn8qv9dpqvia56cbvknipj-nixos-17.09pre106299.7f3b857d0d/nixos/pkgs/stdenv/generic/default.nix:133:21, called from undefined position:
-libxml2 not supported for interpreter python3.5m
++   buildInputs = [ makeWrapper ];
++
+    phases = [ "unpackPhase" ];
+
+    unpackPhase = ''
+@@ -100,6 +103,8 @@
+      patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+          --set-rpath $binrp:$out/lib:${stdenv.cc.cc.lib}/lib:${lib.makeLibraryPath propagatedBuildInputs } \
+          $out/usr/share/nylas-mail/nylas
++     wrapProgram $out/usr/share/nylas-mail/nylas \
++      --set LD_LIBRARY_PATH "${xorg.libxkbfile}/lib:${libgnome_keyring}/lib";
+    '';
+
+    meta = {
 ```
-## Technical details
 
-* System: `NixOS: 17.09pre106299.7f3b857d0d (Hummingbird)`
-* Nix version: `nix-env (Nix) 1.11.9`
-* Nixpkgs version: `17.09pre106299.7f3b857d0d`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25328
+When invoked via wrapper the application starts without on issues for me but I haven't tested any of the functionality. HTH.
