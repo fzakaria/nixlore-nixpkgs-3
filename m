@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] firefox: refactor, add options; tor-browser: package a version directly usable via nix
-Date: Sat, 29 Apr 2017 20:46:47 +0000
-Message-ID: <24733.c298193589@nixpkgs.nixlore.dev>
-In-Reply-To: <24733@nixpkgs.nixlore.dev>
-References: <24733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acme: Add "domain" option to separate domain from name
+Date: Sat, 29 Apr 2017 21:17:26 +0000
+Message-ID: <24854.c298195168@nixpkgs.nixlore.dev>
+In-Reply-To: <24854@nixpkgs.nixlore.dev>
+References: <24854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24733#issuecomment-298193589
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24854#issuecomment-298195168
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah OK, thanks for clarification, just wanted to make sure what the rationale for the change is. Dropped the patch.
+@fpletz - You merged this into master; is there any reason why it can't go into 17.03?
