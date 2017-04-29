@@ -1,39 +1,15 @@
-From: "David Grayson" <davidegrayson@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: Prevent it from looking for packages in / when cross-compiling for Windows.
-Date: Sat, 29 Apr 2017 16:56:45 +0000
-Message-ID: <25330.patch.934ed02750b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Prevent it from looking for packages in / when cross-compiling for Windows.
+Date: Sat, 29 Apr 2017 16:56:46 +0000
+Message-ID: <25330.c298180664@nixpkgs.nixlore.dev>
 In-Reply-To: <25330@nixpkgs.nixlore.dev>
 References: <25330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25330/commits/934ed02750b77f8f687fb8f6e4c75d52e843519d
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25330#issuecomment-298180664
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../build-managers/cmake/search-path-3.2.patch      | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
-
-diff --git a/pkgs/development/tools/build-managers/cmake/search-path-3.2.patch b/pkgs/development/tools/build-managers/cmake/search-path-3.2.patch
-index ba7438d2c0f9..623a7208a868 100644
---- a/pkgs/development/tools/build-managers/cmake/search-path-3.2.patch
-+++ b/pkgs/development/tools/build-managers/cmake/search-path-3.2.patch
-@@ -62,3 +62,16 @@ diff -ru3 cmake-3.4.3/Modules/Platform/UnixPaths.cmake cmake-3.4.3-new/Modules/P
-    )
-  
-  # Enable use of lib64 search path variants by default.
-+diff -ur cmake-3.7.2-orig/Modules/Platform/WindowsPaths.cmake cmake-3.7.2/Modules/Platform/WindowsPaths.cmake
-+--- cmake-3.7.2-orig/Modules/Platform/WindowsPaths.cmake	2017-04-26 09:08:39.095674666 -0700
-++++ cmake-3.7.2/Modules/Platform/WindowsPaths.cmake	2017-04-28 22:32:10.379015998 -0700
-+@@ -66,7 +66,7 @@
-+ 
-+ if(CMAKE_CROSSCOMPILING AND NOT CMAKE_HOST_SYSTEM_NAME MATCHES "Windows")
-+   # MinGW (useful when cross compiling from linux with CMAKE_FIND_ROOT_PATH set)
-+-  list(APPEND CMAKE_SYSTEM_PREFIX_PATH /)
-++  # list(APPEND CMAKE_SYSTEM_PREFIX_PATH /)
-+ endif()
-+ 
-+ list(APPEND CMAKE_SYSTEM_INCLUDE_PATH
-+diff -ur cmake-3.7.2-orig/Source/cmFindPackageCommand.cxx cmake-3.7.2/Source/cmFindPackageCommand.cxx
+@DavidEGrayson, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @abbradar and @dtzWill to be potential reviewers.
