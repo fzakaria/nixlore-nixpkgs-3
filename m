@@ -1,31 +1,30 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] atd: systemd-udev-settle serves no purpose
-Date: Sat, 29 Apr 2017 03:34:50 +0000
-Message-ID: <25311.patch.53a51f212a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zfs: document systemd-udev-settle dependency
+Date: Sat, 29 Apr 2017 03:34:51 +0000
+Message-ID: <25311.patch.8a31cf1459fb@nixpkgs.nixlore.dev>
 In-Reply-To: <25311@nixpkgs.nixlore.dev>
 References: <25311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311/commits/53a51f212a1295dadbbdbdcfe15ef65cd37a8518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311/commits/8a31cf1459fbb0c9cca8365d2c89dc9dab7d21af
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/scheduling/atd.nix | 2 --
- 1 file changed, 2 deletions(-)
+ nixos/modules/tasks/filesystems/zfs.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/scheduling/atd.nix b/nixos/modules/services/scheduling/atd.nix
-index 93ed9231d3c5..cefe72b0e999 100644
---- a/nixos/modules/services/scheduling/atd.nix
-+++ b/nixos/modules/services/scheduling/atd.nix
-@@ -67,8 +67,6 @@ in
- 
-     systemd.services.atd = {
-       description = "Job Execution Daemon (atd)";
--      after = [ "systemd-udev-settle.service" ];
--      wants = [ "systemd-udev-settle.service" ];
-       wantedBy = [ "multi-user.target" ];
- 
-       path = [ at ];
+diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
+index 09c7e074e121..07225ee88ff1 100644
+--- a/nixos/modules/tasks/filesystems/zfs.nix
++++ b/nixos/modules/tasks/filesystems/zfs.nix
+@@ -478,6 +478,7 @@ in
+         createImportService = pool:
+           nameValuePair "zfs-import-${pool}" {
+             description = "Import ZFS pool \"${pool}\"";
++            # we need systemd-udev-settle until https://github.com/zfsonlinux/zfs/pull/4943 is merged
+             requires = [ "systemd-udev-settle.service" ];
+             after = [ "systemd-udev-settle.service" "systemd-modules-load.service" ];
+             wantedBy = (getPoolMounts pool) ++ [ "local-fs.target" ];
