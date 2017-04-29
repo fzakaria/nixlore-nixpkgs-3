@@ -1,35 +1,15 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cmake: Prevent it from searching for packages in / when cross-compiling for Windows
-Date: Sat, 29 Apr 2017 08:23:53 +0000
-Message-ID: <25319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: Prevent it from searching for packages in / when cross-compiling for Windows
+Date: Sat, 29 Apr 2017 08:23:54 +0000
+Message-ID: <25319.c298155372@nixpkgs.nixlore.dev>
+In-Reply-To: <25319@nixpkgs.nixlore.dev>
+References: <25319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25319
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25319#issuecomment-298155372
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was using the CMake from nixpkgs in my own project (outside of nixpkgs) to cross-compile some software for Windows.  That software uses the `find_package` command to find Qt5Widgets.  CMake was finding the Qt5Widgets package on my build system and trying (unsuccessfully) to use it.  Obviously, that goes against the whole point of purity in Nix.  This pull request adds a patch that comments out a line that adds `/` to the `CMAKE_SYSTEM_PREFIX_PATH`.  Thanks!
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25319
-base-commit: 90b9719f4fc95e54400a66bffcc8044c568cfa4b
+@DavidEGrayson, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @abbradar and @dtzWill to be potential reviewers.
