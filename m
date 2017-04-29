@@ -1,67 +1,34 @@
-From: "Anthony Cowley" <acowley@gmail.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm: Add the LLVM OpenMP components
-Date: Sat, 29 Apr 2017 01:38:52 +0000
-Message-ID: <25307.patch.0059131f54c8@nixpkgs.nixlore.dev>
-In-Reply-To: <25307@nixpkgs.nixlore.dev>
-References: <25307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glfw: fix the install name id on darwin
+Date: Sat, 29 Apr 2017 01:39:20 +0000
+Message-ID: <25308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25307/commits/0059131f54c82e7714d458c0b17335c3364033a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25308
 X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to build an executable that uses OpenMP with clang. This
-includes a header file and a library that clang will link into an
-executable whose source makes use of ‘omp‘ pragmas.
----
- pkgs/development/compilers/llvm/4/default.nix |  2 ++
- pkgs/development/compilers/llvm/4/openmp.nix  | 25 +++++++++++++++++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/4/openmp.nix
+###### Motivation for this change
+I encountered a runtime dynamic link failure without this change.
 
-diff --git a/pkgs/development/compilers/llvm/4/default.nix b/pkgs/development/compilers/llvm/4/default.nix
-index 4be621adb5cf..15918f9c1ebd 100644
---- a/pkgs/development/compilers/llvm/4/default.nix
-+++ b/pkgs/development/compilers/llvm/4/default.nix
-@@ -24,6 +24,8 @@ let
- 
-     clang = wrapCC self.clang-unwrapped;
- 
-+    openmp = callPackage ./openmp.nix {};
-+
-     libcxxClang = ccWrapperFun {
-       cc = self.clang-unwrapped;
-       isClang = true;
-diff --git a/pkgs/development/compilers/llvm/4/openmp.nix b/pkgs/development/compilers/llvm/4/openmp.nix
-new file mode 100644
-index 000000000000..c8ba770e2411
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/4/openmp.nix
-@@ -0,0 +1,25 @@
-+{ stdenv
-+, fetch
-+, cmake
-+, zlib
-+, llvm
-+, perl
-+, version
-+}:
-+
-+stdenv.mkDerivation {
-+  name = "openmp-${version}";
-+
-+  src = fetch "openmp" "09kf41zgv551fnv628kqhlwgqkd2bkiwii9gqi6q12djgdddhmfv";
-+
-+  buildInputs = [ cmake llvm perl ];
-+
-+  enableParallelBuilding = true;
-+
-+  meta = {
-+    description = "Components required to build an executable OpenMP program";
-+    homepage    = http://openmp.llvm.org/;
-+    license     = stdenv.lib.licenses.mit;
-+    platforms   = stdenv.lib.platforms.all;
-+  };
-+}
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25308
+base-commit: f87e4c9f53925603a73a8ec1070dbcd743bedfd2
