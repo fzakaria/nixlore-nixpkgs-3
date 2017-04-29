@@ -1,15 +1,23 @@
-From: "aflatter" <aflatter@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible strategy to resolve the neverending CoreFoundation purity woes on Darwin
-Date: Fri, 28 Apr 2017 19:40:15 +0000
-Message-ID: <24693.c298088933@nixpkgs.nixlore.dev>
-In-Reply-To: <24693@nixpkgs.nixlore.dev>
-References: <24693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onboard: 1.4.1
+Date: Sat, 29 Apr 2017 02:58:07 +0000
+Message-ID: <24986.c298142872@nixpkgs.nixlore.dev>
+In-Reply-To: <24986@nixpkgs.nixlore.dev>
+References: <24986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24693#issuecomment-298088933
-X-GitHub-Login: aflatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-298142872
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks 🙏 for working on this!
+@FRidh I tried wrapping the package but it didn't help. 
+
+```
+ wrapProgram "$out/bin/onboard" \
+      --prefix PYTHONPATH : "$PYTHONPATH" \
+      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH"
+```
+
+Is there a better way to set the typelibs?
