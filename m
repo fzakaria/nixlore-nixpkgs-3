@@ -1,12 +1,12 @@
 From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-generic: add meta attributes checks
-Date: Sat, 29 Apr 2017 14:06:23 +0000
-Message-ID: <25318.c298171037@nixpkgs.nixlore.dev>
-In-Reply-To: <25318@nixpkgs.nixlore.dev>
-References: <25318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.mozc: 2.17.2313.102 -> 2.20.2673.102
+Date: Sat, 29 Apr 2017 14:06:26 +0000
+Message-ID: <25316.c298171040@nixpkgs.nixlore.dev>
+In-Reply-To: <25316@nixpkgs.nixlore.dev>
+References: <25316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25318#issuecomment-298171037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25316#issuecomment-298171040
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
