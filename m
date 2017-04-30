@@ -1,15 +1,25 @@
-From: "MP2E" <MP2E@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustc: 1.15.1 -> 1.16.0, cargo: 1.16.0 -> 1.17.0, bootstrap: 1.14.0 -> 1.15.1
-Date: Sun, 30 Apr 2017 07:45:16 +0000
-Message-ID: <24141.closed.1493538316@nixpkgs.nixlore.dev>
-In-Reply-To: <24141@nixpkgs.nixlore.dev>
-References: <24141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] projectlibre: init at 1.6.2
+Date: Sun, 30 Apr 2017 10:01:22 +0000
+Message-ID: <24466.c298222990@nixpkgs.nixlore.dev>
+In-Reply-To: <24466@nixpkgs.nixlore.dev>
+References: <24466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24141
-X-GitHub-Login: MP2E
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24466#issuecomment-298222990
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+There are minor problems in `meta` (descript**i**on, `maintainers = [ maintainers.mogria ]`),
+
+but the main problem I see is that it won't start unless you have some java binaries on $PATH:
+```
+$ ./result/bin/projectlibre 
+Java auto-detection...
+Checking java
+    Error
+Java not found or incorrect version.
+Please install OpenJDK, Oracle JRE 1.6+ or set JAVA_HOME environment variable if it's already installed.
+```
