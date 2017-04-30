@@ -1,16 +1,17 @@
-From: "NikolaMandic" <NikolaMandic@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keras: 1.2.2 -> 2.0.3
-Date: Sun, 30 Apr 2017 13:59:12 +0000
-Message-ID: <25239.c298233987@nixpkgs.nixlore.dev>
-In-Reply-To: <25239@nixpkgs.nixlore.dev>
-References: <25239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipython: support python2
+Date: Sun, 30 Apr 2017 14:05:44 +0000
+Message-ID: <25261.c298234334@nixpkgs.nixlore.dev>
+In-Reply-To: <25261@nixpkgs.nixlore.dev>
+References: <25261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25239#issuecomment-298233987
-X-GitHub-Login: NikolaMandic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25261#issuecomment-298234334
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-then as far as I'm concerned seems legit
-![](http://vignette1.wikia.nocookie.net/cardfight/images/8/8e/French_seal_of_approval.jpg/revision/latest?cb=20131031205742)
+This is an option, but it is suboptimal because packages dependent on ipython will not be built and tested under Python 2.7, and because it is a job of each of `python*Packages` to provide a consistent set of packages: if their versions in `python2Packages` must be different from their versions in `python3Packages`, so be it.
+
+I grant that the proposed pull request is not as generic as might be required in the future when more packages that currently support both interpreters drop support for Python 2 or Python 3, but it is better for the user and currently fulfills the intended quality of `python2Packages` and `python3Packages`.
