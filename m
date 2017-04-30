@@ -1,15 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glfw: fix the install name id on darwin
-Date: Sun, 30 Apr 2017 22:36:48 +0000
-Message-ID: <25308.c298261948@nixpkgs.nixlore.dev>
-In-Reply-To: <25308@nixpkgs.nixlore.dev>
-References: <25308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kgpg: Added gnupg1 as runtime dependency
+Date: Sun, 30 Apr 2017 23:23:49 +0000
+Message-ID: <25356.c298264120@nixpkgs.nixlore.dev>
+In-Reply-To: <25356@nixpkgs.nixlore.dev>
+References: <25356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25308#issuecomment-298261948
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25356#issuecomment-298264120
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably also have `platforms.darwin` 😄
+Thanks for the hint. I am learning a lot from this. 👍 
+Now, I used the shell function wrapProgram to add the binary path of gnupg1 to kgpg.
