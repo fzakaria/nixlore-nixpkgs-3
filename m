@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
-Date: Sun, 30 Apr 2017 15:47:56 +0000
-Message-ID: <25311.c298239762@nixpkgs.nixlore.dev>
-In-Reply-To: <25311@nixpkgs.nixlore.dev>
-References: <25311@nixpkgs.nixlore.dev>
+Subject: Re: rPackages: IRKernel
+Date: Sun, 30 Apr 2017 16:06:23 +0000
+Message-ID: <25211.c298240869@nixpkgs.nixlore.dev>
+In-Reply-To: <25211@nixpkgs.nixlore.dev>
+References: <25211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-298239762
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25211#issuecomment-298240869
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with the idea -- `display-manager` doesn't likely need udev settle now. Have you tested that `atd` works?
+IRKernel is distributed in a way that differs from other CRAN repositories. I don't know the details myself, I just know that the `generate-r-packages.R` tool we use to generate all other package sets (and which generated the IRKernel set in the past) no longer works. If someone else figures out how to remedy that issue, we'll be more than happy to merge such a PR. Personally, I am not going to work on that subject, though.
