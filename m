@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 3.1.2.1 -> 3.1.3
-Date: Sun, 30 Apr 2017 11:45:46 +0000
-Message-ID: <25302.merged.1493552746@nixpkgs.nixlore.dev>
-In-Reply-To: <25302@nixpkgs.nixlore.dev>
-References: <25302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] facter: 3.6.0 -> 3.6.4 and related deps
+Date: Sun, 30 Apr 2017 11:47:21 +0000
+Message-ID: <25341.merged.1493552841@nixpkgs.nixlore.dev>
+In-Reply-To: <25341@nixpkgs.nixlore.dev>
+References: <25341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25302
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25341
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e29ead375b59ae18733e1e9320407b350bae342.
+Merged into master as f5939cde52e01f53e398c09eff7a37f48b4c3b95.
