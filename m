@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] the_platinum_searcher: 2.1.3 -> 2.1.5
-Date: Sun, 30 Apr 2017 19:56:08 +0000
-Message-ID: <25360.c298253129@nixpkgs.nixlore.dev>
-In-Reply-To: <25360@nixpkgs.nixlore.dev>
-References: <25360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Kgpg: Added gnupg1 as runtime dependency
+Date: Sun, 30 Apr 2017 19:58:20 +0000
+Message-ID: <25356.c298253271@nixpkgs.nixlore.dev>
+In-Reply-To: <25356@nixpkgs.nixlore.dev>
+References: <25356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25360#issuecomment-298253129
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25356#issuecomment-298253271
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @binarin, @bennofs and @kamilchm to be potential reviewers.
+`propagatedBuildInputs` is not the right tool for this job, it has to do with the build environment. Wrapping is a more common approach to making sure a given command is available at runtime.
