@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediawiki: 1.27.1 -> 1.27.3
-Date: Sun, 30 Apr 2017 20:40:39 +0000
-Message-ID: <25365.c298255659@nixpkgs.nixlore.dev>
-In-Reply-To: <25365@nixpkgs.nixlore.dev>
-References: <25365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] Merge fsharp and fsharp41
+Date: Sun, 30 Apr 2017 20:42:55 +0000
+Message-ID: <25355.c298255787@nixpkgs.nixlore.dev>
+In-Reply-To: <25355@nixpkgs.nixlore.dev>
+References: <25355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25365#issuecomment-298255659
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25355#issuecomment-298255787
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@armijnhemel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @peti and @ip1981 to be potential reviewers.
+By the way, you cannot apply labels without write access to the repository, but you can rename your own PRs, so I would recommend to prepend `[WIP] ` to the PR title (not doing it myself to make sure you complain if GitHub has broken it since the last time I have seen this used)
