@@ -1,59 +1,35 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ycmd: copy libclang on darwin
-Date: Sun, 30 Apr 2017 15:36:44 +0000
-Message-ID: <25352.patch.3b7566e76f92@nixpkgs.nixlore.dev>
-In-Reply-To: <25352@nixpkgs.nixlore.dev>
-References: <25352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tarsnap service: add 'verbose' config option
+Date: Sun, 30 Apr 2017 15:37:45 +0000
+Message-ID: <25353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25352/commits/3b7566e76f924442fe8c691b113423552fceff7b
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25353
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/ycmd/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/ycmd/default.nix b/pkgs/development/tools/misc/ycmd/default.nix
-index eb02d0e79dde..cc805b499d43 100644
---- a/pkgs/development/tools/misc/ycmd/default.nix
-+++ b/pkgs/development/tools/misc/ycmd/default.nix
-@@ -2,7 +2,7 @@
- , gocode ? null
- , godef ? null
- , rustracerd ? null
--, Cocoa ? null
-+, fixDarwinDylibNames, Cocoa ? null
- }:
- 
- stdenv.mkDerivation rec {
-@@ -15,7 +15,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0p5knlxgy66zi229ns1lfdhz5lram93vahmmk54w98fr3h8b1yfj";
-   };
- 
--  buildInputs = [ cmake boost ]  ++ stdenv.lib.optional stdenv.isDarwin Cocoa;
-+  buildInputs = [ cmake boost ]
-+    ++ stdenv.lib.optional stdenv.isDarwin [ fixDarwinDylibNames Cocoa ];
- 
-   buildPhase = ''
-     export EXTRA_CMAKE_ARGS=-DPATH_TO_LLVM_ROOT=${llvmPackages.clang-unwrapped}
-@@ -44,7 +45,7 @@ stdenv.mkDerivation rec {
-     " ycmd/__main__.py
- 
-     mkdir -p $out/lib/ycmd
--    cp -r ycmd/ CORE_VERSION libclang.so.* ycm_core.so $out/lib/ycmd/
-+    cp -r ycmd/ CORE_VERSION libclang.so.* libclang.dylib* ycm_core.so $out/lib/ycmd/
- 
-     mkdir -p $out/bin
-     ln -s $out/lib/ycmd/ycmd/__main__.py $out/bin/ycmd
-@@ -78,7 +79,7 @@ stdenv.mkDerivation rec {
-     description = "A code-completion and comprehension server";
-     homepage = https://github.com/Valloric/ycmd;
-     license = licenses.gpl3;
--    maintainers = with maintainers; [ rasendubi cstrahan ];
-+    maintainers = with maintainers; [ rasendubi cstrahan lnl7 ];
-     platforms = platforms.all;
-   };
- }
+`tarsnap`'s logging output is very quiet, making it hard to tell whether uploads are effectively happening or not. Enabling this new `verbose` option makes logging more informative.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25353
+base-commit: 5628cebcf0bd8f36c7d87b2cfa7b6b07768abc08
