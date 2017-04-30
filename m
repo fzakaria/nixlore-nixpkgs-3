@@ -1,15 +1,21 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ycmd: copy libclang on darwin
-Date: Sun, 30 Apr 2017 15:41:15 +0000
-Message-ID: <25352.c298239382@nixpkgs.nixlore.dev>
-In-Reply-To: <25352@nixpkgs.nixlore.dev>
-References: <25352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mono: init at 4.8
+Date: Sun, 30 Apr 2017 15:44:41 +0000
+Message-ID: <25230.r35519538@nixpkgs.nixlore.dev>
+In-Reply-To: <25230@nixpkgs.nixlore.dev>
+References: <25230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25352#issuecomment-298239382
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25230#pullrequestreview-35519538
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason not to refer to the library from the clang output directly?
+Approved.
+
+@kuznero Thank you very much for that work! Let's merge this first and then I'll rebase #23295 upon your patches -- I don't have much time lately so it can take a while.
+
+Notice: I haven't tried to build this.
+
+Reviewed-by: abbradar <abbradar@users.noreply.github.com>
