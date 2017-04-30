@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kgpg: Added gnupg1 as runtime dependency
-Date: Sun, 30 Apr 2017 23:23:49 +0000
-Message-ID: <25356.c298264120@nixpkgs.nixlore.dev>
-In-Reply-To: <25356@nixpkgs.nixlore.dev>
-References: <25356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ffmpeg(and -full) updates, use SDL2 instead of SDL for versions >3.2
+Date: Sun, 30 Apr 2017 23:53:35 +0000
+Message-ID: <25132.c298265445@nixpkgs.nixlore.dev>
+In-Reply-To: <25132@nixpkgs.nixlore.dev>
+References: <25132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25356#issuecomment-298264120
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25132#issuecomment-298265445
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the hint. I am learning a lot from this. 👍 
-Now, I used the shell function wrapProgram to add the binary path of gnupg1 to kgpg.
+After some testing, I went ahead and pushed! Would be happy to follow up with any issues if they arise.
