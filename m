@@ -2,14 +2,14 @@ From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Feat termdown at 1.11.0
 Date: Sun, 30 Apr 2017 17:51:29 +0000
-Message-ID: <23403.c298246417@nixpkgs.nixlore.dev>
+Message-ID: <23403.closed.1493574689@nixpkgs.nixlore.dev>
 In-Reply-To: <23403@nixpkgs.nixlore.dev>
 References: <23403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23403#issuecomment-298246417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23403
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed the style issues and pushed
+Closed without merging.
