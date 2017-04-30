@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 9.9.0 -> 11.0.0
-Date: Sun, 30 Apr 2017 13:49:31 +0000
-Message-ID: <25349.c298233500@nixpkgs.nixlore.dev>
-In-Reply-To: <25349@nixpkgs.nixlore.dev>
-References: <25349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Qt: purify plugin paths, unify Linux and Darwin builders
+Date: Sun, 30 Apr 2017 13:52:45 +0000
+Message-ID: <25285.rc114075843@nixpkgs.nixlore.dev>
+In-Reply-To: <25285.rc113967730@nixpkgs.nixlore.dev>
+References: <25285@nixpkgs.nixlore.dev> <25285.rc113967730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25349#issuecomment-298233500
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25285#discussion_r114075843
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rnhmjoj, @dguibert and @vbgl to be potential reviewers.
+> diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/mkspecs-libgl.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/mkspecs-libgl.patch
+> @@ -1,15 +0,0 @@
+> [...]
+> -@@ -12,8 +12,8 @@ QMAKE_INCDIR            =
+> - QMAKE_LIBDIR            =
+> - QMAKE_INCDIR_X11        =
+> - QMAKE_LIBDIR_X11        =
+> --QMAKE_INCDIR_OPENGL     =
+> --QMAKE_LIBDIR_OPENGL     =
+> -+QMAKE_INCDIR_OPENGL     = @mesa_inc@/include
+> -+QMAKE_LIBDIR_OPENGL     = @mesa_lib@/lib
+
+I'm not sure what libGL should be used on macs.
