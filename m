@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "alexozer" <alexozer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: preserve overrideScope on override
-Date: Tue, 25 Apr 2017 14:10:24 +0000
-Message-ID: <9336.closed.1493129424@nixpkgs.nixlore.dev>
-In-Reply-To: <9336@nixpkgs.nixlore.dev>
-References: <9336@nixpkgs.nixlore.dev>
+Subject: Re: libGL not working on non-NixOS (without setting up)
+Date: Sun, 30 Apr 2017 04:37:08 +0000
+Message-ID: <9415.c298210745@nixpkgs.nixlore.dev>
+In-Reply-To: <9415@nixpkgs.nixlore.dev>
+References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9336
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-298210745
+X-GitHub-Login: alexozer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@deepfire does your solution support intel and amd cards yet?
