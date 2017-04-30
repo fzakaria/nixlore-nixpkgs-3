@@ -1,35 +1,49 @@
-From: "k0001" <k0001@users.noreply.github.com>
+From: "Renzo Carbonara" <gnuk0001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tarsnap service: add 'verbose' config option
-Date: Sun, 30 Apr 2017 15:37:45 +0000
-Message-ID: <25353@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tarsnap service: add 'verbose' config option
+Date: Sun, 30 Apr 2017 15:37:46 +0000
+Message-ID: <25353.patch.7d720f97ef79@nixpkgs.nixlore.dev>
+In-Reply-To: <25353@nixpkgs.nixlore.dev>
+References: <25353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25353/commits/7d720f97ef79db1f5ca4011ba2e2e9704f3f62ef
 X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`tarsnap`'s logging output is very quiet, making it hard to tell whether uploads are effectively happening or not. Enabling this new `verbose` option makes logging more informative.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/backup/tarsnap.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25353
-base-commit: 5628cebcf0bd8f36c7d87b2cfa7b6b07768abc08
+diff --git a/nixos/modules/services/backup/tarsnap.nix b/nixos/modules/services/backup/tarsnap.nix
+index 67112343c335..7c9dedb67ad2 100644
+--- a/nixos/modules/services/backup/tarsnap.nix
++++ b/nixos/modules/services/backup/tarsnap.nix
+@@ -230,6 +230,14 @@ in
+                   Download bandwidth rate limit in bytes.
+                 '';
+               };
++
++              verbose = mkOption {
++                type = types.bool;
++                default = false;
++                description = ''
++                  Whether to produce verbose logging output.
++                '';
++              };
+             };
+           }
+         ));
+@@ -293,7 +301,10 @@ in
+         '';
+ 
+         script =
+-          let run = ''tarsnap --configfile "/etc/tarsnap/${name}.conf" -c -f "${name}-$(date +"%Y%m%d%H%M%S")" ${concatStringsSep " " cfg.directories}'';
++          let run = ''tarsnap --configfile "/etc/tarsnap/${name}.conf" \
++                        -c -f "${name}-$(date +"%Y%m%d%H%M%S")" \
++                        ${optionalString cfg.verbose "-v"} \
++                        ${concatStringsSep " " cfg.directories}'';
+           in if (cfg.cachedir != null) then ''
+             mkdir -p ${cfg.cachedir}
+             chmod 0700 ${cfg.cachedir}
