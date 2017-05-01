@@ -1,17 +1,27 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xserver: check that selected layout exists
-Date: Sun, 30 Apr 2017 23:38:14 +0000
-Message-ID: <23709.c298264741@nixpkgs.nixlore.dev>
-In-Reply-To: <23709@nixpkgs.nixlore.dev>
-References: <23709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add mpdscribble service
+Date: Mon, 01 May 2017 10:13:50 +0000
+Message-ID: <23660.rc114114295@nixpkgs.nixlore.dev>
+In-Reply-To: <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
+References: <23660@nixpkgs.nixlore.dev> <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23709#issuecomment-298264741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r114114295
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, maybe this is actually a legacy format because X.org guide 
-recommends using the unreadable version with layouts and variants listed
-separately.
+> diff --git a/nixos/modules/services/misc/mpdscribble.nix b/nixos/modules/services/misc/mpdscribble.nix
+> @@ -0,0 +1,288 @@
+> [...]
+> +  };
+> +
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable {
+> +      systemd.services.mpdscribble = {
+> +        after                   = [ "mpd.service", "network.target" ];
+
+This will probably just fail
