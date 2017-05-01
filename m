@@ -1,27 +1,15 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nullmailer + service: init at 2.0
-Date: Mon, 01 May 2017 12:11:34 +0000
-Message-ID: <25381.rc114119882@nixpkgs.nixlore.dev>
-In-Reply-To: <25381.patch.4338f096f59a@nixpkgs.nixlore.dev>
-References: <25381@nixpkgs.nixlore.dev> <25381.patch.4338f096f59a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guvcview: 2.0.4 -> 2.0.5
+Date: Mon, 01 May 2017 12:15:07 +0000
+Message-ID: <25107.merged.1493640907@nixpkgs.nixlore.dev>
+In-Reply-To: <25107@nixpkgs.nixlore.dev>
+References: <25107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25381#discussion_r114119882
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25107
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/nullmailer/default.nix b/pkgs/servers/mail/nullmailer/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  # for hardcoded absolute references to its own binary farm, e.g. sendmail binary is
-> +  # calling nullmailer-inject binary. Since we can't configure inside the store of
-> +  # the derivation we need both directories in the root, but don't want to put them there
-> +  # during install, hence we have to fix mumbling inside the install directory.
-> +  # This is kind of a hack, but the only way I know of, yet.
-> +  postInstall = ''
-> +    rm -rf $out/var/ $out/etc/
-> +    mv $out/$out/* $out/
-
-`rmdir $out/$out`?
+Merged into master as 9c3966661353339ed2f7f4633eaa0aad29f311f8.
