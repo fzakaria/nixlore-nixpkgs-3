@@ -1,27 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcml: init -> 0.9.5
-Date: Mon, 01 May 2017 16:35:23 +0000
-Message-ID: <25395.rc114151117@nixpkgs.nixlore.dev>
-In-Reply-To: <25395.rc114146521@nixpkgs.nixlore.dev>
-References: <25395@nixpkgs.nixlore.dev> <25395.rc114146521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv-generic: add meta attribute checking
+Date: Mon, 01 May 2017 16:35:33 +0000
+Message-ID: <25304.c298368977@nixpkgs.nixlore.dev>
+In-Reply-To: <25304@nixpkgs.nixlore.dev>
+References: <25304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25395#discussion_r114151117
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298368977
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/srcml/default.nix b/pkgs/applications/version-management/srcml/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    substituteInPlace CMake/install.cmake --replace /usr/local $out
-> +    '';
-> +
-> +  nativeBuildInputs = [ ];
-> +  buildInputs = [ libxml2 libxslt boost cmake libarchive python antlr ];
-> +
-> +  configurePhase = ''
-> +    cmake -DCMAKE_INSTALL_PREFIX=$out .
-
-Indeed, it works without.
+@copumpkin @edolstra and what about environment-variable-controlled middle ground?
