@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rasendubi" <rasendubi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atop: 2.2-3 -> 2.3.0
-Date: Mon, 01 May 2017 12:46:36 +0000
-Message-ID: <25386.c298328373@nixpkgs.nixlore.dev>
-In-Reply-To: <25386@nixpkgs.nixlore.dev>
-References: <25386@nixpkgs.nixlore.dev>
+Subject: Re: beamPackages.hackney doesn't build
+Date: Mon, 01 May 2017 12:46:53 +0000
+Message-ID: <25363.c298328412@nixpkgs.nixlore.dev>
+In-Reply-To: <25363@nixpkgs.nixlore.dev>
+References: <25363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25386#issuecomment-298328373
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25363#issuecomment-298328412
+X-GitHub-Login: rasendubi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@armijnhemel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c to be a potential reviewer.
+Please, don't omit the technical details. They provide important info that helps pinpoint the issue (whether it is nixos-specific or not) as well as help to reproduce it (as the master branch is constantly moving).
