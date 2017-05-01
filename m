@@ -1,78 +1,83 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] pytimeparse: refactor
-Date: Mon, 01 May 2017 19:18:35 +0000
-Message-ID: <25404.patch.0ef0a4ab5e56@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] python-slugify: refactor
+Date: Mon, 01 May 2017 19:18:36 +0000
+Message-ID: <25404.patch.14d951c46fc4@nixpkgs.nixlore.dev>
 In-Reply-To: <25404@nixpkgs.nixlore.dev>
 References: <25404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/0ef0a4ab5e56c797bc7fe47699b6910f217b1bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/14d951c46fc400c3aae80ac28f35213d28804472
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytimeparse/default.nix    | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +-----------------
- 2 files changed, 22 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytimeparse/default.nix
+ .../python-modules/python-slugify/default.nix | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +----------------
+ 2 files changed, 25 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-slugify/default.nix
 
-diff --git a/pkgs/development/python-modules/pytimeparse/default.nix b/pkgs/development/python-modules/pytimeparse/default.nix
+diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
 new file mode 100644
-index 000000000000..ce5ff0586649
+index 000000000000..03c37f7a6c45
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytimeparse/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchPypi, buildPythonPackage, nose }:
++++ b/pkgs/development/python-modules/python-slugify/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, fetchPypi, buildPythonPackage, unidecode, regex, isPy3k }:
 +
 +buildPythonPackage rec {
-+    pname = "pytimeparse";
-+    version = "1.1.6";
 +    name = "${pname}-${version}";
++    pname = "python-slugify";
++    version = "1.2.4";
 +
 +    src = fetchPypi {
 +      inherit pname version;
-+      sha256 = "0imbb68i5n5fm704gv47if1blpxd4f8g16qmp5ar07cavgh2mibl";
++      sha256 = "097qllxys22kghcv2a5jcc1zdlr9zzqayvk6ywavsv8wgbgqb8sp";
 +    };
++    doCheck = !isPy3k;
++    # (only) on python3 unittest loader (loadTestsFromModule) fails
 +
-+    propagatedBuildInputs = [ nose ];
++    propagatedBuildInputs = [ unidecode regex ];
 +
 +    meta = with stdenv.lib; {
-+      description = "A small Python library to parse various kinds of time expressions";
-+      homepage    = "https://github.com/wroberts/pytimeparse";
-+      license     = licenses.mit;
++      homepage = https://github.com/un33k/python-slugify;
++      description = "A Python Slugify application that handles Unicode";
++      license = licenses.mit;
++      platforms = platforms.all;
 +      maintainers = with maintainers; [ vrthra ];
 +    };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 03958bc9d7f2..6f46ee91d639 100644
+index 6f46ee91d639..e08b0d502ad0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -318,25 +318,7 @@ in {
+@@ -1488,27 +1488,7 @@ in {
+     };
+   }));
  
-   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
- 
--  pytimeparse = buildPythonPackage rec {
--    pname = "pytimeparse";
--    version = "1.1.6";
--    name = "${pname}-${version}";
+-  python-slugify = buildPythonPackage rec {
+-    name = "python-slugify-${version}";
+-    version = "1.2.4";
 -
--    meta = {
--      description = "A small Python library to parse various kinds of time expressions";
--      homepage    = "https://github.com/wroberts/pytimeparse";
--      license     = licenses.mit;
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/python-slugify/${name}.tar.gz";
+-      sha256 = "097qllxys22kghcv2a5jcc1zdlr9zzqayvk6ywavsv8wgbgqb8sp";
+-    };
+-    doCheck = false;
+-    # (only) on python3 unittest loader (loadTestsFromModule) fails
+-
+-    propagatedBuildInputs = with self; [ unidecode regex ];
+-
+-    meta = with stdenv.lib; {
+-      homepage = https://github.com/un33k/python-slugify;
+-      description = "A Python Slugify application that handles Unicode";
+-      license = licenses.mit;
+-      platforms = platforms.all;
 -      maintainers = with maintainers; [ vrthra ];
 -    };
--
--    propagatedBuildInputs = with self; [ nose ];
--
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "0imbb68i5n5fm704gv47if1blpxd4f8g16qmp5ar07cavgh2mibl";
--    };
 -  };
-+  pytimeparse =  callPackage ../development/python-modules/pytimeparse { };
++  python-slugify = callPackage ../development/python-modules/python-slugify { };
  
-   PyWebDAV = callPackage ../development/python-modules/pywebdav { };
- 
+   awesome-slugify = buildPythonPackage rec {
+     name = "awesome-slugify-${version}";
