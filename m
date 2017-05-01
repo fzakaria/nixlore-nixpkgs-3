@@ -1,77 +1,76 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] agate-excel: refactor
-Date: Mon, 01 May 2017 19:18:31 +0000
-Message-ID: <25404.patch.4365d634c8ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] agate-sql: refactor
+Date: Mon, 01 May 2017 19:18:32 +0000
+Message-ID: <25404.patch.e13b240359d5@nixpkgs.nixlore.dev>
 In-Reply-To: <25404@nixpkgs.nixlore.dev>
 References: <25404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/4365d634c8ed6a37e898820cbc888194a96013e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/e13b240359d51af91400d6fb2c1c1ae720502926
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/agate-excel/default.nix    | 22 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +--------------
- 2 files changed, 23 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/agate-excel/default.nix
+ .../python-modules/agate-sql/default.nix      | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +---------------
+ 2 files changed, 22 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/agate-sql/default.nix
 
-diff --git a/pkgs/development/python-modules/agate-excel/default.nix b/pkgs/development/python-modules/agate-excel/default.nix
+diff --git a/pkgs/development/python-modules/agate-sql/default.nix b/pkgs/development/python-modules/agate-sql/default.nix
 new file mode 100644
-index 000000000000..cb0113c22b3d
+index 000000000000..0167b40ea43f
 --- /dev/null
-+++ b/pkgs/development/python-modules/agate-excel/default.nix
-@@ -0,0 +1,22 @@
-+{ stdenv, fetchPypi, buildPythonPackage, agate, openpyxl, xlrd }:
++++ b/pkgs/development/python-modules/agate-sql/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchPypi, buildPythonPackage, agate, sqlalchemy }:
 +
 +buildPythonPackage rec {
 +    name = "${pname}-${version}";
-+    pname = "agate-excel";
-+    version = "0.2.1";
++    pname = "agate-sql";
++    version = "0.5.2";
 +
 +    src = fetchPypi {
 +      inherit pname version;
-+      sha256 = "1d28s01a0a8n8rdrd78w88cqgl3lawzy38h9afwm0iks618i0qn7";
++      sha256 = "0qlfwql6fnbs0r1rj7nxv4n5scad53b8dlh4qv6gyklvdk3wwn14";
 +    };
 +
-+    propagatedBuildInputs = [ agate openpyxl xlrd ];
++    propagatedBuildInputs = [ agate sqlalchemy ];
 +
 +    meta = with stdenv.lib; {
-+      description = "Adds read support for excel files to agate";
-+      homepage    = "https://github.com/wireservice/agate-excel";
-+      license     = licenses.mit;
++      description = "Adds SQL read/write support to agate.";
++      homepage    = https://github.com/wireservice/agate-sql;
++      license     = with licenses; [ mit ];
 +      maintainers = with maintainers; [ vrthra ];
 +    };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 453073562827..1ff8f7d7d094 100644
+index 1ff8f7d7d094..aeee6b08eb78 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -120,23 +120,7 @@ in {
+@@ -122,23 +122,7 @@ in {
  
-   phonenumbers = callPackage ../development/python-modules/phonenumbers { };
+   agate-excel = callPackage ../development/python-modules/agate-excel { };
  
--  agate-excel = buildPythonPackage rec {
--    name = "agate-excel-0.2.1";
+-  agate-sql = buildPythonPackage rec {
+-    name = "agate-sql-0.5.2";
 -
 -    meta = {
--      description = "Adds read support for excel files to agate";
--      homepage    = "https://github.com/wireservice/agate-excel";
+-      description = "Adds SQL read/write support to agate.";
+-      homepage    = https://github.com/wireservice/agate-sql;
 -      license     = licenses.mit;
 -      maintainers = with maintainers; [ vrthra ];
 -    };
 -
--    propagatedBuildInputs = with self; [ agate openpyxl xlrd ];
+-    propagatedBuildInputs = with self; [ agate sqlalchemy ];
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/agate-excel/${name}.tar.gz";
--      sha256 = "1d28s01a0a8n8rdrd78w88cqgl3lawzy38h9afwm0iks618i0qn7";
+-      url = "mirror://pypi/a/agate-sql/${name}.tar.gz";
+-      sha256 = "0qlfwql6fnbs0r1rj7nxv4n5scad53b8dlh4qv6gyklvdk3wwn14";
 -    };
 -  };
-+  agate-excel = callPackage ../development/python-modules/agate-excel { };
++  agate-sql = callPackage ../development/python-modules/agate-sql { };
  
-   agate-sql = buildPythonPackage rec {
-     name = "agate-sql-0.5.2";
+   ansicolor = buildPythonPackage rec {
+     name = "ansicolor-${version}";
