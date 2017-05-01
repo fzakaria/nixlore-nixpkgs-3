@@ -1,15 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Gogs service password handling improvements
-Date: Mon, 01 May 2017 12:26:22 +0000
-Message-ID: <25116.merged.1493641582@nixpkgs.nixlore.dev>
-In-Reply-To: <25116@nixpkgs.nixlore.dev>
-References: <25116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubicle: init at 1.0.2
+Date: Mon, 01 May 2017 12:26:53 +0000
+Message-ID: <25117.merged.1493641613@nixpkgs.nixlore.dev>
+In-Reply-To: <25117@nixpkgs.nixlore.dev>
+References: <25117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25117
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 938fbf6873b66787373bc95512d943ba51c2c9b3.
+Merged into master as 49c419cf3eef64d4679a8503a5812e28e0ceb458.
