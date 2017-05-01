@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "thomastjeffery" <thomastjeffery@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qt 5.7 / qt-installer-framework: Init at 2.0.3
-Date: Mon, 01 May 2017 20:33:05 +0000
-Message-ID: <23620.c298424796@nixpkgs.nixlore.dev>
-In-Reply-To: <23620@nixpkgs.nixlore.dev>
-References: <23620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 0.35.0 -> 0.39.0
+Date: Mon, 01 May 2017 22:44:46 +0000
+Message-ID: <23725.closed.1493678686@nixpkgs.nixlore.dev>
+In-Reply-To: <23725@nixpkgs.nixlore.dev>
+References: <23725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23620#issuecomment-298424796
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23725
+X-GitHub-Login: thomastjeffery
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spacefrogg any ideas how to test this?
+Closed without merging.
