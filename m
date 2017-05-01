@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.zsh.syntax-highlighting: support custom highlighting patterns
-Date: Mon, 01 May 2017 18:59:28 +0000
-Message-ID: <25323.c298403018@nixpkgs.nixlore.dev>
-In-Reply-To: <25323@nixpkgs.nixlore.dev>
-References: <25323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swift: 3.1 -> 3.1.1
+Date: Mon, 01 May 2017 18:59:47 +0000
+Message-ID: <25088.c298403093@nixpkgs.nixlore.dev>
+In-Reply-To: <25088@nixpkgs.nixlore.dev>
+References: <25088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25323#issuecomment-298403018
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25088#issuecomment-298403093
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 added example and did a fixup into the previous commit :-)
+Fixup in #25403
