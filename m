@@ -1,20 +1,35 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature Request - Wireless Regulatory Domain
-Date: Mon, 01 May 2017 08:06:57 +0000
-Message-ID: <25378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tomcat85: 8.5.11 -> 8.5.14
+Date: Mon, 01 May 2017 08:15:19 +0000
+Message-ID: <25379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25378
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25379
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just an idea for a NixOS module setting for setting the wireless regulatory domain. Usually set by doing `iw reg set AU`.
+###### Motivation for this change
 
-Note that this isn't always possible depending on the wireless driver and wireless card, some cards like Intel have some sort of managed mode or hardware lock that auto locks it to somewhere. My intel 7265D actually fixes it to "00-World", seemingly not able to detect where it is or allow it to be manually specified.
+security fix in Tomcat
 
-I do not know how this interacts with hostapd country_code specification.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25378
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25379
+base-commit: 4f7421331911799a39e0f77ffeb2d11acaeff292
