@@ -1,23 +1,35 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv3: Enable darwin build
-Date: Mon, 01 May 2017 12:31:05 +0000
-Message-ID: <25219.rc114120869@nixpkgs.nixlore.dev>
-In-Reply-To: <25219.rc113303477@nixpkgs.nixlore.dev>
-References: <25219@nixpkgs.nixlore.dev> <25219.rc113303477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] darwin: fix perl522 build
+Date: Mon, 01 May 2017 12:37:43 +0000
+Message-ID: <25384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25219#discussion_r114120869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25384
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-> @@ -147,6 +149,6 @@ stdenv.mkDerivation rec {
->      homepage = http://opencv.org/;
->      license = stdenv.lib.licenses.bsd3;
->      maintainers = with stdenv.lib.maintainers; [viric flosse mdaiter];
-> -    platforms = with stdenv.lib.platforms; linux;
-> +    platforms = with stdenv.lib.platforms; [ linux darwin ];
+###### Motivation for this change
 
-I feel like we should reach a consensus on inherit vs using the darwin attributeset directly. Neither of them has a clear advantage, but I would prefer one of these to be used more prominently throughout nixpkgs.
+I accidentally broke perl522 in 004ecac47b4, the patch doesn't apply for that version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25384
+base-commit: 69250aa4ee246b9657fdf8c48be2c55e7804ed88
