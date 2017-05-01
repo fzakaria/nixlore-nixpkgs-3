@@ -1,15 +1,17 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtags: link to libclang.dylib at absolute path on darwin
-Date: Mon, 01 May 2017 15:48:34 +0000
-Message-ID: <25309.c298358933@nixpkgs.nixlore.dev>
-In-Reply-To: <25309@nixpkgs.nixlore.dev>
-References: <25309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] albert: 0.10.2 -> 0.11.1
+Date: Mon, 01 May 2017 15:50:01 +0000
+Message-ID: <25083.c298359255@nixpkgs.nixlore.dev>
+In-Reply-To: <25083@nixpkgs.nixlore.dev>
+References: <25083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25309#issuecomment-298358933
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25083#issuecomment-298359255
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have any strong feelings regarding fixing it here or there. This is where it bit me, but changing the clang derivation is fine by me. I have another PR open to add something to `llvmPackages`, but I don't think that PR will force much of a rebuild. Changing libclang.dylib would do so, afaics, so we could postpone that until something else comes up to bundle them together... though I don't know how we'd avoid losing track of wanting to make this change.
+I don't _like_ how I fixed this, but should work…
+
+Now in master; does it work OK and should this PR be closed?
