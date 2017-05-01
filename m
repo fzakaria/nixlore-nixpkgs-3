@@ -1,24 +1,22 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcml: init -> 0.9.5
-Date: Mon, 01 May 2017 17:01:36 +0000
-Message-ID: <25395.rc114155414@nixpkgs.nixlore.dev>
-In-Reply-To: <25395.rc114146688@nixpkgs.nixlore.dev>
-References: <25395@nixpkgs.nixlore.dev> <25395.rc114146688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagej: init at 150
+Date: Mon, 01 May 2017 17:03:34 +0000
+Message-ID: <25249.rc114155751@nixpkgs.nixlore.dev>
+In-Reply-To: <25249.rc114149969@nixpkgs.nixlore.dev>
+References: <25249@nixpkgs.nixlore.dev> <25249.rc114149969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25395#discussion_r114155414
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25249#discussion_r114155751
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/srcml/default.nix b/pkgs/applications/version-management/srcml/default.nix
-> @@ -0,0 +1,33 @@
-> +{ stdenv, fetchurl, cmake, libxml2, libxslt, boost, libarchive, python, antlr }:
-> +
-> +with stdenv.lib;
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "srcml";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -14197,6 +14197,8 @@ with pkgs;
+>      inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) PerlMagick;
+>    };
+>  
+> +  imagej = callPackage ../applications/graphics/imagej { };
 
-Removed pname.
+Even worse, the actual package will not have `meta` attached to it.
