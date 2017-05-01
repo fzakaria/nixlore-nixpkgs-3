@@ -1,39 +1,43 @@
 From: "Armijn Hemel" <armijn@tjaldur.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] json-c: 0.12 -> 0.12.1
-Date: Mon, 01 May 2017 14:24:17 +0000
-Message-ID: <25392.patch.ab55c0c2c229@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] remove no longer needed patch
+Date: Mon, 01 May 2017 14:24:18 +0000
+Message-ID: <25392.patch.6d57c280c6ff@nixpkgs.nixlore.dev>
 In-Reply-To: <25392@nixpkgs.nixlore.dev>
 References: <25392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25392/commits/ab55c0c2c229c10ddb110b57d92b8663138d1d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25392/commits/6d57c280c6ffde27d7fed7c86d62446491ec8bcc
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/json-c/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../libraries/json-c/unused-variable.patch     | 18 ------------------
+ 1 file changed, 18 deletions(-)
+ delete mode 100644 pkgs/development/libraries/json-c/unused-variable.patch
 
-diff --git a/pkgs/development/libraries/json-c/default.nix b/pkgs/development/libraries/json-c/default.nix
-index da12b732d00a..b8c72d9669e0 100644
---- a/pkgs/development/libraries/json-c/default.nix
-+++ b/pkgs/development/libraries/json-c/default.nix
-@@ -1,14 +1,12 @@
- { stdenv, fetchurl, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  name = "json-c-0.12";
-+  name = "json-c-0.12.1";
-   src = fetchurl {
-     url    = "https://s3.amazonaws.com/json-c_releases/releases/${name}-nodoc.tar.gz";
--    sha256 = "0dgvjjyb9xva63l6sy70sdch2w4ryvacdmfd3fg2f2v13lqx5mkg";
-+    sha256 = "148jkvpnxmg1fwwigp0nq9qbd5vzpnmgiw3y34w7k6fymalpsqas";
-   };
- 
--  patches = [ ./unused-variable.patch ];
--
-   outputs = [ "out" "dev" ];
- 
-   nativeBuildInputs = [ autoreconfHook ]; # won't configure without it, no idea why
+diff --git a/pkgs/development/libraries/json-c/unused-variable.patch b/pkgs/development/libraries/json-c/unused-variable.patch
+deleted file mode 100644
+index 1726234c526d..000000000000
+--- a/pkgs/development/libraries/json-c/unused-variable.patch
++++ /dev/null
+@@ -1,18 +0,0 @@
+-See https://groups.google.com/forum/#!topic/json-c/TYodemkG338
+-diff --git a/json_tokener.c b/json_tokener.c
+-index 19de8ef..32bc8af 100644
+---- a/json_tokener.c
+-+++ b/json_tokener.c
+-@@ -352,12 +352,10 @@ struct json_object* json_tokener_parse_ex(struct json_tokener *tok,
+- 
+-     case json_tokener_state_inf: /* aka starts with 'i' */
+-       {
+--	int size;
+- 	int size_inf;
+- 	int is_negative = 0;
+- 
+- 	printbuf_memappend_fast(tok->pb, &c, 1);
+--	size = json_min(tok->st_pos+1, json_null_str_len);
+- 	size_inf = json_min(tok->st_pos+1, json_inf_str_len);
+- 	char *infbuf = tok->pb->buf;
+- 	if (*infbuf == '-')
