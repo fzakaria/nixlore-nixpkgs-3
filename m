@@ -1,47 +1,43 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rage: wrap libcurl.so in LD_LIBRARY_PATH
-Date: Mon, 01 May 2017 21:49:07 +0000
-Message-ID: <25412.patch.30e086d3494a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] econnman: wrap libcurl.so in LD_LIBRARY_PATH
+Date: Mon, 01 May 2017 21:49:08 +0000
+Message-ID: <25412.patch.37452080840c@nixpkgs.nixlore.dev>
 In-Reply-To: <25412@nixpkgs.nixlore.dev>
 References: <25412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25412/commits/30e086d3494a22f59fd793d823dece7b6ffbe693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25412/commits/37452080840cbc94c078210c3784424c90feb645
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/enlightenment/rage.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/desktops/enlightenment/econnman.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/enlightenment/rage.nix b/pkgs/desktops/enlightenment/rage.nix
-index a92221050580..4d102b31e3b9 100644
---- a/pkgs/desktops/enlightenment/rage.nix
-+++ b/pkgs/desktops/enlightenment/rage.nix
+diff --git a/pkgs/desktops/enlightenment/econnman.nix b/pkgs/desktops/enlightenment/econnman.nix
+index 60e63dc68ed9..7739e2bd09ec 100644
+--- a/pkgs/desktops/enlightenment/econnman.nix
++++ b/pkgs/desktops/enlightenment/econnman.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, efl, gst_all_1, wrapGAppsHook }:
-+{ stdenv, fetchurl, pkgconfig, efl, gst_all_1, curl, wrapGAppsHook }:
+-{ stdenv, fetchurl, pkgconfig, efl, python2Packages, dbus, makeWrapper }:
++{ stdenv, fetchurl, pkgconfig, efl, python2Packages, dbus, curl, makeWrapper }:
  
  stdenv.mkDerivation rec {
-   name = "rage-${version}";
-@@ -21,6 +21,7 @@ stdenv.mkDerivation rec {
-     gst_all_1.gst-plugins-good
-     gst_all_1.gst-plugins-bad
-     gst_all_1.gst-libav
-+    curl
-  ];
+   name = "econnman-${version}";
+@@ -11,12 +11,13 @@ stdenv.mkDerivation rec {
  
-   NIX_CFLAGS_COMPILE = [
-@@ -38,6 +39,10 @@ stdenv.mkDerivation rec {
-     "-I${efl}/include/ethumb-client-1"
-   ];
+   nativeBuildInputs = [ makeWrapper pkgconfig python2Packages.wrapPython ];
  
-+  postInstall = ''
-+    wrapProgram $out/bin/rage --prefix LD_LIBRARY_PATH : ${curl.out}/lib
-+  '';
-+
+-  buildInputs = [ efl python2Packages.python dbus ];
++  buildInputs = [ efl python2Packages.python dbus curl ];
+ 
+   pythonPath = [ python2Packages.pythonefl python2Packages.dbus-python ];
+ 
+   postInstall = ''
+     wrapPythonPrograms
++    wrapProgram $out/bin/econnman-bin --prefix LD_LIBRARY_PATH : ${curl.out}/lib
+   '';
+ 
    meta = {
-     description = "Video + Audio player along the lines of mplayer";
-     homepage = http://enlightenment.org/;
