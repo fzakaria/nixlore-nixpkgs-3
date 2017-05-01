@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshift: 1.3.2 -> 1.5.0
-Date: Mon, 01 May 2017 14:45:40 +0000
-Message-ID: <25369.rc114133615@nixpkgs.nixlore.dev>
-In-Reply-To: <25369.rc114130138@nixpkgs.nixlore.dev>
-References: <25369@nixpkgs.nixlore.dev> <25369.rc114130138@nixpkgs.nixlore.dev>
+Subject: Re: beamPackages.hackney doesn't build
+Date: Mon, 01 May 2017 14:50:08 +0000
+Message-ID: <25363.c298347065@nixpkgs.nixlore.dev>
+In-Reply-To: <25363@nixpkgs.nixlore.dev>
+References: <25363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25369#discussion_r114133615
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25363#issuecomment-298347065
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/openshift/default.nix b/pkgs/applications/networking/cluster/openshift/default.nix
-> @@ -15,10 +15,10 @@ stdenv.mkDerivation rec {
-> [...]
->      repo = "origin";
->      rev = "v${version}";
-> -    sha256 = "0zw8zb9c6icigcq6y47ppnjnqyghk2kril07bapbddvgnvbbfp6m";
-> +    sha256 = "0qvyxcyca3888nkgvyvqcmybm95ncwxb3zvrzbg2gz8kx6g6350v";
->    };
->  
-> -  buildInputs = [ go which ];
-> +  buildInputs = [ go which removeReferencesTo makeWrapper ];
+Yes, deps built with `buildMix` seem to include the metadata whereas those built with `buildRebar3` do not. I'm not terribly familiar with either myself, so I don't know if rebar3 can produce the same metadata that Mix does or not.
 
-this should not be an issue if buildPhase is overriden.
+How do I add smoke tests to Hydra to catch failing builds like this? Is that advisable?
+
+Thanks for having a look.
