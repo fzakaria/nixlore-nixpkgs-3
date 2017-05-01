@@ -1,29 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imagej: init at 150
-Date: Mon, 01 May 2017 20:46:37 +0000
-Message-ID: <25249.rc114198093@nixpkgs.nixlore.dev>
-In-Reply-To: <25249.rc114149969@nixpkgs.nixlore.dev>
-References: <25249@nixpkgs.nixlore.dev> <25249.rc114149969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gimp: fix all plugins build
+Date: Mon, 01 May 2017 20:47:36 +0000
+Message-ID: <25393.rc114198275@nixpkgs.nixlore.dev>
+In-Reply-To: <25393.rc114150267@nixpkgs.nixlore.dev>
+References: <25393@nixpkgs.nixlore.dev> <25393.rc114150267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25249#discussion_r114198093
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25393#discussion_r114198275
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -14197,6 +14197,8 @@ with pkgs;
->      inherit (perlPackages.override { pkgs = pkgs // { imagemagick = imagemagickBig;}; }) PerlMagick;
->    };
->  
-> +  imagej = callPackage ../applications/graphics/imagej { };
+> diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+> @@ -125,10 +127,11 @@ rec {
+> [...]
+> -    buildInputs = [ gimp pkgs.fftw pkgs.autoreconfHook pkgs.pkgconfig pkgs.gtk2
+> -      pkgs.intltool
+> -    ]
+> -      ++ gimp.nativeBuildInputs;
+> +    buildInputs = with pkgs; [ 
+> +      fftw 
+> +      autoreconfHook
+> +      intltool
 
-the following is usually preferred:
-
-```
-inherit (callPackage ../applications/graphics/imagej { }) imagej150;
-imagej = imagej150;
-```
-
-Also I find using sets with a single element premature optimization.
+intltool is enough common for most plugins, should it be default?
