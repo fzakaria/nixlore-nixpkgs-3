@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "jflanglois" <jflanglois@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crashplan: 4.8.0 -> 4.8.2
-Date: Mon, 01 May 2017 00:47:03 +0000
-Message-ID: <25373.c298268414@nixpkgs.nixlore.dev>
-In-Reply-To: <25373@nixpkgs.nixlore.dev>
-References: <25373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio: 2.2.3.0 -> 2.3.1.0
+Date: Mon, 01 May 2017 02:20:44 +0000
+Message-ID: <25374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25373#issuecomment-298268414
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25374
+X-GitHub-Login: jflanglois
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jerith666, thanks for your PR! By analyzing the history of the files in this pull request, we identified @sztupi and @domenkozar to be potential reviewers.
+###### Update to latest Android Studio
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25374
+base-commit: 01ba1a40d3a6f1ce72341215b3b2a636455c913a
