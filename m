@@ -1,36 +1,64 @@
 From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] beautifulsoup4: 4.5.1 -> 4.5.3
-Date: Mon, 01 May 2017 19:39:20 +0000
-Message-ID: <25407.patch.146f8af47cfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] toot: init at 0.8.0
+Date: Mon, 01 May 2017 19:39:21 +0000
+Message-ID: <25407.patch.66c21e72e025@nixpkgs.nixlore.dev>
 In-Reply-To: <25407@nixpkgs.nixlore.dev>
 References: <25407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25407/commits/146f8af47cfb5b77b6a8e8e04776e658e000e8ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25407/commits/66c21e72e025ed6bb31104c5067cb355eb6edc9b
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/toot/default.nix | 25 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/misc/toot/default.nix
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ab8879d1c8b..6599218beaf8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2175,11 +2175,11 @@ in {
-   });
+diff --git a/pkgs/applications/misc/toot/default.nix b/pkgs/applications/misc/toot/default.nix
+new file mode 100644
+index 000000000000..5a3be423cd2f
+--- /dev/null
++++ b/pkgs/applications/misc/toot/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, pythonPackages }:
++
++pythonPackages.buildPythonApplication rec {
++  version = "0.8.0";
++  name    = "toot-${version}";
++
++  src = fetchFromGitHub {
++    owner  = "ihabunek";
++    repo   = "toot";
++    rev    = "${version}";
++    sha256 = "1y1jz4f53njq94zab0icf7jhd4jp10ywm508l4lw6spb69wr7rdy";
++  };
++
++  propagatedBuildInputs = with pythonPackages;
++    [ requests2 beautifulsoup4 future ];
++
++  meta = with stdenv.lib; {
++    description = "Mastodon CLI interface";
++    homepage    = "https://github.com/ihabunek/toot";
++    license     = licenses.mit;
++    maintainers = [ maintainers.matthiasbeyer ];
++  };
++
++}
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 582fdc35d351..3a5ce795fb73 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15905,6 +15905,8 @@ with pkgs;
  
-   beautifulsoup4 = buildPythonPackage (rec {
--    name = "beautifulsoup4-4.5.1";
-+    name = "beautifulsoup4-4.5.3";
+   tortoisehg = callPackage ../applications/version-management/tortoisehg { };
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/b/beautifulsoup4/${name}.tar.gz";
--      sha256 = "1qgmhw65ncsgccjhslgkkszif47q6gvxwqv4mim17agxd81p951w";
-+      sha256 = "0glaw1vyxnbp03fni7h5496n6iib0n5iim4gax1n0ngscs9s075j";
-     };
++  toot = callPackage ../applications/misc/toot { };
++
+   toxic = callPackage ../applications/networking/instant-messengers/toxic { };
  
-     buildInputs = [ self.nose ];
+   transcode = callPackage ../applications/audio/transcode { };
