@@ -1,21 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-generic: add meta attribute checking
-Date: Mon, 01 May 2017 15:47:21 +0000
-Message-ID: <25304.c298358688@nixpkgs.nixlore.dev>
-In-Reply-To: <25304@nixpkgs.nixlore.dev>
-References: <25304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtags: link to libclang.dylib at absolute path on darwin
+Date: Mon, 01 May 2017 15:48:34 +0000
+Message-ID: <25309.c298358933@nixpkgs.nixlore.dev>
+In-Reply-To: <25309@nixpkgs.nixlore.dev>
+References: <25309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298358688
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25309#issuecomment-298358933
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin speed of evaluation is something visible via `nix-env -qa`; and also `nix-env -i` which shouldn't be used ever but oh well…
-
-If you want a quick measurement, try measuring `test-eval-release.sh`, I think it should be a close proxy.
-
-By the way, maybe the check should be done inside the tarball build, like the warning checks? Tarball failures block the channel, so they do get noticed…
-
-(I did have to do some fixes because of this check being introduced, and I do like this check in general)
+I don't have any strong feelings regarding fixing it here or there. This is where it bit me, but changing the clang derivation is fine by me. I have another PR open to add something to `llvmPackages`, but I don't think that PR will force much of a rebuild. Changing libclang.dylib would do so, afaics, so we could postpone that until something else comes up to bundle them together... though I don't know how we'd avoid losing track of wanting to make this change.
