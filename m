@@ -1,72 +1,78 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/20] dbfread: refactor
-Date: Mon, 01 May 2017 19:18:34 +0000
-Message-ID: <25404.patch.2b56afea4d29@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/20] pytimeparse: refactor
+Date: Mon, 01 May 2017 19:18:35 +0000
+Message-ID: <25404.patch.0ef0a4ab5e56@nixpkgs.nixlore.dev>
 In-Reply-To: <25404@nixpkgs.nixlore.dev>
 References: <25404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/2b56afea4d295a4d055ed4d5418790da5885376f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/0ef0a4ab5e56c797bc7fe47699b6910f217b1bf7
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dbfread/default.nix        | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 16 +---------------
- 2 files changed, 20 insertions(+), 15 deletions(-)
- create mode 100644 pkgs/development/python-modules/dbfread/default.nix
+ .../python-modules/pytimeparse/default.nix    | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------------
+ 2 files changed, 22 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytimeparse/default.nix
 
-diff --git a/pkgs/development/python-modules/dbfread/default.nix b/pkgs/development/python-modules/dbfread/default.nix
+diff --git a/pkgs/development/python-modules/pytimeparse/default.nix b/pkgs/development/python-modules/pytimeparse/default.nix
 new file mode 100644
-index 000000000000..6bbc4775605b
+index 000000000000..ce5ff0586649
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbfread/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, fetchPypi, buildPythonPackage }:
++++ b/pkgs/development/python-modules/pytimeparse/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, fetchPypi, buildPythonPackage, nose }:
 +
 +buildPythonPackage rec {
++    pname = "pytimeparse";
++    version = "1.1.6";
 +    name = "${pname}-${version}";
-+    pname = "dbfread";
-+    version = "2.0.5";
 +
 +    src = fetchPypi {
 +      inherit pname version;
-+      sha256 = "0r5axq9ax0czyapm7b69krcv22r1nyb4vci7c5x8mx8pq1axim93";
++      sha256 = "0imbb68i5n5fm704gv47if1blpxd4f8g16qmp5ar07cavgh2mibl";
 +    };
 +
++    propagatedBuildInputs = [ nose ];
++
 +    meta = with stdenv.lib; {
-+      description = "Read DBF Files with Python";
-+      homepage    = http://dbfread.readthedocs.org/;
-+      license     = with licenses; [ mit ];
++      description = "A small Python library to parse various kinds of time expressions";
++      homepage    = "https://github.com/wroberts/pytimeparse";
++      license     = licenses.mit;
 +      maintainers = with maintainers; [ vrthra ];
 +    };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5d05ea6ef445..03958bc9d7f2 100644
+index 03958bc9d7f2..6f46ee91d639 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -159,21 +159,7 @@ in {
+@@ -318,25 +318,7 @@ in {
  
-   dbf = callPackage ../development/python-modules/dbf { };
+   python-stdnum = callPackage ../development/python-modules/python-stdnum { };
  
--  dbfread = buildPythonPackage rec {
--    name = "dbfread-2.0.5";
+-  pytimeparse = buildPythonPackage rec {
+-    pname = "pytimeparse";
+-    version = "1.1.6";
+-    name = "${pname}-${version}";
 -
 -    meta = {
--      description = "Read DBF Files with Python";
--      homepage    = "http://dbfread.readthedocs.org/";
+-      description = "A small Python library to parse various kinds of time expressions";
+-      homepage    = "https://github.com/wroberts/pytimeparse";
 -      license     = licenses.mit;
 -      maintainers = with maintainers; [ vrthra ];
 -    };
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/dbfread/${name}.tar.gz";
--      sha256 = "0r5axq9ax0czyapm7b69krcv22r1nyb4vci7c5x8mx8pq1axim93";
+-    propagatedBuildInputs = with self; [ nose ];
+-
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "0imbb68i5n5fm704gv47if1blpxd4f8g16qmp5ar07cavgh2mibl";
 -    };
 -  };
-+  dbfread = callPackage ../development/python-modules/dbfread { };
++  pytimeparse =  callPackage ../development/python-modules/pytimeparse { };
  
-   dkimpy = callPackage ../development/python-modules/dkimpy { };
+   PyWebDAV = callPackage ../development/python-modules/pywebdav { };
  
