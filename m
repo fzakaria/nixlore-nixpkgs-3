@@ -1,27 +1,70 @@
-From: "sargon" <sargon@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nullmailer + service: init at 2.0
-Date: Mon, 01 May 2017 23:46:53 +0000
-Message-ID: <25381.rc114225281@nixpkgs.nixlore.dev>
-In-Reply-To: <25381.rc114119882@nixpkgs.nixlore.dev>
-References: <25381@nixpkgs.nixlore.dev> <25381.rc114119882@nixpkgs.nixlore.dev>
+Subject: darwin: python: pandas 0.19.2 failing tests
+Date: Mon, 01 May 2017 23:59:42 +0000
+Message-ID: <25417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25381#discussion_r114225281
-X-GitHub-Login: sargon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25417
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mail/nullmailer/default.nix b/pkgs/servers/mail/nullmailer/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  # for hardcoded absolute references to its own binary farm, e.g. sendmail binary is
-> +  # calling nullmailer-inject binary. Since we can't configure inside the store of
-> +  # the derivation we need both directories in the root, but don't want to put them there
-> +  # during install, hence we have to fix mumbling inside the install directory.
-> +  # This is kind of a hack, but the only way I know of, yet.
-> +  postInstall = ''
-> +    rm -rf $out/var/ $out/etc/
-> +    mv $out/$out/* $out/
+## Issue description
 
-Done.
+`pandas` fails to install because tests fail. The failing test is the clipboard test that is meant to be disabled on darwin through [this section](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pandas/default.nix#L66). This is not actually disabling the test but rather forcing it to fail, but this can be fixed with a small change.
+```diff
+@@ -77,7 +77,7 @@ in buildPythonPackage rec {
+     # The flag `-w` provides the initial directory to search for tests.
+     # The flag `-A 'not network'` will disable tests that use internet.
+     nosetests -w $out/${python.sitePackages}/pandas --no-path-adjustment -A 'not slow and not network' --stop \
+-      --verbosity=3
++      --verbosity=3 --exclude test_clipboard
+      runHook postCheck
+   '';
+```
+*Then* we reach a different failing test: `integer_arithmetic`
+```
+test_integer_arithmetic (pandas.tests.test_expressions.TestExpressions) ... FAIL
+
+======================================================================
+FAIL: test_integer_arithmetic (pandas.tests.test_expressions.TestExpressions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/nix/store/c9ixmgqvqwk3iw4sq241ivgidxywbhcg-python2.7-pandas-0.19.2/lib/python2.7/site-packages/pandas/tests/test_expressions.py", line 107, in test_integer_arithmetic
+    assert_frame_equal)
+  File "/nix/store/c9ixmgqvqwk3iw4sq241ivgidxywbhcg-python2.7-pandas-0.19.2/lib/python2.7/site-packages/pandas/tests/test_expressions.py", line 100, in run_arithmetic_test
+    assert_func(expected, result)
+  File "/nix/store/c9ixmgqvqwk3iw4sq241ivgidxywbhcg-python2.7-pandas-0.19.2/lib/python2.7/site-packages/pandas/util/testing.py", line 1313, in assert_frame_equal
+    obj='DataFrame.iloc[:, {0}]'.format(i))
+  File "/nix/store/c9ixmgqvqwk3iw4sq241ivgidxywbhcg-python2.7-pandas-0.19.2/lib/python2.7/site-packages/pandas/util/testing.py", line 1181, in assert_series_equal
+    obj='{0}'.format(obj))
+  File "pandas/src/testing.pyx", line 59, in pandas._testing.assert_almost_equal (pandas/src/testing.c:3783)
+  File "pandas/src/testing.pyx", line 173, in pandas._testing.assert_almost_equal (pandas/src/testing.c:2987)
+  File "/nix/store/c9ixmgqvqwk3iw4sq241ivgidxywbhcg-python2.7-pandas-0.19.2/lib/python2.7/site-packages/pandas/util/testing.py", line 1018, in raise_assert_detail
+    raise AssertionError(msg)
+AssertionError: DataFrame.iloc[:, 0] are different
+
+DataFrame.iloc[:, 0] values are different (85.65143 %)
+[left]:  [-9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 4, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 437893890380859392, 27, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 46656, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 10000000000, -9223372036854775808, 302875106592253, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 3125, -9223372036854775808, 285311670611, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 16777216, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 823543, -9223372036854775808, -9223372036854775808, -9223372036854775808, 387420489, -9223372036854775808, -9223372036854775808, -9223372036854775808, 387420489, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, 823543, -9223372036854775808, -9223372036854775808, 46656, 437893890380859392, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, -9223372036854775808, ...]
+[right]: [9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 4, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 437893890380859392, 27, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 46656, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 10000000000, 9223372036854775807, 302875106592253, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 3125, 9223372036854775807, 285311670611, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 16777216, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 823543, 9223372036854775807, 9223372036854775807, 9223372036854775807, 387420489, 9223372036854775807, 9223372036854775807, 9223372036854775807, 387420489, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 823543, 9223372036854775807, 9223372036854775807, 46656, 437893890380859392, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, 9223372036854775807, ...]
+
+----------------------------------------------------------------------
+Ran 7286 tests in 339.589s
+
+FAILED (SKIP=233, failures=1)
+```
+I'm not sure if this is darwin specific, nixpkgs specific, or a known bug in `pandas`.
+
+### Steps to reproduce
+```shell
+$ nix-build "<nixpkgs>" -A pythonPackages.pandas
+```
+## Technical details
+
+* System: OSX Sierra 10.12.4 (16E195)
+* Nix version: 1.11.6
+* Nixpkgs version: 17.03.1052.aa0383397a
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25417
