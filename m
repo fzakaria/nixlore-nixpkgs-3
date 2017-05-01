@@ -1,13 +1,13 @@
-From: "sargon" <sargon@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nullmailer + service: init at 2.0
-Date: Mon, 01 May 2017 20:27:56 +0000
-Message-ID: <25381.rc114194619@nixpkgs.nixlore.dev>
+Date: Mon, 01 May 2017 20:29:54 +0000
+Message-ID: <25381.rc114195021@nixpkgs.nixlore.dev>
 In-Reply-To: <25381.rc114119882@nixpkgs.nixlore.dev>
 References: <25381@nixpkgs.nixlore.dev> <25381.rc114119882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25381#discussion_r114194619
-X-GitHub-Login: sargon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25381#discussion_r114195021
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm -rf $out/var/ $out/etc/
 > +    mv $out/$out/* $out/
 
-I am not sure what you want to say. $out/$out is not empty at all and the movement is necessary, because of the (broken?) build system of nullmailer. But the comment above should cover that.
+after moving out all files from $out/$out, you can delete the remaining empty directory.
