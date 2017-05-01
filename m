@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-generic: add meta attribute checking
-Date: Mon, 01 May 2017 16:35:33 +0000
-Message-ID: <25304.c298368977@nixpkgs.nixlore.dev>
-In-Reply-To: <25304@nixpkgs.nixlore.dev>
-References: <25304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] albert: 0.10.2 -> 0.11.1
+Date: Mon, 01 May 2017 16:36:12 +0000
+Message-ID: <25083.c298369113@nixpkgs.nixlore.dev>
+In-Reply-To: <25083@nixpkgs.nixlore.dev>
+References: <25083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298368977
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25083#issuecomment-298369113
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin @edolstra and what about environment-variable-controlled middle ground?
+It works for me. Thanks.
