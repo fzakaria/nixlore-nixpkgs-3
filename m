@@ -1,35 +1,32 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "Leon Isenberg" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell: haskell-src-exts-simple: Remove configuration
-Date: Mon, 01 May 2017 17:10:34 +0000
-Message-ID: <25400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell: haskell-src-exts-simple: Remove configuration
+Date: Mon, 01 May 2017 17:10:35 +0000
+Message-ID: <25400.patch.299fdf7441ca@nixpkgs.nixlore.dev>
+In-Reply-To: <25400@nixpkgs.nixlore.dev>
+References: <25400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25400/commits/299fdf7441ca2d92d8f083c03ebb902d8817b0e5
 X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I don't think it needs that version (anymore?). According to hackage it is ok with `(>=1.18 && <1.20)`.
-Tested with `ghc7103` and `ghc802` package set.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25400
-base-commit: 63e3711ee53e9a14e41fe301da057d83ed7d5851
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 14619415348a..49871dc7d7ed 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -686,9 +686,6 @@ self: super: {
+   # The latest Hoogle needs versions not yet in LTS Haskell 7.x.
+   hoogle = super.hoogle.override { haskell-src-exts = self.haskell-src-exts_1_19_1; };
+ 
+-  # Needs new version.
+-  haskell-src-exts-simple = super.haskell-src-exts-simple.override { haskell-src-exts = self.haskell-src-exts_1_19_1; };
+-
+   # https://github.com/Philonous/hs-stun/pull/1
+   # Remove if a version > 0.1.0.1 ever gets released.
+   stunclient = overrideCabal super.stunclient (drv: {
