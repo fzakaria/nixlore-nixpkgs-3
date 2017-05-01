@@ -1,37 +1,38 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "uwap" <me@uwap.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prosody: 0.9.10 -> 0.9.12 (#24269)
-Date: Mon, 01 May 2017 15:00:25 +0000
-Message-ID: <25394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prosody: 0.9.10 -> 0.9.12 (#24269)
+Date: Mon, 01 May 2017 15:00:26 +0000
+Message-ID: <25394.patch.bf56f5d61938@nixpkgs.nixlore.dev>
+In-Reply-To: <25394@nixpkgs.nixlore.dev>
+References: <25394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25394/commits/bf56f5d619380d3c335dd4ddf505b63942f8a4e8
 X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit a616f4ec9b7bccc04f78e10c685346170ae56a8f)
-
-###### Motivation for this change
-
-See #24269; it turns out that all that was needed to make luasec work again was to upgrade prosody.  Since 0.9.10 is broken (as least with TLS on a new version of luasec), it makes sense to me to upgrade stable to a working version.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/xmpp/prosody/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25394
-base-commit: 75690abf3c60fafc9a36260d7edf318cf5e657dd
+diff --git a/pkgs/servers/xmpp/prosody/default.nix b/pkgs/servers/xmpp/prosody/default.nix
+index f32e6d684526..3285456a3485 100644
+--- a/pkgs/servers/xmpp/prosody/default.nix
++++ b/pkgs/servers/xmpp/prosody/default.nix
+@@ -19,12 +19,12 @@ let
+ in
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.9.10";
++  version = "0.9.12";
+   name = "prosody-${version}";
+ 
+   src = fetchurl {
+     url = "http://prosody.im/downloads/source/${name}.tar.gz";
+-    sha256 = "0bv6s5c0iizz015hh1lxlwlw1iwvisywajm2rcrbdfyrskzfwdj8";
++    sha256 = "139yxqpinajl32ryrybvilh54ddb1q6s0ajjhlcs4a0rnwia6n8s";
+   };
+ 
+   communityModules = fetchhg {
