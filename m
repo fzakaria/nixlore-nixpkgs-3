@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openal-soft: move cmake to nativeBuildInputs
-Date: Mon, 01 May 2017 22:20:09 +0000
-Message-ID: <25416.c298448085@nixpkgs.nixlore.dev>
-In-Reply-To: <25416@nixpkgs.nixlore.dev>
-References: <25416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nox: fix darwin build
+Date: Mon, 01 May 2017 22:25:07 +0000
+Message-ID: <25414.merged.1493677507@nixpkgs.nixlore.dev>
+In-Reply-To: <25414@nixpkgs.nixlore.dev>
+References: <25414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25416#issuecomment-298448085
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25414
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann, thanks for your PR! By analyzing the history of the files in this pull request, we identified @dezgeg, @matthewbauer and @ftrvxmtrx to be potential reviewers.
+Merged into master as 4099450beaf2e010973c5ad7cc0ea01f05fb5d04.
