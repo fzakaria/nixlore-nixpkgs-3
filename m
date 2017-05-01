@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blank screen after login
-Date: Mon, 01 May 2017 11:45:28 +0000
-Message-ID: <25377.c298322545@nixpkgs.nixlore.dev>
-In-Reply-To: <25377@nixpkgs.nixlore.dev>
-References: <25377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
+Date: Mon, 01 May 2017 11:46:53 +0000
+Message-ID: <25075.c298322655@nixpkgs.nixlore.dev>
+In-Reply-To: <25075@nixpkgs.nixlore.dev>
+References: <25075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25377#issuecomment-298322545
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-298322655
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which desktop manager and display manager are you using?
-Which graphics card has your pc? intel?
+Hm, in addition to GK107 I have a GM108, what would I need to do to test there?
