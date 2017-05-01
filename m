@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] longview service: don't write passwords to nix store
-Date: Mon, 01 May 2017 07:56:19 +0000
-Message-ID: <24366.c298301460@nixpkgs.nixlore.dev>
-In-Reply-To: <24366@nixpkgs.nixlore.dev>
-References: <24366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.18.1 -> 0.19
+Date: Mon, 01 May 2017 21:07:19 +0000
+Message-ID: <24238.c298432967@nixpkgs.nixlore.dev>
+In-Reply-To: <24238@nixpkgs.nixlore.dev>
+References: <24238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24366#issuecomment-298301460
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24238#issuecomment-298432967
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @basvandijk, @7c6f434c :evergreen_tree:
+We're already on 0.20.6 on master, not sure what happened here but this is obsolete nevertheless. Sorry.
