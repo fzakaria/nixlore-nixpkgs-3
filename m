@@ -1,23 +1,27 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "sargon" <sargon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux: Add 4.11
-Date: Mon, 01 May 2017 23:16:06 +0000
-Message-ID: <25415.rc114221641@nixpkgs.nixlore.dev>
-In-Reply-To: <25415.rc114218590@nixpkgs.nixlore.dev>
-References: <25415@nixpkgs.nixlore.dev> <25415.rc114218590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nullmailer + service: init at 2.0
+Date: Mon, 01 May 2017 23:46:53 +0000
+Message-ID: <25381.rc114225281@nixpkgs.nixlore.dev>
+In-Reply-To: <25381.rc114119882@nixpkgs.nixlore.dev>
+References: <25381@nixpkgs.nixlore.dev> <25381.rc114119882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25415#discussion_r114221641
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25381#discussion_r114225281
+X-GitHub-Login: sargon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11714,10 +11714,7 @@ with pkgs;
->      kernelPatches =
->        [ kernelPatches.bridge_stp_helper
->          kernelPatches.p9_fixes
-> -        # See pkgs/os-specific/linux/kernel/cpu-cgroup-v2-patches/README.md
-> -        # when adding a new linux version
+> diff --git a/pkgs/servers/mail/nullmailer/default.nix b/pkgs/servers/mail/nullmailer/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  # for hardcoded absolute references to its own binary farm, e.g. sendmail binary is
+> +  # calling nullmailer-inject binary. Since we can't configure inside the store of
+> +  # the derivation we need both directories in the root, but don't want to put them there
+> +  # during install, hence we have to fix mumbling inside the install directory.
+> +  # This is kind of a hack, but the only way I know of, yet.
+> +  postInstall = ''
+> +    rm -rf $out/var/ $out/etc/
+> +    mv $out/$out/* $out/
 
-I put it back on the most recent version
+Done.
