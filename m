@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atop: 2.2-3 -> 2.3.0
-Date: Mon, 01 May 2017 13:01:59 +0000
-Message-ID: <25386.c298330125@nixpkgs.nixlore.dev>
-In-Reply-To: <25386@nixpkgs.nixlore.dev>
-References: <25386@nixpkgs.nixlore.dev>
+Subject: Re: beamPackages.hackney doesn't build
+Date: Mon, 01 May 2017 13:11:17 +0000
+Message-ID: <25363.c298331200@nixpkgs.nixlore.dev>
+In-Reply-To: <25363@nixpkgs.nixlore.dev>
+References: <25363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25386#issuecomment-298330125
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25363#issuecomment-298331200
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@armijnhemel isn't Fedora 25 fresh enough to allow use of sandboxing? Or do you lack root there?
+Okay; added.
+
+Are you able to reproduce this?
