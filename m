@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luasec: Use old 0.6pre version for lua 5.1
-Date: Mon, 01 May 2017 14:23:43 +0000
-Message-ID: <25388.c298342046@nixpkgs.nixlore.dev>
-In-Reply-To: <25388@nixpkgs.nixlore.dev>
-References: <25388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] json-c: 0.12 -> 0.12.1
+Date: Mon, 01 May 2017 14:24:16 +0000
+Message-ID: <25392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25388#issuecomment-298342046
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25392
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, if downgrading luasec fixed the prosody problem(s), we could at least bring the older version separately to use with prosody.
+###### Motivation for this change
+
+new version, no longer needs patch
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25392
+base-commit: daf16b5679e4c371afe76e5ebe672fb68bb60dfe
