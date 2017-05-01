@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yoda: 1.6.5 -> 1.6.6, provide version with ROOT
-Date: Mon, 01 May 2017 16:27:27 +0000
-Message-ID: <24583.c298367217@nixpkgs.nixlore.dev>
-In-Reply-To: <24583@nixpkgs.nixlore.dev>
-References: <24583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Trytond dependencies updates
+Date: Mon, 01 May 2017 19:22:08 +0000
+Message-ID: <24827.c298408462@nixpkgs.nixlore.dev>
+In-Reply-To: <24827@nixpkgs.nixlore.dev>
+References: <24827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24583#issuecomment-298367217
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24827#issuecomment-298408462
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat In my tests I was creating a separate attribute to overcome the list problem. I believe that still didn't get a correct hash even after that.
+@7c6f434c I think we can just go ahead and merge. We can always revert.
