@@ -1,27 +1,15 @@
 From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add mpdscribble service
-Date: Mon, 01 May 2017 10:13:50 +0000
-Message-ID: <23660.rc114114295@nixpkgs.nixlore.dev>
-In-Reply-To: <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
-References: <23660@nixpkgs.nixlore.dev> <23660.patch.bcb04625a0e8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xserver: check that selected layout exists
+Date: Mon, 01 May 2017 10:17:00 +0000
+Message-ID: <23709.merged.1493633820@nixpkgs.nixlore.dev>
+In-Reply-To: <23709@nixpkgs.nixlore.dev>
+References: <23709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23660#discussion_r114114295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23709
 X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/mpdscribble.nix b/nixos/modules/services/misc/mpdscribble.nix
-> @@ -0,0 +1,288 @@
-> [...]
-> +  };
-> +
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf cfg.enable {
-> +      systemd.services.mpdscribble = {
-> +        after                   = [ "mpd.service", "network.target" ];
-
-This will probably just fail
+Merged into master as 98a36b284758146d69ad76eb4b2b88b5568512a1.
