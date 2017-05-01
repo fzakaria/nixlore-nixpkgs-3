@@ -1,17 +1,45 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Leon Isenberg" <ljli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-generic: add meta attribute checking
+Subject: [PATCH 1/1] haskell: set LD_LIBRARY_PATH in shellHook
 Date: Mon, 01 May 2017 16:53:37 +0000
-Message-ID: <25304.c298372774@nixpkgs.nixlore.dev>
-In-Reply-To: <25304@nixpkgs.nixlore.dev>
-References: <25304@nixpkgs.nixlore.dev>
+Message-ID: <25398.patch.e73e5c884f57@nixpkgs.nixlore.dev>
+In-Reply-To: <25398@nixpkgs.nixlore.dev>
+References: <25398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25304#issuecomment-298372774
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25398/commits/e73e5c884f5770110d99675db8495bb1535a6308
+X-GitHub-Login: ljli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would set an environment variable; and `nix-shell` is closer to `nix-build`; I actually would make `nix-env -i` invocations of the `nix-build` kind and only `-qa` lax.
+LD_LIBRARY_PATH is considered by GHCI.
+Previously e.g. `cabal repl` failed on packages with
+system library dependencies.
+---
+ pkgs/development/haskell-modules/generic-builder.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-There would be some slight difference in behaviour, true, but at least in case of success the hashes would be the same, so not that bad… I doubt we can go more confusing that the current `broken`/`override` interaction.
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index f7d16a89df86..f2b98e541e81 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -63,7 +63,8 @@ assert enableSplitObjs == null;
+ let
+ 
+   inherit (stdenv.lib) optional optionals optionalString versionOlder versionAtLeast
+-                       concatStringsSep enableFeature optionalAttrs toUpper;
++                       concatStringsSep enableFeature optionalAttrs toUpper
++                       filter makeLibraryPath;
+ 
+   isGhcjs = ghc.isGhcjs or false;
+   isHaLVM = ghc.isHaLVM or false;
+@@ -330,6 +331,9 @@ stdenv.mkDerivation ({
+         export NIX_${ghcCommandCaps}="${ghcEnv}/bin/${ghcCommand}"
+         export NIX_${ghcCommandCaps}PKG="${ghcEnv}/bin/${ghcCommand}-pkg"
+         export NIX_${ghcCommandCaps}_DOCDIR="${ghcEnv}/share/doc/ghc/html"
++        export LD_LIBRARY_PATH="''${LD_LIBRARY_PATH:+''${LD_LIBRARY_PATH}:}${
++          makeLibraryPath (filter (x: !isNull x) systemBuildInputs)
++        }"
+         ${if isHaLVM
+             then ''export NIX_${ghcCommandCaps}_LIBDIR="${ghcEnv}/lib/HaLVM-${ghc.version}"''
+             else ''export NIX_${ghcCommandCaps}_LIBDIR="${ghcEnv}/lib/${ghcCommand}-${ghc.version}"''}
