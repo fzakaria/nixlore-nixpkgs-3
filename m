@@ -1,84 +1,72 @@
 From: "Rahul Gopinath" <rahul@gopinath.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/20] dbf: refactor
-Date: Mon, 01 May 2017 19:18:33 +0000
-Message-ID: <25404.patch.b94706926b98@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/20] dbfread: refactor
+Date: Mon, 01 May 2017 19:18:34 +0000
+Message-ID: <25404.patch.2b56afea4d29@nixpkgs.nixlore.dev>
 In-Reply-To: <25404@nixpkgs.nixlore.dev>
 References: <25404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/b94706926b984001f257363ac8561bf614de0af3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25404/commits/2b56afea4d295a4d055ed4d5418790da5885376f
 X-GitHub-Login: vrthra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dbf/default.nix            | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +---------------
- 2 files changed, 26 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/dbf/default.nix
+ .../python-modules/dbfread/default.nix        | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 16 +---------------
+ 2 files changed, 20 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/python-modules/dbfread/default.nix
 
-diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
+diff --git a/pkgs/development/python-modules/dbfread/default.nix b/pkgs/development/python-modules/dbfread/default.nix
 new file mode 100644
-index 000000000000..2343ea2918b1
+index 000000000000..6bbc4775605b
 --- /dev/null
-+++ b/pkgs/development/python-modules/dbf/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchPypi, buildPythonPackage, aenum, isPy3k }:
++++ b/pkgs/development/python-modules/dbfread/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchPypi, buildPythonPackage }:
 +
 +buildPythonPackage rec {
-+    pname = "dbf";
-+    version = "0.96.8";
 +    name = "${pname}-${version}";
++    pname = "dbfread";
++    version = "2.0.5";
 +
 +    src = fetchPypi {
 +      inherit pname version;
-+      sha256 = "1z8n7s4cka6x9ybh4qpfhj51v2qrk38h2f06npizzhm0hmn6r3v1";
++      sha256 = "0r5axq9ax0czyapm7b69krcv22r1nyb4vci7c5x8mx8pq1axim93";
 +    };
 +
-+    propagatedBuildInputs = [ aenum ];
-+
-+    doCheck = !isPy3k;
-+    # tests are not yet ported.
-+    # https://groups.google.com/forum/#!topic/python-dbase/96rx2xmCG4w
-+
 +    meta = with stdenv.lib; {
-+      description = "Pure python package for reading/writing dBase, FoxPro, and Visual FoxPro .dbf files";
-+      homepage    = "https://pypi.python.org/pypi/dbf";
-+      license     = licenses.bsd2;
++      description = "Read DBF Files with Python";
++      homepage    = http://dbfread.readthedocs.org/;
++      license     = with licenses; [ mit ];
 +      maintainers = with maintainers; [ vrthra ];
 +    };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index aeee6b08eb78..5d05ea6ef445 100644
+index 5d05ea6ef445..03958bc9d7f2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -157,27 +157,7 @@ in {
+@@ -159,21 +159,7 @@ in {
  
-   bugseverywhere = callPackage ../applications/version-management/bugseverywhere {};
+   dbf = callPackage ../development/python-modules/dbf { };
  
--  dbf = buildPythonPackage rec {
--    name = "dbf-0.96.8";
--
--    propagatedBuildInputs = [ self.aenum ];
--
--    doCheck = false;
--    # (only) on python3 the unittest loader (loadTestsFromName(submodule)) fails
+-  dbfread = buildPythonPackage rec {
+-    name = "dbfread-2.0.5";
 -
 -    meta = {
--      description = "Pure python package for reading/writing dBase, FoxPro, and Visual FoxPro .dbf files";
--      homepage    = "https://pypi.python.org/pypi/dbf";
--      license     = licenses.bsd2;
+-      description = "Read DBF Files with Python";
+-      homepage    = "http://dbfread.readthedocs.org/";
+-      license     = licenses.mit;
 -      maintainers = with maintainers; [ vrthra ];
 -    };
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/dbf/${name}.tar.gz";
--      sha256 = "1z8n7s4cka6x9ybh4qpfhj51v2qrk38h2f06npizzhm0hmn6r3v1";
+-      url = "mirror://pypi/d/dbfread/${name}.tar.gz";
+-      sha256 = "0r5axq9ax0czyapm7b69krcv22r1nyb4vci7c5x8mx8pq1axim93";
 -    };
 -  };
--
-+  dbf = callPackage ../development/python-modules/dbf { };
++  dbfread = callPackage ../development/python-modules/dbfread { };
  
-   dbfread = buildPythonPackage rec {
-     name = "dbfread-2.0.5";
+   dkimpy = callPackage ../development/python-modules/dkimpy { };
+ 
