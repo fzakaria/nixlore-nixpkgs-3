@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "PierreR" <PierreR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: Define XCURSOR_PATH environment variable.
-Date: Sun, 30 Apr 2017 21:01:58 +0000
-Message-ID: <24005.merged.1493586118@nixpkgs.nixlore.dev>
-In-Reply-To: <24005@nixpkgs.nixlore.dev>
-References: <24005@nixpkgs.nixlore.dev>
+Subject: Re: XMonad extraPackages - value is a list while a set was expected,
+Date: Tue, 02 May 2017 08:48:30 +0000
+Message-ID: <23869.c298560947@nixpkgs.nixlore.dev>
+In-Reply-To: <23869@nixpkgs.nixlore.dev>
+References: <23869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24005
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23869#issuecomment-298560947
+X-GitHub-Login: PierreR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b31de49cfb122dd592c6cdc39fba93dacb22399.
+For info I am on `nixos 17.03 stable` and this is working fine for me:
+```
+  services.xserver.windowManager = {
+    xmonad.enable = true;
+    xmonad.extraPackages = hpkgs: [
+      hpkgs.taffybar
+      hpkgs.xmonad-contrib
+      hpkgs.xmonad-extras
+    ];
+    default = "xmonad";
+  };
+```
