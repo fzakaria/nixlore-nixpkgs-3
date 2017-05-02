@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdal: fix darwin build
-Date: Tue, 02 May 2017 20:23:29 +0000
-Message-ID: <25459.c298750066@nixpkgs.nixlore.dev>
-In-Reply-To: <25459@nixpkgs.nixlore.dev>
-References: <25459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix cross compilation of LLVM-3.9
+Date: Tue, 02 May 2017 20:24:41 +0000
+Message-ID: <25218.merged.1493756681@nixpkgs.nixlore.dev>
+In-Reply-To: <25218@nixpkgs.nixlore.dev>
+References: <25218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25459#issuecomment-298750066
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Hodapp87, @bzizou and @MarcWeber to be potential reviewers.
+Merged into staging as 7527355840b6398e63fa5104088a0c13da0ab33f.
