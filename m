@@ -1,17 +1,22 @@
-From: "ljli" <ljli@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell: set LD_LIBRARY_PATH in shellHook
-Date: Tue, 02 May 2017 17:43:55 +0000
-Message-ID: <25398.c298708362@nixpkgs.nixlore.dev>
-In-Reply-To: <25398@nixpkgs.nixlore.dev>
-References: <25398@nixpkgs.nixlore.dev>
+Subject: Impurity in haskell builds
+Date: Tue, 02 May 2017 18:18:50 +0000
+Message-ID: <25447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25398#issuecomment-298708362
-X-GitHub-Login: ljli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25447
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for having a look, you raise good points. It seems to be a happy coincidence that `cabal build` works at all with the default `cabal configure`, because `ld` knows about `NIX_LDFLAGS`. As you say the proper way is to call `cabal configure` with `--extra-lib-dirs`. We could expose `configureFlags` as an env var similar to the one the main derivation builds and document in the manual that one should call `cabal configure .. $configureFlags` before doing anything with cabal. Personally I'll continue using this, but I can see why we wouldn't want to do this by default.
-I've tested it and it appears that "--extra-lib-dirs" takes precedence over "LD_LIBRARY_PATH" for GHCi.
-I updated the PR to to use `systemBuildInputs`.
+Unfortunately I wasn't able to reproduce this, but I'm guessing it has something to do with parallel builds being on... One time when building `vector-algorithms` I got:
+
+> properties: internal error: evacuate: strange closure type 0
+>     (GHC version 8.0.2 for x86_64_unknown_linux)
+>     Please report this as a GHC bug:  http://www.haskell.org/ghc/reportabug
+
+but a subsequent build succeeded.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25447
