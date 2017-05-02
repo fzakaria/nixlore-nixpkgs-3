@@ -1,1066 +1,740 @@
 From: "Matej Cotman" <cotman.matej@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/25] kubernetes: update service
-Date: Tue, 02 May 2017 05:08:26 +0000
-Message-ID: <25426.patch.a5e6eee74438@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/25] kubernetes: add tests
+Date: Tue, 02 May 2017 05:08:27 +0000
+Message-ID: <25426.patch.eb954c830831@nixpkgs.nixlore.dev>
 In-Reply-To: <25426@nixpkgs.nixlore.dev>
 References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/a5e6eee744380a90c10a4f648e9c9a9a7870e4f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/eb954c830831878df5b9f9984f4cb8bed95dacc7
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |    2 +-
- nixos/modules/services/cluster/kubernetes.nix |  889 --------------
- .../services/cluster/kubernetes/dashboard.nix |   85 ++
- .../services/cluster/kubernetes/default.nix   | 1072 +++++++++++++++++
- .../services/cluster/kubernetes/dns.nix       |  240 ++++
- .../cluster/kubernetes/kube-addon-manager.nix |   54 +
- 6 files changed, 1452 insertions(+), 890 deletions(-)
- delete mode 100644 nixos/modules/services/cluster/kubernetes.nix
- create mode 100644 nixos/modules/services/cluster/kubernetes/dashboard.nix
- create mode 100644 nixos/modules/services/cluster/kubernetes/default.nix
- create mode 100644 nixos/modules/services/cluster/kubernetes/dns.nix
- create mode 100644 nixos/modules/services/cluster/kubernetes/kube-addon-manager.nix
+ nixos/tests/kubernetes/certs.nix              | 229 ++++++++++++++++++
+ nixos/tests/kubernetes/default.nix            |   7 +
+ nixos/tests/kubernetes/dns.nix                | 103 ++++++++
+ nixos/tests/kubernetes/kubernetes-common.nix  | 131 ++++++++++
+ nixos/tests/kubernetes/kubernetes-master.nix  | 148 +++++++++++
+ nixos/tests/kubernetes/multinode-kubectl.nix  | 147 +++++++++++
+ nixos/tests/kubernetes/rbac.nix               | 206 ++++++++++++++++
+ nixos/tests/kubernetes/singlenode-kubectl.nix |  97 ++++++++
+ nixos/tests/kubernetes/singlenode.nix         |  82 +++++++
+ 9 files changed, 1150 insertions(+)
+ create mode 100644 nixos/tests/kubernetes/certs.nix
+ create mode 100644 nixos/tests/kubernetes/default.nix
+ create mode 100644 nixos/tests/kubernetes/dns.nix
+ create mode 100644 nixos/tests/kubernetes/kubernetes-common.nix
+ create mode 100644 nixos/tests/kubernetes/kubernetes-master.nix
+ create mode 100644 nixos/tests/kubernetes/multinode-kubectl.nix
+ create mode 100644 nixos/tests/kubernetes/rbac.nix
+ create mode 100644 nixos/tests/kubernetes/singlenode-kubectl.nix
+ create mode 100644 nixos/tests/kubernetes/singlenode.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a46448b94378..55500b484a2f 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -156,7 +156,7 @@
-   ./services/backup/tarsnap.nix
-   ./services/backup/znapzend.nix
-   ./services/cluster/fleet.nix
--  ./services/cluster/kubernetes.nix
-+  ./services/cluster/kubernetes/default.nix
-   ./services/cluster/panamax.nix
-   ./services/computing/boinc/client.nix
-   ./services/computing/torque/server.nix
-diff --git a/nixos/modules/services/cluster/kubernetes.nix b/nixos/modules/services/cluster/kubernetes.nix
-deleted file mode 100644
-index 8177233b3ed3..000000000000
---- a/nixos/modules/services/cluster/kubernetes.nix
-+++ /dev/null
-@@ -1,889 +0,0 @@
--{ config, lib, pkgs, ... }:
--
--with lib;
--
--let
--  cfg = config.services.kubernetes;
--
--  skipAttrs = attrs: map (filterAttrs (k: v: k != "enable"))
--    (filter (v: !(hasAttr "enable" v) || v.enable) attrs);
--
--  infraContainer = pkgs.dockerTools.buildImage {
--    name = "pause";
--    tag = "latest";
--    contents = cfg.package.pause;
--    config.Cmd = "/bin/pause";
--  };
--
--  kubeconfig = pkgs.writeText "kubeconfig" (builtins.toJSON {
--    apiVersion = "v1";
--    kind = "Config";
--    clusters = [{
--      name = "local";
--      cluster.certificate-authority = cfg.kubeconfig.caFile;
--      cluster.server = cfg.kubeconfig.server;
--    }];
--    users = [{
--      name = "kubelet";
--      user = {
--        client-certificate = cfg.kubeconfig.certFile;
--        client-key = cfg.kubeconfig.keyFile;
--      };
--    }];
--    contexts = [{
--      context = {
--        cluster = "local";
--        user = "kubelet";
--      };
--      current-context = "kubelet-context";
--    }];
--  });
--
--  cniConfig = pkgs.buildEnv {
--    name = "kubernetes-cni-config";
--    paths = imap (i: entry:
--      pkgs.writeTextDir "${toString (10+i)}-${entry.type}.conf" (builtins.toJSON entry)
--    ) cfg.kubelet.cni.config;
--  };
--
--  manifests = pkgs.buildEnv {
--    name = "kubernetes-manifests";
--    paths = mapAttrsToList (name: manifest:
--      pkgs.writeTextDir "${name}.json" (builtins.toJSON manifest)
--    ) cfg.kubelet.manifests;
--  };
--
--in {
--
--  ###### interface
--
--  options.services.kubernetes = {
--    roles = mkOption {
--      description = ''
--        Kubernetes role that this machine should take.
--
--        Master role will enable etcd, apiserver, scheduler and controller manager
--        services. Node role will enable etcd, docker, kubelet and proxy services.
--      '';
--      default = [];
--      type = types.listOf (types.enum ["master" "node"]);
--    };
--
--    package = mkOption {
--      description = "Kubernetes package to use.";
--      type = types.package;
--      default = pkgs.kubernetes;
--      defaultText = "pkgs.kubernetes";
--    };
--
--    verbose = mkOption {
--      description = "Kubernetes enable verbose mode for debugging";
--      default = false;
--      type = types.bool;
--    };
--
--    etcd = {
--      servers = mkOption {
--        description = "List of etcd servers. By default etcd is started, except if this option is changed.";
--        default = ["http://127.0.0.1:2379"];
--        type = types.listOf types.str;
--      };
--
--      keyFile = mkOption {
--        description = "Etcd key file";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      certFile = mkOption {
--        description = "Etcd cert file";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      caFile = mkOption {
--        description = "Etcd ca file";
--        default = null;
--        type = types.nullOr types.path;
--      };
--    };
--
--    kubeconfig = {
--      server = mkOption {
--        description = "Kubernetes apiserver server address";
--        default = "http://${cfg.apiserver.address}:${toString cfg.apiserver.port}";
--        type = types.str;
--      };
--
--      caFile = mkOption {
--        description = "Certificate authrority file to use to connect to kuberentes apiserver";
--        type = types.nullOr types.path;
--        default = null;
--      };
--
--      certFile = mkOption {
--        description = "Client certificate file to use to connect to kubernetes";
--        type = types.nullOr types.path;
--        default = null;
--      };
--
--      keyFile = mkOption {
--        description = "Client key file to use to connect to kubernetes";
--        type = types.nullOr types.path;
--        default = null;
--      };
--    };
--
--    dataDir = mkOption {
--      description = "Kubernetes root directory for managing kubelet files.";
--      default = "/var/lib/kubernetes";
--      type = types.path;
--    };
--
--    apiserver = {
--      enable = mkOption {
--        description = "Whether to enable kubernetes apiserver.";
--        default = false;
--        type = types.bool;
--      };
--
--      address = mkOption {
--        description = "Kubernetes apiserver listening address.";
--        default = "127.0.0.1";
--        type = types.str;
--      };
--
--      publicAddress = mkOption {
--        description = ''
--          Kubernetes apiserver public listening address used for read only and
--          secure port.
--        '';
--        default = cfg.apiserver.address;
--        type = types.str;
--      };
--
--      advertiseAddress = mkOption {
--        description = ''
--          Kubernetes apiserver IP address on which to advertise the apiserver
--          to members of the cluster. This address must be reachable by the rest
--          of the cluster.
--        '';
--        default = null;
--        type = types.nullOr types.str;
--      };
--
--      port = mkOption {
--        description = "Kubernetes apiserver listening port.";
--        default = 8080;
--        type = types.int;
--      };
--
--      securePort = mkOption {
--        description = "Kubernetes apiserver secure port.";
--        default = 443;
--        type = types.int;
--      };
--
--      tlsCertFile = mkOption {
--        description = "Kubernetes apiserver certificate file.";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      tlsKeyFile = mkOption {
--        description = "Kubernetes apiserver private key file.";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      clientCaFile = mkOption {
--        description = "Kubernetes apiserver CA file for client auth.";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      tokenAuthFile = mkOption {
--        description = ''
--          Kubernetes apiserver token authentication file. See
--          <link xlink:href="http://kubernetes.io/docs/admin/authentication.html"/>
--        '';
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      basicAuthFile = mkOption {
--        description = ''
--          Kubernetes apiserver basic authentication file. See
--          <link xlink:href="http://kubernetes.io/docs/admin/authentication.html"/>
--        '';
--        default = pkgs.writeText "users" ''
--          kubernetes,admin,0
--        '';
--        type = types.nullOr types.path;
--      };
--
--      authorizationMode = mkOption {
--        description = ''
--          Kubernetes apiserver authorization mode (AlwaysAllow/AlwaysDeny/ABAC/RBAC). See
--          <link xlink:href="http://kubernetes.io/docs/admin/authorization.html"/>
--        '';
--        default = ["ABAC" "RBAC"];
--        type = types.listOf (types.enum ["AlwaysAllow" "AlwaysDeny" "ABAC" "RBAC"]);
--      };
--
--      authorizationPolicy = mkOption {
--        description = ''
--          Kubernetes apiserver authorization policy file. See
--          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/authorization.html"/>
--        '';
--        default = [
--          {
--            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
--            kind = "Policy";
--            spec = {
--              user  = "admin";
--              namespace = "*";
--              resource = "*";
--              apiGroup = "*";
--              nonResourcePath = "*";
--            };
--          }
--          {
--            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
--            kind = "Policy";
--            spec = {
--              user  = "kubecfg";
--              namespace = "*";
--              resource = "*";
--              apiGroup = "*";
--              nonResourcePath = "*";
--            };
--          }
--          {
--            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
--            kind = "Policy";
--            spec = {
--              user  = "kubelet";
--              namespace = "*";
--              resource = "*";
--              apiGroup = "*";
--              nonResourcePath = "*";
--            };
--          }
--          {
--            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
--            kind = "Policy";
--            spec = {
--              user  = "kube";
--              namespace = "*";
--              resource = "*";
--              apiGroup = "*";
--              nonResourcePath = "*";
--            };
--          }
--          {
--            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
--            kind = "Policy";
--            spec = {
--              user  = "system:serviceaccount:kube-system:default";
--              namespace = "*";
--              resource = "*";
--              apiGroup = "*";
--              nonResourcePath = "*";
--            };
--          }
--        ];
--        type = types.listOf types.attrs;
--      };
--
--      autorizationRBACSuperAdmin = mkOption {
--        description = "Role based authorization super admin";
--        default = "admin";
--        type = types.str;
--      };
--
--      allowPrivileged = mkOption {
--        description = "Whether to allow privileged containers on kubernetes.";
--        default = true;
--        type = types.bool;
--      };
--
--      portalNet = mkOption {
--        description = "Kubernetes CIDR notation IP range from which to assign portal IPs";
--        default = "10.10.10.10/24";
--        type = types.str;
--      };
--
--      runtimeConfig = mkOption {
--        description = ''
--          Api runtime configuration. See
--          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/cluster-management.html"/>
--        '';
--        default = "rbac.authorization.k8s.io/v1alpha1";
--        example = "api/all=false,api/v1=true";
--        type = types.str;
--      };
--
--      admissionControl = mkOption {
--        description = ''
--          Kubernetes admission control plugins to use. See
--          <link xlink:href="http://kubernetes.io/docs/admin/admission-controllers/"/>
--        '';
--        default = ["NamespaceLifecycle" "LimitRanger" "ServiceAccount" "ResourceQuota"];
--        example = [
--          "NamespaceLifecycle" "NamespaceExists" "LimitRanger"
--          "SecurityContextDeny" "ServiceAccount" "ResourceQuota"
--        ];
--        type = types.listOf types.str;
--      };
--
--      serviceAccountKeyFile = mkOption {
--        description = ''
--          Kubernetes apiserver PEM-encoded x509 RSA private or public key file,
--          used to verify ServiceAccount tokens. By default tls private key file
--          is used.
--        '';
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      kubeletClientCaFile = mkOption {
--        description = "Path to a cert file for connecting to kubelet";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      kubeletClientCertFile = mkOption {
--        description = "Client certificate to use for connections to kubelet";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      kubeletClientKeyFile = mkOption {
--        description = "Key to use for connections to kubelet";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      kubeletHttps = mkOption {
--        description = "Whether to use https for connections to kubelet";
--        default = true;
--        type = types.bool;
--      };
--
--      extraOpts = mkOption {
--        description = "Kubernetes apiserver extra command line options.";
--        default = "";
--        type = types.str;
--      };
--    };
--
--    scheduler = {
--      enable = mkOption {
--        description = "Whether to enable kubernetes scheduler.";
--        default = false;
--        type = types.bool;
--      };
--
--      address = mkOption {
--        description = "Kubernetes scheduler listening address.";
--        default = "127.0.0.1";
--        type = types.str;
--      };
--
--      port = mkOption {
--        description = "Kubernetes scheduler listening port.";
--        default = 10251;
--        type = types.int;
--      };
--
--      leaderElect = mkOption {
--        description = "Whether to start leader election before executing main loop";
--        type = types.bool;
--        default = false;
--      };
--
--      extraOpts = mkOption {
--        description = "Kubernetes scheduler extra command line options.";
--        default = "";
--        type = types.str;
--      };
--    };
--
--    controllerManager = {
--      enable = mkOption {
--        description = "Whether to enable kubernetes controller manager.";
--        default = false;
--        type = types.bool;
--      };
--
--      address = mkOption {
--        description = "Kubernetes controller manager listening address.";
--        default = "127.0.0.1";
--        type = types.str;
--      };
--
--      port = mkOption {
--        description = "Kubernetes controller manager listening port.";
--        default = 10252;
--        type = types.int;
--      };
--
--      leaderElect = mkOption {
--        description = "Whether to start leader election before executing main loop";
--        type = types.bool;
--        default = false;
--      };
--
--      serviceAccountKeyFile = mkOption {
--        description = ''
--          Kubernetes controller manager PEM-encoded private RSA key file used to
--          sign service account tokens
--        '';
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      rootCaFile = mkOption {
--        description = ''
--          Kubernetes controller manager certificate authority file included in
--          service account's token secret.
--        '';
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      clusterCidr = mkOption {
--        description = "Kubernetes controller manager CIDR Range for Pods in cluster";
--        default = "10.10.0.0/16";
--        type = types.str;
--      };
--
--      extraOpts = mkOption {
--        description = "Kubernetes controller manager extra command line options.";
--        default = "";
--        type = types.str;
--      };
--    };
--
--    kubelet = {
--      enable = mkOption {
--        description = "Whether to enable kubernetes kubelet.";
--        default = false;
--        type = types.bool;
--      };
--
--      registerNode = mkOption {
--        description = "Whether to auto register kubelet with API server.";
--        default = true;
--        type = types.bool;
--      };
--
--      address = mkOption {
--        description = "Kubernetes kubelet info server listening address.";
--        default = "0.0.0.0";
--        type = types.str;
--      };
--
--      port = mkOption {
--        description = "Kubernetes kubelet info server listening port.";
--        default = 10250;
--        type = types.int;
--      };
--
--      tlsCertFile = mkOption {
--        description = "File containing x509 Certificate for HTTPS.";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      tlsKeyFile = mkOption {
--        description = "File containing x509 private key matching tlsCertFile.";
--        default = null;
--        type = types.nullOr types.path;
--      };
--
--      healthz = {
--        bind = mkOption {
--          description = "Kubernetes kubelet healthz listening address.";
--          default = "127.0.0.1";
--          type = types.str;
--        };
--
--        port = mkOption {
--          description = "Kubernetes kubelet healthz port.";
--          default = 10248;
--          type = types.int;
--        };
--      };
--
--      hostname = mkOption {
--        description = "Kubernetes kubelet hostname override";
--        default = config.networking.hostName;
--        type = types.str;
--      };
--
--      allowPrivileged = mkOption {
--        description = "Whether to allow kubernetes containers to request privileged mode.";
--        default = true;
--        type = types.bool;
--      };
--
--      cadvisorPort = mkOption {
--        description = "Kubernetes kubelet local cadvisor port.";
--        default = 4194;
--        type = types.int;
--      };
--
--      clusterDns = mkOption {
--        description = "Use alternative dns.";
--        default = "10.10.0.1";
--        type = types.str;
--      };
--
--      clusterDomain = mkOption {
--        description = "Use alternative domain.";
--        default = "cluster.local";
--        type = types.str;
--      };
--
--      networkPlugin = mkOption {
--        description = "Network plugin to use by kubernetes";
--        type = types.nullOr (types.enum ["cni" "kubenet"]);
--        default = "kubenet";
--      };
--
--      cni = {
--        packages = mkOption {
--          description = "List of network plugin packages to install";
--          type = types.listOf types.package;
--          default = [];
--        };
--
--        config = mkOption {
--          description = "Kubernetes CNI configuration";
--          type = types.listOf types.attrs;
--          default = [];
--          example = literalExample ''
--            [{
--              "cniVersion": "0.2.0",
--              "name": "mynet",
--              "type": "bridge",
--              "bridge": "cni0",
--              "isGateway": true,
--              "ipMasq": true,
--              "ipam": {
--                  "type": "host-local",
--                  "subnet": "10.22.0.0/16",
--                  "routes": [
--                      { "dst": "0.0.0.0/0" }
--                  ]
--              }
--            } {
--              "cniVersion": "0.2.0",
--              "type": "loopback"
--            }]
--          '';
--        };
--      };
--
--      manifests = mkOption {
--        description = "List of manifests to bootstrap with kubelet";
--        type = types.attrsOf types.attrs;
--        default = {};
--      };
--
--      extraOpts = mkOption {
--        description = "Kubernetes kubelet extra command line options.";
--        default = "";
--        type = types.str;
--      };
--    };
--
--    proxy = {
--      enable = mkOption {
--        description = "Whether to enable kubernetes proxy.";
--        default = false;
--        type = types.bool;
--      };
--
--      address = mkOption {
--        description = "Kubernetes proxy listening address.";
--        default = "0.0.0.0";
--        type = types.str;
--      };
--
--      extraOpts = mkOption {
--        description = "Kubernetes proxy extra command line options.";
--        default = "";
--        type = types.str;
--      };
--    };
--
--    path = mkOption {
--      description = "Packages added to the services' PATH environment variable. Both the bin and sbin subdirectories of each package are added";
--      type = types.listOf types.package;
--      default = [];
--    };
--
--  };
--
--  ###### implementation
--
--  config = mkMerge [
--    (mkIf cfg.kubelet.enable {
--      systemd.services.kubelet = {
--        description = "Kubernetes Kubelet Service";
--        wantedBy = [ "kubernetes.target" ];
--        after = [ "network.target" "docker.service" "kube-apiserver.service" ];
--        path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables ] ++ cfg.path;
--        preStart = ''
--          docker load < ${infraContainer}
--          rm /opt/cni/bin/* || true
--          ${concatMapStringsSep "\n" (p: "ln -fs ${p.plugins}/* /opt/cni/bin") cfg.kubelet.cni.packages}
--        '';
--        serviceConfig = {
--          Slice = "kubernetes.slice";
--          ExecStart = ''${cfg.package}/bin/kubelet \
--            --pod-manifest-path=${manifests} \
--            --kubeconfig=${kubeconfig} \
--            --require-kubeconfig \
--            --address=${cfg.kubelet.address} \
--            --port=${toString cfg.kubelet.port} \
--            --register-node=${boolToString cfg.kubelet.registerNode} \
--            ${optionalString (cfg.kubelet.tlsCertFile != null)
--              "--tls-cert-file=${cfg.kubelet.tlsCertFile}"} \
--            ${optionalString (cfg.kubelet.tlsKeyFile != null)
--              "--tls-private-key-file=${cfg.kubelet.tlsKeyFile}"} \
--            --healthz-bind-address=${cfg.kubelet.healthz.bind} \
--            --healthz-port=${toString cfg.kubelet.healthz.port} \
--            --hostname-override=${cfg.kubelet.hostname} \
--            --allow-privileged=${boolToString cfg.kubelet.allowPrivileged} \
--            --root-dir=${cfg.dataDir} \
--            --cadvisor_port=${toString cfg.kubelet.cadvisorPort} \
--            ${optionalString (cfg.kubelet.clusterDns != "")
--              "--cluster-dns=${cfg.kubelet.clusterDns}"} \
--            ${optionalString (cfg.kubelet.clusterDomain != "")
--              "--cluster-domain=${cfg.kubelet.clusterDomain}"} \
--            --pod-infra-container-image=pause \
--            ${optionalString (cfg.kubelet.networkPlugin != null)
--              "--network-plugin=${cfg.kubelet.networkPlugin}"} \
--            --cni-conf-dir=${cniConfig} \
--            --hairpin-mode=hairpin-veth \
--            ${optionalString cfg.verbose "--v=6 --log_flush_frequency=1s"} \
--            ${cfg.kubelet.extraOpts}
--          '';
--          WorkingDirectory = cfg.dataDir;
--        };
--      };
--
--      environment.etc = mapAttrs' (name: manifest:
--        nameValuePair "kubernetes/manifests/${name}.json" {
--          text = builtins.toJSON manifest;
--          mode = "0755";
--        }
--      ) cfg.kubelet.manifests;
--
--      # Allways include cni plugins
--      services.kubernetes.kubelet.cni.packages = [pkgs.cni];
--    })
--
--    (mkIf cfg.apiserver.enable {
--      systemd.services.kube-apiserver = {
--        description = "Kubernetes Kubelet Service";
--        wantedBy = [ "kubernetes.target" ];
--        after = [ "network.target" "docker.service" ];
--        serviceConfig = {
--          Slice = "kubernetes.slice";
--          ExecStart = ''${cfg.package}/bin/kube-apiserver \
--            --etcd-servers=${concatStringsSep "," cfg.etcd.servers} \
--            ${optionalString (cfg.etcd.caFile != null)
--              "--etcd-cafile=${cfg.etcd.caFile}"} \
--            ${optionalString (cfg.etcd.certFile != null)
--              "--etcd-certfile=${cfg.etcd.certFile}"} \
--            ${optionalString (cfg.etcd.keyFile != null)
--              "--etcd-keyfile=${cfg.etcd.keyFile}"} \
--            --insecure-port=${toString cfg.apiserver.port} \
--            --bind-address=0.0.0.0 \
--            ${optionalString (cfg.apiserver.advertiseAddress != null)
--              "--advertise-address=${cfg.apiserver.advertiseAddress}"} \
--            --allow-privileged=${boolToString cfg.apiserver.allowPrivileged}\
--            ${optionalString (cfg.apiserver.tlsCertFile != null)
--              "--tls-cert-file=${cfg.apiserver.tlsCertFile}"} \
--            ${optionalString (cfg.apiserver.tlsKeyFile != null)
--              "--tls-private-key-file=${cfg.apiserver.tlsKeyFile}"} \
--            ${optionalString (cfg.apiserver.tokenAuthFile != null)
--              "--token-auth-file=${cfg.apiserver.tokenAuthFile}"} \
--            ${optionalString (cfg.apiserver.basicAuthFile != null)
--              "--basic-auth-file=${cfg.apiserver.basicAuthFile}"} \
--            --kubelet-https=${if cfg.apiserver.kubeletHttps then "true" else "false"} \
--            ${optionalString (cfg.apiserver.kubeletClientCaFile != null)
--              "--kubelet-certificate-authority=${cfg.apiserver.kubeletClientCaFile}"} \
--            ${optionalString (cfg.apiserver.kubeletClientCertFile != null)
--              "--kubelet-client-certificate=${cfg.apiserver.kubeletClientCertFile}"} \
--            ${optionalString (cfg.apiserver.kubeletClientKeyFile != null)
--              "--kubelet-client-key=${cfg.apiserver.kubeletClientKeyFile}"} \
--            ${optionalString (cfg.apiserver.clientCaFile != null)
--              "--client-ca-file=${cfg.apiserver.clientCaFile}"} \
--            --authorization-mode=${concatStringsSep "," cfg.apiserver.authorizationMode} \
--            ${optionalString (elem "ABAC" cfg.apiserver.authorizationMode)
--              "--authorization-policy-file=${
--                pkgs.writeText "kube-auth-policy"
--                (concatMapStringsSep "\n" (l: builtins.toJSON l) cfg.apiserver.authorizationPolicy)
--              }"
--            } \
--            ${optionalString (elem "RBAC" cfg.apiserver.authorizationMode)
--              "--authorization-rbac-super-user=${cfg.apiserver.autorizationRBACSuperAdmin}"} \
--            --secure-port=${toString cfg.apiserver.securePort} \
--            --service-cluster-ip-range=${cfg.apiserver.portalNet} \
--            ${optionalString (cfg.apiserver.runtimeConfig != "")
--              "--runtime-config=${cfg.apiserver.runtimeConfig}"} \
--            --admission_control=${concatStringsSep "," cfg.apiserver.admissionControl} \
--            ${optionalString (cfg.apiserver.serviceAccountKeyFile!=null)
--              "--service-account-key-file=${cfg.apiserver.serviceAccountKeyFile}"} \
--            ${optionalString cfg.verbose "--v=6"} \
--            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
--            --storage-backend=etcd2 \
--            ${cfg.apiserver.extraOpts}
--          '';
--          WorkingDirectory = cfg.dataDir;
--          User = "kubernetes";
--          Group = "kubernetes";
--          AmbientCapabilities = "cap_net_bind_service";
--          Restart = "on-failure";
--          RestartSec = 5;
--        };
--      };
--    })
--
--    (mkIf cfg.scheduler.enable {
--      systemd.services.kube-scheduler = {
--        description = "Kubernetes Scheduler Service";
--        wantedBy = [ "kubernetes.target" ];
--        after = [ "kube-apiserver.service" ];
--        serviceConfig = {
--          Slice = "kubernetes.slice";
--          ExecStart = ''${cfg.package}/bin/kube-scheduler \
--            --address=${cfg.scheduler.address} \
--            --port=${toString cfg.scheduler.port} \
--            --leader-elect=${boolToString cfg.scheduler.leaderElect} \
--            --kubeconfig=${kubeconfig} \
--            ${optionalString cfg.verbose "--v=6"} \
--            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
--            ${cfg.scheduler.extraOpts}
--          '';
--          WorkingDirectory = cfg.dataDir;
--          User = "kubernetes";
--          Group = "kubernetes";
--        };
--      };
--    })
--
--    (mkIf cfg.controllerManager.enable {
--      systemd.services.kube-controller-manager = {
--        description = "Kubernetes Controller Manager Service";
--        wantedBy = [ "kubernetes.target" ];
--        after = [ "kube-apiserver.service" ];
--        serviceConfig = {
--          RestartSec = "30s";
--          Restart = "on-failure";
--          Slice = "kubernetes.slice";
--          ExecStart = ''${cfg.package}/bin/kube-controller-manager \
--            --address=${cfg.controllerManager.address} \
--            --port=${toString cfg.controllerManager.port} \
--            --kubeconfig=${kubeconfig} \
--            --leader-elect=${boolToString cfg.controllerManager.leaderElect} \
--            ${if (cfg.controllerManager.serviceAccountKeyFile!=null)
--              then "--service-account-private-key-file=${cfg.controllerManager.serviceAccountKeyFile}"
--              else "--service-account-private-key-file=/var/run/kubernetes/apiserver.key"} \
--            ${if (cfg.controllerManager.rootCaFile!=null)
--              then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
--              else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
--            ${optionalString (cfg.controllerManager.clusterCidr!=null)
--              "--cluster-cidr=${cfg.controllerManager.clusterCidr}"} \
--            --allocate-node-cidrs=true \
--            ${optionalString cfg.verbose "--v=6"} \
--            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
--            ${cfg.controllerManager.extraOpts}
--          '';
--          WorkingDirectory = cfg.dataDir;
--          User = "kubernetes";
--          Group = "kubernetes";
--        };
--        path = cfg.path;
--      };
--    })
--
--    (mkIf cfg.proxy.enable {
--      systemd.services.kube-proxy = {
--        description = "Kubernetes Proxy Service";
--        wantedBy = [ "kubernetes.target" ];
--        after = [ "kube-apiserver.service" ];
--        path = [pkgs.iptables];
--        serviceConfig = {
--          Slice = "kubernetes.slice";
--          ExecStart = ''${cfg.package}/bin/kube-proxy \
--            --kubeconfig=${kubeconfig} \
--            --bind-address=${cfg.proxy.address} \
--            ${optionalString cfg.verbose "--v=6"} \
--            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
--            ${cfg.proxy.extraOpts}
--          '';
--          WorkingDirectory = cfg.dataDir;
--        };
--      };
--    })
--
--    (mkIf cfg.kubelet.enable {
--      boot.kernelModules = ["br_netfilter"];
--    })
--
--    (mkIf (any (el: el == "master") cfg.roles) {
--      virtualisation.docker.enable = mkDefault true;
--      services.kubernetes.kubelet.enable = mkDefault true;
--      services.kubernetes.kubelet.allowPrivileged = mkDefault true;
--      services.kubernetes.apiserver.enable = mkDefault true;
--      services.kubernetes.scheduler.enable = mkDefault true;
--      services.kubernetes.controllerManager.enable = mkDefault true;
--      services.etcd.enable = mkDefault (cfg.etcd.servers == ["http://127.0.0.1:2379"]);
--    })
--
--    (mkIf (any (el: el == "node") cfg.roles) {
--      virtualisation.docker.enable = mkDefault true;
--      virtualisation.docker.logDriver = mkDefault "json-file";
--      services.kubernetes.kubelet.enable = mkDefault true;
--      services.kubernetes.proxy.enable = mkDefault true;
--    })
--
--    (mkIf (
--        cfg.apiserver.enable ||
--        cfg.scheduler.enable ||
--        cfg.controllerManager.enable ||
--        cfg.kubelet.enable ||
--        cfg.proxy.enable
--    ) {
--      systemd.targets.kubernetes = {
--        description = "Kubernetes";
--        wantedBy = [ "multi-user.target" ];
--      };
--
--      systemd.tmpfiles.rules = [
--        "d /opt/cni/bin 0755 root root -"
--        "d /var/run/kubernetes 0755 kubernetes kubernetes -"
--        "d /var/lib/kubernetes 0755 kubernetes kubernetes -"
--      ];
--
--      environment.systemPackages = [ cfg.package ];
--      users.extraUsers = singleton {
--        name = "kubernetes";
--        uid = config.ids.uids.kubernetes;
--        description = "Kubernetes user";
--        extraGroups = [ "docker" ];
--        group = "kubernetes";
--        home = cfg.dataDir;
--        createHome = true;
--      };
--      users.extraGroups.kubernetes.gid = config.ids.gids.kubernetes;
--    })
--  ];
--}
-diff --git a/nixos/modules/services/cluster/kubernetes/dashboard.nix b/nixos/modules/services/cluster/kubernetes/dashboard.nix
+diff --git a/nixos/tests/kubernetes/certs.nix b/nixos/tests/kubernetes/certs.nix
 new file mode 100644
-index 000000000000..337c2634a374
+index 000000000000..f167224e549f
 --- /dev/null
-+++ b/nixos/modules/services/cluster/kubernetes/dashboard.nix
-@@ -0,0 +1,85 @@
-+{ cfg }: {
-+    "dashboard-controller" = {
-+        "apiVersion" = "extensions/v1beta1";
-+        "kind" = "Deployment";
-+        "metadata" = {
-+            "labels" = {
-+                "addonmanager.kubernetes.io/mode" = "Reconcile";
-+                "k8s-app" = "kubernetes-dashboard";
-+                "kubernetes.io/cluster-service" = "true";
-+            };
-+            "name" = "kubernetes-dashboard";
-+            "namespace" = "kube-system";
-+        };
-+        "spec" = {
-+            "selector" = {
-+                "matchLabels" = {
-+                    "k8s-app" = "kubernetes-dashboard";
-+                };
-+            };
-+            "template" = {
-+                "metadata" = {
-+                    "annotations" = {
-+                        "scheduler.alpha.kubernetes.io/critical-pod" = "";
-+                    };
-+                    "labels" = {
-+                        "k8s-app" = "kubernetes-dashboard";
-+                    };
-+                };
-+                "spec" = {
-+                    "containers" = [{
-+                        "image" = "gcr.io/google_containers/kubernetes-dashboard-amd64:v1.6.0";
-+                        "livenessProbe" = {
-+                            "httpGet" = {
-+                                "path" = "/";
-+                                "port" = 9090;
-+                            };
-+                            "initialDelaySeconds" = 30;
-+                            "timeoutSeconds" = 30;
-+                        };
-+                        "name" = "kubernetes-dashboard";
-+                        "ports" = [{
-+                            "containerPort" = 9090;
-+                        }];
-+                        "resources" = {
-+                            "limits" = {
-+                                "cpu" = "100m";
-+                                "memory" = "50Mi";
-+                            };
-+                            "requests" = {
-+                                "cpu" = "100m";
-+                                "memory" = "50Mi";
-+                            };
-+                        };
-+                    }];
-+                    "tolerations" = [{
-+                        "key" = "CriticalAddonsOnly";
-+                        "operator" = "Exists";
-+                    }];
-+                };
-+            };
-+        };
-+    };
-+    "dashboard-service" = {
-+        "apiVersion" = "v1";
-+        "kind" = "Service";
-+        "metadata" = {
-+            "labels" = {
-+                "addonmanager.kubernetes.io/mode" = "Reconcile";
-+                "k8s-app" = "kubernetes-dashboard";
-+                "kubernetes.io/cluster-service" = "true";
-+            };
-+            "name" = "kubernetes-dashboard";
-+            "namespace" = "kube-system";
-+        };
-+        "spec" = {
-+            "ports" = [{
-+                "port" = 80;
-+                "targetPort" = 9090;
-+            }];
-+            "selector" = {
-+                "k8s-app" = "kubernetes-dashboard";
-+            };
-+        };
-+    };
-+}
-diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-new file mode 100644
-index 000000000000..7160bcca1533
---- /dev/null
-+++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -0,0 +1,1072 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/kubernetes/certs.nix
+@@ -0,0 +1,229 @@
++{
++  pkgs ? import <nixpkgs> {},
++  servers ? {test = "1.2.3.4";},
++  internalDomain ? "cluster.local",
++  externalDomain ? "nixos.xyz"
++}:
++let
++  mkAltNames = ipFrom: dnsFrom:
++    pkgs.lib.concatImapStringsSep "\n" (i: v: "IP.${toString (i+ipFrom)} = ${v.ip}\nDNS.${toString (i+dnsFrom)} = ${v.name}.${externalDomain}") (pkgs.lib.mapAttrsToList (n: v: {name = n; ip = v;}) servers);
 +
-+with lib;
++  runWithOpenSSL = file: cmd: pkgs.runCommand file {
++    buildInputs = [ pkgs.openssl ];
++    passthru = { inherit file; };
++  } cmd;
++
++  ca_key = runWithOpenSSL "ca-key.pem" "openssl genrsa -out $out 2048";
++  ca_pem = runWithOpenSSL "ca.pem" ''
++    openssl req \
++      -x509 -new -nodes -key ${ca_key} \
++      -days 10000 -out $out -subj "/CN=etcd-ca"
++  '';
++
++  etcd_cnf = pkgs.writeText "openssl.cnf" ''
++    [req]
++    req_extensions = v3_req
++    distinguished_name = req_distinguished_name
++    [req_distinguished_name]
++    [ v3_req ]
++    basicConstraints = CA:FALSE
++    keyUsage = digitalSignature, keyEncipherment
++    extendedKeyUsage = serverAuth
++    subjectAltName = @alt_names
++    [alt_names]
++    DNS.1 = etcd.kubernetes.${externalDomain}
++    IP.1 = 127.0.0.1
++  '';
++  etcd_key = runWithOpenSSL "etcd-key.pem" "openssl genrsa -out $out 2048";
++  etcd_csr = runWithOpenSSL "etcd.csr" ''
++    openssl req \
++      -new -key ${etcd_key} \
++      -out $out -subj "/CN=etcd" \
++      -config ${etcd_cnf}
++  '';
++  etcd_cert = runWithOpenSSL "etcd.pem" ''
++    openssl x509 \
++      -req -in ${etcd_csr} \
++      -CA ${ca_pem} -CAkey ${ca_key} \
++      -CAcreateserial -out $out \
++      -days 3650 -extensions v3_req \
++      -extfile ${etcd_cnf}
++  '';
++
++  etcd_client_key = runWithOpenSSL "etcd-client-key.pem"
++    "openssl genrsa -out $out 2048";
++
++  etcd_client_csr = runWithOpenSSL "etcd-client.csr" ''
++    openssl req \
++      -new -key ${etcd_client_key} \
++      -out $out -subj "/CN=etcd-client" \
++      -config ${client_openssl_cnf}
++  '';
++
++  etcd_client_cert = runWithOpenSSL "etcd-client.crt" ''
++    openssl x509 \
++      -req -in ${etcd_client_csr} \
++      -CA ${ca_pem} -CAkey ${ca_key} -CAcreateserial \
++      -out $out -days 3650 -extensions v3_req \
++      -extfile ${client_openssl_cnf}
++  '';
++
++  admin_key = runWithOpenSSL "admin-key.pem"
++    "openssl genrsa -out $out 2048";
++
++  admin_csr = runWithOpenSSL "admin.csr" ''
++    openssl req \
++      -new -key ${admin_key} \
++      -out $out -subj "/CN=admin/O=system:masters" \
++      -config ${client_openssl_cnf}
++  '';
++
++  admin_cert = runWithOpenSSL "admin.crt" ''
++    openssl x509 \
++      -req -in ${admin_csr} \
++      -CA ${ca_pem} -CAkey ${ca_key} -CAcreateserial \
++      -out $out -days 3650 -extensions v3_req \
++      -extfile ${client_openssl_cnf}
++  '';
++
++  apiserver_key = runWithOpenSSL "apiserver-key.pem" "openssl genrsa -out $out 2048";
++
++  apiserver_csr = runWithOpenSSL "apiserver.csr" ''
++    openssl req \
++      -new -key ${apiserver_key} \
++      -out $out -subj "/CN=kube-apiserver" \
++      -config ${apiserver_cnf}
++  '';
++
++  apiserver_cert = runWithOpenSSL "apiserver.pem" ''
++    openssl x509 \
++      -req -in ${apiserver_csr} \
++      -CA ${ca_pem} -CAkey ${ca_key} -CAcreateserial \
++      -out $out -days 3650 -extensions v3_req \
++      -extfile ${apiserver_cnf}
++  '';
++
++  worker_key = runWithOpenSSL "worker-key.pem" "openssl genrsa -out $out 2048";
++
++  worker_csr = runWithOpenSSL "worker.csr" ''
++    openssl req \
++      -new -key ${worker_key} \
++      -out $out -subj "/CN=kube-worker/O=system:authenticated" \
++      -config ${worker_cnf}
++  '';
++
++  worker_cert = runWithOpenSSL "worker.pem" ''
++    openssl x509 \
++      -req -in ${worker_csr} \
++      -CA ${ca_pem} -CAkey ${ca_key} -CAcreateserial \
++      -out $out -days 3650 -extensions v3_req \
++      -extfile ${worker_cnf}
++  '';
++
++  openssl_cnf = pkgs.writeText "openssl.cnf" ''
++    [req]
++    req_extensions = v3_req
++    distinguished_name = req_distinguished_name
++    [req_distinguished_name]
++    [ v3_req ]
++    basicConstraints = CA:FALSE
++    keyUsage = digitalSignature, keyEncipherment
++    extendedKeyUsage = serverAuth
++    subjectAltName = @alt_names
++    [alt_names]
++    DNS.1 = *.cluster.${externalDomain}
++    IP.1 = 127.0.0.1
++    ${mkAltNames 1 1}
++  '';
++
++  client_openssl_cnf = pkgs.writeText "client-openssl.cnf" ''
++    [req]
++    req_extensions = v3_req
++    distinguished_name = req_distinguished_name
++    [req_distinguished_name]
++    [ v3_req ]
++    basicConstraints = CA:FALSE
++    keyUsage = digitalSignature, keyEncipherment
++    extendedKeyUsage = clientAuth
++    subjectAltName = @alt_names
++    [alt_names]
++    DNS.1 = kubernetes
++    DNS.2 = kubernetes.default
++    DNS.3 = kubernetes.default.svc
++    DNS.4 = kubernetes.default.svc.${internalDomain}
++    DNS.5 = kubernetes.${externalDomain}
++    DNS.6 = *.cluster.${externalDomain}
++    IP.1 = 10.1.10.1
++    ${mkAltNames 1 6}
++  '';
++
++  apiserver_cnf = pkgs.writeText "apiserver-openssl.cnf" ''
++    [req]
++    req_extensions = v3_req
++    distinguished_name = req_distinguished_name
++    [req_distinguished_name]
++    [ v3_req ]
++    basicConstraints = CA:FALSE
++    keyUsage = nonRepudiation, digitalSignature, keyEncipherment
++    extendedKeyUsage = serverAuth
++    subjectAltName = @alt_names
++    [alt_names]
++    DNS.1 = kubernetes
++    DNS.2 = kubernetes.default
++    DNS.3 = kubernetes.default.svc
++    DNS.4 = kubernetes.default.svc.${internalDomain}
++    DNS.5 = kubernetes.${externalDomain}
++    DNS.6 = *.cluster.${externalDomain}
++    IP.1 = 10.1.10.1
++    ${mkAltNames 1 6}
++  '';
++
++  worker_cnf = pkgs.writeText "worker-openssl.cnf" ''
++    [req]
++    req_extensions = v3_req
++    distinguished_name = req_distinguished_name
++    [req_distinguished_name]
++    [ v3_req ]
++    basicConstraints = CA:FALSE
++    keyUsage = nonRepudiation, digitalSignature, keyEncipherment
++    subjectAltName = @alt_names
++    [alt_names]
++    DNS.1 = *.cluster.${externalDomain}
++    IP.1 = 10.1.10.1
++    ${mkAltNames 1 1}
++  '';
++
++  ln = cert: target: ''
++    cp -v ${cert} ${target}/${cert.file}
++  '';
++in
++  pkgs.stdenv.mkDerivation rec {
++    name = "kubernetes-certs";
++    unpackPhase = "true";
++    installPhase = ''
++      set -xe
++      mkdir -p $out
++      ${ln ca_key "$out"}
++      ${ln ca_pem "$out"}
++
++      ${ln etcd_key "$out"}
++      ${ln etcd_csr "$out"}
++      ${ln etcd_cert "$out"}
++
++      ${ln etcd_client_key "$out"}
++      ${ln etcd_client_csr "$out"}
++      ${ln etcd_client_cert "$out"}
++
++      ${ln apiserver_key "$out"}
++      ${ln apiserver_csr "$out"}
++      ${ln apiserver_cert "$out"}
++
++      ${ln worker_key "$out"}
++      ${ln worker_csr "$out"}
++      ${ln worker_cert "$out"}
++
++      ${ln admin_key "$out"}
++      ${ln admin_csr "$out"}
++      ${ln admin_cert "$out"}
++    '';
++  }
+diff --git a/nixos/tests/kubernetes/default.nix b/nixos/tests/kubernetes/default.nix
+new file mode 100644
+index 000000000000..6ba4f1904ea7
+--- /dev/null
++++ b/nixos/tests/kubernetes/default.nix
+@@ -0,0 +1,7 @@
++{ }:
++{
++    kubernetes-singlenode = import ./singlenode.nix {};
++    kubernetes-multinode-kubectl = import ./multinode-kubectl.nix {};
++    kubernetes-rbac = import ./rbac.nix {};
++    kubernetes-dns = import ./dns.nix {};
++}
+diff --git a/nixos/tests/kubernetes/dns.nix b/nixos/tests/kubernetes/dns.nix
+new file mode 100644
+index 000000000000..4659c520dee3
+--- /dev/null
++++ b/nixos/tests/kubernetes/dns.nix
+@@ -0,0 +1,103 @@
++{ system ? builtins.currentSystem }:
++
++with import ../../lib/testing.nix { inherit system; };
++with import ../../lib/qemu-flags.nix;
++with pkgs.lib;
 +
 +let
-+  cfg = config.services.kubernetes;
++  servers.master = "192.168.1.1";
++  servers.one = "192.168.1.10";
 +
-+  skipAttrs = attrs: map (filterAttrs (k: v: k != "enable"))
-+    (filter (v: !(hasAttr "enable" v) || v.enable) attrs);
++  certs = import ./certs.nix { inherit servers; };
 +
-+  infraContainer = pkgs.dockerTools.buildImage {
-+    name = "pause";
++  redisPod = pkgs.writeText "redis-master-pod.json" (builtins.toJSON {
++    kind = "Pod";
++    apiVersion = "v1";
++    metadata.name = "redis";
++    metadata.labels.name = "redis";
++    spec.containers = [{
++      name = "redis";
++      image = "redis";
++      args = ["--bind" "0.0.0.0"];
++      imagePullPolicy = "Never";
++      ports = [{
++        name = "redis-server";
++        containerPort = 6379;
++      }];
++    }];
++  });
++
++  redisService = pkgs.writeText "redis-service.json" (builtins.toJSON {
++    kind = "Service";
++    apiVersion = "v1";
++    metadata.name = "redis";
++    spec = {
++      ports = [{port = 6379; targetPort = 6379;}];
++      selector = {name = "redis";};
++    };
++  });
++
++  redisImage = pkgs.dockerTools.buildImage {
++    name = "redis";
 +    tag = "latest";
-+    contents = cfg.package.pause;
-+    config.Cmd = "/bin/pause";
++    contents = [ pkgs.redis pkgs.bind.dnsutils pkgs.coreutils pkgs.inetutils pkgs.nmap ];
++    config.Entrypoint = "/bin/redis-server";
 +  };
 +
-+  kubeconfig = pkgs.writeText "kubeconfig" (builtins.toJSON {
++  test = ''
++    $master->waitUntilSucceeds("kubectl get node master.nixos.xyz | grep Ready");
++    $master->waitUntilSucceeds("kubectl get node one.nixos.xyz | grep Ready");
++
++    $one->execute("docker load < ${redisImage}");
++
++    $master->waitUntilSucceeds("kubectl create -f ${redisPod} || kubectl apply -f ${redisPod}");
++    $master->waitUntilSucceeds("kubectl create -f ${redisService} || kubectl apply -f ${redisService}");
++
++    $master->waitUntilSucceeds("kubectl get pod redis | grep Running");
++
++    $master->succeed("dig \@192.168.1.1 redis.default.svc.cluster.local");
++    $one->succeed("dig \@192.168.1.10 redis.default.svc.cluster.local");
++
++
++    $master->succeed("kubectl exec -ti redis -- cat /etc/resolv.conf | grep 'nameserver 192.168.1.10'");
++
++    $master->succeed("kubectl exec -ti redis -- dig \@192.168.1.10 redis.default.svc.cluster.local");
++  '';
++
++in makeTest {
++  name = "kubernetes-dns";
++
++  nodes = {
++    master =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.master; prefixLength = 24;}];
++            networking.primaryIPAddress = mkForce servers.master;
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++          (import ./kubernetes-master.nix { inherit pkgs config certs; })
++        ];
++
++    one =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.one; prefixLength = 24;}];
++            networking.primaryIPAddress = mkForce servers.one;
++            services.kubernetes.roles = ["node"];
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++        ];
++  };
++
++  testScript = ''
++    startAll;
++
++    ${test}
++  '';
++}
+diff --git a/nixos/tests/kubernetes/kubernetes-common.nix b/nixos/tests/kubernetes/kubernetes-common.nix
+new file mode 100644
+index 000000000000..bc28244ad5b4
+--- /dev/null
++++ b/nixos/tests/kubernetes/kubernetes-common.nix
+@@ -0,0 +1,131 @@
++{ config, pkgs, certs, servers }:
++let
++  etcd_key = "${certs}/etcd-key.pem";
++  etcd_cert = "${certs}/etcd.pem";
++  ca_pem = "${certs}/ca.pem";
++  etcd_client_cert = "${certs}/etcd-client.crt";
++  etcd_client_key = "${certs}/etcd-client-key.pem";
++
++  worker_key = "${certs}/worker-key.pem";
++  worker_cert = "${certs}/worker.pem";
++
++  mkDockerOpts = "${pkgs.kubernetes.src}/cluster/centos/node/bin/mk-docker-opts.sh";
++
++  rootCaFile = pkgs.writeScript "rootCaFile.pem" ''
++    ${pkgs.lib.readFile "${certs}/ca.pem"}
++
++    ${pkgs.lib.readFile ("${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt")}
++  '';
++
++  mkHosts =
++    pkgs.lib.concatMapStringsSep "\n" (v: "${v.ip} ${v.name}.nixos.xyz") (pkgs.lib.mapAttrsToList (n: v: {name = n; ip = v;}) servers);
++
++in
++{
++  programs.bash.enableCompletion = true;
++  environment.systemPackages = with pkgs; [ netcat bind etcd.bin ];
++
++  networking = {
++    firewall = {
++      enable = true;
++      allowedTCPPorts = [
++        10250 80 443
++      ];
++      allowedUDPPorts = [
++        8285  # flannel udp
++        8472  # flannel vxlan
++      ];
++    };
++    extraHosts = ''
++      # register "external" domains
++      ${servers.master} etcd.kubernetes.nixos.xyz
++      ${servers.master} kubernetes.nixos.xyz
++      ${mkHosts}
++    '';
++  };
++  virtualisation.docker.extraOptions = ''
++    --iptables=false $DOCKER_OPTS
++  '';
++
++  # lets create environment file for docker startup - network stuff
++  systemd.services."pre-docker" = {
++    description = "Pre-Docker Actions";
++    wantedBy = [ "flannel.service" ];
++    before = [ "docker.service" ];
++    after = [ "flannel.service" ];
++    path = [ pkgs.gawk pkgs.gnugrep ];
++    script = ''
++      mkdir -p /run/flannel
++      # bashInteractive needed for `compgen`
++      ${pkgs.bashInteractive}/bin/bash ${mkDockerOpts} -d /run/flannel/docker
++      cat /run/flannel/docker  # just for debugging
++
++      # allow container to host communication for DNS traffic
++      ${pkgs.iptables}/bin/iptables -I nixos-fw -p tcp -m tcp -i docker0 --dport 53 -j nixos-fw-accept
++      ${pkgs.iptables}/bin/iptables -I nixos-fw -p udp -m udp -i docker0 --dport 53 -j nixos-fw-accept
++    '';
++    serviceConfig.Type = "simple";
++  };
++  systemd.services.docker.serviceConfig.EnvironmentFile = "/run/flannel/docker";
++
++  services.flannel = {
++    enable = true;
++    network = "10.2.0.0/16";
++    iface = "eth1";
++    etcd = {
++      endpoints = ["https://etcd.kubernetes.nixos.xyz:2379"];
++      keyFile = etcd_client_key;
++      certFile = etcd_client_cert;
++      caFile = ca_pem;
++    };
++  };
++  environment.variables = {
++    ETCDCTL_CERT_FILE = "${etcd_client_cert}";
++    ETCDCTL_KEY_FILE = "${etcd_client_key}";
++    ETCDCTL_CA_FILE = "${rootCaFile}";
++    ETCDCTL_PEERS = "https://etcd.kubernetes.nixos.xyz:2379";
++  };
++
++  services.kubernetes = {
++    kubelet = {
++      networkPlugin = "cni";
++      cni.config = [{
++        name = "mynet";
++        type = "flannel";
++        delegate = {
++          isDefaultGateway = true;
++          bridge = "docker0";
++        };
++      }];
++      tlsKeyFile = worker_key;
++      tlsCertFile = worker_cert;
++      hostname = "${config.networking.hostName}.nixos.xyz";
++      extraOpts = "--node-ip ${config.networking.primaryIPAddress}";
++      clusterDns = config.networking.primaryIPAddress;
++    };
++    etcd = {
++      servers = ["https://etcd.kubernetes.nixos.xyz:2379"];
++      keyFile = etcd_client_key;
++      certFile = etcd_client_cert;
++      caFile = ca_pem;
++    };
++    kubeconfig = {
++      server = "https://kubernetes.nixos.xyz:4443";
++      caFile = rootCaFile;
++      certFile = worker_cert;
++      keyFile = worker_key;
++    };
++
++    # make sure you cover kubernetes.apiserver.portalNet and flannel networks
++    clusterCidr = "10.0.0.0/8";
++
++    dns.enable = true;
++    dns.port = 4453;
++  };
++
++  services.dnsmasq.enable = true;
++  services.dnsmasq.servers = ["/${config.services.kubernetes.dns.domain}/127.0.0.1#4453"];
++
++  virtualisation.docker.enable = true;
++  virtualisation.docker.storageDriver = "overlay";
++}
+diff --git a/nixos/tests/kubernetes/kubernetes-master.nix b/nixos/tests/kubernetes/kubernetes-master.nix
+new file mode 100644
+index 000000000000..b9577fa0964b
+--- /dev/null
++++ b/nixos/tests/kubernetes/kubernetes-master.nix
+@@ -0,0 +1,148 @@
++{ config, pkgs, certs }:
++let
++  etcd_key = "${certs}/etcd-key.pem";
++  etcd_cert = "${certs}/etcd.pem";
++  ca_pem = "${certs}/ca.pem";
++  etcd_client_cert = "${certs}/etcd-client.crt";
++  etcd_client_key = "${certs}/etcd-client-key.pem";
++
++  apiserver_key = "${certs}/apiserver-key.pem";
++  apiserver_cert = "${certs}/apiserver.pem";
++  worker_key = "${certs}/worker-key.pem";
++  worker_cert = "${certs}/worker.pem";
++
++
++  rootCaFile = pkgs.writeScript "rootCaFile.pem" ''
++    ${pkgs.lib.readFile "${certs}/ca.pem"}
++
++    ${pkgs.lib.readFile ("${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt")}
++  '';
++in
++{
++  networking = {
++    firewall = {
++      enable = true;
++      allowPing = true;
++      allowedTCPPorts = [
++        2379 2380  # etcd
++        4443  # kubernetes
++      ];
++    };
++  };
++
++  services.etcd = {
++    enable = pkgs.lib.mkForce true;
++    keyFile = etcd_key;
++    certFile = etcd_cert;
++    trustedCaFile = rootCaFile;
++    peerClientCertAuth = true;
++    listenClientUrls = ["https://0.0.0.0:2379"];
++    listenPeerUrls = ["https://0.0.0.0:2380"];
++
++    advertiseClientUrls = ["https://etcd.kubernetes.nixos.xyz:2379"];
++    initialCluster = ["master=https://etcd.kubernetes.nixos.xyz:2380"];
++    initialAdvertisePeerUrls = ["https://etcd.kubernetes.nixos.xyz:2380"];
++  };
++  services.kubernetes = {
++    roles = ["master"];
++    scheduler.leaderElect = true;
++    controllerManager.leaderElect = true;
++    controllerManager.rootCaFile = rootCaFile;
++    controllerManager.serviceAccountKeyFile = apiserver_key;
++    apiserver = {
++      securePort = 4443;
++      publicAddress = "192.168.1.1";
++      advertiseAddress = "192.168.1.1";
++      tlsKeyFile = apiserver_key;
++      tlsCertFile = apiserver_cert;
++      clientCaFile = rootCaFile;
++      kubeletClientCaFile = rootCaFile;
++      kubeletClientKeyFile = worker_key;
++      kubeletClientCertFile = worker_cert;
++      portalNet = "10.1.10.0/24";  # --service-cluster-ip-range
++      runtimeConfig = "";
++      /*extraOpts = "--v=2";*/
++      authorizationMode = ["ABAC"];
++      authorizationPolicy = [
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            user  = "kubecfg";
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            user  = "kubelet";
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            user  = "kube-worker";
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            user  = "kube_proxy";
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            user  = "client";
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            group  = "system:serviceaccounts";
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++        {
++          apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++          kind = "Policy";
++          spec = {
++            group  = "system:authenticated";
++            readonly = true;
++            namespace = "*";
++            resource = "*";
++            apiGroup = "*";
++            nonResourcePath = "*";
++          };
++        }
++      ];
++    };
++  };
++}
+diff --git a/nixos/tests/kubernetes/multinode-kubectl.nix b/nixos/tests/kubernetes/multinode-kubectl.nix
+new file mode 100644
+index 000000000000..97108163d2cc
+--- /dev/null
++++ b/nixos/tests/kubernetes/multinode-kubectl.nix
+@@ -0,0 +1,147 @@
++{ system ? builtins.currentSystem }:
++
++with import ../../lib/testing.nix { inherit system; };
++with import ../../lib/qemu-flags.nix;
++with pkgs.lib;
++
++let
++  servers.master = "192.168.1.1";
++  servers.one = "192.168.1.10";
++  servers.two = "192.168.1.20";
++  servers.three = "192.168.1.30";
++
++  certs = import ./certs.nix { inherit servers; };
++
++  kubectlPod = pkgs.writeText "kubectl-pod.json" (builtins.toJSON {
++    kind = "Pod";
++    apiVersion = "v1";
++    metadata.name = "kubectl";
++    metadata.labels.name = "kubectl";
++    spec.containers = [{
++      name = "kubectl";
++      image = "kubectl:latest";
++      command = ["${pkgs.busybox}/bin/tail" "-f"];
++      imagePullPolicy = "Never";
++      tty = true;
++    }];
++  });
++
++  kubectlImage = pkgs.dockerTools.buildImage {
++    name = "kubectl";
++    tag = "latest";
++    contents = [ pkgs.kubernetes pkgs.busybox certs kubeconfig ];
++    config.Entrypoint = "${pkgs.busybox}/bin/sh";
++  };
++
++  kubeconfig = pkgs.writeTextDir "kubeconfig.json" (builtins.toJSON {
 +    apiVersion = "v1";
 +    kind = "Config";
 +    clusters = [{
 +      name = "local";
-+      cluster.certificate-authority = cfg.kubeconfig.caFile;
-+      cluster.server = cfg.kubeconfig.server;
++      cluster.certificate-authority = "/ca.pem";
++      cluster.server = "https://${servers.master}:4443/";
 +    }];
 +    users = [{
 +      name = "kubelet";
 +      user = {
-+        client-certificate = cfg.kubeconfig.certFile;
-+        client-key = cfg.kubeconfig.keyFile;
++        client-certificate = "/admin.crt";
++        client-key = "/admin-key.pem";
 +      };
 +    }];
 +    contexts = [{
@@ -1072,1340 +746,494 @@ index 000000000000..7160bcca1533
 +    }];
 +  });
 +
-+  cniConfig = pkgs.buildEnv {
-+    name = "kubernetes-cni-config";
-+    paths = imap (i: entry:
-+      pkgs.writeTextDir "${toString (10+i)}-${entry.type}.conf" (builtins.toJSON entry)
-+    ) cfg.kubelet.cni.config;
-+  };
++  test = ''
++    $master->waitUntilSucceeds("kubectl get node master.nixos.xyz | grep Ready");
++    $master->waitUntilSucceeds("kubectl get node one.nixos.xyz | grep Ready");
++    $master->waitUntilSucceeds("kubectl get node two.nixos.xyz | grep Ready");
++    $master->waitUntilSucceeds("kubectl get node three.nixos.xyz | grep Ready");
 +
-+  manifests = pkgs.buildEnv {
-+    name = "kubernetes-manifests";
-+    paths = mapAttrsToList (name: manifest:
-+      pkgs.writeTextDir "${name}.json" (builtins.toJSON manifest)
-+    ) cfg.kubelet.manifests;
-+  };
++    $one->execute("docker load < ${kubectlImage}");
++    $two->execute("docker load < ${kubectlImage}");
++    $three->execute("docker load < ${kubectlImage}");
 +
-+  addons = pkgs.runCommand "kubernetes-addons" { } ''
-+    mkdir -p $out
-+    # since we are mounting the addons to the addon manager, they need to be copied
-+    ${concatMapStringsSep ";" (a: "cp -v ${a}/* $out/") (mapAttrsToList (name: addon:
-+      pkgs.writeTextDir "${name}.json" (builtins.toJSON addon)
-+    ) (cfg.addonManager.addons))}
++    $master->waitUntilSucceeds("kubectl create -f ${kubectlPod} || kubectl apply -f ${kubectlPod}");
++
++    $master->waitUntilSucceeds("kubectl get pod kubectl | grep Running");
++
++    $master->succeed("kubectl exec -ti kubectl -- kubectl --kubeconfig=/kubeconfig.json version");
 +  '';
 +
-+  taintOptions = { name, ... }: {
-+    options = {
-+      key = mkOption {
-+        description = "Key of taint.";
-+        default = name;
-+        type = types.str;
-+      };
-+      value = mkOption {
-+        description = "Value of taint.";
-+        type = types.str;
-+      };
-+      effect = mkOption {
-+        description = "Effect of taint.";
-+        example = "NoSchedule";
-+        type = types.str;
-+      };
-+    };
++in makeTest {
++  name = "kubernetes-multinode-kubectl";
++
++  nodes = {
++    master =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            # networking.hostName = mkForce "master";
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.master; prefixLength = 24;}];
++            # networking.nat.externalIP = "192.168.1.1";
++            networking.primaryIPAddress = mkForce servers.master;
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++          (import ./kubernetes-master.nix { inherit pkgs config certs; })
++        ];
++
++    one =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            # networking.hostName = mkForce "one";
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.one; prefixLength = 24;}];
++            # networking.nat.externalIP = "192.168.1.2";
++            networking.primaryIPAddress = mkForce servers.one;
++            services.kubernetes.roles = ["node"];
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++        ];
++
++    two =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            # networking.hostName = mkForce "two";
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.two; prefixLength = 24;}];
++            # networking.nat.externalIP = "192.168.1.3";
++            networking.primaryIPAddress = mkForce servers.two;
++            services.kubernetes.roles = ["node"];
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++        ];
++
++    three =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            # networking.hostName = mkForce "three";
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.three; prefixLength = 24;}];
++            # networking.nat.externalIP = "192.168.1.4";
++            networking.primaryIPAddress = mkForce servers.three;
++            services.kubernetes.roles = ["node"];
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++        ];
 +  };
 +
-+  taints = concatMapStringsSep "," (v: "${v.key}=${v.value}:${v.effect}") (mapAttrsToList (n: v: v) cfg.kubelet.taints);
++  testScript = ''
++    startAll;
 +
-+in {
++    ${test}
++  '';
++}
+diff --git a/nixos/tests/kubernetes/rbac.nix b/nixos/tests/kubernetes/rbac.nix
+new file mode 100644
+index 000000000000..6388fe7ceb95
+--- /dev/null
++++ b/nixos/tests/kubernetes/rbac.nix
+@@ -0,0 +1,206 @@
++{ system ? builtins.currentSystem }:
 +
-+  ###### interface
++with import ../../lib/testing.nix { inherit system; };
++with import ../../lib/qemu-flags.nix;
++with pkgs.lib;
 +
-+  options.services.kubernetes = {
-+    roles = mkOption {
-+      description = ''
-+        Kubernetes role that this machine should take.
++let
++  servers.master = "192.168.1.1";
++  servers.one = "192.168.1.10";
 +
-+        Master role will enable etcd, apiserver, scheduler and controller manager
-+        services. Node role will enable etcd, docker, kubelet and proxy services.
-+      '';
-+      default = [];
-+      type = types.listOf (types.enum ["master" "node"]);
++  certs = import ./certs.nix { inherit servers; };
++
++  roServiceAccount = pkgs.writeText "ro-service-account.json" (builtins.toJSON {
++    kind = "ServiceAccount";
++    apiVersion = "v1";
++    metadata = {
++      name = "read-only";
++      namespace = "default";
 +    };
++  });
 +
-+    package = mkOption {
-+      description = "Kubernetes package to use.";
-+      type = types.package;
-+      default = pkgs.kubernetes;
-+      defaultText = "pkgs.kubernetes";
++  roRoleBinding = pkgs.writeText "ro-role-binding.json" (builtins.toJSON {
++    "apiVersion" = "rbac.authorization.k8s.io/v1beta1";
++    "kind" = "RoleBinding";
++    "metadata" = {
++      "name" = "read-pods";
++      "namespace" = "default";
 +    };
-+
-+    verbose = mkOption {
-+      description = "Kubernetes enable verbose mode for debugging.";
-+      default = false;
-+      type = types.bool;
++    "roleRef" = {
++      "apiGroup" = "rbac.authorization.k8s.io";
++      "kind" = "Role";
++      "name" = "pod-reader";
 +    };
++    "subjects" = [{
++      "kind" = "ServiceAccount";
++      "name" = "read-only";
++      "namespace" = "default";
++    }];
++  });
 +
-+    etcd = {
-+      servers = mkOption {
-+        description = "List of etcd servers. By default etcd is started, except if this option is changed.";
-+        default = ["http://127.0.0.1:2379"];
-+        type = types.listOf types.str;
-+      };
-+
-+      keyFile = mkOption {
-+        description = "Etcd key file.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      certFile = mkOption {
-+        description = "Etcd cert file.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      caFile = mkOption {
-+        description = "Etcd ca file.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
++  roRole = pkgs.writeText "ro-role.json" (builtins.toJSON {
++    "apiVersion" = "rbac.authorization.k8s.io/v1beta1";
++    "kind" = "Role";
++    "metadata" = {
++      "name" = "pod-reader";
++      "namespace" = "default";
 +    };
++    "rules" = [{
++      "apiGroups" = [""];
++      "resources" = ["pods"];
++      "verbs" = ["get" "list" "watch"];
++    }];
++  });
 +
-+    kubeconfig = {
-+      server = mkOption {
-+        description = "Kubernetes apiserver server address.";
-+        default = "http://${cfg.apiserver.address}:${toString cfg.apiserver.port}";
-+        type = types.str;
-+      };
++  kubectlPod = pkgs.writeText "kubectl-pod.json" (builtins.toJSON {
++    kind = "Pod";
++    apiVersion = "v1";
++    metadata.name = "kubectl";
++    metadata.namespace = "default";
++    metadata.labels.name = "kubectl";
++    spec.serviceAccountName = "read-only";
++    spec.containers = [{
++      name = "kubectl";
++      image = "kubectl:latest";
++      command = ["${pkgs.busybox}/bin/tail" "-f"];
++      imagePullPolicy = "Never";
++      tty = true;
++    }];
++  });
 +
-+      caFile = mkOption {
-+        description = "Certificate authrority file to use to connect to Kubernetes apiserver.";
-+        type = types.nullOr types.path;
-+        default = null;
-+      };
++  kubectlPod2 = pkgs.writeTextDir "kubectl-pod-2.json" (builtins.toJSON {
++    kind = "Pod";
++    apiVersion = "v1";
++    metadata.name = "kubectl-2";
++    metadata.namespace = "default";
++    metadata.labels.name = "kubectl-2";
++    spec.serviceAccountName = "read-only";
++    spec.containers = [{
++      name = "kubectl-2";
++      image = "kubectl:latest";
++      command = ["${pkgs.busybox}/bin/tail" "-f"];
++      imagePullPolicy = "Never";
++      tty = true;
++    }];
++  });
 +
-+      certFile = mkOption {
-+        description = "Client certificate file to use to connect to Kubernetes.";
-+        type = types.nullOr types.path;
-+        default = null;
-+      };
++  kubectlImage = pkgs.dockerTools.buildImage {
++    name = "kubectl";
++    tag = "latest";
++    contents = [ pkgs.kubernetes pkgs.busybox kubectlPod2 ];  # certs kubeconfig
++    config.Entrypoint = "${pkgs.busybox}/bin/sh";
++  };
 +
-+      keyFile = mkOption {
-+        description = "Client key file to use to connect to Kubernetes.";
-+        type = types.nullOr types.path;
-+        default = null;
-+      };
-+    };
++  test = ''
++    $master->waitUntilSucceeds("kubectl get node master.nixos.xyz | grep Ready");
++    $master->waitUntilSucceeds("kubectl get node one.nixos.xyz | grep Ready");
 +
-+    dataDir = mkOption {
-+      description = "Kubernetes root directory for managing kubelet files.";
-+      default = "/var/lib/kubernetes";
-+      type = types.path;
-+    };
++    $one->execute("docker load < ${kubectlImage}");
 +
-+    apiserver = {
-+      enable = mkOption {
-+        description = "Whether to enable Kubernetes apiserver.";
-+        default = false;
-+        type = types.bool;
-+      };
++    $master->waitUntilSucceeds("kubectl apply -f ${roServiceAccount}");
++    $master->waitUntilSucceeds("kubectl apply -f ${roRole}");
++    $master->waitUntilSucceeds("kubectl apply -f ${roRoleBinding}");
++    $master->waitUntilSucceeds("kubectl create -f ${kubectlPod} || kubectl apply -f ${kubectlPod}");
 +
-+      address = mkOption {
-+        description = "Kubernetes apiserver listening address.";
-+        default = "127.0.0.1";
-+        type = types.str;
-+      };
++    $master->waitUntilSucceeds("kubectl get pod kubectl | grep Running");
 +
-+      publicAddress = mkOption {
-+        description = ''
-+          Kubernetes apiserver public listening address used for read only and
-+          secure port.
-+        '';
-+        default = cfg.apiserver.address;
-+        type = types.str;
-+      };
++    $master->succeed("kubectl exec -ti kubectl -- kubectl get pods");
++    $master->fail("kubectl exec -ti kubectl -- kubectl create -f /kubectl-pod-2.json");
++    $master->fail("kubectl exec -ti kubectl -- kubectl delete pods -l name=kubectl");
++  '';
 +
-+      advertiseAddress = mkOption {
-+        description = ''
-+          Kubernetes apiserver IP address on which to advertise the apiserver
-+          to members of the cluster. This address must be reachable by the rest
-+          of the cluster.
-+        '';
-+        default = null;
-+        type = types.nullOr types.str;
-+      };
++in makeTest {
++  name = "kubernetes-multinode-rbac";
 +
-+      storageBackend = mkOption {
-+        description = ''
-+          Kubernetes apiserver storage backend.
-+        '';
-+        default = "etcd2";
-+        type = types.enum ["etcd2" "etcd3"];
-+      };
-+
-+      port = mkOption {
-+        description = "Kubernetes apiserver listening port.";
-+        default = 8080;
-+        type = types.int;
-+      };
-+
-+      securePort = mkOption {
-+        description = "Kubernetes apiserver secure port.";
-+        default = 443;
-+        type = types.int;
-+      };
-+
-+      tlsCertFile = mkOption {
-+        description = "Kubernetes apiserver certificate file.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      tlsKeyFile = mkOption {
-+        description = "Kubernetes apiserver private key file.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      clientCaFile = mkOption {
-+        description = "Kubernetes apiserver CA file for client auth.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      tokenAuthFile = mkOption {
-+        description = ''
-+          Kubernetes apiserver token authentication file. See
-+          <link xlink:href="http://kubernetes.io/docs/admin/authentication.html"/>
-+        '';
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      basicAuthFile = mkOption {
-+        description = ''
-+          Kubernetes apiserver basic authentication file. See
-+          <link xlink:href="http://kubernetes.io/docs/admin/authentication.html"/>
-+        '';
-+        default = pkgs.writeText "users" ''
-+          kubernetes,admin,0
-+        '';
-+        type = types.nullOr types.path;
-+      };
-+
-+      authorizationMode = mkOption {
-+        description = ''
-+          Kubernetes apiserver authorization mode (AlwaysAllow/AlwaysDeny/ABAC/RBAC). See
-+          <link xlink:href="http://kubernetes.io/docs/admin/authorization.html"/>
-+        '';
-+        default = ["ABAC"];
-+        type = types.listOf (types.enum ["AlwaysAllow" "AlwaysDeny" "ABAC" "RBAC"]);
-+      };
-+
-+      authorizationPolicy = mkOption {
-+        description = ''
-+          Kubernetes apiserver authorization policy file. See
-+          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/authorization.html"/>
-+        '';
-+        default = [
++  nodes = {
++    master =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
 +          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              user  = "admin";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              user  = "kubecfg";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              user  = "kubelet";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              user  = "kube-worker";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              user  = "kube_proxy";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              user  = "client";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+          {
-+            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
-+            kind = "Policy";
-+            spec = {
-+              group  = "system:serviceaccounts";
-+              namespace = "*";
-+              resource = "*";
-+              apiGroup = "*";
-+              nonResourcePath = "*";
-+            };
-+          }
-+        ];
-+        type = types.listOf types.attrs;
-+      };
-+
-+      autorizationRBACSuperAdmin = mkOption {
-+        description = "Role based authorization super admin.";
-+        default = "admin";
-+        type = types.str;
-+      };
-+
-+      allowPrivileged = mkOption {
-+        description = "Whether to allow privileged containers on Kubernetes.";
-+        default = true;
-+        type = types.bool;
-+      };
-+
-+      portalNet = mkOption {
-+        description = "Kubernetes CIDR notation IP range from which to assign portal IPs.";
-+        default = "10.10.10.10/24";
-+        type = types.str;
-+      };
-+
-+      runtimeConfig = mkOption {
-+        description = ''
-+          Api runtime configuration. See
-+          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/cluster-management.html"/>
-+        '';
-+        default = "";
-+        example = "api/all=false,api/v1=true";
-+        type = types.str;
-+      };
-+
-+      admissionControl = mkOption {
-+        description = ''
-+          Kubernetes admission control plugins to use. See
-+          <link xlink:href="http://kubernetes.io/docs/admin/admission-controllers/"/>
-+        '';
-+        default = ["NamespaceLifecycle" "LimitRanger" "ServiceAccount" "ResourceQuota"];
-+        example = [
-+          "NamespaceLifecycle" "NamespaceExists" "LimitRanger"
-+          "SecurityContextDeny" "ServiceAccount" "ResourceQuota"
-+        ];
-+        type = types.listOf types.str;
-+      };
-+
-+      serviceAccountKeyFile = mkOption {
-+        description = ''
-+          Kubernetes apiserver PEM-encoded x509 RSA private or public key file,
-+          used to verify ServiceAccount tokens. By default tls private key file
-+          is used.
-+        '';
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      kubeletClientCaFile = mkOption {
-+        description = "Path to a cert file for connecting to kubelet.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      kubeletClientCertFile = mkOption {
-+        description = "Client certificate to use for connections to kubelet.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      kubeletClientKeyFile = mkOption {
-+        description = "Key to use for connections to kubelet.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      kubeletHttps = mkOption {
-+        description = "Whether to use https for connections to kubelet.";
-+        default = true;
-+        type = types.bool;
-+      };
-+
-+      extraOpts = mkOption {
-+        description = "Kubernetes apiserver extra command line options.";
-+        default = "";
-+        type = types.str;
-+      };
-+    };
-+
-+    scheduler = {
-+      enable = mkOption {
-+        description = "Whether to enable Kubernetes scheduler.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      address = mkOption {
-+        description = "Kubernetes scheduler listening address.";
-+        default = "127.0.0.1";
-+        type = types.str;
-+      };
-+
-+      port = mkOption {
-+        description = "Kubernetes scheduler listening port.";
-+        default = 10251;
-+        type = types.int;
-+      };
-+
-+      leaderElect = mkOption {
-+        description = "Whether to start leader election before executing main loop.";
-+        type = types.bool;
-+        default = false;
-+      };
-+
-+      extraOpts = mkOption {
-+        description = "Kubernetes scheduler extra command line options.";
-+        default = "";
-+        type = types.str;
-+      };
-+    };
-+
-+    controllerManager = {
-+      enable = mkOption {
-+        description = "Whether to enable Kubernetes controller manager.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      address = mkOption {
-+        description = "Kubernetes controller manager listening address.";
-+        default = "127.0.0.1";
-+        type = types.str;
-+      };
-+
-+      port = mkOption {
-+        description = "Kubernetes controller manager listening port.";
-+        default = 10252;
-+        type = types.int;
-+      };
-+
-+      leaderElect = mkOption {
-+        description = "Whether to start leader election before executing main loop.";
-+        type = types.bool;
-+        default = false;
-+      };
-+
-+      serviceAccountKeyFile = mkOption {
-+        description = ''
-+          Kubernetes controller manager PEM-encoded private RSA key file used to
-+          sign service account tokens
-+        '';
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      rootCaFile = mkOption {
-+        description = ''
-+          Kubernetes controller manager certificate authority file included in
-+          service account's token secret.
-+        '';
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      extraOpts = mkOption {
-+        description = "Kubernetes controller manager extra command line options.";
-+        default = "";
-+        type = types.str;
-+      };
-+    };
-+
-+    kubelet = {
-+      enable = mkOption {
-+        description = "Whether to enable Kubernetes kubelet.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      registerNode = mkOption {
-+        description = "Whether to auto register kubelet with API server.";
-+        default = true;
-+        type = types.bool;
-+      };
-+
-+      address = mkOption {
-+        description = "Kubernetes kubelet info server listening address.";
-+        default = "0.0.0.0";
-+        type = types.str;
-+      };
-+
-+      port = mkOption {
-+        description = "Kubernetes kubelet info server listening port.";
-+        default = 10250;
-+        type = types.int;
-+      };
-+
-+      tlsCertFile = mkOption {
-+        description = "File containing x509 Certificate for HTTPS.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      tlsKeyFile = mkOption {
-+        description = "File containing x509 private key matching tlsCertFile.";
-+        default = null;
-+        type = types.nullOr types.path;
-+      };
-+
-+      healthz = {
-+        bind = mkOption {
-+          description = "Kubernetes kubelet healthz listening address.";
-+          default = "127.0.0.1";
-+          type = types.str;
-+        };
-+
-+        port = mkOption {
-+          description = "Kubernetes kubelet healthz port.";
-+          default = 10248;
-+          type = types.int;
-+        };
-+      };
-+
-+      hostname = mkOption {
-+        description = "Kubernetes kubelet hostname override.";
-+        default = config.networking.hostName;
-+        type = types.str;
-+      };
-+
-+      allowPrivileged = mkOption {
-+        description = "Whether to allow Kubernetes containers to request privileged mode.";
-+        default = true;
-+        type = types.bool;
-+      };
-+
-+      cadvisorPort = mkOption {
-+        description = "Kubernetes kubelet local cadvisor port.";
-+        default = 4194;
-+        type = types.int;
-+      };
-+
-+      clusterDns = mkOption {
-+        description = "Use alternative DNS.";
-+        default = "10.10.0.1";
-+        type = types.str;
-+      };
-+
-+      clusterDomain = mkOption {
-+        description = "Use alternative domain.";
-+        default = "cluster.local";
-+        type = types.str;
-+      };
-+
-+      networkPlugin = mkOption {
-+        description = "Network plugin to use by Kubernetes.";
-+        type = types.nullOr (types.enum ["cni" "kubenet"]);
-+        default = "kubenet";
-+      };
-+
-+      cni = {
-+        packages = mkOption {
-+          description = "List of network plugin packages to install.";
-+          type = types.listOf types.package;
-+          default = [];
-+        };
-+
-+        config = mkOption {
-+          description = "Kubernetes CNI configuration.";
-+          type = types.listOf types.attrs;
-+          default = [];
-+          example = literalExample ''
-+            [{
-+              "cniVersion": "0.2.0",
-+              "name": "mynet",
-+              "type": "bridge",
-+              "bridge": "cni0",
-+              "isGateway": true,
-+              "ipMasq": true,
-+              "ipam": {
-+                  "type": "host-local",
-+                  "subnet": "10.22.0.0/16",
-+                  "routes": [
-+                      { "dst": "0.0.0.0/0" }
-+                  ]
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.master; prefixLength = 24;}];
++            networking.primaryIPAddress = mkForce servers.master;
++            services.kubernetes.apiserver.authorizationMode = mkForce ["ABAC" "RBAC"];
++            services.kubernetes.apiserver.authorizationPolicy = mkForce [
++              {
++                apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++                kind = "Policy";
++                spec = {
++                  user  = "kubecfg";
++                  namespace = "*";
++                  resource = "*";
++                  apiGroup = "*";
++                  nonResourcePath = "*";
++                };
 +              }
-+            } {
-+              "cniVersion": "0.2.0",
-+              "type": "loopback"
-+            }]
-+          '';
-+        };
-+      };
-+
-+      manifests = mkOption {
-+        description = "List of manifests to bootstrap with kubelet (only pods can be created as manifest entry)";
-+        type = types.attrsOf types.attrs;
-+        default = {};
-+      };
-+
-+      applyManifests = mkOption {
-+        description = "Whether to apply manifests.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      unschedulable = mkOption {
-+        description = "Whether to set node taint to unschedulable=true as it is the case of node that has only master role.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      taints = mkOption {
-+        description = ".";
-+        default = {};
-+        type = types.attrsOf (types.submodule [ taintOptions ]);
-+      };
-+
-+      extraOpts = mkOption {
-+        description = "Kubernetes kubelet extra command line options.";
-+        default = "";
-+        type = types.str;
-+      };
-+    };
-+
-+    proxy = {
-+      enable = mkOption {
-+        description = "Whether to enable Kubernetes proxy.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      address = mkOption {
-+        description = "Kubernetes proxy listening address.";
-+        default = "0.0.0.0";
-+        type = types.str;
-+      };
-+
-+      extraOpts = mkOption {
-+        description = "Kubernetes proxy extra command line options.";
-+        default = "";
-+        type = types.str;
-+      };
-+    };
-+
-+    addonManager = {
-+      enable = mkOption {
-+        description = "Whether to enable Kubernetes addon manager.";
-+        default = false;
-+        type = types.bool;
-+      };
-+
-+      versionTag = mkOption {
-+        description = "Version tag of Kubernetes addon manager image.";
-+        default = "v6.4-beta.1";
-+        type = types.str;
-+      };
-+
-+      addons = mkOption {
-+        description = "Kubernetes addons (any kind of Kubernetes resource can be an addon).";
-+        default = { };
-+        type = types.attrsOf types.attrs;
-+        example = literalExample ''
-+          {
-+            "my-service" = {
-+              "apiVersion" = "v1";
-+              "kind" = "Service";
-+              "metadata" = {
-+                "name" = "my-service";
-+                "namespace" = "default";
-+              };
-+              "spec" = { ... };
-+            };
++              {
++                apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++                kind = "Policy";
++                spec = {
++                  user  = "kubelet";
++                  namespace = "*";
++                  resource = "*";
++                  apiGroup = "*";
++                  nonResourcePath = "*";
++                };
++              }
++              {
++                apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++                kind = "Policy";
++                spec = {
++                  user  = "kube-worker";
++                  namespace = "*";
++                  resource = "*";
++                  apiGroup = "*";
++                  nonResourcePath = "*";
++                };
++              }
++              {
++                apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++                kind = "Policy";
++                spec = {
++                  user  = "kube_proxy";
++                  namespace = "*";
++                  resource = "*";
++                  apiGroup = "*";
++                  nonResourcePath = "*";
++                };
++              }
++              {
++                apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++                kind = "Policy";
++                spec = {
++                  user  = "client";
++                  namespace = "*";
++                  resource = "*";
++                  apiGroup = "*";
++                  nonResourcePath = "*";
++                };
++              }
++            ];
 +          }
-+          // import <nixpkgs/nixos/modules/services/cluster/kubernetes/dashboard.nix> { cfg = config.services.kubernetes; };
-+        '';
-+      };
-+    };
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++          (import ./kubernetes-master.nix { inherit pkgs config certs; })
++        ];
 +
-+    dns = {
-+      enable = mkEnableOption "Kubernetes DNS service.";
-+
-+      port = mkOption {
-+        description = "Kubernetes DNS listening port.";
-+        default = 53;
-+        type = types.int;
-+      };
-+
-+      domain = mkOption  {
-+        description = "Kubernetes DNS domain under which to create names.";
-+        default = cfg.kubelet.clusterDomain;
-+        type = types.str;
-+      };
-+
-+      extraOpts = mkOption {
-+        description = "Kubernetes DNS extra command line options.";
-+        default = "";
-+        type = types.str;
-+      };
-+    };
-+
-+    path = mkOption {
-+      description = "Packages added to the services' PATH environment variable. Both the bin and sbin subdirectories of each package are added.";
-+      type = types.listOf types.package;
-+      default = [];
-+    };
-+
-+    clusterCidr = mkOption {
-+      description = "Kubernetes controller manager and proxy CIDR Range for Pods in cluster.";
-+      default = "10.10.0.0/16";
-+      type = types.str;
-+    };
-+
++    one =
++      { config, pkgs, lib, nodes, ... }:
++        mkMerge [
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 4096;
++            networking.interfaces.eth1.ip4 = mkForce [{address = servers.one; prefixLength = 24;}];
++            networking.primaryIPAddress = mkForce servers.one;
++            services.kubernetes.roles = ["node"];
++          }
++          (import ./kubernetes-common.nix { inherit pkgs config certs servers; })
++        ];
 +  };
 +
-+  ###### implementation
++  testScript = ''
++    startAll;
 +
-+  config = mkMerge [
-+    (mkIf cfg.kubelet.enable {
-+      systemd.services.kubelet = {
-+        description = "Kubernetes Kubelet Service";
-+        wantedBy = [ "kubernetes.target" ];
-+        after = [ "network.target" "docker.service" "kube-apiserver.service" ];
-+        path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables ] ++ cfg.path;
-+        preStart = ''
-+          docker load < ${infraContainer}
-+          rm /opt/cni/bin/* || true
-+          ${concatMapStringsSep "\n" (p: "ln -fs ${p.plugins}/* /opt/cni/bin") cfg.kubelet.cni.packages}
-+        '';
-+        serviceConfig = {
-+          Slice = "kubernetes.slice";
-+          ExecStart = ''${cfg.package}/bin/kubelet \
-+            ${optionalString cfg.kubelet.applyManifests
-+              "--pod-manifest-path=${manifests}"} \
-+            ${optionalString (taints != "")
-+              "--register-with-taints=${taints}"} \
-+            --kubeconfig=${kubeconfig} \
-+            --require-kubeconfig \
-+            --address=${cfg.kubelet.address} \
-+            --port=${toString cfg.kubelet.port} \
-+            --register-node=${boolToString cfg.kubelet.registerNode} \
-+            ${optionalString (cfg.kubelet.tlsCertFile != null)
-+              "--tls-cert-file=${cfg.kubelet.tlsCertFile}"} \
-+            ${optionalString (cfg.kubelet.tlsKeyFile != null)
-+              "--tls-private-key-file=${cfg.kubelet.tlsKeyFile}"} \
-+            --healthz-bind-address=${cfg.kubelet.healthz.bind} \
-+            --healthz-port=${toString cfg.kubelet.healthz.port} \
-+            --hostname-override=${cfg.kubelet.hostname} \
-+            --allow-privileged=${boolToString cfg.kubelet.allowPrivileged} \
-+            --root-dir=${cfg.dataDir} \
-+            --cadvisor_port=${toString cfg.kubelet.cadvisorPort} \
-+            ${optionalString (cfg.kubelet.clusterDns != "")
-+              "--cluster-dns=${cfg.kubelet.clusterDns}"} \
-+            ${optionalString (cfg.kubelet.clusterDomain != "")
-+              "--cluster-domain=${cfg.kubelet.clusterDomain}"} \
-+            --pod-infra-container-image=pause \
-+            ${optionalString (cfg.kubelet.networkPlugin != null)
-+              "--network-plugin=${cfg.kubelet.networkPlugin}"} \
-+            --cni-conf-dir=${cniConfig} \
-+            --hairpin-mode=hairpin-veth \
-+            ${optionalString cfg.verbose "--v=6 --log_flush_frequency=1s"} \
-+            ${cfg.kubelet.extraOpts}
-+          '';
-+          WorkingDirectory = cfg.dataDir;
-+        };
-+      };
-+
-+      # Allways include cni plugins
-+      services.kubernetes.kubelet.cni.packages = [pkgs.cni];
-+    })
-+
-+    (mkIf (cfg.kubelet.applyManifests && cfg.kubelet.enable) {
-+      environment.etc = mapAttrs' (name: manifest:
-+        nameValuePair "kubernetes/manifests/${name}.json" {
-+          text = builtins.toJSON manifest;
-+          mode = "0755";
-+        }
-+      ) cfg.kubelet.manifests;
-+    })
-+
-+    (mkIf (cfg.kubelet.unschedulable && cfg.kubelet.enable) {
-+      services.kubernetes.kubelet.taints.unschedulable = {
-+        value = "true";
-+        effect = "NoSchedule";
-+      };
-+    })
-+
-+    (mkIf cfg.apiserver.enable {
-+      systemd.services.kube-apiserver = {
-+        description = "Kubernetes Kubelet Service";
-+        wantedBy = [ "kubernetes.target" ];
-+        after = [ "network.target" "docker.service" ];
-+        serviceConfig = {
-+          Slice = "kubernetes.slice";
-+          ExecStart = ''${cfg.package}/bin/kube-apiserver \
-+            --etcd-servers=${concatStringsSep "," cfg.etcd.servers} \
-+            ${optionalString (cfg.etcd.caFile != null)
-+              "--etcd-cafile=${cfg.etcd.caFile}"} \
-+            ${optionalString (cfg.etcd.certFile != null)
-+              "--etcd-certfile=${cfg.etcd.certFile}"} \
-+            ${optionalString (cfg.etcd.keyFile != null)
-+              "--etcd-keyfile=${cfg.etcd.keyFile}"} \
-+            --insecure-port=${toString cfg.apiserver.port} \
-+            --bind-address=0.0.0.0 \
-+            ${optionalString (cfg.apiserver.advertiseAddress != null)
-+              "--advertise-address=${cfg.apiserver.advertiseAddress}"} \
-+            --allow-privileged=${boolToString cfg.apiserver.allowPrivileged}\
-+            ${optionalString (cfg.apiserver.tlsCertFile != null)
-+              "--tls-cert-file=${cfg.apiserver.tlsCertFile}"} \
-+            ${optionalString (cfg.apiserver.tlsKeyFile != null)
-+              "--tls-private-key-file=${cfg.apiserver.tlsKeyFile}"} \
-+            ${optionalString (cfg.apiserver.tokenAuthFile != null)
-+              "--token-auth-file=${cfg.apiserver.tokenAuthFile}"} \
-+            ${optionalString (cfg.apiserver.basicAuthFile != null)
-+              "--basic-auth-file=${cfg.apiserver.basicAuthFile}"} \
-+            --kubelet-https=${if cfg.apiserver.kubeletHttps then "true" else "false"} \
-+            ${optionalString (cfg.apiserver.kubeletClientCaFile != null)
-+              "--kubelet-certificate-authority=${cfg.apiserver.kubeletClientCaFile}"} \
-+            ${optionalString (cfg.apiserver.kubeletClientCertFile != null)
-+              "--kubelet-client-certificate=${cfg.apiserver.kubeletClientCertFile}"} \
-+            ${optionalString (cfg.apiserver.kubeletClientKeyFile != null)
-+              "--kubelet-client-key=${cfg.apiserver.kubeletClientKeyFile}"} \
-+            ${optionalString (cfg.apiserver.clientCaFile != null)
-+              "--client-ca-file=${cfg.apiserver.clientCaFile}"} \
-+            --authorization-mode=${concatStringsSep "," cfg.apiserver.authorizationMode} \
-+            ${optionalString (elem "ABAC" cfg.apiserver.authorizationMode)
-+              "--authorization-policy-file=${
-+                pkgs.writeText "kube-auth-policy.jsonl"
-+                (concatMapStringsSep "\n" (l: builtins.toJSON l) cfg.apiserver.authorizationPolicy)
-+              }"
-+            } \
-+            ${optionalString (elem "RBAC" cfg.apiserver.authorizationMode)
-+              "--authorization-rbac-super-user=${cfg.apiserver.autorizationRBACSuperAdmin}"} \
-+            --secure-port=${toString cfg.apiserver.securePort} \
-+            --service-cluster-ip-range=${cfg.apiserver.portalNet} \
-+            ${optionalString (cfg.apiserver.runtimeConfig != "")
-+              "--runtime-config=${cfg.apiserver.runtimeConfig}"} \
-+            --admission_control=${concatStringsSep "," cfg.apiserver.admissionControl} \
-+            ${optionalString (cfg.apiserver.serviceAccountKeyFile!=null)
-+              "--service-account-key-file=${cfg.apiserver.serviceAccountKeyFile}"} \
-+            ${optionalString cfg.verbose "--v=6"} \
-+            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
-+            --storage-backend=${cfg.apiserver.storageBackend} \
-+            ${cfg.apiserver.extraOpts}
-+          '';
-+          WorkingDirectory = cfg.dataDir;
-+          User = "kubernetes";
-+          Group = "kubernetes";
-+          AmbientCapabilities = "cap_net_bind_service";
-+          Restart = "on-failure";
-+          RestartSec = 5;
-+        };
-+      };
-+    })
-+
-+    (mkIf cfg.scheduler.enable {
-+      systemd.services.kube-scheduler = {
-+        description = "Kubernetes Scheduler Service";
-+        wantedBy = [ "kubernetes.target" ];
-+        after = [ "kube-apiserver.service" ];
-+        serviceConfig = {
-+          Slice = "kubernetes.slice";
-+          ExecStart = ''${cfg.package}/bin/kube-scheduler \
-+            --address=${cfg.scheduler.address} \
-+            --port=${toString cfg.scheduler.port} \
-+            --leader-elect=${boolToString cfg.scheduler.leaderElect} \
-+            --kubeconfig=${kubeconfig} \
-+            ${optionalString cfg.verbose "--v=6"} \
-+            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
-+            ${cfg.scheduler.extraOpts}
-+          '';
-+          WorkingDirectory = cfg.dataDir;
-+          User = "kubernetes";
-+          Group = "kubernetes";
-+        };
-+      };
-+    })
-+
-+    (mkIf cfg.controllerManager.enable {
-+      systemd.services.kube-controller-manager = {
-+        description = "Kubernetes Controller Manager Service";
-+        wantedBy = [ "kubernetes.target" ];
-+        after = [ "kube-apiserver.service" ];
-+        serviceConfig = {
-+          RestartSec = "30s";
-+          Restart = "on-failure";
-+          Slice = "kubernetes.slice";
-+          ExecStart = ''${cfg.package}/bin/kube-controller-manager \
-+            --address=${cfg.controllerManager.address} \
-+            --port=${toString cfg.controllerManager.port} \
-+            --kubeconfig=${kubeconfig} \
-+            --leader-elect=${boolToString cfg.controllerManager.leaderElect} \
-+            ${if (cfg.controllerManager.serviceAccountKeyFile!=null)
-+              then "--service-account-private-key-file=${cfg.controllerManager.serviceAccountKeyFile}"
-+              else "--service-account-private-key-file=/var/run/kubernetes/apiserver.key"} \
-+            ${if (cfg.controllerManager.rootCaFile!=null)
-+              then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
-+              else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
-+            ${optionalString (cfg.clusterCidr!=null)
-+              "--cluster-cidr=${cfg.clusterCidr}"} \
-+            --allocate-node-cidrs=true \
-+            ${optionalString cfg.verbose "--v=6"} \
-+            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
-+            ${cfg.controllerManager.extraOpts}
-+          '';
-+          WorkingDirectory = cfg.dataDir;
-+          User = "kubernetes";
-+          Group = "kubernetes";
-+        };
-+        path = cfg.path;
-+      };
-+    })
-+
-+    (mkIf cfg.proxy.enable {
-+      systemd.services.kube-proxy = {
-+        description = "Kubernetes Proxy Service";
-+        wantedBy = [ "kubernetes.target" ];
-+        after = [ "kube-apiserver.service" ];
-+        path = [pkgs.iptables pkgs.conntrack_tools];
-+        serviceConfig = {
-+          Slice = "kubernetes.slice";
-+          ExecStart = ''${cfg.package}/bin/kube-proxy \
-+            --kubeconfig=${kubeconfig} \
-+            --bind-address=${cfg.proxy.address} \
-+            ${optionalString cfg.verbose "--v=6"} \
-+            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
-+            ${optionalString (cfg.clusterCidr!=null)
-+              "--cluster-cidr=${cfg.clusterCidr}"} \
-+            ${cfg.proxy.extraOpts}
-+          '';
-+          WorkingDirectory = cfg.dataDir;
-+        };
-+      };
-+    })
-+
-+    (mkIf cfg.kubelet.enable {
-+      boot.kernelModules = ["br_netfilter"];
-+    })
-+
-+    (mkIf (any (el: el == "master") cfg.roles) {
-+      virtualisation.docker.enable = mkDefault true;
-+      services.kubernetes.kubelet.enable = mkDefault true;
-+      services.kubernetes.kubelet.allowPrivileged = mkDefault true;
-+      services.kubernetes.kubelet.applyManifests = mkDefault true;
-+      services.kubernetes.apiserver.enable = mkDefault true;
-+      services.kubernetes.scheduler.enable = mkDefault true;
-+      services.kubernetes.controllerManager.enable = mkDefault true;
-+      services.kubernetes.dns.enable = mkDefault true;
-+      services.etcd.enable = mkDefault (cfg.etcd.servers == ["http://127.0.0.1:2379"]);
-+    })
-+
-+    (mkIf (all (el: el == "master") cfg.roles) {
-+      services.kubernetes.kubelet.unschedulable = mkDefault true;
-+    })
-+
-+    (mkIf (any (el: el == "node") cfg.roles) {
-+      virtualisation.docker.enable = mkDefault true;
-+      virtualisation.docker.logDriver = mkDefault "json-file";
-+      services.kubernetes.kubelet.enable = mkDefault true;
-+      services.kubernetes.proxy.enable = mkDefault true;
-+    })
-+
-+    (mkIf cfg.addonManager.enable {
-+      services.kubernetes.kubelet.manifests = import ./kube-addon-manager.nix { inherit cfg addons; };
-+      environment.etc."kubernetes/addons".source = "${addons}/";
-+    })
-+
-+    (mkIf cfg.dns.enable {
-+      systemd.services.kube-dns = {
-+        description = "Kubernetes DNS Service";
-+        wantedBy = [ "kubernetes.target" ];
-+        after = [ "kube-apiserver.service" ];
-+        serviceConfig = {
-+          Slice = "kubernetes.slice";
-+          ExecStart = ''${pkgs.kube-dns}/bin/kube-dns \
-+            --kubecfg-file=${kubeconfig} \
-+            --dns-port=${toString cfg.dns.port} \
-+            --domain=${cfg.dns.domain} \
-+            ${optionalString cfg.verbose "--v=6"} \
-+            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
-+            ${cfg.dns.extraOpts}
-+          '';
-+          WorkingDirectory = cfg.dataDir;
-+          User = "kubernetes";
-+          Group = "kubernetes";
-+          AmbientCapabilities = "cap_net_bind_service";
-+          SendSIGHUP = true;
-+        };
-+      };
-+    })
-+
-+    (mkIf (
-+        cfg.apiserver.enable ||
-+        cfg.scheduler.enable ||
-+        cfg.controllerManager.enable ||
-+        cfg.kubelet.enable ||
-+        cfg.proxy.enable ||
-+        cfg.dns.enable
-+    ) {
-+      systemd.targets.kubernetes = {
-+        description = "Kubernetes";
-+        wantedBy = [ "multi-user.target" ];
-+      };
-+
-+      systemd.tmpfiles.rules = [
-+        "d /opt/cni/bin 0755 root root -"
-+        "d /var/run/kubernetes 0755 kubernetes kubernetes -"
-+        "d /var/lib/kubernetes 0755 kubernetes kubernetes -"
-+      ];
-+
-+      environment.systemPackages = [ cfg.package ];
-+      users.extraUsers = singleton {
-+        name = "kubernetes";
-+        uid = config.ids.uids.kubernetes;
-+        description = "Kubernetes user";
-+        extraGroups = [ "docker" ];
-+        group = "kubernetes";
-+        home = cfg.dataDir;
-+        createHome = true;
-+      };
-+      users.extraGroups.kubernetes.gid = config.ids.gids.kubernetes;
-+    })
-+  ];
++    ${test}
++  '';
 +}
-diff --git a/nixos/modules/services/cluster/kubernetes/dns.nix b/nixos/modules/services/cluster/kubernetes/dns.nix
+diff --git a/nixos/tests/kubernetes/singlenode-kubectl.nix b/nixos/tests/kubernetes/singlenode-kubectl.nix
 new file mode 100644
-index 000000000000..ac59eaf87250
+index 000000000000..d3a78a06e430
 --- /dev/null
-+++ b/nixos/modules/services/cluster/kubernetes/dns.nix
-@@ -0,0 +1,240 @@
-+{ cfg }: {
-+    "kubedns-cm" = {
-+        "apiVersion" = "v1";
-+        "kind" = "ConfigMap";
-+        "metadata" = {
-+            "labels" = {
-+                "addonmanager.kubernetes.io/mode" = "EnsureExists";
-+            };
-+            "name" = "kube-dns";
-+            "namespace" = "kube-system";
++++ b/nixos/tests/kubernetes/singlenode-kubectl.nix
+@@ -0,0 +1,97 @@
++{ system ? builtins.currentSystem }:
++
++with import ../../lib/testing.nix { inherit system; };
++with import ../../lib/qemu-flags.nix;
++with pkgs.lib;
++
++let
++  certs = import ./certs.nix { servers = {}; };
++
++  kubectlPod = pkgs.writeText "kubectl-pod.json" (builtins.toJSON {
++    kind = "Pod";
++    apiVersion = "v1";
++    metadata.name = "kubectl";
++    metadata.labels.name = "kubectl";
++    spec.containers = [{
++      name = "kubectl";
++      image = "kubectl:latest";
++      command = ["${pkgs.busybox}/bin/tail" "-f"];
++      imagePullPolicy = "Never";
++      tty = true;
++    }];
++  });
++
++  kubectlImage = pkgs.dockerTools.buildImage {
++    name = "kubectl";
++    tag = "latest";
++    contents = [ pkgs.kubernetes pkgs.busybox certs kubeconfig ];
++    config.Entrypoint = "${pkgs.busybox}/bin/sh";
++  };
++
++  kubeconfig = pkgs.writeTextDir "kubeconfig.json" (builtins.toJSON {
++    apiVersion = "v1";
++    kind = "Config";
++    clusters = [{
++      name = "local";
++      cluster.certificate-authority = "/ca.pem";
++      cluster.server = "https://192.168.1.1:4443/";
++    }];
++    users = [{
++      name = "kubelet";
++      user = {
++        client-certificate = "/admin.crt";
++        client-key = "/admin-key.pem";
++      };
++    }];
++    contexts = [{
++      context = {
++        cluster = "local";
++        user = "kubelet";
++      };
++      current-context = "kubelet-context";
++    }];
++  });
++
++  test = ''
++    $kubernetes->execute("docker load < ${kubectlImage}");
++    $kubernetes->waitUntilSucceeds("kubectl create -f ${kubectlPod} || kubectl apply -f ${kubectlPod}");
++    $kubernetes->waitUntilSucceeds("kubectl get pod kubectl | grep Running");
++
++    # FIXME: this test fails, for some reason it can not reach host ip address
++    $kubernetes->succeed("kubectl exec -ti kubectl -- kubectl --kubeconfig=/kubeconfig.json version");
++  '';
++in makeTest {
++  name = "kubernetes-singlenode-kubectl";
++
++  nodes = {
++    kubernetes =
++      { config, pkgs, lib, nodes, ... }:
++        {
++          virtualisation.memorySize = 768;
++          virtualisation.diskSize = 4096;
++
++          programs.bash.enableCompletion = true;
++          environment.systemPackages = with pkgs; [ netcat bind ];
++
++          services.kubernetes.roles = ["master" "node"];
++          services.kubernetes.apiserver.securePort = 4443;
++          services.kubernetes.dns.port = 4453;
++          services.kubernetes.clusterCidr = "10.0.0.0/8";
++          virtualisation.docker.extraOptions = "--iptables=false --ip-masq=false -b cbr0";
++
++          networking.interfaces.eth1.ip4 = mkForce [{address = "192.168.1.1"; prefixLength = 24;}];
++          networking.primaryIPAddress = mkForce "192.168.1.1";
++          networking.bridges.cbr0.interfaces = [];
++          networking.interfaces.cbr0 = {};
++
++          services.dnsmasq.enable = true;
++          services.dnsmasq.servers = ["/${config.services.kubernetes.dns.domain}/127.0.0.1#4453"];
 +        };
-+    };
-+    "kubedns-controller" = {
-+        "apiVersion" = "extensions/v1beta1";
-+        "kind" = "Deployment";
-+        "metadata" = {
-+            "labels" = {
-+                "addonmanager.kubernetes.io/mode" = "Reconcile";
-+                "k8s-app" = "kube-dns";
-+                "kubernetes.io/cluster-service" = "true";
-+            };
-+            "name" = "kube-dns";
-+            "namespace" = "kube-system";
-+        };
-+        "spec" = {
-+            "selector" = {
-+                "matchLabels" = {
-+                    "k8s-app" = "kube-dns";
-+                };
-+            };
-+            "strategy" = {
-+                "rollingUpdate" = {
-+                    "maxSurge" = "10%";
-+                    "maxUnavailable" = 0;
-+                };
-+            };
-+            "template" = {
-+                "metadata" = {
-+                    "annotations" = {
-+                        "scheduler.alpha.kubernetes.io/critical-pod" = "";
-+                    };
-+                    "labels" = {
-+                        "k8s-app" = "kube-dns";
-+                    };
-+                };
-+                "spec" = {
-+                    "containers" = [{
-+                        "args" = ["--domain=${cfg.dns.domain}."
-+                            "--dns-port=10053"
-+                            "--config-dir=/kube-dns-config"
-+                            "--kube-master-url=${cfg.kubeconfig.server}"
-+                            "--v=2"
-+                        ];
-+                        "env" = [{
-+                            "name" = "PROMETHEUS_PORT";
-+                            "value" = "10055";
-+                        }];
-+                        "image" = "gcr.io/google_containers/k8s-dns-kube-dns-amd64:1.14.1";
-+                        "livenessProbe" = {
-+                            "failureThreshold" = 5;
-+                            "httpGet" = {
-+                                "path" = "/healthcheck/kubedns";
-+                                "port" = 10054;
-+                                "scheme" = "HTTP";
-+                            };
-+                            "initialDelaySeconds" = 60;
-+                            "successThreshold" = 1;
-+                            "timeoutSeconds" = 5;
-+                        };
-+                        "name" = "kubedns";
-+                        "ports" = [{
-+                            "containerPort" = 10053;
-+                            "name" = "dns-local";
-+                            "protocol" = "UDP";
-+                        } {
-+                            "containerPort" = 10053;
-+                            "name" = "dns-tcp-local";
-+                            "protocol" = "TCP";
-+                        } {
-+                            "containerPort" = 10055;
-+                            "name" = "metrics";
-+                            "protocol" = "TCP";
-+                        }];
-+                        "readinessProbe" = {
-+                            "httpGet" = {
-+                                "path" = "/readiness";
-+                                "port" = 8081;
-+                                "scheme" = "HTTP";
-+                            };
-+                            "initialDelaySeconds" = 3;
-+                            "timeoutSeconds" = 5;
-+                        };
-+                        "resources" = {
-+                            "limits" = {
-+                                "memory" = "170Mi";
-+                            };
-+                            "requests" = {
-+                                "cpu" = "100m";
-+                                "memory" = "70Mi";
-+                            };
-+                        };
-+                        "volumeMounts" = [{
-+                            "mountPath" = "/kube-dns-config";
-+                            "name" = "kube-dns-config";
-+                        }];
-+                    } {
-+                        "args" = ["-v=2"
-+                            "-logtostderr"
-+                            "-configDir=/etc/k8s/dns/dnsmasq-nanny"
-+                            "-restartDnsmasq=true"
-+                            "--"
-+                            "-k"
-+                            "--cache-size=1000"
-+                            "--log-facility=-"
-+                            "--server=/${cfg.dns.domain}/127.0.0.1#10053"
-+                            "--server=/in-addr.arpa/127.0.0.1#10053"
-+                            "--server=/ip6.arpa/127.0.0.1#10053"
-+                        ];
-+                        "image" = "gcr.io/google_containers/k8s-dns-dnsmasq-nanny-amd64:1.14.1";
-+                        "livenessProbe" = {
-+                            "failureThreshold" = 5;
-+                            "httpGet" = {
-+                                "path" = "/healthcheck/dnsmasq";
-+                                "port" = 10054;
-+                                "scheme" = "HTTP";
-+                            };
-+                            "initialDelaySeconds" = 60;
-+                            "successThreshold" = 1;
-+                            "timeoutSeconds" = 5;
-+                        };
-+                        "name" = "dnsmasq";
-+                        "ports" = [{
-+                            "containerPort" = 53;
-+                            "name" = "dns";
-+                            "protocol" = "UDP";
-+                        } {
-+                            "containerPort" = 53;
-+                            "name" = "dns-tcp";
-+                            "protocol" = "TCP";
-+                        }];
-+                        "resources" = {
-+                            "requests" = {
-+                                "cpu" = "150m";
-+                                "memory" = "20Mi";
-+                            };
-+                        };
-+                        "volumeMounts" = [{
-+                            "mountPath" = "/etc/k8s/dns/dnsmasq-nanny";
-+                            "name" = "kube-dns-config";
-+                        }];
-+                    } {
-+                        "args" = ["--v=2"
-+                            "--logtostderr"
-+                            "--probe=kubedns,127.0.0.1:10053,kubernetes.default.svc.${cfg.dns.domain},5,A"
-+                            "--probe=dnsmasq,127.0.0.1:53,kubernetes.default.svc.${cfg.dns.domain},5,A"
-+                        ];
-+                        "image" = "gcr.io/google_containers/k8s-dns-sidecar-amd64:1.14.1";
-+                        "livenessProbe" = {
-+                            "failureThreshold" = 5;
-+                            "httpGet" = {
-+                                "path" = "/metrics";
-+                                "port" = 10054;
-+                                "scheme" = "HTTP";
-+                            };
-+                            "initialDelaySeconds" = 60;
-+                            "successThreshold" = 1;
-+                            "timeoutSeconds" = 5;
-+                        };
-+                        "name" = "sidecar";
-+                        "ports" = [{
-+                            "containerPort" = 10054;
-+                            "name" = "metrics";
-+                            "protocol" = "TCP";
-+                        }];
-+                        "resources" = {
-+                            "requests" = {
-+                                "cpu" = "10m";
-+                                "memory" = "20Mi";
-+                            };
-+                        };
-+                    }];
-+                    "dnsPolicy" = "Default";
-+                    "serviceAccountName" = "kube-dns";
-+                    "tolerations" = [{
-+                        "key" = "CriticalAddonsOnly";
-+                        "operator" = "Exists";
-+                    }];
-+                    "volumes" = [{
-+                        "configMap" = {
-+                            "name" = "kube-dns";
-+                            "optional" = true;
-+                        };
-+                        "name" = "kube-dns-config";
-+                    }];
-+                };
-+            };
-+        };
-+    };
-+    "kubedns-sa" = {
-+        "apiVersion" = "v1";
-+        "kind" = "ServiceAccount";
-+        "metadata" = {
-+            "labels" = {
-+                "addonmanager.kubernetes.io/mode" = "Reconcile";
-+                "kubernetes.io/cluster-service" = "true";
-+            };
-+            "name" = "kube-dns";
-+            "namespace" = "kube-system";
-+        };
-+    };
-+    "kubedns-svc" = {
-+        "apiVersion" = "v1";
-+        "kind" = "Service";
-+        "metadata" = {
-+            "labels" = {
-+                "addonmanager.kubernetes.io/mode" = "Reconcile";
-+                "k8s-app" = "kube-dns";
-+                "kubernetes.io/cluster-service" = "true";
-+                "kubernetes.io/name" = "KubeDNS";
-+            };
-+            "name" = "kube-dns";
-+            "namespace" = "kube-system";
-+        };
-+        "spec" = {
-+            "clusterIP" = "${cfg.dns.serverIp}";
-+            "ports" = [{
-+                "name" = "dns";
-+                "port" = 53;
-+                "protocol" = "UDP";
-+            } {
-+                "name" = "dns-tcp";
-+                "port" = 53;
-+                "protocol" = "TCP";
-+            }];
-+            "selector" = {
-+                "k8s-app" = "kube-dns";
-+            };
-+        };
-+    };
++  };
++
++  testScript = ''
++    startAll;
++
++    ${test}
++  '';
 +}
-diff --git a/nixos/modules/services/cluster/kubernetes/kube-addon-manager.nix b/nixos/modules/services/cluster/kubernetes/kube-addon-manager.nix
+diff --git a/nixos/tests/kubernetes/singlenode.nix b/nixos/tests/kubernetes/singlenode.nix
 new file mode 100644
-index 000000000000..f1a367dfff1b
+index 000000000000..9bab51c49824
 --- /dev/null
-+++ b/nixos/modules/services/cluster/kubernetes/kube-addon-manager.nix
-@@ -0,0 +1,54 @@
-+{ cfg, addons }: {
-+    "kube-addon-manager" = {
-+        "apiVersion" = "v1";
-+        "kind" = "Pod";
-+        "metadata" = {
-+            "labels" = {
-+                "component" = "kube-addon-manager";
-+            };
-+            "name" = "kube-addon-manager";
-+            "namespace" = "kube-system";
-+        };
-+        "spec" = {
-+            "containers" = [{
-+                "command" = ["/bin/bash"
-+                    "-c"
-+                    "/opt/kube-addons.sh | tee /var/log/kube-addon-manager.log"
-+                ];
-+                "env" = [{
-+                    "name" = "KUBECTL_OPTS";
-+                    "value" = "--server=${cfg.kubeconfig.server}";
-+                }];
-+                "image" = "gcr.io/google-containers/kube-addon-manager:${cfg.addonManager.versionTag}";
-+                "name" = "kube-addon-manager";
-+                "resources" = {
-+                    "requests" = {
-+                        "cpu" = "5m";
-+                        "memory" = "50Mi";
-+                    };
-+                };
-+                "volumeMounts" = [{
-+                    "mountPath" = "/etc/kubernetes/addons/";
-+                    "name" = "addons";
-+                    "readOnly" = true;
-+                } {
-+                    "mountPath" = "/var/log";
-+                    "name" = "varlog";
-+                    "readOnly" = false;
-+                }];
-+            }];
-+            "hostNetwork" = true;
-+            "volumes" = [{
-+                "hostPath" = {
-+                    "path" = "${addons}/";
-+                };
-+                "name" = "addons";
-+            } {
-+                "hostPath" = {
-+                    "path" = "/var/log";
-+                };
-+                "name" = "varlog";
-+            }];
-+        };
++++ b/nixos/tests/kubernetes/singlenode.nix
+@@ -0,0 +1,82 @@
++{ system ? builtins.currentSystem }:
++
++with import ../../lib/testing.nix { inherit system; };
++with import ../../lib/qemu-flags.nix;
++with pkgs.lib;
++
++let
++  redisPod = pkgs.writeText "redis-master-pod.json" (builtins.toJSON {
++    kind = "Pod";
++    apiVersion = "v1";
++    metadata.name = "redis";
++    metadata.labels.name = "redis";
++    spec.containers = [{
++      name = "redis";
++      image = "redis";
++      args = ["--bind" "0.0.0.0"];
++      imagePullPolicy = "Never";
++      ports = [{
++        name = "redis-server";
++        containerPort = 6379;
++      }];
++    }];
++  });
++
++  redisService = pkgs.writeText "redis-service.json" (builtins.toJSON {
++    kind = "Service";
++    apiVersion = "v1";
++    metadata.name = "redis";
++    spec = {
++      ports = [{port = 6379; targetPort = 6379;}];
++      selector = {name = "redis";};
 +    };
++  });
++
++  redisImage = pkgs.dockerTools.buildImage {
++    name = "redis";
++    tag = "latest";
++    contents = pkgs.redis;
++    config.Entrypoint = "/bin/redis-server";
++  };
++
++  testSimplePod = ''
++    $kubernetes->execute("docker load < ${redisImage}");
++    $kubernetes->waitUntilSucceeds("kubectl create -f ${redisPod}");
++    $kubernetes->succeed("kubectl create -f ${redisService}");
++    $kubernetes->waitUntilSucceeds("kubectl get pod redis | grep Running");
++    $kubernetes->succeed("nc -z \$\(dig redis.default.svc.cluster.local +short\) 6379");
++  '';
++in {
++  # This test runs kubernetes on a single node
++  singlenode = makeTest {
++    name = "kubernetes-singlenode";
++
++    nodes = {
++      kubernetes =
++        { config, pkgs, lib, nodes, ... }:
++          {
++            virtualisation.memorySize = 768;
++            virtualisation.diskSize = 2048;
++
++            programs.bash.enableCompletion = true;
++            environment.systemPackages = with pkgs; [ netcat bind ];
++
++            services.kubernetes.roles = ["master" "node"];
++            services.kubernetes.dns.port = 4453;
++            virtualisation.docker.extraOptions = "--iptables=false --ip-masq=false -b cbr0";
++
++            networking.bridges.cbr0.interfaces = [];
++            networking.interfaces.cbr0 = {};
++
++            services.dnsmasq.enable = true;
++            services.dnsmasq.servers = ["/${config.services.kubernetes.dns.domain}/127.0.0.1#4453"];
++          };
++    };
++
++    testScript = ''
++      startAll;
++
++      ${testSimplePod}
++    '';
++  };
 +}
