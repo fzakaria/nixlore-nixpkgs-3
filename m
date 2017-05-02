@@ -1,17 +1,35 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: 31 -> 30 (for 17.03)
-Date: Tue, 02 May 2017 19:17:02 +0000
-Message-ID: <25452.c298733423@nixpkgs.nixlore.dev>
-In-Reply-To: <25452@nixpkgs.nixlore.dev>
-References: <25452@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Youtube dl 17.03
+Date: Tue, 02 May 2017 19:18:43 +0000
+Message-ID: <25454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25452#issuecomment-298733423
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25454
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When you cherry-pick -x, you should do it from a commit that exists in the master branch. I guess the commit you used was from you previous PR, which I rebased on top of master, so it got a new commit id. So now the commit reference is invalid.
+###### Motivation for this change
 
-I can do the cherry-pick.
+want to get youtube-dl working in 17.03 stable
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25454
+base-commit: 3df898e99e38886e8e8c782d97ca51d56ed792da
