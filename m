@@ -1,15 +1,16 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "GapsoNtm" <GapsoNtm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs.gitAndTools.gitFull git-2.5.1 broken on OS X 10.10.5 due to swig-3.0.6 not being supported
-Date: Mon, 03 Apr 2017 23:33:40 +0000
-Message-ID: <9663.closed.1491262420@nixpkgs.nixlore.dev>
-In-Reply-To: <9663@nixpkgs.nixlore.dev>
-References: <9663@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: chrome://ubufox/locale/ubufox.properties not found on new window
+Date: Tue, 02 May 2017 20:01:43 +0000
+Message-ID: <9753.c298744722@nixpkgs.nixlore.dev>
+In-Reply-To: <9753@nixpkgs.nixlore.dev>
+References: <9753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9663
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9753#issuecomment-298744722
+X-GitHub-Login: GapsoNtm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I know it's solved. I found this topic and I would just like to add a solution in settings:
+Options>General tab: change your Home Page to something different
