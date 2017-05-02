@@ -1,15 +1,35 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxpanel: init at 0.9.3
-Date: Tue, 02 May 2017 22:45:28 +0000
-Message-ID: <25421.c298782256@nixpkgs.nixlore.dev>
-In-Reply-To: <25421@nixpkgs.nixlore.dev>
-References: <25421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corebird: 1.4.2 -> 1.5
+Date: Tue, 02 May 2017 23:12:46 +0000
+Message-ID: <25464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25421#issuecomment-298782256
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25464
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, this is lxde not lxqt.
+###### Motivation for this change
+
+Version update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25464
+base-commit: 572fd3de58f39b17029de857b7023d50be0cc6fb
