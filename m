@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 0.35.0 -> 0.39.0
-Date: Mon, 01 May 2017 22:53:30 +0000
-Message-ID: <23725.c298453986@nixpkgs.nixlore.dev>
-In-Reply-To: <23725@nixpkgs.nixlore.dev>
-References: <23725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: enable code syntax highlighting
+Date: Tue, 02 May 2017 07:47:22 +0000
+Message-ID: <23627.c298533844@nixpkgs.nixlore.dev>
+In-Reply-To: <23627@nixpkgs.nixlore.dev>
+References: <23627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23725#issuecomment-298453986
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23627#issuecomment-298533844
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not even me who did the update, I was just triaging these two days
+No more merge conflicts.
