@@ -1,26 +1,35 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS option boot.extraModprobeConfig not avaible in initrd
-Date: Tue, 02 May 2017 20:13:19 +0000
-Message-ID: <25456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mb2md: init at 3.20
+Date: Tue, 02 May 2017 20:16:14 +0000
+Message-ID: <25457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25456
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25457
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I want to pass options to the kernel module hid_apple by setting the appropriated string to NixOS option _boot.extraModprobeConfig_. This configuration is not taken into account, because the module is loaded during first stage boot phase.
+###### Motivation for this change
 
-## Technical details
-in _nixos/modules/system/boot/stage-1.nix_ definition of initialRamdisk misses object /etc/modprobe.d/nixos.conf
+mbox to maildir tool
 
-Is there a reason, why it is not available in initrd?
+###### Things done
 
-* System: NixOS: 17.03.1082.4aab5c5798 (Gorilla)
-* Nix version: 1.11.8
-* Nixpkgs version: 17.03.1082.4aab5c5798
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25456
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25457
+base-commit: 4ff4f6e0384be49bbd429c56c102c6af69edb78d
