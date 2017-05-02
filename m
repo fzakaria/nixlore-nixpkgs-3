@@ -1,35 +1,57 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.pytest-asyncio: enable only for python3
-Date: Tue, 02 May 2017 20:36:38 +0000
-Message-ID: <25460.patch.8adb26319f48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.autobahn: 0.18.2 -> 17.5.1
+Date: Tue, 02 May 2017 20:36:39 +0000
+Message-ID: <25460.patch.1631f361433b@nixpkgs.nixlore.dev>
 In-Reply-To: <25460@nixpkgs.nixlore.dev>
 References: <25460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25460/commits/8adb26319f48eec7e8af65ac1b4b726d7bd715e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25460/commits/1631f361433b4b1b040a59e731997e8bf4866caf
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-asyncio/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/autobahn/default.nix       | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytest-asyncio/default.nix b/pkgs/development/python-modules/pytest-asyncio/default.nix
-index a8e3f7e02685..966a207e50cf 100644
---- a/pkgs/development/python-modules/pytest-asyncio/default.nix
-+++ b/pkgs/development/python-modules/pytest-asyncio/default.nix
-@@ -1,9 +1,11 @@
--{ stdenv, buildPythonPackage, fetchurl, pytest }:
-+{ stdenv, buildPythonPackage, fetchurl, pytest, isPy3k }:
+diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
+index 6230a5d149ce..b83d731c720a 100644
+--- a/pkgs/development/python-modules/autobahn/default.nix
++++ b/pkgs/development/python-modules/autobahn/default.nix
+@@ -1,21 +1,26 @@
+-{ stdenv, buildPythonPackage, fetchurl, isPy3k,
+-  unittest2, mock, pytest, trollius, pytest-asyncio,
+-  six, twisted, txaio
++{ stdenv, buildPythonPackage, fetchurl, isPy3k, isPy33,
++  unittest2, mock, pytest, trollius, asyncio,
++  pytest-asyncio, futures,
++  six, twisted, txaio, zope_interface
+ }:
  buildPythonPackage rec {
    name = "${pname}-${version}";
-   pname = "pytest-asyncio";
-   version = "0.5.0";
+   pname = "autobahn";
+-  version = "0.18.2";
++  version = "17.5.1";
  
-+  disabled = !isPy3k;
-+
    src = fetchurl {
-     url = "mirror://pypi/p/${pname}/${name}.tar.gz";
-     sha256 = "03sxq8fglr4lw4y6wqlbli9ypr65fxzx6hlpn5wpccx8v5472iff";
+     url = "mirror://pypi/a/${pname}/${name}.tar.gz";
+-    sha256 = "1alp71plqnrak5nm2vn9mmkxayjb081c1kihqwf60wdpvv0w7y14";
++    sha256 = "0p2xx20g0rj6pnp4h3231mn8zk4ag8msv69f93gai2hzl5vglcia";
+   };
+ 
+-  buildInputs = [ unittest2 mock pytest trollius pytest-asyncio ];
+-  propagatedBuildInputs = [ six twisted txaio ];
++  # Upstream claim python2 support, but tests require pytest-asyncio which
++  # is pythn3 only. Therefore, tests are skipped for python2.
++  doCheck = isPy3k;
++  buildInputs = stdenv.lib.optionals isPy3k [ unittest2 mock pytest pytest-asyncio ];
++  propagatedBuildInputs = [ six twisted zope_interface txaio ] ++
++    (stdenv.lib.optional isPy33 asyncio) ++
++    (stdenv.lib.optionals (!isPy3k) [ trollius futures ]);
+ 
+-  disabled = !isPy3k;
+   checkPhase = ''
+     py.test $out
+   '';
