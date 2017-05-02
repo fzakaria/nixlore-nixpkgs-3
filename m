@@ -1,40 +1,56 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] kubernetes module: fix documentation links
-Date: Tue, 02 May 2017 05:08:41 +0000
-Message-ID: <25426.patch.a34ae4fab371@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] kubernetes module: webhook authorization for kubelet
+Date: Tue, 02 May 2017 05:08:42 +0000
+Message-ID: <25426.patch.06f40d4c7054@nixpkgs.nixlore.dev>
 In-Reply-To: <25426@nixpkgs.nixlore.dev>
 References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/a34ae4fab3718d63c8689067552f11db80ddd768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/06f40d4c705499a9ae8bddd363763dc6b110784a
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/cluster/kubernetes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../modules/services/cluster/kubernetes/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index b08e25235a5c..4ab458b78f46 100644
+index 4ab458b78f46..3ebd2a086fd0 100644
 --- a/nixos/modules/services/cluster/kubernetes/default.nix
 +++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -308,7 +308,7 @@ in {
-       authorizationPolicy = mkOption {
-         description = ''
-           Kubernetes apiserver authorization policy file. See
--          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/authorization.html"/>
-+          <link xlink:href="http://kubernetes.io/docs/admin/authorization.html"/>
-         '';
-         default = [];
-         type = types.listOf types.attrs;
-@@ -332,7 +332,7 @@ in {
-       runtimeConfig = mkOption {
-         description = ''
+@@ -334,7 +334,7 @@ in {
            Api runtime configuration. See
--          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/cluster-management.html"/>
-+          <link xlink:href="http://kubernetes.io/docs/admin/cluster-management.html"/>
+           <link xlink:href="http://kubernetes.io/docs/admin/cluster-management.html"/>
          '';
-         default = "";
+-        default = "";
++        default = "authentication.k8s.io/v1beta1=true";
          example = "api/all=false,api/v1=true";
+         type = types.str;
+       };
+@@ -535,6 +535,12 @@ in {
+         type = types.nullOr types.path;
+       };
+ 
++      clientCaFile = mkOption {
++        description = "Kubernetes apiserver CA file for client authentication.";
++        default = cfg.caFile;
++        type = types.nullOr types.path;
++      };
++
+       healthz = {
+         bind = mkOption {
+           description = "Kubernetes kubelet healthz listening address.";
+@@ -794,6 +800,11 @@ in {
+               "--tls-cert-file=${cfg.kubelet.tlsCertFile}"} \
+             ${optionalString (cfg.kubelet.tlsKeyFile != null)
+               "--tls-private-key-file=${cfg.kubelet.tlsKeyFile}"} \
++            ${optionalString (cfg.kubelet.clientCaFile != null)
++              "--client-ca-file=${cfg.kubelet.clientCaFile}"} \
++            --authentication-token-webhook \
++            --authentication-token-webhook-cache-ttl="10s" \
++            --authorization-mode=Webhook \
+             --healthz-bind-address=${cfg.kubelet.healthz.bind} \
+             --healthz-port=${toString cfg.kubelet.healthz.port} \
+             --hostname-override=${cfg.kubelet.hostname} \
