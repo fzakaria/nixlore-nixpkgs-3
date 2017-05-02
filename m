@@ -1,15 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: clean up old versions of packages
-Date: Tue, 02 May 2017 12:20:40 +0000
-Message-ID: <25375.c298619590@nixpkgs.nixlore.dev>
-In-Reply-To: <25375@nixpkgs.nixlore.dev>
-References: <25375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pants13-pre: 1.3.0.dev13 -> 1.3.0.dev19
+Date: Tue, 02 May 2017 12:22:40 +0000
+Message-ID: <25402.c298620008@nixpkgs.nixlore.dev>
+In-Reply-To: <25402@nixpkgs.nixlore.dev>
+References: <25402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25375#issuecomment-298619590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25402#issuecomment-298620008
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@datakurre @chaoflow @cillianderoiste you were the last ones contributing to the zc.buildout expressions. Can we remove all but the latest versions?
+@copumpkin no problem. Please do check out https://github.com/NixOS/nixpkgs/issues/25375 regarding pants.
