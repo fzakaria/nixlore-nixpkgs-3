@@ -1,99 +1,26 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Interface unreachable after adding IPv6 address
-Date: Tue, 02 May 2017 19:51:20 +0000
-Message-ID: <25455@nixpkgs.nixlore.dev>
+Subject: NixOS option boot.extraModprobeConfig not avaible in initrd
+Date: Tue, 02 May 2017 20:13:19 +0000
+Message-ID: <25456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25455
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25456
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-
-After i added another IPv6 address and rebuilt the system, the VM was not reachable. I had to reboot it!
-
-My change: https://github.com/davidak/nixos-config/commit/19ee6d667991e2505ad1d5bb81a17d4899f14840
-```
-enp0s3.ip6 = [
-  ...
-  { address = "2a01:04f8:0c17:5c0e::64"; prefixLength = 64; }
-];
-```
-
-The same thing happened before when i added IPv6 addresses!
-
-#### syslog
-
-```
-Mai 02 21:19:20 atomic nixos[15688]: switching to system configuration /nix/store/z33908riq5rlilhll59hz7r5fy9lj7mk-nixos-system-atomic-17.03.1080.fb76933b82
-Mai 02 21:19:20 atomic systemd[1]: Stopped target Local File Systems.
-Mai 02 21:19:20 atomic systemd[1]: Stopping Address configuration of enp0s3...
-Mai 02 21:19:20 atomic systemd[1]: Stopped target All Network Interfaces (deprecated).
-Mai 02 21:19:20 atomic systemd[1]: Stopped target Remote File Systems.
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 172.31.1.100/24...
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 2a01:04f8:0c17:5c0e::1/64...
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 2a01:04f8:0c17:5c0e::2/64...
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 2a01:04f8:0c17:5c0e::4/64...
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 2a01:04f8:0c17:5c0e::8/64...
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 2a01:04f8:0c17:5c0e::16/64...
-Mai 02 21:19:20 atomic network-addresses-enp0s3-pre-stop[15700]: deleting 2a01:04f8:0c17:5c0e::32/64...
-Mai 02 21:19:20 atomic systemd[1]: Stopped Address configuration of enp0s3.
-Mai 02 21:19:20 atomic nscd[1071]: 1071 monitored file `/etc/hosts` was moved into place, adding watch
-Mai 02 21:19:21 atomic nscd[1071]: 1071 monitored file `/etc/group` was moved into place, adding watch
-Mai 02 21:19:21 atomic nscd[1071]: 1071 monitoring file `/etc/group` (7)
-Mai 02 21:19:21 atomic nscd[1071]: 1071 monitoring directory `/etc` (2)
-Mai 02 21:19:21 atomic nscd[1071]: 1071 monitored file `/etc/passwd` was moved into place, adding watch
-Mai 02 21:19:21 atomic nscd[1071]: 1071 monitoring file `/etc/passwd` (8)
-Mai 02 21:19:21 atomic nscd[1071]: 1071 monitoring directory `/etc` (2)
-Mai 02 21:19:21 atomic systemd[1]: Reloading.
-Mai 02 21:19:21 atomic systemd[1]: [/nix/store/3a0444g67z3xfwksakg8km5i081gy1jp-unit-vnstat.service/vnstat.service:4] Unknown lvalue 'documentation' in section 'Unit'
-Mai 02 21:19:21 atomic systemd[1]: Reached target Local File Systems.
-Mai 02 21:19:21 atomic systemd[1]: Reached target Remote File Systems.
-Mai 02 21:19:21 atomic systemd[1]: Starting Address configuration of enp0s3...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: bringing up interface...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 172.31.1.100/24...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 172.31.1.100/24...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::1/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::1/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::2/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::2/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::4/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::4/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::8/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::8/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::16/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::16/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::32/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::32/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: checking ip 2a01:04f8:0c17:5c0e::64/64...
-Mai 02 21:19:21 atomic network-addresses-enp0s3-start[15937]: added ip 2a01:04f8:0c17:5c0e::64/64...
-Mai 02 21:19:21 atomic systemd[1]: Started Address configuration of enp0s3.
-Mai 02 21:19:21 atomic systemd[1]: Reached target All Network Interfaces (deprecated).
-Mai 02 21:19:21 atomic chronyd[1147]: chronyd exiting
-Mai 02 21:19:21 atomic systemd[1]: Stopping chrony NTP daemon...
-Mai 02 21:19:21 atomic systemd[1]: Starting Setup Virtual Console...
-Mai 02 21:19:21 atomic systemd[1]: Starting Network Time Synchronization...
-Mai 02 21:19:21 atomic systemd[1]: Stopped chrony NTP daemon.
-Mai 02 21:19:21 atomic systemd[1]: Started Setup Virtual Console.
-Mai 02 21:19:21 atomic systemd[1]: Started Network Time Synchronization.
-Mai 02 21:19:21 atomic nixos[15688]: finished switching to system configuration /nix/store/z33908riq5rlilhll59hz7r5fy9lj7mk-nixos-system-atomic-17.03.1080.fb76933b82
-Mai 02 21:20:01 atomic /nix/store/n3gbhvqlz0zc4yibgfd3cpz7jrhkxv30-cron-4.1/bin/cron[869]: (*system*) RELOAD (/etc/crontab)
-```
-
-### Steps to reproduce
-
-1. add IPv6 address to `configuration.nix`
-2. `nixos-rebuild switch`
-3. try to ping maschine (it's offline)
+I want to pass options to the kernel module hid_apple by setting the appropriated string to NixOS option _boot.extraModprobeConfig_. This configuration is not taken into account, because the module is loaded during first stage boot phase.
 
 ## Technical details
+in _nixos/modules/system/boot/stage-1.nix_ definition of initialRamdisk misses object /etc/modprobe.d/nixos.conf
 
-* System: NixOS 17.03.1080.fb76933b82 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "17.03.1080.fb76933b82"
-* Hetzner vServer (KVM)
+Is there a reason, why it is not available in initrd?
+
+* System: NixOS: 17.03.1082.4aab5c5798 (Gorilla)
+* Nix version: 1.11.8
+* Nixpkgs version: 17.03.1082.4aab5c5798
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25455
+GitHub: https://github.com/NixOS/nixpkgs/issues/25456
