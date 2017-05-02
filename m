@@ -1,40 +1,34 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] camlp5: fix install with ocaml 4.04
-Date: Tue, 02 May 2017 15:56:57 +0000
-Message-ID: <25442@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] camlp5: fix install with ocaml 4.04
+Date: Tue, 02 May 2017 15:56:58 +0000
+Message-ID: <25442.patch.a6cabc68ef7e@nixpkgs.nixlore.dev>
+In-Reply-To: <25442@nixpkgs.nixlore.dev>
+References: <25442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25442/commits/a6cabc68ef7eb8fed3309845e5e2d703c31f5d5c
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The problem was that bytecode executables were shrinked.
 
-As reported in #25367, camlp5 doesn't work with `ocamlPackages_latest`.
-I managed, with the help of the author of the software, to track down the problem to the shrink phase, during installation. The problem was that bytecode executables were stripped.
-
-This commit fixes the problem but there might be a bigger issue that bytecode executables are not detected as such and thus incorrectly stripped. So maybe a better fix is possible.
-
-Maybe some OCaml expert can help here (cc @vbgl).
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This closes #25367.
 ---
+ pkgs/development/tools/ocaml/camlp5/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25442
-base-commit: 436ece25b62353e5aa426242c2c796e94582071e
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index 12148625a05b..bc98e6454d1a 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation {
+ 
+   postInstall = "cp ${metafile} $out/lib/ocaml/${ocaml.version}/site-lib/camlp5/META";
+ 
++  dontStrip = true;
++
+   meta = with stdenv.lib; {
+     description = "Preprocessor-pretty-printer for OCaml";
+     longDescription = ''
