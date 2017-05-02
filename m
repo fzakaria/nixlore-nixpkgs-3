@@ -1,15 +1,15 @@
 From: "husnoo" <husnoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Merge pull request #1 from NixOS/master
-Date: Tue, 02 May 2017 06:34:06 +0000
-Message-ID: <25429.patch.4ce12010a21f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] done in error .
+Date: Tue, 02 May 2017 06:34:45 +0000
+Message-ID: <25429.c298508804@nixpkgs.nixlore.dev>
 In-Reply-To: <25429@nixpkgs.nixlore.dev>
 References: <25429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25429/commits/4ce12010a21fc836eb8c2b4e134b13de7b8cba4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25429#issuecomment-298508804
 X-GitHub-Login: husnoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4ce12010a21fc836eb8c2b4e134b13de7b8cba4a is a merge and has no patch of its own.]
+SOrry cancel delete undo...
