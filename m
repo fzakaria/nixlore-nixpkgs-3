@@ -1,116 +1,103 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.os-testr: 0.4.2 -> 0.8.1
-Date: Tue, 02 May 2017 20:36:40 +0000
-Message-ID: <25460.patch.7f5ddfe52f8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.sqlalchemy_migrate: 0.10.0 -> 0.11.0
+Date: Tue, 02 May 2017 20:36:41 +0000
+Message-ID: <25460.patch.ff472837ea5a@nixpkgs.nixlore.dev>
 In-Reply-To: <25460@nixpkgs.nixlore.dev>
 References: <25460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25460/commits/7f5ddfe52f8c2bc064f78b625d60ffeece19f1be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25460/commits/ff472837ea5a7cf4391ba57f91d0f2fd125252f6
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/os-testr/default.nix       | 32 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 33 ++++---------------
- 2 files changed, 38 insertions(+), 27 deletions(-)
- create mode 100644 pkgs/development/python-modules/os-testr/default.nix
+ .../sqlalchemy-migrate/default.nix            | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 32 +----------------
+ 2 files changed, 35 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/development/python-modules/sqlalchemy-migrate/default.nix
 
-diff --git a/pkgs/development/python-modules/os-testr/default.nix b/pkgs/development/python-modules/os-testr/default.nix
+diff --git a/pkgs/development/python-modules/sqlalchemy-migrate/default.nix b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
 new file mode 100644
-index 000000000000..3dbf54102e90
+index 000000000000..11ed3a8d6733
 --- /dev/null
-+++ b/pkgs/development/python-modules/os-testr/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+@@ -0,0 +1,34 @@
 +{ stdenv, buildPythonPackage, fetchurl, python,
-+  pbr, Babel, testrepository, subunit, testtools,
-+  coverage, oslosphinx, oslotest, testscenarios, six, ddt 
++  unittest2, scripttest, pytz, pylint, tempest-lib, mock, testtools,
++  pbr, tempita, decorator, sqlalchemy, six, sqlparse 
 +}:
 +buildPythonPackage rec {
-+  name = "os-testr-${version}";
-+  version = "0.8.1";
++  name = "sqlalchemy-migrate-${version}";
++  version = "0.11.0";
 +
 +  src = fetchurl {
-+    url = "mirror://pypi/o/os-testr/${name}.tar.gz";
-+    sha256 = "10ws7l5p25psnp6rwymwdzh4zagmmnbf56xwg06cn2292m95l4i7";
++    url = "mirror://pypi/s/sqlalchemy-migrate/${name}.tar.gz";
++    sha256 = "0ld2bihp9kmf57ykgzrfgxs4j9kxlw79sgdj9sfn47snw3izb2p6";
 +  };
 +
-+  patchPhase = ''
-+    sed -i 's@python@${python.interpreter}@' .testr.conf
-+    sed -i 's@python@${python.interpreter}@' os_testr/tests/files/testr-conf
-+  '';
++  buildInputs = [ unittest2 scripttest pytz pylint tempest-lib mock testtools ];
++  propagatedBuildInputs = [ pbr tempita decorator sqlalchemy six sqlparse ];
 +
 +  checkPhase = ''
 +    export PATH=$PATH:$out/bin
++    echo sqlite:///__tmp__ > test_db.cfg
++    # depends on ibm_db_sa
++    rm migrate/tests/changeset/databases/test_ibmdb2.py
++    # wants very old testtools
++    rm migrate/tests/versioning/test_schema.py
++    # transient failures on py27
++    substituteInPlace migrate/tests/versioning/test_util.py --replace "test_load_model" "noop"
 +    ${python.interpreter} setup.py test
 +  '';
 +
-+  propagatedBuildInputs = [ pbr Babel testrepository subunit testtools ];
-+  buildInputs = [ coverage oslosphinx oslotest testscenarios six ddt ];
-+
 +  meta = with stdenv.lib; {
-+    description = "A testr wrapper to provide functionality for OpenStack projects";
-+    homepage  = http://docs.openstack.org/developer/os-testr/;
++    homepage = http://code.google.com/p/sqlalchemy-migrate/;
++    description = "Schema migration tools for SQLAlchemy";
 +    license = licenses.asl20;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 774ef2fb0fcf..9151bbd08090 100644
+index 9151bbd08090..2bf9f13d54a7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16647,33 +16647,7 @@ in {
- 
-   };
- 
--  os-testr = buildPythonPackage rec {
--    name = "os-testr-${version}";
--    version = "0.4.2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/o/os-testr/${name}.tar.gz";
--      sha256 = "0474z0mxb7y3vfk4s097wf1mzji5d135vh27cvlh9q17rq3x9r3w";
--    };
--
--    patchPhase = ''
--      sed -i 's@python@${python.interpreter}@' .testr.conf
--      sed -i 's@python@${python.interpreter}@' os_testr/tests/files/testr-conf
--    '';
--
--    checkPhase = ''
--      export PATH=$PATH:$out/bin
--      ${python.interpreter} setup.py test
--    '';
--
--    propagatedBuildInputs = with self; [ pbr Babel testrepository subunit testtools ];
--    buildInputs = with self; [ coverage oslosphinx oslotest testscenarios six ddt ];
--
--    # Requires pbr < 2
--    # Or update to latest version but that requires updating the whole of openstack / oslo
--    meta.broken = true;
--
--  };
-+  os-testr = callPackage ../development/python-modules/os-testr { };
- 
-   bandit = buildPythonPackage rec {
-     name = "bandit-${version}";
-@@ -17007,6 +16981,8 @@ in {
- 
-     meta = with stdenv.lib; {
-       homepage = "https://launchpad.net/python-cliff";
-+      # requires an update, incompatible with current dependencies (pbr)
-+      broken = true;
+@@ -24735,37 +24735,7 @@ in {
      };
    };
  
-@@ -17100,6 +17076,9 @@ in {
-    meta = with stdenv.lib; {
-      description = "Python bindings to the OpenStack Images API";
-      homepage = "http://www.openstack.org/";
-+
-+     # requires an update, incompatible with current dependencies (pbr)
-+     broken = true;
-    };
-  };
+-
+-  sqlalchemy_migrate_func = sqlalchemy: buildPythonPackage rec {
+-    name = "sqlalchemy-migrate-0.10.0";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/sqlalchemy-migrate/${name}.tar.gz";
+-      sha256 = "00z0lzjs4ksr9yr31zs26csyacjvavhpz6r74xaw1r89kk75qg7q";
+-    };
+-
+-    buildInputs = with self; [ unittest2 scripttest pytz pylint tempest-lib mock testtools ];
+-    propagatedBuildInputs = with self; [ pbr tempita decorator sqlalchemy six sqlparse ];
+-
+-    checkPhase = ''
+-      export PATH=$PATH:$out/bin
+-      echo sqlite:///__tmp__ > test_db.cfg
+-      # depends on ibm_db_sa
+-      rm migrate/tests/changeset/databases/test_ibmdb2.py
+-      # wants very old testtools
+-      rm migrate/tests/versioning/test_schema.py
+-      # transient failures on py27
+-      substituteInPlace migrate/tests/versioning/test_util.py --replace "test_load_model" "noop"
+-      ${python.interpreter} setup.py test
+-    '';
+-
+-    meta = {
+-      homepage = http://code.google.com/p/sqlalchemy-migrate/;
+-      description = "Schema migration tools for SQLAlchemy";
+-    };
+-  };
+-
+-  sqlalchemy_migrate = self.sqlalchemy_migrate_func self.sqlalchemy;
++  sqlalchemy_migrate = callPackage ../development/python-modules/sqlalchemy-migrate { };
  
+   sqlparse = buildPythonPackage rec {
+     name = "sqlparse-${version}";
