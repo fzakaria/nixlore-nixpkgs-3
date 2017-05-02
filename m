@@ -1,27 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python-stevedore: 1.7.0 -> 1.21.0
-Date: Tue, 02 May 2017 19:12:35 +0000
-Message-ID: <25453.rc114400558@nixpkgs.nixlore.dev>
-In-Reply-To: <25453.rc114400464@nixpkgs.nixlore.dev>
-References: <25453@nixpkgs.nixlore.dev> <25453.rc114400464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix cross compilation of LLVM-3.9
+Date: Tue, 02 May 2017 19:12:40 +0000
+Message-ID: <25218.c298732340@nixpkgs.nixlore.dev>
+In-Reply-To: <25218@nixpkgs.nixlore.dev>
+References: <25218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25453#discussion_r114400558
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218#issuecomment-298732340
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/stevedore/default.nix b/pkgs/development/python-modules/stevedore/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +  name = "${pname}-${version}";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "12sg88ax0lv2sxr685rqdaxm9gryjrpj4fvax459zvwy1r4n83ma";
-> +  };
-> +
-> +  doCheck = false;
-
-It was disabled before, didn't check.
+@7c6f434c Yeah, I think it's good to go. I'd like to get to the bottom of why the shared library support doesn't work at some time.
