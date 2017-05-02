@@ -1,35 +1,40 @@
 From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/25] kubernetes module: add storage and tolerations addmission controllers
-Date: Tue, 02 May 2017 05:08:34 +0000
-Message-ID: <25426.patch.01df7fc77e1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/25] kubernetes module: enable leader elect by default
+Date: Tue, 02 May 2017 05:08:35 +0000
+Message-ID: <25426.patch.535527625bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <25426@nixpkgs.nixlore.dev>
 References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/01df7fc77e1fedd49bc98a8cc71eb8ca491f6599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/535527625bfc3c89c1d228a70f05b7f1350f5c93
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/cluster/kubernetes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/modules/services/cluster/kubernetes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index b65c5035fc64..3e57fdcf5c03 100644
+index 3e57fdcf5c03..475c8076b200 100644
 --- a/nixos/modules/services/cluster/kubernetes/default.nix
 +++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -332,10 +332,11 @@ in {
-           Kubernetes admission control plugins to use. See
-           <link xlink:href="http://kubernetes.io/docs/admin/admission-controllers/"/>
-         '';
--        default = ["NamespaceLifecycle" "LimitRanger" "ServiceAccount" "ResourceQuota"];
-+        default = ["NamespaceLifecycle" "LimitRanger" "ServiceAccount" "ResourceQuota" "DefaultStorageClass" "DefaultTolerationSeconds"];
-         example = [
-           "NamespaceLifecycle" "NamespaceExists" "LimitRanger"
-           "SecurityContextDeny" "ServiceAccount" "ResourceQuota"
-+          "PodSecurityPolicy" "NodeRestriction" "DefaultStorageClass"
-         ];
-         type = types.listOf types.str;
+@@ -404,7 +404,7 @@ in {
+       leaderElect = mkOption {
+         description = "Whether to start leader election before executing main loop.";
+         type = types.bool;
+-        default = false;
++        default = true;
        };
+ 
+       kubeconfig = mkKubeConfigOptions "Kubernetes scheduler";
+@@ -438,7 +438,7 @@ in {
+       leaderElect = mkOption {
+         description = "Whether to start leader election before executing main loop.";
+         type = types.bool;
+-        default = false;
++        default = true;
+       };
+ 
+       serviceAccountKeyFile = mkOption {
