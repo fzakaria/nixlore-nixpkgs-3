@@ -1,23 +1,29 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "bugworm" <bugworm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
-Date: Tue, 02 May 2017 09:40:48 +0000
-Message-ID: <25426.rc114282143@nixpkgs.nixlore.dev>
-In-Reply-To: <25426.patch.a5e6eee74438@nixpkgs.nixlore.dev>
-References: <25426@nixpkgs.nixlore.dev> <25426.patch.a5e6eee74438@nixpkgs.nixlore.dev>
+Subject: Nvidia ftp server is discounted
+Date: Tue, 02 May 2017 09:54:24 +0000
+Message-ID: <25431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r114282143
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25431
+X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes.nix b/nixos/modules/services/cluster/kubernetes.nix
-> @@ -599,7 +752,7 @@ in {
->          description = "Kubernetes Kubelet Service";
->          wantedBy = [ "kubernetes.target" ];
->          after = [ "network.target" "docker.service" "kube-apiserver.service" ];
-> -        path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables ];
-> +        path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables ] ++ cfg.path;
+## Issue description
+As said here https://devtalk.nvidia.com/default/topic/1005867/unix-graphics-announcements-and-news/discontinuing-ftp-access-to-download-nvidia-com , you can't download nvidia drivers from ftp, and `services.xserver.videoDrivers = [ "nvidia" ]` downloads it from there.
 
-e2fstools missing here?
+
+### Steps to reproduce
+Place `services.xserver.videoDrivers = [ "nvidia" ]` in your `configuration.nix`
+`nixos-rebuild swith`
+
+
+## Technical details
+
+* System: NixOS `17.03.945.5acb454e2a (Gorilla)`
+* Nix version: `nix-env (Nix) 1.11.8`
+* Nixpkgs version: `17.03.945.5acb454e2a`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25431
