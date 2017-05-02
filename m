@@ -1,44 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.zsh.syntax-highlighting: support custom highlighting patterns
-Date: Tue, 02 May 2017 15:55:29 +0000
-Message-ID: <25323.c298677952@nixpkgs.nixlore.dev>
-In-Reply-To: <25323@nixpkgs.nixlore.dev>
-References: <25323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] camlp5: fix install with ocaml 4.04
+Date: Tue, 02 May 2017 15:56:57 +0000
+Message-ID: <25442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25323#issuecomment-298677952
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25442
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-good point, I solved it by writing assertion expressions.
-I might have some time to work on that at the end of the week :-)
+###### Motivation for this change
 
-> On 2 May 2017, at 5:53 PM, Charles Strahan <notifications@github.com> wrote:
->
-> This is great!
->
-> Would it, perhaps, make a bit more sense to make the option take an attr-set, though?
->
-> {
->   # ...
->   programs.zsh = {
->     enable = true;
->
->     syntax-highlighting = {
->       enable = true;
->       highlighters = [ "main" "pattern" ];
->       patterns = {
->         "rm -rf *" = "fg=white,bold,bg=red";
->       };
->     };
->   };
->
-> }
-> Presumably, the pattern should be unique anyway.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the thread.
->
+As reported in #25367, camlp5 doesn't work with `ocamlPackages_latest`.
+I managed, with the help of the author of the software, to track down the problem to the shrink phase, during installation. The problem was that bytecode executables were stripped.
+
+This commit fixes the problem but there might be a bigger issue that bytecode executables are not detected as such and thus incorrectly stripped. So maybe a better fix is possible.
+
+Maybe some OCaml expert can help here (cc @vbgl).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25442
+base-commit: 436ece25b62353e5aa426242c2c796e94582071e
