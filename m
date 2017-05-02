@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] efivar: 31 -> 30 (for 17.03)
-Date: Tue, 02 May 2017 19:05:53 +0000
-Message-ID: <25452.c298730616@nixpkgs.nixlore.dev>
-In-Reply-To: <25452@nixpkgs.nixlore.dev>
-References: <25452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] connman-ncurses: init at 2015-07-21
+Date: Tue, 02 May 2017 19:06:56 +0000
+Message-ID: <25448.c298730882@nixpkgs.nixlore.dev>
+In-Reply-To: <25448@nixpkgs.nixlore.dev>
+References: <25448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25452#issuecomment-298730616
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25448#issuecomment-298730882
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jokogr, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @nckx and @romildo to be potential reviewers.
+There is a 1.0 release: https://github.com/eurogiciel-oss/connman-json-client/releases/tag/v1.0
+
+The package version includes some fixes committed later.
+
+I have asked for a new release: https://github.com/eurogiciel-oss/connman-json-client/issues/21.
