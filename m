@@ -1,57 +1,116 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.autobahn: 0.18.2 -> 17.5.1
-Date: Tue, 02 May 2017 20:36:39 +0000
-Message-ID: <25460.patch.1631f361433b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.os-testr: 0.4.2 -> 0.8.1
+Date: Tue, 02 May 2017 20:36:40 +0000
+Message-ID: <25460.patch.7f5ddfe52f8c@nixpkgs.nixlore.dev>
 In-Reply-To: <25460@nixpkgs.nixlore.dev>
 References: <25460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25460/commits/1631f361433b4b1b040a59e731997e8bf4866caf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25460/commits/7f5ddfe52f8c2bc064f78b625d60ffeece19f1be
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/autobahn/default.nix       | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ .../python-modules/os-testr/default.nix       | 32 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 33 ++++---------------
+ 2 files changed, 38 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/os-testr/default.nix
 
-diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-index 6230a5d149ce..b83d731c720a 100644
---- a/pkgs/development/python-modules/autobahn/default.nix
-+++ b/pkgs/development/python-modules/autobahn/default.nix
-@@ -1,21 +1,26 @@
--{ stdenv, buildPythonPackage, fetchurl, isPy3k,
--  unittest2, mock, pytest, trollius, pytest-asyncio,
--  six, twisted, txaio
-+{ stdenv, buildPythonPackage, fetchurl, isPy3k, isPy33,
-+  unittest2, mock, pytest, trollius, asyncio,
-+  pytest-asyncio, futures,
-+  six, twisted, txaio, zope_interface
- }:
- buildPythonPackage rec {
-   name = "${pname}-${version}";
-   pname = "autobahn";
--  version = "0.18.2";
-+  version = "17.5.1";
+diff --git a/pkgs/development/python-modules/os-testr/default.nix b/pkgs/development/python-modules/os-testr/default.nix
+new file mode 100644
+index 000000000000..3dbf54102e90
+--- /dev/null
++++ b/pkgs/development/python-modules/os-testr/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, buildPythonPackage, fetchurl, python,
++  pbr, Babel, testrepository, subunit, testtools,
++  coverage, oslosphinx, oslotest, testscenarios, six, ddt 
++}:
++buildPythonPackage rec {
++  name = "os-testr-${version}";
++  version = "0.8.1";
++
++  src = fetchurl {
++    url = "mirror://pypi/o/os-testr/${name}.tar.gz";
++    sha256 = "10ws7l5p25psnp6rwymwdzh4zagmmnbf56xwg06cn2292m95l4i7";
++  };
++
++  patchPhase = ''
++    sed -i 's@python@${python.interpreter}@' .testr.conf
++    sed -i 's@python@${python.interpreter}@' os_testr/tests/files/testr-conf
++  '';
++
++  checkPhase = ''
++    export PATH=$PATH:$out/bin
++    ${python.interpreter} setup.py test
++  '';
++
++  propagatedBuildInputs = [ pbr Babel testrepository subunit testtools ];
++  buildInputs = [ coverage oslosphinx oslotest testscenarios six ddt ];
++
++  meta = with stdenv.lib; {
++    description = "A testr wrapper to provide functionality for OpenStack projects";
++    homepage  = http://docs.openstack.org/developer/os-testr/;
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 774ef2fb0fcf..9151bbd08090 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16647,33 +16647,7 @@ in {
  
-   src = fetchurl {
-     url = "mirror://pypi/a/${pname}/${name}.tar.gz";
--    sha256 = "1alp71plqnrak5nm2vn9mmkxayjb081c1kihqwf60wdpvv0w7y14";
-+    sha256 = "0p2xx20g0rj6pnp4h3231mn8zk4ag8msv69f93gai2hzl5vglcia";
    };
  
--  buildInputs = [ unittest2 mock pytest trollius pytest-asyncio ];
--  propagatedBuildInputs = [ six twisted txaio ];
-+  # Upstream claim python2 support, but tests require pytest-asyncio which
-+  # is pythn3 only. Therefore, tests are skipped for python2.
-+  doCheck = isPy3k;
-+  buildInputs = stdenv.lib.optionals isPy3k [ unittest2 mock pytest pytest-asyncio ];
-+  propagatedBuildInputs = [ six twisted zope_interface txaio ] ++
-+    (stdenv.lib.optional isPy33 asyncio) ++
-+    (stdenv.lib.optionals (!isPy3k) [ trollius futures ]);
+-  os-testr = buildPythonPackage rec {
+-    name = "os-testr-${version}";
+-    version = "0.4.2";
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/o/os-testr/${name}.tar.gz";
+-      sha256 = "0474z0mxb7y3vfk4s097wf1mzji5d135vh27cvlh9q17rq3x9r3w";
+-    };
+-
+-    patchPhase = ''
+-      sed -i 's@python@${python.interpreter}@' .testr.conf
+-      sed -i 's@python@${python.interpreter}@' os_testr/tests/files/testr-conf
+-    '';
+-
+-    checkPhase = ''
+-      export PATH=$PATH:$out/bin
+-      ${python.interpreter} setup.py test
+-    '';
+-
+-    propagatedBuildInputs = with self; [ pbr Babel testrepository subunit testtools ];
+-    buildInputs = with self; [ coverage oslosphinx oslotest testscenarios six ddt ];
+-
+-    # Requires pbr < 2
+-    # Or update to latest version but that requires updating the whole of openstack / oslo
+-    meta.broken = true;
+-
+-  };
++  os-testr = callPackage ../development/python-modules/os-testr { };
  
--  disabled = !isPy3k;
-   checkPhase = ''
-     py.test $out
-   '';
+   bandit = buildPythonPackage rec {
+     name = "bandit-${version}";
+@@ -17007,6 +16981,8 @@ in {
+ 
+     meta = with stdenv.lib; {
+       homepage = "https://launchpad.net/python-cliff";
++      # requires an update, incompatible with current dependencies (pbr)
++      broken = true;
+     };
+   };
+ 
+@@ -17100,6 +17076,9 @@ in {
+    meta = with stdenv.lib; {
+      description = "Python bindings to the OpenStack Images API";
+      homepage = "http://www.openstack.org/";
++
++     # requires an update, incompatible with current dependencies (pbr)
++     broken = true;
+    };
+  };
+ 
