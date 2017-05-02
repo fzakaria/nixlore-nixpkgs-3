@@ -1,187 +1,217 @@
-From: "Matej Cotman" <cotman.matej@gmail.com>
+From: "Jaka Hudoklin" <jakahudoklin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/25] kubernetes: 1.5.6 -> 1.6.4
-Date: Tue, 02 May 2017 05:08:23 +0000
-Message-ID: <25426.patch.364d116e9de3@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/25] kubernetes module: authorization improvements
+Date: Tue, 02 May 2017 05:08:24 +0000
+Message-ID: <25426.patch.f36db7ca7adf@nixpkgs.nixlore.dev>
 In-Reply-To: <25426@nixpkgs.nixlore.dev>
 References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/364d116e9de33e0f4cd39729157e003ca5da72ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426/commits/f36db7ca7adfeb080bdaad5fbe8b48c534f20a3d
 X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/cluster/kubernetes.nix | 65 +++----------------
- .../networking/cluster/kubernetes/default.nix |  5 +-
- 2 files changed, 11 insertions(+), 59 deletions(-)
+ nixos/modules/services/cluster/kubernetes.nix | 131 +++++++++++++-----
+ 1 file changed, 99 insertions(+), 32 deletions(-)
 
 diff --git a/nixos/modules/services/cluster/kubernetes.nix b/nixos/modules/services/cluster/kubernetes.nix
-index 4c9d9aad0e2d..f7464ca0557b 100644
+index f7464ca0557b..8177233b3ed3 100644
 --- a/nixos/modules/services/cluster/kubernetes.nix
 +++ b/nixos/modules/services/cluster/kubernetes.nix
-@@ -421,12 +421,6 @@ in {
-         type = types.bool;
+@@ -39,12 +39,9 @@ let
+     }];
+   });
+ 
+-  policyFile = pkgs.writeText "kube-policy"
+-    (concatStringsSep "\n" (map builtins.toJSON cfg.apiserver.authorizationPolicy));
+-
+   cniConfig = pkgs.buildEnv {
+     name = "kubernetes-cni-config";
+-    paths = imap1 (i: entry:
++    paths = imap (i: entry:
+       pkgs.writeTextDir "${toString (10+i)}-${entry.type}.conf" (builtins.toJSON entry)
+     ) cfg.kubelet.cni.config;
+   };
+@@ -205,23 +202,33 @@ in {
+         type = types.nullOr types.path;
        };
  
--      registerSchedulable = mkOption {
--        description = "Register the node as schedulable. No-op if register-node is false.";
--        default = true;
--        type = types.bool;
--      };
--
-       address = mkOption {
-         description = "Kubernetes kubelet info server listening address.";
-         default = "0.0.0.0";
-@@ -568,27 +562,12 @@ in {
-       };
-     };
- 
--    dns = {
--      enable = mkEnableOption "kubernetes dns service.";
--
--      port = mkOption {
--        description = "Kubernetes dns listening port";
--        default = 53;
--        type = types.int;
--      };
--
--      domain = mkOption  {
--        description = "Kuberntes dns domain under which to create names.";
--        default = cfg.kubelet.clusterDomain;
--        type = types.str;
--      };
--
--      extraOpts = mkOption {
--        description = "Kubernetes dns extra command line options.";
--        default = "";
--        type = types.str;
--      };
-+    path = mkOption {
-+      description = "Packages added to the services' PATH environment variable. Both the bin and sbin subdirectories of each package are added";
-+      type = types.listOf types.package;
-+      default = [];
-     };
+-      tokenAuth = mkOption {
++      tokenAuthFile = mkOption {
+         description = ''
+           Kubernetes apiserver token authentication file. See
+           <link xlink:href="http://kubernetes.io/docs/admin/authentication.html"/>
+         '';
+         default = null;
+-        example = ''token,user,uid,"group1,group2,group3"'';
+-        type = types.nullOr types.lines;
++        type = types.nullOr types.path;
++      };
 +
-   };
- 
-   ###### implementation
-@@ -599,7 +578,7 @@ in {
-         description = "Kubernetes Kubelet Service";
-         wantedBy = [ "kubernetes.target" ];
-         after = [ "network.target" "docker.service" "kube-apiserver.service" ];
--        path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables ];
-+        path = with pkgs; [ gitMinimal openssh docker utillinux iproute ethtool thin-provisioning-tools iptables ] ++ cfg.path;
-         preStart = ''
-           docker load < ${infraContainer}
-           rm /opt/cni/bin/* || true
-@@ -614,7 +593,6 @@ in {
-             --address=${cfg.kubelet.address} \
-             --port=${toString cfg.kubelet.port} \
-             --register-node=${boolToString cfg.kubelet.registerNode} \
--            --register-schedulable=${boolToString cfg.kubelet.registerSchedulable} \
-             ${optionalString (cfg.kubelet.tlsCertFile != null)
-               "--tls-cert-file=${cfg.kubelet.tlsCertFile}"} \
-             ${optionalString (cfg.kubelet.tlsKeyFile != null)
-@@ -633,7 +611,6 @@ in {
-             ${optionalString (cfg.kubelet.networkPlugin != null)
-               "--network-plugin=${cfg.kubelet.networkPlugin}"} \
-             --cni-conf-dir=${cniConfig} \
--            --reconcile-cidr \
-             --hairpin-mode=hairpin-veth \
-             ${optionalString cfg.verbose "--v=6 --log_flush_frequency=1s"} \
-             ${cfg.kubelet.extraOpts}
-@@ -700,6 +677,7 @@ in {
-               "--service-account-key-file=${cfg.apiserver.serviceAccountKeyFile}"} \
-             ${optionalString cfg.verbose "--v=6"} \
-             ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
-+            --storage-backend=etcd2 \
-             ${cfg.apiserver.extraOpts}
-           '';
-           WorkingDirectory = cfg.dataDir;
-@@ -765,6 +743,7 @@ in {
-           User = "kubernetes";
-           Group = "kubernetes";
-         };
-+        path = cfg.path;
++      basicAuthFile = mkOption {
++        description = ''
++          Kubernetes apiserver basic authentication file. See
++          <link xlink:href="http://kubernetes.io/docs/admin/authentication.html"/>
++        '';
++        default = pkgs.writeText "users" ''
++          kubernetes,admin,0
++        '';
++        type = types.nullOr types.path;
        };
-     })
  
-@@ -788,30 +767,6 @@ in {
+       authorizationMode = mkOption {
+         description = ''
+-          Kubernetes apiserver authorization mode (AlwaysAllow/AlwaysDeny/ABAC). See
+-          <link xlink:href="http://kubernetes.io/v1.0/docs/admin/authorization.html"/>
++          Kubernetes apiserver authorization mode (AlwaysAllow/AlwaysDeny/ABAC/RBAC). See
++          <link xlink:href="http://kubernetes.io/docs/admin/authorization.html"/>
+         '';
+-        default = "AlwaysAllow";
+-        type = types.enum ["AlwaysAllow" "AlwaysDeny" "ABAC"];
++        default = ["ABAC" "RBAC"];
++        type = types.listOf (types.enum ["AlwaysAllow" "AlwaysDeny" "ABAC" "RBAC"]);
        };
-     })
  
--    (mkIf cfg.dns.enable {
--      systemd.services.kube-dns = {
--        description = "Kubernetes Dns Service";
--        wantedBy = [ "kubernetes.target" ];
--        after = [ "kube-apiserver.service" ];
--        serviceConfig = {
--          Slice = "kubernetes.slice";
--          ExecStart = ''${cfg.package}/bin/kube-dns \
--            --kubecfg-file=${kubeconfig} \
--            --dns-port=${toString cfg.dns.port} \
--            --domain=${cfg.dns.domain} \
--            ${optionalString cfg.verbose "--v=6"} \
--            ${optionalString cfg.verbose "--log-flush-frequency=1s"} \
--            ${cfg.dns.extraOpts}
--          '';
--          WorkingDirectory = cfg.dataDir;
--          User = "kubernetes";
--          Group = "kubernetes";
--          AmbientCapabilities = "cap_net_bind_service";
--          SendSIGHUP = true;
--        };
--      };
--    })
--
-     (mkIf cfg.kubelet.enable {
-       boot.kernelModules = ["br_netfilter"];
-     })
-@@ -831,7 +786,6 @@ in {
-       virtualisation.docker.logDriver = mkDefault "json-file";
-       services.kubernetes.kubelet.enable = mkDefault true;
-       services.kubernetes.proxy.enable = mkDefault true;
--      services.kubernetes.dns.enable = mkDefault true;
-     })
+       authorizationPolicy = mkOption {
+@@ -229,21 +236,72 @@ in {
+           Kubernetes apiserver authorization policy file. See
+           <link xlink:href="http://kubernetes.io/v1.0/docs/admin/authorization.html"/>
+         '';
+-        default = [];
+-        example = literalExample ''
+-          [
+-            {user = "admin";}
+-            {user = "scheduler"; readonly = true; kind= "pods";}
+-            {user = "scheduler"; kind = "bindings";}
+-            {user = "kubelet";  readonly = true; kind = "bindings";}
+-            {user = "kubelet"; kind = "events";}
+-            {user= "alice"; ns = "projectCaribou";}
+-            {user = "bob"; readonly = true; ns = "projectCaribou";}
+-          ]
+-        '';
++        default = [
++          {
++            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++            kind = "Policy";
++            spec = {
++              user  = "admin";
++              namespace = "*";
++              resource = "*";
++              apiGroup = "*";
++              nonResourcePath = "*";
++            };
++          }
++          {
++            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++            kind = "Policy";
++            spec = {
++              user  = "kubecfg";
++              namespace = "*";
++              resource = "*";
++              apiGroup = "*";
++              nonResourcePath = "*";
++            };
++          }
++          {
++            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++            kind = "Policy";
++            spec = {
++              user  = "kubelet";
++              namespace = "*";
++              resource = "*";
++              apiGroup = "*";
++              nonResourcePath = "*";
++            };
++          }
++          {
++            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++            kind = "Policy";
++            spec = {
++              user  = "kube";
++              namespace = "*";
++              resource = "*";
++              apiGroup = "*";
++              nonResourcePath = "*";
++            };
++          }
++          {
++            apiVersion = "abac.authorization.kubernetes.io/v1beta1";
++            kind = "Policy";
++            spec = {
++              user  = "system:serviceaccount:kube-system:default";
++              namespace = "*";
++              resource = "*";
++              apiGroup = "*";
++              nonResourcePath = "*";
++            };
++          }
++        ];
+         type = types.listOf types.attrs;
+       };
  
-     (mkIf (
-@@ -839,8 +793,7 @@ in {
-         cfg.scheduler.enable ||
-         cfg.controllerManager.enable ||
-         cfg.kubelet.enable ||
--        cfg.proxy.enable ||
--        cfg.dns.enable
-+        cfg.proxy.enable
-     ) {
-       systemd.targets.kubernetes = {
-         description = "Kubernetes";
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 69fe6a1730aa..7e1e3fd42afa 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -8,7 +8,6 @@
-     "cmd/kube-controller-manager"
-     "cmd/kube-proxy"
-     "plugin/cmd/kube-scheduler"
--    "cmd/kube-dns"
-     "federation/cmd/federation-apiserver"
-     "federation/cmd/federation-controller-manager"
-   ]
-@@ -18,13 +17,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "kubernetes-${version}";
--  version = "1.5.6";
-+  version = "1.6.4";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    sha256 = "0mkg4vgz9szgq1k5ignkdr5gmg703xlq8zsrr422a1qfqb8zp15w";
-+    sha256 = "1waxkr4ycrd23w8pi83gyf6jmawi1nhfzixp70fcwwka5h7p2y91";
-   };
- 
-   buildInputs = [ removeReferencesTo makeWrapper which go rsync go-bindata ];
++      autorizationRBACSuperAdmin = mkOption {
++        description = "Role based authorization super admin";
++        default = "admin";
++        type = types.str;
++      };
++
+       allowPrivileged = mkOption {
+         description = "Whether to allow privileged containers on kubernetes.";
+         default = true;
+@@ -261,7 +319,7 @@ in {
+           Api runtime configuration. See
+           <link xlink:href="http://kubernetes.io/v1.0/docs/admin/cluster-management.html"/>
+         '';
+-        default = "";
++        default = "rbac.authorization.k8s.io/v1alpha1";
+         example = "api/all=false,api/v1=true";
+         type = types.str;
+       };
+@@ -654,9 +712,11 @@ in {
+               "--tls-cert-file=${cfg.apiserver.tlsCertFile}"} \
+             ${optionalString (cfg.apiserver.tlsKeyFile != null)
+               "--tls-private-key-file=${cfg.apiserver.tlsKeyFile}"} \
+-            ${optionalString (cfg.apiserver.tokenAuth != null)
+-              "--token-auth-file=${cfg.apiserver.tokenAuth}"} \
+-            --kubelet-https=${boolToString cfg.apiserver.kubeletHttps} \
++            ${optionalString (cfg.apiserver.tokenAuthFile != null)
++              "--token-auth-file=${cfg.apiserver.tokenAuthFile}"} \
++            ${optionalString (cfg.apiserver.basicAuthFile != null)
++              "--basic-auth-file=${cfg.apiserver.basicAuthFile}"} \
++            --kubelet-https=${if cfg.apiserver.kubeletHttps then "true" else "false"} \
+             ${optionalString (cfg.apiserver.kubeletClientCaFile != null)
+               "--kubelet-certificate-authority=${cfg.apiserver.kubeletClientCaFile}"} \
+             ${optionalString (cfg.apiserver.kubeletClientCertFile != null)
+@@ -665,9 +725,15 @@ in {
+               "--kubelet-client-key=${cfg.apiserver.kubeletClientKeyFile}"} \
+             ${optionalString (cfg.apiserver.clientCaFile != null)
+               "--client-ca-file=${cfg.apiserver.clientCaFile}"} \
+-            --authorization-mode=${cfg.apiserver.authorizationMode} \
+-            ${optionalString (cfg.apiserver.authorizationMode == "ABAC")
+-              "--authorization-policy-file=${policyFile}"} \
++            --authorization-mode=${concatStringsSep "," cfg.apiserver.authorizationMode} \
++            ${optionalString (elem "ABAC" cfg.apiserver.authorizationMode)
++              "--authorization-policy-file=${
++                pkgs.writeText "kube-auth-policy"
++                (concatMapStringsSep "\n" (l: builtins.toJSON l) cfg.apiserver.authorizationPolicy)
++              }"
++            } \
++            ${optionalString (elem "RBAC" cfg.apiserver.authorizationMode)
++              "--authorization-rbac-super-user=${cfg.apiserver.autorizationRBACSuperAdmin}"} \
+             --secure-port=${toString cfg.apiserver.securePort} \
+             --service-cluster-ip-range=${cfg.apiserver.portalNet} \
+             ${optionalString (cfg.apiserver.runtimeConfig != "")
+@@ -730,8 +796,9 @@ in {
+             ${if (cfg.controllerManager.serviceAccountKeyFile!=null)
+               then "--service-account-private-key-file=${cfg.controllerManager.serviceAccountKeyFile}"
+               else "--service-account-private-key-file=/var/run/kubernetes/apiserver.key"} \
+-            ${optionalString (cfg.controllerManager.rootCaFile!=null)
+-              "--root-ca-file=${cfg.controllerManager.rootCaFile}"} \
++            ${if (cfg.controllerManager.rootCaFile!=null)
++              then "--root-ca-file=${cfg.controllerManager.rootCaFile}"
++              else "--root-ca-file=/var/run/kubernetes/apiserver.crt"} \
+             ${optionalString (cfg.controllerManager.clusterCidr!=null)
+               "--cluster-cidr=${cfg.controllerManager.clusterCidr}"} \
+             --allocate-node-cidrs=true \
