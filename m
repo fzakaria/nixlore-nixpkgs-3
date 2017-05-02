@@ -1,27 +1,17 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
-Date: Tue, 02 May 2017 09:23:33 +0000
-Message-ID: <25426.rc114279133@nixpkgs.nixlore.dev>
-In-Reply-To: <25426.rc114279106@nixpkgs.nixlore.dev>
-References: <25426@nixpkgs.nixlore.dev> <25426.rc114279106@nixpkgs.nixlore.dev>
+Subject: Re: Steam dont work in zsh
+Date: Tue, 02 May 2017 09:28:35 +0000
+Message-ID: <25406.c298575614@nixpkgs.nixlore.dev>
+In-Reply-To: <25406@nixpkgs.nixlore.dev>
+References: <25406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r114279133
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25406#issuecomment-298575614
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes-addons/dashboard.nix b/nixos/modules/services/cluster/kubernetes-addons/dashboard.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +                            "requests" = {
-> +                                "cpu" = "100m";
-> +                                "memory" = "50Mi";
-> +                            };
-> +                        };
-> +                    }];
-> +                    "tolerations" = [{
-> +                        "key" = "CriticalAddonsOnly";
+I use zsh but can use steam just fine. Please edit your post with the commands given to you in the footer.
 
-I mean taint
+Also please try to run steam with a zsh spawned with an empty ``.zshrc`` and see if the issue persists.
