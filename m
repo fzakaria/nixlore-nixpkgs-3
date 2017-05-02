@@ -1,29 +1,34 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Update pythonPackages.channels and dependencies
-Date: Tue, 02 May 2017 21:20:00 +0000
-Message-ID: <25243.rc114428157@nixpkgs.nixlore.dev>
-In-Reply-To: <25243.rc114388170@nixpkgs.nixlore.dev>
-References: <25243@nixpkgs.nixlore.dev> <25243.rc114388170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: 2.2.3 -> 2.3.1
+Date: Tue, 02 May 2017 21:22:32 +0000
+Message-ID: <25461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25243#discussion_r114428157
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25461
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/autobahn/default.nix b/pkgs/development/python-modules/autobahn/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    url = "mirror://pypi/a/${pname}/${name}.tar.gz";
-> +    sha256 = "1alp71plqnrak5nm2vn9mmkxayjb081c1kihqwf60wdpvv0w7y14";
-> +  };
-> +
-> +  buildInputs = [ unittest2 mock pytest trollius pytest-asyncio ];
-> +  propagatedBuildInputs = [ six twisted txaio ];
-> +
-> +  disabled = !isPy3k;
+###### Motivation for this change
+New version
 
-Yes, but tests will run `pytest-asyncio`, which contains code with python2 incompatible syntax (and incompatible language anyway). This is different from runtime dependencies needed to run `autobahn`. It might well work with python2 install but we cannot check it with the provided test suite.
+###### Things done
 
-I am updating to the recent release of autobahn and fix runtime dependencies.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25461
+base-commit: 572fd3de58f39b17029de857b7023d50be0cc6fb
