@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: clean up old versions of packages
-Date: Tue, 02 May 2017 08:09:43 +0000
-Message-ID: <25375.c298544764@nixpkgs.nixlore.dev>
-In-Reply-To: <25375@nixpkgs.nixlore.dev>
-References: <25375@nixpkgs.nixlore.dev>
+Subject: Re: Python: setuptools can fetch from PyPI
+Date: Tue, 02 May 2017 08:10:58 +0000
+Message-ID: <25428.c298545324@nixpkgs.nixlore.dev>
+In-Reply-To: <25428@nixpkgs.nixlore.dev>
+References: <25428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25375#issuecomment-298544764
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25428#issuecomment-298545324
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix I think the evaluation and even build part is done now.
-
-@FRidh the package in question doesn't support the default django at all.
+@LnL7 noticed it in https://github.com/NixOS/nixpkgs/pull/25414. Yes, sandboxing will prevent it, but ideally we wouldn't need sandboxing to prevent it. Let's see whether we can use the distutils.cfg again.
