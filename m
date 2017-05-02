@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix meta priority types
-Date: Tue, 02 May 2017 05:47:32 +0000
-Message-ID: <25427.c298502801@nixpkgs.nixlore.dev>
-In-Reply-To: <25427@nixpkgs.nixlore.dev>
-References: <25427@nixpkgs.nixlore.dev>
+Subject: Python: setuptools can fetch from PyPI
+Date: Tue, 02 May 2017 06:04:00 +0000
+Message-ID: <25428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25427#issuecomment-298502801
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25428
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aneeshusa, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @pikajude and @copumpkin to be potential reviewers.
+## Issue description
+
+@LnL7 noticed that setuptools was able to download from PyPI.
+
+While we tell pip not to fetch (with the `--no-index` option), setuptools can do so itself.
+In the past we used a `distutils.cfg` with `allow-hosts = None` to prevent `setuptools` from fetching itself. This was [removed](https://github.com/NixOS/nixpkgs/pull/11086/files#diff-2562f94de4e4fd2ddc677187fa2e2848L69) when we started building wheels.
+
+If this method still works we could add it back as a `buildInput`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25428
