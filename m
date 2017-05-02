@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python-stevedore: 1.7.0 -> 1.21.0
-Date: Tue, 02 May 2017 19:12:09 +0000
-Message-ID: <25453.rc114400464@nixpkgs.nixlore.dev>
-In-Reply-To: <25453.patch.5217969f691e@nixpkgs.nixlore.dev>
-References: <25453@nixpkgs.nixlore.dev> <25453.patch.5217969f691e@nixpkgs.nixlore.dev>
+Date: Tue, 02 May 2017 19:12:35 +0000
+Message-ID: <25453.rc114400558@nixpkgs.nixlore.dev>
+In-Reply-To: <25453.rc114400464@nixpkgs.nixlore.dev>
+References: <25453@nixpkgs.nixlore.dev> <25453.rc114400464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25453#discussion_r114400464
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25453#discussion_r114400558
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-why?
+It was disabled before, didn't check.
