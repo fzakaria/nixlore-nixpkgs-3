@@ -1,15 +1,16 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Does the EC2 image builder need to run in a VM?
-Date: Mon, 17 Apr 2017 17:11:05 +0000
-Message-ID: <6956.c294531100@nixpkgs.nixlore.dev>
-In-Reply-To: <6956@nixpkgs.nixlore.dev>
-References: <6956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql: adding option to create databases and users
+Date: Tue, 02 May 2017 10:10:44 +0000
+Message-ID: <6963.c298591309@nixpkgs.nixlore.dev>
+In-Reply-To: <6963@nixpkgs.nixlore.dev>
+References: <6963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/6956#issuecomment-294531100
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6963#issuecomment-298591309
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#24964 is going to fix this.
+@davidak Are you still around and willing to work on this? Your proposal looks suitable! 😃 
+I found this PR looking for such a functionality for implementing #25266 without adding mysql commands in that module, like other packages do.
