@@ -1,35 +1,55 @@
-From: "pajowu" <pajowu@users.noreply.github.com>
+From: "pajowu" <git@ca.pajowu.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libsmi: init at 0.5.0
-Date: Tue, 02 May 2017 11:29:40 +0000
-Message-ID: <25433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libsmi: init at 0.5.0
+Date: Tue, 02 May 2017 11:29:41 +0000
+Message-ID: <25433.patch.ab45fcb7a15e@nixpkgs.nixlore.dev>
+In-Reply-To: <25433@nixpkgs.nixlore.dev>
+References: <25433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25433/commits/ab45fcb7a15e65e281a8ecdf9d786edc06324243
 X-GitHub-Login: pajowu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add libsmi
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/libsmi/default.nix | 16 ++++++++++++++++
+ pkgs/top-level/all-packages.nix    |  2 ++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/tools/misc/libsmi/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25433
-base-commit: de48ca04661117ddd69d563289d146e5097ff7d3
+diff --git a/pkgs/tools/misc/libsmi/default.nix b/pkgs/tools/misc/libsmi/default.nix
+new file mode 100644
+index 000000000000..6616b653f865
+--- /dev/null
++++ b/pkgs/tools/misc/libsmi/default.nix
+@@ -0,0 +1,16 @@
++{ stdenv , fetchurl }:
++
++stdenv.mkDerivation rec {
++  name = "libsmi-${version}";
++  version = "0.5.0";
++
++  src = fetchurl {
++    url = "https://www.ibr.cs.tu-bs.de/projects/libsmi/download/${name}.tar.gz";
++    sha256 = "1lslaxr2qcj6hf4naq5n5mparfhmswsgq4wa7zm2icqvvgdcq6pj";
++  };
++
++  meta = with stdenv.lib; {
++    desc = "A Library to Access SMI MIB Information";
++    platforms = stdenv.lib.platforms.linux ++ stdenv.lib.platforms.darwin;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c264059ae082..4fe5a4fad0d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2578,6 +2578,8 @@ with pkgs;
+ 
+   libcpuid = callPackage ../tools/misc/libcpuid { };
+ 
++  libsmi = callPackage ../tools/misc/libsmi { };
++
+   lesspipe = callPackage ../tools/misc/lesspipe { };
+ 
+   liquidsoap = callPackage ../tools/audio/liquidsoap/full.nix {
