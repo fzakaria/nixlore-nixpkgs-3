@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csound: add liblo to buildinputs to enable osc capabilities
-Date: Tue, 02 May 2017 20:18:56 +0000
-Message-ID: <25458.c298748929@nixpkgs.nixlore.dev>
-In-Reply-To: <25458@nixpkgs.nixlore.dev>
-References: <25458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Fix cross compilation of LLVM-3.9
+Date: Tue, 02 May 2017 20:19:00 +0000
+Message-ID: <25218.c298748942@nixpkgs.nixlore.dev>
+In-Reply-To: <25218@nixpkgs.nixlore.dev>
+References: <25218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25458#issuecomment-298748929
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25218#issuecomment-298748942
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@seppeljordan, thanks for your PR! By analyzing the history of the files in this pull request, we identified @hlolli, @MarcWeber and @wkennington to be potential reviewers.
+done!
