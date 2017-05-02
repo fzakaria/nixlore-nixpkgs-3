@@ -1,49 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bugworm" <bugworm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openshift: 1.3.2 -> 1.5.0
-Date: Tue, 02 May 2017 16:34:03 +0000
-Message-ID: <25369.c298689019@nixpkgs.nixlore.dev>
-In-Reply-To: <25369@nixpkgs.nixlore.dev>
-References: <25369@nixpkgs.nixlore.dev>
+Subject: Steam: Borderlands 2 crashes when trying to download hotfix
+Date: Tue, 02 May 2017 16:53:39 +0000
+Message-ID: <25443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25369#issuecomment-298689019
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25443
+X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On my laptop:
+## Issue description
+Before entering the game it tries to download hotfix data, and crashes. I think this is it https://wiki.archlinux.org/index.php/Steam/Game-specific_troubleshooting#Logging_into_SHiFT but solutions from there doesn't work. Game works fine if launch it in offline mode
 
-```
-hack/build-go.sh took 210 seconds
-```
 
-the whole build probably takes probably twice the time (fixup takes a while).
+### Steps to reproduce
+`nix-env -i steam`
+Launch steam, log in, download borderlands 2 and launch it
 
-```
-$ du -h bin/*
-1,1M    host-local
-59M     kube-apiserver
-59M     kube-controller-manager
-59M     kubectl
-59M     kubelet
-59M     kube-proxy
-59M     kubernetes
-59M     kube-scheduler
-1,1M    loopback
-59M     oadm
-25M     oc
-59M     openshift
-59M     openshift-deploy
-59M     openshift-docker-build
-59M     openshift-recycle
-59M     openshift-router
-59M     openshift-sti-build
-59M     origin
-59M     osadm
-59M     osc
-2,4M    sdn-cni-plugin
-1019M   total
-```
 
-so it is a mix of computation and i/o
+## Technical details
+
+* System: NixOS: 17.03.1082.4aab5c5798 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: 17.03.1082.4aab5c5798
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25443
