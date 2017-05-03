@@ -1,27 +1,19 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
-Date: Wed, 03 May 2017 00:53:21 +0000
-Message-ID: <25426.rc114457930@nixpkgs.nixlore.dev>
-In-Reply-To: <25426.patch.2f73f13f9d6b@nixpkgs.nixlore.dev>
-References: <25426@nixpkgs.nixlore.dev> <25426.patch.2f73f13f9d6b@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2017 00:54:13 +0000
+Message-ID: <25426.rc114458003@nixpkgs.nixlore.dev>
+In-Reply-To: <25426.patch.b6092a184f88@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev> <25426.patch.b6092a184f88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r114457930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r114458003
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/kubernetes/kube-addon-manager.nix b/nixos/modules/services/cluster/kubernetes/kube-addon-manager.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +            "name" = "kube-addon-manager";
-> +            "namespace" = "kube-system";
-> +        };
-> +        "spec" = {
-> +            "containers" = [{
-> +                "command" = ["/bin/bash"
-> +                    "-c"
-> +                    "/opt/kube-addons.sh | tee /var/log/kube-addon-manager.log"
+> diff --git a/nixos/modules/services/cluster/kubernetes/dns.nix b/nixos/modules/services/cluster/kubernetes/dns.nix
+> @@ -0,0 +1,240 @@
+> +{ cfg }: {
 
-what's with /opt here?
+Are these files generated somehow? If so, it might be better to include the generator or instructions for how to regenerate them.
