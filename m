@@ -1,49 +1,15 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cross-compilers should be supported better/more available
-Date: Tue, 02 May 2017 22:52:39 +0000
-Message-ID: <24899.c298783559@nixpkgs.nixlore.dev>
-In-Reply-To: <24899@nixpkgs.nixlore.dev>
-References: <24899@nixpkgs.nixlore.dev>
+Subject: Re: Xen-bridge sets incorrect netmask when using non default values for bridge adress/netmask
+Date: Wed, 03 May 2017 04:04:39 +0000
+Message-ID: <24588.c298818932@nixpkgs.nixlore.dev>
+In-Reply-To: <24588@nixpkgs.nixlore.dev>
+References: <24588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24899#issuecomment-298783559
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24588#issuecomment-298818932
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, turns out cross-compilers (C ones, at least) are pretty easy to make by doing something like this:
-```
-let
-  pkgs = import <nixpkgs> {
-    config = {
-      packageOverrides = super: {
-        gcc = super.gcc6;
-      };
-    };
-    crossSystem = rec {
-      config = "powerpc64-linux-gnu";
-      bigEndian = true;
-      arch = "powerpc64";
-      float = "hard";
-      withTLS = true;
-      libc = "glibc";
-      platform = {
-        kernelMajor = "2.6";
-        kernelArch = "powerpc";
-        kernelHeadersBaseConfig = "pseries_defconfig";
-        kernelBaseConfig = "pseries_defconfig";
-        gcc = {
-          cpu_64 = "power8";
-          cpu_32 = "power8";
-        };
-      };
-      openssl.system = "linux-generic32";
-      inherit (platform) gcc;
-    };
-  };
-in pkgs.stdenv.mkDerivation {
-  name = "shell";
-}
-```
-This could at least be documented better.
+I will need to build xen myself to verify that? i'm really new to NixOS, and folowing the manual i couldn't find how to do that... Starting to dig the nixpkgs manual now...
