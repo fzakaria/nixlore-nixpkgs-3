@@ -1,74 +1,92 @@
 From: "zraexy" <zraexy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] bt-fw-converter: init at 2017-02-19
-Date: Wed, 03 May 2017 09:54:07 +0000
-Message-ID: <25478.patch.7845163d6af8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] broadcom-bt-firmware: init at 12.0.1.1011
+Date: Wed, 03 May 2017 09:54:08 +0000
+Message-ID: <25478.patch.d900478e3c38@nixpkgs.nixlore.dev>
 In-Reply-To: <25478@nixpkgs.nixlore.dev>
 References: <25478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25478/commits/7845163d6af84e570ed4c8a1220fd60a2319d9a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25478/commits/d900478e3c38fe3a714fd95e1ddd07bf9f5e251e
 X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+broadcom-bt-firmware: init at 12.0.1.1011
 ---
- .../firmware/bt-fw-converter/default.nix      | 35 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/os-specific/linux/firmware/bt-fw-converter/default.nix
+ nixos/modules/hardware/all-firmware.nix       |  1 +
+ .../firmware/broadcom-bt-firmware/default.nix | 39 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 42 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
 
-diff --git a/pkgs/os-specific/linux/firmware/bt-fw-converter/default.nix b/pkgs/os-specific/linux/firmware/bt-fw-converter/default.nix
+diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
+index bc82bfd066c3..6e7f0bb491a1 100644
+--- a/nixos/modules/hardware/all-firmware.nix
++++ b/nixos/modules/hardware/all-firmware.nix
+@@ -23,6 +23,7 @@ with lib;
+ 
+   config = mkIf config.hardware.enableAllFirmware {
+     hardware.firmware = with pkgs; [
++      broadcom-bt-firmware
+       firmwareLinuxNonfree
+       intel2200BGFirmware
+       rtl8723bs-firmware
+diff --git a/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix b/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
 new file mode 100644
-index 000000000000..8927e1a28e7c
+index 000000000000..bac0ad14fdc7
 --- /dev/null
-+++ b/pkgs/os-specific/linux/firmware/bt-fw-converter/default.nix
-@@ -0,0 +1,35 @@
-+{ stdenv, fetchurl, makeWrapper, perl, perlPackages, bluez }:
++++ b/pkgs/os-specific/linux/firmware/broadcom-bt-firmware/default.nix
+@@ -0,0 +1,39 @@
++{ stdenv, fetchurl, cabextract, bt-fw-converter }:
 +
-+stdenv.mkDerivation  rec {
-+  name = "bt-fw-converter-${version}";
-+  version = "2017-02-19";
-+  rev = "2d8b34402df01c6f7f4b8622de9e8b82fadf4153";
++stdenv.mkDerivation rec {
++  name = "broadcom-bt-firmware-${version}";
++  version = "12.0.1.1011";
 +
 +  src = fetchurl {
-+    url = "https://raw.githubusercontent.com/winterheart/broadcom-bt-firmware/${rev}/tools/bt-fw-converter.pl";
-+    sha256 = "c259b414a4a273c89a0fa7159b3ef73d1ea62b6de91c3a7c2fcc832868e39f4b";
++    url = "http://download.windowsupdate.com/d/msdownload/update/driver/drvs/2016/11/200033618_94cfea9130b30c04bc602cd3dcc1f9a793fc75bb.cab";
++    sha256 = "6091e49c9d9c71cbe3aed2db3c0d60994ff562804c3b40e1e8bcbb818180987b";
 +  };
 +
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  buildInputs = [ perl perlPackages.RegexpGrammars bluez ];
++  nativeBuildInputs = [ cabextract bt-fw-converter ];
 +
 +  unpackCmd = ''
 +    mkdir -p ${name}
-+    cp $src ${name}/bt-fw-converter.pl
++    cabextract $src --directory ${name}
 +  '';
-+
++  
 +  installPhase = ''
-+    install -D -m755 bt-fw-converter.pl $out/bin/bt-fw-converter
-+    substituteInPlace $out/bin/bt-fw-converter --replace /usr/bin/hex2hcd ${bluez}/bin/hex2hcd
-+    wrapProgram $out/bin/bt-fw-converter --set PERL5LIB $PERL5LIB
++    mkdir -p $out/lib/firmware/brcm
++    bt-fw-converter -f bcbtums.inf -o $out/lib/firmware/brcm
++    for filename in $out/lib/firmware/brcm/*.hcd
++    do
++      linkname=$(basename $filename | awk 'match($0,/^(BCM)[0-9A-Z]+(-[0-9a-z]{4}-[0-9a-z]{4}\.hcd)$/,c) { print c[1]c[2] }')
++      if ! [ -z $linkname ]
++      then
++        ln -s -T $filename $out/lib/firmware/brcm/$linkname
++      fi
++    done
 +  '';
 +
 +  meta = with stdenv.lib; {
-+    homepage = https://github.com/winterheart/broadcom-bt-firmware/;
-+    description = "A tool that converts hex to hcd based on inf file";
-+    license = licenses.mit;
++    description = "Firmware for Broadcom WIDCOMM® Bluetooth devices";
++    homepage = http://www.catalog.update.microsoft.com/Search.aspx?q=Broadcom+bluetooth;
++    license = licenses.unfree;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ zraexy ];
 +  };
 +} 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8692977cec2d..3285c2a60b78 100644
+index 3285c2a60b78..6c893722638d 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -11352,6 +11352,8 @@ with pkgs;
-   b43Firmware_6_30_163_46 = callPackage ../os-specific/linux/firmware/b43-firmware/6.30.163.46.nix { };
+@@ -11355,6 +11355,8 @@ with pkgs;
+   
+   bt-fw-converter = callPackage ../os-specific/linux/firmware/bt-fw-converter { };
  
-   b43FirmwareCutter = callPackage ../os-specific/linux/firmware/b43-firmware-cutter { };
-+  
-+  bt-fw-converter = callPackage ../os-specific/linux/firmware/bt-fw-converter { };
- 
++  broadcom-bt-firmware = callPackage ../os-specific/linux/firmware/broadcom-bt-firmware { };
++
    batctl = callPackage ../os-specific/linux/batman-adv/batctl.nix { };
  
+   blktrace = callPackage ../os-specific/linux/blktrace { };
