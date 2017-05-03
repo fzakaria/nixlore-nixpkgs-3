@@ -1,31 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] broadcom-bt-firmware: init at 12.0.1.1011
-Date: Wed, 03 May 2017 20:30:47 +0000
-Message-ID: <25478.rc114645367@nixpkgs.nixlore.dev>
-In-Reply-To: <25478.patch.7845163d6af8@nixpkgs.nixlore.dev>
-References: <25478@nixpkgs.nixlore.dev> <25478.patch.7845163d6af8@nixpkgs.nixlore.dev>
+Subject: Re: NixOS unstable fails to build warlock
+Date: Wed, 03 May 2017 20:33:13 +0000
+Message-ID: <25470.c299026896@nixpkgs.nixlore.dev>
+In-Reply-To: <25470@nixpkgs.nixlore.dev>
+References: <25470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25478#discussion_r114645367
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25470#issuecomment-299026896
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/firmware/bt-fw-converter/default.nix b/pkgs/os-specific/linux/firmware/bt-fw-converter/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    mkdir -p ${name}
-> +    cp $src ${name}/bt-fw-converter.pl
-> +  '';
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    cp bt-fw-converter.pl $out/bin/bt-fw-converter
-> +    chmod +x $out/bin/bt-fw-converter
+If I understand you correctly you are trying to build packages that are marked as broken?
 
-these three lines can be replaced by a single:
-
-```
-install -D -m755 bt-fw-converter.pl $out/bin/bt-fw-converter
-```
+I guess the packages are marked broken for a reason, probably because they don't compile.
