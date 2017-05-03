@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "ahmedtd" <ahmedtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Git-flow missing runtime dependencies git and getopt
-Date: Wed, 03 May 2017 18:35:38 +0000
-Message-ID: <25487.closed.1493836538@nixpkgs.nixlore.dev>
-In-Reply-To: <25487@nixpkgs.nixlore.dev>
-References: <25487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python/wrapper.nix: Don't try to wrap pyc files
+Date: Wed, 03 May 2017 18:45:18 +0000
+Message-ID: <25184.c299000437@nixpkgs.nixlore.dev>
+In-Reply-To: <25184@nixpkgs.nixlore.dev>
+References: <25184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25487
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25184#issuecomment-299000437
+X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Not that I can think of.  Now that I'm thinking of it, though, do any python packages put programs in `libexec` that need to be wrapped?
