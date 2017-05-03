@@ -1,15 +1,37 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Daniel Frank" <git@danielfrank.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kicad: 4.0.2 -> 4.0.6
+Subject: [PATCH 2/2] kicad: learned about multiple ways to change the versions of boost and wxwidgets
 Date: Wed, 03 May 2017 00:30:08 +0000
-Message-ID: <25469.c298797875@nixpkgs.nixlore.dev>
+Message-ID: <25469.patch.f9eaf36e7866@nixpkgs.nixlore.dev>
 In-Reply-To: <25469@nixpkgs.nixlore.dev>
 References: <25469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25469#issuecomment-298797875
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25469/commits/f9eaf36e7866a05f4bb6b5db3a269721a002fe1f
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tokudan, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ne0phyte, @aneeshusa and @peti to be potential reviewers.
+---
+ pkgs/applications/science/electronics/kicad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/kicad/default.nix b/pkgs/applications/science/electronics/kicad/default.nix
+index a3d1d84756b1..a7dcbb675f5b 100644
+--- a/pkgs/applications/science/electronics/kicad/default.nix
++++ b/pkgs/applications/science/electronics/kicad/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, fetchbzr, cmake, mesa, wxGTK30, zlib, libX11, gettext, glew, cairo, curl, openssl, boost160, pkgconfig, doxygen }:
++{ stdenv, fetchurl, fetchbzr, cmake, mesa, wxGTK, zlib, libX11, gettext, glew, cairo, curl, openssl, boost, pkgconfig, doxygen }:
+ 
+ stdenv.mkDerivation rec {
+   name = "kicad-${series}";
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true; # often fails on Hydra: fatal error: pcb_plot_params_lexer.h: No such file or directory
+ 
+-  buildInputs = [ cmake mesa wxGTK30 zlib libX11 gettext glew cairo curl openssl boost160 pkgconfig doxygen ];
++  buildInputs = [ cmake mesa wxGTK zlib libX11 gettext glew cairo curl openssl boost pkgconfig doxygen ];
+ 
+   # They say they only support installs to /usr or /usr/local,
+   # so we have to handle this.
