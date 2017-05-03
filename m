@@ -1,27 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtmanager: disable openstack support by default
-Date: Wed, 03 May 2017 12:59:34 +0000
-Message-ID: <25481.rc114537085@nixpkgs.nixlore.dev>
-In-Reply-To: <25481.patch.064f8a0555c3@nixpkgs.nixlore.dev>
-References: <25481@nixpkgs.nixlore.dev> <25481.patch.064f8a0555c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: set LD_LIBRARY_PATH in shellHook
+Date: Wed, 03 May 2017 13:00:49 +0000
+Message-ID: <25398.rc114537319@nixpkgs.nixlore.dev>
+In-Reply-To: <25398.patch.e73e5c884f57@nixpkgs.nixlore.dev>
+References: <25398@nixpkgs.nixlore.dev> <25398.patch.e73e5c884f57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25481#discussion_r114537085
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25398#discussion_r114537319
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
-> @@ -20,20 +21,24 @@ python2Packages.buildPythonApplication rec {
-> [...]
-> +    ]
-> +    ++ optional openstackSupport glanceclient;
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -63,7 +63,8 @@ assert enableSplitObjs == null;
+>  let
 >  
->    patchPhase = ''
-> -    sed -i 's|/usr/share/libvirt/cpu_map.xml|${system-libvirt}/share/libvirt/cpu_map.xml|g' virtinst/capabilities.py
->      sed -i "/'install_egg_info'/d" setup.py
-> +  '' + optionalString openstackSupport ''
-> +    sed -i 's|/usr/share/libvirt/cpu_map.xml|${system-libvirt}/share/libvirt/cpu_map.xml|g' virtinst/capabilities.py
+>    inherit (stdenv.lib) optional optionals optionalString versionOlder versionAtLeast
+> -                       concatStringsSep enableFeature optionalAttrs toUpper;
+> +                       concatStringsSep enableFeature optionalAttrs toUpper
+> +                       filter isDerivation makeLibraryPath;
 
-don't know if this is correct, but since virtinst was mentioned...
+I believe `isDerivation` can be removed here again.
