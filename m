@@ -1,17 +1,22 @@
-From: "loupgaroublond" <loupgaroublond@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Update terragrunt to latest release 0.12.5
-Date: Wed, 03 May 2017 19:10:58 +0000
-Message-ID: <25472.c299006920@nixpkgs.nixlore.dev>
-In-Reply-To: <25472@nixpkgs.nixlore.dev>
-References: <25472@nixpkgs.nixlore.dev>
+Date: Wed, 03 May 2017 19:20:57 +0000
+Message-ID: <25472.rc114631072@nixpkgs.nixlore.dev>
+In-Reply-To: <25472.patch.8fd28cb47048@nixpkgs.nixlore.dev>
+References: <25472@nixpkgs.nixlore.dev> <25472.patch.8fd28cb47048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25472#issuecomment-299006920
-X-GitHub-Login: loupgaroublond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25472#discussion_r114631072
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I've included the older version of Terragrunt. This is still a WIP as I would like to test this in the sandbox properly and follow the process, but any feedback you have for now, I'll be happy to incorporate.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18387,6 +18387,10 @@ with pkgs;
+>    terraform = terraform_0_9;
+>  
+>    terragrunt = callPackage ../applications/networking/cluster/terragrunt {
+> +    terraform = terraform;
 
-I likely won't have time to set up the sandbox until this weekend, so please standby on that.
+You don't need the `terraform = terraform` here, you can just do `callPackage ../applications/networking/cluster/terragrunt {}`
