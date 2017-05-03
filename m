@@ -1,18 +1,20 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xorg package set does not allow proper overriding of its elements
-Date: Wed, 26 Apr 2017 09:16:36 +0000
-Message-ID: <11944.c297312198@nixpkgs.nixlore.dev>
-In-Reply-To: <11944@nixpkgs.nixlore.dev>
-References: <11944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
+Date: Wed, 03 May 2017 00:35:42 +0000
+Message-ID: <11886.c298798579@nixpkgs.nixlore.dev>
+In-Reply-To: <11886@nixpkgs.nixlore.dev>
+References: <11886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11944#issuecomment-297312198
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-298798579
+X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I want to change the maximum number of input devices in xorg-server. All submodules needs to be recompiled, because it is an definition in misc.h, which is included by input plugins.
-Currently the only way to make this possible is patching nixpkgs, which I really do not want to do.
+Tomasz Czyż <notifications@github.com> writes:
+> Please review :)
 
-I recommend to re-open this issue, to make this situation more visible.
+I got around to testing this today. It seems to work for the initial
+login and password prompts, but for some reason it breaks systemd user
+services...
