@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "samotarnik" <samotarnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] flexget: 1.2.337 -> 2.8.17
-Date: Mon, 01 May 2017 08:12:47 +0000
-Message-ID: <21636.closed.1493626367@nixpkgs.nixlore.dev>
-In-Reply-To: <21636@nixpkgs.nixlore.dev>
-References: <21636@nixpkgs.nixlore.dev>
+Subject: Re: gnome-tweak-tool-3.22 does not start; confused dependencies.
+Date: Wed, 03 May 2017 09:04:41 +0000
+Message-ID: <21851.c298858500@nixpkgs.nixlore.dev>
+In-Reply-To: <21851@nixpkgs.nixlore.dev>
+References: <21851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21636
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21851#issuecomment-298858500
+X-GitHub-Login: samotarnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@jgeerds i still have this problem, after updating my nix config with [this fix](https://github.com/NixOS/nixpkgs/issues/24172). my system info:
+```
+$ nix-env --version
+nix-env (Nix) 1.11.5
+$ sudo nix-channel --list
+nixos https://nixos.org/channels/nixos-unstable
+```
+and my [current configuration](https://github.com/samotarnik/dotfiles/tree/master/nixos).
+any ideas?
