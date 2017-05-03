@@ -1,35 +1,35 @@
-From: "selaux" <selaux@users.noreply.github.com>
+From: "Stefan Lau" <github@stefanlau.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustRegistry: 2017-04-13 -> 2017-05-03
-Date: Wed, 03 May 2017 20:00:06 +0000
-Message-ID: <25488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustRegistry: 2017-04-13 -> 2017-05-03
+Date: Wed, 03 May 2017 20:00:07 +0000
+Message-ID: <25488.patch.03c519b2e258@nixpkgs.nixlore.dev>
+In-Reply-To: <25488@nixpkgs.nixlore.dev>
+References: <25488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25488/commits/03c519b2e258d6fb6fc6d685c945fc2661a60cae
 X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Have more packages available.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25488
-base-commit: c5badb123a2dd6e2b38dcd2ddbe73e13dc6b554f
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index 7f866f69660c..4e57368fa1e6 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,9 +7,9 @@
+ { runCommand, fetchFromGitHub, git }:
+ 
+ let
+-  version = "2017-04-13";
+-  rev = "5758a926a647716bd650978ad53aeb4a0c5f9b45";
+-  sha256 = "1fnwh62k8fbflciv1qg3r9fsqn1xy72flyv15ii3mpja2vqzkdi2";
++  version = "2017-05-03";
++  rev = "dbc41da97da0a504d83af656b5d354ab5cf033e6";
++  sha256 = "1kmy0hr155gcmilvwaj4ak5ppszrympyia7zxwhfihh00mip7xkb";
+ 
+   src = fetchFromGitHub {
+       inherit rev;
