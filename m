@@ -1,16 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "ahmedtd" <ahmedtd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Git-flow missing runtime dependencies git and getopt
-Date: Wed, 03 May 2017 18:22:19 +0000
-Message-ID: <25487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python/wrapper.nix: Don't try to wrap pyc files
+Date: Wed, 03 May 2017 18:24:49 +0000
+Message-ID: <25184.c298995023@nixpkgs.nixlore.dev>
+In-Reply-To: <25184@nixpkgs.nixlore.dev>
+References: <25184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25487
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25184#issuecomment-298995023
+X-GitHub-Login: ahmedtd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure whether purely runtime dependencies should be defined or not. Anyway, [gitflow](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/version-management/git-and-tools/gitflow/default.nix) isn't specifying git and getopt as its propagated build inputs although those packages are required for gitfow to work properly. So should they be added?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25487
+@peti,  `wrapGappsHook` was breaking `emacs` in several ways, one of which was by not wrapping executables in subdirectories of `libexec`.
