@@ -1,40 +1,38 @@
-From: "jammerful" <jammerful@gmail.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shibboleth-sp module: Set Config File Path for FastCGI Units
-Date: Wed, 03 May 2017 00:00:20 +0000
-Message-ID: <25467.patch.d8c1977bb55a@nixpkgs.nixlore.dev>
-In-Reply-To: <25467@nixpkgs.nixlore.dev>
-References: <25467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kicad: 4.0.2 to 4.0.6
+Date: Wed, 03 May 2017 00:09:25 +0000
+Message-ID: <25468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25467/commits/d8c1977bb55a8db63e25b2ede84e25796f88d6b1
-X-GitHub-Login: jammerful
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25468
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this environment variable both shibauthorizer and
-shibresponder default to ${pkgs.shibboleth-sp}etc/shibboleth/shibboleth2.xml
----
- nixos/modules/services/security/shibboleth-sp.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/security/shibboleth-sp.nix b/nixos/modules/services/security/shibboleth-sp.nix
-index 9659188349eb..07acf27f0f63 100644
---- a/nixos/modules/services/security/shibboleth-sp.nix
-+++ b/nixos/modules/services/security/shibboleth-sp.nix
-@@ -53,6 +53,7 @@ in {
-       after       = [ "network.target" ];
-       wantedBy    = [ "multi-user.target" ];
-       path    	  = [ "${pkgs.spawn_fcgi}" ];
-+      environment.SHIBSP_CONFIG = "${cfg.configFile}";
-       serviceConfig = {
-         ExecStart = "${pkgs.spawn_fcgi}/bin/spawn-fcgi -n -p ${toString cfg.fastcgi.shibResponderPort} ${pkgs.shibboleth-sp}/lib/shibboleth/shibresponder";
-       };
-@@ -63,6 +64,7 @@ in {
-       after       = [ "network.target" ];
-       wantedBy    = [ "multi-user.target" ];
-       path    	  = [ "${pkgs.spawn_fcgi}" ];
-+      environment.SHIBSP_CONFIG = "${cfg.configFile}";
-       serviceConfig = {
-         ExecStart = "${pkgs.spawn_fcgi}/bin/spawn-fcgi -n -p ${toString cfg.fastcgi.shibAuthorizerPort} ${pkgs.shibboleth-sp}/lib/shibboleth/shibauthorizer";
-       };
+Bug fixes for kicad
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (only those not starting with _)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Also fixed some incompatibilities with boost (only <=1.6.0 supported) and wxwidgets (requires >= 3.0).
+curl seems to be required by the build as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25468
+base-commit: c42f9a81ef885c336aa6a195c4989b3098bc5459
