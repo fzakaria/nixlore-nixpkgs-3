@@ -1,17 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update terragrunt to latest release 0.12.5
-Date: Thu, 04 May 2017 04:02:13 +0000
-Message-ID: <25472.c299092382@nixpkgs.nixlore.dev>
-In-Reply-To: <25472@nixpkgs.nixlore.dev>
-References: <25472@nixpkgs.nixlore.dev>
+Subject: Re: NixOS unstable fails to build warlock
+Date: Thu, 04 May 2017 05:05:04 +0000
+Message-ID: <25470.c299097689@nixpkgs.nixlore.dev>
+In-Reply-To: <25470@nixpkgs.nixlore.dev>
+References: <25470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25472#issuecomment-299092382
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25470#issuecomment-299097689
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree on point 1 - probably not worth it in this case.
+No, what I try to do is run
 
-Please squash the commits and rename the PR to follow the current standard (terragrunt: 0.11.1 -> 0.12.15).
+```
+nixos-rebuild switch --upgrade
+```
+
+And now I get those errors.
+
+I haven't altered my config for the last 2 weeks and I've done regular upgrades or checked to see if there are upgrades.
