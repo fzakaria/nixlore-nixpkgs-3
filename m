@@ -1,21 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "husnoo" <husnoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.PyLD: init at 0.7.2
-Date: Thu, 04 May 2017 05:51:05 +0000
-Message-ID: <25486.c299101663@nixpkgs.nixlore.dev>
-In-Reply-To: <25486@nixpkgs.nixlore.dev>
-References: <25486@nixpkgs.nixlore.dev>
+Subject: Re: nix-env and nixpkgs/config.nix matches no derivations
+Date: Thu, 04 May 2017 05:52:04 +0000
+Message-ID: <25474.c299101774@nixpkgs.nixlore.dev>
+In-Reply-To: <25474@nixpkgs.nixlore.dev>
+References: <25474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25486#issuecomment-299101663
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25474#issuecomment-299101774
+X-GitHub-Login: husnoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I see that you tested without sandboxing so that way I know that we should definitely test the expression as dependencies might be missing.
+Doesn't work... To recap: I'm trying to create a user profile of programs to install.
+```
+$ cat ~/.config/nixpkgs/config.nix 
+# nix-env -i all                
 
-When building it, it shows 
+with import <nixpkgs> {};
+
+{
+    allowUnfree = true;
+
+    packageOverrides = pkgs: rec {
+        foo = pkgs.foo.override {
+            packages = [
+                vlc
+            ];
+        };
+    };
+}
+
+$ nix-env -i pkgs.foo
+error: attribute â€˜fooâ€™ missing, at /home/nawal/.config/nixpkgs/config.nix:9:15
 ```
-Ran 0 tests in 0.000s
-```
-This is not good. We like to have tests, and if no tests are found then it either means the test runner is looking in the wrong place, or there simply are no tests. In the former case we fix the `checkPhase` to make it find the tests, and in the latter case we explicitly disable the `checkPhase` and leave a comment stating why the `checkPhase` is disabled.
