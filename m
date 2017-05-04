@@ -1,15 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "michalpalka" <michalpalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nox: fix darwin build
-Date: Thu, 04 May 2017 08:18:46 +0000
-Message-ID: <25414.c299123306@nixpkgs.nixlore.dev>
-In-Reply-To: <25414@nixpkgs.nixlore.dev>
-References: <25414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xen service: Add the possibility to override configuration of xendomains
+Date: Thu, 04 May 2017 08:44:31 +0000
+Message-ID: <25494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25414#issuecomment-299123306
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25494
+X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@layus https://github.com/NixOS/nixpkgs/commit/d317e834c10599cb0d48de8cc8d22adefee6a19e
+Add the option virtualisation.xen.domain.extraConfig, which
+allows overriding options passed to xendomains.
+
+###### Motivation for this change
+
+I found this useful for my own setup, where I wanted to prevent the automatic
+saving of VMs on shutdown. This can be done by setting the `XENDOMAINS_SAVE`
+environment variable to the empty string in `/etc/default/xendomains`. With this change,
+the setting can be configured in `/etc/nix/configuration.nix`.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25494
+base-commit: f2771375222e399d3ec628ebd59e2dac501d7e4b
