@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.PyLD: init at 0.7.2
-Date: Thu, 04 May 2017 18:59:19 +0000
-Message-ID: <25486.merged.1493924359@nixpkgs.nixlore.dev>
-In-Reply-To: <25486@nixpkgs.nixlore.dev>
-References: <25486@nixpkgs.nixlore.dev>
+Subject: Re: Firefox in 'master' crashes every time I try to download a file
+Date: Thu, 04 May 2017 19:02:44 +0000
+Message-ID: <25505.c299279028@nixpkgs.nixlore.dev>
+In-Reply-To: <25505@nixpkgs.nixlore.dev>
+References: <25505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25486
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25505#issuecomment-299279028
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eff61d6a1557e6ece5878fdc5e4ab39581d9c1f.
+~This one should be just `${gtk3.out}/share` IIRC.~  I was wrong.
