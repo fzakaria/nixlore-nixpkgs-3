@@ -1,38 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lambda-mod-zsh-theme: 2015-12-15 -> 2017-04-05
-Date: Thu, 04 May 2017 05:45:10 +0000
-Message-ID: <25492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lambda-mod-zsh-theme: eceee68cf46bba9f7f42887c2128b48e8861e31b -> c6445c79cbc73b85cc18871c216fb28ddc8b3d96
+Date: Thu, 04 May 2017 05:45:11 +0000
+Message-ID: <25492.patch.b1b886a7a37e@nixpkgs.nixlore.dev>
+In-Reply-To: <25492@nixpkgs.nixlore.dev>
+References: <25492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25492/commits/b1b886a7a37e13a1ee6f58b7b42c948944dece88
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A newer version of `lambda-mod-zsh-theme` contains some fixes for several terminals:
-
-- https://github.com/halfo/lambda-mod-zsh-theme/issues/5
-- https://github.com/halfo/lambda-mod-zsh-theme/pull/10
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/lambda-mod-zsh-theme/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25492
-base-commit: 477fa42be6a96d9bca9db36236fca37a238d4011
+diff --git a/pkgs/shells/lambda-mod-zsh-theme/default.nix b/pkgs/shells/lambda-mod-zsh-theme/default.nix
+index e53aa28666b6..fec03027bd56 100644
+--- a/pkgs/shells/lambda-mod-zsh-theme/default.nix
++++ b/pkgs/shells/lambda-mod-zsh-theme/default.nix
+@@ -2,7 +2,7 @@
+ 
+ let
+   repo = "lambda-mod-zsh-theme";
+-  rev = "eceee68cf46bba9f7f42887c2128b48e8861e31b";
++  rev = "c6445c79cbc73b85cc18871c216fb28ddc8b3d96";
+ in stdenv.mkDerivation {
+   name = "${repo}-${rev}";
+ 
+@@ -10,7 +10,7 @@ in stdenv.mkDerivation {
+     inherit rev repo;
+ 
+     owner = "halfo";
+-    sha256 = "1410ryc22i20na5ypa1q6f106lkjj8n1qfjmb77q4rspi0ydaiy4";
++    sha256 = "01c77s6fagycin6cpssif56ysbqaa8kiafjn9av12cacakldl84j";
+   };
+ 
+   buildPhases = [ "unpackPhase" "installPhase" ];
