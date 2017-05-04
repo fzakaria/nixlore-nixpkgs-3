@@ -1,36 +1,31 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix "grep: invalid range"
-Date: Thu, 04 May 2017 15:58:45 +0000
-Message-ID: <25501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix "grep: invalid range"
+Date: Thu, 04 May 2017 15:58:46 +0000
+Message-ID: <25501.patch.33962a4420cc@nixpkgs.nixlore.dev>
+In-Reply-To: <25501@nixpkgs.nixlore.dev>
+References: <25501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25501/commits/33962a4420cc908af5f64083a6bfe843dc0c7ecb
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the unnecessary error message, and the logic that the grep command is actually part of (presumably). @vcunat what's it actually meant to do? For now all it does is print "grep: invalid range" because the regex is actually malformed, so grep returns an error code and the if condition will never evaluate to true.
-
-###### Things done
-
-Not tested at all, because it causes a mass rebuild.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25501
-base-commit: c520e79842c91b432ffc8535cbecc90878392bea
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index eafc770a8e17..62a6491b8dc0 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -61,7 +61,7 @@ _multioutConfig() {
+             local shareDocName="$(sed -n "s/^PACKAGE_TARNAME='\(.*\)'$/\1/p" < "$confScript")"
+         fi
+                                     # PACKAGE_TARNAME sometimes contains garbage.
+-        if [ -n "$shareDocName" ] || echo "$shareDocName" | grep -q '[^a-zA-Z-_0-9]'; then
++        if [ -n "$shareDocName" ] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_-]'; then
+             shareDocName="$(echo "$name" | sed 's/-[^a-zA-Z].*//')"
+         fi
+     fi
