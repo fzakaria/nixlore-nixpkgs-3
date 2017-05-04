@@ -1,15 +1,15 @@
-From: "telotortium" <telotortium@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Subsonic service requires manual db deletion
-Date: Thu, 04 May 2017 18:22:45 +0000
-Message-ID: <25503.c299268676@nixpkgs.nixlore.dev>
-In-Reply-To: <25503@nixpkgs.nixlore.dev>
-References: <25503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pythonXXPackages.httpserver: init at 1.1.0
+Date: Thu, 04 May 2017 18:25:53 +0000
+Message-ID: <25256.c299269439@nixpkgs.nixlore.dev>
+In-Reply-To: <25256@nixpkgs.nixlore.dev>
+References: <25256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25503#issuecomment-299268676
-X-GitHub-Login: telotortium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25256#issuecomment-299269439
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I can't reproduce this. Can you reliably reproduce this?
+there it is https://github.com/NixOS/nixpkgs/commit/5db271c99a3313d36d72e008ad5db1335024de5e
