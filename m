@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Not respecting 'services.xserver.dpi' after moving to GTK3
-Date: Thu, 04 May 2017 10:17:07 +0000
-Message-ID: <25023.c299146589@nixpkgs.nixlore.dev>
-In-Reply-To: <25023@nixpkgs.nixlore.dev>
-References: <25023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pbr: 1.8.1 -> 2.0.0
+Date: Thu, 04 May 2017 10:27:13 +0000
+Message-ID: <24765.c299148550@nixpkgs.nixlore.dev>
+In-Reply-To: <24765@nixpkgs.nixlore.dev>
+References: <24765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25023#issuecomment-299146589
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24765#issuecomment-299148550
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the ping. Hm, strange -- what happens if you use KDE's DPI settings?
+No, this is going to stay. Having multiple packages is an absolute last resort, and with a package like pbr that is going to cause a lot of problems because it is used a lot. From the Hydra build I ran it seems we nowadays have about the same amount of failures as before.
