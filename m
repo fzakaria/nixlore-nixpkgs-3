@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox in 'master' crashes every time I try to download a file
-Date: Thu, 04 May 2017 20:13:23 +0000
-Message-ID: <25505.c299296010@nixpkgs.nixlore.dev>
-In-Reply-To: <25505@nixpkgs.nixlore.dev>
-References: <25505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openshift: 1.3.2 -> 1.5.0
+Date: Thu, 04 May 2017 20:20:08 +0000
+Message-ID: <25369.c299297631@nixpkgs.nixlore.dev>
+In-Reply-To: <25369@nixpkgs.nixlore.dev>
+References: <25369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25505#issuecomment-299296010
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25369#issuecomment-299297631
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why it doesn't crash on 17.03.
+Does somebody know if it is possible to split the binaries into a client and a server part so they can be installed separatly?
