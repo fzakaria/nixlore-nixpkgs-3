@@ -1,33 +1,21 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lambda-mod-zsh-theme: switch to date-based derivation name due to better readability
-Date: Thu, 04 May 2017 05:45:12 +0000
-Message-ID: <25492.patch.ca5c1951b53b@nixpkgs.nixlore.dev>
-In-Reply-To: <25492@nixpkgs.nixlore.dev>
-References: <25492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.PyLD: init at 0.7.2
+Date: Thu, 04 May 2017 05:51:05 +0000
+Message-ID: <25486.c299101663@nixpkgs.nixlore.dev>
+In-Reply-To: <25486@nixpkgs.nixlore.dev>
+References: <25486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25492/commits/ca5c1951b53b5bf6445bb31e251a4e989f9f5319
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25486#issuecomment-299101663
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/lambda-mod-zsh-theme/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Thanks. I see that you tested without sandboxing so that way I know that we should definitely test the expression as dependencies might be missing.
 
-diff --git a/pkgs/shells/lambda-mod-zsh-theme/default.nix b/pkgs/shells/lambda-mod-zsh-theme/default.nix
-index fec03027bd56..a9a6dc31a19a 100644
---- a/pkgs/shells/lambda-mod-zsh-theme/default.nix
-+++ b/pkgs/shells/lambda-mod-zsh-theme/default.nix
-@@ -3,8 +3,9 @@
- let
-   repo = "lambda-mod-zsh-theme";
-   rev = "c6445c79cbc73b85cc18871c216fb28ddc8b3d96";
-+  version = "2017-04-05";
- in stdenv.mkDerivation {
--  name = "${repo}-${rev}";
-+  name = "${repo}-${version}";
- 
-   src = fetchFromGitHub {
-     inherit rev repo;
+When building it, it shows 
+```
+Ran 0 tests in 0.000s
+```
+This is not good. We like to have tests, and if no tests are found then it either means the test runner is looking in the wrong place, or there simply are no tests. In the former case we fix the `checkPhase` to make it find the tests, and in the latter case we explicitly disable the `checkPhase` and leave a comment stating why the `checkPhase` is disabled.
