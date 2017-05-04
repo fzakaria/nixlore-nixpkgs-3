@@ -1,31 +1,37 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watson: init at 1.4.0
-Date: Thu, 04 May 2017 16:54:50 +0000
-Message-ID: <25296.rc114832509@nixpkgs.nixlore.dev>
-In-Reply-To: <25296.rc114828226@nixpkgs.nixlore.dev>
-References: <25296@nixpkgs.nixlore.dev> <25296.rc114828226@nixpkgs.nixlore.dev>
+Subject: Subsonic service requires manual db deletion
+Date: Thu, 04 May 2017 16:54:57 +0000
+Message-ID: <25503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25296#discussion_r114832509
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25503
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/watson/default.nix b/pkgs/applications/office/watson/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    inherit version pname;
-> +    sha256 = "1py0g4990jmvq0dn7jasda7f10kzr41bix46hnbyc1rshjzc17hq";
-> +  };
-> +
-> +  # uses tox, test invocation fails
-> +  doCheck = false;
-> +  #checkPhase = ''
-> +  #  tox $out
+## Issue description
+When enabling `services.subsonic.enable = true;` in `configuration.nix`. The service does not turn on properly. Instead, we get a 503 on `localhost:4040`, with jetty reporting an unavailable service.
 
-> I'd like to avoid that kind of work.
+This can be fixed by
+```bash
+sudo systemctl stop subsonic
+sudo su
+rm -rf /var/lib/subsonic/db
+exit
+sudo systemctl start subsonic
+```
+Subsonic will make a new db. And it will now work fine.
 
-We all like to avoid work but that's what it takes to get a package in Nixpkgs.
+### Steps to reproduce
+Add `services.subsonic.enable = true;` to `configuration.nix`. Ensure its running with `sudo systemctl start subsonic`. Open `localhost:4040` in your browser. Observe subsonic is not running.
 
-Check what is inside the `tox.ini`. Likely you can just run `py.test`.
+
+## Technical details
+
+* System: 17.03.873.0c041520c3 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03.873.0c041520c3"
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25503
