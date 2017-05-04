@@ -1,15 +1,16 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] watson: init at 1.4.0
-Date: Thu, 04 May 2017 19:37:52 +0000
-Message-ID: <25296.c299287531@nixpkgs.nixlore.dev>
-In-Reply-To: <25296@nixpkgs.nixlore.dev>
-References: <25296@nixpkgs.nixlore.dev>
+Subject: Missing documentation: runCommand
+Date: Thu, 04 May 2017 19:42:58 +0000
+Message-ID: <25507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25296#issuecomment-299287531
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25507
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All done! Sorry for taking so many iterations :sweat: Python + NixOS is hard
+I learned from https://github.com/NixOS/nixpkgs/pull/23971#issuecomment-298254944 of the existence of a function called `runCommand` which ought to be mentioned somewhere in the manual.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25507
