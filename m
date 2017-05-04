@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gimp: fix all plugins build
-Date: Thu, 04 May 2017 18:44:45 +0000
-Message-ID: <25393.merged.1493923485@nixpkgs.nixlore.dev>
-In-Reply-To: <25393@nixpkgs.nixlore.dev>
-References: <25393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.PyLD: init at 0.7.2
+Date: Thu, 04 May 2017 18:52:39 +0000
+Message-ID: <25486.rc114859908@nixpkgs.nixlore.dev>
+In-Reply-To: <25486.rc114854805@nixpkgs.nixlore.dev>
+References: <25486@nixpkgs.nixlore.dev> <25486.rc114854805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25393
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25486#discussion_r114859908
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c149ee84d1d956e2ae9a697441e46e63b4c775d.
+> diff --git a/pkgs/development/python-modules/PyLD/default.nix b/pkgs/development/python-modules/PyLD/default.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "digitalbazaar";
+> +    repo = "pyld";
+> +    rev = "652473f828e9a396d4c1db9addbd294fb7db1797";
+> +    sha256 = "1bmpz4s6j7by6l45wwxy7dn7hmrhxc26kbx2hbfy41x29vbjg6j9";
+> +  };
+> +
+> +  inherit json-ld normalization;
+
+Missed that.
