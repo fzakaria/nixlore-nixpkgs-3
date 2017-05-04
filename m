@@ -1,23 +1,17 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS unstable fails to build warlock
-Date: Thu, 04 May 2017 05:05:04 +0000
-Message-ID: <25470.c299097689@nixpkgs.nixlore.dev>
-In-Reply-To: <25470@nixpkgs.nixlore.dev>
-References: <25470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
+Date: Thu, 04 May 2017 05:06:06 +0000
+Message-ID: <25426.c299097766@nixpkgs.nixlore.dev>
+In-Reply-To: <25426@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25470#issuecomment-299097689
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#issuecomment-299097766
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, what I try to do is run
+thanks all for comments, keep 'em comin'
 
-```
-nixos-rebuild switch --upgrade
-```
-
-And now I get those errors.
-
-I haven't altered my config for the last 2 weeks and I've done regular upgrades or checked to see if there are upgrades.
+... now, that pesky RBAC is next
