@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srcml: init -> 0.9.5
-Date: Thu, 04 May 2017 07:50:17 +0000
-Message-ID: <25395.c299118293@nixpkgs.nixlore.dev>
-In-Reply-To: <25395@nixpkgs.nixlore.dev>
-References: <25395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nox: fix darwin build
+Date: Thu, 04 May 2017 08:02:11 +0000
+Message-ID: <25414.c299120413@nixpkgs.nixlore.dev>
+In-Reply-To: <25414@nixpkgs.nixlore.dev>
+References: <25414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25395#issuecomment-299118293
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25414#issuecomment-299120413
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that you need to add `curl` to the `buildInputs`.
+This commit breaks PyLti on hydra because two pytest are propagated (see https://hydra.nixos.org/build/52313827). pytest should not be a propagatedBuildInput, otherwise there is no possibility to use a different version for different packages in the same closure, which happens to be needed.
