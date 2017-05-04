@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshift: copy symlinks into $bin/bin
-Date: Thu, 04 May 2017 21:12:35 +0000
-Message-ID: <25509.merged.1493932355@nixpkgs.nixlore.dev>
-In-Reply-To: <25509@nixpkgs.nixlore.dev>
-References: <25509@nixpkgs.nixlore.dev>
+Subject: Re: kodi dont react to xbox controller after update to 17.03
+Date: Thu, 04 May 2017 21:27:08 +0000
+Message-ID: <25490.c299313976@nixpkgs.nixlore.dev>
+In-Reply-To: <25490@nixpkgs.nixlore.dev>
+References: <25490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25509
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490#issuecomment-299313976
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ee1dc47258668cde0e3aa60c74dc64e3b19496c.
+I think the new kodi-joystick package is missing like here:
+
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=855115
