@@ -1,27 +1,19 @@
 From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.PyLD: init at 0.7.2
-Date: Thu, 04 May 2017 18:52:39 +0000
-Message-ID: <25486.rc114859908@nixpkgs.nixlore.dev>
-In-Reply-To: <25486.rc114854805@nixpkgs.nixlore.dev>
-References: <25486@nixpkgs.nixlore.dev> <25486.rc114854805@nixpkgs.nixlore.dev>
+Date: Thu, 04 May 2017 18:55:55 +0000
+Message-ID: <25486.c299277235@nixpkgs.nixlore.dev>
+In-Reply-To: <25486@nixpkgs.nixlore.dev>
+References: <25486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25486#discussion_r114859908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25486#issuecomment-299277235
 X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/PyLD/default.nix b/pkgs/development/python-modules/PyLD/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "digitalbazaar";
-> +    repo = "pyld";
-> +    rev = "652473f828e9a396d4c1db9addbd294fb7db1797";
-> +    sha256 = "1bmpz4s6j7by6l45wwxy7dn7hmrhxc26kbx2hbfy41x29vbjg6j9";
-> +  };
-> +
-> +  inherit json-ld normalization;
+Thanks again.
 
-Missed that.
+Fixed the stray `inherit` you pointed out, and moved the reference with a few other py* packages.
+
+I guess I didn't really think about the point of testing my package before. Anyway, for the purpose if knowing whether the package did not break, what we have now in the way of tests is good enough.
