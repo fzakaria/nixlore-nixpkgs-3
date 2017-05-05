@@ -1,24 +1,27 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: services.nginx: Support both HTTP and HTTPS in a single virtualHost
-Date: Fri, 05 May 2017 13:36:49 +0000
-Message-ID: <25533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmvg: init at v1.1
+Date: Fri, 05 May 2017 13:38:08 +0000
+Message-ID: <25480.rc114997599@nixpkgs.nixlore.dev>
+In-Reply-To: <25480.rc114994145@nixpkgs.nixlore.dev>
+References: <25480@nixpkgs.nixlore.dev> <25480.rc114994145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25533
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25480#discussion_r114997599
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The nginx module currently only has a single listenString in each record, which means that if you enableSSL, you disable HTTP.  So if you want both, you have to have two nearly-identical records (not the end of the world, but ugly.)
+> diff --git a/pkgs/applications/science/misc/openmvg/default.nix b/pkgs/applications/science/misc/openmvg/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    "-DOpenMVG_BUILD_EXAMPLES=${if enableExamples then "ON" else "OFF"}"
+> +    "-DOpenMVG_BUILD_DOC=${if enableDocs then "ON" else "OFF"}"
+> +    "-DCMAKE_CXX_FLAGS=-std=c++11"
+> +  ];
+> +
+> +  configurePhase = ''
+> +    cmake ./src -DCMAKE_INSTALL_PREFIX=$out -DCMAKE_BUILD_TYPE=Release $cmakeFlags
+> +  '';
 
-I think that for most uses, forceSSL is the better option, but there are some cases (e.g., my single-page site willcaltrainsucktoday.com) where it seems silly to add another round trip by forcing a redirect to HTTPS.
-
-This also applies to apache-httpd, and presumably any other web servers in NixOS.
-
-I also found it extremely confusing that enableSSL *disables* non-SSL; that option seems misnamed and poorly documented: "Whether to enable SSL (https) support." does not imply to me that it disables http.
-
-(Incidentally, I'd also like to see multiple hostnames in a single vhost; e.g., willcaltrainsucktoday.com and www.willcaltrainsucktoday.com.  But that's less annoying to me, and a more complicated question, especially when SSL gets involved, so I'll defer that for later.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25533
+Even that `$out` flag? Seems to not be expanding.
