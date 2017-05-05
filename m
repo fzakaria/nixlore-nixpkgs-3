@@ -1,15 +1,17 @@
-From: "ryneeverett" <ryneeverett@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxpanel: init at 0.9.3
-Date: Fri, 05 May 2017 01:53:09 +0000
-Message-ID: <25421.c299353424@nixpkgs.nixlore.dev>
-In-Reply-To: <25421@nixpkgs.nixlore.dev>
-References: <25421@nixpkgs.nixlore.dev>
+Subject: Re: rebuild fails with whitespace in attribute
+Date: Fri, 05 May 2017 02:14:07 +0000
+Message-ID: <25516.c299355399@nixpkgs.nixlore.dev>
+In-Reply-To: <25516@nixpkgs.nixlore.dev>
+References: <25516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25421#issuecomment-299353424
-X-GitHub-Login: ryneeverett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25516#issuecomment-299355399
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, just fixed the build.
+Whitespace is the problem, ``{ guest ok = true; }`` is invalid but ``{ "guest ok" = true; }`` works. The example encloses the attribute name in quotes as it is written but when it is rendered the quotes disappear. Unfortunately wrapping the example in ``literalExample`` does not fix this.
+
+@davidak Do you think mentioning this whitespace issue in the description would be enough?
