@@ -1,27 +1,15 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "league" <league@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmvg: init at v1.1
-Date: Fri, 05 May 2017 13:18:51 +0000
-Message-ID: <25480.rc114993623@nixpkgs.nixlore.dev>
-In-Reply-To: <25480.rc114993318@nixpkgs.nixlore.dev>
-References: <25480@nixpkgs.nixlore.dev> <25480.rc114993318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-git-prompt: Init at 0.5
+Date: Fri, 05 May 2017 13:20:31 +0000
+Message-ID: <25515.c299462654@nixpkgs.nixlore.dev>
+In-Reply-To: <25515@nixpkgs.nixlore.dev>
+References: <25515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25480#discussion_r114993623
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25515#issuecomment-299462654
+X-GitHub-Login: league
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/openmvg/default.nix b/pkgs/applications/science/misc/openmvg/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    # Tag v1.1
-> +    rev = "f5ecb48";
-> +    sha256 = "1di9i7yxnkdvl8lhflynmqw62gaxwv00r1sd7nzzs9qn63g0af0f";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  buildInputs = 
-> +       [ cmake ]
-
-Ah, yes. My bad (generally get `nativeBuildInputs` and `buildInputs` confused.
+@Mic92 Good suggestion, incorporated that into an improved usage doc.
