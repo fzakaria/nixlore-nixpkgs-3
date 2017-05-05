@@ -1,27 +1,15 @@
 From: "jb55" <jb55@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mb2md: init at 3.20
-Date: Fri, 05 May 2017 15:49:15 +0000
-Message-ID: <25457.rc115029230@nixpkgs.nixlore.dev>
-In-Reply-To: <25457.rc115020193@nixpkgs.nixlore.dev>
-References: <25457@nixpkgs.nixlore.dev> <25457.rc115020193@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2017 15:53:01 +0000
+Message-ID: <25457.c299502719@nixpkgs.nixlore.dev>
+In-Reply-To: <25457@nixpkgs.nixlore.dev>
+References: <25457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25457#discussion_r115029230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25457#issuecomment-299502719
 X-GitHub-Login: jb55
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mb2md/default.nix b/pkgs/tools/text/mb2md/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  postFixup = ''
-> +    wrapProgram $out/bin/mb2md \
-> +      --set PERL5LIB "${lib.makePerlPath perlDeps}"
-> +  '';
-> +
-> +  meta = with stdenv.lib; {
-> +    description = "mbox to maildir tool";
-> +    license = [ licenses.publicDomain ];
-
-thx for catching these, will fixup
+@pSub fixed
