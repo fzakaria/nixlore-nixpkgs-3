@@ -1,29 +1,47 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ltc_scrypt: init at 1.0
-Date: Fri, 05 May 2017 19:22:53 +0000
-Message-ID: <25542.rc115070542@nixpkgs.nixlore.dev>
-In-Reply-To: <25542.rc115069201@nixpkgs.nixlore.dev>
-References: <25542@nixpkgs.nixlore.dev> <25542.rc115069201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lib: introduce imap0, imap1
+Date: Fri, 05 May 2017 19:22:57 +0000
+Message-ID: <25543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25542#discussion_r115070542
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25543
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -13940,6 +13940,23 @@ in {
-> [...]
-> +      inherit pname version;
-> +      sha256 = "1h90hh3iw4i7zs7jgskdjlk8gi97b3v2zqsxdfwdvhrrnhpvv856";
-> +    };
-> +
-> +    meta = {
-> +      description = "Bindings for scrypt proof of work used by Litecoin";
-> +      homepage = https://pypi.python.org/pypi/ltc_scrypt;
-> +      maintainers = with maintainers; [ asymmetric ];
+###### Motivation for this change
 
-Actually, looking at the source, it's taken from cperciva's tarsnap, and the license is similar to [this one](https://github.com/Tarsnap/scrypt/blob/master/COPYRIGHT).
+For historical reasons, imap starts counting at 1 and it's not
+consistent with the rest of the lib.
 
-Since it's not a standard license, what should I do?
+So for now we split imap into imap0 that starts counting at zero and
+imap1 that starts counting at 1. And imap is marked as deprecated.
+
+See https://github.com/NixOS/nixpkgs/commit/c71e2d42359f9900ea2c290d141c0d606471da16#commitcomment-21873221
+
+Also:
+```
+$ ag "imap " | wc -l
+115
+```
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25543
+base-commit: f6dd52cd6933e401cc79f4381ac6eaca98ec3f35
