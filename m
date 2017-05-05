@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.ltc_scrypt: init at 1.0
-Date: Fri, 05 May 2017 19:30:42 +0000
-Message-ID: <25542.rc115071847@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2017 19:31:35 +0000
+Message-ID: <25542.rc115071985@nixpkgs.nixlore.dev>
 In-Reply-To: <25542.rc115069083@nixpkgs.nixlore.dev>
 References: <25542@nixpkgs.nixlore.dev> <25542.rc115069083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25542#discussion_r115071847
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25542#discussion_r115071985
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  ltc_scrypt = buildPythonPackage rec {
 
-That's because its relatively new and we're in the process of actually getting all the expressions there.
+A note in that comment mentioning this could be useful. WDYT?
