@@ -1,37 +1,37 @@
-From: "Vinh Le" <vinh.ninja@icloud.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mozjpeg: 3.1 -> 3.2
-Date: Fri, 05 May 2017 04:59:09 +0000
-Message-ID: <25520.patch.5ed9d8df8655@nixpkgs.nixlore.dev>
-In-Reply-To: <25520@nixpkgs.nixlore.dev>
-References: <25520@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.phpserialize: init at 1.3
+Date: Fri, 05 May 2017 05:10:23 +0000
+Message-ID: <25521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25520/commits/5ed9d8df865574256c17f3f2b07f8332663211b5
-X-GitHub-Login: vinhlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25521
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/mozjpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/graphics/mozjpeg/default.nix b/pkgs/applications/graphics/mozjpeg/default.nix
-index 1b082de98bc7..0ca997adb783 100644
---- a/pkgs/applications/graphics/mozjpeg/default.nix
-+++ b/pkgs/applications/graphics/mozjpeg/default.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, file, pkgconfig, libpng, nasm }:
- 
- stdenv.mkDerivation rec {
--  version = "3.1";
-+  version = "3.2";
-   name = "mozjpeg-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/mozilla/mozjpeg/releases/download/v${version}/mozjpeg-${version}-release-source.tar.gz";
--    sha256 = "07vs0xq9di7bv3y68daig8dvxvjqrn8a5na702gj3nn58a1xivfy";
-+    sha256 = "0wvv5qh1jasz8apq93c3j9d5wd22j7lld9dr06p76yj4mpnc3v4a";
-   };
- 
-   postPatch = ''
+`phpserialize` is a dependency of another Python package of which I'll make a separate pull request.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I also ran the unit tests which are available at the project's github repo in a nix-shell launched with `nix-shell -p python35Packages.phpserialize --pure`.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25521
+base-commit: 244b05e5e5ada2a9d16a2b0a49167d52cea1ed3f
