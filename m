@@ -1,24 +1,34 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.phpserialize: init at 1.3
-Date: Fri, 05 May 2017 05:25:23 +0000
-Message-ID: <25521.rc114933567@nixpkgs.nixlore.dev>
-In-Reply-To: <25521.rc114933140@nixpkgs.nixlore.dev>
-References: <25521@nixpkgs.nixlore.dev> <25521.rc114933140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rust-bindgen: 0.23.0 -> 0.24.0
+Date: Fri, 05 May 2017 05:28:30 +0000
+Message-ID: <25522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25521#discussion_r114933567
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25522
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -8833,6 +8833,27 @@ in {
->      };
->    };
->  
-> +  phpserialize = buildPythonPackage rec {
+###### Motivation for this change
+Updated and added a needed wrapper.
 
-Ok. Just to make sure: I need to move this definition into `pkgs/development/python-modules/phpserialize/default.nix` and then use `callPackage` in `pkgs/top-level/python-packages.nix`? 
+###### Things done
 
-There are a lot of other Python libraries defined in this file. Are those just some historical remains?
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25522
+base-commit: 948488343b2a6dd7b7c84037f3f6549c0cce9562
