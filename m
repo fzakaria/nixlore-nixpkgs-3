@@ -1,37 +1,38 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bugworm" <bugworm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Dvorak keyboard layout disappeared from NixOS/Xorg
-Date: Fri, 05 May 2017 07:15:27 +0000
-Message-ID: <25526@nixpkgs.nixlore.dev>
+Subject: Telegram Desktop doesn't work if installed from user space
+Date: Fri, 05 May 2017 07:20:52 +0000
+Message-ID: <25527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25526
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25527
+X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have configured my keyboard layout via
+## Issue description
+It gives me a strange error:
+```
+This application failed to start because it could not find or load the Qt platform plugin "xcb" in "".
 
-    services.xserver.layout = "dvorak";
+Available platform plugins are: wayland-org.kde.kwin.qpa, minimal, offscreen, xcb, vnc.
 
-in `configuration.nix` for ages, but todays `nixos-rebuild` complained that this layout no longer exists:
+Reinstalling the application may fix this problem.
+[1]    1895 abort      telegram-desktop
 
-~~~
-building path(s) ‘/nix/store/p4na6ps7zd3agf8hc4rrl55h94msdh44-xkb-layouts-exist’
+```
+Works fine if I add it to system config
 
-Some of the selected keyboard layouts do not exist:
+### Steps to reproduce
+`nix-env -iA nixos.tdesktop`
+`telegram-desktop`
 
-  dvorak
 
-Set services.xserver.layout to the name of an existing keyboard
-layout (check /nix/store/dvxdqdsg8z9mfppam4drvhxpgy1vk8ir-xkeyboard-config-2.20/etc/X11/xkb/symbols for options).
+## Technical details
 
-builder for ‘/nix/store/5n01hrkp2hfb5mm1r5jmmn1j37fp86n2-xkb-layouts-exist.drv’ failed with exit code 255
-~~~~
-
-Alas, `/nix/store/dvxdqdsg8z9mfppam4drvhxpgy1vk8ir-xkeyboard-config-2.20/etc/X11/xkb/symbols` does not offer anything like "dvorak", so I now wonder what happened to this layout, why it is no longer available, and what I can do to get it back?
-
-P.S.: I was trying to build nixos-unstable at c5badb123a.
+* System: NixOS: 17.03.1098.a162c6c828 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03.1098.a162c6c828"
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25526
+GitHub: https://github.com/NixOS/nixpkgs/issues/25527
