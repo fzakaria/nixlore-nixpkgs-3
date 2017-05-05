@@ -1,29 +1,64 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] Adding some Jane Street packages at version 0.9 (in progress)
-Date: Fri, 05 May 2017 14:03:24 +0000
-Message-ID: <25534@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] newBuildOcamlJane: new builder for recent package versions
+Date: Fri, 05 May 2017 14:03:25 +0000
+Message-ID: <25534.patch.b3d5e9516956@nixpkgs.nixlore.dev>
+In-Reply-To: <25534@nixpkgs.nixlore.dev>
+References: <25534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534/commits/b3d5e951695634209c9a93e884bae11d11667008
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request is mostly to get comments from OCaml packages (especially Jane Street packages) maintainers.
-
-It seems that Nixpkgs contains lots of Jane Street packages at version 113.33.03.
-Recently they have been moving to 0.9 with (it seems) quite a few differences in the way those are compiled / installed.
-I need a few of these packages at version 0.9+, among them sexplib.
-I have created the builder `newBuildOcamlJane` to generically build any of those packages. I'd appreciate feedback on that.
-I've also added a package for sexplib version 0.9.1: at first I just wanted to replace version 113.33.03 with version 0.9.1 but a lot of packages depend on it, so it implies updating many many packages. Also some of the new versions of these packages have new dependencies, so it requires adding new packages as well. I am ready to do it, but I'd like feedback before.
-
-Do you mind the new builder and does it seem OK to you? I probably could have modified the current builder to check if the version is before or after v0.9 but that would have been more complex and would have created unnecessary dependencies.
-
-Do you confirm that updating all those packages (at once) is the way to go?
-
-cc @maurer @ericbmerritt @vbgl
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/25534
-base-commit: 779ae064674aa9645bcefaacbc83f942e2ef759f
+ .../janestreet/newBuildOcamlJane.nix          | 25 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/janestreet/newBuildOcamlJane.nix
+
+diff --git a/pkgs/development/ocaml-modules/janestreet/newBuildOcamlJane.nix b/pkgs/development/ocaml-modules/janestreet/newBuildOcamlJane.nix
+new file mode 100644
+index 000000000000..8bdd5901f958
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/janestreet/newBuildOcamlJane.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub, ocaml, jbuilder, findlib }:
++
++{ name, version ? "0.9.0", buildInputs ? [], hash, ...}@args:
++
++stdenv.mkDerivation (args // {
++  name = "ocaml${ocaml.version}-${name}-${version}";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "janestreet";
++    repo = name;
++    rev = "v${version}";
++    sha256 = hash;
++  };
++
++  buildInputs = [ ocaml jbuilder findlib ] ++ buildInputs;
++
++  inherit (jbuilder) installPhase;
++
++  meta = {
++    license = stdenv.lib.licenses.asl20;
++    inherit (ocaml.meta) platforms;
++    homepage = "https://github.com/janestreet/${name}";
++  };
++})
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index cf2b676a5d4f..d9fbd52f4ff5 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -578,6 +578,8 @@ let
+ 
+     buildOcamlJane = callPackage ../development/ocaml-modules/janestreet/buildOcamlJane.nix {};
+ 
++    newBuildOcamlJane = callPackage ../development/ocaml-modules/janestreet/newBuildOcamlJane.nix {};
++
+     ocaml-compiler-libs = callPackage ../development/ocaml-modules/janestreet/ocaml-compiler-libs.nix {};
+ 
+     ppx_ast = callPackage ../development/ocaml-modules/janestreet/ppx_ast.nix {};
