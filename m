@@ -1,15 +1,26 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib: introduce imap0, imap1
-Date: Fri, 05 May 2017 19:24:07 +0000
-Message-ID: <25543.c299554041@nixpkgs.nixlore.dev>
-In-Reply-To: <25543@nixpkgs.nixlore.dev>
-References: <25543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ltc_scrypt: init at 1.0
+Date: Fri, 05 May 2017 19:25:53 +0000
+Message-ID: <25542.rc115071060@nixpkgs.nixlore.dev>
+In-Reply-To: <25542.rc115069083@nixpkgs.nixlore.dev>
+References: <25542@nixpkgs.nixlore.dev> <25542.rc115069083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25543#issuecomment-299554041
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25542#discussion_r115071060
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I get :+1: for this PR I will also start replacing all the `imap` occurences
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13940,6 +13940,23 @@ in {
+>      };
+>    });
+>  
+> +  ltc_scrypt = buildPythonPackage rec {
+
+Should it be moved because of the following?
+
+> Python packages that do not need to be available for each interpreter version do not belong in this packages set.
+
+If so, where should it be moved to?
