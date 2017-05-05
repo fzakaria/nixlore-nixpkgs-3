@@ -1,54 +1,53 @@
 From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] ocamlPackages.ppx_compare: add new version 0.9.0
-Date: Fri, 05 May 2017 14:03:33 +0000
-Message-ID: <25534.patch.d46bef1b1fe4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] ocamlPackages.ppx_traverse: init at 0.9.0
+Date: Fri, 05 May 2017 14:03:34 +0000
+Message-ID: <25534.patch.340a3ea785cc@nixpkgs.nixlore.dev>
 In-Reply-To: <25534@nixpkgs.nixlore.dev>
 References: <25534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534/commits/d46bef1b1fe42b681913b11d7902066e61fbee42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534/commits/340a3ea785cca9da5302710a697c31c18bffe3cb
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/janestreet/ppx_compare-0.9.nix     | 12 ++++++++++++
- pkgs/top-level/ocaml-packages.nix                    |  5 +++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/janestreet/ppx_compare-0.9.nix
+ .../ocaml-modules/janestreet/ppx_traverse-0.9.nix     | 11 +++++++++++
+ pkgs/top-level/ocaml-packages.nix                     |  5 +++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/janestreet/ppx_traverse-0.9.nix
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/ppx_compare-0.9.nix b/pkgs/development/ocaml-modules/janestreet/ppx_compare-0.9.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/ppx_traverse-0.9.nix b/pkgs/development/ocaml-modules/janestreet/ppx_traverse-0.9.nix
 new file mode 100644
-index 000000000000..bfdb254fe944
+index 000000000000..4cfcc9e3233e
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/janestreet/ppx_compare-0.9.nix
-@@ -0,0 +1,12 @@
-+{newBuildOcamlJane, base, ppx_core, ppx_driver, ppx_metaquot, ppx_type_conv,
-+ ocaml-migrate-parsetree}:
++++ b/pkgs/development/ocaml-modules/janestreet/ppx_traverse-0.9.nix
+@@ -0,0 +1,11 @@
++{newBuildOcamlJane, ppx_core, ppx_driver, ppx_metaquot, ppx_type_conv, ocaml-migrate-parsetree}:
 +
 +newBuildOcamlJane {
-+  name = "ppx_compare";
-+  hash = "0wrszpvn1nms5sb5rb29p7z1wmqyd15gfzdj4ax8f843p5ywx3w9";
++  name = "ppx_traverse";
++  hash = "1sdqgwyq0w71i03vhc5jq4jk6rsbgwhvain48fnrllpkb5kj2la2";
 +
 +  propagatedBuildInputs =
-+   [ base ppx_core ppx_driver ppx_metaquot ppx_type_conv ocaml-migrate-parsetree ];
++   [ ppx_core ppx_driver ppx_metaquot ppx_type_conv ocaml-migrate-parsetree ];
 +
-+  meta.description = "Generation of comparison functions from types";
++  meta.description = "Automatic generation of open recursion classes";
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a9baddcb7d3d..67f525bb5825 100644
+index 67f525bb5825..797a4d4e2a30 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -624,6 +624,11 @@ let
-       then callPackage ../development/ocaml-modules/janestreet/ppx_compare-113_33_00.nix {}
-       else callPackage ../development/ocaml-modules/janestreet/ppx-compare.nix {};
+@@ -659,6 +659,11 @@ let
+       then callPackage ../development/ocaml-modules/janestreet/ppx_bin_prot-113_33_00.nix {}
+       else callPackage ../development/ocaml-modules/janestreet/ppx-bin-prot.nix {};
  
-+    ppx_compare_0_9 = callPackage ../development/ocaml-modules/janestreet/ppx_compare-0.9.nix {
++    ppx_traverse = callPackage ../development/ocaml-modules/janestreet/ppx_traverse-0.9.nix {
 +      ppx_core = ppx_core_0_9;
 +      ppx_driver = ppx_driver_0_9;
 +      ppx_type_conv = ppx_type_conv_0_9; };
 +
-     ppx_here = callPackage ../development/ocaml-modules/janestreet/ppx-here.nix {};
- 
-     ppx_sexp_conv =
+     ppx_custom_printf =
+       if lib.versionOlder "4.03" ocaml.version
+       then callPackage ../development/ocaml-modules/janestreet/ppx_custom_printf-113_33_00.nix {}
