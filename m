@@ -1,17 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox: fix gnome printing dialog crash
-Date: Fri, 05 May 2017 14:56:37 +0000
-Message-ID: <25518.c299487478@nixpkgs.nixlore.dev>
-In-Reply-To: <25518@nixpkgs.nixlore.dev>
-References: <25518@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.tensorflow 1.0.0 -> 1.1.0
+Date: Fri, 05 May 2017 14:59:31 +0000
+Message-ID: <25535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25518#issuecomment-299487478
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25535
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsetting `XDG_DATA_DIRS` should be enough to test this, I think.  Some DEs put lots of stuff on that path.
+###### Motivation for this change
 
-It's really strange that `wrapGapps` didn't prevent #25505 on master; I'm sorry to have meddled with this at the layer of the wrapper &ndash; I didn't notice these are attempted on the unwrapped firefox already.
+Update to recent version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25535
+base-commit: 587ed894a4293ee7315079d8324d3fc1edfe8a81
