@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lambda-mod-zsh-theme: 2015-12-15 -> 2017-04-05
-Date: Fri, 05 May 2017 19:23:34 +0000
-Message-ID: <25492.rc115070678@nixpkgs.nixlore.dev>
-In-Reply-To: <25492.rc114948722@nixpkgs.nixlore.dev>
-References: <25492@nixpkgs.nixlore.dev> <25492.rc114948722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib: introduce imap0, imap1
+Date: Fri, 05 May 2017 19:24:07 +0000
+Message-ID: <25543.c299554041@nixpkgs.nixlore.dev>
+In-Reply-To: <25543@nixpkgs.nixlore.dev>
+References: <25543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25492#discussion_r115070678
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25543#issuecomment-299554041
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/lambda-mod-zsh-theme/default.nix b/pkgs/shells/lambda-mod-zsh-theme/default.nix
-> @@ -2,15 +2,15 @@
->  
->  let
->    repo = "lambda-mod-zsh-theme";
-> -  rev = "eceee68cf46bba9f7f42887c2128b48e8861e31b";
-> +  rev = "c6445c79cbc73b85cc18871c216fb28ddc8b3d96";
->  in stdenv.mkDerivation {
->    name = "${repo}-${rev}";
-
-yes. This is easier to reason about, then just a commit hash.
+If I get :+1: for this PR I will also start replacing all the `imap` occurences
