@@ -1,56 +1,25 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib: move imap to deprecated.nix
-Date: Fri, 05 May 2017 19:23:00 +0000
-Message-ID: <25543.patch.54a81c88aaa5@nixpkgs.nixlore.dev>
-In-Reply-To: <25543@nixpkgs.nixlore.dev>
-References: <25543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lambda-mod-zsh-theme: 2015-12-15 -> 2017-04-05
+Date: Fri, 05 May 2017 19:23:34 +0000
+Message-ID: <25492.rc115070678@nixpkgs.nixlore.dev>
+In-Reply-To: <25492.rc114948722@nixpkgs.nixlore.dev>
+References: <25492@nixpkgs.nixlore.dev> <25492.rc114948722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25543/commits/54a81c88aaa524a4b5de26870f81074ea247451d
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25492#discussion_r115070678
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/deprecated.nix | 8 ++++++++
- lib/lists.nix      | 9 ---------
- 2 files changed, 8 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/shells/lambda-mod-zsh-theme/default.nix b/pkgs/shells/lambda-mod-zsh-theme/default.nix
+> @@ -2,15 +2,15 @@
+>  
+>  let
+>    repo = "lambda-mod-zsh-theme";
+> -  rev = "eceee68cf46bba9f7f42887c2128b48e8861e31b";
+> +  rev = "c6445c79cbc73b85cc18871c216fb28ddc8b3d96";
+>  in stdenv.mkDerivation {
+>    name = "${repo}-${rev}";
 
-diff --git a/lib/deprecated.nix b/lib/deprecated.nix
-index 983e8d26892b..d4e78c39250c 100644
---- a/lib/deprecated.nix
-+++ b/lib/deprecated.nix
-@@ -423,4 +423,12 @@ rec {
-       else if isInt x then "int"
-       else "string";
- 
-+  /* deprecated:
-+
-+     For historical reasons, imap has an index starting at 1.
-+
-+     But for consistency with the rest of the library we want an index
-+     starting at zero.
-+  */
-+  imap = imap1;
- }
-diff --git a/lib/lists.nix b/lib/lists.nix
-index 197455e191af..a04b1b278935 100644
---- a/lib/lists.nix
-+++ b/lib/lists.nix
-@@ -93,15 +93,6 @@ rec {
-   */
-   imap1 = f: list: genList (n: f (n + 1) (elemAt list n)) (length list);
- 
--  /* deprecated:
--
--     For historical reasons, imap has an index starting at 1.
--
--     But for consistency with the rest of the library we want an index
--     starting at zero.
--  */
--  imap = imap1;
--
-   /* Map and concatenate the result.
- 
-      Example:
+yes. This is easier to reason about, then just a commit hash.
