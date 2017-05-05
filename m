@@ -1,36 +1,41 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "Victor Calvert" <calvertvl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pass: 1.7 -> 1.7.1
-Date: Fri, 05 May 2017 20:14:36 +0000
-Message-ID: <25545@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pass: 1.7 -> 1.7.1
+Date: Fri, 05 May 2017 20:14:37 +0000
+Message-ID: <25545.patch.9bc0b12c6827@nixpkgs.nixlore.dev>
+In-Reply-To: <25545@nixpkgs.nixlore.dev>
+References: <25545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25545/commits/9bc0b12c682774a60da254ea5e2ab439d809d735
 X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package bump.
-
-Also, some trailing whitespace removed.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/pass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25545
-base-commit: f6dd52cd6933e401cc79f4381ac6eaca98ec3f35
+diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
+index 83394d984ad7..baa53492d3ee 100644
+--- a/pkgs/tools/security/pass/default.nix
++++ b/pkgs/tools/security/pass/default.nix
+@@ -13,15 +13,15 @@ assert x11Support -> xclip != null
+                   && dmenu != null;
+ 
+ stdenv.mkDerivation rec {
+-  version = "1.7";
++  version = "1.7.1";
+   name    = "password-store-${version}";
+ 
+   src = fetchurl {
+     url    = "http://git.zx2c4.com/password-store/snapshot/${name}.tar.xz";
+-    sha256 = "002mw7j0m33bw483rllzhcf41wp3ixka8yma6kqrfaj57jyw66hn";
++    sha256 = "0scqkpll2q8jhzcgcsh9kqz0gwdpvynivqjmmbzax2irjfaiklpn";
+   };
+ 
+-  patches = [ ./set-correct-program-name-for-sleep.patch 
++  patches = [ ./set-correct-program-name-for-sleep.patch
+             ] ++ stdenv.lib.optional stdenv.isDarwin ./no-darwin-getopt.patch;
+ 
+   nativeBuildInputs = [ makeWrapper ];
