@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Broadcom based Bluetooth does not work on Dell XPS 15 9550
-Date: Thu, 04 May 2017 21:33:06 +0000
-Message-ID: <21797.closed.1493933586@nixpkgs.nixlore.dev>
-In-Reply-To: <21797@nixpkgs.nixlore.dev>
-References: <21797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add alacritty
+Date: Fri, 05 May 2017 06:56:38 +0000
+Message-ID: <21801.c299395785@nixpkgs.nixlore.dev>
+In-Reply-To: <21801@nixpkgs.nixlore.dev>
+References: <21801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21801#issuecomment-299395785
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@therealpxc this was also the roadblock for me. I hope that https://github.com/NixOS/nixpkgs/pull/24991 will handle git support at some point.
