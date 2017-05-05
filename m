@@ -1,27 +1,31 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmvg: init at v1.1
-Date: Fri, 05 May 2017 14:06:27 +0000
-Message-ID: <25480.rc115004134@nixpkgs.nixlore.dev>
-In-Reply-To: <25480.rc115001306@nixpkgs.nixlore.dev>
-References: <25480@nixpkgs.nixlore.dev> <25480.rc115001306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] desktopManager service: Add wallpaper options
+Date: Fri, 05 May 2017 14:37:35 +0000
+Message-ID: <25496.rc115011453@nixpkgs.nixlore.dev>
+In-Reply-To: <25496.rc114988596@nixpkgs.nixlore.dev>
+References: <25496@nixpkgs.nixlore.dev> <25496.rc114988596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25480#discussion_r115004134
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25496#discussion_r115011453
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/openmvg/default.nix b/pkgs/applications/science/misc/openmvg/default.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/nixos/modules/services/x11/desktop-managers/default.nix b/nixos/modules/services/x11/desktop-managers/default.nix
+> @@ -26,6 +26,31 @@ in
 > [...]
-> +  version = "1.1";
-> +  name = "openmvg-${version}";
-> +
-> +  src = fetchgit {
-> +    url = "https://www.github.com/openmvg/openmvg.git";
-> +
-> +    # Tag v1.1
-> +    rev = "f5ecb48";
+>  
+> +      wallpaper = {
+> +        mode = mkOption {
+> +          type = types.enum [ "center" "fill" "max" "scale" "tile" ];
+> +          default = "scale";
+> +          example = "fill";
+> +          description = ''
+> +            Wallpaper image mode:
 
-Ah right, you need submodules and use `fetchgit` not `fetchFromGithub`
+Yes, I agree.
+It took me a while to figure out how to set the background image.
+
+The background image path should probably be an option.
+This would add the possibility of multiple images, one for each monitor. (with `combineScreens` disabled)
