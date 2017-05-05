@@ -1,16 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dvorak keyboard layout disappeared from NixOS/Xorg
-Date: Fri, 05 May 2017 07:31:19 +0000
-Message-ID: <25526.c299400591@nixpkgs.nixlore.dev>
-In-Reply-To: <25526@nixpkgs.nixlore.dev>
-References: <25526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nox: fix darwin build
+Date: Fri, 05 May 2017 07:33:15 +0000
+Message-ID: <25414.c299400901@nixpkgs.nixlore.dev>
+In-Reply-To: <25414@nixpkgs.nixlore.dev>
+References: <25414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25526#issuecomment-299400591
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25414#issuecomment-299400901
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-services.xserver.layout has been broken since 17.03 for me.  I think
-somebody already created an issue for this/something similar.
+Considering its a plugin to `pytest` its a bit weird to declare `pytest` as a dependency I think. Instead, it might make more sense to have something like `pytest.withPlugins`. But I think its clear that that is just creating work without really solving any issue.
