@@ -1,15 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nox: fix darwin build
-Date: Fri, 05 May 2017 06:57:15 +0000
-Message-ID: <25414.c299395867@nixpkgs.nixlore.dev>
-In-Reply-To: <25414@nixpkgs.nixlore.dev>
-References: <25414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.phpserialize: init at 1.3
+Date: Fri, 05 May 2017 06:57:51 +0000
+Message-ID: <25521.rc114940043@nixpkgs.nixlore.dev>
+In-Reply-To: <25521.rc114933140@nixpkgs.nixlore.dev>
+References: <25521@nixpkgs.nixlore.dev> <25521.rc114933140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25414#issuecomment-299395867
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25521#discussion_r114940043
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Exactly, that's exactly the PR I first submitted for PyLTI :-). But for build dependencies, there is generally no need to propagate the builder/tools. For example, you would not add gcc to the propagatedBuildInputs of boost because despite the fixpoint, there is really no need to compile all the dependencies of, say, the `john` package with a custom gcc only because it uses a custom version. In all-packages, gcc is not overriden using the fixpoint, it is customised per-package. I guess the same applies here for pytest.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8833,6 +8833,27 @@ in {
+>      };
+>    };
+>  
+> +  phpserialize = buildPythonPackage rec {
+
+they will be moved eventually (on update for instance).
