@@ -1,30 +1,15 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.umemcache: mark as broken
-Date: Fri, 05 May 2017 18:48:29 +0000
-Message-ID: <25540.patch.ef1149e8291a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.requests: point to requests2
+Date: Fri, 05 May 2017 18:48:37 +0000
+Message-ID: <25540.c299545900@nixpkgs.nixlore.dev>
 In-Reply-To: <25540@nixpkgs.nixlore.dev>
 References: <25540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25540/commits/ef1149e8291a196d42ddb099f48952b241f936cd
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25540#issuecomment-299545900
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 09b99d3b6204..c2a46c4875da 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -25996,6 +25996,7 @@ in {
-       description = "Ultra fast memcache client written in highly optimized C++ with Python bindings";
-       homepage = https://github.com/esnme/ultramemcache;
-       license = licenses.bsdOriginal;
-+      broken = true;
-     };
-   };
- 
+@FRidh, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
