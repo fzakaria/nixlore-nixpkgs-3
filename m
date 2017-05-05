@@ -1,27 +1,29 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmvg: init at v1.1
-Date: Fri, 05 May 2017 14:01:20 +0000
-Message-ID: <25480.rc115003065@nixpkgs.nixlore.dev>
-In-Reply-To: <25480.rc115001306@nixpkgs.nixlore.dev>
-References: <25480@nixpkgs.nixlore.dev> <25480.rc115001306@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] Adding some Jane Street packages at version 0.9 (in progress)
+Date: Fri, 05 May 2017 14:03:24 +0000
+Message-ID: <25534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25480#discussion_r115003065
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/openmvg/default.nix b/pkgs/applications/science/misc/openmvg/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  version = "1.1";
-> +  name = "openmvg-${version}";
-> +
-> +  src = fetchgit {
-> +    url = "https://www.github.com/openmvg/openmvg.git";
-> +
-> +    # Tag v1.1
-> +    rev = "f5ecb48";
+This pull request is mostly to get comments from OCaml packages (especially Jane Street packages) maintainers.
 
-(For reference, I've pushed an updated version that uses this)
+It seems that Nixpkgs contains lots of Jane Street packages at version 113.33.03.
+Recently they have been moving to 0.9 with (it seems) quite a few differences in the way those are compiled / installed.
+I need a few of these packages at version 0.9+, among them sexplib.
+I have created the builder `newBuildOcamlJane` to generically build any of those packages. I'd appreciate feedback on that.
+I've also added a package for sexplib version 0.9.1: at first I just wanted to replace version 113.33.03 with version 0.9.1 but a lot of packages depend on it, so it implies updating many many packages. Also some of the new versions of these packages have new dependencies, so it requires adding new packages as well. I am ready to do it, but I'd like feedback before.
+
+Do you mind the new builder and does it seem OK to you? I probably could have modified the current builder to check if the version is before or after v0.9 but that would have been more complex and would have created unnecessary dependencies.
+
+Do you confirm that updating all those packages (at once) is the way to go?
+
+cc @maurer @ericbmerritt @vbgl
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25534
+base-commit: 779ae064674aa9645bcefaacbc83f942e2ef759f
