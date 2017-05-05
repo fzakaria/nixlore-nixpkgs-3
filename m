@@ -1,35 +1,62 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Electrum-LTC: init at 2.6.4.2
-Date: Fri, 05 May 2017 20:12:45 +0000
-Message-ID: <25544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.ltc_scrypt: init at 1.0
+Date: Fri, 05 May 2017 20:12:46 +0000
+Message-ID: <25544.patch.756695c3fa4d@nixpkgs.nixlore.dev>
+In-Reply-To: <25544@nixpkgs.nixlore.dev>
+References: <25544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25544/commits/756695c3fa4d3f45b83172938c973d7b3a86898c
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds Electrum-LTC, a Litecoin lightweight wallet.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+library needed by the electrum-ltc lightweight litecoin wallet
 ---
+ .../python-modules/ltc_scrypt/default.nix     | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ltc_scrypt/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25544
-base-commit: c15a17eb841c143b294ac9bc1370d8687470c365
+diff --git a/pkgs/development/python-modules/ltc_scrypt/default.nix b/pkgs/development/python-modules/ltc_scrypt/default.nix
+new file mode 100644
+index 000000000000..273571c66e1f
+--- /dev/null
++++ b/pkgs/development/python-modules/ltc_scrypt/default.nix
+@@ -0,0 +1,22 @@
++{ stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "ltc_scrypt";
++  version = "1.0";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1h90hh3iw4i7zs7jgskdjlk8gi97b3v2zqsxdfwdvhrrnhpvv856";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Bindings for scrypt proof of work used by Litecoin";
++    homepage = https://pypi.python.org/pypi/ltc_scrypt;
++    maintainers = with maintainers; [ asymmetric ];
++    license = licenses.bsd2;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 97461c8e5f20..66cd33359226 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13940,6 +13940,8 @@ in {
+     };
+   });
+ 
++  ltc_scrypt = callPackage ../development/python-modules/ltc_scrypt/default.nix { };
++
+   python_magic = buildPythonPackage rec {
+     name = "python-magic-0.4.10";
+ 
