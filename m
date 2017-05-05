@@ -1,15 +1,22 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.ltc_scrypt: init at 1.0
-Date: Fri, 05 May 2017 19:29:45 +0000
-Message-ID: <25542.c299555281@nixpkgs.nixlore.dev>
-In-Reply-To: <25542@nixpkgs.nixlore.dev>
-References: <25542@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2017 19:30:42 +0000
+Message-ID: <25542.rc115071847@nixpkgs.nixlore.dev>
+In-Reply-To: <25542.rc115069083@nixpkgs.nixlore.dev>
+References: <25542@nixpkgs.nixlore.dev> <25542.rc115069083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25542#issuecomment-299555281
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25542#discussion_r115071847
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it's in the PR description and in the commit message: it's a dependency of [`electrum-ltc`](https://github.com/pooler/electrum-ltc/blob/2.6.4.2/setup.py#L44), a Litecoin client.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -13940,6 +13940,23 @@ in {
+>      };
+>    });
+>  
+> +  ltc_scrypt = buildPythonPackage rec {
+
+That's because its relatively new and we're in the process of actually getting all the expressions there.
