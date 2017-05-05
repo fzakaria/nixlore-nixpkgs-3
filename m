@@ -1,51 +1,50 @@
 From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] ocamlPackages.ppx_core: add new version 0.9.0
-Date: Fri, 05 May 2017 14:03:27 +0000
-Message-ID: <25534.patch.190141fbcc5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] ocamlPackages.ppx_optcomp: add new version 0.9.0
+Date: Fri, 05 May 2017 14:03:28 +0000
+Message-ID: <25534.patch.6d2ce1928285@nixpkgs.nixlore.dev>
 In-Reply-To: <25534@nixpkgs.nixlore.dev>
 References: <25534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534/commits/190141fbcc5ce94aa80b0aeac81c0656643b432f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534/commits/6d2ce192828588d38656f0e393073f578b8a5491
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/janestreet/ppx_core-0.9.nix        | 12 ++++++++++++
- pkgs/top-level/ocaml-packages.nix                    |  2 ++
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/janestreet/ppx_core-0.9.nix
+ .../ocaml-modules/janestreet/ppx_optcomp-0.9.nix       | 10 ++++++++++
+ pkgs/top-level/ocaml-packages.nix                      |  3 +++
+ 2 files changed, 13 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/janestreet/ppx_optcomp-0.9.nix
 
-diff --git a/pkgs/development/ocaml-modules/janestreet/ppx_core-0.9.nix b/pkgs/development/ocaml-modules/janestreet/ppx_core-0.9.nix
+diff --git a/pkgs/development/ocaml-modules/janestreet/ppx_optcomp-0.9.nix b/pkgs/development/ocaml-modules/janestreet/ppx_optcomp-0.9.nix
 new file mode 100644
-index 000000000000..40a4a87625ab
+index 000000000000..0e1790f90286
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/janestreet/ppx_core-0.9.nix
-@@ -0,0 +1,12 @@
-+{newBuildOcamlJane, base, ocaml-compiler-libs, ppx_ast,
-+ ppx_traverse_builtins, stdio}:
++++ b/pkgs/development/ocaml-modules/janestreet/ppx_optcomp-0.9.nix
+@@ -0,0 +1,10 @@
++{newBuildOcamlJane, ppx_core}:
 +
 +newBuildOcamlJane {
-+  name = "ppx_core";
-+  hash = "15400zxxkqdimmjpdjcs36gcbxbrhylmaczlzwd6x65v1h9aydz3";
++  name = "ppx_optcomp";
++  hash = "1wfj6fnh92s81yncq7yyhmax7j6zpjj1sg1f3qa1f9c5kf4kkzrd";
 +
-+  propagatedBuildInputs =
-+   [ base ocaml-compiler-libs ppx_ast ppx_traverse_builtins stdio ];
++  propagatedBuildInputs = [ ppx_core ];
 +
-+  meta.description = "Jane Street's standard library for ppx rewriters";
++  meta.description = "Optional compilation for OCaml";
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b2451ef31dc8..d10f1c3b5aae 100644
+index d10f1c3b5aae..4c65ad35edc1 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -589,6 +589,8 @@ let
-       then callPackage ../development/ocaml-modules/janestreet/ppx_core-113_33_01.nix {}
-       else callPackage ../development/ocaml-modules/janestreet/ppx-core.nix {};
+@@ -597,6 +597,9 @@ let
+         oasis = ocaml_oasis; }
+       else callPackage ../development/ocaml-modules/janestreet/ppx-optcomp.nix {};
  
-+    ppx_core_0_9  = callPackage ../development/ocaml-modules/janestreet/ppx_core-0.9.nix {};
++    ppx_optcomp_0_9 = callPackage ../development/ocaml-modules/janestreet/ppx_optcomp-0.9.nix {
++      ppx_core = ppx_core_0_9; };
 +
-     ppx_optcomp =
-       if lib.versionOlder "4.03" ocaml.version
-       then callPackage ../development/ocaml-modules/janestreet/ppx_optcomp-113_33_01.nix {
+     ppx_driver = callPackage ../development/ocaml-modules/janestreet/ppx-driver.nix {};
+ 
+     ppx_type_conv =
