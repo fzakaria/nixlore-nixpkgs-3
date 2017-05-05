@@ -1,12 +1,12 @@
 From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openmvg: init at v1.1
-Date: Fri, 05 May 2017 13:58:53 +0000
-Message-ID: <25480.rc115002482@nixpkgs.nixlore.dev>
+Date: Fri, 05 May 2017 14:01:20 +0000
+Message-ID: <25480.rc115003065@nixpkgs.nixlore.dev>
 In-Reply-To: <25480.rc115001306@nixpkgs.nixlore.dev>
 References: <25480@nixpkgs.nixlore.dev> <25480.rc115001306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25480#discussion_r115002482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25480#discussion_r115003065
 X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Tag v1.1
 > +    rev = "f5ecb48";
 
-`rev = "refs/tags/v${version}"`
+(For reference, I've pushed an updated version that uses this)
