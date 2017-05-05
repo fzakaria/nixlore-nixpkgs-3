@@ -1,15 +1,15 @@
-From: "ryanartecona" <ryanartecona@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zoom-us: crash on meeting start
-Date: Thu, 04 May 2017 15:16:05 +0000
-Message-ID: <20008.closed.1493910965@nixpkgs.nixlore.dev>
-In-Reply-To: <20008@nixpkgs.nixlore.dev>
-References: <20008@nixpkgs.nixlore.dev>
+Subject: Re: Add binary snapshots of GHC versions newer than 7.4.x for quicker bootstrapping
+Date: Fri, 05 May 2017 09:44:33 +0000
+Message-ID: <19926.c299424171@nixpkgs.nixlore.dev>
+In-Reply-To: <19926@nixpkgs.nixlore.dev>
+References: <19926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20008
-X-GitHub-Login: ryanartecona
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19926#issuecomment-299424171
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Did anyone check what will GHC 8.2.1 require?
