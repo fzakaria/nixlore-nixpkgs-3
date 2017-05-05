@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haxe: 3.2.1 -> 3.4.2
-Date: Fri, 05 May 2017 16:57:50 +0000
-Message-ID: <25538.c299518883@nixpkgs.nixlore.dev>
-In-Reply-To: <25538@nixpkgs.nixlore.dev>
-References: <25538@nixpkgs.nixlore.dev>
+Subject: Re: utop does not work with OCaml 4.04 (ocamlPackages_latest)
+Date: Fri, 05 May 2017 17:01:58 +0000
+Message-ID: <25499.c299519900@nixpkgs.nixlore.dev>
+In-Reply-To: <25499@nixpkgs.nixlore.dev>
+References: <25499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25538#issuecomment-299518883
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25499#issuecomment-299519900
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andyli, thanks for your PR! By analyzing the history of the files in this pull request, we identified @aszlig, @boronine and @MarcWeber to be potential reviewers.
+@vbgl Actually, it seems that these fixes are in nixpkgs-unstable but not in nixos-17.03. Could you cherry-pick them?
