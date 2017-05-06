@@ -1,33 +1,30 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solvespace: 2.0 -> 2.3
-Date: Sat, 06 May 2017 23:21:51 +0000
-Message-ID: <25570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add edef
+Date: Sat, 06 May 2017 23:21:52 +0000
+Message-ID: <25570.patch.dbc97ba2d773@nixpkgs.nixlore.dev>
+In-Reply-To: <25570@nixpkgs.nixlore.dev>
+References: <25570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25570/commits/dbc97ba2d773e168b30c5842496c7b8aafb9d157
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Remaining question: figure out if the version marker should include the commit hash
-I'm not sure what the relevant nixpkgs conventions are, and SolveSpace doesn't have an official patch version number.
-@whitequark (the maintainer) suggests including the git hash, although this doesn't provide ordering (does nix-env use version ordering?)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25570
-base-commit: 1e1ef8e82d42e26f116cd39e69048477ea2ffbd7
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 6d465b8eccdb..f1d86bd56e3e 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -152,6 +152,7 @@
+   e-user = "Alexander Kahl <nixos@sodosopa.io>";
+   ebzzry = "Rommel Martinez <ebzzry@gmail.com>";
+   edanaher = "Evan Danaher <nixos@edanaher.net>";
++  edef = "edef <edef@edef.eu>";
+   ederoyd46 = "Matthew Brown <matt@ederoyd.co.uk>";
+   eduarrrd = "Eduard Bachmakov <e.bachmakov@gmail.com>";
+   edwtjo = "Edward Tjörnhammar <ed@cflags.cc>";
