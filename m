@@ -1,70 +1,39 @@
-From: "Profpatsch" <mail@profpatsch.de>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modules/hardware/all-firmware: add enableAllUnfreeFirmware
-Date: Sat, 06 May 2017 21:42:48 +0000
-Message-ID: <25567.patch.b2f36580e0ae@nixpkgs.nixlore.dev>
-In-Reply-To: <25567@nixpkgs.nixlore.dev>
-References: <25567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] go: 1.8 -> 1.8.1
+Date: Sat, 06 May 2017 21:47:24 +0000
+Message-ID: <25568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25567/commits/b2f36580e0ae6981f9695dedec22d99f8a3d2d64
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25568
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By introducing `broadcom-bt-firmware`, lots of machines stopped evaluating.
-We need a separate option for those firmwares.
----
- nixos/modules/hardware/all-firmware.nix | 33 +++++++++++++++++--------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/hardware/all-firmware.nix b/nixos/modules/hardware/all-firmware.nix
-index 6e7f0bb491a1..07188c107d85 100644
---- a/nixos/modules/hardware/all-firmware.nix
-+++ b/nixos/modules/hardware/all-firmware.nix
-@@ -12,7 +12,14 @@ with lib;
-       default = false;
-       type = types.bool;
-       description = ''
--        Turn on this option if you want to enable all the firmware shipped in linux-firmware.
-+        Turn on this option if you want to enable all the firmware shipped in linux-firmware. For unfree firmware, see <literal>hardware.enableAllUnfreeFirmware</literal>.
-+      '';
-+    };
-+    hardware.enableAllUnfreeFirmware = mkOption {
-+      default = false;
-+      type = types.bool;
-+      description = ''
-+        Turn on this option if you want to enable all the firmware shipped in linux-firmware that has an unfree license.
-       '';
-     };
- 
-@@ -21,14 +28,20 @@ with lib;
- 
-   ###### implementation
- 
--  config = mkIf config.hardware.enableAllFirmware {
--    hardware.firmware = with pkgs; [
--      broadcom-bt-firmware
--      firmwareLinuxNonfree
--      intel2200BGFirmware
--      rtl8723bs-firmware
--      rtl8192su-firmware
--    ];
--  };
-+  config = mkMerge [
-+    (mkIf config.hardware.enableAllFirmware {
-+      hardware.firmware = with pkgs; [
-+        firmwareLinuxNonfree
-+        intel2200BGFirmware
-+        rtl8723bs-firmware
-+        rtl8192su-firmware
-+      ];
-+    })
-+    (mkIf config.hardware.enableAllUnfreeFirmware {
-+      hardware.firmware = with pkgs; [
-+        broadcom-bt-firmware
-+      ];
-+    })
-+  ];
- 
- }
+1.8.1 fixes some issues with MacOS Sierra (https://github.com/golang/go/issues/19734)
+as part of this, a fix for https://github.com/golang/go/issues/19772 is bringing to light a bug in the way we invoke `dsymutil`, which happens to be a stub in darwin `cctools` (during the build), and generally `/usr/bin/dsymutil` at runtime.
+I'm not entirely sure of the correctness of the fix though, so feedback highly welcome !
+
+I ran `nox-review` on both MacOS and NixOS, and some compilations failed (like `gcsfuse` and `qsyncthingtray` on NixOS, `consul`, `heroku` and `cadvisor` on MacOS) but as far as I can tell are already failing in master.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25568
+base-commit: 63f49211371c536c9e999bc78ce3b1a71933b6d0
