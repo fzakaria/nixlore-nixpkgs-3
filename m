@@ -1,15 +1,25 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOPS deploy to Citrix XenServer
-Date: Sat, 06 May 2017 19:09:55 +0000
-Message-ID: <25553.closed.1494097795@nixpkgs.nixlore.dev>
-In-Reply-To: <25553@nixpkgs.nixlore.dev>
-References: <25553@nixpkgs.nixlore.dev>
+Subject: Re: services.nginx: Support both HTTP and HTTPS in a single virtualHost
+Date: Sat, 06 May 2017 19:47:15 +0000
+Message-ID: <25533.c299661978@nixpkgs.nixlore.dev>
+In-Reply-To: <25533@nixpkgs.nixlore.dev>
+References: <25533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25553
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25533#issuecomment-299661978
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Luckily for nginx it's an easy fix:
+```
+ enableSSL = true;
+ extraConfig = ''
+   listen 80;
+ '';
+```
+I was bitten by this too.
+
+----
+As for additional hostnames, there exist https://nixos.org/nixos/options.html#serveraliases
