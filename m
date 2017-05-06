@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch_kopf: 1.5.7 -> 2.1.1
-Date: Sat, 06 May 2017 14:16:46 +0000
-Message-ID: <25555.c299642685@nixpkgs.nixlore.dev>
-In-Reply-To: <25555@nixpkgs.nixlore.dev>
-References: <25555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 2.2.2 -> 2.2.3
+Date: Sat, 06 May 2017 15:04:17 +0000
+Message-ID: <25554.merged.1494083057@nixpkgs.nixlore.dev>
+In-Reply-To: <25554@nixpkgs.nixlore.dev>
+References: <25554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25555#issuecomment-299642685
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25554
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb, thanks for your PR! By analyzing the history of the files in this pull request, we identified @offlinehacker, @edwtjo and @domenkozar to be potential reviewers.
+Merged into master as 2f826ef26f0c1e31e3fa53af52b14a5432a07e0e.
