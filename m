@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin: python: pandas 0.19.2 failing tests
-Date: Sat, 06 May 2017 08:39:33 +0000
-Message-ID: <25417.c299625116@nixpkgs.nixlore.dev>
-In-Reply-To: <25417@nixpkgs.nixlore.dev>
-References: <25417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pytables: Fix build on darwin by using external c-blosc
+Date: Sat, 06 May 2017 08:59:21 +0000
+Message-ID: <25551.merged.1494061161@nixpkgs.nixlore.dev>
+In-Reply-To: <25551@nixpkgs.nixlore.dev>
+References: <25551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25417#issuecomment-299625116
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25551
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I needed to fix pytables first to get to the error you are describing: https://github.com/NixOS/nixpkgs/pull/25551
+Merged into master as 2135e032e17da106b3482036f7da09a1e0f27832.
