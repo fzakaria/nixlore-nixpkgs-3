@@ -1,12 +1,12 @@
 From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] display-managers: Fix the xsession parameters
-Date: Sat, 06 May 2017 21:56:52 +0000
-Message-ID: <25138.c299668315@nixpkgs.nixlore.dev>
-In-Reply-To: <25138@nixpkgs.nixlore.dev>
-References: <25138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Quoting "$vars" in xsession
+Date: Sat, 06 May 2017 21:58:19 +0000
+Message-ID: <25199.c299668404@nixpkgs.nixlore.dev>
+In-Reply-To: <25199@nixpkgs.nixlore.dev>
+References: <25199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25138#issuecomment-299668315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25199#issuecomment-299668404
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
