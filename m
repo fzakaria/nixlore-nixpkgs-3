@@ -1,17 +1,22 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [Albert help request]: open file with nautilus instead of chrome
-Date: Sat, 06 May 2017 14:27:09 +0000
-Message-ID: <25556.c299643280@nixpkgs.nixlore.dev>
+Date: Sat, 06 May 2017 15:04:25 +0000
+Message-ID: <25556.c299645630@nixpkgs.nixlore.dev>
 In-Reply-To: <25556@nixpkgs.nixlore.dev>
 References: <25556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25556#issuecomment-299643280
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25556#issuecomment-299645630
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably related to a nixos settings somehow and not an Albert issue per se. I do have installed `shared_mime_info` and `xdg_utils`.
+Does:
 
-@ericsagnes @romildo  I have opened this issue just in case you know ... I will close it if nobody can help.
+```
+$ xdg-mime default nautilus.desktop inode/directory
+```
+
+help with the folders issue? If needed you can revert this by removing the entry from .`~/.local/share/applications/mimeapps.list` and / or `~/.config/mimeapps.list`.
+Unsure if there is a more general / better solution of managing file associations.
