@@ -1,28 +1,39 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Question: how to deal with haskell packages that have deps behind a flag not reflected in nixpkgs?
-Date: Sat, 06 May 2017 19:21:57 +0000
-Message-ID: <25564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nitrokey-app: 0.6.3 -> 1.1
+Date: Sat, 06 May 2017 21:05:59 +0000
+Message-ID: <25565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25564
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25565
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The nitrokey-app is now fetched from git because a submodule is needed
+for compilation.
 
-I'm trying to build a simple haskell project compiled with ghcjs which has a dependency on react-flux package. That package when being compiled with ghcjs adds a conditional dependency on ghcjs-base [as seen here](https://hackage.haskell.org/package/react-flux-1.2.3/src/react-flux.cabal). This doesn't appear to be reflected in react-flux package in nixpkgs and I don't know how to conditionally override it to depend on ghcjs-base.
+**The udev rule is not picked up by the system.** Maybe someone more knowledgeable can point me in the right direction how udev rules are handled by NixOS and how I can make sure that the udev rule of this package is considered by udev.
 
-### Steps to reproduce
+###### Motivation for this change
+Update to latest upstream release
 
-1. Create simple haskell project.
-2. Make it depend or react-flux.
-3. Try to build it with ghcjs.
+###### Things done
 
-## Technical details
-
-Built on top of a162c6c828 with few custom commits not related to haskell.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25564
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25565
+base-commit: 690a83091bd0e10ce7c70b081c861a6ff2a6d532
