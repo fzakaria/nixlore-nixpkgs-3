@@ -1,15 +1,15 @@
-From: "antonxy" <antonxy@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightworks: init at 14.0.0
-Date: Sat, 06 May 2017 13:00:59 +0000
-Message-ID: <25552.c299638566@nixpkgs.nixlore.dev>
-In-Reply-To: <25552@nixpkgs.nixlore.dev>
-References: <25552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 57.0.2987.133 -> 58.0.3029.96
+Date: Sat, 06 May 2017 13:21:54 +0000
+Message-ID: <25508.merged.1494076914@nixpkgs.nixlore.dev>
+In-Reply-To: <25508@nixpkgs.nixlore.dev>
+References: <25508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25552#issuecomment-299638566
-X-GitHub-Login: antonxy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25508
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, should be fixed
+Merged into master as 1321d0006995134b7ef611b72e5cf92eed97343c.
