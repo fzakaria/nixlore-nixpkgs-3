@@ -1,26 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pytest-flake8: init at 0.8.1
-Date: Sat, 06 May 2017 10:54:13 +0000
-Message-ID: <25549.rc115118125@nixpkgs.nixlore.dev>
-In-Reply-To: <25549.rc115115681@nixpkgs.nixlore.dev>
-References: <25549@nixpkgs.nixlore.dev> <25549.rc115115681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] Adding some Jane Street packages at version 0.9 (in progress)
+Date: Sat, 06 May 2017 11:26:34 +0000
+Message-ID: <25534.c299633492@nixpkgs.nixlore.dev>
+In-Reply-To: <25534@nixpkgs.nixlore.dev>
+References: <25534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25549#discussion_r115118125
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25534#issuecomment-299633492
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-flake8/default.nix b/pkgs/development/python-modules/pytest-flake8/default.nix
-> @@ -0,0 +1,25 @@
-> +{lib, buildPythonPackage, fetchPypi, pytest, flake8}:
-> +
-> +buildPythonPackage rec {
-> +  name = "${pname}-${version}";
-> +  pname = "pytest-flake8";
-> +  version = "0.8.1";
-> +
-> +  propagatedBuildInputs = [ pytest flake8 ];
-
-Thanks for the comprehensive explanation, that was enlightening! 👍
+@maurer Thanks for your comment. After some thinking, I reached the same conclusion. Let me add a few other 0.9 packages to this PR so as to confirm that the new builder works fine for all of them.
