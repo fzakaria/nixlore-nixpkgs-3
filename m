@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "antonxy" <antonxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xen service: Forward DNS queries from Xen guests
-Date: Sat, 06 May 2017 12:56:16 +0000
-Message-ID: <25495.c299638290@nixpkgs.nixlore.dev>
-In-Reply-To: <25495@nixpkgs.nixlore.dev>
-References: <25495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightworks: init at 14.0.0
+Date: Sat, 06 May 2017 13:00:59 +0000
+Message-ID: <25552.c299638566@nixpkgs.nixlore.dev>
+In-Reply-To: <25552@nixpkgs.nixlore.dev>
+References: <25552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25495#issuecomment-299638290
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25552#issuecomment-299638566
+X-GitHub-Login: antonxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Thanks for the review, should be fixed
