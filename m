@@ -1,19 +1,17 @@
-From: "MaikKlein" <MaikKlein@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unfree software is unintuitively hidden for new users
-Date: Wed, 26 Apr 2017 18:31:17 +0000
-Message-ID: <17126.c297500988@nixpkgs.nixlore.dev>
-In-Reply-To: <17126@nixpkgs.nixlore.dev>
-References: <17126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firewall: Refactor rpfilter, allow DHCPv4
+Date: Sat, 06 May 2017 13:20:41 +0000
+Message-ID: <17325.c299639563@nixpkgs.nixlore.dev>
+In-Reply-To: <17325@nixpkgs.nixlore.dev>
+References: <17325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17126#issuecomment-297500988
-X-GitHub-Login: MaikKlein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17325#issuecomment-299639563
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was really confusing for me.
+@fpletz Just a clarification, do we still need to allow port 67 through allowed UDP ports? If so, why aren't service modules like Dnsmasq set to allow port 67 by default?
 
-I know that I enabled  `nixpkgs.config.allowUnfree = true;` in my `configuartion.nix` but I was unable to find packages with `nix-env -qa`.
-
-I was almost convinced that nixos was broken. Also allowUnfree is not in https://nixos.org/nixos/options.html
+Oh dw, I just read this: https://github.com/NixOS/nixpkgs/issues/19504
