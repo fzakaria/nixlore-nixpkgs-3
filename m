@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Quoting "$vars" in xsession
-Date: Sat, 06 May 2017 21:58:19 +0000
-Message-ID: <25199.c299668404@nixpkgs.nixlore.dev>
-In-Reply-To: <25199@nixpkgs.nixlore.dev>
-References: <25199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crashplan: 4.8.0 -> 4.8.2
+Date: Sat, 06 May 2017 22:42:59 +0000
+Message-ID: <25373.merged.1494110579@nixpkgs.nixlore.dev>
+In-Reply-To: <25373@nixpkgs.nixlore.dev>
+References: <25373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25199#issuecomment-299668404
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25373
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported to `17.03` (c893d7adcc0c669f0c37f00f7a8cbfbfd7e53604 and 928331078053061fef1b78e1398e404b7478ea7d) and tested with SDDM, LightDM and SLiM.
+Merged into master as 1e1ef8e82d42e26f116cd39e69048477ea2ffbd7.
