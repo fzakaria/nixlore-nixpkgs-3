@@ -1,31 +1,35 @@
-From: "John Ramsden" <johnramsden@users.noreply.github.com>
+From: "bobakker" <bobakker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] Missed the attribute name in all-packages.nix during rename.
-Date: Sun, 07 May 2017 23:10:06 +0000
-Message-ID: <25600.patch.c38207983a04@nixpkgs.nixlore.dev>
-In-Reply-To: <25600@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hpx: init at 1.0.0
+Date: Sun, 07 May 2017 23:35:02 +0000
+Message-ID: <25601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600/commits/c38207983a04c3a6a17ce77e854ce2ffde207283
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25601
+X-GitHub-Login: bobakker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c95a9078645..8b2193a45acf 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15910,7 +15910,7 @@ with pkgs;
- 
-   thinkingRock = callPackage ../applications/misc/thinking-rock { };
- 
--  nylas-mail = callPackage ../applications/networking/mailreaders/nylas-mail { };
-+  nylas-mail-bin = callPackage ../applications/networking/mailreaders/nylas-mail-bin { };
- 
-   thunderbird = callPackage ../applications/networking/mailreaders/thunderbird {
-     inherit (gnome2) libIDL;
+HPX is a useful C++ library for concurrency and distributed computing.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25601
+base-commit: e7322f1fdfb499260541db8db6ae7f30c7039f9d
