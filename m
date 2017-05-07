@@ -1,31 +1,38 @@
 From: "John Ramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] Missing semicolon.
-Date: Sun, 07 May 2017 23:09:57 +0000
-Message-ID: <25600.patch.ca95b4fdbd14@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] Add longDescription with note about keyring.
+Date: Sun, 07 May 2017 23:09:58 +0000
+Message-ID: <25600.patch.1be1ba542154@nixpkgs.nixlore.dev>
 In-Reply-To: <25600@nixpkgs.nixlore.dev>
 References: <25600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600/commits/ca95b4fdbd1435e42bc6e72d52dc3ea4b98dc533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600/commits/1be1ba542154722e9cd9da4186dc631a8c06f36e
 X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/maintainers.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/mailreaders/nylas-mail/default.nix        | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 611d5c38ddbf..69c5e4452e5e 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -249,7 +249,7 @@
-   joelmo = "Joel Moberg <joel.moberg@gmail.com>";
-   joelteon = "Joel Taylor <me@joelt.io>";
-   johbo = "Johannes Bornhold <johannes@bornhold.name>";
--  johnramsden = "John Ramsden <johnramsden@riseup.net>"
-+  johnramsden = "John Ramsden <johnramsden@riseup.net>";
-   joko = "Ioannis Koutras <ioannis.koutras@gmail.com>";
-   jonafato = "Jon Banafato <jon@jonafato.com>";
-   jpbernardy = "Jean-Philippe Bernardy <jeanphilippe.bernardy@gmail.com>";
+diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
+index 6e3c1accbaf2..a0083bd01a87 100644
+--- a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
++++ b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
+@@ -126,9 +126,12 @@ stdenv.mkDerivation rec {
+         $out/share/nylas-mail/resources/apm/bin/node
+    '';
+ 
+-   meta = {
+-     description = "Nylas Mail is an open-source mail client built on the modern web with Electron, React, and Flux. It is designed to be extensible, so it's easy to create new experiences and workflows around email.";
+-     license = stdenv.lib.licenses.gpl3;
++   meta = with stdenv.lib; {
++     description = "pen-source mail client built on the modern web with Electron, React, and Flux";
++     longDescription = ''
++        Nylas Mail is an open-source mail client built on the modern web with Electron, React, and Flux. It is designed to be extensible, so it's easy to create new experiences and workflows around email. Nylas-Mail requires gnome3 keyring. It can be enabled with "services.gnome3.gnome-keyring.enable = true;".
++     '';
++     license = licenses.gpl3;
+      maintainers = with maintainers; [ johnramsden ];
+      homepage = https://nylas.com;
+    };
