@@ -1,47 +1,68 @@
 From: "John Ramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] Switched from phases to buildCommand, and moved makeWrapper to nativeBuildInputs as reccomended.
-Date: Sun, 07 May 2017 23:10:01 +0000
-Message-ID: <25600.patch.69ecd62a955d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] Add Nylas mail module. Still needs keyring configuration
+Date: Sun, 07 May 2017 23:10:02 +0000
+Message-ID: <25600.patch.3fddb48020aa@nixpkgs.nixlore.dev>
 In-Reply-To: <25600@nixpkgs.nixlore.dev>
 References: <25600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600/commits/69ecd62a955d8ddd640b2ebb94d451ce3318be7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600/commits/3fddb48020aab9934752b1f19e5c35d7d3881a05
 X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/mailreaders/nylas-mail/default.nix        | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ nixos/modules/programs/nylas-mail.nix | 43 +++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 nixos/modules/programs/nylas-mail.nix
 
-diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
-index 47f633c7cfcc..9073899fd6c3 100644
---- a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
-+++ b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
-@@ -42,7 +42,6 @@ stdenv.mkDerivation rec {
-     else
-       throw "NylasMail is not supported on ${stdenv.system}";
- 
--  # Build dependencies
-   propagatedBuildInputs = [
-     alsaLib
-     atk
-@@ -82,12 +81,12 @@ stdenv.mkDerivation rec {
-     xorg.libxkbfile
-   ];
- 
--  # Runtime dependencies
--  buildInputs = [ makeWrapper gnome2.gnome_keyring ];
- 
--  phases = [ "unpackPhase" ];
-+  buildInputs = [ gnome2.gnome_keyring ];
- 
--  unpackPhase = ''
-+  nativeBuildInputs = [ makeWrapper ];
+diff --git a/nixos/modules/programs/nylas-mail.nix b/nixos/modules/programs/nylas-mail.nix
+new file mode 100644
+index 000000000000..d1427d890245
+--- /dev/null
++++ b/nixos/modules/programs/nylas-mail.nix
+@@ -0,0 +1,43 @@
++{ config, lib, pkgs, ... }:
 +
-+  buildCommand = ''
-     mkdir -p $out
- 
-     ${dpkg}/bin/dpkg-deb -x $src unpacked
++with lib;
++
++let
++  cfg = config.services.nylas-mail;
++  defaultUser = "nylas-mail";
++in {
++  ###### interface
++  options = {
++    services.nylas-mail = {
++
++      enable = mkEnableOption ''
++        nylas-mail - Open-source mail client built on the modern web with Electron, React, and Flux
++      '';
++
++      gnome3-keyring = mkOption {
++        type = types.bool;
++        default = true;
++        description = "Enable gnome3 keyring for nylas-mail.";
++      };
++
++      package = mkOption {
++        type = types.package;
++        default = pkgs.nylas-mail;
++        defaultText = "pkgs.nylas-mail";
++        example = literalExample "pkgs.nylas-mail";
++        description = ''
++          nylas-mail package to use.
++        '';
++      };
++    };
++  };
++
++
++  ###### implementation
++
++  config = mkIf cfg.enable {
++
++
++
++  };
++}
