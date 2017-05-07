@@ -1,27 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: update script for packages
-Date: Sun, 07 May 2017 20:30:09 +0000
-Message-ID: <25583.rc115153152@nixpkgs.nixlore.dev>
-In-Reply-To: <25583.patch.fa8ee5d09b5b@nixpkgs.nixlore.dev>
-References: <25583@nixpkgs.nixlore.dev> <25583.patch.fa8ee5d09b5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parallel: 20170122 -> 20170422
+Date: Sun, 07 May 2017 20:51:49 +0000
+Message-ID: <25587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#discussion_r115153152
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25587
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
-> @@ -0,0 +1,221 @@
-> [...]
-> +        return False
-> +
-> +    if not path.endswith(".nix"):
-> +        logging.warning("Path does not end with `.nix`, skipping: {}".format(path))
-> +        return False
-> +
-> +    with open(path, 'r') as f:
-> +        text = f.read()
+###### Motivation for this change
 
-I would strip `#.*` here to ignore comments
+Update parallel to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25587
+base-commit: 2f3cfe696bc9f997587531c343a373a7e463f9ed
