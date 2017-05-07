@@ -1,19 +1,17 @@
-From: "edanaher" <edanaher@users.noreply.github.com>
+From: "ianfarmer" <ianfarmer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nginx: Support both HTTP and HTTPS in a single virtualHost
-Date: Sun, 07 May 2017 00:51:04 +0000
-Message-ID: <25533.c299674993@nixpkgs.nixlore.dev>
-In-Reply-To: <25533@nixpkgs.nixlore.dev>
-References: <25533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 57.0.2987.133 -> 58.0.3029.96
+Date: Sun, 07 May 2017 02:10:24 +0000
+Message-ID: <25508.c299677475@nixpkgs.nixlore.dev>
+In-Reply-To: <25508@nixpkgs.nixlore.dev>
+References: <25508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25533#issuecomment-299674993
-X-GitHub-Login: edanaher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25508#issuecomment-299677475
+X-GitHub-Login: ianfarmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@danbst - Thanks for the workaround and pointer to serveraliases!  I forgot that extraConfig existed, and just didn't see serveraliases among the multitude of options nginx supports ;)
+It seems like this doesn't build:
 
-Honestly, given the amount of effort to refactor the config in a way that is backwards compatible or sufficiently better to justify breakage, I'd be happy keeping things as they are and just updating the documentation with the fact that enableSSL disables HTTP, as well as the extraConfig workaround to re-enable it.
-
-Incidentally, while looking for related issues I found #22067; maybe if that ends up going somewhere the server-agnostic combined config could handle this issue better.  But lacking a larger change like that, I'm certainly not motivated enough to figure out a clean way to handle this.
+https://hydra.nixos.org/build/52547874
