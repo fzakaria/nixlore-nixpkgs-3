@@ -1,17 +1,19 @@
-From: "ianfarmer" <ianfarmer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 57.0.2987.133 -> 58.0.3029.96
-Date: Sun, 07 May 2017 02:10:24 +0000
-Message-ID: <25508.c299677475@nixpkgs.nixlore.dev>
-In-Reply-To: <25508@nixpkgs.nixlore.dev>
-References: <25508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
+Date: Sun, 07 May 2017 03:25:13 +0000
+Message-ID: <25311.c299679889@nixpkgs.nixlore.dev>
+In-Reply-To: <25311@nixpkgs.nixlore.dev>
+References: <25311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25508#issuecomment-299677475
-X-GitHub-Login: ianfarmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-299679889
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like this doesn't build:
+I think the issue is that technically the display manager is prone to a race condition but in the vast majority of cases, udev manages to create the device node in time. There is a similar bug on ubuntu but regarding lightdm: https://bugs.launchpad.net/ubuntu/+source/lightdm/+bug/969489
 
-https://hydra.nixos.org/build/52547874
+We cannot simply do ```wants = [ "dev-dri-card0.device" ];``` as we need udev to tag the device nodes in order to show up as "wantable" for systemd.
+
+In my opinion, we should merge this and then start looking at the udev tagging in case we see odd test failures again - remember that kde5, sddm and xfce tests are passing with this change.
