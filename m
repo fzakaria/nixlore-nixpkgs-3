@@ -1,32 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS unstable fails to build warlock
-Date: Sun, 07 May 2017 06:18:56 +0000
-Message-ID: <25470.c299685084@nixpkgs.nixlore.dev>
-In-Reply-To: <25470@nixpkgs.nixlore.dev>
-References: <25470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh-git-prompt: Init at 0.5
+Date: Sun, 07 May 2017 06:25:03 +0000
+Message-ID: <25515.rc115135113@nixpkgs.nixlore.dev>
+In-Reply-To: <25515.patch.7c185d4af921@nixpkgs.nixlore.dev>
+References: <25515@nixpkgs.nixlore.dev> <25515.patch.7c185d4af921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25470#issuecomment-299685084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25515#discussion_r115135113
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the explanation at the top of http://howoldis.herokuapp.com/
+> diff --git a/pkgs/shells/zsh-git-prompt/default.nix b/pkgs/shells/zsh-git-prompt/default.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +       url = "https://github.com/olivierverdier/zsh-git-prompt.git";
+> +       rev = "0a6c8b610e799040b612db8888945f502a2ddd9d";
+> +       sha256 = "19x1gf1r6l7r6i7vhhsgzcbdlnr648jx8j84nk2zv1b8igh205hw";
+> +     };
+> +     prePatch = ''
+> +        substituteInPlace zshrc.sh                       \
+> +          --replace ':-"python"' ':-"haskell"'           \
+> +          --replace 'python '    '${python}/bin/python ' \
 
-The channel has just updated. Furthermore, judging from the tests done
-during the past days it seemed quite safe to rebuild directly from master.
-
-On Sun, May 7, 2017 at 6:56 AM, sjau <notifications@github.com> wrote:
-
-> Still getting the error? Shouldn't packages move from master to unstable
-> when they build fine in master?
->
-> —
-> You are receiving this because you modified the open/close state.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/25470#issuecomment-299682503>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ACB87yvXYezO_zpFQ7YH9inRvAX7i4anks5r3U76gaJpZM4NO7mE>
-> .
->
+`${python.interpreter}` instead of `${python}/bin/python`
