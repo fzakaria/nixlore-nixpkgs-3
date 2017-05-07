@@ -1,39 +1,27 @@
-From: "Kamil Chmielewski" <kamil.chm@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ponyc: 0.13.1 -> 0.14.0
-Date: Sun, 07 May 2017 19:49:12 +0000
-Message-ID: <25586.patch.4132f6366a73@nixpkgs.nixlore.dev>
-In-Reply-To: <25586@nixpkgs.nixlore.dev>
-References: <25586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: update script for packages
+Date: Sun, 07 May 2017 20:13:14 +0000
+Message-ID: <25583.rc115152744@nixpkgs.nixlore.dev>
+In-Reply-To: <25583.patch.fa8ee5d09b5b@nixpkgs.nixlore.dev>
+References: <25583@nixpkgs.nixlore.dev> <25583.patch.fa8ee5d09b5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25586/commits/4132f6366a73f95d0a82bc0e91274a2fd41c2d7f
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#discussion_r115152744
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ponylang/ponyc/issues/1877
----
- pkgs/development/compilers/ponyc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
+> @@ -0,0 +1,221 @@
+> [...]
+> +def _fetch_page(url):
+> +    r = requests.get(url)
+> +    if r.status_code == requests.codes.ok:
+> +        return r.json()
+> +    else:
+> +        logging.warning("Request for {} failed".format(url))
+> +
+> +def _get_latest_version(package, extension):
 
-diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-index 0a90927751ae..6b7f87b1e954 100644
---- a/pkgs/development/compilers/ponyc/default.nix
-+++ b/pkgs/development/compilers/ponyc/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation ( rec {
-   name = "ponyc-${version}";
--  version = "0.13.1";
-+  version = "0.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "ponylang";
-     repo = "ponyc";
-     rev = version;
--    sha256 = "1x3w7mxpwgf2bn2c1qqxbj4w5gp775l7r42lj9jvspayb6a6w28s";
-+    sha256 = "0zzr3mmjp7010d3jfly6lbwaib546praml97kgj92yixahnwz533";
-   };
- 
-   buildInputs = [ llvm makeWrapper which ];
+future: github tags via API: https://api.github.com/repos/Mic92/python-mpd2/tags
