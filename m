@@ -1,21 +1,34 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "michalrus" <michalrus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solvespace: 2.0 -> 2.3
-Date: Sat, 06 May 2017 23:51:27 +0000
-Message-ID: <25570.c299672977@nixpkgs.nixlore.dev>
-In-Reply-To: <25570@nixpkgs.nixlore.dev>
-References: <25570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] intero-nix-shim: fix runtime dependencies
+Date: Sun, 07 May 2017 00:30:36 +0000
+Message-ID: <25571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25570#issuecomment-299672977
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25571
+X-GitHub-Login: michalrus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yes, a date marker would be fine, e.g. solvespace-2.3-20170506. In the very rare case there are two updates in a day you can do something else (-1 or whatever) but this is generally extremely rare.
+###### Motivation for this change
 
-Done.
+@shlevy, in the initial PR, #24853, I forgot to include this part: https://github.com/michalrus/intero-nix-shim/blob/72677fb3a9f475f7f53715b18dc251ed83026410/default.nix#L13-L17
 
-> Thanks for doing this!
+Partly due to “copying code” (having similar `default.nix` in both repos) and forgetting to retest it, but that’s no excuse, I’m terribly sorry! :crying_cat_face: 
 
-:heart:
+Do you think you could backport this to 17.03 as well? Without those two links, the version there is useless.
+
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25571
+base-commit: 1e1ef8e82d42e26f116cd39e69048477ea2ffbd7
