@@ -1,32 +1,15 @@
-From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vim option not found
-Date: Sun, 07 May 2017 19:05:24 +0000
-Message-ID: <25584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapnik: 3.0.12 -> 3.0.13
+Date: Sun, 07 May 2017 19:09:09 +0000
+Message-ID: <25582.merged.1494184149@nixpkgs.nixlore.dev>
+In-Reply-To: <25582@nixpkgs.nixlore.dev>
+References: <25582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25584
-X-GitHub-Login: StillerHarpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25582
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After adding programs.vim i get this error
-error: The option `programs.vim' defined in `/etc/nixos/configuration.nix' does not exist.
-
-
-
-### Steps to reproduce
-- add the option "programs.vim.defaultEditor = true;" to /etc/nixos/configuration.nix
-- run nixos-rebuild switch
-
-
-## Technical details
-
-* System: 16.09.1942.28dc5c7d22 (Flounder)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "16.09.1942.28dc5c7d22"
-* Sandboxing enabled: build-use-sandbox = false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25584
+Merged into master as d316088c5b0b4e7ea27439c62aea60162c9bd0c4.
