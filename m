@@ -1,12 +1,12 @@
 From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filezilla: 3.25.1 -> 3.25.2
-Date: Sun, 07 May 2017 21:23:18 +0000
-Message-ID: <25591.reopened.1494192198@nixpkgs.nixlore.dev>
-In-Reply-To: <25591@nixpkgs.nixlore.dev>
-References: <25591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whois: 5.2.14 -> 5.2.15
+Date: Sun, 07 May 2017 21:23:22 +0000
+Message-ID: <25592.reopened.1494192202@nixpkgs.nixlore.dev>
+In-Reply-To: <25592@nixpkgs.nixlore.dev>
+References: <25592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25592
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
