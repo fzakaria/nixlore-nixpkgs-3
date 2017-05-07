@@ -1,15 +1,35 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel: 20170122 -> 20170422
-Date: Sun, 07 May 2017 21:45:07 +0000
-Message-ID: <25587.merged.1494193507@nixpkgs.nixlore.dev>
-In-Reply-To: <25587@nixpkgs.nixlore.dev>
-References: <25587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cadvisor: fix supported platforms
+Date: Sun, 07 May 2017 21:48:15 +0000
+Message-ID: <25597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25587
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25597
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7322f1fdfb499260541db8db6ae7f30c7039f9d.
+###### Motivation for this change
+
+As far as I can tell, cadvisor is as of now very linux-centric
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25597
+base-commit: e7322f1fdfb499260541db8db6ae7f30c7039f9d
