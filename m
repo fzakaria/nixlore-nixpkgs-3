@@ -1,13 +1,13 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] graylogPlugins: Add and update plugins
-Date: Sun, 07 May 2017 15:33:57 +0000
-Message-ID: <25557.rc115146284@nixpkgs.nixlore.dev>
+Date: Sun, 07 May 2017 15:42:52 +0000
+Message-ID: <25557.rc115146497@nixpkgs.nixlore.dev>
 In-Reply-To: <25557.rc115135219@nixpkgs.nixlore.dev>
 References: <25557@nixpkgs.nixlore.dev> <25557.rc115135219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25557#discussion_r115146284
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25557#discussion_r115146497
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    version = "1.0.0";
 > +    src = fetchurl {
 
-@FRidh I do not know how I could use fetchFromGitHub to fetch files released on GitHub. Is it possible to fetch the released files (not the source)?
+I thought you did refer to the source. You can ignore my comment.
