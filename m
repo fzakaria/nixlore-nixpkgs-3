@@ -1,68 +1,37 @@
-From: "davidak" <git@davidak.de>
+From: "kingarrrt" <kingarrrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: init at a588eb0
-Date: Sun, 07 May 2017 16:59:18 +0000
-Message-ID: <25580.patch.26294f40c341@nixpkgs.nixlore.dev>
-In-Reply-To: <25580@nixpkgs.nixlore.dev>
-References: <25580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.setuptools_scm: 1.15.0 -> 1.15.6
+Date: Sun, 07 May 2017 17:46:01 +0000
+Message-ID: <25581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25580/commits/26294f40c34188e088ca49eeee175b96e93b5ae7
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25581
+X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../filesystems/bcachefs-tools/default.nix    | 29 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/tools/filesystems/bcachefs-tools/default.nix
+Also add missing dependencies
 
-diff --git a/pkgs/tools/filesystems/bcachefs-tools/default.nix b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-new file mode 100644
-index 000000000000..75fb00f6fb76
---- /dev/null
-+++ b/pkgs/tools/filesystems/bcachefs-tools/default.nix
-@@ -0,0 +1,29 @@
-+{ stdenv, pkgs, fetchgit, pkgconfig, attr, libuuid, libscrypt, libsodium, keyutils, liburcu, zlib, libaio }:
-+
-+stdenv.mkDerivation rec {
-+  name = "bcachefs-tools-${version}";
-+  version = "git";
-+
-+  src = fetchgit {
-+    url = "https://evilpiepirate.org/git/bcachefs-tools.git";
-+    rev = "a588eb0d9e30dffa4b319a4715c1454ee1d911f1 ";
-+    sha256 = "1xpiwp6n6jp3zc70i648xpp54cd5yay4si28czn350bxwljbwpsy";
-+  };
-+
-+  buildInputs = [ pkgconfig attr libuuid libscrypt libsodium keyutils liburcu zlib libaio ];
-+
-+  preConfigure = ''
-+    substituteInPlace cmd_migrate.c --replace /usr/include/dirent.h ${stdenv.glibc.dev}/include/dirent.h
-+  '';
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Tool for managing bcachefs filesystems";
-+    homepage = "http://bcachefs.org/";
-+    license = licenses.gpl2;
-+    maintainers = with maintainers; [ davidak ];
-+    platforms = platforms.linux;
-+  };
-+}
-+
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6c6295ef5c5b..6714de465033 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -518,6 +518,8 @@ with pkgs;
- 
-   autorevision = callPackage ../tools/misc/autorevision { };
- 
-+  bcachefs-tools = callPackage ../tools/filesystems/bcachefs-tools { };
-+
-   bonnie = callPackage ../tools/filesystems/bonnie { };
- 
-   djmount = callPackage ../tools/filesystems/djmount { };
+###### Motivation for this change
+
+The packages is broken as it stands.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25581
+base-commit: 239b694579ca8a9a64e86609d4e9f49d0b01be2b
