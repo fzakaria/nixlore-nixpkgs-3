@@ -1,15 +1,15 @@
-From: "P-E-Meunier" <P-E-Meunier@users.noreply.github.com>
+From: "StillerHarpo" <StillerHarpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introducing mkRustCrate
-Date: Fri, 05 May 2017 20:29:36 +0000
-Message-ID: <24991.c299567997@nixpkgs.nixlore.dev>
-In-Reply-To: <24991@nixpkgs.nixlore.dev>
-References: <24991@nixpkgs.nixlore.dev>
+Subject: Re: hibernate not resume
+Date: Sun, 07 May 2017 20:11:50 +0000
+Message-ID: <24933.c299731297@nixpkgs.nixlore.dev>
+In-Reply-To: <24933@nixpkgs.nixlore.dev>
+References: <24933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-299567997
-X-GitHub-Login: P-E-Meunier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24933#issuecomment-299731297
+X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+upgrade to 17.03 fixed it
