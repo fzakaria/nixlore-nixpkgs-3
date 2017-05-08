@@ -1,29 +1,15 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv-generic: add meta attribute checking
-Date: Mon, 08 May 2017 06:15:00 +0000
-Message-ID: <25304.rc115178862@nixpkgs.nixlore.dev>
-In-Reply-To: <25304.patch.32ae4bfc20af@nixpkgs.nixlore.dev>
-References: <25304@nixpkgs.nixlore.dev> <25304.patch.32ae4bfc20af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
+Date: Mon, 08 May 2017 09:43:00 +0000
+Message-ID: <25311.c299821619@nixpkgs.nixlore.dev>
+In-Reply-To: <25311@nixpkgs.nixlore.dev>
+References: <25311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25304#discussion_r115178862
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-299821619
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -202,6 +205,32 @@ let
-> [...]
-> +        priority = int;
-> +        platforms = listOf str;
-> +        hydraPlatforms = listOf str;
-> +        broken = bool;
-> +
-> +        # Weirder stuff that doesn't appear in the documentation?
-> +        version = str;
-> +        updateWalker = bool;
-
-`updateWalker` seems to be [documented][1].
-
-[1]: <https://github.com/NixOS/nixpkgs/blob/7f7ebe5bf6ecb6fcb3c5d603c8f2e5b927ad0750/doc/meta.xml#L238-L246>
+I object given that the race in e6bcff4d53ed3d2b4c65bb55368d69c6488530d2 hasn't been fixed AFAIK. Saying that in the vast majority of cases udev creates the device nodes in time, well, that's the essence of race conditions. IIRC, in my case, the X server failed to start about a third of the time, which is not acceptable.
