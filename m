@@ -1,16 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activator: remove package from package-set
-Date: Mon, 08 May 2017 16:20:02 +0000
-Message-ID: <25616.c299915561@nixpkgs.nixlore.dev>
-In-Reply-To: <25616@nixpkgs.nixlore.dev>
-References: <25616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/security/acme: fix acme folder permissions
+Date: Mon, 08 May 2017 16:25:51 +0000
+Message-ID: <25617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25616#issuecomment-299915561
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25617
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-btw it seems as the XCode build fails because of a failed download, but that should be unrelated to my change, shouldn't it?
-(see https://travis-ci.org/NixOS/nixpkgs/jobs/230018721)
+###### Motivation for this change
+I try to fix https://github.com/NixOS/nixpkgs/issues/25182 and implement @nh2 suggestion from the issue. Feedback is appreciated.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25617
+base-commit: 779ae064674aa9645bcefaacbc83f942e2ef759f
