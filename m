@@ -1,23 +1,19 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "spiderbit" <spiderbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_while_evaluating_the_attribute_=E2=80=98pkgs?= =?utf-8?q?=E2=80=99_of_the_derivation_=E2=80=98all=E2=80=99_(cannot_conve?= =?utf-8?q?rt_a_function_to_JSON)?=
-Date: Mon, 08 May 2017 03:59:46 +0000
-Message-ID: <25510.c299767685@nixpkgs.nixlore.dev>
-In-Reply-To: <25510@nixpkgs.nixlore.dev>
-References: <25510@nixpkgs.nixlore.dev>
+Subject: Re: kodi dont react to xbox controller after update to 17.03
+Date: Mon, 08 May 2017 04:24:57 +0000
+Message-ID: <25490.c299769890@nixpkgs.nixlore.dev>
+In-Reply-To: <25490@nixpkgs.nixlore.dev>
+References: <25490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25510#issuecomment-299767685
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490#issuecomment-299769890
+X-GitHub-Login: spiderbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shouldn't
-`all = with pkgs; buildEnv`
-be
-`all = with pkgs_; buildEnv`
-?
+I tried to add kodi joystick support, it did build and install, but neither is the controller working nor do I find even a category peripheral in the plugins menu inside kodi:
 
-Also, drop the `with import <nixpkgs> {};` because it may confuse things later (https://github.com/NixOS/nix/issues/1361).
-
-Also, but I'm not 100% sure, you may want to pass `pkgs = pkgs_;` to `androidenv`.
+https://gist.github.com/spiderbit/1b11d2e2d1eef6c9d3a0aa516fe95ff2#file-plugins-nix
+https://gist.github.com/spiderbit/1b11d2e2d1eef6c9d3a0aa516fe95ff2#file-all-packages-nix
+I put the 2 files into a gist for now because I have not the time / setup to push it to a proper repo fork at the moment.
