@@ -1,29 +1,17 @@
-From: "judah" <judah@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell: work around linker limits on Mac OS X Sierra.
-Date: Sun, 07 May 2017 23:44:25 +0000
-Message-ID: <25537.rc115157766@nixpkgs.nixlore.dev>
-In-Reply-To: <25537.rc115101138@nixpkgs.nixlore.dev>
-References: <25537@nixpkgs.nixlore.dev> <25537.rc115101138@nixpkgs.nixlore.dev>
+Subject: Re: Symlink available commands to bin
+Date: Mon, 08 May 2017 00:56:05 +0000
+Message-ID: <25322.c299748810@nixpkgs.nixlore.dev>
+In-Reply-To: <25322@nixpkgs.nixlore.dev>
+References: <25322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25537#discussion_r115157766
-X-GitHub-Login: judah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25322#issuecomment-299748810
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -228,6 +228,23 @@ stdenv.mkDerivation ({
-> [...]
-> +    # Work around a limit in the Mac OS X Sierra linker on the number of paths
-> +    # referenced by any one dynamic library:
-> +    #
-> +    # Create a local directory with symlinks of the *.dylib (Mac OS X shared
-> +    # libraries) from all the dependencies.
-> +    local dynamicLinksDir="$out/lib/links"
-> +    mkdir -p $dynamicLinksDir
-> +    local foundDylib=false
+The "Nix" way to do this is to avoid these paths.```#!/usr/bin/env $bin``` should work in all cases.
 
-Sorry about that; sent out #25602 to remove the line.
-
-Originally I was going to add more complicated logic to handle the different Linux/Mac cases (since the former uses a different extension for shared libraries).  But the call to `stdenv.isDarwin` has an equivalent effect.
+You definitely can set up a symlink from /bin to /run/current-system/sw/bin but you could also just use the current-system path. Either way though there's probably a better way that doesn't involve hard coding a path.
