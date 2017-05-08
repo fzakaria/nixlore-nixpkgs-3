@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "edanaher" <edanaher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixUnstable 1.12pre5344_eba840c8 fails to build
-Date: Mon, 08 May 2017 11:31:22 +0000
-Message-ID: <25607.c299842820@nixpkgs.nixlore.dev>
-In-Reply-To: <25607@nixpkgs.nixlore.dev>
-References: <25607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: enableSSL description: clarify that HTTP is disabled; #25533
+Date: Mon, 08 May 2017 12:30:27 +0000
+Message-ID: <25604.c299853704@nixpkgs.nixlore.dev>
+In-Reply-To: <25604@nixpkgs.nixlore.dev>
+References: <25604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25607#issuecomment-299842820
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25604#issuecomment-299853704
+X-GitHub-Login: edanaher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably because your kernel is too old (< 4.6 I think).
-
-I'm working on a fix for older kernels.
+Thanks @globin for mentioning that!  I like that solution, and if it's already agreed upon, I'm willing to spend some time (hopefully this week) to implement it.  And that certainly makes this change unnecessary, so I'll go ahead and close it.
