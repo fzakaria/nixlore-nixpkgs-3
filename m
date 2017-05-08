@@ -1,15 +1,19 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.nginx: Support both HTTP and HTTPS in a single virtualHost
-Date: Mon, 08 May 2017 10:18:39 +0000
-Message-ID: <25533.c299829255@nixpkgs.nixlore.dev>
-In-Reply-To: <25533@nixpkgs.nixlore.dev>
-References: <25533@nixpkgs.nixlore.dev>
+Subject: Re: tmux (and possibly others): missing man-pages when installed via nix-shell
+Date: Mon, 08 May 2017 11:19:42 +0000
+Message-ID: <25483.c299840673@nixpkgs.nixlore.dev>
+In-Reply-To: <25483@nixpkgs.nixlore.dev>
+References: <25483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25533#issuecomment-299829255
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25483#issuecomment-299840673
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/25604#issuecomment-299822827 for my opinion
+As pointed out by @danbst they're in a separate attribute that you would have to include.
+In a pure environment that would be
+```
+$ nix-shell -p tmux tmux.man man less --pure
+```
