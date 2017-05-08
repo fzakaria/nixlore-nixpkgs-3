@@ -1,37 +1,94 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
-Date: Mon, 08 May 2017 00:37:26 +0000
-Message-ID: <25603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] linux-testing-bcachefs: init at 43e3159
+Date: Mon, 08 May 2017 00:37:27 +0000
+Message-ID: <25603.patch.59de99b6ebac@nixpkgs.nixlore.dev>
+In-Reply-To: <25603@nixpkgs.nixlore.dev>
+References: <25603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603/commits/59de99b6ebac7aaeeaafad0130d470641eb1daa5
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I want to test the bcachefs filesystem and maybe use it when it seams stable. Could be a good alternative to Btrfs/ZFS/ext4 in the near future.
-
-This PR needs https://github.com/NixOS/nixpkgs/pull/25580
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../linux/kernel/linux-testing-bcachefs.nix   | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               | 15 ++++++++--
+ 2 files changed, 41 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25603
-base-commit: 58dc4a85691343a200c1c4495c1bd839b84c2824
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+new file mode 100644
+index 000000000000..e7dcf1c7b153
+--- /dev/null
++++ b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+@@ -0,0 +1,28 @@
++{ stdenv, fetchgit, perl, buildLinux, ... } @ args:
++
++import ./generic.nix (args // rec {
++  version = "4.11-git";
++  modDirVersion = "4.11.0";
++  extraMeta.branch = "master";
++  extraMeta.maintainers = [ stdenv.lib.maintainers.davidak ];
++
++  src = fetchgit {
++    url = "https://evilpiepirate.org/git/bcachefs.git";
++    rev = "43e3159567958ea70c8a95d98fdb6e881153a656";
++    sha256 = "1595l2wabf74q8fb7fk14mz5iv7x7wk9nhjddyd9v3v5nw9krm4v";
++  };
++
++  extraConfig = ''
++    BCACHEFS_FS m
++  '';
++
++  features.iwlwifi = true;
++  features.efiBootStub = true;
++  features.needsCifsUtils = true;
++  features.netfilterRPFilter = true;
++
++  # Should the testing kernels ever be built on Hydra?
++  extraMeta.hydraPlatforms = [];
++
++} // (args.argsOverride or {}))
++
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 919776ebe8fb..32656575b656 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12156,8 +12156,7 @@ with pkgs;
+     ];
+   };
+ 
+-
+-  linux_samus_4_12 = callPackage ../os-specific/linux/kernel/linux-samus-4.12.nix {
++  linux_testing_bcachefs = callPackage ../os-specific/linux/kernel/linux-testing-bcachefs.nix {
+     kernelPatches =
+       [ kernelPatches.bridge_stp_helper
+         kernelPatches.p9_fixes
+@@ -12168,6 +12167,15 @@ with pkgs;
+     ];
+   };
+ 
++  linux_samus_4_12 = callPackage ../os-specific/linux/kernel/linux-samus-4.12.nix {
++      ]
++      ++ lib.optionals ((platform.kernelArch or null) == "mips")
++      [ kernelPatches.mips_fpureg_emu
++        kernelPatches.mips_fpu_sigill
++        kernelPatches.mips_ext3_n32
++      ];
++  };
++
+   linux_samus_latest = linux_samus_4_12;
+ 
+   linux_chromiumos_3_18 = callPackage ../os-specific/linux/kernel/linux-chromiumos-3.18.nix {
+@@ -12344,6 +12352,9 @@ with pkgs;
+       allowImportFromDerivation = true;
+     }));
+ 
++  # Build a kernel with bcachefs module
++  linuxPackages_testing_bcachefs = recurseIntoAttrs (linuxPackagesFor pkgs.linux_testing_bcachefs);
++
+   # Build a kernel for Xen dom0
+   linuxPackages_latest_xen_dom0 = recurseIntoAttrs (linuxPackagesFor (pkgs.linux_latest.override { features.xen_dom0=true; }));
+ 
