@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Mark ghcjs as fixed
-Date: Mon, 08 May 2017 19:57:14 +0000
-Message-ID: <25624.c299973408@nixpkgs.nixlore.dev>
-In-Reply-To: <25624@nixpkgs.nixlore.dev>
-References: <25624@nixpkgs.nixlore.dev>
+Subject: Re: GlusterFS python tools all have import errors
+Date: Mon, 08 May 2017 20:00:56 +0000
+Message-ID: <25620.c299974253@nixpkgs.nixlore.dev>
+In-Reply-To: <25620@nixpkgs.nixlore.dev>
+References: <25620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25624#issuecomment-299973408
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25620#issuecomment-299974253
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dmjio, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Profpatsch, @3noch and @cstrahan to be potential reviewers.
+@FRidh Thanks for the explanations, I'll give that a try.
+
+For my reference, `wrapPythonPrograms` is [defined here](https://github.com/NixOS/nixpkgs/blob/7cbe538e942e2ae753f83225f97c8dc22cbd4817/pkgs/development/interpreters/python/wrap.sh).
