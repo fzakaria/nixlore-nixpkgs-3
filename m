@@ -1,27 +1,23 @@
-From: "league" <league@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-git-prompt: Init at 0.5
-Date: Mon, 08 May 2017 01:12:10 +0000
-Message-ID: <25515.rc115160565@nixpkgs.nixlore.dev>
-In-Reply-To: <25515.rc115135113@nixpkgs.nixlore.dev>
-References: <25515@nixpkgs.nixlore.dev> <25515.rc115135113@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_error:_while_evaluating_the_attribute_=E2=80=98pkgs?= =?utf-8?q?=E2=80=99_of_the_derivation_=E2=80=98all=E2=80=99_(cannot_conve?= =?utf-8?q?rt_a_function_to_JSON)?=
+Date: Mon, 08 May 2017 03:59:46 +0000
+Message-ID: <25510.c299767685@nixpkgs.nixlore.dev>
+In-Reply-To: <25510@nixpkgs.nixlore.dev>
+References: <25510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25515#discussion_r115160565
-X-GitHub-Login: league
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25510#issuecomment-299767685
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/shells/zsh-git-prompt/default.nix b/pkgs/shells/zsh-git-prompt/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +       url = "https://github.com/olivierverdier/zsh-git-prompt.git";
-> +       rev = "0a6c8b610e799040b612db8888945f502a2ddd9d";
-> +       sha256 = "19x1gf1r6l7r6i7vhhsgzcbdlnr648jx8j84nk2zv1b8igh205hw";
-> +     };
-> +     prePatch = ''
-> +        substituteInPlace zshrc.sh                       \
-> +          --replace ':-"python"' ':-"haskell"'           \
-> +          --replace 'python '    '${python}/bin/python ' \
+shouldn't
+`all = with pkgs; buildEnv`
+be
+`all = with pkgs_; buildEnv`
+?
 
-Thanks, incorporated that change into 7c185d4.
+Also, drop the `with import <nixpkgs> {};` because it may confuse things later (https://github.com/NixOS/nix/issues/1361).
+
+Also, but I'm not 100% sure, you may want to pass `pkgs = pkgs_;` to `androidenv`.
