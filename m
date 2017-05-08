@@ -1,50 +1,64 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] org-packages: 2017-05-08
-Date: Mon, 08 May 2017 22:21:15 +0000
-Message-ID: <25628.patch.4e69e4caebf3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] elpa-packages: 2017-05-08
+Date: Mon, 08 May 2017 22:21:16 +0000
+Message-ID: <25628.patch.82a9e75a7100@nixpkgs.nixlore.dev>
 In-Reply-To: <25628@nixpkgs.nixlore.dev>
 References: <25628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25628/commits/4e69e4caebf3669b02eebbb318064e2f6239f204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25628/commits/82a9e75a7100a62f3c3f3ab4e5cc2dfd92b7bfbf
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/org-generated.nix            | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../editors/emacs-modes/elpa-generated.nix     | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/org-generated.nix b/pkgs/applications/editors/emacs-modes/org-generated.nix
-index 0e3d3fea3280..83f5208e81ed 100644
---- a/pkgs/applications/editors/emacs-modes/org-generated.nix
-+++ b/pkgs/applications/editors/emacs-modes/org-generated.nix
-@@ -1,10 +1,10 @@
- { callPackage }: {
-     org = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
-         pname = "org";
--        version = "20170210";
-+        version = "20170502";
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+index ce9efbcca8ca..c69d4c2786fa 100644
+--- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+@@ -54,10 +54,10 @@
+       }) {};
+     adaptive-wrap = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "adaptive-wrap";
+-        version = "0.5";
++        version = "0.5.1";
          src = fetchurl {
--          url = "http://orgmode.org/elpa/org-20170210.tar";
--          sha256 = "1v8adjz3rv429is8m7xx2v8hvc20dxl4hcdhdf2vhcx44bgbvyjb";
-+          url = "http://orgmode.org/elpa/org-20170502.tar";
-+          sha256 = "1y5rdf6740z45v75y17yh3a1ivdk5fjrax3hyr11jydyicczk4h1";
+-          url = "https://elpa.gnu.org/packages/adaptive-wrap-0.5.el";
+-          sha256 = "0frgmp8vrrml4iykm60j4d6cl9rbcivy9yh24q6kd10bcyx59ypy";
++          url = "https://elpa.gnu.org/packages/adaptive-wrap-0.5.1.el";
++          sha256 = "0qi7gjprcpywk2daivnlavwsx53hl5wcqvpxbwinvigg42vxh3ll";
          };
          packageRequires = [];
          meta = {
-@@ -14,10 +14,10 @@
+@@ -737,10 +737,10 @@
        }) {};
-     org-plus-contrib = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
-         pname = "org-plus-contrib";
--        version = "20170210";
-+        version = "20170502";
+     exwm = callPackage ({ elpaBuild, fetchurl, lib, xelb }: elpaBuild {
+         pname = "exwm";
+-        version = "0.13";
++        version = "0.14";
          src = fetchurl {
--          url = "http://orgmode.org/elpa/org-plus-contrib-20170210.tar";
--          sha256 = "1h0lwf1sw7n1df865ip5mp0pdmdi2md6hz6fq53r4zhali041ifx";
-+          url = "http://orgmode.org/elpa/org-plus-contrib-20170502.tar";
-+          sha256 = "06pr3w11zpns66km27ql3w8qlk6bxaxqx3bmaiwrxykhbf74dib0";
+-          url = "https://elpa.gnu.org/packages/exwm-0.13.tar";
+-          sha256 = "0n1wzy6chh024r0yaywjbf7mdsrxs6hrfycv5v0ps0drf6q3zldc";
++          url = "https://elpa.gnu.org/packages/exwm-0.14.tar";
++          sha256 = "14hjjpbasm84p54fxy73fg7g1fdwqkvisdw8dwwgzkflmd647mkx";
+         };
+         packageRequires = [ xelb ];
+         meta = {
+@@ -1663,10 +1663,10 @@
+       }) {};
+     seq = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "seq";
+-        version = "2.19";
++        version = "2.20";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/seq-2.19.tar";
+-          sha256 = "11hb7is6a4h1lscjcfrzh576j0g3m5yjydn16s6x5bxp5gsr6zha";
++          url = "https://elpa.gnu.org/packages/seq-2.20.tar";
++          sha256 = "0vrpx6nnyjb0gsypknzagimlhvcvi5y1rcdkpxyqr42415zr8d0n";
          };
          packageRequires = [];
          meta = {
