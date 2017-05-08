@@ -1,15 +1,15 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tig: 2.2.1 -> 2.2.2
-Date: Mon, 08 May 2017 07:03:09 +0000
-Message-ID: <25596.merged.1494226989@nixpkgs.nixlore.dev>
-In-Reply-To: <25596@nixpkgs.nixlore.dev>
-References: <25596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/hardware/all-firmware: add enableAllUnfreeFirmware
+Date: Mon, 08 May 2017 07:11:28 +0000
+Message-ID: <25567.c299790407@nixpkgs.nixlore.dev>
+In-Reply-To: <25567@nixpkgs.nixlore.dev>
+References: <25567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25596
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25567#issuecomment-299790407
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df97ff2a83eb8df58b2ad72dd7e8ecd1f594173f.
+Reopen because there is a dispute about the fix in https://github.com/NixOS/nixpkgs/commit/cc75ccbf64bf8c874cd884cb5c1534526553ee6c.
