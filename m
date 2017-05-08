@@ -1,36 +1,40 @@
-From: "roastiek" <roastiek@users.noreply.github.com>
+From: =?utf-8?q?Rostislav_Bene=C5=A1?= <r.dee.b.b@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Gdm on nvidia
-Date: Mon, 08 May 2017 19:15:36 +0000
-Message-ID: <25621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/nvidia: populating /dev with nvidia devices at boot
+Date: Mon, 08 May 2017 19:15:37 +0000
+Message-ID: <25621.patch.6a7336ffd7d2@nixpkgs.nixlore.dev>
+In-Reply-To: <25621@nixpkgs.nixlore.dev>
+References: <25621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25621/commits/6a7336ffd7d270e1b7098f9dcc7dba5c44346927
 X-GitHub-Login: roastiek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR should fix #24172 and possibly problems caused by #22470 together with other small tweaks for GDM.
-
-I can only test it on system with a single NVIDIA card so feedback from different setups is welcome.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/video/nvidia.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25621
-base-commit: e2700861fb4b5598695209e631a22a2cd44bb2c9
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 161ed9457af9..45b07dcab185 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -61,11 +61,16 @@ in
+     boot.extraModulePackages = [ nvidia_x11.bin ];
+ 
+     # nvidia-uvm is required by CUDA applications.
+-    boot.kernelModules = [ "nvidia-uvm" ];
++    boot.kernelModules = [ "nvidia-uvm" ] ++
++      lib.optionals config.services.xserver.enable [ "nvidia" "nvidia_modeset" "nvidia_drm" ];
++
+ 
+     # Create /dev/nvidia-uvm when the nvidia-uvm module is loaded.
+     services.udev.extraRules =
+       ''
++        KERNEL=="nvidia", RUN+="${pkgs.stdenv.shell} -c 'mknod -m 666 /dev/nvidiactl c $(grep nvidia-frontend /proc/devices | cut -d \  -f 1) 255'"
++        KERNEL=="nvidia_modeset", RUN+="${pkgs.stdenv.shell} -c 'mknod -m 666 /dev/nvidia-modeset c $(grep nvidia-frontend /proc/devices | cut -d \  -f 1) 254'"
++        KERNEL=="card*", SUBSYSTEM=="drm", DRIVERS=="nvidia", RUN+="${pkgs.stdenv.shell} -c 'mknod -m 666 /dev/nvidia%n c $(grep nvidia-frontend /proc/devices | cut -d \  -f 1) %n'"
+         KERNEL=="nvidia_uvm", RUN+="${pkgs.stdenv.shell} -c 'mknod -m 666 /dev/nvidia-uvm c $(grep nvidia-uvm /proc/devices | cut -d \  -f 1) 0'"
+       '';
+ 
