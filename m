@@ -1,32 +1,62 @@
 From: "davidak" <git@davidak.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] bcachefs: don't fsck, not implemented yet
-Date: Mon, 08 May 2017 00:37:28 +0000
-Message-ID: <25603.patch.3bb7522d5c90@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] add module for bcachefs tasks
+Date: Mon, 08 May 2017 00:37:29 +0000
+Message-ID: <25603.patch.ab8bdfb83b21@nixpkgs.nixlore.dev>
 In-Reply-To: <25603@nixpkgs.nixlore.dev>
 References: <25603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603/commits/3bb7522d5c90c55873529ae701e225f20a15c8a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603/commits/ab8bdfb83b21f80dffe68e40aa3abc7ce0b6a6ea
 X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/system/boot/stage-1-init.sh | 3 +++
- 1 file changed, 3 insertions(+)
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/tasks/filesystems/bcachefs.nix | 24 ++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 nixos/modules/tasks/filesystems/bcachefs.nix
 
-diff --git a/nixos/modules/system/boot/stage-1-init.sh b/nixos/modules/system/boot/stage-1-init.sh
-index 1f4ab3eae07e..b442386914ad 100644
---- a/nixos/modules/system/boot/stage-1-init.sh
-+++ b/nixos/modules/system/boot/stage-1-init.sh
-@@ -221,6 +221,9 @@ checkFS() {
-     # Don't check resilient COWs as they validate the fs structures at mount time
-     if [ "$fsType" = btrfs -o "$fsType" = zfs ]; then return 0; fi
- 
-+    # Skip fsck for bcachefs - not implemented yet.
-+    if [ "$fsType" = bcachefs ]; then return 0; fi
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 285c59572d55..016d9f270fa7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -680,6 +680,7 @@
+   ./tasks/cpu-freq.nix
+   ./tasks/encrypted-devices.nix
+   ./tasks/filesystems.nix
++  ./tasks/filesystems/bcachefs.nix
+   ./tasks/filesystems/btrfs.nix
+   ./tasks/filesystems/cifs.nix
+   ./tasks/filesystems/exfat.nix
+diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+new file mode 100644
+index 000000000000..d5058d8fe5a4
+--- /dev/null
++++ b/nixos/modules/tasks/filesystems/bcachefs.nix
+@@ -0,0 +1,24 @@
++{ config, lib, pkgs, ... }:
 +
-     # Skip fsck for inherently readonly filesystems.
-     if [ "$fsType" = squashfs ]; then return 0; fi
- 
++with lib;
++
++let
++
++  inInitrd = any (fs: fs == "bcachefs") config.boot.initrd.supportedFilesystems;
++
++in
++
++{
++  config = mkIf (any (fs: fs == "bcachefs") config.boot.supportedFilesystems) {
++
++    system.fsPackages = [ pkgs.bcachefs-tools ];
++
++    boot.initrd.availableKernelModules = mkIf inInitrd [ "bcachefs" ];
++
++    boot.initrd.extraUtilsCommands = mkIf inInitrd
++      ''
++        copy_bin_and_libs ${pkgs.bcachefs-tools}/bin/fsck.bcachefs
++      '';
++
++  };
++}
