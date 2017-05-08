@@ -1,78 +1,37 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZFS Event Daemon Service Not Working - error (Reason: Invalid argument)
-Date: Mon, 08 May 2017 00:36:36 +0000
-Message-ID: <25566.c299747396@nixpkgs.nixlore.dev>
-In-Reply-To: <25566@nixpkgs.nixlore.dev>
-References: <25566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
+Date: Mon, 08 May 2017 00:37:26 +0000
+Message-ID: <25603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25566#issuecomment-299747396
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I'm doing something incorrectly but it's not working properly for me. On other systems I have always simply set: 
+###### Motivation for this change
 
-```
-ZED_EMAIL_ADDR="root"
-ZED_EMAIL_PROG="mail"
-ZED_NOTIFY_VERBOSE=1 
-```
+I want to test the bcachefs filesystem and maybe use it when it seams stable. Could be a good alternative to Btrfs/ZFS/ext4 in the near future.
 
-And it is sent me messages upon starting scrubs and other events. 
+This PR needs https://github.com/NixOS/nixpkgs/pull/25580
 
-On Nix I set: 
+###### Things done
 
-```
-ZED_EMAIL_ADDR="root"
-ZED_EMAIL_PROG="sendmail"
-ZED_NOTIFY_VERBOSE=1 
-```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-But it doesn't send me messages upon events such as a scrub. 
+---
 
-```
-zpool events
-May  7 2017 16:48:02.706130440 ereport.fs.zfs.scrub.start
-May  7 2017 17:00:08.159127822 ereport.fs.zfs.scrub.finish
-```
-
-I tried enabling it to start on boot 
-
-```
-systemd.services.zfs-zed.enable = true;
-```
-
-But it didn't seem to start. 
-
-```
-systemctl status zfs-zed
-● zfs-zed.service - ZFS Event Daemon (zed)
-   Loaded: loaded (/nix/store/dc1vn4p548bzxvvj9i6vsrir7bzlyjl7-zfs-user-0.6.5.9/etc/systemd/system/zfs-zed.
-  Drop-In: /nix/store/09sfinlavxvrgky7dr6gjj3c4vvp3cki-system-units/zfs-zed.service.d
-           └─overrides.conf
-   Active: inactive (dead)
-     Docs: man:zed(8) 
-```
-
-I had to explicitly start the service. 
-
-```
-systemctl start zfs-zed
-systemctl status zfs-zed
-● zfs-zed.service - ZFS Event Daemon (zed)
-   Loaded: loaded (/nix/store/dc1vn4p548bzxvvj9i6vsrir7bzlyjl7-zfs-user-0.6.5.9/etc/systemd/system/zfs-zed.
-  Drop-In: /nix/store/09sfinlavxvrgky7dr6gjj3c4vvp3cki-system-units/zfs-zed.service.d
-           └─overrides.conf
-   Active: active (running) since Sun 2017-05-07 16:45:00 PDT; 3min 11s ago
-     Docs: man:zed(8)
- Main PID: 5852 (zed)
-    Tasks: 1 (limit: 4915)
-   CGroup: /system.slice/zfs-zed.service
-           └─5852 /nix/store/dc1vn4p548bzxvvj9i6vsrir7bzlyjl7-zfs-user-0.6.5.9/sbin/zed -F 
-```
-
-Then after starting a scrub I don't get any messages. 
-
-I have a MTA set up and can send email.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25603
+base-commit: 58dc4a85691343a200c1c4495c1bd839b84c2824
