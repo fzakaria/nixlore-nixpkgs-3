@@ -1,15 +1,18 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] remove myself from maintainers/enpass
-Date: Mon, 08 May 2017 21:07:22 +0000
-Message-ID: <25625.c299991167@nixpkgs.nixlore.dev>
-In-Reply-To: <25625@nixpkgs.nixlore.dev>
-References: <25625@nixpkgs.nixlore.dev>
+Subject: Linker limit workaround on Darwin causes buildEnv environments to conflict
+Date: Mon, 08 May 2017 21:17:26 +0000
+Message-ID: <25627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25625#issuecomment-299991167
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25627
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry to hear that, Ronny -- may I ask why you stopped using NixOS?
+In commit 7131e06214560625cc85b89d93df3764d223a6e6, a workaround was introduced to link all Haskell dylibs from a `lib/links` directory. However, this directory is installed into any environment that builds a Haskell executable, causing environments made with `buildEnv` to conflict in those files.
+
+Since I have many such environments in my configuration, this change forces me to maintain a set of priorities.  It would be better if the links directory was somehow made local to the buildEnv.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25627
