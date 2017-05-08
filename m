@@ -1,27 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: update script for packages
-Date: Mon, 08 May 2017 07:12:48 +0000
-Message-ID: <25583.rc115185539@nixpkgs.nixlore.dev>
-In-Reply-To: <25583.rc115153051@nixpkgs.nixlore.dev>
-References: <25583@nixpkgs.nixlore.dev> <25583.rc115153051@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] staccato: init at 0.1.6
+Date: Mon, 08 May 2017 07:13:05 +0000
+Message-ID: <25608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#discussion_r115185539
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25608
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
-> @@ -0,0 +1,221 @@
-> [...]
-> +    # Collect meta data
-> +    license = str(_extract_license(json))
-> +    license = license if license != "UNKNOWN" else None
-> +    summary = str(json['info'].get('summary')).strip('.')
-> +    summary = summary if summary != "UNKNOWN" else None
-> +    #description = str(json['info'].get('description'))
-> +    #description = description if description != "UNKNOWN" else None
-> +    homepage = json['info'].get('home_page')
+Add the package `staccato`, "a command line program that lets you
+compute statistics from values from a file or standard input".
 
-Its not a mandatory field, that's why I use `.get`. Note that this piece isn't used currently.
+I have tested this change per nixpkgs manual section 13.1 ("Making
+patches").
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25608
+base-commit: df97ff2a83eb8df58b2ad72dd7e8ecd1f594173f
