@@ -1,19 +1,43 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GlusterFS python tools all have import errors
-Date: Mon, 08 May 2017 19:54:06 +0000
-Message-ID: <25620.c299972669@nixpkgs.nixlore.dev>
-In-Reply-To: <25620@nixpkgs.nixlore.dev>
-References: <25620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Mark ghcjs as fixed
+Date: Mon, 08 May 2017 19:57:12 +0000
+Message-ID: <25624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25620#issuecomment-299972669
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25624
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2 `buildPythonpackage` and `buildPythonApplication` are for building Python packages, typically `setuptools` packages. They build from source/sdist a wheel which is then installed.
+###### Motivation for this change
+`GHCJS` seems to be already be fixed, but not marked as unbroken. I plan on playing with it, so would like to be notified of further broken notifications (hence why I've added myself to the maintainers list)
 
-They use the shell function `wrapPythonPrograms` that patches Python scripts to set their name (which is incorrect when Python scripts are wrapped because Python doesn't respect `exec -a`) and hardcodes their Python dependencies (using `site`) . The `wrapPythonPrograms` function is defined in the `wrapPython` package. 
+cc @cstrahan @jwiegley
 
-In this case you only have scripts that need a Python interpreter that can find the modules provided by this package. Then its most straightforward, and least error prone, to use `wrapProgram`. We use `set PYTHONPATH` instead of `--prefix PYTHONPATH` because otherwise programs may break because of a leaking `PYTHONPATH`.
+Original error: http://hydra.nixos.org/build/45110274
+```
+λ nixos ~ → nix-build '<nixpkgs>' -A haskell.compiler.ghcjs 
+/nix/store/gp9zkvzs36kbzfrziqka82a2iik8cw0y-ghcjs-0.2.0
+```
+This was built off a hash close to master. The original error seems to be related to a broken test dependency of a boot library.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25624
+base-commit: f80d78976409214ad54aa6282a7aa89aa094190c
