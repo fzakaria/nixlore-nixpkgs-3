@@ -1,15 +1,15 @@
-From: "javgh" <javgh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Simple go program from the upstream repository fails to compile
-Date: Mon, 08 May 2017 21:04:38 +0000
-Message-ID: <25599.c299990503@nixpkgs.nixlore.dev>
-In-Reply-To: <25599@nixpkgs.nixlore.dev>
-References: <25599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cadvisor: fix supported platforms
+Date: Mon, 08 May 2017 21:06:30 +0000
+Message-ID: <25597.merged.1494277590@nixpkgs.nixlore.dev>
+In-Reply-To: <25597@nixpkgs.nixlore.dev>
+References: <25597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25599#issuecomment-299990503
-X-GitHub-Login: javgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25597
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up issue regarding ``buildGoPackage``: https://github.com/NixOS/nixpkgs/issues/25626
+Merged into master as e9b6c41ee850690c084aaadbc4cce0de038fc54b.
