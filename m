@@ -1,18 +1,17 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "antonxy" <antonxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Symlink available commands to bin
-Date: Mon, 08 May 2017 20:32:30 +0000
-Message-ID: <25322.c299982283@nixpkgs.nixlore.dev>
-In-Reply-To: <25322@nixpkgs.nixlore.dev>
-References: <25322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightworks: init at 14.0.0
+Date: Mon, 08 May 2017 21:10:52 +0000
+Message-ID: <25552.c299992036@nixpkgs.nixlore.dev>
+In-Reply-To: <25552@nixpkgs.nixlore.dev>
+References: <25552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25322#issuecomment-299982283
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25552#issuecomment-299992036
+X-GitHub-Login: antonxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So my scrips should say:
-#!/user/bin/env $bin/bash instead ???
-or just #!/usr/bin/env $bin
-no matter if its bash or php or perl or python etc?
+Thanks, I updated that.
+The `--set-rpath` option did not seem to work, the program did not find the libraries in the `$out/lib/lightworks` folder.
+But I noticed that the `spawn` binary is not used anyway, so I removed it (it spawns `ntcardvt` and displays a loading bar, but the `lightworks` script in `bin` calls `ntcardvt` directly).
