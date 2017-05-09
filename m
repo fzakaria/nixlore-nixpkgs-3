@@ -1,15 +1,15 @@
-From: "3noch" <3noch@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: compiling with ghcjsHEAD produces huge amount of files.
-Date: Tue, 09 May 2017 14:45:06 +0000
-Message-ID: <25595.c300187740@nixpkgs.nixlore.dev>
-In-Reply-To: <25595@nixpkgs.nixlore.dev>
-References: <25595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use consistent package naming for HEAD.nix files
+Date: Tue, 09 May 2017 14:47:17 +0000
+Message-ID: <25631.c300188482@nixpkgs.nixlore.dev>
+In-Reply-To: <25631@nixpkgs.nixlore.dev>
+References: <25631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25595#issuecomment-300187740
-X-GitHub-Login: 3noch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25631#issuecomment-300188482
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan Thoughts?
+@rht the reason to this is because nix won't handle non numbers as a version. So `foo-ars213h` and `foo-1233.33` are different pkgs for it.
