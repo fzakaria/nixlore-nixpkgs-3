@@ -1,27 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Python: update script for packages
-Date: Tue, 09 May 2017 20:01:05 +0000
-Message-ID: <25583.rc115587977@nixpkgs.nixlore.dev>
-In-Reply-To: <25583.rc115584431@nixpkgs.nixlore.dev>
-References: <25583@nixpkgs.nixlore.dev> <25583.rc115584431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.2.13.0 -> 3.2.15.0
+Date: Tue, 09 May 2017 20:28:37 +0000
+Message-ID: <25656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#discussion_r115587977
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25656
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
-> @@ -0,0 +1,221 @@
-> [...]
-> +    if not new_sha256:
-> +        logging.warning("Path has no valid file available: {}".format(path))
-> +        return False
-> +
-> +    if new_version != version:
-> +
-> +        text = _replace_value('version', new_version, text)
-> +        text = _replace_value('sha256', new_sha256, text)
+###### Motivation for this change
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.14.0
+https://github.com/MediaBrowser/Emby/releases/tag/3.2.15.0
 
-I wasn't aware of it, and it looks like a good building block. It seems to require the `meta.position` attribute that the common-updater requires. For the use case here I think the regex in combination with a target file/folder is simpler.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25656
+base-commit: e69758567559e3dea4577921364328b6f98e4ed3
