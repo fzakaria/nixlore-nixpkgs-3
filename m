@@ -1,39 +1,26 @@
-From: "romildo" <malaquias@gmail.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phwmon: 2016-03-13 -> 2017-04-10
-Date: Tue, 09 May 2017 18:52:26 +0000
-Message-ID: <25652.patch.c04eed21d4c7@nixpkgs.nixlore.dev>
-In-Reply-To: <25652@nixpkgs.nixlore.dev>
-References: <25652@nixpkgs.nixlore.dev>
+Subject: NixOS on ARM documentation
+Date: Tue, 09 May 2017 19:02:12 +0000
+Message-ID: <25653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25652/commits/c04eed21d4c7d04f2c20f6e354c11fd0262b22b9
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25653
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/phwmon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Now that the wiki has been shut down, there is no official or semi-official source for NixOS on ARM documentation. Previously, the wiki was the best (only?) source:
 
-diff --git a/pkgs/applications/misc/phwmon/default.nix b/pkgs/applications/misc/phwmon/default.nix
-index e5dd22bfbb1f..0cee74522ab2 100644
---- a/pkgs/applications/misc/phwmon/default.nix
-+++ b/pkgs/applications/misc/phwmon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "phwmon-${version}";
--  version = "2016-03-13";
-+  version = "2017-04-10";
- 
-   src = fetchFromGitLab {
-     owner = "o9000";
-     repo = "phwmon";
--    rev = "90247ceaff915ad1040352c5cc9195e4153472d4";
--    sha256 = "1gkjfmd8rai7bl1j7jz9drmzlw72n7mczl0akv39ya4l6k8plzvv";
-+    rev = "b162e53dccc4adf8f11f49408d05fd85d9c6c909";
-+    sha256 = "1hqmsq66y8bqkpvszw84jyk8haxq3cjnz105hlkmp7786vfmkisq";
-   };
- 
-   nativeBuildInputs = [ pythonPackages.wrapPython ];
+https://nixos.org/wiki/NixOS_on_ARM
+
+The best we have for now is archive.org, though the last capture was Sept 11 2016, so I'm not sure if anything changed between then and the shutdown time:
+
+https://web.archive.org/web/20160911022116/https://nixos.org/wiki/NixOS_on_ARM
+
+Anyway, now that the wiki is gone, this critical information should be added to the NixOS manual as soon as it's feasible. In the meantime, since support for the platform is still somewhat experimental (esp. for `aarch64`), perhaps we can use GitHub Issues as a documentation dump.
+
+/cc @dezgeg
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25653
