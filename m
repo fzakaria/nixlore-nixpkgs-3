@@ -1,52 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phwmon: 2016-03-13 -> 2017-04-10
-Date: Tue, 09 May 2017 18:52:25 +0000
-Message-ID: <25652@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phwmon: 2016-03-13 -> 2017-04-10
+Date: Tue, 09 May 2017 18:52:26 +0000
+Message-ID: <25652.patch.c04eed21d4c7@nixpkgs.nixlore.dev>
+In-Reply-To: <25652@nixpkgs.nixlore.dev>
+References: <25652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25652
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25652/commits/c04eed21d4c7d04f2c20f6e354c11fd0262b22b9
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to current snapshot.
-
-[Commit history:](https://gitlab.com/o9000/phwmon/commits/master)
-
-- 10 Apr, 2017 3 commits
-
-    Hide swap icon when there is no swap available
-    Consistent indentation
-    Merge branch 'master' into 'master'
-
-- 09 Apr, 2017 7 commits
-
-    Change default swap fg color 
-    Fix fg colors usage info
-    Add option to (try and) invert icon ordering
-    [tooltip] Add option to display RAM/Swap usage in percents
-    Allow specifying refresh interval
-    Add ability to launch system monitor on left click
-    Add swap usage
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/25652
-base-commit: 779ae064674aa9645bcefaacbc83f942e2ef759f
+ pkgs/applications/misc/phwmon/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/phwmon/default.nix b/pkgs/applications/misc/phwmon/default.nix
+index e5dd22bfbb1f..0cee74522ab2 100644
+--- a/pkgs/applications/misc/phwmon/default.nix
++++ b/pkgs/applications/misc/phwmon/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "phwmon-${version}";
+-  version = "2016-03-13";
++  version = "2017-04-10";
+ 
+   src = fetchFromGitLab {
+     owner = "o9000";
+     repo = "phwmon";
+-    rev = "90247ceaff915ad1040352c5cc9195e4153472d4";
+-    sha256 = "1gkjfmd8rai7bl1j7jz9drmzlw72n7mczl0akv39ya4l6k8plzvv";
++    rev = "b162e53dccc4adf8f11f49408d05fd85d9c6c909";
++    sha256 = "1hqmsq66y8bqkpvszw84jyk8haxq3cjnz105hlkmp7786vfmkisq";
+   };
+ 
+   nativeBuildInputs = [ pythonPackages.wrapPython ];
