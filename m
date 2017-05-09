@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go: 1.8 -> 1.8.1
-Date: Tue, 09 May 2017 16:44:14 +0000
-Message-ID: <25568.merged.1494348254@nixpkgs.nixlore.dev>
-In-Reply-To: <25568@nixpkgs.nixlore.dev>
-References: <25568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hardware: add enableRedistributalFirmware
+Date: Tue, 09 May 2017 16:47:04 +0000
+Message-ID: <25636.c300227737@nixpkgs.nixlore.dev>
+In-Reply-To: <25636@nixpkgs.nixlore.dev>
+References: <25636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25568
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25636#issuecomment-300227737
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d6d47edd10ad32d1feb5ee1c7e2d78d68098e99.
+Minor gripe: Spelling
+
+I think you meant Redistributable not Redistributal (which AFAICT is not a word)
