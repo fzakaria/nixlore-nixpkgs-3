@@ -1,15 +1,15 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/stdenv: how to mkDerivation with no srcs
-Date: Thu, 04 May 2017 19:43:44 +0000
-Message-ID: <23971.closed.1493927024@nixpkgs.nixlore.dev>
-In-Reply-To: <23971@nixpkgs.nixlore.dev>
-References: <23971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Jupyter
+Date: Tue, 09 May 2017 12:21:23 +0000
+Message-ID: <23885.c300146183@nixpkgs.nixlore.dev>
+In-Reply-To: <23885@nixpkgs.nixlore.dev>
+References: <23885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23971
-X-GitHub-Login: chris-martin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23885#issuecomment-300146183
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[Discussion regarding configparser](https://bitbucket.org/ambv/configparser/issues/17/importerror-when-used-with-other-backports)
