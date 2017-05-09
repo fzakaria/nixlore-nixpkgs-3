@@ -1,43 +1,39 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Obnoxious vagrant warnings on darwin
-Date: Tue, 09 May 2017 11:37:45 +0000
-Message-ID: <25640@nixpkgs.nixlore.dev>
+Subject: Re: Go compiler is built using clang, but buildGoPackage function then uses gcc, which can clash
+Date: Tue, 09 May 2017 11:52:43 +0000
+Message-ID: <25626.c300140442@nixpkgs.nixlore.dev>
+In-Reply-To: <25626@nixpkgs.nixlore.dev>
+References: <25626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25640
-X-GitHub-Login: nixy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25626#issuecomment-300140442
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Whenever you call vagrant on darwin it produces some warnings regarding some gems that it appears to be using. It appears to work fine, but this is fairly obnoxious and makes it unpleasant to parse the output.
-
-This is mostly a cosmetic/UX experience as such output is a little alarming. I wish I knew more about Ruby so I could fix it meself, but I figured making an issue for this was appropriate.
-
-### Steps to reproduce
-On darwin:
-
-    nix-shell -p vagrant
-    vagrant
-
-You will see the following
+> Can you successfully compile this file: https://raw.githubusercontent.com/golang/go/master/misc/cgo/errors/issue14669.go ?
 
 ```
-Ignoring ffi-1.9.14 because its extensions are not built.  Try: gem pristine ffi --version 1.9.14
-Ignoring nokogiri-1.6.7.1 because its extensions are not built.  Try: gem pristine nokogiri --version 1.6.7.1
-Ignoring unf_ext-0.0.7.2 because its extensions are not built.  Try: gem pristine unf_ext --version 0.0.7.2
-Ignoring wdm-0.1.1 because its extensions are not built.  Try: gem pristine wdm --version 0.1.1
-...
+# command-line-arguments
+cgo-dwarf-inference:2:8: error: enumerator value for '__cgo_enum__0' is not an integer constant
+cgo-dwarf-inference:5:8: error: enumerator value for '__cgo_enum__2' is not an integer constant
+cgo-dwarf-inference:8:2: error: initializer element is not constant
+cgo-dwarf-inference:8:2: note: (near initialization for '__cgodebug_data[0]')
+cgo-dwarf-inference:10:2: error: initializer element is not constant
+cgo-dwarf-inference:10:2: note: (near initialization for '__cgodebug_data[2]')
 ```
 
+Further check,
+```
+ldd `which go`
+	linux-vdso.so.1 (0x00007fffb1770000)
+	libpthread.so.0 => /nix/store/63gvnrj4z154kpyjpskl6s0hwmyx9x0w-glibc-2.25/lib/libpthread.so.0 (0x00007f236c314000)
+	libc.so.6 => /nix/store/63gvnrj4z154kpyjpskl6s0hwmyx9x0w-glibc-2.25/lib/libc.so.6 (0x00007f236bf75000)
+	/nix/store/63gvnrj4z154kpyjpskl6s0hwmyx9x0w-glibc-2.25/lib/ld-linux-x86-64.so.2 (0x00007f236c532000)
+```
+proves that go is compiled with gcc by default on NixOS.
 
-## Technical details
+Running `nix-shell -p go clang` wouldn't do since I have `go` installed deterministically from configuration.nix. I had also uncommented `go` from configuration.nix and rerun `nix-shell -p go clang`, to no avail.
 
-* System: darwin
-* Nix version: 1.11.9
-* Nixpkgs version: 17.09pre107131.c882b967c1
-* Sandboxing enabled: No
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25640
+note: here is an alternative path for gcc for now (that you had figured out the clang one but I can't reproduce), I have `geth` running just fine after a `make` from the source dir.
