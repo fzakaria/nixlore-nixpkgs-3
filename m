@@ -1,41 +1,33 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "Eric Litak" <elitak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildRebar3 and buildMix depend less on hex registry
-Date: Tue, 09 May 2017 19:28:07 +0000
-Message-ID: <25655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMix: properly ignore deps
+Date: Tue, 09 May 2017 19:28:08 +0000
+Message-ID: <25655.patch.a6e35f24547c@nixpkgs.nixlore.dev>
+In-Reply-To: <25655@nixpkgs.nixlore.dev>
+References: <25655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25655/commits/a6e35f24547c018a3049a465dd0ee83719689371
 X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I was trying to build one of my own projects using packages newer than those in the hex registry and found it was impossible because both Mix and rebar3 were trying to pull in the updated registry after failing to find the requested versions.
-
-Mix has a new environment flag that fixes the behavior, so that change was easy.
-
-Rebar3, on the other hand, still insists on updating the registry even when the built dependencies are present in `./_build/default/lib`. The best solution I could come up with short of fixing this in upstream (https://github.com/erlang/rebar3/issues/958) was to change the rebar3 bootstrap to have it generate all of what was symlinked said directory to `./_checkouts` instead, sans `src` subdirs, since rebar3 will try to recompile the source (always, because the derivations lack `.rebar3/erlcinfo` metadata) into a RO store directory.
-
-My changes to the rebar3 bootstrapping could use review and probably more testing, but as it stands, `./pkgs/development/beam-modules/hex-packages.nix` is plenty broken. Does anyone know where is the script that generated this package listing? I need to make a fix there so that packages that depend on broken, elided packages are also elided. It could use a refresh, too.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/beam-modules/build-mix.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25655
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/development/beam-modules/build-mix.nix b/pkgs/development/beam-modules/build-mix.nix
+index 9e160acf2d40..abe3c9e5122f 100644
+--- a/pkgs/development/beam-modules/build-mix.nix
++++ b/pkgs/development/beam-modules/build-mix.nix
+@@ -61,8 +61,9 @@ let
+         export HEX_OFFLINE=1
+         export HEX_HOME=`pwd`
+         export MIX_ENV=prod
++        export MIX_NO_DEPS=1
+ 
+-        MIX_ENV=prod mix compile ${debugInfoFlag} --no-deps-check
++        mix compile ${debugInfoFlag}
+ 
+         runHook postBuild
+     ''
