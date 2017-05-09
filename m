@@ -1,27 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Tue, 09 May 2017 21:54:00 +0000
-Message-ID: <25610.rc115612036@nixpkgs.nixlore.dev>
-In-Reply-To: <25610.patch.90c0f767630a@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev> <25610.patch.90c0f767630a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncmpcpp: 0.7.5 -> 0.7.7
+Date: Tue, 09 May 2017 21:58:27 +0000
+Message-ID: <25659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#discussion_r115612036
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25659
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/kbfs.nix b/nixos/modules/services/network-filesystems/kbfs.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      preStart = ''
-> +      ${optionalString cfg.createMountPoint
-> +      "test -d ${cfg.mountPoint} || mkdir -p ${cfg.mountPoint}"
-> +      }'';
-> +      postStop = "fusermount -u ${cfg.mountPoint}";
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/kbfsfuse ${toString cfg.extraFlags} ${cfg.mountPoint}";
-> +        RestartSec = 3;
+###### Things done
 
-What is the purpose of three seconds? Defaults to 100ms.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25659
+base-commit: 9c90ff7e7df9ceadc7335bb43cc67ba92e171d53
