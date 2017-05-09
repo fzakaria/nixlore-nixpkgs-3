@@ -1,19 +1,18 @@
-From: "javgh" <javgh@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Go compiler is built using clang, but buildGoPackage function then uses gcc, which can clash
-Date: Tue, 09 May 2017 09:26:00 +0000
-Message-ID: <25626.c300110128@nixpkgs.nixlore.dev>
-In-Reply-To: <25626@nixpkgs.nixlore.dev>
-References: <25626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kbfs service: init
+Date: Tue, 09 May 2017 09:35:53 +0000
+Message-ID: <25610.c300112935@nixpkgs.nixlore.dev>
+In-Reply-To: <25610@nixpkgs.nixlore.dev>
+References: <25610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25626#issuecomment-300110128
-X-GitHub-Login: javgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#issuecomment-300112935
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right, I'm not sure what made me think that clang is used, I jumped to some conclusions. Sorry for the misleading title, I'm just very confused now.
-
-Can you successfully compile this file: https://raw.githubusercontent.com/golang/go/master/misc/cgo/errors/issue14669.go ?
-
-When I do this within ``nixshell -p go gcc`` it fails, but when I use ``nixshell -p go clang`` it works. I guess that made me think that clang is the matching compiler. But why doesn't it work with the matching gcc compiler but does in fact work with, clang, a different compiler than used at build time?
+Have you actually tried this? I was trying some time ago to get this running (you also need a ```keybase service``` service by the way) but I was unable to launch kbfs in a systemd user service due to mounts not working: 
+```
+May 09 17:31:56 mildred kbfsfuse[13251]: 2017/05/09 17:31:56 mount helper error: fusermount: mount failed: Operation not permitted
+```
