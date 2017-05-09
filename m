@@ -1,15 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver.xautolock: add module
-Date: Tue, 09 May 2017 13:00:56 +0000
-Message-ID: <25578.c300155090@nixpkgs.nixlore.dev>
-In-Reply-To: <25578@nixpkgs.nixlore.dev>
-References: <25578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: correct path for systemd units
+Date: Tue, 09 May 2017 13:01:51 +0000
+Message-ID: <25643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25578#issuecomment-300155090
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25643
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 done. `xlock` is now the default value.
+The systemd files included with syncthing are "library" and not
+"configuration" units, so they should be placed in lib/systemd
+rather than etc/systemd, so that they can be customised by creating
+unit files in etc/. This also corresponds to how syncthing's own
+build script installs them.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25643
+base-commit: 8584a169220a91791158c49e0021ca330092c712
