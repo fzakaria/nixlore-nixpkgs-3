@@ -1,23 +1,41 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-cobol: init at 2.0rc-2
-Date: Tue, 09 May 2017 06:25:16 +0000
-Message-ID: <25634.c300072749@nixpkgs.nixlore.dev>
-In-Reply-To: <25634@nixpkgs.nixlore.dev>
-References: <25634@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hardware: add enableRedistributalFirmware
+Date: Tue, 09 May 2017 06:25:38 +0000
+Message-ID: <25636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25634#issuecomment-300072749
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25636
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```trying http://downloads.sourceforge.net/projects/open-cobol/files/gnu-cobol/2.0/gnu-cobol-2.0_rc-2.tar.gz
+###### Motivation for this change
 
-unpacking source archive /run/user/1000/nix-build-gnu-cobol-2.0_rc-2.tar.gz.drv-0/gnu-cobol-2.0_rc-2.tar.gz
+Due the recent inclusion of broadcom-bt-firmware in enableAllFirmware,
+it was required to set `nixpkgs.config.allowUnfree` to obtain the full
+list. To make this dependency more explicit an assertion is added and an
+alternative option `enableRedistributalFirmware` is provided to only
+obtain firmware with an license allowing redistribution.
 
-gzip: stdin: not in gzip format
+see https://github.com/NixOS/nixpkgs/pull/25567 for previous discussion.
 
-tar: Child returned status 1
+###### Things done
 
-tar: Error is not recoverable: exiting now```
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25636
+base-commit: 80fc0a6f99da6ed20d23f5f5ba0167de9145c918
