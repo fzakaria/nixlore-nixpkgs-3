@@ -1,16 +1,31 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: The option `services.gnome3.gnome-disks' defined in `/etc/nixos/configuration.nix' does not exist.
-Date: Tue, 09 May 2017 09:10:07 +0000
-Message-ID: <25606.c300106434@nixpkgs.nixlore.dev>
-In-Reply-To: <25606@nixpkgs.nixlore.dev>
-References: <25606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: update script for packages
+Date: Tue, 09 May 2017 09:15:27 +0000
+Message-ID: <25583.rc115442673@nixpkgs.nixlore.dev>
+In-Reply-To: <25583.rc115153152@nixpkgs.nixlore.dev>
+References: <25583@nixpkgs.nixlore.dev> <25583.rc115153152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25606#issuecomment-300106434
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#discussion_r115442673
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks to have been added only 3 days ago whereas c5badb123a is 6 days old and doesn't include that commit (am assuming your NixOS installation is based on c5badb123a).
-Seems you might be on unstable channel so you would need to wait for it to update, you can check its status at http://howoldis.herokuapp.com/
+> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
+> @@ -0,0 +1,221 @@
+> [...]
+> +        return False
+> +
+> +    if not path.endswith(".nix"):
+> +        logging.warning("Path does not end with `.nix`, skipping: {}".format(path))
+> +        return False
+> +
+> +    with open(path, 'r') as f:
+> +        text = f.read()
+
+If you want to avoid such situations, I would prefer that the matching regex looks more like:
+
+```python
+'^\s*{}\s+=\s+"(.*)";'.format(attribute)
+```
