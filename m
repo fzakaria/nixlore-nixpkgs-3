@@ -1,23 +1,45 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use consistent package naming for HEAD.nix files
-Date: Tue, 09 May 2017 16:02:08 +0000
-Message-ID: <25631.rc115529775@nixpkgs.nixlore.dev>
-In-Reply-To: <25631.rc115514205@nixpkgs.nixlore.dev>
-References: <25631@nixpkgs.nixlore.dev> <25631.rc115514205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Make zshrc more predictable
+Date: Tue, 09 May 2017 16:12:20 +0000
+Message-ID: <25648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25631#discussion_r115529775
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -12,7 +12,7 @@ let
->  
->    commonBuildInputs = [ ghc perl autoconf automake happy alex python3 ];
->  
-> -  version = "8.1.20170106";
-> +  version = "2017-01-06";
+Make zshrc more predictable by modifying the initialization scripts.
 
-Please feel free to suggest better version numbers for the ghc and ghcjs expressions in a new PR. Then we can discuss that choice and reach a consensus. Meanwhile, I reverted your changes in a1b6c5f5d6f22088dc017552c94d133128059ad8.
+###### Motivation for this change
+
+Originally, `programs.zsh` sets default values for some initialization scripts.
+Nix resolves the case of multiple values by concatenating them all.
+It is however impossible to predict where the default script will be inserted; but we never want the default value to override the user-specified ones.
+
+I encountered the problem when trying to augment nix-shell with zsh-specific hooks. As the hooks were inserted at unpredictable points in the scripts, it would sometimes fail.
+
+###### Things done
+
+Now, it doesn't set default values; almost everything is hardcoded at the beginning of the initialization file. Apart from predictability, it doesn't change anything.
+
+Note that the point at which the `promptInit` script is evaluated has changed. For reasons I didn't investigate it seems to want to be evaluated last.
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25648
+base-commit: 968e0b2bafd724e6cfeff1584bcf99d1d2941d66
