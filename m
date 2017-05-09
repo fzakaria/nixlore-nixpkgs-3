@@ -1,75 +1,51 @@
-From: "Linus Heckemann" <git@sphalerite.org>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: correct path for systemd units
-Date: Tue, 09 May 2017 13:01:52 +0000
-Message-ID: <25643.patch.adf76dbc54c1@nixpkgs.nixlore.dev>
-In-Reply-To: <25643@nixpkgs.nixlore.dev>
-References: <25643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] flashplayer: 25.0.0.148 -> 25.0.0.171
+Date: Tue, 09 May 2017 13:09:47 +0000
+Message-ID: <25644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25643/commits/adf76dbc54c12ceda32cd19ab3b408d59ad70902
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25644
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The systemd files included with syncthing are "library" and not
-"configuration" units, so they should be placed in lib/systemd
-rather than etc/systemd, so that they can be customised by creating
-unit files in etc/. This also corresponds to how syncthing's own
-build script installs them.
----
- pkgs/applications/networking/syncthing/default.nix | 8 ++++----
- pkgs/applications/networking/syncthing/inotify.nix | 6 +++---
- 2 files changed, 7 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/syncthing/default.nix b/pkgs/applications/networking/syncthing/default.nix
-index f90e30c61bbc..5462c8bacdde 100644
---- a/pkgs/applications/networking/syncthing/default.nix
-+++ b/pkgs/applications/networking/syncthing/default.nix
-@@ -25,20 +25,20 @@ stdenv.mkDerivation rec {
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/etc/systemd/{system,user}
-+    mkdir -p $out/bin $out/lib/systemd/{system,user}
- 
-     cp bin/* $out/bin
-   '' + lib.optionalString (stdenv.isLinux) ''
-     substitute etc/linux-systemd/system/syncthing-resume.service \
--               $out/etc/systemd/system/syncthing-resume.service \
-+               $out/lib/systemd/system/syncthing-resume.service \
-                --replace /usr/bin/pkill ${pkgs.procps}/bin/pkill
- 
-     substitute etc/linux-systemd/system/syncthing@.service \
--               $out/etc/systemd/system/syncthing@.service \
-+               $out/lib/systemd/system/syncthing@.service \
-                --replace /usr/bin/syncthing $out/bin/syncthing
- 
-     substitute etc/linux-systemd/user/syncthing.service \
--               $out/etc/systemd/user/syncthing.service \
-+               $out/lib/systemd/user/syncthing.service \
-                --replace /usr/bin/syncthing $out/bin/syncthing
-   '';
- 
-diff --git a/pkgs/applications/networking/syncthing/inotify.nix b/pkgs/applications/networking/syncthing/inotify.nix
-index db99a1aa1090..6e9c1ba10280 100644
---- a/pkgs/applications/networking/syncthing/inotify.nix
-+++ b/pkgs/applications/networking/syncthing/inotify.nix
-@@ -16,14 +16,14 @@ buildGoPackage rec {
-   goDeps = ./inotify-deps.nix;
- 
-   postInstall = ''
--    mkdir -p $bin/etc/systemd/{system,user}
-+    mkdir -p $bin/lib/systemd/{system,user}
- 
-     substitute $src/etc/linux-systemd/system/syncthing-inotify@.service \
--               $bin/etc/systemd/system/syncthing-inotify@.service \
-+               $bin/lib/systemd/system/syncthing-inotify@.service \
-                --replace /usr/bin/syncthing-inotify $bin/bin/syncthing-inotify
- 
-     substitute $src/etc/linux-systemd/user/syncthing-inotify.service \
--               $bin/etc/systemd/user/syncthing-inotify.service \
-+               $bin/lib/systemd/user/syncthing-inotify.service \
-                --replace /usr/bin/syncthing-inotify $bin/bin/syncthing-inotify
-   '' + stdenv.lib.optionalString stdenv.isDarwin ''
-     install_name_tool -delete_rpath $out/lib -add_rpath $bin $bin/bin/syncthing-inotify
+(Release notes are not updated yet).
+
+https://helpx.adobe.com/flash-player/release-note/fp_25_air_25_release_notes.html
+https://helpx.adobe.com/security/products/flash-player.html
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+- Built packages
+  - `nix-env -i -f . -A pkgs.flashplayer`
+  - `nix-build -I nixpkgs=. -A pkgsi686Linux.flashplayer`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).pkgsi686Linux.flashplayer.override { debug = true; }"`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone`
+  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone-debugger`
+  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).chromium.override { enablePepperFlash = true; }"`
+- Played a video with Firefox (x86_64)
+- Played a video with Chromium (x86_64)
+- Checked the version with Firefox (x86_64) http://www.adobe.com/software/flash/about/
+- Played a flash animation with sound with `flashplayer-standalone` and `flashplayer-standalone-debugger` (x86_64)
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25644
+base-commit: 8584a169220a91791158c49e0021ca330092c712
