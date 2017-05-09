@@ -1,43 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lgc.nix: fix evaluation
-Date: Tue, 09 May 2017 12:13:37 +0000
-Message-ID: <25641.patch.6879718110fd@nixpkgs.nixlore.dev>
-In-Reply-To: <25641@nixpkgs.nixlore.dev>
-References: <25641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remove myself from maintainers/enpass
+Date: Tue, 09 May 2017 12:26:31 +0000
+Message-ID: <25625.c300147208@nixpkgs.nixlore.dev>
+In-Reply-To: <25625@nixpkgs.nixlore.dev>
+References: <25625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25641/commits/6879718110fd2943c0d1122e89d9e9ed823826f5
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25625#issuecomment-300147208
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/inconsolata/lgc.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Thank you for the information! I'm sorry to see you go though :( good luck
+with fedora :)
+On Tue, May 9, 2017 at 2:40 AM Ronny Pfannschmidt <notifications@github.com>
+wrote:
 
-diff --git a/pkgs/data/fonts/inconsolata/lgc.nix b/pkgs/data/fonts/inconsolata/lgc.nix
-index d957330ab38f..e7445186b729 100644
---- a/pkgs/data/fonts/inconsolata/lgc.nix
-+++ b/pkgs/data/fonts/inconsolata/lgc.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
-     cp -v AUTHORS ChangeLog COPYING License.txt README "$out/doc/${name}" || true
-   '';
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "Fork of Inconsolata font, with proper support of Cyrillic and Greek";
-     longDescription = ''
-       Inconsolata is one of the most suitable font for programmers created by Raph
-@@ -50,9 +50,9 @@ stdenv.mkDerivation rec {
-     '';
- 
-     # See `License.txt' for details.
--    license = stdenv.lib.licenses.ofl;
-+    license = licenses.ofl;
-     homepage = https://github.com/MihailJP/Inconsolata-LGC;
-     maintainers = with maintainers; [ avnik rht ];
--    platforms = stdenv.lib.platforms.linux;
-+    platforms = platforms.linux;
-   };
- }
+> @grahamc <https://github.com/grahamc> recurring stability issues with
+> painful package sets leave me unable to propperly work with it as a dev
+> and/or gaming system (gnome breaks badly, steam did some time ago)
+>
+> on top of that add nixos platform details which mean that i cannot
+> replicate some issues my coworkers have and vice versa - that one in
+> particular has bitten 3 times, i wont let it bite another time
+>
+> its pretty unfortunate, since i do firmly believe that the underlying
+> technology of nix is way ahead,
+> however nonetheless its hard to stand against the distributions that have
+> maintainers en mass and fit the filesystem layout expectations of all that
+> quirky not that nicely done software
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/25625#issuecomment-300075116>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/AAErrGfqHWr9OeU3txEOp4W0tpKWF1u6ks5r4ApJgaJpZM4NUdLv>
+> .
+>
