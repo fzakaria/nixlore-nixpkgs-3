@@ -1,19 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: i3 config generation uses absolute path for dmenu_run in nix store
-Date: Tue, 09 May 2017 19:37:37 +0000
-Message-ID: <25633.c300278155@nixpkgs.nixlore.dev>
-In-Reply-To: <25633@nixpkgs.nixlore.dev>
-References: <25633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: update script for packages
+Date: Tue, 09 May 2017 19:46:06 +0000
+Message-ID: <25583.rc115584431@nixpkgs.nixlore.dev>
+In-Reply-To: <25583.patch.fa8ee5d09b5b@nixpkgs.nixlore.dev>
+References: <25583@nixpkgs.nixlore.dev> <25583.patch.fa8ee5d09b5b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25633#issuecomment-300278155
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#discussion_r115584431
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also affects `i3status`.
+> diff --git a/maintainers/scripts/update-python-libraries b/maintainers/scripts/update-python-libraries
+> @@ -0,0 +1,221 @@
+> [...]
+> +    if not new_sha256:
+> +        logging.warning("Path has no valid file available: {}".format(path))
+> +        return False
+> +
+> +    if new_version != version:
+> +
+> +        text = _replace_value('version', new_version, text)
+> +        text = _replace_value('sha256', new_sha256, text)
 
-There was a thread on the ML as well: [[Nix-dev] paths in user's i3 configs broken by upgrade](https://mailman.science.uu.nl/pipermail/nix-dev/2017-April/023326.html).
-
-IMHO we should revert #12873 and introduce the following option: `services.xserver.windowManager.i3.extraPackages` defaulting to `with pkgs; [ dmenu i3status i3lock ]` (`i3lock` is optional but why not...).
+Did you notice `./pkgs/common-updater/scripts/update-source-version` in the repo?
