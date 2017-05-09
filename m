@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cytoscape: 3.4.0 -> 3.5.1
-Date: Tue, 09 May 2017 08:03:21 +0000
-Message-ID: <25590.merged.1494317001@nixpkgs.nixlore.dev>
-In-Reply-To: <25590@nixpkgs.nixlore.dev>
-References: <25590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use consistent package naming for HEAD.nix files
+Date: Tue, 09 May 2017 08:27:04 +0000
+Message-ID: <25631.merged.1494318424@nixpkgs.nixlore.dev>
+In-Reply-To: <25631@nixpkgs.nixlore.dev>
+References: <25631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25590
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25631
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 183cada05a17e8a09b94038de787ac07b9a59910.
+Merged into master as 87e7faa937f2467b2f503792827f7af4ca7591d0.
