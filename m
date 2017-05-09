@@ -1,44 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver.xautolock: add module
-Date: Tue, 09 May 2017 09:09:36 +0000
-Message-ID: <25578.c300106316@nixpkgs.nixlore.dev>
-In-Reply-To: <25578@nixpkgs.nixlore.dev>
-References: <25578@nixpkgs.nixlore.dev>
+Subject: Re: error: The option `services.gnome3.gnome-disks' defined in `/etc/nixos/configuration.nix' does not exist.
+Date: Tue, 09 May 2017 09:10:07 +0000
+Message-ID: <25606.c300106434@nixpkgs.nixlore.dev>
+In-Reply-To: <25606@nixpkgs.nixlore.dev>
+References: <25606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25578#issuecomment-300106316
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25606#issuecomment-300106434
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-according to the man page it's xlock. Didn't know that, will add it as default :-)
-
-> On 9. May 2017, at 10:43 AM, Jörg Thalheim <notifications@github.com> wrote:
->
-> @Mic92 commented on this pull request.
->
-> In nixos/modules/services/x11/xautolock.nix:
->
-> > +            Whether to enable the notifier feature of xautolock.
-> +            This publishes a notification before the autolock.
-> +          '';
-> +        };
-> +
-> +        time = mkOption {
-> +          default = 15;
-> +          type = types.int;
-> +
-> +          description = ''
-> +            Idle time to wait until xautolock locks the computer.
-> +          '';
-> +        };
-> +
-> +        locker = mkOption {
-> +          example = "i3lock -i /path/to/img";
-> Is there a sane default locker option for instances i3lock?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub, or mute the thread.
->
+That looks to have been added only 3 days ago whereas c5badb123a is 6 days old and doesn't include that commit (am assuming your NixOS installation is based on c5badb123a).
+Seems you might be on unstable channel so you would need to wait for it to update, you can check its status at http://howoldis.herokuapp.com/
