@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRebar3 and buildMix depend less on hex registry
-Date: Tue, 09 May 2017 20:48:21 +0000
-Message-ID: <25655.c300296675@nixpkgs.nixlore.dev>
-In-Reply-To: <25655@nixpkgs.nixlore.dev>
-References: <25655@nixpkgs.nixlore.dev>
+Subject: Re: i3 config generation uses absolute path for dmenu_run in nix store
+Date: Tue, 09 May 2017 21:20:13 +0000
+Message-ID: <25633.c300304974@nixpkgs.nixlore.dev>
+In-Reply-To: <25633@nixpkgs.nixlore.dev>
+References: <25633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25655#issuecomment-300296675
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25633#issuecomment-300304974
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick reply for now: https://github.com/erlang-nix/hex-pm-registry-snapshots
+cc @ericsagnes
