@@ -1,21 +1,35 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: compiling with ghcjsHEAD produces huge amount of files.
-Date: Tue, 09 May 2017 23:20:49 +0000
-Message-ID: <25595.c300329055@nixpkgs.nixlore.dev>
-In-Reply-To: <25595@nixpkgs.nixlore.dev>
-References: <25595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: fix runtime dependencies
+Date: Tue, 09 May 2017 23:27:48 +0000
+Message-ID: <25660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25595#issuecomment-300329055
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25660
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 4b77d42 I switched to using `symlinkJoin`, which results in less sharing than `buildEnv` (the former creates a new directory at every branch, whereas the latter attempts to symlink branches to the corresponding target directory). The switch was made because - resource utilization aside - it simplifies things greatly: if you want to manipulate the resulting symlink forest in some way, you can trivially do so as you have a bunch of writable directories nested under each other, instead of having to deal with symlinks pointing at read-only directories in the store, which would require a case-by-case conversion of sub trees into directories where/when you want to modify the contents.
+###### Motivation for this change
 
-Unfortunately, I didn't anticipate the resource growth issues (inodes, in this case). More concerning, though (IMO), is the fact that we have so many `/nix/store/*-ghcjs-*-with-packages`. @pbogdan, would it be possible to see the nix expression you're using to build your packages (dunno if there's anything private in there)?
+Address #25633 by introducing a new `i3.extraPackages` module options as suggested by @primeos.
 
-An idea, while it's on my mind:
+###### Things done
 
-Instead of leaning on `symlinkJoin`, we might want to try to just make `buildEnv` easier to work with. If we had a function (in scope from `buildEnv` or perhaps `stdenv`) that would ensure that a given branch of the symlink forest was a writable directory, that would resolve most of the pain.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25660
+base-commit: 9c90ff7e7df9ceadc7335bb43cc67ba92e171d53
