@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add support for Brother MFC-L2700DN
-Date: Tue, 09 May 2017 19:30:55 +0000
-Message-ID: <25654.rc115581268@nixpkgs.nixlore.dev>
-In-Reply-To: <25654.patch.6fdcc7f5b43b@nixpkgs.nixlore.dev>
-References: <25654@nixpkgs.nixlore.dev> <25654.patch.6fdcc7f5b43b@nixpkgs.nixlore.dev>
+Subject: Re: NixOS on ARM documentation
+Date: Tue, 09 May 2017 19:31:28 +0000
+Message-ID: <25653.c300276620@nixpkgs.nixlore.dev>
+In-Reply-To: <25653@nixpkgs.nixlore.dev>
+References: <25653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25654#discussion_r115581268
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25653#issuecomment-300276620
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/mfcl2700dncupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcl2700dncupswrapper/default.nix
-> @@ -0,0 +1,44 @@
-> +{ coreutils, dpkg, fetchurl, gnugrep, gnused, makeWrapper, mfcl2700dnlpr, perl, stdenv }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "mfcl2700dncupswrapper-${meta.version}";
-> +
-> +  src = fetchurl {
-> +    url = "http://download.brother.com/welcome/dlf102086/${name}.i386.deb";
-
-Is there also an 64-bit package available?
+Yes, every wiki page has had a ticket open for a long time, but reviewing and migrating the content doesn't seem very popular thing todo.  Let's concentrate the information in a single thread.
