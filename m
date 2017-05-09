@@ -1,19 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard: 0.0.20170421 -> 0.0.20170517
-Date: Tue, 09 May 2017 15:10:46 +0000
-Message-ID: <25646.rc115515506@nixpkgs.nixlore.dev>
-In-Reply-To: <25646.patch.6e50243d9894@nixpkgs.nixlore.dev>
-References: <25646@nixpkgs.nixlore.dev> <25646.patch.6e50243d9894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Use consistent package naming for HEAD.nix files
+Date: Tue, 09 May 2017 15:35:05 +0000
+Message-ID: <25631.rc115522613@nixpkgs.nixlore.dev>
+In-Reply-To: <25631.rc115514205@nixpkgs.nixlore.dev>
+References: <25631@nixpkgs.nixlore.dev> <25631.rc115514205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25646#discussion_r115515506
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25631#discussion_r115522613
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -137,12 +137,12 @@ let
->    generateConf = name: values: pkgs.writeText "wireguard-${name}.conf" ''
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -12,7 +12,7 @@ let
+>  
+>    commonBuildInputs = [ ghc perl autoconf automake happy alex python3 ];
+>  
+> -  version = "8.1.20170106";
+> +  version = "2017-01-06";
 
-This module should be probably rewritten **later** to use wg-quick, since it lakes of features like auto-mtu and the default gateway over wireguard trick.
+For reference, here are the recent tags in ghc:
+```
+ghc-8.0.1-rc1
+ghc-8.0.1-rc2
+ghc-8.0.1-rc3
+ghc-8.0.1-rc4
+ghc-8.0.1-release
+ghc-8.0.2-rc1
+ghc-8.0.2-rc2
+ghc-8.0.2-release
+ghc-8.1-start
+ghc-8.2.1-rc1
+ghc-8.2.1-rc2
+ghc-8.3-start
+```
