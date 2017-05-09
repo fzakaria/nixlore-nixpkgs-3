@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Fresheyeball" <Fresheyeball@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] nvidia-firmware: init at 325.15 - calling all nvidia users
-Date: Tue, 09 May 2017 01:50:09 +0000
-Message-ID: <25075.c300038691@nixpkgs.nixlore.dev>
-In-Reply-To: <25075@nixpkgs.nixlore.dev>
-References: <25075@nixpkgs.nixlore.dev>
+Subject: Re: Subsonic service requires manual db deletion
+Date: Tue, 09 May 2017 02:18:40 +0000
+Message-ID: <25503.c300042657@nixpkgs.nixlore.dev>
+In-Reply-To: <25503@nixpkgs.nixlore.dev>
+References: <25503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25075#issuecomment-300038691
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25503#issuecomment-300042657
+X-GitHub-Login: Fresheyeball
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, that didn't work. Please wait.
+@telotortium yes. And I learned today the problem comes back if I restart the computer.
