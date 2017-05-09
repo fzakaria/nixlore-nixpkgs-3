@@ -1,38 +1,52 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] systemd-boot: sync efi filesystem after update
-Date: Tue, 09 May 2017 18:09:51 +0000
-Message-ID: <25650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] systemd-boot: sync efi filesystem after update
+Date: Tue, 09 May 2017 18:09:52 +0000
+Message-ID: <25650.patch.e3beb0710836@nixpkgs.nixlore.dev>
+In-Reply-To: <25650@nixpkgs.nixlore.dev>
+References: <25650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25650/commits/e3beb0710836deab2f4e366b4681e5a04c1107a8
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Since fat32 provides little recovery facilities after a crash,
 it can leave the system in an unbootable state, when a crash/outage
 happens shortly after an update. To decrease the likelihood of this
-event sync the efi file-system after each update.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+event sync the efi filesystem after each update.
 ---
+ .../boot/loader/systemd-boot/systemd-boot-builder.py       | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25650
-base-commit: 779ae064674aa9645bcefaacbc83f942e2ef759f
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 704c574b822e..804b710f3759 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -2,12 +2,15 @@
+ import argparse
+ import shutil
+ import os
++import sys
+ import errno
+ import subprocess
+ import glob
+ import tempfile
+ import errno
+ import warnings
++import ctypes
++libc = ctypes.CDLL("libc.so.6")
+ 
+ def copy_if_not_exists(source, dest):
+     if not os.path.exists(dest):
+@@ -145,5 +148,9 @@ def main():
+         if os.readlink(system_dir(gen)) == args.default_config:
+             write_loader_conf(gen)
+ 
++    rc = libc.syncfs(os.open("@efiSysMountPoint@", os.O_RDONLY))
++    if rc != 0:
++        print("could not sync @efiSysMountPoint@: {}".format(os.strerror(rc)), file=sys.stderr)
++
+ if __name__ == '__main__':
+     main()
