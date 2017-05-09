@@ -1,17 +1,31 @@
-From: "javier-martinez-palmer" <javier-martinez-palmer@users.noreply.github.com>
+From: "traustitj" <traustitj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to install pyside with nix on osx sierra
-Date: Tue, 09 May 2017 06:47:02 +0000
-Message-ID: <25619.c300076224@nixpkgs.nixlore.dev>
-In-Reply-To: <25619@nixpkgs.nixlore.dev>
-References: <25619@nixpkgs.nixlore.dev>
+Subject: Missing compiler paths
+Date: Tue, 09 May 2017 07:02:12 +0000
+Message-ID: <25637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25619#issuecomment-300076224
-X-GitHub-Login: javier-martinez-palmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25637
+X-GitHub-Login: traustitj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Installing pip, wheel, setuptools and qt and using pip to install pyside gives the same error. In case this helps anyone. 
+## Issue description
+When installing python modules inside a virtualenv, building fails
 
-As a side note, I also had to fix some rights under the /nix folder. Suddenly I got no rights to write or remove some files ( nix-collect-garbage -d. and nix-env -i were failing because of that)
+### Steps to reproduce
+nix-env -i libffi (requirement)
+virtualenv env
+source env/bin/activate
+pip install bcrypt
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+(unfortunately I am not near the box in question, I installed Nixos a week ago with the latest image). I can supply this information later if absolutely needed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25637
