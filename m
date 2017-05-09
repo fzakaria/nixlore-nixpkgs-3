@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use consistent package naming for HEAD.nix files
-Date: Tue, 09 May 2017 03:32:46 +0000
-Message-ID: <25631.c300052077@nixpkgs.nixlore.dev>
-In-Reply-To: <25631@nixpkgs.nixlore.dev>
-References: <25631@nixpkgs.nixlore.dev>
+Subject: Re: Go compiler is built using clang, but buildGoPackage function then uses gcc, which can clash
+Date: Tue, 09 May 2017 04:04:25 +0000
+Message-ID: <25626.c300055607@nixpkgs.nixlore.dev>
+In-Reply-To: <25626@nixpkgs.nixlore.dev>
+References: <25626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25631#issuecomment-300052077
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25626#issuecomment-300055607
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rht, thanks for your PR! By analyzing the history of the files in this pull request, we identified @basvandijk, @Profpatsch and @jagajaga to be potential reviewers.
+Yet the line https://github.com/NixOS/nixpkgs/blob/19ebff1d95dae17cff81f8e9c133d82827317ed2/pkgs/development/compilers/go/1.8.nix#L137 says `$CC` is cc unless on Darwin.
