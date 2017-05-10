@@ -1,27 +1,17 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Wed, 10 May 2017 05:49:53 +0000
-Message-ID: <25610.rc115657912@nixpkgs.nixlore.dev>
-In-Reply-To: <25610.rc115612036@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev> <25610.rc115612036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Janestreet 0.9
+Date: Wed, 10 May 2017 06:46:49 +0000
+Message-ID: <25658.c300391237@nixpkgs.nixlore.dev>
+In-Reply-To: <25658@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#discussion_r115657912
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-300391237
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/kbfs.nix b/nixos/modules/services/network-filesystems/kbfs.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +      preStart = ''
-> +      ${optionalString cfg.createMountPoint
-> +      "test -d ${cfg.mountPoint} || mkdir -p ${cfg.mountPoint}"
-> +      }'';
-> +      postStop = "fusermount -u ${cfg.mountPoint}";
-> +      serviceConfig = {
-> +        ExecStart = "${cfg.package}/bin/kbfsfuse ${toString cfg.extraFlags} ${cfg.mountPoint}";
-> +        RestartSec = 3;
+Just added `octavius` (see 0a4da64cadc1d2b4166ed50559acf07e51e6d425).
 
-I sometimes found that `fusermount` would not have executed cleanly without this. Though, it was intermittent (sometimes it worked fine) - can do some thorough testing without this. If it seems fine, I'll just remove it.
+Can you find a sane name for `newBuildOcamlJane`? In particular, “build” in nixpkgs usually refers to “actually building the package (e.g. compiling it)” (dixit the [manual](http://nixos.org/nixpkgs/manual/#build-phase)).
