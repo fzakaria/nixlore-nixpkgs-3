@@ -1,15 +1,16 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "musteresel" <musteresel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Removing generated Emacs packages
-Date: Wed, 10 May 2017 13:30:49 +0000
-Message-ID: <18934.closed.1494423049@nixpkgs.nixlore.dev>
-In-Reply-To: <18934@nixpkgs.nixlore.dev>
-References: <18934@nixpkgs.nixlore.dev>
+Subject: Re: GCC has unwanted flags
+Date: Wed, 10 May 2017 22:24:51 +0000
+Message-ID: <18995.c300630310@nixpkgs.nixlore.dev>
+In-Reply-To: <18995@nixpkgs.nixlore.dev>
+References: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18934
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-300630310
+X-GitHub-Login: musteresel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Why are the hardening flags added after the user specified flags after all? Why not add them before, to make them override-able?
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/cc-wrapper/cc-wrapper.sh#L124
