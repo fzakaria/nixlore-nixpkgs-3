@@ -1,19 +1,33 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "Admasnd" <Admasnd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
-Date: Wed, 10 May 2017 21:22:17 +0000
-Message-ID: <25600.c300616451@nixpkgs.nixlore.dev>
-In-Reply-To: <25600@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Android Studio Version Bump 2.2.3 -> 2.3.1
+Date: Wed, 10 May 2017 22:04:13 +0000
+Message-ID: <25689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#issuecomment-300616451
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25689
+X-GitHub-Login: Admasnd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rht Yes, it was challenging to get working, it had quite a few requirements.
+###### Motivation for this change
+The current version of Android Studio in Nixpkgs (2.2.3) has an error that prevents running developed 
+apps on an Android phone. The latest version (2.3.1) fixes this issue.
+###### Things done
+Updated version number, build number, and sha256 hash. Warning: In order to get the lastest sha256 hash, I used the build error output. I could not find where the official sha256 hashes are published for Android Studio.
+- [ ] Tested using sandboxing (http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`"0cw483xxpc3alg5gv5gqfr2ri98pvdb5kzpmbn5jk04gcwhhylin"nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux"0cw483xxpc3alg5gv5gqfr2ri98pvdb5kzpmbn5jk04gcwhhylin"
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Regarding your error message, It requires gnome keyring to be running. 
+---
 
-I had to set `services.gnome3.gnome-keyring.enable = true;`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25689
+base-commit: 42bf19cc04da8c8ba917ec865d9780a75fff9a8a
