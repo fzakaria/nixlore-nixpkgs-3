@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add support for Brother MFC-L2700DN
-Date: Wed, 10 May 2017 09:06:31 +0000
-Message-ID: <25654.rc115689632@nixpkgs.nixlore.dev>
-In-Reply-To: <25654.patch.6fdcc7f5b43b@nixpkgs.nixlore.dev>
-References: <25654@nixpkgs.nixlore.dev> <25654.patch.6fdcc7f5b43b@nixpkgs.nixlore.dev>
+Subject: Re: Missing compiler paths
+Date: Wed, 10 May 2017 09:11:00 +0000
+Message-ID: <25637.c300422979@nixpkgs.nixlore.dev>
+In-Reply-To: <25637@nixpkgs.nixlore.dev>
+References: <25637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25654#discussion_r115689632
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25637#issuecomment-300422979
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/mfcl2700dncupswrapper/default.nix b/pkgs/misc/cups/drivers/mfcl2700dncupswrapper/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +
-> +    basedir=${mfcl2700dnlpr}/opt/brother/Printers/MFCL2700DN
-> +    dir=$out/opt/brother/Printers/MFCL2700DN
-> +
-> +    substituteInPlace $dir/cupswrapper/brother_lpdwrapper_MFCL2700DN \
-> +      --replace /usr/bin/perl ${perl}/bin/perl \
-> +      --replace "basedir =~" "basedir = \"$basedir\"; #" \
-> +      --replace "PRINTER =~" "PRINTER = \"MFCL2700DN\"; #"
-
-There is a symlink racecondition vulnerability in this wrapper code. I will make a pull request to harden cups against these kind of attacks.
+Libraries aren't discovered from the user profile. You should use nix-shell instead — in the ideal case, you won't need to use virtualenv or pip at all. You can get a shell with python and the bcrypt library using `nix-shell -p 'python[3].withPackages (ps: [ps.bcrypt])'`. Because this is such a common question, I'm writing an entry for it (a bit more detailed than this) [over here](https://github.com/nixos-users/wiki/wiki/FAQ), should be done soon!
