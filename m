@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python36Packages.flake8 does not build
-Date: Wed, 10 May 2017 17:38:40 +0000
-Message-ID: <25678.c300558323@nixpkgs.nixlore.dev>
-In-Reply-To: <25678@nixpkgs.nixlore.dev>
-References: <25678@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zstd: 1.1.3 -> 1.2.0
+Date: Wed, 10 May 2017 17:54:58 +0000
+Message-ID: <25679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25678#issuecomment-300558323
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25679
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try upgrading the pyflakes expression to the latest version
+###### Motivation for this change
+
+- update
+- add myself to maintainers
+- fix zstdgrep and zstdless paths
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25679
+base-commit: 0e93069c7f40c98cc41de32335846fc5a6eb79f6
