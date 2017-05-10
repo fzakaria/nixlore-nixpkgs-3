@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver.xautolock: add module
-Date: Wed, 10 May 2017 18:05:49 +0000
-Message-ID: <25578.c300566126@nixpkgs.nixlore.dev>
-In-Reply-To: <25578@nixpkgs.nixlore.dev>
-References: <25578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
+Date: Wed, 10 May 2017 18:21:25 +0000
+Message-ID: <25600.c300570360@nixpkgs.nixlore.dev>
+In-Reply-To: <25600@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25578#issuecomment-300566126
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#issuecomment-300570360
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anyone else who might be able to test this? :-)
+I keep getting this error message:
+```
+message: 'Password Management Error: We couldn\'t store your password securely! For more information, visit https://support.nylas.com/hc/en-us/articles/223790028'
+```
