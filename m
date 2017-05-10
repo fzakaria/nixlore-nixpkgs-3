@@ -1,15 +1,27 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
-Date: Wed, 10 May 2017 16:37:51 +0000
-Message-ID: <25600.c300540796@nixpkgs.nixlore.dev>
-In-Reply-To: <25600@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev>
+Date: Wed, 10 May 2017 16:47:49 +0000
+Message-ID: <25600.rc115793064@nixpkgs.nixlore.dev>
+In-Reply-To: <25600.patch.407324faa9b1@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev> <25600.patch.407324faa9b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#issuecomment-300540796
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r115793064
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(Thank you very much for making this PR!!!! In the past, I had been trying to `patchelf` the binaries to no avail, tried several times. I thought it was not possible, but here we are)
+> diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
+> @@ -0,0 +1,134 @@
+> [...]
+> +             --set-rpath ${gcc-unwrapped.lib}/lib \
+> +        $out/share/nylas-mail/resources/apm/bin/node
+> +   '';
+> +
+> +   meta = {
+> +     description = "Nylas Mail is an open-source mail client built on the modern web with Electron, React, and Flux. It is designed to be extensible, so it's easy to create new experiences and workflows around email.";
+> +     license = stdenv.lib.licenses.gpl3;
+> +     homepage = https://nylas.com;
+
+do you want to maintain this package?
