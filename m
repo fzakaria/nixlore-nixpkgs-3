@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "rht" <rht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lzip: 1.18 -> 1.19
-Date: Wed, 10 May 2017 16:36:09 +0000
-Message-ID: <25677.merged.1494434169@nixpkgs.nixlore.dev>
-In-Reply-To: <25677@nixpkgs.nixlore.dev>
-References: <25677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
+Date: Wed, 10 May 2017 16:37:51 +0000
+Message-ID: <25600.c300540796@nixpkgs.nixlore.dev>
+In-Reply-To: <25600@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25677
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#issuecomment-300540796
+X-GitHub-Login: rht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe6df81bc19c24d6a5a8c6acb37626521a6636a.
+(Thank you very much for making this PR!!!! In the past, I had been trying to `patchelf` the binaries to no avail, tried several times. I thought it was not possible, but here we are)
