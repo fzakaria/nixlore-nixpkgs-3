@@ -1,33 +1,37 @@
-From: "Balletie" <skip_meesie@hotmail.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emojione: Fix typo in meta.license attribute name
-Date: Wed, 10 May 2017 19:27:31 +0000
-Message-ID: <25682.patch.0157ffe0a3a9@nixpkgs.nixlore.dev>
-In-Reply-To: <25682@nixpkgs.nixlore.dev>
-References: <25682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] souper: 2017-03-07 -> 2017.03.23
+Date: Wed, 10 May 2017 19:28:03 +0000
+Message-ID: <25683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25682/commits/0157ffe0a3a99d9e8d81bd2dbbb809c05f0773df
-X-GitHub-Login: Balletie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25683
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When installing this package, it broke because there was no
-meta.license attribute.
----
- pkgs/data/fonts/emojione/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+* update to latest
+* change version format for nix-env friendliness.
 
-diff --git a/pkgs/data/fonts/emojione/default.nix b/pkgs/data/fonts/emojione/default.nix
-index e19734c19136..d0bf8d34714f 100644
---- a/pkgs/data/fonts/emojione/default.nix
-+++ b/pkgs/data/fonts/emojione/default.nix
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-   meta = with stdenv.lib; {
-     description = "Open source emoji set";
-     homepage = "http://emojione.com/";
--    licenses = licenses.cc-by-40;
-+    license = licenses.cc-by-40;
-     platforms = platforms.all;
-     maintainers = with maintainers; [ abbradar ];
-   };
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25683
+base-commit: 0e93069c7f40c98cc41de32335846fc5a6eb79f6
