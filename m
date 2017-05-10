@@ -1,56 +1,36 @@
-From: "Desmond O. Chang" <dochang@gmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnav: 0.8.1 -> 0.8.2
-Date: Wed, 10 May 2017 01:54:24 +0000
-Message-ID: <25663.patch.9205ce59c3bf@nixpkgs.nixlore.dev>
-In-Reply-To: <25663@nixpkgs.nixlore.dev>
-References: <25663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.12.2 -> 2.13.0
+Date: Wed, 10 May 2017 01:58:43 +0000
+Message-ID: <25664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25663/commits/9205ce59c3bf6c4471fe8761115d950b5cb773c4
-X-GitHub-Login: dochang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25664
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lnav/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/tools/misc/lnav/default.nix b/pkgs/tools/misc/lnav/default.nix
-index 23e823eb9632..206fe987e626 100644
---- a/pkgs/tools/misc/lnav/default.nix
-+++ b/pkgs/tools/misc/lnav/default.nix
-@@ -1,5 +1,5 @@
--{ stdenv, fetchFromGitHub, pcre-cpp, sqlite, ncurses,
--  readline, zlib, bzip2, autoconf, automake }:
-+{ stdenv, fetchFromGitHub, pcre-cpp, sqlite, ncurses
-+, readline, zlib, bzip2, autoconf, automake, curl }:
- 
- stdenv.mkDerivation rec {
- 
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
-     owner = "tstack";
-     repo = "lnav";
-     rev = "v${meta.version}";
--    sha256 = "0pag2rl7b6s2xfl80c629vhwsdvvlhcdy6732yvpgfv94w0zyjp9";
-+    sha256 = "1jdjn64cxgbhhyg73cisrfrk7vjg1hr9nvkmfdk8gxc4g82y3xxc";
-     inherit name;
-   };
- 
-@@ -22,6 +22,7 @@ stdenv.mkDerivation rec {
-     pcre-cpp
-     readline
-     sqlite
-+    curl
-   ];
- 
-   preConfigure = ''
-@@ -42,7 +43,7 @@ stdenv.mkDerivation rec {
-     '';
-     downloadPage = "https://github.com/tstack/lnav/releases";
-     license = licenses.bsd2;
--    version = "0.8.1";
-+    version = "0.8.2";
-     maintainers = [ maintainers.dochang ];
-   };
- 
+https://github.com/blog/2360-git-2-13-has-been-released
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25664
+base-commit: d43a2ef80a2879286c57cf1750af3f40dd533707
