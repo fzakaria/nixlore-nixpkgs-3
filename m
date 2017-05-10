@@ -1,15 +1,15 @@
-From: "fstoerkle" <fstoerkle@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs-7_x: 7.9.0 -> 7.10.0
-Date: Wed, 10 May 2017 11:54:24 +0000
-Message-ID: <25539.c300459262@nixpkgs.nixlore.dev>
-In-Reply-To: <25539@nixpkgs.nixlore.dev>
-References: <25539@nixpkgs.nixlore.dev>
+Subject: Re: Telegram Desktop doesn't work if installed from user space
+Date: Wed, 10 May 2017 12:55:42 +0000
+Message-ID: <25527.c300473145@nixpkgs.nixlore.dev>
+In-Reply-To: <25527@nixpkgs.nixlore.dev>
+References: <25527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25539#issuecomment-300459262
-X-GitHub-Login: fstoerkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25527#issuecomment-300473145
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this and could successfully build Node `v7.10.0` on macOS Sierra (`v10.12.4`, XCode was already installed)
+This is fixed in `master`, but I will have to see if the patch is eligible to be backported.
