@@ -1,17 +1,42 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildRebar3 and buildMix depend less on hex registry
-Date: Wed, 10 May 2017 04:34:31 +0000
-Message-ID: <25655.c300371160@nixpkgs.nixlore.dev>
-In-Reply-To: <25655@nixpkgs.nixlore.dev>
-References: <25655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-series: init at 0.9.1
+Date: Wed, 10 May 2017 04:57:26 +0000
+Message-ID: <25666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25655#issuecomment-300371160
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25666
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hex2nix isnt building now because I somehow broke `rebar3 escriptize` with these changes. This is turning into a real mess; I'm getting pretty aggravated by rebar3 not being able to reliably use dependencies I'm laying at its feet. The lack of documentation, code clarity, command-line options, and debug logging in rebar3 is wearing my patience thin.
+git series tracks changes to a patch series over time. git series also
+tracks a cover letter for the patch series, formats the series for
+email, and prepares pull requests.
 
-I might just abandon this and port all my projects to Mix, unless someone who's familiar with the rebar3+nix-bootstrap can offer a better solution than my moving `_build/default/lib/*` to `_checkouts/*`, because even if I get that to work, it feels like way too many hacks to accommodate what should be a more robust build tool.
+https://github.com/git-series/git-series
+
+###### Motivation for this change
+
+This tool will be helpful in formatting git patches for mailing list review and 
+tracking the changes to the patches over time. 
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25666
+base-commit: 874b81b31f6526f4f082514e05e71123fb9b1c61
