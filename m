@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: remove myself (flosse) from the maintainers list
-Date: Wed, 10 May 2017 09:17:21 +0000
-Message-ID: <25669.c300424645@nixpkgs.nixlore.dev>
-In-Reply-To: <25669@nixpkgs.nixlore.dev>
-References: <25669@nixpkgs.nixlore.dev>
+Subject: Re: gephi: garbled text
+Date: Wed, 10 May 2017 09:23:17 +0000
+Message-ID: <25639.c300426182@nixpkgs.nixlore.dev>
+In-Reply-To: <25639@nixpkgs.nixlore.dev>
+References: <25639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25669#issuecomment-300424645
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25639#issuecomment-300426182
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flosse, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @basvandijk and @cpages to be potential reviewers.
+As far as I understand, it shouldn't be searching /run/opengl-driver on non-NixOS distributions and instead using the host's OpenGL drivers. As for why this is happening and how to fix it, I unfortunately have no clue.
