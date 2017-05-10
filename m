@@ -1,34 +1,35 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lshd service not work
-Date: Wed, 10 May 2017 16:15:36 +0000
-Message-ID: <25676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lzip: 1.18 -> 1.19
+Date: Wed, 10 May 2017 16:30:20 +0000
+Message-ID: <25677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25676
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25677
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Not start lshd service with systemctl
+###### Motivation for this change
 
+new version
 
-### Steps to reproduce
-configuration.nix
-  services.lshd.enable = true;
-  services.lshd.portNumber = [ 22 ];
-  services.lshd.passwordAuthentication = false;
-  services.lshd.publicKeyAuthentication = true;
+###### Things done
 
-If run sudo /nix/store/....-unit-script/bin/lshd-start - working
-
-## Technical details
-
-* System: NixOS: `nixos-17.09`
-* Nix version: 1.11.9
-* Nixpkgs version: "17.09pre106916.c5badb123a"
-* Sandboxing enabled: false
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25676
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25677
+base-commit: c8b4b44ec35ed5cbee926a434873273f20f6707b
