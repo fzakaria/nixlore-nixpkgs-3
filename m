@@ -1,15 +1,25 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Salt: local minion (master on the same host) won't accept the RSA master PK
-Date: Tue, 09 May 2017 22:49:02 +0000
-Message-ID: <25434.c300323820@nixpkgs.nixlore.dev>
-In-Reply-To: <25434@nixpkgs.nixlore.dev>
-References: <25434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Charybdis: Read MOTD files from /etc/charybdis. Add option to configure MOTD.
+Date: Wed, 10 May 2017 00:45:42 +0000
+Message-ID: <25512.rc115634568@nixpkgs.nixlore.dev>
+In-Reply-To: <25512.patch.eea751ba7d82@nixpkgs.nixlore.dev>
+References: <25512@nixpkgs.nixlore.dev> <25512.patch.eea751ba7d82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25434#issuecomment-300323820
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25512#discussion_r115634568
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just added a Salt master module for NixOS in #25632, and I am able to have NixOS Salt minions successfully connect to my NixOS Salt master. That PR also includes a Salt version bump. I don't know which of these fixed the problem, but this is now working for me; I'll try to add a Salt minion service shortly.
+> diff --git a/nixos/modules/services/networking/charybdis.nix b/nixos/modules/services/networking/charybdis.nix
+> @@ -51,46 +51,55 @@ in
+>          '';
+>        };
+>  
+> +      motd = mkOption {
+> +        type = types.nullOr types.lines;
+> +        default = null;
+> +        description = "Charybdis MOTD.";
+
+As we're not managing any of the settings in the charybdis-config, we should inform the user here where the motd will be placed so that we can put it in this config.
