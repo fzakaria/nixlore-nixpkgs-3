@@ -1,40 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "dochang" <dochang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yank: depends on xsel
-Date: Wed, 10 May 2017 01:52:34 +0000
-Message-ID: <25662.patch.6f5c293bc5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <25662@nixpkgs.nixlore.dev>
-References: <25662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lnav: 0.8.1 -> 0.8.2
+Date: Wed, 10 May 2017 01:54:23 +0000
+Message-ID: <25663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25662/commits/6f5c293bc5e2015230d67afeb6a4fb41829261d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25663
 X-GitHub-Login: dochang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/yank/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/yank/default.nix b/pkgs/tools/misc/yank/default.nix
-index 8a51d28b23aa..6063dbf4f9a5 100644
---- a/pkgs/tools/misc/yank/default.nix
-+++ b/pkgs/tools/misc/yank/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub }:
-+{ stdenv, fetchFromGitHub, xsel }:
- 
- stdenv.mkDerivation rec {
- 
-@@ -12,9 +12,8 @@ stdenv.mkDerivation rec {
-     inherit name;
-   };
- 
--  installPhase = ''
--    make PREFIX=$out install
--  '';
-+  installFlags = [ "PREFIX=$(out)" ];
-+  makeFlags = [ "YANKCMD=${xsel}/bin/xsel" ];
- 
-   meta = with stdenv.lib; {
-     homepage = "https://github.com/mptre/yank";
+Bump version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25663
+base-commit: d43a2ef80a2879286c57cf1750af3f40dd533707
