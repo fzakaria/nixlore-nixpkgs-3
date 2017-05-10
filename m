@@ -1,15 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdevelop! built-in console commands don't work
-Date: Wed, 10 May 2017 17:28:18 +0000
-Message-ID: <25559.c300554686@nixpkgs.nixlore.dev>
-In-Reply-To: <25559@nixpkgs.nixlore.dev>
-References: <25559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.django: 1.11 -> 1.11.1
+Date: Wed, 10 May 2017 17:33:47 +0000
+Message-ID: <25668.merged.1494437627@nixpkgs.nixlore.dev>
+In-Reply-To: <25668@nixpkgs.nixlore.dev>
+References: <25668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25559#issuecomment-300554686
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25668
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @glaebhoerl, thanks for reporting this, I don't myself use the kdevelop shell. I am currently testing out a patch that fixes up the kdevelop! script (hardcodes KDEV_BASEDIR to ${kdevplatform}/bin and also hardcodes $KDEV_BASEDIR/kdevelop to $out/bin since the former would break it). I will probably make a pull request that updates to 5.0.4 as well.
+Merged into master as 0e93069c7f40c98cc41de32335846fc5a6eb79f6.
