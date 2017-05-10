@@ -1,27 +1,31 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "k0ral" <k0ral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
-Date: Wed, 10 May 2017 21:14:29 +0000
-Message-ID: <25600.rc115854497@nixpkgs.nixlore.dev>
-In-Reply-To: <25600.rc115793064@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev> <25600.rc115793064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] {lib}mediainfo{-gui}: 0.7.91 -> 0.7.95
+Date: Wed, 10 May 2017 21:20:25 +0000
+Message-ID: <25688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r115854497
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25688
+X-GitHub-Login: k0ral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
-> @@ -0,0 +1,134 @@
-> [...]
-> +             --set-rpath ${gcc-unwrapped.lib}/lib \
-> +        $out/share/nylas-mail/resources/apm/bin/node
-> +   '';
-> +
-> +   meta = {
-> +     description = "Nylas Mail is an open-source mail client built on the modern web with Electron, React, and Flux. It is designed to be extensible, so it's easy to create new experiences and workflows around email.";
-> +     license = stdenv.lib.licenses.gpl3;
-> +     homepage = https://nylas.com;
+###### Things done
 
-Sure. I don't have any experience maintaining a package so i'm not sure what it entails, but I'll give it a shot.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25688
+base-commit: 42bf19cc04da8c8ba917ec865d9780a75fff9a8a
