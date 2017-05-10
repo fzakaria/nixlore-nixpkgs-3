@@ -1,19 +1,34 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] souper: 2017-03-07 -> 2017.03.23
-Date: Wed, 10 May 2017 20:15:33 +0000
-Message-ID: <25683.c300599627@nixpkgs.nixlore.dev>
-In-Reply-To: <25683@nixpkgs.nixlore.dev>
-References: <25683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lxd: 2.0.2 -> 2.12
+Date: Wed, 10 May 2017 20:30:24 +0000
+Message-ID: <25685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25683#issuecomment-300599627
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25685
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Input welcome! It seems familiar to me as well, hopefully this can be agreed on quickly :).
+###### Motivation for this change
 
-Don't see any mention of it in the PR that was first merged with Souper, though: https://github.com/NixOS/nixpkgs/pull/22468
 
-(I bounced through the CONTRIBUTORS.md before submitting because I recall there being some rule/standard/suggestion but I can't find it now...)
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25685
+base-commit: bba5b1c434ac94ea1410448bbe5e470810c02c74
