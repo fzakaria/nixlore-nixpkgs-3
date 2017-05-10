@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm: Add the LLVM OpenMP components
-Date: Wed, 10 May 2017 01:28:24 +0000
-Message-ID: <25307.c300347769@nixpkgs.nixlore.dev>
-In-Reply-To: <25307@nixpkgs.nixlore.dev>
-References: <25307@nixpkgs.nixlore.dev>
+Subject: Re: tmux (and possibly others): missing man-pages when installed via nix-shell
+Date: Wed, 10 May 2017 01:52:35 +0000
+Message-ID: <25483.c300351230@nixpkgs.nixlore.dev>
+In-Reply-To: <25483@nixpkgs.nixlore.dev>
+References: <25483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25307#issuecomment-300347769
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25483#issuecomment-300351230
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure who to ping on this. @LnL7 can you take a look or tag someone who might have some interest?
+It seems that using multiple outputs for manpages breaks this man patch for nix-shell: https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/man/default.nix#L18-L19 https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/man/share.patch
