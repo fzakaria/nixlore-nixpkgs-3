@@ -1,36 +1,47 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "Ambroz Bizjak" <ambrop7@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdevelop: Fix shell integration (issue 25559)
-Date: Wed, 10 May 2017 23:03:52 +0000
-Message-ID: <25691@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdevelop: Fix shell integration (issue 25559)
+Date: Wed, 10 May 2017 23:03:53 +0000
+Message-ID: <25691.patch.549a9df9aa3e@nixpkgs.nixlore.dev>
+In-Reply-To: <25691@nixpkgs.nixlore.dev>
+References: <25691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25691/commits/549a9df9aa3e124da112a3f1fb54f357a5cf0eed
 X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes issue 25559.
-Tested in release-17.03.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/kdevelop5/kdevelop.nix | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25691
-base-commit: 42bf19cc04da8c8ba917ec865d9780a75fff9a8a
+diff --git a/pkgs/applications/editors/kdevelop5/kdevelop.nix b/pkgs/applications/editors/kdevelop5/kdevelop.nix
+index facd1206a00e..9191d7a66537 100644
+--- a/pkgs/applications/editors/kdevelop5/kdevelop.nix
++++ b/pkgs/applications/editors/kdevelop5/kdevelop.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, cmake, gettext, pkgconfig, extra-cmake-modules, makeQtWrapper
+-, qtquickcontrols, qtwebkit, qttools
++, qtquickcontrols, qtwebkit, qttools, kde-cli-tools
+ , kconfig, kdeclarative, kdoctools, kiconthemes, ki18n, kitemmodels, kitemviews
+ , kjobwidgets, kcmutils, kio, knewstuff, knotifyconfig, kparts, ktexteditor
+ , threadweaver, kxmlgui, kwindowsystem, grantlee
+@@ -36,7 +36,16 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     wrapQtProgram "$out/bin/kdevelop"
+-    wrapProgram "$out/bin/kdevelop!" --prefix PATH ":" "${qttools}/bin"
++    
++    # The kdevelop! script (shell environment) needs qdbus and kioclient5 in PATH.
++    wrapProgram "$out/bin/kdevelop!" --prefix PATH ":" "${qttools}/bin:${kde-cli-tools}/bin"
++    
++    # Fix the (now wrapped) kdevelop! to find things in right places:
++    # - Make KDEV_BASEDIR point to bin directory of kdevplatform.
++    kdev_fixup_sed="s|^export KDEV_BASEDIR=.*$|export KDEV_BASEDIR=${kdevplatform}/bin|"
++    # - Fixup the one use where KDEV_BASEDIR is assumed to contain kdevelop.
++    kdev_fixup_sed+=";s|\\\$KDEV_BASEDIR/kdevelop|$out/bin/kdevelop|"
++    sed -E -i "$kdev_fixup_sed" "$out/bin/.kdevelop!-wrapped"
+   '';
+ 
+   meta = with stdenv.lib; {
