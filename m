@@ -1,35 +1,38 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Armijn Hemel" <armijn@tjaldur.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lzip: 1.18 -> 1.19
-Date: Wed, 10 May 2017 16:30:20 +0000
-Message-ID: <25677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lzip: 1.18 -> 1.19
+Date: Wed, 10 May 2017 16:30:21 +0000
+Message-ID: <25677.patch.d80d08de50ea@nixpkgs.nixlore.dev>
+In-Reply-To: <25677@nixpkgs.nixlore.dev>
+References: <25677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25677/commits/d80d08de50eab6de27013da4a82b1d7f21ebea60
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-new version
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/compression/lzip/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25677
-base-commit: c8b4b44ec35ed5cbee926a434873273f20f6707b
+diff --git a/pkgs/tools/compression/lzip/default.nix b/pkgs/tools/compression/lzip/default.nix
+index 36014fdd0ad1..17bc24ab5995 100644
+--- a/pkgs/tools/compression/lzip/default.nix
++++ b/pkgs/tools/compression/lzip/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "lzip-${version}";
+-  version = "1.18";
++  version = "1.19";
+ 
+   buildInputs = [ texinfo ];
+ 
+   src = fetchurl {
+     url = "mirror://savannah/lzip/${name}.tar.gz";
+-    sha256 = "1p8lvc22sv3damld9ng8y6i8z2dvvpsbi9v7yhr5bc2a20m8iya7";
++    sha256 = "1abbch762gv8rjr579q3qyyk6c80plklbv2mw4x0vg71dgsw9bgz";
+   };
+ 
+   configureFlags = "CPPFLAGS=-DNDEBUG CFLAGS=-O3 CXXFLAGS=-O3";
