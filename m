@@ -1,15 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "cpages" <cpages@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gephi: garbled text
-Date: Wed, 10 May 2017 09:28:58 +0000
-Message-ID: <25639.c300427786@nixpkgs.nixlore.dev>
-In-Reply-To: <25639@nixpkgs.nixlore.dev>
-References: <25639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: remove myself (flosse) from the maintainers list
+Date: Wed, 10 May 2017 09:31:07 +0000
+Message-ID: <25669.merged.1494408667@nixpkgs.nixlore.dev>
+In-Reply-To: <25669@nixpkgs.nixlore.dev>
+References: <25669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25639#issuecomment-300427786
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25669
+X-GitHub-Login: cpages
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems reasonable, as I am also noticing it in other places. Perhaps @edolstra has a clue?
+Merged into master as 2f6437393b33d6a32a2110d4e63f8420754c7a2f.
