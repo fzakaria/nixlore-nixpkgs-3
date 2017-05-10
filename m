@@ -1,15 +1,36 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimplugin-vim-elixir: 2017-04-12 -> 2017-04-26
-Date: Wed, 10 May 2017 13:15:27 +0000
-Message-ID: <25674.c300478140@nixpkgs.nixlore.dev>
-In-Reply-To: <25674@nixpkgs.nixlore.dev>
-References: <25674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake setup hook: allow other build types
+Date: Wed, 10 May 2017 13:34:35 +0000
+Message-ID: <25675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25674#issuecomment-300478140
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25675
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @LnL7, @garbas and @Mic92 to be potential reviewers.
+###### Motivation for this change
+Users may want to select a different build type.
+
+###### Things done
+
+**NOT TESTED**
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25675
+base-commit: 8b01ec9a9ef18636fa9a9cf13abd60de0d9c74b3
