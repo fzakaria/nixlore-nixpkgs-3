@@ -1,32 +1,47 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] glusterfs: Enable parallel building.
-Date: Thu, 11 May 2017 16:39:46 +0000
-Message-ID: <25709.patch.01bbdae2fea6@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] glusterfs service: Copy hooks to /var at startup.
+Date: Thu, 11 May 2017 16:39:47 +0000
+Message-ID: <25709.patch.ff4eb1eaa669@nixpkgs.nixlore.dev>
 In-Reply-To: <25709@nixpkgs.nixlore.dev>
 References: <25709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709/commits/01bbdae2fea6b68c05ff1c5b14a0243854861600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709/commits/ff4eb1eaa6693dbdee5e186f8c9832c11c51f9c7
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I checked for determinism with `nix-build --option build-repeat 10`.
----
- pkgs/tools/filesystems/glusterfs/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This is where glusterfs expects them; see also
+https://github.com/gluster/glusterfs/blob/v3.10.1/extras/hook-scripts/Makefile.am#L4
 
-diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-index de36606678ae..ef813a627d5b 100644
---- a/pkgs/tools/filesystems/glusterfs/default.nix
-+++ b/pkgs/tools/filesystems/glusterfs/default.nix
-@@ -91,6 +91,8 @@ rec {
+Also see upstream bug https://bugzilla.redhat.com/show_bug.cgi?id=1452761
+---
+ nixos/modules/services/network-filesystems/glusterfs.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+index a2f2c0339515..f7fed793066a 100644
+--- a/nixos/modules/services/network-filesystems/glusterfs.nix
++++ b/nixos/modules/services/network-filesystems/glusterfs.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-   makeFlags = "DESTDIR=$(out)";
+ let
+-  inherit (pkgs) glusterfs;
++  inherit (pkgs) glusterfs rsync;
  
-+  enableParallelBuilding = true;
-+
-   postInstall = ''
-     cp -r $out/$out/* $out
-     rm -r $out/nix
+   cfg = config.services.glusterfs;
+ 
+@@ -50,8 +50,11 @@ in
+       after = [ "rpcbind.service" "network.target" "local-fs.target" ];
+       before = [ "network-online.target" ];
+ 
++      # The copying of hooks is due to upstream bug https://bugzilla.redhat.com/show_bug.cgi?id=1452761
+       preStart = ''
+         install -m 0755 -d /var/log/glusterfs
++        mkdir -p /var/lib/glusterd/hooks/
++        ${rsync}/bin/rsync -a ${glusterfs}/var/lib/glusterd/hooks/ /var/lib/glusterd/hooks/
+       '';
+ 
+       serviceConfig = {
