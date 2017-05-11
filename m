@@ -1,27 +1,15 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "drdaeman" <drdaeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Thu, 11 May 2017 10:59:05 +0000
-Message-ID: <25610.rc115961568@nixpkgs.nixlore.dev>
-In-Reply-To: <25610.rc115897067@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev> <25610.rc115897067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idea.pycharm-professional: 2017.1 -> 2017.1.2
+Date: Thu, 11 May 2017 12:12:49 +0000
+Message-ID: <25699.c300770722@nixpkgs.nixlore.dev>
+In-Reply-To: <25699@nixpkgs.nixlore.dev>
+References: <25699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#discussion_r115961568
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25699#issuecomment-300770722
+X-GitHub-Login: drdaeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/kbfs.nix b/nixos/modules/services/network-filesystems/kbfs.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +    systemd.user.services.kbfs = {
-> +      description = "Keybase File System";
-> +      path = [ "/run/wrappers" ];
-> +      preStart = ''
-> +      ${optionalString cfg.createMountPoint
-> +      "test -d ${cfg.mountPoint} || mkdir -p ${cfg.mountPoint}"
-> +      }'';
-> +      postStop = "fusermount -u ${cfg.mountPoint}";
-
-Ah that makes sense then. No worries at all :+1:
+I also made a PR with this yesterday (for both professional and community editions): https://github.com/NixOS/nixpkgs/pull/25673
