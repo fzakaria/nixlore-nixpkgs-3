@@ -1,15 +1,16 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmark: 0.23.0 -> 0.27.1
-Date: Thu, 11 May 2017 14:30:14 +0000
-Message-ID: <25684.c300807177@nixpkgs.nixlore.dev>
-In-Reply-To: <25684@nixpkgs.nixlore.dev>
-References: <25684@nixpkgs.nixlore.dev>
+Subject: Get GitHub to pick up and display our license properly
+Date: Thu, 11 May 2017 14:30:47 +0000
+Message-ID: <25705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25684#issuecomment-300807177
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25705
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Mic92
+GitHub has a nice little license widget that helps people better understand software licenses of projects. Unfortunately it only looks for a file called LICENSE or LICENSE.md, and ours is called COPYING so we don't get that goodness. If we just rename our file, that will solve ALL the problems. That's right. All of them!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25705
