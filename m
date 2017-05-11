@@ -1,18 +1,15 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Thu, 11 May 2017 17:11:30 +0000
-Message-ID: <25610.c300855433@nixpkgs.nixlore.dev>
-In-Reply-To: <25610@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix: GlusterFS python tools all have import errors
+Date: Thu, 11 May 2017 17:21:06 +0000
+Message-ID: <25709.c300857997@nixpkgs.nixlore.dev>
+In-Reply-To: <25709@nixpkgs.nixlore.dev>
+References: <25709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#issuecomment-300855433
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#issuecomment-300857997
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure the failure Travis is reporting is related :point_up:  
-`error: attribute ‘docker_17_04’ missing, at /Users/travis/.nox/nixpkgs/pkgs/top-level/all-packages.nix:13:2`
-
-Don't see how I could have impacted that with the changes I made :slightly_smiling_face:
+Re: checking on upgrade: maybe run `--help` on _everything_ in `$out/bin` so that a new problem will not go unnoticed?
