@@ -1,31 +1,33 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal2nix doesn't wrap nix-prefetch-url
-Date: Thu, 11 May 2017 21:25:25 +0000
-Message-ID: <25718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Set clac.meta.platforms to "unix" instead of "linux"
+Date: Thu, 11 May 2017 21:33:07 +0000
+Message-ID: <25719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25718
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25719
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Unlike other prefetchers like nix-prefetch-git, nix-prefetch-url lives in `nix` package. Therefore cabal2nix from the main package set fails if it gets a https://github.com… URL for example.
+It doesn't have anything Linux specific, and works on OSX without any modification.
 
+###### Things done
 
-### Steps to reproduce
-`cabal2nix https://github.com/qrilka/xlsx.git` in env without nix-prefetch-url
-
-### Version
-```
-{
-  "owner": "NixOS",
-  "repo": "nixpkgs-channels",
-  "rev": "09c91f5fea73746c2ea85b37834e7ec450923d18",
-  "sha256": "1gxcz8hcq57b1gra91skqhcw2h9ifq9y3bgibhykfmszf0wmjsjv"
-}
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25718
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25719
+base-commit: f2c2aec0f64c557f7691d115ce5e4f7c97cd5239
