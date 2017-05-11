@@ -1,76 +1,86 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python-mccabe: 0.5.3 -> 0.6.1
-Date: Thu, 11 May 2017 21:09:04 +0000
-Message-ID: <25716.patch.af14949b0824@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python-flake8: 3.2.1 -> 3.3.0
+Date: Thu, 11 May 2017 21:09:05 +0000
+Message-ID: <25716.patch.4005d8a26d60@nixpkgs.nixlore.dev>
 In-Reply-To: <25716@nixpkgs.nixlore.dev>
 References: <25716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25716/commits/af14949b0824c8d1ea227eb2d34103ea8147e1ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25716/commits/4005d8a26d6043841aa0039d720db9e831b6f8f3
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mccabe/default.nix         | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +---------------
- 2 files changed, 22 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/mccabe/default.nix
+ .../python-modules/flake8/default.nix         | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +--------------
+ 2 files changed, 28 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/flake8/default.nix
 
-diff --git a/pkgs/development/python-modules/mccabe/default.nix b/pkgs/development/python-modules/mccabe/default.nix
+diff --git a/pkgs/development/python-modules/flake8/default.nix b/pkgs/development/python-modules/flake8/default.nix
 new file mode 100644
-index 000000000000..472bba26eb65
+index 000000000000..aec715328f9b
 --- /dev/null
-+++ b/pkgs/development/python-modules/mccabe/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi, pytest, pytestrunner }:
++++ b/pkgs/development/python-modules/flake8/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, buildPythonPackage, fetchPypi, pythonOlder
++, mock, pytest, pytestrunner
++, configparser, enum34, mccabe, pycodestyle, pyflakes
++}:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "mccabe";
-+  version = "0.6.1";
++  pname = "flake8";
++  version = "3.3.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "07w3p1qm44hgxf3vvwz84kswpsx6s7kvaibzrsx5dzm0hli1i3fx";
++    sha256 = "04izn1q1lgbr408l9b3vkxqmpi6mq47bxwc0iwypb02mrxns41xr";
 +  };
 +
-+  buildInputs = [ pytest pytestrunner ];
++  buildInputs = [ pytest mock pytestrunner ];
++  propagatedBuildInputs = [ pyflakes pycodestyle mccabe ]
++    ++ stdenv.lib.optionals (pythonOlder "3.4") [ enum34 ]
++    ++ stdenv.lib.optionals (pythonOlder "3.2") [ configparser ];
 +
 +  meta = with stdenv.lib; {
-+    description = "McCabe checker, plugin for flake8";
-+    homepage = "https://github.com/flintwork/mccabe";
++    description = "Code checking using pep8 and pyflakes";
++    homepage = http://pypi.python.org/pypi/flake8;
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ garbas ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 179b3d35a9a2..5b5badd22a62 100644
+index 5b5badd22a62..ddb4963f569c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13955,23 +13955,7 @@ in {
+@@ -11081,27 +11081,7 @@ in {
+     };
    };
  
- 
--  mccabe = buildPythonPackage (rec {
--    name = "mccabe-0.5.3";
+-  flake8 = buildPythonPackage rec {
+-    name = "flake8-${version}";
+-    version = "3.2.1";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/m/mccabe/${name}.tar.gz";
--      sha256 = "16293af41e7242031afd73896fef6458f4cad38201d21e28f344fff50ae1c25e";
+-      url = "mirror://pypi/f/flake8/${name}.tar.gz";
+-      sha256 = "c7c460b5aff3a2063c798a77af18ec70af3941d35a22e2e76965e3c0e0b36055";
 -    };
 -
--    buildInputs = with self; [ pytestrunner pytest ];
+-    buildInputs = with self; [ pytest mock pytestrunner ];
+-    propagatedBuildInputs = with self; [ pyflakes pycodestyle mccabe ]
+-      ++ optionals (pythonOlder "3.4") [ enum34 ]
+-      ++ optionals (pythonOlder "3.2") [ configparser ];
 -
 -    meta = {
--      description = "McCabe checker, plugin for flake8";
--      homepage = "https://github.com/flintwork/mccabe";
+-      description = "Code checking using pep8 and pyflakes";
+-      homepage = http://pypi.python.org/pypi/flake8;
 -      license = licenses.mit;
 -      maintainers = with maintainers; [ garbas ];
 -    };
--  });
-+  mccabe = callPackage ../development/python-modules/mccabe { };
+-  };
++  flake8 = callPackage ../development/python-modules/flake8 { };
  
-   mechanize = buildPythonPackage (rec {
-     name = "mechanize-0.2.5";
+   flake8-blind-except = callPackage ../development/python-modules/flake8-blind-except { };
+ 
