@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "acowley" <acowley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python: add setupHook for deterministic build of .pyc in dependents
-Date: Thu, 11 May 2017 16:07:21 +0000
-Message-ID: <25707.c300837966@nixpkgs.nixlore.dev>
-In-Reply-To: <25707@nixpkgs.nixlore.dev>
-References: <25707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fltk: 1.3.3 -> 1.3.4
+Date: Thu, 11 May 2017 16:10:31 +0000
+Message-ID: <25708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25707#issuecomment-300837966
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25708
+X-GitHub-Login: acowley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant issue on Python bug tracker: http://bugs.python.org/issue13703
+This incidentally fixes the build on darwin.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25708
+base-commit: 8b17444047eef7c01821dbb5a822d81708c2638a
