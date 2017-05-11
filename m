@@ -1,15 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] salt: Add minion service module
-Date: Thu, 11 May 2017 06:16:48 +0000
-Message-ID: <25696.c300693293@nixpkgs.nixlore.dev>
-In-Reply-To: <25696@nixpkgs.nixlore.dev>
-References: <25696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] proofgeneral: update HEAD rev
+Date: Thu, 11 May 2017 06:36:01 +0000
+Message-ID: <25695.merged.1494484561@nixpkgs.nixlore.dev>
+In-Reply-To: <25695@nixpkgs.nixlore.dev>
+References: <25695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25696#issuecomment-300693293
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for taking the time to review this @Mic92!
+Merged into master as fb0410c208b7669327940f7eaabe2e4865c4f198.
