@@ -1,13 +1,13 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Fix: GlusterFS python tools all have import errors
-Date: Thu, 11 May 2017 17:43:51 +0000
-Message-ID: <25709.rc116057124@nixpkgs.nixlore.dev>
+Date: Thu, 11 May 2017 17:45:42 +0000
+Message-ID: <25709.rc116057547@nixpkgs.nixlore.dev>
 In-Reply-To: <25709.rc116054069@nixpkgs.nixlore.dev>
 References: <25709@nixpkgs.nixlore.dev> <25709.rc116054069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#discussion_r116057124
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#discussion_r116057547
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Tests that the above programs work without import errors.
 
-@FRidh Is the `installCheckPhase` still allowed to generate .pyc files?
+I think so. As far as I know the store is RW during the whole build.
