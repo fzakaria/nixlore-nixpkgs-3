@@ -1,34 +1,37 @@
-From: "Taeradan" <Taeradan@users.noreply.github.com>
+From: "Yves Dubromelle" <yves.dubromelle@partnre.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea.pycharm-professional: 2017.1 -> 2017.1.2
-Date: Thu, 11 May 2017 09:20:05 +0000
-Message-ID: <25699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idea.pycharm-professional: 2017.1 -> 2017.1.2
+Date: Thu, 11 May 2017 09:20:06 +0000
+Message-ID: <25699.patch.a60335b1aba4@nixpkgs.nixlore.dev>
+In-Reply-To: <25699@nixpkgs.nixlore.dev>
+References: <25699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25699/commits/a60335b1aba434766a7b39f99ea2362b0fbc74e5
 X-GitHub-Login: Taeradan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Software update.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25699
-base-commit: b22c62915fdaac94db2da20a1d38ee17803f8dc8
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index cffb44730c64..ceaf7651616b 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -317,12 +317,12 @@ in
+ 
+   pycharm-professional = buildPycharm rec {
+     name = "pycharm-professional-${version}";
+-    version = "2017.1";
++    version = "2017.1.2";
+     description = "PyCharm Professional Edition";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/python/${name}.tar.gz";
+-      sha256 = "1rvic3njsq480pslhw6rxld7jngchihkplq3dfnmkr2h9gx26lkf";
++      sha256 = "0jrrlrkwi6f70nqrrz2vv1wdjpwjbh2in1g658dsbr9gpmkdmy0q";
+     };
+     wmClass = "jetbrains-pycharm";
+   };
