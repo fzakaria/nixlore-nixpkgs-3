@@ -1,15 +1,15 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Thu, 11 May 2017 07:09:56 +0000
-Message-ID: <20649.c300702575@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] kmail: init at 17.04.0
+Date: Thu, 11 May 2017 14:57:53 +0000
+Message-ID: <20576.c300815890@nixpkgs.nixlore.dev>
+In-Reply-To: <20576@nixpkgs.nixlore.dev>
+References: <20576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-300702575
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20576#issuecomment-300815890
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, how is it going? Anybody has hints?
+@ttuegel I'm looking forward to trying your branch tomorrow
