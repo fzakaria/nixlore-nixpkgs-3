@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Fix: GlusterFS python tools all have import errors
-Date: Thu, 11 May 2017 17:34:46 +0000
-Message-ID: <25709.rc116054895@nixpkgs.nixlore.dev>
-In-Reply-To: <25709.rc116052973@nixpkgs.nixlore.dev>
-References: <25709@nixpkgs.nixlore.dev> <25709.rc116052973@nixpkgs.nixlore.dev>
+Date: Thu, 11 May 2017 17:43:51 +0000
+Message-ID: <25709.rc116057124@nixpkgs.nixlore.dev>
+In-Reply-To: <25709.rc116054069@nixpkgs.nixlore.dev>
+References: <25709@nixpkgs.nixlore.dev> <25709.rc116054069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#discussion_r116054895
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#discussion_r116057124
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/filesystems/glusterfs/default.nix b/pkgs/tools/filesystems/glusterfs/default.nix
-> @@ -1,20 +1,38 @@
+> @@ -36,18 +54,68 @@ rec {
 > [...]
-> +      pkgs.prettytable
-> +      pkgs.requests
-> +      pkgs.xattr
-> +    ]))
-> +    # NOTE: `python2` has to be *AFTER* the above `python2.withPackages`,
-> +    #       to ensure that the packages are available but the `toPythonPath`
-> +    #       shell function used in `postFixup` is also still available.
-> +    python2
+> +    # which would break if we changed the file name (which is what `wrapProgram` does).
+> +    # Luckily, `libexec` scripts are never supposed to be invoked straight from PATH,
+> +    # instead they are invoked directly from `gluster` or `glusterd`, which is why it is
+> +    # sufficient to set PYTHONPATH for those executables.
+> +
+> +    wrapProgram $out/share/glusterfs/scripts/eventsdash.py --set PYTHONPATH "$(toPythonPath $out)" --set PATH "$out/bin"
+> +
+> +    # Tests that the above programs work without import errors.
 
-We could also just inherit the hooks in `python.buildEnv`
+@FRidh Is the `installCheckPhase` still allowed to generate .pyc files?
