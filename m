@@ -1,72 +1,35 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mypy: 0.501 -> 0.511
-Date: Thu, 11 May 2017 20:40:08 +0000
-Message-ID: <25715.patch.81513e36967b@nixpkgs.nixlore.dev>
-In-Reply-To: <25715@nixpkgs.nixlore.dev>
-References: <25715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python flake8: 3.2.1 -> 3.3.0
+Date: Thu, 11 May 2017 21:09:02 +0000
+Message-ID: <25716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25715/commits/81513e36967b2b1dfbd0fbafaa86c0e169db1126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25716
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mypy/default.nix | 20 +++++++++++---------
- pkgs/top-level/all-packages.nix         |  4 +++-
- 2 files changed, 14 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/mypy/default.nix b/pkgs/development/tools/mypy/default.nix
-index eb6e50840a5b..a68b29dee248 100644
---- a/pkgs/development/tools/mypy/default.nix
-+++ b/pkgs/development/tools/mypy/default.nix
-@@ -1,22 +1,24 @@
--{ stdenv, fetchurl, python35Packages }:
--python35Packages.buildPythonApplication rec {
--  name = "mypy-${version}";
--  version = "0.501";
-+{ stdenv, fetchPypi, buildPythonApplication, lxml, typed-ast }:
-+
-+buildPythonApplication rec {
-+  name = "${pname}-${version}";
-+  pname = "mypy";
-+  version = "0.511";
- 
-   # Tests not included in pip package.
-   doCheck = false;
- 
--  src = fetchurl {
--    url = "mirror://pypi/m/mypy/${name}.tar.gz";
--    sha256 = "164g3dq2vzxa53n9lgvmbapg41qiwcxk1w9mvzmnqksvql5vm60h";
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1vmfyi6zh49mi7rmns5hjgpqshq7islxwsgp80j1izf82r8xgx1z";
-   };
- 
--  propagatedBuildInputs = with python35Packages; [ lxml typed-ast ];
-+  propagatedBuildInputs = [ lxml typed-ast ];
- 
-   meta = with stdenv.lib; {
-     description = "Optional static typing for Python";
-     homepage    = "http://www.mypy-lang.org";
-     license     = licenses.mit;
--    maintainers = with maintainers; [ martingms ];
-+    maintainers = with maintainers; [ martingms lnl7 ];
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88cbd5001aeb..07787d7f0e96 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7148,7 +7148,9 @@ with pkgs;
- 
-   grabserial = callPackage ../development/tools/grabserial { };
- 
--  mypy = callPackage ../development/tools/mypy { };
-+  mypy = callPackage ../development/tools/mypy {
-+    inherit (python3Packages) fetchPypi buildPythonApplication lxml typed-ast;
-+  };
- 
- 
-   ### DEVELOPMENT / LIBRARIES
+Fixes #25678.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25716
+base-commit: f2c2aec0f64c557f7691d115ce5e4f7c97cd5239
