@@ -1,34 +1,34 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elasticsearch service: remove postStart script
-Date: Thu, 11 May 2017 10:13:09 +0000
-Message-ID: <25701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elasticsearch service: remove postStart script
+Date: Thu, 11 May 2017 10:13:10 +0000
+Message-ID: <25701.patch.d25bf8e72fe7@nixpkgs.nixlore.dev>
+In-Reply-To: <25701@nixpkgs.nixlore.dev>
+References: <25701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25701/commits/d25bf8e72fe70142f66fa9144842000b756b88cf
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes #20560 by removing postStart.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/search/elasticsearch.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25701
-base-commit: b07e04882e325001f23d8c9fa671079ae0e11d5f
+diff --git a/nixos/modules/services/search/elasticsearch.nix b/nixos/modules/services/search/elasticsearch.nix
+index 574f74d547a5..35dae1747ac5 100644
+--- a/nixos/modules/services/search/elasticsearch.nix
++++ b/nixos/modules/services/search/elasticsearch.nix
+@@ -148,11 +148,6 @@ in {
+         ln -sfT ${cfg.package}/modules ${cfg.dataDir}/modules
+         if [ "$(id -u)" = 0 ]; then chown -R elasticsearch ${cfg.dataDir}; fi
+       '';
+-      postStart = mkBefore ''
+-        until ${pkgs.curl.bin}/bin/curl -s -o /dev/null ${cfg.listenAddress}:${toString cfg.port}; do
+-          sleep 1
+-        done
+-      '';
+     };
+ 
+     environment.systemPackages = [ cfg.package ];
