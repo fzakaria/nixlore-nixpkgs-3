@@ -1,62 +1,64 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/27] pythonPackages.django-sr: init at 0.0.4
-Date: Fri, 12 May 2017 19:02:59 +0000
-Message-ID: <25744.patch.4e56f5538733@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/27] pythonPackages.djmail: init at 1.0.1
+Date: Fri, 12 May 2017 19:03:00 +0000
+Message-ID: <25744.patch.fccdcc7f1a41@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/4e56f55387330e314d4cd1f167b509101f1ac95f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/fccdcc7f1a4158fc79699ad027d9176004f8de74
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-sr/default.nix      | 23 +++++++++++++++++++
+ .../python-modules/djmail/default.nix         | 25 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-sr/default.nix
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/djmail/default.nix
 
-diff --git a/pkgs/development/python-modules/django-sr/default.nix b/pkgs/development/python-modules/django-sr/default.nix
+diff --git a/pkgs/development/python-modules/djmail/default.nix b/pkgs/development/python-modules/djmail/default.nix
 new file mode 100644
-index 000000000000..8ab57afbbfe7
+index 000000000000..df9f3a8f4efb
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-sr/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, 
-+  django, nose
++++ b/pkgs/development/python-modules/djmail/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi,
++  celery, django, psycopg2
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-sr";
++  pname = "djmail";
 +  name = "${pname}-${version}";
-+  version = "0.0.4";
++  version = "1.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0d3yqppi1q3crcn9nxx58wzm4yw61d5m7435g6rb9wcamr9bi1im";
++    sha256 = "1827i9qcn1ki09i5pg0lmar7cxjv18avh76x1n20947p1cimf3rp";
 +  };
 +
-+  buildInputs = [ django nose ];
-+  propagatedBuildInputs = [ django ];
++  propagatedBuildInputs = [ celery django psycopg2 ];
++
++  # django.core.exceptions.ImproperlyConfigured: Requested setting DEFAULT_INDEX_TABLESPACE, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
++  doCheck = false;
 +
 +  meta = {
-+    description = "Django settings resolver";
-+    homepage = https://github.com/jespino/django-sr;
++    description = "Simple, powerfull and nonobstructive django email middleware.";
++    homepage = https://github.com/bameda/djmail;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 19fe34806280..fe283c35d438 100644
+index fe283c35d438..8cfdb24320ce 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10460,6 +10460,8 @@ in {
+@@ -10546,6 +10546,8 @@ in {
+     };
+   };
  
-   django-sites = callPackage ../development/python-modules/django-sites { };
- 
-+  django-sr = callPackage ../development/python-modules/django-sr { };
++  djmail = callPackage ../development/python-modules/djmail { };
 +
-   django_taggit = buildPythonPackage rec {
-     name = "django-taggit-${version}";
-     version = "0.17.0";
+   pillowfight = buildPythonPackage rec {
+     name = "pillowfight-${version}";
+     version = "0.2";
