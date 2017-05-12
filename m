@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvgrub_image: add package
-Date: Fri, 12 May 2017 06:42:09 +0000
-Message-ID: <25724.c300996863@nixpkgs.nixlore.dev>
-In-Reply-To: <25724@nixpkgs.nixlore.dev>
-References: <25724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-pytest-xdist: disable tests on darwin
+Date: Fri, 12 May 2017 06:55:44 +0000
+Message-ID: <25725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724#issuecomment-300996863
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25725
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@michalpalka, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @dezgeg and @edolstra to be potential reviewers.
+###### Motivation for this change
+
+Not sure why the failure only happens on darwin (python3). http://hydra.nixos.org/build/52755528
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25725
+base-commit: c9f8fb4d127aa50cbe8905a1686b1ed88754a9b7
