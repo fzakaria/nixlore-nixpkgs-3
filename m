@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seth: init at 0.5.0
-Date: Fri, 12 May 2017 13:08:17 +0000
-Message-ID: <25736.c301071652@nixpkgs.nixlore.dev>
-In-Reply-To: <25736@nixpkgs.nixlore.dev>
-References: <25736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ablog: init at 0.8.4
+Date: Fri, 12 May 2017 13:08:21 +0000
+Message-ID: <25732.rc116223849@nixpkgs.nixlore.dev>
+In-Reply-To: <25732.patch.cbbb1e345164@nixpkgs.nixlore.dev>
+References: <25732@nixpkgs.nixlore.dev> <25732.patch.cbbb1e345164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25736#issuecomment-301071652
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25732#discussion_r116223849
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dbrock, thanks for your PR! By analyzing the history of the files in this pull request, we identified @AndersonTorres, @jefdaj and @chris-martin to be potential reviewers.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -363,6 +363,28 @@ in {
+> [...]
+> +  ablog = buildPythonPackage rec {
+> +    pname = "ablog";
+> +    version = "0.8.4";
+> +    name = pname + "-" + version;
+> +
+> +    propagatedBuildInputs = with self; [ sphinx alabaster invoke dateutil werkzeug ];
+> +
+> +    src = pkgs.fetchurl {
+
+fetchPypi
