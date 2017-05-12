@@ -1,19 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fontconfig-penultimate: fix zenhei font priority
-Date: Thu, 11 May 2017 23:47:02 +0000
-Message-ID: <25720.c300946219@nixpkgs.nixlore.dev>
-In-Reply-To: <25720@nixpkgs.nixlore.dev>
-References: <25720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia stable: 375.39 -> 375.66
+Date: Fri, 12 May 2017 00:31:19 +0000
+Message-ID: <25698.c300952132@nixpkgs.nixlore.dev>
+In-Reply-To: <25698@nixpkgs.nixlore.dev>
+References: <25698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25720#issuecomment-300946219
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25698#issuecomment-300952132
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be fixed upstream, but for a quick fix I thought that fixing directly in nixpkgs was a quickest path than PR upstream -> waiting it be merged -> waiting a new release -> update the package.
-https://github.com/bohoomil/fontconfig-ultimate/issues/173 is sitting for about one year and nobody seem to care much.
-
-Anyway, I just noticed that you were penultimate owner, so that should speed things up :)
-Should I make a PR there?
+Thank you! looked this over, and pushed to master as of 89ce83688cda03df01307bc74bfa3950a4d5266e
