@@ -1,47 +1,57 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/27] taiga service: fix migration
-Date: Fri, 12 May 2017 19:03:15 +0000
-Message-ID: <25744.patch.f4662d1eee02@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/27] pythonPackages.taiga-back: fix django(1.10)-dependency
+Date: Fri, 12 May 2017 19:03:16 +0000
+Message-ID: <25744.patch.1769ef3d3b6a@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/f4662d1eee028843257db9e999fbc5336d542f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/1769ef3d3b6a4e746f97db73b6e039f0afec681a
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/taiga.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/taiga-back/default.nix     | 20 +++++++++----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/taiga.nix b/nixos/modules/services/web-apps/taiga.nix
-index 4f11f769908d..9d935d684879 100644
---- a/nixos/modules/services/web-apps/taiga.nix
-+++ b/nixos/modules/services/web-apps/taiga.nix
-@@ -329,14 +329,14 @@ in
-           PrivateDevices = true;
-           PrivateTmp = mkIf (!useLocalDatabase) true;
-           JoinsNamespaceOf = mkIf useLocalDatabase "postgresql.service";
--          TimeoutSec = 300;
-+          TimeoutSec = 300; # initial ./manage.py migrate can take a while
-         };
+diff --git a/pkgs/development/python-modules/taiga-back/default.nix b/pkgs/development/python-modules/taiga-back/default.nix
+index d1fab83e7039..0beeac3e727a 100644
+--- a/pkgs/development/python-modules/taiga-back/default.nix
++++ b/pkgs/development/python-modules/taiga-back/default.nix
+@@ -12,8 +12,6 @@ python3Packages.buildPythonApplication rec {
+     sha256 = "13kdh69lzz81076wp7vddaxwq08vkl6abjp63pa7szdh5bgrqsr3";
+   };
  
-         preStart = ''
-           set -x
--          cd ${taiga-back}/lib/python3.5/site-packages/taiga
-           # BACK
-           if ! [ -e ${cfg.statePath}/.back-initialized ]; then
-+            cd ${taiga-back}/lib/python3.5/site-packages/
-             ${taiga-back}/bin/manage.py compilemessages
-             ${taiga-back}/bin/manage.py collectstatic --noinput
-             touch ${cfg.statePath}/.back-initialized
-@@ -351,6 +351,7 @@ in
-           ''}
-           # SEED DATABASE
-           if ! [ -e ${cfg.statePath}/.db-seeded ]; then
-+            cd ${taiga-back}/lib/python3.5/site-packages/
-             ${taiga-back}/bin/manage.py migrate --noinput
-             ${taiga-back}/bin/manage.py loaddata initial_user
-             ${taiga-back}/bin/manage.py loaddata initial_project_templates
+-# all python dependencies taken from requirements.txt
+-# TODO are all of these (explicitly) required ?
+   propagatedBuildInputs = with python3Packages; [
+     pkgs.gettext
+     amqp
+@@ -25,16 +23,16 @@ python3Packages.buildPythonApplication rec {
+     cssutils
+     dateutil
+     diff-match-patch
+-    django
+-    django-ipware
+-    django-jinja
+-    django-pglocks
++    django_1_10
++    (django-ipware.override { django = django_1_10; })
++    (django-jinja.override { django = django_1_10; })
++    (django-pglocks.override { django = django_1_10; })
+     django-picklefield
+-    django-sampledatahelper
+-    django-sites
+-    django-sr
+-    djmail
+-    easy-thumbnails
++    (django-sampledatahelper.override { django = django_1_10; })
++    (django-sites.override { django = django_1_10; })
++    (django-sr.override { django = django_1_10; })
++    (djmail.override { django = django_1_10; })
++    (easy-thumbnails.override { django = django_1_10; })
+     fn
+     gunicorn
+     html5lib
