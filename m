@@ -1,63 +1,67 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/27] pythonPackages.django-ipware: init at 1.1.6
-Date: Fri, 12 May 2017 19:02:53 +0000
-Message-ID: <25744.patch.4a971f0c15ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/27] pythonPackages.django-jinja: init at 2.2.2
+Date: Fri, 12 May 2017 19:02:54 +0000
+Message-ID: <25744.patch.02a789c26156@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/4a971f0c15ab5353004bf7d5b5795683780636dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/02a789c2615658e1ef2c2e651837cf1bc46a215f
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-ipware/default.nix  | 25 +++++++++++++++++++
+ .../python-modules/django-jinja/default.nix   | 29 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-ipware/default.nix
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-jinja/default.nix
 
-diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
+diff --git a/pkgs/development/python-modules/django-jinja/default.nix b/pkgs/development/python-modules/django-jinja/default.nix
 new file mode 100644
-index 000000000000..525fe5b55986
+index 000000000000..2c16eeb1117a
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-ipware/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/django-jinja/default.nix
+@@ -0,0 +1,29 @@
 +{ stdenv, lib, buildPythonPackage, fetchPypi, 
-+  django
-+}:
++  django, jinja2, pytz, tox
++ }:
 +
 +buildPythonPackage rec {
-+  pname = "django-ipware";
++  pname = "django-jinja";
 +  name = "${pname}-${version}";
-+  version = "1.1.6";
++  version = "2.2.2";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "00zah4g2h93nbsijz556j97v9qkn9sxcia1a2wrwdwnav2fhzack";
++    sha256 = "099b99iprkvlsndrjmw4v3i3i60i9gm1aq5r88z15r7vgmv6sigj";
 +  };
 +
-+  propagatedBuildInputs = [ django ];
++  buildInputs = [ django pytz tox ];
++  propagatedBuildInputs = [ django jinja2 ];
 +
-+  # django.core.exceptions.ImproperlyConfigured: Requested setting IPWARE_TRUSTED_PROXY_LIST, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
++  # python installed: The directory '/homeless-shelter/.cache/pip/http' or its parent directory is not owned by the current user and the cache has been disabled. Please check the permissions and owner of that directory. If executing pip with sudo, you may want sudo's -H flag.,appdirs==1.4.3,Django==1.11.1,django-jinja==2.2.2,Jinja2==2.9.6,MarkupSafe==1.0,packaging==16.8,pyparsing==2.2.0,pytz==2017.2,six==1.10.0
 +  doCheck = false;
++  checkPhase = ''
++    tox
++  '';
 +
 +  meta = {
-+    description = "A Django application to retrieve user's IP address";
-+    homepage = https://github.com/un33k/django-ipware;
-+    license = lib.licenses.mit;
++    description = "Simple and nonobstructive jinja2 integration with Django";
++    homepage = https://github.com/niwinz/django-jinja;
++    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5c527394d0e..f1f3b467063a 100644
+index f1f3b467063a..4ed0e07f36b1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10324,6 +10324,8 @@ in {
-     };
-   };
+@@ -10326,6 +10326,8 @@ in {
  
-+  django-ipware = callPackage ../development/python-modules/django-ipware { };
+   django-ipware = callPackage ../development/python-modules/django-ipware { };
+ 
++  django-jinja = callPackage ../development/python-modules/django-jinja { };
 +
    django_nose = buildPythonPackage rec {
      name = "django-nose-${version}";
