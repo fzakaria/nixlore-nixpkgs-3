@@ -1,61 +1,44 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] postgresql service: change default superuser for 17.09
-Date: Fri, 12 May 2017 23:09:35 +0000
-Message-ID: <25753.patch.43cd24c3ed9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] postgresql service: change default data directory for 17.09
+Date: Fri, 12 May 2017 23:09:36 +0000
+Message-ID: <25753.patch.e883f0d8f320@nixpkgs.nixlore.dev>
 In-Reply-To: <25753@nixpkgs.nixlore.dev>
 References: <25753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753/commits/43cd24c3ed9db113f1bac432650513cb828b8ee0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753/commits/e883f0d8f320f4d44fc3b2e30e0cc263939094fc
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change the default superuser from `root` to `postgres` for state
-version 17.09
+The new directory includes the schema version of the database.
+This makes upgrades easier and is more consistent with other distros.
 ---
- nixos/modules/services/databases/postgresql.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ nixos/modules/services/databases/postgresql.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
-index 1d6fef5819c0..232292915025 100644
+index 232292915025..d06e03a52978 100644
 --- a/nixos/modules/services/databases/postgresql.nix
 +++ b/nixos/modules/services/databases/postgresql.nix
-@@ -38,6 +38,10 @@ let
+@@ -78,7 +78,7 @@ in
  
-   pre84 = versionOlder (builtins.parseDrvName postgresql.name).version "8.4";
+       dataDir = mkOption {
+         type = types.path;
+-        default = "/var/db/postgresql";
++        example = "/var/lib/postgresql/9.6";
+         description = ''
+           Data directory for PostgreSQL.
+         '';
+@@ -168,6 +168,10 @@ in
+             else if versionAtLeast config.system.stateVersion "16.03" then pkgs.postgresql95
+             else pkgs.postgresql94);
  
-+  # NixOS traditionally used `root` as superuser, most other distros use `postgres`. From 17.09
-+  # we also try to follow this standard
-+  superuser = (if versionAtLeast config.system.stateVersion "17.09" then "postgres" else "root");
++    services.postgresql.dataDir =
++      mkDefault (if versionAtLeast config.system.stateVersion "17.09" then "/var/lib/postgresql/${config.services.postgresql.package.psqlSchema}"
++                 else "/var/db/postgresql");
 +
- in
- 
- {
-@@ -207,7 +211,7 @@ in
-           ''
-             # Initialise the database.
-             if ! test -e ${cfg.dataDir}/PG_VERSION; then
--              initdb -U root
-+              initdb -U ${superuser}
-               # See postStart!
-               touch "${cfg.dataDir}/.first_startup"
-             fi
-@@ -239,14 +243,14 @@ in
-         # Wait for PostgreSQL to be ready to accept connections.
-         postStart =
-           ''
--            while ! psql --port=${toString cfg.port} postgres -c "" 2> /dev/null; do
-+            while ! ${pkgs.sudo}/bin/sudo -u ${superuser} psql --port=${toString cfg.port} -d postgres -c "" 2> /dev/null; do
-                 if ! kill -0 "$MAINPID"; then exit 1; fi
-                 sleep 0.1
-             done
- 
-             if test -e "${cfg.dataDir}/.first_startup"; then
-               ${optionalString (cfg.initialScript != null) ''
--                psql -f "${cfg.initialScript}" --port=${toString cfg.port} postgres
-+                ${pkgs.sudo}/bin/sudo -u ${superuser} psql -f "${cfg.initialScript}" --port=${toString cfg.port} -d postgres
-               ''}
-               rm -f "${cfg.dataDir}/.first_startup"
-             fi
+     services.postgresql.authentication = mkAfter
+       ''
+         # Generated file; do not edit!
