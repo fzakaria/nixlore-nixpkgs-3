@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwdata: 0.291 -> 0.300
-Date: Fri, 12 May 2017 21:29:57 +0000
-Message-ID: <25748.c301190590@nixpkgs.nixlore.dev>
-In-Reply-To: <25748@nixpkgs.nixlore.dev>
-References: <25748@nixpkgs.nixlore.dev>
+Subject: Re: grsec fix kernel version
+Date: Fri, 12 May 2017 21:36:55 +0000
+Message-ID: <25743.c301191868@nixpkgs.nixlore.dev>
+In-Reply-To: <25743@nixpkgs.nixlore.dev>
+References: <25743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25748#issuecomment-301190590
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25743#issuecomment-301191868
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@armijnhemel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @domenkozar and @womfoo to be potential reviewers.
+You *could* use https://github.com/minipli/linux-unofficial_grsec/tree/linux-4.9.x-unofficial_grsec but there's no telling how long that'll keep going.
