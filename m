@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mlmmj: fix newline problems with multiple lists
-Date: Fri, 12 May 2017 16:11:50 +0000
-Message-ID: <25741.c301119577@nixpkgs.nixlore.dev>
-In-Reply-To: <25741@nixpkgs.nixlore.dev>
-References: <25741@nixpkgs.nixlore.dev>
+Subject: Re: idea.pycharm-professional: Upstream file not available anymore
+Date: Fri, 12 May 2017 16:28:24 +0000
+Message-ID: <25728.c301123582@nixpkgs.nixlore.dev>
+In-Reply-To: <25728@nixpkgs.nixlore.dev>
+References: <25728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25741#issuecomment-301119577
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25728#issuecomment-301123582
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not too worried about non-determinism in the activation script, but I should test if mlmmj will just default ok on those files.
+@Taeradan Sorry, didn't see it. Thanks for the hint!
