@@ -1,93 +1,28 @@
-From: "wldhx" <wldhx@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python36Packages.whoosh does not build
-Date: Fri, 12 May 2017 19:12:45 +0000
-Message-ID: <25745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [WIP] nixos-module: taiga (TaigaIO project management platform)
+Date: Fri, 12 May 2017 19:13:49 +0000
+Message-ID: <25744.rc116304992@nixpkgs.nixlore.dev>
+In-Reply-To: <25744.patch.e23de57f27e7@nixpkgs.nixlore.dev>
+References: <25744@nixpkgs.nixlore.dev> <25744.patch.e23de57f27e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25745
-X-GitHub-Login: wldhx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744#discussion_r116304992
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -145,6 +145,39 @@ in {
+>  
+>    automat = callPackage ../development/python-modules/automat { };
+>  
+> +  asana = buildPythonPackage rec {
 
-Flake8 with Python 3.6 fails to build (run post-build tests, to be more precise) with `test_minimize_dfa: AssertionError: assert <whoosh.automata.fsa.DFA object at 0x7ffff0d5b0f0> == <whoosh.automata.fsa.DFA object at 0x7ffff0d5b048>`.
+we do not longer add new expressions here, but in a separate file in python-modules, due the size of this file.
 
-### Steps to reproduce
-
-`$ nix-shell -p python36Packages.whoosh --pure`
 ```
-$ nix-shell -p python36Packages.whoosh --pure
-these derivations will be built:
-  /nix/store/cjabk42aiyiy1bc6wkmp3g1h6iq23an7-python3.6-Whoosh-2.7.4.drv
-building path(s) ‘/nix/store/gacas4mpn3564mnmbhx1bvzqlcdaxxxn-python3.6-Whoosh-2.7.4’
-unpacking sources
-unpacking source archive /nix/store/nd8kgv2h8881kq15hpj0h1933s8z2fk6-Whoosh-2.7.4.tar.gz
-source root is Whoosh-2.7.4
-setting SOURCE_DATE_EPOCH to timestamp 1459732758 of file Whoosh-2.7.4/src/Whoosh.egg-info/zip-safe
-patching sources
-configuring
-building
-<...snip...>
-running install tests
-============================= test session starts ==============================
-platform linux -- Python 3.6.1, pytest-3.0.7, py-1.4.31, pluggy-0.4.0
-rootdir: /tmp/nix-build-python3.6-Whoosh-2.7.4.drv-0/Whoosh-2.7.4, inifile: setup.cfg
-collected 561 items
-
-tests/test_analysis.py ..................................
-tests/test_automata.py .................F.
-tests/test_bits.py ...........
-tests/test_classify.py ......
-tests/test_codecs.py ..................
-tests/test_collector.py ......
-tests/test_columns.py .........
-tests/test_compound.py ..
-tests/test_dateparse.py .............
-tests/test_fields.py ............................
-tests/test_flexible.py ....
-tests/test_highlighting.py ................
-tests/test_indexing.py ..............................
-tests/test_matching.py .........................
-tests/test_misc.py .........
-tests/test_mpwriter.py .........
-tests/test_nested.py ..........
-tests/test_parse_plugins.py ....................
-tests/test_parsing.py ...............................................................
-tests/test_postings.py ......
-tests/test_quality.py .....
-tests/test_queries.py ........................
-tests/test_results.py ..........................
-tests/test_searching.py ...................................................................
-tests/test_sorting.py ..................................
-tests/test_spans.py ...............
-tests/test_spelling.py ..............
-tests/test_tables.py .........
-tests/test_vectors.py .......
-tests/test_weightings.py ..
-tests/test_writing.py ..................
-
-=================================== FAILURES ===================================
-______________________________ test_minimize_dfa _______________________________
-Traceback (most recent call last):
-  File "/tmp/nix-build-python3.6-Whoosh-2.7.4.drv-0/Whoosh-2.7.4/tests/test_automata.py", line 355, in test_minimize_dfa
-    assert dfa == good
-AssertionError: assert <whoosh.automata.fsa.DFA object at 0x7ffff0d5b0f0> == <whoosh.automata.fsa.DFA object at 0x7ffff0d5b048>
-============================ pytest-warning summary ============================
-WC1 None [pytest] section in setup.cfg files is deprecated, use [tool:pytest] instead.
-============================== 2 tests deselected ==============================
-==== 1 failed, 558 passed, 2 deselected, 1 pytest-warnings in 8.62 seconds =====
-builder for ‘/nix/store/cjabk42aiyiy1bc6wkmp3g1h6iq23an7-python3.6-Whoosh-2.7.4.drv’ failed with exit code 1
-error: build of ‘/nix/store/cjabk42aiyiy1bc6wkmp3g1h6iq23an7-python3.6-Whoosh-2.7.4.drv’ failed
-/home/user/.nix-profile/bin/nix-shell: failed to build all dependencies
+asana = callPackage ../development/python-modules/asana { };
 ```
-## Technical details
 
-* System: Ubuntu 16.04.2 LTS
-* Nix version: 1.11.9
-* Nixpkgs version: 17.09pre107260.e33848568d
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25745
+see also: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.md#contributing-guidelines
