@@ -1,57 +1,64 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/27] pythonPackages.fn: init at 0.4.3
-Date: Fri, 12 May 2017 19:03:02 +0000
-Message-ID: <25744.patch.4dbb1cc4258d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] pythonPackages.premailer: init at 3.0.1
+Date: Fri, 12 May 2017 19:03:03 +0000
+Message-ID: <25744.patch.823d7cf710fc@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/4dbb1cc4258d866db62e4c92dd2a7af9665aa057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/823d7cf710fc9ddf8729dc0eceddf6a9fee9572e
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/fn/default.nix | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/fn/default.nix
+ .../python-modules/premailer/default.nix      | 23 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/premailer/default.nix
 
-diff --git a/pkgs/development/python-modules/fn/default.nix b/pkgs/development/python-modules/fn/default.nix
+diff --git a/pkgs/development/python-modules/premailer/default.nix b/pkgs/development/python-modules/premailer/default.nix
 new file mode 100644
-index 000000000000..30522d186a68
+index 000000000000..f8fb3ee84779
 --- /dev/null
-+++ b/pkgs/development/python-modules/fn/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/premailer/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi,
++  cssselect, cssutils, lxml, mock, nose, requests
++}:
 +
 +buildPythonPackage rec {
-+  pname = "fn";
++  pname = "premailer";
 +  name = "${pname}-${version}";
-+  version = "0.4.3";
++  version = "3.0.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1nmsjmn8jb4gp22ksx0j0hhdf4y0zm8rjykyy2i6flzimg6q1kgq";
++    sha256 = "0cmlvqx1dvy16k5q5ylmr43nlfpb9k2zl3q7s4kzhf0lml4wqwaf";
 +  };
 +
++  buildInputs = [ mock nose ];
++  propagatedBuildInputs = [ cssselect cssutils lxml requests ];
++
 +  meta = {
-+    description = "Functional programming in Python: implementation of missing features to enjoy FP";
-+    homepage = https://github.com/kachayev/fn.py;
-+    license = lib.licenses.asl20;
++    description = "Turns CSS blocks into style attributes ";
++    homepage = https://github.com/peterbe/premailer;
++    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8a91e5020a99..ddfa8e30ad97 100644
+index ddfa8e30ad97..9861bc7eaf20 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10961,6 +10961,8 @@ in {
+@@ -16309,6 +16309,10 @@ in {
      };
    });
  
-+  fn = callPackage ../development/python-modules/fn { };
++  premailer = callPackage ../development/python-modules/premailer { };
 +
-   pyfribidi = buildPythonPackage rec {
-     version = "0.11.0";
-     name = "pyfribidi-${version}";
++
++
+   osc = buildPythonPackage {
+     name = "osc-0.156.0-16-g9e6d1a5";
+     disabled = isPy3k;
