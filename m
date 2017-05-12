@@ -1,15 +1,27 @@
-From: "pekhee" <pekhee@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into feature/fix_rainbox_gem_deps
-Date: Fri, 12 May 2017 13:51:37 +0000
-Message-ID: <25739.patch.f410236ed8dd@nixpkgs.nixlore.dev>
-In-Reply-To: <25739@nixpkgs.nixlore.dev>
-References: <25739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 0.9.6 -> 0.9.7
+Date: Fri, 12 May 2017 14:07:45 +0000
+Message-ID: <25738.c301086400@nixpkgs.nixlore.dev>
+In-Reply-To: <25738@nixpkgs.nixlore.dev>
+References: <25738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25739/commits/f410236ed8ddc1eedb4910ba8e74fcf1f0b8d658
-X-GitHub-Login: pekhee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25738#issuecomment-301086400
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f410236ed8ddc1eedb4910ba8e74fcf1f0b8d658 is a merge and has no patch of its own.]
+Hi,
+
+I do not see the `version` update from `0.9.6` to `0.9.7` in  `pkgs/development/tools/build-managers/buildbot/default.nix`, only the `sha256` update. Did you forget to commit it?
+
+There is this also a note in `pkgs/development/tools/build-managers/buildbot/default.nix`:
+
+```nix
+      # Remove this line after next update. See
+      # https://github.com/buildbot/buildbot/commit/e7fc8c8eba903c2aa6d7e6393499e5b9bffc2334
+      rm -fv buildbot/test/unit/test_mq_wamp.py
+```
+
+Have you tried re-enabeling this test?
