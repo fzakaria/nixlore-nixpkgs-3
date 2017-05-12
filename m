@@ -1,33 +1,36 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling NetworkD doesn't appear to symlink the resolv.conf
-Date: Fri, 12 May 2017 15:10:59 +0000
-Message-ID: <25706.c301103552@nixpkgs.nixlore.dev>
-In-Reply-To: <25706@nixpkgs.nixlore.dev>
-References: <25706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dosfstools: fix build on darwin
+Date: Fri, 12 May 2017 15:12:45 +0000
+Message-ID: <25740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25706#issuecomment-301103552
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25740
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using dnsmasq as a dhcpd service as well. Yep the addresses inside systemd-resolved's resolv.conf includes the upstream DNS server, and an extra backup DNS server (I think you mention something about stub resolver?). I'm fine with these extra nameservers.
+###### Motivation for this change
 
-At any case, what's your opinion on adding:
+before: `charconv.c:2:10: fatal error: 'iconv.h' file not found`
+after: build works
 
-```
-"resolv.conf".text = ''
-nameserver 127.0.0.1
-''
-```
+###### Things done
 
-or 
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-"resolv.conf".source = "/run/systemd/resolve/resolv.conf";
-```
+---
 
-To https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/config/networking.nix#L227
-
-The former would make sure apps using only /etc/resolv.conf to use only dnsmasq. Whereas the latter would make apps using only /etc/resolv.conf acquire all the nameservers used by systemd-resolved.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25740
+base-commit: 9237fdd1d0599d2618db24df3b52ddb7b465d5b4
