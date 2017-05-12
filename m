@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mypy: 0.501 -> 0.511
-Date: Fri, 12 May 2017 05:32:06 +0000
-Message-ID: <25715.rc116155379@nixpkgs.nixlore.dev>
-In-Reply-To: <25715.patch.81513e36967b@nixpkgs.nixlore.dev>
-References: <25715@nixpkgs.nixlore.dev> <25715.patch.81513e36967b@nixpkgs.nixlore.dev>
+Subject: Re: Enabling NetworkD doesn't appear to symlink the resolv.conf
+Date: Fri, 12 May 2017 06:01:20 +0000
+Message-ID: <25706.c300991146@nixpkgs.nixlore.dev>
+In-Reply-To: <25706@nixpkgs.nixlore.dev>
+References: <25706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25715#discussion_r116155379
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25706#issuecomment-300991146
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7144,7 +7144,7 @@ with pkgs;
->  
->    grabserial = callPackage ../development/tools/grabserial { };
->  
-> -  mypy = callPackage ../development/tools/mypy { };
-> +  mypy = python3Packages.callPackage ../development/tools/mypy { };
+It is not intuitive, but if you set:
 
-This seems to be incorrect. `mypy` is an application, is therefore not in `python-packages.nix` or `python-modules` and thus should only be called directly from `all-packages.nix`.
+```
+services.dnsmasq.resolveLocalQueries = false;
+```
+
+You will have your /etc/resolv.conf link back.
+
+Otherwise your dnsmasq will source the dns server it got from systemd-networkd: 
+```
+conf-file=/etc/dnsmasq-conf.conf
+resolv-file=/etc/dnsmasq-resolv.conf
+```
