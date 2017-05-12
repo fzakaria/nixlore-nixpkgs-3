@@ -1,15 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to install pyside with nix on osx sierra
-Date: Fri, 12 May 2017 11:21:45 +0000
-Message-ID: <25619.c301051586@nixpkgs.nixlore.dev>
-In-Reply-To: <25619@nixpkgs.nixlore.dev>
-References: <25619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig-penultimate: fix zenhei font priority
+Date: Fri, 12 May 2017 11:38:47 +0000
+Message-ID: <25720.c301054510@nixpkgs.nixlore.dev>
+In-Reply-To: <25720@nixpkgs.nixlore.dev>
+References: <25720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25619#issuecomment-301051586
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25720#issuecomment-301054510
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But pyside needs qt and specifically qtdesigner from qttools. I am not sure if we even build qttools for 4.8.7
+Yes, please!
