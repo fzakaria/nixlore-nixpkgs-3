@@ -1,64 +1,60 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/27] pythonPackages.djmail: init at 1.0.1
-Date: Fri, 12 May 2017 19:03:00 +0000
-Message-ID: <25744.patch.fccdcc7f1a41@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/27] pythonPackages.easy-thumbnails: init at 2.4.1
+Date: Fri, 12 May 2017 19:03:01 +0000
+Message-ID: <25744.patch.60a7bae58450@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/fccdcc7f1a4158fc79699ad027d9176004f8de74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/60a7bae5845048919067f58e6c2821cd263408b4
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/djmail/default.nix         | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/djmail/default.nix
+ .../easy-thumbnails/default.nix               | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/easy-thumbnails/default.nix
 
-diff --git a/pkgs/development/python-modules/djmail/default.nix b/pkgs/development/python-modules/djmail/default.nix
+diff --git a/pkgs/development/python-modules/easy-thumbnails/default.nix b/pkgs/development/python-modules/easy-thumbnails/default.nix
 new file mode 100644
-index 000000000000..df9f3a8f4efb
+index 000000000000..433e8450b909
 --- /dev/null
-+++ b/pkgs/development/python-modules/djmail/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/easy-thumbnails/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv, lib, buildPythonPackage, fetchPypi,
-+  celery, django, psycopg2
++  django, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "djmail";
++  pname = "easy-thumbnails";
 +  name = "${pname}-${version}";
-+  version = "1.0.1";
++  version = "2.4.1";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1827i9qcn1ki09i5pg0lmar7cxjv18avh76x1n20947p1cimf3rp";
++    sha256 = "0w228b6hx8k4r15v7z62hyg99qp6xp4mdkgqs1ah64fyqxp1riaw";
 +  };
 +
-+  propagatedBuildInputs = [ celery django psycopg2 ];
-+
-+  # django.core.exceptions.ImproperlyConfigured: Requested setting DEFAULT_INDEX_TABLESPACE, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
-+  doCheck = false;
++  propagatedBuildInputs = [ django pillow ];
 +
 +  meta = {
-+    description = "Simple, powerfull and nonobstructive django email middleware.";
-+    homepage = https://github.com/bameda/djmail;
++    description = "Easy thumbnails for Django";
++    homepage = https://github.com/SmileyChris/easy-thumbnails;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fe283c35d438..8cfdb24320ce 100644
+index 8cfdb24320ce..8a91e5020a99 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10546,6 +10546,8 @@ in {
-     };
+@@ -10707,6 +10707,7 @@ in {
+     disabled = isPy3k;
    };
  
-+  djmail = callPackage ../development/python-modules/djmail { };
-+
-   pillowfight = buildPythonPackage rec {
-     name = "pillowfight-${version}";
-     version = "0.2";
++  easy-thumbnails = callPackage ../development/python-modules/easy-thumbnails { };
+ 
+   ecdsa = buildPythonPackage rec {
+     name = "ecdsa-${version}";
