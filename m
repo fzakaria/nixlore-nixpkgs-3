@@ -1,27 +1,39 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "michalpalka" <michalpalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `qt5.qtbase` build failure on darwin
-Date: Fri, 12 May 2017 06:35:26 +0000
-Message-ID: <25723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pvgrub_image: add package
+Date: Fri, 12 May 2017 06:42:07 +0000
+Message-ID: <25724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25723
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724
+X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`qt5.qtbase` stopped building on darwin recently. The errors are of the form `error: no member named 'signbit' in the global namespace` (with various substitutions for the `signbit` part). This looks a lot like an [issue](https://github.com/Andersbakken/rtags/issues/937) that @copumpkin both discovered and apparently resolved, but I do not know how to apply the lessons of that bug report to this situation.
+Add a package containing a pvgrub image for xen generated from grub2
 
-### Steps to reproduce
-Consult the hydra build log for an example.
+###### Motivation for this change
 
-## Technical details
+This package provides a `pvgrub` image for booting PV guests in xen. Currently, xen in NixOS also provides `pygrub`, but it can be used only to boot guests that use older grub utilising `menu.lst`, and fails with new NixOS guests, for example.
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+I would appreciate if someone takes a look at this before merging.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25723
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25724
+base-commit: 730a394e755102fadfb7b378ad7297c695944601
