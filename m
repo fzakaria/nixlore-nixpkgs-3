@@ -1,23 +1,17 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openmvs: init at current master
-Date: Fri, 12 May 2017 09:47:25 +0000
-Message-ID: <25672.rc116191275@nixpkgs.nixlore.dev>
-In-Reply-To: <25672.rc116000864@nixpkgs.nixlore.dev>
-References: <25672@nixpkgs.nixlore.dev> <25672.rc116000864@nixpkgs.nixlore.dev>
+Subject: Re: Xmonad is broken
+Date: Fri, 12 May 2017 10:00:55 +0000
+Message-ID: <25730.c301036761@nixpkgs.nixlore.dev>
+In-Reply-To: <25730@nixpkgs.nixlore.dev>
+References: <25730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25672#discussion_r116191275
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25730#issuecomment-301036761
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/vcg/default.nix b/pkgs/development/libraries/vcg/default.nix
-> @@ -14,7 +14,11 @@ stdenv.mkDerivation rec {
->    installPhase = ''
->      mkdir -p $out/include
->      cp -r vcg wrap $out/include
-> -    find $out -name \*.h -exec sed -i 's,<eigenlib/,<eigen3/,g' {} \;
-> +    find $out -name \*.h -exec sed -i"" \
+would you mind showing us your nix expression to build XMonad (`services.xserver.windowManager.xserver` etc...)?
 
-If we use Darwin, does it change?
+I'm on `17.09pre107265.0afb6d789c (Hummingbird)` with Nix v1.11.9 and disabled sandboxing and `xmonad --recompile` works fine (I'm using XMonad on a daily basis and I didn't see any issues in the last weeks)
