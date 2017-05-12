@@ -1,15 +1,17 @@
-From: "rasendubi" <rasendubi@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kiwix build failure: cannot find libctpp2
-Date: Thu, 11 May 2017 12:44:31 +0000
-Message-ID: <18835.closed.1494506671@nixpkgs.nixlore.dev>
-In-Reply-To: <18835@nixpkgs.nixlore.dev>
-References: <18835@nixpkgs.nixlore.dev>
+Subject: Re: Removing generated Emacs packages
+Date: Fri, 12 May 2017 22:28:59 +0000
+Message-ID: <18934.c301200043@nixpkgs.nixlore.dev>
+In-Reply-To: <18934@nixpkgs.nixlore.dev>
+References: <18934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18835
-X-GitHub-Login: rasendubi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18934#issuecomment-301200043
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Closed #18934.
+
+Closed why? Has this been implemented?
