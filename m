@@ -1,61 +1,57 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/27] pythonPackages.pyjwkest: init at 1.3.2
-Date: Fri, 12 May 2017 19:03:05 +0000
-Message-ID: <25744.patch.35384d59089f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/27] pythonPackages.pycryptodomex: init at 3.4.5
+Date: Fri, 12 May 2017 19:03:06 +0000
+Message-ID: <25744.patch.764cfd22af3b@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/35384d59089f4a5b94c4456cd7f896f05f2f65dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/764cfd22af3b8177a4a9c9af236844e67eafaf7f
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyjwkest/default.nix       | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  1 +
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyjwkest/default.nix
+ .../python-modules/pycryptodomex/default.nix   | 18 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix             |  2 ++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycryptodomex/default.nix
 
-diff --git a/pkgs/development/python-modules/pyjwkest/default.nix b/pkgs/development/python-modules/pyjwkest/default.nix
+diff --git a/pkgs/development/python-modules/pycryptodomex/default.nix b/pkgs/development/python-modules/pycryptodomex/default.nix
 new file mode 100644
-index 000000000000..36cbb973df11
+index 000000000000..885245e6c112
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyjwkest/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi,
-+  future, pycryptodomex, pytest, requests, six
-+}:
++++ b/pkgs/development/python-modules/pycryptodomex/default.nix
+@@ -0,0 +1,18 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "pyjwkest";
++  pname = "pycryptodomex";
 +  name = "${pname}-${version}";
-+  version = "1.3.2";
++  version = "3.4.5";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "11rrswsmma3wzi2qnmq929323yc6i9fkjsv8zr7b3vajd72yr49d";
++    sha256 = "1n5w5ls5syapmb39kavqgz2sa9pinzx4c9dvwa2147gj0hkh87wj";
 +  };
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ future pycryptodomex requests six ];
-+
 +  meta = {
-+    description = "Implementation of JWT, JWS, JWE and JWK";
-+    homepage = https://github.com/rohe/pyjwkest;
-+    license = lib.licenses.asl20;
++    description = "A self-contained cryptographic library for Python";
++    homepage = https://www.pycryptodome.org;
++    license = lib.licenses.bsd2;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6a15d32b43e..dd8e11788444 100644
+index dd8e11788444..fc0de72ea401 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16313,6 +16313,7 @@ in {
+@@ -16315,6 +16315,8 @@ in {
  
-   psd-tools = callPackage ../development/python-modules/psd-tools { };
+   pyjwkest = callPackage ../development/python-modules/pyjwkest { };
  
-+  pyjwkest = callPackage ../development/python-modules/pyjwkest { };
- 
++  pycryptodomex = callPackage ../development/python-modules/pycryptodomex { };
++
    osc = buildPythonPackage {
      name = "osc-0.156.0-16-g9e6d1a5";
+     disabled = isPy3k;
