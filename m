@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.rfc3986: 0.2.2 -> 0.4.1
-Date: Fri, 12 May 2017 22:13:38 +0000
-Message-ID: <25751.c301197806@nixpkgs.nixlore.dev>
-In-Reply-To: <25751@nixpkgs.nixlore.dev>
-References: <25751@nixpkgs.nixlore.dev>
+Subject: Re: grsec fix kernel version
+Date: Fri, 12 May 2017 22:22:35 +0000
+Message-ID: <25743.c301199106@nixpkgs.nixlore.dev>
+In-Reply-To: <25743@nixpkgs.nixlore.dev>
+References: <25743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25751#issuecomment-301197806
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25743#issuecomment-301199106
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Also, there's the issue of bugs in grsec/PaX itself: who'd you report them to and who'd be qualified to fix them? There have been serious bugs before, there's no reason to believe the last public test patch is "perfect".
