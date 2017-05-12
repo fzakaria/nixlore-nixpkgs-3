@@ -1,64 +1,60 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/27] pythonPackages.premailer: init at 3.0.1
-Date: Fri, 12 May 2017 19:03:03 +0000
-Message-ID: <25744.patch.823d7cf710fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/27] pythonPackages.psd-tools: init at 1.4
+Date: Fri, 12 May 2017 19:03:04 +0000
+Message-ID: <25744.patch.636988265e79@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/823d7cf710fc9ddf8729dc0eceddf6a9fee9572e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/636988265e797d4667beafc521a6a912d33ac50b
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/premailer/default.nix      | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/premailer/default.nix
+ .../python-modules/psd-tools/default.nix      | 22 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/python-modules/psd-tools/default.nix
 
-diff --git a/pkgs/development/python-modules/premailer/default.nix b/pkgs/development/python-modules/premailer/default.nix
+diff --git a/pkgs/development/python-modules/psd-tools/default.nix b/pkgs/development/python-modules/psd-tools/default.nix
 new file mode 100644
-index 000000000000..f8fb3ee84779
+index 000000000000..71b76628e138
 --- /dev/null
-+++ b/pkgs/development/python-modules/premailer/default.nix
-@@ -0,0 +1,23 @@
++++ b/pkgs/development/python-modules/psd-tools/default.nix
+@@ -0,0 +1,22 @@
 +{ stdenv, lib, buildPythonPackage, fetchPypi,
-+  cssselect, cssutils, lxml, mock, nose, requests
++  docopt, pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "premailer";
++  pname = "psd-tools";
 +  name = "${pname}-${version}";
-+  version = "3.0.1";
++  version = "1.4";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0cmlvqx1dvy16k5q5ylmr43nlfpb9k2zl3q7s4kzhf0lml4wqwaf";
++    sha256 = "0g2vss5hwlk96w0yj42n7ia56mly51n92f2rlbrifhn8hfbxd38s";
 +  };
 +
-+  buildInputs = [ mock nose ];
-+  propagatedBuildInputs = [ cssselect cssutils lxml requests ];
++  propagatedBuildInputs = [ docopt pillow ];
 +
 +  meta = {
-+    description = "Turns CSS blocks into style attributes ";
-+    homepage = https://github.com/peterbe/premailer;
-+    license = lib.licenses.bsd3;
++    description = "Python package for reading Adobe Photoshop PSD files";
++    homepage = https://github.com/kmike/psd-tools;
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddfa8e30ad97..9861bc7eaf20 100644
+index 9861bc7eaf20..c6a15d32b43e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16309,6 +16309,10 @@ in {
-     };
-   });
+@@ -16311,6 +16311,7 @@ in {
  
-+  premailer = callPackage ../development/python-modules/premailer { };
-+
-+
-+
+   premailer = callPackage ../development/python-modules/premailer { };
+ 
++  psd-tools = callPackage ../development/python-modules/psd-tools { };
+ 
+ 
    osc = buildPythonPackage {
-     name = "osc-0.156.0-16-g9e6d1a5";
-     disabled = isPy3k;
