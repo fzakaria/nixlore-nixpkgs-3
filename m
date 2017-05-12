@@ -1,33 +1,15 @@
-From: =?utf-8?q?Micha=C5=82_Pa=C5=82ka?= <michal.palka@chalmers.se>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab service: fix uploading artifacts from gitlab-runner
-Date: Fri, 12 May 2017 07:06:10 +0000
-Message-ID: <25726.patch.8aa756b64a83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab service: fix uploading artifacts from gitlab-runner
+Date: Fri, 12 May 2017 07:06:11 +0000
+Message-ID: <25726.c301000848@nixpkgs.nixlore.dev>
 In-Reply-To: <25726@nixpkgs.nixlore.dev>
 References: <25726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25726/commits/8aa756b64a8370f032e4d96c495d232930eebf73
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25726#issuecomment-301000848
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the binaries from gitlab-workhorse to the path of the
-gitlab-workhorse service, as gitlab-zip-metadata is needed
-by the service
----
- nixos/modules/services/misc/gitlab.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index ee881edb5ab0..0ed5a539e7dd 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -440,6 +440,7 @@ in {
-       path = with pkgs; [
-         gitAndTools.git
-         openssh
-+        gitlab-workhorse
-       ];
-       preStart = ''
-         mkdir -p /run/gitlab
+@michalpalka, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @teh and @offlinehacker to be potential reviewers.
