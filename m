@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pekhee" <pekhee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xserver.xautolock: add module
-Date: Fri, 12 May 2017 21:06:07 +0000
-Message-ID: <25578.c301185927@nixpkgs.nixlore.dev>
-In-Reply-To: <25578@nixpkgs.nixlore.dev>
-References: <25578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruby-modules gem-config: add rainbow
+Date: Fri, 12 May 2017 21:26:52 +0000
+Message-ID: <25739.c301190063@nixpkgs.nixlore.dev>
+In-Reply-To: <25739@nixpkgs.nixlore.dev>
+References: <25739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25578#issuecomment-301185927
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25739#issuecomment-301190063
+X-GitHub-Login: pekhee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything missing from my side or can this be merged? :-)
+@cstrahan Fixed
