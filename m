@@ -1,15 +1,15 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: fix typo in ruby section
-Date: Fri, 12 May 2017 12:49:00 +0000
-Message-ID: <25733.merged.1494593340@nixpkgs.nixlore.dev>
-In-Reply-To: <25733@nixpkgs.nixlore.dev>
-References: <25733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.ablog: init at 0.8.4
+Date: Fri, 12 May 2017 13:07:56 +0000
+Message-ID: <25732.c301071576@nixpkgs.nixlore.dev>
+In-Reply-To: <25732@nixpkgs.nixlore.dev>
+References: <25732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25733
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25732#issuecomment-301071576
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f86f9a4eb3b3a472789bfb54f70c428118b0eaf.
+Please read the header of the file you modified.
