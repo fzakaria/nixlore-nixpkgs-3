@@ -1,41 +1,35 @@
 From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bash builtins not working
-Date: Fri, 12 May 2017 20:06:07 +0000
-Message-ID: <25746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neo4j: 3.1.2 -> 3.1.4
+Date: Fri, 12 May 2017 20:08:54 +0000
+Message-ID: <25747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25747
 X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-On my Fedora 25:
+new version available. Note. 3.2.0 has also been released. I couldn't test this because of #25746 which means errors on Fedora.
 
-$ /nix/store/wsz11sx18n85if6gp50m870rypgavwpd-bash-4.4-p12/bin/bash 
-bash: shopt: progcomp: invalid shell option name
-bash: shopt: progcomp: invalid shell option name
+###### Things done
 
-None of the other built-ins seem to work either, which wreaks havoc in some build scripts that require the bash builtins (for example: neo4j).
-
-This might be related to https://github.com/NixOS/nix/issues/730
-
-### Steps to reproduce
-
-1. install Fedora 25
-2. install something in nixpkgs (example: using nix-build).
-3. directly start the shell from the nix store, as above
-
-
-## Technical details
-
-LSB Version:	:core-4.1-amd64:core-4.1-noarch:cxx-4.1-amd64:cxx-4.1-noarch:desktop-4.1-amd64:desktop-4.1-noarch:languages-4.1-amd64:languages-4.1-noarch:printing-4.1-amd64:printing-4.1-noarch
-Distributor ID:	Fedora
-Description:	Fedora release 25 (Twenty Five)
-Release:	25
-Codename:	TwentyFive
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25746
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25747
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
