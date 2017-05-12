@@ -1,38 +1,35 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grsec fix kernel version
-Date: Fri, 12 May 2017 18:58:15 +0000
-Message-ID: <25743@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/27] [WIP] nixos-module: taiga (TaigaIO project management platform)
+Date: Fri, 12 May 2017 19:02:50 +0000
+Message-ID: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25743
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Hello, 
+###### Motivation for this change
 
-How can I fix the kernel version and continue with the grsec kernel?
+I want to run TaigaIO (https://taiga.io/) on my nixos-machine.
 
-# nixos-rebuild switch
-building Nix...
-building the system configuration...
-error: Upstream has ceased free support for grsecurity/PaX.
+###### Things done
 
-See https://grsecurity.net/passing_the_baton.php
-and https://grsecurity.net/passing_the_baton_faq.php
-for more information.
-
-(use ‘--show-trace’ to show detailed location information)
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-* System: 17.03.1057.c545296adc (Gorilla)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25743
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25744
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
