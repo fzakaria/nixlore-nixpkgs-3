@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ablog: init at 0.8.4
-Date: Fri, 12 May 2017 13:08:50 +0000
-Message-ID: <25732.r37831787@nixpkgs.nixlore.dev>
-In-Reply-To: <25732@nixpkgs.nixlore.dev>
-References: <25732@nixpkgs.nixlore.dev>
+Subject: Re: Missing "display-manager" job when enabling sddm
+Date: Fri, 12 May 2017 13:29:51 +0000
+Message-ID: <25735.c301076516@nixpkgs.nixlore.dev>
+In-Reply-To: <25735@nixpkgs.nixlore.dev>
+References: <25735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25732#pullrequestreview-37831787
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25735#issuecomment-301076516
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
++1, setting `services.xserver.enable = mkDefault true` in case any display/desktop manager is enabled might be even more user friendly.
+
+This should be easier to do if we group the display managers in a single enum option (still hoping to see #20271 getting merged some day :) )
