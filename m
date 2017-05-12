@@ -1,17 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "PanAeon" <PanAeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Xmonad is broken
-Date: Fri, 12 May 2017 10:00:55 +0000
-Message-ID: <25730.c301036761@nixpkgs.nixlore.dev>
-In-Reply-To: <25730@nixpkgs.nixlore.dev>
-References: <25730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux hash mismatch
+Date: Fri, 12 May 2017 10:22:55 +0000
+Message-ID: <25731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25730#issuecomment-301036761
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25731
+X-GitHub-Login: PanAeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-would you mind showing us your nix expression to build XMonad (`services.xserver.windowManager.xserver` etc...)?
+###### Motivation for this change
+skypeforlinux hash mismatch #25729
+Also upgraded skypeforlinux to 5.2.0.1
 
-I'm on `17.09pre107265.0afb6d789c (Hummingbird)` with Nix v1.11.9 and disabled sandboxing and `xmonad --recompile` works fine (I'm using XMonad on a daily basis and I didn't see any issues in the last weeks)
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25731
+base-commit: e25665591b66038c668418c58eaf2810d8f1c90e
