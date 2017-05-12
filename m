@@ -1,57 +1,64 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/27] pythonPackages.diff-match-patch: init at 20121119
-Date: Fri, 12 May 2017 19:02:52 +0000
-Message-ID: <25744.patch.11e35d62becf@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/27] pythonPackages.django-ipware: init at 1.1.6
+Date: Fri, 12 May 2017 19:02:53 +0000
+Message-ID: <25744.patch.4a971f0c15ab@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/11e35d62becfc8fdcd2fc80756fe39f8a5ebc665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/4a971f0c15ab5353004bf7d5b5795683780636dc
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../diff-match-patch/default.nix               | 18 ++++++++++++++++++
- pkgs/top-level/python-packages.nix             |  2 ++
- 2 files changed, 20 insertions(+)
- create mode 100644 pkgs/development/python-modules/diff-match-patch/default.nix
+ .../python-modules/django-ipware/default.nix  | 25 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-ipware/default.nix
 
-diff --git a/pkgs/development/python-modules/diff-match-patch/default.nix b/pkgs/development/python-modules/diff-match-patch/default.nix
+diff --git a/pkgs/development/python-modules/django-ipware/default.nix b/pkgs/development/python-modules/django-ipware/default.nix
 new file mode 100644
-index 000000000000..8a0a9338e4e8
+index 000000000000..525fe5b55986
 --- /dev/null
-+++ b/pkgs/development/python-modules/diff-match-patch/default.nix
-@@ -0,0 +1,18 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/django-ipware/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi, 
++  django
++}:
 +
 +buildPythonPackage rec {
-+  pname = "diff-match-patch";
++  pname = "django-ipware";
 +  name = "${pname}-${version}";
-+  version = "20121119";
++  version = "1.1.6";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0k1f3v8nbidcmmrk65m7h8v41jqi37653za9fcs96y7jzc8mdflx";
++    sha256 = "00zah4g2h93nbsijz556j97v9qkn9sxcia1a2wrwdwnav2fhzack";
 +  };
 +
++  propagatedBuildInputs = [ django ];
++
++  # django.core.exceptions.ImproperlyConfigured: Requested setting IPWARE_TRUSTED_PROXY_LIST, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
++  doCheck = false;
++
 +  meta = {
-+    homepage = https://code.google.com/p/google-diff-match-patch/;
-+    description = "Diff, Match and Patch libraries for Plain Text";
-+    license = lib.licenses.asl20;
++    description = "A Django application to retrieve user's IP address";
++    homepage = https://github.com/un33k/django-ipware;
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 77a3dc38e6b3..d5c527394d0e 100644
+index d5c527394d0e..f1f3b467063a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5689,6 +5689,8 @@ in {
+@@ -10324,6 +10324,8 @@ in {
      };
    };
  
-+  diff-match-patch = callPackage ../development/python-modules/diff-match-patch { };
++  django-ipware = callPackage ../development/python-modules/django-ipware { };
 +
-   requests-cache = buildPythonPackage (rec {
-     name = "requests-cache-${version}";
-     version = "0.4.13";
+   django_nose = buildPythonPackage rec {
+     name = "django-nose-${version}";
+     version = "1.4.4";
