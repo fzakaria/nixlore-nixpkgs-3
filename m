@@ -1,70 +1,67 @@
 From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/27] pythonPackages.django-sampledatahelper: init at 0.4.1
-Date: Fri, 12 May 2017 19:02:57 +0000
-Message-ID: <25744.patch.e386b7f1e904@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/27] pythonPackages.django-sites: init at 0.9
+Date: Fri, 12 May 2017 19:02:58 +0000
+Message-ID: <25744.patch.9850e06d9ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <25744@nixpkgs.nixlore.dev>
 References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/e386b7f1e9048f46a37e8923dd9770599526f06b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744/commits/9850e06d9ef352c0782c8c7881359c3e8a4e2cf1
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-sampledatahelper/default.nix       | 31 +++++++++++++++++++
+ .../python-modules/django-sites/default.nix   | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-sampledatahelper/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-sites/default.nix
 
-diff --git a/pkgs/development/python-modules/django-sampledatahelper/default.nix b/pkgs/development/python-modules/django-sampledatahelper/default.nix
+diff --git a/pkgs/development/python-modules/django-sites/default.nix b/pkgs/development/python-modules/django-sites/default.nix
 new file mode 100644
-index 000000000000..d0eec7ef6fbb
+index 000000000000..4bc9eb9e0dbf
 --- /dev/null
-+++ b/pkgs/development/python-modules/django-sampledatahelper/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, lib, buildPythonPackage, fetchPypi, 
-+  django, nose, pillow, sampledata, six, versiontools
++++ b/pkgs/development/python-modules/django-sites/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi,
++  django
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "django-sampledatahelper";
++  pname = "django-sites";
 +  name = "${pname}-${version}";
-+  version = "0.4.1";
++  version = "0.9";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1795zg73lajcsfyd8i8cprb2v93d4csifjnld6bfnya90ncsbl4n";
++    sha256 = "05nrydk4a5a99qrxjrcnacs8nbbq5pfjikdpj4w9yn5yfayp057s";
 +  };
 +
-+  buildInputs = [ django nose pillow sampledata six versiontools ];
-+  propagatedBuildInputs = [ django sampledata ];
++  propagatedBuildInputs = [ django ];
 +
-+  # HACK To prevent collision with pythonPackages.sampledata
-+  preBuild = ''
-+    rm tests/*
-+  '';
-+
-+  # ERROR: test_image_from_directory (tests.tests.TestImageHelpers)
++  # django.core.exceptions.ImproperlyConfigured: Requested settings, but settings are not configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before accessing settings.
 +  doCheck = false;
 +
 +  meta = {
-+    description = "Helper class for generate sample data for django apps development";
-+    homepage = https://github.com/kaleidos/django-sampledatahelper;
++    description = ''
++      Alternative implementation of django "sites" framework
++      based on settings instead of models.
++    '';
++    homepage = https://github.com/niwinz/django-sites;
 +    license = lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6bf058e81cfc..1161c592982f 100644
+index 1161c592982f..19fe34806280 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10423,6 +10423,8 @@ in {
+@@ -10458,6 +10458,8 @@ in {
      };
    };
  
-+  django-sampledatahelper = callPackage ../development/python-modules/django-sampledatahelper { };
++  django-sites = callPackage ../development/python-modules/django-sites { };
 +
-   django_silk = buildPythonPackage rec {
-     name = "django-silk-${version}";
-     version = "0.5.6";
+   django_taggit = buildPythonPackage rec {
+     name = "django-taggit-${version}";
+     version = "0.17.0";
