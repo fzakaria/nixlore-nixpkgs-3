@@ -1,27 +1,27 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seth: init at 0.5.0
-Date: Sat, 13 May 2017 15:51:33 +0000
-Message-ID: <25736.rc116361100@nixpkgs.nixlore.dev>
-In-Reply-To: <25736.rc116243903@nixpkgs.nixlore.dev>
-References: <25736@nixpkgs.nixlore.dev> <25736.rc116243903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwup: init at 0.14.2
+Date: Sat, 13 May 2017 15:53:41 +0000
+Message-ID: <25760.rc116361138@nixpkgs.nixlore.dev>
+In-Reply-To: <25760.patch.a06781877fc7@nixpkgs.nixlore.dev>
+References: <25760@nixpkgs.nixlore.dev> <25760.patch.a06781877fc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25736#discussion_r116361100
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25760#discussion_r116361138
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/seth.nix b/pkgs/applications/altcoins/seth.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "dapphub";
-> +    repo = "seth";
-> +    rev = "v${version}";
-> +    sha256 = "0bgygvilhbabb0y9pv9cn8cx7cj513w9is4vh6v69h2czknrjmgz";
-> +  };
+> +    ];
+> +  propagatedBuildInputs = [ zip unzip mtools dosfstools coreutils ];
 > +
-> +  buildInputs = [makeWrapper];
+> +  # segaults on darwin without
+> +  NIX_LDFLAGS = lib.optional stdenv.isDarwin "-F/System/Library/Frameworks";
+> +
+> +  # stop test runner from switching to BSD utils
+> +  preCheck = lib.optional stdenv.isDarwin "sed -i tests/common.sh -e 24,37d";
 
-@pSub Thanks, fixed!
+This should be better a patch. Otherwise it might silently break with an update.
