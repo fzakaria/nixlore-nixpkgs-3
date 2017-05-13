@@ -1,22 +1,29 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `qt5.qtbase` build failure on darwin
-Date: Sat, 13 May 2017 09:54:44 +0000
-Message-ID: <25723.c301237945@nixpkgs.nixlore.dev>
-In-Reply-To: <25723@nixpkgs.nixlore.dev>
-References: <25723@nixpkgs.nixlore.dev>
+Subject: Re: emacs hexl-mode
+Date: Sat, 13 May 2017 09:59:15 +0000
+Message-ID: <25756.c301238178@nixpkgs.nixlore.dev>
+In-Reply-To: <25756@nixpkgs.nixlore.dev>
+References: <25756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25723#issuecomment-301237945
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25756#issuecomment-301238178
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a very enlightening article on this topic by John Wakely of gcc/stdlibc++ fame:
-https://developers.redhat.com/blog/2016/02/29/why-cstdlib-is-more-complicated-than-you-might-think/
+I haven't tried it but perhaps you can use `hexl-program` variable to override the path, and point it at `/nix/store/jkh5n5f7fw64rfkbb28nr82klpvjl9zp-emacs-25.1/libexec/.emacs-wrapped/25.1/x86_64-unknown-linux-gnu/hexl` (with the downside of needing to be updated if the hash of the package changes for any reason).
 
-Our issue research should concentrate on the libc++ conformance status with the stuff described in the above article in terms of code including `<cxxx>` and `<xxxx.h>` headers. Maybe qt5 5.6/5.8 is not ready to use the latest llvm 4.0 libc++.
+```
+hexl-program is a variable defined in ‘hexl.el’.
+Its value is "hexl"
 
-...and of course we should be 100% sure, that we include `-stdlib=libc++` when we build qt. 😄
+  This variable may be risky if used as a file-local variable.
 
-In summary, we should check if our packages can use `math.h` as a total replacement for `cmath.h` by including our current default libc++. If not, we either have to provide workarounds to older libc++.
+Documentation:
+The program that will hexlify and dehexlify its stdin.
+‘hexl-program’ will always be concatenated with ‘hexl-options’
+and "-de" when dehexlifying a buffer.
+
+You can customize this variable.
+```
