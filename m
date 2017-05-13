@@ -1,19 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.6 depends on ld at run-time
-Date: Sat, 13 May 2017 16:14:40 +0000
-Message-ID: <25763.c301258035@nixpkgs.nixlore.dev>
-In-Reply-To: <25763@nixpkgs.nixlore.dev>
-References: <25763@nixpkgs.nixlore.dev>
+Subject: Re: emacs hexl-mode
+Date: Sat, 13 May 2017 16:20:05 +0000
+Message-ID: <25756.c301258335@nixpkgs.nixlore.dev>
+In-Reply-To: <25756@nixpkgs.nixlore.dev>
+References: <25756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25763#issuecomment-301258035
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25756#issuecomment-301258335
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that this was already bugged before; Python (all versions) [also tries to use the following programs](https://hg.python.org/cpython/rev/385181e809bc#l1.21), none of which are available in `nix-shell --pure -p python36`:
+This is actually a bug in `wrapGAppsHook`. It is generating a wrapper for the directory `libexec/emacs`, probably because it is "executable" and so the wrapper generator thinks it should be wrapped.
 
-* `/bin/ldconfig`
-* `gcc`
-* `objdump`
+EDIT: This has been fixed in master, it looks like we only need to backport that fix to release-17.03.
