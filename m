@@ -1,25 +1,15 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "georgewhewell" <georgewhewell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python27Packages.pillow doesn't include header files
-Date: Sat, 13 May 2017 17:15:51 +0000
-Message-ID: <25764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwup: init at 0.14.2
+Date: Sat, 13 May 2017 17:27:23 +0000
+Message-ID: <25760.c301262309@nixpkgs.nixlore.dev>
+In-Reply-To: <25760@nixpkgs.nixlore.dev>
+References: <25760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25764
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25760#issuecomment-301262309
+X-GitHub-Login: georgewhewell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Pillow is meant to come with both py/pyc files for use from python, and .h files for python-friendly use from C. However, the pillow package in Nixpkgs doesn't include the header files. This makes it impossible to build things like minecraft-overviewer that call PIL from C as well as from python.
-
-### Steps to reproduce
-Instantiate pillow (using, e.g., `nix-shell -p python27Packages.pillow`)
-```
-$ find /nix/store -name Imaging.h
-$
-```
-This nixpkgs derivation for pillow looks reasonable to me, but I don't know much about buildPythonPackage.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25764
+@Mic92 Thanks, added maintainer and patch.
