@@ -1,34 +1,15 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Fix #25723: Remove old GNU libstdc++ for qtbase
-Date: Sat, 13 May 2017 21:16:13 +0000
-Message-ID: <25769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #25723: Remove old GNU libstdc++ for qtbase
+Date: Sat, 13 May 2017 21:16:14 +0000
+Message-ID: <25769.c301275316@nixpkgs.nixlore.dev>
+In-Reply-To: <25769@nixpkgs.nixlore.dev>
+References: <25769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25769
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25769#issuecomment-301275316
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix for issue #25723 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25769
-base-commit: 34de62409f6e698a4ebc149b524b316ebf9afb70
+@periklis, thanks for your PR! By analyzing the history of the files in this pull request, we identified @ttuegel, @bjornfor and @copumpkin to be potential reviewers.
