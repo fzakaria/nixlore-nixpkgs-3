@@ -1,17 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "alexandergall" <alexandergall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] cloud-init: 0.7.6 -> 0.7.9 + module improvements
-Date: Fri, 12 May 2017 21:48:43 +0000
-Message-ID: <23024.c301193877@nixpkgs.nixlore.dev>
+Date: Sat, 13 May 2017 07:28:56 +0000
+Message-ID: <23024.c301231460@nixpkgs.nixlore.dev>
 In-Reply-To: <23024@nixpkgs.nixlore.dev>
 References: <23024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024#issuecomment-301193877
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23024#issuecomment-301231460
+X-GitHub-Login: alexandergall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alexandergall I don't understand the relationship between this PR and your last comment. Could you open another PR or issue to speak about the problem you mentioned? 
-
-I personally really would like to see this PR merged since it improves the current cloud-init module.
+`cloud-init` is basically useless without a working `growpart`. Why not fix it right here? @phile314 commented `The growpart support should now work, but is untested`. I tested it and it doesn't work. Is there a policy in this community that a broken dependency must be fixed in a separate PR?
