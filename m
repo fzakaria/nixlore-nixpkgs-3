@@ -1,15 +1,31 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab service: fix uploading artifacts from gitlab-runner
-Date: Sat, 13 May 2017 05:55:48 +0000
-Message-ID: <25726.c301227687@nixpkgs.nixlore.dev>
-In-Reply-To: <25726@nixpkgs.nixlore.dev>
-References: <25726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python-pytest-xdist: disable tests on darwin
+Date: Sat, 13 May 2017 06:03:24 +0000
+Message-ID: <25725.rc116351684@nixpkgs.nixlore.dev>
+In-Reply-To: <25725.patch.fac85d44ef31@nixpkgs.nixlore.dev>
+References: <25725@nixpkgs.nixlore.dev> <25725.patch.fac85d44ef31@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25726#issuecomment-301227687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25725#discussion_r116351684
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also ported to 17.03
+> diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  propagatedBuildInputs = [ execnet ];
+> +
+> +  prePatch = ''
+> +    rm testing/acceptance_test.py testing/test_remote.py testing/test_slavemanage.py
+> +  '';
+> +
+> +  checkPhase = ''
+> +    py.test
+
+In pytest runner you can disable tests like this:
+
+```
+py.test -k "not test_foo and not test_bar"
+```
