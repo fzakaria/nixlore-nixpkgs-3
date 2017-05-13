@@ -1,29 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: No ipfs repo found after nixos-rebuild
-Date: Sat, 13 May 2017 10:45:51 +0000
-Message-ID: <25759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosfstools: fix build on darwin
+Date: Sat, 13 May 2017 11:07:13 +0000
+Message-ID: <25740.r37977406@nixpkgs.nixlore.dev>
+In-Reply-To: <25740@nixpkgs.nixlore.dev>
+References: <25740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25759
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25740#pullrequestreview-37977406
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+Approved.
 
-After updating to the latest unstable channel, the `ipfs` service does not find the repository in `/var/lib/ipfs` anymore.
-
-### Steps to reproduce
-
-I'm not sure, maybe updating is enough...
-
-## Technical details
-
-* System: 17.09pre107265.0afb6d789c (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.9
-* Nixpkgs version: "17.09pre107265.0afb6d789c"
-* Sandboxing enabled: build-use-sandbox = true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25759
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
