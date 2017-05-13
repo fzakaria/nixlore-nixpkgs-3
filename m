@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "changlinli" <changlinli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.6 depends on ld at run-time
-Date: Sat, 13 May 2017 16:52:31 +0000
-Message-ID: <25763.c301260251@nixpkgs.nixlore.dev>
-In-Reply-To: <25763@nixpkgs.nixlore.dev>
-References: <25763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix git annex: fix sha256 hash
+Date: Sat, 13 May 2017 17:09:29 +0000
+Message-ID: <25758.c301261225@nixpkgs.nixlore.dev>
+In-Reply-To: <25758@nixpkgs.nixlore.dev>
+References: <25758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25763#issuecomment-301260251
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25758#issuecomment-301261225
+X-GitHub-Login: changlinli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is OK if some of its attempts fail, we just need one approach to succeed reliably.
+I'm pretty sure the Travis failure has nothing to do with me and rather to do with the fact that somehow `haskell-tools-ast_0_6_0_0` has disappeared from `hackage-packages.nix`
