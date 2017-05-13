@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove hackage2nix pinned dependencies for PureScript 0.10.7
-Date: Sat, 13 May 2017 19:34:04 +0000
-Message-ID: <25399.merged.1494704044@nixpkgs.nixlore.dev>
-In-Reply-To: <25399@nixpkgs.nixlore.dev>
-References: <25399@nixpkgs.nixlore.dev>
+Subject: Re: shellAliases are not properly escaped (also escapeShellArg does not handle newlines)
+Date: Sat, 13 May 2017 19:55:02 +0000
+Message-ID: <25143.c301271104@nixpkgs.nixlore.dev>
+In-Reply-To: <25143@nixpkgs.nixlore.dev>
+References: <25143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25399
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25143#issuecomment-301271104
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b208ab3c5395c35a3e9441382e2e66fb9d017a5.
+I believe this is a duplicate of #16973.
