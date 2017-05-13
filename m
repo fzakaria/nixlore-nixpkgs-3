@@ -1,15 +1,34 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Sat, 13 May 2017 08:51:55 +0000
-Message-ID: <25658.c301234940@nixpkgs.nixlore.dev>
-In-Reply-To: <25658@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: 1.7.1 -> 1.8
+Date: Sat, 13 May 2017 08:58:14 +0000
+Message-ID: <25757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-301234940
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25757
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For me this PR is now ready to merge. The solutions to the two last items I was referring to in my previous comment can be found in commits 4f0d1ff and 2a0ca7a (squashed since then). Do they look like acceptable solutions?
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25757
+base-commit: 9237fdd1d0599d2618db24df3b52ddb7b465d5b4
