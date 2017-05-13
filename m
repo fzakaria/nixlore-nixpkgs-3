@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kdevelop: Fix shell integration, version bump
-Date: Sat, 13 May 2017 16:25:33 +0000
-Message-ID: <25692.merged.1494692733@nixpkgs.nixlore.dev>
-In-Reply-To: <25692@nixpkgs.nixlore.dev>
-References: <25692@nixpkgs.nixlore.dev>
+Subject: Re: Python 3.6 depends on ld at run-time
+Date: Sat, 13 May 2017 16:52:31 +0000
+Message-ID: <25763.c301260251@nixpkgs.nixlore.dev>
+In-Reply-To: <25763@nixpkgs.nixlore.dev>
+References: <25763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25692
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25763#issuecomment-301260251
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.03 as 22da5d02466ffe465735986d705675982f3646a0.
+I think it is OK if some of its attempts fail, we just need one approach to succeed reliably.
