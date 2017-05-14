@@ -1,31 +1,17 @@
-From: "KaiLemke" <KaiLemke@users.noreply.github.com>
+From: "betaboon" <betaboon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: slim starts without xauth
-Date: Sun, 14 May 2017 14:54:41 +0000
-Message-ID: <25780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [WIP] nixos-module: taiga (TaigaIO project management platform)
+Date: Sun, 14 May 2017 14:55:24 +0000
+Message-ID: <25744.c301318368@nixpkgs.nixlore.dev>
+In-Reply-To: <25744@nixpkgs.nixlore.dev>
+References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25780
-X-GitHub-Login: KaiLemke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744#issuecomment-301318368
+X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-display-manager[727]: /nix/store/f8xgfgh4x18pz6ag50yijz2dh2v28266-xauth-1.0.9/bin/xauth:  file /var/run/slim.auth does not exist
-
-With lightdm as display manager this doesn't occure.
-
-### Steps to reproduce
-
-enable slim as display manager without further config
-
-## Technical details
-
-* System: 17.03.1098.a162c6c828 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: 17.03.1098.a162c6c828
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25780
+@FRidh 
+I guess the taiga-maintainers are updating the dependencies with every minor-update.
+As long as I am running taiga-io instances i can maintain this (for every minor taiga-update)
