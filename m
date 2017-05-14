@@ -1,15 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No ipfs repo found after nixos-rebuild
-Date: Sun, 14 May 2017 11:55:16 +0000
-Message-ID: <25759.c301307285@nixpkgs.nixlore.dev>
-In-Reply-To: <25759@nixpkgs.nixlore.dev>
-References: <25759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #25723: Remove old GNU libstdc++ for qtbase
+Date: Sun, 14 May 2017 12:05:01 +0000
+Message-ID: <25769.c301307834@nixpkgs.nixlore.dev>
+In-Reply-To: <25769@nixpkgs.nixlore.dev>
+References: <25769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25759#issuecomment-301307285
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25769#issuecomment-301307834
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's a known bug that's been there before (see my last comment on #25531), I'm just working on it :)
+These still fail for me, but I'm pretty sure that was the case before.
+
+```
+pkgs.qt5.full.x86_64-darwin
+pkgs.qt5.qtscript.x86_64-darwin
+pkgs.qt5.qttools.x86_64-darwin
+pkgs.qt5.qttranslations.x86_64-darwin
+pkgs.qt5.qtwebengine.x86_64-darwin
+pkgs.qt5.qtwebkit.x86_64-darwin
+```
