@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Verify that X server logs are written to the journal
-Date: Thu, 11 May 2017 16:12:31 +0000
-Message-ID: <19236.c300839385@nixpkgs.nixlore.dev>
-In-Reply-To: <19236@nixpkgs.nixlore.dev>
-References: <19236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sayonara player: init at 0.9.3
+Date: Sun, 14 May 2017 01:02:32 +0000
+Message-ID: <19509.c301283975@nixpkgs.nixlore.dev>
+In-Reply-To: <19509@nixpkgs.nixlore.dev>
+References: <19509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19236#issuecomment-300839385
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/19509#issuecomment-301283975
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lightdm still logs to /var/log/X.0.log and /var/log/x-0.log for the X server and /var/log/lightdm.log for itself.
+Middle news, if someone is interested: I am in contact with the Sayonara team (specifically Lucio Carreras, the main programmer). I hope to return with news!
