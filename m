@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.6 depends on ld at run-time
-Date: Sun, 14 May 2017 17:52:44 +0000
-Message-ID: <25763.c301328537@nixpkgs.nixlore.dev>
-In-Reply-To: <25763@nixpkgs.nixlore.dev>
-References: <25763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.natsort: refactor, update and fix
+Date: Sun, 14 May 2017 18:05:51 +0000
+Message-ID: <25784.merged.1494785151@nixpkgs.nixlore.dev>
+In-Reply-To: <25784@nixpkgs.nixlore.dev>
+References: <25784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25763#issuecomment-301328537
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25784
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I wonder if taking the _longest_ `lib$name.so.*` would actually work in practice, but creating a separate `binutils` output for `ld` is a better idea.
+Merged into master as 8a68e4c7f6ae76f3a872142e452370fc300bb429.
