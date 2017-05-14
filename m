@@ -1,17 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: using namespaces/capabitilites to sandbox apps
-Date: Sun, 14 May 2017 08:12:29 +0000
-Message-ID: <25775.c301297605@nixpkgs.nixlore.dev>
-In-Reply-To: <25775@nixpkgs.nixlore.dev>
-References: <25775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/27] [WIP] nixos-module: taiga (TaigaIO project management platform)
+Date: Sun, 14 May 2017 08:13:42 +0000
+Message-ID: <25744.r37994610@nixpkgs.nixlore.dev>
+In-Reply-To: <25744@nixpkgs.nixlore.dev>
+References: <25744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25775#issuecomment-301297605
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744#pullrequestreview-37994610
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well you could start by looking at firejail and what it does and how it has to update profiles.
+Changes requested.
 
-The problem is that the applications most likely to be attacked are the ones which do a lot and legitimately need to use a lot of different syscalls.
+That's a big PR.
+
+This application requires quite a lot of Python libraries? Do you know whether they update their dependencies regularly? I can imagine this is going to be a pain to maintain. That brings me to the next point: are you going to maintain this taiga as well as its dependencies?
