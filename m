@@ -1,27 +1,17 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] WIP: atril: init at 1.19.0
-Date: Sun, 14 May 2017 12:25:15 +0000
-Message-ID: <25765.rc116379562@nixpkgs.nixlore.dev>
-In-Reply-To: <25765.rc116379437@nixpkgs.nixlore.dev>
-References: <25765@nixpkgs.nixlore.dev> <25765.rc116379437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libtiff fix 404 Error on build 4.0.7-5 to 4.0.7-6
+Date: Sun, 14 May 2017 12:33:33 +0000
+Message-ID: <25742.c301309333@nixpkgs.nixlore.dev>
+In-Reply-To: <25742@nixpkgs.nixlore.dev>
+References: <25742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25765#discussion_r116379562
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25742#issuecomment-301309333
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/atril/default.nix b/pkgs/desktops/mate/atril/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  configureFlags = [ "--disable-caja" ];
-> +  
-> +  meta = {
-> +    description = "Atril is a simple multi-page document viewer for the MATE desktop";
-> +    homepage = "http://mate-desktop.org";
-> +    license = with stdenv.lib.licenses; [ gpl2 ];
-> +    platforms = stdenv.lib.platforms.unix;
-> +  };
+**libtiff**: the change is actually a security update fixing several CVEs.  I pushed that to staging and release-17.03.  Nitpick: the hash-change commit is useless, as it only changes between base16 and base32 representation of the same hash.
 
-I just copied the expression for caja.
+**cvc4**: it would be good to know why the hash has changed.  /cc maintainers: @vbgl, @thoughtpolice.
