@@ -1,15 +1,15 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: init at 0.14.2
-Date: Sun, 14 May 2017 10:04:29 +0000
-Message-ID: <25760.c301302421@nixpkgs.nixlore.dev>
-In-Reply-To: <25760@nixpkgs.nixlore.dev>
-References: <25760@nixpkgs.nixlore.dev>
+Subject: Re: No ipfs repo found after nixos-rebuild
+Date: Sun, 14 May 2017 10:31:44 +0000
+Message-ID: <25759.c301303579@nixpkgs.nixlore.dev>
+In-Reply-To: <25759@nixpkgs.nixlore.dev>
+References: <25759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25760#issuecomment-301302421
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25759#issuecomment-301303579
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Hmm, strange. Are you using NixOS? Which filesystem? I will try to replicate.
+Please post the logs (`journalctl -u ipfs -r`) - it might be due to a repo version change of ipfs. That requires a manual migration.
