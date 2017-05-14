@@ -1,13 +1,13 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] WIP: atril: init at 1.19.0
-Date: Sun, 14 May 2017 12:20:10 +0000
-Message-ID: <25765.rc116379437@nixpkgs.nixlore.dev>
-In-Reply-To: <25765.patch.9c72fd260465@nixpkgs.nixlore.dev>
-References: <25765@nixpkgs.nixlore.dev> <25765.patch.9c72fd260465@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2017 12:25:15 +0000
+Message-ID: <25765.rc116379562@nixpkgs.nixlore.dev>
+In-Reply-To: <25765.rc116379437@nixpkgs.nixlore.dev>
+References: <25765@nixpkgs.nixlore.dev> <25765.rc116379437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25765#discussion_r116379437
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25765#discussion_r116379562
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    platforms = stdenv.lib.platforms.unix;
 > +  };
 
-In `license` you used  `with`, but in `platforms` you did not. It would be more consistent with it is used in both or in none of them.
+I just copied the expression for caja.
