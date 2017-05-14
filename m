@@ -1,15 +1,20 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix #25723: Remove old GNU libstdc++ for qtbase
-Date: Sun, 14 May 2017 16:51:40 +0000
-Message-ID: <25769.c301324919@nixpkgs.nixlore.dev>
-In-Reply-To: <25769@nixpkgs.nixlore.dev>
-References: <25769@nixpkgs.nixlore.dev>
+Subject: Re: using namespaces/capabitilites to sandbox apps
+Date: Sun, 14 May 2017 16:57:41 +0000
+Message-ID: <25775.c301325251@nixpkgs.nixlore.dev>
+In-Reply-To: <25775@nixpkgs.nixlore.dev>
+References: <25775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25769#issuecomment-301324919
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25775#issuecomment-301325251
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Are you sure that `qttools, qttranslations, qtscript` don't build correctly? My nix-build runs work perfectly.
+systemd service units offers ways to limit access to system resources. It implements all commonly available sandbox techniques on Linux.
+Take a look at the hardening options chosen for `systemd-journald` and `systemd-timesyncd`:
+
+```
+$ systemctl cat systemd-journald systemd-timesyncd
+```
