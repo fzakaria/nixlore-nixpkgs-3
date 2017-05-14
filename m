@@ -1,28 +1,31 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "KaiLemke" <KaiLemke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [WIP] nixos-module: taiga (TaigaIO project management platform)
-Date: Sun, 14 May 2017 14:52:41 +0000
-Message-ID: <25744.rc116382826@nixpkgs.nixlore.dev>
-In-Reply-To: <25744.rc116374847@nixpkgs.nixlore.dev>
-References: <25744@nixpkgs.nixlore.dev> <25744.rc116374847@nixpkgs.nixlore.dev>
+Subject: slim starts without xauth
+Date: Sun, 14 May 2017 14:54:41 +0000
+Message-ID: <25780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744#discussion_r116382826
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25780
+X-GitHub-Login: KaiLemke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/diff-match-patch/default.nix b/pkgs/development/python-modules/diff-match-patch/default.nix
-> @@ -0,0 +1,17 @@
-> [...]
-> +  name = "${pname}-${version}";
-> +  version = "20121119";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "0k1f3v8nbidcmmrk65m7h8v41jqi37653za9fcs96y7jzc8mdflx";
-> +  };
-> +
+## Issue description
 
-yes tests are being run here:
-`Ran 28 tests in 0.280s`
+display-manager[727]: /nix/store/f8xgfgh4x18pz6ag50yijz2dh2v28266-xauth-1.0.9/bin/xauth:  file /var/run/slim.auth does not exist
+
+With lightdm as display manager this doesn't occure.
+
+### Steps to reproduce
+
+enable slim as display manager without further config
+
+## Technical details
+
+* System: 17.03.1098.a162c6c828 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: 17.03.1098.a162c6c828
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25780
