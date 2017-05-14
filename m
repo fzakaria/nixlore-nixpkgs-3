@@ -1,27 +1,31 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs service: dataDir backwards compatibility, fix dataDir existance detection
-Date: Sun, 14 May 2017 15:59:51 +0000
-Message-ID: <25782.rc116384255@nixpkgs.nixlore.dev>
-In-Reply-To: <25782.patch.5bdc8a9a5301@nixpkgs.nixlore.dev>
-References: <25782@nixpkgs.nixlore.dev> <25782.patch.5bdc8a9a5301@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] diary: init at 0.3
+Date: Sun, 14 May 2017 16:06:37 +0000
+Message-ID: <25783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#discussion_r116384255
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25783
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
-> @@ -117,16 +120,15 @@ in
-> [...]
->          install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.dataDir}
->        '';
-> -
-> -      environment = pathEnv;
-> -
->        script =  ''
-> -        if [[ ! -d ${cfg.dataDir}/.ipfs ]]; then
-> +        if [[ ! -d ${cfg.dataDir}/config ]]; then
+###### Things done
 
-The standard IPFS implementation [does the same](https://github.com/ipfs/go-ipfs/blob/a6e96e6c99c4240427af6c3bd9a9ca1b4cea99b4/repo/fsrepo/fsrepo.go#L223-L232) (for now)
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25783
+base-commit: 2a6edacc4ee3379135a30d6cd6e7b3399db42af4
