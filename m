@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.natsort: refactor, update and fix
-Date: Sun, 14 May 2017 16:46:50 +0000
-Message-ID: <25784.c301324648@nixpkgs.nixlore.dev>
-In-Reply-To: <25784@nixpkgs.nixlore.dev>
-References: <25784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix #25723: Remove old GNU libstdc++ for qtbase
+Date: Sun, 14 May 2017 16:51:40 +0000
+Message-ID: <25769.c301324919@nixpkgs.nixlore.dev>
+In-Reply-To: <25769@nixpkgs.nixlore.dev>
+References: <25769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25784#issuecomment-301324648
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25769#issuecomment-301324919
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jluttine, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+@LnL7 Are you sure that `qttools, qttranslations, qtscript` don't build correctly? My nix-build runs work perfectly.
