@@ -1,8 +1,8 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwup: init at 0.14.2
-Date: Sun, 14 May 2017 07:48:16 +0000
-Message-ID: <25760.closed.1494748096@nixpkgs.nixlore.dev>
+Date: Sun, 14 May 2017 07:48:19 +0000
+Message-ID: <25760.reopened.1494748099@nixpkgs.nixlore.dev>
 In-Reply-To: <25760@nixpkgs.nixlore.dev>
 References: <25760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
