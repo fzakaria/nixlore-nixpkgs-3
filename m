@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awesome: Allows awesome to load svg images.
-Date: Sun, 14 May 2017 21:55:15 +0000
-Message-ID: <25787.merged.1494798915@nixpkgs.nixlore.dev>
-In-Reply-To: <25787@nixpkgs.nixlore.dev>
-References: <25787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cleanup PostgreSQL for state version 17.09
+Date: Sun, 14 May 2017 22:16:08 +0000
+Message-ID: <25753.r38009732@nixpkgs.nixlore.dev>
+In-Reply-To: <25753@nixpkgs.nixlore.dev>
+References: <25753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25787
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753#pullrequestreview-38009732
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 682ee957a7036088e9ec7f8d8b5cfa4193be01c3.
+Pretty good!
+
+I think that all that's missing is a release note that explains the change and how to upgrade from 9.5 to 9.6 including changing the `createuser -s postgres`
