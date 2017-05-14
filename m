@@ -1,10 +1,10 @@
 From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cabal2nix: tries to use nix-prefetch-zip which was removed 3 months ago
-Date: Sun, 14 May 2017 12:59:58 +0000
-Message-ID: <25776@nixpkgs.nixlore.dev>
+Subject: cabal2nix: assumes index is in ~/.cabal
+Date: Sun, 14 May 2017 13:09:35 +0000
+Message-ID: <25777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25777
 X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,19 +12,25 @@ Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
+Trying to run `cabal2nix` results in 
+
 ```
-$ nix-shell -p cabal2nix --run "cabal2nix kazlauskas.cabal --sha256=0 --shell > shell.nix"
-*** parsing cabal file: ./kazlauskas.cabal/.: openBinaryFile: inappropriate type (Not a directory)
-cabal2nix: nix-prefetch-zip: createProcess: runInteractiveProcess: exec: does not exist (No such file or directory)
+cabal2nix: /home/nagisa/.cabal/packages/hackage.haskell.org/00-index.tar: openBinaryFile: does not exist (No such file or directory)
 ```
+
+The file is instead in a different location configured by cabal configuration file.
 
 ### Steps to reproduce
 
-Run cabal2nix on [this](https://github.com/nagisa/kazlauskas.me/blob/master/kazlauskas.cabal)
+```
+cabal2nix --sha256=0 --shell cabal://SOMETHING
+```
+
+with index in a non-standard location.
 
 ## Technical details
 
 * System: 17.09pre107265.0afb6d789c (Hummingbird)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25776
+GitHub: https://github.com/NixOS/nixpkgs/issues/25777
