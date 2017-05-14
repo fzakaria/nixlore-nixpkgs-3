@@ -1,21 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] display-manager: systemd-udev-settle serves no purpose, boot 10% faster
-Date: Sun, 14 May 2017 09:10:22 +0000
-Message-ID: <25311.c301299957@nixpkgs.nixlore.dev>
-In-Reply-To: <25311@nixpkgs.nixlore.dev>
-References: <25311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
+Date: Sun, 14 May 2017 13:16:22 +0000
+Message-ID: <25426.c301312416@nixpkgs.nixlore.dev>
+In-Reply-To: <25426@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25311#issuecomment-301299957
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#issuecomment-301312416
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> the main advantage is supposed to be booting faster by about one second
+now it is time for deploying this to actual test clusters, if anyone wants to try out, now it would be the time, please feel free to ask any questions or write comments
 
-It isn't - it's just a positive sideeffect. If it was, I would fully agree with you.
-
-Running udev-settle is just the wrong way to go around it as all parts dependent on various devices should be able to declare their dependency. As we are not there quite yet, udev-settle was introduced but it was meant as a temporary solution.
-
-The nixos tests are working here and I have been running with this change for a week or so without any problems.kk
+I will upgrade my personal cluster with this update, but it might take me a week to find and reserve time to do that, so again, please do try it out before we merge this
