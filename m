@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python 3.6 depends on ld at run-time
-Date: Sun, 14 May 2017 08:47:56 +0000
-Message-ID: <25763.c301299017@nixpkgs.nixlore.dev>
-In-Reply-To: <25763@nixpkgs.nixlore.dev>
-References: <25763@nixpkgs.nixlore.dev>
+Subject: Re: No ipfs repo found after nixos-rebuild
+Date: Sun, 14 May 2017 08:59:01 +0000
+Message-ID: <25759.c301299473@nixpkgs.nixlore.dev>
+In-Reply-To: <25759@nixpkgs.nixlore.dev>
+References: <25759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25763#issuecomment-301299017
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25759#issuecomment-301299473
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is also «fakeld» path, we don't need `ld` to work, just to search
-for libraries in LD_LIBRARY_PATH, which can be implemented by a small
-shell script.
+You may want to cc the maintainer of the package/service.
