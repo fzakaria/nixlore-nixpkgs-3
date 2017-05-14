@@ -1,23 +1,26 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mypy: 0.501 -> 0.511
-Date: Sun, 14 May 2017 11:33:44 +0000
-Message-ID: <25715.rc116378582@nixpkgs.nixlore.dev>
-In-Reply-To: <25715.rc116155379@nixpkgs.nixlore.dev>
-References: <25715@nixpkgs.nixlore.dev> <25715.rc116155379@nixpkgs.nixlore.dev>
+Subject: Re: No ipfs repo found after nixos-rebuild
+Date: Sun, 14 May 2017 11:53:11 +0000
+Message-ID: <25759.c301307181@nixpkgs.nixlore.dev>
+In-Reply-To: <25759@nixpkgs.nixlore.dev>
+References: <25759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25715#discussion_r116378582
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25759#issuecomment-301307181
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7144,7 +7144,7 @@ with pkgs;
->  
->    grabserial = callPackage ../development/tools/grabserial { };
->  
-> -  mypy = callPackage ../development/tools/mypy { };
-> +  mypy = python3Packages.callPackage ../development/tools/mypy { };
+After settings `dataDir`:
 
-I can change it if you want, but I personally prefer not to rely on the structure of attributes in a package definition.
+```
+Mai 14 13:52:44 terry systemd[1]: Starting IPFS Initializer...
+Mai 14 13:52:44 terry ipfs-init-start[3432]: initializing IPFS node at /var/lib/ipfs/.ipfs
+Mai 14 13:52:44 terry ipfs-init-start[3432]: Error: ipfs configuration file already exists!
+Mai 14 13:52:44 terry ipfs-init-start[3432]: Reinitializing would overwrite your keys.
+Mai 14 13:52:44 terry systemd[1]: ipfs-init.service: Main process exited, code=exited, status=1/FAILURE
+Mai 14 13:52:44 terry systemd[1]: Failed to start IPFS Initializer.
+Mai 14 13:52:44 terry systemd[1]: ipfs-init.service: Unit entered failed state.
+Mai 14 13:52:44 terry systemd[1]: ipfs-init.service: Failed with result 'exit-code'.
+```
