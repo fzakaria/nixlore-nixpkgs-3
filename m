@@ -1,15 +1,19 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seth: init at 0.5.0
-Date: Sun, 14 May 2017 22:28:03 +0000
-Message-ID: <25736.c301344262@nixpkgs.nixlore.dev>
-In-Reply-To: <25736@nixpkgs.nixlore.dev>
-References: <25736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Fix: GlusterFS python tools all have import errors
+Date: Sun, 14 May 2017 23:28:59 +0000
+Message-ID: <25709.c301347368@nixpkgs.nixlore.dev>
+In-Reply-To: <25709@nixpkgs.nixlore.dev>
+References: <25709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25736#issuecomment-301344262
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#issuecomment-301347368
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pSub Done, thanks a lot.
+I have revised this PR, adding new commits and patches to the glusterfs source code.
+
+With these, the GlusterFS geo-replication feature now works correctly without any Python or other errors.
+
+Please take another look.
