@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] gensim: added Gensim 2.1.0 and related tools
-Date: Mon, 15 May 2017 16:07:43 +0000
-Message-ID: <25804.c301522758@nixpkgs.nixlore.dev>
-In-Reply-To: <25804@nixpkgs.nixlore.dev>
-References: <25804@nixpkgs.nixlore.dev>
+Subject: Re: nix-gc-start[19181]: error: $XDG_CONFIG_HOME and $HOME are not set
+Date: Mon, 15 May 2017 16:22:10 +0000
+Message-ID: <25805.c301526758@nixpkgs.nixlore.dev>
+In-Reply-To: <25805@nixpkgs.nixlore.dev>
+References: <25805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804#issuecomment-301522758
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25805#issuecomment-301526758
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But there are other packages, like numpy, which are not in their own folder -- should they also be, in principle, moved to their own folders?
-
-Yes, they should.
+Fixed by https://github.com/NixOS/nix/commit/465cb6824401541d82489e11b5223dbfd50bb132.
