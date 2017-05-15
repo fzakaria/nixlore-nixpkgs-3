@@ -1,18 +1,35 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "aptlin" <aptlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pulseaudio and sound.extraConfig step on each other
-Date: Mon, 15 May 2017 00:58:48 +0000
-Message-ID: <25790@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] spacy: added Explosion AI spaCy, thinc and related tools
+Date: Mon, 15 May 2017 01:16:00 +0000
+Message-ID: <25791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25790
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25791
+X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Setting `hardware.pulseaudio.enable` to `true` while setting `sound.extraConfig` to any non-empty value will cause a build failure because alsa.nix and pulseaudio.nix both attempt to create /etc/asound.conf. The correct result would be for the contents of `sound.extraConfig` to be written out at the end of /etc/asound.conf, after the stanzas provided by pulseaudio.
+###### Motivation for this change
 
-Somewhat relatedly, the `!` in `pcm.!default` and `ctl.!default` in pulseaudio's generated config doesn't make a whole lot of sense. `!` means "override", currently there is nothing for it to override, and we would like user config to override generated config, not the other way around. However, as long as user config is placed in the file *after* generated config then I don't think the `!` actually makes any difference.
+Making NLP analysis easier with Nix.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25790
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25791
+base-commit: d4b3c86a08e9090e2c700db7af23ac3c5821babe
