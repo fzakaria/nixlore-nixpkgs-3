@@ -1,40 +1,33 @@
-From: "Antonio Malara" <antonio.malara@gmail.com>
+From: "viniciuscr" <viniciuscr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] removing the advise to add virtualbox's guest additions in configuration.nix
-Date: Mon, 15 May 2017 12:26:28 +0000
-Message-ID: <25798.patch.f1ab9f3175c7@nixpkgs.nixlore.dev>
-In-Reply-To: <25798@nixpkgs.nixlore.dev>
-References: <25798@nixpkgs.nixlore.dev>
+Subject: Using nix-env -qa on systems without 'less' command returns error
+Date: Mon, 15 May 2017 12:28:27 +0000
+Message-ID: <25799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25798/commits/f1ab9f3175c7b0fabe66115fd9473968a44a32fd
-X-GitHub-Login: biappi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25799
+X-GitHub-Login: viniciuscr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... because `nixos-generate-config` currently understand it's running under virtualbox, and correctly adds the configuration in `/etc/nixos/hardware-configuration.nix`
----
- .../installation/installing-virtualbox-guest.xml       | 10 +---------
- 1 file changed, 1 insertion(+), 9 deletions(-)
+## Issue description
+On systems that does not have the `less` command installed by default the `nix-env -qa program` returns error: 
+> sh: /usr/bin/less: not found
 
-diff --git a/nixos/doc/manual/installation/installing-virtualbox-guest.xml b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-index 8fe61a5fdfdf..ee9680ced397 100644
---- a/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-+++ b/nixos/doc/manual/installation/installing-virtualbox-guest.xml
-@@ -37,15 +37,7 @@
- </orderedlist>
- 
- <para>
--  There are a few modifications you should make in configuration.nix. Enable
--  the virtualbox guest service in the main block:
--</para>
--
--<programlisting>
--virtualisation.virtualbox.guest.enable = true;
--</programlisting>
--
--<para>
-+  There are a few modifications you should make in configuration.nix.
-   Enable booting:
- </para>
- 
+Even after installing less using nix it still returning the same error
+
+### Steps to reproduce
+In any OS without less installed execute `nix-env -qa python` 
+
+
+## Technical details
+I belieave the problem is that the call for less command is hardcoded to the path  /usr/bin/less
+It should be able to use the less command installed by nix.
+
+* System: ChromeOS  58.0.3029.89 (64-bit)
+* Nix version: nix-env (Nix) 1.11.7
+* Nixpkgs version: "17.09pre104029.fff8cc7"
+* Sandboxing enabled: didn't work
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25799
