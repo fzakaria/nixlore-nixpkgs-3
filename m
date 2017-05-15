@@ -1,43 +1,15 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "liamwigney" <liamwigney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [bash-completion, btrfs-progs] Bash-completion doesn't work with btrfs
-Date: Mon, 15 May 2017 04:18:47 +0000
-Message-ID: <25793@nixpkgs.nixlore.dev>
+Subject: Re: [nvidia] : 404 error while installing nvidia driver
+Date: Mon, 15 May 2017 04:25:33 +0000
+Message-ID: <25721.c301373506@nixpkgs.nixlore.dev>
+In-Reply-To: <25721@nixpkgs.nixlore.dev>
+References: <25721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25793
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25721#issuecomment-301373506
+X-GitHub-Login: liamwigney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-* `btrfs <TAB>` doesn't suggest any btrfs sub-command
-
-### Steps to reproduce
-* use following configuration in /etc/nixos/configuration.nix
-
-    environment.systemPackages = with pkgs; [ btrfs-progs  ];
-    programs.bash.enableCompletion = true;
-* `nixox-rebuild switch`
-* reboot the system
-
-## Technical details
-
-* System: NixOS: `17.09pre107265.0afb6d789c (Hummingbird)`
-* Nix version: nix-env (Nix) 1.11.9
-* Nixpkgs version: "17.09pre107265.0afb6d789c"
-* Sandboxing enabled: build-use-sandbox = false
-
-## Additional information
-* bash-completion is working with git
-
-    $ git \<TAB\>
-    add    branch     clone    filter-branch    imap-send    mv     reflog     rm    submodule
-    ....
-
-I know `btrfs` have `bash-completion` support. I use it on Arch Linux before. It should already be in `btrfs-progs`.
-
-Do I miss something?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25793
+So how **do** you get the version after the fixes? It's still not fixed on nixos https://nixos.org/channels/nixos-unstable and the link you sent doesn't explain how to get a newer commit than that builds.
