@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.4.2 -> 1.4.4
-Date: Mon, 15 May 2017 18:12:33 +0000
-Message-ID: <25810.c301558162@nixpkgs.nixlore.dev>
-In-Reply-To: <25810@nixpkgs.nixlore.dev>
-References: <25810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ripgrep: 0.5.1 -> 0.5.2
+Date: Mon, 15 May 2017 18:23:40 +0000
+Message-ID: <25811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25810#issuecomment-301558162
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25811
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mimadrid, thanks for your PR! By analyzing the history of the files in this pull request, we identified @the-kenny, @ericbmerritt and @couchemar to be potential reviewers.
+###### Motivation for this change
+
+Update ripgrep to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25811
+base-commit: 37cb24a318f1c54f2a84cbca84c9bfb1d500289c
