@@ -1,17 +1,19 @@
-From: "stanipintjuk" <stanipintjuk@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam: Borderlands 2 crashes when trying to download hotfix
-Date: Sun, 14 May 2017 16:42:51 +0000
-Message-ID: <25443.c301324432@nixpkgs.nixlore.dev>
-In-Reply-To: <25443@nixpkgs.nixlore.dev>
-References: <25443@nixpkgs.nixlore.dev>
+Subject: Re: Add piwik package and service
+Date: Mon, 15 May 2017 08:42:53 +0000
+Message-ID: <25266.c301413262@nixpkgs.nixlore.dev>
+In-Reply-To: <25266@nixpkgs.nixlore.dev>
+References: <25266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25443#issuecomment-301324432
-X-GitHub-Login: stanipintjuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25266#issuecomment-301413262
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I managed to make the game run by turning off my internet connection right before it launches so it doesn't start downloading the hotfix.
+@alphor my branch is ready for testing! 😄 Yeah, please use my branch and let's test it before the merge.
+I think I won't give you any directions so we can see whether it is documented well enough. 😉 
+Do you use nginx?
 
-When it runs; it runs smoothly, but still complains about libGL.so.1 in the output, which leads me to believe that there is nothing wrong with that lib and I have been looking in the wrong place -.-
+Did you find a better way regarding filesystem structure? It seems like quite a few packages I studied use a similar approach with a custom systemd unit that sets everything up, so at least it's not totally wrong I think…
