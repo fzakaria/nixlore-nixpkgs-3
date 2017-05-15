@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression on 17.03: firefox 52 tabs keep on crashing
-Date: Sun, 14 May 2017 15:33:41 +0000
-Message-ID: <24295.c301320519@nixpkgs.nixlore.dev>
-In-Reply-To: <24295@nixpkgs.nixlore.dev>
-References: <24295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fish: fix environment clobbering and improve initialization
+Date: Mon, 15 May 2017 17:47:24 +0000
+Message-ID: <24314.c301550338@nixpkgs.nixlore.dev>
+In-Reply-To: <24314@nixpkgs.nixlore.dev>
+References: <24314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24295#issuecomment-301320519
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24314#issuecomment-301550338
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!  I disabled the sandbox on master and release-17.03.  That sandbox-report option has been gone from nixpkgs for a long time already.
+@Mic92 Given that this PR is the source of the above warnings and the mosh failure above (both hitting me), shouldn't it be reverted out of 17.03?
