@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "seppeljordan" <seppeljordan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Dvorak keyboard layout disappeared from NixOS/Xorg
-Date: Mon, 15 May 2017 13:58:13 +0000
-Message-ID: <25526.c301483042@nixpkgs.nixlore.dev>
-In-Reply-To: <25526@nixpkgs.nixlore.dev>
-References: <25526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] csound: add liblo to buildinputs to enable osc capabilities
+Date: Mon, 15 May 2017 17:40:05 +0000
+Message-ID: <25458.c301548285@nixpkgs.nixlore.dev>
+In-Reply-To: <25458@nixpkgs.nixlore.dev>
+References: <25458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25526#issuecomment-301483042
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25458#issuecomment-301548285
+X-GitHub-Login: seppeljordan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, there is also `us(dvorak)` notation that also works in principle.
+Why does this not get merged?  Could someone provide feedback? Thanks.
