@@ -1,19 +1,34 @@
-From: "viniciuscr" <viniciuscr@users.noreply.github.com>
+From: "htr" <htr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Using nix-env -qa on systems without 'less' command returns error
-Date: Mon, 15 May 2017 13:05:34 +0000
-Message-ID: <25799.c301468795@nixpkgs.nixlore.dev>
-In-Reply-To: <25799@nixpkgs.nixlore.dev>
-References: <25799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-inventory: init at 0.7-pre
+Date: Mon, 15 May 2017 13:06:57 +0000
+Message-ID: <25801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25799#issuecomment-301468795
-X-GitHub-Login: viniciuscr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25801
+X-GitHub-Login: htr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks pbogdan,
-It seams like the $PATH is correctly set.
-At least, it is working.
+###### Motivation for this change
+adds terraform-inventory
 
->/home/chronos/user/.nix-profile/bin:/home/chronos/user/.nix-profile/sbin:/usr/local/bin:/usr/bin:/bin:/opt/bin
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25801
+base-commit: 9694567ac9aeafe597dc470407ce47a24f34a9b3
