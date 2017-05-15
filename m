@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nbstripout: init at 0.3.0
-Date: Mon, 15 May 2017 06:47:13 +0000
-Message-ID: <25609.merged.1494830833@nixpkgs.nixlore.dev>
-In-Reply-To: <25609@nixpkgs.nixlore.dev>
-References: <25609@nixpkgs.nixlore.dev>
+Subject: Re: fetchgit no longer complains when rev/hash don't match
+Date: Mon, 15 May 2017 06:47:48 +0000
+Message-ID: <25755.c301390331@nixpkgs.nixlore.dev>
+In-Reply-To: <25755@nixpkgs.nixlore.dev>
+References: <25755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25609
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25755#issuecomment-301390331
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9468764b15ec1bc1f9d849b7d2da03bc10f4d6a8.
+`fetchgit` used to re-fetch the source when the revision changed even if the hash remained the same --- and then it would notice and complain about that mismatch. Now it no longer does. This change in behavior does not feel like am improvement. 😞
