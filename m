@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aptlin" <aptlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero: 0.10.2.1 -> 0.10.3.1
-Date: Mon, 15 May 2017 16:33:27 +0000
-Message-ID: <25806.c301529875@nixpkgs.nixlore.dev>
-In-Reply-To: <25806@nixpkgs.nixlore.dev>
-References: <25806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gensim: added Gensim 2.1.0 and related tools
+Date: Mon, 15 May 2017 16:33:32 +0000
+Message-ID: <25804.c301529898@nixpkgs.nixlore.dev>
+In-Reply-To: <25804@nixpkgs.nixlore.dev>
+References: <25804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25806#issuecomment-301529875
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804#issuecomment-301529898
+X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@clefru, thanks for your PR! By analyzing the history of the files in this pull request, we identified @womfoo, @ehmry and @vcunat to be potential reviewers.
+@FRidh, I have moved all the recipes related to the PR.
