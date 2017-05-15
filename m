@@ -1,17 +1,15 @@
-From: "aptlin" <aptlin@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] spacy: added Explosion AI spaCy, thinc and related tools
-Date: Mon, 15 May 2017 20:08:43 +0000
-Message-ID: <25791.c301589805@nixpkgs.nixlore.dev>
-In-Reply-To: <25791@nixpkgs.nixlore.dev>
-References: <25791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 2.3.1 -> 2.4.1
+Date: Mon, 15 May 2017 20:11:21 +0000
+Message-ID: <25809.merged.1494879081@nixpkgs.nixlore.dev>
+In-Reply-To: <25809@nixpkgs.nixlore.dev>
+References: <25809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25791#issuecomment-301589805
-X-GitHub-Login: aptlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25809
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh, I have updated the recipe for ftfy, changing its version to 4.4.3, the testing issue was fixed (see https://github.com/LuminosoInsight/python-ftfy/issues/75)
-
-I have also added pip as a dependency for spaCy, because its `download` function would not work without it, adding the request (https://github.com/explosion/spaCy/issues/1063) to fix the code to account for the read-only status of the package home directory.
+Merged into master as 96924f40d30684903313c702e14fe9c67c5bd713.
