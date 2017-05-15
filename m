@@ -1,41 +1,55 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "mingchuan" <ming@culpring.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencv: Fix OpenCV build on non NixOS platform
-Date: Mon, 15 May 2017 20:59:38 +0000
-Message-ID: <25814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencv: Fix OpenCV build on non NixOS platform
+Date: Mon, 15 May 2017 20:59:39 +0000
+Message-ID: <25814.patch.b496ffbe55f1@nixpkgs.nixlore.dev>
+In-Reply-To: <25814@nixpkgs.nixlore.dev>
+References: <25814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25814/commits/b496ffbe55f1a0604bfcf0eeb92a48f2fd504d03
 X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #21994
-
-I solve this issue by deleting [this paragraph](https://github.com/opencv/opencv/blob/f34b2f7b8d10271d0e16bcab174bdacd51365f4f/CMakeLists.txt#L137-L163)
-
-To reproduce this issue, a distro which have libraries symlinked in `/lib` and `/lib64` is needed. (i.e Arch Linux)
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+OpenCV's CMakeFile will use libraries in /lib and /lib64 if it can
+find libraries from those paths. However, it causes
+build failure because nix detects impure paths being used.
 ---
+ pkgs/development/libraries/opencv/3.x.nix     | 6 ++++++
+ pkgs/development/libraries/opencv/default.nix | 5 +++++
+ 2 files changed, 11 insertions(+)
 
-Edit: I forgot to put opencv in title, now fixed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25814
-base-commit: d83f1bfed5805b7615e2c213de4fcde7313d4e1b
+diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
+index 275c1cddab0f..5c7972eb2fad 100644
+--- a/pkgs/development/libraries/opencv/3.x.nix
++++ b/pkgs/development/libraries/opencv/3.x.nix
+@@ -78,6 +78,12 @@ stdenv.mkDerivation rec {
+         ln -s "${bootdescFiles}/$name" "$NIX_BUILD_TOP/opencv_contrib/xfeatures2d/src/$name"
+       done
+     '');
++
++  # This prevents cmake from using libraries in impure paths (which causes build failure on non NixOS)
++  postPatch = ''
++    sed -i '/Add these standard paths to the search paths for FIND_LIBRARY/,/^\s*$/{d}' CMakeLists.txt
++  '';
++
+   preConfigure =
+     (let version  = "20151201";
+          md5      = "808b791a6eac9ed78d32a7666804320e";
+diff --git a/pkgs/development/libraries/opencv/default.nix b/pkgs/development/libraries/opencv/default.nix
+index 37b33c21a30a..d7824dbed340 100644
+--- a/pkgs/development/libraries/opencv/default.nix
++++ b/pkgs/development/libraries/opencv/default.nix
+@@ -35,6 +35,11 @@ stdenv.mkDerivation rec {
+       ./no-build-info.patch
+     ];
+ 
++  # This prevents cmake from using libraries in impure paths (which causes build failure on non NixOS)
++  postPatch = ''
++    sed -i '/Add these standard paths to the search paths for FIND_LIBRARY/,/^\s*$/{d}' CMakeLists.txt
++  '';
++
+   outputs = [ "out" "dev" ];
+ 
+   buildInputs =
