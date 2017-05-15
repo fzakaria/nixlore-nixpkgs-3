@@ -1,65 +1,91 @@
 From: "Sasha Delly" <shura.sdll@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] morfessor: init at 2.0.2a4
-Date: Mon, 15 May 2017 14:34:36 +0000
-Message-ID: <25804.patch.7592c4323b85@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] gensim: init at 2.1.0
+Date: Mon, 15 May 2017 14:34:37 +0000
+Message-ID: <25804.patch.590b31e11cfd@nixpkgs.nixlore.dev>
 In-Reply-To: <25804@nixpkgs.nixlore.dev>
 References: <25804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804/commits/7592c4323b85eef11466592d533567adbd7a890e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804/commits/590b31e11cfd7abf3743338268f745e8a574842c
 X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/morfessor/default.nix      | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/morfessor/default.nix
+ .../python-modules/gensim/default.nix         | 53 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gensim/default.nix
 
-diff --git a/pkgs/development/python-modules/morfessor/default.nix b/pkgs/development/python-modules/morfessor/default.nix
+diff --git a/pkgs/development/python-modules/gensim/default.nix b/pkgs/development/python-modules/gensim/default.nix
 new file mode 100644
-index 000000000000..7a9942d5b3df
+index 000000000000..9875a7860a9e
 --- /dev/null
-+++ b/pkgs/development/python-modules/morfessor/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/gensim/default.nix
+@@ -0,0 +1,53 @@
 +{ stdenv
 +, buildPythonPackage
 +, fetchPypi
 +, python
++, numpy
++, scipy
++, six
++, smart_open
++, testfixtures
++, unittest2
++, pyro4
++, pyemd
++, scikitlearn
++, morfessor
 +}:
 +
 +buildPythonPackage rec {
 +  name = "${pname}-${version}";
-+  pname = "Morfessor";
-+  version = "2.0.2a4";
++  pname = "gensim";
++  version = "2.1.0";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1c0qbr241vs7zamj6s3l14fgw3ssca4b58kx351jvgc1pypb70s3";
++    sha256 = "1wn7bji9b80wn1yggmh7a0dlwzdjr6cp24x4p33j2rf29lxnm2kc";
 +  };
++
++  propagatedBuildInputs = [
++    numpy
++    scipy
++    six
++    smart_open
++  ];
++  
++  buildInputs = [
++    testfixtures
++    unittest2
++    pyro4
++    pyemd
++    scikitlearn
++    morfessor
++  ];
 +
 +  checkPhase = ''
 +    ${python.interpreter} setup.py test
 +  '';
 +  
 +  meta = with stdenv.lib; {
-+    description = "Python Implementation and Extensions for Morfessor Baseline, a tool for unsupervised and semi-supervised morphological segmentation";
-+    homepage = https://morfessor.readthedocs.org/;
-+    license = licenses.bsdOriginal;
++    description = "a Python library for topic modelling, document indexing and similarity retrieval with large corpora";
++    homepage = https://github.com/RaRe-Technologies/gensim;
++    license = licenses.lgpl21;
 +    maintainers = with maintainers; [ sdll ];
 +    };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54bbfb0e1989..95867e8ba2f2 100644
+index 95867e8ba2f2..45b925b42d42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -31354,6 +31354,8 @@ EOF
+@@ -31356,6 +31356,8 @@ EOF
  
-   pyemd = callPackage ../development/python-modules/pyemd { };
+   morfessor = callPackage ../development/python-modules/morfessor { };
  
-+  morfessor = callPackage ../development/python-modules/morfessor { };
++  gensim = callPackage ../development/python-modules/gensim { };  
 +
  });
  
