@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "aptlin" <aptlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix git annex: fix sha256 hash
-Date: Mon, 15 May 2017 10:01:57 +0000
-Message-ID: <25758.c301431663@nixpkgs.nixlore.dev>
-In-Reply-To: <25758@nixpkgs.nixlore.dev>
-References: <25758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] spacy: added Explosion AI spaCy, thinc and related tools
+Date: Mon, 15 May 2017 10:18:47 +0000
+Message-ID: <25791.c301435257@nixpkgs.nixlore.dev>
+In-Reply-To: <25791@nixpkgs.nixlore.dev>
+References: <25791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25758#issuecomment-301431663
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25791#issuecomment-301435257
+X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@changlinli, no, modifying `hackage-packages.nix` manually is not okay and it's no solution to anything because the file will be overwritten by the automatic generator every few days. That's the very reason why that override for git-annex exists in the first place, because we cannot auto-generate a proper version.
+@FRidh, thank you very much for your review!
+
+ I have made requested changes and cleaned up the code, removing whitespace trimming in python-packages.nix.
+
+ With regards to murmurhash, cython is a build dependency, as you can see [here](https://github.com/explosion/murmurhash/blob/master/requirements.txt).
