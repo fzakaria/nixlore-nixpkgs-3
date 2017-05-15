@@ -1,15 +1,15 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "aptlin" <aptlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: skypeforlinux hash mismatch
-Date: Mon, 15 May 2017 17:51:53 +0000
-Message-ID: <25729.closed.1494870713@nixpkgs.nixlore.dev>
-In-Reply-To: <25729@nixpkgs.nixlore.dev>
-References: <25729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] spacy: added Explosion AI spaCy, thinc and related tools
+Date: Mon, 15 May 2017 18:04:54 +0000
+Message-ID: <25791.c301556098@nixpkgs.nixlore.dev>
+In-Reply-To: <25791@nixpkgs.nixlore.dev>
+References: <25791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25729
-X-GitHub-Login: phile314-fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25791#issuecomment-301556098
+X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@FRidh, is there anything else I need to change? Is the tag "needs: clean-up" still relevant?
