@@ -1,72 +1,65 @@
 From: "Sasha Delly" <shura.sdll@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] murmurhash: init at 0.26.4
-Date: Mon, 15 May 2017 01:16:04 +0000
-Message-ID: <25791.patch.8a921adcdc5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] plac: init at 0.9.6
+Date: Mon, 15 May 2017 01:16:05 +0000
+Message-ID: <25791.patch.a478a56c2b8e@nixpkgs.nixlore.dev>
 In-Reply-To: <25791@nixpkgs.nixlore.dev>
 References: <25791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25791/commits/8a921adcdc5a339b3362660c1edab1db47f9b7ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25791/commits/a478a56c2b8ea0231d35325de96d4a01974b7221
 X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/murmurhash/default.nix     | 34 +++++++++++++++++++
+ .../python-modules/plac/default.nix           | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/murmurhash/default.nix
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/plac/default.nix
 
-diff --git a/pkgs/development/python-modules/murmurhash/default.nix b/pkgs/development/python-modules/murmurhash/default.nix
+diff --git a/pkgs/development/python-modules/plac/default.nix b/pkgs/development/python-modules/plac/default.nix
 new file mode 100644
-index 000000000000..aa5e3358866d
+index 000000000000..4ca6d0e08d10
 --- /dev/null
-+++ b/pkgs/development/python-modules/murmurhash/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/plac/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
 +, buildPythonPackage
-+, fetchFromGitHub
-+, cython
++, fetchPypi
 +, python
 +}:
-+
 +buildPythonPackage rec {
-+  name = "murmurhash-${version}";
-+  version = "0.26.4";
-+  
-+  src = fetchFromGitHub {
-+    owner = "explosion";
-+    repo = "murmurhash";
-+    rev = "0.26.4";
-+    sha256 = "0n2j0glhlv2yh3fjgbg4d79j1c1fpchgjd4vnpw908l9mzchhmdv";    
++  name = "${pname}-${version}";
++  pname = "plac";
++  version = "0.9.6";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "16zqpalx4i1n1hrcvaj8sdixapy2g76fc13bbahz0xc106d72gxs";
 +  };
 +
-+  buildInputs = [
-+   cython
-+  ];
-+  
 +  checkPhase = ''
-+    cd murmurhash/tests
-+    ${python.interpreter} -m unittest discover -p "*test*"
-+  '';
++      cd doc
++      ${python.interpreter} -m unittest discover -p "*test_plac*"
++    '';
 +  
 +  meta = with stdenv.lib; {
-+    description = "Cython bindings for MurmurHash2";
-+    homepage = https://github.com/explosion/murmurhash;
-+    license = licenses.mit;
++    description = "Parsing the Command Line the Easy Way";
++    homepage = https://github.com/micheles/plac;
++    license = licenses.bsdOriginal;
 +    maintainers = with maintainers; [ sdll ];
 +    };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 571dbd9688b8..9643390f805e 100644
+index 9643390f805e..6bf828903cde 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -31350,6 +31350,8 @@ EOF
+@@ -31352,6 +31352,8 @@ EOF
  
-   ftfy = callPackage ../development/python-modules/ftfy { };    
+   murmurhash = callPackage ../development/python-modules/murmurhash { };      
  
-+  murmurhash = callPackage ../development/python-modules/murmurhash { };      
++  plac = callPackage ../development/python-modules/plac { };        
 +
  });
  
