@@ -1,13 +1,13 @@
-From: "aptlin" <aptlin@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] gensim: added Gensim 2.1.0 and related tools
-Date: Mon, 15 May 2017 15:27:02 +0000
-Message-ID: <25804.rc116522117@nixpkgs.nixlore.dev>
+Date: Mon, 15 May 2017 15:28:18 +0000
+Message-ID: <25804.rc116522469@nixpkgs.nixlore.dev>
 In-Reply-To: <25804.rc116512680@nixpkgs.nixlore.dev>
 References: <25804@nixpkgs.nixlore.dev> <25804.rc116512680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804#discussion_r116522117
-X-GitHub-Login: aptlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804#discussion_r116522469
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  gensim = callPackage ../development/python-modules/gensim.nix { };
 
-@FRidh, do you want me to order them alphabetically? They are in the order of the commits. Unfortunately, I did not know all the missing dependencies at the beginning, so I propose to leave the order as it is now.
+Try to find for each attribute an appropriate place in the quasi-alphabetically ordered attributes
