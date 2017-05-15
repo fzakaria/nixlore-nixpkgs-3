@@ -1,15 +1,15 @@
-From: "liamwigney" <liamwigney@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [nvidia] : 404 error while installing nvidia driver
-Date: Mon, 15 May 2017 04:25:33 +0000
-Message-ID: <25721.c301373506@nixpkgs.nixlore.dev>
-In-Reply-To: <25721@nixpkgs.nixlore.dev>
-References: <25721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make zshrc more predictable
+Date: Mon, 15 May 2017 04:54:28 +0000
+Message-ID: <25648.c301376096@nixpkgs.nixlore.dev>
+In-Reply-To: <25648@nixpkgs.nixlore.dev>
+References: <25648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25721#issuecomment-301373506
-X-GitHub-Login: liamwigney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#issuecomment-301376096
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So how **do** you get the version after the fixes? It's still not fixed on nixos https://nixos.org/channels/nixos-unstable and the link you sent doesn't explain how to get a newer commit than that builds.
+@gpyh I can confirm that the appropriate theme is loaded now. Syntax highlighting works as well, so a big :+1: from my side :-)
