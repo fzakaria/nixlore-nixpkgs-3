@@ -1,22 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "aptlin" <aptlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecm-tools: init at github master
-Date: Mon, 15 May 2017 14:16:34 +0000
-Message-ID: <25768.rc116502147@nixpkgs.nixlore.dev>
-In-Reply-To: <25768.patch.5d706218dbe6@nixpkgs.nixlore.dev>
-References: <25768@nixpkgs.nixlore.dev> <25768.patch.5d706218dbe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] gensim: added Gensim 2.1.0 and related tools
+Date: Mon, 15 May 2017 14:34:30 +0000
+Message-ID: <25804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25768#discussion_r116502147
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804
+X-GitHub-Login: aptlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ecm-tools/default.nix b/pkgs/applications/misc/ecm-tools/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchgit }:
-> +stdenv.mkDerivation rec {
-> +  name = "ecm-tools";
-> +  version = "master";
+###### Motivation for this change
 
-The name should consists of a name part and a version part. Please see the Nixpkgs manual on the naming guidelines.
+Making NLP analysis easier with Nix.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25804
+base-commit: fc2caec7565bb536b6208d1e9eaba6b674c1f69a
