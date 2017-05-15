@@ -1,15 +1,15 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchgit no longer complains when rev/hash don't match
-Date: Mon, 15 May 2017 07:13:24 +0000
-Message-ID: <25755.c301394682@nixpkgs.nixlore.dev>
-In-Reply-To: <25755@nixpkgs.nixlore.dev>
-References: <25755@nixpkgs.nixlore.dev>
+Subject: Re: [nvidia] : 404 error while installing nvidia driver
+Date: Mon, 15 May 2017 07:27:42 +0000
+Message-ID: <25721.c301397288@nixpkgs.nixlore.dev>
+In-Reply-To: <25721@nixpkgs.nixlore.dev>
+References: <25721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25755#issuecomment-301394682
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25721#issuecomment-301397288
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at the `urlToName` function in `pkgs/build-support/fetchgit/default.nix` shows that it has only ever worked properly for refs that are commit hashes and not e.g. `refs/tags/foo` what's being used here.
+@liamwigney: get the nixpkgs tree you want, e.g. via `git clone`, and then add `-I nixpkgs=path/to/your/nixpkgs/tree` to `nixos-rebuild`.  That way you can control exactly which version you build.
