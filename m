@@ -1,19 +1,37 @@
-From: "The-Compiler" <The-Compiler@users.noreply.github.com>
+From: "shosti" <shosti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qutebrowser: restart doesn't work
-Date: Tue, 16 May 2017 20:28:44 +0000
-Message-ID: <25832.c301905664@nixpkgs.nixlore.dev>
-In-Reply-To: <25832@nixpkgs.nixlore.dev>
-References: <25832@nixpkgs.nixlore.dev>
+Subject: gtk+ 2 doesn't recognize default themes
+Date: Tue, 16 May 2017 20:30:30 +0000
+Message-ID: <25838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25832#issuecomment-301905664
-X-GitHub-Login: The-Compiler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25838
+X-GitHub-Login: shosti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qutebrowser upstream here - what `:restart` does is essentially qutebrowser trying to restart itself by [finding out how it's been launched](https://github.com/qutebrowser/qutebrowser/blob/v0.10.1/qutebrowser/app.py#L514-L541) and then relaunching itself that way and quitting.
+## Issue description
 
-That might interfer with how NixOS isolates things from each other, but I really have no idea how NixOS actually works.
+gtk+ 2 comes with a few default themes ("Default", "Raleigh", and "Emacs"), but by default gtk apps don't seem to be able to pick them up.
 
-Is this something NixOS can solve? Is it something qutebrowser should be more intelligent about? Should it just run `nix-shell -p qutebrowser --run qutebrowser` to rerun itself when it finds out it's on NixOS?
+### Steps to reproduce
+
+1. Install `chromium` (through /etc/nixos/configuration.nix)
+2. `echo 'gtk-key-theme-name="Emacs"' >> ~/.gtkrc-2.0`
+3. Launch chromium
+4. Try using Emacs keybindings (for instance, C-a in the search bar)
+
+Expected: Uses Emacs keybindings
+Actual: Uses default keybindings
+
+(I was able to work around the issue by copying from the nix store for gtk to ~/.themes.)
+
+## Technical details
+
+* System: NixOS `17.03.1152.22da5d0246 (Gorilla)`
+* Nix version: `nix-env (Nix) 1.11.8`
+* Nixpkgs version: `"17.03.1152.22da5d0246"`
+* Sandboxing enabled: `build-use-sandbox = false`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25838
