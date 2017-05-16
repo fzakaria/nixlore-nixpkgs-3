@@ -1,36 +1,39 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Fish: source NixOS environment on non-login shells + source shell init on NixOS even when parent shell has done so
-Date: Tue, 16 May 2017 19:44:24 +0000
-Message-ID: <25835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fish: source NixOS environment on non-login shells, when it hasn't been sourced (this fixes issue #25789: https://github.com/NixOS/nixpkgs/issues/25789#issuecomment-301577290 and the issue with git-annex mentioned here https://github.com/NixOS/nixpkgs/pull/24314#issuecomment-301587124 )
+Date: Tue, 16 May 2017 19:44:25 +0000
+Message-ID: <25835.patch.3f91e0dbae6c@nixpkgs.nixlore.dev>
+In-Reply-To: <25835@nixpkgs.nixlore.dev>
+References: <25835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25835/commits/3f91e0dbae6ce0d37166084f4b8b93c46fe08ad2
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This fixes two new issues (#25800 and #25789) related to fish initialization (they are mentioned in the commit names)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/fish/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-This will need to be cherry-picked ahead to the master branch; I am on vacation and with shoddy/expensive/intermittent internet access, so I can't rebase and test on master right now because I'm running nixos-17.03 on this laptop and my connection is too slow for me to rebuild everything and test.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25835
-base-commit: 9f6b1dca58375de995e8af4ae44ae76e3dd5f0f7
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 32b7694ba34b..798d00b0be13 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -45,10 +45,15 @@ let
+   '';
+ 
+   fishPreInitHooks = ''
+-    # source nixos environment if we're a login shell
++    # source nixos environment
++    # note that this is required:
++    #   1. For all shells, not just login shells (mosh needs this as do some other command-line utilities)
++    #   2. Before the shell is initialized, so that config snippets can find the commands they use on the PATH
+     builtin status --is-login
++    or test -z "$__fish_nixos_env_preinit_sourced" -a -z "$ETC_PROFILE_SOURCED" -a -z "$ETC_ZSHENV_SOURCED"
+     and test -f /etc/fish/nixos-env-preinit.fish
+     and source /etc/fish/nixos-env-preinit.fish
++    and set -gx __fish_nixos_env_preinit_sourced 1
+ 
+     test -n "$NIX_PROFILES"
+     and begin
