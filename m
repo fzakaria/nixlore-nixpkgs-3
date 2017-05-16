@@ -1,24 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to run an XFCE desktop in vncserver on NixOS?
-Date: Tue, 16 May 2017 09:51:51 +0000
-Message-ID: <25824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: Fix OpenCV build on non NixOS platform
+Date: Tue, 16 May 2017 09:52:20 +0000
+Message-ID: <25814.c301732737@nixpkgs.nixlore.dev>
+In-Reply-To: <25814@nixpkgs.nixlore.dev>
+References: <25814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25824
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25814#issuecomment-301732737
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to run an xfce desktop on a NixOS machine for remote access via VNC. Is there a recommended way to do this?
+Arch Linux have something like `/lib64/libz.so` in its filesystem, then [these code](https://github.com/opencv/opencv/blob/f34b2f7b8d10271d0e16bcab174bdacd51365f4f/CMakeLists.txt#L137-L163) add impure pathes to `CMAKE_LIBRARY_PATH`.
 
-So far I have installed tigervnc+xfdesktop+xfwm4 and written a `~/.vnc/xstartup` script that runs `xfdesktop &`. This does work but is very minimal: I have few desktop menu items, not all of them work, I have no panels, and I can't do things like recover windows that have been minimized.
-
-I have tried installing more packages with `nix-env -iA nixos.xfce` but this is failing for me, on both stable and unstable channels, with confusing conflicts like https://gist.github.com/lukego/5bcea80e4ba371114f8510782bd4f659.
-
-So I would like to at least extend my current setup with a more complete xfce environment. Better yet would be to have a nix expression to describe the whole environment instead of manually installing packages with `nix-env` and writing `~/.vnc/xstartup` by hand.
-
-Any hot tips? :-)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25824
+Because cmake tries to use those impure libraries, ld reports ``impure path `/lib64/libz.so' used in link``, as reported in #21994 (Note that nix's ld have ability to detect impure library being linked)
