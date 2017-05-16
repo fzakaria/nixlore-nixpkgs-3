@@ -1,37 +1,51 @@
-From: "shosti" <shosti@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gtk+ 2 doesn't recognize default themes
-Date: Tue, 16 May 2017 20:30:30 +0000
-Message-ID: <25838@nixpkgs.nixlore.dev>
+Subject: Re: GNOME3 screen/desktop sharing not working
+Date: Tue, 16 May 2017 20:31:48 +0000
+Message-ID: <25833.c301906562@nixpkgs.nixlore.dev>
+In-Reply-To: <25833@nixpkgs.nixlore.dev>
+References: <25833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25838
-X-GitHub-Login: shosti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25833#issuecomment-301906562
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+I thought this would do:
 
-gtk+ 2 comes with a few default themes ("Default", "Raleigh", and "Emacs"), but by default gtk apps don't seem to be able to pick them up.
+```patch
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index a1790ccd675..f2eeb1d3ee8 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -117,12 +117,13 @@ in {
+     services.telepathy.enable = mkDefault true;
+     networking.networkmanager.enable = mkDefault true;
+     services.upower.enable = config.powerManagement.enable;
+-    services.dbus.packages = mkIf config.services.printing.enable [ pkgs.system-config-printer ];
++    services.dbus.packages = [ pkgs.gnome3.vino ] ++ (lib.optionals config.services.printing.enable [ pkgs.system-config-printer ]);
+     services.colord.enable = mkDefault true;
+     services.packagekit.enable = mkDefault true;
+     hardware.bluetooth.enable = mkDefault true;
+     services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
+     services.udev.packages = [ pkgs.gnome3.gnome_settings_daemon ];
++    systemd.packages = [ pkgs.gnome3.vino ];
+ 
+     # If gnome3 is installed, build vim for gtk3 too.
+     nixpkgs.config.vim.gui = "gtk3";
+```
 
-### Steps to reproduce
+But no:
 
-1. Install `chromium` (through /etc/nixos/configuration.nix)
-2. `echo 'gtk-key-theme-name="Emacs"' >> ~/.gtkrc-2.0`
-3. Launch chromium
-4. Try using Emacs keybindings (for instance, C-a in the search bar)
-
-Expected: Uses Emacs keybindings
-Actual: Uses default keybindings
-
-(I was able to work around the issue by copying from the nix store for gtk to ~/.themes.)
-
-## Technical details
-
-* System: NixOS `17.03.1152.22da5d0246 (Gorilla)`
-* Nix version: `nix-env (Nix) 1.11.8`
-* Nixpkgs version: `"17.03.1152.22da5d0246"`
-* Sandboxing enabled: `build-use-sandbox = false`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25838
+```
+mai 16 22:26:44 mini systemd[1710]: Starting Vino VNC server...
+mai 16 22:26:45 mini dbus-daemon[1795]: Activating via systemd: service name='org.a11y.Bus' unit='at-spi-dbus-bus.service'
+mai 16 22:26:45 mini dbus-daemon[1795]: Activation via systemd failed for unit 'at-spi-dbus-bus.service': Unit at-spi-dbus-bus.service not found.
+mai 16 22:26:45 mini .vino-server-wr[12333]: Error retrieving accessibility bus address: org.freedesktop.systemd1.NoSuchUnit: Unit at-spi-dbus-bus.service not found.
+mai 16 22:26:45 mini .vino-server-wr[12333]: Settings schema 'org.gnome.Vino' is not installed
+mai 16 22:26:45 mini kernel: traps: .vino-server-wr[12333] trap int3 ip:7fd8235f6731 sp:7fff808816c0 error:0
+mai 16 22:26:45 mini kernel:  in libglib-2.0.so.0.5000.3[7fd8235a7000+111000]
+mai 16 22:26:45 mini systemd[1710]: vino-server.service: Main process exited, code=killed, status=5/TRAP
+mai 16 22:26:45 mini systemd[1710]: Failed to start Vino VNC server.
+``
