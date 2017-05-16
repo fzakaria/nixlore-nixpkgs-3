@@ -1,39 +1,85 @@
 From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fish: source NixOS environment on non-login shells, when it hasn't been sourced (this fixes issue #25789: https://github.com/NixOS/nixpkgs/issues/25789#issuecomment-301577290 and the issue with git-annex mentioned here https://github.com/NixOS/nixpkgs/pull/24314#issuecomment-301587124 )
-Date: Tue, 16 May 2017 19:44:25 +0000
-Message-ID: <25835.patch.3f91e0dbae6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fish: (NixOS only) source configuration sections anew in all child shells this fixes issue #25800: https://github.com/NixOS/nixpkgs/issues/25800
+Date: Tue, 16 May 2017 19:44:26 +0000
+Message-ID: <25835.patch.42c768c8e8ed@nixpkgs.nixlore.dev>
 In-Reply-To: <25835@nixpkgs.nixlore.dev>
 References: <25835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25835/commits/3f91e0dbae6ce0d37166084f4b8b93c46fe08ad2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25835/commits/42c768c8e8ed393c392bb635fd963ff5c2e72698
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/programs/fish.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
-index 32b7694ba34b..798d00b0be13 100644
---- a/pkgs/shells/fish/default.nix
-+++ b/pkgs/shells/fish/default.nix
-@@ -45,10 +45,15 @@ let
-   '';
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index eb969ee1ce0c..c8d94a47be28 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -104,8 +104,6 @@ in
+     environment.etc."fish/foreign-env/interactiveShellInit".text = cfge.interactiveShellInit;
  
-   fishPreInitHooks = ''
--    # source nixos environment if we're a login shell
-+    # source nixos environment
-+    # note that this is required:
-+    #   1. For all shells, not just login shells (mosh needs this as do some other command-line utilities)
-+    #   2. Before the shell is initialized, so that config snippets can find the commands they use on the PATH
-     builtin status --is-login
-+    or test -z "$__fish_nixos_env_preinit_sourced" -a -z "$ETC_PROFILE_SOURCED" -a -z "$ETC_ZSHENV_SOURCED"
-     and test -f /etc/fish/nixos-env-preinit.fish
-     and source /etc/fish/nixos-env-preinit.fish
-+    and set -gx __fish_nixos_env_preinit_sourced 1
+     environment.etc."fish/nixos-env-preinit.fish".text = ''
+-      # avoid clobbering the environment if it's been set by a parent shell
+-
+       # This happens before $__fish_datadir/config.fish sets fish_function_path, so it is currently
+       # unset. We set it and then completely erase it, leaving its configuration to $__fish_datadir/config.fish
+       set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $__fish_datadir/functions
+@@ -120,7 +118,7 @@ in
+     environment.etc."fish/config.fish".text = ''
+       # /etc/fish/config.fish: DO NOT EDIT -- this file has been generated automatically.
  
-     test -n "$NIX_PROFILES"
-     and begin
+-      # if our parent shell didn't source the general config, do it
++      # if we haven't sourced the general config, do it
+       if not set -q __fish_nixos_general_config_sourced
+         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
+         fenv source /etc/fish/foreign-env/shellInit > /dev/null
+@@ -128,11 +126,12 @@ in
+         
+         ${cfg.shellInit}
+ 
+-        # and leave a note to our children to spare them the same work
+-        set -gx __fish_nixos_general_config_sourced 1
++        # and leave a note so we don't source this config section again from
++        # this very shell (children will source the general config anew)
++        set -g __fish_nixos_general_config_sourced 1
+       end
+ 
+-      # if our parent shell didn't source the login config, do it
++      # if we haven't sourced the login config, do it
+       status --is-login; and not set -q __fish_nixos_login_config_sourced
+       and begin
+         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
+@@ -141,11 +140,12 @@ in
+         
+         ${cfg.loginShellInit}
+ 
+-        # and leave a note to our children to spare them the same work
+-        set -gx __fish_nixos_login_config_sourced 1
++        # and leave a note so we don't source this config section again from
++        # this very shell (children will source the general config anew)
++        set -g __fish_nixos_login_config_sourced 1
+       end
+ 
+-      # if our parent shell didn't source the interactive config, do it
++      # if we haven't sourced the interactive config, do it
+       status --is-interactive; and not set -q __fish_nixos_interactive_config_sourced
+       and begin
+         ${fishAliases}
+@@ -158,8 +158,10 @@ in
+         ${cfg.promptInit}
+         ${cfg.interactiveShellInit}
+ 
+-        # and leave a note to our children to spare them the same work
+-        set -gx __fish_nixos_interactive_config_sourced 1
++        # and leave a note so we don't source this config section again from
++        # this very shell (children will source the general config anew,
++        # allowing configuration changes in, e.g, aliases, to propagate)
++        set -g __fish_nixos_interactive_config_sourced 1
+       end
+     '';
+ 
