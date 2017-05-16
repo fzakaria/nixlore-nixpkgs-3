@@ -1,49 +1,33 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "Jaakko Luttinen" <jaakko.luttinen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.PyRSS2Gen: fix sha256
-Date: Tue, 16 May 2017 07:46:09 +0000
-Message-ID: <25822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.PyRSS2Gen: fix sha256
+Date: Tue, 16 May 2017 07:46:10 +0000
+Message-ID: <25822.patch.43941da85943@nixpkgs.nixlore.dev>
+In-Reply-To: <25822@nixpkgs.nixlore.dev>
+References: <25822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25822/commits/43941da85943b6321061b6362521e4d3a1af6636
 X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 The old hash caused version 1.0 version to be installed instead of 1.1, for some
 reason.
-
-With old hash:
-```
-$ nix-shell --pure -p pythonPackages.PyRSS2Gen -p pythonPackages.pip --run "pip freeze"
-PyRSS2Gen==1.0
-```
-
-With this fix:
-```
-$ nix-shell --pure -p pythonPackages.PyRSS2Gen -p pythonPackages.pip --run "pip freeze"
-PyRSS2Gen==1.1
-```
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25822
-base-commit: 1aaeb94855d870c7c23b5cb1b8979493760975c9
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 893696516bec..4c4f2e4a8128 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20511,7 +20511,7 @@ in {
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "4929d022713129401160fd47550d5158931e4ea6a7136b5d8dfe3b13ac16f2f0";
++      sha256 = "1rvf5jw9hknqz02rp1vg8abgb1lpa0bc65l7ylmlillqx7bswq3r";
+     };
+ 
+     # No tests in archive
