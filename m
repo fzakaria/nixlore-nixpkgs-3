@@ -1,33 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fontconfig config/cache derivation for when fonts are required during build-time
-Date: Tue, 16 May 2017 14:09:29 +0000
-Message-ID: <25828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3lock-pixeled: init at 1.1.0
+Date: Tue, 16 May 2017 14:21:49 +0000
+Message-ID: <25761.c301797921@nixpkgs.nixlore.dev>
+In-Reply-To: <25761@nixpkgs.nixlore.dev>
+References: <25761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25828
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25761#issuecomment-301797921
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I'm using Nix to generate some plots using matplotlib. Matplotlib requires a fontconfig cache but none is available during a `nix-build`. There is a `fontconfig` module that generates the proper files. Perhaps we can use that code in a separate derivation for building a configuration and cache when one is needed?
-
-Edit:
-
-Now I see we have
-```
-  makeFontsConf = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
-    callPackage ../development/libraries/fontconfig/make-fonts-conf.nix {
-      inherit fontconfig fontDirectories;
-    };
-
-  makeFontsCache = let fontconfig_ = fontconfig; in {fontconfig ? fontconfig_, fontDirectories}:
-    callPackage ../development/libraries/fontconfig/make-fonts-cache.nix {
-      inherit fontconfig fontDirectories;
-    };
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25828
+anything else missing??
