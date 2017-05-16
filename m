@@ -1,25 +1,17 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "mdaiter" <mdaiter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] [WIP] nixos-module: taiga (TaigaIO project management platform)
-Date: Tue, 16 May 2017 16:23:24 +0000
-Message-ID: <25744.rc116791068@nixpkgs.nixlore.dev>
-In-Reply-To: <25744.patch.e23de57f27e7@nixpkgs.nixlore.dev>
-References: <25744@nixpkgs.nixlore.dev> <25744.patch.e23de57f27e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencv: Fix OpenCV build on non NixOS platform
+Date: Tue, 16 May 2017 16:27:48 +0000
+Message-ID: <25814.c301837566@nixpkgs.nixlore.dev>
+In-Reply-To: <25814@nixpkgs.nixlore.dev>
+References: <25814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25744#discussion_r116791068
-X-GitHub-Login: betaboon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25814#issuecomment-301837566
+X-GitHub-Login: mdaiter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/taiga-back/taiga-back-setup.py b/pkgs/development/python-modules/taiga-back/taiga-back-setup.py
-> @@ -0,0 +1,95 @@
-> +#!/usr/bin/env python
-> +# -*- coding: utf-8 -*-
-> +
-> +from setuptools import setup, find_packages
-> +
-> +setup(
-> +    name = 'taiga-back',
+@sifmelcara makes sense. You have my thumbs up.
 
-@juanfran another side-request from this nixos-pull-request: can we get a setup.py in taiga-back ?
+:+1:
