@@ -1,30 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fontconfig config/cache derivation for when fonts are required during build-time
-Date: Tue, 16 May 2017 17:42:01 +0000
-Message-ID: <25828.c301859094@nixpkgs.nixlore.dev>
-In-Reply-To: <25828@nixpkgs.nixlore.dev>
-References: <25828@nixpkgs.nixlore.dev>
+Subject: GNOME3 screen/desktop sharing not working
+Date: Tue, 16 May 2017 18:09:11 +0000
+Message-ID: <25833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25828#issuecomment-301859094
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25833
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately not as I get an error when using the config. It would be
-really convenient if there would be a hook that would set up a usable
-fontconfig though you likely would have to pass in fonts.
+## Issue description
+Enabling Screen Sharing in GNOME Settings silently fails. Looking in the system journal shows the problem:
 
-On May 16, 2017 18:14, "Vladimír Čunát" <notifications@github.com> wrote:
+```
+mai 16 19:55:42 mini gnome-settings-[19266]: Failed to StartUnit service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit vino-server.service not found.
+mai 16 19:55:45 mini gnome-settings-[19266]: Failed to StopUnit service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit vino-server.service not loaded.
+mai 16 19:55:46 mini gnome-settings-[19266]: Failed to StartUnit service: GDBus.Error:org.freedesktop.systemd1.NoSuchUnit: Unit vino-server.service not found.
+```
 
-> So, the issue is "fixed"?
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/25828#issuecomment-301833792>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ACB874DwoK908bYfukdKYJxzKvAq1A4Rks5r6ctkgaJpZM4Ncjss>
-> .
->
+The missing .service file exists in the Nix store, so it's just a matter of enabling it somehow:
+
+```
+$ find /nix/store/ -name vino-server.service
+/nix/store/947d1l7c8g31g8ap8gwq6p310vj9i16r-vino-3.22.0/lib/systemd/user/vino-server.service
+/nix/store/smqj6ajqp9s4csg4rg4fib6hn65vppra-system-path/lib/systemd/user/vino-server.service
+/nix/store/z3wka119vp2lzcm6giaa3n4d5ip2hn04-system-path/lib/systemd/user/vino-server.service
+/nix/store/fyc50cj8aah4yz2q1gji5lrwf1pjs2kz-vino-3.22.0/lib/systemd/user/vino-server.service
+/nix/store/yi1f0qhsb21q00i0gh4xj4mh2f50fi3j-system-path/lib/systemd/user/vino-server.service
+```
+## Steps to reproduce:
+
+Enable screen sharing in ```gnome-control-center sharing```. Try to connect from another PC and/or check listening sockets.
+
+## Technical details
+
+System: NixOS 17.03
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25833
