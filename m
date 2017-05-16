@@ -1,22 +1,27 @@
 From: "czyzykowski" <czyzykowski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] v8: fixes darwin build
-Date: Tue, 16 May 2017 20:24:19 +0000
-Message-ID: <25837.rc116848118@nixpkgs.nixlore.dev>
-In-Reply-To: <25837.rc116847617@nixpkgs.nixlore.dev>
-References: <25837@nixpkgs.nixlore.dev> <25837.rc116847617@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2017 20:24:39 +0000
+Message-ID: <25837.rc116848202@nixpkgs.nixlore.dev>
+In-Reply-To: <25837.rc116847421@nixpkgs.nixlore.dev>
+References: <25837@nixpkgs.nixlore.dev> <25837.rc116847421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25837#discussion_r116848118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25837#discussion_r116848202
 X-GitHub-Login: czyzykowski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10198,6 +10198,7 @@ with pkgs;
+> diff --git a/pkgs/development/libraries/v8/default.nix b/pkgs/development/libraries/v8/default.nix
+> @@ -152,12 +152,13 @@ stdenv.mkDerivation rec {
+> [...]
+> +  buildInputs = [ readline python icu patchelf ]
+> +  ++ stdenv.lib.optionals stdenv.isDarwin [ libtool ];
 >  
->    v8 = callPackage ../development/libraries/v8 {
->      inherit (python2Packages) python gyp;
-> +    libtool = darwin.cctools;
+>    NIX_CFLAGS_COMPILE = "-Wno-error=strict-overflow";
+>  
+>    buildFlags = [
+> -    "LINK=g++"
+> +    (if clangFlag == "1" then "LINK=clang++" else "LINK=g++")
 
-Sure, I followed what I found already in the file, but that would make more sense.
+I'll try that.
