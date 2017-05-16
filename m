@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.1.18 -> 5.1.22
-Date: Mon, 15 May 2017 20:37:05 +0000
-Message-ID: <25368.c301597277@nixpkgs.nixlore.dev>
-In-Reply-To: <25368@nixpkgs.nixlore.dev>
-References: <25368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] 3to2: init at 1.1.1
+Date: Tue, 16 May 2017 06:40:37 +0000
+Message-ID: <25202.merged.1494916837@nixpkgs.nixlore.dev>
+In-Reply-To: <25202@nixpkgs.nixlore.dev>
+References: <25202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25368#issuecomment-301597277
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25202
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@globin could you have a look at this PR?
+Merged into master as 1aaeb94855d870c7c23b5cb1b8979493760975c9.
