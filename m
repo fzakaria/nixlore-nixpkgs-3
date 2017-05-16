@@ -1,15 +1,22 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] v8: fixes darwin build
-Date: Tue, 16 May 2017 20:25:24 +0000
-Message-ID: <25837.c301904783@nixpkgs.nixlore.dev>
-In-Reply-To: <25837@nixpkgs.nixlore.dev>
-References: <25837@nixpkgs.nixlore.dev>
+Date: Tue, 16 May 2017 20:27:01 +0000
+Message-ID: <25837.rc116848752@nixpkgs.nixlore.dev>
+In-Reply-To: <25837.rc116847617@nixpkgs.nixlore.dev>
+References: <25837@nixpkgs.nixlore.dev> <25837.rc116847617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25837#issuecomment-301904783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25837#discussion_r116848752
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your contribution! If you are able to you might want to look into applying these patches to other versions of v8. I'm not sure if any others have these problems, though.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10198,6 +10198,7 @@ with pkgs;
+>  
+>    v8 = callPackage ../development/libraries/v8 {
+>      inherit (python2Packages) python gyp;
+> +    libtool = darwin.cctools;
+
+Ok I see now it is used by others, so it's fine to leave it as is.
