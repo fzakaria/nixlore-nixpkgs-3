@@ -1,20 +1,32 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] coqPackages: default version 8.4pl6 -> 8.6
-Date: Tue, 16 May 2017 11:40:34 +0000
-Message-ID: <25826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] coqPackages: default version 8.4pl6 -> 8.6
+Date: Tue, 16 May 2017 11:40:35 +0000
+Message-ID: <25826.patch.6b8da804666f@nixpkgs.nixlore.dev>
+In-Reply-To: <25826@nixpkgs.nixlore.dev>
+References: <25826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25826/commits/6b8da804666f76d2d931a3ffd3f948daa14673fb
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default version of Coq had been set to 8.6 in commit 83a50c2 in March.
-But the default version of `coqPackages` had not been changed (oversight).
-The first commit in this PR fixes this mistake (and may be worth to cherry-pick in release-17.03, although I'm not sure if it is compatible with the policy of stable branches).
-The second commit changes the way the default version of Coq is defined, so as to avoid doing this mistake again in the future.
-
+This fixes incomplete commit 83a50c2.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/25826
-base-commit: 685bfcee633774d730cd3da2fba6eb39a1b767b9
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c49aeeda5279..e48b420a47a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17714,7 +17714,7 @@ with pkgs;
+   coqPackages_8_4 = mkCoqPackages_8_4 coqPackages_8_4;
+   coqPackages_8_5 = mkCoqPackages_8_5 coqPackages_8_5;
+   coqPackages_8_6 = mkCoqPackages_8_6 coqPackages_8_6;
+-  coqPackages = coqPackages_8_4;
++  coqPackages = coqPackages_8_6;
+ 
+   cryptoverif = callPackage ../applications/science/logic/cryptoverif { };
+ 
