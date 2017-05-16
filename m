@@ -1,17 +1,36 @@
 From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: environment.shellAliases are not available in non-login shell
-Date: Tue, 16 May 2017 19:35:33 +0000
-Message-ID: <25800.c301891798@nixpkgs.nixlore.dev>
-In-Reply-To: <25800@nixpkgs.nixlore.dev>
-References: <25800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fish: source NixOS environment on non-login shells + source shell init on NixOS even when parent shell has done so
+Date: Tue, 16 May 2017 19:44:24 +0000
+Message-ID: <25835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25800#issuecomment-301891798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25835
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So apparently outgoing SSH is blocked from the WiFi on this cruise ship, so I can't push commits with the remotes I have set up, and my sister is nagging me to get off the computer so we can go out. If you need a quick fix on your own machine (I will be back later today, while I still have internet access, to submit the new PR), just change the `set -gx <...>` lines in the NixOS module for fish (<nixpkgs>/nixos/modules/programs/fish.nix) to  `set -g <...>` and your aliases will get sourced every time the shell starts, so changes will be reflected without a reboot or manually unsetting the relevant variable before starting a new shell (`set -e __fish_nixos_interactive_config_sourced`).
+###### Motivation for this change
+This fixes two new issues (#25800 and #25789) related to fish initialization (they are mentioned in the commit names)
 
-(The latter will do the trick if you want a quick fix without any changes to your Nixpkgs tree.)
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+This will need to be cherry-picked ahead to the master branch; I am on vacation and with shoddy/expensive/intermittent internet access, so I can't rebase and test on master right now because I'm running nixos-17.03 on this laptop and my connection is too slow for me to rebuild everything and test.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25835
+base-commit: 9f6b1dca58375de995e8af4ae44ae76e3dd5f0f7
