@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtwebkit contains a forbidden reference to /tmp/nix-build-qtwebkit-5.6.2.drv-0
-Date: Tue, 16 May 2017 11:09:25 +0000
-Message-ID: <25585.c301749685@nixpkgs.nixlore.dev>
-In-Reply-To: <25585@nixpkgs.nixlore.dev>
-References: <25585@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/luks:_Silence_killall_complain_about_non-?= =?utf-8?q?existing_cryptsetup_pr=E2=80=A6?=
+Date: Tue, 16 May 2017 11:40:28 +0000
+Message-ID: <25823.merged.1494934828@nixpkgs.nixlore.dev>
+In-Reply-To: <25823@nixpkgs.nixlore.dev>
+References: <25823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25585#issuecomment-301749685
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25823
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @edolstra anyway.  I think we can at least afford to patch the default patchelf on master; it seems safe enough.
-
-IMHO just removing RPATH items leading out of nix store is a good default action, at least on Linux.  (That patchelf change prints a warning when it does so.)
+Merged into master as 9c3b9264484c90ba7dc46fe9ca0b5f801a401b04.
