@@ -1,57 +1,57 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "midchildan" <midchildan+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] Revert "pthread-stubs: init at 0.4"
-Date: Wed, 17 May 2017 10:11:42 +0000
-Message-ID: <25852.patch.ff647bab8b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] mikutter: Update dependencies
+Date: Wed, 17 May 2017 10:11:43 +0000
+Message-ID: <25852.patch.e3c2adef7772@nixpkgs.nixlore.dev>
 In-Reply-To: <25852@nixpkgs.nixlore.dev>
 References: <25852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25852/commits/ff647bab8b89e3e3ad8f5c5e51f2ba03d2ab5aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25852/commits/e3c2adef7772d73718ad5b7ea5d8901397659760
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 3b0d9b6868d50da7d106dbf71d3491095125cb91.
 ---
- .../libraries/pthread-stubs/default.nix         | 17 -----------------
- pkgs/top-level/all-packages.nix                 |  2 --
- 2 files changed, 19 deletions(-)
- delete mode 100644 pkgs/development/libraries/pthread-stubs/default.nix
+ .../instant-messengers/mikutter/default.nix         |  2 +-
+ .../instant-messengers/mikutter/shell.nix           | 13 ++-----------
+ 2 files changed, 3 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/pthread-stubs/default.nix b/pkgs/development/libraries/pthread-stubs/default.nix
-deleted file mode 100644
-index 6891c7f04694..000000000000
---- a/pkgs/development/libraries/pthread-stubs/default.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{stdenv, fetchurl}:
--
--stdenv.mkDerivation rec {
--  name = "pthread-stubs-${version}";
--  version = "0.4";
--
--  src = fetchurl {
--    url = "https://xcb.freedesktop.org/dist/libpthread-stubs-${version}.tar.gz";
--    sha256 = "1ng9f30hqhn6fmp6n56lrymk81m4wlpv1mybifhcx701g5mnimah";
--  };
--
--  meta = with stdenv.lib; {
--    description = "pthread stubs not provided by native libc";
--    homepage = "https://xcb.freedesktop.org";
--    license = licenses.mit;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 10b3f7a23589..48a251d71e2a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3681,8 +3681,6 @@ with pkgs;
+diff --git a/pkgs/applications/networking/instant-messengers/mikutter/default.nix b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
+index df236fe86076..08d42d9ecb98 100644
+--- a/pkgs/applications/networking/instant-messengers/mikutter/default.nix
++++ b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, makeWrapper
++{ stdenv, fetchurl
+ , bundlerEnv, ruby, pkgconfig
+ , alsaUtils, libnotify, which, wrapGAppsHook, gtk2
+ }:
+diff --git a/pkgs/applications/networking/instant-messengers/mikutter/shell.nix b/pkgs/applications/networking/instant-messengers/mikutter/shell.nix
+index d752d6796c5d..efa57175b237 100644
+--- a/pkgs/applications/networking/instant-messengers/mikutter/shell.nix
++++ b/pkgs/applications/networking/instant-messengers/mikutter/shell.nix
+@@ -5,21 +5,12 @@ pkgs.stdenv.mkDerivation {
+   buildInputs = with pkgs; [
+     bundix
+     bundler
+-    pkgconfig
+-    ruby
+-    gdk_pixbuf
+-    gtk2
+-    xorg.libXdmcp
+-    pcre
+-    pthread_stubs
+   ];
  
-   psutils = callPackage ../tools/typesetting/psutils { };
- 
--  pthread_stubs = callPackage ../development/libraries/pthread-stubs { };
+-  # the below must be set for the gtk2 gem to find gdkkeysyms.h
+-  CFLAGS = "-I${pkgs.gtk2.dev}/include/gtk-2.0 -I/non-existent-path";
 -
-   pv = callPackage ../tools/misc/pv { };
- 
-   pwgen = callPackage ../tools/security/pwgen { };
+   shellHook = ''
+     truncate --size 0 Gemfile.lock
+-    bundle install --path=vendor/bundle
++    bundle lock
++    bundle package --path=vendor/bundle --no-install
+     rm -rf vendor .bundle
+     bundix -d
+   '';
