@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Cross binutils
-Date: Wed, 17 May 2017 18:34:32 +0000
-Message-ID: <25232.c302188287@nixpkgs.nixlore.dev>
-In-Reply-To: <25232@nixpkgs.nixlore.dev>
-References: <25232@nixpkgs.nixlore.dev>
+Subject: Re: Tahoe-LAFS service module is broken
+Date: Wed, 17 May 2017 19:46:04 +0000
+Message-ID: <25273.c302211507@nixpkgs.nixlore.dev>
+In-Reply-To: <25273@nixpkgs.nixlore.dev>
+References: <25273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25232#issuecomment-302188287
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25273#issuecomment-302211507
+X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok rebased this on merged (and remerged, welp) other PRs. Also re-ran the hydra job to ensure everything is ship-shape (so far, so good).
+Upstream's latest release changes these flags, it's true. I'm sitting down with them at PyCon over the next few days and I'll figure this out.
