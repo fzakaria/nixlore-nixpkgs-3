@@ -1,19 +1,15 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs service: dataDir backwards compatibility, fix dataDir existance detection
-Date: Wed, 17 May 2017 18:19:39 +0000
-Message-ID: <25782.r38747737@nixpkgs.nixlore.dev>
-In-Reply-To: <25782@nixpkgs.nixlore.dev>
-References: <25782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wireguard: 0.0.20170421 -> 0.0.20170517
+Date: Wed, 17 May 2017 18:26:46 +0000
+Message-ID: <25646.c302185309@nixpkgs.nixlore.dev>
+In-Reply-To: <25646@nixpkgs.nixlore.dev>
+References: <25646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#pullrequestreview-38747737
-X-GitHub-Login: mguentner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25646#issuecomment-302185309
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: mguentner <mguentner@users.noreply.github.com>
+@fpletz @Mic92 @grahamc -- this is no longer WIP. It is ready to be merged.
