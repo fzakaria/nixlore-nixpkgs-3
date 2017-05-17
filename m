@@ -1,34 +1,44 @@
-From: "sheganinans" <sheganinans@users.noreply.github.com>
+From: "Aistis Raulinaitis" <sheganinans@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] UrWeb 20160621 -> 20170105
-Date: Wed, 17 May 2017 02:54:50 +0000
-Message-ID: <25845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] UrWeb version bump
+Date: Wed, 17 May 2017 02:54:51 +0000
+Message-ID: <25845.patch.b2444e25ef55@nixpkgs.nixlore.dev>
+In-Reply-To: <25845@nixpkgs.nixlore.dev>
+References: <25845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25845/commits/b2444e25ef55be2069dc5b4cc9f3cc048cadd03e
 X-GitHub-Login: sheganinans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple version bump
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS // Pretty certain this does not build on Mac OSX
-   - [X] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/urweb/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25845
-base-commit: fb19aac85d9e630f3a8cd12621ff138f6a66da31
+diff --git a/pkgs/development/compilers/urweb/default.nix b/pkgs/development/compilers/urweb/default.nix
+index 638b10f76d5d..c1e1e2ece7a8 100644
+--- a/pkgs/development/compilers/urweb/default.nix
++++ b/pkgs/development/compilers/urweb/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "urweb-${version}";
+-  version = "20160621";
++  version = "20170105";
+ 
+   src = fetchurl {
+     url = "http://www.impredicative.com/ur/${name}.tgz";
+-    sha256 = "08km96hli5yp754nsxxjzih2la0m89j5wc2cq12rkas43nqqgr65";
++    sha256 = "2ad3aea2c4851c9b18f752d38c7127af8293fbbbbdb3dd06b73a4603fe399b67";
+   };
+ 
+   buildInputs = [ openssl mlton mysql.client postgresql sqlite ];
+@@ -38,6 +38,6 @@ stdenv.mkDerivation rec {
+     homepage    = "http://www.impredicative.com/ur/";
+     license     = stdenv.lib.licenses.bsd3;
+     platforms   = stdenv.lib.platforms.linux;
+-    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
++    maintainers = [ stdenv.lib.maintainers.thoughtpolice stdenv.lib.maintainers.sheganinans ];
+   };
+ }
