@@ -1,27 +1,36 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Wed, 17 May 2017 16:02:31 +0000
-Message-ID: <25610.rc117043940@nixpkgs.nixlore.dev>
-In-Reply-To: <25610.patch.90c0f767630a@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev> <25610.patch.90c0f767630a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mynewt-newt: init at 1.0.0
+Date: Wed, 17 May 2017 16:39:53 +0000
+Message-ID: <25860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#discussion_r117043940
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25860
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/keybase.nix b/nixos/modules/services/networking/keybase.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    systemd.user.services.keybase = {
-> +      description = "Keybase service";
-> +      serviceConfig = {
-> +        ExecStart = ''
-> +          ${cfg.package}/bin/keybase service --auto-forked
-> +        '';
-> +        Restart = "on-failure";
-> +      };
 
-We should probably harden things a little for both keybase and kbfs. ```PrivateTmp = true``` springs to mind.
+###### Motivation for this change
+
+Add package for mynewt-newt build manager.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25860
+base-commit: f3c989babdcadb296b8e98b8b7572d229a3838fb
