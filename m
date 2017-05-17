@@ -1,19 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fixes darwin build
-Date: Wed, 17 May 2017 18:57:04 +0000
-Message-ID: <25837.r38758503@nixpkgs.nixlore.dev>
-In-Reply-To: <25837@nixpkgs.nixlore.dev>
-References: <25837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rdesktop: enable IPv6 support
+Date: Wed, 17 May 2017 18:57:11 +0000
+Message-ID: <25865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25837#pullrequestreview-38758503
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25865
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Perfect! Can you squash the commits.
+This enables rdesktop to connect to hosts over IPv6.
 
-Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25865
+base-commit: 23f6332634e2e9f7ace12c67a8ab7a92c8cf13f7
