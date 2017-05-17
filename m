@@ -1,19 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freeipa: init at 4.4.3
-Date: Tue, 16 May 2017 06:45:44 +0000
-Message-ID: <22789.r38302254@nixpkgs.nixlore.dev>
-In-Reply-To: <22789@nixpkgs.nixlore.dev>
-References: <22789@nixpkgs.nixlore.dev>
+Subject: Re: Wrapper machinery should produce a tiny compiled binary
+Date: Wed, 17 May 2017 12:50:35 +0000
+Message-ID: <23018.c302079938@nixpkgs.nixlore.dev>
+In-Reply-To: <23018@nixpkgs.nixlore.dev>
+References: <23018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22789#pullrequestreview-38302254
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-302079938
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-This has been open for a quite a while. My apologies for not replying any sooner.
-
-@e-user If there's tests requiring network we disable those.
+Or can we come up with a piece of code that injects the (language specific) wrapper code directly into the program itself? Then we get rid of the argv0 thing and save one fork/exec.
