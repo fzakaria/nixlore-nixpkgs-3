@@ -1,42 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] metaphone: add self as maintainer
-Date: Wed, 17 May 2017 21:12:25 +0000
-Message-ID: <25868.patch.7268e8a1374b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python metaphone: init at 0.6
+Date: Wed, 17 May 2017 21:12:33 +0000
+Message-ID: <25868.c302233144@nixpkgs.nixlore.dev>
 In-Reply-To: <25868@nixpkgs.nixlore.dev>
 References: <25868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25868/commits/7268e8a1374be3063fca8f36f9e01472c26553f4
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25868#issuecomment-302233144
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                                   | 1 +
- pkgs/development/python-modules/metaphone/default.nix | 1 +
- 2 files changed, 2 insertions(+)
-
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index af91ea5be243..4d5a3b123577 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -451,6 +451,7 @@
-   rht = "rht <rhtbot@protonmail.com>";
-   rick68 = "Wei-Ming Yang <rick68@gmail.com>";
-   rickynils = "Rickard Nilsson <rickynils@gmail.com>";
-+  ris = "Robert Scott <code@humanleg.org.uk>";
-   rlupton20 = "Richard Lupton <richard.lupton@gmail.com>";
-   rnhmjoj = "Michele Guerini Rocco <micheleguerinirocco@me.com>";
-   rob = "Rob Vermaas <rob.vermaas@gmail.com>";
-diff --git a/pkgs/development/python-modules/metaphone/default.nix b/pkgs/development/python-modules/metaphone/default.nix
-index 61014fd1da27..b72789369f26 100644
---- a/pkgs/development/python-modules/metaphone/default.nix
-+++ b/pkgs/development/python-modules/metaphone/default.nix
-@@ -18,5 +18,6 @@ buildPythonPackage rec {
-     homepage = https://github.com/oubiwann/metaphone;
-     description = "A Python implementation of the metaphone and double metaphone algorithms";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ ris ];
-   };
- }
+@risicle, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
