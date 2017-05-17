@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python metaphone: init at 0.6
-Date: Wed, 17 May 2017 21:12:33 +0000
-Message-ID: <25868.c302233144@nixpkgs.nixlore.dev>
-In-Reply-To: <25868@nixpkgs.nixlore.dev>
-References: <25868@nixpkgs.nixlore.dev>
+Subject: Re: Closure size: Docker depends on GCC and Go
+Date: Wed, 17 May 2017 21:17:09 +0000
+Message-ID: <25861.c302234222@nixpkgs.nixlore.dev>
+In-Reply-To: <25861@nixpkgs.nixlore.dev>
+References: <25861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25868#issuecomment-302233144
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25861#issuecomment-302234222
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+618f9aa52c4b5792c86dd8d6f2623f57d5fe930f fixes this on master.
