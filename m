@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdesktop: enable IPv6 support
-Date: Wed, 17 May 2017 21:31:17 +0000
-Message-ID: <25865.merged.1495056677@nixpkgs.nixlore.dev>
-In-Reply-To: <25865@nixpkgs.nixlore.dev>
-References: <25865@nixpkgs.nixlore.dev>
+Subject: Re: gtk+ 2 doesn't recognize default themes
+Date: Wed, 17 May 2017 21:40:31 +0000
+Message-ID: <25838.c302239587@nixpkgs.nixlore.dev>
+In-Reply-To: <25838@nixpkgs.nixlore.dev>
+References: <25838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25865
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25838#issuecomment-302239587
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c953f8e557c69cfc449e0f4b2c27865d1bd48283.
+@shosti shot in the dark - you wouldn't happen to be running `xsettingsd` or another settings daemon like `gnome-settings-daemon`? Does stop / starting that help at all?
+
+And sorry to bug - @Mic92 @shosti what display manager you are using?
