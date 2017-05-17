@@ -1,15 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wireguard: 0.0.20170421 -> 0.0.20170517
-Date: Wed, 17 May 2017 22:58:52 +0000
-Message-ID: <25646.merged.1495061932@nixpkgs.nixlore.dev>
-In-Reply-To: <25646@nixpkgs.nixlore.dev>
-References: <25646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo: 1.8.19p2 -> 1.8.20
+Date: Wed, 17 May 2017 23:01:31 +0000
+Message-ID: <25872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25646
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25872
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64acaa1e2dcb73d19c91c97499a23c0c2f6f19a9.
+###### Motivation for this change
+
+Update sudo to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25872
+base-commit: 64acaa1e2dcb73d19c91c97499a23c0c2f6f19a9
