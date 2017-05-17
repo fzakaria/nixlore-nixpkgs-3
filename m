@@ -1,24 +1,28 @@
-From: "shosti" <shosti@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk+ 2 doesn't recognize default themes
-Date: Wed, 17 May 2017 20:17:06 +0000
-Message-ID: <25838.c302219272@nixpkgs.nixlore.dev>
-In-Reply-To: <25838@nixpkgs.nixlore.dev>
-References: <25838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs service: dataDir backwards compatibility, fix dataDir existance detection
+Date: Wed, 17 May 2017 20:18:06 +0000
+Message-ID: <25782.rc117099886@nixpkgs.nixlore.dev>
+In-Reply-To: <25782.rc117073778@nixpkgs.nixlore.dev>
+References: <25782@nixpkgs.nixlore.dev> <25782.rc117073778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25838#issuecomment-302219272
-X-GitHub-Login: shosti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#discussion_r117099886
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All installations for me are global, and I'm using xmonad (gnome isn't installed and I'd like to avoid installing it if possible). It looks like the themes don't end up in `/run/current-system/sw/share/themes/`:
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -9,7 +9,10 @@ let
+>  
+>    ipfsFlags = ''${if cfg.autoMigrate then "--migrate" else ""} ${if cfg.enableGC then "--enable-gc" else ""} ${toString cfg.extraFlags}'';
+>  
+> -  pathEnv = { IPFS_PATH = cfg.dataDir; };
+> +  # Before Version 17.09, ipfs would always use "/var/lib/ipfs/.ipfs" as it's dataDir
+> +  defaultDataDir = if versionAtLeast config.system.stateVersion "17.09" then
+> +    "/var/lib/ipfs" else
+> +    "/var/lib/ipfs/.ipfs";
 
-```
-~ $ echo $XDG_DATA_DIRS
-/nix/store/wgghc6zvhc1jjy8h76czp6z16kg0qk3g-emacs-25.1/share:/nix/store/zp3zcinsx7d5fa6mc407pz1bndk7wl2v-gtk+3-3.22.8/share/gsettings-schemas/gtk+3-3.22.8:/nix/store/9755bvfhzln5yrbjnjarl6p5vczmsgnl-gsettings-desktop-schemas-3.22.0/share/gsettings-schemas/gsettings-desktop-schemas-3.22.0:/nix/store/wgghc6zvhc1jjy8h76czp6z16kg0qk3g-emacs-25.1/share:/nix/store/zp3zcinsx7d5fa6mc407pz1bndk7wl2v-gtk+3-3.22.8/share/gsettings-schemas/gtk+3-3.22.8:/nix/store/9755bvfhzln5yrbjnjarl6p5vczmsgnl-gsettings-desktop-schemas-3.22.0/share/gsettings-schemas/gsettings-desktop-schemas-3.22.0:/run/opengl-driver/share:/home/shosti/.nix-profile/share:/nix/var/nix/profiles/default/share:/run/current-system/sw/share
-~ $ echo $GTK_DATA_PREFIX
-/nix/store/d0f84nizpwdj6aiss7051ixn0aqakqwh-system-path
-~ $ ls /run/current-system/sw/share/themes/
-~ $ 
-```
+Yeah. I forgot the `cfg.dataDir` again. You are perfectly right.
+
+Let's put it in the release notes. I don't think that any reason justifies adding more unnecessary complexity. IPFS is alpha software, so the NixOS module should be alpha as well. KISS :kiss:
