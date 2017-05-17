@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxHeadersCross: Remove and just use `linuxHeaders`
-Date: Wed, 17 May 2017 19:29:59 +0000
-Message-ID: <25866.merged.1495049399@nixpkgs.nixlore.dev>
-In-Reply-To: <25866@nixpkgs.nixlore.dev>
-References: <25866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nikola: init at 7.8.4
+Date: Wed, 17 May 2017 19:33:06 +0000
+Message-ID: <25849.c302206668@nixpkgs.nixlore.dev>
+In-Reply-To: <25849@nixpkgs.nixlore.dev>
+References: <25849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25866
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25849#issuecomment-302206668
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e2463367818f287bcb948e9eb7dec416cc57af.
+I now made it a Python module instead of an application.
