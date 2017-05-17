@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk+ 2 doesn't recognize default themes
-Date: Wed, 17 May 2017 19:22:17 +0000
-Message-ID: <25838.c302202821@nixpkgs.nixlore.dev>
-In-Reply-To: <25838@nixpkgs.nixlore.dev>
-References: <25838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxHeadersCross: Remove and just use `linuxHeaders`
+Date: Wed, 17 May 2017 19:28:53 +0000
+Message-ID: <25866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25838#issuecomment-302202821
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25866
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had it in my profile, but system wide should working the same following the logic. Also just using ~/.gtkrc-2.0 was enough. You also have to really kill chromium. It tends to leave running background processes.
+###### Motivation for this change
+
+Getting rid of `Cross` derivations, for reasons expressed in the manual. They all must go!
+
+###### Things done
+
+- Ensured hashes do not change
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25866
+base-commit: b8e80d9389d96e556dd5fb6faf207e4d82a8d263
