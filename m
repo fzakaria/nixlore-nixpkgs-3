@@ -1,23 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8: fixes darwin build
-Date: Wed, 17 May 2017 19:46:48 +0000
-Message-ID: <25837.c302211799@nixpkgs.nixlore.dev>
-In-Reply-To: <25837@nixpkgs.nixlore.dev>
-References: <25837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nikola: init at 7.8.4
+Date: Wed, 17 May 2017 19:54:11 +0000
+Message-ID: <25849.c302213589@nixpkgs.nixlore.dev>
+In-Reply-To: <25849@nixpkgs.nixlore.dev>
+References: <25849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25837#issuecomment-302211799
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25849#issuecomment-302213589
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On the commit message:
-
->  Format the commits in the following way:
-
-```
-(pkg-name | service-name): (from -> to | init at version | refactor | etc)
-
-(Motivation for change. Additional information.)
-```
+I also added an upgrade of a dependency ws4py because Nikola needed that in order to work properly. Ping @rickynils, the maintainer of ws4py.
