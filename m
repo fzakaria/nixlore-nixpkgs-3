@@ -1,15 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gtk+ 2 doesn't recognize default themes
-Date: Wed, 17 May 2017 21:09:04 +0000
-Message-ID: <25838.closed.1495055344@nixpkgs.nixlore.dev>
-In-Reply-To: <25838@nixpkgs.nixlore.dev>
-References: <25838@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python metaphone: init at 0.6
+Date: Wed, 17 May 2017 21:12:23 +0000
+Message-ID: <25868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25838
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25868
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+If you _really_ want I'll add myself as maintainer of this...
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25868
+base-commit: 618f9aa52c4b5792c86dd8d6f2623f57d5fe930f
