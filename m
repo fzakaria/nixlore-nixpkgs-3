@@ -1,35 +1,25 @@
-From: "umazalakain" <umazalakain@users.noreply.github.com>
+From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] metar: init at 20161013.1
-Date: Wed, 17 May 2017 23:27:15 +0000
-Message-ID: <25873@nixpkgs.nixlore.dev>
+Subject: ZNC service config options cannot set the Bitlbee control channel '&bitlbee'
+Date: Wed, 17 May 2017 23:31:57 +0000
+Message-ID: <25874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25873
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25874
+X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+## Issue description
 
-Add metar -- downloads and decodes airport METARs.
+The Bitlbee control channel does not begin with a hash ('&bitlbee').  Because all network channels are automatically prefixed with a hash there is no option to allow this value to be given for a network in the current ZNC service configuration.
 
-###### Things done
+## Technical details
 
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+* System: NixOS: 17.03.1160.f2c4af4e3b (Gorilla)
+* Nix version: 1.11.8
+* Nixpkgs version: 17.03.1160.f2c4af4e3b
+* Sandboxing enabled: false
 
 ---
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25873
-base-commit: 33e10b83348820665a9aecbc4b9b66448311d5c0
+GitHub: https://github.com/NixOS/nixpkgs/issues/25874
