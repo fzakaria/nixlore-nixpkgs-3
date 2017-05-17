@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipfs service: dataDir backwards compatibility, fix dataDir existance detection
-Date: Wed, 17 May 2017 19:06:31 +0000
-Message-ID: <25782.rc117085303@nixpkgs.nixlore.dev>
+Date: Wed, 17 May 2017 19:19:50 +0000
+Message-ID: <25782.rc117087868@nixpkgs.nixlore.dev>
 In-Reply-To: <25782.rc117073778@nixpkgs.nixlore.dev>
 References: <25782@nixpkgs.nixlore.dev> <25782.rc117073778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#discussion_r117085303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#discussion_r117087868
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,13 @@ Content-Transfer-Encoding: 8bit
 > +    "/var/lib/ipfs" else
 > +    "/var/lib/ipfs/.ipfs";
 
-@mguentner  Shouldn't `stateVersion` generally stay the same? If the user decides to change it they'll have to look through what breaks themselves, because I think NixOS doesn't need to provide any stability guarantees with stateful data beyond this option. Also it's just the default, if the user sets it explicitly later they'll have to move it themselves. I think that's really the intended way of using `stateVersion`, citing from the description of the option:
+Ah I know what you mean now, but the script should be more like
 
-> Every once in a while, a new NixOS release may change configuration defaults in a way incompatible with stateful data. [...] To prevent such breakage, you can set the value of this option to the NixOS release with which you want to be compatible. [...]
+    if [[ -d /var/lib/ipfs/.ipfs ]] then
+      mv /var/lib/ipfs/.ipfs/* "${cfg.dataDir}"
+      rmdir /var/lib/ipfs/.ipfs
+    fi
+
+Don't know where we would put this though, maybe when `cfg.enable == true`?
+
+I think such a script wouldn't be too bad, could be run once at build time. Even if there aren't many users, I think it would be a shame to have it break when upgrading.
