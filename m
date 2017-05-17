@@ -1,15 +1,17 @@
 From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tahoe-LAFS service module is broken
-Date: Wed, 17 May 2017 19:46:04 +0000
-Message-ID: <25273.c302211507@nixpkgs.nixlore.dev>
-In-Reply-To: <25273@nixpkgs.nixlore.dev>
-References: <25273@nixpkgs.nixlore.dev>
+Subject: Re: Tahoe-LAFS service is missing GC parameters
+Date: Wed, 17 May 2017 19:46:31 +0000
+Message-ID: <25216.c302211695@nixpkgs.nixlore.dev>
+In-Reply-To: <25216@nixpkgs.nixlore.dev>
+References: <25216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25273#issuecomment-302211507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25216#issuecomment-302211695
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream's latest release changes these flags, it's true. I'm sitting down with them at PyCon over the next few days and I'll figure this out.
+Patches welcome. I haven't needed this yet.
+
+Edit: That isn't to say that I won't do it, just that it's got a place in my backlog and many more things are ahead of it.
