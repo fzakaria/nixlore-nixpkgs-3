@@ -1,17 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Thu, 18 May 2017 18:57:09 +0000
-Message-ID: <25658.c302509768@nixpkgs.nixlore.dev>
-In-Reply-To: <25658@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nbstripout: init at 0.3.0
+Date: Thu, 18 May 2017 19:17:31 +0000
+Message-ID: <25609.c302514598@nixpkgs.nixlore.dev>
+In-Reply-To: <25609@nixpkgs.nixlore.dev>
+References: <25609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-302509768
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25609#issuecomment-302514598
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Profpatsch This now includes core_extended which means that you have almost all the dependencies of patdiff (to the exception of pcre which is not a Jane Street package). The problem with core_extended was that a shebang needed patching. I had no idea that even `/usr/bin/env` becomes unavailable during the build of a derivation.
-
-@maurer It now seems that `ocamlPackages.janeStreet` is a super-set of the previously available Jane Street packages. So should we remove the previously available versions (for OCaml 4.03)?
+Using IPython 5.3 with Python 3.5 doesn't solve the issue. I tried removing `mercurial` thinking it may be related to the paths mingling somehow, but that didn't make any difference either. I'm out of ideas.
