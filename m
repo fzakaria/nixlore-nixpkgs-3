@@ -1,59 +1,42 @@
-From: "Unai Zalakain" <unai@gisa-elkartea.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] enzyme: init at 0.4.1
-Date: Thu, 18 May 2017 08:56:23 +0000
-Message-ID: <25883.patch.d501166f31fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] enzyme: use fetchPypi
+Date: Thu, 18 May 2017 08:56:24 +0000
+Message-ID: <25883.patch.689f0ce37239@nixpkgs.nixlore.dev>
 In-Reply-To: <25883@nixpkgs.nixlore.dev>
 References: <25883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25883/commits/d501166f31fb011a9fd75e57a72ff87c56089c84
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25883/commits/689f0ce372399a1a29e5fd4505d46ee398a26a23
 X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/enzyme/default.nix         | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/enzyme/default.nix
+ pkgs/development/python-modules/enzyme/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/enzyme/default.nix b/pkgs/development/python-modules/enzyme/default.nix
-new file mode 100644
-index 000000000000..57894add982c
---- /dev/null
+index 57894add982c..60c92fe76fb2 100644
+--- a/pkgs/development/python-modules/enzyme/default.nix
 +++ b/pkgs/development/python-modules/enzyme/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, fetchurl, buildPythonPackage }:
-+
-+buildPythonPackage rec {
-+  name = "enzyme-${version}";
-+  version = "0.4.1";
-+
-+  # Tests rely on files obtained over the network
-+  doCheck = false;
-+
-+  src = fetchurl {
-+    url = "mirror://pypi/e/enzyme/${name}.tar.gz";
-+    sha256 = "1fv2kh2v4lwj0hhrhj9pib1pdjh01yr4xgyljhx11l94gjlpy5pj";
-+  };
-+
-+  meta = {
-+    homepage = https://github.com/Diaoul/enzyme;
-+    license = with stdenv.lib; licenses.asl20;
-+    description = "Python video metadata parser";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1516ccaa94f5..a7ba3e84d3c4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6471,6 +6471,8 @@ in {
-     propagatedBuildInputs = with self; [ configparser ];
+@@ -1,14 +1,15 @@
+-{ stdenv, fetchurl, buildPythonPackage }:
++{ stdenv, fetchPypi, buildPythonPackage }:
+ 
+ buildPythonPackage rec {
+-  name = "enzyme-${version}";
++  name = "${pname}-${version}";
++  pname = "enzyme";
+   version = "0.4.1";
+ 
+   # Tests rely on files obtained over the network
+   doCheck = false;
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/e/enzyme/${name}.tar.gz";
++  src = fetchPypi {
++    inherit pname version;
+     sha256 = "1fv2kh2v4lwj0hhrhj9pib1pdjh01yr4xgyljhx11l94gjlpy5pj";
    };
  
-+  enzyme = callPackage ../development/python-modules/enzyme {};
-+
-   escapism = buildPythonPackage rec {
-     name = "escapism-${version}";
-     version = "0.0.1";
