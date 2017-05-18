@@ -1,22 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mlieberman85" <mlieberman85@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos.ova build fails on Hydra
-Date: Thu, 18 May 2017 20:31:48 +0000
-Message-ID: <25901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluent-kafka: init at 0.9.4
+Date: Thu, 18 May 2017 20:51:36 +0000
+Message-ID: <25879.c302537643@nixpkgs.nixlore.dev>
+In-Reply-To: <25879@nixpkgs.nixlore.dev>
+References: <25879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25879#issuecomment-302537643
+X-GitHub-Login: mlieberman85
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-The [ova job](http://hydra.nixos.org/job/nixos/trunk-combined/nixos.ova.x86_64-linux) has been failing during past week, blocking the nixos-unstable channel.  I don't know what's the exact problem.
-
-### Steps to reproduce
-
-I'm unable to reproduce the failure locally.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25901
+Looks like I need to also add 3 python avro packages (avro-python3, avro, fastavro.) Should I put those in separate pull requests?
