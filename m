@@ -1,17 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "valeriangalliat" <valeriangalliat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rustup can't find crate "std"
-Date: Thu, 18 May 2017 23:03:33 +0000
-Message-ID: <25863.c302564793@nixpkgs.nixlore.dev>
-In-Reply-To: <25863@nixpkgs.nixlore.dev>
-References: <25863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] timelapse-deflicker: init at 142acd1
+Date: Thu, 18 May 2017 23:05:33 +0000
+Message-ID: <25904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25863#issuecomment-302564793
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25904
+X-GitHub-Login: valeriangalliat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, unfortunately it is still broken. So what I did to run the unmodified toolchain, was to patch rustup to always to pass the executable as first argument to `ld-linux-x86-64.so.2` to avoid the use of patchelf. This worked well, however rust internally uses `/proc/self/exe` to find where its toolchain lives. Usually this works as `rustc` is the target of the `/proc/self/exe` symlink. However in our case it is the link loader `ld-linux-x86-64.so.2` outside of ~/.rustup. This is why everything breaks horrible. A hack around it, would be to copy `ld-linux-x86-64.so.2` to `~/.rustup/toolchains/<toolchain>/bin`.
+Add a package for [timelapse-deflicker](https://github.com/cyberang3l/timelapse-deflicker).
 
-I probably will mark this as broken or remove it again from nixpkgs, so other people will not waste their time and use the other options to install rust.
+Tested on macOS and NixOS.
+
+The `ClassMethodMaker` Perl library is not a dependency of timelapse-deflicker but it's needed by `TermProgressBar`. But even though it's in its `propagatedBuildInputs`, I had an error running the program on how `ClassMethod` was not found, and adding `ClassMethodMaker` to the direct dependencies fixed it. Any idea what I'm doing wrong?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25904
+base-commit: 376fe51da2604d813421f5fb281517121389a2d1
