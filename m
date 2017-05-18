@@ -1,34 +1,37 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea-community: 2017.1.1 -> 2017.1.3
-Date: Thu, 18 May 2017 11:17:45 +0000
-Message-ID: <25886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idea-community: 2017.1.1 -> 2017.1.3
+Date: Thu, 18 May 2017 11:17:46 +0000
+Message-ID: <25886.patch.ccef4810caf7@nixpkgs.nixlore.dev>
+In-Reply-To: <25886@nixpkgs.nixlore.dev>
+References: <25886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25886/commits/ccef4810caf740198a8428a7734771dcbd9e4c98
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A new version of the editor was released.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25886
-base-commit: b710d86a3f6058e0c7bb31e270bcc54f8190cdca
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index cffb44730c64..663ee4c9bd07 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -233,12 +233,12 @@ in
+ 
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "2017.1.1";
++    version = "2017.1.3";
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "1222xkw7n424ihqxyjk352nnx9ka6as7ajwafgb2f27hfiz8d3li";
++      sha256 = "0ag70z4cark69hzhvx5j75qa8dglwzfaqrzi8pim3asd161fwxrx";
+     };
+     wmClass = "jetbrains-idea-ce";
+   };
