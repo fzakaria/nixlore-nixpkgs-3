@@ -1,15 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refactor pam-u2f: add keysPath, verbose, fix docs about u2f_keys path
-Date: Mon, 08 May 2017 21:12:24 +0000
-Message-ID: <11886.c299992421@nixpkgs.nixlore.dev>
-In-Reply-To: <11886@nixpkgs.nixlore.dev>
-References: <11886@nixpkgs.nixlore.dev>
+Subject: Re: ldWrapper tries to call non-existent binary when cross compiling
+Date: Thu, 18 May 2017 16:04:06 +0000
+Message-ID: <11834.c302452049@nixpkgs.nixlore.dev>
+In-Reply-To: <11834@nixpkgs.nixlore.dev>
+References: <11834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11886#issuecomment-299992421
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11834#issuecomment-302452049
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah no, I would like not to break anything what is working, give me some time, I'll try to test it or even write test case or try to look if it's possible to limit u2f module to affect only "human" users (if it's affecting system users or whatever)
+~~https://github.com/NixOS/nixpkgs/pull/25232 should have fixed this~~ https://github.com/NixOS/nixpkgs/pull/25047 will fix the wrapper scripts
