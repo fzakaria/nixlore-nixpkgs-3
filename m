@@ -1,43 +1,80 @@
-From: "umazalakain" <umazalakain@users.noreply.github.com>
+From: "Unai Zalakain" <unai@gisa-elkartea.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] subliminal: init at 2.0.5
-Date: Thu, 18 May 2017 11:46:52 +0000
-Message-ID: <25889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] subliminal: init at 2.0.5
+Date: Thu, 18 May 2017 11:46:53 +0000
+Message-ID: <25889.patch.db3e2983a680@nixpkgs.nixlore.dev>
+In-Reply-To: <25889@nixpkgs.nixlore.dev>
+References: <25889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25889/commits/db3e2983a680dad22081f86142766b9eecb2c63e
 X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add subliminal -- library and cli tool for finding and downloading subtitles for shows and moves.
-
-###### Work in progress
-
-This commit is blocked until the following PRs get accepted:
-
-- #25885
-- #25884
-- #25883
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/subliminal/default.nix     | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/subliminal/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25889
-base-commit: 6f447ed6cfd1ef0b472c72fe66573fe38ca753ea
+diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
+new file mode 100644
+index 000000000000..545916858d4a
+--- /dev/null
++++ b/pkgs/development/python-modules/subliminal/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv
++, fetchurl
++, buildPythonApplication
++, guessit
++, babelfish
++, enzyme
++, beautifulsoup4
++, requests
++, click
++, dogpile_cache
++, stevedore
++, chardet
++, pysrt
++, six
++, appdirs
++, rarfile
++, pytz
++, futures
++}:
++
++buildPythonApplication rec {
++  name = "subliminal-${version}";
++  version = "2.0.5";
++
++  src = fetchurl {
++    url = "mirror://pypi/s/subliminal/${name}.tar.gz";
++    sha256 = "1dzv5csjcwgz69aimarx2c6606ckm2gbn4x2mzydcqnyai7sayhl";
++  };
++
++  # Too many test dependencies
++  doCheck = false;
++  propagatedBuildInputs = [ guessit babelfish enzyme beautifulsoup4 requests
++                            click dogpile_cache stevedore chardet pysrt six
++                            appdirs rarfile pytz futures ];
++
++  meta = with stdenv.lib; {
++    homepage = https://github.com/Diaoul/subliminal;
++    description = "Python library to search and download subtitles";
++    license = licenses.mit;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 97242e9e9f97..a1eed6bb3d5b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9345,6 +9345,8 @@ in {
+     };
+   };
+ 
++  subliminal = callPackage ../development/python-modules/subliminal {};
++
+   hyp = buildPythonPackage rec {
+     name = "hyp-server-${version}";
+     version = "1.2.0";
