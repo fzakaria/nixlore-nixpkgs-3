@@ -1,42 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] enzyme: use fetchPypi
-Date: Thu, 18 May 2017 08:56:24 +0000
-Message-ID: <25883.patch.689f0ce37239@nixpkgs.nixlore.dev>
-In-Reply-To: <25883@nixpkgs.nixlore.dev>
-References: <25883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mikutter: new package
+Date: Thu, 18 May 2017 09:07:45 +0000
+Message-ID: <25852.c302346436@nixpkgs.nixlore.dev>
+In-Reply-To: <25852@nixpkgs.nixlore.dev>
+References: <25852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25883/commits/689f0ce372399a1a29e5fd4505d46ee398a26a23
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25852#issuecomment-302346436
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/enzyme/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/enzyme/default.nix b/pkgs/development/python-modules/enzyme/default.nix
-index 57894add982c..60c92fe76fb2 100644
---- a/pkgs/development/python-modules/enzyme/default.nix
-+++ b/pkgs/development/python-modules/enzyme/default.nix
-@@ -1,14 +1,15 @@
--{ stdenv, fetchurl, buildPythonPackage }:
-+{ stdenv, fetchPypi, buildPythonPackage }:
- 
- buildPythonPackage rec {
--  name = "enzyme-${version}";
-+  name = "${pname}-${version}";
-+  pname = "enzyme";
-   version = "0.4.1";
- 
-   # Tests rely on files obtained over the network
-   doCheck = false;
- 
--  src = fetchurl {
--    url = "mirror://pypi/e/enzyme/${name}.tar.gz";
-+  src = fetchPypi {
-+    inherit pname version;
-     sha256 = "1fv2kh2v4lwj0hhrhj9pib1pdjh01yr4xgyljhx11l94gjlpy5pj";
-   };
- 
+mikutter wasn't working well in a test environment, so I pushed a little fix that sets `GI_TYPELIB_PATH` when launching mikutter. It seems to be working fine now.
