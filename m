@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nbstripout: init at 0.3.0
-Date: Thu, 18 May 2017 18:25:54 +0000
-Message-ID: <25609.c302501327@nixpkgs.nixlore.dev>
+Date: Thu, 18 May 2017 18:28:21 +0000
+Message-ID: <25609.c302502316@nixpkgs.nixlore.dev>
 In-Reply-To: <25609@nixpkgs.nixlore.dev>
 References: <25609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25609#issuecomment-302501327
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25609#issuecomment-302502316
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, this only works correctly with Python 2, not Python 3. With Python 3, the output is just empty as if it didn't receive anything from the pipe. However, if I run:
-
-What do you mean, "with Python 3", this PR added the `nbstripout` package as an application, running with Python 2.
+I think (not sure though) I should make `nbstripout` a Python module after all because it depends on IPython so one can easily end up having two different `ipython` executables (Python 2 and Python 3 variants) in the same environment. I'm just trying to run it with Python 3 now to make it work but it doesn't.
