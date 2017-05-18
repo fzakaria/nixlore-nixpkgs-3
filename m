@@ -1,15 +1,15 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: clblas-cuda install failure due to nvidiatoolkit providing libOpenCL.so that refers to libOpenCL.so.1 but doesn't provide it
-Date: Thu, 18 May 2017 21:09:03 +0000
-Message-ID: <25902.c302542370@nixpkgs.nixlore.dev>
-In-Reply-To: <25902@nixpkgs.nixlore.dev>
-References: <25902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluent-kafka: init at 0.9.4
+Date: Thu, 18 May 2017 21:09:11 +0000
+Message-ID: <25879.c302542396@nixpkgs.nixlore.dev>
+In-Reply-To: <25879@nixpkgs.nixlore.dev>
+References: <25879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25902#issuecomment-302542370
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25879#issuecomment-302542396
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rycee @dezgeg @artuuge forgot to CC relevant people on this issue with `clblas-cuda` (should be an easy fix -- just add `ocl-icd` to the `buildInputs`)
+I'd just add more commits to this PR (we generally try to keep one package per commit), but keep a single PR.
