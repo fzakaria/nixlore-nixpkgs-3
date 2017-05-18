@@ -1,17 +1,27 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Streamline DPI settings
-Date: Thu, 18 May 2017 19:38:57 +0000
-Message-ID: <25892.c302519504@nixpkgs.nixlore.dev>
-In-Reply-To: <25892@nixpkgs.nixlore.dev>
-References: <25892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make zshrc more predictable
+Date: Thu, 18 May 2017 19:48:54 +0000
+Message-ID: <25648.rc117337407@nixpkgs.nixlore.dev>
+In-Reply-To: <25648.rc117305757@nixpkgs.nixlore.dev>
+References: <25648@nixpkgs.nixlore.dev> <25648.rc117305757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892#issuecomment-302519504
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#discussion_r117337407
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Currently we have fonts.fontconfig.dpi and services.xserver.dpi options. Are there any cases where they can differ? Maybe we want to drop one of them to make this uniform?
+> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+> @@ -97,45 +95,6 @@ in
+> [...]
+> -        setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
+> -
+> -        # Tell zsh how to find installed completions
+> -        for p in ''${(z)NIX_PROFILES}; do
+> -          fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions)
+> -        done
+> -
+> -        ${if cfg.enableCompletion then "autoload -U compinit && compinit" else ""}
 
-Ouch! We should drop `fonts.fontconfig.dpi` because that is not a font-specific setting. The Fontconfig files we generate can just use the DPI from `services.xserver.dpi` if that is set.
+I'm pretty sure compinit loads everything during initialisation, so it won't pick up the extra entries added afterwards.
