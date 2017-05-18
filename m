@@ -1,15 +1,22 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-font: 2016-11-17 -> 2017-03-30
-Date: Thu, 18 May 2017 20:26:51 +0000
-Message-ID: <25848.merged.1495139211@nixpkgs.nixlore.dev>
-In-Reply-To: <25848@nixpkgs.nixlore.dev>
-References: <25848@nixpkgs.nixlore.dev>
+Subject: nixos.ova build fails on Hydra
+Date: Thu, 18 May 2017 20:31:48 +0000
+Message-ID: <25901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25848
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32033f5bf300f0d94a786983110270fb8e053246.
+## Issue description
+
+The [ova job](http://hydra.nixos.org/job/nixos/trunk-combined/nixos.ova.x86_64-linux) has been failing during past week, blocking the nixos-unstable channel.  I don't know what's the exact problem.
+
+### Steps to reproduce
+
+I'm unable to reproduce the failure locally.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25901
