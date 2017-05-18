@@ -1,27 +1,27 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make zshrc more predictable
-Date: Thu, 18 May 2017 19:48:54 +0000
-Message-ID: <25648.rc117337407@nixpkgs.nixlore.dev>
-In-Reply-To: <25648.rc117305757@nixpkgs.nixlore.dev>
-References: <25648@nixpkgs.nixlore.dev> <25648.rc117305757@nixpkgs.nixlore.dev>
+Date: Thu, 18 May 2017 19:53:21 +0000
+Message-ID: <25648.rc117338336@nixpkgs.nixlore.dev>
+In-Reply-To: <25648.rc117304417@nixpkgs.nixlore.dev>
+References: <25648@nixpkgs.nixlore.dev> <25648.rc117304417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#discussion_r117337407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#discussion_r117338336
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -97,45 +95,6 @@ in
+> @@ -182,8 +147,36 @@ in
 > [...]
-> -        setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
-> -
-> -        # Tell zsh how to find installed completions
-> -        for p in ''${(z)NIX_PROFILES}; do
-> -          fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions)
-> -        done
-> -
-> -        ${if cfg.enableCompletion then "autoload -U compinit && compinit" else ""}
+> +
+> +        ${zshAliases}
+> +
+> +        autoload -U promptinit && promptinit && prompt walters
+> +
+> +        ${cfge.interactiveShellInit}
+> +
+> +        HELPDIR="${pkgs.zsh}/share/zsh/$ZSH_VERSION/help"
 
-I'm pretty sure compinit loads everything during initialisation, so it won't pick up the extra entries added afterwards.
+yes, there's probably not a reason to override it but it would be consistent the with other environment variables.
