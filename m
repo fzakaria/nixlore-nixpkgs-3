@@ -1,35 +1,44 @@
-From: "umazalakain" <umazalakain@users.noreply.github.com>
+From: "Unai Zalakain" <unai@gisa-elkartea.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rarfile: 2.6 -> 3.0
-Date: Thu, 18 May 2017 10:49:23 +0000
-Message-ID: <25885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rarfile: 2.6 -> 3.0
+Date: Thu, 18 May 2017 10:49:24 +0000
+Message-ID: <25885.patch.f42103317bd4@nixpkgs.nixlore.dev>
+In-Reply-To: <25885@nixpkgs.nixlore.dev>
+References: <25885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25885/commits/f42103317bd4f37ecdec4541b18b78a633ebc9d9
 X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Subliminal (which I want to add) requires rarfile >2.7
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25885
-base-commit: 77ed860114fc28c702ff97d72e95c953f1435559
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1516ccaa94f5..2961560e8b10 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2620,16 +2620,18 @@ in {
+   };
+ 
+   rarfile = self.buildPythonPackage rec {
+-    name = "rarfile-2.6";
++    name = "rarfile-${version}";
++    version = "3.0";
+ 
+     src = pkgs.fetchurl {
+-      url = "mirror://pypi/r/rarfile/rarfile-2.6.tar.gz";
+-      sha256 = "326700c5450cfb367f612e918866ea27551bac02f4656f340003c88873fa1a56";
++      url = "mirror://pypi/r/rarfile/${name}.tar.gz";
++      sha256 = "0dbcqvyxc3ji38hgkxy529s3sw74sfz7idp0rc3lay9n7fg405p8";
+     };
+ 
+     meta = {
+       description = "rarfile - RAR archive reader for Python";
+       homepage = https://github.com/markokr/rarfile;
++      license = licenses.isc;
+     };
+   };
+ 
