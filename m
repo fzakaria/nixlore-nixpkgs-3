@@ -1,15 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: change default superuser
-Date: Sun, 14 May 2017 19:12:14 +0000
-Message-ID: <18144.c301333229@nixpkgs.nixlore.dev>
-In-Reply-To: <18144@nixpkgs.nixlore.dev>
-References: <18144@nixpkgs.nixlore.dev>
+Subject: Re: lldb and gdb need to be signed on darwin
+Date: Thu, 18 May 2017 23:06:08 +0000
+Message-ID: <18420.c302565190@nixpkgs.nixlore.dev>
+In-Reply-To: <18420@nixpkgs.nixlore.dev>
+References: <18420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18144#issuecomment-301333229
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18420#issuecomment-302565190
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm I gave it a try in #25753 let me know if you have some inputs there.
+@copumpkin Is it possible to have Nixpkgs optionally automatically sign certain binaries with a certificate? The source for code sign is available:
+
+https://opensource.apple.com/source/security_systemkeychain/security_systemkeychain-39457/src/
+
+We could add this as an option in the stdenv. This would make thing non reproducible though. Maybe it's not such a good idea.
