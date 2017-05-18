@@ -1,16 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Openstack Keystone from Liberty to Ocata
-Date: Thu, 18 May 2017 06:24:52 +0000
-Message-ID: <25752.c302312686@nixpkgs.nixlore.dev>
-In-Reply-To: <25752@nixpkgs.nixlore.dev>
-References: <25752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyproj: enable tests, use bundled proj by default
+Date: Thu, 18 May 2017 06:28:17 +0000
+Message-ID: <25870.c302313187@nixpkgs.nixlore.dev>
+In-Reply-To: <25870@nixpkgs.nixlore.dev>
+References: <25870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25752#issuecomment-302312686
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25870#issuecomment-302313187
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure to understand your question. 
-From the user and administrator of openstack point of view, it is not necessary to import module. He generally uses openstack applications. An openstack dev would like to manually load modules but this is not in the scope of this issue: I first would like to provide a simple openstack application stack.
+Interesting, I was using `pyproj` last week or so and found the conversion I was doing was not accurate enough. Maybe it was because we used it in combination with an unsupported version of `proj`? In any case, do you know which version of `proj` is bundled?
