@@ -1,13 +1,13 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "cmacrae" <cmacrae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Thu, 18 May 2017 07:58:11 +0000
-Message-ID: <25610.rc117181879@nixpkgs.nixlore.dev>
+Date: Thu, 18 May 2017 08:12:11 +0000
+Message-ID: <25610.rc117184319@nixpkgs.nixlore.dev>
 In-Reply-To: <25610.rc117043365@nixpkgs.nixlore.dev>
 References: <25610@nixpkgs.nixlore.dev> <25610.rc117043365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#discussion_r117181879
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#discussion_r117184319
+X-GitHub-Login: cmacrae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    environment.systemPackages = [ cfg.package ];
 
-The service will pull in the package anyway, so it will be installed - you just will not be able to run kbfs directly from the command line. This is why it makes sense to put ```keybase``` into ```environment.systemPackages``` as you *will* use the keybase binary directly, but not kbfs.
+Okay, I see. Is that inferred from the use of things like `${pkgs.kbfs}/bin/kbfsfuse`?
