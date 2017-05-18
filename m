@@ -1,17 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python metaphone: init at 0.6
-Date: Thu, 18 May 2017 06:29:27 +0000
-Message-ID: <25868.c302313366@nixpkgs.nixlore.dev>
-In-Reply-To: <25868@nixpkgs.nixlore.dev>
-References: <25868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: search for themes in XDG_DATA_DIRS
+Date: Thu, 18 May 2017 07:11:59 +0000
+Message-ID: <25881.r38857038@nixpkgs.nixlore.dev>
+In-Reply-To: <25881@nixpkgs.nixlore.dev>
+References: <25881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25868#issuecomment-302313366
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25881#pullrequestreview-38857038
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If you really want I'll add myself as maintainer of this...
+Approved.
 
-Now that you offer it ... :smile:
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
