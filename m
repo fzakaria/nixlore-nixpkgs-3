@@ -1,15 +1,15 @@
-From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: cannot download flash_player_ppapi_linux.x86_64.tar.gz from any mirror
-Date: Mon, 15 May 2017 18:18:08 +0000
-Message-ID: <21119.c301559609@nixpkgs.nixlore.dev>
-In-Reply-To: <21119@nixpkgs.nixlore.dev>
-References: <21119@nixpkgs.nixlore.dev>
+Subject: Re: patchShebangs doesn't select correct /bin/sh for cross builds
+Date: Thu, 18 May 2017 15:47:04 +0000
+Message-ID: <21138.c302445944@nixpkgs.nixlore.dev>
+In-Reply-To: <21138@nixpkgs.nixlore.dev>
+References: <21138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21119#issuecomment-301559609
-X-GitHub-Login: alexeymuranov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21138#issuecomment-302445944
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm, this error is back.  I suppose this is related to a recent update of Adobe Flash [with security fixes](https://helpx.adobe.com/security/products/flash-player/apsb17-15.html).
+https://github.com/NixOS/nix/issues/1080 is essential to fix this without greatly complicating bootstrapping.
