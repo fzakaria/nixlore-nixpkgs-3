@@ -1,53 +1,15 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pysrt: enable tests
-Date: Thu, 18 May 2017 09:18:00 +0000
-Message-ID: <25884.patch.219daab8e726@nixpkgs.nixlore.dev>
-In-Reply-To: <25884@nixpkgs.nixlore.dev>
-References: <25884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Break hash to simplify derivation
+Date: Thu, 18 May 2017 10:13:01 +0000
+Message-ID: <25875.c302362114@nixpkgs.nixlore.dev>
+In-Reply-To: <25875@nixpkgs.nixlore.dev>
+References: <25875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25884/commits/219daab8e72656ae345bd108a36441a0027fa4dc
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25875#issuecomment-302362114
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pysrt/default.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pysrt/default.nix b/pkgs/development/python-modules/pysrt/default.nix
-index 49b93eabde78..076838425a42 100644
---- a/pkgs/development/python-modules/pysrt/default.nix
-+++ b/pkgs/development/python-modules/pysrt/default.nix
-@@ -1,18 +1,26 @@
- { stdenv
- , buildPythonApplication
--, fetchurl
-+, fetchFromGitHub
- , chardet
-+, nose
- }:
- 
- buildPythonApplication rec {
-   name = "pysrt-${version}";
-   version = "1.1.1";
- 
--  src = fetchurl {
--    url = "mirror://pypi/p/pysrt/${name}.tar.gz";
--    sha256 = "1anhfilhamdv15w9mmzwc5a8fsri00ghkmcws4r5mz298m110k7v";
-+  src = fetchFromGitHub {
-+    owner = "byroot";
-+    repo = "pysrt";
-+    rev = "v${version}";
-+    sha256 = "0rwjaf26885vxhxnas5d8zwasvj7x88y4y2pdivjd4vdcpqrqdjn";
-   };
- 
-+  buildInputs = [ nose ];
-+  checkPhase = ''
-+    nosetests -v
-+  '';
-+
-   propagatedBuildInputs = [ chardet ];
- 
-   meta = with stdenv.lib; {
+@bjornfor Ok it's been merged by others in the meantime, so just rebased this to get github to recompute the diff.
