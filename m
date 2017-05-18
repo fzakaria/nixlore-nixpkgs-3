@@ -1,15 +1,15 @@
-From: "paperdigits" <paperdigits@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mastodon
-Date: Thu, 18 May 2017 06:15:01 +0000
-Message-ID: <24600.c302311136@nixpkgs.nixlore.dev>
-In-Reply-To: <24600@nixpkgs.nixlore.dev>
-References: <24600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt4: enable gtk2 by default
+Date: Thu, 18 May 2017 13:35:33 +0000
+Message-ID: <24861.merged.1495114533@nixpkgs.nixlore.dev>
+In-Reply-To: <24861@nixpkgs.nixlore.dev>
+References: <24861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24600#issuecomment-302311136
-X-GitHub-Login: paperdigits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24861
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an update to this? I'd be awesome to deploy mastodon on Nix!
+Merged into master as 63150762bafc0423761844d203efa67954824286.
