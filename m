@@ -1,38 +1,41 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] tcpreplay: use bsd3 license from lib.licenses
-Date: Thu, 18 May 2017 13:28:04 +0000
-Message-ID: <25891.patch.ec788e01567a@nixpkgs.nixlore.dev>
-In-Reply-To: <25891@nixpkgs.nixlore.dev>
-References: <25891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Streamline DPI settings
+Date: Thu, 18 May 2017 13:47:28 +0000
+Message-ID: <25892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25891/commits/ec788e01567a14904471fd5f4edf43a293b90114
-X-GitHub-Login: proteansec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25892
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/tcpreplay/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
-index 46387bec48d3..236faa067ade 100644
---- a/pkgs/tools/networking/tcpreplay/default.nix
-+++ b/pkgs/tools/networking/tcpreplay/default.nix
-@@ -21,11 +21,11 @@ stdenv.mkDerivation rec {
-     "--with-tcpdump=${tcpdump}/bin"
-   ];
- 
--  meta = {
-+  meta = with stdenv.lib; {
-     description = "A suite of utilities for editing and replaying network traffic";
-     homepage = http://tcpreplay.appneta.com/;
--    license = [ "bsd" stdenv.lib.licenses.gpl3 ];
--    maintainers = with stdenv.lib.maintainers; [ eleanor ];
--    platforms = stdenv.lib.platforms.linux;
-+    license = with licenses; [ bsd3 gpl3 ];
-+    maintainers = with maintainers; [ eleanor ];
-+    platforms = platforms.linux;
-   };
- }
+Currently we use it to set default X fonts DPI equal to screen DPI. It's needed
+to make GTK3 use system DPI: #25023.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Several questions that arise because of this patch:
+
+1. Currently we have `fonts.fontconfig.dpi` and `services.xserver.dpi` options. Are there any cases where they can differ? Maybe we want to drop one of them to make this uniform?
+2. What option should take priority? I'm not sure what happens if we have one default DPI in fontconfig and one in `/etc/X11/Xresources`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25892
+base-commit: 7ab1f26bd41853f9c76a5d394871777cf8f41e4a
