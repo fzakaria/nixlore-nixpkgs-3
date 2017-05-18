@@ -1,15 +1,35 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mikutter: new package
-Date: Thu, 18 May 2017 09:07:45 +0000
-Message-ID: <25852.c302346436@nixpkgs.nixlore.dev>
-In-Reply-To: <25852@nixpkgs.nixlore.dev>
-References: <25852@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pysrt: init at 1.1.1
+Date: Thu, 18 May 2017 09:17:58 +0000
+Message-ID: <25884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25852#issuecomment-302346436
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25884
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mikutter wasn't working well in a test environment, so I pushed a little fix that sets `GI_TYPELIB_PATH` when launching mikutter. It seems to be working fine now.
+###### Motivation for this change
+
+Dependency of subliminal, which I want to add later.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25884
+base-commit: 376fe51da2604d813421f5fb281517121389a2d1
