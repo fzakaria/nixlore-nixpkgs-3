@@ -1,35 +1,70 @@
-From: "proteansec" <proteansec@users.noreply.github.com>
+From: "Dejan Lukan" <dejan@proteansec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tcpreplay: init at 4.2.5
-Date: Thu, 18 May 2017 13:28:01 +0000
-Message-ID: <25891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tcpreplay: init at 4.2.5
+Date: Thu, 18 May 2017 13:28:02 +0000
+Message-ID: <25891.patch.47c0cb33b3ef@nixpkgs.nixlore.dev>
+In-Reply-To: <25891@nixpkgs.nixlore.dev>
+References: <25891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25891/commits/47c0cb33b3ef5afeea65b622d2024ddc40aa87a7
 X-GitHub-Login: proteansec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Addition of tcpreplay into nixpkgs.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/tcpreplay/default.nix | 31 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/networking/tcpreplay/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25891
-base-commit: b710d86a3f6058e0c7bb31e270bcc54f8190cdca
+diff --git a/pkgs/tools/networking/tcpreplay/default.nix b/pkgs/tools/networking/tcpreplay/default.nix
+new file mode 100644
+index 000000000000..c64dcfa08912
+--- /dev/null
++++ b/pkgs/tools/networking/tcpreplay/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, fetchurl, libpcap, tcpdump }:
++
++stdenv.mkDerivation rec {
++  name = "tcpreplay-${version}";
++  version = "4.2.5";
++
++  src = fetchurl {
++    url = "https://github.com/appneta/tcpreplay/releases/download/v${version}/tcpreplay-${version}.tar.gz";
++    sha256 = "1mw9r97blczm70rjf7p83sd1fxpzdzfvsbnjsc0m3nz16jz2c44l";
++  };
++
++  buildInputs = [ libpcap ];
++
++  configureFlags = [
++    "--disable-local-libopts"
++    "--disable-libopts-install"
++    "--enable-dynamic-link"
++    "--enable-shared"
++    "--enable-tcpreplay-edit"
++    "--with-libpcap=${libpcap}"
++    "--with-tcpdump=${tcpdump}/bin"
++  ];
++
++  meta = {
++    description = "A suite of utilities for editing and replaying network traffic";
++    homepage = http://tcpreplay.appneta.com/;
++    license = with stdenv.lib.licenses; [ bsd gpl3 ];
++    maintainers = with stdenv.lib.maintainers; [ eleanor ];
++    platforms = stdenv.lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 61e16743d322..28e5d961e2cf 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4216,6 +4216,8 @@ with pkgs;
+ 
+   tcpkali = callPackage ../applications/networking/tcpkali { };
+ 
++  tcpreplay = callPackage ../tools/networking/tcpreplay { };
++
+   teamviewer = callPackage ../applications/networking/remote/teamviewer {
+     stdenv = stdenv_32bit;
+   };
