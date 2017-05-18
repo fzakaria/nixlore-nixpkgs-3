@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel: nf_conntrack: table full, dropping packet
-Date: Mon, 23 Jan 2017 10:39:32 +0000
-Message-ID: <12987.c274453593@nixpkgs.nixlore.dev>
-In-Reply-To: <12987@nixpkgs.nixlore.dev>
-References: <12987@nixpkgs.nixlore.dev>
+Subject: Re: Bringing up aarch64 target
+Date: Thu, 18 May 2017 15:39:28 +0000
+Message-ID: <13042.c302443669@nixpkgs.nixlore.dev>
+In-Reply-To: <13042@nixpkgs.nixlore.dev>
+References: <13042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12987#issuecomment-274453593
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13042#issuecomment-302443669
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that's embarrassing. You're of course right, @primeos, we need that rule. What was I thinking…
+I think this can be closed?
