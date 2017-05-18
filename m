@@ -1,31 +1,35 @@
-From: "juselius" <juselius@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SSH connection to systemd container freezes
-Date: Thu, 18 May 2017 08:53:31 +0000
-Message-ID: <25882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] enzyme: init at 0.4.1
+Date: Thu, 18 May 2017 08:56:22 +0000
+Message-ID: <25883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25882
-X-GitHub-Login: juselius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25883
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I create a systemd container with ssh enabled, and log in and create a normal user. I can then successfully ssh into the container, but after 15-30 seconds the connection freezes. It's still possible to log in using `nixos-container login foo`, but no matter what I try the ssh connection remains frozen. Any subsequent attempt to ssh into the container just hangs. In fact, waiting 30-60 seconds after starting the container, sshd is already not responding anymore. There is nothing in the system logs (journalctl) on either side, which would give any clue to what is going on.
+###### Motivation for this change
 
-### Steps to reproduce
-```
-# nixos-container create foo --config 'services.openssh.enable = true;'
-# nixos-container root-login foo
-# useradd foo; passwd foo; exit
-$ ssh foo@foo
-```
-## Technical details
+Subliminal (small subtitle fetching utility) depends on enzyme.
 
-* System: NixOS: 17.09pre107265.0afb6d789c (Hummingbird)
-* Nix version: 1.11.9
-* Nixpkgs version: 17.09pre107265.0afb6d789c
-* Sandboxing enabled: false
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25882
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25883
+base-commit: d81683d0a4619aea6a48bd985275bdc4c6bfd159
