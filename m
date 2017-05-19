@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GlusterFS python tools all have import errors
-Date: Fri, 19 May 2017 00:33:21 +0000
-Message-ID: <25620.c302577249@nixpkgs.nixlore.dev>
-In-Reply-To: <25620@nixpkgs.nixlore.dev>
-References: <25620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swap: change randomEncryption to plainOpen
+Date: Fri, 19 May 2017 00:35:15 +0000
+Message-ID: <25900.c302577493@nixpkgs.nixlore.dev>
+In-Reply-To: <25900@nixpkgs.nixlore.dev>
+References: <25900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25620#issuecomment-302577249
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25900#issuecomment-302577493
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found another issue that makes stuff fail at runtime, and it solution. Will update PR tomorrow.
+Thanks! TBH I did it the way it is now only because I didn't know better.
+
+I'll test and merge it later if noone beats me to it.
