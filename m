@@ -1,22 +1,27 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Override package version help
-Date: Fri, 19 May 2017 11:02:03 +0000
-Message-ID: <25912.c302674171@nixpkgs.nixlore.dev>
-In-Reply-To: <25912@nixpkgs.nixlore.dev>
-References: <25912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: openstackclient: 1.7.1 -> 3.11.0
+Date: Fri, 19 May 2017 11:35:14 +0000
+Message-ID: <25898.rc117461004@nixpkgs.nixlore.dev>
+In-Reply-To: <25898.rc117307245@nixpkgs.nixlore.dev>
+References: <25898@nixpkgs.nixlore.dev> <25898.rc117307245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25912#issuecomment-302674171
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25898#discussion_r117461004
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured I wouldn't need to pass the src in again since it uses the core_version variable to determine the source...
-`
-src = fetchurl {
-    urls = [ "https://bitcoin.org/bin/bitcoin-core-${core_version}/bitcoin-${version}.tar.gz"
-             "mirror://sourceforge/bitcoin/Bitcoin/bitcoin-${core_version}/bitcoin-${version}.tar.gz"
-];
-`
-But like you said, when I pass the src explicitly it installs the version I'm asking for... any reason why passing the src is required like this when the original .nix expression sets it from the variables I am trying to override?
+> diff --git a/pkgs/applications/virtualization/openstack/openstackclient/default.nix b/pkgs/applications/virtualization/openstack/openstackclient/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    generated."six"
+> +  ];
+> +
+> +  meta = with pkgs.stdenv.lib; {
+> +    homepage = "http://docs.openstack.org/developer/python-openstackclient";
+> +    license = "License :: OSI Approved :: Apache Software License";
+> +    description = "OpenStack Command-line Client";
+> +  };
+
+yes
