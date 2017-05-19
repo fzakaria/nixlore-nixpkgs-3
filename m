@@ -1,19 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wizzardx" <wizzardx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wrapper machinery should produce a tiny compiled binary
-Date: Wed, 17 May 2017 13:09:44 +0000
-Message-ID: <23018.c302084888@nixpkgs.nixlore.dev>
-In-Reply-To: <23018@nixpkgs.nixlore.dev>
-References: <23018@nixpkgs.nixlore.dev>
+Subject: Re: Can we undeprecate/unlock the wiki?
+Date: Fri, 19 May 2017 00:33:23 +0000
+Message-ID: <22599.c302577254@nixpkgs.nixlore.dev>
+In-Reply-To: <22599@nixpkgs.nixlore.dev>
+References: <22599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23018#issuecomment-302084888
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22599#issuecomment-302577254
+X-GitHub-Login: wizzardx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There have been several occasions where we discussed this, though I can't find them quickly.  What I remember:
- - sometimes the shebang is too long #10854
- - many people like the wrappers to be human-readable (in some way)
+In case anyone else is looking for the Cheatsheet wiki article that was at this link:
 
-IIRC there was a suggestion of compiling a tiny C file that would simply find the "wrapper script" according to some fixed relative-path scheme and execute the interpreter (bash) with the script, perhaps via parsing the shebang line.  Obviously, that would would *add* another exec rather than save it. (Wrappers don't fork IIRC and I don't see a use for doing so.)
+https://nixos.org/wiki/Cheatsheet
+
+I found a copy of that, under a different name, over here:
+
+https://github.com/nixos-users/wiki/wiki/Nix-to-Debian-phrasebook
+
+Also here's an archived version of the original page:
+
+https://web.archive.org/web/20170505142206/https://nixos.org/wiki/Cheatsheet
