@@ -1,15 +1,41 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jpotier" <jpotier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi 3 Support
-Date: Thu, 18 May 2017 23:07:04 +0000
-Message-ID: <22014.c302565294@nixpkgs.nixlore.dev>
-In-Reply-To: <22014@nixpkgs.nixlore.dev>
-References: <22014@nixpkgs.nixlore.dev>
+Subject: Re: Improve documentation on how to generate NixOS ISO
+Date: Fri, 19 May 2017 16:25:26 +0000
+Message-ID: <21840.c302749017@nixpkgs.nixlore.dev>
+In-Reply-To: <21840@nixpkgs.nixlore.dev>
+References: <21840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22014#issuecomment-302565294
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21840#issuecomment-302749017
+X-GitHub-Login: jpotier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can.
+Back on the topic, I was attempting to build a minimal-cd with a new user with this file (configuration.nix):
+
+    { pkgs, config, ... }:
+    
+    {
+      # based on cd-minimal
+      imports = [
+        modules/installer/cd-dvd/installation-cd-minimal.nix
+      ];
+    
+      services.time.timeZone = "Europe/Paris";
+    }
+
+
+I cloned the latest nixpkgs from github in a directory named `nixpkgs`, and then I moved `configuration.nix` to `nixpkgs/nixos/`, then I run:
+
+    $ cd nixpkgs/nixos
+    $ nix-build -A config.system.build.isoImage -I nixos-config=configuration.nix
+
+This fails with:
+**error: The option `services.time` defined in `dir/nixpkgs/nixos/configuration.nix` does not exist.**
+
+@vcunat 
+
+> You want to use your own and import that ISO config into it (via imports = [ ...]).
+
+To me it seems it is not that simple
