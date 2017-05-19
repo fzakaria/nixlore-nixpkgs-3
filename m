@@ -1,35 +1,38 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: 0.20.0 -> 0.21.0
-Date: Fri, 19 May 2017 09:00:34 +0000
-Message-ID: <25909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: 0.20.0 -> 0.21.0
+Date: Fri, 19 May 2017 09:00:35 +0000
+Message-ID: <25909.patch.2b7eb321de0f@nixpkgs.nixlore.dev>
+In-Reply-To: <25909@nixpkgs.nixlore.dev>
+References: <25909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25909/commits/2b7eb321de0fb18bbee9ba7ab8122b27799f5e68
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/matrix-org/synapse/releases/tag/v0.21.0
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/matrix-synapse/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25909
-base-commit: bde09a92c16d14664ad9a87f8d2dcf52df594854
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index f6b21149a8c5..39be4e8bdad0 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -24,13 +24,13 @@ let
+   };
+ in pythonPackages.buildPythonApplication rec {
+   name = "matrix-synapse-${version}";
+-  version = "0.20.0";
++  version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "synapse";
+     rev = "v${version}";
+-    sha256 = "1ss89dd4xn80y0zafs6dc9c24ba1kxk20jhjvqbcbbng6mlynj9h";
++    sha256 = "0mxgpfyh7265kh379hsb53lni43xcq9nffanbxwrg8hp8c79pcg3";
+   };
+ 
+   patches = [ ./matrix-synapse.patch ];
