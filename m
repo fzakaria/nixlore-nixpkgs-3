@@ -1,62 +1,50 @@
-From: "timor" <timor@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NetworkManager: openconnect support not working with nmcli and nmtui
-Date: Fri, 19 May 2017 12:33:27 +0000
-Message-ID: <25915@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Python: set DETERMINISTIC_BUILD and PYTHONHASHSEED in setupHook
+Date: Fri, 19 May 2017 12:43:07 +0000
+Message-ID: <25916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25915
-X-GitHub-Login: timor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25916
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The default version of NetworkManager comes with the tools `nmcli` and `nmtui`, which should be able to be used to activate a correctly configured openconnect VPN connection.  While with the networkmanager applet everything works correctly, the command line tools do not.  This is because the applet calls openconnect via the (correctly patched) nm-openconnect-service, while the console tools do so via a helper function that comes with the networkmanager package itself, see [NetworkManager source](https://github.com/NetworkManager/NetworkManager/blob/master/clients/common/nm-vpn-helpers.c#L206-L222)
+The Python interpreters are patched so they can build .pyc bytecode free of certain indeterminism.
 
-I can confirm that patching this to the correct openconnect binary path works.  However, that introduces a direct dependency of the networkmanager package to the openconnect package.
+When building Python packages we currently set
 
-Maybe Related: #7908
-
-### Steps to reproduce
-- create a working openconnect VPN connection with nmapplet
-- try to activate it via `nmcli --ask c up <NAME>`
-- observe error that openconnect binary could not be found
-- patch networkmanager source in clients/common/nm-vpn-helpers.c
-- observe the command succeed
-
-patch:
 ```
-diff --git a/clients/common/nm-vpn-helpers.c b/clients/common/nm-vpn-helpers.c
-index 15611c45c..4a7444d3a 100644
---- a/clients/common/nm-vpn-helpers.c
-+++ b/clients/common/nm-vpn-helpers.c
-@@ -203,23 +203,8 @@ nm_vpn_openconnect_authenticate_helper (const char *host,
- 	gboolean ret;
- 	char **strv = NULL, **iter;
- 	char *argv[4];
--	const char *path;
--	const char *const DEFAULT_PATHS[] = {
--		"/sbin/",
--		"/usr/sbin/",
--		"/usr/local/sbin/",
--		"/bin/",
--		"/usr/bin/",
--		"/usr/local/bin/",
--		NULL,
--	};
--
--	path = nm_utils_file_search_in_paths ("openconnect", "/usr/sbin/openconnect", DEFAULT_PATHS,
--	                                      G_FILE_TEST_IS_EXECUTABLE, NULL, NULL, error);
--	if (!path)
--		return FALSE;
- 
--	argv[0] = (char *) path;
-+	argv[0] = "@openconnect@/bin/openconnect";
- 	argv[1] = "--authenticate";
- 	argv[2] = (char *) host;
- 	argv[3] = NULL;
+DETERMINISTIC_BUILD=1;
+PYTHONHASHSEED = 0;
 ```
-with the corresponding `substitueInplace` in the build script.
+
+Instead of setting these environment variables in the function that
+builds the package, this commit sets the variables in the Python
+setup hook. That way, whenever Python is included in a derivation, these
+variables are set.
+
+See also the issue https://github.com/NixOS/nixpkgs/issues/25707.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25915
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25916
+base-commit: 5aa530f2a8f6ee640b166786a32fbf6788993516
