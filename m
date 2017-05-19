@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "mlieberman85" <mlieberman85@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea.gogland: 171.3780.106 -> 171.4424.55
-Date: Fri, 19 May 2017 19:36:00 +0000
-Message-ID: <25924.merged.1495222560@nixpkgs.nixlore.dev>
-In-Reply-To: <25924@nixpkgs.nixlore.dev>
-References: <25924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] confluent-kafka: init at 0.9.4
+Date: Fri, 19 May 2017 19:47:06 +0000
+Message-ID: <25879.c302794980@nixpkgs.nixlore.dev>
+In-Reply-To: <25879@nixpkgs.nixlore.dev>
+References: <25879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25924
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25879#issuecomment-302794980
+X-GitHub-Login: mlieberman85
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06767b81e03b351c0a00a01eb6d75f58950ddcff.
+@FRidh @copumpkin I updated my PR. Turns out the tests were failing because of some missing packages, but even after installing them they still fail because of issues with their tests (for python 3) in that release.
+
+I fixed the imports to get it working with avro support and with python3.
