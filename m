@@ -1,15 +1,23 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to run Sway: "failed to load driver"
-Date: Fri, 19 May 2017 09:33:33 +0000
-Message-ID: <25871.c302656282@nixpkgs.nixlore.dev>
-In-Reply-To: <25871@nixpkgs.nixlore.dev>
-References: <25871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs service: dataDir backwards compatibility, fix dataDir existance detection
+Date: Fri, 19 May 2017 09:36:33 +0000
+Message-ID: <25782.rc117442436@nixpkgs.nixlore.dev>
+In-Reply-To: <25782.patch.5bdc8a9a5301@nixpkgs.nixlore.dev>
+References: <25782@nixpkgs.nixlore.dev> <25782.patch.5bdc8a9a5301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25871#issuecomment-302656282
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#discussion_r117442436
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this one. Does `/run/opengl-driver` exist at all on your system? Do you have the X server module enabled? If not, I suspect that the DRI drivers won't be installed because `hardware.opengl.enable` isn't set to true by the xserver module — try setting `hardware.opengl.enable = true;` in your config, rebuilding the system, and then running sway again. Potentially this option should not be internal, or there should be a separate option for enabling wayland support without X. In any case, I think NixOS's wayland support isn't very fleshed out yet so you're probably in uncharted territory here.
+> diff --git a/nixos/modules/services/network-filesystems/ipfs.nix b/nixos/modules/services/network-filesystems/ipfs.nix
+> @@ -128,7 +128,7 @@ in
+>          install -m 0755 -o ${cfg.user} -g ${cfg.group} -d ${cfg.dataDir}
+>        '';
+>        script =  ''
+> -        if [[ ! -d ${cfg.dataDir}/config ]]; then
+> +        if [[ ! -f ${cfg.dataDir}/config ]]; then
+
+My bash knowledge isn't great, so I didn't notice this before, `config` is a file, not a directory
