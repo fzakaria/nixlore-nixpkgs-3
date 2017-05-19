@@ -1,12 +1,12 @@
 From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvm-4/clang-4: Build and install man pages
-Date: Fri, 19 May 2017 20:40:18 +0000
-Message-ID: <25921.rc117570689@nixpkgs.nixlore.dev>
+Date: Fri, 19 May 2017 20:44:24 +0000
+Message-ID: <25921.rc117571428@nixpkgs.nixlore.dev>
 In-Reply-To: <25921.rc117530052@nixpkgs.nixlore.dev>
 References: <25921@nixpkgs.nixlore.dev> <25921.rc117530052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25921#discussion_r117570689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25921#discussion_r117571428
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 >      outputs = [ "out" "python" ];
 
-I think `meta.outputsToInstall` is used when you want to include an output by default when *'installing'*. And I'm pretty sure that's not used when it's just a build input.
+As for checking the darwin stdenv, I think you can do this and check for clang-*-man.
+
+```bash
+nix-store -qR $(nix-instantiate -A stdenv --argstr system x86_64-darwin)
+```
