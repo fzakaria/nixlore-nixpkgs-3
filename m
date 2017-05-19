@@ -1,23 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Fix: GlusterFS python tools all have import errors
-Date: Fri, 19 May 2017 14:32:19 +0000
-Message-ID: <25709.rc117494666@nixpkgs.nixlore.dev>
-In-Reply-To: <25709.patch.ff4eb1eaa669@nixpkgs.nixlore.dev>
-References: <25709@nixpkgs.nixlore.dev> <25709.patch.ff4eb1eaa669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Janestreet 0.9
+Date: Fri, 19 May 2017 14:43:47 +0000
+Message-ID: <25658.c302722032@nixpkgs.nixlore.dev>
+In-Reply-To: <25658@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25709#discussion_r117494666
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-302722032
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-> @@ -52,6 +52,8 @@ in
->  
->        preStart = ''
->          install -m 0755 -d /var/log/glusterfs
-> +        mkdir -p /var/lib/glusterd/hooks/
-> +        ${rsync}/bin/rsync -a ${glusterfs}/var/lib/glusterd/hooks/ /var/lib/glusterd/hooks/
+> It now seems that ocamlPackages.janeStreet is a super-set of the previously available Jane Street packages. So should we remove the previously available versions (for OCaml 4.03)?
 
-Why copy them and not link to them in the store?
+The clean-up could actually go much further following what was proposed in #18819. Like making 4.04 the default and keeping just one older version and only the older packages which are needed as dependencies to some other applications. But this is not the place of this PR to do that. So IMO it is fully ready to merge as-is.
