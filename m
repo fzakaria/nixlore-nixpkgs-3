@@ -1,15 +1,16 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Salt: local minion (master on the same host) won't accept the RSA master PK
-Date: Fri, 19 May 2017 09:07:37 +0000
-Message-ID: <25434.c302650537@nixpkgs.nixlore.dev>
-In-Reply-To: <25434@nixpkgs.nixlore.dev>
-References: <25434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azure-image: switch to use the common make-disk-image.nix
+Date: Fri, 19 May 2017 11:49:17 +0000
+Message-ID: <25197.c302682312@nixpkgs.nixlore.dev>
+In-Reply-To: <25197@nixpkgs.nixlore.dev>
+References: <25197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25434#issuecomment-302650537
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25197#issuecomment-302682312
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI, 2016.11.5 was released today so I made #25910 to update it, already tested it locally.
+As this PR is now merged for some time I used the new code several times to build azure images.
+I do not have proper time measurements from before but image creation for me is now at least double the time it took before the changes. Anyone else noticing this?
