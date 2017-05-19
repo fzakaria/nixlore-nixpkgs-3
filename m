@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: Break hash to simplify derivation
-Date: Fri, 19 May 2017 22:39:13 +0000
-Message-ID: <25875.merged.1495233553@nixpkgs.nixlore.dev>
-In-Reply-To: <25875@nixpkgs.nixlore.dev>
-References: <25875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
+Date: Fri, 19 May 2017 22:39:38 +0000
+Message-ID: <25931.c302826877@nixpkgs.nixlore.dev>
+In-Reply-To: <25931@nixpkgs.nixlore.dev>
+References: <25931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25875
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-302826877
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b175feb8e141262b20f56d662d0b40f69df8e5c9.
+@grahamc I tought to make it more consistent within NixOS than with upstream. However it might be worth to discuss if it makes sense to move these to what upstream does as we change it.
+
+See #25753 for a similar change regarding PostgreSQL.
