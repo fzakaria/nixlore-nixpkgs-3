@@ -1,17 +1,32 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "liamwigney" <liamwigney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swap: change randomEncryption to plainOpen
-Date: Fri, 19 May 2017 00:35:15 +0000
-Message-ID: <25900.c302577493@nixpkgs.nixlore.dev>
-In-Reply-To: <25900@nixpkgs.nixlore.dev>
-References: <25900@nixpkgs.nixlore.dev>
+Subject: Gnome 3 doesn't remember favorites
+Date: Fri, 19 May 2017 01:39:28 +0000
+Message-ID: <25906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25900#issuecomment-302577493
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25906
+X-GitHub-Login: liamwigney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! TBH I did it the way it is now only because I didn't know better.
+## Issue description
+In Gnome 3 you can select applications as "favorites" to remain pinned to the sidebar. Under NixOS every time I reboot I lose my favorites.
 
-I'll test and merge it later if noone beats me to it.
+### Steps to reproduce
+
+Install NixOS with Gnome.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+17.09pre106916.c5badb123a (Hummingbird)
+* Nix version: (run `nix-env --version`)
+nix-env (Nix) 1.11.9
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+"17.09pre107265.0afb6d789c"
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+No
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25906
