@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] salt: 2016.11.4 -> 2016.11.5
-Date: Fri, 19 May 2017 10:11:58 +0000
-Message-ID: <25910.merged.1495188718@nixpkgs.nixlore.dev>
-In-Reply-To: <25910@nixpkgs.nixlore.dev>
-References: <25910@nixpkgs.nixlore.dev>
+Subject: Re: nixos.ova build fails on Hydra
+Date: Fri, 19 May 2017 10:28:47 +0000
+Message-ID: <25901.c302668184@nixpkgs.nixlore.dev>
+In-Reply-To: <25901@nixpkgs.nixlore.dev>
+References: <25901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25910
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901#issuecomment-302668184
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b321fdf8eb049589a10dc98571491528e74d1848.
+Differences between [succeeding](http://hydra.nixos.org/build/52728052/nixlog/1) and [failing](http://hydra.nixos.org/build/52754396/nixlog/15
+) job: 
+```
++copying closure closure to /build/root...
+-copying closure closure to /tmp/nix-build-nixos-ova-17.09pre107278.42bf19cc04-x86_64-linux.drv-0/root...
++error: changing ownership of path ‘/build/root/nix/store’: Invalid argument
+```
