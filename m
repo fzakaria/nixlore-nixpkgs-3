@@ -1,17 +1,31 @@
-From: "mlieberman85" <mlieberman85@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confluent-kafka: init at 0.9.4
-Date: Fri, 19 May 2017 19:47:06 +0000
-Message-ID: <25879.c302794980@nixpkgs.nixlore.dev>
-In-Reply-To: <25879@nixpkgs.nixlore.dev>
-References: <25879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enable hydra jobs for some of the darwin only packages
+Date: Fri, 19 May 2017 20:10:07 +0000
+Message-ID: <25930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25879#issuecomment-302794980
-X-GitHub-Login: mlieberman85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25930
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh @copumpkin I updated my PR. Turns out the tests were failing because of some missing packages, but even after installing them they still fail because of issues with their tests (for python 3) in that release.
+###### Motivation for this change
 
-I fixed the imports to get it working with avro support and with python3.
+Fixes https://github.com/NixOS/nixpkgs/issues/25200.
+
+Maybe there's another/better way to fix this?
+
+Due to the way packagePlatforms and the fact that it's not possible to
+access drv.meta of a 'broken' package all of the darwin only packages
+are filtered out of the job in release.nix.
+
+###### Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25930
+base-commit: b71b7ee62234dbf1863e9595bfeed961e951e491
