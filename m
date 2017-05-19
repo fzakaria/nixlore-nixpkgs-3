@@ -1,31 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvm-4/clang-4: Build and install man pages
-Date: Fri, 19 May 2017 20:44:24 +0000
-Message-ID: <25921.rc117571428@nixpkgs.nixlore.dev>
-In-Reply-To: <25921.rc117530052@nixpkgs.nixlore.dev>
-References: <25921@nixpkgs.nixlore.dev> <25921.rc117530052@nixpkgs.nixlore.dev>
+Subject: Re: Override package version help
+Date: Fri, 19 May 2017 21:07:56 +0000
+Message-ID: <25912.closed.1495228076@nixpkgs.nixlore.dev>
+In-Reply-To: <25912@nixpkgs.nixlore.dev>
+References: <25912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25921#discussion_r117571428
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25912
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/4/clang/default.nix b/pkgs/development/compilers/llvm/4/clang/default.nix
-> @@ -13,20 +13,32 @@ let
-> [...]
->        sed -i -e 's/Args.hasArg(options::OPT_nostdlibinc)/true/' lib/Driver/Tools.cpp
->        sed -i -e 's/DriverArgs.hasArg(options::OPT_nostdlibinc)/true/' lib/Driver/ToolChains.cpp
-> +
-> +      # Patch for standalone doc building
-> +      sed -i '1s,^,find_package(Sphinx REQUIRED)\n,' docs/CMakeLists.txt
->      '';
->  
->      outputs = [ "out" "python" ];
-
-As for checking the darwin stdenv, I think you can do this and check for clang-*-man.
-
-```bash
-nix-store -qR $(nix-instantiate -A stdenv --argstr system x86_64-darwin)
-```
+Closed.
