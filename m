@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: init at a588eb0
-Date: Fri, 19 May 2017 12:17:00 +0000
-Message-ID: <25580.c302687379@nixpkgs.nixlore.dev>
-In-Reply-To: <25580@nixpkgs.nixlore.dev>
-References: <25580@nixpkgs.nixlore.dev>
+Subject: Re: Python: add setupHook for deterministic build of .pyc in dependents
+Date: Fri, 19 May 2017 12:26:01 +0000
+Message-ID: <25707.c302689163@nixpkgs.nixlore.dev>
+In-Reply-To: <25707@nixpkgs.nixlore.dev>
+References: <25707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25580#issuecomment-302687379
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25707#issuecomment-302689163
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No the development stage is not a problem. I hope I will also get to review the other bcachefs package eventually. If not, just write again.
+The `setupHook` is of course also ran when using Python in a `nix-shell` and thus also when using `nix-shell` as shebang. If anyone runs a server from a script running through `nix-shell`, then that server will be at risk. That will have to be documented.
