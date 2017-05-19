@@ -1,15 +1,32 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "RobertFischer" <RobertFischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Firefox bin 53.0.3
-Date: Fri, 19 May 2017 19:07:11 +0000
-Message-ID: <25918.c302786417@nixpkgs.nixlore.dev>
-In-Reply-To: <25918@nixpkgs.nixlore.dev>
-References: <25918@nixpkgs.nixlore.dev>
+Subject: No man page for pg_dump
+Date: Fri, 19 May 2017 19:08:34 +0000
+Message-ID: <25928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25918#issuecomment-302786417
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25928
+X-GitHub-Login: RobertFischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ported all to 17.03, too.
+## Issue description
+
+When I install the postgresql service, I don't have `man pg_dump`.
+
+### Steps to reproduce
+In your config:
+`service.postgresql.enable = true`
+
+Rebuild.
+
+Verify that the `pg_dump` executable does exist.  (It should.)
+
+From the shell, `man pg_dump` reports no man page found.
+
+## Technical details
+
+* Nix version: 17.03
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25928
