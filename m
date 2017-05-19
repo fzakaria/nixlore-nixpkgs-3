@@ -1,17 +1,45 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Valgrind's memcheck reporting many false positives
-Date: Fri, 19 May 2017 13:34:39 +0000
-Message-ID: <25917.c302704189@nixpkgs.nixlore.dev>
-In-Reply-To: <25917@nixpkgs.nixlore.dev>
-References: <25917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] common-updater-script: fix error handling
+Date: Fri, 19 May 2017 13:39:29 +0000
+Message-ID: <25919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25917#issuecomment-302704189
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25919
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect libdrm isn't the only problem there at all.  Looking at valgrind's default.supp, there are lines like `/usr/*lib*/libXaw.so*` which just won't match on nix packages.  For libdrm and other missing stuff we only need to append to valgrind's default.supp file; I thing it shouldn't be difficult to find the suppressions in libdrm's tarball and valgrind's builder can do that.
+###### Motivation for this change
 
-Side note: I don't think valgrind would automatically find the libdrm suppression file anyway, as they're in different prefixes.
+`common-updater-script` uses `cmp` command to check errors, but it cannot find `cmp`, so results in the following log file:
+
+```
+/nix/store/ys5l41pwfja3lyjaw9mf9ia9ivi8y8kl-common-updater-scripts/bin/.update-source-version-wrapped: line 55: cmp: command not found
+/nix/store/ys5l41pwfja3lyjaw9mf9ia9ivi8y8kl-common-updater-scripts/bin/.update-source-version-wrapped: line 69: cmp: command not found
+/nix/store/ys5l41pwfja3lyjaw9mf9ia9ivi8y8kl-common-updater-scripts/bin/.update-source-version-wrapped: line 86: cmp: command not found
+```
+
+This PR adds `diffutils` as a dependency to fix it.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc: @dezgeg 
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25919
+base-commit: c1609e4a4d59521953aefbed13e5888f85deb1fb
