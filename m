@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Valgrind's memcheck reporting many false positives
-Date: Fri, 19 May 2017 13:49:59 +0000
-Message-ID: <25917.c302707930@nixpkgs.nixlore.dev>
-In-Reply-To: <25917@nixpkgs.nixlore.dev>
-References: <25917@nixpkgs.nixlore.dev>
+Subject: Re: Corrupt fix-sweave-exit-code.patch at R
+Date: Fri, 19 May 2017 13:54:12 +0000
+Message-ID: <25572.c302709006@nixpkgs.nixlore.dev>
+In-Reply-To: <25572@nixpkgs.nixlore.dev>
+References: <25572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25917#issuecomment-302707930
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25572#issuecomment-302709006
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course, it was just to confirm my understanding of what you said. I'll have a look and see if I can work this out and if I can do anything about valgrind's bad defaults.
+Fixed by 05b2da80fe47ce2c54fa75f60f697db566bf1700.
