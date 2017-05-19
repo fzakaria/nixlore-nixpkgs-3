@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel: 0.4.4 -> 0.4.5
-Date: Fri, 19 May 2017 03:14:51 +0000
-Message-ID: <25821.merged.1495163691@nixpkgs.nixlore.dev>
-In-Reply-To: <25821@nixpkgs.nixlore.dev>
-References: <25821@nixpkgs.nixlore.dev>
+Subject: Re: SSH connection to systemd container freezes
+Date: Fri, 19 May 2017 05:38:32 +0000
+Message-ID: <25882.c302613493@nixpkgs.nixlore.dev>
+In-Reply-To: <25882@nixpkgs.nixlore.dev>
+References: <25882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25821
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25882#issuecomment-302613493
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 965bffdb6984979d8e69479f195127342e431888.
+When sshd no longer responds, what it is the output of `systemctl status sshd` in the container?
