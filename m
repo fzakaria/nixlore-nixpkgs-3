@@ -1,67 +1,43 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcptraceroute: init at 1.5beta7
-Date: Sat, 20 May 2017 18:08:58 +0000
-Message-ID: <25943.patch.95c158dbf870@nixpkgs.nixlore.dev>
-In-Reply-To: <25943@nixpkgs.nixlore.dev>
-References: <25943@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hunskell: add basque dictionary Xuxen 5
+Date: Sat, 20 May 2017 18:25:11 +0000
+Message-ID: <25944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25943/commits/95c158dbf8701efe5e0efb5d2181f4589ba6d498
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25944
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/tcptraceroute/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/tools/networking/tcptraceroute/default.nix
+mkDict doesn't easily adapt to dictionaries that have multiple source
+files but no readme, so I did not use it. Having a "generic" function
+that then has per-language quirks is a bad abstraction.
 
-diff --git a/pkgs/tools/networking/tcptraceroute/default.nix b/pkgs/tools/networking/tcptraceroute/default.nix
-new file mode 100644
-index 000000000000..9e13cfc59c1c
---- /dev/null
-+++ b/pkgs/tools/networking/tcptraceroute/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv , pkgs , fetchurl, libpcap, libnet
-+}:
-+
-+stdenv.mkDerivation rec {
-+   pkgname = "tcptraceroute";
-+   name = "${pkgname}-${version}";
-+   version = "1.5beta7";
-+
-+   src = fetchurl {
-+     url = "https://github.com/mct/${pkgname}/archive/${name}.tar.gz";
-+     sha256 = "1rz8bgc6r1isb40awv1siirpr2i1paa2jc1cd3l5pg1m9522xzap";
-+   };
-+
-+   # for reasons unknown --disable-static configure flag doesn't disable static
-+   # linking.. we instead override CFLAGS with -static omitted
-+   preBuild = ''
-+      makeFlagsArray=(CFLAGS=" -g -O2 -Wall")
-+   '';
-+
-+   buildInputs = [ libpcap libnet ];
-+
-+   meta = {
-+     description = "A traceroute implementation using TCP packets.";
-+     homepage = https://github.com/mct/tcptraceroute;
-+     license = stdenv.lib.licenses.gpl2;
-+     maintainers = [ stdenv.lib.maintainers.pbogdan ];
-+   };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d1496eed5d67..1278563fda43 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4229,6 +4229,8 @@ with pkgs;
- 
-   tcpcrypt = callPackage ../tools/security/tcpcrypt { };
- 
-+  tcptraceroute = callPackage ../tools/networking/tcptraceroute { };
-+
-   tboot = callPackage ../tools/security/tboot { };
- 
-   tcpdump = callPackage ../tools/networking/tcpdump { };
+A small utility function that copies a given file to hunspell's and
+myspell's dirs and a separate one that copies a given readme file would
+be more useful.
+
+###### Motivation for this change
+
+I want to have a spellchecker that understands me.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25944
+base-commit: c2dce6a7459f87e499e976dad2c741437cad8fd5
