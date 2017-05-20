@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Opera: 44.0.2510.857 -> 45.0.2552.812
-Date: Sat, 20 May 2017 00:12:33 +0000
-Message-ID: <25933.c302836911@nixpkgs.nixlore.dev>
-In-Reply-To: <25933@nixpkgs.nixlore.dev>
-References: <25933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix typo in manual about options without defaults
+Date: Sat, 20 May 2017 00:20:44 +0000
+Message-ID: <25934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25933#issuecomment-302836911
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25934
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@spamntaters, thanks for your PR! By analyzing the history of the files in this pull request, we identified @phunehehe, @edolstra and @polynomial to be potential reviewers.
+###### Motivation for this change
+
+Manual seems to have this the wrong way
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25934
+base-commit: 3a084a80e74cf40aa1daa7eeca21be12eff647d3
