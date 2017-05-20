@@ -1,36 +1,32 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [qt5] chmod: operation not permitted on Darwin
-Date: Sat, 20 May 2017 20:23:15 +0000
-Message-ID: <25946@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jsbeautifier: 1.6.4 -> 1.6.14
+Date: Sat, 20 May 2017 21:14:11 +0000
+Message-ID: <25947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25946
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25947
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Lots of qt5 submodules on Darwin fail with the same error:
+up to 1.6.14
 
-```
-chmod: changing permissions of '/nix/store/zmp7bafl20xm82gqx3wdjidmkalhpnc9-qtx11extras-5.8.0/lib/cmake/Qt5/Qt5Config.cmake': Operation not permitted
-```
+###### Things done
 
-It seems like it should be a straightforward fix but I can't figure out where the chmod is coming from. Here's a list of them:
-
-- qtx11extras
-- qtsvg
-- qtxmlpatterns
-- qttools
-- qtsvg
-- qtserialport
-- qtserialport
-
-full hydra build log: http://hydra.nixos.org/build/52892789/nixlog/1
-
-/cc @ttuegel @periklis @acowley @copumpkin @LnL7
+- [ x] Tested using sandboxing
+- Built on platform(s)
+   - [x ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md]
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/25946
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25947
+base-commit: 6fae5631b27b3ab7edfdf6a44bd2c3d26f350366
