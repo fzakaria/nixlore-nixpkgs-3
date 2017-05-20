@@ -1,15 +1,27 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
-Date: Sat, 20 May 2017 10:59:01 +0000
-Message-ID: <25931.c302866113@nixpkgs.nixlore.dev>
-In-Reply-To: <25931@nixpkgs.nixlore.dev>
-References: <25931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mikutter: new package
+Date: Sat, 20 May 2017 11:26:52 +0000
+Message-ID: <25852.rc117607727@nixpkgs.nixlore.dev>
+In-Reply-To: <25852.patch.34b0bacc4ddb@nixpkgs.nixlore.dev>
+References: <25852@nixpkgs.nixlore.dev> <25852.patch.34b0bacc4ddb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-302866113
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25852#discussion_r117607727
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I say here (https://github.com/NixOS/nixpkgs/issues/17998#issuecomment-302866036) I think matching other databases within NixOS is a bit of a foolish consistency, as NixOS will no longer match many googable instructions or tools.
+> diff --git a/pkgs/applications/networking/instant-messengers/mikutter/default.nix b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
+> @@ -48,17 +32,27 @@ stdenv.mkDerivation rec {
+> [...]
+> -      --prefix PATH : "${ruby}/bin:${alsaUtils}/bin:${libnotify}/bin" \
+> -      --prefix GEM_HOME : "${env}/${env.ruby.gemPath}" \
+> -      --prefix GI_TYPELIB_PATH : "$GI_TYPELIB_PATH" \
+> +    mkdir $out/bin/
+> +    # hack wrapGAppsHook wants a file not a symlink
+> +    mv $out/mikutter.rb $out/bin/mikutter
+> +
+> +    gappsWrapperArgs+=(
+
+Using `wrapGAppsHook` is always a good idea, as it fixes a number of other things.
