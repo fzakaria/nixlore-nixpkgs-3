@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haxe: 3.2.1 -> 3.4.2
-Date: Fri, 19 May 2017 21:49:24 +0000
-Message-ID: <25538.c302819370@nixpkgs.nixlore.dev>
-In-Reply-To: <25538@nixpkgs.nixlore.dev>
-References: <25538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] Qt: purify plugin paths, unify Linux and Darwin builders
+Date: Sat, 20 May 2017 01:45:46 +0000
+Message-ID: <25285.c302843233@nixpkgs.nixlore.dev>
+In-Reply-To: <25285@nixpkgs.nixlore.dev>
+References: <25285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25538#issuecomment-302819370
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25285#issuecomment-302843233
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, this update broke hxcpp.
+@ttuegel This seem to have broke how `libsForQt5.fcitx-qt5` is supposed to work. Any idea / suggestion on how this could be fixed?
+
+Update: To be more precise, 6169bd98f51429d7da4f2fc296357d8e6d828751 seems to be the cause.
