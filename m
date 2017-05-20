@@ -1,27 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] timelapse-deflicker: init at 142acd1
-Date: Sat, 20 May 2017 09:21:15 +0000
-Message-ID: <25904.rc117605923@nixpkgs.nixlore.dev>
-In-Reply-To: <25904.patch.8d2dc4c4f3d2@nixpkgs.nixlore.dev>
-References: <25904@nixpkgs.nixlore.dev> <25904.patch.8d2dc4c4f3d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] metar: init at 20161013.1
+Date: Sat, 20 May 2017 09:27:11 +0000
+Message-ID: <25873.rc117606018@nixpkgs.nixlore.dev>
+In-Reply-To: <25873@nixpkgs.nixlore.dev>
+References: <25873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25904#discussion_r117605923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25873#discussion_r117606018
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/timelapse-deflicker/default.nix b/pkgs/applications/graphics/timelapse-deflicker/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/applications/misc/metar/default.nix b/pkgs/applications/misc/metar/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
+> +    rev = "20e9ca69faea330f6c2493b6829131c24cb55147";
+> +    sha256 = "1fgrlnpasqf1ihh9y6zy6mzzybqx0lxvh7gmv03rjdb55dr42dxj";
+> +  };
 > +
-> +  buildInputs = with perlPackages; [ makeWrapper perl PerlMagick TermProgressBar ImageExifTool FileType ClassMethodMaker ];
+> +  buildInputs = [ curl ];
 > +
 > +  meta = with stdenv.lib; {
-> +    description = "Simple script to deflicker images taken for timelapses";
-> +    homepage = https://github.com/cyberang3l/timelapse-deflicker;
-> +    license = licenses.gpl3;
-> +    platforms = platforms.unix;
+> +    homepage = https://github.com/keesL/metar;
 
 Do you want to maintain this package?
