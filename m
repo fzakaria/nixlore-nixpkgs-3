@@ -1,17 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.ova build fails on Hydra
-Date: Sat, 20 May 2017 19:39:21 +0000
-Message-ID: <25901.c302894265@nixpkgs.nixlore.dev>
-In-Reply-To: <25901@nixpkgs.nixlore.dev>
-References: <25901@nixpkgs.nixlore.dev>
+Subject: Re: pinentry-mac causes `nix-store --optimise` to fail
+Date: Sat, 20 May 2017 20:13:35 +0000
+Message-ID: <25819.c302896025@nixpkgs.nixlore.dev>
+In-Reply-To: <25819@nixpkgs.nixlore.dev>
+References: <25819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901#issuecomment-302894265
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25819#issuecomment-302896025
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably the same reason as explained in 6cfb3b636418526d1c49d14316a127133cf09c9d.
+This is probably an SIP issue. Something to try is:
 
-No idea on how to fix, though.
+```
+chflags nouchg /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4/Applications/pinentry-mac.app/Contents/PkgInfo
+```
