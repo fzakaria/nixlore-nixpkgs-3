@@ -1,17 +1,28 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "lufia" <lufia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-series: init at 0.9.1
-Date: Sat, 20 May 2017 17:36:07 +0000
-Message-ID: <25666.r39339615@nixpkgs.nixlore.dev>
-In-Reply-To: <25666@nixpkgs.nixlore.dev>
-References: <25666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] google-app-engine-go-sdk: init at 1.9.53
+Date: Sat, 20 May 2017 17:42:13 +0000
+Message-ID: <25856.rc117614205@nixpkgs.nixlore.dev>
+In-Reply-To: <25856.rc117606665@nixpkgs.nixlore.dev>
+References: <25856@nixpkgs.nixlore.dev> <25856.rc117606665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25666#pullrequestreview-39339615
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25856#discussion_r117614205
+X-GitHub-Login: lufia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/google-app-engine-go-sdk/default.nix b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  '';
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Google App Engine SDK for Go";
+> +    version = version;
+> +    homepage = "https://cloud.google.com/appengine/docs/go/";
+> +    license = licenses.asl20;
+> +    platforms = with platforms; linux ++ darwin;
 
-Reviewed-by: 8573 <8573@users.noreply.github.com>
+I'm so happy to maintain this package.
+I will push new commits that add myself to maintainer list.
