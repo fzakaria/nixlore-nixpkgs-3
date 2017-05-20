@@ -1,27 +1,15 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hss: init at 1.0.1
-Date: Sat, 20 May 2017 08:48:09 +0000
-Message-ID: <25936.rc117605428@nixpkgs.nixlore.dev>
-In-Reply-To: <25936.rc117604154@nixpkgs.nixlore.dev>
-References: <25936@nixpkgs.nixlore.dev> <25936.rc117604154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc service: refactor config generation
+Date: Sat, 20 May 2017 08:49:26 +0000
+Message-ID: <25877.merged.1495270166@nixpkgs.nixlore.dev>
+In-Reply-To: <25877@nixpkgs.nixlore.dev>
+References: <25877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25936#discussion_r117605428
-X-GitHub-Login: nixy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25877
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/hss/default.nix b/pkgs/tools/networking/hss/default.nix
-> @@ -0,0 +1,21 @@
-> [...]
-> +bundlerEnv rec {
-> +  name = "hss-${version}";
-> +  version = "1.0.1";
-> +
-> +  inherit ruby;
-> +  gemfile  = ./Gemfile;
-> +  lockfile = ./Gemfile.lock;
-> +  gemset   = ./gemset.nix;
-
-Fair enough, this seems simpler and works just the same. Thanks for the feedback :)
+Merged into master as 376fe51da2604d813421f5fb281517121389a2d1.
