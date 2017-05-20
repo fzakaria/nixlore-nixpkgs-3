@@ -1,41 +1,30 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "bhipple" <bhipple@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] c14: switch back to fetchFromGitHub
-Date: Sat, 20 May 2017 21:23:14 +0000
-Message-ID: <25948.patch.52b41c5a30cb@nixpkgs.nixlore.dev>
-In-Reply-To: <25948@nixpkgs.nixlore.dev>
-References: <25948@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pythonPackages.bitcoin-price-api: init at 0.0.4
+Date: Sat, 20 May 2017 21:33:01 +0000
+Message-ID: <25949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25948/commits/52b41c5a30cb518b19f767172357b821887a3427
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25949
+X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/c14/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+- Add myself to maintainers
+- Add bitcoin-price-api 0.0.4
 
-diff --git a/pkgs/applications/networking/c14/default.nix b/pkgs/applications/networking/c14/default.nix
-index 08bbd0069a8f..e7aa7bb67280 100644
---- a/pkgs/applications/networking/c14/default.nix
-+++ b/pkgs/applications/networking/c14/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, buildGoPackage, fetchgit, fetchhg, fetchbzr, fetchsvn }:
-+{ stdenv, buildGoPackage, fetchFromGitHub }:
- 
- buildGoPackage rec {
-   name = "c14-cli-unstable-${version}";
-@@ -7,9 +7,10 @@ buildGoPackage rec {
- 
-   goPackagePath = "github.com/online-net/c14-cli";
- 
--  src = fetchgit {
-+  src = fetchFromGitHub {
-+    owner = "online-net";
-+    repo = "c14-cli";
-     inherit rev;
--    url = "https://github.com/online-net/c14-cli";
-     sha256 = "1b44bh0zhh6rhw4d3nprnnxhjgaskl9kzp2cvwwyli5svhjxrfdj";
-   };
- 
+Tested with:
+```
+$ nix-repl
+> :b python27Packages.bitcoin-price-api
+> :b python35Packages.bitcoin-price-api
+> :b python36Packages.bitcoin-price-api
+$ nix-shell <project that needs this and ran that project's tests>
+```
+This is my first python contribution; I tried to follow the python md
+instructions for contributing, but if there's anything else I should do or if
+there are better ways to factor a Python package let me know!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25949
+base-commit: a42c54057ffad42fdf007efe806a530a433cd452
