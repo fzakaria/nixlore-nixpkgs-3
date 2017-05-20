@@ -1,40 +1,34 @@
-From: "romildo" <malaquias@gmail.com>
+From: "spamntaters" <spamntaters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elementary-icon-theme: 4.0.3 -> 4.1.0
-Date: Fri, 19 May 2017 23:49:48 +0000
-Message-ID: <25932.patch.58c17c75baa3@nixpkgs.nixlore.dev>
-In-Reply-To: <25932@nixpkgs.nixlore.dev>
-References: <25932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Opera: 44.0.2510.857 -> 45.0.2552.812
+Date: Sat, 20 May 2017 00:12:31 +0000
+Message-ID: <25933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25932/commits/58c17c75baa3e9fbad72cf9d306542189edc24da
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25933
+X-GitHub-Login: spamntaters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/elementary-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+- User interface updates. Telegram, Whatsapp, Facebook Messenger are able to be pinned in a side panel.
 
-diff --git a/pkgs/data/icons/elementary-icon-theme/default.nix b/pkgs/data/icons/elementary-icon-theme/default.nix
-index 76460bd7acf9..d1fa36540707 100644
---- a/pkgs/data/icons/elementary-icon-theme/default.nix
-+++ b/pkgs/data/icons/elementary-icon-theme/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  version = "4.0.3";
-+  version = "4.1.0";
- 
-   package-name = "elementary-icon-theme";
- 
-@@ -9,7 +9,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://launchpad.net/elementaryicons/4.x/${version}/+download/${name}.tar.xz";
--    sha256 = "0i3cp0wiy4g6d6symyfv3hvmw97109lfakd4qyphabbqllc9xlxb";
-+    sha256 = "08pkk4299dj442dby15lwxwz7bax5d3828v1f81mbll084k7vssm";
-   };
- 
-   dontBuild = true;
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS (Nixos channel: nixos-unstable Commit: 0afb6d789c)
+   - [ ] macOS
+   - [ ] Linux 
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25933
+base-commit: 9f6b1dca58375de995e8af4ae44ae76e3dd5f0f7
