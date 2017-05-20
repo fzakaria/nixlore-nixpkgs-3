@@ -1,37 +1,32 @@
-From: "chris-martin" <chris-martin@users.noreply.github.com>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unetbootin: fix bug where nothing renders in the window
-Date: Sat, 20 May 2017 18:46:15 +0000
-Message-ID: <25945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unetbootin: set QT_X11_NO_MITSHM=1
+Date: Sat, 20 May 2017 18:46:16 +0000
+Message-ID: <25945.patch.726b9028f55e@nixpkgs.nixlore.dev>
+In-Reply-To: <25945@nixpkgs.nixlore.dev>
+References: <25945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25945/commits/726b9028f55e5ec8f83186aa047d1ada9b1c579c
 X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unetbootin shows up as a blank window.
-
-This fix from https://github.com/unetbootin/unetbootin/issues/67 fixes it.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/cd-dvd/unetbootin/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25945
-base-commit: 91978764a0464afd41d47c94d6e103c2879e9a03
+diff --git a/pkgs/tools/cd-dvd/unetbootin/default.nix b/pkgs/tools/cd-dvd/unetbootin/default.nix
+index 7d4a341f555e..14076a757f49 100644
+--- a/pkgs/tools/cd-dvd/unetbootin/default.nix
++++ b/pkgs/tools/cd-dvd/unetbootin/default.nix
+@@ -46,7 +46,8 @@ stdenv.mkDerivation rec {
+     cp unetbootin.desktop $out/share/applications
+ 
+     wrapProgram $out/bin/unetbootin \
+-      --prefix PATH : ${stdenv.lib.makeBinPath [ which p7zip mtools ]}
++      --prefix PATH : ${stdenv.lib.makeBinPath [ which p7zip mtools ]} \
++      --set QT_X11_NO_MITSHM 1
+   '';
+ 
+   meta = with stdenv.lib; {
