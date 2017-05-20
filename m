@@ -1,50 +1,50 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] chromium: add bootstrap gn patch
-Date: Sat, 20 May 2017 14:17:17 +0000
-Message-ID: <25940.patch.bafcf4226ead@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] chromium: softlink system nodejs into third_party
+Date: Sat, 20 May 2017 14:17:18 +0000
+Message-ID: <25940.patch.1fe7bd9ed6a5@nixpkgs.nixlore.dev>
 In-Reply-To: <25940@nixpkgs.nixlore.dev>
 References: <25940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25940/commits/bafcf4226ead4a6bdc5d652164e4d18509af35a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25940/commits/1fe7bd9ed6a5dd780e4991241b75fc0640576b2b
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+somehow, the build seems to have changed with chromium 58, to not auto
+download the node binary. It is needed to generate webui files and we
+can substitute our own.
 ---
- .../networking/browsers/chromium/common.nix          |  1 +
- .../browsers/chromium/patches/fix-bootstrap-gn.patch | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch
+ pkgs/applications/networking/browsers/chromium/common.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index dac821a4898f..fc7483d2fa2b 100644
+index fc7483d2fa2b..f36f28ac8801 100644
 --- a/pkgs/applications/networking/browsers/chromium/common.nix
 +++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -105,6 +105,7 @@ let
+@@ -1,4 +1,4 @@
+-{ stdenv, ninja, which
++{ stdenv, ninja, which, nodejs
  
-     patches = [
-       ./patches/nix_plugin_paths_52.patch
-+      ./patches/fix-bootstrap-gn.patch
-     ] ++ optional (versionOlder version "57.0") ./patches/glibc-2.24.patch
-       ++ optional enableWideVine ./patches/widevine.patch;
+ # default dependencies
+ , bzip2, flac, speex, libopus
+@@ -87,7 +87,7 @@ let
  
-diff --git a/pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch b/pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch
-new file mode 100644
-index 000000000000..34efb4f7a456
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch
-@@ -0,0 +1,12 @@
-+diff --git a/tools/gn/bootstrap/bootstrap.py b/tools/gn/bootstrap/bootstrap.py
-+index 3148ccf..38cfb11 100755
-+--- a/tools/gn/bootstrap/bootstrap.py
-++++ b/tools/gn/bootstrap/bootstrap.py
-+@@ -385,6 +385,7 @@ def write_gn_ninja(path, root_gen_dir, options):
-+       'base/base_switches.cc',
-+       'base/build_time.cc',
-+       'base/callback_internal.cc',
-++      'base/callback_helpers.cc',
-+       'base/command_line.cc',
-+       'base/debug/activity_tracker.cc',
-+       'base/debug/alias.cc',
+     nativeBuildInputs = [
+       ninja which python2Packages.python perl pkgconfig
+-      python2Packages.ply python2Packages.jinja2
++      python2Packages.ply python2Packages.jinja2 nodejs
+     ];
+ 
+     buildInputs = defaultDependencies ++ [
+@@ -131,6 +131,9 @@ let
+       }' gpu/config/gpu_control_list.cc
+ 
+       patchShebangs .
++      # use our own nodejs
++      mkdir -p third_party/node/linux/node-linux-x64/bin
++      ln -s $(which node) third_party/node/linux/node-linux-x64/bin/node
+     '' + optionalString (versionAtLeast version "52.0.0.0") ''
+       sed -i -re 's/([^:])\<(isnan *\()/\1std::\2/g' \
+         third_party/pdfium/xfa/fxbarcode/utils.h
