@@ -1,27 +1,18 @@
-From: "htr" <htr@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform-inventory: init at 0.7-pre
-Date: Sat, 20 May 2017 13:37:30 +0000
-Message-ID: <25801.rc117609727@nixpkgs.nixlore.dev>
-In-Reply-To: <25801.rc117609224@nixpkgs.nixlore.dev>
-References: <25801@nixpkgs.nixlore.dev> <25801.rc117609224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
+Date: Sat, 20 May 2017 13:43:27 +0000
+Message-ID: <25931.c302874044@nixpkgs.nixlore.dev>
+In-Reply-To: <25931@nixpkgs.nixlore.dev>
+References: <25931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25801#discussion_r117609727
-X-GitHub-Login: htr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-302874044
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform-inventory/default.nix b/pkgs/applications/networking/cluster/terraform-inventory/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  goDeps = ./deps.nix;
-> +
-> +  meta = {
-> +    homepage = https://github.com/adammck/terraform-inventory;
-> +    description = "Terraform state to ansible inventory adapter";
-> +    platforms = stdenv.lib.platforms.all;
-> +    license = stdenv.lib.licenses.mit;
+@grahamc I will change the PR to `/var/lib/mysql`.
 
-yes, I can do that. Should I add myself to `lib/maintainers.nix` ?
+What I'm also thinking about is if it would make sense to cleanup all the databases for the 17.09 release.
+So that we have `/var/lib/postgres`, `/var/lib/mondo` etc.
