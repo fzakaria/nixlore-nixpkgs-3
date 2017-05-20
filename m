@@ -1,28 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Passopolis password manager service
-Date: Sat, 20 May 2017 14:18:30 +0000
-Message-ID: <25907.rc117610411@nixpkgs.nixlore.dev>
-In-Reply-To: <25907.rc117603307@nixpkgs.nixlore.dev>
-References: <25907@nixpkgs.nixlore.dev> <25907.rc117603307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix typo in manual about options without defaults
+Date: Sat, 20 May 2017 14:23:49 +0000
+Message-ID: <25934.c302876253@nixpkgs.nixlore.dev>
+In-Reply-To: <25934@nixpkgs.nixlore.dev>
+References: <25934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r117610411
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25934#issuecomment-302876253
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/passopolis.nix b/nixos/modules/services/misc/passopolis.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +        default = false;
-> +        description = "
-> +          Enable passopolis password manager service.
-> +        ";
-> +      };
-> +
-> +      db_url = mkOption {
-> +        default = "jdbc:postgresql://localhost:5432/passopolis";
+Ah, juxtaposing the manual with the error message makes it clearer why it is worded that way.   Taken on its own, I'm not so sure, though.  Nix is supposed to be non-strict & it's reasonable to expect similar behavior from its module system, so I think the caveat "if x is evaluated/used" is redundant.  I'd say something like "failing to define an option that lacks a default value is an error".  When phrased that way it seems kind of self evident, however, suggesting it could be removed outright ...
 
-According to that url https://www.petefreitag.com/articles/jdbc_urls/ the underlying library can.
-I would then look similar to this example: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/misc/gogs.nix#L116
+Anyway, I don't have strong feelings about this; if you find the manual helpful the way it is, then your clarification of what "use" means seems like an improvement to me.
