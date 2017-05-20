@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] mikutter: new package
-Date: Sat, 20 May 2017 16:49:11 +0000
-Message-ID: <25852.rc117613121@nixpkgs.nixlore.dev>
-In-Reply-To: <25852.rc117610510@nixpkgs.nixlore.dev>
-References: <25852@nixpkgs.nixlore.dev> <25852.rc117610510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] i3lock-pixeled: init at 1.1.0
+Date: Sat, 20 May 2017 16:50:59 +0000
+Message-ID: <25761.rc117613145@nixpkgs.nixlore.dev>
+In-Reply-To: <25761.patch.1deb1a30c881@nixpkgs.nixlore.dev>
+References: <25761@nixpkgs.nixlore.dev> <25761.patch.1deb1a30c881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25852#discussion_r117613121
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25761#discussion_r117613145
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/mikutter/default.nix b/pkgs/applications/networking/instant-messengers/mikutter/default.nix
-> @@ -0,0 +1,68 @@
+> diff --git a/pkgs/misc/screensavers/i3lock-pixeled/default.nix b/pkgs/misc/screensavers/i3lock-pixeled/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +    substituteAll ${./mikutter.desktop} $out/share/applications/mikutter.desktop
-> +  '';
+> +  ];
 > +
-> +  meta = with stdenv.lib; {
-> +    description = "An extensible Twitter client";
-> +    homepage = "https://mikutter.hachune.net";
-> +    platforms = ruby.meta.platforms;
-> +    license = licenses.mit;
+> +  patchPhase = ''
+> +    substituteInPlace i3lock-pixeled \
+> +       --replace i3lock    "${pkgs.i3lock}/bin/i3lock" \
+> +       --replace convert   "${pkgs.imagemagick}/bin/convert" \
+> +       --replace scrot     "${pkgs.scrot}/bin/scrot" \
+> +       --replace playerctl "${pkgs.playerctl}/bin/playerctl#"
 
-Then please add yourself as described here: https://github.com/nixos-users/wiki/wiki/Get-Involved#becoming-a-nixpkgs-maintainer
+I think that this breaks the executable as `#` is interpreted as comment in a shell file, right?
