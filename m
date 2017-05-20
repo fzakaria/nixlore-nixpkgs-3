@@ -1,27 +1,35 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "GauthierPLM" <GauthierPLM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Passopolis password manager service
-Date: Sat, 20 May 2017 14:43:42 +0000
-Message-ID: <25907.rc117610829@nixpkgs.nixlore.dev>
-In-Reply-To: <25907.rc117603307@nixpkgs.nixlore.dev>
-References: <25907@nixpkgs.nixlore.dev> <25907.rc117603307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.webstorm: 2017.1 -> 2017.1.3
+Date: Sat, 20 May 2017 14:58:23 +0000
+Message-ID: <25941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r117610829
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25941
+X-GitHub-Login: GauthierPLM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/passopolis.nix b/nixos/modules/services/misc/passopolis.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +        default = false;
-> +        description = "
-> +          Enable passopolis password manager service.
-> +        ";
-> +      };
-> +
-> +      db_url = mkOption {
-> +        default = "jdbc:postgresql://localhost:5432/passopolis";
+###### Motivation for this change
 
-The only way according the the team developing it to set that db_url is as a runtime parameter (there's no app.properties or anything yet to store parameters), so if someone launches the app and has credentials in the db_url, anyone on the system can run a ps and see those credentials. Once a config system is added for the application, I completely agree that keeping the credentials out of the nix store is the better way to go or better yet encrypting in the store if RFC 0005 gets implemented.
+Updated to latest version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25941
+base-commit: 3a084a80e74cf40aa1daa7eeca21be12eff647d3
