@@ -1,30 +1,30 @@
-From: "bhipple" <bhipple@users.noreply.github.com>
+From: "Benjamin Hipple" <benjamin.hipple@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.bitcoin-price-api: init at 0.0.4
-Date: Sat, 20 May 2017 21:33:01 +0000
-Message-ID: <25949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Add myself to maintainers
+Date: Sat, 20 May 2017 21:33:02 +0000
+Message-ID: <25949.patch.b6d9f51359bd@nixpkgs.nixlore.dev>
+In-Reply-To: <25949@nixpkgs.nixlore.dev>
+References: <25949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25949/commits/b6d9f51359bd45c50fa8d390690eceb90b205fcd
 X-GitHub-Login: bhipple
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add myself to maintainers
-- Add bitcoin-price-api 0.0.4
-
-Tested with:
-```
-$ nix-repl
-> :b python27Packages.bitcoin-price-api
-> :b python35Packages.bitcoin-price-api
-> :b python36Packages.bitcoin-price-api
-$ nix-shell <project that needs this and ran that project's tests>
-```
-This is my first python contribution; I tried to follow the python md
-instructions for contributing, but if there's anything else I should do or if
-there are better ways to factor a Python package let me know!
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/25949
-base-commit: a42c54057ffad42fdf007efe806a530a433cd452
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 79ebd8c219f8..ad205207abc9 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -71,6 +71,7 @@
+   benwbooth = "Ben Booth <benwbooth@gmail.com>";
+   berdario = "Dario Bertini <berdario@gmail.com>";
+   bergey = "Daniel Bergey <bergey@teallabs.org>";
++  bhipple = "Benjamin Hipple <bhipple@protonmail.com>";
+   bjg = "Brian Gough <bjg@gnu.org>";
+   bjornfor = "Bjørn Forsman <bjorn.forsman@gmail.com>";
+   bluescreen303 = "Mathijs Kwik <mathijs@bluescreen303.nl>";
