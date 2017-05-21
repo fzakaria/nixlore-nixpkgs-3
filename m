@@ -1,15 +1,22 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fwup: 0.14.2 -> 0.14.3
-Date: Sun, 21 May 2017 21:47:12 +0000
-Message-ID: <25975.merged.1495403232@nixpkgs.nixlore.dev>
-In-Reply-To: <25975@nixpkgs.nixlore.dev>
-References: <25975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm: allow cursor theme customisation. [WIP]
+Date: Sun, 21 May 2017 21:59:45 +0000
+Message-ID: <25974.rc117644111@nixpkgs.nixlore.dev>
+In-Reply-To: <25974.patch.48375af7c495@nixpkgs.nixlore.dev>
+References: <25974@nixpkgs.nixlore.dev> <25974.patch.48375af7c495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25975
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25974#discussion_r117644111
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e88906f41f77c8a716dff2e4da1b2b3b0c29fd3.
+> diff --git a/pkgs/applications/display-managers/lightdm-gtk-greeter/default.nix b/pkgs/applications/display-managers/lightdm-gtk-greeter/default.nix
+> @@ -24,6 +23,7 @@ stdenv.mkDerivation rec {
+>        url = "https://588764.bugs.gentoo.org/attachment.cgi?id=442616";
+>        sha256 = "0r383kjkvq9yanjc1lk878xc5g8993pjgxylqhhjb5rkpi1mbfsv";
+>      })
+> +    ./cursors.patch
+
+Can you also submit this patch to upstream?
