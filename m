@@ -1,15 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subliminal: init at 2.0.5
-Date: Sun, 21 May 2017 13:44:51 +0000
-Message-ID: <25889.merged.1495374291@nixpkgs.nixlore.dev>
-In-Reply-To: <25889@nixpkgs.nixlore.dev>
-References: <25889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coursier: 1.0.0-RC2 -> 1.0.0-RC3
+Date: Sun, 21 May 2017 13:47:17 +0000
+Message-ID: <25967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25889
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25967
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aa70e138d86e37d5e400481d3fedbdc0447ec16.
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25967
+base-commit: 7aa70e138d86e37d5e400481d3fedbdc0447ec16
