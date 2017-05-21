@@ -1,25 +1,36 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] znapzend service: Added options for logging and nodestroy
-Date: Sun, 21 May 2017 13:35:17 +0000
-Message-ID: <25960.rc117632831@nixpkgs.nixlore.dev>
-In-Reply-To: <25960.rc117632795@nixpkgs.nixlore.dev>
-References: <25960@nixpkgs.nixlore.dev> <25960.rc117632795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ammonite: 0.8.5 -> 0.9.0
+Date: Sun, 21 May 2017 13:38:42 +0000
+Message-ID: <25966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25960#discussion_r117632831
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25966
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
-> @@ -24,8 +44,9 @@ in
->          path = with pkgs; [ zfs mbuffer openssh ];
->  
->          serviceConfig = {
-> -          ExecStart = "${pkgs.znapzend}/bin/znapzend";
-> +          ExecStart = "${pkgs.znapzend}/bin/znapzend --logto=${cfg.logTo} --loglevel=${cfg.logLevel} ${optionalString cfg.noDestroy "--nodestroy"}";
->            ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-> +          #Restart = "on-failure";
+###### Motivation for this change
+Update
 
-Accident, fixed in the [next commit](https://github.com/NixOS/nixpkgs/pull/25960/commits/c0ee81fcd25c0391cd129e4b33c3ca47104b9cf7)
+http://www.lihaoyi.com/Ammonite/#0.9.0
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25966
+base-commit: 06e85fdd373f1fe62bbbdf00353d8e45c9521b71
