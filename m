@@ -1,37 +1,15 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ammonite: 0.8.5 -> 0.9.0
-Date: Sun, 21 May 2017 13:38:43 +0000
-Message-ID: <25966.patch.207c4427b23b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ammonite: 0.8.5 -> 0.9.0
+Date: Sun, 21 May 2017 13:38:47 +0000
+Message-ID: <25966.merged.1495373927@nixpkgs.nixlore.dev>
 In-Reply-To: <25966@nixpkgs.nixlore.dev>
 References: <25966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25966/commits/207c4427b23b098b146908597dae1f7b3df65c39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25966
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/ammonite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index 69f6fb47cb9e..58788a9290bd 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   name = "ammonite-${version}";
--  version = "0.8.5";
-+  version = "0.9.0";
-   scalaVersion = "2.12";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
--    sha256 = "1n06w18wnkawfwd3xf37zv2010d6crldzgb78dqcjk91i5rdlnsx";
-+    sha256 = "12kmsj1phbbma9mfl0saa0hhjm702hccbb6mqpawmqwhkwz48iak";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+Merged into master as ccb7b13810182b096bc27bbd2ee64d4785ecbdbb.
