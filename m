@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] services.logind: add options for lid-switch behavior
-Date: Sun, 21 May 2017 16:41:16 +0000
-Message-ID: <25971.rc117637037@nixpkgs.nixlore.dev>
-In-Reply-To: <25971.patch.23d1c7f4749c@nixpkgs.nixlore.dev>
-References: <25971@nixpkgs.nixlore.dev> <25971.patch.23d1c7f4749c@nixpkgs.nixlore.dev>
+Date: Sun, 21 May 2017 16:46:29 +0000
+Message-ID: <25971.rc117637159@nixpkgs.nixlore.dev>
+In-Reply-To: <25971.rc117637037@nixpkgs.nixlore.dev>
+References: <25971@nixpkgs.nixlore.dev> <25971.rc117637037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25971#discussion_r117637037
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25971#discussion_r117637159
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      type = types.enum([
 
-Maybe factor out the enum and re-use it here and above.
+done
