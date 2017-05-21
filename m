@@ -1,38 +1,37 @@
-From: "romildo" <malaquias@gmail.com>
+From: "ivantomac" <ivantomac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tint2: 0.14.4 -> 0.14.5
-Date: Sun, 21 May 2017 13:54:28 +0000
-Message-ID: <25969.patch.4018d3d6eb60@nixpkgs.nixlore.dev>
-In-Reply-To: <25969@nixpkgs.nixlore.dev>
-References: <25969@nixpkgs.nixlore.dev>
+Subject: Customizing vim breaks gvim and xxd symlinks
+Date: Sun, 21 May 2017 14:17:33 +0000
+Message-ID: <25970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25969/commits/4018d3d6eb607ecf617df217382439e54173c448
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25970
+X-GitHub-Login: ivantomac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tint2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
 
-diff --git a/pkgs/applications/misc/tint2/default.nix b/pkgs/applications/misc/tint2/default.nix
-index bdbe5471407d..4b6f286351c1 100644
---- a/pkgs/applications/misc/tint2/default.nix
-+++ b/pkgs/applications/misc/tint2/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "tint2-${version}";
--  version = "0.14.4";
-+  version = "0.14.5";
- 
-   src = fetchFromGitLab {
-     owner = "o9000";
-     repo = "tint2";
-     rev = version;
--    sha256 = "0bwz8fdh4imp1gdg8slzjq28s7mh942i09x9zl20f4frfdliyx47";
-+    sha256 = "1nfvcw95wggih7pxh53cx4nlamny73nh88ggfh6a0ajjhafrd2j2";
-   };
- 
-   enableParallelBuilding = true;
+Having `vim_configurable` in `environment.systemPackages` correctly exposes `gvim` and `xxd`.
+Overriding settings using `vim_configurable.customize { ... }` as described in `pkgs/misc/vim-plugins/vim-utils.nix` hides `gvim` and `xxd`.
+
+On IRC it has been suggested to add `vimHugeX`, which is in `pkgs/top-level/all-packages.nix` defined as `vimHugeX = vim_configurable`, as a low priority package to work around this issue and while this did expose `gvim`, it didn't use any of the settings overrides.
+
+My current workaround for `gvim` is to add `gvim = "vim -g"` to `programs.bash.shellAliases`.
+
+### Steps to reproduce
+
+Add `vim_configurable.customize { ... }` to `environment.systemPackages` and run `nixos-rebuild switch`.
+`gvim` and `xxd` are not in the path.
+
+Replace the above expression with just `vim_configurable` and `gvim` and `xxd` work correctly.
+
+## Technical details
+
+* System: (NixOS: `17.03.1160.f2c4af4e3b (Gorilla)`)
+* Nix version: (`nix-env (Nix) 1.11.8`)
+* Nixpkgs version: (`17.03.1160.f2c4af4e3b`)
+* Sandboxing enabled: (`build-use-sandbox = true`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25970
