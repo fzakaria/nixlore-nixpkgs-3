@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cvc4: 1.5pre-smtcomp2016 -> 1.5pre-20170514
-Date: Sun, 21 May 2017 13:42:59 +0000
-Message-ID: <25808.c302937552@nixpkgs.nixlore.dev>
-In-Reply-To: <25808@nixpkgs.nixlore.dev>
-References: <25808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subliminal: init at 2.0.5
+Date: Sun, 21 May 2017 13:44:51 +0000
+Message-ID: <25889.merged.1495374291@nixpkgs.nixlore.dev>
+In-Reply-To: <25889@nixpkgs.nixlore.dev>
+References: <25889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25808#issuecomment-302937552
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25889
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update broke `maude`, which is a package I very much depend on.
+Merged into master as 7aa70e138d86e37d5e400481d3fedbdc0447ec16.
