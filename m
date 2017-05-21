@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 0.8.5 -> 0.9.0
-Date: Sun, 21 May 2017 13:38:47 +0000
-Message-ID: <25966.merged.1495373927@nixpkgs.nixlore.dev>
-In-Reply-To: <25966@nixpkgs.nixlore.dev>
-References: <25966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] enzyme: init at 0.4.1
+Date: Sun, 21 May 2017 13:39:20 +0000
+Message-ID: <25883.merged.1495373960@nixpkgs.nixlore.dev>
+In-Reply-To: <25883@nixpkgs.nixlore.dev>
+References: <25883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25966
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25883
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccb7b13810182b096bc27bbd2ee64d4785ecbdbb.
+Merged into master as 6f447ed6cfd1ef0b472c72fe66573fe38ca753ea.
