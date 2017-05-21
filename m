@@ -1,230 +1,31 @@
-From: "Judson" <nyarly@gmail.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/33] Cleaning out obsolete files
-Date: Sun, 21 May 2017 23:44:19 +0000
-Message-ID: <25980.patch.e4bb4d478854@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/33] fix missing variable in bundler-env
+Date: Sun, 21 May 2017 23:44:20 +0000
+Message-ID: <25980.patch.2b7cfdd6e9ed@nixpkgs.nixlore.dev>
 In-Reply-To: <25980@nixpkgs.nixlore.dev>
 References: <25980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980/commits/e4bb4d4788547e09c35e85d1271ffb07122d2b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980/commits/2b7cfdd6e9edeb5cd00730c11faae51f87e02be4
 X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bundler-env/too-complicated.nix           | 195 ------------------
- .../ruby-modules/testing/runtests.sh          |   2 -
- 2 files changed, 197 deletions(-)
- delete mode 100644 pkgs/development/ruby-modules/bundler-env/too-complicated.nix
- delete mode 100755 pkgs/development/ruby-modules/testing/runtests.sh
+ pkgs/development/ruby-modules/bundled-common/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/ruby-modules/bundler-env/too-complicated.nix b/pkgs/development/ruby-modules/bundler-env/too-complicated.nix
-deleted file mode 100644
-index 7d2f0efe0011..000000000000
---- a/pkgs/development/ruby-modules/bundler-env/too-complicated.nix
-+++ /dev/null
-@@ -1,195 +0,0 @@
--{ stdenv, runCommand, writeText, writeScript, writeScriptBin, ruby, lib
--, callPackage, defaultGemConfig, fetchurl, fetchgit, buildRubyGem, buildEnv
--, git
--, makeWrapper
--, bundler
--, tree
--}@defs:
--
--{ name ? null
--, pname ? null
--, gemdir ? null
--, gemfile ? null
--, lockfile ? null
--, gemset ? null
--, allBins ? false
--, ruby ? defs.ruby
--, gemConfig ? defaultGemConfig
--, postBuild ? null
--, document ? []
--, meta ? {}
--, groups ? ["default"]
--, ignoreCollisions ? false
--, ...
--}@args:
--
--let
--  drvName =
--    if name != null then name
--    else if pname != null then "${toString pname}-${mainGem.version}"
--    else throw "bundlerEnv: either pname or name must be set";
--
--  mainGem =
--    if pname == null then null
--    else gems."${pname}" or (throw "bundlerEnv: gem ${pname} not found");
--
--  gemfile' =
--    if gemfile == null then gemdir + "/Gemfile"
--    else gemfile;
--
--  lockfile' =
--    if lockfile == null then gemdir + "/Gemfile.lock"
--    else lockfile;
--
--  gemset' =
--    if gemset == null then gemdir + "/gemset.nix"
--    else gemset;
--
--  importedGemset = import gemset';
--
--  platformMatches = attrs: (
--  !(attrs ? "platforms") ||
--    builtins.any (platform:
--      platform.engine == ruby.rubyEngine &&
--        (!(platform ? "version") || platform.version == ruby.version.majMin)
--    ) attrs.platforms
--  );
--
--  groupMatches = attrs: (
--  !(attrs ? "groups") ||
--    builtins.any (gemGroup: builtins.any (group: group == gemGroup) groups) attrs.groups
--  );
--
--  filteredGemset = lib.filterAttrs (name: attrs: platformMatches attrs && groupMatches attrs) importedGemset;
--
--  applyGemConfigs = attrs:
--    (if gemConfig ? "${attrs.gemName}"
--    then attrs // gemConfig."${attrs.gemName}" attrs
--    else attrs);
--
--  configuredGemset = lib.flip lib.mapAttrs filteredGemset (name: attrs:
--    applyGemConfigs (attrs // { inherit ruby; gemName = name; })
--  );
--
--  hasBundler = builtins.hasAttr "bundler" filteredGemset;
--
--  bundler =
--    if hasBundler then gems.bundler
--    else defs.bundler.override (attrs: { inherit ruby; });
--
--  pathDerivation = { gemName, version, path, ...  }:
--    let
--      res = {
--          type = "derivation";
--          bundledByPath = true;
--          name = gemName;
--          version = version;
--          outPath = path;
--          outputs = [ "out" ];
--          out = res;
--          outputName = "out";
--        };
--    in res;
--
--  buildGem = name: attrs: (
--    let
--      gemAttrs = ((removeAttrs attrs ["source"]) // attrs.source // {
--        inherit ruby;
--        gemName = name;
--        gemPath = map (gemName: gems."${gemName}") (attrs.dependencies or []);
--      });
--    in
--    if gemAttrs.type == "path" then pathDerivation gemAttrs
--    else buildRubyGem gemAttrs);
--
--  gems = lib.flip lib.mapAttrs configuredGemset (name: attrs: buildGem name attrs);
--
--  maybeCopyAll = main: if main == null then "" else copyIfBundledByPath main;
--
--  copyIfBundledByPath = { bundledByPath ? false, ...}@main:
--  (if bundledByPath then ''
--  cp -a ${gemdir}/* $out/
--  '' else ""
--  );
--
--  # We have to normalize the Gemfile.lock, otherwise bundler tries to be
--  # helpful by doing so at run time, causing executables to immediately bail
--  # out. Yes, I'm serious.
--  confFiles = runCommand "gemfile-and-lockfile" {} ''
--    mkdir -p $out
--    ${maybeCopyAll mainGem}
--    cp ${gemfile'} $out/Gemfile || ls -l $out/Gemfile
--    cp ${lockfile'} $out/Gemfile.lock || ls -l $out/Gemfile.lock
--  '';
--
--  envPaths = lib.attrValues gems ++ lib.optional (!hasBundler) bundler;
--
--  binPaths = if !allBins && mainGem != null then [ mainGem ] else envPaths;
--
--  genStubs = binPaths: ''
--    ${ruby}/bin/ruby ${./gen-bin-stubs.rb} \
--      "${ruby}/bin/ruby" \
--      "${confFiles}/Gemfile" \
--      "$out/${ruby.gemPath}" \
--      "${bundler}/${ruby.gemPath}" \
--      ${lib.escapeShellArg binPaths} \
--      ${lib.escapeShellArg groups}
--  '';
--
--  bundlerEnv = buildEnv {
--    inherit ignoreCollisions;
--
--    name = drvName;
--
--    paths = envPaths;
--    pathsToLink = [ "/lib" ];
--
--    postBuild = (genStubs binPaths) + lib.optionalString (postBuild != null) postBuild;
--
--    meta = { platforms = ruby.meta.platforms; } // meta;
--
--    passthru = rec {
--      inherit ruby bundler gems;
--
--      wrappedRuby = stdenv.mkDerivation {
--        name = "wrapped-ruby-${drvName}";
--        nativeBuildInputs = [ makeWrapper ];
--        buildCommand = ''
--          mkdir -p $out/bin
--          for i in ${ruby}/bin/*; do
--            makeWrapper "$i" $out/bin/$(basename "$i") \
--              --set BUNDLE_GEMFILE ${confFiles}/Gemfile \
--              --set BUNDLE_PATH ${bundlerEnv}/${ruby.gemPath} \
--              --set BUNDLE_FROZEN 1 \
--              --set GEM_HOME ${bundlerEnv}/${ruby.gemPath} \
--              --set GEM_PATH ${bundlerEnv}/${ruby.gemPath}
--          done
--        '';
--      };
--
--      env = let
--        irbrc = builtins.toFile "irbrc" ''
--          if !(ENV["OLD_IRBRC"].nil? || ENV["OLD_IRBRC"].empty?)
--            require ENV["OLD_IRBRC"]
--          end
--          require 'rubygems'
--          require 'bundler/setup'
--        '';
--        in stdenv.mkDerivation {
--          name = "${drvName}-interactive-environment";
--          nativeBuildInputs = [ wrappedRuby bundlerEnv ];
--          shellHook = ''
--            export OLD_IRBRC="$IRBRC"
--            export IRBRC=${irbrc}
--          '';
--          buildCommand = ''
--            echo >&2 ""
--            echo >&2 "*** Ruby 'env' attributes are intended for interactive nix-shell sessions, not for building! ***"
--            echo >&2 ""
--            exit 1
--          '';
--        };
--    };
--  };
--in
--  bundlerEnv
-diff --git a/pkgs/development/ruby-modules/testing/runtests.sh b/pkgs/development/ruby-modules/testing/runtests.sh
-deleted file mode 100755
-index c3db8ed34afb..000000000000
---- a/pkgs/development/ruby-modules/testing/runtests.sh
-+++ /dev/null
-@@ -1,2 +0,0 @@
--#!/usr/bin/env bash
--nix-build -E 'with import <nixpkgs> { }; callPackage ./test.nix {}' --show-trace && cat result
+diff --git a/pkgs/development/ruby-modules/bundled-common/default.nix b/pkgs/development/ruby-modules/bundled-common/default.nix
+index 33a379c02759..586e44a56c75 100644
+--- a/pkgs/development/ruby-modules/bundled-common/default.nix
++++ b/pkgs/development/ruby-modules/bundled-common/default.nix
+@@ -93,7 +93,7 @@ let
+     meta = { platforms = ruby.meta.platforms; } // meta;
+ 
+     passthru = rec {
+-      inherit ruby bundler gems mainGem confFiles; # drvName;
++      inherit ruby bundler gems mainGem confFiles envPaths;
+ 
+       wrappedRuby =
+       stdenv.mkDerivation {
