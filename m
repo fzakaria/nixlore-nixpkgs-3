@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql service: Make initialDatabases.schema attribute optional
-Date: Sun, 21 May 2017 08:45:50 +0000
-Message-ID: <25950.c302923617@nixpkgs.nixlore.dev>
-In-Reply-To: <25950@nixpkgs.nixlore.dev>
-References: <25950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pysrt: init at 1.1.1
+Date: Sun, 21 May 2017 08:50:17 +0000
+Message-ID: <25884.c302923818@nixpkgs.nixlore.dev>
+In-Reply-To: <25884@nixpkgs.nixlore.dev>
+References: <25884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25950#issuecomment-302923617
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25884#issuecomment-302923818
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the git log of the file, as the bot seems to be inactive: @joachifm maybe you could take a look, or recommend someone else to ask?  😊
+Thanks @Mic92!
