@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jagajaga" <jagajaga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] znapzend service: Added options for logging and nodestroy
-Date: Sun, 21 May 2017 13:15:06 +0000
-Message-ID: <25960.rc117632461@nixpkgs.nixlore.dev>
-In-Reply-To: <25960.rc117631667@nixpkgs.nixlore.dev>
-References: <25960@nixpkgs.nixlore.dev> <25960.rc117631667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rodjek/vim-puppet: init
+Date: Sun, 21 May 2017 13:17:31 +0000
+Message-ID: <25965.merged.1495372651@nixpkgs.nixlore.dev>
+In-Reply-To: <25965@nixpkgs.nixlore.dev>
+References: <25965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25960#discussion_r117632461
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25965
+X-GitHub-Login: jagajaga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/znapzend.nix b/nixos/modules/services/backup/znapzend.nix
-> @@ -9,6 +9,26 @@ in
-> [...]
-> +        example = "warning";
-> +        type = lib.types.enum ["debug" "info" "warning" "err" "alert"];
-> +        description = "The log level when logging to file. Any of debug, info, warning, err, alert. Default in daemonized form is debug.";
-> +      };
-> +
-> +      logTo = mkOption {
-> +        type = types.str;
-> +        default = "";
-
-Thanks, I added [znapzends default](https://github.com/oetiker/znapzend/blob/cc67372c2588240a01c4c0bb10a7394045cb68df/bin/znapzend#L97-L99).
+Merged into master as 5e9430acef4eded0d400d6b0a7faa5117e481daa.
