@@ -1,154 +1,73 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gdb: Modernize and simplify derivation
-Date: Mon, 22 May 2017 17:54:40 +0000
-Message-ID: <25997.patch.c443033be325@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zpaqd: Modernize derivation
+Date: Mon, 22 May 2017 17:54:41 +0000
+Message-ID: <25997.patch.fedcda6cdaaf@nixpkgs.nixlore.dev>
 In-Reply-To: <25997@nixpkgs.nixlore.dev>
 References: <25997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25997/commits/c443033be325f0f39d621d28407ea00af2b45631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25997/commits/fedcda6cdaafc91a03c3aafac087aedf03ae8ae0
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - `isGNU` to `isHurd`, my sedding did not catch
- - Simplify cross compilation in general
- - Be more careful about python
- - no more `gdbCross` in all-packages
+ - Simplified platform-specific options
+ - Almost ready for cross-compilation
 ---
- pkgs/development/tools/misc/gdb/default.nix | 64 +++++++++------------
- pkgs/top-level/all-packages.nix             |  4 --
- pkgs/top-level/release-cross.nix            |  2 +-
- 3 files changed, 29 insertions(+), 41 deletions(-)
+ lib/systems/inspect.nix             |  1 +
+ pkgs/tools/archivers/zpaq/zpaqd.nix | 24 ++++++++++++------------
+ 2 files changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-index f39d15bc7be6..d1ac6eba709a 100644
---- a/pkgs/development/tools/misc/gdb/default.nix
-+++ b/pkgs/development/tools/misc/gdb/default.nix
-@@ -1,33 +1,31 @@
- { fetchurl, stdenv, ncurses, readline, gmp, mpfr, expat, texinfo, zlib
- , dejagnu, perl, pkgconfig
--, python ? null
+diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
+index 380c36c2b9b0..241c9365f2e7 100644
+--- a/lib/systems/inspect.nix
++++ b/lib/systems/inspect.nix
+@@ -7,6 +7,7 @@ rec {
+     "64bit"      = { cpu = { bits = 64; }; };
+     i686         = { cpu = cpuTypes.i686; };
+     x86_64       = { cpu = cpuTypes.x86_64; };
++    x86          = { cpu = { family = "x86"; }; };
+     Arm          = { cpu = { family = "arm"; }; };
+     Mips         = { cpu = { family = "mips"; }; };
+     BigEndian    = { cpu = { significantByte = significantBytes.bigEndian; }; };
+diff --git a/pkgs/tools/archivers/zpaq/zpaqd.nix b/pkgs/tools/archivers/zpaq/zpaqd.nix
+index 499bccaa425b..5e63c7cfaabf 100644
+--- a/pkgs/tools/archivers/zpaq/zpaqd.nix
++++ b/pkgs/tools/archivers/zpaq/zpaqd.nix
+@@ -1,7 +1,10 @@
+-{ stdenv, fetchurl, unzip }:
++{ stdenv, fetchurl, unzip
++, buildPlatform, hostPlatform
++}:
 +
-+, buildPlatform, hostPlatform, targetPlatform
-+
-+, pythonSupport ? hostPlatform == buildPlatform && !hostPlatform.isCygwin, python ? null
- , guile ? null
--, target ? null
-+
- # Support all known targets in one gdb binary.
- , multitarget ? false
-+
- # Additional dependencies for GNU/Hurd.
- , mig ? null, hurd ? null
--
- }:
- 
  let
--
--  basename = "gdb-7.12.1";
--
--  # Whether (cross-)building for GNU/Hurd.  This is an approximation since
--  # having `stdenv ? cross' doesn't tell us if we're building `crossDrv' and
--  # `nativeDrv'.
--  isGNU =
--      stdenv.system == "i686-gnu"
--      || (stdenv ? cross && stdenv.cross.config == "i586-pc-gnu");
--
-+  basename = "gdb-${version}";
-+  version = "7.12.1";
+-  s = # Generated upstream information
+-  rec {
++  # Generated upstream information
++  s = rec {
+     baseName="zpaqd";
+     version="715";
+     name="${baseName}-${version}";
+@@ -9,15 +12,12 @@ let
+     url="http://mattmahoney.net/dc/zpaqd715.zip";
+     sha256="0868lynb45lm79yvx5f10lj5h6bfv0yck8whcls2j080vmk3n7rk";
+   };
+-  isUnix = with stdenv; isLinux || isGNU || isDarwin || isFreeBSD || isOpenBSD;
+-  isx86 = stdenv.isi686 || stdenv.isx86_64;
+-  compileFlags = with stdenv; ""
+-    + (lib.optionalString (isUnix) " -Dunix -pthread")
+-    + (lib.optionalString (isi686) " -march=i686")
+-    + (lib.optionalString (isx86_64) " -march=nocona")
+-    + (lib.optionalString (!isx86) " -DNOJIT")
+-    + " -O3 -mtune=generic -DNDEBUG"
+-    ;
++
++  compileFlags = stdenv.lib.concatStringsSep " " ([ "-O3" "-mtune=generic" "-DNDEBUG" ]
++    ++ stdenv.lib.optional (hostPlatform.isUnix) "-Dunix -pthread"
++    ++ stdenv.lib.optional (hostPlatform.isi686) "-march=i686"
++    ++ stdenv.lib.optional (hostPlatform.isx86_64) "-march=nocona"
++    ++ stdenv.lib.optional (!hostPlatform.isx86) "-DNOJIT");
  in
- 
--assert isGNU -> mig != null && hurd != null;
-+assert targetPlatform.isHurd -> mig != null && hurd != null;
-+assert pythonSupport -> python != null;
- 
- stdenv.mkDerivation rec {
--  name = basename + stdenv.lib.optionalString (target != null)
--      ("-" + target.config);
-+  name =
-+    stdenv.lib.optionalString (targetPlatform != hostPlatform)
-+                              (targetPlatform.config + "-")
-+    + basename;
- 
-   src = fetchurl {
-     url = "mirror://gnu/gdb/${basename}.tar.xz";
-@@ -35,10 +33,12 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ pkgconfig texinfo perl ]
--    ++ stdenv.lib.optional isGNU mig;
-+    # TODO(@Ericson2314) not sure if should be host or target
-+    ++ stdenv.lib.optional targetPlatform.isHurd mig;
- 
--  buildInputs = [ ncurses readline gmp mpfr expat zlib python guile ]
--    ++ stdenv.lib.optional isGNU hurd
-+  buildInputs = [ ncurses readline gmp mpfr expat zlib guile ]
-+    ++ stdenv.lib.optional pythonSupport python
-+    ++ stdenv.lib.optional targetPlatform.isHurd hurd
-     ++ stdenv.lib.optional doCheck dejagnu;
- 
-   enableParallelBuilding = true;
-@@ -46,24 +46,16 @@ stdenv.mkDerivation rec {
-   # darwin build fails with format hardening since v7.12
-   hardeningDisable = stdenv.lib.optionals stdenv.isDarwin [ "format" ];
- 
--  configureFlags = with stdenv.lib;
--    [ "--with-gmp=${gmp.dev}" "--with-mpfr=${mpfr.dev}" "--with-system-readline"
--      "--with-system-zlib" "--with-expat" "--with-libexpat-prefix=${expat.dev}"
-+  configureFlags = with stdenv.lib; [
-+    "--with-gmp=${gmp.dev}" "--with-mpfr=${mpfr.dev}" "--with-system-readline"
-+    "--with-system-zlib" "--with-expat" "--with-libexpat-prefix=${expat.dev}"
-+  ] ++ stdenv.lib.optional hostPlatform.isLinux
-+      # TODO(@Ericson2314): make this conditional on whether host platform is NixOS
-       "--with-separate-debug-dir=/run/current-system/sw/lib/debug"
--    ]
--    ++ optional (target != null) "--target=${target.config}"
--    ++ optional multitarget "--enable-targets=all"
--    ++ optional (elem stdenv.system platforms.cygwin) "--without-python";
--
--  crossAttrs = {
--    # Do not add --with-python here to avoid cross building it.
--    configureFlags = with stdenv.lib;
--      [ "--with-gmp=${gmp.crossDrv}" "--with-mpfr=${mpfr.crossDrv}" "--with-system-readline"
--        "--with-system-zlib" "--with-expat" "--with-libexpat-prefix=${expat.crossDrv}" "--without-python"
--      ]
--      ++ optional (target != null) "--target=${target.config}"
--      ++ optional multitarget "--enable-targets=all";
--  };
-+    ++ stdenv.lib.optional (!pythonSupport) "--without-python"
-+    # TODO(@Ericson2314): This should be done in stdenv, not per-package
-+    ++ stdenv.lib.optional (targetPlatform != hostPlatform) "--target=${target.config}"
-+    ++ stdenv.lib.optional multitarget "--enable-targets=all";
- 
-   postInstall =
-     '' # Remove Info files already provided by Binutils and other packages.
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a74fd79d6e74..173d63553cea 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7076,10 +7076,6 @@ with pkgs;
- 
-   gdbGuile = lowPrio (gdb.override { inherit guile; });
- 
--  gdbCross = lowPrio (callPackage ../development/tools/misc/gdb {
--    target = if targetPlatform != buildPlatform then targetPlatform else null;
--  });
--
-   gdb-multitarget = lowPrio (gdb.override { multitarget = true; });
- 
-   valgrind = callPackage ../development/tools/analysis/valgrind {
-diff --git a/pkgs/top-level/release-cross.nix b/pkgs/top-level/release-cross.nix
-index 1e764ef00727..b4da273cac99 100644
---- a/pkgs/top-level/release-cross.nix
-+++ b/pkgs/top-level/release-cross.nix
-@@ -24,7 +24,7 @@ let
-   };
- 
-   linuxCommon = lib.recursiveUpdate gnuCommon {
--    buildPackages.gdbCross = nativePlatforms;
-+    buildPackages.gdb = nativePlatforms;
- 
-     bison = nativePlatforms;
-     busybox = nativePlatforms;
+ stdenv.mkDerivation {
+   inherit (s) name version;
