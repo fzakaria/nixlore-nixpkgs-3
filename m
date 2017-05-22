@@ -1,15 +1,16 @@
-From: "AveryLychee" <AveryLychee@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnat compiler results in error when run
-Date: Mon, 22 May 2017 10:20:39 +0000
-Message-ID: <25986.closed.1495448439@nixpkgs.nixlore.dev>
-In-Reply-To: <25986@nixpkgs.nixlore.dev>
-References: <25986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
+Date: Mon, 22 May 2017 10:25:17 +0000
+Message-ID: <25985.c303061135@nixpkgs.nixlore.dev>
+In-Reply-To: <25985@nixpkgs.nixlore.dev>
+References: <25985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25986
-X-GitHub-Login: AveryLychee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-303061135
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ohh, but it is possible to use `sys.path_hooks` with `sitecustomize.py`... 
+https://mail.python.org/pipermail/python-list/2016-June/710183.html
