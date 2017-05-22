@@ -1,30 +1,53 @@
-From: "Graham Christensen" <graham@grahamc.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] nixos/ldap: remove tls_checkpeer no when using TLS
-Date: Mon, 22 May 2017 18:54:43 +0000
-Message-ID: <25999.patch.2b2a6f20701c@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] strongswan: build xauth-pam module
+Date: Mon, 22 May 2017 18:54:44 +0000
+Message-ID: <25999.patch.d59dc7114851@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/2b2a6f20701c4740526a8976f3ac60fc6be797e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/d59dc71148515d081079d03a34aa9fe768afcf39
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/ldap.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/tools/networking/strongswan/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
-index da875d6e4821..710dfdd01af5 100644
---- a/nixos/modules/config/ldap.nix
-+++ b/nixos/modules/config/ldap.nix
-@@ -19,7 +19,6 @@ let
-       bind_policy ${config.users.ldap.bind.policy}
-       ${optionalString config.users.ldap.useTLS ''
-         ssl start_tls
--        tls_checkpeer no
-       ''}
-       ${optionalString (config.users.ldap.bind.distinguishedName != "") ''
-         binddn ${config.users.ldap.bind.distinguishedName}
+diff --git a/pkgs/tools/networking/strongswan/default.nix b/pkgs/tools/networking/strongswan/default.nix
+index 2225df308ac1..076126bea7e7 100644
+--- a/pkgs/tools/networking/strongswan/default.nix
++++ b/pkgs/tools/networking/strongswan/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, gmp, pkgconfig, python, autoreconfHook
+ , curl, trousers, sqlite, iptables, libxml2, openresolv
+-, ldns, unbound, pcsclite, openssl, systemd
++, ldns, unbound, pcsclite, openssl, systemd, pam
+ , enableTNC ? false }:
+ 
+ stdenv.mkDerivation rec {
+@@ -14,9 +14,11 @@ stdenv.mkDerivation rec {
+ 
+   dontPatchELF = true;
+ 
++  nativeBuildInputs = [ pkgconfig autoreconfHook ];
+   buildInputs =
+-    [ gmp pkgconfig python autoreconfHook iptables ldns unbound openssl pcsclite systemd.dev ]
+-    ++ stdenv.lib.optionals enableTNC [ curl trousers sqlite libxml2 ];
++    [ gmp python iptables ldns unbound openssl pcsclite ]
++    ++ stdenv.lib.optionals enableTNC [ curl trousers sqlite libxml2 ]
++    ++ stdenv.lib.optionals stdenv.isLinux [ systemd.dev pam ];
+ 
+   patches = [
+     ./ext_auth-path.patch
+@@ -48,7 +50,7 @@ stdenv.mkDerivation rec {
+       "--enable-eap-mschapv2" "--enable-xauth-eap" "--enable-ext-auth"
+       "--enable-forecast" "--enable-connmark" "--enable-acert"
+       "--enable-pkcs11" "--enable-eap-sim-pcsc" "--enable-dnscert" "--enable-unbound"
+-      "--enable-af-alg" ]
++      "--enable-af-alg" "--enable-xauth-pam" ]
+     ++ stdenv.lib.optional stdenv.isx86_64 [ "--enable-aesni" "--enable-rdrand" ]
+     ++ stdenv.lib.optional (stdenv.system == "i686-linux") "--enable-padlock"
+     ++ stdenv.lib.optionals enableTNC [
