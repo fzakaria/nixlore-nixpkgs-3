@@ -1,15 +1,29 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cleanup PostgreSQL for state version 17.09
-Date: Mon, 22 May 2017 13:25:17 +0000
-Message-ID: <25753.c303099097@nixpkgs.nixlore.dev>
-In-Reply-To: <25753@nixpkgs.nixlore.dev>
-References: <25753@nixpkgs.nixlore.dev>
+Subject: Re: fish: environment.shellAliases are not available in non-login shell
+Date: Mon, 22 May 2017 13:30:48 +0000
+Message-ID: <25800.c303100477@nixpkgs.nixlore.dev>
+In-Reply-To: <25800@nixpkgs.nixlore.dev>
+References: <25800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753#issuecomment-303099097
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25800#issuecomment-303100477
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me.
+Thanks!
+
+On Sun, May 21, 2017, 11:11 PM Jörg Thalheim <notifications@github.com>
+wrote:
+
+> Closed #25800 <https://github.com/NixOS/nixpkgs/issues/25800>.
+>
+> —
+> You are receiving this because you commented.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/25800#event-1091208654>, or mute
+> the thread
+> <https://github.com/notifications/unsubscribe-auth/ADCJbp8elSK3rvsFk5DUricwH61CTv2qks5r8SclgaJpZM4NbGdY>
+> .
+>
