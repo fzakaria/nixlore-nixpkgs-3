@@ -1,43 +1,59 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "Ross MacLeod" <rmm-github@z.odi.ac>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/39] libpmc: Fix for cross by disabling check
-Date: Mon, 22 May 2017 23:33:38 +0000
-Message-ID: <26007.patch.54089620f5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/39] findutils: modernize and fix cross
+Date: Mon, 22 May 2017 23:33:39 +0000
+Message-ID: <26007.patch.d710c2d9430f@nixpkgs.nixlore.dev>
 In-Reply-To: <26007@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/54089620f5ef77f7c1ed3b5db497986423f0d0f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/d710c2d9430f0ebc3f743c4ca5c6e3e5718c149e
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check phase is now only disabled *by default* for cross, but this
-package was forcing it unconditionally.
 ---
- pkgs/development/libraries/libmpc/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/tools/misc/findutils/default.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/libmpc/default.nix b/pkgs/development/libraries/libmpc/default.nix
-index 0d3c9c0997c1..1bad236e0447 100644
---- a/pkgs/development/libraries/libmpc/default.nix
-+++ b/pkgs/development/libraries/libmpc/default.nix
-@@ -1,4 +1,8 @@
--{ fetchurl, stdenv, gmp, mpfr }:
+diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
+index 53d75485d5ca..06a140fed502 100644
+--- a/pkgs/tools/misc/findutils/default.nix
++++ b/pkgs/tools/misc/findutils/default.nix
+@@ -1,4 +1,9 @@
+-{ stdenv, fetchurl, coreutils }:
 +{ stdenv, fetchurl
-+, gmp, mpfr
++, coreutils
 +, buildPlatform, hostPlatform
 +}:
 +
- let
-   version = "1.0.3";
- in
-@@ -14,7 +18,7 @@ stdenv.mkDerivation rec {
++let inherit (stdenv.lib) optionals; in
  
-   CFLAGS = "-I${gmp.dev}/include";
+ stdenv.mkDerivation rec {
+   name = "findutils-4.6.0";
+@@ -10,20 +15,18 @@ stdenv.mkDerivation rec {
  
--  doCheck = true;
-+  doCheck = hostPlatform == buildPlatform;
+   patches = [ ./memory-leak.patch ./no-install-statedir.patch ];
  
-   # FIXME needs gcc 4.9 in bootstrap tools
-   hardeningDisable = [ "stackprotector" ];
+-  buildInputs = [ coreutils ]; # bin/updatedb script needs to call sort
++  buildInputs = optionals (hostPlatform == buildPlatform) [ coreutils ]; # bin/updatedb script needs to call sort
+ 
+   # Since glibc-2.25 the i686 tests hang reliably right after test-sleep.
+-  doCheck = !stdenv.isDarwin && (stdenv.system != "i686-linux");
++  doCheck
++    =  !hostPlatform.isDarwin
++    && !(hostPlatform.libc == "glibc" && hostPlatform.isi686)
++    && hostPlatform == buildPlatform;
+ 
+   outputs = [ "out" "info" ];
+ 
+   configureFlags = [ "--localstatedir=/var/cache" ];
+ 
+-  crossAttrs = {
+-    # Fix the 'buildInputs = [ coreutils ]' above - that adds the cross coreutils to PATH :(
+-    propagatedBuildInputs = [ ];
+-  };
+-
+   enableParallelBuilding = true;
+ 
+   meta = {
