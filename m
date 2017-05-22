@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: silent microphone
-Date: Mon, 22 May 2017 15:15:41 +0000
-Message-ID: <25993.c303130599@nixpkgs.nixlore.dev>
-In-Reply-To: <25993@nixpkgs.nixlore.dev>
-References: <25993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libopus: 1.1.3 -> 1.1.4
+Date: Mon, 22 May 2017 15:19:10 +0000
+Message-ID: <25973.c303131569@nixpkgs.nixlore.dev>
+In-Reply-To: <25973@nixpkgs.nixlore.dev>
+References: <25973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-303130599
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25973#issuecomment-303131569
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, there is sometimes a magic invocation with `amixer sset [name] cap`
+Tested and successfully built some packages depending on libopus. Thanks!
