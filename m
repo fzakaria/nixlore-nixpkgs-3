@@ -1,36 +1,16 @@
-From: "lambdax-x" <lambdax-x@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: silent microphone
-Date: Mon, 22 May 2017 14:07:30 +0000
-Message-ID: <25993@nixpkgs.nixlore.dev>
+Subject: Re: unable to run Sway: "failed to load driver"
+Date: Mon, 22 May 2017 14:28:55 +0000
+Message-ID: <25871.c303116596@nixpkgs.nixlore.dev>
+In-Reply-To: <25871@nixpkgs.nixlore.dev>
+References: <25871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993
-X-GitHub-Login: lambdax-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25871#issuecomment-303116596
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-I am using pulseaudio, audio output works but input doesn't.
-Microphones are detected (running as shown by `pacmd list-source`), source selected, channels aren't muted, volume up.
-I don't really know how to check if it comes from pulseaudio or not actually and don't know what kind of information I should provide here.
-
-### Steps to reproduce
-
-```nix
-hardware.pulseaudio = {                                                        
-  enable = true;
-  support32Bit = true;
-};
-```
-
-## Technical details
-
-* System: 17.03.1188.9fd6417e27 (Gorilla)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "17.03.1188.9fd6417e27"
-* Sandboxing enabled: build-use-sandbox = false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/25993
+Thank you :) setting `hardware.opengl.enable = true;` did the trick.
+(internal means it doesn't appear here: http://nixos.org/nixos/options.html ?)
