@@ -1,29 +1,35 @@
 From: "ajarara" <ajarara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add piwik package and service
-Date: Sun, 21 May 2017 18:44:18 +0000
-Message-ID: <25266.c302954872@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2017 03:09:27 +0000
+Message-ID: <25266.c302988959@nixpkgs.nixlore.dev>
 In-Reply-To: <25266@nixpkgs.nixlore.dev>
 References: <25266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25266#issuecomment-302954872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25266#issuecomment-302988959
 X-GitHub-Login: ajarara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@florianjacob 
+Addendum:
 
-Piwik is now up and running on my domain 👍 
+I nuked my external host and restored from a snapshot to test setting up mysql via nixos module. It went well (with one oddity noted below).
+``` nix
+  services.mysql = {
+    enable = true;
+    dataDir = "/var/db/mysql";
+    package = pkgs.mysql55;  # make sure not to use mysql 5.7, see below for issue explaining why
+    initialScript = pkgs.writeText "piwik-sql-init" ''
+      CREATE USER 'piwikuser'@'localhost' IDENTIFIED BY '${builtins.readFile ./secrets/piwikCreds}';
+      GRANT ALL PRIVILEGES ON analytics . * TO 'piwikuser'@'localhost';
+    '';
+  };
+```
+No need to muck about doing it manually.
 
-A couple of notes on an otherwise flawless installation:
+See #24400 for why I don't use pkgs.mysql57.
 
-It seems like it's possible to use something like an alternate port instead of a subdomain when using something like nginx, as using a subdomain makes it necessary to update DNS config. This isn't bad at all (especially when the roundtrip is made either way), just something extra to note. 
+The strange exception was that I had [this same issue](https://github.com/NixOS/nixpkgs/issues/15580) when building from the piwik-package branch this time around (but not before). xsltproc would run oom while parsing nixos-manpages. Not sure what is going on here.
 
-At first I thought why not just use [vhost-options.nix](https://github.com/NixOS/nixpkgs/blob/release-17.03/nixos/modules/services/web-servers/nginx/vhost-options.nix) as a submodule definition to allow for other mechanisms to access piwik, but implementing something like this generally looks like a lot of pain. Perhaps it's possible to merge a submodule obtained from cfg and merge it with the [relevant lines here](https://github.com/NixOS/nixpkgs/compare/master...florianjacob:piwik-package#diff-f8c1b8b576a6940611cf0574b73b4c0dR151). I'm not even sure this is a good idea, but it came to mind.
-
-As it is now, though, a subdomain is perfectly fine.
-
-~~I used mysqladmin to create the database and user as referenced in the docstring for the piwik enable option, but the nixos module for mysql does provides an interface for initial database config. I'll test this in the next couple of hours (not experienced at all with mysql) but I figured I'd give you an update anyway.~~ (See below for addendum)
-
-Two thumbs up!  🎉
+Edit: The xsltproc leak occured with or without the initialScript configuration.
