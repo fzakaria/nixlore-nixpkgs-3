@@ -1,22 +1,27 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gitlab runner update
-Date: Mon, 22 May 2017 22:13:41 +0000
-Message-ID: <26003.rc117857677@nixpkgs.nixlore.dev>
-In-Reply-To: <26003.rc117853914@nixpkgs.nixlore.dev>
-References: <26003@nixpkgs.nixlore.dev> <26003.rc117853914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsd: 4.1.15 -> 4.1.16
+Date: Mon, 22 May 2017 22:16:25 +0000
+Message-ID: <26002.rc117858102@nixpkgs.nixlore.dev>
+In-Reply-To: <26002.patch.e1d4e27ee957@nixpkgs.nixlore.dev>
+References: <26002@nixpkgs.nixlore.dev> <26002.patch.e1d4e27ee957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26003#discussion_r117857677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26002#discussion_r117858102
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-> @@ -32,6 +32,8 @@ buildGoPackage rec {
->      sha256 = "0n8hcj2b1pb95x4bd7fb9ri43vgc4h2dj2v3iiziw2imqjyphfx4";
->    };
+> diff --git a/pkgs/servers/dns/nsd/default.nix b/pkgs/servers/dns/nsd/default.nix
+> @@ -13,14 +13,19 @@
+> [...]
 >  
-> +  patches = [ ./v1-fix-shell-path.patch ];
+> -  buildInputs = [ libevent openssl ];
+> +  patchPhase = ''
+> +    substituteInPlace nsd-control-setup.sh.in --replace openssl ${openssl}/bin/openssl
+> +    '';
+> +
+> +  buildInputs = [ libevent ];
+> +  propagatedBuildInputs = [ openssl ];
 
-My problem with that dirty patch is that it breaks gitlab-runner from nixpkgs for non-NixOS environments. I'm trying to convince some colleagues who are proficient in go to implement shell path lookup through the PATH environment variable. So we hopefully get a proper fix upstream soon. :)
+If you're already replacing the openssl path in the shell script calling it, putting it in `propagatedBuildInputs` is not necessary except there are more scripts/tools depending on openssl being present.
