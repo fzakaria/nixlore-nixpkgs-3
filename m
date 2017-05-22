@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] znapzend service: Added options for logging and nodestroy
-Date: Mon, 22 May 2017 20:49:33 +0000
-Message-ID: <25960.c303216127@nixpkgs.nixlore.dev>
-In-Reply-To: <25960@nixpkgs.nixlore.dev>
-References: <25960@nixpkgs.nixlore.dev>
+Subject: Re: silent microphone
+Date: Mon, 22 May 2017 20:53:19 +0000
+Message-ID: <25993.c303217067@nixpkgs.nixlore.dev>
+In-Reply-To: <25993@nixpkgs.nixlore.dev>
+References: <25993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25960#issuecomment-303216127
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-303217067
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+`cswitch` + similarity to the layout of my card where I had a lot of headbanging with that.
+
+Hm. Are there any hardware buttons that could be capture-related? Also, do you have a combined jack with headphones without microphone inserted? Also, what `amixer contents` say, it is more detailed than `amixer`…
