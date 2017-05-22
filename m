@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
+Subject: [PATCH 002/100] Merge pull request #26214 from zimbatm/google-compute-image
 Date: Mon, 22 May 2017 18:54:01 +0000
-Message-ID: <25999.c303188707@nixpkgs.nixlore.dev>
+Message-ID: <25999.patch.14f53e5251b2@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999#issuecomment-303188707
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/14f53e5251b2cd91b69dcca2fbb11324b236e383
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gentoofreak, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @abbradar and @wkennington to be potential reviewers.
+[nixlore: commit 14f53e5251b2cd91b69dcca2fbb11324b236e383 is a merge and has no patch of its own.]
