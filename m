@@ -1,17 +1,15 @@
-From: "andrewrk" <andrewrk@users.noreply.github.com>
+From: "Fabioamd87" <Fabioamd87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkDerivation without an "out" output not possible
-Date: Wed, 10 May 2017 20:16:26 +0000
-Message-ID: <16182.c300599845@nixpkgs.nixlore.dev>
-In-Reply-To: <16182@nixpkgs.nixlore.dev>
-References: <16182@nixpkgs.nixlore.dev>
+Subject: Re: WARNING **: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Date: Mon, 22 May 2017 11:00:29 +0000
+Message-ID: <16327.c303068424@nixpkgs.nixlore.dev>
+In-Reply-To: <16327@nixpkgs.nixlore.dev>
+References: <16327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16182#issuecomment-300599845
-X-GitHub-Login: andrewrk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16327#issuecomment-303068424
+X-GitHub-Login: Fabioamd87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You can see the type groups and how to override them in
-
-this link is broken now. can you put the content here?
+I solve this in ubuntu by installing 'at-spi2-core' package
