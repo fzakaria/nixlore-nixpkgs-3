@@ -1,20 +1,23 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] grib-api: Provide python bindings
-Date: Mon, 22 May 2017 15:13:15 +0000
-Message-ID: <25990.c303129921@nixpkgs.nixlore.dev>
-In-Reply-To: <25990@nixpkgs.nixlore.dev>
-References: <25990@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2017 15:13:33 +0000
+Message-ID: <25990.rc117771153@nixpkgs.nixlore.dev>
+In-Reply-To: <25990.patch.2ff56a1b8fbe@nixpkgs.nixlore.dev>
+References: <25990@nixpkgs.nixlore.dev> <25990.patch.2ff56a1b8fbe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25990#issuecomment-303129921
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25990#discussion_r117771153
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: I tried to split the output, but now when I try to run:
-```
-export NIX_PATH=nixpkgs=<PATH_TO_NIXPKGS_CLONE>
-nix-shell -p pythonPackages.grib-api python --run "python -c 'import gribapi'"
-```
-I get an import error for `numpy`, which should be a `propagatedBuildInput`. How do I deal with that?
+> diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
+> @@ -43,6 +47,11 @@ stdenv.mkDerivation rec{
+>      ctest -R "t_definitions|t_calendar|t_unit_tests" -VV
+>    '';
+>  
+> +  postFixup = stdenv.lib.optionalString enablePython ''
+> +    moveToOutput lib/${pythonPackages.python.libPrefix} "$py"
+
+I think you can use `moveToOutput ${python.sitePackages} "$py"`
