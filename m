@@ -1,17 +1,25 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python says it cannot find SetupTools
-Date: Mon, 22 May 2017 10:34:06 +0000
-Message-ID: <25984.c303063017@nixpkgs.nixlore.dev>
-In-Reply-To: <25984@nixpkgs.nixlore.dev>
-References: <25984@nixpkgs.nixlore.dev>
+Subject: Manual recommends insecure configuration
+Date: Mon, 22 May 2017 10:35:22 +0000
+Message-ID: <25987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25984#issuecomment-303063017
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25987
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh: Do you think it would be worth a try to have Python pick up libraries from $NIX_PROFILES? I think the current Python behaviour is highly un-intuitive. When something _is_ installable, either with systemPackages or nix-env, it's weird that it doesn't work. It trips people up.
+https://nixos.org/nixpkgs/manual/#sec-steam-play recommends setting
 
-I think the only people this could possible hurt is advanced users who mix wildly different python modules in their profiles _and_ forget to set/unset $NIX_PROFILES or create a special wrapper that purges impure environment variables for these special development environments. For ordinary use this should be fine. But we will never know unless we try.
+```
+services.udev.extraRules = ''
+    SUBSYSTEM=="usb", ATTRS{idVendor}=="28de", MODE="0666"
+    KERNEL=="uinput", MODE="0660", GROUP="users", OPTIONS+="static_node=uinput"
+  '';
+```
+
+in order to use the steam controller. This is a bad idea, as it allows all users to inject arbitrary events, which could be used for privilege escalation.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/25987
