@@ -1,33 +1,33 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes-helm: Enable bash and zsh completion
-Date: Mon, 22 May 2017 23:16:17 +0000
-Message-ID: <26006.patch.70f8f7ec0ace@nixpkgs.nixlore.dev>
-In-Reply-To: <26006@nixpkgs.nixlore.dev>
-References: <26006@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/39] Get rid of gcc-cross-wrapper
+Date: Mon, 22 May 2017 23:33:05 +0000
+Message-ID: <26007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26006/commits/70f8f7ec0ace673eed87cc79c26882e29c75c687
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helm/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
-index 8268b3baa981..19b6c030f2e1 100644
---- a/pkgs/applications/networking/cluster/helm/default.nix
-+++ b/pkgs/applications/networking/cluster/helm/default.nix
-@@ -34,6 +34,10 @@ stdenv.mkDerivation {
-     tar -xvzf $src
-     cp ${arch}/helm $out/bin/${pname}
-     chmod +x $out/bin/${pname}
-+    mkdir -p $out/share/bash-completion/completions
-+    mkdir -p $out/share/zsh/site-functions
-+    $out/bin/helm completion bash > $out/share/bash-completion/completions/helm
-+    $out/bin/helm completion zsh > $out/share/zsh/site-functions/_helm
-   '';
- 
-   meta = with stdenv.lib; {
+We want to get rid of the old gcc-cross-wrapper cause it is old, jank, and redundant. Also, it won't generalize to non-gcc for e.g cross compiling on Darwin. This PR just worries about linux, but ensuring no regressions there is work enough. Darwin support will be a done in a follow-up PR (probably repurposed #25047).
+
+This looks stupendously big, but only the first few commits (already split for easier reviewing) actually change infrastructure. The rest are rote fix-ups to get tests to pass that do not need to be reviewed so closely.
+
+###### Things done
+
+http://hydra.nixos.org/jobset/nixpkgs/ericson2314-cross-scratch 2/3 of the PR is cleaning up derivations so those tests don't regress!
+
+No native hashes should be changed by this commit
+
+---
+
+Huge shout-out to @Dridus for helping author this massive changeset!
+
+CC @matthewbauer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26007
+base-commit: f571ad45955c21ac5b44820231d4c07867ac3564
