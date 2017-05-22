@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unable to run Sway: "failed to load driver"
-Date: Mon, 22 May 2017 14:28:55 +0000
-Message-ID: <25871.closed.1495463335@nixpkgs.nixlore.dev>
-In-Reply-To: <25871@nixpkgs.nixlore.dev>
-References: <25871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grib-api: Provide python bindings
+Date: Mon, 22 May 2017 14:29:07 +0000
+Message-ID: <25990.c303116665@nixpkgs.nixlore.dev>
+In-Reply-To: <25990@nixpkgs.nixlore.dev>
+References: <25990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25871
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25990#issuecomment-303116665
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Could you move the outputs to a "py" output? See e.g. libxml2.
