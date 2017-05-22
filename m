@@ -1,15 +1,23 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grib-api: Provide python bindings
-Date: Mon, 22 May 2017 14:42:16 +0000
-Message-ID: <25990.c303120510@nixpkgs.nixlore.dev>
-In-Reply-To: <25990@nixpkgs.nixlore.dev>
-References: <25990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eccodes: Provide python bindings
+Date: Mon, 22 May 2017 14:44:03 +0000
+Message-ID: <25992.rc117762784@nixpkgs.nixlore.dev>
+In-Reply-To: <25992.rc117759001@nixpkgs.nixlore.dev>
+References: <25992@nixpkgs.nixlore.dev> <25992.rc117759001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25990#issuecomment-303120510
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25992#discussion_r117762784
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, by default we would build with bindings, however, the main output would not contain them. Instead, they're in the package.py derivation/output.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6379,6 +6379,14 @@ in {
+>      };
+>    };
+>  
+> +  eccodes = if (isPy27) then
+> +      (pkgs.eccodes.overrideDerivation (oldattrs: {
+
+Done.
