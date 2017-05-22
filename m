@@ -1,32 +1,47 @@
-From: "Justin Wood" <justin.k.wood@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] elixir: 1.5.0-rc.1 -> 1.5.0-rc.2
-Date: Mon, 22 May 2017 18:54:54 +0000
-Message-ID: <25999.patch.b61f0fe40b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] clion: 2017.1.3 -> 2017.2
+Date: Mon, 22 May 2017 18:54:55 +0000
+Message-ID: <25999.patch.563847275649@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/b61f0fe40b7b79222e06a71911793f9f6b3bacae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/563847275649c868c71d8df9103cc00b249fa422
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/elixir/1.5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/jetbrains/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/elixir/1.5.nix b/pkgs/development/interpreters/elixir/1.5.nix
-index add21c15a2d6..0c3c0304a9b4 100644
---- a/pkgs/development/interpreters/elixir/1.5.nix
-+++ b/pkgs/development/interpreters/elixir/1.5.nix
-@@ -1,7 +1,7 @@
- { mkDerivation }:
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 87895fc51136..28a75befba80 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -50,6 +50,9 @@ let
  
- mkDerivation rec {
--  version = "1.5.0-rc.1";
--  sha256 = "1aqbhyzwjqg57f99kwqzxkk4gjaqgwb7nmgpgdp7psa0ly742i9q";
-+  version = "1.5.0-rc.2";
-+  sha256 = "0wfxsfz1qbb6iapg8j1qskva6j4mccxqvv79xbz08fzzb6n1wvxa";
-   minimumOTPVersion = "18";
- }
+           patchelf --set-interpreter $interp bin/gdb/bin/gdb
+           patchelf --set-interpreter $interp bin/gdb/bin/gdbserver
++          patchelf --set-interpreter $interp \
++            --set-rpath "${lib.makeLibraryPath [ stdenv.cc.cc.lib zlib ]}:$lldbLibPath" \
++            bin/clang/clang-tidy
+         )
+       '';
+     });
+@@ -213,12 +216,12 @@ in
+ 
+   clion = buildClion rec {
+     name = "clion-${version}";
+-    version = "2017.1.3";
++    version = "2017.2"; /* updated by script */
+     description  = "C/C++ IDE. New. Intelligent. Cross-platform";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/cpp/CLion-${version}.tar.gz";
+-      sha256 = "045pkbbf4ypk9qkhldz08i7hbc6vaq68a8v9axnpndnvcrf0vf7g";
++      sha256 = "de7f47ec959be9653aa4d2028fb27f8327800d8370daa0ab2d1093f3469f4b49"; /* updated by script */
+     };
+     wmClass = "jetbrains-clion";
+     update-channel = "CLion_Release"; # channel's id as in http://www.jetbrains.com/updates/updates.xml
