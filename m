@@ -1,37 +1,37 @@
-From: "drdaeman" <drdaeman@users.noreply.github.com>
+From: "Aleksey Zhukov" <drdaeman@drdaeman.pp.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pycharm: 2017.1 -> 2017.1.2 -> 2017.1.3 [release 17.03]
-Date: Mon, 22 May 2017 17:26:19 +0000
-Message-ID: <25996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pycharm-community: 2017.1 -> 2017.1.2
+Date: Mon, 22 May 2017 17:26:20 +0000
+Message-ID: <25996.patch.8b3f0acfc9bf@nixpkgs.nixlore.dev>
+In-Reply-To: <25996@nixpkgs.nixlore.dev>
+References: <25996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25996/commits/8b3f0acfc9bf1d123d5147f993c78c2554e5daa2
 X-GitHub-Login: drdaeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This is the same as https://github.com/NixOS/nixpkgs/pull/25673, but done against the `release-17.03` branch instead of `master`, as things were moved around on `master` (`idea` was renamed to `jetbrains`)
-
-Please merge, as otherwise `pycharm-professional` isn't available for 17.03 (version 2017.1 tarball was removed by vendor).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/idea/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/25996
-base-commit: 4d07c0346261b59588f256e8e55a7a8bef584052
+diff --git a/pkgs/applications/editors/idea/default.nix b/pkgs/applications/editors/idea/default.nix
+index 23e0b76e7938..9d746cf3e17a 100644
+--- a/pkgs/applications/editors/idea/default.nix
++++ b/pkgs/applications/editors/idea/default.nix
+@@ -256,12 +256,12 @@ in
+ 
+   pycharm-community = buildPycharm rec {
+     name = "pycharm-community-${version}";
+-    version = "2017.1";
++    version = "2017.1.2";
+     description = "PyCharm Community Edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/python/${name}.tar.gz";
+-      sha256 = "14p6f15n0927awgpsdsdqgmdfbbwkykrw5xggz5hnfl7d05i4sb6";
++      sha256 = "03c352lj6vnc7cs5ch8p12i4f95qadnibzbrxmxv5xqglpdrp7g9";
+     };
+     wmClass = "jetbrains-pycharm-ce";
+   };
