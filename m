@@ -1,22 +1,29 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: django project error
-Date: Fri, 12 May 2017 07:58:27 +0000
-Message-ID: <3134.c301010353@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2017 19:01:07 +0000
+Message-ID: <3134.c303190423@nixpkgs.nixlore.dev>
 In-Reply-To: <3134@nixpkgs.nixlore.dev>
 References: <3134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3134#issuecomment-301010353
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/3134#issuecomment-303190423
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This problem seem to have reappeared, starter templates are wrapped again:
+Yes - I just noticed this too because I'm working on enabling the tests for the django packages and interestingly enough the tests catch this. Has the behaviour of `buildPythonPackage` changed recently? It appears to perform the wrapping before `postFixup` gets a chance to run at all (leaving `postFixup` to wrap the already-wrapped scripts again :))
 
 ```
-$ cat $(nix-build -A python3Packages.django)/lib/python3.5/site-packages/django/conf/project_template/manage.py-tpl
-#! /nix/store/wsz11sx18n85if6gp50m870rypgavwpd-bash-4.4-p12/bin/bash -e
-export PATH=/nix/store/ngfvnb22lh72z8prslmfdd2aiis5z08p-python3-3.5.3/bin:/nix/store/78p57dqgrlhhw66a7gxr1g353sy1r5ym-python3.5-Django-1.11.1/bin:/nix/store/lgp0b40bjmqwrndr6f6s2h8lr77w6y1d-python3.5-setuptools-30.2.0/bin${PATH:+:}$PATH
-exec -a "$0" "/nix/store/78p57dqgrlhhw66a7gxr1g353sy1r5ym-python3.5-Django-1.11.1/lib/python3.5/site-packages/django/conf/project_template/.manage.py-tpl-wrapped"  "${extraFlagsArray[@]}" "$@"
+...
+wrapping `/nix/store/h3isn4my3kf9q4hxw5h93n4irl3z3qdc-python2.7-Django-1.11.1/lib/python2.7/site-packages/django/bin/django-admin.py'...
+wrapping `/nix/store/h3isn4my3kf9q4hxw5h93n4irl3z3qdc-python2.7-Django-1.11.1/lib/python2.7/site-packages/django/conf/project_template/manage.py-tpl'...
+wrapping `/nix/store/h3isn4my3kf9q4hxw5h93n4irl3z3qdc-python2.7-Django-1.11.1/bin/django-admin'...
+wrapping `/nix/store/h3isn4my3kf9q4hxw5h93n4irl3z3qdc-python2.7-Django-1.11.1/bin/django-admin.py'...
+!!! postFixup begins here !!!
+wrapping `/nix/store/h3isn4my3kf9q4hxw5h93n4irl3z3qdc-python2.7-Django-1.11.1/bin/.django-admin-wrapped'...
+wrapping `/nix/store/h3isn4my3kf9q4hxw5h93n4irl3z3qdc-python2.7-Django-1.11.1/bin/.django-admin.py-wrapped'...
+!!! postFixup ends here !!!
 ```
+
+Anyway, I'll investigate a bit and hopefully if I get the django tests going that should prevent this from regressing again.
