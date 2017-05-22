@@ -1,23 +1,15 @@
-From: "lambdax-x" <lambdax-x@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: silent microphone
-Date: Mon, 22 May 2017 19:34:39 +0000
-Message-ID: <25993.c303198312@nixpkgs.nixlore.dev>
-In-Reply-To: <25993@nixpkgs.nixlore.dev>
-References: <25993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add `*Platform.is*` predicates and alias `stdenv.is*` to `hostPlatform`'s
+Date: Mon, 22 May 2017 19:39:36 +0000
+Message-ID: <25976.c303199425@nixpkgs.nixlore.dev>
+In-Reply-To: <25976@nixpkgs.nixlore.dev>
+References: <25976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-303198312
-X-GitHub-Login: lambdax-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25976#issuecomment-303199425
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think I need to:
-```bash
-Simple mixer control 'Capture',0
-  Capabilities: cvolume cswitch
-  Capture channels: Front Left - Front Right
-  Limits: Capture 0 - 80
-  Front Left: Capture 80 [100%] [6.00dB] [on]   # <-- is on
-  Front Right: Capture 80 [100%] [6.00dB] [on]  # <-- also
-```
+@Ericson2314 Is there a good writeup on the ```host```/```build```/```target``` split? Is this a Nixpkgs specific construct or is it something for cross compilation in general? The main issue for me is what is the actual difference between ```host``` and ```build```? ```target``` seems pretty self explanatory I think.
