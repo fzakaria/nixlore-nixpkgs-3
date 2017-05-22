@@ -1,15 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] Merge pull request #27352 from adisbladis/vulnix-py36
-Date: Mon, 22 May 2017 18:54:10 +0000
-Message-ID: <25999.patch.ebc712f2b1a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] idea-community: 2017.1.5 -> 2017.2
+Date: Mon, 22 May 2017 18:54:11 +0000
+Message-ID: <25999.patch.22644615e382@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/ebc712f2b1a3a573af4411d7c1e56a745f249fc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/22644615e3820ed015fa49d78d6299525680e289
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ebc712f2b1a3a573af4411d7c1e56a745f249fc1 is a merge and has no patch of its own.]
+---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 9bd002137c49..87895fc51136 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -265,12 +265,12 @@ in
+ 
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "2017.1.5"; /* updated by script */
++    version = "2017.2";
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "830c662c517e8d0131dc2df150d6f75adb3d8becaf9de96393730b0f4ae6ccf0"; /* updated by script */
++      sha256 = "0z5abj41f5l9ilznr34lm4fsivrl2yjdxb2kdcis5abij6zl0g3f";
+     };
+     wmClass = "jetbrains-idea-ce";
+     update-channel = "IDEA_Release";
