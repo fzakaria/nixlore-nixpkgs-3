@@ -1,23 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
-Date: Mon, 22 May 2017 10:13:44 +0000
-Message-ID: <25985.c303058751@nixpkgs.nixlore.dev>
-In-Reply-To: <25985@nixpkgs.nixlore.dev>
-References: <25985@nixpkgs.nixlore.dev>
+Subject: Re: Python says it cannot find SetupTools
+Date: Mon, 22 May 2017 10:15:18 +0000
+Message-ID: <25984.c303059099@nixpkgs.nixlore.dev>
+In-Reply-To: <25984@nixpkgs.nixlore.dev>
+References: <25984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-303058751
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25984#issuecomment-303059099
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the usecase? I'm afraid if this would lead to #17749.
+Within configuration.nix
 
-In the PR you referred to you initially proposed using `set PYTHONPATH`. I was against that since that would remove the possibility to use `PYTHONPATH` as a user, it would have broken importing modules with `ipython` and `nix-shell`, and it would have broken the `checkPhase`. If we, instead, use `NIX_PYTHONPATH` in Nixpkgs, then users can still use `PYTHONPATH`.
+environment.systemPackages = with pkgs; [
+  python3Full
+  python35Packages.pip
+  python35Packages.setuptools
+]
 
-> How about extending it to NIX_PYTHON${MAJOR}${MINOR}PATH?
+nixos-rebuild switch
 
-I've thought of that before, but I don't think it is much of an improvement. It works, as long as we assume that all `site-packages` of a certain Python interpreter version should also be used together. This may not be the case. Consider e.g. if we were still using `--prefix PYTHONPATH`. In this case that could be `NIX_PYTHONPATH35PATH`. Now, we have a Python 3.5 application calling another Python 3.5 application, but both use different versions of the same library. Having versioned `PYTHONPATH` wouldn't solve this issue. 
+Stable branch 17.03
 
-Instead, I would like to add `providesPythonModules = pythonDerivation;` Nix attribute to derivations that provide Python modules for that specific Python derivation. We could then use Nix to create a `PYTHONPATH` instead of our current `setupHook` (although we likely would still have to add `$out` ourselves.
+Then I try to install this package:  https://github.com/flyingrub/scdl
+via the command line per github instructions.  Running pip install or python3 ./setup both throw same error message:
+
+Traceback (most recent call last):
+  File "setup.py", line 4, in <module>
+    from setuptools import setup, find_packages
+ImportError: No module named 'setuptools'
+
+Doesn't matter if I'm sudo or not error is the same.
