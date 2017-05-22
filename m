@@ -1,17 +1,34 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
-Date: Mon, 22 May 2017 23:13:07 +0000
-Message-ID: <25999.c303244877@nixpkgs.nixlore.dev>
-In-Reply-To: <25999@nixpkgs.nixlore.dev>
-References: <25999@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubernetes-helm: Enable bash and zsh completion
+Date: Mon, 22 May 2017 23:16:16 +0000
+Message-ID: <26006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999#issuecomment-303244877
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26006
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh, I did the tests and intended to merge #24900 but postoned it to later today, it was a good decision ~_^
+###### Motivation for this change
+I wants it, the precioussss tab completion
 
-Let's try to use `coerceTo` and if it doesn't work the second option would be to rename this subtree to say just `encryption` and add an entry to `rename.nix`. I like the new option!
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26006
+base-commit: c3b2c5bf77f9d437b4656f0244bcdf2ab8d0102c
