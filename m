@@ -1,26 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Mon, 22 May 2017 09:12:39 +0000
-Message-ID: <25658.rc117697718@nixpkgs.nixlore.dev>
-In-Reply-To: <25658.rc117636812@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev> <25658.rc117636812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] astroid: 0.8 -> 0.9.1
+Date: Mon, 22 May 2017 09:14:43 +0000
+Message-ID: <25803.merged.1495444483@nixpkgs.nixlore.dev>
+In-Reply-To: <25803@nixpkgs.nixlore.dev>
+References: <25803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#discussion_r117697718
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25803
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/janestreet/janePackage.nix b/pkgs/development/ocaml-modules/janestreet/janePackage.nix
-> @@ -0,0 +1,28 @@
-> +{ stdenv, fetchFromGitHub, ocaml, jbuilder, findlib }:
-> +
-> +{ name, version ? "0.9.0", buildInputs ? [], hash, ...}@args:
-> +
-> +if !stdenv.lib.versionAtLeast ocaml.version "4.03"
-> +then throw "${name}-${version} is not available for OCaml ${ocaml.version}" else
-> +
-> +stdenv.mkDerivation (args // {
-
-In general yes, but `janePackage` is not supposed to be a generic builder, it is fitted to a very homogeneous set of packages (and in practice it has worked well). Doing what you suggest would prevent changing the value of `buildInputs` as is done currently. If in the future, we want to make some more attributes configurable it can be done by using an argument with a default value (as for `version` or an `if`-test where this attribute is defined).
+Merged into master as 997b6ae752e243bdc80c629b6440ff2c3f9607b8.
