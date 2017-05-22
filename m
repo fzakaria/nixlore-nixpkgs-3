@@ -1,59 +1,71 @@
-From: "Ross MacLeod" <rmm-github@z.odi.ac>
+From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/39] findutils: modernize and fix cross
-Date: Mon, 22 May 2017 23:33:39 +0000
-Message-ID: <26007.patch.d710c2d9430f@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/39] unzip: Fix for cross
+Date: Mon, 22 May 2017 23:33:40 +0000
+Message-ID: <26007.patch.bef622a4e836@nixpkgs.nixlore.dev>
 In-Reply-To: <26007@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/d710c2d9430f0ebc3f743c4ca5c6e3e5718c149e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/bef622a4e836999da0d398f78f3968f6b7c629b3
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/findutils/default.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+ pkgs/tools/archivers/unzip/cross-cc.patch | 12 ++++++++++++
+ pkgs/tools/archivers/unzip/default.nix    | 12 ++++++++----
+ 2 files changed, 20 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/tools/archivers/unzip/cross-cc.patch
 
-diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
-index 53d75485d5ca..06a140fed502 100644
---- a/pkgs/tools/misc/findutils/default.nix
-+++ b/pkgs/tools/misc/findutils/default.nix
-@@ -1,4 +1,9 @@
--{ stdenv, fetchurl, coreutils }:
+diff --git a/pkgs/tools/archivers/unzip/cross-cc.patch b/pkgs/tools/archivers/unzip/cross-cc.patch
+new file mode 100644
+index 000000000000..3d38ffdef6e3
+--- /dev/null
++++ b/pkgs/tools/archivers/unzip/cross-cc.patch
+@@ -0,0 +1,12 @@
++--- a/unix/Makefile
+++++ b/unix/Makefile
++@@ -42,9 +42,7 @@
++ # such as -DDOSWILD).
++ 
++ # UnZip flags
++-CC = cc#	try using "gcc" target rather than changing this (CC and LD
++ LD = $(CC)#	must match, else "unresolved symbol:  ___main" is possible)
++-AS = as
++ LOC = $(D_USE_BZ2) $(LOCAL_UNZIP)
++ AF = $(LOC)
++ CFLAGS = -O
+diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
+index b9fa760c019b..ad484b3d4d97 100644
+--- a/pkgs/tools/archivers/unzip/default.nix
++++ b/pkgs/tools/archivers/unzip/default.nix
+@@ -1,5 +1,8 @@
+-{ stdenv, fetchurl, bzip2
+-, enableNLS ? false, libnatspec }:
 +{ stdenv, fetchurl
-+, coreutils
++, bzip2
++, enableNLS ? false, libnatspec
 +, buildPlatform, hostPlatform
 +}:
-+
-+let inherit (stdenv.lib) optionals; in
  
- stdenv.mkDerivation rec {
-   name = "findutils-4.6.0";
-@@ -10,20 +15,18 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   name = "unzip-6.0";
+@@ -25,14 +28,15 @@ stdenv.mkDerivation {
+       url = "http://sources.gentoo.org/cgi-bin/viewvc.cgi/gentoo-x86/app-arch/unzip/files/unzip-6.0-natspec.patch?revision=1.1";
+       name = "unzip-6.0-natspec.patch";
+       sha256 = "67ab260ae6adf8e7c5eda2d1d7846929b43562943ec4aff629bd7018954058b1";
+-    });
++    })
++    ++ stdenv.lib.optional (hostPlatform != buildPlatform) ./cross-cc.patch;
  
-   patches = [ ./memory-leak.patch ./no-install-statedir.patch ];
+   nativeBuildInputs = [ bzip2 ];
+   buildInputs = [ bzip2 ] ++ stdenv.lib.optional enableNLS libnatspec;
  
--  buildInputs = [ coreutils ]; # bin/updatedb script needs to call sort
-+  buildInputs = optionals (hostPlatform == buildPlatform) [ coreutils ]; # bin/updatedb script needs to call sort
+   makefile = "unix/Makefile";
  
-   # Since glibc-2.25 the i686 tests hang reliably right after test-sleep.
--  doCheck = !stdenv.isDarwin && (stdenv.system != "i686-linux");
-+  doCheck
-+    =  !hostPlatform.isDarwin
-+    && !(hostPlatform.libc == "glibc" && hostPlatform.isi686)
-+    && hostPlatform == buildPlatform;
+-  NIX_LDFLAGS = [ "-lbz2" ] ++ stdenv.lib.optional enableNLS "-lnatspec";
++  ${"NIX_${stdenv.cc.infixSalt_}LDFLAGS"} = [ "-lbz2" ] ++ stdenv.lib.optional enableNLS "-lnatspec";
  
-   outputs = [ "out" "info" ];
+   buildFlags = "generic D_USE_BZ2=-DUSE_BZIP2 L_BZ2=-lbz2";
  
-   configureFlags = [ "--localstatedir=/var/cache" ];
- 
--  crossAttrs = {
--    # Fix the 'buildInputs = [ coreutils ]' above - that adds the cross coreutils to PATH :(
--    propagatedBuildInputs = [ ];
--  };
--
-   enableParallelBuilding = true;
- 
-   meta = {
