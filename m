@@ -1,17 +1,19 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build simple Go program that makes use of C bindings
-Date: Mon, 22 May 2017 02:03:57 +0000
-Message-ID: <25959.c302981794@nixpkgs.nixlore.dev>
-In-Reply-To: <25959@nixpkgs.nixlore.dev>
-References: <25959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cython: build on 32-bit ARM
+Date: Mon, 22 May 2017 02:18:14 +0000
+Message-ID: <25981.c302983325@nixpkgs.nixlore.dev>
+In-Reply-To: <25981@nixpkgs.nixlore.dev>
+References: <25981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25959#issuecomment-302981794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25981#issuecomment-302983325
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this has to do with how Go handles GOROOT. It expects to be able to write to $GOROOT even though it's a read-only path. Could you try the buildCommand in go-ethereum:
+Maybe just applying this patch works as well:
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/altcoins/go-ethereum.nix#L18-L21
+https://github.com/cython/cython/commit/d92a718a26c9354fbf35f31a17de5c069865a447.patch
+
+It should be included in the next release.
