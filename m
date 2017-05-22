@@ -1,113 +1,193 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/39] cc-wrapper: Port over finding of dynamic linker from gcc-cross-wrapper
-Date: Mon, 22 May 2017 23:33:18 +0000
-Message-ID: <26007.patch.c2e2152afc51@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/39] mingw-w64: Clean up, especially clarifying staging
+Date: Mon, 22 May 2017 23:33:19 +0000
+Message-ID: <26007.patch.bb7067f882bf@nixpkgs.nixlore.dev>
 In-Reply-To: <26007@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/c2e2152afc513fa4eda51b96dc5c7f349c3497da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/bb7067f882bf3c53ea68780a8ec0a7117f563253
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At the next break, we can deduplicate and go for the best of both
-worlds.
 ---
- pkgs/build-support/cc-wrapper/default.nix | 60 +++++++++++++++--------
- 1 file changed, 39 insertions(+), 21 deletions(-)
+ pkgs/os-specific/windows/mingw-w64/common.nix | 11 ++++++
+ .../os-specific/windows/mingw-w64/default.nix | 38 ++-----------------
+ .../os-specific/windows/mingw-w64/headers.nix | 13 +++++++
+ .../windows/mingw-w64/pthreads.nix            | 13 +++++++
+ pkgs/top-level/all-packages.nix               | 31 +++++++--------
+ 5 files changed, 55 insertions(+), 51 deletions(-)
+ create mode 100644 pkgs/os-specific/windows/mingw-w64/common.nix
+ create mode 100644 pkgs/os-specific/windows/mingw-w64/headers.nix
+ create mode 100644 pkgs/os-specific/windows/mingw-w64/pthreads.nix
 
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 3a155b26319d..35a5e90583b8 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -102,6 +102,24 @@ let
-         sed -i $out -E -e "s~NIX_${infixSalt_}$var([^a-zA-Z_]|$)~NIX_$var\1~g"
-       done
-     '');
+diff --git a/pkgs/os-specific/windows/mingw-w64/common.nix b/pkgs/os-specific/windows/mingw-w64/common.nix
+new file mode 100644
+index 000000000000..ece2586dc806
+--- /dev/null
++++ b/pkgs/os-specific/windows/mingw-w64/common.nix
+@@ -0,0 +1,11 @@
++{ fetchurl }:
 +
-+  # The dynamic linker has different names on different platforms.
-+  dynamicLinker =
-+    if !nativeLibc then
-+      (if targetPlatform.system == "i686-linux"     then "ld-linux.so.2" else
-+       if targetPlatform.system == "x86_64-linux"   then "ld-linux-x86-64.so.2" else
-+       # ARM with a wildcard, which can be "" or "-armhf".
-+       if targetPlatform.isArm32                    then "ld-linux*.so.3" else
-+       if targetPlatform.system == "aarch64-linux"  then "ld-linux-aarch64.so.1" else
-+       if targetPlatform.system == "powerpc-linux"  then "ld.so.1" else
-+       if targetPlatform.system == "mips64el-linux" then "ld.so.1" else
-+       if targetPlatform.system == "x86_64-darwin"  then "/usr/lib/dyld" else
-+       if stdenv.lib.hasSuffix "pc-gnu" targetPlatform.config then "ld.so.1" else
-+       builtins.trace
-+         "Don't know the name of the dynamic linker for platform ${targetPlatform.config}, so guessing instead."
-+         null)
-+    else "";
++rec {
++  version = "4.0.6";
++  name = "mingw-w64-${version}";
 +
- in
++  src = fetchurl {
++    url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
++    sha256 = "0p01vm5kx1ixc08402z94g1alip4vx66gjpvyi9maqyqn2a76h0c";
++  };
++}
+diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
+index 49612b0b4618..697e03531822 100644
+--- a/pkgs/os-specific/windows/mingw-w64/default.nix
++++ b/pkgs/os-specific/windows/mingw-w64/default.nix
+@@ -1,36 +1,6 @@
+-{ stdenv, fetchurl, binutils ? null, gccCross ? null
+-, onlyHeaders ? false
+-, onlyPthreads ? false
+-}:
+-
+-let
+-  version = "4.0.6";
+-  name = "mingw-w64-${version}";
+-in
+-stdenv.mkDerivation ({
+-  inherit name;
+-
+-  src = fetchurl {
+-    url = "mirror://sourceforge/mingw-w64/mingw-w64-v${version}.tar.bz2";
+-    sha256 = "0p01vm5kx1ixc08402z94g1alip4vx66gjpvyi9maqyqn2a76h0c";
+-  };
+-} //
+-(if onlyHeaders then {
+-  name = name + "-headers";
+-  preConfigure = ''
+-    cd mingw-w64-headers
+-  '';
+-  configureFlags = "--without-crt";
+-} else if onlyPthreads then {
+-  name = name + "-pthreads";
+-  preConfigure = ''
+-    cd mingw-w64-libraries/winpthreads
+-  '';
+-} else {
+-  buildInputs = [ gccCross binutils ];
+-
+-  crossConfig = gccCross.crossConfig;
++{ stdenv, callPackage }:
  
- stdenv.mkDerivation {
-@@ -144,7 +162,12 @@ stdenv.mkDerivation {
-       }
-     ''
- 
--    + optionalString (libc != null) (if (!targetPlatform.isDarwin) then ''
-+      # TODO(@Ericson2314): Unify logic next hash break
-+    + optionalString (libc != null) (if (targetPlatform.isDarwin) then ''
-+      echo $dynamicLinker > $out/nix-support/dynamic-linker
++stdenv.mkDerivation {
++  inherit (callPackage ./common.nix {}) name src;
+   dontStrip = true;
+-})
+-)
++}
+diff --git a/pkgs/os-specific/windows/mingw-w64/headers.nix b/pkgs/os-specific/windows/mingw-w64/headers.nix
+new file mode 100644
+index 000000000000..03dbf712e2e5
+--- /dev/null
++++ b/pkgs/os-specific/windows/mingw-w64/headers.nix
+@@ -0,0 +1,13 @@
++{ stdenvNoCC, callPackage }:
 +
-+      echo "export LD_DYLD_PATH=\"$dynamicLinker\"" >> $out/nix-support/setup-hook
-+    '' else if dynamicLinker != null then ''
-       dynamicLinker="${libc_lib}/lib/$dynamicLinker"
-       echo $dynamicLinker > $out/nix-support/dynamic-linker
- 
-@@ -157,9 +180,21 @@ stdenv.mkDerivation {
-       # (the *last* value counts, so ours should come first).
-       echo "-dynamic-linker" $dynamicLinker > $out/nix-support/libc-ldflags-before
-     '' else ''
--      echo $dynamicLinker > $out/nix-support/dynamic-linker
-+      dynamicLinker=`eval 'echo $libc/lib/ld*.so.?'`
-+      if [ -n "$dynamicLinker" ]; then
-+        echo $dynamicLinker > $out/nix-support/dynamic-linker
- 
--      echo "export LD_DYLD_PATH=\"$dynamicLinker\"" >> $out/nix-support/setup-hook
-+        if [ -e ${libc_lib}/lib/32/ld-linux.so.2 ]; then
-+          echo ${libc_lib}/lib/32/ld-linux.so.2 > $out/nix-support/dynamic-linker-m32
-+        fi
++let
++  inherit (callPackage ./common.nix {}) name src;
 +
-+        ldflagsBefore="-dynamic-linker $dlinker"
-+      fi
++in stdenvNoCC.mkDerivation {
++  name = name + "-headers";
++  inherit src;
 +
-+      # The dynamic linker is passed in `ldflagsBefore' to allow
-+      # explicit overrides of the dynamic linker by callers to gcc/ld
-+      # (the *last* value counts, so ours should come first).
-+      echo "$ldflagsBefore" > $out/nix-support/libc-ldflags-before
-     '')
++  preConfigure = ''
++    cd mingw-w64-headers
++  '';
++}
+diff --git a/pkgs/os-specific/windows/mingw-w64/pthreads.nix b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
+new file mode 100644
+index 000000000000..c585ab54ff89
+--- /dev/null
++++ b/pkgs/os-specific/windows/mingw-w64/pthreads.nix
+@@ -0,0 +1,13 @@
++{ stdenvNoCC, callPackage }:
++
++let
++  inherit (callPackage ./common.nix {}) name src;
++
++in stdenvNoCC.mkDerivation {
++  name = name + "-pthreads";
++  inherit src;
++
++  preConfigure = ''
++    cd mingw-w64-libraries/winpthreads
++  '';
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c201715dfef3..882a308d2855 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5163,9 +5163,17 @@ with pkgs;
  
-     + optionalString (libc != null) ''
-@@ -331,24 +366,7 @@ stdenv.mkDerivation {
-     ''
-     + extraBuildCommands;
+   gccApple = throw "gccApple is no longer supported";
  
--  # The dynamic linker has different names on different Linux platforms.
--  #
--  # TODO(1b62c9c06173f4d5e6b090e5ae0c68fa5f478faf): This is not the best way to
--  # do this. I think the reference should be the style in the gcc-cross-wrapper,
--  # but to keep a stable stdenv now I do this sufficient if/else.
--  dynamicLinker =
--    if !nativeLibc then
--      (if targetPlatform.system == "i686-linux"     then "ld-linux.so.2" else
--       if targetPlatform.system == "x86_64-linux"   then "ld-linux-x86-64.so.2" else
--       # ARM with a wildcard, which can be "" or "-armhf".
--       if targetPlatform.isArm32                    then "ld-linux*.so.3" else
--       if targetPlatform.system == "aarch64-linux"  then "ld-linux-aarch64.so.1" else
--       if targetPlatform.system == "powerpc-linux"  then "ld.so.1" else
--       if targetPlatform.system == "mips64el-linux" then "ld.so.1" else
--       if targetPlatform.system == "x86_64-darwin"  then "/usr/lib/dyld" else
--       if stdenv.lib.hasSuffix "pc-gnu" targetPlatform.config then "ld.so.1" else
--       abort "Don't know the name of the dynamic linker for this platform.")
--    else "";
-+  inherit dynamicLinker;
++  # Can't just overrideCC, because then the stdenv-cross mkDerivation will be
++  # thrown away. TODO: find a better solution for this.
++  crossLibcStdenv = buildPackages.makeStdenvCross {
++    inherit (buildPackages.buildPackages) stdenv;
++    inherit buildPlatform hostPlatform targetPlatform;
++    cc = buildPackages.gccCrossStageStatic;
++  };
++
+   gccCrossStageStatic = assert targetPlatform != buildPlatform; let
+     libcCross1 =
+-      if targetPlatform.libc == "msvcrt" then windows.mingw_w64_headers
++      if targetPlatform.libc == "msvcrt" then __targetPackages.windows.mingw_w64_headers
+       else if targetPlatform.libc == "libSystem" then darwin.xcode
+       else null;
+     in wrapCCCross {
+@@ -7800,13 +7808,7 @@ with pkgs;
+   # Being redundant to avoid cycles on boot. TODO: find a better way
+   glibcCross = callPackage ../development/libraries/glibc {
+     installLocales = config.glibc.locales or false;
+-    # Can't just overrideCC, because then the stdenv-cross mkDerivation will be
+-    # thrown away. TODO: find a better solution for this.
+-    stdenv = buildPackages.makeStdenvCross {
+-      inherit (buildPackages.buildPackages) stdenv;
+-      inherit buildPlatform hostPlatform targetPlatform;
+-      cc = buildPackages.gccCrossStageStatic;
+-    };
++    stdenv = crossLibcStdenv;
+   };
  
-   crossAttrs = {
-     shell = shell.crossDrv + shell.crossDrv.shellPath;
+   # We can choose:
+@@ -7815,7 +7817,7 @@ with pkgs;
+     # hack fixes the hack, *sigh*.
+     /**/ if name == "glibc" then __targetPackages.glibcCross or glibcCross
+     else if name == "uclibc" then uclibcCross
+-    else if name == "msvcrt" then windows.mingw_w64
++    else if name == "msvcrt" then __targetPackages.windows.mingw_w64 or windows.mingw_w64
+     else if name == "libSystem" then darwin.xcode
+     else throw "Unknown libc";
+ 
+@@ -12561,17 +12563,12 @@ with pkgs;
+     };
+ 
+     mingw_w64 = callPackage ../os-specific/windows/mingw-w64 {
+-      gccCross = gccCrossStageStatic;
+-      binutils = binutils;
++      stdenv = crossLibcStdenv;
+     };
+ 
+-    mingw_w64_headers = callPackage ../os-specific/windows/mingw-w64 {
+-      onlyHeaders = true;
+-    };
++    mingw_w64_headers = callPackage ../os-specific/windows/mingw-w64/headers.nix { };
+ 
+-    mingw_w64_pthreads = callPackage ../os-specific/windows/mingw-w64 {
+-      onlyPthreads = true;
+-    };
++    mingw_w64_pthreads = callPackage ../os-specific/windows/mingw-w64/pthreads.nix { };
+ 
+     pthreads = callPackage ../os-specific/windows/pthread-w32 {
+       mingw_headers = mingw_headers3;
