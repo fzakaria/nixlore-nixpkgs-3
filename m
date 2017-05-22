@@ -1,36 +1,74 @@
-From: "Robin Gloster" <mail@glob.in>
+From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] ace: 6.4.2 -> 6.4.3
-Date: Mon, 22 May 2017 18:54:13 +0000
-Message-ID: <25999.patch.4cc69fac730a@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] python.pkgs.ansicolors : move to separate expression
+Date: Mon, 22 May 2017 18:54:14 +0000
+Message-ID: <25999.patch.4206da05b061@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/4cc69fac730a4020a0a6d31d07c9063efdace240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/4206da05b0618f36615f5cf7d89118f2a5045325
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/ace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/ansicolors/default.nix     | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +-----------------
+ 2 files changed, 20 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ansicolors/default.nix
 
-diff --git a/pkgs/development/libraries/ace/default.nix b/pkgs/development/libraries/ace/default.nix
-index 9bc714c5538b..42988e334b07 100644
---- a/pkgs/development/libraries/ace/default.nix
-+++ b/pkgs/development/libraries/ace/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/ansicolors/default.nix b/pkgs/development/python-modules/ansicolors/default.nix
+new file mode 100644
+index 000000000000..bc0701806544
+--- /dev/null
++++ b/pkgs/development/python-modules/ansicolors/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "ansicolors";
++  version = "1.0.2";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "02lmh2fbqcwr98cq13l9ql0fvyad1dcb3ap3c5xq9qwjp45m6r3n";
++  };
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/verigak/colors/";
++    description = "ANSI colors for Python";
++    license = licenses.isc;
++    maintainers = with maintainers; [ copumpkin ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 031fca0f6ef6..7d977a6eaac6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -309,23 +309,7 @@ in {
  
- stdenv.mkDerivation rec {
-   name = "ace-${version}";
--  version = "6.4.2";
-+  version = "6.4.3";
+   alembic = callPackage ../development/python-modules/alembic {};
  
-   src = fetchurl {
-     url = "http://download.dre.vanderbilt.edu/previous_versions/ACE-${version}.tar.bz2";
--    sha256 = "0dscvlgxy0fwma63azjkdbc85mh8k751ik67s88w6w75j0psld73";
-+    sha256 = "07dvpi3abmjvg7m0aak4x82aj8cvw5zl2cqj525wd3fl6y0pn3mq";
-   };
+-  ansicolors = buildPythonPackage rec {
+-    name    = "ansicolors-${version}";
+-    version = "1.0.2";
+-
+-    src = self.fetchPypi {
+-      pname = "ansicolors";
+-      inherit version;
+-      sha256 = "02lmh2fbqcwr98cq13l9ql0fvyad1dcb3ap3c5xq9qwjp45m6r3n";
+-    };
+-
+-    meta = {
+-      homepage = "https://github.com/verigak/colors/";
+-      description = "ANSI colors for Python";
+-      license = licenses.isc;
+-      maintainers = with maintainers; [ copumpkin ];
+-    };
+-  };
++  ansicolors = callPackage ../development/python-modules/ansicolors {};
  
-   enableParallelBuilding = true;
+   aniso8601 = buildPythonPackage rec {
+     name = "aniso8601-${version}";
