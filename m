@@ -1,17 +1,15 @@
-From: "drdaeman" <drdaeman@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Pycharm 2017 -> 2017.1.2
-Date: Mon, 22 May 2017 17:27:41 +0000
-Message-ID: <25673.c303166553@nixpkgs.nixlore.dev>
-In-Reply-To: <25673@nixpkgs.nixlore.dev>
-References: <25673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add `*Platform.is*` predicates and alias `stdenv.is*` to `hostPlatform`'s
+Date: Mon, 22 May 2017 17:30:20 +0000
+Message-ID: <25976.merged.1495474220@nixpkgs.nixlore.dev>
+In-Reply-To: <25976@nixpkgs.nixlore.dev>
+References: <25976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25673#issuecomment-303166553
-X-GitHub-Login: drdaeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25976
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm Thanks for merging!
-
-I've made a PR for `release-17.03` at https://github.com/NixOS/nixpkgs/pull/25996
+Merged into master as 0d88299019bcd0611ec7356e7e380d9706f09f9d.
