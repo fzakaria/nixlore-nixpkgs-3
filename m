@@ -1,19 +1,15 @@
-From: "ayyess" <ayyess@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-unstable branch hasn't been updated in three months
-Date: Mon, 22 May 2017 20:04:06 +0000
-Message-ID: <26001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab service: fix preStart script
+Date: Mon, 22 May 2017 20:06:17 +0000
+Message-ID: <26000.c303205697@nixpkgs.nixlore.dev>
+In-Reply-To: <26000@nixpkgs.nixlore.dev>
+References: <26000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26001
-X-GitHub-Login: ayyess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26000#issuecomment-303205697
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `nixos-unstable` branch was last updated 2017-02-20 [0] but the channel was last updated 2017-05-11[1].
-
-[0] - https://github.com/NixOS/nixpkgs-channels/branches
-[1] - https://nixos.org/channels/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26001
+Thanks!
