@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.logind: add options for lid-switch behavior
-Date: Mon, 22 May 2017 19:32:21 +0000
-Message-ID: <25971.c303197727@nixpkgs.nixlore.dev>
-In-Reply-To: <25971@nixpkgs.nixlore.dev>
-References: <25971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add `*Platform.is*` predicates and alias `stdenv.is*` to `hostPlatform`'s
+Date: Mon, 22 May 2017 19:34:12 +0000
+Message-ID: <25976.c303198207@nixpkgs.nixlore.dev>
+In-Reply-To: <25976@nixpkgs.nixlore.dev>
+References: <25976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25971#issuecomment-303197727
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25976#issuecomment-303198207
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is there anything else missing or can this be merged?
+@bjornfor that's sort of where I've arrived at, but better to hear it from others :). Thanks.
