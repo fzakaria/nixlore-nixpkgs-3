@@ -1,15 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] Merge pull request #27537 from sigma/pr/fzf-0.16.9
-Date: Mon, 22 May 2017 18:55:22 +0000
-Message-ID: <25999.patch.7ea75395bc00@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nodejs: 8.2.0 -> 8.2.1
+Date: Mon, 22 May 2017 18:55:23 +0000
+Message-ID: <25999.patch.77ebd3445990@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/7ea75395bc0006c5fb108bc823d9d911eac81284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/77ebd344599063e35e81aae8ddb2e57211173dcd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7ea75395bc0006c5fb108bc823d9d911eac81284 is a merge and has no patch of its own.]
+---
+ pkgs/development/web/nodejs/v8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
+index 84f4e496070e..593e9d1e5622 100644
+--- a/pkgs/development/web/nodejs/v8.nix
++++ b/pkgs/development/web/nodejs/v8.nix
+@@ -10,11 +10,11 @@ let
+   baseName = if enableNpm then "nodejs" else "nodejs-slim";
+ in
+   stdenv.mkDerivation (nodejs // rec {
+-    version = "8.2.0";
++    version = "8.2.1";
+     name = "${baseName}-${version}";
+     src = fetchurl {
+       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
+-      sha256 = "10a72gl24kzdhf598wnlpvld1lz175h6l9fsr06bc3k3fr8rgs2c";
++      sha256 = "12wcmm2g1zlihja41my5r06sla0s6ygvycxds1ryl3jl2j4nvi02";
+     };
+ 
+     patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
