@@ -1,93 +1,48 @@
-From: "Lukasz Czyzykowski" <lukasz.czyzykowski@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Adds ghc version to the patch file
-Date: Mon, 22 May 2017 18:10:41 +0000
-Message-ID: <25998.patch.d45aff53276d@nixpkgs.nixlore.dev>
-In-Reply-To: <25998@nixpkgs.nixlore.dev>
-References: <25998@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
+Date: Mon, 22 May 2017 18:53:59 +0000
+Message-ID: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25998/commits/d45aff53276d263ff1df73c001873f0ed64bffd3
-X-GitHub-Login: czyzykowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ghc/8.0.2.nix      |  2 +-
- .../ghc/ghc-8.0.2-no-cpp-warnings.patch       | 23 +++++++++++++++++++
- .../compilers/ghc/no-cpp-warnings.patch       | 23 -------------------
- 3 files changed, 24 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/compilers/ghc/ghc-8.0.2-no-cpp-warnings.patch
- delete mode 100644 pkgs/development/compilers/ghc/no-cpp-warnings.patch
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
-index 7463eb91e7a8..cc0b1d4eaddf 100644
---- a/pkgs/development/compilers/ghc/8.0.2.nix
-+++ b/pkgs/development/compilers/ghc/8.0.2.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
- 
-   patches = []
-     ++ stdenv.lib.optional stdenv.isLinux ./ghc-no-madv-free.patch
--    ++ stdenv.lib.optional stdenv.isDarwin ./no-cpp-warnings.patch;
-+    ++ stdenv.lib.optional stdenv.isDarwin ./ghc-8.0.2-no-cpp-warnings.patch;
- 
-   buildInputs = [ ghc perl hscolour sphinx ];
- 
-diff --git a/pkgs/development/compilers/ghc/ghc-8.0.2-no-cpp-warnings.patch b/pkgs/development/compilers/ghc/ghc-8.0.2-no-cpp-warnings.patch
-new file mode 100644
-index 000000000000..90224df19f61
---- /dev/null
-+++ b/pkgs/development/compilers/ghc/ghc-8.0.2-no-cpp-warnings.patch
-@@ -0,0 +1,23 @@
-+--- b/includes/rts/storage/ClosureMacros.h        2017-05-21 12:54:09.000000000 +0200
-++++ a/includes/rts/storage/ClosureMacros.h        2017-05-21 12:55:57.000000000 +0200
-+@@ -499,8 +499,17 @@
-+
-+    -------------------------------------------------------------------------- */
-+
-+-#define ZERO_SLOP_FOR_LDV_PROF     (defined(PROFILING))
-+-#define ZERO_SLOP_FOR_SANITY_CHECK (defined(DEBUG) && !defined(THREADED_RTS))
-++#if defined(PROFILING)
-++#define ZERO_SLOP_FOR_LDV_PROF 1
-++#else
-++#define ZERO_SLOP_FOR_LDV_PROF 0
-++#endif
-++
-++#if defined(DEBUG) && !defined(THREADED_RTS)
-++#define ZERO_SLOP_FOR_SANITY_CHECK 1
-++#else
-++#define ZERO_SLOP_FOR_SANITY_CHECK 0
-++#endif
-+
-+ #if ZERO_SLOP_FOR_LDV_PROF || ZERO_SLOP_FOR_SANITY_CHECK
-+ #define OVERWRITING_CLOSURE(c) overwritingClosure(c)
-+
-diff --git a/pkgs/development/compilers/ghc/no-cpp-warnings.patch b/pkgs/development/compilers/ghc/no-cpp-warnings.patch
-deleted file mode 100644
-index 90224df19f61..000000000000
---- a/pkgs/development/compilers/ghc/no-cpp-warnings.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
----- b/includes/rts/storage/ClosureMacros.h        2017-05-21 12:54:09.000000000 +0200
--+++ a/includes/rts/storage/ClosureMacros.h        2017-05-21 12:55:57.000000000 +0200
--@@ -499,8 +499,17 @@
--
--    -------------------------------------------------------------------------- */
--
---#define ZERO_SLOP_FOR_LDV_PROF     (defined(PROFILING))
---#define ZERO_SLOP_FOR_SANITY_CHECK (defined(DEBUG) && !defined(THREADED_RTS))
--+#if defined(PROFILING)
--+#define ZERO_SLOP_FOR_LDV_PROF 1
--+#else
--+#define ZERO_SLOP_FOR_LDV_PROF 0
--+#endif
--+
--+#if defined(DEBUG) && !defined(THREADED_RTS)
--+#define ZERO_SLOP_FOR_SANITY_CHECK 1
--+#else
--+#define ZERO_SLOP_FOR_SANITY_CHECK 0
--+#endif
--
-- #if ZERO_SLOP_FOR_LDV_PROF || ZERO_SLOP_FOR_SANITY_CHECK
-- #define OVERWRITING_CLOSURE(c) overwritingClosure(c)
--
+Based on https://github.com/NixOS/nixpkgs/pull/25900 I expanded the configuration of swapDevices.*.randomEncryption to a set of options to enable users to choose a cipher etc.
+
+```
+randomEncryption = (true|false);
+```
+
+becomes
+```
+randomEncryption = {
+  enable = (true|false);
+  cipher = "aes-xts-plain64";
+  source = "/dev/urandom";
+};
+```
+
+Of course __this breaks all current user configurations__ when they already use randomEncryption.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25999
+base-commit: 157b5bd1f0ce284bc258c5442e98f56ff65829da
