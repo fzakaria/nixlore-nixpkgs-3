@@ -1,15 +1,18 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell: compiling with ghcjsHEAD produces huge amount of files.
-Date: Mon, 22 May 2017 11:24:09 +0000
-Message-ID: <25595.c303072923@nixpkgs.nixlore.dev>
-In-Reply-To: <25595@nixpkgs.nixlore.dev>
-References: <25595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Janestreet 0.9
+Date: Mon, 22 May 2017 11:59:29 +0000
+Message-ID: <25658.c303079929@nixpkgs.nixlore.dev>
+In-Reply-To: <25658@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25595#issuecomment-303072923
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-303079929
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan FWIW all those `-with-packages` folders getting created seems to be due to  https://github.com/NixOS/nixpkgs/commit/4b77d425aa5970f39f0637894075d2df8c1575c8#diff-360bed088faac7580cee137eeffb39e0R202 forcing evaluation of `ghcEnv`
+@sternenseemann 
+> seems sensible, but this might break things outside of nixpkgs and requires fixing in nixpkgs (which should be manageable)
+
+I have added a commit to this PR that does this (upgrading the default versions of Jane Street packages for Ocaml 4.03). nox-review tells me that it doesn't break anything in nixpkgs but this could break things outside of nixpkgs of course. I have no strong opinion on this upgrade commit so if someone opposes it, I will remove it not to delay the merge of this PR.
