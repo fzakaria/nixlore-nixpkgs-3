@@ -1,51 +1,102 @@
 From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gitlab-runner: 9.1.0 -> 9.2.0
-Date: Mon, 22 May 2017 21:31:47 +0000
-Message-ID: <26003.patch.86e714095c44@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gitlab-runner, gitlab-runner_1_11: change path fix patch to work on non NixOS
+Date: Mon, 22 May 2017 21:31:48 +0000
+Message-ID: <26003.patch.335865b9437c@nixpkgs.nixlore.dev>
 In-Reply-To: <26003@nixpkgs.nixlore.dev>
 References: <26003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26003/commits/86e714095c4446466fafa47f1a546d0da4410530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26003/commits/335865b9437cc5b382ac0498fb1e688569ff77b6
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It now tries to find the shell via path first and then falls back to the original
+behavior.
 ---
- .../continuous-integration/gitlab-runner/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../gitlab-runner/default.nix                 |  2 +-
+ .../gitlab-runner/fix-shell-path.patch        | 25 +++++++++++++++++++
+ .../gitlab-runner/v1-fix-shell-path.patch     | 13 ----------
+ .../gitlab-runner/v1.nix                      |  2 +-
+ 4 files changed, 27 insertions(+), 15 deletions(-)
+ create mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch
+ delete mode 100644 pkgs/development/tools/continuous-integration/gitlab-runner/v1-fix-shell-path.patch
 
 diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-index b27ec45ec80a..5b2ddf1f1028 100644
+index 5b2ddf1f1028..a87ea5ae5c70 100644
 --- a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
 +++ b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoPackage, fetchFromGitLab, fetchurl, go-bindata }:
- 
- let
--  version = "9.1.0";
-+  version = "9.2.0";
-   # Gitlab runner embeds some docker images these are prebuilt for arm and x86_64
-   docker_x86_64 = fetchurl {
-     url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-x86_64.tar.xz";
--    sha256 = "1mdcw755fygnf30v0gr13mx20zjqmxg5w2kj3k2jgcsh3gyrvymr";
-+    sha256 = "0x6pwh3wjq2czvzb8rl8npa8a58snwf1f9dwr6rbbxijaf886jfc";
+@@ -32,7 +32,7 @@ buildGoPackage rec {
+     sha256 = "0gz6byjnnfn9acy40hcbyzdql4199xn0yvjx2cfjjjzd9kryjrxp";
    };
  
-   docker_arm = fetchurl {
-     url = "https://gitlab-ci-multi-runner-downloads.s3.amazonaws.com/v${version}/docker/prebuilt-arm.tar.xz";
--    sha256 = "1m5p6mlhy3xf0chrjlfpdyp24pv32b61s8iryh6a617i91vpzjg6";
-+    sha256 = "1y6i5dn1l1qlwyg95qw4sff2y9zypxwmvsw4mb0555vf157h88kg";
-   };
- in
- buildGoPackage rec {
-@@ -29,7 +29,7 @@ buildGoPackage rec {
-     owner = "gitlab-org";
-     repo = "gitlab-ci-multi-runner";
-     rev = "v${version}";
--    sha256 = "0n8hcj2b1pb95x4bd7fb9ri43vgc4h2dj2v3iiziw2imqjyphfx4";
-+    sha256 = "0gz6byjnnfn9acy40hcbyzdql4199xn0yvjx2cfjjjzd9kryjrxp";
+-  patches = [ ./v1-fix-shell-path.patch ];
++  patches = [ ./fix-shell-path.patch ];
+ 
+   buildInputs = [ go-bindata ];
+ 
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch b/pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch
+new file mode 100644
+index 000000000000..8f71f9ed630c
+--- /dev/null
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/fix-shell-path.patch
+@@ -0,0 +1,25 @@
++diff --git a/shells/bash.go b/shells/bash.go
++index 839b7781..2b478e1e 100644
++--- a/shells/bash.go
+++++ b/shells/bash.go
++@@ -7,6 +7,7 @@ import (
++ 	"gitlab.com/gitlab-org/gitlab-ci-multi-runner/common"
++ 	"gitlab.com/gitlab-org/gitlab-ci-multi-runner/helpers"
++ 	"io"
+++	"os/exec"
++ 	"path"
++ 	"runtime"
++ 	"strconv"
++@@ -208,7 +209,11 @@ func (b *BashShell) GetConfiguration(info common.ShellScriptInfo) (script *commo
++ 	if info.User != "" {
++ 		script.Command = "su"
++ 		if runtime.GOOS == "linux" {
++-			script.Arguments = append(script.Arguments, "-s", "/bin/"+b.Shell)
+++			shellPath, err := exec.LookPath(b.Shell)
+++			if err != nil {
+++				shellPath = "/bin/"+b.Shell
+++			}
+++			script.Arguments = append(script.Arguments, "-s", shellPath)
++ 		}
++ 		script.Arguments = append(script.Arguments, info.User)
++ 		script.Arguments = append(script.Arguments, "-c", shellCommand)
+\ No newline at end of file
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/v1-fix-shell-path.patch b/pkgs/development/tools/continuous-integration/gitlab-runner/v1-fix-shell-path.patch
+deleted file mode 100644
+index 612c9a51f281..000000000000
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/v1-fix-shell-path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/shells/bash.go b/shells/bash.go
+-index c9c8b68..c97dbb5 100644
+---- a/shells/bash.go
+-+++ b/shells/bash.go
+-@@ -208,7 +208,7 @@ func (b *BashShell) GetConfiguration(info common.ShellScriptInfo) (script *commo
+- 	if info.User != "" {
+- 		script.Command = "su"
+- 		if runtime.GOOS == "linux" {
+--			script.Arguments = append(script.Arguments, "-s", "/bin/"+b.Shell)
+-+			script.Arguments = append(script.Arguments, "-s", "/run/current-system/sw/bin/"+b.Shell)
+- 		}
+- 		script.Arguments = append(script.Arguments, info.User)
+- 		script.Arguments = append(script.Arguments, "-c", shellCommand)
+diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/v1.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/v1.nix
+index 1ef0d41f3640..d51a32705923 100644
+--- a/pkgs/development/tools/continuous-integration/gitlab-runner/v1.nix
++++ b/pkgs/development/tools/continuous-integration/gitlab-runner/v1.nix
+@@ -32,7 +32,7 @@ buildGoPackage rec {
+     sha256 = "1pm88546cijmrrcvvrajp2g6rsrzxhy83cwwwky8jjkl5w4hhmz4";
    };
  
-   patches = [ ./v1-fix-shell-path.patch ];
+-  patches = [ ./v1-fix-shell-path.patch ];
++  patches = [ ./fix-shell-path.patch ];
+ 
+   buildInputs = [ go-bindata ];
+ 
