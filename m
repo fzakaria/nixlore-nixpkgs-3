@@ -1,15 +1,36 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rimmington" <rimmington@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Mon, 22 May 2017 00:41:00 +0000
-Message-ID: <25610.c302974656@nixpkgs.nixlore.dev>
-In-Reply-To: <25610@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cython: build on 32-bit ARM
+Date: Mon, 22 May 2017 01:08:04 +0000
+Message-ID: <25981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#issuecomment-302974656
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25981
+X-GitHub-Login: rimmington
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cmacrae, it works perfectly fine here without any odd directories showing up. Did you by chance set the mountpoint to "$HOME/keybase" instead of "%h/keybase" ?
+###### Motivation for this change
+Gets Cython working on a Raspberry Pi.
+
+It would be great if this could be cherry-picked onto 17.03. I'm not sure what the procedure is for 17.03 changes.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25981
+base-commit: abe0da425bb887df59c6b29aacf1a664b7cd646c
