@@ -1,76 +1,56 @@
-From: "wisut hantanong" <wizzup@gmail.com>
+From: "David Sferruzza" <david.sferruzza@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python.pkgs.aniso8601 : move to separate expression
-Date: Mon, 22 May 2017 18:54:15 +0000
-Message-ID: <25999.patch.ff6797e8aa0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] veracrypt: 1.19 -> 1.21
+Date: Mon, 22 May 2017 18:54:16 +0000
+Message-ID: <25999.patch.0671b8811515@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/ff6797e8aa0e3cca42acb7416f058d39eb0fa630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/0671b8811515abe2b4f941bebd779484e7e648a7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aniso8601/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +---------------
- 2 files changed, 22 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/aniso8601/default.nix
+ pkgs/applications/misc/veracrypt/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aniso8601/default.nix b/pkgs/development/python-modules/aniso8601/default.nix
-new file mode 100644
-index 000000000000..bc49e991b4fa
---- /dev/null
-+++ b/pkgs/development/python-modules/aniso8601/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, dateutil }:
-+
-+buildPythonPackage rec {
-+  pname = "aniso8601";
-+  version = "1.2.0";
-+  name = "${pname}-${version}";
-+
-+  meta = with stdenv.lib; {
-+    description = "Parses ISO 8601 strings.";
-+    homepage    = "https://bitbucket.org/nielsenb/aniso8601";
-+    license     = licenses.bsd3;
-+  };
-+
-+  propagatedBuildInputs = [ dateutil ];
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d977a6eaac6..102db6618119 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -311,23 +311,7 @@ in {
+diff --git a/pkgs/applications/misc/veracrypt/default.nix b/pkgs/applications/misc/veracrypt/default.nix
+index a3fa8924df74..86924d9b3ca9 100644
+--- a/pkgs/applications/misc/veracrypt/default.nix
++++ b/pkgs/applications/misc/veracrypt/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, pkgconfig, nasm, fuse, wxGTK30, devicemapper, makeself,
++{ fetchurl, stdenv, pkgconfig, yasm, fuse, wxGTK30, devicemapper, makeself,
+   wxGUI ? true
+ }:
  
-   ansicolors = callPackage ../development/python-modules/ansicolors {};
+@@ -6,21 +6,20 @@ with stdenv.lib;
  
--  aniso8601 = buildPythonPackage rec {
--    name = "aniso8601-${version}";
--    version = "1.2.0";
--
--    meta = {
--      description = "Parses ISO 8601 strings.";
--      homepage    = "https://bitbucket.org/nielsenb/aniso8601";
--      license     = licenses.bsd3;
--    };
--
--    propagatedBuildInputs = with self; [ dateutil ];
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/aniso8601/${name}.tar.gz";
--      sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
--    };
--  };
-+  aniso8601 = callPackage ../development/python-modules/aniso8601 {};
+ stdenv.mkDerivation rec {
+   name = "veracrypt-${version}";
+-  version = "1.19";
++  version = "1.21";
  
-   asgiref = callPackage ../development/python-modules/asgiref { };
+   src = fetchurl {
+-    url = "https://launchpad.net/veracrypt/trunk/${version}/+download/VeraCrypt_${version}_Source.tar.gz";
+-    sha256 = "111xs1zmic82lpn5spn0ca33q0g4za04a2k4cvjwdb7k3vcicq6v";
++    url = "https://launchpad.net/veracrypt/trunk/${version}/+download/VeraCrypt_${version}_Source.tar.bz2";
++    sha256 = "0n036znmwnv70wy8r2j3b55bx2z3cch5fr83vnwjvzyyp0j7swa4";
+   };
  
+-  # The source archive appears to be compressed twice ...
+   unpackPhase =
+     ''
+-      gzip -dc $src | tar xz
+-      cd Vera*/src
++      tar xjf $src
++      cd src
+     '';
+ 
+-  nativeBuildInputs = [ makeself nasm pkgconfig ];
++  nativeBuildInputs = [ makeself yasm pkgconfig ];
+   buildInputs = [ fuse devicemapper ]
+     ++ optional wxGUI wxGTK30;
+   makeFlags = optionalString (!wxGUI) "NOGUI=1";
