@@ -1,72 +1,51 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/39] xbursttools: Fix eval at least so tests pass
-Date: Mon, 22 May 2017 23:33:21 +0000
-Message-ID: <26007.patch.f55ccbb60fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/39] podofo: Simplify derivation
+Date: Mon, 22 May 2017 23:33:22 +0000
+Message-ID: <26007.patch.29c4d7f505c3@nixpkgs.nixlore.dev>
 In-Reply-To: <26007@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/f55ccbb60fb1022ce9d27595fc8200dd1d0da6db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/29c4d7f505c39930f0d457c9ba4570d6a768f67c
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Bunch of junk for linux and cross compilation that's no longer needed
 ---
- pkgs/tools/misc/xburst-tools/default.nix | 5 +++--
- pkgs/top-level/all-packages.nix          | 7 ++++---
- 2 files changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/podofo/default.nix | 15 ++++-----------
+ 1 file changed, 4 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/tools/misc/xburst-tools/default.nix b/pkgs/tools/misc/xburst-tools/default.nix
-index 408879a45345..c64ae609bcbb 100644
---- a/pkgs/tools/misc/xburst-tools/default.nix
-+++ b/pkgs/tools/misc/xburst-tools/default.nix
+diff --git a/pkgs/development/libraries/podofo/default.nix b/pkgs/development/libraries/podofo/default.nix
+index 1ba823540334..fde5c5e489c1 100644
+--- a/pkgs/development/libraries/podofo/default.nix
++++ b/pkgs/development/libraries/podofo/default.nix
 @@ -1,5 +1,6 @@
- { stdenv, fetchgit, libusb, libusb1, autoconf, automake, confuse, pkgconfig
--, gccCross ? null }:
-+, gccCross ? null, crossPrefix
+ { stdenv, fetchurl, cmake, zlib, freetype, libjpeg, libtiff, fontconfig
+-, gcc5, openssl, libpng, lua5, pkgconfig, libidn, expat }:
++, openssl, libpng, lua5, pkgconfig, libidn, expat
 +}:
  
- let
-   version = "2011-12-26";
-@@ -18,7 +19,7 @@ stdenv.mkDerivation {
-   '';
+ stdenv.mkDerivation rec {
+   name = "podofo-0.9.5";
+@@ -11,17 +12,9 @@ stdenv.mkDerivation rec {
  
-   configureFlags = if gccCross != null then
--    "--enable-firmware CROSS_COMPILE=${gccCross.crossConfig}-"
-+    "--enable-firmware CROSS_COMPILE=${crossPrefix}-"
-     else "";
+   propagatedBuildInputs = [ zlib freetype libjpeg libtiff fontconfig openssl libpng libidn expat ];
  
-   # Not to strip cross build binaries (this is for the gcc-cross-wrapper)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 882a308d2855..05fe28236b57 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4816,15 +4816,16 @@ with pkgs;
+-  # Does Linux really need gcc5? Darwin doesn't seem to...
+-  nativeBuildInputs = [ cmake pkgconfig ] ++ stdenv.lib.optional stdenv.isLinux gcc5;
++  nativeBuildInputs = [ cmake pkgconfig ];
  
-   x11_ssh_askpass = callPackage ../tools/networking/x11-ssh-askpass { };
+-  # Does Linux really need libc here? Darwin doesn't seem to...
+-  buildInputs = [ lua5 ] ++ stdenv.lib.optional stdenv.isLinux stdenv.cc.libc;
+-
+-  crossAttrs = {
+-    propagatedBuildInputs = [ zlib.crossDrv freetype.crossDrv libjpeg.crossDrv
+-      libtiff.crossDrv fontconfig.crossDrv openssl.crossDrv libpng.crossDrv
+-      lua5.crossDrv stdenv.ccCross.libc ];
+-  };
++  buildInputs = [ lua5 ];
  
--  xbursttools = assert stdenv ? glibc; callPackage ../tools/misc/xburst-tools {
-+  xbursttools = assert stdenv ? glibc; callPackage ../tools/misc/xburst-tools rec {
-     # It needs a cross compiler for mipsel to build the firmware it will
-     # load into the Ben Nanonote
-+    crossPrefix = "mipsel-unknown-linux";
-     gccCross =
-       let
-         pkgsCross = nixpkgsFun {
-           # Ben Nanonote system
-           crossSystem = {
--            config = "mipsel-unknown-linux";
-+            config = crossPrefix;
-             bigEndian = true;
-             arch = "mips";
-             float = "soft";
-@@ -4843,7 +4844,7 @@ with pkgs;
-           };
-         };
-       in
--        pkgsCross.gccCrossStageStatic;
-+        pkgsCross.buildPackages.gccCrossStageStatic;
-   };
+   cmakeFlags = "-DPODOFO_BUILD_SHARED=ON -DPODOFO_BUILD_STATIC=OFF";
  
-   xclip = callPackage ../tools/misc/xclip { };
