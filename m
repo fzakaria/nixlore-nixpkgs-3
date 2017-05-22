@@ -1,16 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: silent microphone
-Date: Mon, 22 May 2017 19:40:19 +0000
-Message-ID: <25993.c303199602@nixpkgs.nixlore.dev>
-In-Reply-To: <25993@nixpkgs.nixlore.dev>
-References: <25993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Passopolis password manager service
+Date: Mon, 22 May 2017 19:41:27 +0000
+Message-ID: <25907.rc117828824@nixpkgs.nixlore.dev>
+In-Reply-To: <25907.rc117796841@nixpkgs.nixlore.dev>
+References: <25907@nixpkgs.nixlore.dev> <25907.rc117796841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-303199602
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r117828824
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-on/off, numeric scale and cap/nocap are three different dimensions, you
-reference the lines showing the first two of them.
+> diff --git a/nixos/modules/services/misc/passopolis.nix b/nixos/modules/services/misc/passopolis.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +
+> +  ###### interface
+> +
+> +  options = {
+> +
+> +    services.passopolis = {
+> +
+> +      enable = mkOption {
+
+done
