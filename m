@@ -1,39 +1,22 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python.buildEnv: use NIX_PYTHONPATH
-Date: Mon, 22 May 2017 09:02:31 +0000
-Message-ID: <25985.patch.9e422e503313@nixpkgs.nixlore.dev>
-In-Reply-To: <25985@nixpkgs.nixlore.dev>
-References: <25985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Janestreet 0.9
+Date: Mon, 22 May 2017 09:08:11 +0000
+Message-ID: <25658.rc117696784@nixpkgs.nixlore.dev>
+In-Reply-To: <25658.rc117636863@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev> <25658.rc117636863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985/commits/9e422e503313e4bc28d48be9203587c71db12b10
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#discussion_r117696784
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/wrapper.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+> @@ -47,8 +48,6 @@ let
+>  
+>      atdgen = callPackage ../development/ocaml-modules/atdgen { };
+>  
+> -    base = callPackage ../development/ocaml-modules/base { };
 
-diff --git a/pkgs/development/interpreters/python/wrapper.nix b/pkgs/development/interpreters/python/wrapper.nix
-index 5a2ec567b9eb..d97bef222a1e 100644
---- a/pkgs/development/interpreters/python/wrapper.nix
-+++ b/pkgs/development/interpreters/python/wrapper.nix
-@@ -13,6 +13,7 @@
- let
-   env = let
-     paths = requiredPythonModules (extraLibs ++ [ python ] ) ;
-+    pythonPath = "${placeholder "out"}/${python.sitePackages}";
-   in buildEnv {
-     name = "${python.name}-env";
- 
-@@ -35,7 +36,7 @@ let
-             if [ -f "$prg" ]; then
-               rm -f "$out/bin/$prg"
-               if [ -x "$prg" ]; then
--                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set PYTHONHOME "$out" ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
-+                makeWrapper "$path/bin/$prg" "$out/bin/$prg" --set NIX_PYTHONPATH ${pythonPath} ${if permitUserSite then "" else ''--set PYTHONNOUSERSITE "true"''} ${stdenv.lib.concatStringsSep " " makeWrapperArgs}
-               fi
-             fi
-           done
+The commit message might be misleading but these packages are not removed, the duplicated definition is removed but it will be transparent for users of these packages (since e.g. `ocamlPackages.janeStreet.base` is reexported as `ocamlPackages.base`).
