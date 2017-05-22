@@ -1,29 +1,36 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: environment.shellAliases are not available in non-login shell
-Date: Mon, 22 May 2017 13:30:48 +0000
-Message-ID: <25800.c303100477@nixpkgs.nixlore.dev>
-In-Reply-To: <25800@nixpkgs.nixlore.dev>
-References: <25800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grib-api: Provide python bindings
+Date: Mon, 22 May 2017 13:32:30 +0000
+Message-ID: <25990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25800#issuecomment-303100477
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25990
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+This provides a default method for using the grib-api python bindings.
 
-On Sun, May 21, 2017, 11:11 PM Jörg Thalheim <notifications@github.com>
-wrote:
+###### Motivation for this change
 
-> Closed #25800 <https://github.com/NixOS/nixpkgs/issues/25800>.
->
-> —
-> You are receiving this because you commented.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/25800#event-1091208654>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/ADCJbp8elSK3rvsFk5DUricwH61CTv2qks5r8SclgaJpZM4NbGdY>
-> .
->
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25990
+base-commit: aa73b7df307c78cf24c20a90d118928eca4d235c
