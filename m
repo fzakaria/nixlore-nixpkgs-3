@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab cache directory
-Date: Sun, 21 May 2017 04:14:47 +0000
-Message-ID: <19828.c302914123@nixpkgs.nixlore.dev>
-In-Reply-To: <19828@nixpkgs.nixlore.dev>
-References: <19828@nixpkgs.nixlore.dev>
+Subject: Re: Python: call library bindings via `python-packages.nix`
+Date: Mon, 22 May 2017 14:43:16 +0000
+Message-ID: <19631.c303120802@nixpkgs.nixlore.dev>
+In-Reply-To: <19631@nixpkgs.nixlore.dev>
+References: <19631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19828#issuecomment-302914123
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19631#issuecomment-303120802
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please open a PR with your changes for review?
+I just saw that I also made #20516 which is a duplicate of this issue but also extends it.
