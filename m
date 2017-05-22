@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fish: source NixOS environment on non-login shells + source shell init on NixOS even when parent shell has done so
-Date: Mon, 22 May 2017 06:10:47 +0000
-Message-ID: <25835.c303007723@nixpkgs.nixlore.dev>
-In-Reply-To: <25835@nixpkgs.nixlore.dev>
-References: <25835@nixpkgs.nixlore.dev>
+Subject: Re: fish: environment.shellAliases are not available in non-login shell
+Date: Mon, 22 May 2017 06:11:46 +0000
+Message-ID: <25800.closed.1495433506@nixpkgs.nixlore.dev>
+In-Reply-To: <25800@nixpkgs.nixlore.dev>
+References: <25800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25835#issuecomment-303007723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25800
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also backported.
+Closed.
