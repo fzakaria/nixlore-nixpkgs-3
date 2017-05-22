@@ -1,48 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
-Date: Mon, 22 May 2017 18:53:59 +0000
-Message-ID: <25999@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] emacs-all-the-icons-fonts: 2.6.4 -> 3.1.1
+Date: Mon, 22 May 2017 18:54:00 +0000
+Message-ID: <25999.patch.651748b01615@nixpkgs.nixlore.dev>
+In-Reply-To: <25999@nixpkgs.nixlore.dev>
+References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/651748b016151c544a00c11fc7a274671020d344
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Based on https://github.com/NixOS/nixpkgs/pull/25900 I expanded the configuration of swapDevices.*.randomEncryption to a set of options to enable users to choose a cipher etc.
-
-```
-randomEncryption = (true|false);
-```
-
-becomes
-```
-randomEncryption = {
-  enable = (true|false);
-  cipher = "aes-xts-plain64";
-  source = "/dev/urandom";
-};
-```
-
-Of course __this breaks all current user configurations__ when they already use randomEncryption.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/25999
-base-commit: 157b5bd1f0ce284bc258c5442e98f56ff65829da
+ pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix b/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix
+index eea190d0a88c..4082d5949a3f 100644
+--- a/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix
++++ b/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emacs-all-the-icons-fonts-${version}";
+-  version = "2.6.4";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "domtronn";
+     repo = "all-the-icons.el";
+     rev = version;
+-    sha256 = "0xwj8wyj0ywpy4rcqxz15hkr8jnffn7nrp5fnq56j360v8858q8x";
++    sha256 = "0h8a2jvn2wfi3bqd35scmhm8wh20mlk09sy68m1whi9binzkm8rf";
+   };
+ 
+   installPhase = ''
