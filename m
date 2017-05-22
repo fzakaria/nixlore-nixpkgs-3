@@ -1,15 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Peter Simons" <simons@cryp.to>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] Merge pull request #27501 from TomSmeets/androidstudio3c7
-Date: Mon, 22 May 2017 18:54:30 +0000
-Message-ID: <25999.patch.7ddc38741895@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] haskell-symengine: the build is broken because the system library this code binds to does not exist
+Date: Mon, 22 May 2017 18:54:31 +0000
+Message-ID: <25999.patch.3cc46829c74d@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/7ddc387418951ce89df889933e1f57b7dd469f71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/3cc46829c74dacd11c7803ab5298e59fbab9e794
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7ddc387418951ce89df889933e1f57b7dd469f71 is a merge and has no patch of its own.]
+This error isn't easily detectable, however, because the Cabal files declares
+the dependency on "symengine" for the test program rather than for the library
+itself.
+
+https://github.com/symengine/symengine.hs/pull/14
+---
+ pkgs/development/haskell-modules/configuration-common.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 63b7c765bad7..8fa2cbcf713f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -375,7 +375,6 @@ self: super: {
+   static-resources = dontCheck super.static-resources;
+   strive = dontCheck super.strive;                      # fails its own hlint test with tons of warnings
+   svndump = dontCheck super.svndump;
+-  symengine = dontCheck super.symengine;
+   tar = dontCheck super.tar; #http://hydra.nixos.org/build/25088435/nixlog/2 (fails only on 32-bit)
+   th-printf = dontCheck super.th-printf;
+   thumbnail-plus = dontCheck super.thumbnail-plus;
