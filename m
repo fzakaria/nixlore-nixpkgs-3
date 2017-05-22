@@ -1,40 +1,35 @@
-From: "javgh" <javgh@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build simple Go program that makes use of C bindings
-Date: Mon, 22 May 2017 12:04:07 +0000
-Message-ID: <25959.c303080857@nixpkgs.nixlore.dev>
-In-Reply-To: <25959@nixpkgs.nixlore.dev>
-References: <25959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flow: 0.42.0 -> 0.46.0
+Date: Mon, 22 May 2017 12:54:57 +0000
+Message-ID: <25989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25959#issuecomment-303080857
-X-GitHub-Login: javgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25989
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aw, I was wondering how to get rid of that warning. The warning is gone, but it doesn't seem to have helped:
+###### Motivation for this change
+New upstream release
 
-```
-nix-shell --pure -p stdenv.cc go wget which
-export GOROOT=$(mktemp -d --suffix=-goroot)
-which go
-  /nix/store/56c4drb35ww6475r8w43i6706mzyma6p-go-1.8.1/bin/go
-ln -sv /nix/store/56c4drb35ww6475r8w43i6706mzyma6p-go-1.8.1/share/go/* $GOROOT
-ln -svf /nix/store/56c4drb35ww6475r8w43i6706mzyma6p-go-1.8.1/bin $GOROOT 
-wget https://raw.githubusercontent.com/golang/go/master/misc/cgo/errors/issue14669.go
-go build issue14669.go
+###### Things done
 
-# command-line-arguments
-cgo-dwarf-inference:2:8: error: enumerator value for '__cgo_enum__0' is not an integer constant
-cgo-dwarf-inference:5:8: error: enumerator value for '__cgo_enum__2' is not an integer constant
-cgo-dwarf-inference:8:2: error: initializer element is not constant
-cgo-dwarf-inference:8:2: note: (near initialization for '__cgodebug_data[0]')
-cgo-dwarf-inference:10:2: error: initializer element is not constant
-cgo-dwarf-inference:10:2: note: (near initialization for '__cgodebug_data[2]')
-```
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I originally ran into this issue when I tried to upgrade that linked Nix expression. Version 1.4.7 of go-ethereum compiles just fine, but 1.6.1 doesn't, because now one of the dependencies makes use of some kind of C bindings.
+---
+This wouldn't build on OCaml 4.02 and required some more packages. I don't know any OCaml so I used any hint I found on the error messages until it compiled. Feel free to change anything that doesn't make sense.
 
-While playing around with it I also switched over to using `buildGoPackage` in the Nix expression, but that also didn't help. Switching to clang helped in the end. That version can be found here: https://github.com/javgh/nixpkgs/blob/go-ethereum/pkgs/applications/altcoins/go-ethereum.nix
-
-But that's just a workaround and I would assume that other Go packages will at some point also run into this problem when they just use `stdenv.cc` or `buildGoPackage`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/25989
+base-commit: 3b44cd731c81420810659cc3b254389562cbe505
