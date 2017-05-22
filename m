@@ -1,53 +1,43 @@
 From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/39] pcre: Modernize and fix cross
-Date: Mon, 22 May 2017 23:33:37 +0000
-Message-ID: <26007.patch.ff6ab1b3c4f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/39] libpmc: Fix for cross by disabling check
+Date: Mon, 22 May 2017 23:33:38 +0000
+Message-ID: <26007.patch.54089620f5ef@nixpkgs.nixlore.dev>
 In-Reply-To: <26007@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/ff6ab1b3c4f13bb2972b06ab9b881b49ef7b521b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007/commits/54089620f5ef77f7c1ed3b5db497986423f0d0f4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Check phase is now only disabled *by default* for cross, but this
+package was forcing it unconditionally.
 ---
- pkgs/development/libraries/pcre/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libmpc/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
-index 21de038f7d63..93e32529592e 100644
---- a/pkgs/development/libraries/pcre/default.nix
-+++ b/pkgs/development/libraries/pcre/default.nix
-@@ -1,5 +1,7 @@
- { stdenv, fetchurl
--, windows ? null, variant ? null, pcre
-+, pcre, windows ? null
+diff --git a/pkgs/development/libraries/libmpc/default.nix b/pkgs/development/libraries/libmpc/default.nix
+index 0d3c9c0997c1..1bad236e0447 100644
+--- a/pkgs/development/libraries/libmpc/default.nix
++++ b/pkgs/development/libraries/libmpc/default.nix
+@@ -1,4 +1,8 @@
+-{ fetchurl, stdenv, gmp, mpfr }:
++{ stdenv, fetchurl
++, gmp, mpfr
 +, buildPlatform, hostPlatform
-+, variant ? null
- }:
- 
- with stdenv.lib;
-@@ -31,7 +33,9 @@ in stdenv.mkDerivation rec {
- 
-   patches = [ ./CVE-2017-7186.patch ];
- 
--  doCheck = with stdenv; !(isCygwin || isFreeBSD);
-+  buildInputs = optional (hostPlatform.libc == "msvcrt") windows.mingw_w64_pthreads;
++}:
 +
-+  doCheck = !(with hostPlatform; isCygwin || isFreeBSD) && hostPlatform == buildPlatform;
-     # XXX: test failure on Cygwin
-     # we are running out of stack on both freeBSDs on Hydra
+ let
+   version = "1.0.3";
+ in
+@@ -14,7 +18,7 @@ stdenv.mkDerivation rec {
  
-@@ -42,10 +46,6 @@ in stdenv.mkDerivation rec {
-     ln -sf -t "$out/lib/" '${pcre.out}'/lib/libpcre{,posix}.{so.*.*.*,*dylib}
-   '';
+   CFLAGS = "-I${gmp.dev}/include";
  
--  crossAttrs = optionalAttrs (stdenv.cross.libc == "msvcrt") {
--    buildInputs = [ windows.mingw_w64_pthreads.crossDrv ];
--  };
--
-   meta = {
-     homepage = "http://www.pcre.org/";
-     description = "A library for Perl Compatible Regular Expressions";
+-  doCheck = true;
++  doCheck = hostPlatform == buildPlatform;
+ 
+   # FIXME needs gcc 4.9 in bootstrap tools
+   hardeningDisable = [ "stackprotector" ];
