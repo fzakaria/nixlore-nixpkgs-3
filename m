@@ -1,18 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Mon, 22 May 2017 11:59:29 +0000
-Message-ID: <25658.c303079929@nixpkgs.nixlore.dev>
-In-Reply-To: <25658@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev>
+Subject: Re: Cannot Install google-chrome (404).
+Date: Mon, 22 May 2017 12:03:40 +0000
+Message-ID: <25880.c303080768@nixpkgs.nixlore.dev>
+In-Reply-To: <25880@nixpkgs.nixlore.dev>
+References: <25880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-303079929
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25880#issuecomment-303080768
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann 
-> seems sensible, but this might break things outside of nixpkgs and requires fixing in nixpkgs (which should be manageable)
-
-I have added a commit to this PR that does this (upgrading the default versions of Jane Street packages for Ocaml 4.03). nox-review tells me that it doesn't break anything in nixpkgs but this could break things outside of nixpkgs of course. I have no strong opinion on this upgrade commit so if someone opposes it, I will remove it not to delay the merge of this PR.
+Is your 17.03 channel up to date? Chrome stable should on 57.0.2987.133 in 17.03 - https://github.com/NixOS/nixpkgs/blob/release-17.03/pkgs/applications/networking/browsers/chromium/upstream-info.nix#L16 and perhaps 57.0.2987.110 .deb is already gone.
