@@ -1,36 +1,43 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python-pwntools: 3.7.0 -> 3.7.1
-Date: Mon, 22 May 2017 18:54:26 +0000
-Message-ID: <25999.patch.b66858582ce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] android-studio-preview: 3.0.0.5 -> 3.0.0.6
+Date: Mon, 22 May 2017 18:54:27 +0000
+Message-ID: <25999.patch.becf96b2ca59@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/b66858582ce71aaa753a8277571e66f541658c90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/becf96b2ca59d94830a0de017a8fe9a07193828d
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/android-studio/packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b872928597ab..b403205190ee 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -29481,11 +29481,11 @@ EOF
+diff --git a/pkgs/applications/editors/android-studio/packages.nix b/pkgs/applications/editors/android-studio/packages.nix
+index cf7173934bb4..860f1e53297a 100644
+--- a/pkgs/applications/editors/android-studio/packages.nix
++++ b/pkgs/applications/editors/android-studio/packages.nix
+@@ -27,16 +27,17 @@ in rec {
  
-   pwntools = buildPythonPackage rec {
-     name = "pwntools-${version}";
--    version = "3.7.0";
-+    version = "3.7.1";
+   preview = mkStudio rec {
+     pname = "android-studio-preview";
+-    version = "3.0.0.5";
+-    build = "171.4163606";
++    version = "3.0.0.6";
++    build = "171.4182969";
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pwntools/${name}.tar.gz";
--      sha256 = "1d2q42cmgh7l2k6l2gy4zllgj9a5qc59af3skp2b80hmv88h6vij";
-+      sha256 = "1c0n97cf3nql3n6sxpbp43x1byhkgfbpbl2b22h8nllgb8n0z9l0";
+     src = fetchurl {
+       url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/android-studio-ide-${build}-linux.zip";
+-      sha256 = "1gxnpw4jf3iic9d47sjbndpysq8kk8pgnb8l7azkc2rba5cj8skg";
++      sha256 = "0s26k5qr0qg6az77yw2mvnhavwi4aza4ifvd45ljank8aqr6sp5i";
      };
-     propagatedBuildInputs = with self; [ Mako packaging pysocks pygments ROPGadget capstone paramiko pip psutil pyelftools pypandoc pyserial dateutil requests tox pkgs.pandoc unicorn intervaltree ];
  
+     meta = stable.meta // {
+       homepage = https://developer.android.com/studio/preview/index.html;
++      maintainers = with stdenv.lib.maintainers; [ tomsmeets ];
+     };
+   } {
+     fontsConf = makeFontsConf {
