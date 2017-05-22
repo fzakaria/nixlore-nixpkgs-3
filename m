@@ -1,13 +1,13 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Gitlab runner update
-Date: Mon, 22 May 2017 21:50:01 +0000
-Message-ID: <26003.rc117853914@nixpkgs.nixlore.dev>
-In-Reply-To: <26003.patch.335865b9437c@nixpkgs.nixlore.dev>
-References: <26003@nixpkgs.nixlore.dev> <26003.patch.335865b9437c@nixpkgs.nixlore.dev>
+Date: Mon, 22 May 2017 21:53:29 +0000
+Message-ID: <26003.rc117854457@nixpkgs.nixlore.dev>
+In-Reply-To: <26003.rc117853914@nixpkgs.nixlore.dev>
+References: <26003@nixpkgs.nixlore.dev> <26003.rc117853914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26003#discussion_r117853914
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26003#discussion_r117854457
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  patches = [ ./v1-fix-shell-path.patch ];
 
-Oh, that patch really applies cleanly to 9.x? Should've tried that. Thanks! :smile:
+Yes there has been no change to that file ;) Thanks for the patch anyway 👍
