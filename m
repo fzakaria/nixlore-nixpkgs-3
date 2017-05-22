@@ -1,51 +1,38 @@
-From: "Rhys" <rimmington@gmail.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] nixos/oauth2_proxy: actually pass provider-specific options
-Date: Mon, 22 May 2017 18:55:16 +0000
-Message-ID: <25999.patch.8777174d60a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] maim: 5.4.63 -> 5.4.64
+Date: Mon, 22 May 2017 18:55:17 +0000
+Message-ID: <25999.patch.90afb0c10fe6@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/8777174d60a7d5d001dc509f643afe04dc5f7619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/90afb0c10fe6f437fca498298747b2bcb6a77d39
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Syntax errors prevented important parameters from being passed to
-oauth2_proxy, which could have permitted unauthorised access to
-services behind the proxy.
 ---
- nixos/modules/services/security/oauth2_proxy.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/tools/graphics/maim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
-index e292fd9851e3..3e5087766b1c 100644
---- a/nixos/modules/services/security/oauth2_proxy.nix
-+++ b/nixos/modules/services/security/oauth2_proxy.nix
-@@ -21,21 +21,20 @@ let
-     '';
+diff --git a/pkgs/tools/graphics/maim/default.nix b/pkgs/tools/graphics/maim/default.nix
+index 2a8255e3744b..39933e70e39f 100644
+--- a/pkgs/tools/graphics/maim/default.nix
++++ b/pkgs/tools/graphics/maim/default.nix
+@@ -4,13 +4,13 @@
  
-     github = cfg: ''
--      $(optionalString (!isNull cfg.github.org) "--github-org=${cfg.github.org}") \
--      $(optionalString (!isNull cfg.github.team) "--github-org=${cfg.github.team}") \
-+      ${optionalString (!isNull cfg.github.org) "--github-org=${cfg.github.org}"} \
-+      ${optionalString (!isNull cfg.github.team) "--github-org=${cfg.github.team}"} \
-     '';
+ stdenv.mkDerivation rec {
+   name = "maim-${version}";
+-  version = "5.4.63";
++  version = "5.4.64";
  
-     google = cfg: ''
-       --google-admin-email=${cfg.google.adminEmail} \
-       --google-service-account=${cfg.google.serviceAccountJSON} \
--      $(repeatedArgs (group: "--google-group=${group}") cfg.google.groups) \
-+      ${repeatedArgs (group: "--google-group=${group}") cfg.google.groups} \
-     '';
+   src = fetchFromGitHub {
+     owner = "naelstrof";
+     repo = "maim";
+     rev = "v${version}";
+-    sha256 = "16jl62hzrq1kciqwr9s3bxgcf9yz42kiwc5abkay1yd0vfcx200i";
++    sha256 = "16ipqs4s5hn7a7380n8w1ijj26d9n356bqwl1h8z5i1skbj4w7hj";
    };
  
-   authenticatedEmailsFile = pkgs.writeText "authenticated-emails" cfg.email.addresses;
- 
--  getProviderOptions = cfg: provider:
--    if providerSpecificOptions ? provider then providerSpecificOptions.provider cfg else "";
-+  getProviderOptions = cfg: provider: providerSpecificOptions.${provider} or (_: "") cfg;
- 
-   mkCommandLine = cfg: ''
-     --provider='${cfg.provider}' \
+   nativeBuildInputs = [ cmake pkgconfig ];
