@@ -1,38 +1,36 @@
-From: "zimbatm" <zimbatm@zimbatm.com>
+From: "Robin Gloster" <mail@glob.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] nixUnstable: pre5413_b4b1f452 -> pre5506_3162ad5f
-Date: Mon, 22 May 2017 18:54:12 +0000
-Message-ID: <25999.patch.2780e2a780d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] ace: 6.4.2 -> 6.4.3
+Date: Mon, 22 May 2017 18:54:13 +0000
+Message-ID: <25999.patch.4cc69fac730a@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/2780e2a780d24dfb252cde0ac7ec560823e37798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/4cc69fac730a4020a0a6d31d07c9063efdace240
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/ace/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 910dc6de871d..2c81b972f929 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -161,12 +161,12 @@ in rec {
+diff --git a/pkgs/development/libraries/ace/default.nix b/pkgs/development/libraries/ace/default.nix
+index 9bc714c5538b..42988e334b07 100644
+--- a/pkgs/development/libraries/ace/default.nix
++++ b/pkgs/development/libraries/ace/default.nix
+@@ -2,11 +2,11 @@
  
-   nixUnstable = (lib.lowPrio (common rec {
-     name = "nix-1.12${suffix}";
--    suffix = "pre5413_b4b1f452";
-+    suffix = "pre5506_3162ad5f";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "b4b1f4525f8dc8f320d666c208bff5cb36777580";
--      sha256 = "0qb18k2rp6bbg8g50754srl95dq0lr96i297856yhrx1hh1ja37z";
-+      rev = "3162ad5ff497b92fc25cd3f397eaff01d67340cc";
-+      sha256 = "0gs1fqqm2ghbq2svz1h4bna9f0zjw2cs8ha7cn27kwajb14qw8fk";
-     };
-     fromGit = true;
-   })) // { perl-bindings = perl-bindings { nix = nixUnstable; }; };
+ stdenv.mkDerivation rec {
+   name = "ace-${version}";
+-  version = "6.4.2";
++  version = "6.4.3";
+ 
+   src = fetchurl {
+     url = "http://download.dre.vanderbilt.edu/previous_versions/ACE-${version}.tar.bz2";
+-    sha256 = "0dscvlgxy0fwma63azjkdbc85mh8k751ik67s88w6w75j0psld73";
++    sha256 = "07dvpi3abmjvg7m0aak4x82aj8cvw5zl2cqj525wd3fl6y0pn3mq";
+   };
+ 
+   enableParallelBuilding = true;
