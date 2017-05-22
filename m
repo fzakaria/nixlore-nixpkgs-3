@@ -1,35 +1,33 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] haskell-symengine: the build is broken because the system library this code binds to does not exist
-Date: Mon, 22 May 2017 18:54:31 +0000
-Message-ID: <25999.patch.3cc46829c74d@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] gitlab: fix archive urls for gitlab service
+Date: Mon, 22 May 2017 18:54:32 +0000
+Message-ID: <25999.patch.a03d6116cebc@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/3cc46829c74dacd11c7803ab5298e59fbab9e794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/a03d6116cebc0bf7f03aa4d200a902c6d8c0abd6
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This error isn't easily detectable, however, because the Cabal files declares
-the dependency on "symengine" for the test program rather than for the library
-itself.
-
-https://github.com/symengine/symengine.hs/pull/14
+Accessing an url like https://gitlab.example.org/group/project/repository/archive.tar.gz?ref=master
+requires tar/gzip to be in the path of the gitlab-workhorse service otherwise it fails.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 1 -
- 1 file changed, 1 deletion(-)
+ nixos/modules/services/misc/gitlab.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 63b7c765bad7..8fa2cbcf713f 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -375,7 +375,6 @@ self: super: {
-   static-resources = dontCheck super.static-resources;
-   strive = dontCheck super.strive;                      # fails its own hlint test with tons of warnings
-   svndump = dontCheck super.svndump;
--  symengine = dontCheck super.symengine;
-   tar = dontCheck super.tar; #http://hydra.nixos.org/build/25088435/nixlog/2 (fails only on 32-bit)
-   th-printf = dontCheck super.th-printf;
-   thumbnail-plus = dontCheck super.thumbnail-plus;
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 0ed5a539e7dd..ccc1854d2548 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -439,6 +439,8 @@ in {
+       environment.GITLAB_SHELL_CONFIG_PATH = gitlabEnv.GITLAB_SHELL_CONFIG_PATH;
+       path = with pkgs; [
+         gitAndTools.git
++        gnutar
++        gzip
+         openssh
+         gitlab-workhorse
+       ];
