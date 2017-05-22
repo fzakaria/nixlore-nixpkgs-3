@@ -1,15 +1,15 @@
-From: "cpages" <cpages@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kodi: add pvr-hdhomerun plugin
-Date: Mon, 22 May 2017 21:32:08 +0000
-Message-ID: <25366.merged.1495488728@nixpkgs.nixlore.dev>
-In-Reply-To: <25366@nixpkgs.nixlore.dev>
-References: <25366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hledger(-web): move to all-packages with static build
+Date: Mon, 22 May 2017 23:59:12 +0000
+Message-ID: <25252.merged.1495497552@nixpkgs.nixlore.dev>
+In-Reply-To: <25252@nixpkgs.nixlore.dev>
+References: <25252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25366
-X-GitHub-Login: cpages
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25252
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f60767d55e461181dc713c1b734c922c224d2e1d.
+Merged into master as 178a5067af5e1b0526388903b9601837f55e850a.
