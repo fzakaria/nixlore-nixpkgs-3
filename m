@@ -1,37 +1,38 @@
-From: "Jiri Danek" <jdanek@redhat.com>
+From: "zimbatm" <zimbatm@zimbatm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] idea-community: 2017.1.5 -> 2017.2
-Date: Mon, 22 May 2017 18:54:11 +0000
-Message-ID: <25999.patch.22644615e382@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] nixUnstable: pre5413_b4b1f452 -> pre5506_3162ad5f
+Date: Mon, 22 May 2017 18:54:12 +0000
+Message-ID: <25999.patch.2780e2a780d2@nixpkgs.nixlore.dev>
 In-Reply-To: <25999@nixpkgs.nixlore.dev>
 References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/22644615e3820ed015fa49d78d6299525680e289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999/commits/2780e2a780d24dfb252cde0ac7ec560823e37798
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 9bd002137c49..87895fc51136 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -265,12 +265,12 @@ in
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 910dc6de871d..2c81b972f929 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -161,12 +161,12 @@ in rec {
  
-   idea-community = buildIdea rec {
-     name = "idea-community-${version}";
--    version = "2017.1.5"; /* updated by script */
-+    version = "2017.2";
-     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
-     license = stdenv.lib.licenses.asl20;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
--      sha256 = "830c662c517e8d0131dc2df150d6f75adb3d8becaf9de96393730b0f4ae6ccf0"; /* updated by script */
-+      sha256 = "0z5abj41f5l9ilznr34lm4fsivrl2yjdxb2kdcis5abij6zl0g3f";
+   nixUnstable = (lib.lowPrio (common rec {
+     name = "nix-1.12${suffix}";
+-    suffix = "pre5413_b4b1f452";
++    suffix = "pre5506_3162ad5f";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "b4b1f4525f8dc8f320d666c208bff5cb36777580";
+-      sha256 = "0qb18k2rp6bbg8g50754srl95dq0lr96i297856yhrx1hh1ja37z";
++      rev = "3162ad5ff497b92fc25cd3f397eaff01d67340cc";
++      sha256 = "0gs1fqqm2ghbq2svz1h4bna9f0zjw2cs8ha7cn27kwajb14qw8fk";
      };
-     wmClass = "jetbrains-idea-ce";
-     update-channel = "IDEA_Release";
+     fromGit = true;
+   })) // { perl-bindings = perl-bindings { nix = nixUnstable; }; };
