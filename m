@@ -1,36 +1,35 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Libminc and minc tools fixes
-Date: Tue, 23 May 2017 20:01:08 +0000
-Message-ID: <26032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libminc: build shared libs
+Date: Tue, 23 May 2017 20:01:09 +0000
+Message-ID: <26032.patch.00fb4a42d6d6@nixpkgs.nixlore.dev>
+In-Reply-To: <26032@nixpkgs.nixlore.dev>
+References: <26032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26032/commits/00fb4a42d6d64f614a8ce0e62a8a85d1ae8eb9f1
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- libminc: build shared libraries 
-- fix minc-tools tests
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [na] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libminc/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26032
-base-commit: 0e9e77750818f40303c72ad658b3dca299591e4f
+diff --git a/pkgs/development/libraries/libminc/default.nix b/pkgs/development/libraries/libminc/default.nix
+index 217ce20c6cfb..1b040df7c17d 100644
+--- a/pkgs/development/libraries/libminc/default.nix
++++ b/pkgs/development/libraries/libminc/default.nix
+@@ -12,11 +12,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [ zlib netcdf hdf5 ];
+ 
+-  cmakeFlags = [ "-DBUILD_TESTING=${if doCheck then "ON" else "OFF"}"
++  cmakeFlags = [ "-DLIBMINC_BUILD_SHARED_LIBS=ON"
+                  "-DLIBMINC_MINC1_SUPPORT=ON" ];
+ 
+   checkPhase = "ctest";
+-  doCheck = true;
+ 
+   meta = with stdenv.lib; {
+     homepage = https://github.com/BIC-MNI/libminc;
