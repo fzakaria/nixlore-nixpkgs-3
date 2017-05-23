@@ -1,22 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Gitlab runner update
-Date: Tue, 23 May 2017 19:13:50 +0000
-Message-ID: <26003.rc118081077@nixpkgs.nixlore.dev>
-In-Reply-To: <26003.rc117853914@nixpkgs.nixlore.dev>
-References: <26003@nixpkgs.nixlore.dev> <26003.rc117853914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable hydra jobs for some of the darwin only packages
+Date: Tue, 23 May 2017 19:15:41 +0000
+Message-ID: <25930.c303503053@nixpkgs.nixlore.dev>
+In-Reply-To: <25930@nixpkgs.nixlore.dev>
+References: <25930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26003#discussion_r118081077
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25930#issuecomment-303503053
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix b/pkgs/development/tools/continuous-integration/gitlab-runner/default.nix
-> @@ -32,6 +32,8 @@ buildGoPackage rec {
->      sha256 = "0n8hcj2b1pb95x4bd7fb9ri43vgc4h2dj2v3iiziw2imqjyphfx4";
->    };
->  
-> +  patches = [ ./v1-fix-shell-path.patch ];
+> We should change the fallback for no meta in release-lib to include all of supported systems
 
-@elseym Looks reasonable. Are you willing to push this to gitlab runner upstream?
+Most packages without meta are probably not very well maintained. I think making people put these in is probably good in pushing people to think about other platforms than their own.
