@@ -1,52 +1,32 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] zlib: fix cygwin build
-Date: Tue, 23 May 2017 13:40:51 +0000
-Message-ID: <26021.patch.cbc0db08f948@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] stdenv: remove leftover 'system' reference
+Date: Tue, 23 May 2017 13:40:52 +0000
+Message-ID: <26021.patch.f81117e32450@nixpkgs.nixlore.dev>
 In-Reply-To: <26021@nixpkgs.nixlore.dev>
 References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/cbc0db08f948a762ee4b3f7f9ded47a034f5d9fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/f81117e324501530ce8ecec6a94846fae78e413e
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+the rest were removed in 1dc6f15de995da2d0351b34c40215336e219cf82
 ---
- pkgs/development/libraries/zlib/default.nix         |  2 ++
- .../libraries/zlib/disable-cygwin-widechar.patch    | 13 +++++++++++++
- 2 files changed, 15 insertions(+)
- create mode 100644 pkgs/development/libraries/zlib/disable-cygwin-widechar.patch
+ pkgs/stdenv/native/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-index e6468771cd40..2278453c492c 100644
---- a/pkgs/development/libraries/zlib/default.nix
-+++ b/pkgs/development/libraries/zlib/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
-     sha256 = "c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1";
-   };
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index b21da1cd522b..31973c2cdc50 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -102,7 +102,7 @@ let
  
-+  patches = stdenv.lib.optional hostPlatform.isCygwin ./disable-cygwin-widechar.patch;
-+
-   postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-     substituteInPlace configure \
-       --replace '/usr/bin/libtool' 'ar' \
-diff --git a/pkgs/development/libraries/zlib/disable-cygwin-widechar.patch b/pkgs/development/libraries/zlib/disable-cygwin-widechar.patch
-new file mode 100644
-index 000000000000..3de4978c3066
---- /dev/null
-+++ b/pkgs/development/libraries/zlib/disable-cygwin-widechar.patch
-@@ -0,0 +1,13 @@
-+diff --git a/gzguts.h b/gzguts.h
-+index 990a4d2..6378d46 100644
-+--- a/gzguts.h
-++++ b/gzguts.h
-+@@ -39,7 +39,7 @@
-+ #  include <io.h>
-+ #endif
-+ 
-+-#if defined(_WIN32) || defined(__CYGWIN__)
-++#if defined(_WIN32)
-+ #  define WIDECHAR
-+ #endif
-+ 
+       fetchurlBoot = fetchurl;
+ 
+-      inherit system shell cc overrides config;
++      inherit shell cc overrides config;
+     };
+ 
+ in
