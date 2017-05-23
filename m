@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.logind: add options for lid-switch behavior
-Date: Tue, 23 May 2017 04:44:26 +0000
-Message-ID: <25971.c303289039@nixpkgs.nixlore.dev>
-In-Reply-To: <25971@nixpkgs.nixlore.dev>
-References: <25971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsd: 4.1.15 -> 4.1.16
+Date: Tue, 23 May 2017 05:18:33 +0000
+Message-ID: <26002.c303292859@nixpkgs.nixlore.dev>
+In-Reply-To: <26002@nixpkgs.nixlore.dev>
+References: <26002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25971#issuecomment-303289039
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26002#issuecomment-303292859
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz done :-)
+Fixed comments by @fpletz (thanks by the way)!
