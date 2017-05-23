@@ -1,30 +1,25 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] node-packages-v6.json: Add 'bootlint'
-Date: Tue, 23 May 2017 12:54:23 +0000
-Message-ID: <26018.patch.d338bc7c59e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] node-packages: re-generate 2017-05-23
+Date: Tue, 23 May 2017 12:54:24 +0000
+Message-ID: <26018.patch.8c59b5adc879@nixpkgs.nixlore.dev>
 In-Reply-To: <26018@nixpkgs.nixlore.dev>
 References: <26018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26018/commits/d338bc7c59e6036c0e448a584d2ee32c533d0c66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26018/commits/8c59b5adc87945f0bd57ea69199eec1857dc8de7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/node-packages/node-packages-v6.json | 1 +
- 1 file changed, 1 insertion(+)
+ .../node-packages/node-packages-v4.nix        |   461 +-
+ .../node-packages/node-packages-v6.nix        | 25347 ++++++++--------
+ 2 files changed, 13208 insertions(+), 12600 deletions(-)
 
-diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
-index 96859962f0f5..dc0afec71258 100644
---- a/pkgs/development/node-packages/node-packages-v6.json
-+++ b/pkgs/development/node-packages/node-packages-v6.json
-@@ -1,6 +1,7 @@
- [
-   "alloy"
- , "azure-cli"
-+, "bootlint"
- , "bower"
- , "bower2nix"
- , "browserify"
+[nixlore: this patch is 1270616 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/node-packages-v4.nix b/pkgs/development/node-packages/node-packages-v4.nix
+diff --git a/pkgs/development/node-packages/node-packages-v6.nix b/pkgs/development/node-packages/node-packages-v6.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/8c59b5adc87945f0bd57ea69199eec1857dc8de7.patch
