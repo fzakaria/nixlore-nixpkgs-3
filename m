@@ -1,52 +1,53 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] gdbm: fix cygwin build
-Date: Tue, 23 May 2017 13:40:53 +0000
-Message-ID: <26021.patch.f4a2351b2b8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] pkgconfig: fix cygwin build
+Date: Tue, 23 May 2017 13:40:54 +0000
+Message-ID: <26021.patch.bf517c1c16e4@nixpkgs.nixlore.dev>
 In-Reply-To: <26021@nixpkgs.nixlore.dev>
 References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/f4a2351b2b8f89797528fd6d40d502c23d132e44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/bf517c1c16e49f25aca3318ad03335e3b39f2929
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gdbm/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ .../tools/misc/pkgconfig/2.36.3-not-win32.patch     | 13 +++++++++++++
+ pkgs/development/tools/misc/pkgconfig/default.nix   |  2 +-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gdbm/default.nix b/pkgs/development/libraries/gdbm/default.nix
-index de77b4c99b8b..86d9bd649881 100644
---- a/pkgs/development/libraries/gdbm/default.nix
-+++ b/pkgs/development/libraries/gdbm/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl }:
-+{ stdenv, lib, buildPlatform, fetchurl }:
+diff --git a/pkgs/development/tools/misc/pkgconfig/2.36.3-not-win32.patch b/pkgs/development/tools/misc/pkgconfig/2.36.3-not-win32.patch
+index 246173d465af..c1dd808e6008 100644
+--- a/pkgs/development/tools/misc/pkgconfig/2.36.3-not-win32.patch
++++ b/pkgs/development/tools/misc/pkgconfig/2.36.3-not-win32.patch
+@@ -309,3 +309,16 @@
+  # else
+  
+    /* On old systems which lack it, use setlocale or getenv.  */
++diff --git a/glib/gtypes.h b/glib/gtypes.h
++index c18e0bf..816685a 100644
++--- a/glib/glib/gtypes.h
+++++ b/glib/glib/gtypes.h
++@@ -462,7 +462,7 @@ G_END_DECLS
++  * properly get exported in Windows DLLs.
++  */
++ #ifndef GLIB_VAR
++-#  ifdef G_PLATFORM_WIN32
+++#  ifdef G_OS_WIN32
++ #    ifdef GLIB_STATIC_COMPILATION
++ #      define GLIB_VAR extern
++ #    else /* !GLIB_STATIC_COMPILATION */
+diff --git a/pkgs/development/tools/misc/pkgconfig/default.nix b/pkgs/development/tools/misc/pkgconfig/default.nix
+index 10358df69c22..5be42855a9c7 100644
+--- a/pkgs/development/tools/misc/pkgconfig/default.nix
++++ b/pkgs/development/tools/misc/pkgconfig/default.nix
+@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--with-internal-glib" ]
+     ++ optional (stdenv.isSunOS) [ "--with-libiconv=gnu" "--with-system-library-path" "--with-system-include-path" "CFLAGS=-DENABLE_NLS" ];
  
- stdenv.mkDerivation rec {
-   name = "gdbm-1.13";
-@@ -10,9 +10,22 @@ stdenv.mkDerivation rec {
+-  postInstall = ''rm "$out"/bin/*-pkg-config''; # clean the duplicate file
++  postInstall = ''rm -f "$out"/bin/*-pkg-config''; # clean the duplicate file
  
-   doCheck = true;
- 
-+  # Linking static stubs on cygwin requires correct ordering.
-+  # Consider upstreaming this.
-+
-+  # Disable dbmfetch03.at test because it depends on unlink()
-+  # failing on a link in a chmod -w directory, which cygwin
-+  # apparently allows.
-+  postPatch = lib.optionalString buildPlatform.isCygwin ''
-+      substituteInPlace tests/Makefile.in --replace \
-+        '_LDADD = ../src/libgdbm.la ../compat/libgdbm_compat.la' \
-+        '_LDADD = ../compat/libgdbm_compat.la ../src/libgdbm.la'
-+      substituteInPlace tests/testsuite.at --replace \
-+        'm4_include([dbmfetch03.at])' ""
-+  '';
-   configureFlags = [ "--enable-libgdbm-compat" ];
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "GNU dbm key/value database library";
- 
-     longDescription =
+   meta = {
+     description = "A tool that allows packages to find out information about other packages";
