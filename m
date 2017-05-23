@@ -1,17 +1,23 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
-Date: Tue, 23 May 2017 08:23:40 +0000
-Message-ID: <25931.c303326977@nixpkgs.nixlore.dev>
-In-Reply-To: <25931@nixpkgs.nixlore.dev>
-References: <25931@nixpkgs.nixlore.dev>
+Subject: Re: cabal2nix unusable from within a nix-shell
+Date: Tue, 23 May 2017 08:29:35 +0000
+Message-ID: <25717.c303328369@nixpkgs.nixlore.dev>
+In-Reply-To: <25717@nixpkgs.nixlore.dev>
+References: <25717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-303326977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25717#issuecomment-303328369
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think matching other databases within NixOS is a bit of a foolish consistency, as NixOS will no longer match many googable instructions or tools.
+@Fuuzetsu, are you aware of the `callHackage` function? If you run
 
-I don't think that is a very important issue. If you've installed NixOS and configured a server suitable for running a database server, then surely you're capable of managing the intellectual process of replacing `/var/lib/mysql` with `/var/db/mysql` in your mind while reading a tutorial intended for some other distro. Personally, I would much rather have consistency among installed packages on my NixOS machine, i.e. I certainly don't want different database engines to place their files in entirely different locations because upstreams thinks that's best.
+    $ nix-build -E 'with import <nixpkgs> {}; haskellPackages.callHackage "hsdns" "1.0" {}'
+
+then you'll automatically get a compiled `hsdns-1.0`, or whatever other package you want. `callHackage` gives you full access to all of Hackage.
+
+There's also `callCabal2nix` and any other goodies in `pkgs/development/haskell-modules/make-package-set.nix`.
+
+Maybe that helps?
