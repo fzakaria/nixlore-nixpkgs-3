@@ -1,29 +1,40 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "disassembler" <disassembler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Tue, 23 May 2017 02:57:34 +0000
-Message-ID: <26007.rc117888233@nixpkgs.nixlore.dev>
-In-Reply-To: <26007.rc117885095@nixpkgs.nixlore.dev>
-References: <26007@nixpkgs.nixlore.dev> <26007.rc117885095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] minisat: fix maintainer
+Date: Tue, 23 May 2017 03:58:30 +0000
+Message-ID: <26011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r117888233
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26011
+X-GitHub-Login: disassembler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -162,87 +166,87 @@ stdenv.mkDerivation {
-> [...]
-> +      if [ -e $ccPath/${prefix}g++ ]; then
-> +        wrap ${prefix}g++ ${./cc-wrapper.sh} $ccPath/${prefix}g++
-> +        ln -s ${prefix}g++ $out/bin/${prefix}c++
->        elif [ -e $ccPath/clang++ ]; then
-> -        wrap clang++ ${./cc-wrapper.sh} $ccPath/clang++
-> -        ln -s clang++ $out/bin/c++
-> +        wrap ${prefix}clang++ ${./cc-wrapper.sh} $ccPath/clang++
-> +        ln -s ${prefix}clang++ $out/bin/${prefix}c++
+###### Motivation for this change
+Travis builds are breaking because maintainer string is wrong.
 
-Some derivations need to build stuff to be run as part of the build. This seems odd but seems to be quite common, actually. For those ones, we need to have both compilers on the PATH and not have them clobber.
+```
+$ ./maintainers/scripts/travis-nox-review-pr.sh nixpkgs-verify nixpkgs-manual nixpkgs-tarball nixpkgs-unstable
+=== Verifying that nixpkgs evaluates...
+error: undefined variable ‘Mic92’ at /home/travis/build/NixOS/nixpkgs/pkgs/applications/science/logic/minisat/unstable.nix:18:39
+```
 
-In some grand future where we turn all makesfiles into Nix or something, hopefully we can do away with this, but until then we're out of luck.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26011
+base-commit: 38625a8b1e67c2b4dc10b1c3f2ac5be5732e3c51
