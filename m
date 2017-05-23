@@ -1,15 +1,15 @@
-From: "leenaars" <leenaars@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nsd: 4.1.15 -> 4.1.16
-Date: Tue, 23 May 2017 05:18:33 +0000
-Message-ID: <26002.c303292859@nixpkgs.nixlore.dev>
-In-Reply-To: <26002@nixpkgs.nixlore.dev>
-References: <26002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minisat: fix maintainer
+Date: Tue, 23 May 2017 05:33:59 +0000
+Message-ID: <26011.merged.1495517639@nixpkgs.nixlore.dev>
+In-Reply-To: <26011@nixpkgs.nixlore.dev>
+References: <26011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26002#issuecomment-303292859
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26011
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed comments by @fpletz (thanks by the way)!
+Merged into master as 51930ce432a7e35110dd1d43cddf53d9ab0b72a4.
