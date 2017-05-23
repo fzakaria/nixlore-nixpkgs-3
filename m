@@ -1,23 +1,19 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Tue, 23 May 2017 13:49:53 +0000
-Message-ID: <26021.rc117996239@nixpkgs.nixlore.dev>
-In-Reply-To: <26021.patch.dd8d0e300064@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev> <26021.patch.dd8d0e300064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch: add 5.x package, service
+Date: Tue, 23 May 2017 13:51:56 +0000
+Message-ID: <25857.c303404518@nixpkgs.nixlore.dev>
+In-Reply-To: <25857@nixpkgs.nixlore.dev>
+References: <25857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#discussion_r117996239
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25857#issuecomment-303404518
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/win-dll-link.sh b/pkgs/build-support/setup-hooks/win-dll-link.sh
-> @@ -35,7 +35,7 @@ _linkDLLs() {
->          local dllPath2
->          for dllPath2 in "$dllPath" "$(dirname $(readlink "$dllPath" || echo "$dllPath"))"/*.dll; do
->              if [ -e ./"$(basename "$dllPath2")" ]; then continue; fi
-> -            ln -sr "$dllPath2" .
-> +            CYGWIN+=\ winsymlinks:nativestrict ln -sr "$dllPath2" .
+@fadenb, thanks! I added your changes to the pull request.
 
-This forces cygwin to use real symlinks, which are needed for the windows library loader.  Unfortunately it depends on having elevated permissions in some cases.
+I haven't looked into the plugins-- it won't break anything for 2.x, but I'm not sure if installing plugins works for 5.x. So that's something worth testing.
+
+I'm more or less away for a week or so, so I won't be able to test this until then...
