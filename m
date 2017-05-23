@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos.ova build fails on Hydra
-Date: Tue, 23 May 2017 20:09:51 +0000
-Message-ID: <25901.c303517345@nixpkgs.nixlore.dev>
-In-Reply-To: <25901@nixpkgs.nixlore.dev>
-References: <25901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Passopolis password manager service
+Date: Tue, 23 May 2017 20:15:43 +0000
+Message-ID: <25907.rc118095071@nixpkgs.nixlore.dev>
+In-Reply-To: <25907.patch.f487bf295900@nixpkgs.nixlore.dev>
+References: <25907@nixpkgs.nixlore.dev> <25907.patch.f487bf295900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901#issuecomment-303517345
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r118095071
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ibus was updated on master (since the last ova failure) and it seems to build fine on Hydra now, though the ova job doesn't really show that (yet).
+> diff --git a/nixos/modules/services/misc/passopolis.nix b/nixos/modules/services/misc/passopolis.nix
+> @@ -46,30 +53,30 @@ in {
+> [...]
+> +      path = with pkgs; optional cfg.enablePostgreSQLDatabase [
+>          config.services.postgresql.package
+>        ];
+>        preStart = ''
+>        mkdir -p ${cfg.statePath}
+>        chown ${cfg.user} ${cfg.statePath}
+> -      if [ "${cfg.databaseHost}" = "127.0.0.1" ]; then
+> +      ${lib.optionalString cfg.enablePostgreSQLDatabase ''
+
+this makes the intention of the user a little bit more explicit and convenient.
