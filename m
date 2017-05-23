@@ -1,29 +1,15 @@
-From: "onmh" <onmh@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gdm doesn't care about local fr from configuration.nix file
-Date: Tue, 09 May 2017 15:05:02 +0000
-Message-ID: <20391.c300194065@nixpkgs.nixlore.dev>
-In-Reply-To: <20391@nixpkgs.nixlore.dev>
-References: <20391@nixpkgs.nixlore.dev>
+Subject: Re: Locales: C.UTF-8 is not available
+Date: Tue, 23 May 2017 11:05:20 +0000
+Message-ID: <20192.c303365077@nixpkgs.nixlore.dev>
+In-Reply-To: <20192@nixpkgs.nixlore.dev>
+References: <20192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20391#issuecomment-300194065
-X-GitHub-Login: onmh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20192#issuecomment-303365077
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-exactly the same problem with nixos 17.03
-
-configuration.nix relevant settings :
-
-  i18n = {
-    consoleFont = "Lat2-Terminus16";
-    consoleKeyMap = "fr";
-    consoleUseXkbConfig = true;
-    defaultLocale = "fr_FR.UTF-8";
-  };
-...
-  services.xserver.enable = true;
-  services.xserver.layout = "fr";
-  services.xserver.xkbVariant = "latin9";
-  services.xserver.xkbOptions = "eurosign:e";
+It's likely that [PEP 538](https://www.python.org/dev/peps/pep-0538/) is accepted and that would mean Python 3.7 is going to try and use `C.UTF-8` by default.
