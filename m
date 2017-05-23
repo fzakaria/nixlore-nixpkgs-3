@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] release-cross: Be less absurd in `ensureUnaffected` tests
-Date: Tue, 23 May 2017 05:55:28 +0000
-Message-ID: <26013.merged.1495518928@nixpkgs.nixlore.dev>
-In-Reply-To: <26013@nixpkgs.nixlore.dev>
-References: <26013@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't run ("libGL error: failed to load driver: swrast")
+Date: Tue, 23 May 2017 06:16:26 +0000
+Message-ID: <25957.c303300730@nixpkgs.nixlore.dev>
+In-Reply-To: <25957@nixpkgs.nixlore.dev>
+References: <25957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26013
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25957#issuecomment-303300730
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1d2f410c77a84fb097557b25e98a81236b6bd24.
+Yes - This is my config https://github.com/chris-martin/home/blob/a08b6c1683719e23c1ee27b295b07b852a950afe/nix/os/cubby.nix
