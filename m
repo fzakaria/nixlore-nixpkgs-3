@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Passopolis password manager service
-Date: Tue, 23 May 2017 15:38:41 +0000
-Message-ID: <25907.rc118027954@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2017 15:40:05 +0000
+Message-ID: <25907.rc118028437@nixpkgs.nixlore.dev>
 In-Reply-To: <25907.rc118015079@nixpkgs.nixlore.dev>
 References: <25907@nixpkgs.nixlore.dev> <25907.rc118015079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r118027954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r118028437
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  version = "unstable-2016-05-07";
 
-I have suggested to add `ùnstable` because of https://nixos.org/nixpkgs/manual/#sec-package-naming
+If you have a better idea how things should be named, please also update the coding conventions. Otherwise it gets inconsistent across reviews.
