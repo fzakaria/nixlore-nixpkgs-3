@@ -1,72 +1,41 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] python2: copy stub library to output on cygwin
-Date: Tue, 23 May 2017 13:40:40 +0000
-Message-ID: <26021.patch.087c32715b9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] libxslt: fix cygwin libtool error
+Date: Tue, 23 May 2017 13:40:41 +0000
+Message-ID: <26021.patch.3c76cd7626dd@nixpkgs.nixlore.dev>
 In-Reply-To: <26021@nixpkgs.nixlore.dev>
 References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/087c32715b9ed50a45e81fc438f179a899ea96e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/3c76cd7626dd5db7b3d5a83dbb054cd414631454
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../interpreters/python/cpython/2.7/default.nix      | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/libxslt/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/interpreters/python/cpython/2.7/default.nix b/pkgs/development/interpreters/python/cpython/2.7/default.nix
-index c5fa05651bbe..34058c558af0 100644
---- a/pkgs/development/interpreters/python/cpython/2.7/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/2.7/default.nix
+diff --git a/pkgs/development/libraries/libxslt/default.nix b/pkgs/development/libraries/libxslt/default.nix
+index 4647eecf87d4..9e2c05575ece 100644
+--- a/pkgs/development/libraries/libxslt/default.nix
++++ b/pkgs/development/libraries/libxslt/default.nix
 @@ -1,4 +1,4 @@
--{ stdenv, fetchurl
-+{ stdenv, hostPlatform, fetchurl
- , bzip2
- , gdbm
- , fetchpatch
-@@ -69,7 +69,7 @@ let
+-{ stdenv, fetchurl, fetchpatch, libxml2, findXMLCatalogs, python2
++{ stdenv, hostPlatform, fetchurl, fetchpatch, libxml2, findXMLCatalogs, python2
+ , cryptoSupport ? false
+ , pythonSupport ? (! stdenv ? cross)
+ }:
+@@ -18,6 +18,12 @@ stdenv.mkDerivation rec {
  
-       ./glibc-2.25-enosys.patch
+   patches = stdenv.lib.optional stdenv.isSunOS ./patch-ah.patch;
  
--    ] ++ optionals stdenv.isCygwin [
-+    ] ++ optionals hostPlatform.isCygwin [
-       ./2.5.2-ctypes-util-find_library.patch
-       ./2.5.2-tkinter-x11.patch
-       ./2.6.2-ssl-threads.patch
-@@ -110,7 +110,7 @@ let
-     "--enable-shared"
-     "--with-threads"
-     "--enable-unicode=ucs4"
--  ] ++ optionals stdenv.isCygwin [
-+  ] ++ optionals hostPlatform.isCygwin [
-     "--with-system-ffi"
-     "--with-system-expat"
-     "ac_cv_func_bind_textdomain_codeset=yes"
-@@ -118,14 +118,14 @@ let
-     "--disable-toolbox-glue"
-   ];
++  # fixes: can't build x86_64-unknown-cygwin shared library unless -no-undefined is specified
++  postPatch = optionalString hostPlatform.isCygwin ''
++    substituteInPlace tests/plugins/Makefile.in \
++      --replace 'la_LDFLAGS =' 'la_LDFLAGS = $(WIN32_EXTRA_LDFLAGS)'
++  '';
++
+   outputs = [ "bin" "dev" "out" "doc" ] ++ stdenv.lib.optional pythonSupport "py";
  
--  postConfigure = if stdenv.isCygwin then ''
-+  postConfigure = if hostPlatform.isCygwin then ''
-     sed -i Makefile -e 's,PYTHONPATH="$(srcdir),PYTHONPATH="$(abs_srcdir),'
-   '' else null;
- 
-   buildInputs =
-     optional (stdenv ? cc && stdenv.cc.libc != null) stdenv.cc.libc ++
-     [ bzip2 openssl zlib ]
--    ++ optionals stdenv.isCygwin [ expat libffi ]
-+    ++ optionals hostPlatform.isCygwin [ expat libffi ]
-     ++ [ db gdbm ncurses sqlite readline ]
-     ++ optionals x11Support [ tcl tk xlibsWrapper libX11 ]
-     ++ optionals stdenv.isDarwin [ CF configd ];
-@@ -190,6 +190,8 @@ in stdenv.mkDerivation {
-         find $out -name "*.py" | $out/bin/python -m compileall -q -f -x "lib2to3" -i -
-         find $out -name "*.py" | $out/bin/python -O -m compileall -q -f -x "lib2to3" -i -
-         find $out -name "*.py" | $out/bin/python -OO -m compileall -q -f -x "lib2to3" -i -
-+      '' + optionalString hostPlatform.isCygwin ''
-+        cp libpython2.7.dll.a $out/lib
-       '';
- 
-     passthru = let
+   buildInputs = [ libxml2.dev ] ++ stdenv.lib.optionals pythonSupport [ libxml2.py python2 ];
