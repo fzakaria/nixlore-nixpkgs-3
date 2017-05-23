@@ -1,16 +1,15 @@
-From: "lambdax-x" <lambdax-x@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: silent microphone
-Date: Tue, 23 May 2017 13:27:37 +0000
-Message-ID: <25993.c303397309@nixpkgs.nixlore.dev>
-In-Reply-To: <25993@nixpkgs.nixlore.dev>
-References: <25993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bluez: 5.43 -> 5.45
+Date: Tue, 23 May 2017 13:35:39 +0000
+Message-ID: <26019.c303399680@nixpkgs.nixlore.dev>
+In-Reply-To: <26019@nixpkgs.nixlore.dev>
+References: <26019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25993#issuecomment-303397309
-X-GitHub-Login: lambdax-x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26019#issuecomment-303399680
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's kind of obscure but after the night, the mic input is no longer muted...
-Looks like there has been a sacrifice for the alsa devil.
+Or at least adding a comment in the code explaining the situation.
