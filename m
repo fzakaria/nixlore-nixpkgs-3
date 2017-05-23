@@ -1,45 +1,35 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Completion support in nix-shell
-Date: Tue, 23 May 2017 21:58:45 +0000
-Message-ID: <26031.c303544551@nixpkgs.nixlore.dev>
-In-Reply-To: <26031@nixpkgs.nixlore.dev>
-References: <26031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] psensor: init at 1.2.0
+Date: Tue, 23 May 2017 22:01:22 +0000
+Message-ID: <26035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26031#issuecomment-303544551
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26035
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to clarify, you want completion for commands within ```nix-shell``` not for ```nix-shell``` itself? (because there definitely is at least ZSH support for completion of ```nix-*``` commands.
+psensor is a graphical hardware monitoring application for Linux.
 
-I wonder if we could have an output called something like "completion" that would use paths ```/share/bash-completion/completions``` and ```/share/zsh/site-functions```? Obviously it wouldn't be a huge win for closure sizes, but would make things a little cleaner.
+###### Motivation for this change
 
-I have this in my ```.bashrc``` that should work:
+I wanted a decent way of tracking my CPU/GPU temps/fans.
 
-```
-# Check whether we're running a version of Bash that has support for
-# programmable completion. If we do, enable all modules installed in
-# the system (and user profile).
-if shopt -q progcomp &>/dev/null; then
-    . "@bash-completion@/etc/profile.d/bash_completion.sh"
-    nullglobStatus=$(shopt -p nullglob)
-    shopt -s nullglob
-    for m in "@out@/etc/bash_completion.d/"* "@out@/share/bash-completion/completions/"*; do
-        . $m
-    done
-    eval "$nullglobStatus"
-    unset nullglobStatus p m
-fi
-```
-You should be able to use that in nix-shell I think (replacing ```@out@``` with the environment and ```@bash-completion@``` with wherever pkgs.bash-completion is).
+###### Things done
 
-The problem is it's Bash-only. ZSH is alot easier:
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-# Tell zsh how to find installed completions
-fpath+=(@out@/share/zsh/site-functions @out@/share/zsh/$ZSH_VERSION/functions)
-```
+---
 
-If you want those to work "by default" I think they would need to be in nix-profile: https://github.com/NixOS/nix/blob/fb2dd3210072a03526e881cd2547cf4c2df4ba52/scripts/nix-profile.sh.in#L84. Of course the ```.profile``` is supposed to be for all
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26035
+base-commit: 46a2da876637f2be699557571605c47bc9d2b62f
