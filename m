@@ -1,37 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nodePackages.bootlint: init, regenerate nodePackages
-Date: Tue, 23 May 2017 12:54:22 +0000
-Message-ID: <26018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] node-packages-v6.json: Add 'bootlint'
+Date: Tue, 23 May 2017 12:54:23 +0000
+Message-ID: <26018.patch.d338bc7c59e6@nixpkgs.nixlore.dev>
+In-Reply-To: <26018@nixpkgs.nixlore.dev>
+References: <26018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26018/commits/d338bc7c59e6036c0e448a584d2ee32c533d0c66
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding 'bootlint': https://github.com/twbs/bootlint
-
-Regenerated using `generate.sh` per documentation.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/node-packages/node-packages-v6.json | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26018
-base-commit: 2bd3010ba1add8400a3eb37a7dba28adbd354557
+diff --git a/pkgs/development/node-packages/node-packages-v6.json b/pkgs/development/node-packages/node-packages-v6.json
+index 96859962f0f5..dc0afec71258 100644
+--- a/pkgs/development/node-packages/node-packages-v6.json
++++ b/pkgs/development/node-packages/node-packages-v6.json
+@@ -1,6 +1,7 @@
+ [
+   "alloy"
+ , "azure-cli"
++, "bootlint"
+ , "bower"
+ , "bower2nix"
+ , "browserify"
