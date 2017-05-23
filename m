@@ -1,36 +1,54 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] lkl: break description into longDescription and a briefer descr
-Date: Tue, 23 May 2017 23:10:20 +0000
-Message-ID: <26040.patch.e0b623a56d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] lkl: split outputs
+Date: Tue, 23 May 2017 23:10:21 +0000
+Message-ID: <26040.patch.49ecd62c0874@nixpkgs.nixlore.dev>
 In-Reply-To: <26040@nixpkgs.nixlore.dev>
 References: <26040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26040/commits/e0b623a56d7d3914cedaafaeaf9cff2d722c6615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26040/commits/49ecd62c087473f0e60aa8c89a0dd1d196427b2e
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Breaking out lib allows users to link against lkl without pulling the
+kitchen sink into their closure.
 ---
- pkgs/applications/virtualization/lkl/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/applications/virtualization/lkl/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/lkl/default.nix b/pkgs/applications/virtualization/lkl/default.nix
-index 26a0e097c471..2f563ab635e3 100644
+index 2f563ab635e3..e40d054520f7 100644
 --- a/pkgs/applications/virtualization/lkl/default.nix
 +++ b/pkgs/applications/virtualization/lkl/default.nix
-@@ -40,7 +40,12 @@ stdenv.mkDerivation rec {
-   enableParallelBuilding = true;
+@@ -4,6 +4,8 @@ stdenv.mkDerivation rec {
+   name = "lkl-2017-03-24";
+   rev  = "a063e1631db5e2b9b04f184c5e6d185c1cd645cb";
  
-   meta = with stdenv.lib; {
--    description = "LKL (Linux Kernel Library) aims to allow reusing the Linux kernel code as extensively as possible with minimal effort and reduced maintenance overhead";
-+    description = "The Linux kernel as a library";
-+    longDescription = ''
-+      LKL (Linux Kernel Library) aims to allow reusing the Linux kernel code as
-+      extensively as possible with minimal effort and reduced maintenance
-+      overhead
-+    '';
-     homepage    = https://github.com/lkl/linux/;
-     platforms   = [ "x86_64-linux" ]; # Darwin probably works too but I haven't tested it
-     license     = licenses.gpl2;
++  outputs = [ "dev" "lib" "out" ];
++
+   nativeBuildInputs = [ bc python ];
+ 
+   buildInputs = [ fuse libarchive ];
+@@ -19,15 +21,15 @@ stdenv.mkDerivation rec {
+   prePatch = "patchShebangs arch/lkl/scripts";
+ 
+   installPhase = ''
+-    mkdir -p $out/{bin,lib}
++    mkdir -p $out/bin $lib/lib $dev
+ 
+-    # This tool assumes a different directory structure so let's point it at the right location
+     cp tools/lkl/bin/lkl-hijack.sh $out/bin
+-    substituteInPlace $out/bin/lkl-hijack.sh --replace '/../' '/../lib'
++    sed -i $out/bin/lkl-hijack.sh \
++        -e "s,LD_LIBRARY_PATH=.*,LD_LIBRARY_PATH=$lib/lib,"
+ 
+     cp tools/lkl/{cptofs,cpfromfs,fs2tar,lklfuse} $out/bin
+-    cp -r tools/lkl/include $out
+-    cp tools/lkl/liblkl*.{a,so} $out/lib
++    cp -r tools/lkl/include $dev/
++    cp tools/lkl/liblkl*.{a,so} $lib/lib
+   '';
+ 
+   # We turn off format and fortify because of these errors (fortify implies -O2, which breaks the jitter entropy code):
