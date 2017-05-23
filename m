@@ -1,15 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] minisat: fix maintainer
-Date: Tue, 23 May 2017 04:03:31 +0000
-Message-ID: <26011.c303284703@nixpkgs.nixlore.dev>
-In-Reply-To: <26011@nixpkgs.nixlore.dev>
-References: <26011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.logind: add options for lid-switch behavior
+Date: Tue, 23 May 2017 04:44:26 +0000
+Message-ID: <25971.c303289039@nixpkgs.nixlore.dev>
+In-Reply-To: <25971@nixpkgs.nixlore.dev>
+References: <25971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26011#issuecomment-303284703
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25971#issuecomment-303289039
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also found same problem in buildbot. Added commit to fix it as well.
+@fpletz done :-)
