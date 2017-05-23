@@ -1,27 +1,19 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Tue, 23 May 2017 02:13:45 +0000
-Message-ID: <26007.rc117884286@nixpkgs.nixlore.dev>
-In-Reply-To: <26007.patch.12795a706852@nixpkgs.nixlore.dev>
-References: <26007@nixpkgs.nixlore.dev> <26007.patch.12795a706852@nixpkgs.nixlore.dev>
+Subject: [Feature request] NixOS tests screenshot verification system
+Date: Tue, 23 May 2017 02:14:30 +0000
+Message-ID: <26009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r117884286
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26009
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -162,87 +166,87 @@ stdenv.mkDerivation {
-> [...]
->  
-> -      if [ -e $ccPath/g++ ]; then
-> -        wrap g++ ${./cc-wrapper.sh} $ccPath/g++
-> -        ln -s g++ $out/bin/c++
-> +      if [ -e $ccPath/${prefix}g++ ]; then
-> +        wrap ${prefix}g++ ${./cc-wrapper.sh} $ccPath/${prefix}g++
-> +        ln -s ${prefix}g++ $out/bin/${prefix}c++
->        elif [ -e $ccPath/clang++ ]; then
+In NixOS tests, Screenshots can be taken with the `screenshot` command, but there is no way to check the correctness of a screenshot.
 
-here too? unless something is special about clang
+[OpenQA](http://open.qa/), the test system from open suse, has a very interesting [needle](http://open.qa/docs/#_needles) mechanism that allow to check if a screenshot is correct by comparing sections of it with a reference.
+Having a similar mechanism available in NixOS tests would greatly improve how graphic software and features are tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26009
