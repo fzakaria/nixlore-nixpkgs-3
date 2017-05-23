@@ -1,32 +1,33 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] NixOS: fix XCURSOR_PATH expansion
-Date: Tue, 23 May 2017 16:57:24 +0000
-Message-ID: <26025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] NixOS: fix XCURSOR_PATH expansion
+Date: Tue, 23 May 2017 16:57:25 +0000
+Message-ID: <26025.patch.f3cfc10ebbd7@nixpkgs.nixlore.dev>
+In-Reply-To: <26025@nixpkgs.nixlore.dev>
+References: <26025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26025/commits/f3cfc10ebbd7294af96820c77464ccaf0d581253
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fix allows expansion of XCURSOR_PATH by using type array instead of
+This fix allows expansion of XCURSORPATH by using type array instead of
 a string.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/environment.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26025
-base-commit: 81319583bc5e12e7d9e10d2bfd005914cd717598
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index 6c0d5d8b6049..ba356a8ad2dd 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -20,7 +20,7 @@ in
+       { NIXPKGS_CONFIG = "/etc/nix/nixpkgs-config.nix";
+         PAGER = mkDefault "less -R";
+         EDITOR = mkDefault "nano";
+-        XCURSOR_PATH = "$HOME/.icons";
++        XCURSOR_PATH = [ "$HOME/.icons" ];
+       };
+ 
+     environment.profiles =
