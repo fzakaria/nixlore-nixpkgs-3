@@ -1,27 +1,27 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Tue, 23 May 2017 13:55:31 +0000
-Message-ID: <26021.rc117997808@nixpkgs.nixlore.dev>
-In-Reply-To: <26021.patch.f3c039ff8d41@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev> <26021.patch.f3c039ff8d41@nixpkgs.nixlore.dev>
+Date: Tue, 23 May 2017 13:56:00 +0000
+Message-ID: <26021.rc117997943@nixpkgs.nixlore.dev>
+In-Reply-To: <26021.patch.cdc5cf52c1e1@nixpkgs.nixlore.dev>
+References: <26021@nixpkgs.nixlore.dev> <26021.patch.cdc5cf52c1e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#discussion_r117997808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#discussion_r117997943
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-> @@ -7539,15 +7539,17 @@ let self = _self // overrides; _self = with self; {
+> diff --git a/pkgs/stdenv/cygwin/rebase-x86_64.sh b/pkgs/stdenv/cygwin/rebase-x86_64.sh
+> @@ -1,10 +1,10 @@
 > [...]
->      NIX_CFLAGS_LINK = stdenv.lib.optional (stdenv.isFreeBSD || stdenv.isDarwin || stdenv.isCygwin) "-lintl";
->      src = fetchurl {
->        url = mirror://cpan/authors/id/P/PV/PVANDRY/gettext-1.05.tar.gz;
->        sha256 = "15262a00vx714szpx8p2z52wxkz46xp7acl72znwjydyq4ypydi7";
->      };
-> -  };
-> +  } // stdenv.lib.optionalAttrs stdenv.isCygwin {
-> +    LANG="C";
+>  
+>  _cygwinFixAutoImageBase() {
+> -    if [ "$dontRebase" == 1 ]; then
+> +    if [ "$dontRebase" == 1 ] || [ ! -d "$prefix" ]; then
+>          return
+>      fi
+> -    find $out -name "*.dll" | while read DLL; do
+> +    find "$prefix" -name "*.dll" -type f | while read DLL; do
 
-Tests fail without this
+Stop it from rebasing linked libs that have already been rebased.
