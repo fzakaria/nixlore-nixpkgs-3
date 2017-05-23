@@ -1,38 +1,35 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
-Date: Tue, 23 May 2017 12:57:16 +0000
-Message-ID: <25985.c303389305@nixpkgs.nixlore.dev>
-In-Reply-To: <25985@nixpkgs.nixlore.dev>
-References: <25985@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bluez: 5.43 -> 5.45
+Date: Tue, 23 May 2017 13:12:02 +0000
+Message-ID: <26019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-303389305
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26019
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yay, success!
+###### Motivation for this change
 
-```
-import sys
+new version, also gatttool is no longer built by default
 
-def argv_setter_hook(path):
-    if hasattr(sys, 'argv'):
-        # Remove this hook
-        sys.path_hooks.remove(argv_setter_hook) 
+###### Things done
 
-        import os
-        import functools
-        import site
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-        sys.argv[0] = os.environ.get('NIX_PROGRAM_NAME', sys.argv[0])
-        paths = os.environ.get('NIX_PYTHONPATH', '').split(':')
-        functools.reduce(lambda k, p: site.addsitedir(p, k), paths, site._init_pathinfo())
+---
 
-    raise ImportError # Let the real import machinery do its work
-
-sys.path_hooks[:0] = [argv_setter_hook]
-```
-
-Notice how infinite recursion is avoided by removing the hook after `argv` is found.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26019
+base-commit: 2bd3010ba1add8400a3eb37a7dba28adbd354557
