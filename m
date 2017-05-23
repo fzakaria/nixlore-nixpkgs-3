@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python says it cannot find SetupTools
-Date: Tue, 23 May 2017 06:55:34 +0000
-Message-ID: <25984.c303307258@nixpkgs.nixlore.dev>
-In-Reply-To: <25984@nixpkgs.nixlore.dev>
-References: <25984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
+Date: Tue, 23 May 2017 07:03:30 +0000
+Message-ID: <25999.c303308785@nixpkgs.nixlore.dev>
+In-Reply-To: <25999@nixpkgs.nixlore.dev>
+References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25984#issuecomment-303307258
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999#issuecomment-303308785
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really think that's asking for trouble. If you have one version of the interpreter along with packages installed in systemPackages, and then another, ABI-incompatible one, installed with nix-env, then you're going to get some funny errors. This is quite a realistic scenario since what you install with nix-env doesn't have to be of the same channel/version as what you install globally.
+OK, I'll try to change it to `coerceTo` later this day. But I'm not that experienced with the nix language yet, so maybe I will fail or do it wrong. :)
