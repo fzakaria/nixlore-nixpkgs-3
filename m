@@ -1,34 +1,36 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] update pelican, feedgenerator
-Date: Tue, 23 May 2017 19:44:02 +0000
-Message-ID: <26030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python.feedgenerator: 1.7 -> 1.9
+Date: Tue, 23 May 2017 19:44:03 +0000
+Message-ID: <26030.patch.9ede2d15aa8d@nixpkgs.nixlore.dev>
+In-Reply-To: <26030@nixpkgs.nixlore.dev>
+References: <26030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26030/commits/9ede2d15aa8dea029a59d9e8816524d6604eda11
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26030
-base-commit: 81319583bc5e12e7d9e10d2bfd005914cd717598
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f40f60c6294b..de67d029fb65 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10799,11 +10799,11 @@ in {
+   };
+ 
+   feedgenerator = buildPythonPackage (rec {
+-    name = "feedgenerator-1.7";
++    name = "feedgenerator-1.9";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/f/feedgenerator/${name}.tar.gz";
+-      sha256 = "5d6b0b10134ac392be0c0c3a39c0e1d7e9c17cc7894590f75981e3f497a4a60f";
++      sha256 = "01mirwkm7xfx539hmvj7g9da1j51gw5lsx74dr0glizskjm5vq2s";
+     };
+ 
+     buildInputs = [ pkgs.glibcLocales ];
