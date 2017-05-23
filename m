@@ -1,33 +1,15 @@
-From: "disassembler" <disassembler@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-compose suddenly needs sudo
-Date: Tue, 23 May 2017 15:19:25 +0000
-Message-ID: <26023.c303432464@nixpkgs.nixlore.dev>
-In-Reply-To: <26023@nixpkgs.nixlore.dev>
-References: <26023@nixpkgs.nixlore.dev>
+Subject: Re: Steam doesn't run ("libGL error: failed to load driver: swrast")
+Date: Tue, 23 May 2017 15:22:37 +0000
+Message-ID: <25957.c303433490@nixpkgs.nixlore.dev>
+In-Reply-To: <25957@nixpkgs.nixlore.dev>
+References: <25957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26023#issuecomment-303432464
-X-GitHub-Login: disassembler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25957#issuecomment-303433490
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce on my system. Are you sure your user is in the docker group? Can the same user run `docker ps`?
-
-Here's my system details:
-```
-$ nix-env --version
-nix-env (Nix) 1.11.8
-
-sam at crate in /data/docker/plex
-$ nixos-version
-17.03.1195.4d07c03462 (Gorilla)
-
-sam at crate in /data/docker/plex
-$ nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"17.03.1195.4d07c03462"
-
-sam at crate in /data/docker/plex
-$ docker-compose up -d
-plex is up-to-date
-```
+Steam has been spitting this permission line for me as long as I can remember, without experiencing any actual problems.
