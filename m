@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't run ("libGL error: failed to load driver: swrast")
-Date: Tue, 23 May 2017 15:27:43 +0000
-Message-ID: <25957.c303435106@nixpkgs.nixlore.dev>
-In-Reply-To: <25957@nixpkgs.nixlore.dev>
-References: <25957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Passopolis password manager service
+Date: Tue, 23 May 2017 15:38:41 +0000
+Message-ID: <25907.rc118027954@nixpkgs.nixlore.dev>
+In-Reply-To: <25907.rc118015079@nixpkgs.nixlore.dev>
+References: <25907@nixpkgs.nixlore.dev> <25907.rc118015079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25957#issuecomment-303435106
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25907#discussion_r118027954
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think trying swrast is typically a symptom of driver problems.  SW rasterization is often not feasible in (3D) games anyway.
+> diff --git a/pkgs/servers/passopolis/default.nix b/pkgs/servers/passopolis/default.nix
+> @@ -0,0 +1,24 @@
+> +{ stdenv, antBuild, fetchgit, git, python }:
+> +
+> +let
+> +  version = "unstable-2016-05-07";
+
+I have suggested to add `ùnstable` because of https://nixos.org/nixpkgs/manual/#sec-package-naming
