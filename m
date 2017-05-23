@@ -1,140 +1,52 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.pelican: move to external file
-Date: Tue, 23 May 2017 19:44:05 +0000
-Message-ID: <26030.patch.3e9f7bcb9853@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] feedgenerator: move to external file
+Date: Tue, 23 May 2017 19:44:06 +0000
+Message-ID: <26030.patch.bfc9420b7f31@nixpkgs.nixlore.dev>
 In-Reply-To: <26030@nixpkgs.nixlore.dev>
 References: <26030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26030/commits/3e9f7bcb98536082e77782d3b4460afacc35b7c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26030/commits/bfc9420b7f3114ce595e978469497ae2a36229ef
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pelican/default.nix        | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 50 +----------------
- 2 files changed, 55 insertions(+), 48 deletions(-)
- create mode 100644 pkgs/development/python-modules/pelican/default.nix
+ pkgs/top-level/python-packages.nix | 23 +++--------------------
+ 1 file changed, 3 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pelican/default.nix b/pkgs/development/python-modules/pelican/default.nix
-new file mode 100644
-index 000000000000..72901881b039
---- /dev/null
-+++ b/pkgs/development/python-modules/pelican/default.nix
-@@ -0,0 +1,53 @@
-+{ stdenv, buildPythonPackage, fetchFromGitHub, isPy26
-+, glibcLocales, pandoc, git
-+, mock, nose, markdown, lxml, typogrify
-+, jinja2, pygments, docutils, pytz, unidecode, six, dateutil, feedgenerator
-+, blinker, pillow, beautifulsoup4, markupsafe }:
-+
-+buildPythonPackage rec {
-+  name = "pelican-${version}";
-+  version = "3.7.1";
-+  disabled = isPy26;
-+
-+  src = fetchFromGitHub {
-+    owner = "getpelican";
-+    repo = "pelican";
-+    rev = version;
-+    sha256 = "0nkxrb77k2bra7bqckg7f5k73wk98hcbz7rimxl8sw05b2bvd62g";
-+  };
-+
-+  doCheck = true;
-+
-+  checkPhase = ''
-+    python -Wd -m unittest discover
-+  '';
-+
-+  buildInputs = [
-+    glibcLocales
-+    pandoc
-+    git
-+    mock
-+    nose
-+    markdown
-+    typogrify
-+  ];
-+
-+  propagatedBuildInputs = [
-+    jinja2 pygments docutils pytz unidecode six dateutil feedgenerator
-+    blinker pillow beautifulsoup4 markupsafe lxml
-+  ];
-+
-+  postPatch= ''
-+    substituteInPlace pelican/tests/test_pelican.py \
-+      --replace "'git'" "'${git}/bin/git'"
-+  '';
-+
-+  LC_ALL="en_US.UTF-8";
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool to generate a static blog from reStructuredText or Markdown input files";
-+    homepage = "http://getpelican.com/";
-+    license = licenses.agpl3;
-+    maintainers = with maintainers; [ offline prikhi garbas ];
-+  };
-+}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51d72d0508fd..7da7f2a51dea 100644
+index 7da7f2a51dea..eccf1047cc42 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17870,54 +17870,8 @@ in {
+@@ -10798,26 +10798,9 @@ in {
      };
    };
  
--  pelican = buildPythonPackage rec {
--    name = "pelican-${version}";
--    version = "3.7.1";
--    disabled = isPy26;
+-  feedgenerator = buildPythonPackage (rec {
+-    name = "feedgenerator-1.9";
 -
--    src = pkgs.fetchFromGitHub {
--      owner = "getpelican";
--      repo = "pelican";
--      rev = version;
--      sha256 = "0nkxrb77k2bra7bqckg7f5k73wk98hcbz7rimxl8sw05b2bvd62g";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/f/feedgenerator/${name}.tar.gz";
+-      sha256 = "01mirwkm7xfx539hmvj7g9da1j51gw5lsx74dr0glizskjm5vq2s";
 -    };
 -
--    doCheck = true;
--
--    # https://github.com/getpelican/pelican/pull/2004#issuecomment-247610716
--    checkPhase = ''
--      ${python.interpreter} -Wd -m unittest discover
--    '';
--
--    buildInputs = with self; [
--      pkgs.glibcLocales
--      pkgs.pandoc
--      pkgs.git
--      mock
--      nose
--      markdown
--      beautifulsoup4
--      lxml
--      typogrify
--    ];
--
--    propagatedBuildInputs = with self; [
--      jinja2 pygments docutils pytz unidecode six dateutil feedgenerator
--      blinker pillow beautifulsoup4 markupsafe lxml
--    ];
--
--    postPatch= ''
--      sed -i -e "s|'git'|'${pkgs.git}/bin/git'|" pelican/tests/test_pelican.py
--    '';
+-    buildInputs = [ pkgs.glibcLocales ];
 -
 -    LC_ALL="en_US.UTF-8";
 -
+-    propagatedBuildInputs = with self; [ six pytz ];
+-
 -    meta = {
--      description = "A tool to generate a static blog from reStructuredText or Markdown input files";
--      homepage = "http://getpelican.com/";
--      license = licenses.agpl3;
--      maintainers = with maintainers; [ offline prikhi garbas ];
+-      description = "Standalone version of django.utils.feedgenerator,  compatible with Py3k";
+-      homepage = https://github.com/dmdm/feedgenerator-py3k.git;
+-      maintainers = with maintainers; [ garbas ];
 -    };
-+  pelican = callPackage ../development/python-modules/pelican {
-+    inherit (pkgs) glibcLocales pandoc git;
-   };
+-  });
++  feedgenerator = callPackage ../development/python-modules/feedgenerator {
++    inherit (pkgs) glibcLocales;
++  };
  
-   pep8 = buildPythonPackage rec {
+   feedparser = buildPythonPackage (rec {
+     name = "feedparser-5.2.1";
