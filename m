@@ -1,57 +1,38 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] cygwin: rebase fixes
-Date: Tue, 23 May 2017 13:40:35 +0000
-Message-ID: <26021.patch.cdc5cf52c1e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] cygwin: force native symlinks for libraries
+Date: Tue, 23 May 2017 13:40:36 +0000
+Message-ID: <26021.patch.dd8d0e300064@nixpkgs.nixlore.dev>
 In-Reply-To: <26021@nixpkgs.nixlore.dev>
 References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/cdc5cf52c1e1a18e62bbd85ca404492e9bd3023a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021/commits/dd8d0e300064e9d7d0a952c29abb4496800b59c8
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- use fixupOutputsHook to find libs in all outputs
-- don't rebase symlinks
----
- pkgs/stdenv/cygwin/rebase-i686.sh   | 6 +++---
- pkgs/stdenv/cygwin/rebase-x86_64.sh | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+This will override the existing winsymlinks setting.  nativestrict
+will cause ln to fail if it's unable to create a native symlink.
+Native symlinks are required for the windows dll loader to find the
+libraries.
 
-diff --git a/pkgs/stdenv/cygwin/rebase-i686.sh b/pkgs/stdenv/cygwin/rebase-i686.sh
-index e97dc66c0ad6..091c9044d93f 100644
---- a/pkgs/stdenv/cygwin/rebase-i686.sh
-+++ b/pkgs/stdenv/cygwin/rebase-i686.sh
-@@ -1,10 +1,10 @@
--postFixupHooks+=(_cygwinFixAutoImageBase)
-+fixupOutputHooks+=(_cygwinFixAutoImageBase)
- 
- _cygwinFixAutoImageBase() {
--    if [ "$dontRebase" == 1 ]; then
-+    if [ "$dontRebase" == 1 ] || [ ! -d "$prefix" ]; then
-         return
-     fi
--    find $out -name "*.dll" | while read DLL; do
-+    find "$prefix" -name "*.dll" -type f | while read DLL; do
-         if [ -f /etc/rebasenix.nextbase ]; then
-             NEXTBASE="$(</etc/rebasenix.nextbase)"
-         fi
-diff --git a/pkgs/stdenv/cygwin/rebase-x86_64.sh b/pkgs/stdenv/cygwin/rebase-x86_64.sh
-index a79c62574606..77adc52d53b6 100644
---- a/pkgs/stdenv/cygwin/rebase-x86_64.sh
-+++ b/pkgs/stdenv/cygwin/rebase-x86_64.sh
-@@ -1,10 +1,10 @@
--postFixupHooks+=(_cygwinFixAutoImageBase)
-+fixupOutputHooks+=(_cygwinFixAutoImageBase)
- 
- _cygwinFixAutoImageBase() {
--    if [ "$dontRebase" == 1 ]; then
-+    if [ "$dontRebase" == 1 ] || [ ! -d "$prefix" ]; then
-         return
-     fi
--    find $out -name "*.dll" | while read DLL; do
-+    find "$prefix" -name "*.dll" -type f | while read DLL; do
-         if [ -f /etc/rebasenix.nextbase ]; then
-             NEXTBASE="$(</etc/rebasenix.nextbase)"
-         fi
+This script is also used for cross-mingw, but setting CYGWIN
+shouldn't cause a problem.
+---
+ pkgs/build-support/setup-hooks/win-dll-link.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/setup-hooks/win-dll-link.sh b/pkgs/build-support/setup-hooks/win-dll-link.sh
+index 634a9d18f00d..9658b9f82595 100644
+--- a/pkgs/build-support/setup-hooks/win-dll-link.sh
++++ b/pkgs/build-support/setup-hooks/win-dll-link.sh
+@@ -35,7 +35,7 @@ _linkDLLs() {
+         local dllPath2
+         for dllPath2 in "$dllPath" "$(dirname $(readlink "$dllPath" || echo "$dllPath"))"/*.dll; do
+             if [ -e ./"$(basename "$dllPath2")" ]; then continue; fi
+-            ln -sr "$dllPath2" .
++            CYGWIN+=\ winsymlinks:nativestrict ln -sr "$dllPath2" .
+             linkCount=$(($linkCount+1))
+         done
+     done
