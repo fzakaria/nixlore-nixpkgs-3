@@ -1,19 +1,31 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Manual does not list types.attrs as possible option type
-Date: Tue, 23 May 2017 01:27:14 +0000
-Message-ID: <25935.c303264194@nixpkgs.nixlore.dev>
-In-Reply-To: <25935@nixpkgs.nixlore.dev>
-References: <25935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
+Date: Tue, 23 May 2017 01:53:32 +0000
+Message-ID: <26007.rc117882547@nixpkgs.nixlore.dev>
+In-Reply-To: <26007.patch.12795a706852@nixpkgs.nixlore.dev>
+References: <26007@nixpkgs.nixlore.dev> <26007.patch.12795a706852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25935#issuecomment-303264194
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r117882547
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@joachifm These two types don't seem to address the case though when you don't have any information to typecheck on, for example for an option that allows an arbitrary set of unknown contents that the user may specify (e.g for the purpose of turning it into JSON).
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -162,87 +166,87 @@ stdenv.mkDerivation {
+> [...]
+> -      export real_cc=cc
+> -      export real_cxx=c++
+> +      export real_cc=${prefix}cc
+> +      export real_cxx=${prefix}c++
+>        export default_cxx_stdlib_compile="${
+> -        if stdenv.isLinux && !(cc.isGNU or false)
+> -          then "-isystem $(echo -n ${cc.gcc}/include/c++/*) -isystem $(echo -n ${cc.gcc}/include/c++/*)/$(${cc.gcc}/bin/gcc -dumpmachine)"
+> +        if targetPlatform.isLinux && !(cc.isGNU or false)
 
-Neither submodules nor `attrsOf` seem to address that use case.
+nitpick: ```or false``` is an identity isn't it? Unless I'm mistaken you can just leave it out so it's:
 
-Also, it seems to me that in any case a documented option that suggests better alternatives (as you did here) is better than an undocumented option that doesn't suggest anything.
+```
+if targetPlatform.isLinux && !cc.isGNU
+```
