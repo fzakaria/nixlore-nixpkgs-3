@@ -1,15 +1,35 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "proteansec" <proteansec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enlightenment: 0.21.7 -> 0.21.8
-Date: Wed, 24 May 2017 21:25:14 +0000
-Message-ID: <26071.merged.1495661114@nixpkgs.nixlore.dev>
-In-Reply-To: <26071@nixpkgs.nixlore.dev>
-References: <26071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] loadlibrary: init at 2551be
+Date: Wed, 24 May 2017 21:49:08 +0000
+Message-ID: <26074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26071
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26074
+X-GitHub-Login: proteansec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f187a691978b61c7b7ab8c4f7e12ae9b538c91d.
+###### Motivation for this change
+
+Addition of loadlibrary to nixpkgs.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26074
+base-commit: a74c43aa8df564fc4e23d0a1461413b1e01f8358
