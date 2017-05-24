@@ -1,15 +1,29 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus_sasl: fix version
-Date: Wed, 24 May 2017 03:42:52 +0000
-Message-ID: <26043.c303609419@nixpkgs.nixlore.dev>
-In-Reply-To: <26043@nixpkgs.nixlore.dev>
-References: <26043@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update pgcli to 1.5.1
+Date: Wed, 24 May 2017 03:52:36 +0000
+Message-ID: <26044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26043#issuecomment-303609419
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26044
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@orivej, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @peti and @vcunat to be potential reviewers.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc maintainer @nckx
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26044
+base-commit: df8a7d956d491eab0321319511b8ae4e808ff9c8
