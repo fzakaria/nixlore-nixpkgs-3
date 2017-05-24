@@ -1,27 +1,29 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua packages: propagate libs with a setupHook
-Date: Wed, 24 May 2017 17:14:10 +0000
-Message-ID: <25846.rc118311629@nixpkgs.nixlore.dev>
-In-Reply-To: <25846.rc118301229@nixpkgs.nixlore.dev>
-References: <25846@nixpkgs.nixlore.dev> <25846.rc118301229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Consolidate platform configurations (used for crossSystem)
+Date: Wed, 24 May 2017 17:36:29 +0000
+Message-ID: <26037.rc118316984@nixpkgs.nixlore.dev>
+In-Reply-To: <26037.rc118174065@nixpkgs.nixlore.dev>
+References: <26037@nixpkgs.nixlore.dev> <26037.rc118174065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25846#discussion_r118311629
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#discussion_r118316984
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generic/default.nix b/pkgs/development/lua-modules/generic/default.nix
-> @@ -1,24 +1,37 @@
+> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+> @@ -118,8 +119,27 @@
 > [...]
-> -    //
-> -    {
-> -      name = "lua${lua.luaversion}-" + attrs.name;
-> -      buildInputs = buildInputs ++ [ lua ];
-> -    }
-> -  )
-> +    # The function addToSearchPathWithCustomDelimiter breaks with ";" in
-> +    # the search path.
+> +      </varlistentry>
+> +      <varlistentry>
+> +        <term><varname>libc</varname></term>
+> +        <listitem>
+> +          <para>
+> +            This is a string identifying the standard C library used.
+> +            Valid identifiers include "glibc" for GNU libc, "libsystem" for Darwin's Libsystem, and "uclibc" for µClibc.
+> +            It should probably be refactored to use the module system, like <varname>parse</varname>.
 
-That's the format of LUA_PATH: https://www.lua.org/pil/8.1.html
+You mean derivation itself instead of something indirect? That would be nice, but is a bit cyclic as the choice here effect how the derivations are evalled to begin with! Down the road I'd like to think of a general solution for forcing things like the default c compiler, default libc, etc to specific derivations.
+
+Put differently, parts of stdenv should be built in the same stage, not previous stage, so things should be refactored to reflect that. (The very idea of a single standard environment derivation might be too monolithic too.)
