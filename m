@@ -1,24 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox sync module broken (fails to build)
-Date: Wed, 24 May 2017 16:23:10 +0000
-Message-ID: <25530.c303776519@nixpkgs.nixlore.dev>
-In-Reply-To: <25530@nixpkgs.nixlore.dev>
-References: <25530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
+Date: Wed, 24 May 2017 17:00:53 +0000
+Message-ID: <25426.rc118308562@nixpkgs.nixlore.dev>
+In-Reply-To: <25426.rc118258013@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev> <25426.rc118258013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25530#issuecomment-303776519
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r118308562
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lheckemann What node-based thing are you talking about? The [official repo for the syncserver 1.5](https://mozilla-services.readthedocs.io/en/latest/howtos/run-sync-1.5.html) is still getting commits every now and then.
+> diff --git a/nixos/tests/kubernetes/rbac.nix b/nixos/tests/kubernetes/rbac.nix
+> @@ -0,0 +1,206 @@
+> [...]
+> +      { config, pkgs, lib, nodes, ... }:
+> +        mkMerge [
+> +          {
+> +            virtualisation.memorySize = 768;
+> +            virtualisation.diskSize = 4096;
+> +            networking.interfaces.eth1.ip4 = mkForce [{address = servers.master; prefixLength = 24;}];
+> +            networking.primaryIPAddress = mkForce servers.master;
+> +            services.kubernetes.apiserver.authorizationMode = mkForce ["ABAC" "RBAC"];
 
-Btw the Dockerfile included in the repo does work, for the ones who really want to run the syncserver right now. Quick how to:
-
-- Install Docker (`virtualisation.docker.enable = true` in configuration.nix)
-- `git clone https://github.com/mozilla-services/syncserver && cd syncserver`
-- `docker build -t syncserver .`
-- `docker run -p 127.0.0.1:5000:32768 syncserver`
-
-Should work like this, using docker for that is a bit pathetic though heh
+ok
