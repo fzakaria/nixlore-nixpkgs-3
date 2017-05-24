@@ -1,19 +1,35 @@
-From: "ravloony" <ravloony@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker-compose suddenly needs sudo
-Date: Wed, 24 May 2017 08:15:27 +0000
-Message-ID: <26023.c303651898@nixpkgs.nixlore.dev>
-In-Reply-To: <26023@nixpkgs.nixlore.dev>
-References: <26023@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.7.5 -> 1.7.6
+Date: Wed, 24 May 2017 08:39:18 +0000
+Message-ID: <26049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26023#issuecomment-303651898
-X-GitHub-Login: ravloony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26049
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-However, having run `sudo docker-compose up --build`, `docker-compose up` now works.
+###### Motivation for this change
+security fix release, to address CVE-2017-8932
+This contains a single patch in addition to 1.7.5: https://go-review.googlesource.com/c/41070/
 
-`docker-compose build` also fails.
+###### Things done
 
-So it seems as if building containers only works with sudo, but running them is accessible to the normal user.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26049
+base-commit: 8fd2f022f043eca6df0d7961f7edd52ddb61b782
