@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: 2.2.4 -> 2.2.5.1 with fix for subtitle vulnerability
-Date: Wed, 24 May 2017 05:14:47 +0000
-Message-ID: <26047.c303619810@nixpkgs.nixlore.dev>
-In-Reply-To: <26047@nixpkgs.nixlore.dev>
-References: <26047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update pelican, feedgenerator
+Date: Wed, 24 May 2017 06:18:06 +0000
+Message-ID: <26030.c303628414@nixpkgs.nixlore.dev>
+In-Reply-To: <26030@nixpkgs.nixlore.dev>
+References: <26030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26047#issuecomment-303619810
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26030#issuecomment-303628414
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg, thanks for your PR! By analyzing the history of the files in this pull request, we identified @fpletz, @edolstra and @domenkozar to be potential reviewers.
+sorry for inconvenience. error corrected in cf3d53153161e40251969856ba4d7297bf6824b3
