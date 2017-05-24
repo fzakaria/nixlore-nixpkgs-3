@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Should lua have a setupHook?
-Date: Wed, 24 May 2017 18:25:03 +0000
-Message-ID: <25830.c303810386@nixpkgs.nixlore.dev>
-In-Reply-To: <25830@nixpkgs.nixlore.dev>
-References: <25830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lxd: 2.0.2 -> 2.12
+Date: Wed, 24 May 2017 18:29:38 +0000
+Message-ID: <25685.merged.1495650578@nixpkgs.nixlore.dev>
+In-Reply-To: <25685@nixpkgs.nixlore.dev>
+References: <25685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25830#issuecomment-303810386
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25685
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The best way I know is like this: https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/dns/knot-resolver/default.nix#L55
+Merged into master as 179c504a66b82d6c70c4e5d3ff5fe330edecfd3b.
