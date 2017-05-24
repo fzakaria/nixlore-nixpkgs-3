@@ -1,27 +1,27 @@
-From: "offlinehacker" <offlinehacker@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
-Date: Wed, 24 May 2017 13:53:48 +0000
-Message-ID: <25426.rc118258197@nixpkgs.nixlore.dev>
-In-Reply-To: <25426.patch.ecadf4cb631f@nixpkgs.nixlore.dev>
-References: <25426@nixpkgs.nixlore.dev> <25426.patch.ecadf4cb631f@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2017 14:53:19 +0000
+Message-ID: <25426.rc118275147@nixpkgs.nixlore.dev>
+In-Reply-To: <25426.rc114280981@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev> <25426.rc114280981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r118258197
-X-GitHub-Login: offlinehacker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#discussion_r118275147
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/kubernetes/rbac.nix b/nixos/tests/kubernetes/rbac.nix
-> @@ -0,0 +1,206 @@
+> diff --git a/nixos/modules/services/cluster/kubernetes.nix b/nixos/modules/services/cluster/kubernetes.nix
+> @@ -56,6 +53,35 @@ let
 > [...]
-> +        mkMerge [
-> +          {
-> +            virtualisation.memorySize = 768;
-> +            virtualisation.diskSize = 4096;
-> +            networking.interfaces.eth1.ip4 = mkForce [{address = servers.master; prefixLength = 24;}];
-> +            networking.primaryIPAddress = mkForce servers.master;
-> +            services.kubernetes.apiserver.authorizationMode = mkForce ["ABAC" "RBAC"];
-> +            services.kubernetes.apiserver.authorizationPolicy = mkForce [
+> +      value = mkOption {
+> +        description = "Value of taint.";
+> +        type = types.str;
+> +      };
+> +      effect = mkOption {
+> +        description = "Effect of taint.";
+> +        example = "NoSchedule";
+> +        type = types.str;
 
-If "RBAC" is enable the last two rules should be automatically omitted.
+yup
