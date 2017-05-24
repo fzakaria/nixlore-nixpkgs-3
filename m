@@ -1,12 +1,12 @@
 From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] loadlibrary: init at 2551be
-Date: Wed, 24 May 2017 22:09:05 +0000
-Message-ID: <26074.rc118377464@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2017 22:09:18 +0000
+Message-ID: <26074.rc118377508@nixpkgs.nixlore.dev>
 In-Reply-To: <26074.patch.d4372617d02e@nixpkgs.nixlore.dev>
 References: <26074@nixpkgs.nixlore.dev> <26074.patch.d4372617d02e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26074#discussion_r118377464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26074#discussion_r118377508
 X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/misc/loadlibrary/default.nix b/pkgs/tools/misc/loadlibrary/default.nix
 > @@ -0,0 +1,30 @@
-> [...]
-> +    mkdir -p $out/bin
-> +    cp mpclient $out/bin/
-> +  '';
+> +{ fetchurl, cabextract, glibc_multi, fetchFromGitHub, readline, stdenv_32bit }:
 > +
-> +  meta = with stdenv_32bit.lib; {
-> +    homepage = "https://github.com/taviso/loadlibrary";
-> +    description = "Porting Windows Dynamic Link Libraries to Linux";
-> +    platforms = platforms.unix;
+> +stdenv_32bit.mkDerivation {
+> +  name = "loadlibrary";
+> +  #src = fetchurl {
 
-Unix means also osx, are you sure? You can also use `platforms.linux`.
+Cleanup here
