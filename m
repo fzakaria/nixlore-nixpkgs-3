@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: We have too many wine editions
-Date: Wed, 24 May 2017 00:20:08 +0000
-Message-ID: <26041.c303578763@nixpkgs.nixlore.dev>
-In-Reply-To: <26041@nixpkgs.nixlore.dev>
-References: <26041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable hydra jobs for some of the darwin only packages
+Date: Wed, 24 May 2017 00:38:03 +0000
+Message-ID: <25930.c303581208@nixpkgs.nixlore.dev>
+In-Reply-To: <25930@nixpkgs.nixlore.dev>
+References: <25930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26041#issuecomment-303578763
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25930#issuecomment-303581208
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we probably also want to enable 64-bit by default on x86_64. The 64-bit variant can also run 32-bit application: https://wiki.archlinux.org/index.php/Wine
+@matthewbauer err are we agreeing :)? I'd think the more optimistic the default is, the more obvious any failures will be so it doesn't slip through the cracks.
