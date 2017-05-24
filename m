@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "aneeshusa" <aneeshusa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No ipfs repo found after nixos-rebuild
-Date: Wed, 24 May 2017 18:52:13 +0000
-Message-ID: <25759.closed.1495651933@nixpkgs.nixlore.dev>
-In-Reply-To: <25759@nixpkgs.nixlore.dev>
-References: <25759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update pgcli to 1.5.1
+Date: Wed, 24 May 2017 19:21:52 +0000
+Message-ID: <26044.rc118342467@nixpkgs.nixlore.dev>
+In-Reply-To: <26044.rc118219314@nixpkgs.nixlore.dev>
+References: <26044@nixpkgs.nixlore.dev> <26044.rc118219314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25759
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26044#discussion_r118342467
+X-GitHub-Login: aneeshusa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/tools/database/pgcli/default.nix b/pkgs/development/tools/database/pgcli/default.nix
+> @@ -0,0 +1,39 @@
+> +{ lib, pythonPackages, fetchFromGitHub }:
+> +
+> +pythonPackages.buildPythonPackage rec {
+
+Thanks, fixed.
