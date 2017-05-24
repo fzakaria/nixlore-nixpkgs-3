@@ -1,54 +1,22 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Make a service abstraction layer
-Date: Wed, 24 May 2017 16:46:36 +0000
-Message-ID: <26067.c303783123@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2017 17:13:00 +0000
+Message-ID: <26067.c303790620@nixpkgs.nixlore.dev>
 In-Reply-To: <26067@nixpkgs.nixlore.dev>
 References: <26067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26067#issuecomment-303783123
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26067#issuecomment-303790620
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Your objections make sense; but how about turning the problem on its head a bit? The main thing I want to be able to share is the module config schema and how it plugs into service execution. I don't care as much if someone needs to write two or three different `config` sections per service to make it work on all backends. How ridiculous would this be?
+I will join as a user of NixOS services on a a system with NixPkgs kernel but without systemd.
 
-```nix
-{ config, lib, pkgs, ... }:
+1. In many situations `nixosInstance.config.systemd.services.[name].runner` is a script that can be used to start the service, and the target service management solution can just.
+2. In case where service can be convinced to put configs into `/etc/`, `nixosInstance.config.environment.etc.[filename]` gives you the config; the launcher script is usually simple anyway.
 
-let
-  cfg = config.myservice;
+Given that we often need to patch the build system to make sure it uses `$PATH` correctly, and that we try to move a lot of configs out of `/etc/`, I expect that upstream `systemd` configs will require an interesting amount of patching. And I think that adding alternative service definitions in this case (maintained by whoever needs them) seems no less reasonable than having multiple `boost` versions in NixPkgs.
 
-  configFile = builtins.toFile (builtins.toJSON { port = cfg.port; });
-
-  startScript = ''
-    ${pkgs.foo}/bin/foo -c ${configFile}
-  '';
-in {
-  options = {
-     enable = lib.mkOption { ... };
-     port = lib.mkOption { ... };
-     # You get the idea
-   };
-
-  config = lib.mkIf cfg.enable {
-    systemd.services.foo = {
-      serviceConfig.PrivateTmp = true;
-      script = startScript;
-   };
-   docker.services.foo = {
-     volumes = { "/data" = {}; };
-     script = startScript;
-   };
-   launchd.services.foo = {
-    launchdOptions.StartOnMount = true;
-    script = startScript;
-   };
-  };
-}
-```
-
-Obviously details would vary, but this would allow individual service modules to factor out common stuff (config generation, possibly start commands, environment variables, etc.) across the different launch systems, but we wouldn't make any attempt to abstract over common options between them. Laziness means we don't evaluate config we don't use, so e.g., asking for a docker container out of a particular service won't force the systemd config and vice versa. Eventually we might realize that many of those systemd/docker/launchd triplets look the same and might factor them into some common functions, but we wouldn't be forced to decide that ahead of time.
-
-I can sketch something like this out quickly in a PR if you'd like something more concrete to munch on.
+I do hope that we could eventually have `service.configs` or something where the configs are kept, because a lot of service definitions do not leave an easy way to access their configs in a simple programmatic way, and I know of no guildelines on how to provide such access in NixOS. I really hope that not being able to list all the configs a service definition generates is not desirable for most services, so such export shouldn't limit desirable improvements, and experience shows that config generation is most of the work anyway unless the service definition is completely trivial.
