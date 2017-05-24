@@ -1,19 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Python: add sitecustomize.py, listen to NIX_PYTHONPATH and NIX_PYTHON_SCRIPT_NAME
-Date: Wed, 24 May 2017 06:48:43 +0000
-Message-ID: <25985.c303633626@nixpkgs.nixlore.dev>
-In-Reply-To: <25985@nixpkgs.nixlore.dev>
-References: <25985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Consolidate platform configurations (used for crossSystem)
+Date: Wed, 24 May 2017 06:53:06 +0000
+Message-ID: <26037.rc118174710@nixpkgs.nixlore.dev>
+In-Reply-To: <26037.patch.20e756a0936f@nixpkgs.nixlore.dev>
+References: <26037@nixpkgs.nixlore.dev> <26037.patch.20e756a0936f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25985#issuecomment-303633626
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#discussion_r118174710
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added two more commits
-1. one where `wrapPythonPrograms` only wraps items in `$out/bin`. Sometimes we have scripts elsewhere, which might break due to this change. Then again, sometimes we have scripts that also work as modules. I'm not entirely sure about this change.
-2. use the new `NIX_PYTHONPATH` in our builder
+> diff --git a/doc/cross-compilation.xml b/doc/cross-compilation.xml
+> @@ -184,12 +204,28 @@
+> [...]
+> +    As mentioned above, <literal>lib.systems.examples</literal> has some ones which are used in practice.
+> +    You can use them pro grammatically, or on the command line like <command>nix-build &lt;nixpkgs&gt; --arg crossSystem '(import &lt;nixpkgs/lib&gt;).systems.examples.fooBarBaz'</command>.
+>    </para>
+>    <para>
+> +    While one is free to pass both parameters in full, there's lot of logic to fill in missing fields.
+> +    As discussed in the previous section, only one of <varname>system</varname>, <varname>config</varname>, and <varname>parsed</varname> is needed to infer the other too.
+> +    Additionally, <varname>libc</varname> will be inferred from <varname>parse</varname>.
+> +    Finally, there is also <emphasis>impure</emphasis> inference of <literal>localSystem.system</literal> based on the platform evaluation occurs.
 
-@abbradar when you say covered, do you mean our current implementation, or what we've been discussing here?
+Go with "there is also *an* impure inference of ..."
