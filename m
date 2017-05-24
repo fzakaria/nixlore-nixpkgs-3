@@ -1,15 +1,34 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ammonite: 0.9.1 -> 0.9.3
-Date: Wed, 24 May 2017 11:42:36 +0000
-Message-ID: <26056.merged.1495626156@nixpkgs.nixlore.dev>
-In-Reply-To: <26056@nixpkgs.nixlore.dev>
-References: <26056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffutils: 3.5 -> 3.6
+Date: Wed, 24 May 2017 11:45:21 +0000
+Message-ID: <26057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26056
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26057
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45d3c49403e2f4bad61729072014eba52680d45b.
+###### Motivation for this change
+new version
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26057
+base-commit: 78ea189a6b1c59e7c331fe57d1eb035b8977bdac
