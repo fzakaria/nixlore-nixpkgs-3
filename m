@@ -1,15 +1,41 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib: Consolidate platform configurations (used for crossSystem)
-Date: Wed, 24 May 2017 07:00:28 +0000
-Message-ID: <26037.r39936575@nixpkgs.nixlore.dev>
-In-Reply-To: <26037@nixpkgs.nixlore.dev>
-References: <26037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: 17.1 -> 17.2
+Date: Wed, 24 May 2017 08:06:26 +0000
+Message-ID: <26048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#pullrequestreview-39936575
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26048
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+
+http://blog.checkpoint.com/2017/05/23/hacked-in-translation/
+
+Same situation as #26047
+
+Tested on ```unstable```.
+
+Cc: @grahamc 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26048
+base-commit: b1f8bd12d38fcf25533bb3765f8bea15ad2d0672
