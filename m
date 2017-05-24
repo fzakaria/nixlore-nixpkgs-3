@@ -1,30 +1,34 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustpbx: init at 0.5.2-rc
-Date: Mon, 14 Dec 2026 10:19:01 +0000
-Message-ID: <599123.rc4911412240@nixpkgs.nixlore.dev>
-In-Reply-To: <599123.rc4911115799@nixpkgs.nixlore.dev>
-References: <599123@nixpkgs.nixlore.dev> <599123.rc4911115799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ammonite: 0.9.1 -> 0.9.3
+Date: Wed, 24 May 2017 11:42:30 +0000
+Message-ID: <26056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599123#discussion_r4911412240
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26056
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20261214101901.I-FCreG8rSpJ4p8pWgHz7hx71d4dlACokbTFiQzoZFo@z>
 
-> diff --git a/pkgs/by-name/ru/rustpbx/package.nix b/pkgs/by-name/ru/rustpbx/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "restsend";
-> +    repo = "rustpbx";
-> +    rev = "d29013bf1b4020bdf320bd90aa00157b80ebbcbe";
-> +    hash = "sha256-QBXSgjAddv2SfOdxBD/PEpCbnMUEg+bUT6YTgZiOwHA=";
-> +  };
+###### Motivation for this change
+Update
 
-> \# The common `v` prefix is not used in the upstream project.
+###### Things done
 
-no need for this.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26056
+base-commit: 760248360c1d3b2a0a648a76803180e7a6c13275
