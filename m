@@ -1,40 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make a service abstraction layer
-Date: Wed, 24 May 2017 20:12:34 +0000
-Message-ID: <26067.c303838042@nixpkgs.nixlore.dev>
-In-Reply-To: <26067@nixpkgs.nixlore.dev>
-References: <26067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: 4.6.3 -> 4.6.4
+Date: Wed, 24 May 2017 20:13:46 +0000
+Message-ID: <26072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26067#issuecomment-303838042
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26072
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@copumpkin I think that approach makes the most sense, this makes the difference very explicit and nix has primitives to define common options in a nice way. For example my modules for launchd also support some options like `script` and `path` so for simple cases the config could be reused.
+###### Motivation for this change
 
-```nix
-{ config, lib, pkgs, ... }:
-with lib;
-let
-  cfg = services.foo;
-  service =
-    { script = "${pkgs.foo}/bin/food";
-      path = [ pkgs.hello ];
-    };
-in {
-  options = {
-    services.foo.enable = mkOption {};
-  };
+CVE-2017-7494
 
-  config = mkIf cfg.enable {
-    systemd.services.foo = service;
-    launchd.services.foo = service;
-    docker.services.foo.container = "foo";
-  };
-}
-```
+###### Things done
 
-Something else that I've been wondering about is how this would work for darwin and regular linux systems without accidentally binging in activation scripts from the NixOS core modules, etc.
-What I've done for nix-darwin is to copy or reimplement common options instead of importing them.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26072
+base-commit: 53b3b1b6986e225ec10d951edff41b5da8da48d0
