@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "offlinehacker" <offlinehacker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs doesn't select correct /bin/sh for cross builds
-Date: Thu, 18 May 2017 15:47:04 +0000
-Message-ID: <21138.c302445944@nixpkgs.nixlore.dev>
-In-Reply-To: <21138@nixpkgs.nixlore.dev>
-References: <21138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] kubernetes module: authorization improvements
+Date: Wed, 24 May 2017 22:45:36 +0000
+Message-ID: <21088.c303873119@nixpkgs.nixlore.dev>
+In-Reply-To: <21088@nixpkgs.nixlore.dev>
+References: <21088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21138#issuecomment-302445944
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21088#issuecomment-303873119
+X-GitHub-Login: offlinehacker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nix/issues/1080 is essential to fix this without greatly complicating bootstrapping.
+This has been replaced by: https://github.com/NixOS/nixpkgs/pull/25426
