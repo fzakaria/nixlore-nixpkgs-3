@@ -1,35 +1,30 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "michael bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libredirect: allow null paths
-Date: Wed, 24 May 2017 14:31:43 +0000
-Message-ID: <26062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libredirect: allow null paths
+Date: Wed, 24 May 2017 14:31:44 +0000
+Message-ID: <26062.patch.5677ce200831@nixpkgs.nixlore.dev>
+In-Reply-To: <26062@nixpkgs.nixlore.dev>
+References: <26062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26062/commits/5677ce200831a83a7b3d37f2cfc4ec00c1095bc5
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-some proprietary software i was patching recently passed null paths to stat, this patch will silently pass them on without rewriting
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/libredirect/libredirect.c | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26062
-base-commit: 65477dcd341dcdcdc58b01e362e18a903bf94874
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index ed0d5b0043d5..d1e8f77fb1f6 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -47,6 +47,7 @@ static void init()
+ 
+ static const char * rewrite(const char * path, char * buf)
+ {
++    if (path == NULL) return path;
+     for (int n = 0; n < nrRedirects; ++n) {
+         int len = strlen(from[n]);
+         if (strncmp(path, from[n], len) != 0) continue;
