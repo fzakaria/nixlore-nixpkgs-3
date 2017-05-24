@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oz42" <oz42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] metasploit: 3.3.1 -> 4.14.17
-Date: Wed, 24 May 2017 09:05:57 +0000
-Message-ID: <25788.c303664050@nixpkgs.nixlore.dev>
-In-Reply-To: <25788@nixpkgs.nixlore.dev>
-References: <25788@nixpkgs.nixlore.dev>
+Subject: Documentation: information missing on setting up NixOS behind a proxy server
+Date: Wed, 24 May 2017 09:14:40 +0000
+Message-ID: <26051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25788#issuecomment-303664050
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26051
+X-GitHub-Login: oz42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@makefu you fork the repo and we take this as source repo until upstream stops doing strange stuff.
+## Issue description
+I have searched the manual for information about using a proxy server. I googled around and found the option networking.proxy.default but it has no effect.
+
+Please add a description in the manual how to configure NixOS proxy setting.
+
+## Technical details
+
+* System: 17.03.1198
+* Nix version: 1.11.8
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26051
