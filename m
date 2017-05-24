@@ -1,17 +1,21 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirtd: remove `onShutdown` option
-Date: Wed, 24 May 2017 16:00:40 +0000
-Message-ID: <26008.c303770018@nixpkgs.nixlore.dev>
-In-Reply-To: <26008@nixpkgs.nixlore.dev>
-References: <26008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs service: dataDir backwards compatibility, fix dataDir existance detection
+Date: Wed, 24 May 2017 16:15:54 +0000
+Message-ID: <25782.r40076240@nixpkgs.nixlore.dev>
+In-Reply-To: <25782@nixpkgs.nixlore.dev>
+References: <25782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26008#issuecomment-303770018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25782#pullrequestreview-40076240
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noticing that. It might make sense to implement this, though. :) I have some bugfixes for the module coming up anyway due to (not configurable) VM suspend on host shutdown.
+Approved.
 
-The problem is that on suspend, libvirtd saves the full path to the qemu exectuable in the nix store with which the VM was initially started. On host boot, this store path might have been garbage collected already i.e. if the VM has already been running since a few host system generations.
+Thanks for the fixes and the comments! LGTM :+1:
+
+The commits should be squashed, though. :)
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
