@@ -1,12 +1,12 @@
 From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib: Consolidate platform configurations (used for crossSystem)
-Date: Wed, 24 May 2017 06:53:06 +0000
-Message-ID: <26037.rc118174710@nixpkgs.nixlore.dev>
-In-Reply-To: <26037.patch.20e756a0936f@nixpkgs.nixlore.dev>
-References: <26037@nixpkgs.nixlore.dev> <26037.patch.20e756a0936f@nixpkgs.nixlore.dev>
+Date: Wed, 24 May 2017 06:53:23 +0000
+Message-ID: <26037.rc118174752@nixpkgs.nixlore.dev>
+In-Reply-To: <26037.rc118174710@nixpkgs.nixlore.dev>
+References: <26037@nixpkgs.nixlore.dev> <26037.rc118174710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#discussion_r118174710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#discussion_r118174752
 X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    Additionally, <varname>libc</varname> will be inferred from <varname>parse</varname>.
 > +    Finally, there is also <emphasis>impure</emphasis> inference of <literal>localSystem.system</literal> based on the platform evaluation occurs.
 
-Go with "there is also *an* impure inference of ..."
+I think instead of "occurs" you want "occurrence"
