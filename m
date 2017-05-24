@@ -1,38 +1,35 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: 1.7.5 -> 1.7.6
-Date: Wed, 24 May 2017 08:39:19 +0000
-Message-ID: <26049.patch.a69ae2c7f955@nixpkgs.nixlore.dev>
-In-Reply-To: <26049@nixpkgs.nixlore.dev>
-References: <26049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.8.1 -> 1.8.2
+Date: Wed, 24 May 2017 08:40:53 +0000
+Message-ID: <26050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26049/commits/a69ae2c7f955b9790776245c3a308dbca7be4a58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26050
 X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.7.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+security fix release, to address CVE-2017-8932
+This contains a single patch in addition to 1.8.1: https://go-review.googlesource.com/c/41070/
 
-diff --git a/pkgs/development/compilers/go/1.7.nix b/pkgs/development/compilers/go/1.7.nix
-index 7ecae36a4d5a..d7a824239b84 100644
---- a/pkgs/development/compilers/go/1.7.nix
-+++ b/pkgs/development/compilers/go/1.7.nix
-@@ -24,13 +24,13 @@ in
- 
- stdenv.mkDerivation rec {
-   name = "go-${version}";
--  version = "1.7.5";
-+  version = "1.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "golang";
-     repo = "go";
-     rev = "go${version}";
--    sha256 = "00radlwbrssn0x3naamb33cfx7ap2jv7s51bqr705nmn2j5yyblk";
-+    sha256 = "1gacjwbs1qbx8x84746qdxx2xwylirvd31ybgagfglfsl77vi4m2";
-   };
- 
-   # perl is used for testing go vet
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26050
+base-commit: 8fd2f022f043eca6df0d7961f7edd52ddb61b782
