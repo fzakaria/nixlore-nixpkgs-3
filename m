@@ -1,15 +1,17 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wip: openstackclient: 1.7.1 -> 3.11.0
-Date: Wed, 24 May 2017 15:28:04 +0000
-Message-ID: <25898.c303759984@nixpkgs.nixlore.dev>
-In-Reply-To: <25898@nixpkgs.nixlore.dev>
-References: <25898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirtd: remove `onShutdown` option
+Date: Wed, 24 May 2017 16:00:40 +0000
+Message-ID: <26008.c303770018@nixpkgs.nixlore.dev>
+In-Reply-To: <26008@nixpkgs.nixlore.dev>
+References: <26008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25898#issuecomment-303759984
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26008#issuecomment-303770018
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I think I addressed all of your requests. Could you have a look please?
+Thanks for noticing that. It might make sense to implement this, though. :) I have some bugfixes for the module coming up anyway due to (not configurable) VM suspend on host shutdown.
+
+The problem is that on suspend, libvirtd saves the full path to the qemu exectuable in the nix store with which the VM was initially started. On host boot, this store path might have been garbage collected already i.e. if the VM has already been running since a few host system generations.
