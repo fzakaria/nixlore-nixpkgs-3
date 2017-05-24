@@ -1,40 +1,40 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vlc: 2.2.4 -> 2.2.5.1 with fix for subtitle vulnerability
-Date: Wed, 24 May 2017 05:14:45 +0000
-Message-ID: <26047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vlc: 2.2.4 -> 2.2.5.1
+Date: Wed, 24 May 2017 05:14:46 +0000
+Message-ID: <26047.patch.11dcb46d31d7@nixpkgs.nixlore.dev>
+In-Reply-To: <26047@nixpkgs.nixlore.dev>
+References: <26047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26047/commits/11dcb46d31d73d7902bafbca5465078a91d48028
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Fixes a nasty vulnerability caused by broken subtitle handling:
 
 http://blog.checkpoint.com/2017/05/23/hacked-in-translation/
-
-I have tried it out on unstable incl ```nox-review wip``` but I'm guessing we
-need this badly on stable too.
-
-cc: @grahamc
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 4e2b190d52830ee2e11c51bba8c4e1c187b83978)
 ---
+ pkgs/applications/video/vlc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26047
-base-commit: b1f8bd12d38fcf25533bb3765f8bea15ad2d0672
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+index f3554ab230e3..99e7f11dadb6 100644
+--- a/pkgs/applications/video/vlc/default.nix
++++ b/pkgs/applications/video/vlc/default.nix
+@@ -20,11 +20,11 @@ assert (!withQt5 -> qt4 != null);
+ 
+ stdenv.mkDerivation rec {
+   name = "vlc-${version}";
+-  version = "2.2.4";
++  version = "2.2.5.1";
+ 
+   src = fetchurl {
+     url = "http://get.videolan.org/vlc/${version}/${name}.tar.xz";
+-    sha256 = "1gjkrwlg8ab3skzl67cxb9qzg4187ifckd1z9kpy11q058fyjchn";
++    sha256 = "1k51vm6piqlrnld7sxyg0s4kdkd3lan97lmy3v5wdh3qyll8m2xj";
+   };
+ 
+   # Comment-out the Qt 5.5 version check, as we do apply the relevant patch.
