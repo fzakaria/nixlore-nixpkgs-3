@@ -1,15 +1,15 @@
-From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZNC service config options for Bitlbee control channel produce malformed config file
-Date: Thu, 25 May 2017 05:20:15 +0000
-Message-ID: <26082.c303925186@nixpkgs.nixlore.dev>
-In-Reply-To: <26082@nixpkgs.nixlore.dev>
-References: <26082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] 3to2: refactor to use fetchpypi
+Date: Thu, 25 May 2017 05:36:45 +0000
+Message-ID: <26078.c303927254@nixpkgs.nixlore.dev>
+In-Reply-To: <26078@nixpkgs.nixlore.dev>
+References: <26078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26082#issuecomment-303925186
-X-GitHub-Login: nocoolnametom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26078#issuecomment-303927254
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And yes, this is my own dang fault.  Feel like an idiot to have missed this.
+Have you tested this by forcing a rebuild of the source? I think that I ran into issues when using fetchpypi for zip sources.
