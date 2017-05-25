@@ -1,35 +1,30 @@
-From: "nixy" <nixy@users.noreply.github.com>
+From: "Andrew R. M" <andrewmiller237@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: add "man" to meta.outputsToInstall
-Date: Thu, 25 May 2017 10:37:04 +0000
-Message-ID: <26087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: add "man" to meta.outputsToInstall
+Date: Thu, 25 May 2017 10:37:05 +0000
+Message-ID: <26087.patch.a114eaaec7be@nixpkgs.nixlore.dev>
+In-Reply-To: <26087@nixpkgs.nixlore.dev>
+References: <26087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26087/commits/a114eaaec7bea1cf2d01507e7a364ab8f933759a
 X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Due to changes in how meta.outputsToInstall works now packages that have a separate output for man pages won't have them installed by default. This should be addressed at some other level, but until then I think Nix itself needs to have man pages in its outputs.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/package-management/nix/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26087
-base-commit: 2e4e65c7ff03a08ae0691453b7e1bc72f3bbbb19
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index d623881cfbad..a7624b095ba1 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -98,6 +98,7 @@ let
+       license = stdenv.lib.licenses.lgpl2Plus;
+       maintainers = [ stdenv.lib.maintainers.eelco ];
+       platforms = stdenv.lib.platforms.all;
++      outputsToInstall = [ "out" "man" ];
+     };
+ 
+     passthru = { inherit fromGit; };
