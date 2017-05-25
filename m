@@ -1,39 +1,34 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] darwin-Libsystem: include libplatform headers
-Date: Thu, 25 May 2017 16:50:32 +0000
-Message-ID: <26091.patch.91caa85804a5@nixpkgs.nixlore.dev>
-In-Reply-To: <26091@nixpkgs.nixlore.dev>
-References: <26091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] clang: fix libclang on darwin
+Date: Thu, 25 May 2017 17:06:34 +0000
+Message-ID: <26092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26091/commits/91caa85804a54a00dd38befb7b34778253ae61aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26092
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../darwin/apple-source-releases/Libsystem/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-index ea5aac60ab95..e3583b3bf84a 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
-@@ -1,6 +1,6 @@
- { stdenv, appleDerivation, cpio, bootstrap_cmds, xnu, Libc, Libm, libdispatch, cctools, Libinfo,
-   dyld, Csu, architecture, libclosure, CarbonHeaders, ncurses, CommonCrypto, copyfile,
--  removefile, libresolv, Libnotify, libpthread, mDNSResponder, launchd, libutil, version }:
-+  removefile, libresolv, Libnotify, libplatform, libpthread, mDNSResponder, launchd, libutil, version }:
- 
- appleDerivation rec {
-   phases = [ "unpackPhase" "installPhase" ];
-@@ -19,7 +19,7 @@ appleDerivation rec {
- 
-     for dep in ${Libc} ${Libm} ${Libinfo} ${dyld} ${architecture} ${libclosure} ${CarbonHeaders} \
-                ${libdispatch} ${ncurses.dev} ${CommonCrypto} ${copyfile} ${removefile} ${libresolv} \
--               ${Libnotify} ${mDNSResponder} ${launchd} ${libutil} ${libpthread}; do
-+               ${Libnotify} ${libplatform} ${mDNSResponder} ${launchd} ${libutil} ${libpthread}; do
-       (cd $dep/include && find . -name '*.h' | cpio -pdm $out/include)
-     done
- 
+See https://github.com/NixOS/nixpkgs/pull/25309. I did some more testing and didn't notice any issues.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] macOS
+   - [x] No changes for other platforms
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26092
+base-commit: 779ec144020dc52d3e3c11c9b00a592f4f16849f
