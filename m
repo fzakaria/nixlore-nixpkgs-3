@@ -1,30 +1,35 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: theano-with-cuda: patchPhase insertion of from builtins import bytes is throwing an exception
-Date: Thu, 25 May 2017 22:03:21 +0000
-Message-ID: <26103.c304136995@nixpkgs.nixlore.dev>
-In-Reply-To: <26103@nixpkgs.nixlore.dev>
-References: <26103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] WIP: hackish script to compare JSON from Guix and Nix
+Date: Thu, 25 May 2017 22:08:38 +0000
+Message-ID: <26105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26103#issuecomment-304136995
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26105
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From googling around a bit, it seems the problem is you need to have a dependency on the `future` package in order to import `builtins` in Python 2.7.
+###### Motivation for this change
 
-I've verified that if I add this to the list of installed packages, then the import succeeds okay
+Simple script to see where nixpkgs and guix deviate. This is still very much a WIP and needs a lot of spit and polish (hardcoded paths, etc.)
 
-```bash
-nix-env -iE 'pkgs: (pkgs.nixpkgs {}).python27.withPackages (ppkgs: [ppkgs.TheanoWithCuda ppkgs.future])'
-THEANO_FLAGS='device=gpu,floatX=float32' python
-```
-```
-Python 2.7.13 (default, Dec 17 2016, 20:05:07) 
-[GCC 5.4.0] on linux2
-Type "help", "copyright", "credits" or "license" for more information.
->>> import theano.sandbox.gpuarray.dnn
-Using gpu device 0: Tesla M2070 (CNMeM is disabled, cuDNN not available)
->>> 
-```
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26105
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
