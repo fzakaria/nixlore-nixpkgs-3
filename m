@@ -1,62 +1,21 @@
-From: "Nicolas Mattia" <nicolas@nmattia.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stutter: init at 0.1.0.1
-Date: Thu, 25 May 2017 20:17:47 +0000
-Message-ID: <26097.patch.64ca1d245a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <26097@nixpkgs.nixlore.dev>
-References: <26097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xsession: use graphical systemd user target
+Date: Thu, 25 May 2017 20:26:00 +0000
+Message-ID: <26094.c304114541@nixpkgs.nixlore.dev>
+In-Reply-To: <26094@nixpkgs.nixlore.dev>
+References: <26094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26097/commits/64ca1d245a8e80dc7653ee49944c5a476ec68c08
-X-GitHub-Login: nmattia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26094#issuecomment-304114541
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds the stutter string generator to all-packages and update the
-hackage indices for dependencies.
----
- pkgs/development/haskell-modules/hackage-packages.nix | 8 ++++----
- pkgs/top-level/all-packages.nix                       | 4 ++++
- 2 files changed, 8 insertions(+), 4 deletions(-)
+> Is there a reason that this couldn't be graphical-session.target?
 
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index ff0890b4bff0..99cfde8992f3 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -171519,8 +171519,8 @@ self: {
-     ({ mkDerivation, base, pandoc, process }:
-      mkDerivation {
-        pname = "snipcheck";
--       version = "0.1.0.0";
--       sha256 = "0v44p82sn9kaflr3sa1jk0wlmxwl49zj709p8rjyxfk0hxq9g40k";
-+       version = "0.1.0.1";
-+       sha256 = "1kc3yzah4xss479lhzyb083qm0sfnkix7h03pd4da35i1q30k0w0";
-        libraryHaskellDepends = [ base pandoc process ];
-        homepage = "https://github.com/nmattia/snipcheck#readme";
-        description = "Markdown tester";
-@@ -177204,8 +177204,8 @@ self: {
-      }:
-      mkDerivation {
-        pname = "stutter";
--       version = "0.1.0.0";
--       sha256 = "04fal5j1mdgpn5w4vh4gw4jb20j8jh3clsiz82llc392h5c8w0x3";
-+       version = "0.1.0.1";
-+       sha256 = "1s3bwwylbf7mcjzpnl8681aaw92q8kcyp074gns5cazsi0slfzl4";
-        isLibrary = true;
-        isExecutable = true;
-        libraryHaskellDepends = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f033de3b8f6..f2df2e30fc5e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -4202,6 +4202,10 @@ with pkgs;
- 
-   stunnel = callPackage ../tools/networking/stunnel { };
- 
-+  stutter = haskell.lib.overrideCabal (haskell.lib.justStaticExecutables haskellPackages.stutter) (drv: {
-+    preCheck = "export PATH=dist/build/stutter:$PATH";
-+  });
-+
-   strongswan = callPackage ../tools/networking/strongswan { };
- 
-   strongswanTNC = callPackage ../tools/networking/strongswan { enableTNC=true; };
+I wanted to use a different target name because we would have to override some options and the semantics of the unit would slightly change. My guess is that no package is currently shipping systemd units with `graphical-session.target` anyways because no distro I checked (Debian, Fedora) adopted this but please prove me wrong. :)
+
+> It would be also cool, if we can make graphical-session.target a recommendation/standard in systemd. That way also upstream project would begin to use the target in their units. This might be worth a discussion in upstream.
+
+Here is a talk about `graphical-session.target` from systemd.conf and about some of the problems and hacks needed with this approach: https://www.youtube.com/watch?v=hq18daxTkLA
