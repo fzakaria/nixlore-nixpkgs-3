@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xsession: use graphical systemd user target
-Date: Thu, 25 May 2017 19:43:38 +0000
-Message-ID: <26094.rc118568140@nixpkgs.nixlore.dev>
-In-Reply-To: <26094.patch.04158d9aba1d@nixpkgs.nixlore.dev>
-References: <26094@nixpkgs.nixlore.dev> <26094.patch.04158d9aba1d@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2017 19:47:33 +0000
+Message-ID: <26094.rc118568857@nixpkgs.nixlore.dev>
+In-Reply-To: <26094.rc118568140@nixpkgs.nixlore.dev>
+References: <26094@nixpkgs.nixlore.dev> <26094.rc118568140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26094#discussion_r118568140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26094#discussion_r118568857
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          + optionalString cfg.agent.enableSSHSupport "--enable-ssh-support";
 > +        PassEnvironment = "DISPLAY";
 
-Is `DBUS_SESSION_BUS_ADDRESS` also inherited by default? `pinentry-gtk-2` needs that.
+otherwise passing `--systemd` to dbus-update-activation-environment might be a good idea: https://dbus.freedesktop.org/doc/dbus-update-activation-environment.1.html or using systemctl --user import-environment
