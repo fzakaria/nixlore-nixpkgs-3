@@ -1,15 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc: 2.2.5.1 -> 2.2.6
-Date: Thu, 25 May 2017 10:17:21 +0000
-Message-ID: <26084.c303975928@nixpkgs.nixlore.dev>
-In-Reply-To: <26084@nixpkgs.nixlore.dev>
-References: <26084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss-pam-ldapd: 0.8.13 -> 0.9.7
+Date: Thu, 25 May 2017 10:21:08 +0000
+Message-ID: <26070.c303976589@nixpkgs.nixlore.dev>
+In-Reply-To: <26070@nixpkgs.nixlore.dev>
+References: <26070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26084#issuecomment-303975928
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26070#issuecomment-303976589
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That command doesn't do anything for me. When I run nix-shell -p nox --run "nox-review pr 26084" it fails because of #24911 interfering.
+@fpletz You are right, I will check. By the way, it could be great if we had a test for this kind of things. If I have time, I will write one.
