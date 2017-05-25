@@ -1,25 +1,35 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] One way to do other types of services
-Date: Thu, 25 May 2017 10:05:09 +0000
-Message-ID: <26075.rc118455819@nixpkgs.nixlore.dev>
-In-Reply-To: <26075.rc118426668@nixpkgs.nixlore.dev>
-References: <26075@nixpkgs.nixlore.dev> <26075.rc118426668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simple-scan: fix #26054
+Date: Thu, 25 May 2017 10:16:01 +0000
+Message-ID: <26085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26075#discussion_r118455819
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26085
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/hologram-server.nix b/nixos/modules/services/security/hologram-server.nix
-> @@ -94,9 +96,15 @@ in {
->        after       = [ "network.target" ];
->        wantedBy    = [ "multi-user.target" ];
->  
-> -      serviceConfig = {
-> -        ExecStart = "${pkgs.hologram.bin}/bin/hologram-server --debug --conf ${cfgFile}";
-> -      };
-> +      inherit script;
+###### Motivation for this change
 
-For my launchd modules I added [`command`](https://github.com/LnL7/nix-darwin/blob/master/modules/launchd/default.nix#L50-L54) which defaults to a writeScript if a script is defined.
+Restore icon for simple-scan
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26085
+base-commit: 3a183888a4f6d7499d104a4c528ed3b099f20039
