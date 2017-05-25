@@ -1,26 +1,35 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plasma 5.8 Task Manager broken
-Date: Thu, 25 May 2017 03:56:00 +0000
-Message-ID: <26080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] znc module: Fix error with bitlbee channel closing tag missing a newline
+Date: Thu, 25 May 2017 05:17:58 +0000
+Message-ID: <26081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26080
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26081
+X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Since the most recent plasma5 update in nixos 17.03 (b1f8bd12d38fcf25533bb3765f8bea15ad2d0672 by @ttuegel) I'm unable to get the Task Manager widget to work.  It just displays an error message - see attached screenshot.
+The special bitlbee control channel did not use a newline between the channel tags as required for channel definitions in the ZNC configuration file.  This results in an error  (#26082).  I had not originally tested it in conjunction with a concurrent Bitlbee installation.
 
-## Technical details
+###### Things done
 
-* System: NixOS 17.03 @ 58e227052d40021d82d015f3f8da011ae54ea430
-* Nix version: 1.11.8
-* Nixpkgs version: 58e227052d40021d82d015f3f8da011ae54ea430
-* Sandboxing enabled: yes
-![screenshot_20170524_235055](https://cloud.githubusercontent.com/assets/1432730/26435325/7e2a54d4-40dc-11e7-814f-08b8fd759c8c.png)
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26080
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26081
+base-commit: c9e63ded807c492106273a10009a28e848c44b82
