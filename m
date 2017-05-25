@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix: add "man" to meta.outputsToInstall
-Date: Thu, 25 May 2017 10:37:07 +0000
-Message-ID: <26087.c303979424@nixpkgs.nixlore.dev>
+Date: Thu, 25 May 2017 10:46:10 +0000
+Message-ID: <26087.r40255292@nixpkgs.nixlore.dev>
 In-Reply-To: <26087@nixpkgs.nixlore.dev>
 References: <26087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26087#issuecomment-303979424
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26087#pullrequestreview-40255292
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nixy, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @l2dy and @veprbl to be potential reviewers.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
