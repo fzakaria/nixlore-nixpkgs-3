@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cleanup homepage metadata
-Date: Thu, 25 May 2017 21:17:59 +0000
-Message-ID: <26101.c304127430@nixpkgs.nixlore.dev>
-In-Reply-To: <26101@nixpkgs.nixlore.dev>
-References: <26101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Automated emacs package updates
+Date: Thu, 25 May 2017 21:28:11 +0000
+Message-ID: <26102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26101#issuecomment-304127430
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26102
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@armijnhemel, thanks for your PR! By analyzing the history of the files in this pull request, we identified @calbrecht and @Profpatsch to be potential reviewers.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26102
+base-commit: dd2b1744ba36ab8d5b352cdac9c98a5e1eb71e8f
