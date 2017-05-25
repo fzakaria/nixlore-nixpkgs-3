@@ -1,15 +1,31 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "nocoolnametom" <nocoolnametom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] znc module: Fix error with bitlbee channel closing tag missing a newline
-Date: Thu, 25 May 2017 05:18:00 +0000
-Message-ID: <26081.c303924916@nixpkgs.nixlore.dev>
-In-Reply-To: <26081@nixpkgs.nixlore.dev>
-References: <26081@nixpkgs.nixlore.dev>
+Subject: ZNC service config options for Bitlbee control channel produce malformed config file
+Date: Thu, 25 May 2017 05:18:42 +0000
+Message-ID: <26082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26081#issuecomment-303924916
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26082
+X-GitHub-Login: nocoolnametom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nocoolnametom, thanks for your PR! By analyzing the history of the files in this pull request, we identified @nbp, @chexxor and @schneefux to be potential reviewers.
+## Issue description
+
+The bitlbee control channel is malformed and requires a newline between the opening and closing tags.  When the channel is enabled it causes a broken configuration file to be built.
+
+### Steps to reproduce
+
+Enable the special bitlbee control channel for a network by using the configuration option `hasBitlbeeControlChannel = true;` in the network options.
+
+I have a fix ready to go: #26081 
+
+## Technical details
+
+* System: NixOS: 17.03.1160.f2c4af4e3b (Gorilla)
+* Nix version: 1.11.8
+* Nixpkgs version: 17.03.1160.f2c4af4e3b
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26082
