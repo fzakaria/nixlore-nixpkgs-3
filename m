@@ -1,41 +1,36 @@
-From: "Valentin Robert" <valentin.robert.42@gmail.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proofgeneral: revert needed deleted file
-Date: Thu, 25 May 2017 19:52:12 +0000
-Message-ID: <26095.patch.200d5c0c99fd@nixpkgs.nixlore.dev>
-In-Reply-To: <26095@nixpkgs.nixlore.dev>
-References: <26095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teensy-loader-cli: Update to latest git.
+Date: Thu, 25 May 2017 19:57:13 +0000
+Message-ID: <26096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26095/commits/200d5c0c99fdf64d30b5730e9feec44894bd9196
-X-GitHub-Login: Ptival
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26096
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs-modes/proofgeneral/pg.patch    | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
+This fixes uploading programs greater than 128k to Teensy 3.1/3.2.
 
-diff --git a/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch b/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-new file mode 100644
-index 000000000000..704e4b6c8c7a
---- /dev/null
-+++ b/pkgs/applications/editors/emacs-modes/proofgeneral/pg.patch
-@@ -0,0 +1,16 @@
-+diff -r c7d8bfff4c0a bin/proofgeneral
-+--- a/bin/proofgeneral	Sat Sep 27 02:25:15 2014 +0100
-++++ b/bin/proofgeneral	Sat Sep 27 02:28:16 2014 +0100
-+@@ -73,11 +73,7 @@
-+ 
-+ # Try to find Proof General directory
-+ if [ -z "$PGHOME" ] || [ ! -d "$PGHOME" ]; then
-+-    # default relative to this script, otherwise PGHOMEDEFAULT
-+-    MYDIR="`readlink --canonicalize "$0" | sed -ne 's,/bin/proofgeneral$,,p'`"
-+-    if [ -d "$MYDIR/generic" ]; then
-+-	PGHOME="$MYDIR"
-+-    elif [ -d "$PGHOMEDEFAULT" ]; then
-++    if [ -d "$PGHOMEDEFAULT" ]; then
-+ 	PGHOME="$PGHOMEDEFAULT"
-+     else
-+ 	echo "Cannot find the Proof General lisp files: Set PGHOME or use --pghome."
+###### Motivation for this change
+Broken uploading of larger files (`Warning, HEX parse error line 8193`).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26096
+base-commit: 80918692e1d865e75cb2286705d392f12829f728
