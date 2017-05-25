@@ -1,33 +1,35 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "nixy" <nixy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: generate more symlinks for '.so'-files
-Date: Thu, 25 May 2017 10:34:03 +0000
-Message-ID: <26086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: add "man" to meta.outputsToInstall
+Date: Thu, 25 May 2017 10:37:04 +0000
+Message-ID: <26087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26086
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26087
+X-GitHub-Login: nixy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Every now and then I play GOG/HumbleBundle games in a nix-env. This works astonishingly well in most cases, but every now and then there are some missing libraries. Even though I add the package to my `gog.nix` file, this doesn't always work as programs may link to `foo.so.x.y` - and but we only provide `foo.so.x.y.z` and `foo.so.x`
+###### Motivation for this change
 
-## Example
+Due to changes in how meta.outputsToInstall works now packages that have a separate output for man pages won't have them installed by default. This should be addressed at some other level, but until then I think Nix itself needs to have man pages in its outputs.
 
- I just bought `The Stanley Parable` on HumbleBundle:
-```
-# ./The\ Stanley\ Parable\ Setup
-./The Stanley Parable Setup: error while loading shared libraries: libbz2.so.1.0: cannot open shared object file: No such file or directory
-# ls /lib/libbz2.*
-/lib/libbz2.la  /lib/libbz2.so  /lib/libbz2.so.1  /lib/libbz2.so.1.0.6
-```
+###### Things done
 
-## Resolution
-
-We should ensure within the default pre-install phase that every library file gets all the symlinks to the less explicit version.
-
-So `libABC.so.x.y.z` would be linked to from `libABC.so.x.y`, `libABC.so.x` and `libABC.so` by default, for every package - no more manually adding '.so'-links for specific packages.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26086
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26087
+base-commit: 2e4e65c7ff03a08ae0691453b7e1bc72f3bbbb19
