@@ -1,127 +1,95 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] darwin-CF: 855.17 -> 1153.18
-Date: Thu, 25 May 2017 16:50:30 +0000
-Message-ID: <26091.patch.815f25f31b82@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] darwin-stdenv: use darwin.ICU instread of icu
+Date: Thu, 25 May 2017 16:50:31 +0000
+Message-ID: <26091.patch.077840e52837@nixpkgs.nixlore.dev>
 In-Reply-To: <26091@nixpkgs.nixlore.dev>
 References: <26091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26091/commits/815f25f31b82a5ca43cc3e4728320debfd1fef13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26091/commits/077840e5283719b135d267d9a64ca99543886577
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../CF/add-cf-initialize.patch                 | 18 ------------------
- .../apple-source-releases/CF/default.nix       |  7 +++----
- .../apple-source-releases/CF/remove-xpc.patch  | 17 +++++++++++++++++
- .../darwin/apple-source-releases/default.nix   |  4 ++--
- 4 files changed, 22 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/apple-source-releases/CF/add-cf-initialize.patch
- create mode 100644 pkgs/os-specific/darwin/apple-source-releases/CF/remove-xpc.patch
+ pkgs/stdenv/darwin/default.nix | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/CF/add-cf-initialize.patch b/pkgs/os-specific/darwin/apple-source-releases/CF/add-cf-initialize.patch
-deleted file mode 100644
-index 46c230cfd1de..000000000000
---- a/pkgs/os-specific/darwin/apple-source-releases/CF/add-cf-initialize.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
----- CF-855.17/CFRuntime.c	2014-11-26 21:29:48.000000000 -0800
--+++ CF-855.17/CFRuntime.c.new	2014-11-26 21:30:01.000000000 -0800
--@@ -756,6 +756,7 @@
-- extern void __CFErrorInitialize(void);
-- extern void __CFTreeInitialize(void);
-- extern void __CFURLInitialize(void);
--+extern void __CFPreferencesDomainInitialize(void);
-- #if DEPLOYMENT_TARGET_MACOSX || DEPLOYMENT_TARGET_EMBEDDED || DEPLOYMENT_TARGET_EMBEDDED_MINI
-- extern void __CFMachPortInitialize(void);
-- #endif
--@@ -1015,6 +1016,7 @@
--         __CFErrorInitialize();
--         __CFTreeInitialize();
--         __CFURLInitialize();
--+        __CFPreferencesDomainInitialize();
--         
-- #if DEPLOYMENT_TARGET_MACOSX || DEPLOYMENT_TARGET_EMBEDDED || DEPLOYMENT_TARGET_WINDOWS
--         __CFBundleInitialize();
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix b/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix
-index 3993a360156a..e44966aa84d6 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix
-@@ -1,12 +1,12 @@
--{ stdenv, appleDerivation, icu, dyld, libdispatch, launchd, libclosure }:
-+{ stdenv, appleDerivation, ICU, dyld, libdispatch, libplatform, launchd, libclosure }:
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 37587e3800d6..051242ff544a 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -165,14 +165,14 @@ in rec {
  
- # this project uses blocks, a clang-only extension
- assert stdenv.cc.isClang;
+   persistent1 = prevStage: self: super: with prevStage; {
+     inherit
+-      zlib patchutils m4 scons flex perl bison unifdef unzip openssl icu python
++      zlib patchutils m4 scons flex perl bison unifdef unzip openssl python
+       libxml2 gettext sharutils gmp libarchive ncurses pkg-config libedit groff
+       openssh sqlite sed serf openldap db cyrus-sasl expat apr-util subversion xz
+       findfreetype libssh curl cmake autoconf automake libtool ed cpio coreutils;
  
- appleDerivation {
--  buildInputs = [ dyld icu libdispatch launchd libclosure ];
-+  buildInputs = [ dyld ICU libdispatch libplatform launchd libclosure ];
- 
--  patches = [ ./add-cf-initialize.patch ./add-cfmachport.patch ./cf-bridging.patch ];
-+  patches = [ ./add-cfmachport.patch ./cf-bridging.patch ./remove-xpc.patch ];
- 
-   __propagatedImpureHostDeps = [ "/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation" ];
- 
-@@ -19,7 +19,6 @@ appleDerivation {
-       --replace "/bin/" "" \
-       --replace "INSTALLNAME=/System" "INSTALLNAME=$out" \
-       --replace "install_name_tool -id /System" "install_name_tool -id $out" \
--      --replace "-licucore.A" "-licui18n -licuuc" \
-       --replace 'chown -RH -f root:wheel $(DSTBASE)/CoreFoundation.framework' "" \
-       --replace 'chmod -RH' 'chmod -R'
- 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/CF/remove-xpc.patch b/pkgs/os-specific/darwin/apple-source-releases/CF/remove-xpc.patch
-new file mode 100644
-index 000000000000..a7b9fe486434
---- /dev/null
-+++ b/pkgs/os-specific/darwin/apple-source-releases/CF/remove-xpc.patch
-@@ -0,0 +1,17 @@
-+diff --git a/CFBundlePriv.h b/CFBundlePriv.h
-+index d4feb5f..e7b52e8 100644
-+--- a/CFBundlePriv.h
-++++ b/CFBundlePriv.h
-+@@ -254,12 +254,6 @@ Boolean _CFBundleGetStringsFilesShared(CFBundleRef bundle);
-+ CF_EXPORT
-+ CFURLRef _CFBundleCopyFrameworkURLForExecutablePath(CFStringRef executablePath);
-+ 
-+-#if (TARGET_OS_MAC && !(TARGET_OS_EMBEDDED || TARGET_OS_IPHONE)) || (TARGET_OS_EMBEDDED || TARGET_OS_IPHONE)
-+-#include <xpc/xpc.h>
-+-CF_EXPORT
-+-void _CFBundleSetupXPCBootstrap(xpc_object_t bootstrap) CF_AVAILABLE(10_10, 8_0);
-+-#endif
-+-
-+ /* Functions deprecated as SPI */
-+ 
-+ CF_EXPORT
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/default.nix b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-index 2182528e74dd..a8509d1f0095 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/default.nix
-@@ -48,6 +48,7 @@ let
+     darwin = super.darwin // {
+       inherit (darwin)
+-        dyld Libsystem xnu configd libdispatch libclosure launchd;
++        dyld Libsystem xnu configd ICU libdispatch libclosure launchd;
      };
-     "osx-10.10.5" = {
-       adv_cmds      = "158";
-+      CF            = "1153.18";
-       ICU           = "531.48";
-       libdispatch   = "442.1.4";
-       Security      = "57031.40.6";
-@@ -69,7 +70,6 @@ let
-       IOKitUser                            = "1050.20.2";
+   };
+ 
+@@ -185,8 +185,8 @@ in rec {
+ 
+     allowedRequisites =
+       [ bootstrapTools ] ++
+-      (with pkgs; [ xz.bin xz.out libcxx libcxxabi icu.out ]) ++
+-      (with pkgs.darwin; [ dyld Libsystem CF locale ]);
++      (with pkgs; [ xz.bin xz.out libcxx libcxxabi ]) ++
++      (with pkgs.darwin; [ dyld Libsystem CF ICU locale ]);
+ 
+     overrides = persistent1 prevStage;
+   };
+@@ -221,8 +221,8 @@ in rec {
+ 
+     allowedRequisites =
+       [ bootstrapTools ] ++
+-      (with pkgs; [ xz.bin xz.out icu.out bash libcxx libcxxabi ]) ++
+-      (with pkgs.darwin; [ dyld Libsystem locale ]);
++      (with pkgs; [ xz.bin xz.out bash libcxx libcxxabi ]) ++
++      (with pkgs.darwin; [ dyld ICU Libsystem locale ]);
+ 
+     overrides = persistent2 prevStage;
+   };
+@@ -256,7 +256,7 @@ in rec {
+   persistent4 = prevStage: self: super: with prevStage; {
+     inherit
+       gnumake gzip gnused bzip2 gawk ed xz patch bash
+-      libcxxabi libcxx ncurses libffi zlib icu llvm gmp pcre gnugrep
++      libcxxabi libcxx ncurses libffi zlib llvm gmp pcre gnugrep
+       coreutils findutils diffutils patchutils;
+ 
+     llvmPackages = super.llvmPackages // {
+@@ -264,7 +264,7 @@ in rec {
      };
-     "osx-10.9.5" = {
--      CF                 = "855.17";
-       launchd            = "842.92.1";
-       libauto            = "185.5";
-       Libc               = "997.90.3"; # We use this, but not from here
-@@ -191,7 +191,7 @@ let
-     bootstrap_cmds  = applePackage "bootstrap_cmds"    "dev-tools-7.0"   "1v5dv2q3af1xwj5kz0a5g54fd5dm6j4c9dd2g66n4kc44ixyrhp3" {};
-     bsdmake         = applePackage "bsdmake"           "dev-tools-3.2.6" "11a9kkhz5bfgi1i8kpdkis78lhc6b5vxmhd598fcdgra1jw4iac2" {};
-     CarbonHeaders   = applePackage "CarbonHeaders"     "osx-10.6.2"      "1zam29847cxr6y9rnl76zqmkbac53nx0szmqm9w5p469a6wzjqar" {};
--    CF              = applePackage "CF"                "osx-10.9.5"      "1sadmxi9fsvsmdyxvg2133sdzvkzwil5fvyyidxsyk1iyfzqsvln" {};
-+    CF              = applePackage "CF"                "osx-10.10.5"     "07f5psjxi7wyd13ci4x83ya5hy6p69sjfqcpp2mmxdlhd8yzkf74" {};
-     CommonCrypto    = applePackage "CommonCrypto"      "osx-10.11.6"     "0vllfpb8f4f97wj2vpdd7w5k9ibnsbr6ff1zslpp6q323h01n25y" {};
-     configd         = applePackage "configd"           "osx-10.8.5"      "1gxakahk8gallf16xmhxhprdxkh3prrmzxnmxfvj0slr0939mmr2" {};
-     copyfile        = applePackage "copyfile"          "osx-10.11.6"     "1rkf3iaxmjz5ycgrmf0g971kh90jb2z1zqxg5vlqz001s4y457gs" {};
+ 
+     darwin = super.darwin // {
+-      inherit (darwin) dyld Libsystem cctools libiconv;
++      inherit (darwin) dyld ICU Libsystem cctools libiconv;
+     };
+   } // lib.optionalAttrs (super.targetPlatform == localSystem) {
+     # Need to get rid of these when cross-compiling.
+@@ -310,13 +310,13 @@ in rec {
+     };
+ 
+     allowedRequisites = (with pkgs; [
+-      xz.out xz.bin libcxx libcxxabi icu.out gmp.out gnumake findutils bzip2.out
++      xz.out xz.bin libcxx libcxxabi gmp.out gnumake findutils bzip2.out
+       bzip2.bin llvmPackages.llvm llvmPackages.llvm.lib zlib.out zlib.dev libffi.out coreutils ed diffutils gnutar
+       gzip ncurses.out ncurses.dev ncurses.man gnused bash gawk
+       gnugrep llvmPackages.clang-unwrapped patch pcre.out binutils-raw.out
+       binutils-raw.dev binutils gettext
+     ]) ++ (with pkgs.darwin; [
+-      dyld Libsystem CF cctools libiconv locale
++      dyld Libsystem CF cctools ICU libiconv locale
+     ]);
+ 
+     overrides = self: super:
