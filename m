@@ -1,15 +1,15 @@
-From: "miroi" <miroi@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-settings could not find the registry key file
-Date: Tue, 23 May 2017 09:27:30 +0000
-Message-ID: <17810.c303342829@nixpkgs.nixlore.dev>
-In-Reply-To: <17810@nixpkgs.nixlore.dev>
-References: <17810@nixpkgs.nixlore.dev>
+Subject: Re: Redshift service tries to run even for DISPLAY-less users
+Date: Thu, 25 May 2017 07:16:36 +0000
+Message-ID: <17858.c303941557@nixpkgs.nixlore.dev>
+In-Reply-To: <17858@nixpkgs.nixlore.dev>
+References: <17858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17810#issuecomment-303342829
-X-GitHub-Login: miroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17858#issuecomment-303941557
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I have similar problem, https://devtalk.nvidia.com/default/topic/1009727/error-nvidia-settings-could-not-find-the-registry-key-file/ , any progress in this thread ?
+Am I right in thinking that the redshift service is essentially unusable until this gets fixed? (unless you don't mind the system journal filling with redshift crashes forever, that is)
