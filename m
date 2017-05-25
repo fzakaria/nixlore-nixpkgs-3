@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Put docstrings for types in types.nix
-Date: Thu, 25 May 2017 16:25:26 +0000
-Message-ID: <26055.closed.1495729526@nixpkgs.nixlore.dev>
-In-Reply-To: <26055@nixpkgs.nixlore.dev>
-References: <26055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix git annex: fix sha256 hash
+Date: Thu, 25 May 2017 17:35:26 +0000
+Message-ID: <25758.c304072637@nixpkgs.nixlore.dev>
+In-Reply-To: <25758@nixpkgs.nixlore.dev>
+References: <25758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26055
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25758#issuecomment-304072637
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Fixed in `master`.
