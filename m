@@ -1,31 +1,37 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kops: fix hash
-Date: Thu, 25 May 2017 00:42:09 +0000
-Message-ID: <26076.patch.6f21e2b09d67@nixpkgs.nixlore.dev>
-In-Reply-To: <26076@nixpkgs.nixlore.dev>
-References: <26076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go: 1.8.2 -> 1.8.3
+Date: Thu, 25 May 2017 00:44:30 +0000
+Message-ID: <26077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26076/commits/6f21e2b09d674cfc9efd5288c92316d08b83f3a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26077
 X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kops/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index d15655b89db9..aaade82e31d9 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -10,7 +10,7 @@ buildGoPackage rec {
-     rev = version;
-     owner = "kubernetes";
-     repo = "kops";
--    sha256 = "0varn38v2vybmahzpgbk73ma368bkdz09wmx2mmqikfppmzszkv3";
-+    sha256 = "1z890kjgsdnghg71v4sp7lljvw14dhzr23m2qjmk6wndyssscykr";
-   };
- 
-   buildInputs = [go-bindata];
+1.8.3 is a bugfix release.
+
+###### Things done
+
+note: nox-review passes on Linux after applying #26076
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26077
+base-commit: e1b3f854b6200908edd56541a1baa241870e5168
