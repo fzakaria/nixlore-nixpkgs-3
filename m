@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "cessationoftime" <cessationoftime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Make fetchFromGitHub support submodules
-Date: Sat, 22 Apr 2017 17:00:45 +0000
-Message-ID: <15559.closed.1492880445@nixpkgs.nixlore.dev>
-In-Reply-To: <15559@nixpkgs.nixlore.dev>
-References: <15559@nixpkgs.nixlore.dev>
+Subject: Re: Can't access shared folder in virtualbox appliance
+Date: Thu, 25 May 2017 01:20:11 +0000
+Message-ID: <15760.c303896176@nixpkgs.nixlore.dev>
+In-Reply-To: <15760@nixpkgs.nixlore.dev>
+References: <15760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15559
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15760#issuecomment-303896176
+X-GitHub-Login: cessationoftime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This is still an issue for NixOs 17.03
