@@ -1,15 +1,34 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kops: fix hash
-Date: Fri, 26 May 2017 15:54:29 +0000
-Message-ID: <26076.c304319280@nixpkgs.nixlore.dev>
-In-Reply-To: <26076@nixpkgs.nixlore.dev>
-References: <26076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
+Date: Fri, 26 May 2017 16:14:25 +0000
+Message-ID: <26130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26076#issuecomment-304319280
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git tags are supposed to be immutable but nothing forces them to be. It could just be that someone pushed a last-minute change to the 1.6.0 tag 😄
+###### Motivation for this change
+Updating vault and a service to run it !
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26130
+base-commit: f11d5c16307bf18a3ddfe03bd4874654187700fa
