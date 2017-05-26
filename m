@@ -1,21 +1,35 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "pmahoney" <pmahoney@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: hackish script to compare JSON from Guix and Nix
-Date: Fri, 26 May 2017 14:02:34 +0000
-Message-ID: <26105.rc118708644@nixpkgs.nixlore.dev>
-In-Reply-To: <26105.rc118642374@nixpkgs.nixlore.dev>
-References: <26105@nixpkgs.nixlore.dev> <26105.rc118642374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.core_bench: init at 113.33.03
+Date: Fri, 26 May 2017 14:27:47 +0000
+Message-ID: <26126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26105#discussion_r118708644
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26126
+X-GitHub-Login: pmahoney
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/nix-guix-correlate.py b/maintainers/scripts/nix-guix-correlate.py
-> @@ -0,0 +1,81 @@
-> +#!/usr/bin/python
+###### Motivation for this change
 
-alright, thanks. This is still WIP of course, more comments welcome. I will try to work a bit on using the homepage attribute to correlate packages as well.
+Adding core_bench library (used in [Real World OCaml](https://realworldocaml.org/v1/en/html/lists-and-patterns.html))
 
-If people are interested I could also check against for example Debian (fairly straightforward), or something like libraries.io. It might be worth exploring this topic a bit more.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26126
+base-commit: 175ecbab9163fa6d5dc7481c6258301833e02042
