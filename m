@@ -1,24 +1,24 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: hackish script to compare JSON from Guix and Nix
-Date: Fri, 26 May 2017 06:40:27 +0000
-Message-ID: <26105.rc118642537@nixpkgs.nixlore.dev>
-In-Reply-To: <26105.patch.2313488eb526@nixpkgs.nixlore.dev>
-References: <26105@nixpkgs.nixlore.dev> <26105.patch.2313488eb526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] znc module: Fix error with bitlbee channel closing tag missing a newline
+Date: Fri, 26 May 2017 06:43:00 +0000
+Message-ID: <26081.rc118642784@nixpkgs.nixlore.dev>
+In-Reply-To: <26081.patch.2505203d7beb@nixpkgs.nixlore.dev>
+References: <26081@nixpkgs.nixlore.dev> <26081.patch.2505203d7beb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26105#discussion_r118642537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26081#discussion_r118642784
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/nix-guix-correlate.py b/maintainers/scripts/nix-guix-correlate.py
-> @@ -0,0 +1,81 @@
-> +#!/usr/bin/python
-> +
-> +import os, sys, json
-> +
-> +guixjsonfilename = '/tmp/packages-guix.json'
-> +nixjsonfilename = '/tmp/packages.json'
+> diff --git a/nixos/modules/services/networking/znc.nix b/nixos/modules/services/networking/znc.nix
+> @@ -53,7 +53,8 @@ let
+>                    Server = ${net.server} ${lib.optionalString net.useSSL "+"}${toString net.port} ${net.password}
+>                    ${concatMapStrings (c: "<Chan #${c}>\n</Chan>\n") net.channels}
+>                    ${lib.optionalString net.hasBitlbeeControlChannel ''
+> -                    <Chan &bitlbee></Chan>
+> +                    <Chan &bitlbee>
+> +                    </Chan>
 
-How would a user get both?
+oh dear, home-written xmlish parser.
