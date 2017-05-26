@@ -1,21 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] WIP: hackish script to compare JSON from Guix and Nix
-Date: Fri, 26 May 2017 13:01:10 +0000
-Message-ID: <26105.rc118696601@nixpkgs.nixlore.dev>
-In-Reply-To: <26105.rc118642374@nixpkgs.nixlore.dev>
-References: <26105@nixpkgs.nixlore.dev> <26105.rc118642374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zabbix-cli: init at 1.6.1
+Date: Fri, 26 May 2017 13:21:56 +0000
+Message-ID: <26121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26105#discussion_r118696601
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26121
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/nix-guix-correlate.py b/maintainers/scripts/nix-guix-correlate.py
-> @@ -0,0 +1,81 @@
-> +#!/usr/bin/python
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`/usr/bin/env python` should work OK, I believe, though it seems better to explicitly state python2 or python3.
-
-Both ways &ndash; maintainers/scripts/* and actual package &ndash; seem OK to me.  It does seem targeted mainly on nixpkgs (or guix) contributors.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26121
+base-commit: 107d53f40c940a6495ee96c1f22aa9200647dce7
