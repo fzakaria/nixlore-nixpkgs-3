@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updates Yakuake to version 3.0.3 and exposes the .desktop
-Date: Fri, 26 May 2017 06:46:17 +0000
-Message-ID: <26063.merged.1495781177@nixpkgs.nixlore.dev>
-In-Reply-To: <26063@nixpkgs.nixlore.dev>
-References: <26063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gnome: Fix the issue `Using the 'memory' GSettings backend issue`
+Date: Fri, 26 May 2017 07:35:09 +0000
+Message-ID: <26113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26063
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26113
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb7efeabc1b9d5963a7e837f25686c12f39308b9.
+###### Motivation for this change
+Fixes #25906
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26113
+base-commit: 87b215d5f72cd51ea2b649e452c107c9e14f4abf
