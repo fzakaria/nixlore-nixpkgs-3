@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: Include poppler encoding data by default
-Date: Fri, 26 May 2017 10:49:31 +0000
-Message-ID: <26110.c304252059@nixpkgs.nixlore.dev>
-In-Reply-To: <26110@nixpkgs.nixlore.dev>
-References: <26110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Automated emacs package updates
+Date: Fri, 26 May 2017 11:15:35 +0000
+Message-ID: <26102.merged.1495797335@nixpkgs.nixlore.dev>
+In-Reply-To: <26102@nixpkgs.nixlore.dev>
+References: <26102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26110#issuecomment-304252059
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26102
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 7596d21f69ffe82e163eca3fca5c4fb21c399085.
