@@ -1,19 +1,15 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove myEnvFun
-Date: Sat, 20 May 2017 21:40:27 +0000
-Message-ID: <18315.c302900376@nixpkgs.nixlore.dev>
-In-Reply-To: <18315@nixpkgs.nixlore.dev>
-References: <18315@nixpkgs.nixlore.dev>
+Subject: Re: XFCE ignores choice of XMonad window manager on first attempt
+Date: Fri, 26 May 2017 15:13:02 +0000
+Message-ID: <18238.c304308924@nixpkgs.nixlore.dev>
+In-Reply-To: <18238@nixpkgs.nixlore.dev>
+References: <18238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18315#issuecomment-302900376
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18238#issuecomment-304308924
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issues I've run into with `nix-shell` are:
-
-* You can't build and cache the environment it assembles using Hydra
-* You can't install the environment on a NixOS system using `environment.systemPackages`
-* It's difficult to override `nixpkgs` when using the `--packages` flag
+@laMudri does it work by now or do you still have Problems? I did a quick test after backporting these commits and according to pgrep `xmonad` was running and I didn't notice any significant differences after logging out and back in again (but I cant really verify this because I don't know what to expect).
