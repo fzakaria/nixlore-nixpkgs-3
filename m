@@ -1,15 +1,27 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lynx: Fix SSL, widec support
-Date: Fri, 26 May 2017 19:29:04 +0000
-Message-ID: <26134.c304368983@nixpkgs.nixlore.dev>
-In-Reply-To: <26134@nixpkgs.nixlore.dev>
-References: <26134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
+Date: Fri, 26 May 2017 20:15:03 +0000
+Message-ID: <26130.rc118781695@nixpkgs.nixlore.dev>
+In-Reply-To: <26130.patch.3f693e5f9be4@nixpkgs.nixlore.dev>
+References: <26130@nixpkgs.nixlore.dev> <26130.patch.3f693e5f9be4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26134#issuecomment-304368983
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#discussion_r118781695
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All tests pass! :+1:
+> diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
+> @@ -0,0 +1,196 @@
+> [...]
+> +          default = "";
+> +          description = ''
+> +            The name of the key file for the ssl certificate.
+> +          '';
+> +        };
+> +
+> +        tls_disable = mkOption {
+> +          type = types.str;
+
+This should use `types.bool`.
