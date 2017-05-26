@@ -1,52 +1,31 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lilypond-with-fonts: fix quoting
-Date: Fri, 26 May 2017 09:58:27 +0000
-Message-ID: <26118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lilypond-with-fonts: fix quoting
+Date: Fri, 26 May 2017 09:58:28 +0000
+Message-ID: <26118.patch.ddf7c6ef061b@nixpkgs.nixlore.dev>
+In-Reply-To: <26118@nixpkgs.nixlore.dev>
+References: <26118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26118/commits/ddf7c6ef061bc2d900cf0323c992f03bef2af0c2
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-It looks like the wrapper script changed its quoting at some point, which broke `lilypond-with-fonts`. This commit fixes it. I'd love to have tests for this going forward, but I'm not sure how best to approach writing them. Manually, I can check as follows.
-
-Assuming:
-```nix
-{
-  my-lilypond = lilypond-with-fonts.override {
-    fonts = with openlilylib-fonts; [ improviso ];
-  };
-}
-```
-
-The output of:
-```fish
- lilypond -dshow-available-fonts
-```
-... should include several lines that start with:
-> family improviso
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/lilypond/with-fonts.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26118
-base-commit: e284740dd5265a8f30699692aa1bb59df5dfb9d6
+diff --git a/pkgs/misc/lilypond/with-fonts.nix b/pkgs/misc/lilypond/with-fonts.nix
+index 861d8cf14de9..2218b75a2e0f 100644
+--- a/pkgs/misc/lilypond/with-fonts.nix
++++ b/pkgs/misc/lilypond/with-fonts.nix
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+       install -m755 -Dt $out/bin ${lilypond}/bin/*
+ 
+       for p in $out/bin/*; do
+-        substituteInPlace $p --replace "exec -a ${lilypond}" "exec -a $out"
++        substituteInPlace $p --replace "exec -a \"${lilypond}" "exec -a \"$out"
+       done
+   '';
+ }
