@@ -1,64 +1,52 @@
-From: "umazalakain" <umazalakain@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xonotic: audio does not work
-Date: Fri, 26 May 2017 09:37:28 +0000
-Message-ID: <26117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lilypond-with-fonts: fix quoting
+Date: Fri, 26 May 2017 09:58:27 +0000
+Message-ID: <26118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26117
-X-GitHub-Login: umazalakain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26118
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Xonotic is unable to reproduce any audio, with both the SDL and the GLX versions.
+It looks like the wrapper script changed its quoting at some point, which broke `lilypond-with-fonts`. This commit fixes it. I'd love to have tests for this going forward, but I'm not sure how best to approach writing them. Manually, I can check as follows.
 
-### Steps to reproduce
-
-Build and execute `xonotic-sdl` or `xonotic-glx`. The game menu will open. Music should be playing, but it is not. Running with `SDL_AUDIODRIVER=pulse` doesn't make any difference.
-
-## Technical details
-
-* System: NixOS 17.03.1152.22da5d0246 (Gorilla) 
-* Nix version: 1.11.8
-* Nixpkgs version: 17.09pre107447.685bfcee63
-* Sandboxing enabled: false
-
-Relevant `xonotic-glx` logs:
-
-```
-S_Startup: initializing sound output format: 48000Hz, 16 bit, 2 channels...
-Wanted audio Specification:
-        Channels  : 2
-        Format    : 0x8010
-        Frequency : 48000
-        Samples   : 2048
-Obtained audio specification:
-        Channels  : 2
-        Format    : 0x8010
-        Frequency : 48000
-        Samples   : 1024
-Sound format: 48000Hz, 2 channels, 16 bits per sample
-CDAudio_Init: No CD in player.
-Can't get initial CD volume
-CD Audio Initialized
-Could not load BGM track.
+Assuming:
+```nix
+{
+  my-lilypond = lilypond-with-fonts.override {
+    fonts = with openlilylib-fonts; [ improviso ];
+  };
+}
 ```
 
-Relevant `xonotic-sdl` logs:
+The output of:
+```fish
+ lilypond -dshow-available-fonts
+```
+... should include several lines that start with:
+> family improviso
 
-```
-S_Startup: initializing sound output format: 48000Hz, 16 bit, 2 channels...
-SndSys_Init: using the ALSA module
-SndSys_Init: PCM device is "default"
-Sound format: 48000Hz, 2 channels, 16 bits per sample
-CDAudio_Init: No CD in player.
-Can't get initial CD volume
-CD Audio Initialized
-NetWM fullscreen: actually using resolution 1280x800
-Could not load BGM track.
-```
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26117
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26118
+base-commit: e284740dd5265a8f30699692aa1bb59df5dfb9d6
