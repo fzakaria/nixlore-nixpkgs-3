@@ -1,34 +1,44 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "midchildan" <midchildan+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poppler: Include poppler encoding data by default
-Date: Fri, 26 May 2017 02:02:45 +0000
-Message-ID: <26110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poppler: Include poppler encoding data by default
+Date: Fri, 26 May 2017 02:02:46 +0000
+Message-ID: <26110.patch.7aae46dfc486@nixpkgs.nixlore.dev>
+In-Reply-To: <26110@nixpkgs.nixlore.dev>
+References: <26110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26110/commits/7aae46dfc48611da0cf28f1fa279fed23b3d4116
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-poppler-data contains encoding data needed to view some PDF documents. Without it, some characters will not  be rendered unless the fonts are embedded into the document. This includes CJK characters, so many documents written in those languages is unviewable with the current defaults. Since many popular packages depend on poppler for PDF rendering, multi-language support should be enabled by default.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/poppler/default.nix | 2 +-
+ pkgs/tools/typesetting/pdf2htmlEX/default.nix  | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26110
-base-commit: d75c61ec8dd9eb4a0b9331571e8f02a9e0322564
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index 89368282f2c9..20e35fa3e089 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, lib, fetchurl, fetchpatch, pkgconfig, libiconv, libintlOrEmpty
+ , zlib, curl, cairo, freetype, fontconfig, lcms, libjpeg, openjpeg
+-, withData ? false, poppler_data
++, withData ? true, poppler_data
+ , qt4Support ? false, qt4 ? null
+ , qt5Support ? false, qtbase ? null
+ , introspectionSupport ? false, gobjectIntrospection ? null
+diff --git a/pkgs/tools/typesetting/pdf2htmlEX/default.nix b/pkgs/tools/typesetting/pdf2htmlEX/default.nix
+index a75e883b179b..b6d29052dcce 100644
+--- a/pkgs/tools/typesetting/pdf2htmlEX/default.nix
++++ b/pkgs/tools/typesetting/pdf2htmlEX/default.nix
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+     glib
+     cairo
+     pango
+-    (poppler.override { withData = true; })
++    poppler
+     fontforge
+     openjdk8
+   ];
