@@ -1,32 +1,17 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: makeAutostartItem Problems
-Date: Fri, 26 May 2017 09:02:35 +0000
-Message-ID: <26115@nixpkgs.nixlore.dev>
+Subject: Re: generate more symlinks for '.so'-files
+Date: Fri, 26 May 2017 09:22:58 +0000
+Message-ID: <26086.c304235047@nixpkgs.nixlore.dev>
+In-Reply-To: <26086@nixpkgs.nixlore.dev>
+References: <26086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26115
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26086#issuecomment-304235047
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Hi, I tried to makeAutostartItem in KDE, first my code in configuration.nix:
-yakuake_autostart = (makeAutostartItem { name = "yakuake"; package = yakuake.unwrapped; srcPrefix = "org.kde.";  });
+I see no real reason against (e.g. what it could break), but I'm really unlikely to create a "fix" myself.
 
-That generates a yakuake.desktop file in /run/current-system/sw/share/autostart/, but when I start my PC yakuake is not started. Any ideas what I could miss? Does I need to activate something in KDE? 
-
-
-### Steps to reproduce
-
-
-
-## Technical details
-
-* System: 17.09pre107919.760248360c (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.9
-* Nixpkgs version: nixos-unstable-small
-* Sandboxing enabled: Yes
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26115
+My view is that, say for libbz2, the soname is libbz2.so.1, determining ABI compatibility.  If a package tries to probe for a longer prefix, I see little to be gained, as that soname is supposed to link to the "newest" version with .1 ABI.  (At least in the *rare* case when you actually see multiple libs at once that provide  libbz2.so.1-compatible ABI.)
