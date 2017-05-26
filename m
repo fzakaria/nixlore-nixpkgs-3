@@ -1,26 +1,37 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: generate more symlinks for '.so'-files
-Date: Fri, 26 May 2017 08:50:45 +0000
-Message-ID: <26086.c304228287@nixpkgs.nixlore.dev>
-In-Reply-To: <26086@nixpkgs.nixlore.dev>
-References: <26086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Removes .desktop file from targets
+Date: Fri, 26 May 2017 08:57:21 +0000
+Message-ID: <26114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26086#issuecomment-304228287
-X-GitHub-Login: ikervagyok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26114
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I know that most of the prefixes wouldn't be used , but it would be more flexible for adding new/custom software. Nixos is great at letting Ubuntu/... packages run in a custom environment without modification and this would probably take that compatibility even further.
+Exposing the .desktop file via the targets is the wrong way, because
+the kdeWrapper wraps all the files in the targets.
 
-Could we make it an option just for custom environments, if not for all packages?
+###### Motivation for this change
+Reverts the .desktop file changes from pull request #26063
 
-Found my broken dependency already 'fixed' in nixos, but resolved for the one package only. 
-```
-# cd $NIXPKGS; grep -r "ln -s.*\.so\." .
-...
-./pkgs/applications/audio/bitwig-studio/default.nix:      ln -s ${bzip2.out}/lib/libbz2.so.1.0.6 libbz2.so.1.0
-...
-```
-Such cases probably should be fixed on a library level, as it leads to code duplication, if it's always fixed individually.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26114
+base-commit: da192f2741d055bf03376b391e29c1fef373b4cd
