@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
-Date: Sat, 27 May 2017 08:22:51 +0000
-Message-ID: <26130.rc118816448@nixpkgs.nixlore.dev>
-In-Reply-To: <26130.rc118782293@nixpkgs.nixlore.dev>
-References: <26130@nixpkgs.nixlore.dev> <26130.rc118782293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnuradio: [3.7.10.1->3.7.11] [Enable Darwin support]
+Date: Sat, 27 May 2017 08:25:13 +0000
+Message-ID: <26144.rc118816494@nixpkgs.nixlore.dev>
+In-Reply-To: <26144.patch.eadc23be8ff7@nixpkgs.nixlore.dev>
+References: <26144@nixpkgs.nixlore.dev> <26144.patch.eadc23be8ff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#discussion_r118816448
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26144#discussion_r118816494
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
-> @@ -0,0 +1,196 @@
+> diff --git a/pkgs/applications/misc/gnuradio/default.nix b/pkgs/applications/misc/gnuradio/default.nix
+> @@ -45,21 +56,50 @@ stdenv.mkDerivation rec {
 > [...]
-> +          default = "127.0.0.1:8200";
-> +          description = ''
-> +            The name of the ip interface to listen to.
-> +          '';
-> +        };
+> +  preCheck = ''
+> +    mkdir -p $NIX_BUILD_TOP/check-phase
+> +    export HOME=$NIX_BUILD_TOP/check-phase
+> +    export DYLD_FRAMEWORK_PATH=/System/Library/Frameworks
+> +  '';
 > +
-> +        cluster_address = mkOption {
-> +          type = types.str;
+> +  # Check needs to run after install due to dependencies on nix store paths
+> +  phases = [ "unpackPhase" "patchPhase" "configurePhase"  "buildPhase" "installPhase" "fixupPhase" "checkPhase" "distPhase" ];
 
-all right, I'll write that for others string else " ''
+You should be able to use the [`installCheckPhase`](http://nixos.org/nixpkgs/manual/#ssec-installCheck-phase) instead of reordering all the phases.
