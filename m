@@ -1,69 +1,89 @@
 From: "Aaron Bull Schaefer" <aaron@elasticdog.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.requests_ntlm: init at 1.0.0
-Date: Sat, 27 May 2017 16:43:14 +0000
-Message-ID: <26161.patch.65587984e457@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.pywinrm: 0.1.1 -> 0.2.2
+Date: Sat, 27 May 2017 16:43:15 +0000
+Message-ID: <26161.patch.c5b1a9da4bdf@nixpkgs.nixlore.dev>
 In-Reply-To: <26161@nixpkgs.nixlore.dev>
 References: <26161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26161/commits/65587984e4576b07ffa31faa076fe016077579bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26161/commits/c5b1a9da4bdf600eb9c33e1565536b7f0ea0f72f
 X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/requests_ntlm/default.nix  | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests_ntlm/default.nix
+ .../python-modules/pywinrm/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +-----------
+ 2 files changed, 33 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pywinrm/default.nix
 
-diff --git a/pkgs/development/python-modules/requests_ntlm/default.nix b/pkgs/development/python-modules/requests_ntlm/default.nix
+diff --git a/pkgs/development/python-modules/pywinrm/default.nix b/pkgs/development/python-modules/pywinrm/default.nix
 new file mode 100644
-index 000000000000..c475ff85ff36
+index 000000000000..b2b5ba208016
 --- /dev/null
-+++ b/pkgs/development/python-modules/requests_ntlm/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/pywinrm/default.nix
+@@ -0,0 +1,32 @@
 +{ lib
 +, buildPythonPackage
 +, fetchPypi
-+, ntlm-auth
++, mock
++, pytest
 +, requests
++, requests_ntlm
++, six
++, xmltodict
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "requests_ntlm";
-+  version = "1.0.0";
++  pname = "pywinrm";
++  version = "0.2.2";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0hb689p2jyb867c2wlq5mjkqxgc0jq6lxv3rmhw8rq9qangk3jjk";
++    sha256 = "06xc0mbqf718vmsp0fq0rb64nql66l5w2x23bmqnzl6nzc0gfc1h";
 +  };
 +
-+  propagatedBuildInputs = [ ntlm-auth requests ];
-+
-+  # Tests require networking
-+  doCheck = false;
++  checkInputs = [ mock pytest ];
++  propagatedBuildInputs = [ requests requests_ntlm six xmltodict ];
 +
 +  meta = with lib; {
-+    description = "HTTP NTLM authentication support for python-requests";
-+    homepage = https://github.com/requests/requests-ntlm;
-+    license = licenses.isc;
++    description = "Python library for Windows Remote Management";
++    homepage = "http://github.com/diyan/pywinrm/";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ elasticdog ];
 +    platforms = platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 18a0d7ac718d..451eafaf5df9 100644
+index 451eafaf5df9..37466daace2f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -21373,6 +21373,8 @@ in {
+@@ -21092,25 +21092,7 @@ in {
      };
    };
  
-+  requests_ntlm = callPackage ../development/python-modules/requests_ntlm { };
-+
-   requests_oauthlib = callPackage ../development/python-modules/requests-oauthlib.nix { };
+-  pywinrm = buildPythonPackage rec {
+-    version = "0.1.1";
+-    name = "pywinrm-${version}";
+-
+-    src = pkgs.fetchurl {
+-      url = "https://github.com/diyan/pywinrm/archive/v${version}.tar.gz";
+-      sha256 = "1pc0987f6q5sxcgm50a1k1xz2pk45ny9xxnyapaf60662rcavvfb";
+-    };
+-
+-    propagatedBuildInputs = with self; [ isodate kerberos xmltodict ];
+-
+-    meta = {
+-      homepage = "http://github.com/diyan/pywinrm/";
+-      description = "Python library for Windows Remote Management";
+-      license = licenses.mit;
+-      # error: libgssapi_krb5.so: cannot open shared object file: No such file or directory
+-      broken = true; #
+-    };
+-  };
++  pywinrm = callPackage ../development/python-modules/pywinrm { };
  
-   requests_toolbelt = buildPythonPackage rec {
+   PyXAPI = stdenv.mkDerivation rec {
+     name = "PyXAPI-0.1";
