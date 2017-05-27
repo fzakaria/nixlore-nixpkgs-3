@@ -1,15 +1,15 @@
-From: "Sophia-Gold" <Sophia-Gold@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: spotify: 1.0.53.758 -> 1.0.55.487 breaking builds in 17.03 and unstable
-Date: Sat, 27 May 2017 01:26:13 +0000
-Message-ID: <26141.c304417416@nixpkgs.nixlore.dev>
-In-Reply-To: <26141@nixpkgs.nixlore.dev>
-References: <26141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wakatime: 7.0.4 -> 8.0.2
+Date: Sat, 27 May 2017 01:26:50 +0000
+Message-ID: <26133.c304417458@nixpkgs.nixlore.dev>
+In-Reply-To: <26133@nixpkgs.nixlore.dev>
+References: <26133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26141#issuecomment-304417416
-X-GitHub-Login: Sophia-Gold
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26133#issuecomment-304417458
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz could you please clarify? I knew a commit from three days ago wouldn't have been captured in 17.03, which is why I tried switching to unstable. Shouldn't it be included in that?
+Acoording to travis, the hash seems to be wrong: https://travis-ci.org/NixOS/nixpkgs/jobs/236475922#L1520
