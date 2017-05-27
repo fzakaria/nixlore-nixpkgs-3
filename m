@@ -1,38 +1,19 @@
-From: "jamesbroadhead" <jamesbroadhead@users.noreply.github.com>
+From: "akamaus" <akamaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-rebuild does not cache the expressions tarball, making nixos hard to use on without internet or on slow/intermittent connections
-Date: Sat, 27 May 2017 11:03:47 +0000
-Message-ID: <26149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] user-local config.nix path fixed in docs
+Date: Sat, 27 May 2017 11:09:26 +0000
+Message-ID: <26150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26149
-X-GitHub-Login: jamesbroadhead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26150
+X-GitHub-Login: akamaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-nixos-rebuild downloads the expressions tarball on every call. This could be cached with a timestamp, then queried with HEAD & comparing the last-modified timestamp. 
+###### Motivation for this change
 
-```
-$ nixos-rebuild switch --upgrade
-downloading Nix expressions from ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre107928.65477dcd34/nixexprs.tar.xz’...
-downloading ‘https://d3g5gsiof5omrk.cloudfront.net/nixos/unstable/nixos-17.09pre107928.65477dcd34/nixexprs.tar.xz’... 
-[3623/9513 KiB, 18.2 KiB/s]
-```
-This is particularly frustrating with repeated invocations. 
-
-
-### Steps to reproduce
-Repeatedly call `nixos-rebuild switch` with network conditioning which the your connection or introduces packet dropping
-
-
-
-## Technical details
-
-* System: 17.09pre105622.f0fac3b578 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.8
-* Nixpkgs version: "17.09pre107928.65477dcd34"
-* Sandboxing enabled: build-use-sandbox = false
+I've lost quite a lot of time being deceived by that manual inaccuracy
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26149
+GitHub: https://github.com/NixOS/nixpkgs/pull/26150
+base-commit: 233716f7c9a5637f5cebe5ac5c5c1f0b202630a0
