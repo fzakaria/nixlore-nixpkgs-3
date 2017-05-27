@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
-Date: Sat, 27 May 2017 18:38:42 +0000
-Message-ID: <26130.rc118826470@nixpkgs.nixlore.dev>
-In-Reply-To: <26130.rc118781695@nixpkgs.nixlore.dev>
-References: <26130@nixpkgs.nixlore.dev> <26130.rc118781695@nixpkgs.nixlore.dev>
+Date: Sat, 27 May 2017 18:39:02 +0000
+Message-ID: <26130.rc118826479@nixpkgs.nixlore.dev>
+In-Reply-To: <26130.rc118782826@nixpkgs.nixlore.dev>
+References: <26130@nixpkgs.nixlore.dev> <26130.rc118782826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#discussion_r118826470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#discussion_r118826479
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
 > @@ -0,0 +1,196 @@
 > [...]
-> +          default = "";
+> +          default = "false";
 > +          description = ''
-> +            The name of the key file for the ssl certificate.
+> +             The minimum supported version of TLS. Accepted values are "tls10", "tls11" or "tls12".
 > +          '';
 > +        };
 > +
-> +        tls_disable = mkOption {
+> +        tls_require_and_verify_client_cert = mkOption {
 > +          type = types.str;
 
 Done
