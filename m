@@ -1,45 +1,54 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "elasticdog" <elasticdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdenlive: build broken
-Date: Sat, 27 May 2017 16:00:45 +0000
-Message-ID: <26160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.pywinrm: 0.1.1 -> 0.2.2
+Date: Sat, 27 May 2017 16:43:12 +0000
+Message-ID: <26161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26160
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26161
+X-GitHub-Login: elasticdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Kdenlive build fails because CMake can't find QtConcurrent.
+Bump version to latest upstream release and remove the already broken/optional Kerberos support.
 
-Error:
-```
-CMake Error at /build/__nix_qt5__/lib/cmake/Qt5Core/Qt5CoreMacros.cmake:330 (message):
-  Can not use "Concurrent" module which has not yet been found.
-Call Stack (most recent call first):
-  renderer/CMakeLists.txt:12 (qt5_use_modules)
-```
+###### Things done
 
-It appears to have been broken by some changes made to qtbase but I am not familiar enough with it to know what specifically.
-
-Changes between success and first failure: https://hydra.nixos.org/api/scmdiff?type=git&branch=&rev2=f099f55e5b9e9bb39db7662b6f1b09000b05d369&rev1=fa5196e47e3a72553155f684c8e66a97d91e6dff&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git
-
-Latest Hydra failure: https://hydra.nixos.org/build/53342055
-
-cc @ttuegel 
-
-### Steps to reproduce
-
-Attempt to install Kdenlive
-
-## Technical details
-
-* System: NixOS: 17.09pre107928.65477dcd34 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.9
-* Nixpkgs version: "17.09pre107928.65477dcd34"
-* Sandboxing enabled: build-use-sandbox = true
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26160
+
+The latest version of *pywinrm* has a new dependency on *requests_ntlm* which requires the lower-level *ntlm-auth*. I've removed the optional *kerberos* dependency, as it was already broken, now requires additional dependencies to function, and I couldn't figure out a clean way of manipulating the `LD_LIBRARY_PATH` (or patch things with the absolute path) to fix the original error:
+
+> error: libgssapi_krb5.so: cannot open shared object file: No such file or directory
+
+The other changed dependencies were just making things accurate with the upstream requirements. Here's the `pipdeptree` output, if you're curious:
+
+```
+pywinrm==0.2.2
+  - requests [required: >=2.9.1, installed: 2.14.2]
+  - requests-ntlm [required: >=0.3.0, installed: 1.0.0]
+    - ntlm-auth [required: >=1.0.2, installed: 1.0.3]
+      - six [required: Any, installed: 1.10.0]
+    - requests [required: >=2.0.0, installed: 2.14.2]
+  - six [required: Any, installed: 1.10.0]
+  - xmltodict [required: Any, installed: 0.11.0]
+```
+
+The tests I disabled require a local IIS server and network access.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26161
+base-commit: 132b503aacb7dcc181d12804dee110f68f9f3730
