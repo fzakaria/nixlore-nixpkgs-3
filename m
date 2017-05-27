@@ -1,28 +1,31 @@
-From: "jarry9" <jarry9@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some new app requests
-Date: Sat, 27 May 2017 10:46:55 +0000
-Message-ID: <26148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5ct: 0.30 -> 0.32
+Date: Sat, 27 May 2017 10:48:15 +0000
+Message-ID: <26120.rc118818596@nixpkgs.nixlore.dev>
+In-Reply-To: <26120.rc118811500@nixpkgs.nixlore.dev>
+References: <26120@nixpkgs.nixlore.dev> <26120.rc118811500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26148
-X-GitHub-Login: jarry9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26120#discussion_r118818596
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+> diff --git a/pkgs/tools/misc/qt5ct/default.nix b/pkgs/tools/misc/qt5ct/default.nix
+> @@ -1,24 +1,17 @@
+> [...]
+>  
+> -  preConfigure = ''
+> -    qmakeFlags="$qmakeFlags PLUGINDIR=$out/lib/qt5/plugins"
+> -  '';
+> -
+> -  preFixup = ''
+> -    wrapQtProgram $out/bin/qt5ct
+> -  '';
 
-I would request some packges for nix (I could not found anywhere else to write). 
+I removed those lines after verifying that the application works without them.
 
-All below apps are open source and free. And all of them have both installers and both standalone packages for linux.
+But I am going to restore those lines. Some files are not installed without the plugin dir setup.
 
-DOCFETCHER: Text scanner on media files (text, doc, docx, pdf...)
-FIREFOX DEVELOPER EDITION: This official edition has many features for web developers
-PEAZIP: The most powerfull full featured archive manager for linux
-SOAPUI: SOAP Serivce test app for developers
-ONBOARD: virtual screen keyboard
-
-Thank you
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26148
+Sorry for the inconvenience.
