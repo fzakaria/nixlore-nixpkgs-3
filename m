@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
-Date: Sat, 27 May 2017 18:39:02 +0000
-Message-ID: <26130.rc118826479@nixpkgs.nixlore.dev>
-In-Reply-To: <26130.rc118782826@nixpkgs.nixlore.dev>
-References: <26130@nixpkgs.nixlore.dev> <26130.rc118782826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lynx: Fix SSL, widec support
+Date: Sat, 27 May 2017 19:12:52 +0000
+Message-ID: <26134.rc118827203@nixpkgs.nixlore.dev>
+In-Reply-To: <26134.rc118812277@nixpkgs.nixlore.dev>
+References: <26134@nixpkgs.nixlore.dev> <26134.rc118812277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#discussion_r118826479
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26134#discussion_r118827203
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/vault.nix b/nixos/modules/services/security/vault.nix
-> @@ -0,0 +1,196 @@
+> diff --git a/pkgs/applications/networking/browsers/lynx/default.nix b/pkgs/applications/networking/browsers/lynx/default.nix
+> @@ -13,10 +13,9 @@ stdenv.mkDerivation rec {
 > [...]
-> +          default = "false";
-> +          description = ''
-> +             The minimum supported version of TLS. Accepted values are "tls10", "tls11" or "tls12".
-> +          '';
-> +        };
-> +
-> +        tls_require_and_verify_client_cert = mkOption {
-> +          type = types.str;
+>    };
+>  
+> -  configureFlags = []
+> -    ++ stdenv.lib.optionals sslSupport [ "--with-ssl=${openssl.dev}" ];
+> +  configureFlags = stdenv.lib.optionals sslSupport [ "--with-ssl" ];
+>  
+> -  buildInputs = [ ncurses gzip ];
+> +  buildInputs = [ ncurses gzip ] ++ stdenv.lib.optionals sslSupport [ openssl.dev pkgconfig ];
 
-Done
+Eep, of course. Will fix thanks!
