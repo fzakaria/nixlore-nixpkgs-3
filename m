@@ -1,31 +1,15 @@
-From: "Luke Adams" <luke.adams@belljar.io>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] UHD: Darwin build
-Date: Sat, 27 May 2017 02:55:58 +0000
-Message-ID: <26144.patch.ae9478de0bd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnuradio: [3.7.10.1->3.7.11] [Enable Darwin support]
+Date: Sat, 27 May 2017 02:55:59 +0000
+Message-ID: <26144.c304422433@nixpkgs.nixlore.dev>
 In-Reply-To: <26144@nixpkgs.nixlore.dev>
 References: <26144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26144/commits/ae9478de0bd880fb5dc73e8acf241ada03f1e2b9
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26144#issuecomment-304422433
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/uhd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/uhd/default.nix b/pkgs/development/tools/misc/uhd/default.nix
-index 8857e1d1e910..6497bb869011 100644
---- a/pkgs/development/tools/misc/uhd/default.nix
-+++ b/pkgs/development/tools/misc/uhd/default.nix
-@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = http://ettus-apps.sourcerepo.com/redmine/ettus/projects/uhd/wiki;
-     license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    platforms = platforms.linux ++ platforms.darwin;
-     maintainers = with maintainers; [ bjornfor fpletz ];
-   };
- }
+@lukeadams, thanks for your PR! By analyzing the history of the files in this pull request, we identified @bjornfor, @wkennington and @FRidh to be potential reviewers.
