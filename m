@@ -1,75 +1,191 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] aliases: don't distribute on Hydra
-Date: Sat, 27 May 2017 11:17:30 +0000
-Message-ID: <26152.patch.2d0a7c4eeecd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] wine: reorganize packages
+Date: Sat, 27 May 2017 11:17:31 +0000
+Message-ID: <26152.patch.e7530e6a5a1d@nixpkgs.nixlore.dev>
 In-Reply-To: <26152@nixpkgs.nixlore.dev>
 References: <26152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26152/commits/2d0a7c4eeecd22f26eb37f6077a0397c32250375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26152/commits/e7530e6a5a1d8858e48f1a2c7ea90a5b6aba9478
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/meta.nix               |  5 +++++
- pkgs/top-level/aliases.nix | 17 ++++++++++++-----
- 2 files changed, 17 insertions(+), 5 deletions(-)
+Move most of wine configurations to winePackages which is not built on Hydra.
+Leave two top-level packages:
 
-diff --git a/lib/meta.nix b/lib/meta.nix
-index ae652e579c39..8f77bbe01484 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -17,6 +17,11 @@ rec {
-     drv // { meta = (drv.meta or {}) // newAttrs; };
+wine: stable release with an "office" configuration;
+wineStaging: staging release with a "full" configuration.
+---
+ pkgs/applications/audio/airwave/default.nix |  5 +-
+ pkgs/misc/emulators/wine/base.nix           | 10 ++-
+ pkgs/top-level/aliases.nix                  |  6 ++
+ pkgs/top-level/all-packages.nix             | 94 ++++++++++++---------
+ 4 files changed, 68 insertions(+), 47 deletions(-)
+
+diff --git a/pkgs/applications/audio/airwave/default.nix b/pkgs/applications/audio/airwave/default.nix
+index 39946fd5c7df..5a6901a94348 100644
+--- a/pkgs/applications/audio/airwave/default.nix
++++ b/pkgs/applications/audio/airwave/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, cmake, fetchFromGitHub, file, gcc_multi, libX11, makeWrapper
+-, overrideCC, qt5, requireFile, unzip, wineStable
++, overrideCC, qt5, requireFile, unzip, wine
+ }:
  
+ let
+@@ -26,7 +26,8 @@ let
+     installPhase = "cp -r . $out";
+   };
  
-+  /* Disable Hydra builds of given derivation.
-+  */
-+  dontDistribute = drv: addMetaAttrs { hydraPlatforms = []; } drv;
-+
-+
-   /* Change the symbolic name of a package for presentation purposes
-      (i.e., so that nix-env users can tell them apart).
-   */
+-  wine-wow64 = wineStable.override {
++  wine-wow64 = wine.override {
++    wineRelease = "stable";
+     wineBuild = "wineWow";
+   };
+ 
+diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+index 80070dec2d91..92815ffaa0af 100644
+--- a/pkgs/misc/emulators/wine/base.nix
++++ b/pkgs/misc/emulators/wine/base.nix
+@@ -91,9 +91,13 @@ stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
+           ((map (links "share/wine/gecko") geckos)
+         ++ (map (links "share/wine/mono")  monos))}
+   '' + lib.optionalString supportFlags.gstreamerSupport ''
+-    wrapProgram "$out/bin/wine" \
+-      --argv0 "" \
+-      --prefix GST_PLUGIN_SYSTEM_PATH_1_0 ":" "$GST_PLUGIN_SYSTEM_PATH_1_0"
++    for i in wine wine64; do
++      if [ -e "$out/bin/$i" ]; then
++        wrapProgram "$out/bin/$i" \
++          --argv0 "" \
++          --prefix GST_PLUGIN_SYSTEM_PATH_1_0 ":" "$GST_PLUGIN_SYSTEM_PATH_1_0"
++      fi
++    done
+   '';
+   
+   enableParallelBuilding = true;
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7fb271682d0f..a14732fb8599 100644
+index a14732fb8599..c47e3fe325bf 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -5,18 +5,25 @@ with self;
- let
-   # Removing recurseForDerivation prevents derivations of aliased attribute
-   # set to appear while listing all the packages available.
--  removeRecurseForDerivations = _n: alias: with lib;
-+  removeRecurseForDerivations = alias: with lib;
-     if alias.recurseForDerivations or false then
-       removeAttrs alias ["recurseForDerivations"]
-     else alias;
+@@ -148,6 +148,12 @@ mapAliases (rec {
+   xlibs = xorg; # added 2015-09
+   youtubeDL = youtube-dl;  # added 2014-10-26
  
--  doNotDisplayTwice = aliases:
--    lib.mapAttrs removeRecurseForDerivations aliases;
-+  # Disabling distribution prevents top-level aliases for non-recursed package
-+  # sets from building on Hydra.
-+  removeDistribute = alias: with lib;
-+    if isDerivation alias then
-+      dontDistribute alias
-+    else alias;
++  # added 2017-05-27
++  wineMinimal = winePackages.minimal;
++  wineFull = winePackages.full;
++  wineStable = winePackages.stable;
++  wineUnstable = winePackages.unstable;
 +
-+  mapAliases = aliases:
-+    lib.mapAttrs (n: alias: removeDistribute (removeRecurseForDerivations alias)) aliases;
- in
+   inherit (ocaml-ng) # added 2016-09-14
+     ocamlPackages_3_10_0 ocamlPackages_3_11_2 ocamlPackages_3_12_1
+     ocamlPackages_4_00_1 ocamlPackages_4_01_0 ocamlPackages_4_02
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2fabc84c569d..a579ea3f5877 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18640,49 +18640,59 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
  
-   ### Deprecated aliases - for backward compatibility
+-  wineMinimal = callPackage ../misc/emulators/wine {
+-    wineRelease = config.wine.release or "stable";
+-    wineBuild = config.wine.build or "wine32";
+-  };
+-  wine = lowPrio (self.wineMinimal.override {
+-    pngSupport = true;
+-    jpegSupport = true;
+-    tiffSupport = true;
+-    gettextSupport = true;
+-    fontconfigSupport = true;
+-    alsaSupport = true;
+-    openglSupport = true;
+-    tlsSupport = true;
+-    cupsSupport = true;
+-    colorManagementSupport = true;
+-    dbusSupport = true;
+-    mpg123Support = true;
+-    openalSupport = true;
+-    cairoSupport = true;
+-    cursesSupport = true;
+-    pulseaudioSupport = config.pulseaudio or stdenv.isLinux;
+-    xineramaSupport = true;
+-    xmlSupport = true;
+-  });
+-  wineFull = lowPrio (self.wine.override {
+-    gtkSupport = true;
+-    gstreamerSupport = true;
+-    openclSupport = true;
+-    odbcSupport = true;
+-    netapiSupport = true;
+-    vaSupport = true;
+-    pcapSupport = true;
+-    v4lSupport = true;
+-    saneSupport = true;
+-    gsmSupport = true;
+-    gphoto2Support = true;
+-    ldapSupport = true;
+-    pulseaudioSupport = true;
+-    udevSupport = true;
++  winePackages = rec {
++    minimal = callPackage ../misc/emulators/wine {
++      wineRelease = config.wine.release or "stable";
++      wineBuild = config.wine.build or "wine32";
++    };
++
++    base = minimal.override {
++      pngSupport = true;
++      jpegSupport = true;
++      tiffSupport = true;
++      gettextSupport = true;
++      fontconfigSupport = true;
++      alsaSupport = true;
++      openglSupport = true;
++      tlsSupport = true;
++      cupsSupport = true;
++      dbusSupport = true;
++      cairoSupport = true;
++      cursesSupport = true;
++      saneSupport = true;
++      pulseaudioSupport = config.pulseaudio or stdenv.isLinux;
++      udevSupport = true;
++      xineramaSupport = true;
++      xmlSupport = true;
++    };
++
++    full = base.override {
++      gtkSupport = true;
++      gstreamerSupport = true;
++      colorManagementSupport = true;
++      mpg123Support = true;
++      openalSupport = true;
++      openclSupport = true;
++      odbcSupport = true;
++      netapiSupport = true;
++      vaSupport = true;
++      pcapSupport = true;
++      v4lSupport = true;
++      gsmSupport = true;
++      gphoto2Support = true;
++      ldapSupport = true;
++    };
++
++    stable = base.override { wineRelease = "stable"; };
++    unstable = base.override { wineRelease = "unstable"; };
++    staging = base.override { wineRelease = "staging"; };
++  };
++
++  wine = winePackages.base;
++
++  wineStaging = lowPrio (winePackages.full.override {
++    wineRelease = "staging";
+   });
+-  wineStable = self.wine.override { wineRelease = "stable"; };
+-  wineUnstable = lowPrio (self.wine.override { wineRelease = "unstable"; });
+-  wineStaging = lowPrio (self.wine.override { wineRelease = "staging"; });
  
--doNotDisplayTwice rec {
-+mapAliases (rec {
-   accounts-qt = libsForQt5.accounts-qt;  # added 2015-12-19
-   adobeReader = adobe-reader;
-   aircrackng = aircrack-ng; # added 2016-01-14
-@@ -156,4 +163,4 @@ doNotDisplayTwice rec {
-   ocaml_4_02   = ocamlPackages_4_02.ocaml;
-   ocaml_4_03   = ocamlPackages_4_03.ocaml;
-   ocaml        = ocamlPackages.ocaml;
--})
-+}))
+   winetricks = callPackage ../misc/emulators/wine/winetricks.nix {
+     inherit (gnome2) zenity;
