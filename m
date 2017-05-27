@@ -1,15 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb: fix on Darwin
-Date: Sat, 27 May 2017 01:52:05 +0000
-Message-ID: <26112.c304418869@nixpkgs.nixlore.dev>
-In-Reply-To: <26112@nixpkgs.nixlore.dev>
-References: <26112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5ct: 0.30 -> 0.32
+Date: Sat, 27 May 2017 02:37:49 +0000
+Message-ID: <26120.rc118811500@nixpkgs.nixlore.dev>
+In-Reply-To: <26120.patch.27aaea0cd265@nixpkgs.nixlore.dev>
+References: <26120@nixpkgs.nixlore.dev> <26120.patch.27aaea0cd265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26112#issuecomment-304418869
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26120#discussion_r118811500
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtzWill Seems to work fine! I've rebased on your PR so make sure to wait until it merges before you merge this PR.
+> diff --git a/pkgs/tools/misc/qt5ct/default.nix b/pkgs/tools/misc/qt5ct/default.nix
+> @@ -1,24 +1,17 @@
+> [...]
+>  
+> -  preConfigure = ''
+> -    qmakeFlags="$qmakeFlags PLUGINDIR=$out/lib/qt5/plugins"
+> -  '';
+> -
+> -  preFixup = ''
+> -    wrapQtProgram $out/bin/qt5ct
+> -  '';
+
+Why were these removed?
