@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nitrokey-app: 0.6.3 -> 1.1
-Date: Sat, 27 May 2017 00:43:23 +0000
-Message-ID: <25565.merged.1495845803@nixpkgs.nixlore.dev>
-In-Reply-To: <25565@nixpkgs.nixlore.dev>
-References: <25565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Python: update script for packages
+Date: Sat, 27 May 2017 06:37:26 +0000
+Message-ID: <25583.c304432263@nixpkgs.nixlore.dev>
+In-Reply-To: <25583@nixpkgs.nixlore.dev>
+References: <25583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25565
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25583#issuecomment-304432263
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8ab0501865afc2b2a49ccf18bc107b85b4357540.
+Thanks for the feedback. I've addressed most of the comments. Now it uses a lot of exception catching, not very pretty. I'm merging this because its already a time-saver the way it is now.
