@@ -1,15 +1,43 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbstripout: wrap the executable
-Date: Sat, 27 May 2017 11:12:28 +0000
-Message-ID: <26151.c304445561@nixpkgs.nixlore.dev>
-In-Reply-To: <26151@nixpkgs.nixlore.dev>
-References: <26151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wine: reorganize packages
+Date: Sat, 27 May 2017 11:17:29 +0000
+Message-ID: <26152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26151#issuecomment-304445561
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26152
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/26146 for the general issue report.
+Move most of wine configurations to `winePackages` which are not built on Hydra.
+Leave two top-level packages:
+
+wine: stable release with an "office" configuration;
+wineStaging: staging release with a "full" configuration.
+
+###### Motivation for this change
+
+Fixes #26041.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+`wine` still building on my machine; `wineStaging` works.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26152
+base-commit: 0dc54737306051cf8649394b96f5e9513616fa8b
