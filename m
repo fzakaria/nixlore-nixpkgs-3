@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azure-image: switch to use the common make-disk-image.nix
-Date: Fri, 26 May 2017 19:49:39 +0000
-Message-ID: <25197.c304373412@nixpkgs.nixlore.dev>
-In-Reply-To: <25197@nixpkgs.nixlore.dev>
-References: <25197@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Declarative_systemd-nspawn_container_service_(Debian)_fails?= =?utf-8?q?_to_build_with_error:_attribute_=E2=80=98instances=E2=80=99_mis?= =?utf-8?q?sing?=
+Date: Sat, 27 May 2017 07:29:03 +0000
+Message-ID: <25097.closed.1495870143@nixpkgs.nixlore.dev>
+In-Reply-To: <25097@nixpkgs.nixlore.dev>
+References: <25097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25197#issuecomment-304373412
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25097
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fadenb sorry about that! I can't test it easily but if you can provide some sort of measurement I'd be very curious about it. Are you generating images from physical hardware or on Azure itself?
+Closed.
