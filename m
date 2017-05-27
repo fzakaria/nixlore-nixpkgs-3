@@ -1,23 +1,37 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb-4: Patch to fix libedit usage on Linux
-Date: Sat, 27 May 2017 09:13:24 +0000
-Message-ID: <26099.rc118817241@nixpkgs.nixlore.dev>
-In-Reply-To: <26099.patch.5e659e94a606@nixpkgs.nixlore.dev>
-References: <26099@nixpkgs.nixlore.dev> <26099.patch.5e659e94a606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] dkimproxy: init at 1.4.1
+Date: Sat, 27 May 2017 09:17:32 +0000
+Message-ID: <26147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26099#discussion_r118817241
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26147
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/4/lldb.nix b/pkgs/development/compilers/llvm/4/lldb.nix
-> @@ -27,6 +27,8 @@ stdenv.mkDerivation {
->        cmake/modules/LLDBStandalone.cmake
->      sed -i 's,"$.LLVM_LIBRARY_DIR.",${llvm}/lib ${clang-unwrapped}/lib,' \
->        cmake/modules/LLDBStandalone.cmake
-> +
-> +    patch -p1 -i ${./lldb-libedit.patch}
+###### Motivation for this change
 
-why didn't you use [`patches`](http://nixos.org/nixpkgs/manual/#ssec-patch-phase)?
+OpenSMTPD not supporting OpenDKIM but only dkimproxy (for the time being), dkimproxy may prove useful.
+
+Note: I have just tested the executable appears to build at the moment, not yet that it works, not having yet a fully functional OpenSMTPD setup. The package builds on NixOS with sandboxing, and all executables appear to run without obvious errors. I'll come back after having finished setting up an OpenSMTPD using it if that's required for merging.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26147
+base-commit: 190111518bb0cfe67e27c142e8ca1125049846e8
