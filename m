@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild does not cache the expressions tarball, making nixos hard to use on without internet or on slow/intermittent connections
-Date: Sat, 27 May 2017 11:11:29 +0000
-Message-ID: <26149.c304445524@nixpkgs.nixlore.dev>
-In-Reply-To: <26149@nixpkgs.nixlore.dev>
-References: <26149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] user-local config.nix path fixed in docs
+Date: Sat, 27 May 2017 11:11:35 +0000
+Message-ID: <26150.merged.1495883495@nixpkgs.nixlore.dev>
+In-Reply-To: <26150@nixpkgs.nixlore.dev>
+References: <26150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26149#issuecomment-304445524
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26150
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can run `nix-channel --update` to redownload the tarball, then `nixos-rebuild switch` will use the newer version even if invoked without `--upgrade`. See [the relevant manual section](https://nixos.org/nixos/manual/index.html#sec-upgrading).
+Merged into master as 4735185fc515d918ef7f14a29acee1f784000978.
