@@ -1,25 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Darwin: gdb job was killed after log exceeded 64 MB
-Date: Sat, 27 May 2017 05:57:25 +0000
-Message-ID: <26145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudmonkey: init at 5.3.3 with related dependency argcomplete: init at 1.8.2
+Date: Sat, 27 May 2017 06:33:19 +0000
+Message-ID: <26124.rc118814922@nixpkgs.nixlore.dev>
+In-Reply-To: <26124.rc118786156@nixpkgs.nixlore.dev>
+References: <26124@nixpkgs.nixlore.dev> <26124.rc118786156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26145
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26124#discussion_r118814922
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/pkgs/tools/virtualization/cloudmonkey/default.nix b/pkgs/tools/virtualization/cloudmonkey/default.nix
+> @@ -0,0 +1,25 @@
+> +{ python2Packages, lib }:
 
-gdb on Darwin likes to output a lot it seems.
-
-```
-building of ‘/nix/store/q006jca5vxb07d9jkai6waaxsp77nf84-gdb-7.12.1’ killed after writing more than 67108864 bytes of log output
-```
-http://hydra.nixos.org/build/53302813
-
-Nixpkgs master at 00672dec8a1367a1d559660aa7a125b31f3f6562
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26145
+Yep, I'm also not able to find any tests;)
