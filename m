@@ -1,15 +1,33 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pick: 1.4.0 -> 1.6.1
-Date: Sun, 28 May 2017 18:24:06 +0000
-Message-ID: <26183.merged.1495995846@nixpkgs.nixlore.dev>
-In-Reply-To: <26183@nixpkgs.nixlore.dev>
-References: <26183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] locate: fix creation of parent dir of database
+Date: Sun, 28 May 2017 18:24:51 +0000
+Message-ID: <26191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26183
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26191
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e507cfdfe7de8aa2a3b568e0e7dc6e0a6653a22.
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/26052
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26191
+base-commit: 8e507cfdfe7de8aa2a3b568e0e7dc6e0a6653a22
