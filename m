@@ -1,77 +1,49 @@
 From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cmdliner: 0.9.8 -> 1.0.0
-Date: Sun, 28 May 2017 20:44:12 +0000
-Message-ID: <26195.patch.56a4aaf4dfec@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocp-indent: 1.5.2 -> 1.6.0
+Date: Sun, 28 May 2017 20:44:13 +0000
+Message-ID: <26195.patch.97b3def8cf2c@nixpkgs.nixlore.dev>
 In-Reply-To: <26195@nixpkgs.nixlore.dev>
 References: <26195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26195/commits/56a4aaf4dfec8c189eca907f2815d29b77dcc6d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26195/commits/97b3def8cf2caf0d35edfae2b7f157541ea346f2
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cmdliner/default.nix        | 27 ++++++++++---------
- 1 file changed, 15 insertions(+), 12 deletions(-)
+ pkgs/development/tools/ocaml/ocp-indent/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cmdliner/default.nix b/pkgs/development/ocaml-modules/cmdliner/default.nix
-index 8be36a2a408f..9448610a3784 100644
---- a/pkgs/development/ocaml-modules/cmdliner/default.nix
-+++ b/pkgs/development/ocaml-modules/cmdliner/default.nix
-@@ -1,31 +1,34 @@
--{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam }:
-+{ stdenv, fetchurl, ocaml, findlib, ocamlbuild, opam, topkg, result }:
+diff --git a/pkgs/development/tools/ocaml/ocp-indent/default.nix b/pkgs/development/tools/ocaml/ocp-indent/default.nix
+index d146dd5e9731..500002bed444 100644
+--- a/pkgs/development/tools/ocaml/ocp-indent/default.nix
++++ b/pkgs/development/tools/ocaml/ocp-indent/default.nix
+@@ -3,18 +3,21 @@
+ let inherit (stdenv.lib) getVersion versionAtLeast; in
  
- let
-   pname = "cmdliner";
- in
+ assert versionAtLeast (getVersion ocaml) "3.12.1";
++assert versionAtLeast (getVersion cmdliner) "1.0.0";
+ assert versionAtLeast (getVersion ocpBuild) "1.99.6-beta";
  
--assert stdenv.lib.versionAtLeast ocaml.version "3.12";
-+assert stdenv.lib.versionAtLeast ocaml.version "4.01.0";
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--
-   name = "ocaml-${pname}-${version}";
--  version = "0.9.8";
-+  version = "1.0.0";
+-  name = "ocp-indent-1.5.2";
++  name = "ocp-indent-${version}";
++  version = "1.6.0";
  
-   src = fetchurl {
-     url = "http://erratique.ch/software/${pname}/releases/${pname}-${version}.tbz";
--    sha256 = "0hdxlkgiwjml9dpaa80282a8350if7mc1m6yz2mrd7gci3fszykx";
-+    sha256 = "1ryn7qis0izg0wcal8zdlikzzl689l75y6f4zc6blrm93y5agy9x";
+   src = fetchzip {
+-    url = "https://github.com/OCamlPro/ocp-indent/archive/1.5.2.tar.gz";
+-    sha256 = "0ynv2yhm7akpvqp72pdabhddwr352s1k85q8m1khsvspgg1mkiqz";
++    url = "https://github.com/OCamlPro/ocp-indent/archive/${version}.tar.gz";
++    sha256 = "1h9y597s3ag8w1z32zzv4dfk3ppq557s55bnlfw5a5wqwvia911f";
    };
  
-   unpackCmd = "tar xjf $src";
--  buildInputs = [ ocaml findlib ocamlbuild opam ];
-+
-+  nativeBuildInputs = [ ocamlbuild opam topkg ];
-+  buildInputs = [ ocaml findlib ];
-+  propagatedBuildInputs = [ result ];
+-  buildInputs = [ ocaml findlib ocpBuild opam cmdliner ];
++  nativeBuildInputs = [ ocpBuild opam ];
++  buildInputs = [ ocaml findlib cmdliner ];
  
    createFindlibDestdir = true;
  
--  configurePhase = "ocaml pkg/git.ml";
--  buildPhase     = "ocaml pkg/build.ml native=true native-dynlink=true";
--  installPhase   = ''
--    opam-installer --script --prefix=$out ${pname}.install > install.sh
--    sh install.sh
-+  buildPhase = ''
-+    ocaml -I ${findlib}/lib/ocaml/${ocaml.version}/site-lib pkg/pkg.ml build
-+  '';
-+
-+  installPhase = ''
-+    opam-installer --script --prefix=$out | sh
-     ln -s $out/lib/${pname} $out/lib/ocaml/${ocaml.version}/site-lib/
-   '';
- 
-@@ -33,7 +36,7 @@ stdenv.mkDerivation rec {
-     homepage = http://erratique.ch/software/cmdliner;
-     description = "An OCaml module for the declarative definition of command line interfaces";
-     license = licenses.bsd3;
--    maintainers = [ maintainers.vbgl ];
-     platforms = ocaml.meta.platforms or [];
-+    maintainers = [ maintainers.vbgl ];
-   };
- }
