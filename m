@@ -1,55 +1,42 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb-4: Patch to fix libedit usage on Linux
-Date: Sat, 27 May 2017 21:43:38 +0000
-Message-ID: <26099.c304478209@nixpkgs.nixlore.dev>
-In-Reply-To: <26099@nixpkgs.nixlore.dev>
-References: <26099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python: django-compat & django-hijack tests (also bump django-hijack)
+Date: Sun, 28 May 2017 00:34:58 +0000
+Message-ID: <26166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26099#issuecomment-304478209
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26166
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both patches seem to fix usage of libedit, arrow keys/tab-completion are working (as compared to current lldb).
+###### Motivation for this change
+Ah - seems we were both tinkering with this one at the same time.
 
-Unfortunately I'm not sure which patch is appropriate, neither seem to handle input containing utf8.
+Both `django-compat` and `django-hijack`'s (same author) tests are run using a custom `runtests.py` script, which isn't included in the sdist packages on pypi. So I fixed the two packages by pulling the source from github tags instead and included a custom `checkPhase`.
 
-Dummy little program with some unicode symbols for testing with:
-```c++
-class ooɟ {
-public:
-__attribute__((noinline))
-  void こんにちは() {}
-};
+While I was at it I also bumped `django-hijack` to the latest version and split it into a separate file.
 
-__attribute__((noinline))
-void test() {
-  ooɟ f;
-  f.こんにちは();
-}
-int main() {
-  test();
-}
-```
+I'm not totally sure as to the origin of `django-hijack`'s django 1.9 requirement, but, well, the tests sure as hell pass with django 1.11.1. So I'm assuming it's safe to disregard that problem as ancient history...? 
 
-Tested using my patch (basically same as voidlinux's patch[1]), upstream's patch, both....cross two libedit versions-- our current libedit and [newest version that enables unicode by default](https://github.com/dtzWill/nixpkgs/commit/90d7f688e7d4347dcd57c0a2f1660b985a027775)....
+Added self as maintainer as I think I (or one of my old colleagues) added these packages in the first place.
 
-* All configurations resolve the arrow-keys/tab-completion/etc problems
-* Setting WCHAR=1 (our/void patch): unicode strings pasted as input display as escaped strings.
-* Upstream patch: unicode strings pasted as input have non-ascii characters stripped/dropped AFAICT
-* Both patches: behavior matches WCHAR=1 AFAICT.
+###### Things done
 
-Changing libedit version does not seem to have any impact on tested behavior.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-[1] void's issue on this: https://github.com/voidlinux/void-packages/issues/6073
+---
 
-------------------------------------
-
-I vote we use the patch I originally proposed and ignore upstream's patch for now:
-
-* Without libedit (current situation), arrow keys, history, tab-completion .. all of these features don't work.  These seem pretty important!
-* The upstream patch causes unicode characters to silently disappear which seems worse IMO; I'd rather see escaped characters that scream "I'm not being handled properly".
-* libedit features seem significantly more input than attempting to accommodate usage of commands containing unicode.
-  * In all configurations I can't seem to get lldb to tab-complete non-ascii symbols or to set breakpoints on them, so this experience might be broken regardless.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26166
+base-commit: d0f2361bc1ffdff631fc7ebb9c2ec1b08b135898
