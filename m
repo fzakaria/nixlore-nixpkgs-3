@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plasma 5.8 Task Manager broken
-Date: Sun, 28 May 2017 13:33:50 +0000
-Message-ID: <26080.closed.1495978430@nixpkgs.nixlore.dev>
-In-Reply-To: <26080@nixpkgs.nixlore.dev>
-References: <26080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python: django-compat & django-hijack tests (also bump django-hijack)
+Date: Sun, 28 May 2017 13:44:41 +0000
+Message-ID: <26166.c304516216@nixpkgs.nixlore.dev>
+In-Reply-To: <26166@nixpkgs.nixlore.dev>
+References: <26166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26080
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26166#issuecomment-304516216
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ok should be good to go - knock yourself out.
