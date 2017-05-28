@@ -1,27 +1,42 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Manual networking on NixOS install
-Date: Sun, 28 May 2017 15:52:54 +0000
-Message-ID: <26186@nixpkgs.nixlore.dev>
+Subject: Conflicting definitions are checked even when their use is wrapped in `mkIf false`
+Date: Sun, 28 May 2017 15:59:56 +0000
+Message-ID: <26187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26186
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26187
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to install NixOS on a virtual machine that is housed on a XenServer.
-This means I boot the VM from the NixOS install disk, just like a normal hardware install, but before networking will work I have to manually bridge the network.
+## Issue description
 
-On Debian, I would simply edit the /etc/network/interfaces and /etc/resolv.conf files then restart the networking and I would be in business.
+I defined a two NixOS module, say `my-consul1.nix` and `my-consul2.nix`, each of which declares `services.consul = { enable = True }`.
 
-But on NixOS, I have no internet connection to start with.  I do not know where to find these usual files in order to manual connect the network.  If I add them to the configuration file for the installer I've booted into it cannot complete the rebuild as it wants an internet connection to do a nixos-rebuild with my manual network settings.
+Then, if I do
 
-Any ideas?
+```
+    services.my-consul1 = mkIf true {
+      enable = true;
+    };
+    services.my-consul2 = mkIf false {
+      enable = true;
+    };
+```
 
-My initial settings for Debian came from the server providers tutorial here:  http://docs.ovh.ca/en/guides-network-bridging.html
+it complains:
 
-What I'm trying to achieve is the same thing that is achieved in the link above but for NixOS.
+```
+error: The option `services.consul.enable' has conflicting definitions, in `my-consul1.nix' and `my-consul1.nix'.
+```
+
+Why is that? Shouldn't my use of `mkIf true` and `mkIf false` make sure that these two don't conflict?
+
+
+## Technical details
+
+* Nixpkgs version: f93654c492526f4d527fa285ac9646fb29e3c251
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26186
+GitHub: https://github.com/NixOS/nixpkgs/issues/26187
