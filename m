@@ -1,39 +1,34 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] New coq head
-Date: Sun, 28 May 2017 13:26:12 +0000
-Message-ID: <26180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] coq: use camlp5_strict
+Date: Sun, 28 May 2017 13:26:13 +0000
+Message-ID: <26180.patch.4783b69d83aa@nixpkgs.nixlore.dev>
+In-Reply-To: <26180@nixpkgs.nixlore.dev>
+References: <26180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26180/commits/4783b69d83aade30addf0c01c20d9704a011d697
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR contains one minor unrelated change and one important change, to the Coq derivation definition, so each commit can be reviewed independently.
-
-The main change brought by this PR is to move the definition of `coq_HEAD` in the file already used for `coq_8_5` and `coq_8_6`. This has the main advantages of: 1) reducing unnecessary duplication of code, which can btw lead to errors being fixed in one place and not the other 2) make it easier to add new pre-release snapshots in the future.
-
-The source is now fetched from GitHub, taking advantage of the versatile archive system allowing to download both commit snapshots and tagged versions in the same way, instead of being fetched from the official download page, but I feel like this shouldn't be a problem because GitHub is the main place of development of Coq anyways (and GitHub endures less down-times than INRIA's website).
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I tested all the versions of the package which can be built with this file, including the ones that are not included in all-packages.
-
+The versions of Coq available through this expression do not actually
+require camlp5_transitional. We drop this dependency to see if, in the
+future, the package camlp5_transitional can be removed from nixpkgs.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/26180
-base-commit: 66e059559a1ec431e79873a9a2d3c970fdf5cd1f
+ pkgs/applications/science/logic/coq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index fd3655ce9e92..8c0f15aa51dc 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -20,7 +20,7 @@ let
+    "8.6"	= "1pw1xvy1657l1k69wrb911iqqflzhhp8wwsjvihbgc72r3skqg3f";
+   }."${version}";
+   coq-version = builtins.substring 0 3 version;
+-  camlp5 = ocamlPackages.camlp5_transitional;
++  camlp5 = ocamlPackages.camlp5_strict;
+   ideFlags = if buildIde then "-lablgtkdir ${ocamlPackages.lablgtk}/lib/ocaml/*/site-lib/lablgtk2 -coqide opt" else "";
+   csdpPatch = if csdp != null then ''
+     substituteInPlace plugins/micromega/sos.ml --replace "; csdp" "; ${csdp}/bin/csdp"
