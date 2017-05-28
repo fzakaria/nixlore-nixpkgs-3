@@ -1,30 +1,39 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub installer: remove old kernels before copying new ones.
-Date: Sun, 28 May 2017 13:21:33 +0000
-Message-ID: <26165.c304514455@nixpkgs.nixlore.dev>
-In-Reply-To: <26165@nixpkgs.nixlore.dev>
-References: <26165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] New coq head
+Date: Sun, 28 May 2017 13:26:12 +0000
+Message-ID: <26180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26165#issuecomment-304514455
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26180
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current form of `install-grub.pl` isn't safe to power cuts anyway, since there is no `fsync()` in sight to transactionally update any of the files.
+###### Motivation for this change
 
-But regardless of that, I think you still need to do either do the  "Generation booted at $date" thing or some other flag file in `/boot` to figure out a kernel to keep from the old `grub.cfg` to solve e.g. this:
+This PR contains one minor unrelated change and one important change, to the Coq derivation definition, so each commit can be reviewed independently.
 
-1. Boot with kernelA.
-2. `nix-collect-garbage -d`
-3. Fill `/boot` with `nixos-rebuild switch`'ing with different kernels (kernelB1, kernelB2, ...)
-4. `nix-collect-garbage -d`
-5. `nixos-rebuild switch` with kernelC
+The main change brought by this PR is to move the definition of `coq_HEAD` in the file already used for `coq_8_5` and `coq_8_6`. This has the main advantages of: 1) reducing unnecessary duplication of code, which can btw lead to errors being fixed in one place and not the other 2) make it easier to add new pre-release snapshots in the future.
 
-Also there is this case to end up with only garbage-collected generations in `/boot`:
-1. Boot with configA
-2. `nix-collect-garbage -d`
-3. `nixos-rebuild switch` to configB
-4. `nixos-rebuild test` to configC
-5. `nix-collect-garbage`
+The source is now fetched from GitHub, taking advantage of the versatile archive system allowing to download both commit snapshots and tagged versions in the same way, instead of being fetched from the official download page, but I feel like this shouldn't be a problem because GitHub is the main place of development of Coq anyways (and GitHub endures less down-times than INRIA's website).
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I tested all the versions of the package which can be built with this file, including the ones that are not included in all-packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26180
+base-commit: 66e059559a1ec431e79873a9a2d3c970fdf5cd1f
