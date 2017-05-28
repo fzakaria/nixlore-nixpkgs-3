@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Tor browser can not be download
-Date: Sun, 28 May 2017 15:35:40 +0000
-Message-ID: <26184.c304522313@nixpkgs.nixlore.dev>
+Date: Sun, 28 May 2017 15:38:13 +0000
+Message-ID: <26184.c304522439@nixpkgs.nixlore.dev>
 In-Reply-To: <26184@nixpkgs.nixlore.dev>
 References: <26184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26184#issuecomment-304522313
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26184#issuecomment-304522439
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jarry9: it's perfectly safe to run `nix-prefetch-url`, even in parallel with other nix* operations.  (But the new file can only get picked up after the download has finished.)
+Btw., to get alternative download urls, see https://gettor.torproject.org/
