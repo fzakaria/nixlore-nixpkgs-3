@@ -1,25 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub installer: remove old kernels before copying new ones.
-Date: Sun, 28 May 2017 10:09:08 +0000
-Message-ID: <26165.c304504590@nixpkgs.nixlore.dev>
-In-Reply-To: <26165@nixpkgs.nixlore.dev>
-References: <26165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnuradio: [3.7.10.1->3.7.11] [Enable Darwin support]
+Date: Sun, 28 May 2017 10:14:32 +0000
+Message-ID: <26144.c304504792@nixpkgs.nixlore.dev>
+In-Reply-To: <26144@nixpkgs.nixlore.dev>
+References: <26144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26165#issuecomment-304504590
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26144#issuecomment-304504792
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, there is still a problem left however. Suppose you'd do this:
-
-1. `nixos-rebuild switch`
-2. `nix-collect-garbage -d`
-3. `nixos-rebuild switch` (at this point `grub.cfg` will be replaced and there would be no entry for `/run/booted-system`)
-4. `nix-collect-garbage -d`
-5. `nixos-rebuild switch`, cut the power when old kernels were removed
-
-On the third switch even though kernel from `/run/booted-system` would still exist there would be no GRUB entry for it., so effectively you'd end up without kernels.
-
-The only way this one can be fixed IMO is by always adding a boot entry that says "Generation booted at $date" which points to current `/run/booted-system` when `current-system` != `booted-system`.
+You should use `nix-build '<nixpkgs>' -A gnuradio` -p only makes sense for nix-shell, same for --pure but I think that's just ignored. You can also force a rebuild by adding `--check` without having to run a garbage collect first.
