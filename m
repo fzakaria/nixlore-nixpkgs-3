@@ -1,56 +1,86 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "Gabriel Gonzalez" <Gabriel439@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kati: init at 2dde61
-Date: Sun, 28 May 2017 02:43:59 +0000
-Message-ID: <26168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kati: init at 2dde61
+Date: Sun, 28 May 2017 02:44:00 +0000
+Message-ID: <26168.patch.98922ce43664@nixpkgs.nixlore.dev>
+In-Reply-To: <26168@nixpkgs.nixlore.dev>
+References: <26168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26168/commits/98922ce436643c04ad85f5e7e09b41e7ccd5bb73
 X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We're trying to write a `make2nix` utility at Awake Networks, but due to the complexity of
-Make's semantics we'd like to reuse the `kati` project to transform `Makefile`s to the simpler
-`ninja` file format which we can then more easily translate to Nix derivations
-
-The first step in this is adding `kati` to `nixpkgs`, which is what this change does
-
-NOTE: This does not build on `master` most likely due to changes introduced in 6b999f3c42607342231b6fe119fcf0f934f40fd8 which break the following chain of derivations:
-
-```
-  /nix/store/4dsy1vkny9938yqg5k5c3lg357v2dzha-python2.7-hypothesis-3.11.0.drv
-  /nix/store/qp1dwblvm3wn4xq3x59rcz9ncaphhm2b-python2.7-cryptography1.8.1.drv
-  /nix/store/dg59z5r33nrlm3622nan403zb7qj3zfn-python2.7-paramiko-2.1.1.drv
-  /nix/store/4fz077qbsw2b6xvp7csmdyhbxikpj2bm-bazaar-2.7.0.drv
-  /nix/store/c7p5sbpan0qa45n9x8gsnkqh9k32q969-go-1.8.3.drv
-  /nix/store/jqf40zx08bkbz0zrsz8vx1v6f0masiy8-govers-20150109-3b5f175.drv
-  /nix/store/m05bhn2c0bx4pwgl944a4njz58jrvkw6-kati-unstable-2017-05-23.drv
-```
-
-... but this does build on a fairly recent commit (4cbd5e4141422b835a86bb1b5e2d004a3c9a3a3e) so once the Python-related breakage is fixed this build should succeed again
-
-cc: @taktoa (who is also using this to write a `haskell2nix` utility for incremental Haskell builds
-by taking advantage of GHC's `Makefile` output)
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/kati/default.nix     | 28 +++++++++++++++++++
+ .../tools/build-managers/kati/deps.nix        | 11 ++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/tools/build-managers/kati/default.nix
+ create mode 100644 pkgs/development/tools/build-managers/kati/deps.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26168
-base-commit: d0f2361bc1ffdff631fc7ebb9c2ec1b08b135898
+diff --git a/pkgs/development/tools/build-managers/kati/default.nix b/pkgs/development/tools/build-managers/kati/default.nix
+new file mode 100644
+index 000000000000..bde4d49745eb
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/kati/default.nix
+@@ -0,0 +1,28 @@
++{ stdenv, buildGoPackage, fetchgit }:
++
++buildGoPackage rec {
++  name = "kati-unstable-${version}";
++  version = "2017-05-23";
++  rev = "2dde61e46ab789f18956ff3b7c257dd8eb97993f";
++
++  goPackagePath = "github.com/google/kati";
++
++  src = fetchgit {
++    inherit rev;
++    url = "https://github.com/google/kati.git";
++    sha256 = "1das1fvycra546lmh72cr5qpgblhbzqqy7gfywiijjgx160l75vq";
++  };
++
++  patchPhase = ''
++    rm -r testcase
++  '';
++
++  goDeps = ./deps.nix;
++
++  meta = {
++    description = "An experimental GNU make clone";
++    homepage = "https://github.com/google/kati";
++    platforms = stdenv.lib.platforms.all;
++    license = stdenv.lib.licenses.asl20;
++  };
++}
+diff --git a/pkgs/development/tools/build-managers/kati/deps.nix b/pkgs/development/tools/build-managers/kati/deps.nix
+new file mode 100644
+index 000000000000..596f763a2b25
+--- /dev/null
++++ b/pkgs/development/tools/build-managers/kati/deps.nix
+@@ -0,0 +1,11 @@
++[
++  {
++    goPackagePath = "github.com/golang/glog";
++    fetch = {
++      type = "git";
++      url = "https://github.com/golang/glog.git";
++      rev = "23def4e6c14b4da8ac2ed8007337bc5eb5007998";
++      sha256 = "0jb2834rw5sykfr937fxi8hxi2zy80sj2bdn9b3jb4b26ksqng30";
++    };
++  }
++]
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9cd3199a1d5a..3222e7d5e164 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6849,6 +6849,8 @@ with pkgs;
+ 
+   jenkins-job-builder = pythonPackages.jenkins-job-builder;
+ 
++  kati = callPackage ../development/tools/build-managers/kati { };
++
+   kconfig-frontends = callPackage ../development/tools/misc/kconfig-frontends {
+     gperf = gperf_3_0;
+   };
