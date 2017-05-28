@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvm-4/clang-4: Build and install man pages
-Date: Sat, 27 May 2017 21:35:29 +0000
-Message-ID: <25921.c304477864@nixpkgs.nixlore.dev>
-In-Reply-To: <25921@nixpkgs.nixlore.dev>
-References: <25921@nixpkgs.nixlore.dev>
+Subject: Re: What is the state of idrisPackages.*?
+Date: Sun, 28 May 2017 06:59:50 +0000
+Message-ID: <26014.c304497089@nixpkgs.nixlore.dev>
+In-Reply-To: <26014@nixpkgs.nixlore.dev>
+References: <26014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25921#issuecomment-304477864
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26014#issuecomment-304497089
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI. I added support for multiple outputs to the cc-wrapper in #26153
+@shlevy, no worries! I'm going to do some experimenting locally and I'll ping you when I push to my fork. One idea I have already is to add a `pkgName` parameter (similar to `lein-nix-build` iirc).
