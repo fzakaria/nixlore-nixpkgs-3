@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cleanup PostgreSQL for state version 17.09
-Date: Sun, 28 May 2017 18:23:51 +0000
-Message-ID: <25753.c304531426@nixpkgs.nixlore.dev>
-In-Reply-To: <25753@nixpkgs.nixlore.dev>
-References: <25753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvm-4/clang-4: Build and install man pages
+Date: Sun, 28 May 2017 18:29:15 +0000
+Message-ID: <25921.r40677439@nixpkgs.nixlore.dev>
+In-Reply-To: <25921@nixpkgs.nixlore.dev>
+References: <25921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753#issuecomment-304531426
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25921#pullrequestreview-40677439
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added some release notes to the branch. @bachp if you can rebase the branch I will merge it.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
