@@ -1,17 +1,34 @@
-From: "Gabriella439" <Gabriella439@users.noreply.github.com>
+From: "montag451" <montag451@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kati: init at 2dde61
-Date: Sun, 28 May 2017 16:16:37 +0000
-Message-ID: <26168.c304524442@nixpkgs.nixlore.dev>
-In-Reply-To: <26168@nixpkgs.nixlore.dev>
-References: <26168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-annex-remote-rclone: 0.4 -> 0.5
+Date: Sun, 28 May 2017 16:17:15 +0000
+Message-ID: <26188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26168#issuecomment-304524442
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26188
+X-GitHub-Login: montag451
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@taktoa: The `ckati` binary built by the C++ build doesn't support generating `ninja` files from `Makefile`s like the `kati` executable does.  In fact, as far as I can tell it isn't complete yet because it doesn't take any options and just serves as a very basic `make` replacement
+###### Motivation for this change
 
-@FRidh: Thanks!  That fixed it
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26188
+base-commit: 157b5bd1f0ce284bc258c5442e98f56ff65829da
