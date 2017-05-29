@@ -1,23 +1,19 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-modules/generic: add missing PATHs to GOPATH when using nix-shell
-Date: Mon, 29 May 2017 14:08:24 +0000
-Message-ID: <26176.rc118943380@nixpkgs.nixlore.dev>
-In-Reply-To: <26176.rc118851242@nixpkgs.nixlore.dev>
-References: <26176@nixpkgs.nixlore.dev> <26176.rc118851242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: fix RPATH
+Date: Mon, 29 May 2017 14:21:16 +0000
+Message-ID: <26201.c304672149@nixpkgs.nixlore.dev>
+In-Reply-To: <26201@nixpkgs.nixlore.dev>
+References: <26201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r118943380
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304672149
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -198,7 +198,7 @@ go.stdenv.mkDerivation (
->       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
->    ''
->    ) goPath) + ''
-> -    export GOPATH="$d:$GOPATH"
-> +    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+@mdorman: note that --shrink-rpath only removes rpaths where needed dependencies are not found. It does not scrub rpaths as such.
 
-@zimbatm as i said, this is only relevant for `nix-shell` as it is used with `shellHook` only. not related to `nix-build`.
+In this case, --shrink-rpath is ineffective because one or more of the libraries it's looking for is still available at the /tmp path.
+
+Also note that @dezgeg's comment indicates that the next patchelf release will resolve the issue, which would allow this to be done properly tree-wide.
