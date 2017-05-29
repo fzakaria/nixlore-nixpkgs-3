@@ -1,15 +1,15 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix RPATH
-Date: Mon, 29 May 2017 05:27:16 +0000
-Message-ID: <26201.c304575281@nixpkgs.nixlore.dev>
-In-Reply-To: <26201@nixpkgs.nixlore.dev>
-References: <26201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnuradio: [3.7.10.1->3.7.11] [Enable Darwin support]
+Date: Mon, 29 May 2017 05:40:56 +0000
+Message-ID: <26144.c304576690@nixpkgs.nixlore.dev>
+In-Reply-To: <26144@nixpkgs.nixlore.dev>
+References: <26144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304575281
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26144#issuecomment-304576690
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a good place to document the debugging process for these RPATH errors? I've put my notes on the process here: https://gist.github.com/calvertvl/010af38ba1512332fd4543470b086a73
+I'm getting some test failures https://gist.github.com/LnL7/34bc91c98e28cafdc40e09013bc39e45
