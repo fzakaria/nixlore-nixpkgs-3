@@ -1,19 +1,15 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudmonkey: init at 5.3.3 with related dependency argcomplete: init at 1.8.2
-Date: Mon, 29 May 2017 20:06:12 +0000
-Message-ID: <26124.rc118981440@nixpkgs.nixlore.dev>
-In-Reply-To: <26124.rc118786156@nixpkgs.nixlore.dev>
-References: <26124@nixpkgs.nixlore.dev> <26124.rc118786156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: fix RPATH
+Date: Mon, 29 May 2017 20:08:37 +0000
+Message-ID: <26201.c304724112@nixpkgs.nixlore.dev>
+In-Reply-To: <26201@nixpkgs.nixlore.dev>
+References: <26201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26124#discussion_r118981440
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304724112
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/virtualization/cloudmonkey/default.nix b/pkgs/tools/virtualization/cloudmonkey/default.nix
-> @@ -0,0 +1,25 @@
-> +{ python2Packages, lib }:
-
-Comment added. Thanks!
+Hmm, yes, this particular PR may actually introduce runtime dependencies where only build-time deps are necessary.  I didn't check if it happens, but even if it doesn't, it might silently happen in future.  The other PR seems safer to me, at least in this respect.
