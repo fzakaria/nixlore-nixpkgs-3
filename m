@@ -1,39 +1,38 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python.pkgs.ldap: use fetchPypi for src
-Date: Mon, 29 May 2017 01:16:37 +0000
-Message-ID: <26198.patch.d2ef1a24b86c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python.pkgs.pylint: add pytestrunner to buildInputs
+Date: Mon, 29 May 2017 01:16:38 +0000
+Message-ID: <26198.patch.21e3b2ff551c@nixpkgs.nixlore.dev>
 In-Reply-To: <26198@nixpkgs.nixlore.dev>
 References: <26198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26198/commits/d2ef1a24b86c1ff69c218c8d83b48af0977ca3af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26198/commits/21e3b2ff551c8dbf16a010fc377c5f60283034e4
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ldap.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pylint/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ldap.nix b/pkgs/development/python-modules/ldap.nix
-index e2625e2bfbfa..3e715bbe419a 100644
---- a/pkgs/development/python-modules/ldap.nix
-+++ b/pkgs/development/python-modules/ldap.nix
-@@ -1,4 +1,4 @@
--{ buildPythonPackage, isPy3k, fetchurl
-+{ buildPythonPackage, isPy3k, fetchPypi
- , openldap, cyrus_sasl, openssl }:
+diff --git a/pkgs/development/python-modules/pylint/default.nix b/pkgs/development/python-modules/pylint/default.nix
+index 2922faafa7f7..130aef60f971 100644
+--- a/pkgs/development/python-modules/pylint/default.nix
++++ b/pkgs/development/python-modules/pylint/default.nix
+@@ -1,5 +1,5 @@
+ { stdenv, fetchurl, buildPythonPackage, python, astroid, isort,
+-  pytest,  mccabe, configparser, backports_functools_lru_cache }:
++  pytest, pytestrunner,  mccabe, configparser, backports_functools_lru_cache }:
  
- buildPythonPackage rec {
-@@ -7,8 +7,8 @@ buildPythonPackage rec {
-   name = "${pname}-${version}";
-   disabled = isPy3k;
+   buildPythonPackage rec {
+     name = "${pname}-${version}";
+@@ -11,7 +11,7 @@
+       sha256 = "8b4a7ab6cf5062e40e2763c0b4a596020abada1d7304e369578b522e46a6264a";
+     };
  
--  src = fetchurl {
--    url = "mirror://pypi/p/python-ldap/python-${name}.tar.gz";
-+  src = fetchPypi {
-+    inherit pname version;
-     sha256 = "88bab69e519dd8bd83becbe36bd141c174b0fe309e84936cf1bae685b31be779";
-   };
+-    buildInputs = [ pytest mccabe configparser backports_functools_lru_cache ];
++    buildInputs = [ pytest pytestrunner mccabe configparser backports_functools_lru_cache ];
+ 
+     propagatedBuildInputs = [ astroid isort ];
  
