@@ -1,17 +1,35 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: Don't change the rpath to point to gcc4.9
-Date: Mon, 29 May 2017 21:47:34 +0000
-Message-ID: <26213.c304735234@nixpkgs.nixlore.dev>
-In-Reply-To: <26213@nixpkgs.nixlore.dev>
-References: <26213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: 0.5.0 -> 0.6.0
+Date: Mon, 29 May 2017 22:06:32 +0000
+Message-ID: <26218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26213#issuecomment-304735234
-X-GitHub-Login: teh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26218
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cuda's nvcc is tied to specific gcc versions (at least it was, maybe it's no longer?), that's why we needed to pass through a specific gcc library.
+###### Motivation for this change
 
-Edit: See table here: http://docs.nvidia.com/cuda/cuda-installation-guide-linux/index.html#axzz3x7mwvZrG
+Upgrade to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26218
+base-commit: 4e88e82e065653f0ca3418aaa7b2af7cdcde8e15
