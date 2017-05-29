@@ -1,18 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "matejc" <matejc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] desktop-managers: Use a black BG as fallback
-Date: Mon, 29 May 2017 05:42:27 +0000
-Message-ID: <25101.c304576852@nixpkgs.nixlore.dev>
-In-Reply-To: <25101@nixpkgs.nixlore.dev>
-References: <25101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] kubernetes: 1.5.6 -> 1.7.1
+Date: Mon, 29 May 2017 14:06:16 +0000
+Message-ID: <25426.c304669090@nixpkgs.nixlore.dev>
+In-Reply-To: <25426@nixpkgs.nixlore.dev>
+References: <25426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25101#issuecomment-304576852
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25426#issuecomment-304669090
+X-GitHub-Login: matejc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also, there is no way to remove the feh dependency
-nixos will iterate over every manager you have enabled, to detect if at least one doesn't set its own background, then add feh to do things for you
-
-but the 'none' manager is always on, and doesn't support that, making the auto-detection always force feh in
+this PR is still in WIP state, @offlinehacker has refactored it, and DNS service will be packaged as addon again, because of its tight integration to kubernetes, I have already done this, but have to finish it, but its good that we have tests now \o/
