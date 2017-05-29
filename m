@@ -1,23 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python.pkgs: hypothesis, pylibmc, ldap, pylint: minor build fixes
-Date: Mon, 29 May 2017 06:53:40 +0000
-Message-ID: <26198.rc118875343@nixpkgs.nixlore.dev>
-In-Reply-To: <26198.rc118874057@nixpkgs.nixlore.dev>
-References: <26198@nixpkgs.nixlore.dev> <26198.rc118874057@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2017 06:53:50 +0000
+Message-ID: <26198.merged.1496040830@nixpkgs.nixlore.dev>
+In-Reply-To: <26198@nixpkgs.nixlore.dev>
+References: <26198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26198#discussion_r118875343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26198
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hypothesis.nix b/pkgs/development/python-modules/hypothesis.nix
-> @@ -21,7 +21,7 @@ buildPythonPackage rec {
->      sha256 = "1s911pd3y9hvk0hq2fr6i68dqv1ciagryhgp13wgyfqh8hz8j6zv";
->    };
->  
-> -  checkInputs = stdenv.lib.optionals doCheck [ pytest flake8 flaky ];
-> +  checkInputs = stdenv.lib.optionals doCheck [ pytest pytest_xdist flake8 flaky ];
-
-seems to work fine
+Merged into master as 03ba5ef6d3d45d140dbb233beabfbadc94da4283.
