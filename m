@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fstrim: Add service
-Date: Mon, 29 May 2017 09:48:49 +0000
-Message-ID: <26205.c304621079@nixpkgs.nixlore.dev>
-In-Reply-To: <26205@nixpkgs.nixlore.dev>
-References: <26205@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildRustPackage: inherit preUnpack
+Date: Mon, 29 May 2017 09:51:51 +0000
+Message-ID: <26206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26205#issuecomment-304621079
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26206
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gnidorah, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @offlinehacker and @bjornfor to be potential reviewers.
+###### Motivation for this change
+
+When a preUnpack phase is provided for a rust package, it's generally needed by fetch-cargo-deps too in order to reach the Cargo.toml file in the unpacked archive. This changes makes fetchcargo inherit the preUnpack from the package it's being called for. I'm not sure if postUnpack is needed or useful. Opinions?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26206
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
