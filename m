@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scilab-bin: init at 5.5.2
-Date: Sat, 06 Aug 2016 15:13:53 +0000
-Message-ID: <9499.c238028075@nixpkgs.nixlore.dev>
-In-Reply-To: <9499@nixpkgs.nixlore.dev>
-References: <9499@nixpkgs.nixlore.dev>
+Subject: Re: Synergy: Autostart option starts regardless of whether X11 is up.
+Date: Mon, 29 May 2017 18:20:17 +0000
+Message-ID: <9468.c304710668@nixpkgs.nixlore.dev>
+In-Reply-To: <9468@nixpkgs.nixlore.dev>
+References: <9468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/9499#issuecomment-238028075
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9468#issuecomment-304710668
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think they're rather rare, except for SW that doesn't provide sources at all and much of java stuff (that provides portable binaries).
+In case this is still relevant - would it make sense for those to run as user services instead to take advantage of recent changes merged in https://github.com/NixOS/nixpkgs/pull/26094
