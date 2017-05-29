@@ -1,36 +1,32 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] WIP: Chromium bump
-Date: Mon, 29 May 2017 02:58:25 +0000
-Message-ID: <26200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: don't sed pdfium past version 58
+Date: Mon, 29 May 2017 02:58:26 +0000
+Message-ID: <26200.patch.b746b4e1efc2@nixpkgs.nixlore.dev>
+In-Reply-To: <26200@nixpkgs.nixlore.dev>
+References: <26200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26200/commits/b746b4e1efc2c6662667a9e68265c42cf10a81a9
 X-GitHub-Login: ryantrinkle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Chromium doesn't seem to build without https://github.com/NixOS/nixpkgs/commit/b746b4e1efc2c6662667a9e68265c42cf10a81a9
-
-I could use some help figuring out how to properly test this.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+In chromium >= 52, we modified third_party/pdfium/xfa/fxbarcode/utils.h in-place using sed; however, in version 58, that file disappeared
 ---
+ pkgs/applications/networking/browsers/chromium/common.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26200
-base-commit: 868529b2ce5f49ea153276783069d3d0631a0230
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index dac821a4898f..8748c8fce4af 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -130,7 +130,7 @@ let
+       }' gpu/config/gpu_control_list.cc
+ 
+       patchShebangs .
+-    '' + optionalString (versionAtLeast version "52.0.0.0") ''
++    '' + optionalString (versionAtLeast version "52.0.0.0" && !(versionAtLeast version "58.0.0.0")) ''
+       sed -i -re 's/([^:])\<(isnan *\()/\1std::\2/g' \
+         third_party/pdfium/xfa/fxbarcode/utils.h
+     '';
