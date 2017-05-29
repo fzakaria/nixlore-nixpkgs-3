@@ -1,15 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM logs to /var/log rather than journal
-Date: Mon, 29 May 2017 19:55:58 +0000
-Message-ID: <26172.c304722596@nixpkgs.nixlore.dev>
-In-Reply-To: <26172@nixpkgs.nixlore.dev>
-References: <26172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudmonkey: init at 5.3.3 with related dependency argcomplete: init at 1.8.2
+Date: Mon, 29 May 2017 19:58:14 +0000
+Message-ID: <26124.rc118980914@nixpkgs.nixlore.dev>
+In-Reply-To: <26124.rc118786156@nixpkgs.nixlore.dev>
+References: <26124@nixpkgs.nixlore.dev> <26124.rc118786156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26172#issuecomment-304722596
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26124#discussion_r118980914
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, indeed lightdm captures the stderr of the X server for its own purposes. How about `-logfile /proc/$$/fd/2` (which should resolve to the bash script's stderr)?
+> diff --git a/pkgs/tools/virtualization/cloudmonkey/default.nix b/pkgs/tools/virtualization/cloudmonkey/default.nix
+> @@ -0,0 +1,25 @@
+> +{ python2Packages, lib }:
+
+No prob!
