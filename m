@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xsession: use graphical systemd user target
-Date: Mon, 29 May 2017 13:05:58 +0000
-Message-ID: <26094.merged.1496063158@nixpkgs.nixlore.dev>
-In-Reply-To: <26094@nixpkgs.nixlore.dev>
-References: <26094@nixpkgs.nixlore.dev>
+Subject: Re: closure size: strongswan depends on GCC
+Date: Mon, 29 May 2017 13:09:52 +0000
+Message-ID: <26159.c304657635@nixpkgs.nixlore.dev>
+In-Reply-To: <26159@nixpkgs.nixlore.dev>
+References: <26159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26094
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26159#issuecomment-304657635
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b532860b04e924a23b591d101e5788e27dd9e7.
+Bah, there apparently is deliberately a global variable named `lib` in strongswan...
