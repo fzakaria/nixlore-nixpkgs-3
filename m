@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix RPATH
-Date: Mon, 29 May 2017 20:08:37 +0000
-Message-ID: <26201.c304724112@nixpkgs.nixlore.dev>
-In-Reply-To: <26201@nixpkgs.nixlore.dev>
-References: <26201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cloudmonkey: init at 5.3.3 with related dependency argcomplete: init at 1.8.2
+Date: Mon, 29 May 2017 20:09:13 +0000
+Message-ID: <26124.rc118981698@nixpkgs.nixlore.dev>
+In-Reply-To: <26124.patch.a61e58b12106@nixpkgs.nixlore.dev>
+References: <26124@nixpkgs.nixlore.dev> <26124.patch.a61e58b12106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304724112
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26124#discussion_r118981698
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, yes, this particular PR may actually introduce runtime dependencies where only build-time deps are necessary.  I didn't check if it happens, but even if it doesn't, it might silently happen in future.  The other PR seems safer to me, at least in this respect.
+> diff --git a/pkgs/development/python-modules/argcomplete/default.nix b/pkgs/development/python-modules/argcomplete/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0sslhl1klvh92c8hjsz3y3mmnpcqspcgi49g5cik2rpbfkhcsb3s";
+> +  };
+> +
+> +  doCheck = false; # bash-completion test fails with "compgen: command not found".
+> +
+> +  propagatedBuildInputs = [ coverage dicttoxml flake8 pexpect prettytable requests_toolbelt ];
+
+are all of these runtime dependencies? To me, it seems like some (like flake8) are only needed for tests
