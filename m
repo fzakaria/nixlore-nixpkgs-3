@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] merlin: 2.5.3 -> 2.5.4
-Date: Mon, 29 May 2017 02:10:59 +0000
-Message-ID: <26199.c304558010@nixpkgs.nixlore.dev>
-In-Reply-To: <26199@nixpkgs.nixlore.dev>
-References: <26199@nixpkgs.nixlore.dev>
+Subject: Re: plasma 5.8 Task Manager broken
+Date: Mon, 29 May 2017 02:37:52 +0000
+Message-ID: <26080.c304560573@nixpkgs.nixlore.dev>
+In-Reply-To: <26080@nixpkgs.nixlore.dev>
+References: <26080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26199#issuecomment-304558010
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26080#issuecomment-304560573
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@romildo, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vbgl, @regnat and @Fuuzetsu to be potential reviewers.
+@ttuegel How should I go about switching to the working build? I upgraded but it's still broken.
