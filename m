@@ -1,15 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
-Date: Mon, 29 May 2017 05:00:22 +0000
-Message-ID: <26130.r40697652@nixpkgs.nixlore.dev>
-In-Reply-To: <26130@nixpkgs.nixlore.dev>
-References: <26130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre: fix RPATH
+Date: Mon, 29 May 2017 05:24:22 +0000
+Message-ID: <26201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#pullrequestreview-40697652
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updated
+###### Motivation for this change
+
+Resolve build failure reported in #26140 .
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26201
+base-commit: 5276ce981a0eff4f62ab5ec582e815f1e3ae9bba
