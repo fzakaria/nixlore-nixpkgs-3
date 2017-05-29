@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rust: 1.17
-Date: Mon, 29 May 2017 16:26:25 +0000
-Message-ID: <26022.c304696554@nixpkgs.nixlore.dev>
-In-Reply-To: <26022@nixpkgs.nixlore.dev>
-References: <26022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] metasploit: 3.3.1 -> 4.14.17
+Date: Mon, 29 May 2017 16:27:38 +0000
+Message-ID: <25788.c304696726@nixpkgs.nixlore.dev>
+In-Reply-To: <25788@nixpkgs.nixlore.dev>
+References: <25788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26022#issuecomment-304696554
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25788#issuecomment-304696726
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't plan on working on this in the near future, FWIW, so this is open to anyone who's to the task! :).
+@Mic92 it would probably better to pin the git ref to the latest hash in the `Gemfile` and default.nix, right? That way we can stay on upstream but still have stable source inputs.
