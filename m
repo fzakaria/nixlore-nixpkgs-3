@@ -1,21 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
-Date: Mon, 29 May 2017 20:46:29 +0000
-Message-ID: <25931.c304728327@nixpkgs.nixlore.dev>
-In-Reply-To: <25931@nixpkgs.nixlore.dev>
-References: <25931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Cleanup PostgreSQL for state version 17.09
+Date: Mon, 29 May 2017 20:52:50 +0000
+Message-ID: <25753.c304728974@nixpkgs.nixlore.dev>
+In-Reply-To: <25753@nixpkgs.nixlore.dev>
+References: <25753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-304728327
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753#issuecomment-304728974
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We always have. 
-
-Yes, and that state was clearly marked as undesirable in the module. So, now we have a breaking change that doesn't fix this issue but rather solidifies it even further.
-
-> The [new] one is in the standard upstream location and the standard location for state.
-
-So what? `/lib64/ld-linux-x86-64.so.2` is the standard location for the Linux linker on 64 bit systems. Wanna submit a PR?
+I'm thinking if changing the data dir to `/var/db` makes sense. I would rather keep it in `/var/lib` as this is more common. See also discussion in #25931.
