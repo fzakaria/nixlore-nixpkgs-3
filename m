@@ -1,33 +1,22 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
-Date: Mon, 29 May 2017 14:55:59 +0000
-Message-ID: <25931.c304680960@nixpkgs.nixlore.dev>
-In-Reply-To: <25931@nixpkgs.nixlore.dev>
-References: <25931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: Add hdf4 support
+Date: Mon, 29 May 2017 15:19:29 +0000
+Message-ID: <26039.rc118955001@nixpkgs.nixlore.dev>
+In-Reply-To: <26039.rc118711706@nixpkgs.nixlore.dev>
+References: <26039@nixpkgs.nixlore.dev> <26039.rc118711706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-304680960
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26039#discussion_r118955001
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We always have. Now, though, the MySQL one is in the standard upstream
-location and the standard location for state.
-On Mon, May 29, 2017 at 10:27 AM Peter Simons <notifications@github.com>
-wrote:
+> diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+> @@ -41,6 +46,7 @@ composableDerivation.composableDerivation {} (fixed: rec {
+>      "--with-python"               # optional
+>      "--with-static-proj4=${proj}" # optional
+>      "--with-geos=${geos}/bin/geos-config"# optional
+> +    "--with-hdf4=${hdf4}"
 
-> @grahamc <https://github.com/grahamc>, so now we have Postgres and MySQL
-> putting their databases into different directory hierarchies on the same
-> machine. 👎
->
-> —
-> You are receiving this because you were mentioned.
->
->
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-304673858>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAErrAimiI3fkl-1mzoYAoOna9gJW9atks5r-tXGgaJpZM4NhFNC>
-> .
->
+Done. I'll also look into the multiple outputs issue.
