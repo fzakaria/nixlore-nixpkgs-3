@@ -1,15 +1,38 @@
-From: "ryantrinkle" <ryantrinkle@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: Chromium bump
-Date: Mon, 29 May 2017 16:04:25 +0000
-Message-ID: <26200.closed.1496073865@nixpkgs.nixlore.dev>
-In-Reply-To: <26200@nixpkgs.nixlore.dev>
-References: <26200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] NetworkManager: fix openconnect for console tools
+Date: Mon, 29 May 2017 16:20:22 +0000
+Message-ID: <26212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26200
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26212
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+###### Motivation for this change
+
+This change allows `nmcli` and `nmtui` to work correctly with
+openconnect.  This is dony by hard-coding the openconnect binary location.
+
+see #25915 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26212
+base-commit: a49c2366efad78d296375b7c17065cacee3c3975
