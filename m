@@ -1,17 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: allow bgSupport for windowManagers as well
-Date: Mon, 29 May 2017 17:43:38 +0000
-Message-ID: <26156.c304706567@nixpkgs.nixlore.dev>
-In-Reply-To: <26156@nixpkgs.nixlore.dev>
-References: <26156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Google compute image
+Date: Mon, 29 May 2017 17:46:39 +0000
+Message-ID: <26214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26156#issuecomment-304706567
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26214
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bennofs you're right actually. This was just a first idea I wanted to work on (and I always try to contribute such things back to NixOS to support the project), but your approach with a custom desktopManager seems fine as well.
+###### Motivation for this change
 
-If everybody is fine with this, I'll close this tonight...
+This makes NixOS a first-class citizen on the Google Cloud Platform, allowing to integrate with the dynamic features of the platform.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26214
+base-commit: dc696e2800bdcfc35a3ef8870f242e38864f61da
