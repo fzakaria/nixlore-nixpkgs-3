@@ -1,15 +1,22 @@
-From: "matejc" <matejc@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome 3 touchscreen issue: touch events crash Gnome session
-Date: Mon, 29 May 2017 22:49:45 +0000
-Message-ID: <25968.c304741016@nixpkgs.nixlore.dev>
-In-Reply-To: <25968@nixpkgs.nixlore.dev>
-References: <25968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Consolidate platform configurations (used for crossSystem)
+Date: Mon, 29 May 2017 22:54:23 +0000
+Message-ID: <26037.rc118991781@nixpkgs.nixlore.dev>
+In-Reply-To: <26037.rc118369650@nixpkgs.nixlore.dev>
+References: <26037@nixpkgs.nixlore.dev> <26037.rc118369650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25968#issuecomment-304741016
-X-GitHub-Login: matejc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#discussion_r118991781
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the error is present on ThinkPad X250 also, just got it on latest unstable (13f2f8673b), always reproducable, but this is not new, I remember that this issue was present the last time I tried gnome3, that was about 8months back
+> diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+> @@ -255,6 +255,7 @@ rec {
+>        arch = "armv6";
+>        fpu = "vfp";
+>        float = "hard";
+> +      abi = "aapcs-linux";
+
+I'm going to add that commented out, for someone else that actually knows about raspberry pis to triage.
