@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] BundlerEnv, now with groups and paths
-Date: Mon, 29 May 2017 12:30:49 +0000
-Message-ID: <25980.r40757118@nixpkgs.nixlore.dev>
-In-Reply-To: <25980@nixpkgs.nixlore.dev>
-References: <25980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
+Date: Mon, 29 May 2017 14:22:07 +0000
+Message-ID: <25931.merged.1496067727@nixpkgs.nixlore.dev>
+In-Reply-To: <25931@nixpkgs.nixlore.dev>
+References: <25931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980#pullrequestreview-40757118
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Really nice. I like that you even added a test framework.
-
-I left a few comments and pushed a small fix commit, let me know when you have gone over them.
+Merged into master as fde29b2b06be144d696e1355b24c8128897993e2.
