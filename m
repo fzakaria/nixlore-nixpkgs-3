@@ -1,17 +1,18 @@
 From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Mon, 29 May 2017 05:48:01 +0000
-Message-ID: <25658.c304577486@nixpkgs.nixlore.dev>
+Date: Mon, 29 May 2017 06:38:59 +0000
+Message-ID: <25658.c304584069@nixpkgs.nixlore.dev>
 In-Reply-To: <25658@nixpkgs.nixlore.dev>
 References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-304577486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-304584069
 X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, I think patdiff is only an application, not a library. Does @Profpatsch confirm? I'll move it elsewhere. What location do you suggest? `tools/misc`? 
+@vbgl That my fix for Darwin was not working was not a mystery because I had forgotten to actually include `gcc` in the `buildInputs`! Now testing this solution again. If it doesn't work I'll try instead to patch the file you mentioned to explicitly use `stdenv.cc`.
+I'm still really surprised that https://nixos.org/nixpkgs/manual/#sec-tools-of-stdenv makes no mention that GNU gcc can alternatively be clang.
 
-@vbgl Excuse my lack of knowledge but can you explain the general issue with g++, nixpkgs and Darwin. I just had a look at the manual and it indicates that g++ is made available as part of stdenv and it makes no mention of Darwin. I'm guessing that the issue is that g++ is actually platform specific. Does nixpkgs provide clang instead on Darwin as part of stdenv? In that case, I might try to patch the software depending on the platform. Or you can do it @vbgl since you are better positioned to test the fix (write access to this branch is granted to maintainers of nixpkgs).
+I have now moved patdiff in `tools/misc`. @Profpatsch let me know if you think the location is OK.
