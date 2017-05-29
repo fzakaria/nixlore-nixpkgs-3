@@ -1,32 +1,64 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-modules/generic: add missing PATHs to GOPATH when using nix-shell
-Date: Sun, 28 May 2017 22:43:34 +0000
-Message-ID: <26176.rc118851440@nixpkgs.nixlore.dev>
-In-Reply-To: <26176.rc118851242@nixpkgs.nixlore.dev>
-References: <26176@nixpkgs.nixlore.dev> <26176.rc118851242@nixpkgs.nixlore.dev>
+Subject: cmake can not find OpenGL framework on Darwin
+Date: Mon, 29 May 2017 00:42:09 +0000
+Message-ID: <26197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r118851440
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26197
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -198,7 +198,7 @@ go.stdenv.mkDerivation (
->       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
->    ''
->    ) goPath) + ''
-> -    export GOPATH="$d:$GOPATH"
-> +    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+## Issue description
 
+I have a system without Command Line Tools or XCode and nix'es cmake can't find headers and tries to pick up system frameworks.
 
+### Steps to reproduce
+
+Try to build this:
+```nix
+with import <nixpkgs> {};
+
+stdenv.mkDerivation {
+  name = "test";
+  srcs = [
+    (builtins.toFile "CMakeLists.txt" ''
+      project(test)
+      cmake_minimum_required(VERSION 2.8)
+      find_package(OpenGL)
+      message("ENV(CMAKE_INCLUDE_PATH): $ENV{CMAKE_INCLUDE_PATH}")
+      message("ENV(CMAKE_PREFIX_PATH): $ENV{CMAKE_PREFIX_PATH}")
+      message("OPENGL_LIBRARIES: ''${OPENGL_LIBRARIES}")
+      message("OPENGL_INCLUDE_DIR: ''${OPENGL_INCLUDE_DIR}")
+      message("OPENGL_gl_LIBRARY: ''${OPENGL_gl_LIBRARY}")
+      message("OPENGL_glu_LIBRARY: ''${OPENGL_glu_LIBRARY}")
+      message(FATAL_ERROR bail)
+    '')
+  ];
+  unpackPhase = ''
+    for file in $srcs; do
+      ln -s $file $(stripHash "$file")
+    done
+  '';
+  buildInputs = [ cmake darwin.apple_sdk.frameworks.OpenGL ];
+}
 ```
-(12:47) <  qknight_> if 'go build' yields: cannot find package "nixcloud/backend/root" in any of and my project is src/nixcloud/backends then i simply lack a entry in GOPATH with the absolute path to the 
-                     parent of 'src', right?
-(12:47) <  qknight_> because if i add this, it compiles
-(12:47) -!- Poky [~michal@ip-89-177-75-53.net.upcbroadband.cz] has quit [Ping timeout: 268 seconds]
-(12:48) <  qknight_> so that said, the project root must always be part of the GOPATH or is that wrong?
-(12:48) -!- mperillo [~mperillo@host169-59-dynamic.43-79-r.retail.telecomitalia.it] has joined #go-nuts
-(12:48) <      acln> qknight_: that is correct, all of your Go code usually lives under GOPATH.
+On my system I get:
 ```
+ENV(CMAKE_INCLUDE_PATH): /nix/store/8dxxh65v7smrmrsdlfaqc13lm91kz1js-libc++-4.0.0/include
+ENV(CMAKE_PREFIX_PATH): /nix/store/z34mwwbwhj5r30wlfrf07ffp1p7c4dfq-cmake-3.7.2:/nix/store/czcjrrilxf52xkv6gmy4lz0mpzg50sb5-adv_cmds-osx-10.5.8-ps:/nix/store/x6m2lvccwmiwia5rz82nbknibq49pg48-apple-framework-OpenGL:/nix/store/dk1lssh8mql2wiack06c5f5kicd69wdx-CF-osx-10.9.5:/nix/store/8dxxh65v7smrmrsdlfaqc13lm91kz1js-libc++-4.0.0:/nix/store/ryxnhgxyvz4j4z6vmdrv20kj0kyi9gkh-clang-wrapper-4.0.0
+OPENGL_LIBRARIES: /System/Library/Frameworks/OpenGL.framework
+OPENGL_INCLUDE_DIR: OPENGL_INCLUDE_DIR-NOTFOUND
+OPENGL_gl_LIBRARY: /System/Library/Frameworks/OpenGL.framework
+OPENGL_glu_LIBRARY: /System/Library/Frameworks/OpenGL.framework
+```
+## Technical details
+
+* System: Darwin
+* Nix version: nix-env (Nix) 1.11.9
+* Nixpkgs version: 17.09pre-git (d0f2361bc1ffdff631fc7ebb9c2ec1b08b135898)
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26197
