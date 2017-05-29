@@ -1,23 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-modules/generic: add missing PATHs to GOPATH when using nix-shell
-Date: Mon, 29 May 2017 09:20:20 +0000
-Message-ID: <26176.rc118898483@nixpkgs.nixlore.dev>
-In-Reply-To: <26176.rc118851242@nixpkgs.nixlore.dev>
-References: <26176@nixpkgs.nixlore.dev> <26176.rc118851242@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-ldap: fixup tests for 2.4.38 update
+Date: Mon, 29 May 2017 09:37:59 +0000
+Message-ID: <26204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r118898483
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26204
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
-> @@ -198,7 +198,7 @@ go.stdenv.mkDerivation (
->       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
->    ''
->    ) goPath) + ''
-> -    export GOPATH="$d:$GOPATH"
-> +    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+This fixes python-ldap and dependant packages like radicale & inginious.
+I am not too happy with the hacky patch included, but it seems the only option.
 
-@zimbatm might also have an opinion on that.
+- [X] I built radicale & inginious on NixOS, seems ok.
+
+/cc @Fridh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26204
+base-commit: 02032dbda4968c7ec65a6ead0e8619792d4a9145
