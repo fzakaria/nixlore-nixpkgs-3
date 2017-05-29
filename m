@@ -1,26 +1,19 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: Don't change the rpath to point to gcc4.9
-Date: Mon, 29 May 2017 19:39:08 +0000
-Message-ID: <26213.rc118979406@nixpkgs.nixlore.dev>
-In-Reply-To: <26213.patch.1fdf42d4612b@nixpkgs.nixlore.dev>
-References: <26213@nixpkgs.nixlore.dev> <26213.patch.1fdf42d4612b@nixpkgs.nixlore.dev>
+Subject: Re: Nixpkgs manual scope
+Date: Mon, 29 May 2017 19:42:21 +0000
+Message-ID: <26211.c304720893@nixpkgs.nixlore.dev>
+In-Reply-To: <26211@nixpkgs.nixlore.dev>
+References: <26211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26213#discussion_r118979406
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26211#issuecomment-304720893
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
-> @@ -106,7 +106,7 @@ buildPythonPackage rec {
->    postFixup = let
->      rpath = stdenv.lib.makeLibraryPath
->        (if cudaSupport then
-> -        [ gcc49.cc.lib zlib cudatoolkit cudnn
-> +        [ gcc.cc.lib zlib cudatoolkit cudnn
->            linuxPackages.nvidia_x11 ]
->        else
->          [ gcc.cc.lib zlib ]
+I think everybody agrees the Nixpkgs guide is a mixture of things and that it would be good to have a distinct manual for users. The question is what to include there, considering the overlap.
 
-You can change it here as well.
+Last year I sent the following mail to the list. 
+http://www.mail-archive.com/nix-dev@lists.science.uu.nl/msg18125.html
+There have been many more discussions regarding docs.
