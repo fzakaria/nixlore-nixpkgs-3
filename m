@@ -1,15 +1,17 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Running NixOS inside Docker
-Date: Wed, 05 Apr 2017 02:10:13 +0000
-Message-ID: <2878.c291716343@nixpkgs.nixlore.dev>
-In-Reply-To: <2878@nixpkgs.nixlore.dev>
-References: <2878@nixpkgs.nixlore.dev>
+Subject: Re: How to install with syslinux instead of grub
+Date: Mon, 29 May 2017 12:26:59 +0000
+Message-ID: <2845.c304649360@nixpkgs.nixlore.dev>
+In-Reply-To: <2845@nixpkgs.nixlore.dev>
+References: <2845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2878#issuecomment-291716343
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/2845#issuecomment-304649360
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@573 I don't understand what the final outcome is, is there now a docker image that contains a recent version of NixOS?
+Up.
+I can't found any options here https://nixos.org/nixos/options.html for install with syslinux.
+Or only grub available?
