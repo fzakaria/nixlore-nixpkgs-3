@@ -1,19 +1,20 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs manual scope
-Date: Mon, 29 May 2017 19:42:21 +0000
-Message-ID: <26211.c304720893@nixpkgs.nixlore.dev>
-In-Reply-To: <26211@nixpkgs.nixlore.dev>
-References: <26211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: Don't change the rpath to point to gcc4.9
+Date: Mon, 29 May 2017 19:45:58 +0000
+Message-ID: <26213.c304721296@nixpkgs.nixlore.dev>
+In-Reply-To: <26213@nixpkgs.nixlore.dev>
+References: <26213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26211#issuecomment-304720893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26213#issuecomment-304721296
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think everybody agrees the Nixpkgs guide is a mixture of things and that it would be good to have a distinct manual for users. The question is what to include there, considering the overlap.
+Actually, I think I recall. Tensorflow requires the compiler during runtime. 
+Some time after @teh proposed adding extra paths to `python.buildEnv`. I think that was related. 
 
-Last year I sent the following mail to the list. 
-http://www.mail-archive.com/nix-dev@lists.science.uu.nl/msg18125.html
-There have been many more discussions regarding docs.
+What should be done, is hardcoding the paths to the compiler.
+
+See also https://github.com/NixOS/nixpkgs/pull/18273#issuecomment-288489175
