@@ -1,19 +1,32 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "mdorman" <mdorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix RPATH
-Date: Mon, 29 May 2017 14:21:16 +0000
-Message-ID: <26201.c304672149@nixpkgs.nixlore.dev>
-In-Reply-To: <26201@nixpkgs.nixlore.dev>
-References: <26201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fixup calibre RPATH stuff
+Date: Mon, 29 May 2017 14:25:41 +0000
+Message-ID: <26209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304672149
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26209
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdorman: note that --shrink-rpath only removes rpaths where needed dependencies are not found. It does not scrub rpaths as such.
+###### Motivation for this change
+Get the expression building again.
+###### Things done
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+---
+I think this is a _slightly_ cleaner option than #26201
 
-In this case, --shrink-rpath is ineffective because one or more of the libraries it's looking for is still available at the /tmp path.
-
-Also note that @dezgeg's comment indicates that the next patchelf release will resolve the issue, which would allow this to be done properly tree-wide.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26209
+base-commit: fde29b2b06be144d696e1355b24c8128897993e2
