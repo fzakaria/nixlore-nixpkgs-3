@@ -1,15 +1,15 @@
 From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cleanup PostgreSQL for state version 17.09
-Date: Mon, 29 May 2017 20:52:50 +0000
-Message-ID: <25753.c304728974@nixpkgs.nixlore.dev>
-In-Reply-To: <25753@nixpkgs.nixlore.dev>
-References: <25753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
+Date: Mon, 29 May 2017 20:53:01 +0000
+Message-ID: <25931.c304729002@nixpkgs.nixlore.dev>
+In-Reply-To: <25931@nixpkgs.nixlore.dev>
+References: <25931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25753#issuecomment-304728974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-304729002
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm thinking if changing the data dir to `/var/db` makes sense. I would rather keep it in `/var/lib` as this is more common. See also discussion in #25931.
+@peti I agree that having the databases in different locations is no ideal. However I think there is no strong reason to have a `/var/db` instead of having the database in `/var/lib`. Especially if it makes the mysql tooling work out of the box.
