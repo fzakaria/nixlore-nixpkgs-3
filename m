@@ -1,15 +1,27 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Janestreet 0.9
-Date: Mon, 29 May 2017 09:36:57 +0000
-Message-ID: <25658.c304618619@nixpkgs.nixlore.dev>
-In-Reply-To: <25658@nixpkgs.nixlore.dev>
-References: <25658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] BundlerEnv, now with groups and paths
+Date: Mon, 29 May 2017 11:48:55 +0000
+Message-ID: <25980.rc118920672@nixpkgs.nixlore.dev>
+In-Reply-To: <25980.patch.e149f0234451@nixpkgs.nixlore.dev>
+References: <25980@nixpkgs.nixlore.dev> <25980.patch.e149f0234451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-304618619
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980#discussion_r118920672
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last try (patching this file to have it use `$CXX` instead of `gcc`). If this still doesn't work, I'll just add platform information to make re2, core_extended and patdiff Linux-specific.
+> diff --git a/pkgs/development/ruby-modules/bundler-env/default.nix b/pkgs/development/ruby-modules/bundler-env/default.nix
+> @@ -23,15 +24,13 @@
+> [...]
+>  
+>  let
+> +  inherit (import ./functions.nix {inherit lib ruby gemConfig groups; }) genStubsScript;
+> +
+>    drvName =
+> -    if name != null then name
+> -    else if pname != null then "${toString pname}-${mainGem.version}"
+> +    if name != null then lib.traceVal name
+
+debug leftover?
