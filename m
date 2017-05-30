@@ -1,15 +1,111 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treq: 17.3.1 fixes
-Date: Tue, 30 May 2017 18:55:14 +0000
-Message-ID: <26222.c304973960@nixpkgs.nixlore.dev>
-In-Reply-To: <26222@nixpkgs.nixlore.dev>
-References: <26222@nixpkgs.nixlore.dev>
+Subject: Re: Python: support Conda package manager
+Date: Tue, 30 May 2017 18:58:50 +0000
+Message-ID: <26245.c304974959@nixpkgs.nixlore.dev>
+In-Reply-To: <26245@nixpkgs.nixlore.dev>
+References: <26245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26222#issuecomment-304973960
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26245#issuecomment-304974959
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh updated to correctly write out documentation to `$out/docs`. i left this in for the sake of completeness, but let me know if you would rather remove documentation all-together.  it seems if the author took the time to write it, we should attempt to package, if not too much trouble?
+I used `buildFHSUserEnv` to create FHS compatible environment. Here's the `shell.nix` file I used:
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+let
+
+  # Conda installs it's packages and environments under this directory
+  installationPath = "~/.conda";
+
+  # Downloaded Miniconda installer
+  minicondaScript = pkgs.stdenv.mkDerivation rec {
+    name = "miniconda-${version}";
+    version = "4.3.11";
+    src = pkgs.fetchurl {
+      url = "https://repo.continuum.io/miniconda/Miniconda3-${version}-Linux-x86_64.sh";
+      sha256 = "1f2g8x1nh8xwcdh09xcra8vd15xqb5crjmpvmc2xza3ggg771zmr";
+    };
+    # Nothing to unpack.
+    unpackPhase = "true";
+    # Rename the file so it's easier to use. The file needs to have .sh ending
+    # because the installation script does some checks based on that assumption.
+    # However, don't add it under $out/bin/ becase we don't really want to use
+    # it within our environment. It is called by "conda-install" defined below.
+    installPhase = ''
+      mkdir -p $out
+      cp $src $out/miniconda.sh
+    '';
+    # Add executable mode here after the fixup phase so that no patching will be
+    # done by nix because we want to use this miniconda installer in the FHS
+    # user env.
+    fixupPhase = ''
+      chmod +x $out/miniconda.sh
+    '';
+  };
+
+  # Wrap miniconda installer so that it is non-interactive and installs into the
+  # path specified by installationPath
+  conda = pkgs.runCommand "conda-install"
+    { buildInputs = [ pkgs.makeWrapper minicondaScript ]; }
+    ''
+      mkdir -p $out/bin
+      makeWrapper                            \
+        ${minicondaScript}/miniconda.sh      \
+        $out/bin/conda-install               \
+        --add-flags "-p ${installationPath}" \
+        --add-flags "-b"
+    '';
+
+in
+(
+  pkgs.buildFHSUserEnv {
+    name = "conda";
+    targetPkgs = pkgs: (
+      with pkgs; [
+
+        conda
+
+        # Add here libraries that Conda packages require but aren't provided by
+        # Conda because it assumes that the system has them.
+        #
+        # For instance, for IPython, these can be found using:
+        # `LD_DEBUG=libs ipython --pylab`
+        xorg.libSM
+        xorg.libICE
+        xorg.libXrender
+        libselinux
+
+        # Just in case one installs a package with pip instead of conda and pip
+        # needs to compile some C sources
+        gcc
+
+        # Add any other packages here, for instance:
+        emacs
+        git
+
+      ]
+    );
+    profile = ''
+      # Add conda to PATH
+      export PATH=${installationPath}/bin:$PATH
+      # Paths for gcc if compiling some C sources with pip
+      export NIX_CFLAGS_COMPILE="-I${installationPath}/include"
+      export NIX_CFLAGS_LINK="-L${installationPath}lib"
+      # Some other required environment variables
+      export FONTCONFIG_FILE=/etc/fonts/fonts.conf
+      export QTCOMPOSE=${pkgs.xorg.libX11}/share/X11/locale
+    '';
+  }
+).env
+```
+Then, I created a command to activate it easily:
+```
+function conda-shell {
+    nix-shell ~/.conda-shell.nix
+}
+```
+Now, I'm not sure how this would be used in nixpkgs. Should I add `conda-shell` executable which activates the FHS user environment for Conda? But how would users add their own packages and configuration to that easily? Or can I wrap Conda in such a way that whenever `conda` is called, it is actually run in the FHS user environment?
