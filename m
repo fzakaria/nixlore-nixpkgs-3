@@ -1,27 +1,17 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `isStorePath` tests
-Date: Tue, 30 May 2017 17:41:10 +0000
-Message-ID: <26223.rc119167123@nixpkgs.nixlore.dev>
-In-Reply-To: <26223.rc119113040@nixpkgs.nixlore.dev>
-References: <26223@nixpkgs.nixlore.dev> <26223.rc119113040@nixpkgs.nixlore.dev>
+Subject: Re: theano-with-cuda: patchPhase insertion of from builtins import bytes is throwing an exception
+Date: Tue, 30 May 2017 17:42:08 +0000
+Message-ID: <26103.c304954006@nixpkgs.nixlore.dev>
+In-Reply-To: <26103@nixpkgs.nixlore.dev>
+References: <26103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26223#discussion_r119167123
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26103#issuecomment-304954006
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -88,6 +87,35 @@ runTests {
-> [...]
-> +    expr =
-> +      let goodPath =
-> +            "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11";
-> +      in {
-> +        storePath = isStorePath goodPath;
-> +        storePathAppendix = isStorePath
-> +          "${goodPath}/bin/python";
-> +        nonAbsolute = isStorePath (concatStrings (tail (stringToCharacters goodPath)));
+@FRidh I can certainly add it and submit a pull request.
 
-Done.
+What do you mean by conditionally though (i.e., what would you make it conditional on)?
