@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 1.9.1 -> 1.9.5
-Date: Tue, 30 May 2017 16:04:56 +0000
-Message-ID: <26244.c304926938@nixpkgs.nixlore.dev>
-In-Reply-To: <26244@nixpkgs.nixlore.dev>
-References: <26244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kati: init at 2dde61
+Date: Tue, 30 May 2017 16:20:07 +0000
+Message-ID: <26168.c304931226@nixpkgs.nixlore.dev>
+In-Reply-To: <26168@nixpkgs.nixlore.dev>
+References: <26168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26244#issuecomment-304926938
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26168#issuecomment-304931226
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elasticdog, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cstrahan, @aneeshusa and @peterhoeg to be potential reviewers.
+I think this is ready now.  This now uses the C++ build and I verified that I could generate `.ninja` files from `Makefile`s using the `ckati` executable
