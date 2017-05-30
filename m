@@ -1,17 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pytest-localserver: 0.3.5 -> 0.3.7
-Date: Tue, 30 May 2017 13:45:02 +0000
-Message-ID: <26238.r40951870@nixpkgs.nixlore.dev>
-In-Reply-To: <26238@nixpkgs.nixlore.dev>
-References: <26238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager_dmenu: unstable-2017-04-13 -> unstable-2017-05-28
+Date: Tue, 30 May 2017 13:52:16 +0000
+Message-ID: <26239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26238#pullrequestreview-40951870
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26239
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+* Handle unicode AP names.
+* Only use rofi_highlight when config file says to
 
-No need to rebuild after this change, its a maintenance release.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26239
+base-commit: 30ce98bbc3368027875983f27be72d4a038733aa
