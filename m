@@ -1,19 +1,17 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "joelthompson" <joelthompson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix RPATH
-Date: Tue, 30 May 2017 15:05:53 +0000
-Message-ID: <26201.c304908129@nixpkgs.nixlore.dev>
-In-Reply-To: <26201@nixpkgs.nixlore.dev>
-References: <26201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vault: 0.6.5 -> 0.7.2 with service
+Date: Tue, 30 May 2017 15:11:46 +0000
+Message-ID: <26130.c304909992@nixpkgs.nixlore.dev>
+In-Reply-To: <26130@nixpkgs.nixlore.dev>
+References: <26130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304908129
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26130#issuecomment-304909992
+X-GitHub-Login: joelthompson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know I saw the method used in this PR for packages provided as binary, and it's pretty much the only way to make those work. 
+Hi @Katyucha -- this looks cool!
 
-For a package that is built by nix, I'm not sure what makes more sense.
-
-The question is, which one is better for a built package? I think uniformity of implementation is the better choice, but I'm not familiar with enough packages where such a step is necessary to be able to say what that means.
+Is there a reason you're bumping Vault to 0.7.1 and not [0.7.2](https://github.com/hashicorp/vault/blob/master/CHANGELOG.md#072-may-8th-2017), which fixes a bug with the audit logging?
