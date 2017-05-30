@@ -1,34 +1,49 @@
 From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] pythonPackages.keepkey: fix impossible constraint
-Date: Tue, 30 May 2017 18:10:23 +0000
-Message-ID: <26251.patch.b2a8b7df5922@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] pythonPackages.ecpy: init at 0.8.1
+Date: Tue, 30 May 2017 18:10:24 +0000
+Message-ID: <26251.patch.0db82856898d@nixpkgs.nixlore.dev>
 In-Reply-To: <26251@nixpkgs.nixlore.dev>
 References: <26251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26251/commits/b2a8b7df59225edadb64e5376a4517ef44b34400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26251/commits/0db82856898d3828a3eb0370dd4ba0428146828b
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/top-level/python-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3f427c604cfb..163c83dfa7a2 100644
+index 163c83dfa7a2..8fbabd6e5b25 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29674,6 +29674,11 @@ EOF
-     # There are no actual tests: "ImportError: No module named tests"
-     doCheck = false;
+@@ -29765,6 +29765,26 @@ EOF
+     };
+   };
  
-+    # remove impossible dependency constraint
-+    postPatch = ''
-+      sed -i -e 's/hidapi==/hidapi>=/' setup.py
-+    '';
++  ecpy = buildPythonPackage rec {
++    name = "ECPy-${version}";
++    version = "0.8.1";
 +
-     meta = {
-       description = "KeepKey Python client";
-       homepage = https://github.com/keepkey/python-keepkey;
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/e/ecpy/${name}.tar.gz";
++      sha256 = "0ab60sx4bbsmccwmdvz1023r0cbzi4phar4ipzn5npdj5gw1ny4l";
++    };
++
++    buildInputs = with self; [
++      hidapi pycrypto pillow protobuf future
++    ];
++
++    meta = {
++      description = "Pure Pyhton Elliptic Curve Library";
++      homepage = "https://github.com/ubinity/ECPy";
++      license = licenses.apache;
++    };
++  };
++
+   x11_hash = buildPythonPackage rec{
+     version = "1.4";
+     name = "x11_hash-${version}";
