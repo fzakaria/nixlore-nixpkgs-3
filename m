@@ -1,17 +1,23 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Google compute image
-Date: Tue, 30 May 2017 20:17:37 +0000
-Message-ID: <26214.c304995450@nixpkgs.nixlore.dev>
-In-Reply-To: <26214@nixpkgs.nixlore.dev>
-References: <26214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Upgrade to python-consul-0.7.0.
+Date: Tue, 30 May 2017 20:21:31 +0000
+Message-ID: <26258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26214#issuecomment-304995450
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26258
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed all the things and left the fetch-ssh-keys daemon for nixops back-compat as both can live side-by-side.
+###### Motivation for this change
 
-I don't have a clear idea of what to do with the mutableUsers option yet as this module is not really meant to be designed to be configurable in the first place.
+Fixes https://github.com/cablehead/python-consul/issues/152
+
+###### Things done
+
+* [X] Tested some basic script that I have that uses this package
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26258
+base-commit: de52d2450eeb781302c1d9f1004d4da74940aff7
