@@ -1,27 +1,19 @@
-From: "proteansec" <proteansec@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvmi: init at 3e4114
-Date: Tue, 30 May 2017 08:22:16 +0000
-Message-ID: <26162.rc119037318@nixpkgs.nixlore.dev>
-In-Reply-To: <26162.rc119029156@nixpkgs.nixlore.dev>
-References: <26162@nixpkgs.nixlore.dev> <26162.rc119029156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5ct: 0.30 -> 0.32
+Date: Tue, 30 May 2017 08:38:35 +0000
+Message-ID: <26120.r40883576@nixpkgs.nixlore.dev>
+In-Reply-To: <26120@nixpkgs.nixlore.dev>
+References: <26120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26162#discussion_r119037318
-X-GitHub-Login: proteansec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26120#pullrequestreview-40883576
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libvmi/default.nix b/pkgs/development/libraries/libvmi/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +    sha256 = "0vbmrj0ij19i55afkqj64q7sgh0scpwk3c99qx6p6gn1qcy2wdss";
-> +  };
-> +
-> +  buildInputs = [ glib xen which libvirt ];
-> +  nativeBuildInputs = [ yacc bison flex libtool autoconf automake pkgconfig ];
-> +
-> +  preConfigure = ''
-> +    ./autogen.sh
+Approved.
 
-Thanks for the tip, fixed.
+Haven't been able to test this locally, but it's a trivial version bump and it builds.
+
+Reviewed-by: Ralith <Ralith@users.noreply.github.com>
