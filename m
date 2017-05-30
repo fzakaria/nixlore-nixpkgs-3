@@ -1,15 +1,23 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildEnv: allow custom environment variables to be set
-Date: Wed, 24 May 2017 03:16:46 +0000
-Message-ID: <20822.c303606500@nixpkgs.nixlore.dev>
-In-Reply-To: <20822@nixpkgs.nixlore.dev>
-References: <20822@nixpkgs.nixlore.dev>
+Subject: Re: Testing `nixos-rebuild switch`
+Date: Tue, 30 May 2017 09:06:16 +0000
+Message-ID: <20886.c304818942@nixpkgs.nixlore.dev>
+In-Reply-To: <20886@nixpkgs.nixlore.dev>
+References: <20886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20822#issuecomment-303606500
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20886#issuecomment-304818942
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing to note is that you can do away with ```passthru```, ```meta```, and ```buildInputs``` once you have this (for the arguments to buildEnv).
+One more datapoint for such tests - https://stackoverflow.com/questions/44220338/taskserver-fails-to-start-on-nixos
+
+The test should:
+- set NixOS version previous before stable
+- start an instance of a service
+- rebuild NixOS against stable
+- check that service was restarted and works. If it wasn't restarted, reboot machine and check it works
+- rebuild NixOS against unstable/master
+- check that service was restarted and works. If it wasn't restarted, reboot machine and check it works
