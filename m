@@ -1,41 +1,36 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Matthias Beyer" <mail@beyermatthias.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.pytest-localserver: 0.3.5 -> 0.3.7
-Date: Tue, 30 May 2017 13:41:31 +0000
-Message-ID: <26238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pythonPackages.pytest-localserver: 0.3.5 -> 0.3.7
+Date: Tue, 30 May 2017 13:41:32 +0000
+Message-ID: <26238.patch.e5fd8d3a3e02@nixpkgs.nixlore.dev>
+In-Reply-To: <26238@nixpkgs.nixlore.dev>
+References: <26238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26238/commits/e5fd8d3a3e02209432f22e80aab61bc47dcf8f71
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Warning
-
-This patch is based on the `nixos-unstable` branch.
-
-###### Motivation for this change
-
-Closes #26237 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Artificially tested (by building). Going to rebuild my system with this patch now and reporting back then.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26238
-base-commit: 30ce98bbc3368027875983f27be72d4a038733aa
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 107fd715b948..9fcbe02c07f0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5281,11 +5281,11 @@ in {
+ 
+   pytest-localserver = buildPythonPackage rec {
+     name = "pytest-localserver-${version}";
+-    version = "0.3.5";
++    version = "0.3.7";
+ 
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/pytest-localserver/${name}.tar.gz";
+-      sha256 = "0dvqspjr6va55zwmnnc2mmpqc7mm65kxig9ya44x1z8aadzxpa4p";
++      sha256 = "1c11hn61n06ms0wmw6536vs5k4k9hlndxsb3p170nva56a9dfa6q";
+     };
+ 
+     propagatedBuildInputs = with self; [ werkzeug ];
