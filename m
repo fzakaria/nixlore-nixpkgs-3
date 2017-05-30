@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treq: 17.3.1 fixes
-Date: Tue, 30 May 2017 19:03:40 +0000
-Message-ID: <26222.c304976264@nixpkgs.nixlore.dev>
-In-Reply-To: <26222@nixpkgs.nixlore.dev>
-References: <26222@nixpkgs.nixlore.dev>
+Subject: Re: nvidia proprietary legacy driver 304 fails on nixos-rebuild
+Date: Tue, 30 May 2017 19:03:50 +0000
+Message-ID: <26250.c304976314@nixpkgs.nixlore.dev>
+In-Reply-To: <26250@nixpkgs.nixlore.dev>
+References: <26250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26222#issuecomment-304976264
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26250#issuecomment-304976314
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nand0p its just that its the wrong destination. Documentation likely goes somewhere in `/share`. I'm not too familiar with those things though.
+@olejorgenb: thanks for the report!   Otherwise the driver works OK on the default kernel?
