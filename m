@@ -1,36 +1,37 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] linux: 4.9.94 -> 4.9.95
-Date: Tue, 30 May 2017 14:21:35 +0000
-Message-ID: <26240.patch.966defff34d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Haskell Packages: Use correct version of indexed-list-literals for vector-sized-1.0.0.0
+Date: Tue, 30 May 2017 14:21:36 +0000
+Message-ID: <26240.patch.5778c4150abd@nixpkgs.nixlore.dev>
 In-Reply-To: <26240@nixpkgs.nixlore.dev>
 References: <26240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240/commits/966defff34d7c0edee2544348e44e6eaba424d35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240/commits/5778c4150abd0212465420410ecce5f235c78059
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 569f472545eb..2f10bcc0ea80 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,11 +1,11 @@
- { stdenv, buildPackages, hostPlatform, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 21207f40d38e..1e993524b5ce 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1026,10 +1026,13 @@ self: super: {
+   # This package refers to the wrong library (itself in fact!)
+   vulkan = super.vulkan.override { vulkan = pkgs.vulkan-loader; };
  
- buildLinux (args // rec {
--  version = "4.9.94";
-+  version = "4.9.95";
-   extraMeta.branch = "4.9";
++  vector-sized_1_0_0_0 = super.vector-sized_1_0_0_0.override {
++    indexed-list-literals = self.indexed-list-literals_0_2_0_0;
++  };
++
+   # Both need a more up-to-date version
+   hlint = super.hlint.override { extra = self.extra_1_6_6; };
+   hoogle = super.hoogle.override { extra = self.extra_1_6_6; };
+-
+ }
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "15rd1rmvwx6wyqp857bdl77ijd233svm5wxyjyj8dy8n36yivk39";
-+    sha256 = "1x4z66v6zl4q0hzinzb1wvlq9fd3v4sbwj9lay69f3vdq8knsnly";
-   };
- } // (args.argsOverride or {}))
+ //
