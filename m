@@ -1,19 +1,33 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `isStorePath` tests
-Date: Tue, 30 May 2017 14:23:38 +0000
-Message-ID: <26223.r40964501@nixpkgs.nixlore.dev>
-In-Reply-To: <26223@nixpkgs.nixlore.dev>
-References: <26223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpxsee: 4.3 -> 4.8
+Date: Tue, 30 May 2017 14:50:10 +0000
+Message-ID: <26241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26223#pullrequestreview-40964501
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26241
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Didn't I already merge this function?
+bump to latest upstream 
 
-Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26241
+base-commit: 53835c93cb4bc1c6228ee04d6788398a8ab36ab4
