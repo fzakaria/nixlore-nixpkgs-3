@@ -1,15 +1,15 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.tensorflow: Don't change the rpath to point to gcc4.9
-Date: Tue, 30 May 2017 09:10:19 +0000
-Message-ID: <26213.c304819814@nixpkgs.nixlore.dev>
+Date: Tue, 30 May 2017 09:12:32 +0000
+Message-ID: <26213.merged.1496135552@nixpkgs.nixlore.dev>
 In-Reply-To: <26213@nixpkgs.nixlore.dev>
 References: <26213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26213#issuecomment-304819814
-X-GitHub-Login: jyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26213
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg I've applied the changes as you suggested. In fact I've removed all explicit mentions of gcc. Let me know if the code is now idiomatic or not. :)
+Merged into master as 84a13a8bddf0a25940ab725af1dc1fd8cdbc904a.
