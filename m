@@ -1,17 +1,38 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add `isStorePath` tests
-Date: Tue, 30 May 2017 00:29:56 +0000
-Message-ID: <26223@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib/string: make `isStorePath` total
+Date: Tue, 30 May 2017 00:29:57 +0000
+Message-ID: <26223.patch.b39ea9bef805@nixpkgs.nixlore.dev>
+In-Reply-To: <26223@nixpkgs.nixlore.dev>
+References: <26223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26223/commits/b39ea9bef805331a9211013184e579e78b8375c5
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some tests cc @zimbatm
-
+fix #9278
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/26223
-base-commit: 72cf5a111916d72b8f1b37c40d4996e7b89145d8
+ lib/strings.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/lib/strings.nix b/lib/strings.nix
+index d48624257cf0..1cc633c729dc 100644
+--- a/lib/strings.nix
++++ b/lib/strings.nix
+@@ -438,8 +438,13 @@ rec {
+        => true
+        isStorePath pkgs.python
+        => true
++       isStorePath [] || isStorePath 42 || isStorePath {} || …
++       => false
+   */
+-  isStorePath = x: builtins.substring 0 1 (toString x) == "/" && dirOf (builtins.toPath x) == builtins.storeDir;
++  isStorePath = x:
++       builtins.isString x
++    && builtins.substring 0 1 (toString x) == "/"
++    && dirOf (builtins.toPath x) == builtins.storeDir;
+ 
+   /* Convert string to int
+      Obviously, it is a bit hacky to use fromJSON that way.
