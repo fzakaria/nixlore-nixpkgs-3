@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Automated emacs package updates
-Date: Tue, 30 May 2017 20:05:21 +0000
-Message-ID: <26257.c304992245@nixpkgs.nixlore.dev>
-In-Reply-To: <26257@nixpkgs.nixlore.dev>
-References: <26257@nixpkgs.nixlore.dev>
+Subject: Re: Python attempts to import incorrect script because of wrappGapps rename
+Date: Tue, 30 May 2017 20:08:25 +0000
+Message-ID: <26225.c304993035@nixpkgs.nixlore.dev>
+In-Reply-To: <26225@nixpkgs.nixlore.dev>
+References: <26225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26257#issuecomment-304992245
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26225#issuecomment-304993035
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mdorman, thanks for your PR! By analyzing the history of the files in this pull request, we identified @puffnfresh and @ttuegel to be potential reviewers.
+I did not say you were using unstable. I asked whether you intend to contribute this to unstable (i.e., the master branch of this repo). The commit I referred to will not be backported to stable.
