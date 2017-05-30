@@ -1,35 +1,58 @@
-From: "diegs" <diegs@users.noreply.github.com>
+From: "Diego Pontoriero" <diego.pontoriero@coreos.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform: 0.9.4 -> 0.9.6.
-Date: Tue, 30 May 2017 20:58:30 +0000
-Message-ID: <26260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform: 0.9.4 -> 0.9.6.
+Date: Tue, 30 May 2017 20:58:31 +0000
+Message-ID: <26260.patch.6a27b46deef7@nixpkgs.nixlore.dev>
+In-Reply-To: <26260@nixpkgs.nixlore.dev>
+References: <26260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26260/commits/6a27b46deef753202bf11cdbd0e823733e2418d1
 X-GitHub-Login: diegs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Terraform version 0.9.6 has several important fixes.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/cluster/terraform/default.nix         | 12 ++++--------
+ pkgs/top-level/all-packages.nix                      |  4 ++--
+ 2 files changed, 6 insertions(+), 10 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26260
-base-commit: de52d2450eeb781302c1d9f1004d4da74940aff7
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index c89f871b1c5f..0173a8985756 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -48,13 +48,9 @@ in {
+     sha256 = "0ibgpcpvz0bmn3cw60nzsabsrxrbmmym1hv7fx6zmjxiwd68w5gb";
+   };
+ 
+-  terraform_0_9_4 = generic {
+-    version   = "0.9.4";
+-    sha256    = "07vcmjyl0y48hm5lqqzdd51hmrxapvywzbdkg5f3rcqd7dn9c2xs";
+-    postPatch = ''
+-      rm builtin/providers/dns/data_dns_cname_record_set_test.go
+-      rm builtin/providers/vsphere/resource_vsphere_file_test.go
+-    '';
+-    doCheck   = true;
++  terraform_0_9_6 = generic {
++    version = "0.9.6";
++    sha256 = "1f6z1zkklzpqgc7akgdz1g306ccmhni5lmg7i6g762n3qai60bnv";
++    doCheck = true;
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20d04741120b..87c4d93af680 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18571,10 +18571,10 @@ with pkgs;
+   inherit (callPackage ../applications/networking/cluster/terraform {})
+     terraform_0_8_5
+     terraform_0_8_8
+-    terraform_0_9_4;
++    terraform_0_9_6;
+ 
+   terraform_0_8 = terraform_0_8_8;
+-  terraform_0_9 = terraform_0_9_4;
++  terraform_0_9 = terraform_0_9_6;
+   terraform = terraform_0_9;
+ 
+   terraform-inventory = callPackage ../applications/networking/cluster/terraform-inventory {};
