@@ -1,19 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "proteansec" <proteansec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Google compute image
-Date: Tue, 30 May 2017 08:15:27 +0000
-Message-ID: <26214.c304807145@nixpkgs.nixlore.dev>
-In-Reply-To: <26214@nixpkgs.nixlore.dev>
-References: <26214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvmi: init at 3e4114
+Date: Tue, 30 May 2017 08:22:16 +0000
+Message-ID: <26162.rc119037318@nixpkgs.nixlore.dev>
+In-Reply-To: <26162.rc119029156@nixpkgs.nixlore.dev>
+References: <26162@nixpkgs.nixlore.dev> <26162.rc119029156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26214#issuecomment-304807145
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26162#discussion_r119037318
+X-GitHub-Login: proteansec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does the google compute engine tool behave when you chose not to allow mutableUsers? Is it possible to disable anything related to creating users in the tool? If so, can we implement that depending on the mutableUsers config option?
+> diff --git a/pkgs/development/libraries/libvmi/default.nix b/pkgs/development/libraries/libvmi/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    sha256 = "0vbmrj0ij19i55afkqj64q7sgh0scpwk3c99qx6p6gn1qcy2wdss";
+> +  };
+> +
+> +  buildInputs = [ glib xen which libvirt ];
+> +  nativeBuildInputs = [ yacc bison flex libtool autoconf automake pkgconfig ];
+> +
+> +  preConfigure = ''
+> +    ./autogen.sh
 
-Good idea. I could not start the google-accounts-daemon is `mutableUsers = false`. In that case the nixos configuration would be provisioned through the metadata startup-script and would have to contain the SSH keys.
-
-There is still work to do on this PR but thanks everyone for your feedback. I will let you know when it's ready for another round of review.
+Thanks for the tip, fixed.
