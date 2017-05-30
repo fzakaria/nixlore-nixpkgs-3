@@ -1,18 +1,35 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "apeschar" <apeschar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: support Conda package manager
-Date: Tue, 30 May 2017 16:30:44 +0000
-Message-ID: <26245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.scrapy: fix 1.4.0 update
+Date: Tue, 30 May 2017 16:32:57 +0000
+Message-ID: <26246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26245
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26246
+X-GitHub-Login: apeschar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Conda (Anaconda / Miniconda) is a binary package manager widely used especially in the Python community. It'd be nice to be able use it easily in NixOS. I recently managed to get it working on my own system nicely. I wrote the details into a [blog post](http://www.jaakkoluttinen.fi/blog/conda-on-nixos/). Any ideas how this could be made usable in nixpkgs? I could try to work on it, but I'd need some ideas on how to approach that or where to look for some ideas.
+###### Motivation for this change
 
-@FRidh: By the way, I got Spyder working with this setup.
+The untested update to Scrapy 1.4.0 (6b999f3c42607342231b6fe119fcf0f934f40fd8) broke this package. It's fixed by removing some useless lines from a patch.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26245
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26246
+base-commit: 13181204841f151a07d1e75155d24daa641fa0de
