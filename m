@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kbfs service: init
-Date: Tue, 30 May 2017 00:28:45 +0000
-Message-ID: <25610.c304747952@nixpkgs.nixlore.dev>
-In-Reply-To: <25610@nixpkgs.nixlore.dev>
-References: <25610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib: Consolidate platform configurations (used for crossSystem)
+Date: Tue, 30 May 2017 00:46:18 +0000
+Message-ID: <26037.c304749379@nixpkgs.nixlore.dev>
+In-Reply-To: <26037@nixpkgs.nixlore.dev>
+References: <26037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25610#issuecomment-304747952
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26037#issuecomment-304749379
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What does ```systemctl --user show keybase | grep HOME``` show?
+http://hydra.nixos.org/eval/1363131 tracks building the cross stuff. **edit** all passed!
