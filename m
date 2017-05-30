@@ -1,35 +1,39 @@
-From: "jensbin" <jensbin@users.noreply.github.com>
+From: "Jens Binkert" <jensbin@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager_dmenu: unstable-2017-04-13 -> unstable-2017-05-28
-Date: Tue, 30 May 2017 13:52:16 +0000
-Message-ID: <26239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager_dmenu: unstable-2017-04-13 -> unstable-2017-05-28
+Date: Tue, 30 May 2017 13:52:17 +0000
+Message-ID: <26239.patch.479ddf0f1396@nixpkgs.nixlore.dev>
+In-Reply-To: <26239@nixpkgs.nixlore.dev>
+References: <26239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26239/commits/479ddf0f139648a716c9110957e3cf3485f82558
 X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-* Handle unicode AP names.
-* Only use rofi_highlight when config file says to
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/networkmanager_dmenu/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26239
-base-commit: 30ce98bbc3368027875983f27be72d4a038733aa
+diff --git a/pkgs/tools/networking/networkmanager_dmenu/default.nix b/pkgs/tools/networking/networkmanager_dmenu/default.nix
+index f9b84be6015f..79fad953a2c5 100644
+--- a/pkgs/tools/networking/networkmanager_dmenu/default.nix
++++ b/pkgs/tools/networking/networkmanager_dmenu/default.nix
+@@ -4,13 +4,13 @@
+ let inherit (python3Packages) python pygobject3;
+ in stdenv.mkDerivation rec {
+   name = "networkmanager_dmenu-unstable-${version}";
+-  version = "2017-04-13";
++  version = "2017-05-28";
+ 
+   src = fetchFromGitHub {
+     owner = "firecat53";
+     repo = "networkmanager-dmenu";
+-    rev = "fbc0704702b32c2efb30ba6b5c0ad6f054a71a18";
+-    sha256 = "1584zrhla1njvkrbvb1rq66q06gs510f0l1ls3z7x7jmn322y6yr";
++    rev = "eeb8e6922dee887890884f129b51bb21b0047d30";
++    sha256 = "00n82sjjqk76sfxi92f5vnzpngk66cqwyzqdanbszpl019ajr5h6";
+   };
+ 
+   buildInputs = [ glib python pygobject3 gobjectIntrospection networkmanager python3Packages.wrapPython ];
