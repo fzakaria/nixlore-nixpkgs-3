@@ -1,40 +1,41 @@
-From: "Alastair Pharo" <asppsa@gmail.com>
+From: "Francesco Gazzetta" <francygazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] pure: 0.66 -> 0.68
-Date: Tue, 30 May 2017 14:21:27 +0000
-Message-ID: <26240.patch.9a94dd5e7b4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] bash-supergenpass: 2012-11-02 -> 2018-04-18
+Date: Tue, 30 May 2017 14:21:28 +0000
+Message-ID: <26240.patch.780558a7ea3b@nixpkgs.nixlore.dev>
 In-Reply-To: <26240@nixpkgs.nixlore.dev>
 References: <26240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240/commits/9a94dd5e7b4c25dd4a5c41679aef9d4a534ef9d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240/commits/780558a7ea3b6fc7007a3516a9f9c520402b7535
 X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/pure/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/tools/security/bash-supergenpass/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/pure/default.nix b/pkgs/development/interpreters/pure/default.nix
-index 133329f4f203..c2b120576ea2 100644
---- a/pkgs/development/interpreters/pure/default.nix
-+++ b/pkgs/development/interpreters/pure/default.nix
-@@ -3,14 +3,12 @@
+diff --git a/pkgs/tools/security/bash-supergenpass/default.nix b/pkgs/tools/security/bash-supergenpass/default.nix
+index f85d847f5f95..59be6ed0ec26 100644
+--- a/pkgs/tools/security/bash-supergenpass/default.nix
++++ b/pkgs/tools/security/bash-supergenpass/default.nix
+@@ -2,15 +2,15 @@
  
  stdenv.mkDerivation rec {
-   baseName="pure";
--  project="pure-lang";
--  version="0.66";
-+  version="0.68";
-   name="${baseName}-${version}";
--  extension="tar.gz";
+   name = "bash-supergenpass-unstable-${version}";
+-  version = "2012-11-02";
++  version = "2018-04-18";
  
-   src = fetchurl {
--    url="https://bitbucket.org/purelang/${project}/downloads/${name}.${extension}";
--    sha256="42df6832476e8bee3a7ca179671284c1edd7bc82b71062fa0de62fd2117ee676";
-+    url="https://github.com/agraef/pure-lang/releases/download/${name}/${name}.tar.gz";
-+    sha256="0px6x5ivcdbbp2pz5n1r1cwg1syadklhjw8piqhl63n91i4r7iyb";
+   nativeBuildInputs = [ makeWrapper ];
+ 
+   src = fetchFromGitHub {
+     owner = "lanzz";
+     repo = "bash-supergenpass";
+-    rev = "c84eaa22fb59ab6c390e7f2de7984513347e3a9a";
+-    sha256 = "0d3l55kdrf6arb98vwwz9ww55ing5w323fg7546v56hlq3hs5qc9";
++    rev = "ece772b9ec095946ac4ea985cda5561b211e56f0";
++    sha256 = "1gkbrycyyl7y3klbfx7xjvvfw5df1h4fj6x1f73gglfy6nk8ffnd";
    };
  
-   buildInputs = [ bison flex makeWrapper ];
+   installPhase = ''
