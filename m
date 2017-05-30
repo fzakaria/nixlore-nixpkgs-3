@@ -1,27 +1,34 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "carlosdagos" <carlosdagos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add `isStorePath` tests
-Date: Tue, 30 May 2017 14:20:43 +0000
-Message-ID: <26223.rc119112730@nixpkgs.nixlore.dev>
-In-Reply-To: <26223.patch.3e3d3ac29550@nixpkgs.nixlore.dev>
-References: <26223@nixpkgs.nixlore.dev> <26223.patch.3e3d3ac29550@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] go-jira: init at 0.1.14
+Date: Tue, 30 May 2017 14:21:01 +0000
+Message-ID: <26240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26223#discussion_r119112730
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240
+X-GitHub-Login: carlosdagos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-> @@ -88,6 +87,35 @@ runTests {
-> [...]
-> +  testIsStorePath =  {
-> +    expr =
-> +      let goodPath =
-> +            "/nix/store/d945ibfx9x185xf04b890y4f9g3cbb63-python-2.7.11";
-> +      in {
-> +        storePath = isStorePath goodPath;
-> +        storePathAppendix = isStorePath
-> +          "${goodPath}/bin/python";
+###### Motivation for this change
 
-why isn't that a store path?
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26240
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
