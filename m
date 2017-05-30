@@ -1,15 +1,33 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "womfoo" <womfoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LightDM logs to /var/log rather than journal
-Date: Tue, 30 May 2017 14:52:26 +0000
-Message-ID: <26172.c304903730@nixpkgs.nixlore.dev>
-In-Reply-To: <26172@nixpkgs.nixlore.dev>
-References: <26172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iasl: 20130117 -> 20170303
+Date: Tue, 30 May 2017 14:53:28 +0000
+Message-ID: <26242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26172#issuecomment-304903730
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26242
+X-GitHub-Login: womfoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm coming to a conclusion that capturing the output of the greeter as part of `display-manager` may not be possible. While I managed to get its output captured in the journal the greeter runs in a new user session and is no longer considered to be a part of `display-manager` and I believe there is no way to associate the greeter with it. So it seems that the output of `lightdm` and `X` is best that can be done, unless anyone has any other ideas.
+###### Motivation for this change
+
+latest upstream
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26242
+base-commit: 53835c93cb4bc1c6228ee04d6788398a8ab36ab4
