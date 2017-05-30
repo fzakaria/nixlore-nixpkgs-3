@@ -1,15 +1,19 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #35541 from xeji/containers-extraflags
-Date: Tue, 30 May 2017 14:22:41 +0000
-Message-ID: <26240.patch.862f5b0b34bd@nixpkgs.nixlore.dev>
-In-Reply-To: <26240@nixpkgs.nixlore.dev>
-References: <26240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add `isStorePath` tests
+Date: Tue, 30 May 2017 14:23:38 +0000
+Message-ID: <26223.r40964501@nixpkgs.nixlore.dev>
+In-Reply-To: <26223@nixpkgs.nixlore.dev>
+References: <26223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240/commits/862f5b0b34bd2af8176a2755d26aecaf7e475f63
-X-GitHub-Login: carlosdagos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26223#pullrequestreview-40964501
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 862f5b0b34bd2af8176a2755d26aecaf7e475f63 is a merge and has no patch of its own.]
+Approved.
+
+Didn't I already merge this function?
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
