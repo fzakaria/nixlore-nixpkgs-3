@@ -1,28 +1,26 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wip: openstackclient: 1.7.1 -> 3.11.0
-Date: Tue, 30 May 2017 09:11:37 +0000
-Message-ID: <25898.c304820105@nixpkgs.nixlore.dev>
-In-Reply-To: <25898@nixpkgs.nixlore.dev>
-References: <25898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Janestreet 0.9
+Date: Tue, 30 May 2017 09:40:56 +0000
+Message-ID: <25658.c304826775@nixpkgs.nixlore.dev>
+In-Reply-To: <25658@nixpkgs.nixlore.dev>
+References: <25658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25898#issuecomment-304820105
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25658#issuecomment-304826775
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nlewo perhaps I should have been more clear then. Its not ok to add additional versions of packages to `python-packages.nix`, however, in your expression, you can override `python-packages.nix` and provide custom versions. E.g.
+> Adding gcc to re2’s buildInputs make the build go through. But this looks like a bad idea.
+> Moreover, it results in crazy linking errors in patdiff build.
 
-```
-let
-  mypython = python.pkgs.override {
-    packageOverrides = self: super: {
-      requests = super.buildPythonPackage {
-        ...
-      }; 
-     };
-  };
-in ...
-```
-Then, `mypython.pkgs` uses the new `requests` for both direct and transitive dependencies.
+I am making re2 platform specific for now because I don't want to delay this PR forever but it would be interesting to find a better solution for this. In particular, given that nixpkgs already packages Google's re2 (the C library), could it be used instead of the C sources shipped in the OCaml package? (Although for now, it is a bit outdated compared to the version Jane Street's re2 is based upon.)
+
+> I think it’s worth telling upstream about this issue.
+
+Yes, although I'd be interested to have you or another OSX person do it, since the only way I could test things was through Travis (not the most practical).
+
+> About patdiff again: does the build inputs need to be propagated?
+
+Indeed, they don't, I was just following the general model without really thinking. I've updated this.
