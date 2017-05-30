@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python.pkgs.flask_migrate: 1.7.0 -> 2.0.3
-Date: Tue, 30 May 2017 11:35:27 +0000
-Message-ID: <26233.rc119074762@nixpkgs.nixlore.dev>
+Date: Tue, 30 May 2017 11:38:15 +0000
+Message-ID: <26233.rc119075210@nixpkgs.nixlore.dev>
 In-Reply-To: <26233.rc119074110@nixpkgs.nixlore.dev>
 References: <26233@nixpkgs.nixlore.dev> <26233.rc119074110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26233#discussion_r119074762
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26233#discussion_r119075210
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  patchPhase = ''
 > +    substituteInPlace tests/test_migrate.py --replace "python" "${python.executable}"
 
-it likely existed then before I added the symlink
+Hmm. Seems happy. Will push that version.
