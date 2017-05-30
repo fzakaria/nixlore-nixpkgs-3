@@ -1,15 +1,35 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "res0nat0r" <res0nat0r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treq: 17.3.1 fixes
-Date: Tue, 30 May 2017 16:51:26 +0000
-Message-ID: <26222.c304939809@nixpkgs.nixlore.dev>
-In-Reply-To: <26222@nixpkgs.nixlore.dev>
-References: <26222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pachyderm: 1.3.0 -> 1.4.6
+Date: Tue, 30 May 2017 17:01:03 +0000
+Message-ID: <26248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26222#issuecomment-304939809
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26248
+X-GitHub-Login: res0nat0r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh ready_for_review
+###### Motivation for this change
+
+* Version bump
+
+###### Things done
+
+- [X ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26248
+base-commit: 13181204841f151a07d1e75155d24daa641fa0de
