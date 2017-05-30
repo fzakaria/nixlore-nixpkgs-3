@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-modules: refactor package set
-Date: Tue, 30 May 2017 19:03:26 +0000
-Message-ID: <26253.merged.1496171006@nixpkgs.nixlore.dev>
-In-Reply-To: <26253@nixpkgs.nixlore.dev>
-References: <26253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treq: 17.3.1 fixes
+Date: Tue, 30 May 2017 19:03:40 +0000
+Message-ID: <26222.c304976264@nixpkgs.nixlore.dev>
+In-Reply-To: <26222@nixpkgs.nixlore.dev>
+References: <26222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26253
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26222#issuecomment-304976264
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec9a23332f06eca2996b15dfd83abfd54a27437a.
+@nand0p its just that its the wrong destination. Documentation likely goes somewhere in `/share`. I'm not too familiar with those things though.
