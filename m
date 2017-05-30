@@ -1,17 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: fix RPATH
-Date: Tue, 30 May 2017 07:22:45 +0000
-Message-ID: <26201.c304795883@nixpkgs.nixlore.dev>
-In-Reply-To: <26201@nixpkgs.nixlore.dev>
-References: <26201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python: django-compat & django-hijack tests (also bump django-hijack)
+Date: Tue, 30 May 2017 07:29:03 +0000
+Message-ID: <26166.c304797279@nixpkgs.nixlore.dev>
+In-Reply-To: <26166@nixpkgs.nixlore.dev>
+References: <26166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26201#issuecomment-304795883
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26166#issuecomment-304797279
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, right, I didn't realize there would (still) be the other patchelf running *afterwards*.
+Hi,
 
-So the only remaining risk I can see is if calibre linked to library from some other path, though that doesn't seem too likely.  Well, *both* PRs seem OK to me :-)
+Sorry for late reply, I was away some day and still have some work to catch up ^_^
+
+Looks good to me, and `nox` passes. I merge it right away.
