@@ -1,35 +1,29 @@
-From: "Alexandre Peyroux" <alex@xn--wxa.email>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] insync: 1.3.13.36129 -> 1.3.16.36155
-Date: Wed, 31 May 2017 17:32:43 +0000
-Message-ID: <26278.patch.a5f12abfd3c6@nixpkgs.nixlore.dev>
-In-Reply-To: <26278@nixpkgs.nixlore.dev>
-References: <26278@nixpkgs.nixlore.dev>
+Subject: Cannot search beamPackages
+Date: Wed, 31 May 2017 17:33:09 +0000
+Message-ID: <26279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26278/commits/a5f12abfd3c61cad8dc28ad65db2cc28db39db12
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26279
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/insync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+I am currently unable to search `beamPackages`
+```
+error: anonymous function at /nix/store/53fik4s4mflzc3dbhxyvcdsrqsdjf2rg-nixpkgs-17.09pre108299.ec9a23332f/nixpkgs/pkgs/development/beam-modules/hex-packages.nix:1550:9 called without required argument ‘redix_0_3_6’, at /nix/store/53fik4s4mflzc3dbhxyvcdsrqsdjf2rg-nixpkgs-17.09pre108299.ec9a23332f/nixpkgs/lib/customisation.nix:56:12
+```
+### Steps to reproduce
+`$ nix-env -f "<nixpkgs>" -qaP -A beamPackages`
 
-diff --git a/pkgs/applications/networking/insync/default.nix b/pkgs/applications/networking/insync/default.nix
-index 86cc9bded10d..7beb489178b6 100644
---- a/pkgs/applications/networking/insync/default.nix
-+++ b/pkgs/applications/networking/insync/default.nix
-@@ -2,10 +2,10 @@
- 
- stdenv.mkDerivation rec {
-   name = "insync-${version}";
--  version = "1.3.13.36129";
-+  version = "1.3.16.36155";
-   src = fetchurl {
-     url = "http://s.insynchq.com/builds/insync-portable_${version}_amd64.tar.bz2";
--    sha256 = "18d8ww529nvhwcl5k31qmkzb83k9753ics0dw64w202r8vwbm3cd";
-+    sha256 = "1gf1qg7mkbcgqhwxkiljmd1w2zvarq6vhxhips3w06bqdyg12210";
-   };
- 
-   buildInputs = [ makeWrapper ];
+## Technical details
+
+* System: OSX 10.11.6
+* Nix version: nix-env (Nix) 1.11.9
+* Nixpkgs version: "17.09pre108299.ec9a23332f"
+* Sandboxing enabled: No such file
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26279
