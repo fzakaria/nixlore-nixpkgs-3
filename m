@@ -1,33 +1,15 @@
-From: "Alexander V. Nikolaev" <avn@avnik.info>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtile: Fix using qtile together with desktop
-Date: Wed, 31 May 2017 15:45:40 +0000
-Message-ID: <26277.patch.ff52233bcaf4@nixpkgs.nixlore.dev>
-In-Reply-To: <26277@nixpkgs.nixlore.dev>
-References: <26277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
+Date: Wed, 31 May 2017 16:36:49 +0000
+Message-ID: <26275.c305244431@nixpkgs.nixlore.dev>
+In-Reply-To: <26275@nixpkgs.nixlore.dev>
+References: <26275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26277/commits/ff52233bcaf4d2f4a06b10d8e9cf087f4661f636
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-305244431
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funny bug, which prevent qtile to co-exists with desktop manager
-(or program pretending to be DE)
----
- nixos/modules/services/x11/window-managers/qtile.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/x11/window-managers/qtile.nix b/nixos/modules/services/x11/window-managers/qtile.nix
-index 37f84f0903c3..ad3b65150b01 100644
---- a/nixos/modules/services/x11/window-managers/qtile.nix
-+++ b/nixos/modules/services/x11/window-managers/qtile.nix
-@@ -15,7 +15,7 @@ in
-     services.xserver.windowManager.session = [{
-       name = "qtile";
-       start = ''
--        ${pkgs.qtile}/bin/qtile
-+        ${pkgs.qtile}/bin/qtile &
-         waitPID=$!
-       '';
-     }];
+cargo doesn't build for me either, but I get a different error that indicates that the registry needs to be updated. I'm going to try that.
