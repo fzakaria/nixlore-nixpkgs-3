@@ -1,209 +1,226 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] nixos: cleanup environment variables of desktop environments
-Date: Wed, 31 May 2017 20:23:49 +0000
-Message-ID: <26287.patch.28ca7f3beb93@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] gtk{2,3}: support architecture-dependent immodules
+Date: Wed, 31 May 2017 20:23:50 +0000
+Message-ID: <26287.patch.a0595c06a972@nixpkgs.nixlore.dev>
 In-Reply-To: <26287@nixpkgs.nixlore.dev>
 References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/28ca7f3beb9354cd25037f2f8656f38cee0377a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/a0595c06a972b1615a846bcf1c312eba0a5b1776
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most of needed variables are already defined system-wide or could be moved there.
+This makes it possible to have working input methods in 32-bit programs on a
+64-bit system.
 ---
- nixos/modules/programs/environment.nix             | 13 ++++++++-----
- nixos/modules/services/hardware/acpid.nix          |  3 +--
- nixos/modules/services/misc/dictd.nix              |  1 -
- .../modules/services/network-filesystems/samba.nix |  3 +--
- nixos/modules/services/system/nscd.nix             |  2 +-
- .../x11/desktop-managers/enlightenment.nix         | 14 +++++---------
- .../services/x11/desktop-managers/gnome3.nix       |  9 ---------
- .../services/x11/desktop-managers/plasma5.nix      |  1 -
- .../modules/services/x11/desktop-managers/xfce.nix |  3 ---
- 9 files changed, 16 insertions(+), 33 deletions(-)
+ .../libraries/gtk+/2.0-immodules.cache.patch  | 65 +++++++++++++------
+ pkgs/development/libraries/gtk+/2.x.nix       | 10 ++-
+ .../libraries/gtk+/3.0-immodules.cache.patch  | 65 +++++++++++++------
+ pkgs/development/libraries/gtk+/3.x.nix       |  9 ++-
+ 4 files changed, 105 insertions(+), 44 deletions(-)
 
-diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
-index ba356a8ad2dd..caf1e9aaf370 100644
---- a/nixos/modules/programs/environment.nix
-+++ b/nixos/modules/programs/environment.nix
-@@ -21,6 +21,7 @@ in
-         PAGER = mkDefault "less -R";
-         EDITOR = mkDefault "nano";
-         XCURSOR_PATH = [ "$HOME/.icons" ];
-+        GTK_DATA_PREFIX = "/run/current-system/sw";
-       };
- 
-     environment.profiles =
-@@ -37,15 +38,17 @@ in
-         TERMINFO_DIRS = [ "/share/terminfo" ];
-         PERL5LIB = [ "/lib/perl5/site_perl" ];
-         KDEDIRS = [ "" ];
--        STRIGI_PLUGIN_PATH = [ "/lib/strigi/" ];
--        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" ];
--        QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins/" ];
--        GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
-         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
-         XDG_DATA_DIRS = [ "/share" ];
-         XCURSOR_PATH = [ "/share/icons" ];
--        MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
-+
-         LIBEXEC_PATH = [ "/lib/libexec" ];
-+        STRIGI_PLUGIN_PATH = [ "/lib/strigi" ];
-+        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" "/lib/qt5/plugins" ];
-+        QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
-+        GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
-+        MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
-+        GIO_EXTRA_MODULES = [ "/lib/gio/modules" ];
-       };
- 
-     environment.extraInit =
-diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
-index bb17c8859d84..3cea402dac29 100644
---- a/nixos/modules/services/hardware/acpid.nix
-+++ b/nixos/modules/services/hardware/acpid.nix
-@@ -118,9 +118,8 @@ in
-       unitConfig = {
-         ConditionVirtualization = "!systemd-nspawn";
-         ConditionPathExists = [ "/proc/acpi" ];
-+        ExecStart = "${pkgs.acpid}/bin/acpid --confdir ${acpiConfDir}";
-       };
+diff --git a/pkgs/development/libraries/gtk+/2.0-immodules.cache.patch b/pkgs/development/libraries/gtk+/2.0-immodules.cache.patch
+index 1b8231756e71..520aaa8f2045 100644
+--- a/pkgs/development/libraries/gtk+/2.0-immodules.cache.patch
++++ b/pkgs/development/libraries/gtk+/2.0-immodules.cache.patch
+@@ -1,27 +1,52 @@
+---- a/gtk/gtkrc.c	2014-09-30 05:02:17.000000000 +0900
+-+++ b/gtk/gtkrc.c	2016-04-09 17:39:51.363288355 +0900
+-@@ -445,5 +445,23 @@
++diff -ru3 gtk+-2.24.31-old/gtk/gtkrc.c gtk+-2.24.31/gtk/gtkrc.c
++--- gtk+-2.24.31-old/gtk/gtkrc.c	2017-05-31 17:16:50.621477657 +0300
+++++ gtk+-2.24.31/gtk/gtkrc.c	2017-05-31 18:31:11.016403313 +0300
++@@ -440,11 +440,47 @@
++ gtk_rc_get_im_module_file (void)
++ {
++   const gchar *var = g_getenv ("GTK_IM_MODULE_FILE");
++-  gchar *result = NULL;
+++  const gchar *nix_profiles = g_getenv ("NIX_PROFILES");
+++  gchar *result = NULL, *candidate;
+++  const gchar * const *nix_dirs;
+++  gint i;
++ 
+    if (var)
+      result = g_strdup (var);
+  
+-+  // check NIX_PROFILES paths.
+-+  const gchar *nixProfilesEnv = g_getenv ("NIX_PROFILES");
+-+  gchar *cachePath;
+-+  guint i;
+-+
+-+  if(nixProfilesEnv && !result){
+-+    gchar **paths = g_strsplit(nixProfilesEnv, " ", -1);
+-+    for (i = 0; paths[i] != NULL; i++){
+-+      cachePath = g_build_filename(paths[i], "etc", "gtk-2.0", "immodules.cache", NULL);
+-+      if( g_file_test( cachePath, G_FILE_TEST_EXISTS) ){
+-+        if(result) g_free(result);
+-+        result = g_strdup(cachePath);
+-+      }
+-+      g_free(cachePath);
+++  if(!result && nix_profiles)
+++    {
+++      nix_dirs = g_strsplit (nix_profiles, " ", -1);
+++      for (i = 0; nix_dirs[i]; i++)
+++        {
+++          candidate = g_build_filename (nix_dirs[i], "etc", "gtk-2.0", "immodules-@system@.cache", NULL);
+++          if (g_file_test (candidate, G_FILE_TEST_EXISTS))
+++            {
+++              if (result)
+++                g_free (result);
+++              result = candidate;
+++            }
+++          else
+++            g_free (candidate);
+++        }
+++      if (!result)
+++        {
+++          for (i = 0; nix_dirs[i]; i++)
+++            {
+++              candidate = g_build_filename (nix_dirs[i], "etc", "gtk-2.0", "immodules.cache", NULL);
+++              if (g_file_test (candidate, G_FILE_TEST_EXISTS))
+++                {
+++                  if (result)
+++                    g_free (result);
+++                  result = candidate;
+++                }
+++              else
+++                g_free (candidate);
+++            }
+++        }
+++      g_strfreev (nix_dirs);
+ +    }
+-+    g_strfreev(paths);
+-+  }
+ +
+    if (!result)
+      {
 -
--      script = "acpid --confdir ${acpiConfDir}";
-     };
++       if (im_module_file)
+diff --git a/pkgs/development/libraries/gtk+/2.x.nix b/pkgs/development/libraries/gtk+/2.x.nix
+index f6e718d82e9a..4a9c323a39e3 100644
+--- a/pkgs/development/libraries/gtk+/2.x.nix
++++ b/pkgs/development/libraries/gtk+/2.x.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, gettext, glib, atk, pango, cairo, perl, xorg
++{ stdenv, substituteAll, fetchurl, pkgconfig, gettext, glib, atk, pango, cairo, perl, xorg
+ , gdk_pixbuf, libintlOrEmpty, xlibsWrapper
+ , xineramaSupport ? stdenv.isLinux
+ , cupsSupport ? true, cups ? null
+@@ -30,7 +30,13 @@ stdenv.mkDerivation rec {
  
-   };
-diff --git a/nixos/modules/services/misc/dictd.nix b/nixos/modules/services/misc/dictd.nix
-index 7e3b6431a133..b89fc23300f4 100644
---- a/nixos/modules/services/misc/dictd.nix
-+++ b/nixos/modules/services/misc/dictd.nix
-@@ -61,7 +61,6 @@ in
-     systemd.services.dictd = {
-       description = "DICT.org Dictionary Server";
-       wantedBy = [ "multi-user.target" ];
--      environment = { LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive"; };
-       serviceConfig.Type = "forking";
-       script = "${pkgs.dict}/sbin/dictd -s -c ${dictdb}/share/dictd/dictd.conf --locale en_US.UTF-8";
-     };
-diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
-index 87c4f7a8ebcb..06f1dd82224a 100644
---- a/nixos/modules/services/network-filesystems/samba.nix
-+++ b/nixos/modules/services/network-filesystems/samba.nix
-@@ -49,8 +49,7 @@ let
-       partOf = [ "samba.target" ];
+   nativeBuildInputs = [ setupHook perl pkgconfig gettext ];
  
-       environment = {
--        LD_LIBRARY_PATH = nssModulesPath;
--        LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-+        LD_LIBRARY_PATH = [ nssModulesPath ];
-       };
+-  patches = [ ./2.0-immodules.cache.patch ./gtk2-theme-paths.patch ];
++  patches = [
++    (substituteAll {
++      src = ./2.0-immodules.cache.patch;
++      inherit (stdenv) system;
++    })
++    ./gtk2-theme-paths.patch
++  ];
  
-       serviceConfig = {
-diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
-index eb4b5281c7c6..15cda1249ac0 100644
---- a/nixos/modules/services/system/nscd.nix
-+++ b/nixos/modules/services/system/nscd.nix
-@@ -51,7 +51,7 @@ in
+   propagatedBuildInputs = with xorg;
+     [ glib cairo pango gdk_pixbuf atk ]
+diff --git a/pkgs/development/libraries/gtk+/3.0-immodules.cache.patch b/pkgs/development/libraries/gtk+/3.0-immodules.cache.patch
+index bbe5f28dbd3e..8b0d8c3f6fcf 100644
+--- a/pkgs/development/libraries/gtk+/3.0-immodules.cache.patch
++++ b/pkgs/development/libraries/gtk+/3.0-immodules.cache.patch
+@@ -1,27 +1,52 @@
+---- a/gtk/deprecated/gtkrc.c	2016-04-02 18:43:08.401663112 +0900
+-+++ b/gtk/deprecated/gtkrc.c	2016-04-02 18:29:19.927608592 +0900
+-@@ -774,5 +774,23 @@
++diff -ru3 gtk+-3.22.12-old/gtk/deprecated/gtkrc.c gtk+-3.22.12/gtk/deprecated/gtkrc.c
++--- gtk+-3.22.12-old/gtk/deprecated/gtkrc.c	2017-05-31 17:45:36.491760231 +0300
+++++ gtk+-3.22.12/gtk/deprecated/gtkrc.c	2017-05-31 18:32:13.992465669 +0300
++@@ -769,11 +769,47 @@
++ gtk_rc_get_im_module_file (void)
++ {
++   const gchar *var = g_getenv ("GTK_IM_MODULE_FILE");
++-  gchar *result = NULL;
+++  const gchar *nix_profiles = g_getenv ("NIX_PROFILES");
+++  gchar *result = NULL, *candidate;
+++  const gchar * const *nix_dirs;
+++  gint i;
++ 
+    if (var)
+      result = g_strdup (var);
+  
+-+  // check NIX_PROFILES paths.
+-+  const gchar *nixProfilesEnv = g_getenv ("NIX_PROFILES");
+-+  gchar *cachePath;
+-+  guint i;
+-+
+-+  if(nixProfilesEnv && !result){
+-+    gchar **paths = g_strsplit(nixProfilesEnv, " ", -1);
+-+    for (i = 0; paths[i] != NULL; i++){
+-+      cachePath = g_build_filename(paths[i], "etc", "gtk-3.0", "immodules.cache", NULL);
+-+      if( g_file_test( cachePath, G_FILE_TEST_EXISTS) ){
+-+        if(result) g_free(result);
+-+        result = g_strdup(cachePath);
+-+      }
+-+      g_free(cachePath);
+++  if(!result && nix_profiles)
+++    {
+++      nix_dirs = g_strsplit (nix_profiles, " ", -1);
+++      for (i = 0; nix_dirs[i]; i++)
+++        {
+++          candidate = g_build_filename (nix_dirs[i], "etc", "gtk-3.0", "immodules-@system@.cache", NULL);
+++          if (g_file_test (candidate, G_FILE_TEST_EXISTS))
+++            {
+++              if (result)
+++                g_free (result);
+++              result = candidate;
+++            }
+++          else
+++            g_free (candidate);
+++        }
+++      if (!result)
+++        {
+++          for (i = 0; nix_dirs[i]; i++)
+++            {
+++              candidate = g_build_filename (nix_dirs[i], "etc", "gtk-3.0", "immodules.cache", NULL);
+++              if (g_file_test (candidate, G_FILE_TEST_EXISTS))
+++                {
+++                  if (result)
+++                    g_free (result);
+++                  result = candidate;
+++                }
+++              else
+++                g_free (candidate);
+++            }
+++        }
+++      g_strfreev (nix_dirs);
+ +    }
+-+    g_strfreev(paths);
+-+  }
+ +
+    if (!result)
+      {
+- 
++       if (im_module_file)
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 917371678e9d..200b313973d4 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, pkgconfig, gettext, perl
++{ stdenv, substituteAll, fetchurl, pkgconfig, gettext, perl
+ , expat, glib, cairo, pango, gdk_pixbuf, atk, at_spi2_atk, gobjectIntrospection
+ , xorg, epoxy, json_glib, libxkbcommon, gmp
+ , waylandSupport ? stdenv.isLinux, wayland, wayland-protocols
+@@ -29,7 +29,12 @@ stdenv.mkDerivation rec {
  
-         wantedBy = [ "nss-lookup.target" "nss-user-lookup.target" ];
+   nativeBuildInputs = [ pkgconfig gettext gobjectIntrospection perl ];
  
--        environment = { LD_LIBRARY_PATH = nssModulesPath; };
-+        environment."LD_LIBRARY_PATH" = [ nssModulesPath ];
+-  patches = [ ./3.0-immodules.cache.patch ];
++  patches = [
++    (substituteAll {
++      src = ./3.0-immodules.cache.patch;
++      inherit (stdenv) system;
++    })
++  ];
  
-         preStart =
-           ''
-diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-index b02eaf861a0d..e07c9816c06f 100644
---- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-+++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
-@@ -38,22 +38,19 @@ in
-       pkgs.xorg.xcursorthemes
-     ];
- 
--    environment.pathsToLink = [ "/etc/enlightenment" "/etc/xdg" "/share/enlightenment" "/share/elementary" "/share/applications" "/share/locale" "/share/icons" "/share/themes" "/share/mime" "/share/desktop-directories" ];
-+    environment.pathsToLink = [
-+      "/etc/enlightenment" "/etc/xdg" "/share/enlightenment"
-+      "/share/elementary" "/share/applications" "/share/locale" "/share/icons"
-+      "/share/themes" "/share/mime" "/share/desktop-directories"
-+    ];
- 
-     services.xserver.desktopManager.session = [
-     { name = "Enlightenment";
-       start = ''
--        # Set GTK_DATA_PREFIX so that GTK+ can find the themes
--        export GTK_DATA_PREFIX=${config.system.path}
--        # find theme engines
--        export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
-         export XDG_MENU_PREFIX=enlightenment
- 
-         export GST_PLUGIN_PATH="${GST_PLUGIN_PATH}"
- 
--        # make available for D-BUS user services
--        #export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}:${config.system.path}/share:${e.efl}/share
--
-         # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
-         ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
- 
-@@ -93,7 +90,6 @@ in
-           };
-       };
- 
--
-   };
- 
- }
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index c043884f8e0b..9dc1b06871f2 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -135,12 +135,6 @@ in {
-       { name = "gnome3";
-         bgSupport = true;
-         start = ''
--          # Set GTK_DATA_PREFIX so that GTK+ can find the themes
--          export GTK_DATA_PREFIX=${config.system.path}
--
--          # find theme engines
--          export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
--
-           export XDG_MENU_PREFIX=gnome
- 
-           ${concatMapStrings (p: ''
-@@ -163,9 +157,6 @@ in {
-           # Let nautilus find extensions
-           export NAUTILUS_EXTENSION_DIR=${config.system.path}/lib/nautilus/extensions-3.0/
- 
--          # Find the mouse
--          export XCURSOR_PATH=~/.icons:${config.system.path}/share/icons
--
-           # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
-           ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
- 
-diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-index 2216104be31a..d981cd5328e1 100644
---- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
-+++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
-@@ -183,7 +183,6 @@ in
-       environment.variables = {
-         # Enable GTK applications to load SVG icons
-         GDK_PIXBUF_MODULE_FILE = "${pkgs.librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache";
--        QT_PLUGIN_PATH = "/run/current-system/sw/lib/qt5/plugins";
-       };
- 
-       fonts.fonts = with pkgs; [ noto-fonts hack-font ];
-diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
-index 9c42dc8781b9..432ef8a227cb 100644
---- a/nixos/modules/services/x11/desktop-managers/xfce.nix
-+++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
-@@ -67,9 +67,6 @@ in
-           ''
-             ${cfg.extraSessionCommands}
- 
--            # Set GTK_PATH so that GTK+ can find the theme engines.
--            export GTK_PATH="${config.system.path}/lib/gtk-2.0:${config.system.path}/lib/gtk-3.0"
--
-             # Set GTK_DATA_PREFIX so that GTK+ can find the Xfce themes.
-             export GTK_DATA_PREFIX=${config.system.path}
- 
+   buildInputs = [ libxkbcommon epoxy json_glib ];
+   propagatedBuildInputs = with xorg; with stdenv.lib;
