@@ -1,34 +1,23 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rtags: 2.8-p1 -> 2.10
-Date: Wed, 31 May 2017 18:21:05 +0000
-Message-ID: <26280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] TheanoWithCuda: cudnn shouldn't be optional
+Date: Wed, 31 May 2017 18:21:06 +0000
+Message-ID: <26263.rc119434876@nixpkgs.nixlore.dev>
+In-Reply-To: <26263.rc119327597@nixpkgs.nixlore.dev>
+References: <26263@nixpkgs.nixlore.dev> <26263.rc119327597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26280
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26263#discussion_r119434876
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+> diff --git a/pkgs/development/python-modules/Theano/theano-with-cuda/default.nix b/pkgs/development/python-modules/Theano/theano-with-cuda/default.nix
+> @@ -56,7 +56,7 @@ buildPythonPackage rec {
+>      pycuda
+>      cudatoolkit
+>      libgpuarray
+> -  ] ++ (stdenv.lib.optional (cudnn != null) [ cudnn ]);
+> +  ] ++ (stdenv.lib.optional (cudnn != null) cudnn);
 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26280
-base-commit: 0cbcb95e1437ecd92592094aeb3f4fc516780c2a
+I don't know why it would have been optional.  From the blame history it seems that is just how @artuuge wrote it in the original commit.  I can certainly adjust the pull to just include it unconditionally.
