@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
-Date: Wed, 31 May 2017 21:32:40 +0000
-Message-ID: <26275.r41358455@nixpkgs.nixlore.dev>
-In-Reply-To: <26275@nixpkgs.nixlore.dev>
-References: <26275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Generalize notion of arch-dependent modules
+Date: Wed, 31 May 2017 21:33:14 +0000
+Message-ID: <26287.r41361305@nixpkgs.nixlore.dev>
+In-Reply-To: <26287@nixpkgs.nixlore.dev>
+References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#pullrequestreview-41358455
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287#pullrequestreview-41361305
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some testing on darwin, needs a few changes but it looks promising. 😃
+Changes requested.
