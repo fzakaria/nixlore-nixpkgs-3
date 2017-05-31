@@ -1,17 +1,17 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: update mariadb to 10.2
-Date: Wed, 31 May 2017 00:24:30 +0000
-Message-ID: <26194.c305046322@nixpkgs.nixlore.dev>
-In-Reply-To: <26194@nixpkgs.nixlore.dev>
-References: <26194@nixpkgs.nixlore.dev>
+Subject: Re: nvidia proprietary legacy driver 304 fails on nixos-rebuild
+Date: Wed, 31 May 2017 00:30:56 +0000
+Message-ID: <26250.c305047203@nixpkgs.nixlore.dev>
+In-Reply-To: <26250@nixpkgs.nixlore.dev>
+References: <26250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26194#issuecomment-305046322
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26250#issuecomment-305047203
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My current code with resolved cycle is at https://github.com/florianjacob/nixpkgs/tree/mariadb-update
+@vcunat no, couldn't get it to work. For the default (4.x something i think) I got errors related to the mtrr_add and mtrr_del symbols (think it's the same as [this](https://bugs.archlinux.org/task/47092)), and for 3.10 (boot.kernelPackages = pkgs.linuxPackages_3_10;) sddm failed seemingly due to opengl problems. Got something like "opengl version mismatch". This was an old computer and I don't need the native driver that badly so at that point I gave up. 
 
-@thoughtpolice @wkennington what do you think regarding the `mysqlclient.so ` rename?
+(The card is NVIDIA Quadro NVS 110M)
