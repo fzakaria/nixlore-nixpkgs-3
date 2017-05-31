@@ -1,17 +1,16 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: SSL certificates: figure out how libs/apps find them by default
-Date: Wed, 31 May 2017 15:22:13 +0000
-Message-ID: <8247.c305221720@nixpkgs.nixlore.dev>
+Date: Wed, 31 May 2017 15:38:34 +0000
+Message-ID: <8247.c305227130@nixpkgs.nixlore.dev>
 In-Reply-To: <8247@nixpkgs.nixlore.dev>
 References: <8247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-305221720
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/8247#issuecomment-305227130
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am only asking because fetching gpg keys currently fails on darwin exactly because gnutls does not seem to be capable of locating any certificates.
-
-@kirelagin It seems to me that gnutls on darwin reads the real MacOS certificates. I see no reason to force it to use nix ca-cartificates.crt in place of the global system store. The code fetches them using SecTrustSettingsCopyCertificates. That should do it. Could you investigate more your particular issue ?
+@layus Hm, I don’t know. `dirmngr` of gnupg invokes `gnutls_certificate_set_x509_system_trust` and it returns an error saying “An unimplemented or disabled feature has been requested.”
+Might be that our expression somehow blocks OS detection in gnutls. Will investigate.
