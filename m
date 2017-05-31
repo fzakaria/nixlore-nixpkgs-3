@@ -1,294 +1,209 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] nixos utils: add common "environment variables" type and functions
-Date: Wed, 31 May 2017 20:23:48 +0000
-Message-ID: <26287.patch.a8627c6da40e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] nixos: cleanup environment variables of desktop environments
+Date: Wed, 31 May 2017 20:23:49 +0000
+Message-ID: <26287.patch.28ca7f3beb93@nixpkgs.nixlore.dev>
 In-Reply-To: <26287@nixpkgs.nixlore.dev>
 References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/a8627c6da40e574cc338fc3c0d32f599a053e580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/28ca7f3beb9354cd25037f2f8656f38cee0377a7
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Until now we had several options that accepted environment variables which had
-different types and copied functionality. Two side-effects from this change:
-
-* systemd.service.*.environment.NAME no longer accepts `null`s;
-* systemd combines global and service-local variables: for example
-  when LD_LIBRARY_PATH is defined both in globalEnvironment and in
-  service's environment as a list they are merged together.
+Most of needed variables are already defined system-wide or could be moved there.
 ---
- nixos/lib/utils.nix                           |  6 ++++++
- nixos/modules/config/shells-environment.nix   | 21 +++++++++----------
- nixos/modules/config/system-environment.nix   |  9 +++-----
- nixos/modules/system/boot/networkd.nix        |  4 ++--
- nixos/modules/system/boot/systemd-nspawn.nix  |  4 ++--
- .../system/boot/systemd-unit-options.nix      |  4 ++--
- nixos/modules/system/boot/systemd.nix         |  9 ++++----
- 7 files changed, 29 insertions(+), 28 deletions(-)
+ nixos/modules/programs/environment.nix             | 13 ++++++++-----
+ nixos/modules/services/hardware/acpid.nix          |  3 +--
+ nixos/modules/services/misc/dictd.nix              |  1 -
+ .../modules/services/network-filesystems/samba.nix |  3 +--
+ nixos/modules/services/system/nscd.nix             |  2 +-
+ .../x11/desktop-managers/enlightenment.nix         | 14 +++++---------
+ .../services/x11/desktop-managers/gnome3.nix       |  9 ---------
+ .../services/x11/desktop-managers/plasma5.nix      |  1 -
+ .../modules/services/x11/desktop-managers/xfce.nix |  3 ---
+ 9 files changed, 16 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/lib/utils.nix b/nixos/lib/utils.nix
-index 1ef915d40612..77225ea99545 100644
---- a/nixos/lib/utils.nix
-+++ b/nixos/lib/utils.nix
-@@ -25,4 +25,10 @@ rec {
-       throw "${shell} is not a shell package"
-     else
-       shell;
+diff --git a/nixos/modules/programs/environment.nix b/nixos/modules/programs/environment.nix
+index ba356a8ad2dd..caf1e9aaf370 100644
+--- a/nixos/modules/programs/environment.nix
++++ b/nixos/modules/programs/environment.nix
+@@ -21,6 +21,7 @@ in
+         PAGER = mkDefault "less -R";
+         EDITOR = mkDefault "nano";
+         XCURSOR_PATH = [ "$HOME/.icons" ];
++        GTK_DATA_PREFIX = "/run/current-system/sw";
+       };
+ 
+     environment.profiles =
+@@ -37,15 +38,17 @@ in
+         TERMINFO_DIRS = [ "/share/terminfo" ];
+         PERL5LIB = [ "/lib/perl5/site_perl" ];
+         KDEDIRS = [ "" ];
+-        STRIGI_PLUGIN_PATH = [ "/lib/strigi/" ];
+-        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" ];
+-        QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins/" ];
+-        GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
+         XDG_CONFIG_DIRS = [ "/etc/xdg" ];
+         XDG_DATA_DIRS = [ "/share" ];
+         XCURSOR_PATH = [ "/share/icons" ];
+-        MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
 +
-+  # Environment attributes type and conversion function.
-+  environmentAttrs = with types; attrsOf (either path (either str (listOf str)));
-+  makeEnvironmentValue = v: if isList v then concatStringsSep ":" v else v;
-+  mergeEnvironment = zipAttrsWith (name: values: if all isList values then concatLists values else last values);
-+
+         LIBEXEC_PATH = [ "/lib/libexec" ];
++        STRIGI_PLUGIN_PATH = [ "/lib/strigi" ];
++        QT_PLUGIN_PATH = [ "/lib/qt4/plugins" "/lib/kde4/plugins" "/lib/qt5/plugins" ];
++        QTWEBKIT_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
++        GTK_PATH = [ "/lib/gtk-2.0" "/lib/gtk-3.0" ];
++        MOZ_PLUGIN_PATH = [ "/lib/mozilla/plugins" ];
++        GIO_EXTRA_MODULES = [ "/lib/gio/modules" ];
+       };
+ 
+     environment.extraInit =
+diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
+index bb17c8859d84..3cea402dac29 100644
+--- a/nixos/modules/services/hardware/acpid.nix
++++ b/nixos/modules/services/hardware/acpid.nix
+@@ -118,9 +118,8 @@ in
+       unitConfig = {
+         ConditionVirtualization = "!systemd-nspawn";
+         ConditionPathExists = [ "/proc/acpi" ];
++        ExecStart = "${pkgs.acpid}/bin/acpid --confdir ${acpiConfDir}";
+       };
+-
+-      script = "acpid --confdir ${acpiConfDir}";
+     };
+ 
+   };
+diff --git a/nixos/modules/services/misc/dictd.nix b/nixos/modules/services/misc/dictd.nix
+index 7e3b6431a133..b89fc23300f4 100644
+--- a/nixos/modules/services/misc/dictd.nix
++++ b/nixos/modules/services/misc/dictd.nix
+@@ -61,7 +61,6 @@ in
+     systemd.services.dictd = {
+       description = "DICT.org Dictionary Server";
+       wantedBy = [ "multi-user.target" ];
+-      environment = { LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive"; };
+       serviceConfig.Type = "forking";
+       script = "${pkgs.dict}/sbin/dictd -s -c ${dictdb}/share/dictd/dictd.conf --locale en_US.UTF-8";
+     };
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index 87c4f7a8ebcb..06f1dd82224a 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -49,8 +49,7 @@ let
+       partOf = [ "samba.target" ];
+ 
+       environment = {
+-        LD_LIBRARY_PATH = nssModulesPath;
+-        LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
++        LD_LIBRARY_PATH = [ nssModulesPath ];
+       };
+ 
+       serviceConfig = {
+diff --git a/nixos/modules/services/system/nscd.nix b/nixos/modules/services/system/nscd.nix
+index eb4b5281c7c6..15cda1249ac0 100644
+--- a/nixos/modules/services/system/nscd.nix
++++ b/nixos/modules/services/system/nscd.nix
+@@ -51,7 +51,7 @@ in
+ 
+         wantedBy = [ "nss-lookup.target" "nss-user-lookup.target" ];
+ 
+-        environment = { LD_LIBRARY_PATH = nssModulesPath; };
++        environment."LD_LIBRARY_PATH" = [ nssModulesPath ];
+ 
+         preStart =
+           ''
+diff --git a/nixos/modules/services/x11/desktop-managers/enlightenment.nix b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
+index b02eaf861a0d..e07c9816c06f 100644
+--- a/nixos/modules/services/x11/desktop-managers/enlightenment.nix
++++ b/nixos/modules/services/x11/desktop-managers/enlightenment.nix
+@@ -38,22 +38,19 @@ in
+       pkgs.xorg.xcursorthemes
+     ];
+ 
+-    environment.pathsToLink = [ "/etc/enlightenment" "/etc/xdg" "/share/enlightenment" "/share/elementary" "/share/applications" "/share/locale" "/share/icons" "/share/themes" "/share/mime" "/share/desktop-directories" ];
++    environment.pathsToLink = [
++      "/etc/enlightenment" "/etc/xdg" "/share/enlightenment"
++      "/share/elementary" "/share/applications" "/share/locale" "/share/icons"
++      "/share/themes" "/share/mime" "/share/desktop-directories"
++    ];
+ 
+     services.xserver.desktopManager.session = [
+     { name = "Enlightenment";
+       start = ''
+-        # Set GTK_DATA_PREFIX so that GTK+ can find the themes
+-        export GTK_DATA_PREFIX=${config.system.path}
+-        # find theme engines
+-        export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
+         export XDG_MENU_PREFIX=enlightenment
+ 
+         export GST_PLUGIN_PATH="${GST_PLUGIN_PATH}"
+ 
+-        # make available for D-BUS user services
+-        #export XDG_DATA_DIRS=$XDG_DATA_DIRS''${XDG_DATA_DIRS:+:}:${config.system.path}/share:${e.efl}/share
+-
+         # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
+         ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
+ 
+@@ -93,7 +90,6 @@ in
+           };
+       };
+ 
+-
+   };
+ 
  }
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index 65f2e5d7af99..5dad377ecfd8 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -16,7 +16,7 @@ let
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index c043884f8e0b..9dc1b06871f2 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -135,12 +135,6 @@ in {
+       { name = "gnome3";
+         bgSupport = true;
+         start = ''
+-          # Set GTK_DATA_PREFIX so that GTK+ can find the themes
+-          export GTK_DATA_PREFIX=${config.system.path}
+-
+-          # find theme engines
+-          export GTK_PATH=${config.system.path}/lib/gtk-3.0:${config.system.path}/lib/gtk-2.0
+-
+           export XDG_MENU_PREFIX=gnome
  
-       suffixedVariables =
-         flip mapAttrs cfg.profileRelativeEnvVars (envVar: listSuffixes:
--          concatMap (profile: map (suffix: "${profile}${suffix}") listSuffixes) cfg.profiles
-+          concatMap (profile: map (suffix: "${profile}${suffix}") (toList listSuffixes)) cfg.profiles
-         );
+           ${concatMapStrings (p: ''
+@@ -163,9 +157,6 @@ in {
+           # Let nautilus find extensions
+           export NAUTILUS_EXTENSION_DIR=${config.system.path}/lib/nautilus/extensions-3.0/
  
-       allVariables =
-@@ -33,6 +33,7 @@ in
-   options = {
+-          # Find the mouse
+-          export XCURSOR_PATH=~/.icons:${config.system.path}/share/icons
+-
+           # Update user dirs as described in http://freedesktop.org/wiki/Software/xdg-user-dirs/
+           ${pkgs.xdg-user-dirs}/bin/xdg-user-dirs-update
  
-     environment.variables = mkOption {
-+      type = utils.environmentAttrs;
-       default = {};
-       description = ''
-         A set of environment variables used in the global environment.
-@@ -41,16 +42,14 @@ in
-         strings.  The latter is concatenated, interspersed with colon
-         characters.
-       '';
--      type = with types; attrsOf (either str (listOf str));
--      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else v);
-     };
+diff --git a/nixos/modules/services/x11/desktop-managers/plasma5.nix b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+index 2216104be31a..d981cd5328e1 100644
+--- a/nixos/modules/services/x11/desktop-managers/plasma5.nix
++++ b/nixos/modules/services/x11/desktop-managers/plasma5.nix
+@@ -183,7 +183,6 @@ in
+       environment.variables = {
+         # Enable GTK applications to load SVG icons
+         GDK_PIXBUF_MODULE_FILE = "${pkgs.librsvg.out}/lib/gdk-pixbuf-2.0/2.10.0/loaders.cache";
+-        QT_PLUGIN_PATH = "/run/current-system/sw/lib/qt5/plugins";
+       };
  
-     environment.profiles = mkOption {
-+      type = types.listOf types.str;
-       default = [];
-       description = ''
-         A list of profiles used to setup the global environment.
-       '';
--      type = types.listOf types.str;
-     };
+       fonts.fonts = with pkgs; [ noto-fonts hack-font ];
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 9c42dc8781b9..432ef8a227cb 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -67,9 +67,6 @@ in
+           ''
+             ${cfg.extraSessionCommands}
  
-     environment.profileRelativeEnvVars = mkOption {
-@@ -66,6 +65,7 @@ in
+-            # Set GTK_PATH so that GTK+ can find the theme engines.
+-            export GTK_PATH="${config.system.path}/lib/gtk-2.0:${config.system.path}/lib/gtk-3.0"
+-
+             # Set GTK_DATA_PREFIX so that GTK+ can find the Xfce themes.
+             export GTK_DATA_PREFIX=${config.system.path}
  
-     # !!! isn't there a better way?
-     environment.extraInit = mkOption {
-+      type = types.lines;
-       default = "";
-       description = ''
-         Shell script code called during global environment initialisation
-@@ -73,40 +73,40 @@ in
-         This code is asumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-     };
- 
-     environment.shellInit = mkOption {
-+      type = types.lines;
-       default = "";
-       description = ''
-         Shell script code called during shell initialisation.
-         This code is asumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-     };
- 
-     environment.loginShellInit = mkOption {
-+      type = types.lines;
-       default = "";
-       description = ''
-         Shell script code called during login shell initialisation.
-         This code is asumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-     };
- 
-     environment.interactiveShellInit = mkOption {
-+      type = types.lines;
-       default = "";
-       description = ''
-         Shell script code called during interactive shell initialisation.
-         This code is asumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-     };
- 
-     environment.shellAliases = mkOption {
-+      type = types.attrs; # types.attrsOf types.stringOrPath;
-       default = {};
-       example = { ll = "ls -l"; };
-       description = ''
-@@ -114,16 +114,15 @@ in
-         this option) to command strings or directly to build outputs. The
-         aliases are added to all users' shells.
-       '';
--      type = types.attrs; # types.attrsOf types.stringOrPath;
-     };
- 
-     environment.binsh = mkOption {
-+      type = types.path;
-       default = "${config.system.build.binsh}/bin/sh";
-       defaultText = "\${config.system.build.binsh}/bin/sh";
-       example = literalExample ''
-         "''${pkgs.dash}/bin/dash"
-       '';
--      type = types.path;
-       visible = false;
-       description = ''
-         The shell executable that is linked system-wide to
-@@ -134,6 +133,7 @@ in
-     };
- 
-     environment.shells = mkOption {
-+      type = types.listOf (types.either types.shellPackage types.path);
-       default = [];
-       example = literalExample "[ pkgs.bashInteractive pkgs.zsh ]";
-       description = ''
-@@ -141,7 +141,6 @@ in
-         No need to mention <literal>/bin/sh</literal>
-         here, it is placed into this list implicitly.
-       '';
--      type = types.listOf (types.either types.shellPackage types.path);
-     };
- 
-   };
-diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-index 6011e354ece4..ebac48072696 100644
---- a/nixos/modules/config/system-environment.nix
-+++ b/nixos/modules/config/system-environment.nix
-@@ -1,6 +1,6 @@
- # This module defines a system-wide environment that will be
- # initialised by pam_env (that is, not only in shells).
--{ config, lib, pkgs, ... }:
-+{ config, lib, utils, pkgs, ... }:
- 
- with lib;
- 
-@@ -15,6 +15,7 @@ in
-   options = {
- 
-     environment.sessionVariables = mkOption {
-+      type = utils.environmentAttrs;
-       default = {};
-       description = ''
-         A set of environment variables used in the global environment.
-@@ -23,8 +24,6 @@ in
-         strings.  The latter is concatenated, interspersed with colon
-         characters.
-       '';
--      type = with types; attrsOf (either str (listOf str));
--      apply = mapAttrs (n: v: if isList v then concatStringsSep ":" v else v);
-     };
- 
-   };
-@@ -33,9 +32,7 @@ in
- 
-     system.build.pamEnvironment = pkgs.writeText "pam-environment"
-        ''
--         ${concatStringsSep "\n" (
--           (mapAttrsToList (n: v: ''${n}="${concatStringsSep ":" v}"'')
--             (zipAttrsWith (const concatLists) ([ (mapAttrs (n: v: [ v ]) cfg.sessionVariables) ]))))}
-+         ${concatStringsSep "\n" (mapAttrsToList (n: v: ''${n}="${utils.makeEnvironmentValue v}"'') cfg.sessionVariables)}
-        '';
- 
-   };
-diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-index f96dde153610..6d0a66a028c6 100644
---- a/nixos/modules/system/boot/networkd.nix
-+++ b/nixos/modules/system/boot/networkd.nix
-@@ -1,7 +1,7 @@
--{ config, lib, pkgs, ... }:
-+{ config, lib, utils, pkgs, ... }:
- 
- with lib;
--with import ./systemd-unit-options.nix { inherit config lib; };
-+with import ./systemd-unit-options.nix { inherit config lib utils; };
- with import ./systemd-lib.nix { inherit config lib pkgs; };
- 
- let
-diff --git a/nixos/modules/system/boot/systemd-nspawn.nix b/nixos/modules/system/boot/systemd-nspawn.nix
-index 8fa9f8b795e5..cc8d19c9ea10 100644
---- a/nixos/modules/system/boot/systemd-nspawn.nix
-+++ b/nixos/modules/system/boot/systemd-nspawn.nix
-@@ -1,7 +1,7 @@
--{ config, lib , pkgs, ...}:
-+{ config, lib, utils, pkgs, ...}:
- 
- with lib;
--with import ./systemd-unit-options.nix { inherit config lib; };
-+with import ./systemd-unit-options.nix { inherit config lib utils; };
- with import ./systemd-lib.nix { inherit config lib pkgs; };
- 
- let
-diff --git a/nixos/modules/system/boot/systemd-unit-options.nix b/nixos/modules/system/boot/systemd-unit-options.nix
-index 9be10a8283ed..cd2107b70cf8 100644
---- a/nixos/modules/system/boot/systemd-unit-options.nix
-+++ b/nixos/modules/system/boot/systemd-unit-options.nix
-@@ -1,4 +1,4 @@
--{ config, lib }:
-+{ config, lib, utils }:
- 
- with lib;
- with import ./systemd-lib.nix { inherit config lib pkgs; };
-@@ -198,7 +198,7 @@ in rec {
- 
-     environment = mkOption {
-       default = {};
--      type = types.attrs; # FIXME
-+      type = utils.environmentAttrs;
-       example = { PATH = "/foo/bar/bin"; LANG = "nl_NL.UTF-8"; };
-       description = "Environment variables passed to the service's processes.";
-     };
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index 00d6d370dd75..478082a25b03 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -2,7 +2,7 @@
- 
- with utils;
- with lib;
--with import ./systemd-unit-options.nix { inherit config lib; };
-+with import ./systemd-unit-options.nix { inherit config lib utils; };
- with import ./systemd-lib.nix { inherit config lib pkgs; };
- 
- let
-@@ -326,10 +326,9 @@ let
-       text = commonUnitText def +
-         ''
-           [Service]
--          ${let env = cfg.globalEnvironment // def.environment;
-+          ${let env = mergeEnvironment [ cfg.globalEnvironment def.environment ];
-             in concatMapStrings (n:
--              let s = optionalString (env."${n}" != null)
--                "Environment=${builtins.toJSON "${n}=${env.${n}}"}\n";
-+              let s = "Environment=${builtins.toJSON "${n}=${makeEnvironmentValue env.${n}}"}\n";
-               in if stringLength s >= 2048 then throw "The value of the environment variable ‘${n}’ in systemd service ‘${name}.service’ is too long." else s) (attrNames env)}
-           ${if def.reloadIfChanged then ''
-             X-ReloadIfChanged=true
-@@ -524,7 +523,7 @@ in
-     };
- 
-     systemd.globalEnvironment = mkOption {
--      type = types.attrs;
-+      type = utils.environmentAttrs;
-       default = {};
-       example = { TZ = "CET"; };
-       description = ''
