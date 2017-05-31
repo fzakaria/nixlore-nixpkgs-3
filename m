@@ -1,10 +1,12 @@
-From: "jmitchell" <jmitchell@users.noreply.github.com>
+From: "Jacob Mitchell" <jacob.mitchell@iohk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-modules: refactor package set
-Date: Wed, 31 May 2017 00:16:21 +0000
-Message-ID: <26267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-modules: refactor package set
+Date: Wed, 31 May 2017 00:16:22 +0000
+Message-ID: <26267.patch.9cf5b9037439@nixpkgs.nixlore.dev>
+In-Reply-To: <26267@nixpkgs.nixlore.dev>
+References: <26267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26267/commits/9cf5b90374395d61357b89327a92eebcf0f8476c
 X-GitHub-Login: jmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,28 +24,28 @@ refine this change
 (cherry picked from commit ed6ecacf6430e4331b2b56a4324c2e6d349bd30b)
 Reason: enable faster builds for current users of the stack2nix
 project.
-
-###### Motivation for this change
-
-The change has already been merged into `master` (see PR #26253), but having it in `release-17.03` would make the independent stack2nix project more immediately useful. Currently stack2nix is at https://github.com/jmitchell/stack2nix, but after some cleanup it will soon be moved to an organization.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip --against release-17.03"`
-    - reports "Nothing changed"
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26267
-base-commit: 083b2c89d469d2713162be59b69910719650c1b3
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index 8090732ddee6..8e7d19e089fd 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -2,6 +2,7 @@
+ , compilerConfig ? (self: super: {})
+ , packageSetConfig ? (self: super: {})
+ , overrides ? (self: super: {})
++, initialPackages ? import ./hackage-packages.nix
+ }:
+ 
+ let
+@@ -10,7 +11,7 @@ let
+   inherit (import ./lib.nix { inherit pkgs; }) overrideCabal makePackageSet;
+ 
+   haskellPackages = makePackageSet {
+-    package-set = import ./hackage-packages.nix;
++    package-set = initialPackages;
+     inherit ghc;
+   };
+ 
