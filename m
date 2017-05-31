@@ -1,15 +1,33 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] insync: 1.3.13.36129 -> 1.3.16.36155
-Date: Wed, 31 May 2017 21:02:37 +0000
-Message-ID: <26278.merged.1496264557@nixpkgs.nixlore.dev>
-In-Reply-To: <26278@nixpkgs.nixlore.dev>
-References: <26278@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] fix electrum dependencies (2nd try)
+Date: Wed, 31 May 2017 21:06:21 +0000
+Message-ID: <26289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26278
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26289
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31b3832ec268eebc6d159eb5dae7645126a98158.
+###### Motivation for this change
+#26251
+
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using nox-review
+- [ ] Tested execution of all binary files
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @FRidh
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26289
+base-commit: bef0b67a84ea847cc0c07143bc7cbf7a06ea7b9f
