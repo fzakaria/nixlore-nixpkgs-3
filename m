@@ -1,15 +1,15 @@
-From: "ToxicFrog" <ToxicFrog@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `ino` can't find boards.txt
-Date: Wed, 31 May 2017 13:30:44 +0000
-Message-ID: <26274.c305186985@nixpkgs.nixlore.dev>
-In-Reply-To: <26274@nixpkgs.nixlore.dev>
-References: <26274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Do not verify SSL peer when fetching sources
+Date: Wed, 31 May 2017 13:31:24 +0000
+Message-ID: <26273.c305187147@nixpkgs.nixlore.dev>
+In-Reply-To: <26273@nixpkgs.nixlore.dev>
+References: <26273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26274#issuecomment-305186985
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26273#issuecomment-305187147
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It also looks (I don't know if this is related) like we have an old version of arduino in the repo; 1.8 was released last year and 1.6.x is no longer supported.
+More details on `fetchdarcs`. Darcs uses libcurl and there is no code in Darcs that would make it possible to configure libcurl to skip peer verification (this has to be done by calling `curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, FALSE)`). I also don’t think there is a way to influence the options of libcurl via environment, so it looks like, indeed, the only choice we have is to allow darcs to verify its peers.
