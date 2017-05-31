@@ -1,34 +1,30 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rustc: disable lldb tests on darwin
-Date: Wed, 31 May 2017 14:07:02 +0000
-Message-ID: <26275.patch.f6072d7b6ee8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rustc: disable another gdb test
+Date: Wed, 31 May 2017 14:07:03 +0000
+Message-ID: <26275.patch.3d601f6a8a4b@nixpkgs.nixlore.dev>
 In-Reply-To: <26275@nixpkgs.nixlore.dev>
 References: <26275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275/commits/f6072d7b6ee8b96554cba0920bc1768e4c92adba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275/commits/3d601f6a8a4bcbd686011251f2a01e9c17595be8
 X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/rustc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/compilers/rust/rustc.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index b05d04485880..f4004c01df22 100644
+index f4004c01df22..a8ba933b52f2 100644
 --- a/pkgs/development/compilers/rust/rustc.nix
 +++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -99,6 +99,11 @@ stdenv.mkDerivation {
+@@ -89,6 +89,7 @@ stdenv.mkDerivation {
+     rm src/test/debuginfo/limited-debuginfo.rs
+     rm src/test/debuginfo/simple-struct.rs
+     rm src/test/debuginfo/simple-tuple.rs
++    rm src/test/debuginfo/union-smoke.rs
+     rm src/test/debuginfo/vec-slices.rs
+     rm src/test/debuginfo/vec.rs
  
-     # Useful debugging parameter
-     # export VERBOSE=1
-+  ''
-+  + optionalString stdenv.isDarwin ''
-+    # Disable all lldb tests.
-+    # error: Can't run LLDB test because LLDB's python path is not set
-+    rm -vr src/test/debuginfo/*
-   '';
- 
-   preConfigure = ''
