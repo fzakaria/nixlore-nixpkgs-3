@@ -1,27 +1,23 @@
-From: "puffnfresh" <puffnfresh@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: init at 8.0.0
-Date: Wed, 31 May 2017 00:57:02 +0000
-Message-ID: <26262.rc119250218@nixpkgs.nixlore.dev>
-In-Reply-To: <26262.patch.b67d01a0e9d8@nixpkgs.nixlore.dev>
-References: <26262@nixpkgs.nixlore.dev> <26262.patch.b67d01a0e9d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.rarfile: use free libarchive by default.
+Date: Wed, 31 May 2017 03:56:53 +0000
+Message-ID: <26268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26262#discussion_r119250218
-X-GitHub-Login: puffnfresh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26268
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    version = "8.0.0";
-> +    name = "${baseName}-${version}";
-> +    src = fetchurl {
-> +      url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
-> +      sha256 = "072g2zv58aa5zxs8fs9bdsi3mqklf2yj9mf58yjg5frbcfikm395";
-> +    };
-> +
-> +    patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+`unrar` is a non-free package, so it should only be used on request.
+rarfile can use the rar-mode of `libarchive` instead, which should work well
+enough for most cases.
 
-This patch still apply?
+###### Motivation for this change
+
+Packages like `beets` were broken, because they suddenly depended on unfree `unrar`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26268
+base-commit: 102a85a486b18322e020b789f9ecf03817b6db7b
