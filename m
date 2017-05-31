@@ -1,39 +1,55 @@
-From: "lufia" <lufia@users.noreply.github.com>
+From: "lufia" <lufia@lufia.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] google-app-engine-go-sdk: fix error on macOS
-Date: Wed, 31 May 2017 14:22:30 +0000
-Message-ID: <26276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] google-app-engine-go-sdk: fix error on macOS
+Date: Wed, 31 May 2017 14:22:31 +0000
+Message-ID: <26276.patch.0146f18390d8@nixpkgs.nixlore.dev>
+In-Reply-To: <26276@nixpkgs.nixlore.dev>
+References: <26276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26276/commits/0146f18390d8619db97178771297fb04136cdb7b
 X-GitHub-Login: lufia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-on macOS, execve(2) can't use executable text at shebang.
-Python wrapper (perhaps rewritten with python27.withPackages) is referenced to a bash script.
-Therefore all python code of `goapp` are evaluated as bash script.
-
-see also https://github.com/NixOS/nixpkgs/pull/25856#issuecomment-303753496
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../tools/google-app-engine-go-sdk/default.nix       | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26276
-base-commit: 7b41780a0e4defe29e2bf9a17511b521db01c67d
+diff --git a/pkgs/development/tools/google-app-engine-go-sdk/default.nix b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
+index b95906d20027..eebc416e2828 100644
+--- a/pkgs/development/tools/google-app-engine-go-sdk/default.nix
++++ b/pkgs/development/tools/google-app-engine-go-sdk/default.nix
+@@ -1,7 +1,9 @@
+-{ stdenv, fetchzip, python27, python27Packages }:
++{ stdenv, fetchzip, python27, python27Packages, makeWrapper }:
+ 
+ assert stdenv.system == "x86_64-linux" || stdenv.system == "x86_64-darwin";
+ 
++with python27Packages;
++
+ stdenv.mkDerivation rec {
+   name = "google-app-engine-go-sdk-${version}";
+   version = "1.9.53";
+@@ -17,9 +19,7 @@ stdenv.mkDerivation rec {
+         sha256 = "18hgl4wz3rhaklkwaxl8gm70h7l8k225f86da682kafawrr8zhv4";
+       };
+ 
+-  buildInputs = with python27Packages; [
+-    (python27.withPackages(ps: [ cffi cryptography pyopenssl ]))
+-  ];
++  buildInputs = [python27 makeWrapper];
+ 
+   installPhase = ''
+     mkdir -p $out/bin $out/share/
+@@ -27,7 +27,9 @@ stdenv.mkDerivation rec {
+ 
+     # create wrappers with correct env
+     for i in goapp appcfg.py; do
+-      ln -s "$out/share/go_appengine/$i" "$out/bin/$i"
++      makeWrapper "$out/share/go_appengine/$i" "$out/bin/$i" \
++        --prefix PATH : "${python27}/bin" \
++        --prefix PYTHONPATH : "$(toPythonPath ${cffi}):$(toPythonPath ${cryptography}):$(toPythonPath ${pyopenssl})"
+     done
+   '';
+ 
