@@ -1,104 +1,106 @@
 From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/12] sane service: use libraries.packages
-Date: Wed, 31 May 2017 20:23:56 +0000
-Message-ID: <26287.patch.4a53e7b33822@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/12] desktop manager services: use libraries.packages
+Date: Wed, 31 May 2017 20:23:57 +0000
+Message-ID: <26287.patch.8e17ab3825f0@nixpkgs.nixlore.dev>
 In-Reply-To: <26287@nixpkgs.nixlore.dev>
 References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/4a53e7b3382298313695fe5ccdd877f99c9613ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/8e17ab3825f0ce8b4d78af335220dcb8f2102a85
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hardware.sane.extraBackends` is now a function.
+Instead of placing GTK engines and GIO modules in system path, place then in
+arch-dependent directories.
 ---
- nixos/modules/services/hardware/sane.nix | 31 ++++++++++++------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ .../modules/services/x11/desktop-managers/gnome3.nix |  7 +++----
+ nixos/modules/services/x11/desktop-managers/lxqt.nix |  4 ++--
+ nixos/modules/services/x11/desktop-managers/xfce.nix | 12 +++++++-----
+ 3 files changed, 12 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/sane.nix b/nixos/modules/services/hardware/sane.nix
-index d651ccaa5776..14402e3723f5 100644
---- a/nixos/modules/services/hardware/sane.nix
-+++ b/nixos/modules/services/hardware/sane.nix
-@@ -4,10 +4,6 @@ with lib;
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+index 9dc1b06871f2..b7925e2a6d0e 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, pkgs_multiarch, ... }:
  
- let
+ with lib;
  
--  pkg = if config.hardware.sane.snapshot
--    then pkgs.sane-backends-git
--    else pkgs.sane-backends;
--
-   sanedConf = pkgs.writeTextFile {
-     name = "saned.conf";
-     destination = "/etc/sane.d/saned.conf";
-@@ -26,13 +22,16 @@ let
-     '';
+@@ -167,9 +167,8 @@ in {
+ 
+     services.xserver.updateDbusEnvironment = true;
+ 
+-    environment.variables.GIO_EXTRA_MODULES = [ "${gnome3.dconf}/lib/gio/modules"
+-                                                "${gnome3.glib_networking.out}/lib/gio/modules"
+-                                                "${gnome3.gvfs}/lib/gio/modules" ];
++    libraries.packages = with pkgs_multiarch.gnome3; [ dconf glib_networking.out gvfs ];
++
+     environment.systemPackages = gnome3.corePackages ++ cfg.sessionPath
+       ++ (removePackagesByName gnome3.optionalPackages config.environment.gnome3.excludePackages);
+ 
+diff --git a/nixos/modules/services/x11/desktop-managers/lxqt.nix b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+index 89ad2882363d..069a7ce8a4b6 100644
+--- a/nixos/modules/services/x11/desktop-managers/lxqt.nix
++++ b/nixos/modules/services/x11/desktop-managers/lxqt.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, pkgs_multiarch, ... }:
+ 
+ with lib;
+ 
+@@ -59,7 +59,7 @@ in
+       "/share/lxqt"
+     ];
+ 
+-    environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.gvfs}/lib/gio/modules" ];
++    libraries.packages = [ pkgs_multiarch.gvfs ];
+ 
    };
  
--  env = {
--    SANE_CONFIG_DIR = config.hardware.sane.configDir;
--    LD_LIBRARY_PATH = [ "${saneConfig}/lib/sane" ];
--  };
-+  backendsArch =
-+    [ ( if config.hardware.sane.snapshot
-+        then pkgs_multiarch.sane-backends-git
-+        else pkgs_multiarch.sane-backends )
-+    ] ++ config.hardware.sane.extraBackends;
-+  backends = map (x: x.${pkgs.stdenv.system}) backendsArch;
+diff --git a/nixos/modules/services/x11/desktop-managers/xfce.nix b/nixos/modules/services/x11/desktop-managers/xfce.nix
+index 432ef8a227cb..41c8ceaeaa59 100644
+--- a/nixos/modules/services/x11/desktop-managers/xfce.nix
++++ b/nixos/modules/services/x11/desktop-managers/xfce.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, pkgs, ... }:
++{ config, lib, pkgs, pkgs_multiarch, ... }:
  
--  backends = [ pkg netConf ] ++ optional config.services.saned.enable sanedConf ++ config.hardware.sane.extraBackends;
--  saneConfig = pkgs.mkSaneConfig { paths = backends; };
-+  configPaths = backends ++ [ netConf ] ++ optional config.services.saned.enable sanedConf;
+ with lib;
+ 
+@@ -78,14 +78,13 @@ in
+     services.xserver.updateDbusEnvironment = true;
+ 
+     environment.systemPackages =
+-      [ pkgs.gtk2.out # To get GTK+'s themes and gtk-update-icon-cache
++      [ pkgs.gtk2 # To get GTK+'s themes and gtk-update-icon-cache
+         pkgs.hicolor_icon_theme
+         pkgs.tango-icon-theme
+         pkgs.shared_mime_info
+         pkgs.which # Needed by the xfce's xinitrc script.
+         pkgs."${cfg.screenLock}"
+         pkgs.xfce.exo
+-        pkgs.xfce.gtk_xfce_engine
+         pkgs.xfce.mousepad
+         pkgs.xfce.ristretto
+         pkgs.xfce.terminal
+@@ -117,11 +116,14 @@ in
+ 	   pkgs.xfce.xfce4notifyd  # found via dbus
+          ];
+ 
++    libraries.packages = with pkgs_multiarch.xfce; [
++      gtk_xfce_engine
++      gvfs
++    ];
 +
-+  saneConfig = pkgs.mkSaneConfig { paths = configPaths; };
+     environment.pathsToLink =
+       [ "/share/xfce4" "/share/themes" "/share/mime" "/share/desktop-directories" "/share/gtksourceview-2.0" ];
  
-   enabled = config.hardware.sane.enable || config.services.saned.enable;
- 
-@@ -63,7 +62,7 @@ in
-     };
- 
-     hardware.sane.extraBackends = mkOption {
--      type = types.listOf types.path;
-+      type = types.listOf (types.attrsOf types.package);
-       default = [];
-       description = ''
-         Packages providing extra SANE backends to enable.
-@@ -72,11 +71,11 @@ in
-           The example contains the package for HP scanners.
-         </para></note>
-       '';
--      example = literalExample "[ pkgs.hplipWithPlugin ]";
-+      example = literalExample "[ pkgs_multiarch.hplipWithPlugin ]";
-     };
- 
-     hardware.sane.configDir = mkOption {
--      type = types.string;
-+      type = types.path;
-       internal = true;
-       description = "The value of SANE_CONFIG_DIR.";
-     };
-@@ -120,11 +119,14 @@ in
-     (mkIf enabled {
-       hardware.sane.configDir = mkDefault "${saneConfig}/etc/sane.d";
- 
-+      environment.etc."sane.d".source = config.hardware.sane.configDir;
-       environment.systemPackages = backends;
--      environment.sessionVariables = env;
-       services.udev.packages = backends;
-+      libraries.packages = backendsArch;
- 
-       users.extraGroups."scanner".gid = config.ids.gids.scanner;
-+
-+      libraries.environment."LD_LIBRARY_PATH" = [ "lib/sane" ];
-     })
- 
-     (mkIf config.services.saned.enable {
-@@ -132,7 +134,6 @@ in
- 
-       systemd.services."saned@" = {
-         description = "Scanner Service";
--        environment = mapAttrs (name: val: toString val) env;
-         serviceConfig = {
-           User = "scanner";
-           Group = "scanner";
+-    environment.variables.GIO_EXTRA_MODULES = [ "${pkgs.xfce.gvfs}/lib/gio/modules" ];
+-
+     # Enable helpful DBus services.
+     services.udisks2.enable = true;
+     services.upower.enable = config.powerManagement.enable;
