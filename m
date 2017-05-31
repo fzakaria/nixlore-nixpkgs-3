@@ -1,56 +1,136 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] Generalize notion of arch-dependent modules
-Date: Wed, 31 May 2017 20:23:46 +0000
-Message-ID: <26287@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] attrsets lib: add recursiveZipWithUntil and recursiveZipWith
+Date: Wed, 31 May 2017 20:23:47 +0000
+Message-ID: <26287.patch.444590f07f35@nixpkgs.nixlore.dev>
+In-Reply-To: <26287@nixpkgs.nixlore.dev>
+References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287/commits/444590f07f35db679b9393d681c52941028ad993
 X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+`recursiveZipWithUntil` is a generalization of `recursiveUpdateUntil` for a
+list of attribute sets and using a custom merge function.
 
-Currently we have several places in NixOS which use global architecture-dependent modules:
-
-* OpenGL drivers;
-* Input methods;
-* sane drivers;
-* GTK engines;
-
-All of those share common properties:
-
-* They are necessarily "impure";
-* They are architecture-dependent -- that is, 32-bit program must use 32-bit modules;
-* They are commonly found through hardcoded paths or environment variables.
-
-This patch allows NixOS modules to specify functions that return needed packages given a package set as value for `libraries.packages`. Those functions are combined and used to build per-arch environments in /run/current-system/${system}-lib where `system` is `stdenv.system` for a given arch. Also we add a way to specify PATH-like variables that refer to those directories in `libraries.environment`.
-
-For now those paths are added in `LD_LIBRARY_PATH` like OpenGL drivers currently. We want to move from this when `libglvnd` allows us but meanwhile I sanitize all packages in `libraries.packages`, removing all non-directories in `/lib`. This shields people from accidentially polluting their library path by e.g. adding a VDPAU driver. To avoid sanitization one needs to use `libraries.unsafePackages`, the only current user now is our OpenGL module. When `LD_LIBRARY_PATH=/lib` is dropped this won't be necessary.
-
-The end goal of this patch is to both streamline arch-dependent modules and add multi-arch support to things that don't have it now, for example IM modules. If implemented correctly all applications, both 32-bit and 64-bit, should have same themes, input modules, drivers and all other arch-dependent modules available in the system as long as `libraries.support32Bit` is flipped. Also we get rid of `/run/opengl-driver{,-32}` which I dislike personally (why have it when we already have `/run/current-system`?) :D
-
-This patchset also cleans up our environment variables situation, some things being prerequisites to the main idea and some (DEs envvar cleanup) because they came along and were straightforward.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`recursiveZipWith` to `recursiveZipWithUntil` is like `recursiveUpdate` to
+`recursiveUpdateUntil`.
 ---
+ lib/attrsets.nix | 67 +++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 52 insertions(+), 15 deletions(-)
 
-Initial implementation is finished and I'm now trying to build my system with this. Before continuing though I'd like to hear feedback from others.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26287
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index d2946f6ca9cb..7971abd8b267 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -5,7 +5,7 @@ let
+   inherit (import ./trivial.nix) and or;
+   inherit (import ./default.nix) fold;
+   inherit (import ./strings.nix) concatStringsSep;
+-  inherit (import ./lists.nix) concatMap concatLists all deepSeqList;
++  inherit (import ./lists.nix) concatMap concatLists any all deepSeqList;
+ in
+ 
+ rec {
+@@ -344,6 +344,7 @@ rec {
+        => { a = ["x" "y"]; b = ["z"] }
+   */
+   zipAttrsWith = f: sets: zipAttrsWithNames (concatMap attrNames sets) f sets;
++
+   /* Like `zipAttrsWith' with `(name: values: value)' as the function.
+ 
+     Example:
+@@ -352,6 +353,47 @@ rec {
+   */
+   zipAttrs = zipAttrsWith (name: values: values);
+ 
++  /* Recursively zips attributes until the given predicate is verified.  The
++     predicate should accept 3 arguments which are the path to reach the
++     attribute, a part of the first attribute set and a part of the second attribute
++     set.  When the predicate is verified, the merge function is called.
++
++     Example:
++       recursiveZipWithUntil (path: values: path == []) (path: values: values) [{
++         # first attribute set
++         foo.bar = 1;
++         foo.baz = 2;
++         bar = 3;
++       } {
++         #second attribute set
++         foo.bar = 1;
++         foo.quz = 2;
++         baz = 4;
++       }]
++
++       => {
++         foo = [ { bar = 1; baz = 2; } { bar = 1; quz = 2; ]; # 'foo.*' are merged
++         bar = [ 3 ]; # 'bar' from the first set
++         baz = [ 4 ]; # 'baz' from the second set
++       }
++  */
++  recursiveZipWithUntil = pred: merge: sets:
++    let f = attrPath:
++      zipAttrsWith (n: values:
++        if length values == 1 || pred attrPath values then
++          merge attrPath values
++        else
++          f (attrPath ++ [n]) values
++      );
++    in f [] sets;
++
++  /* Like `recursiveZipWithUntil` but merging any non-attribute-set values.
++
++     Example: recursiveZipWith (path: values: values) [{ foo.bar = 1; foo.baz = 1; } { foo.bar = 2; foo.baz = 2; }]
++     => { foo.bar = [ 1 2 ]; foo.baz = [ 1 2 ]; }
++  */
++  recursiveZipWith = recursiveZipWithUntil (path: values: any (s: !(isAttrs s)) values);
++
+   /* Does the same as the update operator '//' except that attributes are
+      merged until the given predicate is verified.  The predicate should
+      accept 3 arguments which are the path to reach the attribute, a part of
+@@ -362,34 +404,29 @@ rec {
+      Example:
+        recursiveUpdateUntil (path: l: r: path == ["foo"]) {
+          # first attribute set
+-         foo.bar = 1;
++         foo.bar.qux = 1;
+          foo.baz = 2;
+          bar = 3;
+        } {
+          #second attribute set
+-         foo.bar = 1;
++         foo.bar.qup = 1;
+          foo.quz = 2;
+          baz = 4;
+        }
+ 
+-       returns: {
+-         foo.bar = 1; # 'foo.*' from the second set
+-         foo.quz = 2; #
++       => {
++         foo.bar.qup = 1; # 'foo.bar.*' from the second set
++         foo.baz = 2; # 'foo.baz' from the first set
++         foo.quz = 2; # 'foo.quz' from the second set
+          bar = 3;     # 'bar' from the first set
+          baz = 4;     # 'baz' from the second set
+        }
+ 
+      */
+   recursiveUpdateUntil = pred: lhs: rhs:
+-    let f = attrPath:
+-      zipAttrsWith (n: values:
+-        if tail values == []
+-        || pred attrPath (head (tail values)) (head values) then
+-          head values
+-        else
+-          f (attrPath ++ [n]) values
+-      );
+-    in f [] [rhs lhs];
++    let predUpdate = attrPath: values:
++      pred attrPath (head (tail values)) (head values);
++    in recursiveZipWithUntil predUpdate (attrPath: head) [rhs lhs];
+ 
+   /* A recursive variant of the update operator ‘//’.  The recursion
+      stops when one of the attribute values is not an attribute set,
