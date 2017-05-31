@@ -1,48 +1,79 @@
 From: "rnhmjoj" <micheleguerinirocco@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] pythonPackages.trezor_agent: 0.7.0 -> 0.9.0
-Date: Wed, 31 May 2017 21:06:28 +0000
-Message-ID: <26289.patch.e693d5f9863a@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] pythonPackages.semver: move to pkgs/development/python-modules
+Date: Wed, 31 May 2017 21:06:29 +0000
+Message-ID: <26289.patch.f93dfd52594b@nixpkgs.nixlore.dev>
 In-Reply-To: <26289@nixpkgs.nixlore.dev>
 References: <26289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26289/commits/e693d5f9863a6ebe29ebce3fea79433465f1256a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26289/commits/f93dfd52594bf53889456f7797dd199bca2292ad
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../python-modules/semver/default.nix         | 19 +++++++++++++++
+ pkgs/top-level/python-packages.nix            | 23 +------------------
+ 2 files changed, 20 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/semver/default.nix
 
+diff --git a/pkgs/development/python-modules/semver/default.nix b/pkgs/development/python-modules/semver/default.nix
+new file mode 100644
+index 000000000000..285da5460717
+--- /dev/null
++++ b/pkgs/development/python-modules/semver/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, fetchPypi, buildPythonPackage }:
++
++buildPythonPackage rec {
++  name = "${pname}-${version}";
++  pname = "semver";
++  version = "2.2.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "161gvsfpw0l8lnf1v19rvqc8b9f8n70cc8ppya4l0n6rwc1c1n4m";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Python package to work with Semantic Versioning (http://semver.org/)";
++    homepage = "https://github.com/k-bx/python-semver";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ np ];
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b9b4ba659ccf..37a04872e9c0 100644
+index 37a04872e9c0..f0450ca3e483 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29677,15 +29677,19 @@ EOF
-   };
+@@ -29640,28 +29640,7 @@ EOF
  
-   trezor_agent = buildPythonPackage rec{
--    version = "0.7.0";
--    name = "trezor_agent-${version}";
-+    name = "${pname}-${version}";
-+    pname = "trezor_agent";
-+    version = "0.9.0";
+   ecpy = callPackage ../development/python-modules/ecpy { };
  
+-  trezor = callPackage ../development/python-modules/trezor { };
+-
+-  semver = buildPythonPackage rec {
+-    name = "semver-${version}";
+-    version = "2.2.1";
+-
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/t/trezor_agent/${name}.tar.gz";
--      sha256 = "1x1gwih6w8kxhpgmcp0v1k7mpmfsqiikkjca291sd0v2if24x7q1";
-+    src = fetchPypi {
-+      inherit pname version;
-+      sha256 = "1i5cdamlf3c0ym600pjklij74p8ifj9cv7xrpnrfl1b8nkadswbz";
-     };
+-      url = "mirror://pypi/s/semver/${name}.tar.gz";
+-      sha256 = "161gvsfpw0l8lnf1v19rvqc8b9f8n70cc8ppya4l0n6rwc1c1n4m";
+-    };
+-
+-    meta = {
+-      description = "Python package to work with Semantic Versioning (http://semver.org/)";
+-      homepage = "https://github.com/k-bx/python-semver";
+-      license = licenses.bsd3;
+-      maintainers = with maintainers; [ np ];
+-    };
+-  };
+-
+-  ed25519 = buildPythonPackage rec {
+-    name = "ed25519-${version}";
+-    version = "1.4";
++  semver = callPackage ../development/python-modules/semver { };
  
--    propagatedBuildInputs = with self; [ trezor ecdsa ed25519 mnemonic keepkey semver ];
-+    propagatedBuildInputs = with self; [
-+      trezor libagent ecdsa ed25519
-+      mnemonic keepkey semver
-+    ];
- 
-     meta = {
-       description = "Using Trezor as hardware SSH agent";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/e/ed25519/${name}.tar.gz";
