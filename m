@@ -1,27 +1,34 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: init at 8.0.0
-Date: Wed, 31 May 2017 07:41:58 +0000
-Message-ID: <26262.rc119290044@nixpkgs.nixlore.dev>
-In-Reply-To: <26262.rc119250218@nixpkgs.nixlore.dev>
-References: <26262@nixpkgs.nixlore.dev> <26262.rc119250218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt: 1.8.2 -> 1.8.3
+Date: Wed, 31 May 2017 08:06:48 +0000
+Message-ID: <26271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26262#discussion_r119290044
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26271
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    version = "8.0.0";
-> +    name = "${baseName}-${version}";
-> +    src = fetchurl {
-> +      url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
-> +      sha256 = "072g2zv58aa5zxs8fs9bdsi3mqklf2yj9mf58yjg5frbcfikm395";
-> +    };
-> +
-> +    patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+From the Release-Mail:
 
-Since node v 7.10.0 we need to apply the `no-xcode-v7.patch` file, for older versions we have to use `no-xcode.patch`.
+    This is a bug-fix release.  Of note to Gmail users is a potential
+    crash fix when copy/moving messages to its Trash folder.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26271
+base-commit: 3488c65b2b02349276c87ae858ece19111f772aa
