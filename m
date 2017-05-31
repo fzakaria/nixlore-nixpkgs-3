@@ -1,15 +1,17 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
-Date: Wed, 31 May 2017 14:27:08 +0000
-Message-ID: <26275.c305203559@nixpkgs.nixlore.dev>
-In-Reply-To: <26275@nixpkgs.nixlore.dev>
-References: <26275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Do not verify SSL peer when fetching sources
+Date: Wed, 31 May 2017 14:30:43 +0000
+Message-ID: <26273.c305204669@nixpkgs.nixlore.dev>
+In-Reply-To: <26273@nixpkgs.nixlore.dev>
+References: <26273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-305203559
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26273#issuecomment-305204669
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm. I don't remember if I tested building cargo - I'll check that out
+@shlevy Can you please submit a negative review so that it is clearly visible?
+
+An opposite option would be to _modify `fetchurl`_ and all the other `fetch*` functions to make sure they are forcing TLS verification. The question then is which bundle of root certificates do we want to use when fetching? These have to be system-independent, otherwise this would be an impurity (admittedly a minor one). And we will have to make sure that path to the bundle does not get stored in the binaries. See also #8247.
