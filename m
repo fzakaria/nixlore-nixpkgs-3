@@ -1,27 +1,15 @@
-From: "lo1tuma" <lo1tuma@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: init at 8.0.0
-Date: Wed, 31 May 2017 06:06:14 +0000
-Message-ID: <26262.rc119276672@nixpkgs.nixlore.dev>
-In-Reply-To: <26262.rc119250218@nixpkgs.nixlore.dev>
-References: <26262@nixpkgs.nixlore.dev> <26262.rc119250218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-modules: refactor package set
+Date: Wed, 31 May 2017 06:17:25 +0000
+Message-ID: <26267.merged.1496211445@nixpkgs.nixlore.dev>
+In-Reply-To: <26267@nixpkgs.nixlore.dev>
+References: <26267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26262#discussion_r119276672
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26267
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    version = "8.0.0";
-> +    name = "${baseName}-${version}";
-> +    src = fetchurl {
-> +      url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
-> +      sha256 = "072g2zv58aa5zxs8fs9bdsi3mqklf2yj9mf58yjg5frbcfikm395";
-> +    };
-> +
-> +    patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
-
-Yes, the patch was updated recently in #25539.
+Merged into release-17.03 as 21a8239452adae3a4717772f4e490575586b2755.
