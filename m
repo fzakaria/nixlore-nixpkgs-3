@@ -1,15 +1,34 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rtags: 2.8-p1 -> 2.10
-Date: Thu, 01 Jun 2017 23:27:12 +0000
-Message-ID: <26280.c305647957@nixpkgs.nixlore.dev>
-In-Reply-To: <26280@nixpkgs.nixlore.dev>
-References: <26280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pymol: added Pmw + python version bump
+Date: Thu, 01 Jun 2017 23:54:06 +0000
+Message-ID: <26317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26280#issuecomment-305647957
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26317
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I investigated a bit earlier today with some suggestions from IRC, and the most suspicious diff I could find between Linux and Darwin is a [file](https://github.com/Andersbakken/rct/blob/master/tests/testfile_%C3%84%C3%9F%C3%A9%D7%9E%D7%A9%E6%9C%80%E7%B5%82.txt) with UTF8 characters in its name and contents. When I dumped file listings to a file on each system and opened in emacs, ediff highlighted that file name as a difference. Possibly a red herring, but it's all I came up with.
+###### Motivation for this change
+Missed a .desktop file
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26317
+base-commit: ad7bee4eb406b88c77cb53edbe9d4de44e7e692d
