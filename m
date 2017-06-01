@@ -1,37 +1,49 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <eric@ericb.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] musescore (darwin): 2.0.3 -> 2.1
-Date: Thu, 01 Jun 2017 10:38:52 +0000
-Message-ID: <26297@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] musescore: 2.0.3 -> 2.1
+Date: Thu, 01 Jun 2017 10:38:53 +0000
+Message-ID: <26297.patch.f4d9dde014ad@nixpkgs.nixlore.dev>
+In-Reply-To: <26297@nixpkgs.nixlore.dev>
+References: <26297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26297/commits/f4d9dde014ad52ab0a1c08c76626312185dfeb34
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-N.B. I've very amenable to alternative solutions to [the "no patch in this version" problem](https://github.com/NixOS/nixpkgs/pull/26297/files#diff-32b14c367f3e6d63dcf972d8e619bc5eR14).
-
-###### Motivation for this change
-
-Update to latest version.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/musescore/darwin.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26297
-base-commit: b349d4b899a42edcd83cf7057e9d3f1c0833a741
+diff --git a/pkgs/applications/audio/musescore/darwin.nix b/pkgs/applications/audio/musescore/darwin.nix
+index 160e84e10a1a..91ba4bad8f36 100644
+--- a/pkgs/applications/audio/musescore/darwin.nix
++++ b/pkgs/applications/audio/musescore/darwin.nix
+@@ -1,19 +1,21 @@
+-{ stdenv, fetchurl, undmg }:
++{ stdenv, lib, fetchurl, undmg }:
+ 
+ let
+   major = "2";
+-  minor = "0.3";
+-  patch = "1";
++  minor = "1";
++  patch = null;
+   appName = "MuseScore ${major}";
+ in
+ 
++with lib;
++
+ stdenv.mkDerivation rec {
+   name = "musescore-darwin-${version}";
+-  version = "${major}.${minor}.${patch}";
++  version = "${major}.${minor}" + optionalString (!isNull patch) ".${patch}";
+ 
+   src = fetchurl {
+     url =  "ftp://ftp.osuosl.org/pub/musescore/releases/MuseScore-${major}.${minor}/MuseScore-${version}.dmg";
+-    sha256 = "0a9v2nc7sx2az7xpd9i7b84m7xk9zcydfpis5fj334r5yqds4rm1";
++    sha256 = "19xkaxlkbrhvfip6n3iw6q7463ngr6y5gfisrpjqg2xl2igyl795";
+   };
+ 
+   buildInputs = [ undmg ];
