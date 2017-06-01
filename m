@@ -1,15 +1,15 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchFromGitHub not supporting tag as rev when fetching submodules
-Date: Thu, 01 Jun 2017 17:33:47 +0000
-Message-ID: <26302.c305564893@nixpkgs.nixlore.dev>
-In-Reply-To: <26302@nixpkgs.nixlore.dev>
-References: <26302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Keep older versions of cmdliner and ocp-indent
+Date: Thu, 01 Jun 2017 17:42:57 +0000
+Message-ID: <26286.c305567263@nixpkgs.nixlore.dev>
+In-Reply-To: <26286@nixpkgs.nixlore.dev>
+References: <26286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26302#issuecomment-305564893
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26286#issuecomment-305567263
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, are these documented anywhere?
+Should the old version of `ocp-indent` be kept too?
