@@ -1,38 +1,32 @@
-From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
+From: "Shea Levy" <shea@shealevy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Revert "rustc: don't build on i686"
-Date: Thu, 01 Jun 2017 15:10:15 +0000
-Message-ID: <26300.patch.3c65e6c7df6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] nix perl-bindings: Fix Config.pm
+Date: Thu, 01 Jun 2017 15:10:16 +0000
+Message-ID: <26300.patch.090ffd5fab1c@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/3c65e6c7df6a9298b0223fa37c506203a54e3d0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/090ffd5fab1c378d0cb7ce62652678528b3683b0
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9f86136cefbd3e050b96a307346278fe9ad8a5bf.
-
-Rust is nowadays required for building Firefox, so the channel updates
-are blocked on this.
-
-(It also builds fine for me.)
-
-(cherry picked from commit c90998d5cf8b8d7983f5f547546ee9ef2ad11688)
+(cherry picked from commit 5aa936d0ee494c3e2e33e3f1790bf9703f7f710a)
 ---
- pkgs/development/compilers/rust/rustc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/package-management/nix/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-index f2fe7fbca7a9..a693afb8b597 100644
---- a/pkgs/development/compilers/rust/rustc.nix
-+++ b/pkgs/development/compilers/rust/rustc.nix
-@@ -153,6 +153,6 @@ stdenv.mkDerivation {
-     description = "A safe, concurrent, practical language";
-     maintainers = with maintainers; [ madjar cstrahan wizeman globin havvy wkennington retrry ];
-     license = [ licenses.mit licenses.asl20 ];
--    platforms = subtractLists platforms.i686 (platforms.linux ++ platforms.darwin);
-+    platforms = platforms.linux ++ platforms.darwin;
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index c0de15de9bc0..8cdae9c42d72 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -126,6 +126,8 @@ let
+         "--with-dbd-sqlite=${perlPackages.DBDSQLite}/${perl.libPrefix}"
+         "--with-www-curl=${perlPackages.WWWCurl}/${perl.libPrefix}"
+       ];
++
++    preBuild = "unset NIX_INDENT_MAKE";
    };
- }
+ 
+ in rec {
