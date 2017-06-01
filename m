@@ -1,15 +1,15 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Introducing mkRustCrate
-Date: Thu, 01 Jun 2017 09:06:03 +0000
-Message-ID: <24991.c305434887@nixpkgs.nixlore.dev>
-In-Reply-To: <24991@nixpkgs.nixlore.dev>
-References: <24991@nixpkgs.nixlore.dev>
+Subject: Re: Is it still worth splitting up gcc/gfortran/etc. into completely separate derivations?
+Date: Thu, 01 Jun 2017 19:31:10 +0000
+Message-ID: <24708.c305596461@nixpkgs.nixlore.dev>
+In-Reply-To: <24708@nixpkgs.nixlore.dev>
+References: <24708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-305434887
-X-GitHub-Login: FlorentBecker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24708#issuecomment-305596461
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-65009f2c2b should probably be rebased out of this PR
+@Ericson2314 I do too, but I also don't want massive expressions that deviate significantly from how upstream treats things and are only understood by 2 nix contributors, so everyone else is afraid to touch them. The two goals don't have to be at odds, but it'll take exceptional creativity/cleverness to get a simple expression that also produces independent derivations 😄
