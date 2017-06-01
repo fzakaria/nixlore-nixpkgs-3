@@ -1,17 +1,31 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Keep older versions of cmdliner and ocp-indent
-Date: Thu, 01 Jun 2017 17:27:59 +0000
-Message-ID: <26286.c305563398@nixpkgs.nixlore.dev>
-In-Reply-To: <26286@nixpkgs.nixlore.dev>
-References: <26286@nixpkgs.nixlore.dev>
+Subject: Re: fetchFromGitHub not supporting tag as rev when fetching submodules
+Date: Thu, 01 Jun 2017 17:32:24 +0000
+Message-ID: <26302.c305564533@nixpkgs.nixlore.dev>
+In-Reply-To: <26302@nixpkgs.nixlore.dev>
+References: <26302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26286#issuecomment-305563398
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26302#issuecomment-305564533
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `ocp-index` seems to be broken as well; I think it’s also related to the  `ocp-indent` update.
+If I use it like that, I get error:
 
-There is a related issue on upstream: https://github.com/OCamlPro/ocp-index/issues/102
+`error: invalid character ‘/’ in name ‘FeedReader-refs/tags/v2.0.2-src’`
+
+```
+name = "feedreader-${version}";
+version = "2.0.2";
+src = fetchFromGitHub {
+  owner = "jangernert";
+  repo = "FeedReader";
+  rev = "refs/tags/v${version}";
+  sha256 = "1jhhbkgknnv4smj5imvflsk9fmr2kgqgcxr967ih1gq1dyh4pii8";
+  fetchSubmodules = true;
+};
+```
+
+Am I still doing something wrong or could you reopen if there's an issue?
