@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "cynic" <cynic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Keep older versions of cmdliner and ocp-indent
-Date: Thu, 01 Jun 2017 17:42:57 +0000
-Message-ID: <26286.c305567263@nixpkgs.nixlore.dev>
-In-Reply-To: <26286@nixpkgs.nixlore.dev>
-References: <26286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Add/resilio sync
+Date: Thu, 01 Jun 2017 17:56:55 +0000
+Message-ID: <26300.closed.1496339815@nixpkgs.nixlore.dev>
+In-Reply-To: <26300@nixpkgs.nixlore.dev>
+References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26286#issuecomment-305567263
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300
+X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should the old version of `ocp-indent` be kept too?
+Closed without merging.
