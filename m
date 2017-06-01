@@ -1,15 +1,30 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "telotortium" <telotortium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] programs.zsh.syntax-highlighting: support custom highlighting patterns
-Date: Wed, 31 May 2017 19:55:04 +0000
-Message-ID: <25323.c305298606@nixpkgs.nixlore.dev>
-In-Reply-To: <25323@nixpkgs.nixlore.dev>
-References: <25323@nixpkgs.nixlore.dev>
+Subject: Re: Subsonic service requires manual db deletion
+Date: Thu, 01 Jun 2017 05:22:23 +0000
+Message-ID: <25503.c305391976@nixpkgs.nixlore.dev>
+In-Reply-To: <25503@nixpkgs.nixlore.dev>
+References: <25503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25323#issuecomment-305298606
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25503#issuecomment-305391976
+X-GitHub-Login: telotortium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan sorry for the delay, I finally managed to refactor the change: https://github.com/NixOS/nixpkgs/pull/26229
+I live in California. What time works best for you?
+
+On Wed, May 31, 2017, 00:08 Isaac Shapira <notifications@github.com> wrote:
+
+> @telotortium <https://github.com/telotortium> is there any way you can
+> jump on a call with me? This problem just keeps persisting for me. I don't
+> know how I can describe it better.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/25503#issuecomment-305104301>,
+> or mute the thread
+> <https://github.com/notifications/unsubscribe-auth/ABrKjdbRb8ahkLj2HGPlUeP473BxB9iNks5r_RHtgaJpZM4NQ8dF>
+> .
+>
