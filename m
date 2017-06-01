@@ -1,15 +1,34 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin-stdenv: remove python dependencies
-Date: Thu, 01 Jun 2017 22:04:43 +0000
-Message-ID: <26310.c305633830@nixpkgs.nixlore.dev>
-In-Reply-To: <26310@nixpkgs.nixlore.dev>
-References: <26310@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python.pkgs.magic-wormhole: fix build mostly through adding new dependencies
+Date: Thu, 01 Jun 2017 22:12:21 +0000
+Message-ID: <26312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26310#issuecomment-305633830
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26312
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @vcunat It's not ideal, but this reduces the stdenv packages back to what most people will expect.
+###### Motivation for this change
+Things that build are good.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26312
+base-commit: f16a9f694e97db99c7a26cb5c2de3df343f82efb
