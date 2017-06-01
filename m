@@ -1,37 +1,43 @@
-From: "Piotr Bogdan" <ppbogdan@gmail.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] unclutter: Fix default value of $DISPLAY
-Date: Thu, 01 Jun 2017 15:09:52 +0000
-Message-ID: <26300.patch.5b5f49e9f982@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] libguestfs: add missing libapparmor buildInput
+Date: Thu, 01 Jun 2017 15:09:53 +0000
+Message-ID: <26300.patch.53dc7916aea6@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/5b5f49e9f982e47cf9a7bf350f7b397aee58a0bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/53dc7916aea6bd9ef9c9a1bc2a6cda35671206dc
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c91c3209f3dbaf9dacef69395e071a9dee59bbee)
+(cherry picked from commit 2f73d5f856d2448a4779401d54a64b55ba6f6bae)
 
-Fixes https://github.com/NixOS/nixpkgs/issues/25073
+Fixes https://github.com/NixOS/nixpkgs/issues/25092
 ---
- nixos/modules/services/x11/unclutter.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/libguestfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/unclutter.nix b/nixos/modules/services/x11/unclutter.nix
-index 6c789b7578fa..a22e5ac2c95a 100644
---- a/nixos/modules/services/x11/unclutter.nix
-+++ b/nixos/modules/services/x11/unclutter.nix
-@@ -60,7 +60,10 @@ in {
-       serviceConfig.ExecStart = ''
-         ${cfg.package}/bin/unclutter \
-           -idle ${toString cfg.timeout} \
--          -display :${toString config.services.xserver.display} \
-+          -display :${toString (
-+             let display = config.services.xserver.display;
-+             in if display != null then display else 0
-+          )} \
-           -jitter ${toString (cfg.threeshold - 1)} \
-           ${optionalString cfg.keystroke "-keystroke"} \
-           ${concatMapStrings (x: " -"+x) cfg.extraOptions} \
+diff --git a/pkgs/development/libraries/libguestfs/default.nix b/pkgs/development/libraries/libguestfs/default.nix
+index 69bd6702ef56..02e75788d01e 100644
+--- a/pkgs/development/libraries/libguestfs/default.nix
++++ b/pkgs/development/libraries/libguestfs/default.nix
+@@ -1,7 +1,7 @@
+ { stdenv, fetchurl, pkgconfig, autoreconfHook, makeWrapper
+ , ncurses, cpio, gperf, perl, cdrkit, flex, bison, qemu, pcre, augeas, libxml2
+ , acl, libcap, libcap_ng, libconfig, systemd, fuse, yajl, libvirt, hivex
+-, gmp, readline, file, libintlperl, GetoptLong, SysVirt, numactl, xen }:
++, gmp, readline, file, libintlperl, GetoptLong, SysVirt, numactl, xen, libapparmor }:
+ 
+ stdenv.mkDerivation rec {
+   name = "libguestfs-${version}";
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     makeWrapper pkgconfig autoreconfHook ncurses cpio gperf perl
+     cdrkit flex bison qemu pcre augeas libxml2 acl libcap libcap_ng libconfig
+     systemd fuse yajl libvirt gmp readline file hivex libintlperl GetoptLong
+-    SysVirt numactl xen
++    SysVirt numactl xen libapparmor
+   ];
+ 
+   configureFlags = "--disable-appliance --disable-daemon";
