@@ -1,15 +1,15 @@
-From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bcache udev rules not installed outside initrd
-Date: Thu, 01 Jun 2017 22:03:54 +0000
-Message-ID: <26281.c305633668@nixpkgs.nixlore.dev>
-In-Reply-To: <26281@nixpkgs.nixlore.dev>
-References: <26281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] TheanoWithCuda: cudnn shouldn't be optional
+Date: Thu, 01 Jun 2017 22:04:10 +0000
+Message-ID: <26263.c305633721@nixpkgs.nixlore.dev>
+In-Reply-To: <26263@nixpkgs.nixlore.dev>
+References: <26263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26281#issuecomment-305633668
-X-GitHub-Login: dfoxfranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26263#issuecomment-305633721
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange. Everything's fine with the workaround I described, and I can't see anything wrong with your patch.
+@FRidh I've updated it to just include cudnn unconditionally now.  I was pretty trivial, so I haven't personally tested it yet.  Presumably the Travis CI system will do that.
