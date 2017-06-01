@@ -1,35 +1,32 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] Revert "kdiff3: fixup patch hash after #25059"
-Date: Thu, 01 Jun 2017 15:10:05 +0000
-Message-ID: <26300.patch.e9360f2cf130@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixpkgs manual: Remove obsolete warning (#21117)
+Date: Thu, 01 Jun 2017 15:10:06 +0000
+Message-ID: <26300.patch.be65d233c1b8@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/e9360f2cf1302f55c947cffe6acd2ba6e3f60a85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/be65d233c1b83501e0c82fdbd67d0ecf3ebefb99
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit b72d4e13c72f5761642e8a664e21bb83e4b11dd9.
-(cherry picked from commit 5a3e454db37fd20f5432a64137c1025cf892eb85)
-The hash was actually fine, but Hydra re-used the bad derivation from
-master.  Nondeterministic fixed-output derivations are hell.
+PR #815 has already been cherry-picked into the default nix version 1.11.8.
+(cherry picked from commit 5c7f4669a7880bc2f929271ae4fdbdc2ba8e2a8b)
 ---
- pkgs/tools/text/kdiff3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/multiple-output.xml | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-index dd95b833a2b2..00b249321a35 100644
---- a/pkgs/tools/text/kdiff3/default.nix
-+++ b/pkgs/tools/text/kdiff3/default.nix
-@@ -20,7 +20,7 @@ let
-       (fetchpatch {
-         name = "git-mergetool.diff"; # see https://gitlab.com/tfischer/kdiff3/merge_requests/2
-         url = "https://gitlab.com/vcunat/kdiff3/commit/6106126216.patch";
--        sha256 = "0v638rk05wz51qcqnc6blcp2v74f04wn8ifgzw7qi5vr0yfh775r";
-+        sha256 = "16xqc24y8bg8gzkdbwapiwi68rzqnkpz4hgn586mi01ngig2fd7y";
-       })
-     ];
+diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
+index b7a363c750e6..a81ad6ca9eb4 100644
+--- a/doc/multiple-output.xml
++++ b/doc/multiple-output.xml
+@@ -16,7 +16,6 @@
  
+ <section><title>Installing a split package</title>
+   <para>When installing a package via <varname>systemPackages</varname> or <command>nix-env</command> you have several options:</para>
+-  <warning><para>Currently <command>nix-env</command> almost always installs all outputs until https://github.com/NixOS/nix/pull/815 gets merged.</para></warning>
+   <itemizedlist>
+     <listitem><para>You can install particular outputs explicitly, as each is available in the Nix language as an attribute of the package.  The <varname>outputs</varname> attribute contains a list of output names.</para></listitem>
+     <listitem><para>You can let it use the default outputs.  These are handled by <varname>meta.outputsToInstall</varname> attribute that contains a list of output names.</para>
