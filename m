@@ -1,39 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@univ-paris-diderot.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] borgbackup: 1.0.9 -> 1.0.10
-Date: Thu, 01 Jun 2017 15:11:00 +0000
-Message-ID: <26300.patch.978cae2c5faf@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] camlp5: fix install with ocaml 4.04
+Date: Thu, 01 Jun 2017 15:11:01 +0000
+Message-ID: <26300.patch.afa901d8c766@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/978cae2c5faf86434aebc94ead504f8d844df927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/afa901d8c76682c10d7e51b1d6524a474e78c042
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5f1398ce13048714a5d94e1532dc0049a748b02a)
----
- pkgs/tools/backup/borg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The problem was that bytecode executables were shrinked.
 
-diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
-index b27d5c834b1b..476c42504a26 100644
---- a/pkgs/tools/backup/borg/default.nix
-+++ b/pkgs/tools/backup/borg/default.nix
-@@ -2,13 +2,13 @@
+This closes #25367.
+---
+ pkgs/development/tools/ocaml/camlp5/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
+index 12148625a05b..bc98e6454d1a 100644
+--- a/pkgs/development/tools/ocaml/camlp5/default.nix
++++ b/pkgs/development/tools/ocaml/camlp5/default.nix
+@@ -24,6 +24,8 @@ stdenv.mkDerivation {
  
- python3Packages.buildPythonApplication rec {
-   name = "borgbackup-${version}";
--  version = "1.0.9";
-+  version = "1.0.10";
-   namePrefix = "";
+   postInstall = "cp ${metafile} $out/lib/ocaml/${ocaml.version}/site-lib/camlp5/META";
  
-   src = fetchurl {
-     url = "https://github.com/borgbackup/borg/releases/download/"
-       + "${version}/${name}.tar.gz";
--    sha256 = "1ciwp9yilcibk0x82y5nn8ps95jrm8rxvff8mjrlp7a2w100i1im";
-+    sha256 = "1sarmpzwr8dhbg0hsvaclcsjfax36ssb32d9klhhah4j8kqji3wp";
-   };
- 
-   nativeBuildInputs = with python3Packages; [
++  dontStrip = true;
++
+   meta = with stdenv.lib; {
+     description = "Preprocessor-pretty-printer for OCaml";
+     longDescription = ''
