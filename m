@@ -1,38 +1,35 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Bas van Dijk" <v.dijk.bas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] dropbox: 24.4.16 -> 24.4.17
-Date: Thu, 01 Jun 2017 15:10:20 +0000
-Message-ID: <26300.patch.e915ead52e4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] wordpress: 4.7.3 -> 4.7.4
+Date: Thu, 01 Jun 2017 15:10:21 +0000
+Message-ID: <26300.patch.1c0a0c027c8c@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/e915ead52e4c689ad082f07c8f9871d1f977851e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/1c0a0c027c8cea5ffeea1c074570eff542299acd
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41e04f43dcb556d8c6abb350e3b0761ae4202635)
+See: https://wordpress.org/news/2017/04/wordpress-4-7-4/
+(cherry picked from commit b9371e83e40ee833b25fc8855f003c2cc3508d86)
 ---
- pkgs/applications/networking/dropbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
-index b9152a98a67f..c0419bd9807c 100644
---- a/pkgs/applications/networking/dropbox/default.nix
-+++ b/pkgs/applications/networking/dropbox/default.nix
-@@ -23,11 +23,11 @@
- let
-   # NOTE: When updating, please also update in current stable,
-   # as older versions stop working
--  version = "24.4.16";
-+  version = "24.4.17";
-   sha256 =
-     {
--      "x86_64-linux" = "01hnx52ag7wfclxnqzs9m09pnmisz9lczxgg3wm47qmwhagnb8la";
--      "i686-linux"   = "1cr0vfjwn60xdv2kh6kmmgf6g0s2y9mqklbfah59pm7k2yr2pvnf";
-+      "x86_64-linux" = "1wjr92vrbxyjbwyqf134h8fp1zi4d5wyyirii545wqadbgg9grh9";
-+      "i686-linux"   = "1qsdidpy251irzkv0hx0ch0xnrwq6wq6b22g0n8b9d0a7xi08k7h";
-     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
- 
-   arch =
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 2d247148aee6..878e8480bb99 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -2,8 +2,8 @@
+ { fetchFromGitHub, lib } : fetchFromGitHub {
+   owner = "WordPress";
+   repo = "WordPress";
+-  rev = "4.7.3";
+-  sha256 = "05gggm40065abylp6bdc0zn0q6ahcggyh4q6rk0ak242q8v5fm5b";
++  rev = "4.7.4";
++  sha256 = "1ia9d3n085x2r6pvdrv4rk6gdp6xhjhpsq5g7a6448xzv9hf14ri";
+   meta = {
+     homepage = https://wordpress.org;
+     description = "WordPress is open source software you can use to create a beautiful website, blog, or app.";
