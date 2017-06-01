@@ -1,40 +1,38 @@
-From: "Volth" <volth@webmaster.ms>
+From: "lassulus" <lass@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] qemu: 2.8.1 -> 2.8.1.1
-Date: Thu, 01 Jun 2017 15:10:03 +0000
-Message-ID: <26300.patch.bfff24189cae@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] weechat: 1.7 -> 1.7.1
+Date: Thu, 01 Jun 2017 15:10:04 +0000
+Message-ID: <26300.patch.4031dafa2a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/bfff24189cae0bf6eceacd5c3e4d8464ba72b895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/4031dafa2a5dff03ec70dbbc776fde9c9e97cd7d
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 839b3ce5fe4258d4584a7a8ec66faa9ca5dbc764)
 ---
- pkgs/applications/virtualization/qemu/default.nix | 4 ++--
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index 8a7b00539c1d..e0c21e6a0eae 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 877eb91624cd..00d1c8d9bc91 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -21,12 +21,12 @@ let
+ in
  
- with stdenv.lib;
- let
--  version = "2.8.1";
-+  version = "2.8.1.1";
-   audio = optionalString (hasSuffix "linux" stdenv.system) "alsa,"
-     + optionalString pulseSupport "pa,"
-     + optionalString sdlSupport "sdl,";
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+-  version = "1.7";
++  version = "1.7.1";
+   name = "weechat-${version}";
  
    src = fetchurl {
-     url = "http://wiki.qemu.org/download/qemu-${version}.tar.bz2";
--    sha256 = "1kdv8aa800rbsz9qnm4saw79vr052p83by21ryah68ics9z4r3h1";
-+    sha256 = "0f1nbnjpsy6v3ca1hxkpzwg5h4avjk6bwi7dh565pzxr3y5b2apn";
+     url = "http://weechat.org/files/src/weechat-${version}.tar.bz2";
+-    sha256 = "1l34rgr83nf2h71mwzhv5c0x03msrwv3kzx3cwzczx72xrih12n7";
++    sha256 = "1020m1lsm8lg9n0dlxgp2wbn9b0r11g8r0namnzi2x6gvxn7iyf0";
    };
  
-   buildInputs =
+   outputs = [ "out" "doc" ];
