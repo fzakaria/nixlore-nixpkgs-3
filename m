@@ -1,39 +1,34 @@
-From: "Patrick Callahan" <pxcallahan@gmail.com>
+From: "mbrgm" <mbrgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] fish-foreign-env: git-20151223 -> git-20170324
-Date: Thu, 01 Jun 2017 15:11:03 +0000
-Message-ID: <26300.patch.3b6adc39cc2c@nixpkgs.nixlore.dev>
-In-Reply-To: <26300@nixpkgs.nixlore.dev>
-References: <26300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] restic: 0.6.0 -> 0.6.1
+Date: Thu, 01 Jun 2017 15:44:39 +0000
+Message-ID: <26301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/3b6adc39cc2c5bafda4277d1dec587d01e18fc49
-X-GitHub-Login: cynic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26301
+X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish-foreign-env/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/shells/fish-foreign-env/default.nix b/pkgs/shells/fish-foreign-env/default.nix
-index b950e85916ba..477c103c095e 100644
---- a/pkgs/shells/fish-foreign-env/default.nix
-+++ b/pkgs/shells/fish-foreign-env/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "fish-foreign-env-${version}";
--  version = "git-20151223";
-+  version = "git-20170324";
- 
-   src = fetchFromGitHub {
-     owner = "oh-my-fish";
-     repo = "plugin-foreign-env";
--    rev = "2dfe5b73fd2101702c83d1d7b566e2b9332c5ddc";
--    sha256 = "17jxlbljp7k2azcl1miz5h5xfyazlf9z9lrddcrnm6r7c1w1zdh5";
-+    rev = "baefbd690f0b52cb8746f3e64b326d82834d07c5";
-+    sha256 = "0lwp6hy3kfk7xfx4xvbk1ir8zkzm7gfjbm4bf6xg1y6iw9jq9dnl";
-   };
- 
-   buildCommand = ''
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26301
+base-commit: 9cee10973d3356ce7e9af876abf15c70a4eea6eb
