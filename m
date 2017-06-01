@@ -1,34 +1,39 @@
-From: "Dan Peebles" <pumpkin@me.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] brotli: fix on Darwin
-Date: Thu, 01 Jun 2017 15:09:29 +0000
-Message-ID: <26300.patch.b5c83975b471@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nix: 1.12pre5122_c60715e -> 1.12pre152_915f62fa
+Date: Thu, 01 Jun 2017 15:09:30 +0000
+Message-ID: <26300.patch.d43cac9056ad@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/b5c83975b4718628b07380ba7b2c1f24d5904fb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/d43cac9056ad6aedc659fa1c59d6adf77b2ee62c
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6f0a2af5bccc4f53ae1874ad9aa6103c8cb752f3)
+(cherry picked from commit 3dd66ec6e91c49bff788a0fe43e8b5244800601b)
 ---
- pkgs/tools/compression/brotli/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/package-management/nix/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
-index 921802166718..111d41256840 100644
---- a/pkgs/tools/compression/brotli/default.nix
-+++ b/pkgs/tools/compression/brotli/default.nix
-@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index dbd6a3521329..45c54c86c310 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -113,12 +113,12 @@ in rec {
  
-   buildInputs = [ cmake ];
- 
-+  # This breaks on Darwin because our cmake hook tries to make a build folder
-+  # and the wonderful bazel BUILD file is already there (yay case-insensitivty?)
-+  prePatch = "rm BUILD";
-+
-   meta = with stdenv.lib; {
-     inherit (src.meta) homepage;
- 
+   nixUnstable = lib.lowPrio (common rec {
+     name = "nix-1.12${suffix}";
+-    suffix = "pre5122_c60715e";
++    suffix = "pre5152_915f62fa";
+     src = fetchFromGitHub {
+       owner = "NixOS";
+       repo = "nix";
+-      rev = "c60715e937e3773bbb8a114fc9b9c6577f8c5cb5";
+-      sha256 = "0hkc4g7i3z06y3rsdxqzdnx5rz77jb8ij1j13bdskbvpp7vfm60p";
++      rev = "915f62fa19790d8f826aeb4dd3d2bb5bde2f67e9";
++      sha256 = "0mf7y7hvzw2x5dp482qy8774djr3vzcjaqq58cp82zdil8l7kwjd";
+     };
+     fromGit = true;
+   });
