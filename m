@@ -1,19 +1,23 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
-Date: Wed, 31 May 2017 21:17:39 +0000
-Message-ID: <20271.r41357935@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2017 13:01:50 +0000
+Message-ID: <20271.c305486205@nixpkgs.nixlore.dev>
 In-Reply-To: <20271@nixpkgs.nixlore.dev>
 References: <20271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#pullrequestreview-41357935
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#issuecomment-305486205
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Thanks for the detailed review and the precise advices, you are always very helpful!
+I added the requested changes.
 
-These changes looks good and succeeded where I failed to improve the module system in the past.  This solve the uniqueness issue of the display manager, while providing a simple and nice interface for it.
+Next step is to use extended option types for `desktopManagers` and `windowManagers` to have a consistent xserver configuration.
+As making a dedicated PR for each would result in some noise for `unstable` users, I propose to extend the scope of this PR so it contains `desktopManager` and `windowManager` too.
 
-On the other hand, the change to the `auto` display manager highlights one of the pitfall introduced by the uniqueness, which is that we would either have to repeat the config, or find another way to carry the result than the option which got used for the input. (see comments below)
+It will also make it easier to document the whole changes and check that all the tests are passing.
+
+I will request another review when everything ready.
