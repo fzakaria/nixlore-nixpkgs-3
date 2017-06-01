@@ -1,66 +1,26 @@
-From: "Benjamin Smith" <polynomial@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-ost: init at 1.0.36
-Date: Thu, 01 Jun 2017 22:16:37 +0000
-Message-ID: <26313.patch.e57deab6d04d@nixpkgs.nixlore.dev>
-In-Reply-To: <26313@nixpkgs.nixlore.dev>
-References: <26313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rtags: 2.8-p1 -> 2.10
+Date: Thu, 01 Jun 2017 22:17:47 +0000
+Message-ID: <26280.c305636266@nixpkgs.nixlore.dev>
+In-Reply-To: <26280@nixpkgs.nixlore.dev>
+References: <26280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26313/commits/e57deab6d04dc351f413c42d87bf71a2efe7b967
-X-GitHub-Login: polynomial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26280#issuecomment-305636266
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/gh-ost/default.nix | 27 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/tools/misc/gh-ost/default.nix
+nix-prefetch-git is also consistent on my system:
 
-diff --git a/pkgs/tools/misc/gh-ost/default.nix b/pkgs/tools/misc/gh-ost/default.nix
-new file mode 100644
-index 000000000000..24841a2bac79
---- /dev/null
-+++ b/pkgs/tools/misc/gh-ost/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, lib, buildGoPackage, fetchFromGitHub }:
-+
-+let
-+  goPackagePath = "github.com/github/gh-ost";
-+  version = "1.0.36";
-+  sha256 = "0qa7k50bf87bx7sr6iwqri8l49f811gs0bj3ivslxfibcs1z5d4h";
-+
-+in {
-+  gh-ost = buildGoPackage ({
-+    name = "gh-ost-${version}";
-+    inherit goPackagePath;
-+
-+    src = fetchFromGitHub {
-+      owner = "github";
-+      repo  = "gh-ost";
-+      rev   = "v${version}";
-+      inherit sha256;
-+    };
-+
-+    meta = with stdenv.lib; {
-+      description = "Triggerless online schema migration solution for MySQL";
-+      homepage = https://github.com/github/gh-ost;
-+      license = licenses.mit;
-+      platforms = platforms.linux;
-+    };
-+  });
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a40e8e38d994..5a9d8e0b1b3d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -999,6 +999,8 @@ with pkgs;
- 
-   genromfs = callPackage ../tools/filesystems/genromfs { };
- 
-+  gh-ost = callPackage ../tools/misc/gh-ost { };
-+
-   gist = callPackage ../tools/text/gist { };
- 
-   glide = callPackage ../development/tools/glide { };
+```bash
+nix-prefetch-git --fetch-submodules https://github.com/andersbakken/rtags.git refs/tags/v2.10
+{                                 
+  "url": "https://github.com/andersbakken/rtags.git",               
+  "rev": "3b3ace901f53827daef81d4c13658ec4feb318b4",                
+  "date": "2017-05-26T14:04:03-07:00",                              
+  "sha256": "1swcz4p5v6zqzqrxdbxbcvy009k509s4ni8qqg1wyp537qcibwdb", 
+  "fetchSubmodules": true         
+}
+```
