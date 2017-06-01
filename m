@@ -1,13 +1,13 @@
-From: "kamilchm" <kamilchm@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-modules/generic: add missing PATHs to GOPATH when using nix-shell
-Date: Thu, 01 Jun 2017 11:48:46 +0000
-Message-ID: <26176.rc119592904@nixpkgs.nixlore.dev>
+Date: Thu, 01 Jun 2017 11:58:22 +0000
+Message-ID: <26176.rc119594513@nixpkgs.nixlore.dev>
 In-Reply-To: <26176.rc118851242@nixpkgs.nixlore.dev>
 References: <26176@nixpkgs.nixlore.dev> <26176.rc118851242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r119592904
-X-GitHub-Login: kamilchm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r119594513
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    export GOPATH="$d:$GOPATH"
 > +    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
 
-It looks strange to set `GOPATH` to project root. I haven't seen a project like this before.
+@kamilchm our project also brings in our own packages and if the project itself is not added to the GOPATH it can't find them. do you think i'm doing something wrong?
