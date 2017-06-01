@@ -1,27 +1,15 @@
-From: "carlosdagos" <carlosdagos@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] go-jira: init at 0.1.14
-Date: Thu, 01 Jun 2017 07:04:53 +0000
-Message-ID: <26240.rc119541050@nixpkgs.nixlore.dev>
-In-Reply-To: <26240.rc119499809@nixpkgs.nixlore.dev>
-References: <26240@nixpkgs.nixlore.dev> <26240.rc119499809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: propagate outputs
+Date: Thu, 01 Jun 2017 11:00:07 +0000
+Message-ID: <26153.c305460852@nixpkgs.nixlore.dev>
+In-Reply-To: <26153@nixpkgs.nixlore.dev>
+References: <26153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240#discussion_r119541050
-X-GitHub-Login: carlosdagos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26153#issuecomment-305460852
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/go-jira/default.nix b/pkgs/applications/misc/go-jira/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  name = "go-jira-0.1.14";
-> +
-> +  meta = {
-> +    description = "simple command line client for Atlassian's Jira service written in Go";
-> +    homepage = "https://github.com/Netflix-Skunkworks/go-jira";
-> +    licence = stdenv.lib.licenses.asl20;
-> +    platforms = stdenv.lib.platforms.linux;
-
-Good tip. I reckon with `go2nix` the platforms will change. I'll try to pull request with those changes later today. Thanks!
+This assumes the compiler itself is in `.cc.out`, but that seems OK, at least for now.
