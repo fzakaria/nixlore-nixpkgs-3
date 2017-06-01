@@ -1,15 +1,25 @@
-From: "izuk" <izuk@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steam: Added extraEmulators option to chroot env.
-Date: Thu, 01 Jun 2017 16:36:29 +0000
-Message-ID: <26190.c305549597@nixpkgs.nixlore.dev>
-In-Reply-To: <26190@nixpkgs.nixlore.dev>
-References: <26190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-modules/generic: add missing PATHs to GOPATH when using nix-shell
+Date: Thu, 01 Jun 2017 16:56:33 +0000
+Message-ID: <26176.rc119671666@nixpkgs.nixlore.dev>
+In-Reply-To: <26176.rc118851242@nixpkgs.nixlore.dev>
+References: <26176@nixpkgs.nixlore.dev> <26176.rc118851242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26190#issuecomment-305549597
-X-GitHub-Login: izuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r119671666
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-*ping*
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -198,7 +198,7 @@ go.stdenv.mkDerivation (
+>       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
+>    ''
+>    ) goPath) + ''
+> -    export GOPATH="$d:$GOPATH"
+> +    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+
+@qknight all my go projects are checked out inside of $GOPATH, that's what most go projects assume.
+
+To be fair it sucks, I don't think that a project should be influencing anything external to it's repository. This and vendor/ all the project dependencies.
