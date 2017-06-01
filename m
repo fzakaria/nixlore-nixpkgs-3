@@ -1,63 +1,75 @@
 From: =?utf-8?q?Katona_L=C3=A1szl=C3=B3?= <muoniurn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.Pmw: init at 2.0.1
-Date: Thu, 01 Jun 2017 23:54:07 +0000
-Message-ID: <26317.patch.d5fe7d153439@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pymol: added Pmw + python version bump
+Date: Thu, 01 Jun 2017 23:54:08 +0000
+Message-ID: <26317.patch.2a1c535b7ed8@nixpkgs.nixlore.dev>
 In-Reply-To: <26317@nixpkgs.nixlore.dev>
 References: <26317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26317/commits/d5fe7d15343982baf23da77dd096f9945f5bc993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26317/commits/2a1c535b7ed8cf294b559fd76e4ca2b8c872e4a3
 X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/Pmw/default.nix            | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/Pmw/default.nix
+ .../science/chemistry/pymol/default.nix       | 34 +++++++++++++++----
+ 1 file changed, 28 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/Pmw/default.nix b/pkgs/development/python-modules/Pmw/default.nix
-new file mode 100644
-index 000000000000..893caa88d676
---- /dev/null
-+++ b/pkgs/development/python-modules/Pmw/default.nix
-@@ -0,0 +1,24 @@
-+{ lib , buildPythonPackage , fetchPypi, tkinter }:
+diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
+index af0c2e855498..200d00395e2a 100644
+--- a/pkgs/applications/science/chemistry/pymol/default.nix
++++ b/pkgs/applications/science/chemistry/pymol/default.nix
+@@ -1,24 +1,46 @@
+-{ stdenv, fetchurl, python27Packages, glew, freeglut, libpng, libxml2, tk, freetype }:
++{ stdenv, fetchurl, makeDesktopItem, python3Packages, glew, freeglut, libpng, libxml2, tk, freetype }:
+ 
+ let
+-  version = "1.8.4.0";
++  pname = "pymol";
++  ver_maj = "1.8";
++  ver_min = "4";
++  version = "${ver_maj}.${ver_min}.0";
++  description = "A Python-enhanced molecular graphics tool";
 +
-+buildPythonPackage rec {
-+  pname = "Pmw";
-+  version = "2.0.1";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "080iml3868nxniyn56kcwnbghm10j7fw74a5nj0s19sm4zsji78b";
++  desktopItem = makeDesktopItem {
++    name = "${pname}";
++    exec = "${pname}";
++    desktopName = "PyMol Molecular Graphics System";
++    genericName = "Molecular Modeller";
++    comment = description;
++    mimeType = "chemical/x-pdb;chemical/x-mdl-molfile;chemical/x-mol2;chemical/seq-aa-fasta;chemical/seq-na-fasta;chemical/x-xyz;chemical/x-mdl-sdf;";
++    categories = "Graphics;Education;Science;Chemistry;";
 +  };
-+
-+  propagatedBuildInputs = [ tkinter ];
-+
-+  # Disable tests due to their xserver requirement
-+  doCheck = false;
-+
-+  meta = {
-+    description = "A toolkit for building high-level compound widgets in Python using the Tkinter module";
-+    homepage = "http://pmw.sourceforge.net/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mounium ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 98c7fb77cb35..fedb255773ef 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -240,6 +240,8 @@ in {
+ in
+-python27Packages.buildPythonApplication {
++python3Packages.buildPythonApplication {
+   name = "pymol-${version}";
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/pymol/pymol/1.8/pymol-v1.8.4.0.tar.bz2";
++    url = "mirror://sourceforge/project/pymol/pymol/${ver_maj}/pymol-v${version}.tar.bz2";
+     sha256 = "0yfj8g5yic9zz6f0bw2n8h6ifvgsn8qvhq84alixsi28wzppn55n";
+   };
  
-   plantuml = callPackage ../tools/misc/plantuml { };
+-  buildInputs = [ python27Packages.numpy glew freeglut libpng libxml2 tk freetype ];
++  buildInputs = [ python3Packages.numpy glew freeglut libpng libxml2 tk freetype ];
+   NIX_CFLAGS_COMPILE = "-I ${libxml2.dev}/include/libxml2";
  
-+  Pmw = callPackage ../development/python-modules/Pmw { };
+   installPhase = ''
+     python setup.py install --home=$out
++    cp -r ${desktopItem}/share/ $out/
++    runHook postInstall
++  '';
 +
-   pyaes = callPackage ../development/python-modules/pyaes.nix { };
++  postInstall = ''
++    wrapProgram $out/bin/pymol \
++      --prefix PYTHONPATH : ${python3Packages.Pmw}/lib/python3.6/site-packages \
++      --prefix PYTHONPATH : ${python3Packages.tkinter}/lib/python3.6/site-packages
+   '';
  
-   pyatspi = if isPy3k then callPackage ../development/python-modules/pyatspi { } else throw "pyatspi not supported for interpreter ${python.executable}";
+   meta = with stdenv.lib; {
+-    description = "A Python-enhanced molecular graphics tool";
++    description = description;
+     homepage = "https://www.pymol.org/";
+     license = licenses.psfl;
+   };
