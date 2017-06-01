@@ -1,17 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
-Date: Thu, 01 Jun 2017 18:08:00 +0000
-Message-ID: <26275.c305573903@nixpkgs.nixlore.dev>
-In-Reply-To: <26275@nixpkgs.nixlore.dev>
-References: <26275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add/resilio sync
+Date: Thu, 01 Jun 2017 18:08:50 +0000
+Message-ID: <26303.c305574108@nixpkgs.nixlore.dev>
+In-Reply-To: <26303@nixpkgs.nixlore.dev>
+References: <26303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-305573903
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26303#issuecomment-305574108
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've disabled the few failing gdb tests. all other tests are now enabled and passing. I currently consider this patch to be complete/ready to merge.
-
-@LnL7 thanks, that is actually really helpful.
+I am ok with porting this release-17.03 (as the old service might stop working). However we have the policy to first merge to master and then cherry pick the commits back to the release branch. This particular pull request looks simple enough, that I can do the rebasing and merging in the right order.
