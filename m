@@ -1,38 +1,38 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] linux: 4.9.23 -> 4.9.24
-Date: Thu, 01 Jun 2017 15:09:44 +0000
-Message-ID: <26300.patch.186fad5f76fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] linux: 4.10.11 -> 4.10.12
+Date: Thu, 01 Jun 2017 15:09:45 +0000
+Message-ID: <26300.patch.abdf94f8a05b@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/186fad5f76fb97107d3be119687a9a4813adf3c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/abdf94f8a05bcb7bf3e36a0b106474ec4606aa29
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4dda88c89d1e41bba23ea7762f1b4f5c88b0972f)
+(cherry picked from commit 1b3282d52db210757e8c0b4bea819145a501bff9)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.10.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 3bcee15a7742..706f31ea6c55 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.10.nix b/pkgs/os-specific/linux/kernel/linux-4.10.nix
+index b6ac16f5a407..cf68997c2fb1 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.10.nix
 @@ -1,12 +1,12 @@
  { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
  import ./generic.nix (args // rec {
--  version = "4.9.23";
-+  version = "4.9.24";
-   extraMeta.branch = "4.9";
+-  version = "4.10.11";
++  version = "4.10.12";
+   extraMeta.branch = "4.10";
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "1i8n70d0nfxin88mhg404pvll8yvm8v6766j2sdzw7sk5waiq4hs";
-+    sha256 = "01ig3hmalzkn783d5pppw1x473y0mma54rx7dfnany15n62w9csh";
+-    sha256 = "1zk24ddrnhr56zxyg4jgzbcacl6cx3lvh2lfr8gpnrqhybgyg48i";
++    sha256 = "1i1vzv9y9pdkpyir04pnlsacnlahp15bqqgrl68hn3ni20macx7q";
    };
  
    kernelPatches = args.kernelPatches;
