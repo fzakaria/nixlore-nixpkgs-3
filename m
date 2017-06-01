@@ -1,15 +1,29 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rtags: 2.8-p1 -> 2.10
-Date: Thu, 01 Jun 2017 00:07:21 +0000
-Message-ID: <26280.c305352294@nixpkgs.nixlore.dev>
-In-Reply-To: <26280@nixpkgs.nixlore.dev>
-References: <26280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] instead: 2.4.1 -> 3.0.0; instead-launcher: 0.6.3 -> 0.7.0
+Date: Thu, 01 Jun 2017 01:13:45 +0000
+Message-ID: <26292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26280#issuecomment-305352294
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26292
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @Mic92! Can you think of a reason why the sha256 would be different between darwin and Linux? Doing a `stdenv.isDarwin` check on the hash of the source seems worrying, but I can do so if you think that's the way to go.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26292
+base-commit: 634f5f0d0f680b820484baa04ff94c23786df97b
