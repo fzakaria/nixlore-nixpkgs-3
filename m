@@ -1,38 +1,48 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] linux: 4.9.22 -> 4.9.23
-Date: Thu, 01 Jun 2017 15:09:27 +0000
-Message-ID: <26300.patch.fb14e6a1a77b@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] Revert "grub module: fix efiInstallAsRemovable description"
+Date: Thu, 01 Jun 2017 15:09:28 +0000
+Message-ID: <26300.patch.b22029de9ed7@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/fb14e6a1a77bdeeee9156c30c02d1ccadc2a6871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/b22029de9ed733d733e8857d55efe30748339bdb
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1173fe0b49a7bd1a9777a53edffcf208e8de8934)
+This reverts commit c2b56626f1a872d06642777193b72d6473c8b97c.
+It broke creating the manual.  I suspect the descriptions are
+auto-wrapped by <para> and </para>.
+
+We've been through this already in 3af715af90.
+/cc #24978, @zraexy, @Mic92.
+
+(cherry picked from commit 91ad6b35970b1378ac99de209b4ec48318704b07)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
+ nixos/modules/system/boot/loader/grub/grub.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index ff022201c8b6..3bcee15a7742 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
+index c02956bf8c87..2d6bf2d58a9e 100644
+--- a/nixos/modules/system/boot/loader/grub/grub.nix
++++ b/nixos/modules/system/boot/loader/grub/grub.nix
+@@ -383,7 +383,7 @@ in
+         default = false;
+         type = types.bool;
+         description = ''
+-          <para>Whether to invoke <literal>grub-install</literal> with
++          Whether to invoke <literal>grub-install</literal> with
+           <literal>--removable</literal>.</para>
  
- import ./generic.nix (args // rec {
--  version = "4.9.22";
-+  version = "4.9.23";
-   extraMeta.branch = "4.9";
+           <para>Unless you turn this on, GRUB will install itself somewhere in
+@@ -412,7 +412,7 @@ in
+             the NVRAM state of the computer (like a USB "removable" drive)</para></listitem>
+             <listitem><para>You simply dislike the idea of depending on NVRAM
+             state to make your drive bootable</para></listitem>
+-          </itemizedlist></para>
++          </itemizedlist>
+         '';
+       };
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0sh3p14y50f14m4m5pz2nvr48xgk8qr8zdhzgxi1143af1c1rnyv";
-+    sha256 = "1i8n70d0nfxin88mhg404pvll8yvm8v6766j2sdzw7sk5waiq4hs";
-   };
- 
-   kernelPatches = args.kernelPatches;
