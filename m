@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape: patch python interpreter for extension code
-Date: Thu, 01 Jun 2017 07:25:18 +0000
-Message-ID: <26293.merged.1496301918@nixpkgs.nixlore.dev>
-In-Reply-To: <26293@nixpkgs.nixlore.dev>
-References: <26293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Do not verify SSL peer when fetching sources
+Date: Thu, 01 Jun 2017 07:34:36 +0000
+Message-ID: <26273.c305413540@nixpkgs.nixlore.dev>
+In-Reply-To: <26273@nixpkgs.nixlore.dev>
+References: <26273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26293
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26273#issuecomment-305413540
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a7bafca0cb97d62c5f0bc4166176552a4145f45.
+IIRC nixos.org is tried *first*.
