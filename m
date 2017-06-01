@@ -1,39 +1,39 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] nixUnstable.perlBindings: Fix Nix::Config generation
-Date: Thu, 01 Jun 2017 15:10:59 +0000
-Message-ID: <26300.patch.f53fb189256b@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] borgbackup: 1.0.9 -> 1.0.10
+Date: Thu, 01 Jun 2017 15:11:00 +0000
+Message-ID: <26300.patch.978cae2c5faf@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/f53fb189256b8c488bad81bbc5cb779df2493ee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/978cae2c5faf86434aebc94ead504f8d844df927
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configure script calls nix-instantiate, which fails if /nix/var
-doesn't exist (e.g. in a sandbox). This caused a bogus Nix::Config
-module to be generated, causing issues in Hydra.
-
-(cherry picked from commit 20d846bcdd42698004a16f8ef1f181f1e102742d)
+(cherry picked from commit 5f1398ce13048714a5d94e1532dc0049a748b02a)
 ---
- pkgs/tools/package-management/nix/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/backup/borg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 0eba42fc22b8..9feca692cbe4 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -124,9 +124,10 @@ let
-     configureFlags =
-       [ "--with-dbi=${perlPackages.DBI}/${perl.libPrefix}"
-         "--with-dbd-sqlite=${perlPackages.DBDSQLite}/${perl.libPrefix}"
--        "--with-www-curl=${perlPackages.WWWCurl}/${perl.libPrefix}"
-       ];
+diff --git a/pkgs/tools/backup/borg/default.nix b/pkgs/tools/backup/borg/default.nix
+index b27d5c834b1b..476c42504a26 100644
+--- a/pkgs/tools/backup/borg/default.nix
++++ b/pkgs/tools/backup/borg/default.nix
+@@ -2,13 +2,13 @@
  
-+    preConfigure = "export NIX_STATE_DIR=$TMPDIR";
-+
-     preBuild = "unset NIX_INDENT_MAKE";
+ python3Packages.buildPythonApplication rec {
+   name = "borgbackup-${version}";
+-  version = "1.0.9";
++  version = "1.0.10";
+   namePrefix = "";
+ 
+   src = fetchurl {
+     url = "https://github.com/borgbackup/borg/releases/download/"
+       + "${version}/${name}.tar.gz";
+-    sha256 = "1ciwp9yilcibk0x82y5nn8ps95jrm8rxvff8mjrlp7a2w100i1im";
++    sha256 = "1sarmpzwr8dhbg0hsvaclcsjfax36ssb32d9klhhah4j8kqji3wp";
    };
  
+   nativeBuildInputs = with python3Packages; [
