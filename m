@@ -1,48 +1,34 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Dan Peebles" <pumpkin@me.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Revert "grub module: fix efiInstallAsRemovable description"
-Date: Thu, 01 Jun 2017 15:09:28 +0000
-Message-ID: <26300.patch.b22029de9ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] brotli: fix on Darwin
+Date: Thu, 01 Jun 2017 15:09:29 +0000
+Message-ID: <26300.patch.b5c83975b471@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/b22029de9ed733d733e8857d55efe30748339bdb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/b5c83975b4718628b07380ba7b2c1f24d5904fb5
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit c2b56626f1a872d06642777193b72d6473c8b97c.
-It broke creating the manual.  I suspect the descriptions are
-auto-wrapped by <para> and </para>.
-
-We've been through this already in 3af715af90.
-/cc #24978, @zraexy, @Mic92.
-
-(cherry picked from commit 91ad6b35970b1378ac99de209b4ec48318704b07)
+(cherry picked from commit 6f0a2af5bccc4f53ae1874ad9aa6103c8cb752f3)
 ---
- nixos/modules/system/boot/loader/grub/grub.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/compression/brotli/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/system/boot/loader/grub/grub.nix b/nixos/modules/system/boot/loader/grub/grub.nix
-index c02956bf8c87..2d6bf2d58a9e 100644
---- a/nixos/modules/system/boot/loader/grub/grub.nix
-+++ b/nixos/modules/system/boot/loader/grub/grub.nix
-@@ -383,7 +383,7 @@ in
-         default = false;
-         type = types.bool;
-         description = ''
--          <para>Whether to invoke <literal>grub-install</literal> with
-+          Whether to invoke <literal>grub-install</literal> with
-           <literal>--removable</literal>.</para>
+diff --git a/pkgs/tools/compression/brotli/default.nix b/pkgs/tools/compression/brotli/default.nix
+index 921802166718..111d41256840 100644
+--- a/pkgs/tools/compression/brotli/default.nix
++++ b/pkgs/tools/compression/brotli/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
  
-           <para>Unless you turn this on, GRUB will install itself somewhere in
-@@ -412,7 +412,7 @@ in
-             the NVRAM state of the computer (like a USB "removable" drive)</para></listitem>
-             <listitem><para>You simply dislike the idea of depending on NVRAM
-             state to make your drive bootable</para></listitem>
--          </itemizedlist></para>
-+          </itemizedlist>
-         '';
-       };
+   buildInputs = [ cmake ];
+ 
++  # This breaks on Darwin because our cmake hook tries to make a build folder
++  # and the wonderful bazel BUILD file is already there (yay case-insensitivty?)
++  prePatch = "rm BUILD";
++
+   meta = with stdenv.lib; {
+     inherit (src.meta) homepage;
  
