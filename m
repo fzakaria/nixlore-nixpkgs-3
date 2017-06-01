@@ -1,56 +1,46 @@
 From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] grsecurity: 4.9.22-201704120836 -> 4.9.23-201704181901
-Date: Thu, 01 Jun 2017 15:09:39 +0000
-Message-ID: <26300.patch.d63792aaecf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] torbrowser: 6.5.1 -> 6.5.2
+Date: Thu, 01 Jun 2017 15:09:40 +0000
+Message-ID: <26300.patch.5d611adde608@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/d63792aaecf2f88e1f0828801544df6625638623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/5d611adde608e2fbe1f96f8716e7104d651255cf
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9902d63e8498c94abbdcb24737cd3883de0df73f)
+(cherry picked from commit 0602b9d1943591d1ee9b056fca7919af8696d599)
 ---
- pkgs/os-specific/linux/kernel/linux-grsecurity.nix | 4 ++--
- pkgs/os-specific/linux/kernel/patches.nix          | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ .../applications/networking/browsers/torbrowser/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-grsecurity.nix b/pkgs/os-specific/linux/kernel/linux-grsecurity.nix
-index 779a80208d15..8d4ae1d10602 100644
---- a/pkgs/os-specific/linux/kernel/linux-grsecurity.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-grsecurity.nix
-@@ -1,12 +1,12 @@
- { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+diff --git a/pkgs/applications/networking/browsers/torbrowser/default.nix b/pkgs/applications/networking/browsers/torbrowser/default.nix
+index 5ce7c4780c82..9bf8a184e72a 100644
+--- a/pkgs/applications/networking/browsers/torbrowser/default.nix
++++ b/pkgs/applications/networking/browsers/torbrowser/default.nix
+@@ -81,19 +81,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
  
- import ./generic.nix (args // rec {
--  version = "4.9.22";
-+  version = "4.9.23";
-   extraMeta.branch = "4.9";
+   # Upstream source
+-  version = "6.5.1";
++  version = "6.5.2";
  
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha512 = "1hnbadbfvsqsdp7rd1zy07wi3wvryfr0cibk7jq0f35zfkpf4qyry9l1p28kca64p6zg2qb2arnr2p2qgbpx8dzsnwq6q072qddq4hg";
-+    sha512 = "0nf68gpgkxglrrrpvadbbc66bpd7vfl3820z5yv4zpz8lx56y02w4pn166aqffwxr60xw15mkp65ircnhclz9qcv4778wkbwd7pv1k0";
-   };
+   lang = "en-US";
  
-   kernelPatches = args.kernelPatches;
-diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
-index 2f0073ef25fa..38483e8d765a 100644
---- a/pkgs/os-specific/linux/kernel/patches.nix
-+++ b/pkgs/os-specific/linux/kernel/patches.nix
-@@ -100,9 +100,9 @@ rec {
-   };
- 
-   grsecurity_testing = grsecPatch
--    { kver   = "4.9.22";
--      grrev  = "201704120836";
--      sha512 = "3320r4myn9y5wf2i2aybl1aapcl9sms0z6p343xh5x0pvaphsjhksnh7cndrq0qxc7fqdwzh9nw1vf84qy02cg5nf8bq025jpkfp7qh";
-+    { kver   = "4.9.23";
-+      grrev  = "201704181901";
-+      sha512 = "1cwiqrr707iz6rv72ikj6h3r6r5x325qlq21gsacsxslvk8igmj97amnqylsg32bjj0za072cb8lqf0zvrv7xzvlc9zjcwridd79vc2";
+   srcs = {
+     "x86_64-linux" = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "1p2bgavvyzahqpjg9vp14c0s50rmha3v1hs1c8zvz6fj8fgrhn0i";
++      sha256 = "0jn98arczlgjigpmql1qg5b7izabv4zy4mji6vvcg3b8g1ma108r";
      };
  
-   # This patch relaxes grsec constraints on the location of usermode helpers,
+     "i686-linux" = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "1zfghr01bhpn39wqaw7hyx7yap7xyla4m3mrgz2vi9a5qsyxmbcr";
++      sha256 = "0micxgkbys0py4bj6csbc8xz4gq0x5v2zirgi38krnm5x5riqj3w";
+     };
+   };
+ in
