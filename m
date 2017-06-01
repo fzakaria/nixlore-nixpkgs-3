@@ -1,35 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] kdiff3: fixup patch hash after #25059
-Date: Thu, 01 Jun 2017 15:09:57 +0000
-Message-ID: <26300.patch.4fe9cf710907@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Revert "display-manager: fix argument handling of sddm"
+Date: Thu, 01 Jun 2017 15:09:58 +0000
+Message-ID: <26300.patch.99dfb6dce37e@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/4fe9cf7109073e8bfebe73aafe6b6bcd2e389b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/99dfb6dce37edcd1db7cb85c2db97089d9d5f442
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry; not sure why the hash didn't match;
-I probably kept the hash of an older version by mistake.
+This reverts commit 40a5498c3f9558b1f033e17ebd65c21c56e4f0ba.
 
-(cherry picked from commit b72d4e13c72f5761642e8a664e21bb83e4b11dd9)
+It breaks slim:
+
+Apr 22 21:04:23 hagbard xsession[1037]: /nix/store/bw00yl4yspl3wlyiwk56bi0hljjr00di-xsession: Window manager '/nix/store/bw00yl4yspl3wlyiwk56bi0hljjr00di-xsession 'xfce'' not found.
+Apr 22 21:04:23 hagbard xsession[1037]: /nix/store/bw00yl4yspl3wlyiwk56bi0hljjr00di-xsession: Desktop manager '/nix/store/bw00yl4yspl3wlyiwk56bi0hljjr00di-xsession 'xfce'' not found.
+
+Issue #23264.
 ---
- pkgs/tools/text/kdiff3/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../modules/services/x11/display-managers/default.nix  | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-index 00b249321a35..dd95b833a2b2 100644
---- a/pkgs/tools/text/kdiff3/default.nix
-+++ b/pkgs/tools/text/kdiff3/default.nix
-@@ -20,7 +20,7 @@ let
-       (fetchpatch {
-         name = "git-mergetool.diff"; # see https://gitlab.com/tfischer/kdiff3/merge_requests/2
-         url = "https://gitlab.com/vcunat/kdiff3/commit/6106126216.patch";
--        sha256 = "16xqc24y8bg8gzkdbwapiwi68rzqnkpz4hgn586mi01ngig2fd7y";
-+        sha256 = "0v638rk05wz51qcqnc6blcp2v74f04wn8ifgzw7qi5vr0yfh775r";
-       })
-     ];
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index d70a38c2fcb0..e8b897fb6050 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -32,14 +32,8 @@ let
+     ''
+       #! ${pkgs.bash}/bin/bash
  
+-      # SDDM splits "Exec" line in .desktop file by whitespace and pass script path as $1
+-      if [[ "$0" = "$1" ]]; then
+-        # remove superfluous $1 again
+-        shift
+-        # join arguments again and evaluate them in a shell context
+-        # to interpret shell quoting
+-        eval exec "$0" "$@"
+-      fi
++      # Handle being called by SDDM.
++      if test "''${1:0:1}" = / ; then eval exec $1 $2 ; fi
+ 
+       ${optionalString cfg.displayManager.logToJournal ''
+         if [ -z "$_DID_SYSTEMD_CAT" ]; then
