@@ -1,49 +1,38 @@
-From: "Ben Zhang" <benzhangniu@gmail.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] closurecompiler: 20160208 -> 20170218
-Date: Thu, 01 Jun 2017 15:10:18 +0000
-Message-ID: <26300.patch.6d30a36d3be7@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] dropbox: 23.4.19 -> 24.4.16
+Date: Thu, 01 Jun 2017 15:10:19 +0000
+Message-ID: <26300.patch.cc69860a1781@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/6d30a36d3be7b90235331f0aa14216a7bf3db137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/cc69860a1781059c4de15da83a66dddd237254c3
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1252a3707baece8ccfe02554a0fa973992801226)
+(cherry picked from commit f8189e69bc9f2a5aa92298d62b48de8712e160fd)
 ---
- pkgs/development/compilers/closure/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/networking/dropbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/closure/default.nix b/pkgs/development/compilers/closure/default.nix
-index 949008d990f8..86e04b491e57 100644
---- a/pkgs/development/compilers/closure/default.nix
-+++ b/pkgs/development/compilers/closure/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index 93d2ec93aca8..b9152a98a67f 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -23,11 +23,11 @@
+ let
+   # NOTE: When updating, please also update in current stable,
+   # as older versions stop working
+-  version = "23.4.19";
++  version = "24.4.16";
+   sha256 =
+     {
+-      "x86_64-linux" = "09vjic4yi6g6rbliz4b56swqdpjgw0m7gs2n40xhvbqfd35prafs";
+-      "i686-linux"   = "0i2x2s7p1lq315z8198wjlfqr5lqj3mxdcqxz44skrbkmqfd9hab";
++      "x86_64-linux" = "01hnx52ag7wfclxnqzs9m09pnmisz9lczxgg3wm47qmwhagnb8la";
++      "i686-linux"   = "1cr0vfjwn60xdv2kh6kmmgf6g0s2y9mqklbfah59pm7k2yr2pvnf";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
  
- stdenv.mkDerivation rec {
-   name = "closure-compiler-${version}";
--  version = "20160208";
-+  version = "20170218";
- 
-   src = fetchurl {
-     url = "http://dl.google.com/closure-compiler/compiler-${version}.tar.gz";
--    sha256 = "19v9z8lfxfmhc4cl9fys7vnaslqiznjy1jpk5mcv468p7vysg46p";
-+    sha256 = "06snabmpy07x4xm8d1xgq5dfzbjli10xkxk3nx9jms39zkj493cd";
-   };
- 
-   phases = [ "installPhase" ];
-@@ -16,9 +16,9 @@ stdenv.mkDerivation rec {
-   installPhase = ''
-     mkdir -p $out/share/java $out/bin
-     tar -xzf $src
--    cp -r compiler.jar $out/share/java/
-+    cp -r closure-compiler-v${version}.jar $out/share/java/
-     echo "#!${bash}/bin/bash" > $out/bin/closure-compiler
--    echo "${jre}/bin/java -jar $out/share/java/compiler.jar \"\$@\"" >> $out/bin/closure-compiler
-+    echo "${jre}/bin/java -jar $out/share/java/closure-compiler-v${version}.jar \"\$@\"" >> $out/bin/closure-compiler
-     chmod +x $out/bin/closure-compiler
-   '';
- 
+   arch =
