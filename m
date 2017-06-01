@@ -1,46 +1,29 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autorandr: fix python shebang
-Date: Thu, 01 Jun 2017 07:14:55 +0000
-Message-ID: <26296.patch.451de09f513a@nixpkgs.nixlore.dev>
-In-Reply-To: <26296@nixpkgs.nixlore.dev>
-References: <26296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
+Date: Thu, 01 Jun 2017 07:17:19 +0000
+Message-ID: <26275.rc119542853@nixpkgs.nixlore.dev>
+In-Reply-To: <26275.rc119478522@nixpkgs.nixlore.dev>
+References: <26275@nixpkgs.nixlore.dev> <26275.rc119478522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296/commits/451de09f513aca784837902082729e4cc8eca4ea
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#discussion_r119542853
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/autorandr/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/development/compilers/rust/binaryBuild.nix b/pkgs/development/compilers/rust/binaryBuild.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +, versionType
+> +, bootstrapping
+> +}:
+> +
+> +let
+> +  inherit (stdenv.lib) optionalString;
+> +
+> +  platform = if stdenv.system == "x86_64-linux"
 
-diff --git a/pkgs/tools/misc/autorandr/default.nix b/pkgs/tools/misc/autorandr/default.nix
-index 8b0885eee073..b885b5ed09d5 100644
---- a/pkgs/tools/misc/autorandr/default.nix
-+++ b/pkgs/tools/misc/autorandr/default.nix
-@@ -11,13 +11,11 @@ in
-   stdenv.mkDerivation {
-     name = "autorandr-${version}";
- 
--    buildInputs = [ python wrapPython ];
--
--    phases = [ "unpackPhase" "installPhase" ];
-+    buildInputs = [ python ];
- 
-     installPhase = ''
-+      runHook preInstall
-       make install TARGETS='autorandr' PREFIX=$out
--      wrapPythonProgramsIn $out/bin/autorandr $out
- 
-       make install TARGETS='bash_completion' DESTDIR=$out
- 
-@@ -35,6 +33,7 @@ in
-         make install TARGETS='udev' PREFIX=$out DESTDIR=$out \
-           UDEV_RULES_DIR=/etc/udev/rules.d
-       ''}
-+      runHook postInstall
-     '';
- 
-     src = fetchFromGitHub {
+I'll remove the duplication.
+
+I claim that adding binary nightly builds for other platforms is outside the scope of this diff (they don't exist before this diff either).
