@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Add/resilio sync
-Date: Thu, 01 Jun 2017 16:26:59 +0000
-Message-ID: <26300.c305547163@nixpkgs.nixlore.dev>
-In-Reply-To: <26300@nixpkgs.nixlore.dev>
-References: <26300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.6.0 -> 0.6.1
+Date: Thu, 01 Jun 2017 16:28:40 +0000
+Message-ID: <26301.merged.1496334520@nixpkgs.nixlore.dev>
+In-Reply-To: <26301@nixpkgs.nixlore.dev>
+References: <26301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300#issuecomment-305547163
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26301
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cynic: I suppose you don't intend this >1000-commit monster to get merged...
+Merged into master as a66688ed759e67f6c4c52eeecb4d7b692179ad63.
