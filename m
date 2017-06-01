@@ -1,35 +1,34 @@
-From: "cynic" <cynic@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Add/resilio sync
-Date: Thu, 01 Jun 2017 15:09:23 +0000
-Message-ID: <26300@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] pythonPackages.qtconsole: use pyqt5 backend
+Date: Thu, 01 Jun 2017 15:09:24 +0000
+Message-ID: <26300.patch.34a565cba94e@nixpkgs.nixlore.dev>
+In-Reply-To: <26300@nixpkgs.nixlore.dev>
+References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/34a565cba94e49c1c8395511ed9dd7c37b5c6642
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+instead of pyqt4 which required building qt4.
 
-Bittorrent sync is no longer supported upstream; Resilio sync is the replacement (see issue #19436).
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 8cc5530a73339a6b5044243895f9886da512154d)
 ---
+ pkgs/top-level/python-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26300
-base-commit: 9cee10973d3356ce7e9af876abf15c70a4eea6eb
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dc570540097c..bb9f4f055b11 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -22248,7 +22248,7 @@ in {
+     };
+ 
+     buildInputs = with self; [ nose ] ++ optionals isPy27 [mock];
+-    propagatedBuildInputs = with self; [traitlets jupyter_core jupyter_client pygments ipykernel pyqt4];
++    propagatedBuildInputs = with self; [traitlets jupyter_core jupyter_client pygments ipykernel pyqt5];
+ 
+     # : cannot connect to X server
+     doCheck = false;
