@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing nixos on Macbook Air 7,1 fails. squashfs error unable to read id index table
-Date: Thu, 01 Jun 2017 17:36:09 +0000
-Message-ID: <26230.c305565496@nixpkgs.nixlore.dev>
-In-Reply-To: <26230@nixpkgs.nixlore.dev>
-References: <26230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-modules/generic: add missing PATHs to GOPATH when using nix-shell
+Date: Thu, 01 Jun 2017 17:49:59 +0000
+Message-ID: <26176.rc119684268@nixpkgs.nixlore.dev>
+In-Reply-To: <26176.rc118851242@nixpkgs.nixlore.dev>
+References: <26176@nixpkgs.nixlore.dev> <26176.rc118851242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26230#issuecomment-305565496
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26176#discussion_r119684268
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To prevent hours of debugging: Did you compare checksums so data corruption can be excluded?
+> diff --git a/pkgs/development/go-modules/generic/default.nix b/pkgs/development/go-modules/generic/default.nix
+> @@ -198,7 +198,7 @@ go.stdenv.mkDerivation (
+>       ln -s "${dep.src}" "$d/src/${dep.goPackagePath}"
+>    ''
+>    ) goPath) + ''
+> -    export GOPATH="$d:$GOPATH"
+> +    export GOPATH=${lib.concatStringsSep ":" ( ["$d"] ++ ["$GOPATH"] ++ ["$PWD"] ++ extraSrcPaths)}
+
+@kamilchm also ok with this PR? if so i will merge it.
