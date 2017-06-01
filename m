@@ -1,87 +1,38 @@
-From: "Michael Raskin" <7c6f434c@mail.ru>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] Merge pull request #25333 from zraexy/zraexy-nvidia-x11
-Date: Thu, 01 Jun 2017 15:10:36 +0000
-Message-ID: <26300.patch.e2c4633d7285@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] linux: 4.4.64 -> 4.4.65
+Date: Thu, 01 Jun 2017 15:10:37 +0000
+Message-ID: <26300.patch.41c2084eb9b1@nixpkgs.nixlore.dev>
 In-Reply-To: <26300@nixpkgs.nixlore.dev>
 References: <26300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/e2c4633d7285d401327b5847c03b2374d72c6cca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26300/commits/41c2084eb9b1830cbed8edc154c525d91fa94ed3
 X-GitHub-Login: cynic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvidia-x11: switch download urls to https
-(cherry picked from commit b5c35862896e228305c402c4174720c09c12a8f6)
+(cherry picked from commit 0c4de3c0c9ea3df2a8d4069f9438eb319ba64023)
 ---
- pkgs/os-specific/linux/nvidia-x11/generic.nix      | 4 ++--
- pkgs/os-specific/linux/nvidia-x11/legacy173.nix    | 4 ++--
- pkgs/os-specific/linux/nvidia-x11/persistenced.nix | 2 +-
- pkgs/os-specific/linux/nvidia-x11/settings.nix     | 2 +-
- 4 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/generic.nix b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-index abbef764e3a3..048872ff76c7 100644
---- a/pkgs/os-specific/linux/nvidia-x11/generic.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/generic.nix
-@@ -32,12 +32,12 @@ let
-     src =
-       if stdenv.system == "i686-linux" then
-         fetchurl {
--          url = "http://download.nvidia.com/XFree86/Linux-x86/${version}/NVIDIA-Linux-x86-${version}${pkgSuffix}.run";
-+          url = "https://download.nvidia.com/XFree86/Linux-x86/${version}/NVIDIA-Linux-x86-${version}${pkgSuffix}.run";
-           sha256 = sha256_32bit;
-         }
-       else if stdenv.system == "x86_64-linux" then
-         fetchurl {
--          url = "http://download.nvidia.com/XFree86/Linux-x86_64/${version}/NVIDIA-Linux-x86_64-${version}${pkgSuffix}.run";
-+          url = "https://download.nvidia.com/XFree86/Linux-x86_64/${version}/NVIDIA-Linux-x86_64-${version}${pkgSuffix}.run";
-           sha256 = sha256_64bit;
-         }
-       else throw "nvidia-x11 does not support platform ${stdenv.system}";
-diff --git a/pkgs/os-specific/linux/nvidia-x11/legacy173.nix b/pkgs/os-specific/linux/nvidia-x11/legacy173.nix
-index 6e5b412a9b8f..51a230974c86 100644
---- a/pkgs/os-specific/linux/nvidia-x11/legacy173.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/legacy173.nix
-@@ -14,12 +14,12 @@ stdenv.mkDerivation {
-   src =
-     if stdenv.system == "i686-linux" then
-       fetchurl {
--        url = "http://download.nvidia.com/XFree86/Linux-x86/${versionNumber}/NVIDIA-Linux-x86-${versionNumber}-pkg0.run";
-+        url = "https://download.nvidia.com/XFree86/Linux-x86/${versionNumber}/NVIDIA-Linux-x86-${versionNumber}-pkg0.run";
-         sha256 = "08xb7s7cxmj4zv4i3645kjhlhhwxiq6km9ixmsw3vv91f7rkb6d0";
-       }
-     else if stdenv.system == "x86_64-linux" then
-       fetchurl {
--        url = "http://download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}-pkg0.run";
-+        url = "https://download.nvidia.com/XFree86/Linux-x86_64/${versionNumber}/NVIDIA-Linux-x86_64-${versionNumber}-pkg0.run";
-         sha256 = "1p2ls0xj81l8v4n6dbjj3p5wlw1iyhgzyvqcv4h5fdxhhs2cb3md";
-       }
-     else throw "nvidia-x11 does not support platform ${stdenv.system}";
-diff --git a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-index bc79e0efe63c..98d557261faf 100644
---- a/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/persistenced.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   inherit (nvidia_x11) version;
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+index 79018caae5ca..bffdf9ac752c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
+ 
+ import ./generic.nix (args // rec {
+-  version = "4.4.64";
++  version = "4.4.65";
+   extraMeta.branch = "4.4";
  
    src = fetchurl {
--    url = "ftp://download.nvidia.com/XFree86/nvidia-persistenced/${name}.tar.bz2";
-+    url = "https://download.nvidia.com/XFree86/nvidia-persistenced/${name}.tar.bz2";
-     inherit sha256;
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0rfx3018chv4a486f03yas7fjr5vpqzhfjaa99rs069qid2smhn7";
++    sha256 = "1vdb1804m3x991p3z0apxzsrp3ppdgngbfwj4j2ac062xgsp5x31";
    };
  
-diff --git a/pkgs/os-specific/linux/nvidia-x11/settings.nix b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-index f89997441649..aed0cfab4363 100644
---- a/pkgs/os-specific/linux/nvidia-x11/settings.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/settings.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   inherit (nvidia_x11) version;
- 
-   src = fetchurl {
--    url = "ftp://download.nvidia.com/XFree86/nvidia-settings/${name}.tar.bz2";
-+    url = "https://download.nvidia.com/XFree86/nvidia-settings/${name}.tar.bz2";
-     inherit sha256;
-   };
- 
+   kernelPatches = args.kernelPatches;
