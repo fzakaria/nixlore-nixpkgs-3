@@ -1,15 +1,16 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling NetworkD doesn't appear to symlink the resolv.conf
-Date: Thu, 01 Jun 2017 04:19:29 +0000
-Message-ID: <25706.c305384960@nixpkgs.nixlore.dev>
-In-Reply-To: <25706@nixpkgs.nixlore.dev>
-References: <25706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wip: openstackclient: 1.7.1 -> 3.11.0
+Date: Thu, 01 Jun 2017 06:23:16 +0000
+Message-ID: <25898.c305400186@nixpkgs.nixlore.dev>
+In-Reply-To: <25898@nixpkgs.nixlore.dev>
+References: <25898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25706#issuecomment-305384960
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25898#issuecomment-305400186
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Awesome thanks. Other readers do note the discussion at: https://github.com/NixOS/nixpkgs/commit/9827d5f95cc71cf47eeaec1d1ddf08633e8490cb
+@FRidh As mentionned by chat, it seems more complicated to partially use generated expressions than using all of them.
+Could you move forward on this PR?
