@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bcache udev rules not installed outside initrd
-Date: Thu, 01 Jun 2017 21:50:25 +0000
-Message-ID: <26281.c305630919@nixpkgs.nixlore.dev>
-In-Reply-To: <26281@nixpkgs.nixlore.dev>
-References: <26281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Keep older versions of cmdliner and ocp-indent
+Date: Thu, 01 Jun 2017 21:54:06 +0000
+Message-ID: <26286.c305631700@nixpkgs.nixlore.dev>
+In-Reply-To: <26286@nixpkgs.nixlore.dev>
+References: <26286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26281#issuecomment-305630919
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26286#issuecomment-305631700
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created https://github.com/bjornfor/nixpkgs/tree/bcache-udev-rules, but it doesn't seem to work. I still have no symlinks to bcache devices under ```/dev/disk/by-*```.
+I have added `ocp-indent-1.5.2` (attribute `ocpIndent_1_5_2`) so that `ocp-index` can be built successfully. Currently `ocp-index` does not compile with newer versions of `ocp-indent`.
