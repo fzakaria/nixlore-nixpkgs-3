@@ -1,15 +1,15 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] uwsgi: fix php plugin build
-Date: Fri, 02 Jun 2017 16:51:52 +0000
-Message-ID: <26290.c305848965@nixpkgs.nixlore.dev>
+Date: Fri, 02 Jun 2017 16:54:21 +0000
+Message-ID: <26290.c305849844@nixpkgs.nixlore.dev>
 In-Reply-To: <26290@nixpkgs.nixlore.dev>
 References: <26290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26290#issuecomment-305848965
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26290#issuecomment-305849844
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@backp Oh, sorry, I meant exactly `buildInputs`. Fixup the commit then and we are good to go!
+@abbradar fixup done
