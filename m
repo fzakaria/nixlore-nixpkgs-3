@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updating iovisor/bcc to 0.3.0
-Date: Fri, 02 Jun 2017 21:23:31 +0000
-Message-ID: <26315.c305912583@nixpkgs.nixlore.dev>
-In-Reply-To: <26315@nixpkgs.nixlore.dev>
-References: <26315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-ost: init at 1.0.36
+Date: Fri, 02 Jun 2017 21:26:54 +0000
+Message-ID: <26313.rc119955558@nixpkgs.nixlore.dev>
+In-Reply-To: <26313.patch.e57deab6d04d@nixpkgs.nixlore.dev>
+References: <26313@nixpkgs.nixlore.dev> <26313.patch.e57deab6d04d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26315#issuecomment-305912583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26313#discussion_r119955558
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-squashed to fix commit title.
+> diff --git a/pkgs/tools/misc/gh-ost/default.nix b/pkgs/tools/misc/gh-ost/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +        inherit sha256;
+> +      };
+> +
+> +      meta = with stdenv.lib; {
+> +        description = "Triggerless online schema migration solution for MySQL";
+> +        homepage = https://github.com/github/gh-ost;
+> +        license = licenses.mit;
+> +        platforms = platforms.linux;
+
+Do you want to maintain this package?
