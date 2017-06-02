@@ -1,45 +1,50 @@
-From: "Kai Harries" <kai.harries@gmail.com>
+From: "jluttine" <jluttine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix errors introduced by previous commit
-Date: Fri, 02 Jun 2017 06:08:57 +0000
-Message-ID: <26318.patch.a5b1bf03e901@nixpkgs.nixlore.dev>
-In-Reply-To: <26318@nixpkgs.nixlore.dev>
-References: <26318@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add FeedReader
+Date: Fri, 02 Jun 2017 07:00:02 +0000
+Message-ID: <26319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26318/commits/a5b1bf03e9019af8cfd2d8eac639a31d1398eae6
-X-GitHub-Login: KaiHa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26319
+X-GitHub-Login: jluttine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../boot/loader/systemd-boot/systemd-boot-builder.py       | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-index bbaa9a600acc..779005c0df52 100644
---- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-+++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
-@@ -107,7 +107,7 @@ def remove_old_entries(gens):
-     for gen in gens:
-         known_paths.append(copy_from_profile(*gen, "kernel", True))
-         known_paths.append(copy_from_profile(*gen, "initrd", True))
--    for path in glob.iglob("@efiSysMountPoint@/loader/entries/nixos-*-generation-[1-9]*.conf"):
-+    for path in glob.iglob("@efiSysMountPoint@/loader/entries/nixos*-generation-[1-9]*.conf"):
-         try:
-             if rex_profile.match(path):
-                 prof = rex_profile.sub(r"\1", path)
-@@ -123,9 +123,12 @@ def remove_old_entries(gens):
-             os.unlink(path)
- 
- def get_profiles():
--    return [x
-+    if os.path.isdir("/nix/var/nix/profiles/system-profiles/"):
-+        return [x
-             for x in os.listdir("/nix/var/nix/profiles/system-profiles/")
-             if not x.endswith("-link")]
-+    else:
-+        return []
- 
- def main():
-     parser = argparse.ArgumentParser(description='Update NixOS-related systemd-boot files')
+**NOTE: This is work in progress, not ready yet. I just need some help to finish this.**
+
+FeedReader is a very nice RSS/Atom reader with online synchronization support with ownCloud.
+
+Question: I added Vala support to Gnome Online Accounts. Is this ok? FeedReader requires that.
+
+The `feedreader` package compiles but I get errors when trying to run it:
+
+```
+$ nix-shell -p feedreader
+$ feedreader
+(feedreader:9953): GLib-GIO-ERROR **: Settings schema 'org.gnome.feedreader' is not installed
+Trace/breakpoint trap
+```
+
+Any ideas how to fix this? I tried adding schema installation to `postInstall` but apparently it doesn't work. I'm using KDE if that matters.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26319
+base-commit: 68faf5d5e5e1583568f9f14a6dbc5dacb3334e7d
