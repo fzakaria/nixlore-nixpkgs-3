@@ -1,27 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Overlays
-Date: Fri, 02 Jun 2017 08:31:03 +0000
-Message-ID: <26321.rc119805620@nixpkgs.nixlore.dev>
-In-Reply-To: <26321.patch.e407ddb09bba@nixpkgs.nixlore.dev>
-References: <26321@nixpkgs.nixlore.dev> <26321.patch.e407ddb09bba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pymol: added Pmw + python version bump
+Date: Fri, 02 Jun 2017 08:31:46 +0000
+Message-ID: <26317.c305724663@nixpkgs.nixlore.dev>
+In-Reply-To: <26317@nixpkgs.nixlore.dev>
+References: <26317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r119805620
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26317#issuecomment-305724663
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -63,31 +63,31 @@ a symbolic link to it in <filename>~/.config/nixpkgs/overlays/</filename> direct
-> [...]
-> +  rr = pkgssuper.callPackage ./pkgs/rr {
-> +    stdenv = pkgsself.stdenv_32bit;
->    };
->  }
->  </programlisting>
-> 
-> -<para>The first argument, usually named <varname>self</varname>, corresponds to the final package
-> +<para>The first argument, usually named <varname>pkgsself</varname>, corresponds to the final package
-
-since when is it "usually named" `pkgsself``?
+Last time I tried it failed with python36 but now it compiled without a problem. Currently, I'm trying to add an optional module (Pmw) to make the program complete, will modify this pull request when I'm ready.
