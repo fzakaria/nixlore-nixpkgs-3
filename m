@@ -1,75 +1,87 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/45] qt5: use one output by default
-Date: Fri, 02 Jun 2017 23:00:10 +0000
-Message-ID: <26336.patch.d9f29afa64c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/45] qtbase: fix plugin path in CMake modules
+Date: Fri, 02 Jun 2017 23:00:11 +0000
+Message-ID: <26336.patch.dea7372ebfe1@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/d9f29afa64c4b626f94e0f2ef6c03f19b7dab1e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/dea7372ebfe197dfe722bc375e415020a3cf6d96
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/build-support/application.nix | 2 ++
- pkgs/development/libraries/qt-5/5.6/default.nix     | 3 +--
- pkgs/development/libraries/qt-5/5.8/default.nix     | 3 +--
- 3 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/qt-5/5.6/qtbase/default.nix       | 5 +++--
+ pkgs/development/libraries/qt-5/5.8/qtbase/cmake-paths.patch | 4 ++--
+ pkgs/development/libraries/qt-5/5.8/qtbase/default.nix       | 5 +++--
+ pkgs/development/libraries/qt-5/qtbase-setup-hook.sh         | 5 +++--
+ 4 files changed, 11 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/applications/kde/build-support/application.nix b/pkgs/applications/kde/build-support/application.nix
-index a5d1ccc3add6..892d82fb51e8 100644
---- a/pkgs/applications/kde/build-support/application.nix
-+++ b/pkgs/applications/kde/build-support/application.nix
-@@ -11,6 +11,8 @@ mkDerivation (args // {
-   name = "${name}-${version}";
-   inherit src;
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix
+index a4039714a609..4e7c7ea54568 100644
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-5/5.6/qtbase/default.nix
+@@ -237,8 +237,9 @@ stdenv.mkDerivation {
+   postInstall = ''
+     find "$out" -name "*.cmake" | while read file; do
+         substituteInPlace "$file" \
+-            --subst-var-by NIX_OUT "$out" \
+-            --subst-var-by NIX_DEV "$dev"
++            --subst-var-by NIX_OUT "''${!outputLib}" \
++            --subst-var-by NIX_DEV "''${!outputDev}" \
++            --subst-var-by NIX_BIN "''${!outputBin}"
+     done
+   '';
  
-+  outputs = args.outputs or [ "out" "dev" ];
-+
-   meta = {
-     platforms = lib.platforms.linux;
-     homepage = "http://www.kde.org";
-diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
-index b286f8c52984..b250ae8b9527 100644
---- a/pkgs/development/libraries/qt-5/5.6/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.6/default.nix
-@@ -48,8 +48,6 @@ let
-   mkDerivation = args:
-     stdenv.mkDerivation (args // {
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/cmake-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/cmake-paths.patch
+index c43653558e32..3408b235e0c0 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/cmake-paths.patch
++++ b/pkgs/development/libraries/qt-5/5.8/qtbase/cmake-paths.patch
+@@ -306,11 +306,11 @@ Index: qtbase-opensource-src-5.8.0/mkspecs/features/data/cmake/Qt5PluginTarget.c
+  
+  !!IF !isEmpty(CMAKE_RELEASE_TYPE)
+ -_populate_$${CMAKE_MODULE_NAME}_plugin_properties($$CMAKE_PLUGIN_NAME RELEASE \"$${CMAKE_PLUGIN_LOCATION_RELEASE}\")
+-+_populate_$${CMAKE_MODULE_NAME}_plugin_properties($$CMAKE_PLUGIN_NAME RELEASE \"@NIX_OUT@/$${CMAKE_PLUGIN_LOCATION_RELEASE}\")
+++_populate_$${CMAKE_MODULE_NAME}_plugin_properties($$CMAKE_PLUGIN_NAME RELEASE \"@NIX_BIN@/$${CMAKE_PLUGIN_LOCATION_RELEASE}\")
+  !!ENDIF
+  !!IF !isEmpty(CMAKE_DEBUG_TYPE)
+ -_populate_$${CMAKE_MODULE_NAME}_plugin_properties($$CMAKE_PLUGIN_NAME DEBUG \"$${CMAKE_PLUGIN_LOCATION_DEBUG}\")
+-+_populate_$${CMAKE_MODULE_NAME}_plugin_properties($$CMAKE_PLUGIN_NAME DEBUG \"@NIX_OUT@/$${CMAKE_PLUGIN_LOCATION_DEBUG}\")
+++_populate_$${CMAKE_MODULE_NAME}_plugin_properties($$CMAKE_PLUGIN_NAME DEBUG \"@NIX_BIN@/$${CMAKE_PLUGIN_LOCATION_DEBUG}\")
+  !!ENDIF
+  
+  list(APPEND Qt5$${CMAKE_MODULE_NAME}_PLUGINS Qt5::$$CMAKE_PLUGIN_NAME)
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
+index a627bcbee528..3048baeb3273 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
+@@ -269,8 +269,9 @@ stdenv.mkDerivation {
+     ''
+       find "$out" -name "*.cmake" | while read file; do
+           substituteInPlace "$file" \
+-              --subst-var-by NIX_OUT "$out" \
+-              --subst-var-by NIX_DEV "$dev"
++              --subst-var-by NIX_OUT "''${!outputLib}" \
++              --subst-var-by NIX_DEV "''${!outputDev}" \
++              --subst-var-by NIX_BIN "''${!outputBin}"
+       done
+     '';
  
--      outputs = args.outputs or [ "out" "dev" ];
--
-       qmakeFlags =
-         (args.qmakeFlags or [])
-         ++ optional (debug != null)
-@@ -82,6 +80,7 @@ let
- 
-       NIX_QT_SUBMODULE = args.NIX_QT_SUBMODULE or true;
- 
-+      outputs = args.outputs or [ "out" "dev" ];
-       setOutputFlags = args.setOutputFlags or false;
- 
-       setupHook = ../qtsubmodule-setup-hook.sh;
-diff --git a/pkgs/development/libraries/qt-5/5.8/default.nix b/pkgs/development/libraries/qt-5/5.8/default.nix
-index 034c7fd10e1e..fd4769a02c6a 100644
---- a/pkgs/development/libraries/qt-5/5.8/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.8/default.nix
-@@ -39,8 +39,6 @@ let
-   mkDerivation = args:
-     stdenv.mkDerivation (args // {
- 
--      outputs = args.outputs or [ "out" "dev" ];
--
-       qmakeFlags =
-         (args.qmakeFlags or [])
-         ++ optional (debug != null)
-@@ -73,6 +71,7 @@ let
- 
-       NIX_QT_SUBMODULE = args.NIX_QT_SUBMODULE or true;
- 
-+      outputs = args.outputs or [ "out" "dev" ];
-       setOutputFlags = args.setOutputFlags or false;
- 
-       setupHook = ../qtsubmodule-setup-hook.sh;
+diff --git a/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh b/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
+index 35df52d7a083..e7752af43975 100644
+--- a/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
++++ b/pkgs/development/libraries/qt-5/qtbase-setup-hook.sh
+@@ -72,8 +72,9 @@ _qtPostInstallHook() {
+     if [ -n "$NIX_QT_SUBMODULE" ]; then
+         find "${!outputLib}" -name "*.cmake" | while read file; do
+             substituteInPlace "$file" \
+-                              --subst-var-by NIX_OUT "${!outputLib}" \
+-                              --subst-var-by NIX_DEV "${!outputDev}"
++                --subst-var-by NIX_OUT "${!outputLib}" \
++                --subst-var-by NIX_DEV "${!outputDev}" \
++                --subst-var-by NIX_BIN "${!outputBin}"
+         done
+     fi
+ }
