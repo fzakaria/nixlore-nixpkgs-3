@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-ost: init at 1.0.36
-Date: Fri, 02 Jun 2017 15:27:34 +0000
-Message-ID: <26313.r41807365@nixpkgs.nixlore.dev>
-In-Reply-To: <26313@nixpkgs.nixlore.dev>
-References: <26313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uwsgi: fix php plugin build
+Date: Fri, 02 Jun 2017 15:46:39 +0000
+Message-ID: <26290.c305826388@nixpkgs.nixlore.dev>
+In-Reply-To: <26290@nixpkgs.nixlore.dev>
+References: <26290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26313#pullrequestreview-41807365
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26290#issuecomment-305826388
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Aside from exceptional cases we build from source in Nixpkgs.
+I think the correct way would be: `[ php-embed ] ++ php-embed.nativeBuildInputs`. Can you test this out? As it is you are passing a nested list.
