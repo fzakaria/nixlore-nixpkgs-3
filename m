@@ -1,119 +1,76 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/45] qt58: determine plugin and import paths from PATH
-Date: Fri, 02 Jun 2017 23:00:41 +0000
-Message-ID: <26336.patch.dab7700f6ce9@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/45] qt56: determine plugin and import paths from PATH
+Date: Fri, 02 Jun 2017 23:00:42 +0000
+Message-ID: <26336.patch.e6cf9b9df0db@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/dab7700f6ce9266e02a630eea0c4440470ba58e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/e6cf9b9df0dbb8aa2b0db9d797645b2bd4b827ab
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Plugin and QML import paths were previously determined by NIX_PROFILES. Using
-PATH instead allows Qt applications to work under nix-shell without further
-modification.
+PATH instead allows Qt applications to work under nix-shell without further modification.
 ---
- .../services/x11/display-managers/sddm.nix    |  6 ++-
- .../sddm/sddm-nix-profiles.patch              | 24 -----------
- .../applications/display-managers/sddm/series |  3 +-
- .../libraries/qt-5/5.8/qtbase/default.nix     |  1 -
- .../qt-5/5.8/qtbase/library-paths.patch       | 20 +++++++++
- .../qtbase/nix-profiles-library-paths.patch   | 20 ---------
- .../5.8/qtbase/qpa-platform-plugin-path.patch | 43 -------------------
- .../libraries/qt-5/5.8/qtbase/series          |  3 +-
- .../qt-5/5.8/qtdeclarative/import-paths.patch | 20 +++++++++
- .../nix-profiles-import-paths.patch           | 20 ---------
- .../libraries/qt-5/5.8/qtdeclarative/series   |  2 +-
- 11 files changed, 47 insertions(+), 115 deletions(-)
- delete mode 100644 pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch
- create mode 100644 pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch
- delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch
+ .../qt-5/5.6/qtbase/dlopen-resolv.patch       | 14 ++++++-------
+ .../qt-5/5.6/qtbase/library-paths.patch       | 20 +++++++++++++++++++
+ .../qtbase/nix-profiles-library-paths.patch   | 20 -------------------
+ .../libraries/qt-5/5.6/qtbase/series          |  3 +--
+ .../libraries/qt-5/5.6/qtbase/tzdir.patch     | 10 +++++-----
+ .../qt-5/5.6/qtdeclarative/import-paths.patch | 20 +++++++++++++++++++
+ .../nix-profiles-import-paths.patch           | 20 -------------------
+ .../libraries/qt-5/5.6/qtdeclarative/series   |  2 +-
+ 8 files changed, 54 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtbase/library-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.6/qtdeclarative/import-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.6/qtdeclarative/nix-profiles-import-paths.patch
 
-diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
-index bf516235eb25..e6cc02e4d491 100644
---- a/nixos/modules/services/x11/display-managers/sddm.nix
-+++ b/nixos/modules/services/x11/display-managers/sddm.nix
-@@ -197,8 +197,10 @@ in
-       logsXsession = true;
- 
-       environment = {
--        # Take themes system environment
--        NIX_PROFILES = "/run/current-system/sw";
-+        # Load themes from system environment
-+        QT_PLUGIN_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtPluginPrefix;
-+        QML2_IMPORT_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtQmlPrefix;
-+
-         XDG_DATA_DIRS = "/run/current-system/sw/share";
-       };
- 
-diff --git a/pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch b/pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch
-deleted file mode 100644
-index 1783164af46d..000000000000
---- a/pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--Index: sddm-0.14.0/src/daemon/Greeter.cpp
--===================================================================
----- sddm-0.14.0.orig/src/daemon/Greeter.cpp
--+++ sddm-0.14.0/src/daemon/Greeter.cpp
--@@ -157,18 +157,7 @@ namespace SDDM {
--                 << args;
-- 
--             // greeter environment
---            QProcessEnvironment env;
---            QProcessEnvironment sysenv = QProcessEnvironment::systemEnvironment();
---
---            insertEnvironmentList({QStringLiteral("LANG"), QStringLiteral("LANGUAGE"),
---                                   QStringLiteral("LC_CTYPE"), QStringLiteral("LC_NUMERIC"), QStringLiteral("LC_TIME"), QStringLiteral("LC_COLLATE"),
---                                   QStringLiteral("LC_MONETARY"), QStringLiteral("LC_MESSAGES"), QStringLiteral("LC_PAPER"), QStringLiteral("LC_NAME"),
---                                   QStringLiteral("LC_ADDRESS"), QStringLiteral("LC_TELEPHONE"), QStringLiteral("LC_MEASUREMENT"), QStringLiteral("LC_IDENTIFICATION"),
---                                   QStringLiteral("LD_LIBRARY_PATH"),
---                                   QStringLiteral("QML2_IMPORT_PATH"),
---                                   QStringLiteral("QT_PLUGIN_PATH"),
---                                   QStringLiteral("XDG_DATA_DIRS")
---            }, sysenv, env);
--+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
-- 
--             env.insert(QStringLiteral("PATH"), mainConfig.Users.DefaultPath.get());
--             env.insert(QStringLiteral("DISPLAY"), m_display->name());
-diff --git a/pkgs/applications/display-managers/sddm/series b/pkgs/applications/display-managers/sddm/series
-index 703fb6a3fe14..cb6ea65fedb1 100644
---- a/pkgs/applications/display-managers/sddm/series
-+++ b/pkgs/applications/display-managers/sddm/series
-@@ -1,2 +1 @@
--sddm-ignore-config-mtime.patch
--sddm-nix-profiles.patch
-+sddm-ignore-config-mtime.patch
-\ No newline at end of file
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
-index 3048baeb3273..93be661b7dab 100644
---- a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
-@@ -132,7 +132,6 @@ stdenv.mkDerivation {
-         -docdir $out/$qtDocPrefix"
- 
-     NIX_CFLAGS_COMPILE+=" -DNIXPKGS_QT_PLUGIN_PREFIX=\"$qtPluginPrefix\""
--    NIX_CFLAGS_COMPILE+=" -DNIXPKGS_QPA_PLATFORM_PLUGIN_PATH=\"''${!outputLib}/$qtPluginPrefix/platforms\""
-   '';
- 
- 
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/dlopen-resolv.patch b/pkgs/development/libraries/qt-5/5.6/qtbase/dlopen-resolv.patch
+index a0b546aaa3af..e9d3c2734d1e 100644
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/dlopen-resolv.patch
++++ b/pkgs/development/libraries/qt-5/5.6/qtbase/dlopen-resolv.patch
+@@ -1,8 +1,8 @@
+-Index: qtbase-opensource-src-5.6.1/src/network/kernel/qdnslookup_unix.cpp
++Index: qtbase-opensource-src-5.6.2/src/network/kernel/qdnslookup_unix.cpp
+ ===================================================================
+---- qtbase-opensource-src-5.6.1.orig/src/network/kernel/qdnslookup_unix.cpp
+-+++ qtbase-opensource-src-5.6.1/src/network/kernel/qdnslookup_unix.cpp
+-@@ -78,7 +78,7 @@ static bool resolveLibraryInternal()
++--- qtbase-opensource-src-5.6.2.orig/src/network/kernel/qdnslookup_unix.cpp
+++++ qtbase-opensource-src-5.6.2/src/network/kernel/qdnslookup_unix.cpp
++@@ -83,7 +83,7 @@ static bool resolveLibraryInternal()
+      if (!lib.load())
+  #endif
+      {
+@@ -11,10 +11,10 @@ Index: qtbase-opensource-src-5.6.1/src/network/kernel/qdnslookup_unix.cpp
+          if (!lib.load())
+              return false;
+      }
+-Index: qtbase-opensource-src-5.6.1/src/network/kernel/qhostinfo_unix.cpp
++Index: qtbase-opensource-src-5.6.2/src/network/kernel/qhostinfo_unix.cpp
+ ===================================================================
+---- qtbase-opensource-src-5.6.1.orig/src/network/kernel/qhostinfo_unix.cpp
+-+++ qtbase-opensource-src-5.6.1/src/network/kernel/qhostinfo_unix.cpp
++--- qtbase-opensource-src-5.6.2.orig/src/network/kernel/qhostinfo_unix.cpp
+++++ qtbase-opensource-src-5.6.2/src/network/kernel/qhostinfo_unix.cpp
+ @@ -94,7 +94,7 @@ static bool resolveLibraryInternal()
+      if (!lib.load())
+  #endif
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/library-paths.patch b/pkgs/development/libraries/qt-5/5.6/qtbase/library-paths.patch
 new file mode 100644
-index 000000000000..38eecbe2c646
+index 000000000000..fecbce59050d
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch
++++ b/pkgs/development/libraries/qt-5/5.6/qtbase/library-paths.patch
 @@ -0,0 +1,20 @@
-+Index: qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
++Index: qtbase-opensource-src-5.6.2/src/corelib/kernel/qcoreapplication.cpp
 +===================================================================
-+--- qtbase-opensource-src-5.8.0.orig/src/corelib/kernel/qcoreapplication.cpp
-++++ qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
-+@@ -2476,6 +2476,15 @@ QStringList QCoreApplication::libraryPat
++--- qtbase-opensource-src-5.6.2.orig/src/corelib/kernel/qcoreapplication.cpp
+++++ qtbase-opensource-src-5.6.2/src/corelib/kernel/qcoreapplication.cpp
++@@ -2533,6 +2533,15 @@ QStringList QCoreApplication::libraryPat
 +         QStringList *app_libpaths = new QStringList;
 +         coreappdata()->app_libpaths.reset(app_libpaths);
 + 
@@ -129,17 +86,17 @@ index 000000000000..38eecbe2c646
 +         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
 +         if (!libPathEnv.isEmpty()) {
 +             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch b/pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch
 deleted file mode 100644
-index f626e399288a..000000000000
---- a/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
+index dfc2dccdeb68..000000000000
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/nix-profiles-library-paths.patch
 +++ /dev/null
 @@ -1,20 +0,0 @@
--Index: qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
+-Index: qtbase-opensource-src-5.6.2/src/corelib/kernel/qcoreapplication.cpp
 -===================================================================
----- qtbase-opensource-src-5.8.0.orig/src/corelib/kernel/qcoreapplication.cpp
--+++ qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
--@@ -2476,6 +2476,15 @@ QStringList QCoreApplication::libraryPat
+---- qtbase-opensource-src-5.6.2.orig/src/corelib/kernel/qcoreapplication.cpp
+-+++ qtbase-opensource-src-5.6.2/src/corelib/kernel/qcoreapplication.cpp
+-@@ -2533,6 +2533,15 @@ QStringList QCoreApplication::libraryPat
 -         QStringList *app_libpaths = new QStringList;
 -         coreappdata()->app_libpaths.reset(app_libpaths);
 - 
@@ -155,81 +112,56 @@ index f626e399288a..000000000000
 -         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
 -         if (!libPathEnv.isEmpty()) {
 -             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch
-deleted file mode 100644
-index 18780db05e77..000000000000
---- a/pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch
-+++ /dev/null
-@@ -1,43 +0,0 @@
--Index: qtbase-opensource-src-5.8.0/src/gui/kernel/qplatformintegrationfactory.cpp
--===================================================================
----- qtbase-opensource-src-5.8.0.orig/src/gui/kernel/qplatformintegrationfactory.cpp
--+++ qtbase-opensource-src-5.8.0/src/gui/kernel/qplatformintegrationfactory.cpp
--@@ -62,9 +62,10 @@ QPlatformIntegration *QPlatformIntegrati
--     // Try loading the plugin from platformPluginPath first:
--     if (!platformPluginPath.isEmpty()) {
--         QCoreApplication::addLibraryPath(platformPluginPath);
---        if (QPlatformIntegration *ret = qLoadPlugin<QPlatformIntegration, QPlatformIntegrationPlugin>(directLoader(), platform, paramList, argc, argv))
---            return ret;
--     }
--+    QCoreApplication::addLibraryPath(QLatin1String(NIXPKGS_QPA_PLATFORM_PLUGIN_PATH));
--+    if (QPlatformIntegration *ret = qLoadPlugin<QPlatformIntegration, QPlatformIntegrationPlugin>(directLoader(), platform, paramList, argc, argv))
--+        return ret;
-- #else
--     Q_UNUSED(platformPluginPath);
-- #endif
--@@ -84,15 +85,16 @@ QStringList QPlatformIntegrationFactory:
-- #ifndef QT_NO_LIBRARY
--     if (!platformPluginPath.isEmpty()) {
--         QCoreApplication::addLibraryPath(platformPluginPath);
---        list = directLoader()->keyMap().values();
---        if (!list.isEmpty()) {
---            const QString postFix = QLatin1String(" (from ")
---                                    + QDir::toNativeSeparators(platformPluginPath)
---                                    + QLatin1Char(')');
---            const QStringList::iterator end = list.end();
---            for (QStringList::iterator it = list.begin(); it != end; ++it)
---                (*it).append(postFix);
---        }
--+    }
--+    QCoreApplication::addLibraryPath(QLatin1String(NIXPKGS_QPA_PLATFORM_PLUGIN_PATH));
--+    list = directLoader()->keyMap().values();
--+    if (!list.isEmpty()) {
--+        const QString postFix = QLatin1String(" (from ")
--+            + QDir::toNativeSeparators(platformPluginPath)
--+            + QLatin1Char(')');
--+        const QStringList::iterator end = list.end();
--+        for (QStringList::iterator it = list.begin(); it != end; ++it)
--+            (*it).append(postFix);
--     }
-- #else
--     Q_UNUSED(platformPluginPath);
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/series b/pkgs/development/libraries/qt-5/5.8/qtbase/series
-index 03f5e6b1002e..f3387694518a 100644
---- a/pkgs/development/libraries/qt-5/5.8/qtbase/series
-+++ b/pkgs/development/libraries/qt-5/5.8/qtbase/series
-@@ -2,9 +2,8 @@ dlopen-resolv.patch
- tzdir.patch
- dlopen-libXcursor.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/series b/pkgs/development/libraries/qt-5/5.6/qtbase/series
+index 3527a91c84de..bacb3a4ed899 100644
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/series
++++ b/pkgs/development/libraries/qt-5/5.6/qtbase/series
+@@ -4,7 +4,6 @@ dlopen-libXcursor.patch
+ dlopen-openssl.patch
+ dlopen-dbus.patch
  xdg-config-dirs.patch
 -nix-profiles-library-paths.patch
 +library-paths.patch
+ compose-search-path.patch
  libressl.patch
 -qpa-platform-plugin-path.patch
- dlopen-gl.patch
- compose-search-path.patch
- cmake-paths.patch
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtbase/tzdir.patch b/pkgs/development/libraries/qt-5/5.6/qtbase/tzdir.patch
+index 16e88d7c4f0d..f197211ded7b 100644
+--- a/pkgs/development/libraries/qt-5/5.6/qtbase/tzdir.patch
++++ b/pkgs/development/libraries/qt-5/5.6/qtbase/tzdir.patch
+@@ -1,8 +1,8 @@
+-Index: qtbase-opensource-src-5.6.0/src/corelib/tools/qtimezoneprivate_tz.cpp
++Index: qtbase-opensource-src-5.6.2/src/corelib/tools/qtimezoneprivate_tz.cpp
+ ===================================================================
+---- qtbase-opensource-src-5.6.0.orig/src/corelib/tools/qtimezoneprivate_tz.cpp
+-+++ qtbase-opensource-src-5.6.0/src/corelib/tools/qtimezoneprivate_tz.cpp
+-@@ -62,7 +62,10 @@ typedef QHash<QByteArray, QTzTimeZone> Q
++--- qtbase-opensource-src-5.6.2.orig/src/corelib/tools/qtimezoneprivate_tz.cpp
+++++ qtbase-opensource-src-5.6.2/src/corelib/tools/qtimezoneprivate_tz.cpp
++@@ -64,7 +64,10 @@ typedef QHash<QByteArray, QTzTimeZone> Q
+  // Parse zone.tab table, assume lists all installed zones, if not will need to read directories
+  static QTzTimeZoneHash loadTzTimeZones()
+  {
+@@ -14,7 +14,7 @@ Index: qtbase-opensource-src-5.6.0/src/corelib/tools/qtimezoneprivate_tz.cpp
+      if (!QFile::exists(path))
+          path = QStringLiteral("/usr/lib/zoneinfo/zone.tab");
+  
+-@@ -560,12 +563,18 @@ void QTzTimeZonePrivate::init(const QByt
++@@ -636,12 +639,18 @@ void QTzTimeZonePrivate::init(const QByt
+          if (!tzif.open(QIODevice::ReadOnly))
+              return;
+      } else {
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtdeclarative/import-paths.patch b/pkgs/development/libraries/qt-5/5.6/qtdeclarative/import-paths.patch
 new file mode 100644
-index 000000000000..d50ee823a78b
+index 000000000000..a942d837c305
 --- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch
++++ b/pkgs/development/libraries/qt-5/5.6/qtdeclarative/import-paths.patch
 @@ -0,0 +1,20 @@
-+Index: qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
++Index: qtdeclarative-opensource-src-5.6.2/src/qml/qml/qqmlimport.cpp
 +===================================================================
-+--- qtdeclarative-opensource-src-5.8.0.orig/src/qml/qml/qqmlimport.cpp
-++++ qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
-+@@ -1630,6 +1630,15 @@ QQmlImportDatabase::QQmlImportDatabase(Q
++--- qtdeclarative-opensource-src-5.6.2.orig/src/qml/qml/qqmlimport.cpp
+++++ qtdeclarative-opensource-src-5.6.2/src/qml/qml/qqmlimport.cpp
++@@ -1568,6 +1568,15 @@ QQmlImportDatabase::QQmlImportDatabase(Q
 +     QString installImportsPath =  QLibraryInfo::location(QLibraryInfo::Qml2ImportsPath);
 +     addImportPath(installImportsPath);
 + 
@@ -245,17 +177,17 @@ index 000000000000..d50ee823a78b
 +     // env import paths
 +     if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
 +         const QByteArray envImportPath = qgetenv("QML2_IMPORT_PATH");
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtdeclarative/nix-profiles-import-paths.patch b/pkgs/development/libraries/qt-5/5.6/qtdeclarative/nix-profiles-import-paths.patch
 deleted file mode 100644
-index 2d51f7b67596..000000000000
---- a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch
+index 50e9490b6d9f..000000000000
+--- a/pkgs/development/libraries/qt-5/5.6/qtdeclarative/nix-profiles-import-paths.patch
 +++ /dev/null
 @@ -1,20 +0,0 @@
--Index: qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
+-Index: qtdeclarative-opensource-src-5.6.2/src/qml/qml/qqmlimport.cpp
 -===================================================================
----- qtdeclarative-opensource-src-5.8.0.orig/src/qml/qml/qqmlimport.cpp
--+++ qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
--@@ -1630,6 +1630,15 @@ QQmlImportDatabase::QQmlImportDatabase(Q
+---- qtdeclarative-opensource-src-5.6.2.orig/src/qml/qml/qqmlimport.cpp
+-+++ qtdeclarative-opensource-src-5.6.2/src/qml/qml/qqmlimport.cpp
+-@@ -1568,6 +1568,15 @@ QQmlImportDatabase::QQmlImportDatabase(Q
 -     QString installImportsPath =  QLibraryInfo::location(QLibraryInfo::Qml2ImportsPath);
 -     addImportPath(installImportsPath);
 - 
@@ -271,10 +203,10 @@ index 2d51f7b67596..000000000000
 -     // env import paths
 -     if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
 -         const QByteArray envImportPath = qgetenv("QML2_IMPORT_PATH");
-diff --git a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series
+diff --git a/pkgs/development/libraries/qt-5/5.6/qtdeclarative/series b/pkgs/development/libraries/qt-5/5.6/qtdeclarative/series
 index 7dbe197c56e0..38abb916a508 100644
---- a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series
-+++ b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series
+--- a/pkgs/development/libraries/qt-5/5.6/qtdeclarative/series
++++ b/pkgs/development/libraries/qt-5/5.6/qtdeclarative/series
 @@ -1 +1 @@
 -nix-profiles-import-paths.patch
 +import-paths.patch
