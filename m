@@ -1,567 +1,920 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/45] qt5: move kdeDerivation to qt5.mkDerivation
-Date: Fri, 02 Jun 2017 23:00:00 +0000
-Message-ID: <26336.patch.7b6f8dc77f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/45] kdeApplications: rename kdeApp to mkDerivation
+Date: Fri, 02 Jun 2017 23:00:01 +0000
+Message-ID: <26336.patch.6beea32ab104@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/7b6f8dc77f7ba2cc28bdff390f5922befefa8b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/6beea32ab104af7aad43383513682198d2f01430
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kde/build-support/application.nix         |  9 ++----
- pkgs/applications/kde/default.nix             |  9 +++---
- pkgs/applications/misc/krename/default.nix    |  4 +--
- pkgs/applications/misc/krusader/default.nix   |  5 ++-
- pkgs/applications/misc/yakuake/default.nix    |  4 +--
- .../networking/irc/konversation/default.nix   |  4 +--
- pkgs/build-support/kde/derivation.nix         | 17 ----------
- .../plasma-5/build-support/package.nix        |  4 +--
- pkgs/desktops/plasma-5/default.nix            |  5 +--
- .../build-support/framework.nix               |  4 +--
- .../libraries/kde-frameworks/default.nix      |  5 +--
- .../libraries/qt-5/5.6/default.nix            | 32 ++++++++++++++++---
- .../libraries/qt-5/5.8/default.nix            | 32 ++++++++++++++++---
- pkgs/tools/misc/kronometer/default.nix        |  4 +--
- pkgs/tools/misc/partition-manager/default.nix |  9 +++---
- pkgs/tools/misc/peruse/default.nix            |  4 +--
- pkgs/tools/text/kdiff3/default.nix            |  6 ++--
- pkgs/top-level/all-packages.nix               |  9 ++----
- 18 files changed, 93 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/build-support/kde/derivation.nix
+ pkgs/applications/editors/kile/default.nix         | 4 ++--
+ pkgs/applications/kde/akonadi-contacts.nix         | 4 ++--
+ pkgs/applications/kde/akonadi-mime.nix             | 4 ++--
+ pkgs/applications/kde/akonadi.nix                  | 4 ++--
+ pkgs/applications/kde/ark/default.nix              | 4 ++--
+ pkgs/applications/kde/baloo-widgets.nix            | 4 ++--
+ pkgs/applications/kde/default.nix                  | 2 +-
+ pkgs/applications/kde/dolphin-plugins.nix          | 4 ++--
+ pkgs/applications/kde/dolphin.nix                  | 4 ++--
+ pkgs/applications/kde/ffmpegthumbs.nix             | 4 ++--
+ pkgs/applications/kde/filelight.nix                | 4 ++--
+ pkgs/applications/kde/gwenview.nix                 | 4 ++--
+ pkgs/applications/kde/k3b.nix                      | 4 ++--
+ pkgs/applications/kde/kate.nix                     | 4 ++--
+ pkgs/applications/kde/kcachegrind.nix              | 4 ++--
+ pkgs/applications/kde/kcalc.nix                    | 4 ++--
+ pkgs/applications/kde/kcolorchooser.nix            | 4 ++--
+ pkgs/applications/kde/kcontacts.nix                | 4 ++--
+ pkgs/applications/kde/kde-locale-4.nix             | 4 ++--
+ pkgs/applications/kde/kde-locale-5.nix             | 4 ++--
+ pkgs/applications/kde/kdegraphics-mobipocket.nix   | 4 ++--
+ pkgs/applications/kde/kdegraphics-thumbnailers.nix | 4 ++--
+ pkgs/applications/kde/kdelibs/default.nix          | 4 ++--
+ pkgs/applications/kde/kdenetwork-filesharing.nix   | 4 ++--
+ pkgs/applications/kde/kdenlive.nix                 | 4 ++--
+ pkgs/applications/kde/kdf.nix                      | 4 ++--
+ pkgs/applications/kde/kgpg.nix                     | 4 ++--
+ pkgs/applications/kde/khelpcenter.nix              | 4 ++--
+ pkgs/applications/kde/kig.nix                      | 8 ++++----
+ pkgs/applications/kde/kio-extras.nix               | 4 ++--
+ pkgs/applications/kde/kmime.nix                    | 4 ++--
+ pkgs/applications/kde/kmix.nix                     | 4 ++--
+ pkgs/applications/kde/kolourpaint.nix              | 6 +++---
+ pkgs/applications/kde/kompare.nix                  | 4 ++--
+ pkgs/applications/kde/konsole.nix                  | 4 ++--
+ pkgs/applications/kde/krfb.nix                     | 4 ++--
+ pkgs/applications/kde/kwalletmanager.nix           | 4 ++--
+ pkgs/applications/kde/libkcddb.nix                 | 5 ++---
+ pkgs/applications/kde/libkdcraw.nix                | 4 ++--
+ pkgs/applications/kde/libkexiv2.nix                | 4 ++--
+ pkgs/applications/kde/libkipi.nix                  | 4 ++--
+ pkgs/applications/kde/libkomparediff2.nix          | 4 ++--
+ pkgs/applications/kde/marble.nix                   | 4 ++--
+ pkgs/applications/kde/okteta.nix                   | 4 ++--
+ pkgs/applications/kde/okular.nix                   | 4 ++--
+ pkgs/applications/kde/print-manager.nix            | 4 ++--
+ pkgs/applications/kde/spectacle.nix                | 4 ++--
+ 47 files changed, 96 insertions(+), 97 deletions(-)
 
-diff --git a/pkgs/applications/kde/build-support/application.nix b/pkgs/applications/kde/build-support/application.nix
-index 92fdb439330d..a5d1ccc3add6 100644
---- a/pkgs/applications/kde/build-support/application.nix
-+++ b/pkgs/applications/kde/build-support/application.nix
+diff --git a/pkgs/applications/editors/kile/default.nix b/pkgs/applications/editors/kile/default.nix
+index fa8d4d8313ea..3834269f180e 100644
+--- a/pkgs/applications/editors/kile/default.nix
++++ b/pkgs/applications/editors/kile/default.nix
 @@ -1,4 +1,4 @@
--{ kdeDerivation, lib, debug, srcs }:
-+{ mkDerivation, lib, srcs }:
+-{ kdeDerivation
++{ mkDerivation
+ , lib
+ , fetchgit
+ , extra-cmake-modules
+@@ -23,7 +23,7 @@
  
- args:
+ let
+   unwrapped =
+-    kdeDerivation rec {
++    mkDerivation rec {
+       name = "kile-${version}";
+       version = "2017-02-09";
  
-@@ -7,15 +7,10 @@ let
-   sname = args.sname or name;
-   inherit (srcs."${sname}") src version;
- in
--kdeDerivation (args // {
-+mkDerivation (args // {
-   name = "${name}-${version}";
-   inherit src;
+diff --git a/pkgs/applications/kde/akonadi-contacts.nix b/pkgs/applications/kde/akonadi-contacts.nix
+index 830c9e6899ea..7d017f6496fd 100644
+--- a/pkgs/applications/kde/akonadi-contacts.nix
++++ b/pkgs/applications/kde/akonadi-contacts.nix
+@@ -1,11 +1,11 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   akonadi-mime, grantlee, kcontacts, kio, kitemmodels, kmime, qtwebengine,
+   akonadi
+ }:
  
--  cmakeFlags =
--    (args.cmakeFlags or [])
--    ++ [ "-DBUILD_TESTING=OFF" ]
--    ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
--
+-kdeApp {
++mkDerivation {
+   name = "akonadi-contacts";
    meta = {
-     platforms = lib.platforms.linux;
-     homepage = "http://www.kde.org";
+     license = with lib.licenses; [ gpl2 lgpl21 ];
+diff --git a/pkgs/applications/kde/akonadi-mime.nix b/pkgs/applications/kde/akonadi-mime.nix
+index ba4b4b50242c..390ef373528a 100644
+--- a/pkgs/applications/kde/akonadi-mime.nix
++++ b/pkgs/applications/kde/akonadi-mime.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   akonadi, kdbusaddons, kio, kitemmodels, kmime
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "akonadi-mime";
+   meta = {
+     license = with lib.licenses; [ gpl2 lgpl21 ];
+diff --git a/pkgs/applications/kde/akonadi.nix b/pkgs/applications/kde/akonadi.nix
+index 284ed60a9cbd..367fdd36fb85 100644
+--- a/pkgs/applications/kde/akonadi.nix
++++ b/pkgs/applications/kde/akonadi.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   kcompletion, kconfigwidgets, kdbusaddons, kdesignerplugin, kiconthemes,
+   kio,
+   boost, kitemmodels
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "akonadi";
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
+diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
+index 52cb403f2022..d7a6ee2bdc7b 100644
+--- a/pkgs/applications/kde/ark/default.nix
++++ b/pkgs/applications/kde/ark/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, config, kdeWrapper,
++  mkDerivation, lib, config, kdeWrapper,
+ 
+   extra-cmake-modules, kdoctools, makeWrapper,
+ 
+@@ -15,7 +15,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "ark";
+       nativeBuildInputs = [
+         extra-cmake-modules kdoctools makeWrapper
+diff --git a/pkgs/applications/kde/baloo-widgets.nix b/pkgs/applications/kde/baloo-widgets.nix
+index bb6803057096..17ae75cc479e 100644
+--- a/pkgs/applications/kde/baloo-widgets.nix
++++ b/pkgs/applications/kde/baloo-widgets.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+   baloo, kconfig, kdelibs4support, kfilemetadata, ki18n, kio, kservice
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "baloo-widgets";
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 81c50147cb68..5056cc8725e7 100644
+index 5056cc8725e7..931132cf4286 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -27,9 +27,7 @@ still shows most of the available features is in `./gwenview.nix`.
- 
- {
-   stdenv, lib, libsForQt5, fetchurl, recurseIntoAttrs,
--  kdeDerivation, plasma5,
--  attica, phonon,
--  debug ? false,
-+  plasma5, attica, phonon,
- }:
- 
- let
-@@ -43,8 +41,9 @@ let
-     let
-       callPackage = self.newScope {
-         kdeApp = import ./build-support/application.nix {
--          inherit lib kdeDerivation;
--          inherit debug srcs;
-+          inherit lib;
-+          inherit srcs;
-+          mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
-         };
-       };
-     in {
-diff --git a/pkgs/applications/misc/krename/default.nix b/pkgs/applications/misc/krename/default.nix
-index c6baab21ee01..05d1ce1a950a 100644
---- a/pkgs/applications/misc/krename/default.nix
-+++ b/pkgs/applications/misc/krename/default.nix
-@@ -1,5 +1,5 @@
- {
--  kdeDerivation, kdeWrapper, fetchFromGitHub, lib,
-+  mkDerivation, kdeWrapper, fetchFromGitHub, lib,
-   extra-cmake-modules, kdoctools, kconfig, kinit, kjsembed,
-   taglib, exiv2, podofo
- }:
-@@ -7,7 +7,7 @@
- let
-   pname = "krename";
-   version = "20170610";
--  unwrapped = kdeDerivation rec {
-+  unwrapped = mkDerivation rec {
-     name = "${pname}-${version}";
- 
-     src = fetchFromGitHub {
-diff --git a/pkgs/applications/misc/krusader/default.nix b/pkgs/applications/misc/krusader/default.nix
-index c085d916d86c..df557f76e73b 100644
---- a/pkgs/applications/misc/krusader/default.nix
-+++ b/pkgs/applications/misc/krusader/default.nix
-@@ -1,5 +1,5 @@
- {
--  kdeDerivation, kdeWrapper, fetchurl, lib,
-+  mkDerivation, kdeWrapper, fetchurl, lib,
-   extra-cmake-modules, kdoctools,
-   kconfig, kinit, kparts
- }:
-@@ -7,7 +7,7 @@
- let
-   pname = "krusader";
-   version = "2.6.0";
--  unwrapped = kdeDerivation rec {
-+  unwrapped = mkDerivation rec {
-     name = "krusader-${version}";
- 
-     src = fetchurl {
-@@ -24,7 +24,6 @@ let
- 
-     nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-     propagatedBuildInputs = [ kconfig kinit kparts ];
--    enableParallelBuilding = true;
-   };
- 
- in kdeWrapper {
-diff --git a/pkgs/applications/misc/yakuake/default.nix b/pkgs/applications/misc/yakuake/default.nix
-index a70b4be287c5..7df1c7383c76 100644
---- a/pkgs/applications/misc/yakuake/default.nix
-+++ b/pkgs/applications/misc/yakuake/default.nix
-@@ -1,4 +1,4 @@
--{ kdeDerivation
-+{ mkDerivation
- , lib
- , fetchurl
- , kdoctools
-@@ -21,7 +21,7 @@ let
-   unwrapped = let
-     pname = "yakuake";
-     version = "3.0.3";
--  in kdeDerivation rec {
-+  in mkDerivation rec {
-     name = "${pname}-${version}";
- 
-     src = fetchurl {
-diff --git a/pkgs/applications/networking/irc/konversation/default.nix b/pkgs/applications/networking/irc/konversation/default.nix
-index 6f4bc2af79f2..740f30874bf2 100644
---- a/pkgs/applications/networking/irc/konversation/default.nix
-+++ b/pkgs/applications/networking/irc/konversation/default.nix
-@@ -1,4 +1,4 @@
--{ kdeDerivation
-+{ mkDerivation
- , lib
- , fetchurl
- , extra-cmake-modules
-@@ -31,7 +31,7 @@ let
-   unwrapped = let
-     pname = "konversation";
-     version = "1.6.2";
--  in kdeDerivation rec {
-+  in mkDerivation rec {
-     name = "${pname}-${version}";
- 
-     src = fetchurl {
-diff --git a/pkgs/build-support/kde/derivation.nix b/pkgs/build-support/kde/derivation.nix
-deleted file mode 100644
-index 2e29a0a661e1..000000000000
---- a/pkgs/build-support/kde/derivation.nix
-+++ /dev/null
-@@ -1,17 +0,0 @@
--{ stdenv, lib, debug ? false }:
--
--args:
--
--stdenv.mkDerivation (args // {
--
--  outputs = args.outputs or [ "out" "dev" ];
--
--  propagatedUserEnvPkgs =
--    builtins.map lib.getBin (args.propagatedBuildInputs or []);
--
--  cmakeFlags =
--    (args.cmakeFlags or [])
--    ++ [ "-DBUILD_TESTING=OFF" ]
--    ++ lib.optional debug "-DCMAKE_BUILD_TYPE=Debug";
--
--})
-diff --git a/pkgs/desktops/plasma-5/build-support/package.nix b/pkgs/desktops/plasma-5/build-support/package.nix
-index 1e9ba016c471..64c7934cc235 100644
---- a/pkgs/desktops/plasma-5/build-support/package.nix
-+++ b/pkgs/desktops/plasma-5/build-support/package.nix
-@@ -1,4 +1,4 @@
--{ kdeDerivation, lib, fetchurl }:
-+{ mkDerivation, lib, fetchurl }:
- 
- let
-   mirror = "mirror://kde";
-@@ -12,7 +12,7 @@ let
-   sname = args.sname or name;
-   inherit (srcs."${sname}") src version;
- in
--kdeDerivation (args // {
-+mkDerivation (args // {
-   name = "${name}-${version}";
-   inherit src;
- 
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 1a8f1ed064b0..83d7d39dd866 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -25,7 +25,7 @@ existing packages here and modify it as necessary.
- */
- 
- {
--  libsForQt5, kdeDerivation, lib, fetchurl,
-+  libsForQt5, lib, fetchurl,
-   gconf,
-   debug ? false,
- }:
-@@ -35,7 +35,8 @@ let
-     let
-       callPackage = self.newScope {
-         plasmaPackage = import ./build-support/package.nix {
--          inherit kdeDerivation lib fetchurl;
-+          inherit lib fetchurl;
-+          mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
-         };
-       };
-     in {
-diff --git a/pkgs/development/libraries/kde-frameworks/build-support/framework.nix b/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
-index 5b6f2cc4b26d..04832cf5608b 100644
---- a/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
-+++ b/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
-@@ -1,4 +1,4 @@
--{ kdeDerivation, lib, fetchurl }:
-+{ mkDerivation, lib, fetchurl }:
- 
- let
-   mirror = "mirror://kde";
-@@ -10,7 +10,7 @@ args:
- let
-   inherit (args) name;
-   inherit (srcs."${name}") src version;
--in kdeDerivation (args // {
-+in mkDerivation (args // {
-   name = "${name}-${version}";
-   inherit src;
- 
-diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
-index 221fba628ba9..e5a765d7c164 100644
---- a/pkgs/development/libraries/kde-frameworks/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/default.nix
-@@ -24,14 +24,15 @@ existing packages here and modify it as necessary.
- 
- */
- 
--{ libsForQt5, kdeDerivation, lib, fetchurl }:
-+{ libsForQt5, lib, fetchurl }:
- 
- let
+@@ -40,7 +40,7 @@ let
    packages = self: with self;
      let
        callPackage = self.newScope {
-         kdeFramework = import ./build-support/framework.nix {
--          inherit kdeDerivation lib fetchurl;
-+          inherit lib fetchurl;
-+          mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
-         };
-       };
-     in {
-diff --git a/pkgs/development/libraries/qt-5/5.6/default.nix b/pkgs/development/libraries/qt-5/5.6/default.nix
-index beb80bbd1b1f..586a8d584da1 100644
---- a/pkgs/development/libraries/qt-5/5.6/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.6/default.nix
-@@ -33,6 +33,7 @@ existing packages here and modify it as necessary.
-   # options
-   developerBuild ? false,
-   decryptSslTraffic ? false,
-+  debug ? null,
- }:
- 
- with stdenv.lib;
-@@ -44,12 +45,36 @@ let
-   mirror = "http://download.qt.io";
-   srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; };
- 
-+  mkDerivation = args:
-+    stdenv.mkDerivation (args // {
-+
-+      outputs = args.outputs or [ "out" "dev" ];
-+
-+      propagatedUserEnvPkgs =
-+        (args.propagatedUserEnvPkgs or [])
-+        ++ map getBin (args.propagatedBuildInputs or []);
-+
-+      qmakeFlags =
-+        (args.qmakeFlags or [])
-+        ++ optional (debug != null)
-+           (if debug then "CONFIG+=debug" else "CONFIG+=release");
-+
-+      cmakeFlags =
-+        (args.cmakeFlags or [])
-+        ++ [ "-DBUILD_TESTING=OFF" ]
-+        ++ optional (debug != null)
-+           (if debug then "-DCMAKE_BUILD_TYPE=Debug"
-+                     else "-DCMAKE_BUILD_TYPE=Release");
-+
-+      enableParallelBuilding = args.enableParallelBuilding or true;
-+
-+    });
-+
-   qtSubmodule = args:
-     let
-       inherit (args) name;
-       version = args.version or srcs."${name}".version;
-       src = args.src or srcs."${name}".src;
--      inherit (stdenv) mkDerivation;
-     in mkDerivation (args // {
-       name = "${name}-${version}";
-       inherit src;
-@@ -61,13 +86,10 @@ let
- 
-       NIX_QT_SUBMODULE = args.NIX_QT_SUBMODULE or true;
- 
--      outputs = args.outputs or [ "out" "dev" ];
-       setOutputFlags = args.setOutputFlags or false;
- 
-       setupHook = ../qtsubmodule-setup-hook.sh;
- 
--      enableParallelBuilding = args.enableParallelBuilding or true;
--
-       meta = self.qtbase.meta // (args.meta or {});
-     });
- 
-@@ -76,6 +98,8 @@ let
-       callPackage = self.newScope { inherit qtCompatVersion qtSubmodule srcs; };
-     in {
- 
-+      inherit mkDerivation;
-+
-       qtbase = callPackage ./qtbase {
-         inherit bison cups harfbuzz mesa;
-         inherit developerBuild decryptSslTraffic;
-diff --git a/pkgs/development/libraries/qt-5/5.8/default.nix b/pkgs/development/libraries/qt-5/5.8/default.nix
-index 129858f8ac9e..399c0415b11b 100644
---- a/pkgs/development/libraries/qt-5/5.8/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.8/default.nix
-@@ -24,6 +24,7 @@ top-level attribute to `top-level/all-packages.nix`.
-   # options
-   developerBuild ? false,
-   decryptSslTraffic ? false,
-+  debug ? null,
- }:
- 
- with stdenv.lib;
-@@ -35,12 +36,36 @@ let
-   mirror = "http://download.qt.io";
-   srcs = import ./srcs.nix { inherit fetchurl; inherit mirror; };
- 
-+  mkDerivation = args:
-+    stdenv.mkDerivation (args // {
-+
-+      outputs = args.outputs or [ "out" "dev" ];
-+
-+      propagatedUserEnvPkgs =
-+        (args.propagatedUserEnvPkgs or [])
-+        ++ map getBin (args.propagatedBuildInputs or []);
-+
-+      qmakeFlags =
-+        (args.qmakeFlags or [])
-+        ++ optional (debug != null)
-+           (if debug then "CONFIG+=debug" else "CONFIG+=release");
-+
-+      cmakeFlags =
-+        (args.cmakeFlags or [])
-+        ++ [ "-DBUILD_TESTING=OFF" ]
-+        ++ optional (debug != null)
-+           (if debug then "-DCMAKE_BUILD_TYPE=Debug"
-+                     else "-DCMAKE_BUILD_TYPE=Release");
-+
-+      enableParallelBuilding = args.enableParallelBuilding or true;
-+
-+    });
-+
-   qtSubmodule = args:
-     let
-       inherit (args) name;
-       version = args.version or srcs."${name}".version;
-       src = args.src or srcs."${name}".src;
--      inherit (stdenv) mkDerivation;
-     in mkDerivation (args // {
-       name = "${name}-${version}";
-       inherit src;
-@@ -52,13 +77,10 @@ let
- 
-       NIX_QT_SUBMODULE = args.NIX_QT_SUBMODULE or true;
- 
--      outputs = args.outputs or [ "out" "dev" ];
-       setOutputFlags = args.setOutputFlags or false;
- 
-       setupHook = ../qtsubmodule-setup-hook.sh;
- 
--      enableParallelBuilding = args.enableParallelBuilding or true;
--
-       meta = self.qtbase.meta // (args.meta or {});
-     });
- 
-@@ -67,6 +89,8 @@ let
-       callPackage = self.newScope { inherit qtCompatVersion qtSubmodule srcs; };
-     in {
- 
-+      inherit mkDerivation;
-+
-       qtbase = callPackage ./qtbase {
-         inherit (srcs.qtbase) src version;
-         inherit bison cups harfbuzz mesa;
-diff --git a/pkgs/tools/misc/kronometer/default.nix b/pkgs/tools/misc/kronometer/default.nix
-index 5ba2543e273d..088d01b882d8 100644
---- a/pkgs/tools/misc/kronometer/default.nix
-+++ b/pkgs/tools/misc/kronometer/default.nix
-@@ -1,5 +1,5 @@
- {
--  kdeDerivation, kdeWrapper, fetchurl, lib,
-+  mkDerivation, kdeWrapper, fetchurl, lib,
-   extra-cmake-modules, kdoctools,
-   kconfig, kinit
- }:
-@@ -7,7 +7,7 @@
- let
-   pname = "kronometer";
-   version = "2.1.3";
--  unwrapped = kdeDerivation rec {
-+  unwrapped = mkDerivation rec {
-     name = "${pname}-${version}";
- 
-     src = fetchurl {
-diff --git a/pkgs/tools/misc/partition-manager/default.nix b/pkgs/tools/misc/partition-manager/default.nix
-index dcea9c47aec7..ffee286f57f9 100644
---- a/pkgs/tools/misc/partition-manager/default.nix
-+++ b/pkgs/tools/misc/partition-manager/default.nix
-@@ -1,11 +1,11 @@
--{ kdeDerivation, kdeWrapper, fetchurl, lib
--, ecm, kdoctools
-+{ mkDerivation, kdeWrapper, fetchurl, lib
-+, extra-cmake-modules, kdoctools
- , kconfig, kinit, kpmcore
- , eject, libatasmart }:
- 
- let
-   pname = "partitionmanager";
--  unwrapped = kdeDerivation rec {
-+  unwrapped = mkDerivation rec {
-     name = "${pname}-${version}";
-     version = "3.0.1";
- 
-@@ -19,11 +19,10 @@ let
-       license = licenses.gpl2;
-       maintainers = with maintainers; [ peterhoeg ];
-     };
--    nativeBuildInputs = [ ecm kdoctools ];
-+    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-     # refer to kpmcore for the use of eject
-     buildInputs = [ eject libatasmart ];
-     propagatedBuildInputs = [ kconfig kinit kpmcore ];
--    enableParallelBuilding = true;
-   };
- 
- in kdeWrapper {
-diff --git a/pkgs/tools/misc/peruse/default.nix b/pkgs/tools/misc/peruse/default.nix
-index 1c7a28e29756..5b5cbbf59cff 100644
---- a/pkgs/tools/misc/peruse/default.nix
-+++ b/pkgs/tools/misc/peruse/default.nix
-@@ -1,5 +1,5 @@
- {
--  kdeDerivation, kdeWrapper, fetchFromGitHub, fetchurl, lib,
-+  mkDerivation, kdeWrapper, fetchFromGitHub, fetchurl, lib,
-   extra-cmake-modules, kdoctools,
-   baloo, kconfig, kfilemetadata, kinit, kirigami, knewstuff, plasma-framework
- }:
-@@ -13,7 +13,7 @@ let
-     rev    = "d1be8c43a82a4320306c8e835a86fdb7b2574ca7";
-     sha256 = "03ds5da69zipa25rsp76l6xqivrh3wcgygwyqa5x2rgcz3rjnlpr";
-   };
--  unwrapped = kdeDerivation rec {
-+  unwrapped = mkDerivation rec {
-     name = "${pname}-${version}";
- 
-     src = fetchurl {
-diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
-index 124855525ac6..3263fe09f6fd 100644
---- a/pkgs/tools/text/kdiff3/default.nix
-+++ b/pkgs/tools/text/kdiff3/default.nix
+-        kdeApp = import ./build-support/application.nix {
++        mkDerivation = import ./build-support/application.nix {
+           inherit lib;
+           inherit srcs;
+           mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
+diff --git a/pkgs/applications/kde/dolphin-plugins.nix b/pkgs/applications/kde/dolphin-plugins.nix
+index 7f436c7a55a9..670b040f79f9 100644
+--- a/pkgs/applications/kde/dolphin-plugins.nix
++++ b/pkgs/applications/kde/dolphin-plugins.nix
 @@ -1,10 +1,10 @@
  {
--  kdeDerivation, kdeWrapper, lib, fetchgit, fetchpatch,
-+  mkDerivation, lib, kdeWrapper, fetchgit, fetchpatch,
-   extra-cmake-modules, kdoctools, kconfig, kinit, kparts
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+   dolphin, kdelibs4support, ki18n, kio, kxmlgui
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "dolphin-plugins";
+   meta = {
+     license = [ lib.licenses.gpl2 ];
+diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
+index 6515c230c284..746afa2732d4 100644
+--- a/pkgs/applications/kde/dolphin.nix
++++ b/pkgs/applications/kde/dolphin.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools, makeQtWrapper,
+   baloo, baloo-widgets, dolphin-plugins, kactivities, kbookmarks, kcmutils,
+   kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
+@@ -9,7 +9,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "dolphin";
+       meta = {
+         license = with lib.licenses; [ gpl2 fdl12 ];
+diff --git a/pkgs/applications/kde/ffmpegthumbs.nix b/pkgs/applications/kde/ffmpegthumbs.nix
+index 5dde6d8a64ea..4e915422d147 100644
+--- a/pkgs/applications/kde/ffmpegthumbs.nix
++++ b/pkgs/applications/kde/ffmpegthumbs.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   ffmpeg, kio
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "ffmpegthumbs";
+   meta = {
+     license = with lib.licenses; [ gpl2 bsd3 ];
+diff --git a/pkgs/applications/kde/filelight.nix b/pkgs/applications/kde/filelight.nix
+index 71ab51320ab1..c09b5f5106ab 100644
+--- a/pkgs/applications/kde/filelight.nix
++++ b/pkgs/applications/kde/filelight.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kio, kparts, kxmlgui, qtscript, solid
  }:
  
  let
--  unwrapped = kdeDerivation rec {
-+  unwrapped = mkDerivation rec {
-     name = "kdiff3-${version}";
-     version = "1.7.0-2017-02-19";
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "filelight";
+       meta = {
+         license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/gwenview.nix b/pkgs/applications/kde/gwenview.nix
+index 0fa06ed0fbe2..19b2fd751f7d 100644
+--- a/pkgs/applications/kde/gwenview.nix
++++ b/pkgs/applications/kde/gwenview.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   baloo, exiv2, kactivities, kdelibs4support, kio, kipi-plugins, lcms2,
+   libkdcraw, libkipi, phonon, qtimageformats, qtsvg, qtx11extras
+@@ -7,7 +7,7 @@
  
-@@ -34,8 +34,6 @@ let
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "gwenview";
+       meta = {
+         license = with lib.licenses; [ gpl2 fdl12 ];
+diff --git a/pkgs/applications/kde/k3b.nix b/pkgs/applications/kde/k3b.nix
+index d1cd33a52089..c21ce4a3e187 100644
+--- a/pkgs/applications/kde/k3b.nix
++++ b/pkgs/applications/kde/k3b.nix
+@@ -1,4 +1,4 @@
+-{ kdeApp, lib, kdeWrapper, extra-cmake-modules
++{ mkDerivation, lib, kdeWrapper, extra-cmake-modules
+ , qtwebkit
+ , libkcddb, kcmutils, kdoctools, kfilemetadata, knewstuff, knotifyconfig, solid, kxmlgui
+ , flac, lame, libmad, libmpcdec, libvorbis
+@@ -9,7 +9,7 @@
  
-     propagatedBuildInputs = [ kconfig kinit kparts ];
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "k3b";
+       meta = with lib; {
+         license = with licenses; [ gpl2Plus ];
+diff --git a/pkgs/applications/kde/kate.nix b/pkgs/applications/kde/kate.nix
+index cd320afd8d3b..7a138afb8ed7 100644
+--- a/pkgs/applications/kde/kate.nix
++++ b/pkgs/applications/kde/kate.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kactivities, kconfig, kcrash, kdbusaddons, kguiaddons, kiconthemes, ki18n,
+   kinit, kio, kitemmodels, kjobwidgets, knewstuff, knotifications, konsole,
+@@ -9,7 +9,7 @@
  
--    enableParallelBuilding = true;
--
-     meta = with lib; {
-       homepage = http://kdiff3.sourceforge.net/;
-       license = licenses.gpl2Plus;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d7ba1d6a2897..d730991ffdff 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -292,9 +292,6 @@ with pkgs;
-       inherit kernel rootModules allowMissing;
-     };
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kate";
+       meta = {
+         license = with lib.licenses; [ gpl3 lgpl3 lgpl2 ];
+diff --git a/pkgs/applications/kde/kcachegrind.nix b/pkgs/applications/kde/kcachegrind.nix
+index d43de1fdc366..fd5c4502c9d5 100644
+--- a/pkgs/applications/kde/kcachegrind.nix
++++ b/pkgs/applications/kde/kcachegrind.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kio, ki18n,
+   perl, python, php
+ }:
  
--  kdeDerivation = makeOverridable (import ../build-support/kde/derivation.nix)
--    { inherit stdenv lib; };
--
-   kdeWrapper = callPackage ../build-support/kde/wrapper.nix {
-     inherit (gnome3) dconf;
-   };
-@@ -8233,7 +8230,7 @@ with pkgs;
-       mkFrameworks = import ../development/libraries/kde-frameworks;
-       attrs = {
-         inherit libsForQt5;
--        inherit kdeDerivation lib fetchurl;
-+        inherit lib fetchurl;
-       };
-     in
-       recurseIntoAttrs (makeOverridable mkFrameworks attrs);
-@@ -14620,7 +14617,7 @@ with pkgs;
-       mkApplications = import ../applications/kde;
-       attrs = {
-         inherit stdenv lib libsForQt5 fetchurl recurseIntoAttrs;
--        inherit kdeDerivation plasma5;
-+        inherit plasma5;
-         inherit attica phonon;
-       };
-     in
-@@ -17570,7 +17567,7 @@ with pkgs;
-     let
-       mkPlasma5 = import ../desktops/plasma-5;
-       attrs = {
--        inherit libsForQt5 kdeDerivation lib fetchurl;
-+        inherit libsForQt5 lib fetchurl;
-         inherit (gnome3) gconf;
-       };
-     in
+ kdeWrapper {
+-  unwrapped = kdeApp {
++  unwrapped = mkDerivation {
+     name = "kcachegrind";
+     meta = {
+       license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/kcalc.nix b/pkgs/applications/kde/kcalc.nix
+index 8ec7591460e7..6ce0722d3e4e 100644
+--- a/pkgs/applications/kde/kcalc.nix
++++ b/pkgs/applications/kde/kcalc.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kconfig, kconfigwidgets, kguiaddons, kinit, knotifications, gmp
+ }:
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kcalc";
+       meta = {
+         license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/kcolorchooser.nix b/pkgs/applications/kde/kcolorchooser.nix
+index c1266009b686..f910b99f603c 100644
+--- a/pkgs/applications/kde/kcolorchooser.nix
++++ b/pkgs/applications/kde/kcolorchooser.nix
+@@ -1,11 +1,11 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, ki18n, kwidgetsaddons, kxmlgui
+ }:
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kcolorchooser";
+       meta = {
+         license = with lib.licenses; [ mit ];
+diff --git a/pkgs/applications/kde/kcontacts.nix b/pkgs/applications/kde/kcontacts.nix
+index 5143df60ef44..d49ba1254741 100644
+--- a/pkgs/applications/kde/kcontacts.nix
++++ b/pkgs/applications/kde/kcontacts.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, ki18n,
+   kcoreaddons, kconfig, kcodecs
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kcontacts";
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
+diff --git a/pkgs/applications/kde/kde-locale-4.nix b/pkgs/applications/kde/kde-locale-4.nix
+index e83794c60d81..daf0a55b19e5 100644
+--- a/pkgs/applications/kde/kde-locale-4.nix
++++ b/pkgs/applications/kde/kde-locale-4.nix
+@@ -1,8 +1,8 @@
+ name: args:
+ 
+-{ kdeApp, automoc4, cmake, gettext, kdelibs, perl }:
++{ mkDerivation, automoc4, cmake, gettext, kdelibs, perl }:
+ 
+-kdeApp (args // {
++mkDerivation (args // {
+   sname = "kde-l10n-${name}";
+   name = "kde-l10n-${name}-qt4";
+ 
+diff --git a/pkgs/applications/kde/kde-locale-5.nix b/pkgs/applications/kde/kde-locale-5.nix
+index 772ebe37e44f..76d601cbdc0f 100644
+--- a/pkgs/applications/kde/kde-locale-5.nix
++++ b/pkgs/applications/kde/kde-locale-5.nix
+@@ -1,8 +1,8 @@
+ name: args:
+ 
+-{ kdeApp, cmake, extra-cmake-modules, gettext, kdoctools }:
++{ mkDerivation, cmake, extra-cmake-modules, gettext, kdoctools }:
+ 
+-kdeApp (args // {
++mkDerivation (args // {
+   sname = "kde-l10n-${name}";
+   name = "kde-l10n-${name}-qt5";
+ 
+diff --git a/pkgs/applications/kde/kdegraphics-mobipocket.nix b/pkgs/applications/kde/kdegraphics-mobipocket.nix
+index e50c92f88848..09f761df8517 100644
+--- a/pkgs/applications/kde/kdegraphics-mobipocket.nix
++++ b/pkgs/applications/kde/kdegraphics-mobipocket.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   kio
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kdegraphics-mobipocket";
+   meta = {
+     license = [ lib.licenses.gpl2Plus ];
+diff --git a/pkgs/applications/kde/kdegraphics-thumbnailers.nix b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
+index 5aa974a9c960..3302681bd852 100644
+--- a/pkgs/applications/kde/kdegraphics-thumbnailers.nix
++++ b/pkgs/applications/kde/kdegraphics-thumbnailers.nix
+@@ -1,9 +1,9 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, kio, libkexiv2, libkdcraw
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kdegraphics-thumbnailers";
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
+diff --git a/pkgs/applications/kde/kdelibs/default.nix b/pkgs/applications/kde/kdelibs/default.nix
+index cae1b9b7e7f7..e3abe89eaded 100644
+--- a/pkgs/applications/kde/kdelibs/default.nix
++++ b/pkgs/applications/kde/kdelibs/default.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   automoc4, bison, cmake, flex, libxslt, perl, pkgconfig, shared_mime_info,
+   attica, attr, avahi, docbook_xml_dtd_42, docbook_xsl, giflib, ilmbase,
+   libdbusmenu_qt, libjpeg, libxml2, phonon, polkit_qt4, qca2, qt4,
+   shared_desktop_ontologies, soprano, strigi, udev, xz, pcre, fetchpatch
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kdelibs";
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/applications/kde/kdenetwork-filesharing.nix b/pkgs/applications/kde/kdenetwork-filesharing.nix
+index 20f81563c3b4..62176f3f3bbd 100644
+--- a/pkgs/applications/kde/kdenetwork-filesharing.nix
++++ b/pkgs/applications/kde/kdenetwork-filesharing.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+   kcoreaddons, ki18n, kio, kwidgetsaddons, samba
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kdenetwork-filesharing";
+   meta = {
+     license = [ lib.licenses.gpl2 lib.licenses.lgpl21 ];
+diff --git a/pkgs/applications/kde/kdenlive.nix b/pkgs/applications/kde/kdenlive.nix
+index e543a3d84bf3..4e59e12e8fd7 100644
+--- a/pkgs/applications/kde/kdenlive.nix
++++ b/pkgs/applications/kde/kdenlive.nix
+@@ -1,4 +1,4 @@
+-{ kdeApp
++{ mkDerivation
+ , kdeWrapper
+ , lib
+ , extra-cmake-modules
+@@ -32,7 +32,7 @@
+ }:
+ 
+ let
+-unwrapped = kdeApp {
++unwrapped = mkDerivation {
+   name = "kdenlive";
+   patches = [
+     ./kdenlive-cmake-concurrent-module.patch
+diff --git a/pkgs/applications/kde/kdf.nix b/pkgs/applications/kde/kdf.nix
+index 97e74eb2e125..aaeac0161f5d 100644
+--- a/pkgs/applications/kde/kdf.nix
++++ b/pkgs/applications/kde/kdf.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kcmutils
+ }:
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kdf";
+       meta = {
+         license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/kgpg.nix b/pkgs/applications/kde/kgpg.nix
+index 58e9cb0d1e9b..5b462c2712f5 100644
+--- a/pkgs/applications/kde/kgpg.nix
++++ b/pkgs/applications/kde/kgpg.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, makeQtWrapper,
++  mkDerivation, lib, makeQtWrapper,
+   extra-cmake-modules, kdoctools, ki18n,
+   akonadi-contacts, gnupg1, gpgme, karchive, kcodecs, kcontacts, kcoreaddons, kcrash,
+   kdbusaddons, kiconthemes, kjobwidgets, kio, knotifications, kservice,
+   ktextwidgets, kxmlgui, kwidgetsaddons, kwindowsystem
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kgpg";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ki18n ];
+   buildInputs = [
+diff --git a/pkgs/applications/kde/khelpcenter.nix b/pkgs/applications/kde/khelpcenter.nix
+index 0579faa72a01..e88bef4c652e 100644
+--- a/pkgs/applications/kde/khelpcenter.nix
++++ b/pkgs/applications/kde/khelpcenter.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, kdeWrapper,
++  mkDerivation, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   grantlee, kconfig, kcoreaddons, kdbusaddons, ki18n, kinit, kcmutils,
+   kdelibs4support, khtml, kservice, xapian
+@@ -7,7 +7,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "khelpcenter";
+       nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+       buildInputs = [
+diff --git a/pkgs/applications/kde/kig.nix b/pkgs/applications/kde/kig.nix
+index 9f38079316fa..03229f9a150c 100644
+--- a/pkgs/applications/kde/kig.nix
++++ b/pkgs/applications/kde/kig.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper
+-  , extra-cmake-modules, kdoctools, kparts
+-  , qtsvg, qtxmlpatterns, ktexteditor, boost
++  mkDerivation, lib, kdeWrapper,
++  extra-cmake-modules, kdoctools,
++  kparts, qtsvg, qtxmlpatterns, ktexteditor, boost
+ }:
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kig";
+       meta = {
+         license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index 77f795167fc0..50709a7ddef7 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, extra-cmake-modules, kdoctools, shared_mime_info,
++  mkDerivation, lib, extra-cmake-modules, kdoctools, shared_mime_info,
+   exiv2, kactivities, karchive, kbookmarks, kconfig, kconfigwidgets,
+   kcoreaddons, kdbusaddons, kguiaddons, kdnssd, kiconthemes, ki18n, kio, khtml,
+   kdelibs4support, kpty, libmtp, libssh, openexr, ilmbase, openslp, phonon,
+   qtsvg, samba, solid
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kio-extras";
+   meta = {
+     license = with lib.licenses; [ gpl2 lgpl21 ];
+diff --git a/pkgs/applications/kde/kmime.nix b/pkgs/applications/kde/kmime.nix
+index c17b3fdcd8e9..5bd8762391cf 100644
+--- a/pkgs/applications/kde/kmime.nix
++++ b/pkgs/applications/kde/kmime.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeApp, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, ki18n,
+   kcodecs
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "kmime";
+   meta = {
+     license = [ lib.licenses.lgpl21 ];
+diff --git a/pkgs/applications/kde/kmix.nix b/pkgs/applications/kde/kmix.nix
+index 6ab653cfce06..483983571ddb 100644
+--- a/pkgs/applications/kde/kmix.nix
++++ b/pkgs/applications/kde/kmix.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kglobalaccel, kxmlgui, kcoreaddons, kdelibs4support,
+   plasma-framework, libpulseaudio, alsaLib, libcanberra_kde
+@@ -7,7 +7,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kmix";
+       meta = {
+         license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+diff --git a/pkgs/applications/kde/kolourpaint.nix b/pkgs/applications/kde/kolourpaint.nix
+index 75d5b6fca659..bdfeb233af3f 100644
+--- a/pkgs/applications/kde/kolourpaint.nix
++++ b/pkgs/applications/kde/kolourpaint.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, kdeApp
++, mkDerivation
+ , kdeWrapper
+ , extra-cmake-modules
+ , kdoctools
+@@ -9,7 +9,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kolourpaint";
+       nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+       propagatedBuildInputs = [
+@@ -25,4 +25,4 @@ let
+ in kdeWrapper {
+   inherit unwrapped;
+   targets = ["bin/kolourpaint"];
+-}
+\ No newline at end of file
++}
+diff --git a/pkgs/applications/kde/kompare.nix b/pkgs/applications/kde/kompare.nix
+index 660090dc84ae..c14f15707aa2 100644
+--- a/pkgs/applications/kde/kompare.nix
++++ b/pkgs/applications/kde/kompare.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kparts, ktexteditor, kwidgetsaddons, libkomparediff2
+ }:
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "kompare";
+       meta = { license = with lib.licenses; [ gpl2 ]; };
+       nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/applications/kde/konsole.nix b/pkgs/applications/kde/konsole.nix
+index 15b6373bdb02..4eb45c74480e 100644
+--- a/pkgs/applications/kde/konsole.nix
++++ b/pkgs/applications/kde/konsole.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kguiaddons,
+   ki18n, kiconthemes, kinit, kdelibs4support, kio, knotifications,
+@@ -9,7 +9,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "konsole";
+       meta = {
+         license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+diff --git a/pkgs/applications/kde/krfb.nix b/pkgs/applications/kde/krfb.nix
+index ef5530be6fa6..3ad7b436dbc8 100644
+--- a/pkgs/applications/kde/krfb.nix
++++ b/pkgs/applications/kde/krfb.nix
+@@ -1,12 +1,12 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kdelibs4support, kdnssd, libvncserver, libXtst
+ }:
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "krfb";
+       meta = {
+         license = with lib.licenses; [ gpl2 fdl12 ];
+diff --git a/pkgs/applications/kde/kwalletmanager.nix b/pkgs/applications/kde/kwalletmanager.nix
+index afa870d90a54..efdcac650bbd 100644
+--- a/pkgs/applications/kde/kwalletmanager.nix
++++ b/pkgs/applications/kde/kwalletmanager.nix
+@@ -1,5 +1,5 @@
+ { lib
+-, kdeApp
++, mkDerivation
+ , kdeWrapper
+ , extra-cmake-modules
+ , kdoctools
+@@ -13,7 +13,7 @@
+ }:
+ 
+ let
+-  unwrapped = kdeApp {
++  unwrapped = mkDerivation {
+     name = "kwalletmanager";
+     meta = {
+       license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/libkcddb.nix b/pkgs/applications/kde/libkcddb.nix
+index 3d05714e8248..edd9732d051b 100644
+--- a/pkgs/applications/kde/libkcddb.nix
++++ b/pkgs/applications/kde/libkcddb.nix
+@@ -1,8 +1,8 @@
+-{ kdeApp, lib, extra-cmake-modules, qtbase, kdoctools
++{ mkDerivation, lib, extra-cmake-modules, qtbase, kdoctools
+ , kcodecs, ki18n, kio, kwidgetsaddons
+ , libmusicbrainz5 }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "libkcddb";
+   meta = with lib; {
+     license = with licenses; [ gpl2 lgpl21 bsd3 ];
+@@ -14,5 +14,4 @@ kdeApp {
+     kcodecs ki18n kio kwidgetsaddons
+     libmusicbrainz5
+   ];
+-  enableParallelBuilding = true;
+ }
+diff --git a/pkgs/applications/kde/libkdcraw.nix b/pkgs/applications/kde/libkdcraw.nix
+index 179e9f414dc3..383bd3b67037 100644
+--- a/pkgs/applications/kde/libkdcraw.nix
++++ b/pkgs/applications/kde/libkdcraw.nix
+@@ -1,6 +1,6 @@
+-{ kdeApp, lib, extra-cmake-modules, libraw, qtbase }:
++{ mkDerivation, lib, extra-cmake-modules, libraw, qtbase }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "libkdcraw";
+   meta = {
+     license = with lib.licenses; [ gpl2 lgpl21 bsd3 ];
+diff --git a/pkgs/applications/kde/libkexiv2.nix b/pkgs/applications/kde/libkexiv2.nix
+index 0991c5df5ab4..816d4168967c 100644
+--- a/pkgs/applications/kde/libkexiv2.nix
++++ b/pkgs/applications/kde/libkexiv2.nix
+@@ -1,6 +1,6 @@
+-{ kdeApp, lib, exiv2, extra-cmake-modules, qtbase }:
++{ mkDerivation, lib, exiv2, extra-cmake-modules, qtbase }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "libkexiv2";
+   meta = {
+     license = with lib.licenses; [ gpl2 lgpl21 bsd3 ];
+diff --git a/pkgs/applications/kde/libkipi.nix b/pkgs/applications/kde/libkipi.nix
+index 32eeb171ff89..3a28d8c2e8c3 100644
+--- a/pkgs/applications/kde/libkipi.nix
++++ b/pkgs/applications/kde/libkipi.nix
+@@ -1,6 +1,6 @@
+-{ kdeApp, lib, extra-cmake-modules, kconfig, ki18n, kservice, kxmlgui }:
++{ mkDerivation, lib, extra-cmake-modules, kconfig, ki18n, kservice, kxmlgui }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "libkipi";
+   meta = {
+     license = with lib.licenses; [ gpl2 lgpl21 bsd3 ];
+diff --git a/pkgs/applications/kde/libkomparediff2.nix b/pkgs/applications/kde/libkomparediff2.nix
+index aacc89a0efe3..52aa2b10e241 100644
+--- a/pkgs/applications/kde/libkomparediff2.nix
++++ b/pkgs/applications/kde/libkomparediff2.nix
+@@ -1,6 +1,6 @@
+-{ kdeApp, lib, extra-cmake-modules, ki18n, kxmlgui, kcodecs, kio }:
++{ mkDerivation, lib, extra-cmake-modules, ki18n, kxmlgui, kcodecs, kio }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "libkomparediff2";
+   nativeBuildInputs = [ extra-cmake-modules ];
+   propagatedBuildInputs = [ kcodecs ki18n kxmlgui kio ];
+diff --git a/pkgs/applications/kde/marble.nix b/pkgs/applications/kde/marble.nix
+index 5322c66b01d1..eb059a1b3982 100644
+--- a/pkgs/applications/kde/marble.nix
++++ b/pkgs/applications/kde/marble.nix
+@@ -1,4 +1,4 @@
+-{ kdeApp, lib, kdeWrapper
++{ mkDerivation, lib, kdeWrapper
+ , extra-cmake-modules, kdoctools
+ , qtscript, qtsvg, qtquickcontrols, qtwebkit
+ , krunner, shared_mime_info, kparts, knewstuff
+@@ -7,7 +7,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "marble";
+       meta.license = with lib.licenses; [ lgpl21 gpl3 ];
+ 
+diff --git a/pkgs/applications/kde/okteta.nix b/pkgs/applications/kde/okteta.nix
+index 59520e285327..7fb4ffb7693a 100644
+--- a/pkgs/applications/kde/okteta.nix
++++ b/pkgs/applications/kde/okteta.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kconfig, kinit,
+   kcmutils, kconfigwidgets, knewstuff, kparts, qca-qt5
+@@ -7,7 +7,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "okteta";
+       meta = {
+         license = with lib.licenses; [ gpl2 ];
+diff --git a/pkgs/applications/kde/okular.nix b/pkgs/applications/kde/okular.nix
+index f5b3e38ca7c7..3bed7454f42f 100644
+--- a/pkgs/applications/kde/okular.nix
++++ b/pkgs/applications/kde/okular.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   djvulibre, ebook_tools, kactivities, karchive, kbookmarks, kcompletion,
+   kconfig, kconfigwidgets, kcoreaddons, kdbusaddons, kdegraphics-mobipocket,
+@@ -8,7 +8,7 @@
+ }:
+ 
+ let
+-  unwrapped = kdeApp {
++  unwrapped = mkDerivation {
+     name = "okular";
+     nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+     propagatedBuildInputs = [
+diff --git a/pkgs/applications/kde/print-manager.nix b/pkgs/applications/kde/print-manager.nix
+index 0a3d311eb27a..a2589f46bbae 100644
+--- a/pkgs/applications/kde/print-manager.nix
++++ b/pkgs/applications/kde/print-manager.nix
+@@ -1,11 +1,11 @@
+ {
+-  kdeApp, lib, extra-cmake-modules,
++  mkDerivation, lib, extra-cmake-modules,
+   cups, kconfig, kconfigwidgets, kdbusaddons, kiconthemes, ki18n, kcmutils, kio,
+   knotifications, kwidgetsaddons, kwindowsystem, kitemviews, plasma-framework,
+   qtdeclarative
+ }:
+ 
+-kdeApp {
++mkDerivation {
+   name = "print-manager";
+   meta = {
+     license = [ lib.licenses.gpl2 ];
+diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
+index 30abfc23e834..a0c5ef58c9bd 100644
+--- a/pkgs/applications/kde/spectacle.nix
++++ b/pkgs/applications/kde/spectacle.nix
+@@ -1,5 +1,5 @@
+ {
+-  kdeApp, lib, kdeWrapper,
++  mkDerivation, lib, kdeWrapper,
+   extra-cmake-modules, kdoctools,
+   kconfig, kcoreaddons, kdbusaddons, kdeclarative, ki18n, kio, kipi-plugins,
+   knotifications, kscreen, kwidgetsaddons, kwindowsystem, kxmlgui, libkipi,
+@@ -8,7 +8,7 @@
+ 
+ let
+   unwrapped =
+-    kdeApp {
++    mkDerivation {
+       name = "spectacle";
+       meta = with lib; { maintainers = with maintainers; [ ttuegel ]; };
+       nativeBuildInputs = [ extra-cmake-modules kdoctools ];
