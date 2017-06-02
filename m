@@ -1,25 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenVPN: custom start command
-Date: Thu, 01 Jun 2017 22:10:55 +0000
-Message-ID: <26255.c305635042@nixpkgs.nixlore.dev>
-In-Reply-To: <26255@nixpkgs.nixlore.dev>
-References: <26255@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive: build broken
+Date: Fri, 02 Jun 2017 06:17:26 +0000
+Message-ID: <26160.c305699662@nixpkgs.nixlore.dev>
+In-Reply-To: <26160@nixpkgs.nixlore.dev>
+References: <26160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26255#issuecomment-305635042
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26160#issuecomment-305699662
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You are right: `configFile` is local variable of the openvpn module and I missed that.
-What you could do instead is to just use your own template (most straight forward way).
-The updated example would then look like this:
+You need to modify the CMakeLists.txt:
+`find_package(Qt5 REQUIRED COMPONENTS Core DBus Widgets Script Svg Quick )` to
+`find_package(Qt5 REQUIRED COMPONENTS Core DBus Widgets Script Svg Quick Concurrent)`
 
-```nix
-{
-systemd.services.openvpn-foo.serviceConfig.ExecStart = "${pkgs.iproute}/bin/ip netns exec vpn ${pkgs.openvpn}/bin/openvpn --config ${pkgs.writeText "openvpn-config" ''
-  # here your openvpn config goes to
-''}";
-}
-```
+We should send a patch upstream. This must be a required change since QT5.8.
