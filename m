@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.pywinrm: 0.1.1 -> 0.2.2
-Date: Fri, 02 Jun 2017 07:17:23 +0000
-Message-ID: <26161.merged.1496387843@nixpkgs.nixlore.dev>
-In-Reply-To: <26161@nixpkgs.nixlore.dev>
-References: <26161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] New coq head
+Date: Fri, 02 Jun 2017 07:49:49 +0000
+Message-ID: <26180.c305715893@nixpkgs.nixlore.dev>
+In-Reply-To: <26180@nixpkgs.nixlore.dev>
+References: <26180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26161
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26180#issuecomment-305715893
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c443fcfdec777300105db6c43eee3180dba80067.
+I think the *name* of the `coq_HEAD` package should be different (the [manual](http://nixos.org/nixpkgs/manual/#sec-package-naming) and current practice suggest `coq-git` or `coq-unstable`). Otherwise, update commands like `nix-env -u` will propose to install `coq_HEAD` instead of `coq`.
