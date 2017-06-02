@@ -1,108 +1,98 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/45] akonadi: do not store path to mysqld in configuration
-Date: Fri, 02 Jun 2017 23:00:20 +0000
-Message-ID: <26336.patch.be9a4fe6ca39@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/45] akonadi: do not store path to pg_ctl in configuration
+Date: Fri, 02 Jun 2017 23:00:21 +0000
+Message-ID: <26336.patch.fceb3794a209@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/be9a4fe6ca399364e732e14a69075bc3a23047d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/fceb3794a209437d9c557f0e69a80ad97631a18b
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kde/akonadi/akonadi-paths.patch           | 50 +++++++++++++++----
- 1 file changed, 41 insertions(+), 9 deletions(-)
+ .../kde/akonadi/akonadi-paths.patch           | 62 +++++++++++++++++--
+ 1 file changed, 58 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/kde/akonadi/akonadi-paths.patch b/pkgs/applications/kde/akonadi/akonadi-paths.patch
-index 690664791f48..782b6cede9a1 100644
+index 782b6cede9a1..f1ae1f23cc95 100644
 --- a/pkgs/applications/kde/akonadi/akonadi-paths.patch
 +++ b/pkgs/applications/kde/akonadi/akonadi-paths.patch
-@@ -2,10 +2,23 @@ Index: akonadi-17.04.0/src/server/storage/dbconfigmysql.cpp
+@@ -92,17 +92,71 @@ Index: akonadi-17.04.0/src/server/storage/dbconfigpostgresql.cpp
  ===================================================================
- --- akonadi-17.04.0.orig/src/server/storage/dbconfigmysql.cpp
- +++ akonadi-17.04.0/src/server/storage/dbconfigmysql.cpp
--@@ -76,20 +76,11 @@ bool DbConfigMysql::init(QSettings &sett
--         defaultServerPath = QStringLiteral(MYSQLD_EXECUTABLE);
--     }
-+@@ -63,7 +63,6 @@ bool DbConfigMysql::init(QSettings &sett
+ --- akonadi-17.04.0.orig/src/server/storage/dbconfigpostgresql.cpp
+ +++ akonadi-17.04.0/src/server/storage/dbconfigpostgresql.cpp
+-@@ -97,8 +97,8 @@ bool DbConfigPostgresql::init(QSettings
+-         }
+-         postgresSearchPath.append(postgresVersionedSearchPaths);
++@@ -58,7 +58,6 @@ bool DbConfigPostgresql::init(QSettings
 +     // determine default settings depending on the driver
 +     QString defaultHostName;
 +     QString defaultOptions;
 +-    QString defaultServerPath;
-+     QString defaultCleanShutdownCommand;
++     QString defaultInitDbPath;
++     QString defaultPgData;
+  
++@@ -70,35 +69,7 @@ bool DbConfigPostgresql::init(QSettings
 + 
-+ #ifndef Q_OS_WIN
-+@@ -71,25 +70,8 @@ bool DbConfigMysql::init(QSettings &sett
-  #endif
-+ 
-+     const bool defaultInternalServer = true;
-+-#ifdef MYSQLD_EXECUTABLE
-+-    if (QFile::exists(QStringLiteral(MYSQLD_EXECUTABLE))) {
-+-        defaultServerPath = QStringLiteral(MYSQLD_EXECUTABLE);
-+-    }
++     mInternalServer = settings.value(QStringLiteral("QPSQL/StartServer"), defaultInternalServer).toBool();
++     if (mInternalServer) {
++-        QStringList postgresSearchPath;
++-
++-#ifdef POSTGRES_PATH
++-        const QString dir(QStringLiteral(POSTGRES_PATH));
++-        if (QDir(dir).exists()) {
++-            postgresSearchPath << QStringLiteral(POSTGRES_PATH);
++-        }
 +-#endif
- -    const QStringList mysqldSearchPath = QStringList()
- -                                         << QStringLiteral("/usr/bin")
- -                                         << QStringLiteral("/usr/sbin")
-@@ -15,17 +28,16 @@ Index: akonadi-17.04.0/src/server/storage/dbconfigmysql.cpp
- -                                         << QStringLiteral("/opt/mysql/libexec")
- -                                         << QStringLiteral("/opt/local/lib/mysql5/bin")
- -                                         << QStringLiteral("/opt/mysql/sbin");
--     if (defaultServerPath.isEmpty()) {
-+-    if (defaultServerPath.isEmpty()) {
- -        defaultServerPath = XdgBaseDirs::findExecutableFile(QStringLiteral("mysqld"), mysqldSearchPath);
--+        defaultServerPath = QStringLiteral(NIXPKGS_MYSQL_MYSQLD);
--     }
-+-    }
-  
- -    const QString mysqladminPath = XdgBaseDirs::findExecutableFile(QStringLiteral("mysqladmin"), mysqldSearchPath);
- +    const QString mysqladminPath = QStringLiteral(NIXPKGS_MYSQL_MYSQLADMIN);
-      if (!mysqladminPath.isEmpty()) {
-  #ifndef Q_OS_WIN
-          defaultCleanShutdownCommand = QStringLiteral("%1 --defaults-file=%2/mysql.conf --socket=%3/mysql.socket shutdown")
--@@ -99,10 +90,10 @@ bool DbConfigMysql::init(QSettings &sett
-+@@ -99,10 +81,10 @@ bool DbConfigMysql::init(QSettings &sett
-  #endif
++-        postgresSearchPath << QStringLiteral("/usr/sbin")
++-                           << QStringLiteral("/usr/local/sbin");
++-        // Locale all versions in /usr/lib/postgresql (i.e. /usr/lib/postgresql/X.Y) in reversed
++-        // sorted order, so we search from the newest one to the oldest.
++-        QStringList postgresVersionedSearchPaths;
++-        QDir versionedDir(QStringLiteral("/usr/lib/postgresql"));
++-        if (versionedDir.exists()) {
++-            const auto versionedDirs = versionedDir.entryInfoList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name | QDir::Reversed);
++-            for (const auto &path : versionedDirs) {
++-                // Don't break once PostgreSQL 10 is released, but something more future-proof will be needed
++-                if (path.fileName().startsWith(QLatin1String("10."))) {
++-                    postgresVersionedSearchPaths.prepend(path.absoluteFilePath() + QStringLiteral("/bin"));
++-                } else {
++-                    postgresVersionedSearchPaths.append(path.absoluteFilePath() + QStringLiteral("/bin"));
++-                }
++-            }
++-        }
++-        postgresSearchPath.append(postgresVersionedSearchPaths);
++-
+ -        defaultServerPath = XdgBaseDirs::findExecutableFile(QStringLiteral("pg_ctl"), postgresSearchPath);
+ -        defaultInitDbPath = XdgBaseDirs::findExecutableFile(QStringLiteral("initdb"), postgresSearchPath);
+-+        defaultServerPath = QStringLiteral(NIXPKGS_POSTGRES_PG_CTL);
+ +        defaultInitDbPath = QStringLiteral(NIXPKGS_POSTGRES_INITDB);
+          defaultHostName = Utils::preferredSocketDirectory(StandardDirs::saveDir("data", QStringLiteral("db_misc")));
+          defaultPgData = StandardDirs::saveDir("data", QStringLiteral("db_data"));
       }
-  
-@@ -38,7 +50,7 @@ Index: akonadi-17.04.0/src/server/storage/dbconfigmysql.cpp
-      qCDebug(AKONADISERVER_LOG) << "Found mysqlcheck: " << mMysqlCheckPath;
-  
-      mInternalServer = settings.value(QStringLiteral("QMYSQL/StartServer"), defaultInternalServer).toBool();
--@@ -119,7 +110,7 @@ bool DbConfigMysql::init(QSettings &sett
-+@@ -119,7 +101,7 @@ bool DbConfigMysql::init(QSettings &sett
-      mUserName = settings.value(QStringLiteral("User")).toString();
-      mPassword = settings.value(QStringLiteral("Password")).toString();
-      mConnectionOptions = settings.value(QStringLiteral("Options"), defaultOptions).toString();
-@@ -47,7 +59,27 @@ Index: akonadi-17.04.0/src/server/storage/dbconfigmysql.cpp
-      mCleanServerShutdownCommand = settings.value(QStringLiteral("CleanServerShutdownCommand"), defaultCleanShutdownCommand).toString();
-      settings.endGroup();
-  
--@@ -196,7 +187,7 @@ bool DbConfigMysql::startInternalServer(
-+@@ -129,9 +111,6 @@ bool DbConfigMysql::init(QSettings &sett
-+         // intentionally not namespaced as we are the only one in this db instance when using internal mode
-+         mDatabaseName = QStringLiteral("akonadi");
++@@ -118,10 +89,7 @@ bool DbConfigPostgresql::init(QSettings
++     mUserName = settings.value(QStringLiteral("User")).toString();
++     mPassword = settings.value(QStringLiteral("Password")).toString();
++     mConnectionOptions = settings.value(QStringLiteral("Options"), defaultOptions).toString();
++-    mServerPath = settings.value(QStringLiteral("ServerPath"), defaultServerPath).toString();
++-    if (mInternalServer && mServerPath.isEmpty()) {
++-        mServerPath = defaultServerPath;
++-    }
+++    mServerPath = QStringLiteral(NIXPKGS_POSTGRES_PG_CTL);
++     qCDebug(AKONADISERVER_LOG) << "Found pg_ctl:" << mServerPath;
++     mInitDbPath = settings.value(QStringLiteral("InitDbPath"), defaultInitDbPath).toString();
++     if (mInternalServer && mInitDbPath.isEmpty()) {
++@@ -142,7 +110,6 @@ bool DbConfigPostgresql::init(QSettings
++         settings.setValue(QStringLiteral("Port"), mHostPort);
 +     }
-+-    if (mInternalServer && (mMysqldPath.isEmpty() || !QFile::exists(mMysqldPath))) {
-+-        mMysqldPath = defaultServerPath;
-+-    }
-+ 
-+     qCDebug(AKONADISERVER_LOG) << "Using mysqld:" << mMysqldPath;
-+ 
-+@@ -140,9 +119,6 @@ bool DbConfigMysql::init(QSettings &sett
-+     settings.setValue(QStringLiteral("Name"), mDatabaseName);
-+     settings.setValue(QStringLiteral("Host"), mHostName);
 +     settings.setValue(QStringLiteral("Options"), mConnectionOptions);
-+-    if (!mMysqldPath.isEmpty()) {
-+-        settings.setValue(QStringLiteral("ServerPath"), mMysqldPath);
-+-    }
++-    settings.setValue(QStringLiteral("ServerPath"), mServerPath);
++     settings.setValue(QStringLiteral("InitDbPath"), mInitDbPath);
 +     settings.setValue(QStringLiteral("StartServer"), mInternalServer);
 +     settings.endGroup();
-+     settings.sync();
-+@@ -196,7 +172,7 @@ bool DbConfigMysql::startInternalServer(
-  #endif
-  
-      // generate config file
+ Index: akonadi-17.04.0/src/akonadicontrol/agentprocessinstance.cpp
+ ===================================================================
+ --- akonadi-17.04.0.orig/src/akonadicontrol/agentprocessinstance.cpp
