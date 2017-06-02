@@ -1,47 +1,48 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/45] kcmutils: fix kcm plugin path
-Date: Fri, 02 Jun 2017 23:00:27 +0000
-Message-ID: <26336.patch.86dac81a706f@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/45] plasma-desktop: pass path to hwclock through preprocessor macro
+Date: Fri, 02 Jun 2017 23:00:28 +0000
+Message-ID: <26336.patch.a4be1a68f8d4@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/86dac81a706fa7015522eb6b3da8f951200f4b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/a4be1a68f8d45d87e9dec36dc81070ed1f2b722e
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kcmutils/kcmutils-fix-plugin-path.patch         | 13 +++++++++++++
- .../libraries/kde-frameworks/kcmutils/series        |  1 +
- 2 files changed, 14 insertions(+)
- create mode 100644 pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch
+ pkgs/desktops/plasma-5/plasma-desktop/default.nix        | 5 ++++-
+ pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch | 2 +-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch b/pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch
-new file mode 100644
-index 000000000000..e82ce7d592c8
---- /dev/null
-+++ b/pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch
-@@ -0,0 +1,13 @@
-+Index: kcmutils-5.33.0/src/kcmoduleloader.cpp
-+===================================================================
-+--- kcmutils-5.33.0.orig/src/kcmoduleloader.cpp
-++++ kcmutils-5.33.0/src/kcmoduleloader.cpp
-+@@ -93,7 +93,7 @@ KCModule *KCModuleLoader::loadModule(con
-+         if (module) {
-+             return module;
-+         } else {
-+-            KPluginLoader loader(KPluginLoader::findPlugin(QLatin1String("kcms/") + mod.service()->library()));
-++            KPluginLoader loader(KPluginLoader::findPlugin(mod.service()->library()));
-+             KPluginFactory* factory = loader.factory();
-+             if (!factory) {
-+                 qWarning() << "Error loading KCM plugin" << mod.service()->library() << loader.errorString();
-diff --git a/pkgs/development/libraries/kde-frameworks/kcmutils/series b/pkgs/development/libraries/kde-frameworks/kcmutils/series
-index f2c22554a455..6fbc4ca65635 100644
---- a/pkgs/development/libraries/kde-frameworks/kcmutils/series
-+++ b/pkgs/development/libraries/kde-frameworks/kcmutils/series
-@@ -1,2 +1,3 @@
- kcmutils-follow-symlinks.patch
- kcmutils-debug-module-loader.patch
-+kcmutils-fix-plugin-path.patch
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+index a1ccaea6ea31..377bc4cdd142 100644
+--- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
++++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
+@@ -32,7 +32,10 @@ mkDerivation rec {
+ 
+     sed '1i#include <cmath>' -i kcms/touchpad/src/backends/x11/synapticstouchpad.cpp
+   '';
+-  NIX_CFLAGS_COMPILE = [ "-I${xorgserver.dev}/include/xorg" ];
++  NIX_CFLAGS_COMPILE = [
++    "-I${lib.getDev xorgserver}/include/xorg"
++    ''-DNIXPKGS_HWCLOCK="${lib.getBin utillinux}/sbin/hwclock"''
++  ];
+   cmakeFlags = [
+     "-DEvdev_INCLUDE_DIRS=${xf86inputevdev.dev}/include/xorg"
+     "-DSynaptics_INCLUDE_DIRS=${xf86inputsynaptics.dev}/include/xorg"
+diff --git a/pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch b/pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch
+index 5623de84668f..a46212af10fb 100644
+--- a/pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch
++++ b/pkgs/desktops/plasma-5/plasma-desktop/hwclock-path.patch
+@@ -18,7 +18,7 @@ Index: plasma-desktop-5.8.5/kcms/dateandtime/helper.cpp
+  void ClockHelper::toHwclock()
+  {
+ -    QString hwclock = KStandardDirs::findExe(QStringLiteral("hwclock"), exePath);
+-+    QString hwclock = "@hwclock@";
+++    QString hwclock = QLatin1String(NIXPKGS_HWCLOCK);
+      if (!hwclock.isEmpty()) {
+          KProcess::execute(hwclock, QStringList() << QStringLiteral("--systohc"));
+      }
