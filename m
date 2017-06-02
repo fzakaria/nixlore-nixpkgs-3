@@ -1,98 +1,280 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/45] nixpkgs: remark about running Qt applications
-Date: Fri, 02 Jun 2017 23:00:40 +0000
-Message-ID: <26336.patch.ce28d8947d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/45] qt58: determine plugin and import paths from PATH
+Date: Fri, 02 Jun 2017 23:00:41 +0000
+Message-ID: <26336.patch.dab7700f6ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/ce28d8947d3e698f48cbbf4c3291c9427124886e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/dab7700f6ce9266e02a630eea0c4440470ba58e5
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Plugin and QML import paths were previously determined by NIX_PROFILES. Using
+PATH instead allows Qt applications to work under nix-shell without further
+modification.
 ---
- doc/languages-frameworks/qt.xml | 66 +++++++++++++++++++++++----------
- 1 file changed, 46 insertions(+), 20 deletions(-)
+ .../services/x11/display-managers/sddm.nix    |  6 ++-
+ .../sddm/sddm-nix-profiles.patch              | 24 -----------
+ .../applications/display-managers/sddm/series |  3 +-
+ .../libraries/qt-5/5.8/qtbase/default.nix     |  1 -
+ .../qt-5/5.8/qtbase/library-paths.patch       | 20 +++++++++
+ .../qtbase/nix-profiles-library-paths.patch   | 20 ---------
+ .../5.8/qtbase/qpa-platform-plugin-path.patch | 43 -------------------
+ .../libraries/qt-5/5.8/qtbase/series          |  3 +-
+ .../qt-5/5.8/qtdeclarative/import-paths.patch | 20 +++++++++
+ .../nix-profiles-import-paths.patch           | 20 ---------
+ .../libraries/qt-5/5.8/qtdeclarative/series   |  2 +-
+ 11 files changed, 47 insertions(+), 115 deletions(-)
+ delete mode 100644 pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch
+ create mode 100644 pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch
+ delete mode 100644 pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch
 
-diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-index 4193fc5f16e8..1dbbb5341ba3 100644
---- a/doc/languages-frameworks/qt.xml
-+++ b/doc/languages-frameworks/qt.xml
-@@ -2,29 +2,55 @@
-          xmlns:xlink="http://www.w3.org/1999/xlink"
-          xml:id="sec-language-qt">
+diff --git a/nixos/modules/services/x11/display-managers/sddm.nix b/nixos/modules/services/x11/display-managers/sddm.nix
+index bf516235eb25..e6cc02e4d491 100644
+--- a/nixos/modules/services/x11/display-managers/sddm.nix
++++ b/nixos/modules/services/x11/display-managers/sddm.nix
+@@ -197,8 +197,10 @@ in
+       logsXsession = true;
  
--<title>Qt and KDE</title>
--
--<para>Qt is a comprehensive desktop and mobile application development toolkit for C++. Legacy support is available for Qt 3 and Qt 4, but all current development uses Qt 5. The Qt 5 packages in Nixpkgs are updated frequently to take advantage of new features, but older versions are typically retained to support packages that may not be compatible with the latest version. When packaging applications and libraries for Nixpkgs, it is important to ensure that compatible versions of Qt 5 are used throughout; this consideration motivates the tools described below.</para>
--
--<section xml:id="ssec-qt-libraries"><title>Libraries</title>
--
--<para>Libraries that depend on Qt 5 should be built with each available version to avoid linking a dependent package against incompatible versions of Qt 5. (Although Qt 5 maintains backward ABI compatibility, linking against multiple versions at once is generally not possible; at best it will lead to runtime faults.) Packages that provide libraries should be added to the top-level function <varname>mkLibsForQt5</varname>, which is used to build a set of libraries for every Qt 5 version. The <varname>callPackage</varname> provided in this scope will ensure that only one Qt version will be used throughout the dependency tree. Dependencies should be imported unqualified, i.e. <literal>qtbase</literal> not <literal>qt5.qtbase</literal>, so that <varname>callPackage</varname> can do its work. <emphasis>Do not</emphasis> import a package set such as <literal>qt5</literal> or <literal>libsForQt5</literal> into your package; although it may work fine in the moment, it could well break at the next Qt update.</para>
--
--<para>If a library does not support a particular version of Qt 5, it is best to mark it as broken by setting its <literal>meta.broken</literal> attribute. A package may be marked broken for certain versions by testing the <literal>qtbase.version</literal> attribute, which will always give the current Qt 5 version.</para>
--
--</section>
--
--<section xml:id="ssec-qt-applications"><title>Applications</title>
--
--<para>Applications generally do not need to be built with every Qt version because they do not provide any libraries for dependent packages to link against. The primary consideration is merely ensuring that the application itself and its dependencies are linked against only one version of Qt. To call your application expression, use <literal>libsForQt5.callPackage</literal> instead of <literal>callPackage</literal>. Dependencies should be imported unqualified, i.e. <literal>qtbase</literal> not <literal>qt5.qtbase</literal>. <emphasis>Do not</emphasis> import a package set such as <literal>qt5</literal> or <literal>libsForQt5</literal> into your package; although it may work fine in the moment, it could well break at the next Qt update.</para>
--
--<para>It is generally best to build an application package against the <varname>libsForQt5</varname> library set. In case a package does not build with the latest Qt version, it is possible to pick a set pinned to a particular version, e.g. <varname>libsForQt55</varname> for Qt 5.5, if that is the latest version the package supports.</para>
-+<title>Qt</title>
+       environment = {
+-        # Take themes system environment
+-        NIX_PROFILES = "/run/current-system/sw";
++        # Load themes from system environment
++        QT_PLUGIN_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtPluginPrefix;
++        QML2_IMPORT_PATH = "/run/current-system/sw/" + pkgs.qt5.qtbase.qtQmlPrefix;
 +
-+<para>
-+Qt is a comprehensive desktop and mobile application development toolkit for C++.
-+Legacy support is available for Qt 3 and Qt 4, but all current development uses Qt 5.
-+The Qt 5 packages in Nixpkgs are updated frequently to take advantage of new features,
-+but older versions are typically retained until their support window ends.
-+The most important consideration in packaging Qt-based software is ensuring that each package and all its dependencies use the same version of Qt 5;
-+this consideration motivates most of the tools described below.
-+</para>
-+
-+<section xml:id="ssec-qt-libraries"><title>Packaging Libraries for Nixpkgs</title>
-+
-+<para>
-+Whenever possible, libraries that use Qt 5 should be built with each available version.
-+Packages providing libraries should be added to the top-level function <varname>mkLibsForQt5</varname>,
-+which is used to build a set of libraries for every Qt 5 version.
-+A special <varname>callPackage</varname> function is used in this scope to ensure that the entire dependency tree uses the same Qt 5 version.
-+Import dependencies unqualified, i.e., <literal>qtbase</literal> not <literal>qt5.qtbase</literal>.
-+<emphasis>Do not</emphasis> import a package set such as <literal>qt5</literal> or <literal>libsForQt5</literal>.
-+</para>
-+
-+<para>
-+If a library does not support a particular version of Qt 5, it is best to mark it as broken by setting its <literal>meta.broken</literal> attribute.
-+A package may be marked broken for certain versions by testing the <literal>qtbase.version</literal> attribute, which will always give the current Qt 5 version.
-+</para>
+         XDG_DATA_DIRS = "/run/current-system/sw/share";
+       };
  
- </section>
+diff --git a/pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch b/pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch
+deleted file mode 100644
+index 1783164af46d..000000000000
+--- a/pkgs/applications/display-managers/sddm/sddm-nix-profiles.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-Index: sddm-0.14.0/src/daemon/Greeter.cpp
+-===================================================================
+---- sddm-0.14.0.orig/src/daemon/Greeter.cpp
+-+++ sddm-0.14.0/src/daemon/Greeter.cpp
+-@@ -157,18 +157,7 @@ namespace SDDM {
+-                 << args;
+- 
+-             // greeter environment
+--            QProcessEnvironment env;
+--            QProcessEnvironment sysenv = QProcessEnvironment::systemEnvironment();
+--
+--            insertEnvironmentList({QStringLiteral("LANG"), QStringLiteral("LANGUAGE"),
+--                                   QStringLiteral("LC_CTYPE"), QStringLiteral("LC_NUMERIC"), QStringLiteral("LC_TIME"), QStringLiteral("LC_COLLATE"),
+--                                   QStringLiteral("LC_MONETARY"), QStringLiteral("LC_MESSAGES"), QStringLiteral("LC_PAPER"), QStringLiteral("LC_NAME"),
+--                                   QStringLiteral("LC_ADDRESS"), QStringLiteral("LC_TELEPHONE"), QStringLiteral("LC_MEASUREMENT"), QStringLiteral("LC_IDENTIFICATION"),
+--                                   QStringLiteral("LD_LIBRARY_PATH"),
+--                                   QStringLiteral("QML2_IMPORT_PATH"),
+--                                   QStringLiteral("QT_PLUGIN_PATH"),
+--                                   QStringLiteral("XDG_DATA_DIRS")
+--            }, sysenv, env);
+-+            QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+- 
+-             env.insert(QStringLiteral("PATH"), mainConfig.Users.DefaultPath.get());
+-             env.insert(QStringLiteral("DISPLAY"), m_display->name());
+diff --git a/pkgs/applications/display-managers/sddm/series b/pkgs/applications/display-managers/sddm/series
+index 703fb6a3fe14..cb6ea65fedb1 100644
+--- a/pkgs/applications/display-managers/sddm/series
++++ b/pkgs/applications/display-managers/sddm/series
+@@ -1,2 +1 @@
+-sddm-ignore-config-mtime.patch
+-sddm-nix-profiles.patch
++sddm-ignore-config-mtime.patch
+\ No newline at end of file
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
+index 3048baeb3273..93be661b7dab 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
++++ b/pkgs/development/libraries/qt-5/5.8/qtbase/default.nix
+@@ -132,7 +132,6 @@ stdenv.mkDerivation {
+         -docdir $out/$qtDocPrefix"
  
--<section xml:id="ssec-qt-kde"><title>KDE</title>
--
--<para>The KDE Frameworks are a set of libraries for Qt 5 which form the basis of the Plasma desktop environment and the KDE Applications suite. Packaging a Frameworks-based package does not require any steps beyond those described above for general Qt-based packages.</para>
-+<section xml:id="ssec-qt-applications"><title>Packaging Applications for Nixpkgs</title>
-+
-+<para>
-+Call your application expression using <literal>libsForQt5.callPackage</literal> instead of <literal>callPackage</literal>.
-+Import dependencies unqualified, i.e., <literal>qtbase</literal> not <literal>qt5.qtbase</literal>.
-+<emphasis>Do not</emphasis> import a package set such as <literal>qt5</literal> or <literal>libsForQt5</literal>.
-+</para>
-+
-+<para>
-+Qt 5 maintains strict backward compatibility, so it is generally best to build an application package against the latest version using the <varname>libsForQt5</varname> library set.
-+In case a package does not build with the latest Qt version, it is possible to pick a set pinned to a particular version, e.g. <varname>libsForQt55</varname> for Qt 5.5, if that is the latest version the package supports.
-+If a package must be pinned to an older Qt version, be sure to file a bug upstream;
-+because Qt is strictly backwards-compatible, any incompatibility is by definition a bug in the application.
-+</para>
-+
-+<para>
-+When testing applications in Nixpkgs, it is a common practice to build the package with <literal>nix-build</literal> and run it using the created symbolic link.
-+This will not work with Qt applications, however, because they have many hard runtime requirements that can only be guaranteed if the package is actually installed.
-+To test a Qt application, install it with <literal>nix-env</literal> or run it inside <literal>nix-shell</literal>.
-+</para>
+     NIX_CFLAGS_COMPILE+=" -DNIXPKGS_QT_PLUGIN_PREFIX=\"$qtPluginPrefix\""
+-    NIX_CFLAGS_COMPILE+=" -DNIXPKGS_QPA_PLATFORM_PLUGIN_PATH=\"''${!outputLib}/$qtPluginPrefix/platforms\""
+   '';
  
- </section>
  
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch
+new file mode 100644
+index 000000000000..38eecbe2c646
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.8/qtbase/library-paths.patch
+@@ -0,0 +1,20 @@
++Index: qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
++===================================================================
++--- qtbase-opensource-src-5.8.0.orig/src/corelib/kernel/qcoreapplication.cpp
+++++ qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
++@@ -2476,6 +2476,15 @@ QStringList QCoreApplication::libraryPat
++         QStringList *app_libpaths = new QStringList;
++         coreappdata()->app_libpaths.reset(app_libpaths);
++ 
+++        // Add library paths derived from PATH
+++        const QStringList paths = QFile::decodeName(qgetenv("PATH")).split(':');
+++        const QString plugindir = QStringLiteral("../" NIXPKGS_QT_PLUGIN_PREFIX);
+++        for (const QString &path: paths) {
+++            if (!path.isEmpty()) {
+++                app_libpaths->append(QDir::cleanPath(path + QDir::separator() + plugindir));
+++            }
+++        }
+++
++         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
++         if (!libPathEnv.isEmpty()) {
++             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
+deleted file mode 100644
+index f626e399288a..000000000000
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/nix-profiles-library-paths.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-Index: qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
+-===================================================================
+---- qtbase-opensource-src-5.8.0.orig/src/corelib/kernel/qcoreapplication.cpp
+-+++ qtbase-opensource-src-5.8.0/src/corelib/kernel/qcoreapplication.cpp
+-@@ -2476,6 +2476,15 @@ QStringList QCoreApplication::libraryPat
+-         QStringList *app_libpaths = new QStringList;
+-         coreappdata()->app_libpaths.reset(app_libpaths);
+- 
+-+        // Add library paths derived from NIX_PROFILES.
+-+        const QStringList profiles = QFile::decodeName(qgetenv("NIX_PROFILES")).split(' ');
+-+        const QString plugindir = QStringLiteral(NIXPKGS_QT_PLUGIN_PREFIX);
+-+        for (const QString &profile: profiles) {
+-+            if (!profile.isEmpty()) {
+-+                app_libpaths->append(profile + QDir::separator() + plugindir);
+-+            }
+-+        }
+-+
+-         const QByteArray libPathEnv = qgetenv("QT_PLUGIN_PATH");
+-         if (!libPathEnv.isEmpty()) {
+-             QStringList paths = QFile::decodeName(libPathEnv).split(QDir::listSeparator(), QString::SkipEmptyParts);
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch b/pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch
+deleted file mode 100644
+index 18780db05e77..000000000000
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/qpa-platform-plugin-path.patch
++++ /dev/null
+@@ -1,43 +0,0 @@
+-Index: qtbase-opensource-src-5.8.0/src/gui/kernel/qplatformintegrationfactory.cpp
+-===================================================================
+---- qtbase-opensource-src-5.8.0.orig/src/gui/kernel/qplatformintegrationfactory.cpp
+-+++ qtbase-opensource-src-5.8.0/src/gui/kernel/qplatformintegrationfactory.cpp
+-@@ -62,9 +62,10 @@ QPlatformIntegration *QPlatformIntegrati
+-     // Try loading the plugin from platformPluginPath first:
+-     if (!platformPluginPath.isEmpty()) {
+-         QCoreApplication::addLibraryPath(platformPluginPath);
+--        if (QPlatformIntegration *ret = qLoadPlugin<QPlatformIntegration, QPlatformIntegrationPlugin>(directLoader(), platform, paramList, argc, argv))
+--            return ret;
+-     }
+-+    QCoreApplication::addLibraryPath(QLatin1String(NIXPKGS_QPA_PLATFORM_PLUGIN_PATH));
+-+    if (QPlatformIntegration *ret = qLoadPlugin<QPlatformIntegration, QPlatformIntegrationPlugin>(directLoader(), platform, paramList, argc, argv))
+-+        return ret;
+- #else
+-     Q_UNUSED(platformPluginPath);
+- #endif
+-@@ -84,15 +85,16 @@ QStringList QPlatformIntegrationFactory:
+- #ifndef QT_NO_LIBRARY
+-     if (!platformPluginPath.isEmpty()) {
+-         QCoreApplication::addLibraryPath(platformPluginPath);
+--        list = directLoader()->keyMap().values();
+--        if (!list.isEmpty()) {
+--            const QString postFix = QLatin1String(" (from ")
+--                                    + QDir::toNativeSeparators(platformPluginPath)
+--                                    + QLatin1Char(')');
+--            const QStringList::iterator end = list.end();
+--            for (QStringList::iterator it = list.begin(); it != end; ++it)
+--                (*it).append(postFix);
+--        }
+-+    }
+-+    QCoreApplication::addLibraryPath(QLatin1String(NIXPKGS_QPA_PLATFORM_PLUGIN_PATH));
+-+    list = directLoader()->keyMap().values();
+-+    if (!list.isEmpty()) {
+-+        const QString postFix = QLatin1String(" (from ")
+-+            + QDir::toNativeSeparators(platformPluginPath)
+-+            + QLatin1Char(')');
+-+        const QStringList::iterator end = list.end();
+-+        for (QStringList::iterator it = list.begin(); it != end; ++it)
+-+            (*it).append(postFix);
+-     }
+- #else
+-     Q_UNUSED(platformPluginPath);
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtbase/series b/pkgs/development/libraries/qt-5/5.8/qtbase/series
+index 03f5e6b1002e..f3387694518a 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtbase/series
++++ b/pkgs/development/libraries/qt-5/5.8/qtbase/series
+@@ -2,9 +2,8 @@ dlopen-resolv.patch
+ tzdir.patch
+ dlopen-libXcursor.patch
+ xdg-config-dirs.patch
+-nix-profiles-library-paths.patch
++library-paths.patch
+ libressl.patch
+-qpa-platform-plugin-path.patch
+ dlopen-gl.patch
+ compose-search-path.patch
+ cmake-paths.patch
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch
+new file mode 100644
+index 000000000000..d50ee823a78b
+--- /dev/null
++++ b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/import-paths.patch
+@@ -0,0 +1,20 @@
++Index: qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
++===================================================================
++--- qtdeclarative-opensource-src-5.8.0.orig/src/qml/qml/qqmlimport.cpp
+++++ qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
++@@ -1630,6 +1630,15 @@ QQmlImportDatabase::QQmlImportDatabase(Q
++     QString installImportsPath =  QLibraryInfo::location(QLibraryInfo::Qml2ImportsPath);
++     addImportPath(installImportsPath);
++ 
+++    // Add import paths derived from PATH
+++    const QStringList paths = QFile::decodeName(qgetenv("PATH")).split(':');
+++    const QString qmldir = QStringLiteral("../" NIXPKGS_QML2_IMPORT_PREFIX);
+++    for (const QString &path: paths) {
+++        if (!path.isEmpty()) {
+++            addImportPath(QDir::cleanPath(path + QDir::separator() + qmldir));
+++        }
+++    }
+++
++     // env import paths
++     if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
++         const QByteArray envImportPath = qgetenv("QML2_IMPORT_PATH");
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch
+deleted file mode 100644
+index 2d51f7b67596..000000000000
+--- a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/nix-profiles-import-paths.patch
++++ /dev/null
+@@ -1,20 +0,0 @@
+-Index: qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
+-===================================================================
+---- qtdeclarative-opensource-src-5.8.0.orig/src/qml/qml/qqmlimport.cpp
+-+++ qtdeclarative-opensource-src-5.8.0/src/qml/qml/qqmlimport.cpp
+-@@ -1630,6 +1630,15 @@ QQmlImportDatabase::QQmlImportDatabase(Q
+-     QString installImportsPath =  QLibraryInfo::location(QLibraryInfo::Qml2ImportsPath);
+-     addImportPath(installImportsPath);
+- 
+-+    // Add library paths derived from NIX_PROFILES.
+-+    const QStringList profiles = QFile::decodeName(qgetenv("NIX_PROFILES")).split(' ');
+-+    const QString qmldir = QStringLiteral(NIXPKGS_QML2_IMPORT_PREFIX);
+-+    for (const QString &profile: profiles) {
+-+        if (!profile.isEmpty()) {
+-+            addImportPath(profile + QDir::separator() + qmldir);
+-+        }
+-+    }
+-+
+-     // env import paths
+-     if (Q_UNLIKELY(!qEnvironmentVariableIsEmpty("QML2_IMPORT_PATH"))) {
+-         const QByteArray envImportPath = qgetenv("QML2_IMPORT_PATH");
+diff --git a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series
+index 7dbe197c56e0..38abb916a508 100644
+--- a/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series
++++ b/pkgs/development/libraries/qt-5/5.8/qtdeclarative/series
+@@ -1 +1 @@
+-nix-profiles-import-paths.patch
++import-paths.patch
