@@ -1,37 +1,26 @@
-From: "Armijn Hemel" <armijn@tjaldur.nl>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radare2: 1.4.0 -> 1.5.0
-Date: Fri, 02 Jun 2017 09:32:16 +0000
-Message-ID: <26322.patch.ab1adf973c70@nixpkgs.nixlore.dev>
-In-Reply-To: <26322@nixpkgs.nixlore.dev>
-References: <26322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update colorama and related
+Date: Fri, 02 Jun 2017 09:45:38 +0000
+Message-ID: <26311.rc119819441@nixpkgs.nixlore.dev>
+In-Reply-To: <26311.rc119795247@nixpkgs.nixlore.dev>
+References: <26311@nixpkgs.nixlore.dev> <26311.rc119795247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26322/commits/ab1adf973c7066509888f0d8f261e0a2f4eed11a
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26311#discussion_r119819441
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/radare2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -3846,36 +3850,17 @@ in {
+>      };
+>    };
+>  
+> +  colorama = callPackage ../development/python-modules/colorama { };
+>  
+> -  colorama = buildPythonPackage rec {
+> -    name = "colorama-${version}";
+> +  colorama37 = self.colorama.overrideAttrs (old: rec {
 
-diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
-index 0d4b55bb472a..7a02f4271542 100644
---- a/pkgs/development/tools/analysis/radare2/default.nix
-+++ b/pkgs/development/tools/analysis/radare2/default.nix
-@@ -13,12 +13,12 @@ let
-   optional = stdenv.lib.optional;
- in
- stdenv.mkDerivation rec {
--  version = "1.4.0";
-+  version = "1.5.0";
-   name = "radare2-${version}";
- 
-   src = fetchurl {
-     url = "http://cloud.radare.org/get/${version}/${name}.tar.gz";
--    sha256 = "bf6e9ad94fd5828d3936563b8b13218433fbf44231cacfdf37a7312ae2b3e93e";
-+    sha256 = "1al57j62di1w70lr1yyizfsygh8015sdydf2h5a87g1pd9vzlyfg";
-   };
- 
- 
+Ok. I could probably remove the check since the release it's just bugfixes but the developer of awscli says colorama had been breaking the program before.
