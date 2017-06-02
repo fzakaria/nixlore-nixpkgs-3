@@ -1,165 +1,159 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/45] plasma5: rename plasmaPackage to mkDerivation
-Date: Fri, 02 Jun 2017 23:00:02 +0000
-Message-ID: <26336.patch.eaa644a5af59@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/45] kdeFrameworks: rename kdeFramework to mkDerivation
+Date: Fri, 02 Jun 2017 23:00:03 +0000
+Message-ID: <26336.patch.945758f96030@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/eaa644a5af59b1967fb464a61316a1004cb5e888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/945758f96030ee7762ccdab32a3ffddd028b37b6
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/bluedevil.nix          |  4 +--
- pkgs/desktops/plasma-5/breeze-grub.nix        |  4 +--
- pkgs/desktops/plasma-5/breeze-gtk.nix         |  7 ++---
- .../plasma-5/breeze-plymouth/default.nix      |  4 +--
- pkgs/desktops/plasma-5/breeze-qt4.nix         |  4 +--
- pkgs/desktops/plasma-5/breeze-qt5.nix         |  4 +--
- .../plasma-5/build-support/package.nix        | 27 ----------------
- pkgs/desktops/plasma-5/default.nix            | 31 ++++++++++++++++---
- pkgs/desktops/plasma-5/kactivitymanagerd.nix  |  4 +--
- pkgs/desktops/plasma-5/kde-cli-tools.nix      |  4 +--
- .../plasma-5/kde-gtk-config/default.nix       |  4 +--
- pkgs/desktops/plasma-5/kdecoration.nix        |  4 +--
- pkgs/desktops/plasma-5/kdeplasma-addons.nix   |  9 ++----
- pkgs/desktops/plasma-5/kgamma5.nix            |  4 +--
- pkgs/desktops/plasma-5/khotkeys.nix           |  4 +--
- pkgs/desktops/plasma-5/kinfocenter.nix        |  4 +--
- pkgs/desktops/plasma-5/kmenuedit.nix          |  4 +--
- pkgs/desktops/plasma-5/kscreen.nix            |  4 +--
- pkgs/desktops/plasma-5/kscreenlocker.nix      |  4 +--
- pkgs/desktops/plasma-5/ksshaskpass.nix        |  4 +--
- pkgs/desktops/plasma-5/ksysguard.nix          |  4 +--
- pkgs/desktops/plasma-5/kwallet-pam.nix        |  5 ++-
- .../plasma-5/kwayland-integration.nix         | 17 +++-------
- pkgs/desktops/plasma-5/kwin/default.nix       |  4 +--
- pkgs/desktops/plasma-5/kwrited.nix            |  4 +--
- pkgs/desktops/plasma-5/libkscreen/default.nix | 12 +++----
- .../plasma-5/libksysguard/default.nix         |  4 +--
- pkgs/desktops/plasma-5/milou.nix              |  4 +--
- pkgs/desktops/plasma-5/oxygen.nix             |  4 +--
- .../plasma-5/plasma-desktop/default.nix       |  4 +--
- pkgs/desktops/plasma-5/plasma-integration.nix |  4 +--
- pkgs/desktops/plasma-5/plasma-nm/default.nix  |  5 ++-
- pkgs/desktops/plasma-5/plasma-pa.nix          |  8 ++---
- .../plasma-5/plasma-workspace-wallpapers.nix  |  4 +--
- .../plasma-5/plasma-workspace/default.nix     |  4 +--
- pkgs/desktops/plasma-5/polkit-kde-agent.nix   |  4 +--
- pkgs/desktops/plasma-5/powerdevil.nix         |  4 +--
- pkgs/desktops/plasma-5/systemsettings.nix     |  6 ++--
- 38 files changed, 106 insertions(+), 133 deletions(-)
- delete mode 100644 pkgs/desktops/plasma-5/build-support/package.nix
+ .../libraries/kde-frameworks/attica.nix       |  4 +-
+ .../libraries/kde-frameworks/baloo.nix        |  4 +-
+ .../libraries/kde-frameworks/bluez-qt.nix     |  4 +-
+ .../libraries/kde-frameworks/breeze-icons.nix |  4 +-
+ .../build-support/framework.nix               | 24 -------
+ .../libraries/kde-frameworks/default.nix      | 62 +++++++++++++++++--
+ .../extra-cmake-modules/default.nix           |  4 +-
+ .../kde-frameworks/frameworkintegration.nix   |  4 +-
+ .../kde-frameworks/kactivities-stats.nix      |  4 +-
+ .../libraries/kde-frameworks/kactivities.nix  |  4 +-
+ .../libraries/kde-frameworks/kapidox.nix      |  4 +-
+ .../libraries/kde-frameworks/karchive.nix     |  4 +-
+ .../kde-frameworks/kauth/default.nix          |  7 ++-
+ .../libraries/kde-frameworks/kbookmarks.nix   |  4 +-
+ .../kde-frameworks/kcmutils/default.nix       | 10 +--
+ .../libraries/kde-frameworks/kcodecs.nix      |  4 +-
+ .../libraries/kde-frameworks/kcompletion.nix  | 11 ++--
+ .../libraries/kde-frameworks/kconfig.nix      |  6 +-
+ .../kde-frameworks/kconfigwidgets/default.nix |  4 +-
+ .../libraries/kde-frameworks/kcoreaddons.nix  |  7 +--
+ .../libraries/kde-frameworks/kcrash.nix       |  4 +-
+ .../libraries/kde-frameworks/kdbusaddons.nix  |  4 +-
+ .../libraries/kde-frameworks/kdeclarative.nix |  4 +-
+ .../libraries/kde-frameworks/kded.nix         |  4 +-
+ .../kdelibs4support/default.nix               | 21 +++----
+ .../kde-frameworks/kdesignerplugin.nix        | 22 ++-----
+ .../libraries/kde-frameworks/kdesu.nix        |  4 +-
+ .../libraries/kde-frameworks/kdnssd.nix       | 12 ++--
+ .../kde-frameworks/kdoctools/default.nix      |  8 ++-
+ .../libraries/kde-frameworks/kemoticons.nix   | 12 ++--
+ .../kde-frameworks/kfilemetadata/default.nix  |  8 ++-
+ .../libraries/kde-frameworks/kglobalaccel.nix |  5 +-
+ .../libraries/kde-frameworks/kguiaddons.nix   |  4 +-
+ .../libraries/kde-frameworks/khtml.nix        | 12 ++--
+ .../libraries/kde-frameworks/ki18n.nix        |  4 +-
+ .../kde-frameworks/kiconthemes/default.nix    |  9 +--
+ .../libraries/kde-frameworks/kidletime.nix    | 10 +--
+ .../kde-frameworks/kimageformats.nix          |  4 +-
+ .../kde-frameworks/kinit/default.nix          |  9 ++-
+ .../libraries/kde-frameworks/kio/default.nix  | 16 ++---
+ .../libraries/kde-frameworks/kitemmodels.nix  | 10 +--
+ .../libraries/kde-frameworks/kitemviews.nix   | 10 +--
+ .../libraries/kde-frameworks/kjobwidgets.nix  | 11 ++--
+ .../libraries/kde-frameworks/kjs.nix          |  8 +--
+ .../libraries/kde-frameworks/kjsembed.nix     |  5 +-
+ .../libraries/kde-frameworks/kmediaplayer.nix |  4 +-
+ .../libraries/kde-frameworks/knewstuff.nix    |  4 +-
+ .../kde-frameworks/knotifications.nix         |  4 +-
+ .../kde-frameworks/knotifyconfig.nix          |  4 +-
+ .../kde-frameworks/kpackage/default.nix       |  4 +-
+ .../libraries/kde-frameworks/kparts.nix       |  4 +-
+ .../libraries/kde-frameworks/kpeople.nix      |  4 +-
+ .../libraries/kde-frameworks/kplotting.nix    |  4 +-
+ .../libraries/kde-frameworks/kpty.nix         |  4 +-
+ .../libraries/kde-frameworks/kross.nix        |  4 +-
+ .../libraries/kde-frameworks/krunner.nix      |  4 +-
+ .../kde-frameworks/kservice/default.nix       |  4 +-
+ .../libraries/kde-frameworks/ktexteditor.nix  |  4 +-
+ .../libraries/kde-frameworks/ktextwidgets.nix |  4 +-
+ .../kde-frameworks/kunitconversion.nix        |  4 +-
+ .../libraries/kde-frameworks/kwallet.nix      |  4 +-
+ .../libraries/kde-frameworks/kwayland.nix     |  4 +-
+ .../kde-frameworks/kwidgetsaddons.nix         |  4 +-
+ .../kde-frameworks/kwindowsystem/default.nix  |  4 +-
+ .../libraries/kde-frameworks/kxmlgui.nix      |  4 +-
+ .../kde-frameworks/kxmlrpcclient.nix          |  4 +-
+ .../kde-frameworks/modemmanager-qt.nix        |  4 +-
+ .../kde-frameworks/networkmanager-qt.nix      |  4 +-
+ .../kde-frameworks/oxygen-icons5.nix          |  4 +-
+ .../kde-frameworks/plasma-framework.nix       |  4 +-
+ .../libraries/kde-frameworks/solid.nix        |  4 +-
+ .../libraries/kde-frameworks/sonnet.nix       |  4 +-
+ .../kde-frameworks/syntax-highlighting.nix    |  4 +-
+ .../libraries/kde-frameworks/threadweaver.nix |  4 +-
+ 74 files changed, 275 insertions(+), 240 deletions(-)
+ delete mode 100644 pkgs/development/libraries/kde-frameworks/build-support/framework.nix
 
-diff --git a/pkgs/desktops/plasma-5/bluedevil.nix b/pkgs/desktops/plasma-5/bluedevil.nix
-index d0e784998132..6db3e7879115 100644
---- a/pkgs/desktops/plasma-5/bluedevil.nix
-+++ b/pkgs/desktops/plasma-5/bluedevil.nix
-@@ -1,10 +1,10 @@
- {
--  plasmaPackage, extra-cmake-modules, shared_mime_info,
-+  mkDerivation, extra-cmake-modules, shared_mime_info,
-   bluez-qt, kcoreaddons, kdbusaddons, kded, ki18n, kiconthemes, kio,
-   knotifications, kwidgetsaddons, kwindowsystem, plasma-framework, qtdeclarative
+diff --git a/pkgs/development/libraries/kde-frameworks/attica.nix b/pkgs/development/libraries/kde-frameworks/attica.nix
+index 6c120c20d3ac..c70be1b877d8 100644
+--- a/pkgs/development/libraries/kde-frameworks/attica.nix
++++ b/pkgs/development/libraries/kde-frameworks/attica.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, qtbase }:
++{ mkDerivation, lib, extra-cmake-modules, qtbase }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "attica";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/baloo.nix b/pkgs/development/libraries/kde-frameworks/baloo.nix
+index dc7b6af193bc..9bbb9a1101b4 100644
+--- a/pkgs/development/libraries/kde-frameworks/baloo.nix
++++ b/pkgs/development/libraries/kde-frameworks/baloo.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kauth, kconfig
++{ mkDerivation, lib, extra-cmake-modules, kauth, kconfig
+ , kcoreaddons, kcrash, kdbusaddons, kfilemetadata, ki18n, kidletime
+ , kio, lmdb, qtbase, solid
  }:
  
--plasmaPackage {
+-kdeFramework {
 +mkDerivation {
-   name = "bluedevil";
-   nativeBuildInputs = [ extra-cmake-modules shared_mime_info ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/breeze-grub.nix b/pkgs/desktops/plasma-5/breeze-grub.nix
-index da0fb6f73ad7..e8ac5c1e208f 100644
---- a/pkgs/desktops/plasma-5/breeze-grub.nix
-+++ b/pkgs/desktops/plasma-5/breeze-grub.nix
-@@ -1,8 +1,8 @@
- {
--  plasmaPackage
-+  mkDerivation
+   name = "baloo";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/bluez-qt.nix b/pkgs/development/libraries/kde-frameworks/bluez-qt.nix
+index 261d9471a771..2f3b960f3bdf 100644
+--- a/pkgs/development/libraries/kde-frameworks/bluez-qt.nix
++++ b/pkgs/development/libraries/kde-frameworks/bluez-qt.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules
+ , qtbase, qtdeclarative
  }:
  
--plasmaPackage {
+-kdeFramework {
 +mkDerivation {
-   name = "breeze-grub";
+   name = "bluez-qt";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/breeze-icons.nix b/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
+index 9a18ade96a80..1c4ed2a99094 100644
+--- a/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
++++ b/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, qtsvg }:
++{ mkDerivation, lib, extra-cmake-modules, qtsvg }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "breeze-icons";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
    outputs = [ "out" ];
-   installPhase = ''
-diff --git a/pkgs/desktops/plasma-5/breeze-gtk.nix b/pkgs/desktops/plasma-5/breeze-gtk.nix
-index 4048d98431db..9c204e3acb89 100644
---- a/pkgs/desktops/plasma-5/breeze-gtk.nix
-+++ b/pkgs/desktops/plasma-5/breeze-gtk.nix
-@@ -1,9 +1,6 @@
--{ plasmaPackage
--, extra-cmake-modules
--, qtbase
--}:
-+{ mkDerivation , extra-cmake-modules , qtbase }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "breeze-gtk";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   cmakeFlags = [ "-DWITH_GTK3_VERSION=3.20" ];
-diff --git a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-index dfbdf48165aa..898d9cd78a58 100644
---- a/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-+++ b/pkgs/desktops/plasma-5/breeze-plymouth/default.nix
-@@ -1,10 +1,10 @@
- {
--  plasmaPackage, lib, copyPathsToStore,
-+  mkDerivation, lib, copyPathsToStore,
-   extra-cmake-modules,
-   plymouth
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "breeze-plymouth";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ plymouth ];
-diff --git a/pkgs/desktops/plasma-5/breeze-qt4.nix b/pkgs/desktops/plasma-5/breeze-qt4.nix
-index adcc6110c4d7..6c9d0c5c4ce8 100644
---- a/pkgs/desktops/plasma-5/breeze-qt4.nix
-+++ b/pkgs/desktops/plasma-5/breeze-qt4.nix
-@@ -1,10 +1,10 @@
- {
--  plasmaPackage, lib,
-+  mkDerivation, lib,
-   automoc4, cmake, perl, pkgconfig,
-   kdelibs4, qt4, xproto
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "breeze-qt4";
-   sname = "breeze";
-   buildInputs = [ kdelibs4 qt4 xproto ];
-diff --git a/pkgs/desktops/plasma-5/breeze-qt5.nix b/pkgs/desktops/plasma-5/breeze-qt5.nix
-index a1b64a4656cb..11af6fff04b9 100644
---- a/pkgs/desktops/plasma-5/breeze-qt5.nix
-+++ b/pkgs/desktops/plasma-5/breeze-qt5.nix
-@@ -1,11 +1,11 @@
- {
--  plasmaPackage,
-+  mkDerivation,
-   extra-cmake-modules,
-   frameworkintegration, kcmutils, kconfigwidgets, kcoreaddons, kdecoration,
-   kguiaddons, ki18n, kwayland, kwindowsystem, plasma-framework, qtx11extras
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "breeze-qt5";
-   sname = "breeze";
-   nativeBuildInputs = [ extra-cmake-modules ];
-diff --git a/pkgs/desktops/plasma-5/build-support/package.nix b/pkgs/desktops/plasma-5/build-support/package.nix
+diff --git a/pkgs/development/libraries/kde-frameworks/build-support/framework.nix b/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
 deleted file mode 100644
-index 64c7934cc235..000000000000
---- a/pkgs/desktops/plasma-5/build-support/package.nix
+index 04832cf5608b..000000000000
+--- a/pkgs/development/libraries/kde-frameworks/build-support/framework.nix
 +++ /dev/null
-@@ -1,27 +0,0 @@
+@@ -1,24 +0,0 @@
 -{ mkDerivation, lib, fetchurl }:
 -
 -let
@@ -171,10 +165,8 @@ index 64c7934cc235..000000000000
 -
 -let
 -  inherit (args) name;
--  sname = args.sname or name;
--  inherit (srcs."${sname}") src version;
--in
--mkDerivation (args // {
+-  inherit (srcs."${name}") src version;
+-in mkDerivation (args // {
 -  name = "${name}-${version}";
 -  inherit src;
 -
@@ -183,608 +175,1275 @@ index 64c7934cc235..000000000000
 -      lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
 -    ];
 -    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ ttuegel ];
 -    homepage = "http://www.kde.org";
 -  } // (args.meta or {});
 -})
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index 83d7d39dd866..10d5a152f130 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -31,13 +31,36 @@ existing packages here and modify it as necessary.
- }:
+diff --git a/pkgs/development/libraries/kde-frameworks/default.nix b/pkgs/development/libraries/kde-frameworks/default.nix
+index e5a765d7c164..abe17848f3bc 100644
+--- a/pkgs/development/libraries/kde-frameworks/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/default.nix
+@@ -27,14 +27,68 @@ existing packages here and modify it as necessary.
+ { libsForQt5, lib, fetchurl }:
  
  let
++
 +  srcs = import ./srcs.nix {
 +    inherit fetchurl;
 +    mirror = "mirror://kde";
 +  };
 +
++  mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
++
    packages = self: with self;
      let
++
++      propagateBin =
++        let setupHook = { writeScript }:
++              writeScript "setup-hook.sh" ''
++                # Propagate $bin output
++                propagatedUserEnvPkgs+=" @bin@"
++
++                # Propagate $dev so that this setup hook is propagated
++                # But only if there is a separate $dev output
++                if [ "$outputDev" != out ]; then
++                    if [ -n "$crossConfig" ]; then
++                      propagatedBuildInputs+=" @dev@"
++                    else
++                      propagatedNativeBuildInputs+=" @dev@"
++                    fi
++                fi
++              '';
++        in callPackage setupHook {};
++
        callPackage = self.newScope {
--        plasmaPackage = import ./build-support/package.nix {
+-        kdeFramework = import ./build-support/framework.nix {
 -          inherit lib fetchurl;
 -          mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
 -        };
++
++        inherit propagateBin;
++
 +        mkDerivation = args:
 +          let
-+            inherit (args) name;
-+            sname = args.sname or name;
-+            inherit (srcs."${sname}") src version;
-+            mkDerivation = libsForQt5.callPackage ({ mkDerivation }: mkDerivation) {};
-+          in
-+          mkDerivation (args // {
-+            name = "${name}-${version}";
-+            inherit src;
 +
-+            outputs = args.outputs or [ "out" "dev" ];
++            inherit (args) name;
++            inherit (srcs."${name}") src version;
++
++            outputs = args.outputs or [ "out" "dev" "bin" ];
++            hasBin = lib.elem "bin" outputs;
++            hasDev = lib.elem "dev" outputs;
++
++            defaultSetupHook = if hasBin && hasDev then propagateBin else null;
++            setupHook = args.setupHook or defaultSetupHook;
 +
 +            meta = {
++              homepage = "http://www.kde.org";
 +              license = with lib.licenses; [
 +                lgpl21Plus lgpl3Plus bsd2 mit gpl2Plus gpl3Plus fdl12
 +              ];
++              maintainers = [ lib.maintainers.ttuegel ];
 +              platforms = lib.platforms.linux;
-+              maintainers = with lib.maintainers; [ ttuegel ];
-+              homepage = "http://www.kde.org";
 +            } // (args.meta or {});
++
++          in mkDerivation (args // {
++            name = "${name}-${version}";
++            inherit meta outputs setupHook src;
 +          });
++
        };
++
      in {
-       bluedevil = callPackage ./bluedevil.nix {};
-diff --git a/pkgs/desktops/plasma-5/kactivitymanagerd.nix b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-index 282e58ecf9e6..27f977ea7854 100644
---- a/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-+++ b/pkgs/desktops/plasma-5/kactivitymanagerd.nix
-@@ -1,10 +1,10 @@
--{ plasmaPackage
-+{ mkDerivation
- , extra-cmake-modules
- , boost, kconfig, kcoreaddons, kdbusaddons, ki18n, kio, kglobalaccel
- , kwindowsystem, kxmlgui
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kactivitymanagerd";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/kde-cli-tools.nix b/pkgs/desktops/plasma-5/kde-cli-tools.nix
-index 87a46703997a..e18481d6da93 100644
---- a/pkgs/desktops/plasma-5/kde-cli-tools.nix
-+++ b/pkgs/desktops/plasma-5/kde-cli-tools.nix
-@@ -1,10 +1,10 @@
- {
--  plasmaPackage, extra-cmake-modules,
-+  mkDerivation, extra-cmake-modules,
-   kcmutils, kconfig, kdelibs4support, kdesu, kdoctools, ki18n, kiconthemes,
-   kwindowsystem, qtsvg, qtx11extras
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kde-cli-tools";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/kde-gtk-config/default.nix b/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
-index f482f2a6a3f3..eaa2a906f823 100644
---- a/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
-+++ b/pkgs/desktops/plasma-5/kde-gtk-config/default.nix
-@@ -1,4 +1,4 @@
--{ plasmaPackage
-+{ mkDerivation
- , extra-cmake-modules
- , glib
- , gtk2
-@@ -12,7 +12,7 @@
- , knewstuff
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kde-gtk-config";
-   patches = [ ./0001-follow-symlinks.patch ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-diff --git a/pkgs/desktops/plasma-5/kdecoration.nix b/pkgs/desktops/plasma-5/kdecoration.nix
-index 546f72c3f384..9efdb8cff815 100644
---- a/pkgs/desktops/plasma-5/kdecoration.nix
-+++ b/pkgs/desktops/plasma-5/kdecoration.nix
+       attica = callPackage ./attica.nix {};
+       baloo = callPackage ./baloo.nix {};
+diff --git a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
+index f8a774b68555..dfdb6a11803d 100644
+--- a/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix
 @@ -1,6 +1,6 @@
--{ plasmaPackage, extra-cmake-modules, qtbase }:
-+{ mkDerivation, extra-cmake-modules, qtbase }:
+-{ kdeFramework, lib, copyPathsToStore, cmake, pkgconfig }:
++{ mkDerivation, lib, copyPathsToStore, cmake, pkgconfig }:
  
--plasmaPackage {
+-kdeFramework {
 +mkDerivation {
-   name = "kdecoration";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ qtbase ];
-diff --git a/pkgs/desktops/plasma-5/kdeplasma-addons.nix b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-index 3371e17beaf8..e3526d56c376 100644
---- a/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-+++ b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-@@ -1,16 +1,13 @@
--{ plasmaPackage, extra-cmake-modules, kdoctools
-+{ mkDerivation, extra-cmake-modules, kdoctools
- , kconfig, kconfigwidgets, kcoreaddons, kcmutils, kdelibs4support, ki18n
- , kio, knewstuff, kross, krunner, kservice, ksysguard, kunitconversion
- , plasma-framework, plasma-workspace, qtdeclarative, qtx11extras
- , ibus
- }:
+   name = "extra-cmake-modules";
  
--plasmaPackage {
-+mkDerivation {
-   name = "kdeplasma-addons";
--  nativeBuildInputs = [
--    extra-cmake-modules
--    kdoctools
--  ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-     kconfig kconfigwidgets kcoreaddons kcmutils kdelibs4support kio knewstuff
-     kross krunner kservice ksysguard kunitconversion plasma-framework
-diff --git a/pkgs/desktops/plasma-5/kgamma5.nix b/pkgs/desktops/plasma-5/kgamma5.nix
-index 965c33e6eef8..8199b5d03305 100644
---- a/pkgs/desktops/plasma-5/kgamma5.nix
-+++ b/pkgs/desktops/plasma-5/kgamma5.nix
-@@ -1,8 +1,8 @@
--{ plasmaPackage, extra-cmake-modules, kdoctools, kdelibs4support
-+{ mkDerivation, extra-cmake-modules, kdoctools, kdelibs4support
- , qtx11extras
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kgamma5";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [ kdelibs4support qtx11extras ];
-diff --git a/pkgs/desktops/plasma-5/khotkeys.nix b/pkgs/desktops/plasma-5/khotkeys.nix
-index 2b02e5916b9f..32d9c14ddefc 100644
---- a/pkgs/desktops/plasma-5/khotkeys.nix
-+++ b/pkgs/desktops/plasma-5/khotkeys.nix
-@@ -1,10 +1,10 @@
--{ plasmaPackage, extra-cmake-modules, kdoctools, kcmutils
-+{ mkDerivation, extra-cmake-modules, kdoctools, kcmutils
- , kdbusaddons, kdelibs4support, kglobalaccel, ki18n, kio, kxmlgui
- , plasma-framework, plasma-workspace, qtx11extras
- , fetchpatch
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "khotkeys";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
-index b4c8dc99adcb..ee6aa6aebdac 100644
---- a/pkgs/desktops/plasma-5/kinfocenter.nix
-+++ b/pkgs/desktops/plasma-5/kinfocenter.nix
-@@ -1,12 +1,12 @@
- {
--  plasmaPackage,
-+  mkDerivation,
-   extra-cmake-modules, kdoctools,
-   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
-   kdeclarative, kdelibs4support, ki18n, kiconthemes, kio, kpackage, kservice,
-   kwayland, kwidgetsaddons, kxmlgui, libraw1394, mesa_glu, pciutils, solid
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kinfocenter";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/kmenuedit.nix b/pkgs/desktops/plasma-5/kmenuedit.nix
-index a27dc5dd92a8..164c378a60d5 100644
---- a/pkgs/desktops/plasma-5/kmenuedit.nix
-+++ b/pkgs/desktops/plasma-5/kmenuedit.nix
-@@ -1,11 +1,11 @@
- {
--  plasmaPackage,
-+  mkDerivation,
-   extra-cmake-modules, kdoctools,
-   kdbusaddons, kdelibs4support, khotkeys, ki18n, kiconthemes, kio, kxmlgui,
-   sonnet
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kmenuedit";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/kscreen.nix b/pkgs/desktops/plasma-5/kscreen.nix
-index e0fbea5d7467..93dd0e710508 100644
---- a/pkgs/desktops/plasma-5/kscreen.nix
-+++ b/pkgs/desktops/plasma-5/kscreen.nix
-@@ -1,9 +1,9 @@
--{ plasmaPackage, extra-cmake-modules, kconfig, kconfigwidgets
-+{ mkDerivation, extra-cmake-modules, kconfig, kconfigwidgets
- , kdbusaddons, kglobalaccel, ki18n, kwidgetsaddons, kxmlgui
- , libkscreen, qtdeclarative, qtgraphicaleffects
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kscreen";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
-index 3551feab76fc..64ea46905138 100644
---- a/pkgs/desktops/plasma-5/kscreenlocker.nix
-+++ b/pkgs/desktops/plasma-5/kscreenlocker.nix
-@@ -1,11 +1,11 @@
- {
--  plasmaPackage,
-+  mkDerivation,
-   extra-cmake-modules, kdoctools,
-   kcmutils, kcrash, kdeclarative, kdelibs4support, kglobalaccel, kidletime,
-   kwayland, libXcursor, pam, plasma-framework, qtdeclarative, wayland
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kscreenlocker";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/ksshaskpass.nix b/pkgs/desktops/plasma-5/ksshaskpass.nix
-index f1a6b82ae93c..94bc5a35da03 100644
---- a/pkgs/desktops/plasma-5/ksshaskpass.nix
-+++ b/pkgs/desktops/plasma-5/ksshaskpass.nix
-@@ -1,8 +1,8 @@
--{ plasmaPackage, extra-cmake-modules, kdoctools, kcoreaddons
-+{ mkDerivation, extra-cmake-modules, kdoctools, kcoreaddons
- , ki18n, kwallet, kwidgetsaddons
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "ksshaskpass";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [ kcoreaddons ki18n kwallet kwidgetsaddons ];
-diff --git a/pkgs/desktops/plasma-5/ksysguard.nix b/pkgs/desktops/plasma-5/ksysguard.nix
-index 366b154cae70..63aeda685ba6 100644
---- a/pkgs/desktops/plasma-5/ksysguard.nix
-+++ b/pkgs/desktops/plasma-5/ksysguard.nix
-@@ -1,12 +1,12 @@
- {
--  plasmaPackage,
-+  mkDerivation,
-   extra-cmake-modules, kdoctools,
-   lm_sensors,
-   kconfig, kcoreaddons, kdelibs4support, ki18n, kiconthemes, kitemviews,
-   knewstuff, libksysguard, qtwebkit
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "ksysguard";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [ lm_sensors ];
-diff --git a/pkgs/desktops/plasma-5/kwallet-pam.nix b/pkgs/desktops/plasma-5/kwallet-pam.nix
-index 2789499c50a2..b7a783f82a34 100644
---- a/pkgs/desktops/plasma-5/kwallet-pam.nix
-+++ b/pkgs/desktops/plasma-5/kwallet-pam.nix
-@@ -1,7 +1,6 @@
--{ plasmaPackage, extra-cmake-modules, pam, socat, libgcrypt
--}:
-+{ mkDerivation, extra-cmake-modules, pam, socat, libgcrypt }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kwallet-pam";
- 
-   nativeBuildInputs = [ extra-cmake-modules ];
-diff --git a/pkgs/desktops/plasma-5/kwayland-integration.nix b/pkgs/desktops/plasma-5/kwayland-integration.nix
-index 9045227a51a9..e5d00eb0800e 100644
---- a/pkgs/desktops/plasma-5/kwayland-integration.nix
-+++ b/pkgs/desktops/plasma-5/kwayland-integration.nix
-@@ -1,16 +1,7 @@
--{ plasmaPackage
--, extra-cmake-modules
--, kidletime
--, kwayland
--, kwindowsystem
--}:
-+{ mkDerivation , extra-cmake-modules , kidletime , kwayland , kwindowsystem }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kwayland-integration";
--  nativeBuildInputs = [
--    extra-cmake-modules
--  ];
--  propagatedBuildInputs = [
--    kidletime kwindowsystem kwayland
--  ];
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ kidletime kwindowsystem kwayland ];
- }
-diff --git a/pkgs/desktops/plasma-5/kwin/default.nix b/pkgs/desktops/plasma-5/kwin/default.nix
-index a14b6433a76e..ab8cc4d2498d 100644
---- a/pkgs/desktops/plasma-5/kwin/default.nix
-+++ b/pkgs/desktops/plasma-5/kwin/default.nix
-@@ -1,5 +1,5 @@
- {
--  plasmaPackage, lib, copyPathsToStore,
-+  mkDerivation, lib, copyPathsToStore,
-   extra-cmake-modules, kdoctools,
-   breeze-qt5, epoxy, kactivities, kcompletion, kcmutils, kconfig,
-   kconfigwidgets, kcoreaddons, kcrash, kdeclarative, kdecoration, kglobalaccel,
-@@ -10,7 +10,7 @@
-   xcb-util-cursor, xwayland
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kwin";
-   nativeBuildInputs = [
-     extra-cmake-modules
-diff --git a/pkgs/desktops/plasma-5/kwrited.nix b/pkgs/desktops/plasma-5/kwrited.nix
-index 29498e93404d..18c4a4af8dbc 100644
---- a/pkgs/desktops/plasma-5/kwrited.nix
-+++ b/pkgs/desktops/plasma-5/kwrited.nix
-@@ -1,8 +1,8 @@
--{ plasmaPackage, extra-cmake-modules, kcoreaddons, ki18n, kpty
-+{ mkDerivation, extra-cmake-modules, kcoreaddons, ki18n, kpty
- , knotifications, kdbusaddons
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "kwrited";
-   nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [ kcoreaddons ki18n kpty knotifications kdbusaddons ];
-diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
-index 6881f95e6d58..82a254c3a379 100644
---- a/pkgs/desktops/plasma-5/libkscreen/default.nix
-+++ b/pkgs/desktops/plasma-5/libkscreen/default.nix
-@@ -1,17 +1,13 @@
--{ plasmaPackage, lib, copyPathsToStore
-+{ mkDerivation, lib, copyPathsToStore
- , extra-cmake-modules
- , kwayland, libXrandr
- , qtx11extras
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "libkscreen";
--  nativeBuildInputs = [
--    extra-cmake-modules
--  ];
--  propagatedBuildInputs = [
--    kwayland libXrandr qtx11extras
--  ];
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ kwayland libXrandr qtx11extras ];
    patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
-   preConfigure = ''
-     NIX_CFLAGS_COMPILE+=" -DNIXPKGS_LIBKSCREEN_BACKENDS=\"''${!outputLib}/$qtPluginPrefix/kf5/kscreen\""
-diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
-index b67e041a7821..e7cdf28a728d 100644
---- a/pkgs/desktops/plasma-5/libksysguard/default.nix
-+++ b/pkgs/desktops/plasma-5/libksysguard/default.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix b/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix
+index 325758bf91db..8f2d1446fcf0 100644
+--- a/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix
++++ b/pkgs/development/libraries/kde-frameworks/frameworkintegration.nix
+@@ -1,11 +1,11 @@
  {
--  plasmaPackage,
-+  mkDerivation,
+-  kdeFramework, lib,
++  mkDerivation, lib,
    extra-cmake-modules,
-   kauth, kcompletion, kconfig, kconfigwidgets, kcoreaddons, ki18n, kiconthemes,
-   kservice, kwidgetsaddons, kwindowsystem, plasma-framework, qtscript, qtwebkit,
+   kbookmarks, kcompletion, kconfig, kconfigwidgets, ki18n, kiconthemes, kio,
+   knewstuff, knotifications, kpackage, kwidgetsaddons, libXcursor, qtx11extras
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "frameworkintegration";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kactivities-stats.nix b/pkgs/development/libraries/kde-frameworks/kactivities-stats.nix
+index 25188b009b62..99737ea2b833 100644
+--- a/pkgs/development/libraries/kde-frameworks/kactivities-stats.nix
++++ b/pkgs/development/libraries/kde-frameworks/kactivities-stats.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, boost, kactivities, kconfig }:
++{ mkDerivation, lib, extra-cmake-modules, boost, kactivities, kconfig }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kactivities-stats";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kactivities.nix b/pkgs/development/libraries/kde-frameworks/kactivities.nix
+index 167c3f15bbda..59b5639c24ff 100644
+--- a/pkgs/development/libraries/kde-frameworks/kactivities.nix
++++ b/pkgs/development/libraries/kde-frameworks/kactivities.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, boost, kcmutils, kconfig
++{ mkDerivation, lib, extra-cmake-modules, boost, kcmutils, kconfig
+ , kcoreaddons, kdbusaddons, kdeclarative, kglobalaccel, ki18n
+ , kio, kservice, kwindowsystem, kxmlgui, qtdeclarative
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kactivities";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kapidox.nix b/pkgs/development/libraries/kde-frameworks/kapidox.nix
+index 749cf9b29709..0d3ccc276fc8 100644
+--- a/pkgs/development/libraries/kde-frameworks/kapidox.nix
++++ b/pkgs/development/libraries/kde-frameworks/kapidox.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, python }:
++{ mkDerivation, lib, extra-cmake-modules, python }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kapidox";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules python ];
+diff --git a/pkgs/development/libraries/kde-frameworks/karchive.nix b/pkgs/development/libraries/kde-frameworks/karchive.nix
+index 71561b1109c8..5f725a75d56d 100644
+--- a/pkgs/development/libraries/kde-frameworks/karchive.nix
++++ b/pkgs/development/libraries/kde-frameworks/karchive.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, qtbase }:
++{ mkDerivation, lib, extra-cmake-modules, qtbase }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "karchive";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kauth/default.nix b/pkgs/development/libraries/kde-frameworks/kauth/default.nix
+index 7561575ae84e..25cdb7f4a19c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kauth/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kauth/default.nix
+@@ -1,6 +1,9 @@
+-{ kdeFramework, lib, copyPathsToStore, extra-cmake-modules, kcoreaddons, polkit-qt, qttools }:
++{
++  mkDerivation, lib, copyPathsToStore,
++  extra-cmake-modules, kcoreaddons, polkit-qt, qttools
++}:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kauth";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kbookmarks.nix b/pkgs/development/libraries/kde-frameworks/kbookmarks.nix
+index 36ea74058429..0873094af3df 100644
+--- a/pkgs/development/libraries/kde-frameworks/kbookmarks.nix
++++ b/pkgs/development/libraries/kde-frameworks/kbookmarks.nix
+@@ -1,9 +1,9 @@
+ {
+-  kdeFramework, lib, extra-cmake-modules,
++  mkDerivation, lib, extra-cmake-modules,
+   kcodecs, kconfig, kconfigwidgets, kcoreaddons, kiconthemes, kxmlgui
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kbookmarks";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kcmutils/default.nix b/pkgs/development/libraries/kde-frameworks/kcmutils/default.nix
+index fdf55174548e..fb5779e10bc2 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcmutils/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcmutils/default.nix
+@@ -1,9 +1,11 @@
+-{ kdeFramework, lib, extra-cmake-modules, kconfigwidgets
+-, kcoreaddons, kdeclarative, ki18n, kiconthemes, kitemviews
+-, kpackage, kservice, kxmlgui
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  kconfigwidgets, kcoreaddons, kdeclarative, ki18n, kiconthemes, kitemviews,
++  kpackage, kservice, kxmlgui
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kcmutils";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kcodecs.nix b/pkgs/development/libraries/kde-frameworks/kcodecs.nix
+index fa1679519cc1..f66c422a6384 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcodecs.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcodecs.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, qtbase, qttools }:
++{ mkDerivation, lib, extra-cmake-modules, qtbase, qttools }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kcodecs";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kcompletion.nix b/pkgs/development/libraries/kde-frameworks/kcompletion.nix
+index f143524889ad..bf7556e94a6b 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcompletion.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcompletion.nix
+@@ -1,9 +1,12 @@
+-{ kdeFramework, lib, extra-cmake-modules, kconfig, kwidgetsaddons, qtbase, qttools }:
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  kconfig, kwidgetsaddons, qtbase, qttools
++}:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kcompletion";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+-  buildInputs = [ qtbase ];
+-  propagatedBuildInputs = [ kconfig kwidgetsaddons ];
++  propagatedBuildInputs = [ kconfig kwidgetsaddons qtbase ];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/kconfig.nix b/pkgs/development/libraries/kde-frameworks/kconfig.nix
+index f6d38cd23363..f95b50f9de50 100644
+--- a/pkgs/development/libraries/kde-frameworks/kconfig.nix
++++ b/pkgs/development/libraries/kde-frameworks/kconfig.nix
+@@ -1,11 +1,11 @@
+-{ kdeFramework, lib, extra-cmake-modules, qtbase, qttools }:
++{ mkDerivation, lib, extra-cmake-modules, qtbase, qttools }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kconfig";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+     broken = builtins.compareVersions qtbase.version "5.6.0" < 0;
+   };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+-  buildInputs = [ qtbase ];
++  propagatedBuildInputs = [ qtbase ];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/kconfigwidgets/default.nix b/pkgs/development/libraries/kde-frameworks/kconfigwidgets/default.nix
+index c44473bb915e..2b91e0037648 100644
+--- a/pkgs/development/libraries/kde-frameworks/kconfigwidgets/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kconfigwidgets/default.nix
+@@ -1,9 +1,9 @@
+ {
+-  kdeFramework, lib, extra-cmake-modules,
++  mkDerivation, lib, extra-cmake-modules,
+   kauth, kcodecs, kconfig, kdoctools, kguiaddons, ki18n, kwidgetsaddons
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kconfigwidgets";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix b/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
+index 4d35c0bbdea1..8fa10bd767b7 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcoreaddons.nix
+@@ -1,12 +1,11 @@
+-{ kdeFramework, lib, fetchurl, extra-cmake-modules, qtbase, qttools, shared_mime_info }:
++{ mkDerivation, lib, fetchurl, extra-cmake-modules, qtbase, qttools, shared_mime_info }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kcoreaddons";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+     broken = builtins.compareVersions qtbase.version "5.6.0" < 0;
+   };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+-  buildInputs = [ qtbase ];
+-  propagatedBuildInputs = [ shared_mime_info ];
++  propagatedBuildInputs = [ qtbase shared_mime_info ];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/kcrash.nix b/pkgs/development/libraries/kde-frameworks/kcrash.nix
+index bd008c732af7..c8e674c88c5c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcrash.nix
++++ b/pkgs/development/libraries/kde-frameworks/kcrash.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, kwindowsystem, qtx11extras }:
++{ mkDerivation, lib, extra-cmake-modules, kcoreaddons, kwindowsystem, qtx11extras }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kcrash";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kdbusaddons.nix b/pkgs/development/libraries/kde-frameworks/kdbusaddons.nix
+index 2bbbf65f898e..8169c89b5bad 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdbusaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdbusaddons.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, qtbase, qttools, qtx11extras }:
++{ mkDerivation, lib, extra-cmake-modules, qtbase, qttools, qtx11extras }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kdbusaddons";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kdeclarative.nix b/pkgs/development/libraries/kde-frameworks/kdeclarative.nix
+index 05eaffb9fbf6..4b9522ffa5d3 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdeclarative.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdeclarative.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib, extra-cmake-modules,
++  mkDerivation, lib, extra-cmake-modules,
+   epoxy, kconfig, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kpackage,
+   kwidgetsaddons, kwindowsystem, pkgconfig, qtdeclarative
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kdeclarative";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kded.nix b/pkgs/development/libraries/kde-frameworks/kded.nix
+index 2da1bac8f39c..18b8ccd0fb6d 100644
+--- a/pkgs/development/libraries/kde-frameworks/kded.nix
++++ b/pkgs/development/libraries/kde-frameworks/kded.nix
+@@ -1,9 +1,9 @@
+ {
+-  kdeFramework, lib, extra-cmake-modules,
++  mkDerivation, lib, extra-cmake-modules,
+   kconfig, kcoreaddons, kcrash, kdbusaddons, kdoctools, kinit, kservice
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kded";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix b/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix
+index 1174972917e4..cf94a7061677 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdelibs4support/default.nix
+@@ -1,16 +1,15 @@
+-{ kdeFramework, lib, copyPathsToStore
+-, extra-cmake-modules, docbook_xml_dtd_45, kauth
+-, karchive, kcompletion, kconfig, kconfigwidgets, kcoreaddons
+-, kcrash, kdbusaddons, kded, kdesignerplugin, kdoctools, kemoticons
+-, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kitemmodels
+-, kinit, knotifications, kparts, kservice, ktextwidgets
+-, kunitconversion, kwidgetsaddons, kwindowsystem, kxmlgui
+-, networkmanager, qtsvg, qtx11extras, xlibs
++{
++  mkDerivation, lib, copyPathsToStore,
++  extra-cmake-modules, kdoctools,
++  docbook_xml_dtd_45, kauth, karchive, kcompletion, kconfig, kconfigwidgets,
++  kcoreaddons, kcrash, kdbusaddons, kded, kdesignerplugin, kemoticons,
++  kglobalaccel, kguiaddons, ki18n, kiconthemes, kio, kitemmodels, kinit,
++  knotifications, kparts, kservice, ktextwidgets, kunitconversion,
++  kwidgetsaddons, kwindowsystem, kxmlgui, networkmanager, qtsvg, qtx11extras,
++  xlibs
+ }:
+ 
+-# TODO: debug docbook detection
+-
+-kdeFramework {
++mkDerivation {
+   name = "kdelibs4support";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix b/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix
+index 8e17a1a60c8d..c732a6be22e2 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix
+@@ -1,21 +1,11 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules
+-, kcompletion
+-, kconfig
+-, kconfigwidgets
+-, kcoreaddons
+-, kdoctools
+-, kiconthemes
+-, kio
+-, kitemviews
+-, kplotting
+-, ktextwidgets
+-, kwidgetsaddons
+-, kxmlgui
+-, sonnet
++{
++  mkDerivation, lib,
++  extra-cmake-modules, kdoctools,
++  kcompletion, kconfig, kconfigwidgets, kcoreaddons, kiconthemes, kio,
++  kitemviews, kplotting, ktextwidgets, kwidgetsaddons, kxmlgui, sonnet
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kdesignerplugin";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesu.nix b/pkgs/development/libraries/kde-frameworks/kdesu.nix
+index fcccea9161f1..e8d72008507c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdesu.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdesu.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n, kpty
++{ mkDerivation, lib, extra-cmake-modules, kcoreaddons, ki18n, kpty
+ , kservice
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kdesu";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kdnssd.nix b/pkgs/development/libraries/kde-frameworks/kdnssd.nix
+index 18a435139f6f..1d7553090fcc 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdnssd.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdnssd.nix
+@@ -1,15 +1,15 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules, qttools
+-, avahi, qtbase
++{
++  mkDerivation, lib,
++  extra-cmake-modules, qttools,
++  avahi, qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kdnssd";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+     broken = builtins.compareVersions qtbase.version "5.6.0" < 0;
+   };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+-  propagatedBuildInputs = [ avahi ];
+-  buildInputs = [ qtbase ];
++  propagatedBuildInputs = [ avahi qtbase ];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/kdoctools/default.nix b/pkgs/development/libraries/kde-frameworks/kdoctools/default.nix
+index 99fc4c7d023c..991717cce8c9 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdoctools/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdoctools/default.nix
+@@ -1,8 +1,10 @@
+-{ kdeFramework, lib, extra-cmake-modules, docbook_xml_dtd_45
+-, docbook5_xsl, karchive, ki18n, perl, perlPackages
++{
++  mkDerivation, lib,
++  extra-cmake-modules, docbook_xml_dtd_45, docbook5_xsl,
++  karchive, ki18n, perl, perlPackages
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kdoctools";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kemoticons.nix b/pkgs/development/libraries/kde-frameworks/kemoticons.nix
+index 1e31277172d7..c2060e9c9199 100644
+--- a/pkgs/development/libraries/kde-frameworks/kemoticons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kemoticons.nix
+@@ -1,12 +1,10 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules
+-, karchive
+-, kconfig
+-, kcoreaddons
+-, kservice
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  karchive, kconfig, kcoreaddons, kservice
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kemoticons";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kfilemetadata/default.nix b/pkgs/development/libraries/kde-frameworks/kfilemetadata/default.nix
+index bc7349e7453f..3fb81c28a7bd 100644
+--- a/pkgs/development/libraries/kde-frameworks/kfilemetadata/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kfilemetadata/default.nix
+@@ -1,8 +1,10 @@
+-{ kdeFramework, lib, copyPathsToStore, extra-cmake-modules
+-, attr, ebook_tools, exiv2, ffmpeg, karchive, ki18n, poppler, qtbase, taglib
++{
++  mkDerivation, lib, copyPathsToStore,
++  extra-cmake-modules,
++  attr, ebook_tools, exiv2, ffmpeg, karchive, ki18n, poppler, qtbase, taglib
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kfilemetadata";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+diff --git a/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix b/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix
+index 1c1336dd4d0f..cfe767b4d55b 100644
+--- a/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix
++++ b/pkgs/development/libraries/kde-frameworks/kglobalaccel.nix
+@@ -1,10 +1,11 @@
+ {
+-  kdeFramework, lib, extra-cmake-modules,
++  mkDerivation, lib,
++  extra-cmake-modules,
+   kconfig, kcoreaddons, kcrash, kdbusaddons, kservice, kwindowsystem,
    qtx11extras
  }:
  
--plasmaPackage {
+-kdeFramework {
 +mkDerivation {
-   name = "libksysguard";
-   patches = [
-     ./0001-qdiriterator-follow-symlinks.patch
-diff --git a/pkgs/desktops/plasma-5/milou.nix b/pkgs/desktops/plasma-5/milou.nix
-index 43f78d9e2a97..abc35279aba5 100644
---- a/pkgs/desktops/plasma-5/milou.nix
-+++ b/pkgs/desktops/plasma-5/milou.nix
-@@ -1,9 +1,9 @@
--{ plasmaPackage, extra-cmake-modules, qtscript, qtdeclarative
-+{ mkDerivation, extra-cmake-modules, qtscript, qtdeclarative
- , kcoreaddons, ki18n, kdeclarative, kservice, plasma-framework
- , krunner
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "milou";
-   nativeBuildInputs = [
-     extra-cmake-modules
-diff --git a/pkgs/desktops/plasma-5/oxygen.nix b/pkgs/desktops/plasma-5/oxygen.nix
-index b4ff775264f8..c50fd8b05140 100644
---- a/pkgs/desktops/plasma-5/oxygen.nix
-+++ b/pkgs/desktops/plasma-5/oxygen.nix
-@@ -1,12 +1,12 @@
- {
--  plasmaPackage, kdeWrapper,
-+  mkDerivation, kdeWrapper,
-   extra-cmake-modules,
-   frameworkintegration, kcmutils, kcompletion, kconfig, kdecoration, kguiaddons,
-   ki18n, kwidgetsaddons, kservice, kwayland, kwindowsystem, qtx11extras
- }:
- 
- let
--  unwrapped = plasmaPackage {
-+  unwrapped = mkDerivation {
-     name = "oxygen";
-     nativeBuildInputs = [ extra-cmake-modules ];
-     propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/plasma-desktop/default.nix b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-index 1c152500b6a0..a1ccaea6ea31 100644
---- a/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-desktop/default.nix
-@@ -1,5 +1,5 @@
- {
--  plasmaPackage, lib, copyPathsToStore,
-+  mkDerivation, lib, copyPathsToStore,
-   extra-cmake-modules, kdoctools,
-   attica, baloo, boost, fontconfig, ibus, kactivities, kactivities-stats, kauth,
-   kcmutils, kdbusaddons, kdeclarative, kded, kdelibs4support, kemoticons,
-@@ -12,7 +12,7 @@
-   utillinux
- }:
- 
--plasmaPackage rec {
-+mkDerivation rec {
-   name = "plasma-desktop";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-diff --git a/pkgs/desktops/plasma-5/plasma-integration.nix b/pkgs/desktops/plasma-5/plasma-integration.nix
-index 97d30dcd7732..2bca3943c349 100644
---- a/pkgs/desktops/plasma-5/plasma-integration.nix
-+++ b/pkgs/desktops/plasma-5/plasma-integration.nix
-@@ -1,11 +1,11 @@
--{ plasmaPackage, extra-cmake-modules
-+{ mkDerivation, extra-cmake-modules
- , breeze-qt5, kconfig, kconfigwidgets, kiconthemes, kio, kwayland
- , libXcursor
- }:
- 
- # TODO: install Noto Sans and Oxygen Mono fonts with plasma-integration
- 
--plasmaPackage {
-+mkDerivation {
-   name = "plasma-integration";
-   nativeBuildInputs = [
-     extra-cmake-modules
-diff --git a/pkgs/desktops/plasma-5/plasma-nm/default.nix b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-index 736d59b40412..5c343548fcfb 100644
---- a/pkgs/desktops/plasma-5/plasma-nm/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-nm/default.nix
-@@ -1,4 +1,4 @@
--{ plasmaPackage, substituteAll, extra-cmake-modules, kdoctools
-+{ mkDerivation, substituteAll, extra-cmake-modules, kdoctools
- , kcompletion, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative
- , kdelibs4support, ki18n, kiconthemes, kinit, kio, kitemviews
- , knotifications, kservice, kwallet, kwidgetsaddons, kwindowsystem
-@@ -7,7 +7,7 @@
- , qca-qt5, qtdeclarative, solid, openvpn
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "plasma-nm";
-   patches = [
-     (substituteAll {
-@@ -27,5 +27,4 @@ plasmaPackage {
-     mobile_broadband_provider_info modemmanager-qt networkmanager-qt openconnect
-     qca-qt5 solid
-   ];
--  enableParallelBuilding = true;
- }
-diff --git a/pkgs/desktops/plasma-5/plasma-pa.nix b/pkgs/desktops/plasma-5/plasma-pa.nix
-index f398e1a9efc0..ec40ffb96308 100644
---- a/pkgs/desktops/plasma-5/plasma-pa.nix
-+++ b/pkgs/desktops/plasma-5/plasma-pa.nix
-@@ -1,15 +1,13 @@
- {
--  plasmaPackage,
-+  mkDerivation,
-   extra-cmake-modules,
-   gconf, glib, kdoctools, kconfigwidgets, kcoreaddons, kdeclarative, kglobalaccel,
-   ki18n, libcanberra_gtk3, libpulseaudio, plasma-framework
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "plasma-pa";
--  nativeBuildInputs = [
--    extra-cmake-modules kdoctools
--  ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-     gconf glib kconfigwidgets kcoreaddons kdeclarative
-     kglobalaccel ki18n libcanberra_gtk3 libpulseaudio plasma-framework
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix b/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
-index 8af9caaa5795..fb0830eb59a7 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace-wallpapers.nix
-@@ -1,8 +1,8 @@
--{ plasmaPackage
-+{ mkDerivation
- , extra-cmake-modules
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "plasma-workspace-wallpapers";
-   outputs = [ "out" ];
-   nativeBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-index 8759c7d8c1e7..175a80fcb4c3 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-@@ -1,5 +1,5 @@
- {
--  plasmaPackage, lib, copyPathsToStore,
-+  mkDerivation, lib, copyPathsToStore,
- 
-   extra-cmake-modules, kdoctools,
- 
-@@ -12,7 +12,7 @@
-   libXcursor, pam, wayland
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "plasma-workspace";
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-diff --git a/pkgs/desktops/plasma-5/polkit-kde-agent.nix b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-index 1d7d20a7ffbf..bd3e5d6e1f4b 100644
---- a/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-+++ b/pkgs/desktops/plasma-5/polkit-kde-agent.nix
-@@ -1,10 +1,10 @@
- {
--  plasmaPackage, extra-cmake-modules,
-+  mkDerivation, extra-cmake-modules,
-   kcoreaddons, kconfig, kcrash, kdbusaddons, ki18n, kiconthemes, knotifications,
-   kwidgetsaddons, kwindowsystem, polkit-qt
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "polkit-kde-agent";
+   name = "kglobalaccel";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
    nativeBuildInputs = [ extra-cmake-modules ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/powerdevil.nix b/pkgs/desktops/plasma-5/powerdevil.nix
-index c3469cc2ebc8..4660efd66aba 100644
---- a/pkgs/desktops/plasma-5/powerdevil.nix
-+++ b/pkgs/desktops/plasma-5/powerdevil.nix
+diff --git a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
+index f93aa0967f67..2b4e28ca4920 100644
+--- a/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kguiaddons.nix
 @@ -1,10 +1,10 @@
--{ plasmaPackage, extra-cmake-modules, kdoctools, bluez-qt, kactivities
-+{ mkDerivation, extra-cmake-modules, kdoctools, bluez-qt, kactivities
- , kauth, kconfig, kdbusaddons, kdelibs4support, kglobalaccel, ki18n
- , kidletime, kio, knotifyconfig, kwayland, libkscreen, networkmanager-qt
- , plasma-workspace, qtx11extras, solid, udev
- }:
- 
--plasmaPackage {
-+mkDerivation {
-   name = "powerdevil";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-diff --git a/pkgs/desktops/plasma-5/systemsettings.nix b/pkgs/desktops/plasma-5/systemsettings.nix
-index 4146e34c2f73..5ada154f77d4 100644
---- a/pkgs/desktops/plasma-5/systemsettings.nix
-+++ b/pkgs/desktops/plasma-5/systemsettings.nix
-@@ -1,12 +1,12 @@
  {
--  plasmaPackage, extra-cmake-modules, kdoctools, makeQtWrapper,
-+  mkDerivation, extra-cmake-modules, kdoctools, makeQtWrapper,
-   kcmutils, kconfig, kdbusaddons, khtml, ki18n, kiconthemes, kio, kitemviews,
-   kservice, kwindowsystem, kxmlgui, qtquickcontrols, qtquickcontrols2
+-  kdeFramework, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   qtbase, qtx11extras,
  }:
  
--plasmaPackage {
+-kdeFramework {
 +mkDerivation {
-   name = "systemsettings";
--  nativeBuildInputs = [ extra-cmake-modules kdoctools makeQtWrapper ];
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [
-     kcmutils kconfig kdbusaddons khtml ki18n kiconthemes kio kitemviews kservice
-     kwindowsystem kxmlgui qtquickcontrols qtquickcontrols2
+   name = "kguiaddons";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/khtml.nix b/pkgs/development/libraries/kde-frameworks/khtml.nix
+index 99f6fe31e0d7..d6ec1ab901f4 100644
+--- a/pkgs/development/libraries/kde-frameworks/khtml.nix
++++ b/pkgs/development/libraries/kde-frameworks/khtml.nix
+@@ -1,10 +1,12 @@
+-{ kdeFramework, lib, extra-cmake-modules, giflib, karchive
+-, kcodecs, kglobalaccel, ki18n, kiconthemes, kio, kjs
+-, knotifications, kparts, ktextwidgets, kwallet, kwidgetsaddons
+-, kwindowsystem, kxmlgui, perl, phonon, qtx11extras, sonnet
++{
++  mkDerivation, lib,
++  extra-cmake-modules, perl,
++  giflib, karchive, kcodecs, kglobalaccel, ki18n, kiconthemes, kio, kjs,
++  knotifications, kparts, ktextwidgets, kwallet, kwidgetsaddons, kwindowsystem,
++  kxmlgui, phonon, qtx11extras, sonnet
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "khtml";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules perl ];
+diff --git a/pkgs/development/libraries/kde-frameworks/ki18n.nix b/pkgs/development/libraries/kde-frameworks/ki18n.nix
+index 68f29c8314f3..649f1db39524 100644
+--- a/pkgs/development/libraries/kde-frameworks/ki18n.nix
++++ b/pkgs/development/libraries/kde-frameworks/ki18n.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib,
++  mkDerivation, lib,
+   extra-cmake-modules, gettext, python,
+   qtbase, qtdeclarative, qtscript,
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "ki18n";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kiconthemes/default.nix b/pkgs/development/libraries/kde-frameworks/kiconthemes/default.nix
+index 6102bb0d4b56..f1d8503804ea 100644
+--- a/pkgs/development/libraries/kde-frameworks/kiconthemes/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kiconthemes/default.nix
+@@ -1,9 +1,10 @@
+-{ kdeFramework, lib, copyPathsToStore
+-, extra-cmake-modules
+-, karchive, kconfigwidgets, ki18n, breeze-icons, kitemviews, qtsvg
++{
++  mkDerivation, lib, copyPathsToStore,
++  extra-cmake-modules,
++  karchive, kconfigwidgets, ki18n, breeze-icons, kitemviews, qtsvg
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kiconthemes";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+diff --git a/pkgs/development/libraries/kde-frameworks/kidletime.nix b/pkgs/development/libraries/kde-frameworks/kidletime.nix
+index bfec344ca112..4139674cd397 100644
+--- a/pkgs/development/libraries/kde-frameworks/kidletime.nix
++++ b/pkgs/development/libraries/kde-frameworks/kidletime.nix
+@@ -1,10 +1,10 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules
+-, qtbase
+-, qtx11extras
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  qtbase, qtx11extras
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kidletime";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kimageformats.nix b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
+index 2a8e825893bf..b711328cf893 100644
+--- a/pkgs/development/libraries/kde-frameworks/kimageformats.nix
++++ b/pkgs/development/libraries/kde-frameworks/kimageformats.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   ilmbase, karchive, qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kimageformats";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kinit/default.nix b/pkgs/development/libraries/kde-frameworks/kinit/default.nix
+index f5cfa166e911..51c0e40617a9 100644
+--- a/pkgs/development/libraries/kde-frameworks/kinit/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kinit/default.nix
+@@ -1,13 +1,12 @@
+ {
+-  kdeFramework, lib, copyPathsToStore,
++  mkDerivation, lib, copyPathsToStore,
+   extra-cmake-modules, kdoctools,
+   kconfig, kcrash, ki18n, kio, kparts, kservice, kwindowsystem, plasma-framework
+ }:
+ 
+-let
+-  inherit (lib) getLib;
+-in
+-kdeFramework {
++let inherit (lib) getLib; in
++
++mkDerivation {
+   name = "kinit";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kio/default.nix b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+index 3f4ae5a25c2b..86cb72707a58 100644
+--- a/pkgs/development/libraries/kde-frameworks/kio/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kio/default.nix
+@@ -1,13 +1,13 @@
+-{ kdeFramework, lib, copyPathsToStore
+-, extra-cmake-modules, acl, karchive
+-, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons
+-, kdbusaddons, kdoctools, ki18n, kiconthemes, kitemviews
+-, kjobwidgets, knotifications, kservice, ktextwidgets, kwallet
+-, kwidgetsaddons, kwindowsystem, kxmlgui
+-, qtscript, qtx11extras, solid, fetchpatch
++{
++  mkDerivation, lib, copyPathsToStore,
++  extra-cmake-modules, kdoctools,
++  acl, karchive, kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons,
++  kdbusaddons, ki18n, kiconthemes, kitemviews, kjobwidgets, knotifications,
++  kservice, ktextwidgets, kwallet, kwidgetsaddons, kwindowsystem, kxmlgui,
++  qtscript, qtx11extras, solid, fetchpatch
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kio";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kitemmodels.nix b/pkgs/development/libraries/kde-frameworks/kitemmodels.nix
+index e2f0633da8c5..a769d30b3c3d 100644
+--- a/pkgs/development/libraries/kde-frameworks/kitemmodels.nix
++++ b/pkgs/development/libraries/kde-frameworks/kitemmodels.nix
+@@ -1,13 +1,15 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules, qtbase
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kitemmodels";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+     broken = builtins.compareVersions qtbase.version "5.6.0" < 0;
+   };
+   nativeBuildInputs = [ extra-cmake-modules ];
+-  buildInputs = [ qtbase ];
++  propagatedBuildInputs = [ qtbase ];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/kitemviews.nix b/pkgs/development/libraries/kde-frameworks/kitemviews.nix
+index df420f8f4b99..7e317deef581 100644
+--- a/pkgs/development/libraries/kde-frameworks/kitemviews.nix
++++ b/pkgs/development/libraries/kde-frameworks/kitemviews.nix
+@@ -1,13 +1,15 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules, qtbase, qttools
++{
++  mkDerivation, lib,
++  extra-cmake-modules,
++  qtbase, qttools
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kitemviews";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+     broken = builtins.compareVersions qtbase.version "5.6.0" < 0;
+   };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+-  buildInputs = [ qtbase ];
++  propagatedBuildInputs = [ qtbase ];
+ }
+diff --git a/pkgs/development/libraries/kde-frameworks/kjobwidgets.nix b/pkgs/development/libraries/kde-frameworks/kjobwidgets.nix
+index ddc66d2eb20a..048f1290a996 100644
+--- a/pkgs/development/libraries/kde-frameworks/kjobwidgets.nix
++++ b/pkgs/development/libraries/kde-frameworks/kjobwidgets.nix
+@@ -1,11 +1,10 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules
+-, kcoreaddons
+-, kwidgetsaddons
+-, qttools, qtx11extras
++{
++  mkDerivation, lib,
++  extra-cmake-modules, qttools,
++  kcoreaddons, kwidgetsaddons, qtx11extras
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kjobwidgets";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kjs.nix b/pkgs/development/libraries/kde-frameworks/kjs.nix
+index abdc15ce8df6..20459498c3e8 100644
+--- a/pkgs/development/libraries/kde-frameworks/kjs.nix
++++ b/pkgs/development/libraries/kde-frameworks/kjs.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib
+-, extra-cmake-modules
+-, kdoctools
++{
++  mkDerivation, lib,
++  extra-cmake-modules, kdoctools
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kjs";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kjsembed.nix b/pkgs/development/libraries/kde-frameworks/kjsembed.nix
+index 95bc02422f1b..3a52761e2590 100644
+--- a/pkgs/development/libraries/kde-frameworks/kjsembed.nix
++++ b/pkgs/development/libraries/kde-frameworks/kjsembed.nix
+@@ -1,8 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kdoctools, ki18n, kjs
++{
++  mkDerivation, lib, extra-cmake-modules, kdoctools, ki18n, kjs
+ , qtsvg
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kjsembed";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kmediaplayer.nix b/pkgs/development/libraries/kde-frameworks/kmediaplayer.nix
+index 93a6b450f762..278a4240ab91 100644
+--- a/pkgs/development/libraries/kde-frameworks/kmediaplayer.nix
++++ b/pkgs/development/libraries/kde-frameworks/kmediaplayer.nix
+@@ -1,10 +1,10 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules
+ , kparts
+ , kxmlgui
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kmediaplayer";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/knewstuff.nix b/pkgs/development/libraries/kde-frameworks/knewstuff.nix
+index 002418c65ad0..b32a073fb33a 100644
+--- a/pkgs/development/libraries/kde-frameworks/knewstuff.nix
++++ b/pkgs/development/libraries/kde-frameworks/knewstuff.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, attica, karchive
++{ mkDerivation, lib, extra-cmake-modules, attica, karchive
+ , kcompletion, kconfig, kcoreaddons, ki18n, kiconthemes, kio
+ , kitemviews, kservice, ktextwidgets, kwidgetsaddons, kxmlgui
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "knewstuff";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/knotifications.nix b/pkgs/development/libraries/kde-frameworks/knotifications.nix
+index c1c079578725..2532f5b4b4f9 100644
+--- a/pkgs/development/libraries/kde-frameworks/knotifications.nix
++++ b/pkgs/development/libraries/kde-frameworks/knotifications.nix
+@@ -1,4 +1,4 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules
+ , kcodecs, kconfig, kcoreaddons, kwindowsystem
+ , libdbusmenu
+@@ -6,7 +6,7 @@
+ , qttools, qtx11extras
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "knotifications";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules qttools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/knotifyconfig.nix b/pkgs/development/libraries/kde-frameworks/knotifyconfig.nix
+index 0e357aecb999..29c779e6598d 100644
+--- a/pkgs/development/libraries/kde-frameworks/knotifyconfig.nix
++++ b/pkgs/development/libraries/kde-frameworks/knotifyconfig.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcompletion, kconfig
++{ mkDerivation, lib, extra-cmake-modules, kcompletion, kconfig
+ , ki18n, kio, phonon
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "knotifyconfig";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kpackage/default.nix b/pkgs/development/libraries/kde-frameworks/kpackage/default.nix
+index 2953aea9a557..e83afaa8e827 100644
+--- a/pkgs/development/libraries/kde-frameworks/kpackage/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kpackage/default.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, fetchurl, lib, copyPathsToStore,
++  mkDerivation, fetchurl, lib, copyPathsToStore,
+   extra-cmake-modules, kdoctools,
+   karchive, kconfig, kcoreaddons, ki18n
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kpackage";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kparts.nix b/pkgs/development/libraries/kde-frameworks/kparts.nix
+index ad6ea2dbc305..db0eb6c2a2cf 100644
+--- a/pkgs/development/libraries/kde-frameworks/kparts.nix
++++ b/pkgs/development/libraries/kde-frameworks/kparts.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
++{ mkDerivation, lib, extra-cmake-modules, kconfig, kcoreaddons
+ , ki18n, kiconthemes, kio, kjobwidgets, knotifications, kservice
+ , ktextwidgets, kwidgetsaddons, kxmlgui
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kparts";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kpeople.nix b/pkgs/development/libraries/kde-frameworks/kpeople.nix
+index 6acb5e2eed51..e10abf6ab627 100644
+--- a/pkgs/development/libraries/kde-frameworks/kpeople.nix
++++ b/pkgs/development/libraries/kde-frameworks/kpeople.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n
++{ mkDerivation, lib, extra-cmake-modules, kcoreaddons, ki18n
+ , kitemviews, kservice, kwidgetsaddons, qtdeclarative
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kpeople";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kplotting.nix b/pkgs/development/libraries/kde-frameworks/kplotting.nix
+index e132a45976f5..a0d6b4625d92 100644
+--- a/pkgs/development/libraries/kde-frameworks/kplotting.nix
++++ b/pkgs/development/libraries/kde-frameworks/kplotting.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules, qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kplotting";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kpty.nix b/pkgs/development/libraries/kde-frameworks/kpty.nix
+index 8bdaacb85f82..27acf536c36f 100644
+--- a/pkgs/development/libraries/kde-frameworks/kpty.nix
++++ b/pkgs/development/libraries/kde-frameworks/kpty.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcoreaddons, ki18n }:
++{ mkDerivation, lib, extra-cmake-modules, kcoreaddons, ki18n }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kpty";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kross.nix b/pkgs/development/libraries/kde-frameworks/kross.nix
+index 0e66d95b5cce..6b37c118183c 100644
+--- a/pkgs/development/libraries/kde-frameworks/kross.nix
++++ b/pkgs/development/libraries/kde-frameworks/kross.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcompletion, kcoreaddons
++{ mkDerivation, lib, extra-cmake-modules, kcompletion, kcoreaddons
+ , kdoctools, ki18n, kiconthemes, kio, kparts, kwidgetsaddons
+ , kxmlgui, qtscript
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kross";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/krunner.nix b/pkgs/development/libraries/kde-frameworks/krunner.nix
+index ec9ab7abe9f9..2f542591e49b 100644
+--- a/pkgs/development/libraries/kde-frameworks/krunner.nix
++++ b/pkgs/development/libraries/kde-frameworks/krunner.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kconfig, kcoreaddons
++{ mkDerivation, lib, extra-cmake-modules, kconfig, kcoreaddons
+ , ki18n, kio, kservice, plasma-framework, solid
+ , threadweaver
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "krunner";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kservice/default.nix b/pkgs/development/libraries/kde-frameworks/kservice/default.nix
+index 2751a7f5d6e0..2730cf536778 100644
+--- a/pkgs/development/libraries/kde-frameworks/kservice/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kservice/default.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib, copyPathsToStore,
++  mkDerivation, lib, copyPathsToStore,
+   bison, extra-cmake-modules, flex,
+   kconfig, kcoreaddons, kcrash, kdbusaddons, kdoctools, ki18n, kwindowsystem
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kservice";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   propagatedNativeBuildInputs = [ bison extra-cmake-modules flex ];
+diff --git a/pkgs/development/libraries/kde-frameworks/ktexteditor.nix b/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
+index fbd73c65eff6..bc4dcf6916b7 100644
+--- a/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
++++ b/pkgs/development/libraries/kde-frameworks/ktexteditor.nix
+@@ -1,4 +1,4 @@
+-{ kdeFramework, lib, copyPathsToStore
++{ mkDerivation, lib, copyPathsToStore
+ , extra-cmake-modules, perl
+ , karchive, kconfig, kguiaddons, kiconthemes, kparts
+ , libgit2
+@@ -6,7 +6,7 @@
+ , ki18n, kio, sonnet, syntax-highlighting
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "ktexteditor";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules perl ];
+diff --git a/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix b/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix
+index 25954c603971..695e7b991e7f 100644
+--- a/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix
++++ b/pkgs/development/libraries/kde-frameworks/ktextwidgets.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kcompletion, kconfig
++{ mkDerivation, lib, extra-cmake-modules, kcompletion, kconfig
+ , kconfigwidgets, ki18n, kiconthemes, kservice, kwindowsystem
+ , sonnet
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "ktextwidgets";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kunitconversion.nix b/pkgs/development/libraries/kde-frameworks/kunitconversion.nix
+index c04ded722aa4..e793bb8828f9 100644
+--- a/pkgs/development/libraries/kde-frameworks/kunitconversion.nix
++++ b/pkgs/development/libraries/kde-frameworks/kunitconversion.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, ki18n }:
++{ mkDerivation, lib, extra-cmake-modules, ki18n }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kunitconversion";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kwallet.nix b/pkgs/development/libraries/kde-frameworks/kwallet.nix
+index 48181040a757..31a29dbff921 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwallet.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwallet.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, kconfig, kconfigwidgets
++{ mkDerivation, lib, extra-cmake-modules, kconfig, kconfigwidgets
+ , kcoreaddons , kdbusaddons, kdoctools, ki18n, kiconthemes
+ , knotifications , kservice, kwidgetsaddons, kwindowsystem, libgcrypt, gpgme
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kwallet";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kwayland.nix b/pkgs/development/libraries/kde-frameworks/kwayland.nix
+index d34687def3e9..87c0bf847064 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwayland.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwayland.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib,
++  mkDerivation, lib,
+   extra-cmake-modules,
+   qtbase, wayland
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kwayland";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kwidgetsaddons.nix b/pkgs/development/libraries/kde-frameworks/kwidgetsaddons.nix
+index ce16e280faa7..4375cf064e10 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwidgetsaddons.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwidgetsaddons.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules, qtbase, qttools
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kwidgetsaddons";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix b/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
+index 4e02777e39cf..6fe57449b89f 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwindowsystem/default.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib, copyPathsToStore,
++  mkDerivation, lib, copyPathsToStore,
+   extra-cmake-modules,
+   qtbase, qttools, qtx11extras
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kwindowsystem";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kxmlgui.nix b/pkgs/development/libraries/kde-frameworks/kxmlgui.nix
+index ea800bf58ae0..80df93c61b80 100644
+--- a/pkgs/development/libraries/kde-frameworks/kxmlgui.nix
++++ b/pkgs/development/libraries/kde-frameworks/kxmlgui.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib, extra-cmake-modules, attica, kconfig
++{ mkDerivation, lib, extra-cmake-modules, attica, kconfig
+ , kconfigwidgets, kglobalaccel, ki18n, kiconthemes, kitemviews
+ , ktextwidgets, kwindowsystem, sonnet
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kxmlgui";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/kxmlrpcclient.nix b/pkgs/development/libraries/kde-frameworks/kxmlrpcclient.nix
+index f20f4a223945..714d768742e1 100644
+--- a/pkgs/development/libraries/kde-frameworks/kxmlrpcclient.nix
++++ b/pkgs/development/libraries/kde-frameworks/kxmlrpcclient.nix
+@@ -1,6 +1,6 @@
+-{ kdeFramework, lib, extra-cmake-modules, ki18n, kio }:
++{ mkDerivation, lib, extra-cmake-modules, ki18n, kio }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "kxmlrpcclient";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules ];
+diff --git a/pkgs/development/libraries/kde-frameworks/modemmanager-qt.nix b/pkgs/development/libraries/kde-frameworks/modemmanager-qt.nix
+index ea2e112ff678..c4edfeca5a32 100644
+--- a/pkgs/development/libraries/kde-frameworks/modemmanager-qt.nix
++++ b/pkgs/development/libraries/kde-frameworks/modemmanager-qt.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules
+ , modemmanager, qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "modemmanager-qt";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix b/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix
+index 80085bb2072d..340c76ef778d 100644
+--- a/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix
++++ b/pkgs/development/libraries/kde-frameworks/networkmanager-qt.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules
+ , qtbase, networkmanager
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "networkmanager-qt";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/oxygen-icons5.nix b/pkgs/development/libraries/kde-frameworks/oxygen-icons5.nix
+index 1d45b51274c5..919c4f36b158 100644
+--- a/pkgs/development/libraries/kde-frameworks/oxygen-icons5.nix
++++ b/pkgs/development/libraries/kde-frameworks/oxygen-icons5.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework
++{ mkDerivation
+ , lib
+ , extra-cmake-modules, qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "oxygen-icons5";
+   meta = {
+     license = lib.licenses.lgpl3Plus;
+diff --git a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+index 2fd667af0dc1..f47750145b53 100644
+--- a/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
++++ b/pkgs/development/libraries/kde-frameworks/plasma-framework.nix
+@@ -1,11 +1,11 @@
+-{ kdeFramework, lib, fetchurl, extra-cmake-modules, kactivities, karchive
++{ mkDerivation, lib, fetchurl, extra-cmake-modules, kactivities, karchive
+ , kconfig, kconfigwidgets, kcoreaddons, kdbusaddons, kdeclarative
+ , kdoctools, kglobalaccel, kguiaddons, ki18n, kiconthemes, kio
+ , knotifications, kpackage, kservice, kwayland, kwindowsystem, kxmlgui
+ , qtscript, qtx11extras
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "plasma-framework";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+diff --git a/pkgs/development/libraries/kde-frameworks/solid.nix b/pkgs/development/libraries/kde-frameworks/solid.nix
+index d32acf598ebc..f64b9936046d 100644
+--- a/pkgs/development/libraries/kde-frameworks/solid.nix
++++ b/pkgs/development/libraries/kde-frameworks/solid.nix
+@@ -1,10 +1,10 @@
+ {
+-  kdeFramework, lib,
++  mkDerivation, lib,
+   bison, extra-cmake-modules, flex,
+   qtbase, qtdeclarative, qttools
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "solid";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/sonnet.nix b/pkgs/development/libraries/kde-frameworks/sonnet.nix
+index ae3e72e2a46a..06165a57c3ac 100644
+--- a/pkgs/development/libraries/kde-frameworks/sonnet.nix
++++ b/pkgs/development/libraries/kde-frameworks/sonnet.nix
+@@ -1,9 +1,9 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules
+ , hunspell, qtbase, qttools
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "sonnet";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/syntax-highlighting.nix b/pkgs/development/libraries/kde-frameworks/syntax-highlighting.nix
+index f199321e6746..ebc33a8346ec 100644
+--- a/pkgs/development/libraries/kde-frameworks/syntax-highlighting.nix
++++ b/pkgs/development/libraries/kde-frameworks/syntax-highlighting.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules, perl, qtbase, qttools
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "syntax-highlighting";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/development/libraries/kde-frameworks/threadweaver.nix b/pkgs/development/libraries/kde-frameworks/threadweaver.nix
+index 4df3ff510cb9..3afedf18ecb1 100644
+--- a/pkgs/development/libraries/kde-frameworks/threadweaver.nix
++++ b/pkgs/development/libraries/kde-frameworks/threadweaver.nix
+@@ -1,8 +1,8 @@
+-{ kdeFramework, lib
++{ mkDerivation, lib
+ , extra-cmake-modules, qtbase
+ }:
+ 
+-kdeFramework {
++mkDerivation {
+   name = "threadweaver";
+   meta = {
+     maintainers = [ lib.maintainers.ttuegel ];
