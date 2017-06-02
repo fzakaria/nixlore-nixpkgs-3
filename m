@@ -1,34 +1,38 @@
-From: "Drakonis" <Drakonis@users.noreply.github.com>
+From: "Drakonis" <khronosforce@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gzdoom: 3.0.1 -> 3.1.0
-Date: Fri, 02 Jun 2017 15:21:56 +0000
-Message-ID: <26330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gzdoom: 3.0.1 -> 3.1.0
+Date: Fri, 02 Jun 2017 15:21:57 +0000
+Message-ID: <26330.patch.0fbe724172a1@nixpkgs.nixlore.dev>
+In-Reply-To: <26330@nixpkgs.nixlore.dev>
+References: <26330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26330/commits/0fbe724172a1a54704f22d06b209f2a4122032a9
 X-GitHub-Login: Drakonis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Updating to latest release.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/gzdoom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26330
-base-commit: 9cc17871c51ab13a4116c858e92a11b6b2e74cde
+diff --git a/pkgs/games/gzdoom/default.nix b/pkgs/games/gzdoom/default.nix
+index 6e1a98bf258a..dc51a6f0cc0e 100644
+--- a/pkgs/games/gzdoom/default.nix
++++ b/pkgs/games/gzdoom/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "gzdoom-${version}";
+-  version = "3.0.1";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coelckers";
+     repo = "gzdoom";
+     rev = "g${version}";
+-    sha256 = "0s0hl7pa2gr3cm884q7np5naybhv4hqhbfd3s45a8hdf72n6c9cm";
++    sha256 = "02287xvlk4a07ssm9y9h5vfsvdssshz13n5bbz13pfcani5d9flv";
+   };
+ 
+   nativeBuildInputs = [ cmake makeWrapper ];
