@@ -1,29 +1,32 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autorandr: 855c18b -> 1.1
-Date: Fri, 02 Jun 2017 21:51:04 +0000
-Message-ID: <26296.rc119959039@nixpkgs.nixlore.dev>
-In-Reply-To: <26296.patch.5c9f0d00c381@nixpkgs.nixlore.dev>
-References: <26296@nixpkgs.nixlore.dev> <26296.patch.5c9f0d00c381@nixpkgs.nixlore.dev>
+Subject: Calibre is broken -- apparently a change in qt5 hooks.
+Date: Fri, 02 Jun 2017 22:01:38 +0000
+Message-ID: <26335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296#discussion_r119959039
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26335
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-> @@ -22,22 +22,16 @@ in {
-> [...]
-> -        Type = "oneshot";
-> -        RemainAfterExit = false;
-> -      };
->        wantedBy = [ "sleep.target" ];
->      };
->  
-> +    services.udev.extraRules = ''
-> +      ACTION=="change", SUBSYSTEM=="drm", RUN+="${pkgs.bash}/bin/sh -c '${pkgs.systemd}/bin/systemctl is-active -q graphical.target && ${pkgs.systemd}/bin/systemctl start autorandr.service'"
+## Issue description
+
+Building calibre on master (53835c93cb4bc1c6228ee04d6788398a8ab36ab4) fails with
 
 ```
-ACTION=="change", SUBSYSTEM=="drm", TAG+="systemd", ENV{SYSTEMD_WANTS}="autorandr.service"
+checking for references to /tmp/nix-build-calibre-2.84.0.drv-0 in /nix/store/5qzsn5b4f473z0pjmlfm9aaay5gi81j5-calibre-2.84.0...
+RPATH of binary /nix/store/5qzsn5b4f473z0pjmlfm9aaay5gi81j5-calibre-2.84.0/lib/calibre/calibre/plugins/pictureflow.so contains a forbidden reference to /tmp/nix-build-calibre-2.84.0.drv-0
+builder for ‘/nix/store/6cajk06bb2d2ilg0b5rsrjsbfvnrljkf-calibre-2.84.0.drv’ failed with exit code 1
 ```
+
+libraries indeed have a reference to `/tmp/nix-build-calibre-2.84.0.drv-0/__nix_qt5__/lib`... The name says it all, the fault is ours, not upstream ;-).
+
+### Steps to reproduce
+
+Build calibre
+
+/cc @peterhoeg @ttuegel, any idea here ? Seems fairly complex...
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26335
