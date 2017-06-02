@@ -1,15 +1,15 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5ct: 0.30 -> 0.32
-Date: Fri, 02 Jun 2017 14:05:45 +0000
-Message-ID: <26120.merged.1496412345@nixpkgs.nixlore.dev>
-In-Reply-To: <26120@nixpkgs.nixlore.dev>
-References: <26120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: propagate outputs
+Date: Fri, 02 Jun 2017 14:38:05 +0000
+Message-ID: <26153.c305807151@nixpkgs.nixlore.dev>
+In-Reply-To: <26153@nixpkgs.nixlore.dev>
+References: <26153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26120
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26153#issuecomment-305807151
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0da92ddf2b9f30ddeb4e518e6b77a6628b6b458.
+What's wrong with saying `gcc.cc.man`? Propagating outputs seems ad hoc and potentially confusing to me.
