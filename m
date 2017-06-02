@@ -1,38 +1,33 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/45] kservice: propagate shared_mime_info to environment
-Date: Fri, 02 Jun 2017 23:00:31 +0000
-Message-ID: <26336.patch.acc45767c511@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/45] libkscreen: use QLatin1String instead of QStringLiteral
+Date: Fri, 02 Jun 2017 23:00:32 +0000
+Message-ID: <26336.patch.d9094c087e73@nixpkgs.nixlore.dev>
 In-Reply-To: <26336@nixpkgs.nixlore.dev>
 References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/acc45767c511946907257aeea27ff9e53975e108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336/commits/d9094c087e73ebc4aca615a354ec58194d2c1bc3
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+QStringLiteral stores strings in UTF-16 format, preventing Nix from detecting
+dependencies.
 ---
- pkgs/development/libraries/kde-frameworks/kservice/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../desktops/plasma-5/libkscreen/libkscreen-backends-path.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/kde-frameworks/kservice/default.nix b/pkgs/development/libraries/kde-frameworks/kservice/default.nix
-index e6822dc2afbf..3ac4f4dc2688 100644
---- a/pkgs/development/libraries/kde-frameworks/kservice/default.nix
-+++ b/pkgs/development/libraries/kde-frameworks/kservice/default.nix
-@@ -2,7 +2,7 @@
-   mkDerivation, lib, copyPathsToStore,
-   bison, extra-cmake-modules, flex,
-   kconfig, kcoreaddons, kcrash, kdbusaddons, kdoctools, ki18n, kwindowsystem,
--  qtbase,
-+  qtbase, shared_mime_info,
- }:
- 
- mkDerivation {
-@@ -14,5 +14,6 @@ mkDerivation {
-     kcrash kdbusaddons ki18n kwindowsystem qtbase
-   ];
-   propagatedBuildInputs = [ kconfig kcoreaddons ];
-+  propagatedUserEnvPkgs = [ shared_mime_info ]; # for kbuildsycoca5
-   patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
- }
+diff --git a/pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch b/pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch
+index 9d3cf49b9cd1..48be0d037df5 100644
+--- a/pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch
++++ b/pkgs/desktops/plasma-5/libkscreen/libkscreen-backends-path.patch
+@@ -17,7 +17,7 @@ Index: libkscreen-5.9.4/src/backendmanager.cpp
+ -        finfos.append(dir.entryInfoList());
+ -    }
+ -    return finfos;
+-+    const QDir dir(QStringLiteral(NIXPKGS_LIBKSCREEN_BACKENDS),
+++    const QDir dir(QLatin1String(NIXPKGS_LIBKSCREEN_BACKENDS),
+ +                   QStringLiteral("KSC_*"),
+ +                   QDir::SortFlags(QDir::QDir::Name),
+ +                   QDir::NoDotAndDotDot | QDir::Files);
