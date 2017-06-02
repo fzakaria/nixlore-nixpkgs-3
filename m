@@ -1,48 +1,36 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] youtube-dl: add pycryptodome dependency
-Date: Fri, 02 Jun 2017 14:28:11 +0000
-Message-ID: <26329.patch.4e1187fc60a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] youtube-dl: 2017.05.23 -> 2017.05.29
+Date: Fri, 02 Jun 2017 14:28:12 +0000
+Message-ID: <26329.patch.f53fc508a8c9@nixpkgs.nixlore.dev>
 In-Reply-To: <26329@nixpkgs.nixlore.dev>
 References: <26329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26329/commits/4e1187fc60a847d60f04d97fb0e44979096bf57c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26329/commits/f53fc508a8c954fec0b98b12a1be23e2af262f5f
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pycrypto library is used for HLS streams with encrypted segments.
-
-See https://github.com/rg3/youtube-dl/pull/8201
 ---
- pkgs/tools/misc/youtube-dl/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index 1acf0e65dea6..dda4d8713924 100644
+index dda4d8713924..853f644634d4 100644
 --- a/pkgs/tools/misc/youtube-dl/default.nix
 +++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, buildPythonApplication
--, zip, ffmpeg, rtmpdump, atomicparsley, pandoc
-+, zip, ffmpeg, rtmpdump, atomicparsley, pycryptodome, pandoc
- # Pandoc is required to build the package's man page. Release tarballs contain a
- # formatted man page already, though, it will still be installed. We keep the
- # manpage argument in place in case someone wants to use this derivation to
-@@ -8,6 +8,7 @@
- , generateManPage ? false
- , ffmpegSupport ? true
- , rtmpSupport ? true
-+, hlsEncryptedSupport ? true
- , makeWrapper }:
+@@ -15,11 +15,11 @@ with stdenv.lib;
+ buildPythonApplication rec {
  
- with stdenv.lib;
-@@ -23,6 +24,7 @@ buildPythonApplication rec {
+   name = "youtube-dl-${version}";
+-  version = "2017.05.23";
++  version = "2017.05.29";
+ 
+   src = fetchurl {
+     url = "https://yt-dl.org/downloads/${version}/${name}.tar.gz";
+-    sha256 = "1na2ccja8p18i3ypf7vjrxlh653906746l966fwm06b5q6867iwd";
++    sha256 = "11zh0h4hwwx39iv6qbkqbvf5a5mgj71ngj2kp7zmq7g0qh37x9rx";
+   };
  
    nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ zip ] ++ optional generateManPage pandoc;
-+  propagatedBuildInputs = optional hlsEncryptedSupport pycryptodome;
- 
-   # Ensure ffmpeg is available in $PATH for post-processing & transcoding support.
-   # rtmpdump is required to download files over RTMP
