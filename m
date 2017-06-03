@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lightdm: allow cursor theme customisation. [WIP]
-Date: Sat, 03 Jun 2017 14:37:18 +0000
-Message-ID: <25974.c305978908@nixpkgs.nixlore.dev>
-In-Reply-To: <25974@nixpkgs.nixlore.dev>
-References: <25974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pharo-vm: Add third-party libraries to LD_LIBRARY_PATH
+Date: Sat, 03 Jun 2017 14:41:08 +0000
+Message-ID: <25681.c305979142@nixpkgs.nixlore.dev>
+In-Reply-To: <25681@nixpkgs.nixlore.dev>
+References: <25681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25974#issuecomment-305978908
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25681#issuecomment-305979142
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is an issue about setting up a global cursor theme https://github.com/NixOS/nixpkgs/issues/22652 however it doesn't sound like anyone's found a solution yet ☹️ (which is what partially motivated this patch though admittedly I haven't looked too much into setting up a global `default/index.theme`).
+That looks good to me. I did something similar in the experimental #25058.
