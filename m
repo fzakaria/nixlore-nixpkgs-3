@@ -1,78 +1,37 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/bcache: /bin/sh -> ${bash}/bin/sh
-Date: Sat, 03 Jun 2017 18:02:48 +0000
-Message-ID: <26354.patch.581226cfb456@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/bcache: add services.udev.packages = [ bcache-tools ]
+Date: Sat, 03 Jun 2017 18:02:49 +0000
+Message-ID: <26354.patch.5b4836838686@nixpkgs.nixlore.dev>
 In-Reply-To: <26354@nixpkgs.nixlore.dev>
 References: <26354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26354/commits/581226cfb456b4c116594f1b79f45945703a4a4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26354/commits/5b48368386864af78658b7c18608df57f8e8a386
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or else `services.udev.packages = [ bcache-tools ]` cannot be used.
+Adds /dev/disk/by-{id,label}/* symlinks for bcache device nodes, in the
+final rootfs.
 
-To not break bcache in the initrd I'm modifying this in stage-1.nix:
-
-  -  --replace /bin/sh ${extraUtils}/bin/sh
-  +  --replace ${bash}/bin/sh ${extraUtils}/bin/sh
-
-Reasoning behind that change:
-
-* If not modifying the /bin/sh pattern in any way, it will also match
-  ${bash}/bin/sh, creating a broken path like
-  /nix/store/HASH-bash/nix/store/HASH-bash/bin/sh in the udev rule file.
-
-* The addition of /bin/sh was done in 775f381a9e34
-  ("stage-1: add bcache support"). It seems somewhat plausible that
-  no new users have appeared since then and we can take this opportunity
-  to back out of this change without much fear of regressions.
-
-  If there _are_ regressions, they should be in the form of build time
-  errors, not runtime (boot), due to how the udev rule output is checked
-  for invalid path references. So low risk, IMHO.
-
-* An alternative approach could be to copy the /bin/sh substitute rule
-  over to the non-initrd udev rules implementation in NixOS, but I think
-  this way is better:
-  - The rules file comes with a working path out of the box.
-  - We can use more precise pattern matching when modifying the udev
-    rules for the initrd.
+Symlinks will only be created for bcache devices that contain
+filesystems. So if you have a blank bcache device or run LVM on top of
+bcache you will not get this kind of symlink.
 ---
- nixos/modules/system/boot/stage-1.nix           | 2 +-
- pkgs/tools/filesystems/bcache-tools/default.nix | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/tasks/bcache.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index e3a3b6f88cf2..73608a0e27f2 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -167,7 +167,7 @@ let
-             --replace /sbin/blkid ${extraUtils}/bin/blkid \
-             --replace ${pkgs.lvm2}/sbin ${extraUtils}/bin \
-             --replace /sbin/mdadm ${extraUtils}/bin/mdadm \
--            --replace /bin/sh ${extraUtils}/bin/sh \
-+            --replace ${pkgs.bash}/bin/sh ${extraUtils}/bin/sh \
-             --replace /usr/bin/readlink ${extraUtils}/bin/readlink \
-             --replace /usr/bin/basename ${extraUtils}/bin/basename \
-             --replace ${udev}/bin/udevadm ${extraUtils}/bin/udevadm
-diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
-index e1a2f7d5bf7e..1eedff5c011e 100644
---- a/pkgs/tools/filesystems/bcache-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcache-tools/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, utillinux }:
-+{ stdenv, fetchurl, pkgconfig, utillinux, bash }:
+diff --git a/nixos/modules/tasks/bcache.nix b/nixos/modules/tasks/bcache.nix
+index f988ec02af72..3bfdf89e0cf5 100644
+--- a/nixos/modules/tasks/bcache.nix
++++ b/nixos/modules/tasks/bcache.nix
+@@ -4,6 +4,8 @@
  
- stdenv.mkDerivation rec {
-   name = "bcache-tools-${version}";
-@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+   environment.systemPackages = [ pkgs.bcache-tools ];
  
-   preBuild = ''
-     export makeFlags="$makeFlags PREFIX=\"$out\" UDEVLIBDIR=\"$out/lib/udev/\"";
-+    sed -e "s|/bin/sh|${bash}/bin/sh|" -i *.rules
-   '';
- 
-   preInstall = ''
++  services.udev.packages = [ pkgs.bcache-tools ];
++
+   boot.initrd.extraUdevRulesCommands = ''
+     cp -v ${pkgs.bcache-tools}/lib/udev/rules.d/*.rules $out/
+   ''; 
