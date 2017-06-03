@@ -1,29 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixup calibre RPATH stuff
-Date: Sat, 03 Jun 2017 09:36:12 +0000
-Message-ID: <26209.c305964052@nixpkgs.nixlore.dev>
-In-Reply-To: <26209@nixpkgs.nixlore.dev>
-References: <26209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] go-jira: init at 0.1.14
+Date: Sat, 03 Jun 2017 11:25:56 +0000
+Message-ID: <26240.rc119984938@nixpkgs.nixlore.dev>
+In-Reply-To: <26240.rc119499719@nixpkgs.nixlore.dev>
+References: <26240@nixpkgs.nixlore.dev> <26240.rc119499719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26209#issuecomment-305964052
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26240#discussion_r119984938
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would seem a bit nicer to have something like this (it builds):
-```diff
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -61,7 +61,8 @@ stdenv.mkDerivation rec {
-     chardet cherrypy html5lib_0_9999999 odfpy routes
-   ]);
- 
--  installPhase = ''
-+  dontInstall = true;
-+  postInstall = ''
-     export HOME=$TMPDIR/fakehome
-     export POPPLER_INC_DIR=${poppler_utils.dev}/include/poppler
-     export POPPLER_LIB_DIR=${poppler_utils.out}/lib
-```
+> diff --git a/pkgs/applications/misc/go-jira/default.nix b/pkgs/applications/misc/go-jira/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    description = "simple command line client for Atlassian's Jira service written in Go";
+> +    homepage = "https://github.com/Netflix-Skunkworks/go-jira";
+> +    licence = stdenv.lib.licenses.asl20;
+> +    platforms = stdenv.lib.platforms.linux;
+> +  };
+> +
+> +  src = fetchurl {
+> +    url = https://github.com/Netflix-Skunkworks/go-jira/releases/download/v0.1.14/jira-linux-amd64;
+
+We have a couple in our repo.
