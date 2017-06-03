@@ -1,41 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bcache-tools: add name to the source store path
-Date: Sat, 03 Jun 2017 08:29:01 +0000
-Message-ID: <26344.patch.7b79889977e2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too
+Date: Sat, 03 Jun 2017 08:29:02 +0000
+Message-ID: <26344.c305960666@nixpkgs.nixlore.dev>
 In-Reply-To: <26344@nixpkgs.nixlore.dev>
 References: <26344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344/commits/7b79889977e29fd9b6e9625e9c6400a2e238fb2c
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344#issuecomment-305960666
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So that
-
- $ nix-build -A bcache-tools.src
-
-gives
-
- /nix/store/HASH-bcache-tools-1.0.7.tar.gz
-
-instead of
-
- /nix/store/HASH-v1.0.7.tar.gz
----
- pkgs/tools/filesystems/bcache-tools/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
-index 288cd14c16bb..e1a2f7d5bf7e 100644
---- a/pkgs/tools/filesystems/bcache-tools/default.nix
-+++ b/pkgs/tools/filesystems/bcache-tools/default.nix
-@@ -5,6 +5,7 @@ stdenv.mkDerivation rec {
-   version = "1.0.7";
- 
-   src = fetchurl {
-+    name = "${name}.tar.gz";
-     url = "https://github.com/g2p/bcache-tools/archive/v${version}.tar.gz";
-     sha256 = "1gbsh2qw0a7kgck6w0apydiy37nnz5xvdgipa0yqrfmghl86vmv4";
-   };
+@bjornfor, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @abbradar and @urkud to be potential reviewers.
