@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] Unwrap Qt 5 packages
-Date: Sat, 03 Jun 2017 15:39:53 +0000
-Message-ID: <26336.c305982601@nixpkgs.nixlore.dev>
-In-Reply-To: <26336@nixpkgs.nixlore.dev>
-References: <26336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too
+Date: Sat, 03 Jun 2017 15:55:51 +0000
+Message-ID: <26344.c305983586@nixpkgs.nixlore.dev>
+In-Reply-To: <26344@nixpkgs.nixlore.dev>
+References: <26344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336#issuecomment-305982601
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344#issuecomment-305983586
+X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the explanation @ttuegel. We should indeed not fight upstream's design. I thought it be good to have the argumentation you gave now because its otherwise hard to track why certain design choices were made and abandoned.
+@abbradar  @bjornfor See https://github.com/bjornfor/nixpkgs/commit/2230f640a6869a2f9d9b877b2bf5693821d36379#commitcomment-22384001
