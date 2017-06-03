@@ -1,27 +1,15 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autorandr: 855c18b -> 1.1
-Date: Sat, 03 Jun 2017 04:35:15 +0000
-Message-ID: <26296.rc119979084@nixpkgs.nixlore.dev>
-In-Reply-To: <26296.rc119959039@nixpkgs.nixlore.dev>
-References: <26296@nixpkgs.nixlore.dev> <26296.rc119959039@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jun 2017 04:35:23 +0000
+Message-ID: <26296.closed.1496464523@nixpkgs.nixlore.dev>
+In-Reply-To: <26296@nixpkgs.nixlore.dev>
+References: <26296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296#discussion_r119979084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
-> @@ -22,22 +22,16 @@ in {
-> [...]
-> -        Type = "oneshot";
-> -        RemainAfterExit = false;
-> -      };
->        wantedBy = [ "sleep.target" ];
->      };
->  
-> +    services.udev.extraRules = ''
-> +      ACTION=="change", SUBSYSTEM=="drm", RUN+="${pkgs.bash}/bin/sh -c '${pkgs.systemd}/bin/systemctl is-active -q graphical.target && ${pkgs.systemd}/bin/systemctl start autorandr.service'"
-
-@Mic92 Great, thank you! Will ask this to go in upstream.
+Closed without merging.
