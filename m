@@ -1,17 +1,33 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too
-Date: Sat, 03 Jun 2017 17:13:03 +0000
-Message-ID: <26344.c305988576@nixpkgs.nixlore.dev>
-In-Reply-To: <26344@nixpkgs.nixlore.dev>
-References: <26344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] aliza: init at 1.29.2
+Date: Sat, 03 Jun 2017 17:31:42 +0000
+Message-ID: <26352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344#issuecomment-305988576
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking at 775f381a9e34abf502ad438ebce7258c5bae9643 it is clear the /bin/sh substitute rule was added for bcache. I think I'll close this PR and open a new one from my old branch: https://github.com/NixOS/nixpkgs/compare/master...bjornfor:bcache-udev-rules
+###### Motivation for this change
 
-And if the changes in the above branch does create a regression, it will be at build time (AFAICT), not runtime (when booting).
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26352
+base-commit: 1b6176e45b05cbb89cac49359ba15a15c9187f68
