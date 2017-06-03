@@ -1,31 +1,17 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
-Date: Fri, 02 Jun 2017 13:09:05 +0000
-Message-ID: <20271.c305782491@nixpkgs.nixlore.dev>
-In-Reply-To: <20271@nixpkgs.nixlore.dev>
-References: <20271@nixpkgs.nixlore.dev>
+Subject: Re: zeal does not work
+Date: Sat, 03 Jun 2017 09:55:04 +0000
+Message-ID: <20368.c305964968@nixpkgs.nixlore.dev>
+In-Reply-To: <20368@nixpkgs.nixlore.dev>
+References: <20368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#issuecomment-305782491
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20368#issuecomment-305964968
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added commits for desktop managers and window managers.
+@flosse https://github.com/NixOS/nixpkgs/blob/eedc0f0a78f807f9dafadf14b5ed944e0239bca2/nixos/modules/programs/qt5ct.nix#L27 indicates that simply setting `config.programs.qt5ct.enable` to true should work. (might not be available in all channels though)
 
-@nbp The PR is ready to review, could you please review it again when you have some time?
-
----
-
-Passing the following tests, unchecked means failure:
-- [x] test.gnome3
-- [ ] tests.gnome3-gdm
-- [x] tests.i3wm
-- [x] tests.plasma5
-- [x] sddm.default
-- [x] sddm.autoLogin
-- [x] slim
-- [x] xfce
-
-`gnome3-gdm` was also failing on the latest `nixos-unstable` (http://hydra.nixos.org/build/53595717), so I suppose the failure reason is not related to this PR contents.
+You can also set `environment.variables.QT_QPA_PLATFORMTHEME="qt5ct";` directly in configuration.nix.
