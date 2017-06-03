@@ -1,20 +1,25 @@
-From: "kampfschlaefer" <kampfschlaefer@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "nixos-rebuild switch" kills container networking 2
-Date: Sat, 03 Jun 2017 20:40:39 +0000
-Message-ID: <26342.c306000173@nixpkgs.nixlore.dev>
-In-Reply-To: <26342@nixpkgs.nixlore.dev>
-References: <26342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs manual: advise against overriding whole phases
+Date: Sat, 03 Jun 2017 20:49:59 +0000
+Message-ID: <26345.rc119994877@nixpkgs.nixlore.dev>
+In-Reply-To: <26345.patch.8c6fada372db@nixpkgs.nixlore.dev>
+References: <26345@nixpkgs.nixlore.dev> <26345.patch.8c6fada372db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26342#issuecomment-306000173
-X-GitHub-Login: kampfschlaefer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26345#discussion_r119994877
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @danbst, I think your test-case is showing a different problem then what you intend.
+> diff --git a/doc/stdenv.xml b/doc/stdenv.xml
+> @@ -318,7 +318,13 @@ containing some shell commands to be executed, or by redefining the
+>  shell function
+>  <varname><replaceable>name</replaceable>Phase</varname>.  The former
+>  is convenient to override a phase from the derivation, while the
+> -latter is convenient from a build script.</para>
+> +latter is convenient from a build script.
+> +
+> +However, typically one only wants to <emphasis>add</emphasis> some
 
-In your test you are *restart*ing the network-setup service. Even if that and all its dependencies had the ability to *reload* your test would not use that as you explicitly asked for restart.
-The problem this now shows is that the containers need networking and thus should be restarted too.
-
-The other part we probably should address is to make sure `systemctl reload network-setup` really reloads the network only adapting changed settings. Currently I think there are still parts in the networking services that can only restart instead of reload. And probably there will always be some places where a reload won't do it, for example when the first bridge is switched from stp=false to stp=true.
+Well, yes, but what if I really want to _replace_ the default phase behavior, but keep the hooks. We should really explain that.
