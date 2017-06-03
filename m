@@ -1,17 +1,35 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Datadog: package update + module refactoring
-Date: Sat, 03 Jun 2017 18:41:03 +0000
-Message-ID: <26350.c305993700@nixpkgs.nixlore.dev>
-In-Reply-To: <26350@nixpkgs.nixlore.dev>
-References: <26350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite3: 3.17.0 -> 3.19.2
+Date: Sat, 03 Jun 2017 18:46:23 +0000
+Message-ID: <26356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#issuecomment-305993700
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26356
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, all the changes I wanted to make are done and in this PR I think. The main difference is that we now use the blessed way to run datadog, i.e. through `supervisor`. This means datadog itself takes care of starting stuff, we just tell it what to run and start the supervisor. I also added datadog-trace-agent which allows people to make use of application tracing on their hosts.
+###### Motivation for this change
 
-I have again ported the API compatibility patch on top in case we want to support that still. Please let me know what you think of the changes in general and whether we're keen on keeping the old API layer.
+Update sqlite3 to the last version in staging
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26356
+base-commit: e2b0896cf6214a43613ba921b04148e7d8e86bac
