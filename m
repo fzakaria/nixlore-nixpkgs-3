@@ -1,16 +1,34 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot search beamPackages
-Date: Sat, 03 Jun 2017 02:20:20 +0000
-Message-ID: <26279.c305944294@nixpkgs.nixlore.dev>
-In-Reply-To: <26279@nixpkgs.nixlore.dev>
-References: <26279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpsoffice: cleanup and i686 version
+Date: Sat, 03 Jun 2017 04:07:09 +0000
+Message-ID: <26343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26279#issuecomment-305944294
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26343
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git bisect points to eeed6411ce6f1b9a6028dc1f521f35643bfd5901.
-cc @ericbmerritt
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26343
+base-commit: fabb5aa4b5182be445ddb50b66f818b95bdef182
