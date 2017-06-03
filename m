@@ -1,17 +1,17 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs manual: advise against overriding whole phases
-Date: Sat, 03 Jun 2017 17:01:30 +0000
-Message-ID: <26345.c305987860@nixpkgs.nixlore.dev>
-In-Reply-To: <26345@nixpkgs.nixlore.dev>
-References: <26345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too
+Date: Sat, 03 Jun 2017 17:13:03 +0000
+Message-ID: <26344.c305988576@nixpkgs.nixlore.dev>
+In-Reply-To: <26344@nixpkgs.nixlore.dev>
+References: <26344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26345#issuecomment-305987860
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344#issuecomment-305988576
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, changing `preFixupPhases` adds a new phase between `installPhase` and `fixupPhase`, whether they're overwritten or not (it's different from a `*Hook`).
+Looking at 775f381a9e34abf502ad438ebce7258c5bae9643 it is clear the /bin/sh substitute rule was added for bcache. I think I'll close this PR and open a new one from my old branch: https://github.com/NixOS/nixpkgs/compare/master...bjornfor:bcache-udev-rules
 
-Yes, you now get screwed if a package specifies `phases = ...` but that typically causes borkage in any package (because everyone who does that doesn't know they need `fixupPhase` so now you get manpages in wrong places or huge closures due to not shrinking rpaths).
+And if the changes in the above branch does create a regression, it will be at build time (AFAICT), not runtime (when booting).
