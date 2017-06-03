@@ -1,36 +1,43 @@
-From: "John Ramsden" <johnramsden@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Add buildversion and version
-Date: Sat, 03 Jun 2017 00:11:23 +0000
-Message-ID: <26337.patch.4c28cac0d36a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ipmiview: fix wrapper
+Date: Sat, 03 Jun 2017 00:11:24 +0000
+Message-ID: <26337.patch.c2d1cf5f3645@nixpkgs.nixlore.dev>
 In-Reply-To: <26337@nixpkgs.nixlore.dev>
 References: <26337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26337/commits/4c28cac0d36a4b2e54762ef6f123a936a8bac953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26337/commits/c2d1cf5f3645e7a32b9b2c0eaaf2995ca7e34a14
 X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/ipmiview/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/ipmiview/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/ipmiview/default.nix b/pkgs/applications/misc/ipmiview/default.nix
-index 030431ef3129..b841f0642435 100644
+index b841f0642435..11ef001ef54b 100644
 --- a/pkgs/applications/misc/ipmiview/default.nix
 +++ b/pkgs/applications/misc/ipmiview/default.nix
-@@ -4,10 +4,11 @@ assert stdenv.isLinux;
+@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
+    version = "2.12.0";
+    buildVersion = "160804";
  
- stdenv.mkDerivation rec {
-    name = "IPMIView-${version}";
--   version = "160804";
-+   version = "2.12.0";
-+   buildVersion = "160804";
- 
-    src = pkgs.fetchurl {
--    url = "ftp://ftp.supermicro.com/utility/IPMIView/Linux/IPMIView_2.12.0_build.${version}_bundleJRE_Linux_x64.tar.gz";
-+    url = "ftp://ftp.supermicro.com/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
+-   src = pkgs.fetchurl {
++   src = fetchurl {
+     url = "ftp://ftp.supermicro.com/utility/IPMIView/Linux/IPMIView_${version}_build.${buildVersion}_bundleJRE_Linux_x64.tar.gz";
      sha256 = "787a060413451a4a5993c31805f55a221087b7199bbaf20e9fe1254e2a76db42";
    };
+@@ -24,8 +24,9 @@ stdenv.mkDerivation rec {
+    installPhase = ''
+      mkdir -p $out/bin
+      cp -R . $out/
+-     echo "$out/jre/bin/java -jar $out/IPMIView20.jar" > $out/bin/IPMIView
+-     chmod +x $out/bin/IPMIView
++     makeWrapper $out/jre/bin/java $out/bin/IPMIView \
++       --prefix PATH : "$out/jre/bin" \
++       --add-flags "-jar $out/IPMIView20.jar"
+    '';
  
+    meta = with stdenv.lib; {
