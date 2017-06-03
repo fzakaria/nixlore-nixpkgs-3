@@ -1,40 +1,28 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Upgrades Airwave to version 367
-Date: Sat, 03 Jun 2017 17:45:53 +0000
-Message-ID: <26282.c305990506@nixpkgs.nixlore.dev>
-In-Reply-To: <26282@nixpkgs.nixlore.dev>
-References: <26282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliza: init at 1.29.2
+Date: Sat, 03 Jun 2017 17:46:30 +0000
+Message-ID: <26352.rc119991092@nixpkgs.nixlore.dev>
+In-Reply-To: <26352.rc119991049@nixpkgs.nixlore.dev>
+References: <26352@nixpkgs.nixlore.dev> <26352.rc119991049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26282#issuecomment-305990506
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352#discussion_r119991092
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does not built on my system:
+> diff --git a/pkgs/applications/science/medicine/aliza/default.nix b/pkgs/applications/science/medicine/aliza/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ qt4 zlib stdenv.cc.cc ]}
+> +
+> +    wrapProgram $out/bin/aliza-vtkvol \
+> +      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ qt4 zlib stdenv.cc.cc libX11 libXt ]}
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "http://www.aliza-dicom-viewer.com";
 
-```
--- The C compiler identification is GNU 5.4.0  
--- The CXX compiler identification is GNU 5.4.0                                                
--- Check for working C compiler: /nix/store/ab0kcjkbmpkb7ywasw91q80ndly26pdw-gcc-wrapper-5.4.0/bin/gcc                                                                                         
--- Check for working C compiler: /nix/store/ab0kcjkbmpkb7ywasw91q80ndly26pdw-gcc-wrapper-5.4.0/bin/gcc -- works                                                                                
--- Detecting C compiler ABI info               
--- Detecting C compiler ABI info - done        
--- Detecting C compile features                
--- Detecting C compile features - done         
--- Check for working CXX compiler: /nix/store/ab0kcjkbmpkb7ywasw91q80ndly26pdw-gcc-wrapper-5.4.0/bin/g++                                                                                       
--- Check for working CXX compiler: /nix/store/ab0kcjkbmpkb7ywasw91q80ndly26pdw-gcc-wrapper-5.4.0/bin/g++ -- works                                                                              
--- Detecting CXX compiler ABI info             
--- Detecting CXX compiler ABI info - done      
--- Detecting CXX compile features              
--- Detecting CXX compile features - done       
--- VSTSDK_PATH is set to /nix/store/9s8hlss2msamjq9lcg9lnabg85yhj9jq-vstsdk367_03_03_2017_build_352                                                                                            
-CMake Error at CMakeLists.txt:65 (message):    
-  VST SDK is not found.  You should set the VSTSDK_PATH variable to the                        
-  directory, where your copy of the VST SDK is located.                                        
-
-
--- Configuring incomplete, errors occurred!    
-See also "/build/airwave-1.3.3-src/build/CMakeFiles/CMakeOutput.log".
-```
+I couldn't really make out what may be the license based on the website: http://www.aliza-dicom-viewer.com/info/copyright  , should it be free?
+As for the other problems, I'm adding those.
