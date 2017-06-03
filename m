@@ -1,17 +1,37 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeal does not work
-Date: Sat, 03 Jun 2017 09:55:04 +0000
-Message-ID: <20368.c305964968@nixpkgs.nixlore.dev>
-In-Reply-To: <20368@nixpkgs.nixlore.dev>
-References: <20368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
+Date: Sat, 03 Jun 2017 11:28:01 +0000
+Message-ID: <20271.rc119984954@nixpkgs.nixlore.dev>
+In-Reply-To: <20271.patch.21d1dc7c5d70@nixpkgs.nixlore.dev>
+References: <20271@nixpkgs.nixlore.dev> <20271.patch.21d1dc7c5d70@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20368#issuecomment-305964968
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#discussion_r119984954
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@flosse https://github.com/NixOS/nixpkgs/blob/eedc0f0a78f807f9dafadf14b5ed944e0239bca2/nixos/modules/programs/qt5ct.nix#L27 indicates that simply setting `config.programs.qt5ct.enable` to true should work. (might not be available in all channels though)
+> diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
+> @@ -89,6 +89,56 @@ rmdir /var/lib/ipfs/.ipfs
+> [...]
+> +services.xserver.windowManager.i3.enable = true;
+> +</programlisting>
+> +      Should be changed to:
+> +<programlisting>
+> +services.xserver.windowManager.select = [ "i3" ];
+> +</programlisting>
+> +      Note: This option is a list because it is possible to enable multiple window managers at the same time.
+> +      If multiple window managers are set, the first in the list will become the default one.
 
-You can also set `environment.variables.QT_QPA_PLATFORMTHEME="qt5ct";` directly in configuration.nix.
+Unfortunately, there no ordering of elements guaranteed in NixOS, as the result of a merge can be whatever.
+If the following 2 modules are merged, you have no idea how that are going to be merged.
+
+```nix
+{ services.xserver.desktopManager.select = [ "plasma5" ]; }
+```
+```nix
+{ services.xserver.desktopManager.select = [ "gnome3" ]; }
+```
+
+Previously we had `mkOrder` properties with `mkBefore` and `mkAfter`, but these got replaced by a TODO in modules.nix.
