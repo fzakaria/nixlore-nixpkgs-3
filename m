@@ -1,17 +1,17 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "Balletie" <Balletie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No icons in KDE applications running outside Plasma
-Date: Sat, 03 Jun 2017 09:41:44 +0000
-Message-ID: <25762.c305964307@nixpkgs.nixlore.dev>
-In-Reply-To: <25762@nixpkgs.nixlore.dev>
-References: <25762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lightdm: allow cursor theme customisation. [WIP]
+Date: Sat, 03 Jun 2017 13:58:46 +0000
+Message-ID: <25974.c305976771@nixpkgs.nixlore.dev>
+In-Reply-To: <25974@nixpkgs.nixlore.dev>
+References: <25974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25762#issuecomment-305964307
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25974#issuecomment-305976771
+X-GitHub-Login: Balletie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be nice if that variable somehow got a sane default though. Okular for instance works ok without it (lots of icons missing, but not that big a deal actually). BUT - startup time is affected due to how icon lookup works: Without `QT_QPA_PLATFORMTHEME` set okular makes 400k+ stat calls looking for icons. With the variable set this is reduced to 9k and startup time is at least cut in half...
+I've been thinking about this change myself too, however I never got around to it. So it's very welcome.
 
-EDIT: seems it's set if `config.programs.qt5ct.enable` is true.
+Maybe it's also possible by setting the system-wide default cursor? A quick google shows that the location for this is `/usr/share/icons/default/index.theme`, so perhaps for NixOS it's `/run/current-system/sw/share/icons/default/index/theme`.
