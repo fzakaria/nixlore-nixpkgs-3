@@ -1,38 +1,41 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too [version 3]
-Date: Sat, 03 Jun 2017 18:02:46 +0000
-Message-ID: <26354@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bcache-tools: add name to the source store path
+Date: Sat, 03 Jun 2017 18:02:47 +0000
+Message-ID: <26354.patch.f12b0a217958@nixpkgs.nixlore.dev>
+In-Reply-To: <26354@nixpkgs.nixlore.dev>
+References: <26354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26354/commits/f12b0a2179585d443bf0abab3ac1cfccebc24512
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is an alternative version of https://github.com/NixOS/nixpkgs/pull/26344, with what I consider better stage-1.nix changes.
+So that
 
-Should fix https://github.com/NixOS/nixpkgs/issues/26281 ("Bcache udev rules not installed outside initrd").
+ $ nix-build -A bcache-tools.src
 
-(Apparently I cannot verify that these rules are working by generating symlinks to bcache devices in /dev/disk/by-*, because on my system I run LVM on top of bcache.)
+gives
 
-###### Things done
+ /nix/store/HASH-bcache-tools-1.0.7.tar.gz
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+instead of
 
+ /nix/store/HASH-v1.0.7.tar.gz
 ---
+ pkgs/tools/filesystems/bcache-tools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26354
-base-commit: 700e22f7bf8ca96741c2eb8fe13cf15bc6e67daa
+diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
+index 288cd14c16bb..e1a2f7d5bf7e 100644
+--- a/pkgs/tools/filesystems/bcache-tools/default.nix
++++ b/pkgs/tools/filesystems/bcache-tools/default.nix
+@@ -5,6 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.0.7";
+ 
+   src = fetchurl {
++    name = "${name}.tar.gz";
+     url = "https://github.com/g2p/bcache-tools/archive/v${version}.tar.gz";
+     sha256 = "1gbsh2qw0a7kgck6w0apydiy37nnz5xvdgipa0yqrfmghl86vmv4";
+   };
