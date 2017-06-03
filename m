@@ -1,48 +1,39 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ipmiview: 2.11.0 -> 2.12.0
-Date: Sat, 03 Jun 2017 22:41:57 +0000
-Message-ID: <26337.c306005740@nixpkgs.nixlore.dev>
-In-Reply-To: <26337@nixpkgs.nixlore.dev>
-References: <26337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: 2.5.2 -> 2.6.2
+Date: Sat, 03 Jun 2017 22:56:43 +0000
+Message-ID: <26366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26337#issuecomment-306005740
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26366
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it's looking for iKVM.jar, where should I put it? I tried wrapping it but it didn't work.
+I added libxcb as a dependency. Without it, 2.6.2 crashes on launch:
 
-I tried this:
+    $ slack
+    slack: error while loading shared libraries: libxcb.so.1: cannot open
+    shared object file: No such file or directory
 
-```
-      makeWrapper $out/jre/bin/java $out/bin/iKVM.jar \
-        --add-flags "-jar $out/iKVM.jar"
+###### Motivation for this change
 
-```
-and this:
+[Various fixes.](https://slack-files.com/T12KS1G65-F3QT9B7DJ-c285b109a3)
 
-```
-      makeWrapper $out/jre/bin/java $out/share/java/iKVM.jar \
-        --add-flags "-jar $out/iKVM.jar"
-```
+###### Things done
 
-```
-[pid 32358] execve("/home/john/.local/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/home/john/.node_modules/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/home/john/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/run/wrappers/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/run/wrappers/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/home/john/.nix-profile/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/home/john/.nix-profile/sbin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/home/john/.nix-profile/lib/kde4/libexec/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/nix/var/nix/profiles/default/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/nix/var/nix/profiles/default/sbin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/nix/var/nix/profiles/default/lib/kde4/libexec/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/run/current-system/sw/bin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/run/current-system/sw/sbin/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] execve("/run/current-system/sw/lib/kde4/libexec/java", ["java", "-Djava.library.path=.", "-jar", "iKVM.jar", "172.20.30.3", "ADMIN", "REDACTED", "null", "5900", "623", "0", "0"], [/* 91 vars */]) = -1 ENOENT (No such file or directory)
-[pid 32358] +++ exited with 255 +++
-[pid 32296] --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=32358, si_uid=1000, si_status=255, si_utime=0, si_stime=0} ---
-```
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26366
+base-commit: 0011f9065a1ad1da4db67bec8d535d91b0a78fba
