@@ -1,23 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rtags: 2.8-p1 -> 2.10
-Date: Sat, 03 Jun 2017 18:54:52 +0000
-Message-ID: <26280.c305994443@nixpkgs.nixlore.dev>
-In-Reply-To: <26280@nixpkgs.nixlore.dev>
-References: <26280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3_analyzer: 3.17.0 -> 3.19.2
+Date: Sat, 03 Jun 2017 18:56:09 +0000
+Message-ID: <26357.merged.1496516169@nixpkgs.nixlore.dev>
+In-Reply-To: <26357@nixpkgs.nixlore.dev>
+References: <26357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26280#issuecomment-305994443
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26357
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/26358 and this I get the same hash everywhere.
-
-```diff
--    sha256 = "0z32yncn3x1pm2l6r349kfwi6mi83vll820kka87agcla64pl1f2";
-+    sha256 = "0rv5hz4cfc1adpxvp4j4227nfc0p0yrjdc6l9i32jj11p69a5401";
-+    postFetch = ''
-+      rm $out/src/rct/tests/testfile_*.txt
-+    '';
-```
+Merged into master as 7daed84c0c6c71a56d839903cb996ecf3b80ff83.
