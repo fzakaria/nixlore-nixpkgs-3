@@ -1,36 +1,41 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too
-Date: Sat, 03 Jun 2017 08:29:00 +0000
-Message-ID: <26344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] bcache-tools: add name to the source store path
+Date: Sat, 03 Jun 2017 08:29:01 +0000
+Message-ID: <26344.patch.7b79889977e2@nixpkgs.nixlore.dev>
+In-Reply-To: <26344@nixpkgs.nixlore.dev>
+References: <26344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344/commits/7b79889977e29fd9b6e9625e9c6400a2e238fb2c
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Should fix https://github.com/NixOS/nixpkgs/issues/26281 ("Bcache udev rules not installed outside initrd").
+So that
 
-(Apparently I cannot verify that these rules are working by generating symlinks to bcache devices in /dev/disk/by-*, because on my system I run LVM on top of bcache.)
+ $ nix-build -A bcache-tools.src
 
-###### Things done
+gives
 
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+ /nix/store/HASH-bcache-tools-1.0.7.tar.gz
 
+instead of
+
+ /nix/store/HASH-v1.0.7.tar.gz
 ---
+ pkgs/tools/filesystems/bcache-tools/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26344
-base-commit: b520c30d9ece95b8c64caf6691db99d486e08717
+diff --git a/pkgs/tools/filesystems/bcache-tools/default.nix b/pkgs/tools/filesystems/bcache-tools/default.nix
+index 288cd14c16bb..e1a2f7d5bf7e 100644
+--- a/pkgs/tools/filesystems/bcache-tools/default.nix
++++ b/pkgs/tools/filesystems/bcache-tools/default.nix
+@@ -5,6 +5,7 @@ stdenv.mkDerivation rec {
+   version = "1.0.7";
+ 
+   src = fetchurl {
++    name = "${name}.tar.gz";
+     url = "https://github.com/g2p/bcache-tools/archive/v${version}.tar.gz";
+     sha256 = "1gbsh2qw0a7kgck6w0apydiy37nnz5xvdgipa0yqrfmghl86vmv4";
+   };
