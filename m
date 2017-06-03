@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autorandr: 855c18b -> 1.1
-Date: Sat, 03 Jun 2017 12:26:00 +0000
-Message-ID: <26296.reopened.1496492760@nixpkgs.nixlore.dev>
-In-Reply-To: <26296@nixpkgs.nixlore.dev>
-References: <26296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Datadog: package update + module refactoring
+Date: Sat, 03 Jun 2017 12:31:25 +0000
+Message-ID: <26350.c305972264@nixpkgs.nixlore.dev>
+In-Reply-To: <26350@nixpkgs.nixlore.dev>
+References: <26350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#issuecomment-305972264
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Another comment: actually JMX is used on one of our 5.13.2 boxes and it seems to Just Work™ so should be good on that front too. I have not configured it explicitly there (must have got triggered by some other integration) so FWIW the JMX service might be useless now too, just like `datadogd` one was. They now use Python's `supervisor` thing to manage that sort of stuff.
