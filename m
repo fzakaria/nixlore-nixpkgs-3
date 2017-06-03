@@ -1,38 +1,42 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] albert: 0.11.1 -> 0.11.3
-Date: Sat, 03 Jun 2017 00:46:52 +0000
-Message-ID: <26340.patch.b639681e017b@nixpkgs.nixlore.dev>
-In-Reply-To: <26340@nixpkgs.nixlore.dev>
-References: <26340@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: clarify building-nixos CD/DVD instructions
+Date: Sat, 03 Jun 2017 01:01:36 +0000
+Message-ID: <26341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26340/commits/b639681e017bcc973f2d40804a04e606e0cb45e7
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26341
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/albert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This change updates the instructions for building a NixOS ISO so that it's clear how to do it.
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index 80e77858a06b..f3c011e33335 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name    = "albert-${version}";
--  version = "0.11.1";
-+  version = "0.11.3";
- 
-   src = fetchFromGitHub {
-     owner  = "albertlauncher";
-     repo   = "albert";
-     rev    = "v${version}";
--    sha256 = "1ai0h3lbdac0a4xzd6pm3i0r8w0gfdnw9rdkj0szyzvm428f88s6";
-+    sha256 = "0ddz6h1334b9kqy1lfi7qa21znm3l0b9h0d4s62llxdasv103jh5";
-   };
- 
-   nativeBuildInputs = [ cmake makeQtWrapper ];
+Previously, the instructions stated to set NIXOS_CONFIG prior to running `nix-build`, yet the example provided by-passed NIXOS_CONFIG anyway. But the *really* important missing piece is the need for nixos/default.nix. See #21840.
+
+This change removes the NIXOS_CONFIG verbiage, and adds steps to clone nixpkgs and (most importantly) cd'ing into nixpkgs/nixos. That way, the reader may think: *Oh, so I need a default.nix and a configuration.nix. Ahhh, OK.*
+
+I purposely added the redundant default.nix argument.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26341
+base-commit: 788ce6e3df12bb0cf19fb9ccf8ffa75558b551ba
