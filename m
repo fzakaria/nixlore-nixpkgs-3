@@ -1,12 +1,12 @@
 From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aliza: init at 1.29.2
-Date: Sat, 03 Jun 2017 17:54:52 +0000
-Message-ID: <26352.rc119991224@nixpkgs.nixlore.dev>
+Date: Sat, 03 Jun 2017 17:59:20 +0000
+Message-ID: <26352.rc119991305@nixpkgs.nixlore.dev>
 In-Reply-To: <26352.rc119991049@nixpkgs.nixlore.dev>
 References: <26352@nixpkgs.nixlore.dev> <26352.rc119991049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352#discussion_r119991224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352#discussion_r119991305
 X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  meta = {
 > +    homepage = "http://www.aliza-dicom-viewer.com";
 
-Thank you!
+Should something be done about it being hosted on google drive?
