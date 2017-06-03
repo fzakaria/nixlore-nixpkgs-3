@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python distutils does not use C++ compiler on darwin
-Date: Tue, 30 May 2017 11:38:30 +0000
-Message-ID: <18729.closed.1496144310@nixpkgs.nixlore.dev>
-In-Reply-To: <18729@nixpkgs.nixlore.dev>
-References: <18729@nixpkgs.nixlore.dev>
+Subject: Re: Rethink httpd subservices
+Date: Sat, 03 Jun 2017 08:04:57 +0000
+Message-ID: <18977.c305959606@nixpkgs.nixlore.dev>
+In-Reply-To: <18977@nixpkgs.nixlore.dev>
+References: <18977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18729
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18977#issuecomment-305959606
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closing in favor of #22067.
