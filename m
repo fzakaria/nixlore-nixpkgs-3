@@ -1,22 +1,15 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: 1.4.0 -> 1.5.0
-Date: Sat, 03 Jun 2017 05:55:02 +0000
-Message-ID: <26322.c305953864@nixpkgs.nixlore.dev>
-In-Reply-To: <26322@nixpkgs.nixlore.dev>
-References: <26322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipmiview: 2.11.0 -> 2.12.0
+Date: Sat, 03 Jun 2017 06:05:33 +0000
+Message-ID: <26337.c305954291@nixpkgs.nixlore.dev>
+In-Reply-To: <26337@nixpkgs.nixlore.dev>
+References: <26337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26322#issuecomment-305953864
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26337#issuecomment-305954291
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right.
-
-The radare2 Makefile says:
-
-        ln -fs "${PWD}/sys/indent.sh" "${DESTDIR}${BINDIR}/r2-indent"
-        ln -fs "${PWD}/sys/r2-docker.sh" "${DESTDIR}${BINDIR}/r2-docker"
-
-so I guess that is where it goes wrong.
+You can use `strace -f -e execve <yourprogram>` in order to find out, which java it is looking for.
