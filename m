@@ -1,159 +1,283 @@
 From: "Mateusz Kowalczyk" <fuuzetsu@fuuzetsu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] datadog-trace-agent: add new package
-Date: Sat, 03 Jun 2017 12:21:18 +0000
-Message-ID: <26350.patch.9ba108dfb4fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] datadog service: update to use supervisor approach
+Date: Sat, 03 Jun 2017 12:21:19 +0000
+Message-ID: <26350.patch.fabc6d1ef97b@nixpkgs.nixlore.dev>
 In-Reply-To: <26350@nixpkgs.nixlore.dev>
 References: <26350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350/commits/9ba108dfb4fc0e2d6cbdb56795e01e260fe3c3ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350/commits/fabc6d1ef97b3593ed8df8b945ad479e9e2b1b40
 X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed to support datadog application tracing.
+Starting things manually has been deprecated for many versions and
+recently even removed for some things (datadogstatsd). Further, with
+this approach we don't have to worry about starting things ourselves, we
+just have to patch the supervisor config so that it knows what to use
+and it should do the work for us.
 ---
- .../dd-agent/datadog-trace-agent.nix          | 15 ++++
- pkgs/tools/networking/dd-agent/default.nix    |  5 +-
- pkgs/tools/networking/dd-agent/trace-deps.nix | 73 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 4 files changed, 94 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/tools/networking/dd-agent/datadog-trace-agent.nix
- create mode 100644 pkgs/tools/networking/dd-agent/trace-deps.nix
+ .../services/monitoring/dd-agent/dd-agent.nix |  24 +--
+ pkgs/tools/networking/dd-agent/default.nix    | 144 +++++++++++++-----
+ pkgs/top-level/python-packages.nix            |  18 +++
+ 3 files changed, 131 insertions(+), 55 deletions(-)
 
-diff --git a/pkgs/tools/networking/dd-agent/datadog-trace-agent.nix b/pkgs/tools/networking/dd-agent/datadog-trace-agent.nix
-new file mode 100644
-index 000000000000..a6e16d955ac5
---- /dev/null
-+++ b/pkgs/tools/networking/dd-agent/datadog-trace-agent.nix
-@@ -0,0 +1,15 @@
-+{ buildGoPackage, fetchFromGitHub, go, rake, git, writeText }:
+diff --git a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+index 04a21871519b..ea903b3ee9de 100644
+--- a/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
++++ b/nixos/modules/services/monitoring/dd-agent/dd-agent.nix
+@@ -15,7 +15,10 @@ let
+     collector_log_file: /var/log/datadog/collector.log
+     forwarder_log_file: /var/log/datadog/forwarder.log
+     dogstatsd_log_file: /var/log/datadog/dogstatsd.log
+-    pup_log_file:       /var/log/datadog/pup.log
++    jmxfetch_log_file:  /var/log/datadog/jmxfetch.log
++    go-metro_log_file:  /var/log/datadog/go-metro.log
++    trace-agent_log_file: /var/log/datadog/trace-agent.log
 +
-+let version = "5.12.3";
-+in
-+buildGoPackage {
-+  name = "datadog-trace-agent";
-+  src = fetchFromGitHub {
-+    owner = "datadog";
-+    repo = "datadog-trace-agent";
-+    rev = version;
-+    sha256 = "14qjkzmcvismzm9xkc8wns05c6986agxyiddvpn2dh0af60llx1z";
-+  };
-+  goPackagePath = "github.com/DataDog/datadog-trace-agent";
-+  goDeps = ./trace-deps.nix;
-+}
+     ${optionalString (cfg.tags != null ) "tags: ${concatStringsSep "," cfg.tags }"}
+     ${cfg.extraDdConfig}
+   '';
+@@ -116,27 +119,14 @@ in {
+ 
+     systemd.services.dd-agent = {
+       description = "Datadog agent monitor";
+-      path = [ cfg.agent pkgs.python pkgs.sysstat pkgs.procps ];
+-      wantedBy = [ "multi-user.target" ];
+-      serviceConfig = {
+-        ExecStart = "${cfg.agent}/bin/dd-agent foreground";
+-        User = "datadog";
+-        Group = "datadog";
+-        Restart = "always";
+-        RestartSec = 2;
+-      };
+-      restartTriggers = [ cfg.agent ddConf ] ++ etcSources;
+-    };
+-
+-    systemd.services.dd-jmxfetch = lib.mkIf (builtins.any (i: i.name == "jmx") cfg.integrations) {
+-      description = "Datadog JMX Fetcher";
+-      path = [ cfg.agent pkgs.python pkgs.sysstat pkgs.procps pkgs.jdk ];
++      path = [ pkgs.sysstat pkgs.procps ];
+       wantedBy = [ "multi-user.target" ];
+       serviceConfig = {
+-        ExecStart = "${cfg.agent}/bin/dd-jmxfetch";
++        ExecStart = "${pkgs.pythonPackages.supervisor}/bin/supervisord -c ${cfg.agent}/agent/supervisor.conf";
+         User = "datadog";
+         Group = "datadog";
+         Restart = "always";
++        WorkingDirectory = "${cfg.agent}";
+         RestartSec = 2;
+       };
+       restartTriggers = [ cfg.agent ddConf ] ++ etcSources;
 diff --git a/pkgs/tools/networking/dd-agent/default.nix b/pkgs/tools/networking/dd-agent/default.nix
-index 338804aa26b8..db13263c2ca9 100644
+index db13263c2ca9..c4f6bf4f895f 100644
 --- a/pkgs/tools/networking/dd-agent/default.nix
 +++ b/pkgs/tools/networking/dd-agent/default.nix
-@@ -1,5 +1,5 @@
+@@ -1,5 +1,6 @@
  { stdenv, fetchFromGitHub, pythonPackages
--, sysstat, unzip, makeWrapper
-+, sysstat, unzip, makeWrapper, datadog-trace-agent
+ , sysstat, unzip, makeWrapper, datadog-trace-agent
++, fetchurl
  # We need extraBuildInputs as we want to be able to override this
  # package with python packages _and_ have the produced binaries
  # wrapper with their PYTHONPATH. This means overrideAttrs is not
-@@ -115,6 +115,9 @@ in stdenv.mkDerivation rec {
-     wrapProgram $out/bin/dd-jmxfetch \
-       --prefix PYTHONPATH : $PYTHONPATH
+@@ -41,6 +42,11 @@ let
+     sha256 = "1nbjmkq0wdfndmx0qap69h2rkwkkb0632j87h9d3j99bykyav3y3";
+   };
  
-+    # Make sure to include trace-agent binary so APM can work.
-+    ln -s ${datadog-trace-agent}/bin/agent $out/bin/trace-agent
++  jmxArtifact = fetchurl
++    { url = "http://dd-jmxfetch.s3.amazonaws.com/jmxfetch-0.13.0-jar-with-dependencies.jar";
++      sha256 = "02rfn17q42kxiv2sv306ibdhvi8l4sbjdwhh1nwdlxw46pqh4ks1";
++    };
 +
+ in stdenv.mkDerivation rec {
+   name = "dd-agent-${version}";
+ 
+@@ -65,58 +71,120 @@ in stdenv.mkDerivation rec {
+     pythonPackages.requests
+     pythonPackages.simplejson
+     pythonPackages.supervisor
+-    pythonPackages.tornado
++    pythonPackages.tornado_3_2_2
+     pythonPackages.uptime
+   ] ++ extraBuildInputs;
+-  propagatedBuildInputs = with pythonPackages; [ python tornado ];
++  propagatedBuildInputs = with pythonPackages; [ python tornado_3_2_2 ];
+ 
+   buildCommand = ''
+     mkdir -p $out/bin
+     cp -R $src $out/agent
+     chmod u+w -R $out
+     PYTHONPATH=$out/agent:$PYTHONPATH
+-    ln -s $out/agent/agent.py $out/bin/dd-agent
+-    ln -s $out/agent/dogstatsd.py $out/bin/dogstatsd
+-    ln -s $out/agent/ddagent.py $out/bin/dd-forwarder
+ 
+-    # Move out default conf.d so that /etc/dd-agent/conf.d is used
+-    mv $out/agent/conf.d $out/agent/conf.d-system
+-
+-    # Sometime between 5.11.2 and 5.13.2 datadog moved out all its
+-    # checks into separate repository. Copy them back in so dd-agent
+-    # service can easily pick and choose by copying out configs into
+-    # its etc files.
+     mkdir -p $out/agent/checks.d
+-    for i in ${toString integrations}/* # */
+-    do
+-      if [ -f "$i/check.py" ]; then
+-        if [ -f "$i/conf.yaml.default" -o -f "$i/conf.yaml.example" ]; then
+-          local name=$(basename $i)
+-          cp $i/check.py $out/agent/checks.d/$name.py
+-          # Copy .default file first unless it doesn't exist then copy .default
+-          cp $i/conf.yaml.default $out/agent/conf.d-system/$name.yaml &> /dev/null || \
+-            cp $i/conf.yaml.example $out/agent/conf.d-system/$name.yaml
+-        fi
++    mkdir -p $out/agent/conf.d
++    mkdir -p $out/agent/conf.d/auto_conf
++
++    # Copy every available integration. Official script downloads the
++    # Python dependencies in this stage for each one but we defer that
++    # to the user through extraBuildInputs.
++    for INT in $(ls ${integrations}); do
++      INT_DIR="${integrations}/$INT"
++      if [ -f "$INT_DIR/check.py" ]; then
++        cp "$INT_DIR/check.py" "$out/agent/checks.d/$INT.py"
++      fi
++      if [ -f "$INT_DIR/conf.yaml.example" ]; then
++        cp "$INT_DIR/conf.yaml.example" "$out/agent/conf.d/$INT.yaml"
++      fi
++      if [ -f "$INT_DIR/auto_conf.yaml" ]; then
++        cp "$INT_DIR/auto_conf.yaml" "$out/agent/conf.d/auto_conf/$INT.yaml"
++      fi
++      if [ -f "$INT_DIR/conf.yaml.default" ]; then
++        cp "$INT_DIR/conf.yaml.default" "$out/agent/conf.d/$INT.yaml"
+       fi
+     done
+ 
+-    cat > $out/bin/dd-jmxfetch <<EOF
+-    #!/usr/bin/env bash
+-    exec ${python}/bin/python $out/agent/jmxfetch.py $@
++    # Get the JMX artifact.
++    mkdir -p $out/agent/checks/libs
++    ln -s ${jmxArtifact} $out/agent/checks/libs/
++
++    # Move out default conf.d so that /etc/dd-agent/conf.d is used
++    # which is configured through dd-agent NixOS service.
++    mv $out/agent/conf.d $out/agent/conf.d-system
++
++    # Supervisor
++    ln -s $out/agent/packaging/datadog-agent/source/supervisor.conf $out/agent/
++
++    # Link main agent script for user convenience: the user might
++    # want to run things like 'dd-agent flare' or 'dd-agent info'.
++    mkdir -p $out/bin
++    ln -s $out/agent/agent.py $out/bin/dd-agent
++    wrapProgram $out/bin/dd-agent --prefix PYTHONPATH : $PYTHONPATH
++
++    # Write our own supervisor.conf as we need to include trace-agent
++    # which doesn't come in source distribution file, modify, add
++    # PYTHONPATH... It's easier to just write whole config than to try
++    # and edit the existing one.
++    cat <<EOF > $out/agent/supervisor.conf
++    [supervisord]
++    logfile = /var/log/datadog/supervisord.log
++    logfile_maxbytes = 50MB
++    loglevel = info
++    nodaemon = true
++    identifier = supervisord
++    nocleanup = true
++    pidfile = /tmp/supervisord.pid
++
++    [rpcinterface:supervisor]
++    supervisor.rpcinterface_factory = supervisor.rpcinterface:make_main_rpcinterface
++
++    [unix_http_server]
++    file = /tmp/agent-supervisor.sock
++
++    [supervisorctl]
++    prompt = datadog
++    serverurl = unix:///tmp/agent-supervisor.sock
++
++    [program:collector]
++    command=${python}/bin/python agent/agent.py foreground --use-local-forwarder
++    redirect_stderr=true
++    priority=999
++    startsecs=2
++    environment=LANG=POSIX,PYTHONPATH='agent/checks/libs:$PYTHONPATH'
++
++    [program:forwarder]
++    command=${python}/bin/python agent/ddagent.py --use_simple_http_client=1
++    redirect_stderr=true
++    priority=998
++    startsecs=3
++    environment=PYTHONPATH='$PYTHONPATH'
++
++    [program:dogstatsd]
++    command=${python}/bin/python agent/dogstatsd.py --use-local-forwarder
++    redirect_stderr=true
++    priority=998
++    startsecs=3
++    environment=PYTHONPATH='$PYTHONPATH'
++
++    [program:jmxfetch]
++    command=${python}/bin/python agent/jmxfetch.py
++    redirect_stderr=true
++    priority=999
++    startsecs=3
++    environment=PYTHONPATH='$PYTHONPATH'
++
++    [program:trace-agent]
++    command=${datadog-trace-agent}/bin/agent
++    redirect_stderr=true
++    priority=998
++    startsecs=5
++    startretries=3
++    exitcodes=0
++
++    [group:datadog-agent]
++    programs=forwarder,collector,dogstatsd,jmxfetch,trace-agent
+     EOF
+-    chmod a+x $out/bin/dd-jmxfetch
+-
+-    wrapProgram $out/bin/dd-forwarder \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-    wrapProgram $out/bin/dd-agent \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-    wrapProgram $out/bin/dogstatsd \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-    wrapProgram $out/bin/dd-jmxfetch \
+-      --prefix PYTHONPATH : $PYTHONPATH
+-
+-    # Make sure to include trace-agent binary so APM can work.
+-    ln -s ${datadog-trace-agent}/bin/agent $out/bin/trace-agent
+ 
      patchShebangs $out
    '';
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8f0d061ed1c6..04347ee21d53 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -25825,6 +25825,24 @@ EOF
+     };
+   };
  
-diff --git a/pkgs/tools/networking/dd-agent/trace-deps.nix b/pkgs/tools/networking/dd-agent/trace-deps.nix
-new file mode 100644
-index 000000000000..ecbccce84a67
---- /dev/null
-+++ b/pkgs/tools/networking/dd-agent/trace-deps.nix
-@@ -0,0 +1,73 @@
-+[ { goPackagePath = "github.com/cihub/seelog";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/cihub/seelog";
-+      rev = "d2c6e5aa9fbfdd1c624e140287063c7730654115";
-+      sha256 = "0ab9kyrh51x1x71z37pwjsla0qv11a1qv697xafyc4r5nq5hds6p";
-+    };
-+  }
-+  { goPackagePath = "github.com/DataDog/datadog-go";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/DataDog/datadog-go";
-+      rev = "a9c7a9896c1847c9cc2b068a2ae68e9d74540a5d";
-+      sha256 = "1m1vpi2s22dqcq0fqhfp3skzkmsbmhzyiw2kh2dw6ii7qimy8zki";
-+    };
-+  }
-+  { goPackagePath = "github.com/go-ini/ini";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/go-ini/ini";
-+      rev = "74bdc99692c3408cb103221e38675ce8fda0a718";
-+      sha256 = "0ad93rznilmd1hw20nlkr7ywi3sbd299mynf4db20k5yl34r3498";
-+    };
-+  }
-+  { goPackagePath = "github.com/golang/tools";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/golang/tools";
-+      rev = "219e654bb7266d3b73c4610ed24c33d12560826a";
-+      sha256 = "05gj9l8i30iw3yrxsxl6b3bxcxmczw2ghk8i5v96d2ngkzgn5qsz";
-+    };
-+  }
-+  { goPackagePath = "github.com/philhofer/fwd";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/philhofer/fwd";
-+      rev = "98c11a7a6ec829d672b03833c3d69a7fae1ca972";
-+      sha256 = "1vp52nxmnh3acmxa2izlwcly65apm7fmiil76vzijakni36nxi8h";
-+    };
-+  }
-+  { goPackagePath = "github.com/shirou/gopsutil";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/shirou/gopsutil";
-+      rev = "70a1b78fe69202d93d6718fc9e3a4d6f81edfd58";
-+      sha256 = "04qbzj7r7ahq6s407lh9rb3xagbnaj5wp79siq49qkiz3101kfdb";
-+    };
-+  }
-+  { goPackagePath = "github.com/shirou/w32";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/shirou/w32";
-+      rev = "bb4de0191aa41b5507caa14b0650cdbddcd9280b";
-+      sha256 = "0xh5vqblhr2c3mlaswawx6nipi4rc2x73rbdvlkakmgi0nnl50m4";
-+    };
-+  }
-+  { goPackagePath = "github.com/StackExchange/wmi";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/StackExchange/wmi";
-+      rev = "e542ed97d15e640bdc14b5c12162d59e8fc67324";
-+      sha256 = "0x8l0v8x6n3y97lx7m50j3bnvf3pnpr02bbxig5lyw99ygrkr0yb";
-+    };
-+  }
-+  { goPackagePath = "github.com/tinylib/msgp";
-+    fetch = {
-+      type = "git";
-+      url = "https://github.com/tinylib/msgp";
-+      rev = "362bfb3384d53ae4d5dd745983a4d70b6d23628c";
-+      sha256 = "0b39cp417ndznkfwdqcbh89f9x3ml4rn7kf4l4als7vqrrwk7vrz";
-+    };
-+  }
-+]
-\ No newline at end of file
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31175f3372ea..50b6ad741690 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13701,6 +13701,8 @@ with pkgs;
- 
-   das_watchdog = callPackage ../tools/system/das_watchdog { };
- 
-+  datadog-trace-agent = callPackage ../tools/networking/dd-agent/datadog-trace-agent.nix {};
++  tornado_3_2_2 = buildPythonPackage rec {
++    name = "tornado-${version}";
++    version = "3.2.2";
 +
-   dbvisualizer = callPackage ../applications/misc/dbvisualizer {};
- 
-   dd-agent = callPackage ../tools/networking/dd-agent { };
++    propagatedBuildInputs = with self; [ backports_abc backports_ssl_match_hostname certifi singledispatch ];
++
++    # We specify the name of the test files to prevent
++    # https://github.com/NixOS/nixpkgs/issues/14634
++    checkPhase = ''
++      ${python.interpreter} -m unittest discover *_test.py
++    '';
++
++    src = pkgs.fetchurl {
++      url = "mirror://pypi/t/tornado/${name}.tar.gz";
++      sha256 = "13mq6nx98999zql8p2zlg4sj2hr2sxq9w11mqzi7rjfjs0z2sn8i";
++    };
++  };
++
+   tokenlib = buildPythonPackage rec {
+     name = "tokenlib-${version}";
+     version = "0.3.1";
