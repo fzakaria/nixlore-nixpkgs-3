@@ -1,37 +1,37 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/udev: replace /bin/sh with ${bash}/bin/sh
-Date: Sat, 03 Jun 2017 08:29:02 +0000
-Message-ID: <26344.patch.654f7564c7c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/bcache: add services.udev.packages = [ bcache-tools ]
+Date: Sat, 03 Jun 2017 08:29:03 +0000
+Message-ID: <26344.patch.045066de6e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <26344@nixpkgs.nixlore.dev>
 References: <26344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344/commits/654f7564c7c4a75c8c5e02e3234f761c63763ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344/commits/045066de6e8e963171b79f48e14a4e3c3d615e71
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for bcache-tools.
+Adds /dev/disk/by-{id,label}/* symlinks for bcache device nodes, in the
+final rootfs.
 
-Mind the '"' which will prevent bad substitution in the future in case
-bcache-tools gets patched to ${bash}/bin/sh instead of /bin/sh.
-
-Note that this substitution rule is already implemented in the handling
-of udev rules that goes into the initrd (stage-1.nix).
+Symlinks will only be created for bcache devices with a filesystem.
+So if you have a blank bcache device or run LVM on top of bcache you
+will not get this kind of symlink.
 ---
- nixos/modules/services/hardware/udev.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/tasks/bcache.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 9f42f9e59ad5..b995c203018b 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -61,6 +61,7 @@ let
-           --replace \"/sbin/mdadm \"${pkgs.mdadm}/sbin/mdadm \
-           --replace \"/sbin/blkid \"${pkgs.utillinux}/sbin/blkid \
-           --replace \"/bin/mount \"${pkgs.utillinux}/bin/mount \
-+          --replace \"/bin/sh \"${pkgs.bash}/bin/sh \
-           --replace /usr/bin/readlink ${pkgs.coreutils}/bin/readlink \
-           --replace /usr/bin/basename ${pkgs.coreutils}/bin/basename
-       done
+diff --git a/nixos/modules/tasks/bcache.nix b/nixos/modules/tasks/bcache.nix
+index f988ec02af72..3bfdf89e0cf5 100644
+--- a/nixos/modules/tasks/bcache.nix
++++ b/nixos/modules/tasks/bcache.nix
+@@ -4,6 +4,8 @@
+ 
+   environment.systemPackages = [ pkgs.bcache-tools ];
+ 
++  services.udev.packages = [ pkgs.bcache-tools ];
++
+   boot.initrd.extraUdevRulesCommands = ''
+     cp -v ${pkgs.bcache-tools}/lib/udev/rules.d/*.rules $out/
+   ''; 
