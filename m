@@ -1,15 +1,15 @@
 From: "dfoxfranke" <dfoxfranke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/bcache: install udev rules outside initrd too
-Date: Sat, 03 Jun 2017 15:55:51 +0000
-Message-ID: <26344.c305983586@nixpkgs.nixlore.dev>
-In-Reply-To: <26344@nixpkgs.nixlore.dev>
-References: <26344@nixpkgs.nixlore.dev>
+Subject: Re: Bcache udev rules not installed outside initrd
+Date: Sat, 03 Jun 2017 15:59:40 +0000
+Message-ID: <26281.c305983878@nixpkgs.nixlore.dev>
+In-Reply-To: <26281@nixpkgs.nixlore.dev>
+References: <26281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26344#issuecomment-305983586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26281#issuecomment-305983878
 X-GitHub-Login: dfoxfranke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar  @bjornfor See https://github.com/bjornfor/nixpkgs/commit/2230f640a6869a2f9d9b877b2bf5693821d36379#commitcomment-22384001
+Okay, that would do it. In my case I'm also running LVM, but I have a LUKS layer (named `/dev/mapper/crypt0`) in between. The UUID of the symlink that points to `/dev/bcache0` is the one shown by `cryptsetup luksDump /dev/bcache0`. I do *not* have any UUID symlink pointing to my `crypt0` device, which is formatted as an LVM physical volume.
