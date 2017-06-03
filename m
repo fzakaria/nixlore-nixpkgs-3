@@ -1,27 +1,35 @@
-From: "Mounium" <Mounium@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliza: init at 1.29.2
-Date: Sat, 03 Jun 2017 17:59:20 +0000
-Message-ID: <26352.rc119991305@nixpkgs.nixlore.dev>
-In-Reply-To: <26352.rc119991049@nixpkgs.nixlore.dev>
-References: <26352@nixpkgs.nixlore.dev> <26352.rc119991049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skypeforlinux: 5.2.0.1 -> 5.3.0.1
+Date: Sat, 03 Jun 2017 18:00:58 +0000
+Message-ID: <26353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352#discussion_r119991305
-X-GitHub-Login: Mounium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26353
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/medicine/aliza/default.nix b/pkgs/applications/science/medicine/aliza/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ qt4 zlib stdenv.cc.cc ]}
-> +
-> +    wrapProgram $out/bin/aliza-vtkvol \
-> +      --prefix LD_LIBRARY_PATH : ${stdenv.lib.makeLibraryPath [ qt4 zlib stdenv.cc.cc libX11 libXt ]}
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "http://www.aliza-dicom-viewer.com";
+###### Motivation for this change
 
-Should something be done about it being hosted on google drive?
+Update skypeforlinux to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26353
+base-commit: 2d2a3efab061c32a46ed197a88e7e80977c543d8
