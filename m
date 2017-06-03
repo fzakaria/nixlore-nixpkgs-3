@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 2.5.2 -> 2.6.2
-Date: Sat, 03 Jun 2017 22:56:45 +0000
-Message-ID: <26366.c306006382@nixpkgs.nixlore.dev>
-In-Reply-To: <26366@nixpkgs.nixlore.dev>
-References: <26366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 1.12.5 -> 1.13.0
+Date: Sat, 03 Jun 2017 23:07:15 +0000
+Message-ID: <26367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26366#issuecomment-306006382
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26367
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winniequinn, thanks for your PR! By analyzing the history of the files in this pull request, we identified @greyson, @fooblahblah and @abbradar to be potential reviewers.
+###### Motivation for this change
+
+[Minor updates.](https://github.com/be5invis/Iosevka/releases/tag/v1.13.0)
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26367
+base-commit: 0011f9065a1ad1da4db67bec8d535d91b0a78fba
