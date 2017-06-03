@@ -1,18 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add support for Gerbil
-Date: Sat, 03 Jun 2017 06:30:34 +0000
-Message-ID: <26338.c305955418@nixpkgs.nixlore.dev>
-In-Reply-To: <26338@nixpkgs.nixlore.dev>
-References: <26338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Ipmiview: 2.11.0 -> 2.12.0
+Date: Sat, 03 Jun 2017 06:38:55 +0000
+Message-ID: <26337.c305955826@nixpkgs.nixlore.dev>
+In-Reply-To: <26337@nixpkgs.nixlore.dev>
+References: <26337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26338#issuecomment-305955418
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26337#issuecomment-305955826
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please follow in future our naming convention for commit titles of new/update packages:
+@Mic92 I Just get it failing to run at all with strace.
 
-- gambit:  4.8.5 -> 4.8.6
-- gerbil: init at 0.10
+```
+strace -f -e execve IPMIView
+execve("/run/current-system/sw/bin/IPMIView", ["IPMIView"], [/* 89 vars */]) = -1 ENOEXEC (Exec format error)
+strace: exec: Exec format error
++++ exited with 1 +++
+```
