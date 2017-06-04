@@ -1,15 +1,34 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpsoffice: cleanup and i686 version
-Date: Sun, 04 Jun 2017 11:32:05 +0000
-Message-ID: <26343.c306034555@nixpkgs.nixlore.dev>
-In-Reply-To: <26343@nixpkgs.nixlore.dev>
-References: <26343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rambox: 0.5.3 -> 0.5.9
+Date: Sun, 04 Jun 2017 11:40:37 +0000
+Message-ID: <26370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26343#issuecomment-306034555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26370
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 @ttuegel Just this? Thanks
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26370
+base-commit: fabb5aa4b5182be445ddb50b66f818b95bdef182
