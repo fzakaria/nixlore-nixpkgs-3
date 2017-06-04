@@ -1,15 +1,58 @@
-From: "vidbina" <vidbina@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apvlv: copy main_menubar.glade to out dir
-Date: Sun, 04 Jun 2017 17:26:26 +0000
-Message-ID: <26368.c306054151@nixpkgs.nixlore.dev>
-In-Reply-To: <26368@nixpkgs.nixlore.dev>
-References: <26368@nixpkgs.nixlore.dev>
+Subject: grub2: os-prober not installed
+Date: Sun, 04 Jun 2017 17:48:42 +0000
+Message-ID: <26377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26368#issuecomment-306054151
-X-GitHub-Login: vidbina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26377
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for 8ddf6f9. I missed that since I didn't use any dialogs during my test. I'll employ more rigor publiishing subsequent PR's :wink:
+## Issue description
+
+```
+finalising the installation...
+updating GRUB 2 menu...
+mkdir: cannot create directory ‘/var/lib/os-prober’: No such file or directory
+installing the GRUB 2 boot loader on /dev/sdb...
+Installing for i386-pc platform.
+Installation finished. No error reported.
+```
+
+### Steps to reproduce
+
+/mnt/etc/nixos/configuration.nix
+```
+  boot = {
+    loader.grub = {
+      enable = true;
+      version = 2;
+      device = "/dev/sda";
+      useOSProber = true;
+    };
+  };
+```
+
+then `nixos-install`
+
+### Workaround
+
+```
+mkdir -p /mnt/var/lib/os-prober
+```
+
+Maybe `-p` should just get added or should `/var/lib` exists?
+
+## Technical details
+
+I'm on this branch https://github.com/NixOS/nixpkgs/pull/25603 but i think it doesn't matter.
+
+* System: 17.09.git.4979803 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.9
+* Nixpkgs version: "17.03.1123.4a7a03913d"
+* Sandboxing enabled: build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26377
