@@ -1,15 +1,15 @@
-From: "seppeljordan" <seppeljordan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubernetes: 1.5.6 -> 1.6.4
-Date: Sun, 04 Jun 2017 11:12:59 +0000
-Message-ID: <26348.c306033702@nixpkgs.nixlore.dev>
-In-Reply-To: <26348@nixpkgs.nixlore.dev>
-References: <26348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: cleanup and i686 version
+Date: Sun, 04 Jun 2017 11:32:05 +0000
+Message-ID: <26343.c306034555@nixpkgs.nixlore.dev>
+In-Reply-To: <26343@nixpkgs.nixlore.dev>
+References: <26343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26348#issuecomment-306033702
-X-GitHub-Login: seppeljordan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26343#issuecomment-306034555
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@offlinehacker Good to hear that the update is on its way.  Thx
+@Mic92 @ttuegel Just this? Thanks
