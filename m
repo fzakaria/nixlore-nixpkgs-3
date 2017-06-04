@@ -1,58 +1,40 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: grub2: os-prober not installed
-Date: Sun, 04 Jun 2017 17:48:42 +0000
-Message-ID: <26377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg-input-libinput: 0.25.0 -> 0.25.1
+Date: Sun, 04 Jun 2017 17:49:22 +0000
+Message-ID: <26378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26377
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26378
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+This isn't part of a full xorg release, so I just added it to the xorg
+overrides.nix.
 
-```
-finalising the installation...
-updating GRUB 2 menu...
-mkdir: cannot create directory ‘/var/lib/os-prober’: No such file or directory
-installing the GRUB 2 boot loader on /dev/sdb...
-Installing for i386-pc platform.
-Installation finished. No error reported.
-```
+Changelog and release announcement:
+https://lists.x.org/archives/xorg-announce/2017-May/002798.html
 
-### Steps to reproduce
+###### Motivation for this change
+Upstream release
 
-/mnt/etc/nixos/configuration.nix
-```
-  boot = {
-    loader.grub = {
-      enable = true;
-      version = 2;
-      device = "/dev/sda";
-      useOSProber = true;
-    };
-  };
-```
+###### Things done
 
-then `nixos-install`
-
-### Workaround
-
-```
-mkdir -p /mnt/var/lib/os-prober
-```
-
-Maybe `-p` should just get added or should `/var/lib` exists?
-
-## Technical details
-
-I'm on this branch https://github.com/NixOS/nixpkgs/pull/25603 but i think it doesn't matter.
-
-* System: 17.09.git.4979803 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.9
-* Nixpkgs version: "17.03.1123.4a7a03913d"
-* Sandboxing enabled: build-use-sandbox = true
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26377
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26378
+base-commit: 5cb03b9538e25929b93c7d5cfd8d9ec23d9fd092
