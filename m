@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Overlays
-Date: Sun, 04 Jun 2017 08:00:58 +0000
-Message-ID: <26321.c306025090@nixpkgs.nixlore.dev>
-In-Reply-To: <26321@nixpkgs.nixlore.dev>
-References: <26321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] Unwrap Qt 5 packages
+Date: Sun, 04 Jun 2017 08:31:05 +0000
+Message-ID: <26336.c306026389@nixpkgs.nixlore.dev>
+In-Reply-To: <26336@nixpkgs.nixlore.dev>
+References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#issuecomment-306025090
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336#issuecomment-306026389
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's why we decided to review and edit contributions afterwards in the wiki instead of having a pull request system in place. My recommendation would be as we deal with written text instead of code to edit the content directly as a maintainer. Git is not really optimized for written text and the comments to request changes probably take longer to write/read then to change them directly.
+>  However, this does mean that some applications may not work correctly if invoked directly from the Nix store.
+
+What does that mean exactly? Some apps must be launched through a .desktop file? Simply typing the command name in a shell wont work?
