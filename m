@@ -1,36 +1,36 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "geistesk" <github.jyf300hj@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] racket: 6.8 -> 6.9
-Date: Sun, 04 Jun 2017 07:41:39 +0000
-Message-ID: <26369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] racket: 6.8 -> 6.9
+Date: Sun, 04 Jun 2017 07:41:40 +0000
+Message-ID: <26369.patch.c57d0be40af7@nixpkgs.nixlore.dev>
+In-Reply-To: <26369@nixpkgs.nixlore.dev>
+References: <26369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26369/commits/c57d0be40af780f3971deeee03836090a21e4bb9
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update [racket](https://racket-lang.org/) from 6.8 to 6.9
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-I have tested my changes as checked above.
-cc: @kkallio @henrytill @vrthra
+ pkgs/development/interpreters/racket/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26369
-base-commit: ec418babad90029d23552eba2793019f066da2b3
+diff --git a/pkgs/development/interpreters/racket/default.nix b/pkgs/development/interpreters/racket/default.nix
+index 72217a860b4d..245ff7b006fb 100644
+--- a/pkgs/development/interpreters/racket/default.nix
++++ b/pkgs/development/interpreters/racket/default.nix
+@@ -33,11 +33,11 @@ in
+ 
+ stdenv.mkDerivation rec {
+   name = "racket-${version}";
+-  version = "6.8";
++  version = "6.9";
+ 
+   src = fetchurl {
+     url = "http://mirror.racket-lang.org/installers/${version}/${name}-src.tgz";
+-    sha256 = "1l9z1a0r5zydr50cklx9xjw3l0pwnf64i10xq7112fl1r89q3qgv";
++    sha256 = "1cd218ee2ba1dc683de858a866c6666eb72a11adee8d1df6cdd59c5c5a47b714";
+   };
+ 
+   FONTCONFIG_FILE = fontsConf;
