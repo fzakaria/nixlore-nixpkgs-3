@@ -1,35 +1,32 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xterm: install desktop file and icon
-Date: Sun, 04 Jun 2017 20:59:41 +0000
-Message-ID: <26383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xterm: install desktop file and icon
+Date: Sun, 04 Jun 2017 20:59:42 +0000
+Message-ID: <26383.patch.14114d5c5f69@nixpkgs.nixlore.dev>
+In-Reply-To: <26383@nixpkgs.nixlore.dev>
+References: <26383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26383/commits/14114d5c5f69819254c391c00fd1ce98056af713
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-xterm currently does not install it's desktop file or icon
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/xterm/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26383
-base-commit: d7a5f07650daf9fcd5a55422c7458ab07eace686
+diff --git a/pkgs/applications/misc/xterm/default.nix b/pkgs/applications/misc/xterm/default.nix
+index d01dc1207350..22e0466df368 100644
+--- a/pkgs/applications/misc/xterm/default.nix
++++ b/pkgs/applications/misc/xterm/default.nix
+@@ -49,6 +49,9 @@ stdenv.mkDerivation rec {
+     for bin in $out/bin/*; do
+       wrapProgram $bin --set XAPPLRESDIR $out/lib/X11/app-defaults/
+     done
++
++    install -D -t $out/share/applications xterm.desktop
++    install -D -t $out/share/icons/hicolor/48x48/apps icons/xterm-color_48x48.xpm
+   '';
+ 
+   meta = {
