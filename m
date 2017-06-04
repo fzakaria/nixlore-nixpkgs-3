@@ -1,27 +1,19 @@
 From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
-Date: Sun, 04 Jun 2017 03:52:18 +0000
-Message-ID: <20271.rc119999978@nixpkgs.nixlore.dev>
-In-Reply-To: <20271.rc119984954@nixpkgs.nixlore.dev>
-References: <20271@nixpkgs.nixlore.dev> <20271.rc119984954@nixpkgs.nixlore.dev>
+Date: Sun, 04 Jun 2017 07:30:50 +0000
+Message-ID: <20271.c306023795@nixpkgs.nixlore.dev>
+In-Reply-To: <20271@nixpkgs.nixlore.dev>
+References: <20271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#discussion_r119999978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#issuecomment-306023795
 X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
-> @@ -89,6 +89,56 @@ rmdir /var/lib/ipfs/.ipfs
-> [...]
-> +services.xserver.windowManager.i3.enable = true;
-> +</programlisting>
-> +      Should be changed to:
-> +<programlisting>
-> +services.xserver.windowManager.select = [ "i3" ];
-> +</programlisting>
-> +      Note: This option is a list because it is possible to enable multiple window managers at the same time.
-> +      If multiple window managers are set, the first in the list will become the default one.
+> I admit I am not fond of the windowManagers.select and desktopManagers.select changes, as opposed to the displayManager.select option which expect a single result.
 
-Which TODO are you refering to? I have tested with a [simple example](https://gist.github.com/ericsagnes/10eb6421f9e5b994a43b18cee78b6514) and it seem that `mkOrder` is working as expected, but I might be missing something.
+I do agree that it does not feel like the perfect solution, but still it is an improvement over the current `desktopManager.*.enable` and `desktopManager.default` combination that was requiring [extra](https://github.com/NixOS/nixpkgs/blob/ec418babad90029d23552eba2793019f066da2b3/nixos/modules/services/x11/desktop-managers/default.nix#L92-L104) [checks](https://github.com/NixOS/nixpkgs/blob/ec418babad90029d23552eba2793019f066da2b3/nixos/modules/services/x11/window-managers/default.nix#L59-L69) to verify the default desktop / window manager was enabled (and also [checks in other modules](https://github.com/NixOS/nixpkgs/blob/ec418babad90029d23552eba2793019f066da2b3/nixos/modules/services/x11/display-managers/sddm.nix#L194-L200)).
+
+I am open to change this approach to any better solution.
