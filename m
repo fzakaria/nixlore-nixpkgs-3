@@ -1,19 +1,27 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zeal does not work
-Date: Sat, 03 Jun 2017 18:55:13 +0000
-Message-ID: <20368.c305994457@nixpkgs.nixlore.dev>
-In-Reply-To: <20368@nixpkgs.nixlore.dev>
-References: <20368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] displayManager, windowManager, desktopManager: use extensible option types
+Date: Sun, 04 Jun 2017 03:52:18 +0000
+Message-ID: <20271.rc119999978@nixpkgs.nixlore.dev>
+In-Reply-To: <20271.rc119984954@nixpkgs.nixlore.dev>
+References: <20271@nixpkgs.nixlore.dev> <20271.rc119984954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20368#issuecomment-305994457
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20271#discussion_r119999978
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, it's really not ideal that one need to know about these things to use kde programs outside kde. Same problem for okular for instance (startup time is doubled+ also in that case in addition to lack of icons).
+> diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
+> @@ -89,6 +89,56 @@ rmdir /var/lib/ipfs/.ipfs
+> [...]
+> +services.xserver.windowManager.i3.enable = true;
+> +</programlisting>
+> +      Should be changed to:
+> +<programlisting>
+> +services.xserver.windowManager.select = [ "i3" ];
+> +</programlisting>
+> +      Note: This option is a list because it is possible to enable multiple window managers at the same time.
+> +      If multiple window managers are set, the first in the list will become the default one.
 
-Seems like alot of kde programs is wrapped so one way would be to add a default value to QT_QPA_PLATFORMTHEME in those wrappers? I guess which value to use depends on what themes is available though so that might be a problem.
-
-Unfortunately these kinds of problems seems to come up alot in nixos, at least for programs used outside their "native" desktop environment. Thunar outside xfce also lack alot of icons for instance.
+Which TODO are you refering to? I have tested with a [simple example](https://gist.github.com/ericsagnes/10eb6421f9e5b994a43b18cee78b6514) and it seem that `mkOrder` is working as expected, but I might be missing something.
