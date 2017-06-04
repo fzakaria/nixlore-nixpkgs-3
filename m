@@ -1,25 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "oxzi" <oxzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Ipmiview: 2.11.0 -> 2.12.0
-Date: Sun, 04 Jun 2017 07:38:09 +0000
-Message-ID: <26337.rc120002869@nixpkgs.nixlore.dev>
-In-Reply-To: <26337.patch.c2d1cf5f3645@nixpkgs.nixlore.dev>
-References: <26337@nixpkgs.nixlore.dev> <26337.patch.c2d1cf5f3645@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: 6.8 -> 6.9
+Date: Sun, 04 Jun 2017 07:41:39 +0000
+Message-ID: <26369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26337#discussion_r120002869
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26369
+X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/ipmiview/default.nix b/pkgs/applications/misc/ipmiview/default.nix
-> @@ -24,8 +24,9 @@ stdenv.mkDerivation rec {
->     installPhase = ''
->       mkdir -p $out/bin
->       cp -R . $out/
-> -     echo "$out/jre/bin/java -jar $out/IPMIView20.jar" > $out/bin/IPMIView
-> -     chmod +x $out/bin/IPMIView
-> +     makeWrapper $out/jre/bin/java $out/bin/IPMIView \
-> +       --prefix PATH : "$out/jre/bin" \
+###### Motivation for this change
+Update [racket](https://racket-lang.org/) from 6.8 to 6.9
 
-Try again, with this in place.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+I have tested my changes as checked above.
+cc: @kkallio @henrytill @vrthra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26369
+base-commit: ec418babad90029d23552eba2793019f066da2b3
