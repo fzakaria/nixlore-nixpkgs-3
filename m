@@ -1,34 +1,40 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "Marius Bergmann" <marius@yeai.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] journalbeat: 5.1.2 -> 5.4.1
-Date: Mon, 05 Jun 2017 21:16:58 +0000
-Message-ID: <26412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] journalbeat: 5.1.2 -> 5.4.1
+Date: Mon, 05 Jun 2017 21:16:59 +0000
+Message-ID: <26412.patch.766cbda1f321@nixpkgs.nixlore.dev>
+In-Reply-To: <26412@nixpkgs.nixlore.dev>
+References: <26412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26412/commits/766cbda1f32112633f265d8ad0aad3252346dfb0
 X-GitHub-Login: mbrgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/journalbeat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26412
-base-commit: 3a40dbced247b56dc7841c157b6fe3df7899d29e
+diff --git a/pkgs/tools/system/journalbeat/default.nix b/pkgs/tools/system/journalbeat/default.nix
+index 5a66fcf52990..4b8ea62219ee 100644
+--- a/pkgs/tools/system/journalbeat/default.nix
++++ b/pkgs/tools/system/journalbeat/default.nix
+@@ -7,7 +7,7 @@ let
+ in buildGoPackage rec {
+ 
+   name = "journalbeat-${version}";
+-  version = "5.1.2";
++  version = "5.4.1";
+ 
+   goPackagePath = "github.com/mheese/journalbeat";
+ 
+@@ -22,7 +22,7 @@ in buildGoPackage rec {
+     owner = "mheese";
+     repo = "journalbeat";
+     rev = "v${version}";
+-    sha256 = "179jayzvd5k4mwhn73yflbzl5md1fmv7a9hb8vz2ir76lvr33g3l";
++    sha256 = "14mhx3gqg19ljcr07ahbry9k5hkbj2mjji4qsjrbc7jknis6frz4";
+   };
+ 
+   meta = with lib; {
