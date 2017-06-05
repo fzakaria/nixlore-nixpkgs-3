@@ -1,27 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Overlays
-Date: Mon, 05 Jun 2017 13:39:12 +0000
-Message-ID: <26321.rc120109351@nixpkgs.nixlore.dev>
-In-Reply-To: <26321.rc119984103@nixpkgs.nixlore.dev>
-References: <26321@nixpkgs.nixlore.dev> <26321.rc119984103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] erlang: refactor to generalize Erlang/OTP derivations
+Date: Mon, 05 Jun 2017 13:43:31 +0000
+Message-ID: <26381.c306190619@nixpkgs.nixlore.dev>
+In-Reply-To: <26381@nixpkgs.nixlore.dev>
+References: <26381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120109351
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26381#issuecomment-306190619
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -96,4 +96,68 @@ overridden and/or new packages.</para>
-> [...]
-> +</programlisting>
-> +
-> +If you create additional services, with the nixos module system, then you can reference your new set of modules like this:
-> +
-> +<programlisting>
-> +{...}:
-> +let
-> +  ncpkgs = import ./nixcloud-pkgs.nix {};
+I'm also getting a failure on OSX 10.11.6
 
-Close enough: https://github.com/Mic92/nixos-configuration/blob/master/packages.nix#L14
+You can see the entire output of nox-review [here](https://gist.github.com/ankhers/1a101d8e13555a9ac4ac896fb61de4d5)
