@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchsvn: set LC_ALL in builder to allow svn to handle unicode filenames
-Date: Mon, 05 Jun 2017 13:34:28 +0000
-Message-ID: <26372.c306188592@nixpkgs.nixlore.dev>
-In-Reply-To: <26372@nixpkgs.nixlore.dev>
-References: <26372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Overlays
+Date: Mon, 05 Jun 2017 13:39:12 +0000
+Message-ID: <26321.rc120109351@nixpkgs.nixlore.dev>
+In-Reply-To: <26321.rc119984103@nixpkgs.nixlore.dev>
+References: <26321@nixpkgs.nixlore.dev> <26321.rc119984103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26372#issuecomment-306188592
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120109351
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How do other fetchers handle such situation?
+> diff --git a/doc/overlays.xml b/doc/overlays.xml
+> @@ -96,4 +96,68 @@ overridden and/or new packages.</para>
+> [...]
+> +</programlisting>
+> +
+> +If you create additional services, with the nixos module system, then you can reference your new set of modules like this:
+> +
+> +<programlisting>
+> +{...}:
+> +let
+> +  ncpkgs = import ./nixcloud-pkgs.nix {};
+
+Close enough: https://github.com/Mic92/nixos-configuration/blob/master/packages.nix#L14
