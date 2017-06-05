@@ -1,27 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Overlays
-Date: Mon, 05 Jun 2017 10:59:33 +0000
-Message-ID: <26321.rc120086168@nixpkgs.nixlore.dev>
-In-Reply-To: <26321.rc119984103@nixpkgs.nixlore.dev>
-References: <26321@nixpkgs.nixlore.dev> <26321.rc119984103@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sonarr: 2.0.0.4689 -> 2.0.0.4753
+Date: Mon, 05 Jun 2017 11:01:23 +0000
+Message-ID: <26395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120086168
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26395
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -96,4 +96,68 @@ overridden and/or new packages.</para>
-> [...]
-> +</programlisting>
-> +
-> +If you create additional services, with the nixos module system, then you can reference your new set of modules like this:
-> +
-> +<programlisting>
-> +{...}:
-> +let
-> +  ncpkgs = import ./nixcloud-pkgs.nix {};
+###### Motivation for this change
+Bugfixes
 
-Can import from `<nixpkgs-overlays>` in `nixpkgs.overlays`?
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26395
+base-commit: 14413421824a4176bc8a2b29063104796eb0a638
