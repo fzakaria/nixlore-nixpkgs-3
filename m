@@ -1,51 +1,35 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "asppsa" <asppsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BOINC: WUProp tasks fail
-Date: Mon, 05 Jun 2017 05:33:58 +0000
-Message-ID: <26389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emscripten: add binaryen support
+Date: Mon, 05 Jun 2017 05:46:28 +0000
+Message-ID: <26390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26389
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26390
+X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Stderr output
-```
-<core_client_version>7.4.42</core_client_version>
-<![CDATA[
-<message>
-process exited with code 2 (0x2, -254)
-</message>
-<stderr_txt>
-Process creation (../../projects/wuprop.boinc-af.org/data_collect_v4_419_x86_64-pc-linux-gnu__nci) failed: Error -1, errno=2
-execv: No such file or directory
+[Binaryen](https://github.com/WebAssembly/binaryen/) enables emscripten to compile to WASM.
 
-</stderr_txt>
-]]>
-```
-Source: https://wuprop.boinc-af.org/result.php?resultid=71600227
+###### Things done
 
-### Steps to reproduce
-
-1. install BOINC service
-```
-  services.boinc.enable = true;
-  services.boinc.allowRemoteGuiRpc = true;
-```
-2. add [WUProp](https://wuprop.boinc-af.org/) project
-3. let one task complete and see result
-
-## Technical details
-
-On my branch https://github.com/NixOS/nixpkgs/pull/25603 but shouldn't matter.
-
-* System: NixOS 17.09.git.4979803 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.9
-* Nixpkgs version: "17.03.1123.4a7a03913d"
-* Sandboxing enabled: build-use-sandbox = false
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26389
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26390
+base-commit: e6550cb5c19599d7016bab488f94e8f59d0c924c
