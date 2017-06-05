@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Overlays
-Date: Mon, 05 Jun 2017 09:13:24 +0000
-Message-ID: <26321.rc120070276@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2017 09:15:55 +0000
+Message-ID: <26321.rc120070646@nixpkgs.nixlore.dev>
 In-Reply-To: <26321.rc119805620@nixpkgs.nixlore.dev>
 References: <26321@nixpkgs.nixlore.dev> <26321.rc119805620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120070276
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120070646
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -<para>The first argument, usually named <varname>self</varname>, corresponds to the final package
 > +<para>The first argument, usually named <varname>pkgsself</varname>, corresponds to the final package
 
-apparently the same notation is used in `doc/language-frameworks/python.md`. It also imports from `<nixpkgs` there.
+yep... https://github.com/NixOS/nixpkgs/pull/23669
