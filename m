@@ -1,19 +1,24 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SOLR version is way out of date
-Date: Sat, 03 Jun 2017 08:03:53 +0000
-Message-ID: <24306.c305959555@nixpkgs.nixlore.dev>
-In-Reply-To: <24306@nixpkgs.nixlore.dev>
-References: <24306@nixpkgs.nixlore.dev>
+Subject: Re: systemd 233
+Date: Mon, 05 Jun 2017 09:06:35 +0000
+Message-ID: <24497.c306140106@nixpkgs.nixlore.dev>
+In-Reply-To: <24497@nixpkgs.nixlore.dev>
+References: <24497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24306#issuecomment-305959555
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24497#issuecomment-306140106
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainers @rickynils @domenkozar 
+With 233 being merged in dfebb66f65 and using the ```hybrid``` control group mode by default, ```systemd-run --user --scope``` is now broken:
 
-For what it is worth, I have a nix expression for solr 6.5.1 [here](https://gist.github.com/ericsagnes/a28aab3c3f9ccdb80f4fe2158689464a), it is working ok if the required env vars are set correctly (`SOLR_LOGS_DIR`, `SOLR_PID_DIR`, `SOLR_HOME`, ...).
+```
+$ systemd-run --user --scope ls
+Job for run-r10fe931d0f274e928de3e0f1ee904bdd.scope failed.
+See "systemctl status run-r10fe931d0f274e928de3e0f1ee904bdd.scope" and "journalctl -xe" for details.
 
-The problem being to upgrade the nixos module, as solr configuration is using many files and directories that make it nontrivial to abstract in a clean way.
+Jun 05 17:03:57 mildred systemd[1665]: run-r10fe931d0f274e928de3e0f1ee904bdd.scope: Failed to add PIDs to scope's control group: Permission denied
+Jun 05 17:03:57 mildred systemd[1665]: Failed to start /run/current-system/sw/bin/ls.
+```
