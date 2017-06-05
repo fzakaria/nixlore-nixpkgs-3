@@ -1,15 +1,15 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] virtmanager: Fix python import error
-Date: Mon, 05 Jun 2017 14:16:35 +0000
-Message-ID: <26375.c306198769@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2017 14:17:26 +0000
+Message-ID: <26375.c306198963@nixpkgs.nixlore.dev>
 In-Reply-To: <26375@nixpkgs.nixlore.dev>
 References: <26375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26375#issuecomment-306198769
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26375#issuecomment-306198963
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry. I tried again, and `virt-manager` seems to be working fine now. I do get a permission error when trying to boot a VM using a livecd, but I guess I got some configuration wrong.
+If you like to test further, please do. Otherwise, I like to merge the `--set` patch.
