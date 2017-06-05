@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Overlays
-Date: Mon, 05 Jun 2017 09:23:02 +0000
-Message-ID: <26321.rc120071724@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2017 09:28:30 +0000
+Message-ID: <26321.rc120072677@nixpkgs.nixlore.dev>
 In-Reply-To: <26321.rc119984103@nixpkgs.nixlore.dev>
 References: <26321@nixpkgs.nixlore.dev> <26321.rc119984103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120071724
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120072677
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  ncpkgs = import ./nixcloud-pkgs.nix {};
 
-If I add overlays to global `nixpkgs.overlays`, they are not available by in my user environment. Is this intended?
+That's the same as with `packageOverrides`, right? Those options pertain only to the package set used in the module eval context.
