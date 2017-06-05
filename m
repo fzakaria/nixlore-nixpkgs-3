@@ -1,21 +1,38 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "mt-caret" <mt-caret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] Unwrap Qt 5 packages
-Date: Mon, 05 Jun 2017 04:20:47 +0000
-Message-ID: <26336.c306100068@nixpkgs.nixlore.dev>
-In-Reply-To: <26336@nixpkgs.nixlore.dev>
-References: <26336@nixpkgs.nixlore.dev>
+Subject: virt-manager does not start
+Date: Mon, 05 Jun 2017 04:28:18 +0000
+Message-ID: <26387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336#issuecomment-306100068
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26387
+X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the clarification. That doesn't sound too bad. As a non-desktop-suite user I got a bit worried there for a second :)
+## Issue description
 
-A bit off topic, but just in case these changes make it simpler/possible to fix the icon issue in kde apps installed/run as standalone apps: 
+Running virt-manager gives the following error message:
+```
+Traceback (most recent call last):
+  File "/nix/store/2iiz3nfs5x9wbprf0mfiahir0hzibbgf-virt-manager-1.4.1/share/virt-manager/virt-manager", line 29, in <module>
+    import gi
+ImportError: No module named gi
+```
+### Steps to reproduce
 
-Okular5 for instance works when installed standalone (lots of icons missing, but not that big a deal actually). BUT - startup time is affected due to how icon lookup works: okular makes 400k+ stat calls looking for icons. 
+`$ virt-manager`
 
-This seems to be because `QT_QPA_PLATFORMTHEME` isn't set. Setting it to eg. "kde" reduces the stat calls to 9k and startup time is at least cut in half on my system.
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+17.09pre108282.53835c93cb (Hummingbird)
+* Nix version: (run `nix-env --version`)
+nix-env (Nix) 1.11.9
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+"17.09pre108282.53835c93cb"
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26387
