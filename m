@@ -1,17 +1,15 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "alexozer" <alexozer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] erlang: refactor to generalize Erlang/OTP derivations
-Date: Mon, 05 Jun 2017 13:43:31 +0000
-Message-ID: <26381.c306190619@nixpkgs.nixlore.dev>
-In-Reply-To: <26381@nixpkgs.nixlore.dev>
-References: <26381@nixpkgs.nixlore.dev>
+Subject: Re: OpenCV contrib python build fails
+Date: Mon, 05 Jun 2017 14:09:11 +0000
+Message-ID: <26304.c306196817@nixpkgs.nixlore.dev>
+In-Reply-To: <26304@nixpkgs.nixlore.dev>
+References: <26304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26381#issuecomment-306190619
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26304#issuecomment-306196817
+X-GitHub-Login: alexozer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also getting a failure on OSX 10.11.6
-
-You can see the entire output of nox-review [here](https://gist.github.com/ankhers/1a101d8e13555a9ac4ac896fb61de4d5)
+@FRidh in that issue it seems like they conclude it's possible to build OpenCV with Python 3 (which it is even in Nix without contrib), and I can also build OpenCV with contrib and python3 outside NixOS with cmake, so I do think OpenCV  + contrib supports Python 3.
