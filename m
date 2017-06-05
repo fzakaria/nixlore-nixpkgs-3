@@ -1,16 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtmanager: Fix python import error
-Date: Mon, 05 Jun 2017 13:11:23 +0000
-Message-ID: <26375.c306183628@nixpkgs.nixlore.dev>
-In-Reply-To: <26375@nixpkgs.nixlore.dev>
-References: <26375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ammonite: 0.9.6 -> 0.9.9
+Date: Mon, 05 Jun 2017 13:12:34 +0000
+Message-ID: <26399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26375#issuecomment-306183628
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26399
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@midchildan ah, right, that's because `--set` needs to be used without a separator. 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/setup-hooks/make-wrapper.sh#L7
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26399
+base-commit: 870ad77263f6096f38e0366b63d24939a76d55fd
