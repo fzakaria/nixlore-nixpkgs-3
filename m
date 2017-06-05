@@ -1,36 +1,35 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radarr: 0.2.0.654 -> 0.2.0.696
-Date: Mon, 05 Jun 2017 11:03:25 +0000
-Message-ID: <26396.patch.48fac1c38d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <26396@nixpkgs.nixlore.dev>
-References: <26396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python.pkgs.django cleanup
+Date: Mon, 05 Jun 2017 11:17:16 +0000
+Message-ID: <26397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26396/commits/48fac1c38d6fa0593094b8b407def05575a7917b
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26397
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/radarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
-index af6cea97d2f8..861aaa71cde3 100644
---- a/pkgs/servers/radarr/default.nix
-+++ b/pkgs/servers/radarr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "radarr-${version}";
--  version = "0.2.0.654";
-+  version = "0.2.0.696";
- 
-   src = fetchurl {
-     url = "https://github.com/Radarr/Radarr/releases/download/v${version}/Radarr.develop.${version}.linux.tar.gz";
--    sha256 = "05sb3zk8gvydmkiy7g9ha5cmiqzqfwcydljm401zjndzwzhkz698";
-+    sha256 = "0rqxhzn8hmg6a8di1gaxlrfp5f7mykf2lxrzhri10zqs975i3a29";
-   };
- 
-   buildInputs = [ makeWrapper ];
+Cleaning up old versions. Part of https://github.com/NixOS/nixpkgs/issues/25375.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26397
+base-commit: a5a98f98a05ed73d45e52b9409b8a494d9ce072a
