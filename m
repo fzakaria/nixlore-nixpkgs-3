@@ -1,44 +1,37 @@
-From: "mbrgm" <mbrgm@users.noreply.github.com>
+From: "elinorbgr" <elinorbgr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pythonPackages.systemd is broken
-Date: Mon, 05 Jun 2017 14:22:20 +0000
-Message-ID: <26402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drbd: Fix incorrect substitution in derivation
+Date: Mon, 05 Jun 2017 14:25:09 +0000
+Message-ID: <26403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26402
-X-GitHub-Login: mbrgm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26403
+X-GitHub-Login: elinorbgr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Building `pythonPackages.systemd` fails with multiple errors of this kind. I traced the error down to a specific commit using `git bisect`.
+Prior to this, the build failed as the generated udev rules file refers to a non-existing file, due to an incorrect substitution.
 
-```
-In file included from /nix/store/4l1q9zgym35y70nkk7jw6hvlq9x8a4hb-systemd-233-dev/include/systemd/sd-messages.h:23:0,
-                 from systemd/id128.c:23:
-systemd/id128-constants.h:84:46: error: incompatible type for argument 3 of 'add_id'
- add_id(m, "SD_MESSAGE_DNSSEC_DOWNGRADE_STR", SD_MESSAGE_DNSSEC_DOWNGRADE_STR) JOINER
-                                              ^
-systemd/id128.c:101:12: note: expected 'sd_id128_t {aka union sd_id128}' but argument is of type 'char *'
- static int add_id(PyObject *module, const char* name, sd_id128_t id) {
-            ^
-error: command 'gcc' failed with exit status 1
-```
+The patched version is currently running on my nixos box and successfully connected to an other drbd node.
 
-### Steps to reproduce
+###### Things done
 
-- checkout dfebb66f657240e5448a98d9efc90d4c66825274
-- `nix-build -A pythonPackages.systemd`
-
-## Technical details
-
-* System: Arch Linux, Kernel 4.11.2-1-ARCH
-* Nix version: 1.11.9
-* Nixpkgs version: 17.09pre-git
-* Sandboxing enabled: yes
-
-CC @Mic92
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26402
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26403
+base-commit: 7c476b98df084f2ea174c2a01d959c63b2979a5f
