@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Disable travis [take 526]
-Date: Sat, 03 Jun 2017 14:51:53 +0000
-Message-ID: <23887.c305979737@nixpkgs.nixlore.dev>
-In-Reply-To: <23887@nixpkgs.nixlore.dev>
-References: <23887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: reinit at 1.0.8
+Date: Mon, 05 Jun 2017 15:05:54 +0000
+Message-ID: <23985.c306211788@nixpkgs.nixlore.dev>
+In-Reply-To: <23985@nixpkgs.nixlore.dev>
+References: <23985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23887#issuecomment-305979737
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23985#issuecomment-306211788
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cna say that I have got some value out of Travis build logs when reviewing some PRs, but still the situation is ridiculous.
+What's the status of this?
