@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Overlays
-Date: Mon, 05 Jun 2017 09:15:55 +0000
-Message-ID: <26321.rc120070646@nixpkgs.nixlore.dev>
-In-Reply-To: <26321.rc119805620@nixpkgs.nixlore.dev>
-References: <26321@nixpkgs.nixlore.dev> <26321.rc119805620@nixpkgs.nixlore.dev>
+Date: Mon, 05 Jun 2017 09:23:02 +0000
+Message-ID: <26321.rc120071724@nixpkgs.nixlore.dev>
+In-Reply-To: <26321.rc119984103@nixpkgs.nixlore.dev>
+References: <26321@nixpkgs.nixlore.dev> <26321.rc119984103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120070646
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26321#discussion_r120071724
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/overlays.xml b/doc/overlays.xml
-> @@ -63,31 +63,31 @@ a symbolic link to it in <filename>~/.config/nixpkgs/overlays/</filename> direct
+> @@ -96,4 +96,68 @@ overridden and/or new packages.</para>
 > [...]
-> +  rr = pkgssuper.callPackage ./pkgs/rr {
-> +    stdenv = pkgsself.stdenv_32bit;
->    };
->  }
->  </programlisting>
-> 
-> -<para>The first argument, usually named <varname>self</varname>, corresponds to the final package
-> +<para>The first argument, usually named <varname>pkgsself</varname>, corresponds to the final package
+> +</programlisting>
+> +
+> +If you create additional services, with the nixos module system, then you can reference your new set of modules like this:
+> +
+> +<programlisting>
+> +{...}:
+> +let
+> +  ncpkgs = import ./nixcloud-pkgs.nix {};
 
-yep... https://github.com/NixOS/nixpkgs/pull/23669
+If I add overlays to global `nixpkgs.overlays`, they are not available by in my user environment. Is this intended?
