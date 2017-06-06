@@ -1,27 +1,37 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grin: Fix build dependencies
-Date: Tue, 06 Jun 2017 14:46:59 +0000
-Message-ID: <26423.rc120382084@nixpkgs.nixlore.dev>
-In-Reply-To: <26423.patch.02184088468e@nixpkgs.nixlore.dev>
-References: <26423@nixpkgs.nixlore.dev> <26423.patch.02184088468e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] idea.idea-ultimate: 2017.1.2 -> 2017.1.3
+Date: Tue, 06 Jun 2017 14:55:10 +0000
+Message-ID: <26425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26423#discussion_r120382084
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26425
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/grin/default.nix b/pkgs/tools/text/grin/default.nix
-> @@ -1,16 +1,16 @@
-> [...]
->  python2Packages.buildPythonApplication rec {
->    name = "grin-1.2.1";
->    namePrefix = "";
->  
-> -  src = fetchurl {
-> -    url = "mirror://pypi/g/grin/${name}.tar.gz";
-> -    sha256 = "1swzwb17wibam8jszdv98h557hlx44pg6psv6rjz7i33qlxk0fdz";
-> +  src = fetchgit {
+###### Motivation for this change
 
-In general I'd recommend `fetchFromGitHub` when using `fetchgit` against github.com, since it's quite a bit more efficient.
+Jetbrains released a new minor version.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+Note: First pull request on NixOS/nixpkgs, if I missed something please let me know. I tested the package by `nix-build -A idea.idea-ultimate`, tested `./result/bin/idea-ultimate` and later installed it into my profile with `nix-env -f . -iA idea.idea-ultimate`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26425
+base-commit: 66963789118f131deae8554a9b3e7ab527654e9d
