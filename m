@@ -1,38 +1,37 @@
-From: "Andreas Herrmann" <andreash87@gmx.ch>
+From: "dtulig" <dtulig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvm_4: Fix debugVersion
-Date: Tue, 06 Jun 2017 19:47:51 +0000
-Message-ID: <26429.patch.1cfed62073a7@nixpkgs.nixlore.dev>
-In-Reply-To: <26429@nixpkgs.nixlore.dev>
-References: <26429@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] bind: add cfg options for listen-on and listen-on-v6.
+Date: Tue, 06 Jun 2017 20:07:33 +0000
+Message-ID: <26430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26429/commits/1cfed62073a7c4bd7ea70498041ae3f271977ff3
-X-GitHub-Login: aherrmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26430
+X-GitHub-Login: dtulig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously failed on installation phase
-when `substituteInPlace` could not find the cmake exports file.
----
- pkgs/development/compilers/llvm/4/llvm.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This adds configuration options for the bind package so that the interfaces that bind listens on can be configured rather than just hardcoded as any. The default values preserve the old behavior to be backwards compatible.
 
-diff --git a/pkgs/development/compilers/llvm/4/llvm.nix b/pkgs/development/compilers/llvm/4/llvm.nix
-index 1a78d672bfef..c859c7b958d8 100644
---- a/pkgs/development/compilers/llvm/4/llvm.nix
-+++ b/pkgs/development/compilers/llvm/4/llvm.nix
-@@ -115,11 +115,11 @@ in stdenv.mkDerivation rec {
-   + stdenv.lib.optionalString (enableSharedLibraries) ''
-     moveToOutput "lib/libLLVM-*" "$lib"
-     moveToOutput "lib/libLLVM.${shlib}" "$lib"
--    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-release.cmake" \
-+    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
-       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM-" "$lib/lib/libLLVM-"
-   ''
-   + stdenv.lib.optionalString (stdenv.isDarwin && enableSharedLibraries) ''
--    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-release.cmake" \
-+    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
-       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM.dylib" "$lib/lib/libLLVM.dylib"
-     install_name_tool -id $lib/lib/libLLVM.dylib $lib/lib/libLLVM.dylib
-     install_name_tool -change @rpath/libLLVM.dylib $lib/lib/libLLVM.dylib $out/bin/llvm-config
+###### Motivation for this change
+
+The bind configuration is always listening on "any" interface. This change allows configuration of which interfaces to listen on. This is useful to listen on only certain networks.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26430
+base-commit: d7a5f07650daf9fcd5a55422c7458ab07eace686
