@@ -1,36 +1,34 @@
-From: "kojiromike" <kojiromike@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell uses hobbled bash in user PATH
-Date: Tue, 06 Jun 2017 22:17:39 +0000
-Message-ID: <26427.c306633473@nixpkgs.nixlore.dev>
-In-Reply-To: <26427@nixpkgs.nixlore.dev>
-References: <26427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openssl: 1.1.0e -> 1.1.0f
+Date: Tue, 06 Jun 2017 22:50:16 +0000
+Message-ID: <26434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-306633473
-X-GitHub-Login: kojiromike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26434
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed, my real default.nix is basically the one described in the
-contributors guide as how to mimic virtualenv.
-On Tue, Jun 6, 2017 at 15:30 Daniel Peebles <notifications@github.com>
-wrote:
+###### Motivation for this change
+Update
 
-> I think this ties into the usual "there are two reasons people want to run
-> nix-shell" spiel: some people want to debug Nix derivations (probably even
-> with accurate sandbox emulation if desired), and others just want a better
-> virtualenv to do arbitrary things with an arbitrary set of packages in
-> scope, ideally with customizable shells, completions, and various other
-> user-friendly niceties that make no sense inside a derivation. I think
-> @edolstra <https://github.com/edolstra>'s work on a new Nix UI calls one nix
-> shell and the other nix use but I haven't checked recently.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-306592551>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ABfmX_3jsleOjccbFD3kw_8Epz_7husPks5sBajLgaJpZM4Nxijc>
-> .
->
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26434
+base-commit: d7a5f07650daf9fcd5a55422c7458ab07eace686
