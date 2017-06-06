@@ -1,38 +1,27 @@
-From: "David Tulig" <david.tulig@gmail.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bind: add types for listen-on and listen-on-v6 options.
-Date: Tue, 06 Jun 2017 20:07:35 +0000
-Message-ID: <26430.patch.e13af4ec08c2@nixpkgs.nixlore.dev>
-In-Reply-To: <26430@nixpkgs.nixlore.dev>
-References: <26430@nixpkgs.nixlore.dev>
+Subject: python-systemd-231 fails to build (fail2ban dependency)
+Date: Tue, 06 Jun 2017 20:26:09 +0000
+Message-ID: <26431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26430/commits/e13af4ec08c2aa44d95ad0c0e955a61e9b401106
-X-GitHub-Login: dtulig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26431
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/bind.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
+can't compile python-systemd-231 and thus fail2ban - probably upstream issue.
 
-diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-index 7a9095d3f887..ca375c935e83 100644
---- a/nixos/modules/services/networking/bind.nix
-+++ b/nixos/modules/services/networking/bind.nix
-@@ -98,6 +98,7 @@ in
- 
-       listenOn = mkOption {
-         default = ["any"];
-+        type = types.listOf types.str;
-         description = "
-           Interfaces to listen on.
-         ";
-@@ -105,6 +106,7 @@ in
- 
-       listenOnIpv6 = mkOption {
-         default = ["any"];
-+        type = types.listOf types.str;
-         description = "
-           Ipv6 interfaces to listen on.
-         ";
+### Steps to reproduce
+nix-env -i fail2ban
+
+## Technical details
+
+* System: 17.09pre108553.0011f9065a (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.9
+* Nixpkgs version: "17.09pre108553.0011f9065a"
+* Sandboxing enabled: true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26431
