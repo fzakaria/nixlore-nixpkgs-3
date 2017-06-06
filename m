@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pygit2: 0.25.0 -> 0.25.1
-Date: Tue, 06 Jun 2017 08:48:42 +0000
-Message-ID: <26417.merged.1496738922@nixpkgs.nixlore.dev>
-In-Reply-To: <26417@nixpkgs.nixlore.dev>
-References: <26417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: add valgrind support
+Date: Tue, 06 Jun 2017 09:15:13 +0000
+Message-ID: <26418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26417
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26418
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56666959066d7f91aad61fbd64392b5aecf11555.
+###### Motivation for this change
+Completing the work to fix #25917, I think.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26418
+base-commit: 757894039289fba029dad19dad8184a7ef670875
