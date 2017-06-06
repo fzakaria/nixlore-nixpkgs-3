@@ -1,37 +1,37 @@
-From: "uskudnik" <uskudnik@users.noreply.github.com>
+From: =?utf-8?q?Urban_=C5=A0kudnik?= <urban.skudnik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea.idea-ultimate: 2017.1.2 -> 2017.1.3
-Date: Tue, 06 Jun 2017 14:55:10 +0000
-Message-ID: <26425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.idea-ultimate: 2017.1.2 -> 2017.1.3
+Date: Tue, 06 Jun 2017 14:55:11 +0000
+Message-ID: <26425.patch.df8837ccfa17@nixpkgs.nixlore.dev>
+In-Reply-To: <26425@nixpkgs.nixlore.dev>
+References: <26425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26425/commits/df8837ccfa171485fcf147e46218472e6a53e553
 X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Jetbrains released a new minor version.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Note: First pull request on NixOS/nixpkgs, if I missed something please let me know. I tested the package by `nix-build -A idea.idea-ultimate`, tested `./result/bin/idea-ultimate` and later installed it into my profile with `nix-env -f . -iA idea.idea-ultimate`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26425
-base-commit: 66963789118f131deae8554a9b3e7ab527654e9d
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index d8738203f13a..284100cc2c3c 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -269,12 +269,12 @@ in
+ 
+   idea-ultimate = buildIdea rec {
+     name = "idea-ultimate-${version}";
+-    version = "2017.1.2";
++    version = "2017.1.3";
+     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jdk.tar.gz";
+-      sha256 = "03p5946j8m1v2ca21fz4cy4d90y6ksb8xcgd6ff7g15lg46hpjsm";
++      sha256 = "1gl62zrs3yxakgwbm29bv9z68jgy5ixc28zcagydx2h4j2b1fb19";
+     };
+     wmClass = "jetbrains-idea";
+   };
