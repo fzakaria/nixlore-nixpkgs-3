@@ -1,15 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyper: 1.3.1 -> 1.3.3
-Date: Tue, 06 Jun 2017 13:31:11 +0000
-Message-ID: <26424.merged.1496755871@nixpkgs.nixlore.dev>
-In-Reply-To: <26424@nixpkgs.nixlore.dev>
-References: <26424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tilix: init at 1.5.8
+Date: Tue, 06 Jun 2017 13:35:06 +0000
+Message-ID: <26349.rc120361350@nixpkgs.nixlore.dev>
+In-Reply-To: <26349.rc120348171@nixpkgs.nixlore.dev>
+References: <26349@nixpkgs.nixlore.dev> <26349.rc120348171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26424
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26349#discussion_r120361350
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d488af46bedf100964445a9061d9390bd108732.
+> diff --git a/pkgs/applications/misc/tilix/default.nix b/pkgs/applications/misc/tilix/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +
+> +  ldLibraryPath = stdenv.lib.makeLibraryPath (gtkd.ldLibraries ++ [ libsecret ]);
+> +  preFixup = ''
+> +    substituteInPlace $out/share/applications/com.gexperts.Tilix.desktop \
+> +      --replace "Exec=tilix" "Exec=$out/bin/tilix"
+> +
+> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${ldLibraryPath}")
+
+It's set because gtkd uses `dlopen` to load the dependent libraries.
