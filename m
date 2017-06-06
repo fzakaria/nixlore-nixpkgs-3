@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tilix: init at 1.5.8
-Date: Tue, 06 Jun 2017 12:48:04 +0000
-Message-ID: <26349.r42301516@nixpkgs.nixlore.dev>
-In-Reply-To: <26349@nixpkgs.nixlore.dev>
-References: <26349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: add valgrind support
+Date: Tue, 06 Jun 2017 12:48:34 +0000
+Message-ID: <26418.c306475651@nixpkgs.nixlore.dev>
+In-Reply-To: <26418@nixpkgs.nixlore.dev>
+References: <26418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26349#pullrequestreview-42301516
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26418#issuecomment-306475651
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Making a core package like mesa dependent on valgrind doesn't seem very desirable to me.
+
+Surely mesa doesn't need to depend on valgrind just to install a suppression file?
