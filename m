@@ -1,17 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] New coq head
-Date: Tue, 06 Jun 2017 13:05:14 +0000
-Message-ID: <26180.c306479841@nixpkgs.nixlore.dev>
-In-Reply-To: <26180@nixpkgs.nixlore.dev>
-References: <26180@nixpkgs.nixlore.dev>
+Subject: Re: Darwin: gdb job was killed after log exceeded 64 MB
+Date: Tue, 06 Jun 2017 18:28:50 +0000
+Message-ID: <26145.c306575979@nixpkgs.nixlore.dev>
+In-Reply-To: <26145@nixpkgs.nixlore.dev>
+References: <26145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26180#issuecomment-306479841
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26145#issuecomment-306575979
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't want to delay uselessly this PR on naming issues so I went back to the conventional naming as dictated in the manual.
-
-@jwiegley @vbgl Feel free to merge. I don't think there is any issue left to discuss.
+Hmm, [happened again now](http://hydra.nixos.org/build/53940203).  Perhaps the build is simply too chatty.
