@@ -1,35 +1,57 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "roblabla" <robinlambertz+dev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix: Add optional LDAP support, allow changing package in service
-Date: Tue, 06 Jun 2017 11:11:43 +0000
-Message-ID: <26420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix: Add optional LDAP support
+Date: Tue, 06 Jun 2017 11:11:44 +0000
+Message-ID: <26420.patch.f1094050fd4e@nixpkgs.nixlore.dev>
+In-Reply-To: <26420@nixpkgs.nixlore.dev>
+References: <26420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26420/commits/f1094050fd4eb9066d0b0743dabb18a314a15738
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I'm currently trying to set up a mail server (well, just a forwarder) with LDAP and Postfix. To this end, I've had to add support to LDAP to the postfix package, and allow changing the package used by the postfix service.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/mail/postfix/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26420
-base-commit: 01c3847b9c656d3829dd947395aacd0f84178eb2
+diff --git a/pkgs/servers/mail/postfix/default.nix b/pkgs/servers/mail/postfix/default.nix
+index 9c72aa018989..bfdea71c5d78 100644
+--- a/pkgs/servers/mail/postfix/default.nix
++++ b/pkgs/servers/mail/postfix/default.nix
+@@ -3,6 +3,7 @@
+ , withPgSQL ? false, postgresql
+ , withMySQL ? false, libmysql
+ , withSQLite ? false, sqlite
++, withLDAP ? false, openldap
+ }:
+ 
+ let
+@@ -11,12 +12,14 @@ let
+     "-DHAS_DB_BYPASS_MAKEDEFS_CHECK"
+    ] ++ lib.optional withPgSQL "-DHAS_PGSQL"
+      ++ lib.optionals withMySQL [ "-DHAS_MYSQL" "-I${lib.getDev libmysql}/include/mysql" ]
+-     ++ lib.optional withSQLite "-DHAS_SQLITE");
++     ++ lib.optional withSQLite "-DHAS_SQLITE"
++     ++ lib.optional withLDAP "-DHAS_LDAP");
+    auxlibs = lib.concatStringsSep " " ([
+      "-ldb" "-lnsl" "-lresolv" "-lsasl2" "-lcrypto" "-lssl"
+    ] ++ lib.optional withPgSQL "-lpq"
+      ++ lib.optional withMySQL "-lmysqlclient"
+-     ++ lib.optional withSQLite "-lsqlite3");
++     ++ lib.optional withSQLite "-lsqlite3"
++     ++ lib.optional withLDAP "-lldap");
+ 
+ in stdenv.mkDerivation rec {
+ 
+@@ -32,7 +35,8 @@ in stdenv.mkDerivation rec {
+   buildInputs = [ makeWrapper gnused db openssl cyrus_sasl icu pcre ]
+                 ++ lib.optional withPgSQL postgresql
+                 ++ lib.optional withMySQL libmysql
+-                ++ lib.optional withSQLite sqlite;
++                ++ lib.optional withSQLite sqlite
++                ++ lib.optional withLDAP openldap;
+ 
+   hardeningDisable = [ "format" ];
+   hardeningEnable = [ "pie" ];
