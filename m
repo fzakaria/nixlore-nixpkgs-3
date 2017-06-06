@@ -1,27 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tilix: init at 1.5.8
-Date: Tue, 06 Jun 2017 14:32:49 +0000
-Message-ID: <26349.rc120377832@nixpkgs.nixlore.dev>
-In-Reply-To: <26349.rc120348171@nixpkgs.nixlore.dev>
-References: <26349@nixpkgs.nixlore.dev> <26349.rc120348171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grin: Fix build dependencies
+Date: Tue, 06 Jun 2017 14:46:59 +0000
+Message-ID: <26423.rc120382084@nixpkgs.nixlore.dev>
+In-Reply-To: <26423.patch.02184088468e@nixpkgs.nixlore.dev>
+References: <26423@nixpkgs.nixlore.dev> <26423.patch.02184088468e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26349#discussion_r120377832
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26423#discussion_r120382084
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/tilix/default.nix b/pkgs/applications/misc/tilix/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/tools/text/grin/default.nix b/pkgs/tools/text/grin/default.nix
+> @@ -1,16 +1,16 @@
 > [...]
-> +
-> +
-> +  ldLibraryPath = stdenv.lib.makeLibraryPath (gtkd.ldLibraries ++ [ libsecret ]);
-> +  preFixup = ''
-> +    substituteInPlace $out/share/applications/com.gexperts.Tilix.desktop \
-> +      --replace "Exec=tilix" "Exec=$out/bin/tilix"
-> +
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${ldLibraryPath}")
+>  python2Packages.buildPythonApplication rec {
+>    name = "grin-1.2.1";
+>    namePrefix = "";
+>  
+> -  src = fetchurl {
+> -    url = "mirror://pypi/g/grin/${name}.tar.gz";
+> -    sha256 = "1swzwb17wibam8jszdv98h557hlx44pg6psv6rjz7i33qlxk0fdz";
+> +  src = fetchgit {
 
-in such cases we patch the code using absolute paths to the libraries
+In general I'd recommend `fetchFromGitHub` when using `fetchgit` against github.com, since it's quite a bit more efficient.
