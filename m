@@ -1,28 +1,36 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] Unwrap Qt 5 packages
-Date: Tue, 06 Jun 2017 07:28:05 +0000
-Message-ID: <26336.rc120282294@nixpkgs.nixlore.dev>
-In-Reply-To: <26336.patch.ce28d8947d3e@nixpkgs.nixlore.dev>
-References: <26336@nixpkgs.nixlore.dev> <26336.patch.ce28d8947d3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pygit2: 0.25.0 -> 0.25.1
+Date: Tue, 06 Jun 2017 07:36:59 +0000
+Message-ID: <26417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336#discussion_r120282294
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26417
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.xml b/doc/languages-frameworks/qt.xml
-> @@ -20,13 +20,13 @@
-> [...]
-> +<para>Qt applications often have many runtime dependencies. In Nixpkgs, these dependencies will be installed automatically when the package is added to an environment with <literal>nix-env</literal> or declaratively using NixOS. Unfortunately, there is no way to ensure these runtime dependencies are available until the package is installed. It is very unlikely that a Qt application will run correctly before it is installed. In particular, we do not expect Qt applications to work if invoked from an absolute path in the Nix store or if run from <literal>nix-shell</literal>.</para>
-> 
->  </section>
-> 
->  <section xml:id="ssec-qt-kde"><title>KDE</title>
-> 
-> -<para>The KDE Frameworks are a set of libraries for Qt 5 which form the basis of the Plasma desktop environment and the KDE Applications suite. Packaging a Frameworks-based library does not require any steps beyond those described above for general Qt-based libraries. Frameworks-based applications should not use <literal>makeQtWrapper</literal>; instead, use <literal>kdeWrapper</literal> to create the necessary wrappers: <literal>kdeWrapper { unwrapped = <replaceable>expr</replaceable>; targets = <replaceable>exes</replaceable>; }</literal>, where <replaceable>expr</replaceable> is the un-wrapped package expression and <replaceable>exes</replaceable> is a list of strings giving the relative paths to programs in the package which should be wrapped.</para>
-> +<para>The KDE Frameworks are a set of libraries for Qt 5 which form the basis of the Plasma desktop environment and the KDE Applications suite. Packaging a Frameworks-based package does not require any steps beyond those described above for general Qt-based packages.</para>
+###### Motivation for this change
+1. `pygit2` failed a test and cannot be built. A patch is needed to build the latest version of `pygit2`. ([issue](https://github.com/libgit2/pygit2/issues/694))
+2. Also update the package version to the latest one.
+3. `test_submodule.py` is disabled because it tries to access `github.com`.
 
-The manual should also mention, that the result of `nix-build` cannot be directly called
-and suggest that `nix-shell -p <command>` can be used as an alternative.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26417
+base-commit: 09e59ad5791d965d9bfbc51fdc27a687cae2e6b9
