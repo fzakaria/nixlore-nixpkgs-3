@@ -1,37 +1,58 @@
-From: "dtulig" <dtulig@users.noreply.github.com>
+From: "David Tulig" <david.tulig@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bind: add cfg options for listen-on and listen-on-v6.
-Date: Tue, 06 Jun 2017 20:07:33 +0000
-Message-ID: <26430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bind: add cfg options for listen-on and listen-on-v6.
+Date: Tue, 06 Jun 2017 20:07:34 +0000
+Message-ID: <26430.patch.8e020a1b2f73@nixpkgs.nixlore.dev>
+In-Reply-To: <26430@nixpkgs.nixlore.dev>
+References: <26430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26430/commits/8e020a1b2f738bfacc0acae054fa52875189da98
 X-GitHub-Login: dtulig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds configuration options for the bind package so that the interfaces that bind listens on can be configured rather than just hardcoded as any. The default values preserve the old behavior to be backwards compatible.
-
-###### Motivation for this change
-
-The bind configuration is always listening on "any" interface. This change allows configuration of which interfaces to listen on. This is useful to listen on only certain networks.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This adds configuration options for the bind package so that the
+interfaces that bind listens on can be configured rather than just
+hardcoded as any. The default values preserve the old behavior to be
+backwards compatible.
 ---
+ nixos/modules/services/networking/bind.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26430
-base-commit: d7a5f07650daf9fcd5a55422c7458ab07eace686
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index 0272b6ceff20..7a9095d3f887 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -14,8 +14,8 @@ let
+       acl badnetworks { ${concatMapStrings (entry: " ${entry}; ") cfg.blockedNetworks} };
+ 
+       options {
+-        listen-on {any;};
+-        listen-on-v6 {any;};
++        listen-on { ${concatMapStrings (entry: " ${entry}; ") cfg.listenOn} };
++        listen-on-v6 { ${concatMapStrings (entry: " ${entry}; ") cfg.listenOnIpv6} };
+         allow-query { cachenetworks; };
+         blackhole { badnetworks; };
+         forward first;
+@@ -96,6 +96,20 @@ in
+         ";
+       };
+ 
++      listenOn = mkOption {
++        default = ["any"];
++        description = "
++          Interfaces to listen on.
++        ";
++      };
++
++      listenOnIpv6 = mkOption {
++        default = ["any"];
++        description = "
++          Ipv6 interfaces to listen on.
++        ";
++      };
++
+       zones = mkOption {
+         default = [];
+         description = "
