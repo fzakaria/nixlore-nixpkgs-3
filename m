@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: install desktop file and icon
-Date: Tue, 06 Jun 2017 20:58:51 +0000
-Message-ID: <26383.c306615290@nixpkgs.nixlore.dev>
-In-Reply-To: <26383@nixpkgs.nixlore.dev>
-References: <26383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python.pkgs.django cleanup
+Date: Tue, 06 Jun 2017 21:01:51 +0000
+Message-ID: <26397.c306616096@nixpkgs.nixlore.dev>
+In-Reply-To: <26397@nixpkgs.nixlore.dev>
+References: <26397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26383#issuecomment-306615290
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26397#issuecomment-306616096
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed the commit message to match contributing guidelines.
+Hi @FRidh 
+deps
+I did not go all the way through yet due to all the broken derivations. I think your approach of only using the same `django` everywhere to build everything is way cleaner, even if some derivations end up broken (because they expect a earlier version). Anyone who needs it should override the python packages set anyway.
+
+I am currently running `nox-reivew` to see if some derivations should be marked as broken then it will be good for me.
