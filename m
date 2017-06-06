@@ -1,15 +1,38 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "aherrmann" <aherrmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell uses hobbled bash in user PATH
-Date: Tue, 06 Jun 2017 19:30:14 +0000
-Message-ID: <26427.c306592551@nixpkgs.nixlore.dev>
-In-Reply-To: <26427@nixpkgs.nixlore.dev>
-References: <26427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvm_4: Fix debugVersion
+Date: Tue, 06 Jun 2017 19:47:50 +0000
+Message-ID: <26429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-306592551
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26429
+X-GitHub-Login: aherrmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this ties into the usual "there are two reasons people want to run nix-shell" spiel: some people want to debug Nix derivations (probably even with accurate sandbox emulation if desired), and others just want a better virtualenv to do arbitrary things with an arbitrary set of packages in scope, ideally with customizable shells, completions, and various other user-friendly niceties that make no sense inside a derivation. I think @edolstra's work on a new Nix UI calls one `nix shell` and the other `nix use` but I haven't checked recently.
+###### Motivation for this change
+
+LLVM 4.0 in debug mode previously failed on installation phase
+when `substituteInPlace` could not find the cmake exports file.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+CC maintainers: @lovek323 @viric @dtzWill
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26429
+base-commit: d7a5f07650daf9fcd5a55422c7458ab07eace686
