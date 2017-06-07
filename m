@@ -1,17 +1,29 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python.pkgs.django cleanup
-Date: Wed, 07 Jun 2017 21:36:30 +0000
-Message-ID: <26397.c306932479@nixpkgs.nixlore.dev>
-In-Reply-To: <26397@nixpkgs.nixlore.dev>
-References: <26397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flat-plat: 20170515 -> 20170605
+Date: Wed, 07 Jun 2017 21:48:40 +0000
+Message-ID: <26461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26397#issuecomment-306932479
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26461
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh  https://github.com/lsix/nixpkgs/commit/f6624782b7654aad0a618324a14abe3565428166 properly marks the broken derivations. If you are ok with it, you could cherry-pick it.
+###### Things done
 
-With it, I can run `nox-review wip --against 14413421824a4176bc8a2b29063104796eb0a638` properly.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26461
+base-commit: 44a9f37ba89de61a09b40c990472a409845d0850
