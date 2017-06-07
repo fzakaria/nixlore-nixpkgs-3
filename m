@@ -1,38 +1,33 @@
-From: "Benjamin Staffin" <benley@gmail.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] synergy: 1.7.6 -> 1.8.8
-Date: Wed, 07 Jun 2017 12:27:22 +0000
-Message-ID: <26452.patch.18008383649e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] openssl: 1.1.0e -> 1.1.0f
+Date: Wed, 07 Jun 2017 12:27:23 +0000
+Message-ID: <26452.patch.a64194f9d433@nixpkgs.nixlore.dev>
 In-Reply-To: <26452@nixpkgs.nixlore.dev>
 References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/18008383649e0fce42c07d30fac0c35af1fedc15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/a64194f9d43334f428f12d1dac393abda20828ad
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/synergy/default.nix | 4 ++--
+ pkgs/development/libraries/openssl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
-index a56b49752e3a..b7ac784951bb 100644
---- a/pkgs/applications/misc/synergy/default.nix
-+++ b/pkgs/applications/misc/synergy/default.nix
-@@ -5,13 +5,13 @@ with stdenv.lib;
- 
- stdenv.mkDerivation rec {
-   name = "synergy-${version}";
--  version = "1.7.6";
-+  version = "1.8.8";
- 
-   src = fetchFromGitHub {
-     owner = "symless";
-     repo = "synergy";
-     rev = "v${version}-stable";
--    sha256 = "1bjksvdr74mc3xh11z4fd6qlhgklny51q5r6gqg1bhnvn9dzyrxw";
-+    sha256 = "0ksgr9hkf09h54572p7k7b9zkfhcdb2g2d5x7ixxn028y8i3jyp3";
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 2009daa1cc86..03d9aca5e6e9 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -114,8 +114,8 @@ in {
    };
  
-   postPatch = ''
+   openssl_1_1_0 = common {
+-    version = "1.1.0e";
+-    sha256 = "0k47sdd9gs6yxfv6ldlgpld2lyzrkcv9kz4cf88ck04xjwc8dgjp";
++    version = "1.1.0f";
++    sha256 = "0r97n4n552ns571diz54qsgarihrxvbn7kvyv8wjyfs9ybrldxqj";
+   };
+ 
+ }
