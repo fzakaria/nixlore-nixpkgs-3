@@ -1,15 +1,15 @@
-From: "orbekk" <orbekk@users.noreply.github.com>
+From: "wldhx" <wldhx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua packages: propagate libs with a setupHook
-Date: Wed, 07 Jun 2017 20:50:52 +0000
-Message-ID: <25846.c306920803@nixpkgs.nixlore.dev>
-In-Reply-To: <25846@nixpkgs.nixlore.dev>
-References: <25846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gensim: added Gensim 2.1.0 and related tools
+Date: Wed, 07 Jun 2017 22:32:44 +0000
+Message-ID: <25804.c306944120@nixpkgs.nixlore.dev>
+In-Reply-To: <25804@nixpkgs.nixlore.dev>
+References: <25804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25846#issuecomment-306920803
-X-GitHub-Login: orbekk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25804#issuecomment-306944120
+X-GitHub-Login: wldhx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging @vcunat, @wyvie
+@FRidh Is there anything preventing this from being merged? I just rebased this and built gensim locally with no issues.
