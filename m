@@ -1,27 +1,35 @@
-From: "KentJames" <KentJames@users.noreply.github.com>
+From: "DeltaEvo" <DeltaEvo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add astropy to nixpkgs.
-Date: Wed, 07 Jun 2017 13:48:26 +0000
-Message-ID: <26444.rc120629614@nixpkgs.nixlore.dev>
-In-Reply-To: <26444.rc120591272@nixpkgs.nixlore.dev>
-References: <26444@nixpkgs.nixlore.dev> <26444.rc120591272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Teamspeak (client: 3.0.19.4 -> 3.1.4, server: 3.0.13.5 -> 3.0.13.6)
+Date: Wed, 07 Jun 2017 13:49:57 +0000
+Message-ID: <26454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26444#discussion_r120629614
-X-GitHub-Login: KentJames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26454
+X-GitHub-Login: DeltaEvo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  doCheck = false;
-> +  buildInputs = [ numpy ];
-> +
-> +
-> +  meta = {
-> +    description = "Astronomy/Astrophysics library for Python";
-> +    homepage = "http://www.astropy.org";
-> +    license = stdenv.lib.licenses.bsd3;
+###### Motivation for this change
 
-Yes. I've added myself to maintainers.nix.
+Update to use myTeamspeak.com
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26454
+base-commit: 66963789118f131deae8554a9b3e7ab527654e9d
