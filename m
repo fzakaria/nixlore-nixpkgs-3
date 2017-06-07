@@ -1,15 +1,32 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: 1.0.2k -> 1.0.2l
-Date: Wed, 07 Jun 2017 12:11:11 +0000
-Message-ID: <26435.c306775746@nixpkgs.nixlore.dev>
-In-Reply-To: <26435@nixpkgs.nixlore.dev>
-References: <26435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jing-trang: use jre_headless
+Date: Wed, 07 Jun 2017 12:13:42 +0000
+Message-ID: <26448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26435#issuecomment-306775746
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26448
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus Exactly. :) Yeah, wouldn't hurt to cherry-pick 1.1.0 to stable as well! Picked both updates into stable.
+###### Motivation for this change
+This halves its closure size.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26448
+base-commit: c7abd6943eb259d4ed8cd153383bebabc4585fe3
