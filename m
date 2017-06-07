@@ -1,33 +1,89 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "John Ericson" <Ericson2314@Yahoo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/19] openssl: 1.1.0e -> 1.1.0f
-Date: Wed, 07 Jun 2017 12:27:23 +0000
-Message-ID: <26452.patch.a64194f9d433@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/19] binutils: Modernize derivation
+Date: Wed, 07 Jun 2017 12:27:24 +0000
+Message-ID: <26452.patch.200ac02d0f99@nixpkgs.nixlore.dev>
 In-Reply-To: <26452@nixpkgs.nixlore.dev>
 References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/a64194f9d43334f428f12d1dac393abda20828ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/200ac02d0f9947cb997edfb9688818042fd52569
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+No hashes of any sort should be changed
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../tools/misc/binutils/default.nix           | 24 +++++++++++--------
+ pkgs/top-level/all-packages.nix               |  1 -
+ 2 files changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 2009daa1cc86..03d9aca5e6e9 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -114,8 +114,8 @@ in {
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 6bfd933bf9b7..23ea7aed2511 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -1,13 +1,17 @@
+-{ stdenv, fetchurl, noSysDirs, zlib
+-, cross ? null, gold ? true, bison ? null
++{ stdenv, buildPackages
++, fetchurl, zlib
++, buildPlatform, hostPlatform, targetPlatform
++, noSysDirs, gold ? true, bison ? null
+ }:
+ 
+-let basename = "binutils-2.28"; in
+-
+-let inherit (stdenv.lib) optional optionals optionalString; in
++let
++  version = "2.28";
++  basename = "binutils-${version}";
++  inherit (stdenv.lib) optional optionals optionalString;
++in
+ 
+ stdenv.mkDerivation rec {
+-  name = optionalString (cross != null) "${cross.config}-" + basename;
++  name = optionalString (targetPlatform != hostPlatform) "${targetPlatform.config}-" + basename;
+ 
+   src = fetchurl {
+     url = "mirror://gnu/binutils/${basename}.tar.bz2";
+@@ -42,9 +46,9 @@ stdenv.mkDerivation rec {
+ 
+   # TODO: all outputs on all platform
+   outputs = [ "out" ]
+-    ++ optional (cross == null && !stdenv.isDarwin) "lib" # problems in Darwin stdenv
++    ++ optional (targetPlatform == hostPlatform && !hostPlatform.isDarwin) "lib" # problems in Darwin stdenv
+     ++ [ "info" ]
+-    ++ optional (cross == null) "dev";
++    ++ optional (targetPlatform == hostPlatform) "dev";
+ 
+   nativeBuildInputs = [ bison ];
+   buildInputs = [ zlib ];
+@@ -69,14 +73,14 @@ stdenv.mkDerivation rec {
+ 
+   # As binutils takes part in the stdenv building, we don't want references
+   # to the bootstrap-tools libgcc (as uses to happen on arm/mips)
+-  NIX_CFLAGS_COMPILE = if stdenv.isDarwin
++  NIX_CFLAGS_COMPILE = if hostPlatform.isDarwin
+     then "-Wno-string-plus-int -Wno-deprecated-declarations"
+     else "-static-libgcc";
+ 
+   configureFlags =
+     [ "--enable-shared" "--enable-deterministic-archives" "--disable-werror" ]
+     ++ optional (stdenv.system == "mips64el-linux") "--enable-fix-loongson2f-nop"
+-    ++ optional (cross != null) "--target=${cross.config}" # TODO: make this unconditional
++    ++ optional (targetPlatform != hostPlatform) "--target=${targetPlatform.config}" # TODO: make this unconditional
+     ++ optionals gold [ "--enable-gold" "--enable-plugins" ]
+     ++ optional (stdenv.system == "i686-linux") "--enable-targets=x86_64-linux-gnu";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8bca3cee8905..86130ada3e71 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6535,7 +6535,6 @@ with pkgs;
+   binutils-raw = callPackage ../development/tools/misc/binutils {
+     # FHS sys dirs presumably only have stuff for the build platform
+     noSysDirs = (targetPlatform != buildPlatform) || noSysDirs;
+-    cross = if targetPlatform != hostPlatform then targetPlatform else null;
    };
  
-   openssl_1_1_0 = common {
--    version = "1.1.0e";
--    sha256 = "0k47sdd9gs6yxfv6ldlgpld2lyzrkcv9kz4cf88ck04xjwc8dgjp";
-+    version = "1.1.0f";
-+    sha256 = "0r97n4n552ns571diz54qsgarihrxvbn7kvyv8wjyfs9ybrldxqj";
-   };
- 
- }
+   binutils_nogold = lowPrio (binutils-raw.override {
