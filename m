@@ -1,31 +1,54 @@
-From: "Rok Garbas" <rok@garbas.si>
+From: "evrim" <evrim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-*-bin: firefoxWrapper look for gtk3 attribute to wrap the executable gtk3 specific stuff
-Date: Wed, 07 Jun 2017 22:00:57 +0000
-Message-ID: <26462.patch.6cab99ace1a2@nixpkgs.nixlore.dev>
-In-Reply-To: <26462@nixpkgs.nixlore.dev>
-References: <26462@nixpkgs.nixlore.dev>
+Subject: apparmor aa-complain
+Date: Wed, 07 Jun 2017 22:14:06 +0000
+Message-ID: <26463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26462/commits/6cab99ace1a25ed1193766c7b5237052b1e50b6a
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26463
+X-GitHub-Login: evrim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## Issue description
+Hello,
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 5f6ae676a532..dcb25dc1343a 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -125,6 +125,8 @@ stdenv.mkDerivation {
-       stdenv.cc.cc
-     ];
- 
-+  inherit gtk3;
-+
-   buildInputs = [ wrapGAppsHook gtk3 defaultIconTheme ];
- 
-   # "strip" after "patchelf" may break binaries.
+I've run into trouble w/ app armor.
+
+\# aa-complain \`which ping\`
+Traceback (most recent call last):
+  File "/nix/store/5zxndn75gljwbpcr2mdh7arg71fllhzb-apparmor-utils-2.10/bin/.aa-complain-wrapped", line 17, in <module>
+    import apparmor.tools
+  File "/nix/store/5zxndn75gljwbpcr2mdh7arg71fllhzb-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/tools.py", line 17, in <module>
+    import apparmor.aa as apparmor
+  File "/nix/store/5zxndn75gljwbpcr2mdh7arg71fllhzb-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/aa.py", line 4345, in <module>
+    if cfg['settings'].get('default_owner_prompt', False):
+  File "/nix/store/5zxndn75gljwbpcr2mdh7arg71fllhzb-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/config.py", line 27, in __getitem__
+    section_val = self.items(section)
+  File "/nix/store/3n3r10921c0mzfrq64hc4m2jzjk13qpr-python-2.7.13/lib/python2.7/ConfigParser.py", line 642, in items
+    raise NoSectionError(section)
+ConfigParser.NoSectionError: No section: 'settings'
+Error in atexit._run_exitfuncs:
+Traceback (most recent call last):
+  File "/nix/store/3n3r10921c0mzfrq64hc4m2jzjk13qpr-python-2.7.13/lib/python2.7/atexit.py", line 24, in _run_exitfuncs
+    func(*targs, **kargs)
+  File "/nix/store/5zxndn75gljwbpcr2mdh7arg71fllhzb-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/aa.py", line 128, in on_exit
+    debug_logger.debug('Exiting..')
+AttributeError: 'NoneType' object has no attribute 'debug'
+Error in sys.exitfunc:
+Traceback (most recent call last):
+  File "/nix/store/3n3r10921c0mzfrq64hc4m2jzjk13qpr-python-2.7.13/lib/python2.7/atexit.py", line 24, in _run_exitfuncs
+    func(*targs, **kargs)
+  File "/nix/store/5zxndn75gljwbpcr2mdh7arg71fllhzb-apparmor-utils-2.10/lib/python2.7/site-packages/apparmor/aa.py", line 128, in on_exit
+    debug_logger.debug('Exiting..')
+AttributeError: 'NoneType' object has no attribute 'debug'
+
+## Technical details
+\# cat /etc/nixos/configuration.nix|grep app
+  security.apparmor.enable = true;
+
+\# nixos-version -a
+17.03.1247.05126bc850 (Gorilla)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26463
