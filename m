@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python.pkgs.django cleanup
-Date: Wed, 07 Jun 2017 06:28:40 +0000
-Message-ID: <26397.c306699509@nixpkgs.nixlore.dev>
-In-Reply-To: <26397@nixpkgs.nixlore.dev>
-References: <26397@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell uses hobbled bash in user PATH
+Date: Wed, 07 Jun 2017 08:19:20 +0000
+Message-ID: <26427.c306724595@nixpkgs.nixlore.dev>
+In-Reply-To: <26427@nixpkgs.nixlore.dev>
+References: <26427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26397#issuecomment-306699509
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26427#issuecomment-306724595
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix ideally those derivations that rely on Django should specify which Django version they need, either as a comment or in code. We could introduce a `djangoOlder` like we have with `pythonOlder` so that dependents could write e.g. `disabled = djangoOlder "1.10";`.
+Oh yes, of course you should be able to get a fully-functional bash by adding `bashInteractive` to the environment — I think it should take priority over stdenv's bash.
