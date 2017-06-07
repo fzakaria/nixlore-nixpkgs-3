@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jing-trang: use jre_headless
-Date: Wed, 07 Jun 2017 13:18:42 +0000
-Message-ID: <26448.merged.1496841522@nixpkgs.nixlore.dev>
-In-Reply-To: <26448@nixpkgs.nixlore.dev>
-References: <26448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ImageMagick: 6.9.8-6 -> 6.9.8-9
+Date: Wed, 07 Jun 2017 13:27:00 +0000
+Message-ID: <26447.c306794133@nixpkgs.nixlore.dev>
+In-Reply-To: <26447@nixpkgs.nixlore.dev>
+References: <26447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26447#issuecomment-306794133
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c3a25acc5ccc7685b8f31db97cd8dbcd6c62cfe.
+Thanks!
