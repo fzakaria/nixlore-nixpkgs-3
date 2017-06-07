@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add plugins to support importing and updating
-Date: Wed, 07 Jun 2017 09:57:52 +0000
-Message-ID: <26393.c306748720@nixpkgs.nixlore.dev>
-In-Reply-To: <26393@nixpkgs.nixlore.dev>
-References: <26393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autorandr: 855c18b -> 1.1
+Date: Wed, 07 Jun 2017 10:25:58 +0000
+Message-ID: <26296.reopened.1496831158@nixpkgs.nixlore.dev>
+In-Reply-To: <26296@nixpkgs.nixlore.dev>
+References: <26296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26393#issuecomment-306748720
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26296
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc:  @lovek323 @the-kenny
+Reopened.
