@@ -1,38 +1,31 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] silver-searcher: 1.0.2 -> 2.0.0
-Date: Wed, 07 Jun 2017 12:27:32 +0000
-Message-ID: <26452.patch.ac0fc387b25b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] gitlab: fix build, add nokogiri exception to Gemfile.lock
+Date: Wed, 07 Jun 2017 12:27:33 +0000
+Message-ID: <26452.patch.48996dba46b8@nixpkgs.nixlore.dev>
 In-Reply-To: <26452@nixpkgs.nixlore.dev>
 References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/ac0fc387b25b2351398cecf6379cc2081b6f0127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/48996dba46b842eefd2c8b3d813f5f25301affda
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/silver-searcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/version-management/gitlab/Gemfile.lock | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/text/silver-searcher/default.nix b/pkgs/tools/text/silver-searcher/default.nix
-index 26e1f9ef2759..146808963125 100644
---- a/pkgs/tools/text/silver-searcher/default.nix
-+++ b/pkgs/tools/text/silver-searcher/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "silver-searcher-${version}";
--  version = "1.0.2";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ggreer";
-     repo = "the_silver_searcher";
-     rev = "${version}";
--    sha256 = "1c504x62yxf4b5k8ixvr97g97nd4kff32flxdjnvxvcrrnany8zx";
-+    sha256 = "074ll6l0486ak4ijvfzhwsp6fp8w55x4yjviql5kb8qpisi9ll7y";
-   };
- 
-   NIX_LDFLAGS = stdenv.lib.optionalString stdenv.isLinux "-lgcc_s";
+diff --git a/pkgs/applications/version-management/gitlab/Gemfile.lock b/pkgs/applications/version-management/gitlab/Gemfile.lock
+index 1916267bb89b..398a88a13876 100644
+--- a/pkgs/applications/version-management/gitlab/Gemfile.lock
++++ b/pkgs/applications/version-management/gitlab/Gemfile.lock
+@@ -920,7 +920,7 @@ DEPENDENCIES
+   mysql2 (~> 0.3.16)
+   net-ssh (~> 3.0.1)
+   newrelic_rpm (~> 3.16)
+-  nokogiri (~> 1.6.7, >= 1.6.7.2)
++  nokogiri (< 1.6.8, ~> 1.6.7, >= 1.6.7.2)
+   oauth2 (~> 1.2.0)
+   octokit (~> 4.6.2)
+   oj (~> 2.17.4)
