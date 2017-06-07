@@ -1,15 +1,19 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.ipaddress: 1.0.16 -> 1.0.18
-Date: Wed, 07 Jun 2017 15:35:36 +0000
-Message-ID: <26455.closed.1496849736@nixpkgs.nixlore.dev>
-In-Reply-To: <26455@nixpkgs.nixlore.dev>
-References: <26455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoom-us: init at 2.0.91373.0502
+Date: Wed, 07 Jun 2017 15:56:46 +0000
+Message-ID: <26446.r42649864@nixpkgs.nixlore.dev>
+In-Reply-To: <26446@nixpkgs.nixlore.dev>
+References: <26446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26455
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26446#pullrequestreview-42649864
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Works for me!
+
+Reviewed-by: k0001 <k0001@users.noreply.github.com>
