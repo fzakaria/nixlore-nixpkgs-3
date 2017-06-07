@@ -1,36 +1,33 @@
 From: "Jan Malakhovski" <oxij@oxij.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] fetchurl: add some https ImageMagick mirrors
-Date: Wed, 07 Jun 2017 11:47:13 +0000
-Message-ID: <26447.patch.c8e4648d19fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ImageMagick: 6.9.8-6 -> 6.9.8-9
+Date: Wed, 07 Jun 2017 11:47:14 +0000
+Message-ID: <26447.patch.1d049aaa4a6b@nixpkgs.nixlore.dev>
 In-Reply-To: <26447@nixpkgs.nixlore.dev>
 References: <26447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26447/commits/c8e4648d19fdf99901a42af2e827e349de5ad399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26447/commits/1d049aaa4a6b0826ca7238543be802e0abe4a93a
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchurl/mirrors.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchurl/mirrors.nix b/pkgs/build-support/fetchurl/mirrors.nix
-index 1dfe968f129e..41bfc84c247b 100644
---- a/pkgs/build-support/fetchurl/mirrors.nix
-+++ b/pkgs/build-support/fetchurl/mirrors.nix
-@@ -141,9 +141,11 @@ rec {
-     http://bitlbee.intergenia.de/
-   ];
+diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
+index d6c74c9ed0ca..052d424376d3 100644
+--- a/pkgs/applications/graphics/ImageMagick/default.nix
++++ b/pkgs/applications/graphics/ImageMagick/default.nix
+@@ -12,8 +12,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
  
--  # ImageMagick mirrors, see http://www.imagemagick.org/script/download.php.
-+  # ImageMagick mirrors, see https://www.imagemagick.org/script/mirror.php
-   imagemagick = [
--    http://www.imagemagick.org/download/
-+    https://www.imagemagick.org/download/
-+    https://mirror.checkdomain.de/imagemagick/
-+    https://ftp.nluug.nl/ImageMagick/
-     ftp://ftp.sunet.se/pub/multimedia/graphics/ImageMagick/ # also contains older versions removed from most mirrors
-     http://ftp.sunet.se/pub/multimedia/graphics/ImageMagick/
-     ftp://ftp.imagemagick.org/pub/ImageMagick/
+   cfg = {
+-    version = "6.9.8-6";
+-    sha256 = "1sxg2wx3nrzbymh5wcqiv1x401nrz95xkrqgk3x446vx8lq7ln6w";
++    version = "6.9.8-9";
++    sha256 = "0wr6wcmvaw62f6pkgnpqnjmp331wfwmds9wmqzr4zv53s9k1lkzn";
+     patches = [];
+   }
+     # Freeze version on mingw so we don't need to port the patch too often.
