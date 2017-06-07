@@ -1,15 +1,35 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nox is broken
-Date: Wed, 07 Jun 2017 15:31:31 +0000
-Message-ID: <26392.c306832145@nixpkgs.nixlore.dev>
-In-Reply-To: <26392@nixpkgs.nixlore.dev>
-References: <26392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.ipaddress: 1.0.16 -> 1.0.18
+Date: Wed, 07 Jun 2017 15:31:50 +0000
+Message-ID: <26455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26392#issuecomment-306832145
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26455
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A fix for bootstrapped-pip is in staging because its a mass-rebuild. Let's hope it won't break other stuff.
+###### Motivation for this change
+
+New version ;).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26455
+base-commit: e249d6e8ce627e24ff2880350007a218fcf7b269
