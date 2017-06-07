@@ -1,15 +1,15 @@
-From: "alexozer" <alexozer@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenCV contrib python build fails
-Date: Wed, 07 Jun 2017 16:37:35 +0000
-Message-ID: <26304.c306852384@nixpkgs.nixlore.dev>
-In-Reply-To: <26304@nixpkgs.nixlore.dev>
-References: <26304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] systemd-boot-builder.py: add support for profiles
+Date: Wed, 07 Jun 2017 16:54:28 +0000
+Message-ID: <26318.c306857118@nixpkgs.nixlore.dev>
+In-Reply-To: <26318@nixpkgs.nixlore.dev>
+References: <26318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26304#issuecomment-306852384
-X-GitHub-Login: alexozer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26318#issuecomment-306857118
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other maintainer: @mdaiter
+@Mic92, let me know if there is still something that needs to be fixed.
