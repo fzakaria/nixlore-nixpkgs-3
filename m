@@ -1,34 +1,54 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "Josef Kemetmueller" <josef.kemetmueller@zamg.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] libtiff: 4.0.7-6.debian -> 4.0.8-2.debian
-Date: Wed, 07 Jun 2017 12:27:19 +0000
-Message-ID: <26452@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] grib-api: Add grib-api to pythonPackages
+Date: Wed, 07 Jun 2017 12:27:20 +0000
+Message-ID: <26452.patch.2ff56a1b8fbe@nixpkgs.nixlore.dev>
+In-Reply-To: <26452@nixpkgs.nixlore.dev>
+References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/2ff56a1b8fbeb4f2965f83936b9f8873d5f68647
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update. Probably some CVEs too.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This provides a default method for using the grib-api python bindings.
 ---
+ pkgs/development/libraries/grib-api/default.nix | 4 ++++
+ pkgs/top-level/python-packages.nix              | 8 ++++++++
+ 2 files changed, 12 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26452
-base-commit: 8b6f7b6f03f4f3866d694735d5d509bf7a992dbb
+diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
+index ca2fb7282627..80e05b8d7434 100644
+--- a/pkgs/development/libraries/grib-api/default.nix
++++ b/pkgs/development/libraries/grib-api/default.nix
+@@ -25,6 +25,10 @@ stdenv.mkDerivation rec{
+                   pythonPackages.python
+                 ];
+ 
++  propagatedBuildInputs = stdenv.lib.optionals enablePython [
++                  pythonPackages.numpy
++                ];
++
+   cmakeFlags = [ "-DENABLE_PYTHON=${if enablePython then "ON" else "OFF"}"
+                  "-DENABLE_PNG=ON"
+                  "-DENABLE_FORTRAN=ON"
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e7305f9ec9ad..4ac05d47ee00 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12176,6 +12176,14 @@ in {
+     };
+   };
+ 
++  grib-api = if (isPy27) then
++      (pkgs.grib-api.overrideAttrs (oldattrs: {
++    name = "${python.libPrefix}-" + oldattrs.name;
++  })).override {
++    enablePython = true;
++    pythonPackages = self;
++  } else throw "grib-api not supported for interpreter ${python.executable}";
++
+   gspread = buildPythonPackage rec {
+     version = "0.2.3";
+     name = "gspread-${version}";
