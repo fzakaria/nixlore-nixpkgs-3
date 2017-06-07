@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Link vagrant against libffi
+Subject: [PATCH 2/2] vagrant: nitpick
 Date: Wed, 07 Jun 2017 06:03:37 +0000
-Message-ID: <26440.c306695529@nixpkgs.nixlore.dev>
+Message-ID: <26440.patch.fad2174b0dbc@nixpkgs.nixlore.dev>
 In-Reply-To: <26440@nixpkgs.nixlore.dev>
 References: <26440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26440#issuecomment-306695529
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26440/commits/fad2174b0dbca00e1b03cefa105fee5c03d8829f
+X-GitHub-Login: jgertm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jgertm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @peterhoeg, @lovek323 and @aneeshusa to be potential reviewers.
+---
+ pkgs/development/tools/vagrant/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/vagrant/default.nix b/pkgs/development/tools/vagrant/default.nix
+index b7f993c5b04f..8d86c96e4bfe 100644
+--- a/pkgs/development/tools/vagrant/default.nix
++++ b/pkgs/development/tools/vagrant/default.nix
+@@ -97,8 +97,8 @@ in stdenv.mkDerivation rec {
+ 
+     # ruby libs
+     rm -rf opt/vagrant/embedded/lib/*
+-    for lib in $(ls ${ruby}/lib); do
+-      ln -s ${ruby}/lib/$lib opt/vagrant/embedded/lib/$lib
++    for lib in ${ruby}/lib/*; do
++      ln -s $lib opt/vagrant/embedded/lib/''${lib##*/}
+     done
+ 
+     # libiconv: iconv
