@@ -1,37 +1,38 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@zamg.ac.at>
+From: "Benjamin Staffin" <benley@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] eccodes: Provide python bindings
-Date: Wed, 07 Jun 2017 12:27:21 +0000
-Message-ID: <26452.patch.abdaf5a29077@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] synergy: 1.7.6 -> 1.8.8
+Date: Wed, 07 Jun 2017 12:27:22 +0000
+Message-ID: <26452.patch.18008383649e@nixpkgs.nixlore.dev>
 In-Reply-To: <26452@nixpkgs.nixlore.dev>
 References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/abdaf5a29077ce822ef945966495c18e25dc733b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/18008383649e0fce42c07d30fac0c35af1fedc15
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/misc/synergy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7305f9ec9ad..776d49881945 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6379,6 +6379,14 @@ in {
-     };
+diff --git a/pkgs/applications/misc/synergy/default.nix b/pkgs/applications/misc/synergy/default.nix
+index a56b49752e3a..b7ac784951bb 100644
+--- a/pkgs/applications/misc/synergy/default.nix
++++ b/pkgs/applications/misc/synergy/default.nix
+@@ -5,13 +5,13 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "synergy-${version}";
+-  version = "1.7.6";
++  version = "1.8.8";
+ 
+   src = fetchFromGitHub {
+     owner = "symless";
+     repo = "synergy";
+     rev = "v${version}-stable";
+-    sha256 = "1bjksvdr74mc3xh11z4fd6qlhgklny51q5r6gqg1bhnvn9dzyrxw";
++    sha256 = "0ksgr9hkf09h54572p7k7b9zkfhcdb2g2d5x7ixxn028y8i3jyp3";
    };
  
-+  eccodes = if (isPy27) then
-+      (pkgs.eccodes.overrideAttrs (oldattrs: {
-+    name = "${python.libPrefix}-" + oldattrs.name;
-+  })).override {
-+    enablePython = true;
-+    pythonPackages = self;
-+  } else throw "eccodes not supported for interpreter ${python.executable}";
-+
-   EditorConfig = buildPythonPackage rec {
-     name = "EditorConfig-${version}";
-     version = "0.12.0";
+   postPatch = ''
