@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "alexozer" <alexozer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: init at 2.0.91373.0502
-Date: Wed, 07 Jun 2017 16:26:13 +0000
-Message-ID: <26446.merged.1496852773@nixpkgs.nixlore.dev>
-In-Reply-To: <26446@nixpkgs.nixlore.dev>
-References: <26446@nixpkgs.nixlore.dev>
+Subject: Re: OpenCV contrib python build fails
+Date: Wed, 07 Jun 2017 16:37:35 +0000
+Message-ID: <26304.c306852384@nixpkgs.nixlore.dev>
+In-Reply-To: <26304@nixpkgs.nixlore.dev>
+References: <26304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26446
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26304#issuecomment-306852384
+X-GitHub-Login: alexozer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7179b0119981750d7b72b092587a16544774ac92.
+Other maintainer: @mdaiter
