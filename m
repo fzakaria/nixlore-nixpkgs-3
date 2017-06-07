@@ -1,27 +1,32 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conda: init at miniconda 4.3.11
-Date: Wed, 07 Jun 2017 10:54:16 +0000
-Message-ID: <26443.rc120593667@nixpkgs.nixlore.dev>
-In-Reply-To: <26443.patch.8a5b426f8fb8@nixpkgs.nixlore.dev>
-References: <26443@nixpkgs.nixlore.dev> <26443.patch.8a5b426f8fb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openscenegraph: 3.2.3 -> 3.4.0
+Date: Wed, 07 Jun 2017 10:54:46 +0000
+Message-ID: <26445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26443#discussion_r120593667
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26445
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/conda/default.nix b/pkgs/development/interpreters/conda/default.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +
-> +        # Just in case one installs a package with pip instead of conda and pip
-> +        # needs to compile some C sources
-> +        gcc
-> +
-> +        # Add any other packages here, for instance:
-> +        emacs
-> +        git
+###### Motivation for this change
+Newer upstream release
 
-Perhaps emacs and git should be removed? They were just my personal requirements, not relevant for conda itself.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26445
+base-commit: 0996ea8a68096b596b27678dfdd0f4acde7b92de
