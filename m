@@ -1,93 +1,19 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/acme: improve documentation
-Date: Wed, 07 Jun 2017 20:48:37 +0000
-Message-ID: <26459.patch.bb9cf8937aac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: support "full.pem" (for lighttpd)
+Date: Wed, 07 Jun 2017 20:54:53 +0000
+Message-ID: <26459.r42731695@nixpkgs.nixlore.dev>
 In-Reply-To: <26459@nixpkgs.nixlore.dev>
 References: <26459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26459/commits/bb9cf8937aac153001bcf070816d5909ed10a82f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26459#pullrequestreview-42731695
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Use literalExample for better readability
-* Clarify a bit wrt. 'webroot' and 'allowKeysForGroup'
----
- nixos/modules/security/acme.nix | 41 +++++++++++++++++++--------------
- 1 file changed, 24 insertions(+), 17 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index dba858c00e07..a40c5ef9ebe1 100644
---- a/nixos/modules/security/acme.nix
-+++ b/nixos/modules/security/acme.nix
-@@ -13,7 +13,7 @@ let
-         description = ''
-           Where the webroot of the HTTP vhost is located.
-           <filename>.well-known/acme-challenge/</filename> directory
--          will be created automatically if it doesn't exist.
-+          will be created below the webroot if it doesn't exist.
-           <literal>http://example.org/.well-known/acme-challenge/</literal> must also
-           be available (notice unencrypted HTTP).
-         '';
-@@ -46,7 +46,10 @@ let
-       allowKeysForGroup = mkOption {
-         type = types.bool;
-         default = false;
--        description = "Give read permissions to the specified group to read SSL private certificates.";
-+        description = ''
-+          Give read permissions to the specified group
-+          (<option>security.acme.group</option>) to read SSL private certificates.
-+        '';
-       };
- 
-       postRun = mkOption {
-@@ -77,10 +80,12 @@ let
-       extraDomains = mkOption {
-         type = types.attrsOf (types.nullOr types.str);
-         default = {};
--        example = {
--          "example.org" = "/srv/http/nginx";
--          "mydomain.org" = null;
--        };
-+        example = literalExample ''
-+          {
-+            "example.org" = "/srv/http/nginx";
-+            "mydomain.org" = null;
-+          }
-+        '';
-         description = ''
-           Extra domain names for which certificates are to be issued, with their
-           own server roots if needed.
-@@ -140,17 +145,19 @@ in
-         description = ''
-           Attribute set of certificates to get signed and renewed.
-         '';
--        example = {
--          "example.com" = {
--            webroot = "/var/www/challenges/";
--            email = "foo@example.com";
--            extraDomains = { "www.example.com" = null; "foo.example.com" = "/var/www/foo/"; };
--          };
--          "bar.example.com" = {
--            webroot = "/var/www/challenges/";
--            email = "bar@example.com";
--          };
--        };
-+        example = literalExample ''
-+          {
-+            "example.com" = {
-+              webroot = "/var/www/challenges/";
-+              email = "foo@example.com";
-+              extraDomains = { "www.example.com" = null; "foo.example.com" = "/var/www/foo/"; };
-+            };
-+            "bar.example.com" = {
-+              webroot = "/var/www/challenges/";
-+              email = "bar@example.com";
-+            };
-+          }
-+        '';
-       };
-     };
-   };
+LGTM but I just noticed that we're not checking if a plugin is enabled before chown/chmodding the pem files.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
