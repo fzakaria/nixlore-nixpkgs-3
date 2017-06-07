@@ -1,15 +1,34 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoom-us: init at 2.0.91373.0502
-Date: Wed, 07 Jun 2017 20:28:46 +0000
-Message-ID: <26446.c306915026@nixpkgs.nixlore.dev>
-In-Reply-To: <26446@nixpkgs.nixlore.dev>
-References: <26446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nextcloud: 11.0.2 -> 12.0.0
+Date: Wed, 07 Jun 2017 20:30:03 +0000
+Message-ID: <26457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26446#issuecomment-306915026
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26457
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm same for me. :( Let's wait what upstream says about hardcode `/home/levi/Qt5.6.2/...`
+###### Motivation for this change
+ Upgrade to latest stable version
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26457
+base-commit: f11d5c16307bf18a3ddfe03bd4874654187700fa
