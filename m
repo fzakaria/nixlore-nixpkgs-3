@@ -1,34 +1,15 @@
-From: "Mikael Brockman" <mikael@brockman.se>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost: enable static libraries on Darwin
-Date: Wed, 07 Jun 2017 15:58:37 +0000
-Message-ID: <26456.patch.dfa757d40996@nixpkgs.nixlore.dev>
-In-Reply-To: <26456@nixpkgs.nixlore.dev>
-References: <26456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] libtiff: 4.0.7-6.debian -> 4.0.8-2.debian
+Date: Wed, 07 Jun 2017 16:13:04 +0000
+Message-ID: <26452.merged.1496851984@nixpkgs.nixlore.dev>
+In-Reply-To: <26452@nixpkgs.nixlore.dev>
+References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26456/commits/dfa757d40996f260af2d581420014d702ac5af13
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be necessary for CMake/Boost projects to build on Darwin.
-
-My test case was `solc`, which currently does not build on Darwin.
----
- pkgs/development/libraries/boost/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 174e9fe47769..d339d0ec77c0 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -5,7 +5,7 @@
- , enableSingleThreaded ? false
- , enableMultiThreaded ? true
- , enableShared ? !(stdenv.cross.libc or null == "msvcrt") # problems for now
--, enableStatic ? !enableShared
-+, enableStatic ? !enableShared || stdenv.isDarwin
- , enablePIC ? false
- , enableExceptions ? false
- , taggedLayout ? ((enableRelease && enableDebug) || (enableSingleThreaded && enableMultiThreaded) || (enableShared && enableStatic))
+Merged into staging as d22ed21a7b17e4d2b23594fa8ffc6747bd44368a.
