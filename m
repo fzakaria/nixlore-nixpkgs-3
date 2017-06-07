@@ -1,84 +1,93 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/acme: support "full.pem" (for lighttpd)
-Date: Wed, 07 Jun 2017 20:48:36 +0000
-Message-ID: <26459.patch.9d77a4ed6a4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/acme: improve documentation
+Date: Wed, 07 Jun 2017 20:48:37 +0000
+Message-ID: <26459.patch.bb9cf8937aac@nixpkgs.nixlore.dev>
 In-Reply-To: <26459@nixpkgs.nixlore.dev>
 References: <26459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26459/commits/9d77a4ed6a4a0ba4f3b10b7e27c2715d2030a290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26459/commits/bb9cf8937aac153001bcf070816d5909ed10a82f
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Create "full.pem" from selfsigned certificate
-* Tell simp_le to create "full.pem"
-* Inject service dependency between lighttpd and the generation of certificates
-
-Side note: According to the internet these servers also use the
-"full.pem" format: pound, ejabberd, pure-ftpd.
+* Use literalExample for better readability
+* Clarify a bit wrt. 'webroot' and 'allowKeysForGroup'
 ---
- nixos/modules/security/acme.nix | 23 ++++++++++++++---------
- 1 file changed, 14 insertions(+), 9 deletions(-)
+ nixos/modules/security/acme.nix | 41 +++++++++++++++++++--------------
+ 1 file changed, 24 insertions(+), 17 deletions(-)
 
 diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-index 321b9f7f3753..dba858c00e07 100644
+index dba858c00e07..a40c5ef9ebe1 100644
 --- a/nixos/modules/security/acme.nix
 +++ b/nixos/modules/security/acme.nix
-@@ -65,11 +65,12 @@ let
-           "cert.der" "cert.pem" "chain.pem" "external.sh"
-           "fullchain.pem" "full.pem" "key.der" "key.pem" "account_key.json"
-         ]);
--        default = [ "fullchain.pem" "key.pem" "account_key.json" ];
-+        default = [ "fullchain.pem" "full.pem" "key.pem" "account_key.json" ];
+@@ -13,7 +13,7 @@ let
          description = ''
-           Plugins to enable. With default settings simp_le will
--          store public certificate bundle in <filename>fullchain.pem</filename>
--          and private key in <filename>key.pem</filename> in its state directory.
-+          store public certificate bundle in <filename>fullchain.pem</filename>,
-+          private key in <filename>key.pem</filename> and those two previous
-+          files combined in <filename>full.pem</filename> in its state directory.
+           Where the webroot of the HTTP vhost is located.
+           <filename>.well-known/acme-challenge/</filename> directory
+-          will be created automatically if it doesn't exist.
++          will be created below the webroot if it doesn't exist.
+           <literal>http://example.org/.well-known/acme-challenge/</literal> must also
+           be available (notice unencrypted HTTP).
          '';
+@@ -46,7 +46,10 @@ let
+       allowKeysForGroup = mkOption {
+         type = types.bool;
+         default = false;
+-        description = "Give read permissions to the specified group to read SSL private certificates.";
++        description = ''
++          Give read permissions to the specified group
++          (<option>security.acme.group</option>) to read SSL private certificates.
++        '';
        };
  
-@@ -238,6 +239,9 @@ in
-                       mv $workdir/server.key ${cpath}/key.pem
-                       mv $workdir/server.crt ${cpath}/fullchain.pem
- 
-+                      # Create full.pem for e.g. lighttpd (same format as "simp_le ... -f full.pem" creates)
-+                      cat "${cpath}/key.pem" "${cpath}/fullchain.pem" > "${cpath}/full.pem"
-+
-                       # Clean up working directory
-                       rm $workdir/server.csr
-                       rm $workdir/server.pass.key
-@@ -247,6 +251,8 @@ in
-                       chown '${data.user}:${data.group}' '${cpath}/key.pem'
-                       chmod ${rights} '${cpath}/fullchain.pem'
-                       chown '${data.user}:${data.group}' '${cpath}/fullchain.pem'
-+                      chmod ${rights} '${cpath}/full.pem'
-+                      chown '${data.user}:${data.group}' '${cpath}/full.pem'
-                     '';
-                   serviceConfig = {
-                     Type = "oneshot";
-@@ -275,15 +281,14 @@ in
-                 )
-               );
-           servicesAttr = listToAttrs services;
--          nginxAttr = {
--            nginx = {
--              after = [ "acme-selfsigned-certificates.target" ];
--              wants = [ "acme-selfsigned-certificates.target" "acme-certificates.target" ];
--            };
-+          injectServiceDep = {
-+            after = [ "acme-selfsigned-certificates.target" ];
-+            wants = [ "acme-selfsigned-certificates.target" "acme-certificates.target" ];
-           };
-         in
-           servicesAttr //
--          (if config.services.nginx.enable then nginxAttr else {});
-+          (if config.services.nginx.enable then { nginx = injectServiceDep; } else {}) //
-+          (if config.services.lighttpd.enable then { lighttpd = injectServiceDep; } else {});
- 
-       systemd.timers = flip mapAttrs' cfg.certs (cert: data: nameValuePair
-         ("acme-${cert}")
+       postRun = mkOption {
+@@ -77,10 +80,12 @@ let
+       extraDomains = mkOption {
+         type = types.attrsOf (types.nullOr types.str);
+         default = {};
+-        example = {
+-          "example.org" = "/srv/http/nginx";
+-          "mydomain.org" = null;
+-        };
++        example = literalExample ''
++          {
++            "example.org" = "/srv/http/nginx";
++            "mydomain.org" = null;
++          }
++        '';
+         description = ''
+           Extra domain names for which certificates are to be issued, with their
+           own server roots if needed.
+@@ -140,17 +145,19 @@ in
+         description = ''
+           Attribute set of certificates to get signed and renewed.
+         '';
+-        example = {
+-          "example.com" = {
+-            webroot = "/var/www/challenges/";
+-            email = "foo@example.com";
+-            extraDomains = { "www.example.com" = null; "foo.example.com" = "/var/www/foo/"; };
+-          };
+-          "bar.example.com" = {
+-            webroot = "/var/www/challenges/";
+-            email = "bar@example.com";
+-          };
+-        };
++        example = literalExample ''
++          {
++            "example.com" = {
++              webroot = "/var/www/challenges/";
++              email = "foo@example.com";
++              extraDomains = { "www.example.com" = null; "foo.example.com" = "/var/www/foo/"; };
++            };
++            "bar.example.com" = {
++              webroot = "/var/www/challenges/";
++              email = "bar@example.com";
++            };
++          }
++        '';
+       };
+     };
+   };
