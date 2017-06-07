@@ -1,30 +1,34 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klavaro: fix meta
-Date: Wed, 07 Jun 2017 12:23:54 +0000
-Message-ID: <26449.patch.fd09fbff2336@nixpkgs.nixlore.dev>
-In-Reply-To: <26449@nixpkgs.nixlore.dev>
-References: <26449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefoxPackages: tor-browser: use gtk2 by default (like tor-browser-bin does)
+Date: Wed, 07 Jun 2017 12:25:09 +0000
+Message-ID: <26450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26449/commits/fd09fbff2336f4a4fa040a2a8462be764c3d2533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26450
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/klavaro/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+See title.
 
-diff --git a/pkgs/games/klavaro/default.nix b/pkgs/games/klavaro/default.nix
-index 162543da10c4..ea56c1f1ac20 100644
---- a/pkgs/games/klavaro/default.nix
-+++ b/pkgs/games/klavaro/default.nix
-@@ -24,6 +24,6 @@ stdenv.mkDerivation rec {
-     homepage = http://klavaro.sourceforge.net/;
-     license = stdenv.lib.licenses.gpl3Plus;
-     platforms = stdenv.lib.platforms.linux;
--    maintainer = [stdenv.lib.maintainers.mimadrid];
-+    maintainers = [stdenv.lib.maintainers.mimadrid];
-   };
- }
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26450
+base-commit: c7abd6943eb259d4ed8cd153383bebabc4585fe3
