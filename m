@@ -1,54 +1,37 @@
 From: "Josef Kemetmueller" <josef.kemetmueller@zamg.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] grib-api: Add grib-api to pythonPackages
-Date: Wed, 07 Jun 2017 12:27:20 +0000
-Message-ID: <26452.patch.2ff56a1b8fbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] eccodes: Provide python bindings
+Date: Wed, 07 Jun 2017 12:27:21 +0000
+Message-ID: <26452.patch.abdaf5a29077@nixpkgs.nixlore.dev>
 In-Reply-To: <26452@nixpkgs.nixlore.dev>
 References: <26452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/2ff56a1b8fbeb4f2965f83936b9f8873d5f68647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26452/commits/abdaf5a29077ce822ef945966495c18e25dc733b
 X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This provides a default method for using the grib-api python bindings.
 ---
- pkgs/development/libraries/grib-api/default.nix | 4 ++++
- pkgs/top-level/python-packages.nix              | 8 ++++++++
- 2 files changed, 12 insertions(+)
+ pkgs/top-level/python-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/grib-api/default.nix b/pkgs/development/libraries/grib-api/default.nix
-index ca2fb7282627..80e05b8d7434 100644
---- a/pkgs/development/libraries/grib-api/default.nix
-+++ b/pkgs/development/libraries/grib-api/default.nix
-@@ -25,6 +25,10 @@ stdenv.mkDerivation rec{
-                   pythonPackages.python
-                 ];
- 
-+  propagatedBuildInputs = stdenv.lib.optionals enablePython [
-+                  pythonPackages.numpy
-+                ];
-+
-   cmakeFlags = [ "-DENABLE_PYTHON=${if enablePython then "ON" else "OFF"}"
-                  "-DENABLE_PNG=ON"
-                  "-DENABLE_FORTRAN=ON"
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e7305f9ec9ad..4ac05d47ee00 100644
+index e7305f9ec9ad..776d49881945 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12176,6 +12176,14 @@ in {
+@@ -6379,6 +6379,14 @@ in {
      };
    };
  
-+  grib-api = if (isPy27) then
-+      (pkgs.grib-api.overrideAttrs (oldattrs: {
++  eccodes = if (isPy27) then
++      (pkgs.eccodes.overrideAttrs (oldattrs: {
 +    name = "${python.libPrefix}-" + oldattrs.name;
 +  })).override {
 +    enablePython = true;
 +    pythonPackages = self;
-+  } else throw "grib-api not supported for interpreter ${python.executable}";
++  } else throw "eccodes not supported for interpreter ${python.executable}";
 +
-   gspread = buildPythonPackage rec {
-     version = "0.2.3";
-     name = "gspread-${version}";
+   EditorConfig = buildPythonPackage rec {
+     name = "EditorConfig-${version}";
+     version = "0.12.0";
