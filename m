@@ -1,33 +1,16 @@
-From: "Jan Malakhovski" <oxij@oxij.org>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ImageMagick: 6.9.8-6 -> 6.9.8-9
-Date: Wed, 07 Jun 2017 11:47:14 +0000
-Message-ID: <26447.patch.1d049aaa4a6b@nixpkgs.nixlore.dev>
-In-Reply-To: <26447@nixpkgs.nixlore.dev>
-References: <26447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: 1.0.2k -> 1.0.2l
+Date: Wed, 07 Jun 2017 12:00:55 +0000
+Message-ID: <26435.c306773605@nixpkgs.nixlore.dev>
+In-Reply-To: <26435@nixpkgs.nixlore.dev>
+References: <26435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26447/commits/1d049aaa4a6b0826ca7238543be802e0abe4a93a
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26435#issuecomment-306773605
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index d6c74c9ed0ca..052d424376d3 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -12,8 +12,8 @@ let
-     else throw "ImageMagick is not supported on this platform.";
- 
-   cfg = {
--    version = "6.9.8-6";
--    sha256 = "1sxg2wx3nrzbymh5wcqiv1x401nrz95xkrqgk3x446vx8lq7ln6w";
-+    version = "6.9.8-9";
-+    sha256 = "0wr6wcmvaw62f6pkgnpqnjmp331wfwmds9wmqzr4zv53s9k1lkzn";
-     patches = [];
-   }
-     # Freeze version on mingw so we don't need to port the patch too often.
+@fpletz I was unsure. So until 1.1.0 is our default (there is a PR for this), 1.0.2 is a mass-rebuild and hence goes to staging, while 1.1.0 goes to master, correct? Once 1.1.0 is our default, the roles switch.
+Should we cherry-pick 1.1.0 into stable?!
