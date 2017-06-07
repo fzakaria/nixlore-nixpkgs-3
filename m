@@ -1,84 +1,61 @@
-From: "James Kent" <jameschristopherkent@gmail.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs.python.astropy: added to nixpkgs tree
-Date: Wed, 07 Jun 2017 09:41:34 +0000
-Message-ID: <26444.patch.15c483c4c86c@nixpkgs.nixlore.dev>
-In-Reply-To: <26444@nixpkgs.nixlore.dev>
-References: <26444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python.pkgs.django cleanup
+Date: Wed, 07 Jun 2017 09:42:38 +0000
+Message-ID: <26397.c306745179@nixpkgs.nixlore.dev>
+In-Reply-To: <26397@nixpkgs.nixlore.dev>
+References: <26397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26444/commits/15c483c4c86c915d2a720f6f47103a36e577c3b0
-X-GitHub-Login: KentJames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26397#issuecomment-306745179
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/maintainers.nix                           |  1 +
- .../python-modules/astropy/default.nix        | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/astropy/default.nix
+Introducing works:
 
-diff --git a/lib/maintainers.nix b/lib/maintainers.nix
-index 7bf7b43df658..b9508d529a21 100644
---- a/lib/maintainers.nix
-+++ b/lib/maintainers.nix
-@@ -269,6 +269,7 @@
-   kaiha = "Kai Harries <kai.harries@gmail.com>";
-   kamilchm = "Kamil Chmielewski <kamil.chm@gmail.com>";
-   kampfschlaefer = "Arnold Krille <arnold@arnoldarts.de>";
-+  kentjames = "James Kent <jameschristopherkent@gmail.com";
-   kevincox = "Kevin Cox <kevincox@kevincox.ca>";
-   khumba = "Bryan Gardiner <bog@khumba.net>";
-   KibaFox = "Kiba Fox <kiba.fox@foxypossibilities.com>";
-diff --git a/pkgs/development/python-modules/astropy/default.nix b/pkgs/development/python-modules/astropy/default.nix
-new file mode 100644
-index 000000000000..6e3e66167f1d
---- /dev/null
-+++ b/pkgs/development/python-modules/astropy/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, fetchPypi
-+, buildPythonPackage
-+, numpy
-+, cython
-+, h5py
-+, scipy }:
-+
-+buildPythonPackage rec {
-+  
-+  pname = "astropy";
-+  version = "1.3.3";
-+
-+  name = "${pname}-${version}";
-+  doCheck = false; #Some tests are failing. More importantly setup.py hangs on completion. Needs fixing with a proper shellhook.
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "ed093e033fcbee5a3ec122420c3376f8a80f74663214560727d3defe82170a99";
-+  };
-+  propagatedBuildInputs = [ numpy cython h5py scipy ];
-+
-+
-+  meta = {
-+    description = "Astronomy/Astrophysics library for Python";
-+    homepage = "http://www.astropy.org";
-+    license = lib.licenses.bsd3;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ kentjames ];
-+  };
-+}
-+
-+
+```diff
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0a1d8932972f..060dc86a15f5 100644
+index d2fa2c38ca3..4aa1988e3a9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -141,6 +141,8 @@ in {
+@@ -29,6 +29,9 @@ let
+   isPyPy = python.executable == "pypy";
+   isPy3k = strings.substring 0 1 python.pythonVersion == "3";
  
-   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
- 
-+  astropy = callPackage ../development/python-modules/astropy {  };
++  djangoOlder = versionOlder self.django.version;
++  djangoAtLeast = versionAtLeast self.django.version;
 +
-   automat = callPackage ../development/python-modules/automat { };
+   callPackage = pkgs.newScope self;
  
-   # packages defined elsewhere
+   bootstrapped-pip = callPackage ../development/python-modules/bootstrapped-pip { };
+@@ -68,7 +71,7 @@ let
+ 
+ in {
+ 
+-  inherit python bootstrapped-pip pythonAtLeast pythonOlder isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k mkPythonDerivation buildPythonPackage buildPythonApplication;
++  inherit python bootstrapped-pip pythonAtLeast pythonOlder isPy26 isPy27 isPy33 isPy34 isPy35 isPy36 isPyPy isPy3k mkPythonDerivation buildPythonPackage buildPythonApplication djangoOlder djangoAtLeast;
+   inherit fetchPypi callPackage;
+   inherit sharedLibraryExtension;
+
+```
+
+but I am not sure this should make up to the entire `pythonPackage` set (most of the set do not care much about django).
+
+Having
+
+```nix
+{buildPythonPackage,
+ …
+ , django, versionAtLeast
+ …
+}:
+buildPythonPackage rec {
+  …
+  # disable for django-1.10 and later
+  disabled = versionAtLeast django.version "1.10";
+  …
+}
+```
+
+could be just fine and readable (the error message presented to the interpreter should show it, the `disabled` uses assumes the cause is the version of the interpreter). I’ll try to go through it this noon or evening.
