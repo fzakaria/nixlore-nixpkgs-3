@@ -1,8 +1,8 @@
 From: "KentJames" <KentJames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add astropy to nixpkgs.
-Date: Wed, 07 Jun 2017 10:29:14 +0000
-Message-ID: <26444.closed.1496831354@nixpkgs.nixlore.dev>
+Date: Wed, 07 Jun 2017 10:29:16 +0000
+Message-ID: <26444.reopened.1496831356@nixpkgs.nixlore.dev>
 In-Reply-To: <26444@nixpkgs.nixlore.dev>
 References: <26444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
