@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] buck: init at v2017.05.31.01
-Date: Thu, 08 Jun 2017 06:26:05 +0000
-Message-ID: <26438.rc120807993@nixpkgs.nixlore.dev>
-In-Reply-To: <26438.patch.926f3eada8f2@nixpkgs.nixlore.dev>
-References: <26438@nixpkgs.nixlore.dev> <26438.patch.926f3eada8f2@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2017 06:52:29 +0000
+Message-ID: <26438.rc120811183@nixpkgs.nixlore.dev>
+In-Reply-To: <26438.rc120807993@nixpkgs.nixlore.dev>
+References: <26438@nixpkgs.nixlore.dev> <26438.rc120807993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26438#discussion_r120807993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26438#discussion_r120811183
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    for f in $(grep -l -r '/bin/bash'); do
 > +      substituteInPlace "$f" --replace '/bin/bash' '${bash}/bin/bash'
 
-Do you only replace shebangs here? If so, add bash as `buildInput` and use `patchShebangs .` here.
+it is not only used as shebang.
