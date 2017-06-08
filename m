@@ -1,15 +1,15 @@
-From: "mbrock" <mbrock@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boost: enable static libraries on Darwin
-Date: Thu, 08 Jun 2017 15:53:38 +0000
-Message-ID: <26456.c307146445@nixpkgs.nixlore.dev>
-In-Reply-To: <26456@nixpkgs.nixlore.dev>
-References: <26456@nixpkgs.nixlore.dev>
+Subject: Re: Allow setting timezone via timedatectl
+Date: Thu, 08 Jun 2017 15:57:25 +0000
+Message-ID: <26469.c307147576@nixpkgs.nixlore.dev>
+In-Reply-To: <26469@nixpkgs.nixlore.dev>
+References: <26469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26456#issuecomment-307146445
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26469#issuecomment-307147576
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra I'll investigate a bit more tomorrow. Someone told me that they tried multiple Nixpkgs derivations on Darwin that use CMake and Boost and all failed to compile for this reason, but I'm not sure what's going on.
+I think it'd be nice if e.g. ```time.timeZone = null``` meant to allow imperative timezone configuration.
