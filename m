@@ -1,15 +1,35 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add plugins to support importing and updating
-Date: Thu, 08 Jun 2017 01:47:21 +0000
-Message-ID: <26393.c306974517@nixpkgs.nixlore.dev>
-In-Reply-To: <26393@nixpkgs.nixlore.dev>
-References: <26393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.Fabric: 1.10.2 -> 1.13.2
+Date: Thu, 08 Jun 2017 04:32:30 +0000
+Message-ID: <26466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26393#issuecomment-306974517
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26466
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is admittedly hackish, but as it's just a few executables I didn't think too much of it. However, I don't want to merge something hackish without someone else's nod of approval.
+###### Motivation for this change
+
+Update to latest version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26466
+base-commit: a7450098d405cc4ad60756b325f52ee960bcac22
