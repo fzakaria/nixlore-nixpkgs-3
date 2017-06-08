@@ -1,17 +1,16 @@
-From: "1RedOne" <1RedOne@users.noreply.github.com>
+From: "mkrahal" <mkrahal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: youtube-dl missing ffprobe and/or avprobe
-Date: Wed, 07 Jun 2017 15:08:56 +0000
-Message-ID: <5236.c306824870@nixpkgs.nixlore.dev>
+Date: Thu, 08 Jun 2017 22:39:01 +0000
+Message-ID: <5236.c307246615@nixpkgs.nixlore.dev>
 In-Reply-To: <5236@nixpkgs.nixlore.dev>
 References: <5236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5236#issuecomment-306824870
-X-GitHub-Login: 1RedOne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/5236#issuecomment-307246615
+X-GitHub-Login: mkrahal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The fix of moving FFProbe in the same directory next to YoutubeDL.exe doesn't seem to work anymore with the new release of YoutubeDl.exe.  Is there a new approach the user should follow to allow for download and extraction to MP3?  
-
-How about a prompt when the user selects `--Extract-Audio` to allow the user to download a FFMpeg at that time?
+@1RedOne did you also move FFmpeg and FFplay in the same directory?
+You need to have all three files (FFProbe, FFMPEG, and FFPLAY) in the same directory as YoutubeDl.exe
