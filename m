@@ -1,23 +1,20 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "ixmatus" <ixmatus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixos android sdk license
-Date: Thu, 08 Jun 2017 12:44:34 +0000
-Message-ID: <23910.c307091963@nixpkgs.nixlore.dev>
-In-Reply-To: <23910@nixpkgs.nixlore.dev>
-References: <23910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zcash: reinit at 1.0.8
+Date: Thu, 08 Jun 2017 16:19:28 +0000
+Message-ID: <23985.rc120934025@nixpkgs.nixlore.dev>
+In-Reply-To: <23985.patch.fef784d09f91@nixpkgs.nixlore.dev>
+References: <23985@nixpkgs.nixlore.dev> <23985.patch.fef784d09f91@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-307091963
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23985#discussion_r120934025
+X-GitHub-Login: ixmatus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running into the same problem trying to build a react-native project on NixOS. In an imperative world, we could just run this:
+> diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
+> @@ -1,4 +1,4 @@
+> -{ callPackage, pkgs }:
+> +{ callPackage, openssl_1_1_0, boost163, pkgs }:
 
-```
-yes | $ANDROID_HOME/tools/bin/sdkmanager "platforms;android-25"
-```
-
-However, this fails because `/nix/store` is not writable
-
-I have read elsewhere, that the ANDROID_HOME should be set to a directory in $HOME to allow the SDK to manage its software on its own, but I'm not sure how to work with that setup exactly.
+Non-critical comment: since the `openssl_1_1_0` and `boost163` args are only used by the `zcash` package why not use the attributes in `pkgs` instead?
