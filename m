@@ -1,22 +1,23 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "milibopp" <milibopp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zcash: reinit at 1.0.8
-Date: Thu, 08 Jun 2017 09:13:17 +0000
-Message-ID: <23985.rc120837029@nixpkgs.nixlore.dev>
-In-Reply-To: <23985.patch.fef784d09f91@nixpkgs.nixlore.dev>
-References: <23985@nixpkgs.nixlore.dev> <23985.patch.fef784d09f91@nixpkgs.nixlore.dev>
+Subject: Re: Nixos android sdk license
+Date: Thu, 08 Jun 2017 12:44:34 +0000
+Message-ID: <23910.c307091963@nixpkgs.nixlore.dev>
+In-Reply-To: <23910@nixpkgs.nixlore.dev>
+References: <23910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23985#discussion_r120837029
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/23910#issuecomment-307091963
+X-GitHub-Login: milibopp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/zcash/librustzcash/default.nix b/pkgs/applications/altcoins/zcash/librustzcash/default.nix
-> @@ -0,0 +1,30 @@
-> +{ stdenv, fetchFromGitHub, rustPlatform }:
-> +
-> +rustPlatform.buildRustPackage rec {
-> +  name = "librustzcash";
+Running into the same problem trying to build a react-native project on NixOS. In an imperative world, we could just run this:
 
-This is added and enabled by default since 1.0.8.
+```
+yes | $ANDROID_HOME/tools/bin/sdkmanager "platforms;android-25"
+```
+
+However, this fails because `/nix/store` is not writable
+
+I have read elsewhere, that the ANDROID_HOME should be set to a directory in $HOME to allow the SDK to manage its software on its own, but I'm not sure how to work with that setup exactly.
