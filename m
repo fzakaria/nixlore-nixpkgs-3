@@ -1,53 +1,40 @@
-From: =?utf-8?q?Tim_J=C3=A4ger?= <jger.tm@gmail.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buck: build buckd as well
-Date: Thu, 08 Jun 2017 22:38:41 +0000
-Message-ID: <26479.patch.cfe23e19ab55@nixpkgs.nixlore.dev>
-In-Reply-To: <26479@nixpkgs.nixlore.dev>
-References: <26479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] generic-builder: Use buildInputs for haskell deps
+Date: Thu, 08 Jun 2017 22:57:51 +0000
+Message-ID: <26480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26479/commits/cfe23e19ab550b981db32ccf1f2fa876fdcc9611
-X-GitHub-Login: jgertm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26480
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-buck tries to launch buckd to run in the background. While not neccessary, it
-does speed up builds.
----
- .../tools/build-managers/buck/default.nix       | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/build-managers/buck/default.nix b/pkgs/development/tools/build-managers/buck/default.nix
-index bb21d34c957e..cddb1a90765a 100644
---- a/pkgs/development/tools/build-managers/buck/default.nix
-+++ b/pkgs/development/tools/build-managers/buck/default.nix
-@@ -20,16 +20,23 @@ stdenv.mkDerivation rec {
-   buildInputs = [ jdk ant python2 watchman python2Packages.pywatchman ];
-   nativeBuildInputs = [ makeWrapper ];
- 
-+  targets = [ "buck" "buckd" ];
-+
-   buildPhase = ''
-     ant
--    ./bin/buck build buck
-+
-+    for exe in ${toString targets}; do
-+      ./bin/buck build //programs:$exe
-+    done
-   '';
- 
-   installPhase = ''
--    install -D -m755 buck-out/gen/programs/buck.pex $out/bin/buck
--    wrapProgram $out/bin/buck \
--      --prefix PYTHONPATH : $PYTHONPATH \
--      --prefix PATH : "${stdenv.lib.makeBinPath [jdk watchman]}"
-+    for exe in ${toString targets}; do
-+      install -D -m755 buck-out/gen/programs/$exe.pex $out/bin/$exe
-+      wrapProgram $out/bin/$exe \
-+        --prefix PYTHONPATH : $PYTHONPATH \
-+        --prefix PATH : "${stdenv.lib.makeBinPath [jdk watchman]}"
-+    done
-   '';
- 
-   meta = with stdenv.lib; {
+This actually will matter when I (soon) land cross-compilation support,
+and native deps are compiled for the build, instead of host, platform.
+But even now, it's good style do this, and one less thing to review
+later.
+
+Also, no idea whether this is enough of a rebuild that it should go to staging, or master is fine.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26480
+base-commit: 5ad7d3106e04f961d0c6fdf05b7a9e79c27c9d12
