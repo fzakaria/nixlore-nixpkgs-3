@@ -1,50 +1,35 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] generic-builder: Use buildInputs for haskell deps
-Date: Thu, 08 Jun 2017 22:57:53 +0000
-Message-ID: <26480.patch.a57bf5f3aff3@nixpkgs.nixlore.dev>
-In-Reply-To: <26480@nixpkgs.nixlore.dev>
-References: <26480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5ct: 0.32 -> 0.33
+Date: Thu, 08 Jun 2017 23:58:57 +0000
+Message-ID: <26473.c307259123@nixpkgs.nixlore.dev>
+In-Reply-To: <26473@nixpkgs.nixlore.dev>
+References: <26473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26480/commits/a57bf5f3aff316b33d813206249cb758296e7fec
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26473#issuecomment-307259123
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually will matter when I (soon) land cross-compilation support,
-and native deps are compiled for the build, instead of host, platform.
-But even now, it's good style do this, and one less thing to review
-later.
----
- pkgs/development/haskell-modules/generic-builder.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+From `man configuration.nix` we have:
+```
+       programs.qt5ct.enable
+           Whether to enable the Qt5 Configuration Tool (qt5ct), a program
+           that allows users to configure Qt5 settings (theme, font, icons,
+           etc.) under desktop environments or window manager without Qt
+           integration. Official home page: https://sourceforge.net/projects/
+           qt5ct/
 
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index b61255525195..dd9e8175b959 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -145,9 +145,9 @@ let
-   allPkgconfigDepends = pkgconfigDepends ++ libraryPkgconfigDepends ++ executablePkgconfigDepends ++
-                         optionals doCheck testPkgconfigDepends ++ optionals withBenchmarkDepends benchmarkPkgconfigDepends;
- 
-+  nativeBuildInputs = setupHaskellDepends ++ buildTools ++ libraryToolDepends ++ executableToolDepends;
-   propagatedBuildInputs = buildDepends ++ libraryHaskellDepends ++ executableHaskellDepends;
--  otherBuildInputs = extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++ setupHaskellDepends ++
--                     buildTools ++ libraryToolDepends ++ executableToolDepends ++
-+  otherBuildInputs = extraLibraries ++ librarySystemDepends ++ executableSystemDepends ++
-                      optionals (allPkgconfigDepends != []) ([pkgconfig] ++ allPkgconfigDepends) ++
-                      optionals doCheck (testDepends ++ testHaskellDepends ++ testSystemDepends ++ testToolDepends) ++
-                      # ghcjs's hsc2hs calls out to the native hsc2hs
-@@ -182,8 +182,9 @@ stdenv.mkDerivation ({
- 
-   inherit src;
- 
--  nativeBuildInputs = otherBuildInputs ++ optionals (!hasActiveLibrary) propagatedBuildInputs;
--  propagatedNativeBuildInputs = optionals hasActiveLibrary propagatedBuildInputs;
-+  inherit nativeBuildInputs;
-+  buildInputs = otherBuildInputs ++ optionals (!hasActiveLibrary) propagatedBuildInputs;
-+  propagatedBuildInputs = optionals hasActiveLibrary propagatedBuildInputs;
- 
-   LANG = "en_US.UTF-8";         # GHC needs the locale configured during the Haddock phase.
- 
+           Type: boolean
+
+           Default: false
+
+           Declared by:
+               <nixpkgs/nixos/modules/programs/qt5ct.nix>
+```
+It is enough to set `programs.qt5ct.enable` in order to have the environment variable `QT_QPA_PLATFORMTHEME` set to `"qt5ct"`.
+
+See https://github.com/NixOS/nixpkgs/blob/eedc0f0a78f807f9dafadf14b5ed944e0239bca2/nixos/modules/programs/qt5ct.nix#L28.
+
+It was introduced in PR https://github.com/NixOS/nixpkgs/pull/23333.
