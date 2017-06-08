@@ -1,39 +1,17 @@
-From: "lzhang10" <lzhang10@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Fail to build python2.7-pycairo
-Date: Thu, 08 Jun 2017 19:28:05 +0000
-Message-ID: <26475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: support "full.pem" (for lighttpd)
+Date: Thu, 08 Jun 2017 19:31:00 +0000
+Message-ID: <26459.c307204208@nixpkgs.nixlore.dev>
+In-Reply-To: <26459@nixpkgs.nixlore.dev>
+References: <26459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26475
-X-GitHub-Login: lzhang10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26459#issuecomment-307204208
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The URL to file `pycairo-1.10.0-waf_python_3_4-1.patch` is broken and can not be downloaded during build:
-```
-trying http://www.linuxfromscratch.org/patches/blfs/svn/pycairo-1.10.0-waf_python_3_4-1.patch
-  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-                                 Dload  Upload   Total   Spent    Left  Speed
-  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-curl: (22) The requested URL returned error: 404 Not Found
-error: cannot download pycairo-1.10.0-waf_python_3_4-1.patch from any mirror
-...
-cannot build derivation .../nix/store/f9ll92sns2d4y2njcvsfxb69hjcccimc-python2.7-pycairo-1.10.0.drv: 1 dependencies couldn't be built
-```
+>  What happens if security.acme.preliminarySelfsigned = false? I'll test later today.
 
-
-### Steps to reproduce
-- install latest nix on SL6
-- update unstable channel
-- run `nix-env -i xpra`
-
-
-## Technical details
-
-* System: (SL6)
-* Nix version: nix-env (Nix) 1.11.9
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26475
+I grepped the journal for "lighttpd\|systemd" after rebuilding my system with this config. There were no warnings/errors related to missing acme-selfsigned-certificates.target. So I guess we can leave that as is.
