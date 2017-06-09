@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] metasploit: 4.14.17 -> 4.14.25
-Date: Fri, 09 Jun 2017 21:39:08 +0000
-Message-ID: <26495.merged.1497044348@nixpkgs.nixlore.dev>
-In-Reply-To: <26495@nixpkgs.nixlore.dev>
-References: <26495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtualboxGuestAdditions: install mount helper as regular executable
+Date: Fri, 09 Jun 2017 21:40:23 +0000
+Message-ID: <26486.c307506312@nixpkgs.nixlore.dev>
+In-Reply-To: <26486@nixpkgs.nixlore.dev>
+References: <26486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26495
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26486#issuecomment-307506312
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a54eea68270ae72c53b54bfd753052c34ba54c81.
+@vcunat looks like it's passing now: https://hydra.nixos.org/build/54150886
