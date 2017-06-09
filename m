@@ -1,15 +1,15 @@
-From: "dtulig" <dtulig@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bind: add cfg options for listen-on and listen-on-v6.
-Date: Fri, 09 Jun 2017 18:49:24 +0000
-Message-ID: <26430.c307470252@nixpkgs.nixlore.dev>
-In-Reply-To: <26430@nixpkgs.nixlore.dev>
-References: <26430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python.pkgs.django cleanup
+Date: Fri, 09 Jun 2017 19:12:22 +0000
+Message-ID: <26397.c307475485@nixpkgs.nixlore.dev>
+In-Reply-To: <26397@nixpkgs.nixlore.dev>
+References: <26397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26430#issuecomment-307470252
-X-GitHub-Login: dtulig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26397#issuecomment-307475485
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added types for the new options in e13af4e.
+Here is an updated version: https://github.com/lsix/nixpkgs/commit/1f520bc1c5779bd42dbdb44318bb5946d53835ff
