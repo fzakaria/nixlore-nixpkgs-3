@@ -1,15 +1,19 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] erlang: refactor to generalize Erlang/OTP derivations
-Date: Fri, 09 Jun 2017 13:43:29 +0000
-Message-ID: <26381.c307392253@nixpkgs.nixlore.dev>
-In-Reply-To: <26381@nixpkgs.nixlore.dev>
-References: <26381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: patch for XSAs: 206, 211, 212, 213, 214 and 215
+Date: Fri, 09 Jun 2017 13:52:02 +0000
+Message-ID: <26489.c307394424@nixpkgs.nixlore.dev>
+In-Reply-To: <26489@nixpkgs.nixlore.dev>
+References: <26489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26381#issuecomment-307392253
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26489#issuecomment-307394424
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing again on OSX for the basho stuff. https://gist.github.com/ankhers/e36e7e6f4908446ec6de6c0ee30ff592
+Sorry, this doesn't cleanly apply to release-17.03. Can you prepare a PR to do that? it may involve cherry-picking multiple commits from master. We do that like:
+```
+git cherry-pick -x <commit-hash>
+```
+(the `-x` is important.)
