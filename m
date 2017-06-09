@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fail to build python2.7-pycairo
-Date: Fri, 09 Jun 2017 13:23:06 +0000
-Message-ID: <26475.closed.1497014586@nixpkgs.nixlore.dev>
-In-Reply-To: <26475@nixpkgs.nixlore.dev>
-References: <26475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xen: patch for XSAs: 206, 211, 212, 213, 214 and 215
+Date: Fri, 09 Jun 2017 13:31:43 +0000
+Message-ID: <26489.merged.1497015103@nixpkgs.nixlore.dev>
+In-Reply-To: <26489@nixpkgs.nixlore.dev>
+References: <26489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26475
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26489
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 7d8218a35190a8aece2f92b325197124279b969c.
