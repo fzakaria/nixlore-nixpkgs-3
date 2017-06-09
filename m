@@ -1,15 +1,21 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "srivathsanmurali" <srivathsanmurali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] parity: init at 1.6.5
-Date: Wed, 07 Jun 2017 04:23:02 +0000
-Message-ID: <24396.c306682638@nixpkgs.nixlore.dev>
-In-Reply-To: <24396@nixpkgs.nixlore.dev>
-References: <24396@nixpkgs.nixlore.dev>
+Subject: Re: texlive: xelatex doesn't see fonts
+Date: Fri, 09 Jun 2017 15:31:14 +0000
+Message-ID: <24485.c307421363@nixpkgs.nixlore.dev>
+In-Reply-To: <24485@nixpkgs.nixlore.dev>
+References: <24485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24396#issuecomment-306682638
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24485#issuecomment-307421363
+X-GitHub-Login: srivathsanmurali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't these dependencies be prefetched without disabling the chroot?
+@jbaum98 Hi, I tried your solution. And got this error 
+
+`error: while evaluating the attribute ‘nativeBuildInputs’ of the derivation ‘textest’ at /home/sri/github/CV/default.nix:4:3:
+cannot coerce a function to a string, at /home/sri/github/CV/default.nix:4:3`
+Any idea why I would get that?
+
+Thanks
