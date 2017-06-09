@@ -1,44 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bundix: 2.1.0 -> 2.2.0
-Date: Fri, 09 Jun 2017 21:12:05 +0000
-Message-ID: <26495.patch.95f733e0aac0@nixpkgs.nixlore.dev>
-In-Reply-To: <26495@nixpkgs.nixlore.dev>
-References: <26495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lxappearance: add variant for Gtk+-3
+Date: Fri, 09 Jun 2017 21:12:38 +0000
+Message-ID: <26496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26495/commits/95f733e0aac09aae00f0c9f87acf511c0d02b46b
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26496
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundix/default.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
-index 42d6ee04b59d..919b4b00319b 100644
---- a/pkgs/development/ruby-modules/bundix/default.nix
-+++ b/pkgs/development/ruby-modules/bundix/default.nix
-@@ -1,13 +1,18 @@
--{ buildRubyGem, lib, bundler, ruby, nix, nix-prefetch-git }:
-+{ buildRubyGem, fetchFromGitHub, lib, bundler, ruby, nix, nix-prefetch-git }:
- 
- buildRubyGem rec {
-   inherit ruby;
- 
-   name = "${gemName}-${version}";
-   gemName = "bundix";
--  version = "2.1.0";
-+  version = "2.2.0";
- 
--  sha256 = "5a073c59dfc7e2367c47e6513fc8914d27e11c08f82bc1103c4793dfb2837bef";
-+  src = fetchFromGitHub {
-+    owner = "manveru";
-+    repo = "bundix";
-+    rev = version;
-+    sha256 = "0lnzkwxprdz73axk54y5p5xkw56n3lra9v2dsvqjfw0ab66ld0iy";
-+  };
- 
-   buildInputs = [bundler];
- 
+`lxappearance` supports both Gtk+-2 and Gtk+-3. The current `lxappearance` package continues to be for Gtk+-2. This PR adds `lxappearance-gtk3` for Gtk+-3.
+
+Also related: https://github.com/NixOS/nixpkgs/issues/18559
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26496
+base-commit: cabdbcbcb8931e3ac15e0601bcaebeba7c344217
