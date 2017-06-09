@@ -1,12 +1,12 @@
 From: "Simon Lackerbauer" <simon@lackerbauer.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] add package for lbreakout2, a breakout clone from the popular lgames series
-Date: Fri, 09 Jun 2017 08:00:13 +0000
-Message-ID: <26483.patch.d6138238e3e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] lbreakout2: init at 2.6.5
+Date: Fri, 09 Jun 2017 08:00:14 +0000
+Message-ID: <26483.patch.63e967a33a65@nixpkgs.nixlore.dev>
 In-Reply-To: <26483@nixpkgs.nixlore.dev>
 References: <26483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26483/commits/d6138238e3e9b1563db8cab7d9b10ac32c903f02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26483/commits/63e967a33a65ab1b207707f135c79741134ceefb
 X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
