@@ -1,22 +1,26 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Fri, 09 Jun 2017 14:42:05 +0000
-Message-ID: <26021.rc121143449@nixpkgs.nixlore.dev>
-In-Reply-To: <26021.patch.c580ab4fcf18@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev> <26021.patch.c580ab4fcf18@nixpkgs.nixlore.dev>
+Date: Fri, 09 Jun 2017 14:56:15 +0000
+Message-ID: <26021.c307411662@nixpkgs.nixlore.dev>
+In-Reply-To: <26021@nixpkgs.nixlore.dev>
+References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#discussion_r121143449
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-307411662
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -22,7 +22,6 @@ let
->        ++ [ ./nix-ssl-cert-file.patch ]
->        ++ optional (versionOlder version "1.1.0")
->            (if stdenv.isDarwin then ./use-etc-ssl-certs-darwin.patch else ./use-etc-ssl-certs.patch)
-> -      ++ optional stdenv.isCygwin ./1.0.1-cygwin64.patch
+@Ericson2314 Rewriting isUnix and removing the unix kernel family seems like a good idea.  I'm thinking it's best to define Unix as a whitelist of:
 
-Did you delete this patch file?
+```
+    Darwin       = { kernel = kernels.darwin; };
+    Linux        = { kernel = kernels.linux; };
+    SunOS        = { kernel = kernels.solaris; };
+    FreeBSD      = { kernel = kernels.freebsd; };
+    Hurd         = { kernel = kernels.hurd; };
+    NetBSD       = { kernel = kernels.netbsd; };
+    OpenBSD      = { kernel = kernels.openbsd; };
+    Cygwin       = { kernel = kernels.cygwin; abi = abis.cygnus; };
+```
