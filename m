@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxappearance: add variant for Gtk+-3
-Date: Sat, 10 Jun 2017 08:11:52 +0000
-Message-ID: <26496.merged.1497082312@nixpkgs.nixlore.dev>
-In-Reply-To: <26496@nixpkgs.nixlore.dev>
-References: <26496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.12.2 -> 1.13.0
+Date: Sat, 10 Jun 2017 08:22:27 +0000
+Message-ID: <26498.merged.1497082947@nixpkgs.nixlore.dev>
+In-Reply-To: <26498@nixpkgs.nixlore.dev>
+References: <26498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26498
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea7aa3156c801744db1478103207f3fd059a6a22.
+Merged into master as 9e4eb9b696c0c09018013401aaa34a1af9bfaad3.
