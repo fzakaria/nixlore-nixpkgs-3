@@ -1,15 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub module: Add support for scaleable menu fonts
-Date: Thu, 08 Jun 2017 17:29:09 +0000
-Message-ID: <26227.c307172457@nixpkgs.nixlore.dev>
-In-Reply-To: <26227@nixpkgs.nixlore.dev>
-References: <26227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3blocks: add optional dependencies for scripts
+Date: Sat, 10 Jun 2017 10:05:49 +0000
+Message-ID: <26254.merged.1497089149@nixpkgs.nixlore.dev>
+In-Reply-To: <26254@nixpkgs.nixlore.dev>
+References: <26254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26227#issuecomment-307172457
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26254
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there are no objections I'm going to merge this in a day or two.
+Merged into master as f56d83761c1a10d586f72d15b0507d807baa8021.
