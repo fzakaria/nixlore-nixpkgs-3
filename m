@@ -1,19 +1,35 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generic-builder.nix: Update doHaddock
-Date: Sat, 10 Jun 2017 16:07:54 +0000
-Message-ID: <26493.r43300722@nixpkgs.nixlore.dev>
-In-Reply-To: <26493@nixpkgs.nixlore.dev>
-References: <26493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg{,-full}: 3.3.1 -> 3.3.2
+Date: Sat, 10 Jun 2017 17:53:05 +0000
+Message-ID: <26504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26493#pullrequestreview-43300722
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26504
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Looks good to me.
+lots of small bugfixes
 
-Reviewed-by: peti <peti@users.noreply.github.com>
+https://git.ffmpeg.org/gitweb/ffmpeg.git/blob/6d7192bcb7bbab17dc194e8dbb56c208bced0a92:/Changelog
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26504
+base-commit: 5b48368386864af78658b7c18608df57f8e8a386
