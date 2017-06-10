@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg{,-full}: 3.3.1 -> 3.3.2
-Date: Sat, 10 Jun 2017 17:53:07 +0000
-Message-ID: <26504.c307580417@nixpkgs.nixlore.dev>
-In-Reply-To: <26504@nixpkgs.nixlore.dev>
-References: <26504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
+Date: Sat, 10 Jun 2017 18:59:40 +0000
+Message-ID: <26275.c307583973@nixpkgs.nixlore.dev>
+In-Reply-To: <26275@nixpkgs.nixlore.dev>
+References: <26275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26504#issuecomment-307580417
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-307583973
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gentoofreak, thanks for your PR! By analyzing the history of the files in this pull request, we identified @codyopel, @MP2E and @acowley to be potential reviewers.
+I'll fix the failing tests for darwin, I also tested some packages that use rust and those build/run fine.
