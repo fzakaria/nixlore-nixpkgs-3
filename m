@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3blocks: add optional dependencies for scripts
-Date: Sat, 10 Jun 2017 10:05:49 +0000
-Message-ID: <26254.merged.1497089149@nixpkgs.nixlore.dev>
-In-Reply-To: <26254@nixpkgs.nixlore.dev>
-References: <26254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grub module: Add support for scaleable menu fonts
+Date: Sat, 10 Jun 2017 10:44:25 +0000
+Message-ID: <26227.r43295389@nixpkgs.nixlore.dev>
+In-Reply-To: <26227@nixpkgs.nixlore.dev>
+References: <26227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26254
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26227#pullrequestreview-43295389
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f56d83761c1a10d586f72d15b0507d807baa8021.
+Approved.
+
+Works like a charm here! Thanks!
+
+Tested with:
+
+    boot.loader.grub.font = "${pkgs.hack-font}/share/fonts/hack/Hack-Regular.ttf";
+    boot.loader.grub.fontSize = 32;
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
