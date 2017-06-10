@@ -1,25 +1,33 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grammalecte: init at v0.5.17
-Date: Sat, 10 Jun 2017 21:35:52 +0000
-Message-ID: <26505.rc121266913@nixpkgs.nixlore.dev>
-In-Reply-To: <26505.rc121266894@nixpkgs.nixlore.dev>
-References: <26505@nixpkgs.nixlore.dev> <26505.rc121266894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg, ffmpeg-full: 3.3.1 -> 3.3.2
+Date: Sat, 10 Jun 2017 21:47:25 +0000
+Message-ID: <26507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26505#discussion_r121266913
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26507
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7126,6 +7126,30 @@ in {
->      };
->    };
->  
-> +  grammalecte = buildPythonPackage rec {
+Made this as a PR since we had some hash troubles last time
 
-It's also used as a module. ex: https://gitlab.com/geeklhem/flycheck-grammalecte 
-I can create python-packages and app for cli ? 
+###### Things done
 
-can i put cli in application/office or in development/libraries like aspell or gtkspell ?
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26507
+base-commit: 8a9a74a48193454c9b0ab3b57ebc6a7df05c3c3e
