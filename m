@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg, ffmpeg-full: 3.3.1 -> 3.3.2
-Date: Sat, 10 Jun 2017 21:47:27 +0000
-Message-ID: <26507.c307592183@nixpkgs.nixlore.dev>
-In-Reply-To: <26507@nixpkgs.nixlore.dev>
-References: <26507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt5ct: 0.32 -> 0.33
+Date: Sat, 10 Jun 2017 21:47:30 +0000
+Message-ID: <26473.c307592185@nixpkgs.nixlore.dev>
+In-Reply-To: <26473@nixpkgs.nixlore.dev>
+References: <26473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26507#issuecomment-307592183
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26473#issuecomment-307592185
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MP2E, thanks for your PR! By analyzing the history of the files in this pull request, we identified @codyopel, @acowley and @wkennington to be potential reviewers.
+Thanks!
