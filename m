@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "spinus" <spinus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] generic-builder.nix: Update doHaddock
-Date: Sat, 10 Jun 2017 22:42:24 +0000
-Message-ID: <26493.merged.1497134544@nixpkgs.nixlore.dev>
-In-Reply-To: <26493@nixpkgs.nixlore.dev>
-References: <26493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peercoin: init 0.6.2
+Date: Sat, 10 Jun 2017 22:42:33 +0000
+Message-ID: <26508.rc121267790@nixpkgs.nixlore.dev>
+In-Reply-To: <26508.rc121267767@nixpkgs.nixlore.dev>
+References: <26508@nixpkgs.nixlore.dev> <26508.rc121267767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26493
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26508#discussion_r121267790
+X-GitHub-Login: spinus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da690bdf2db6229c595fdbd482fa7987778dcfb0.
+> diff --git a/pkgs/applications/altcoins/peercoin.nix b/pkgs/applications/altcoins/peercoin.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +
+> +  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
+> +                     ++ optionals withGui [ "--with-gui=qt4" ];
+> +
+> +  buildPhase = ''
+> +    qmake
+> +    make
+> +    find
+
+thx :-)
