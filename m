@@ -1,24 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub module: Add support for scaleable menu fonts
-Date: Sat, 10 Jun 2017 10:44:25 +0000
-Message-ID: <26227.r43295389@nixpkgs.nixlore.dev>
-In-Reply-To: <26227@nixpkgs.nixlore.dev>
-References: <26227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] vagrant_libvirt: init at 1.9.5
+Date: Sat, 10 Jun 2017 10:55:12 +0000
+Message-ID: <26202.c307558001@nixpkgs.nixlore.dev>
+In-Reply-To: <26202@nixpkgs.nixlore.dev>
+References: <26202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26227#pullrequestreview-43295389
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26202#issuecomment-307558001
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works like a charm here! Thanks!
-
-Tested with:
-
-    boot.loader.grub.font = "${pkgs.hack-font}/share/fonts/hack/Hack-Regular.ttf";
-    boot.loader.grub.fontSize = 32;
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+ruby-libvirt is now fixed.
