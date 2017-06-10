@@ -1,17 +1,33 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "winniequinn" <winniequinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lxappearance: add variant for Gtk+-3
-Date: Fri, 09 Jun 2017 23:37:28 +0000
-Message-ID: <26496.c307524675@nixpkgs.nixlore.dev>
-In-Reply-To: <26496@nixpkgs.nixlore.dev>
-References: <26496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.12.2 -> 1.13.0
+Date: Sat, 10 Jun 2017 02:18:47 +0000
+Message-ID: <26498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26496#issuecomment-307524675
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26498
+X-GitHub-Login: winniequinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does the gtk3 variant only set gtk3 settings and vice versa?
+###### Motivation for this change
 
-Yes.
+https://code.visualstudio.com/updates/v1_13
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26498
+base-commit: d17bcfc5f088d487da65d4ec9a2dc1990c912319
