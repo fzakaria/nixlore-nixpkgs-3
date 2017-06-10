@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] idea.gogland: 171.4424.55 -> 171.4694.35
-Date: Sat, 10 Jun 2017 14:34:35 +0000
-Message-ID: <26502.c307568830@nixpkgs.nixlore.dev>
-In-Reply-To: <26502@nixpkgs.nixlore.dev>
-References: <26502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] erlang: refactor to generalize Erlang/OTP derivations
+Date: Sat, 10 Jun 2017 14:41:04 +0000
+Message-ID: <26381.c307569175@nixpkgs.nixlore.dev>
+In-Reply-To: <26381@nixpkgs.nixlore.dev>
+References: <26381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26502#issuecomment-307568830
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26381#issuecomment-307569175
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vdemeester, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edwtjo, @stesie and @chris-martin to be potential reviewers.
+@LnL Fixed emd2exml failure for basho version.
+
+@ankhers I also submitted a version which use clang instead of gcc on Darwin for the diameterc.
