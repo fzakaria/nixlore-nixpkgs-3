@@ -1,27 +1,27 @@
 From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] vagrant_libvirt: init at 1.9.5
-Date: Sat, 10 Jun 2017 13:11:24 +0000
-Message-ID: <26202.rc121257079@nixpkgs.nixlore.dev>
-In-Reply-To: <26202.patch.ee4041496423@nixpkgs.nixlore.dev>
-References: <26202@nixpkgs.nixlore.dev> <26202.patch.ee4041496423@nixpkgs.nixlore.dev>
+Date: Sat, 10 Jun 2017 13:11:58 +0000
+Message-ID: <26202.rc121257088@nixpkgs.nixlore.dev>
+In-Reply-To: <26202.patch.90a804c50af3@nixpkgs.nixlore.dev>
+References: <26202@nixpkgs.nixlore.dev> <26202.patch.90a804c50af3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26202#discussion_r121257079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26202#discussion_r121257088
 X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/vagrant_libvirt/default.nix b/pkgs/development/tools/vagrant_libvirt/default.nix
-> @@ -0,0 +1,45 @@
+> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
+> @@ -196,6 +197,14 @@ in
 > [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "vagrant-${version}";
-> +  version = "1.9.5";
-> +  src = fetchurl {
-> +    url = "https://github.com/mitchellh/vagrant/archive/v${version}.tar.gz";
-> +    sha256 = "0ancxh93ziyjak1wvjnbg2x7jv1brgbd4pxyi51zkdj867g8xsv9";
+> +  ruby-libvirt = attrs: {
+> +    buildInputs = [ libvirt pkgconfig ];
+> +    buildFlags = [
+> +      "--with-libvirt-include=${libvirt}/include"
+> +      "--with-libvirt-lib=${libvirt}/lib"
+> +    ];
 > +  };
+> +
 
-is it not possible to extend vagrant instead of packaging it again?
+this bit could already be merged regardless of the rest
