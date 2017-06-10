@@ -1,15 +1,18 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "pikajude" <pikajude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grammalecte: init at v0.5.17
-Date: Sat, 10 Jun 2017 21:22:51 +0000
-Message-ID: <26505.c307591100@nixpkgs.nixlore.dev>
-In-Reply-To: <26505@nixpkgs.nixlore.dev>
-References: <26505@nixpkgs.nixlore.dev>
+Subject: symlinkJoin doesn't work on WSL
+Date: Sat, 10 Jun 2017 21:23:04 +0000
+Message-ID: <26506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26505#issuecomment-307591100
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26506
+X-GitHub-Login: pikajude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@apeyroux, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
+Gist: https://gist.github.com/pikajude/3f74757757500ab57157c1606f3aa2f9
+
+`lndir -silent $foo $bar` fails if the subdirectories in `bar` match those of `foo` (which is always true when trying to build a GHC package environment)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26506
