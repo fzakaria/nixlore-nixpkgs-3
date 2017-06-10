@@ -1,27 +1,33 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "MP2E" <MP2E@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peercoin: init 0.6.2
-Date: Sat, 10 Jun 2017 22:42:33 +0000
-Message-ID: <26508.rc121267790@nixpkgs.nixlore.dev>
-In-Reply-To: <26508.rc121267767@nixpkgs.nixlore.dev>
-References: <26508@nixpkgs.nixlore.dev> <26508.rc121267767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] musl: 1.1.15 -> 1.1.16
+Date: Sat, 10 Jun 2017 22:42:57 +0000
+Message-ID: <26509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26508#discussion_r121267790
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26509
+X-GitHub-Login: MP2E
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/altcoins/peercoin.nix b/pkgs/applications/altcoins/peercoin.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  configureFlags = [ "--with-boost-libdir=${boost.out}/lib" ]
-> +                     ++ optionals withGui [ "--with-gui=qt4" ];
-> +
-> +  buildPhase = ''
-> +    qmake
-> +    make
-> +    find
+Features some bugfixes and allows us to drop the patch
 
-thx :-)
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26509
+base-commit: da690bdf2db6229c595fdbd482fa7987778dcfb0
