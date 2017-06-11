@@ -1,36 +1,40 @@
-From: "uskudnik" <uskudnik@users.noreply.github.com>
+From: =?utf-8?q?Urban_=C5=A0kudnik?= <urban.skudnik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-play-music-desktop-player: 4.2.0 -> 4.3.0
-Date: Sun, 11 Jun 2017 16:45:22 +0000
-Message-ID: <26519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-play-music-desktop-player: 4.2.0 -> 4.3.0
+Date: Sun, 11 Jun 2017 16:45:23 +0000
+Message-ID: <26519.patch.f5383477962d@nixpkgs.nixlore.dev>
+In-Reply-To: <26519@nixpkgs.nixlore.dev>
+References: <26519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26519/commits/f5383477962dbe483cf2135d879f0e4121d483c7
 X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Minor update [4.3.0](https://github.com/MarshallOfSound/Google-Play-Music-Desktop-Player-UNOFFICIAL-/releases) was issued on 25th of April
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/google-play-music-desktop-player/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Built with `nix-build -A google-play-music-desktop-player` and installed with `nix-env -f . -iA google-play-music-desktop-player`, used for a couple of tracks, seems to work as expected.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26519
-base-commit: 370ace4cf03b31eedcf1e635ed5d52272b774526
+diff --git a/pkgs/applications/audio/google-play-music-desktop-player/default.nix b/pkgs/applications/audio/google-play-music-desktop-player/default.nix
+index 12e9b88880d1..47b85af724a7 100644
+--- a/pkgs/applications/audio/google-play-music-desktop-player/default.nix
++++ b/pkgs/applications/audio/google-play-music-desktop-player/default.nix
+@@ -4,7 +4,7 @@
+ }:
+ 
+ let
+-  version = "4.2.0";
++  version = "4.3.0";
+ 
+   deps = [
+     alsaLib
+@@ -46,7 +46,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://github.com/MarshallOfSound/Google-Play-Music-Desktop-Player-UNOFFICIAL-/releases/download/v${version}/google-play-music-desktop-player_${version}_amd64.deb";
+-    sha256 = "0n59b73jc6b86p5063xz7n0z48wy9mzqcx0l34av2hqkx6wcb2h8";
++    sha256 = "0mbrfnsnajmpwyqyrjmcv84ywzimjmm2b8faxqiwfcikdgpm9amb";
+   };
+ 
+   dontBuild = true;
