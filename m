@@ -1,20 +1,15 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] users-groups module: add per-user packages
-Date: Sat, 10 Jun 2017 16:01:37 +0000
-Message-ID: <25712.c307573932@nixpkgs.nixlore.dev>
-In-Reply-To: <25712@nixpkgs.nixlore.dev>
-References: <25712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua packages: propagate libs with a setupHook
+Date: Sun, 11 Jun 2017 18:15:08 +0000
+Message-ID: <25846.c307646753@nixpkgs.nixlore.dev>
+In-Reply-To: <25846@nixpkgs.nixlore.dev>
+References: <25846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25712#issuecomment-307573932
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25846#issuecomment-307646753
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As a fish user, I now get this at every shell startup:
-```
-set: Warning: $PATH entry "/etc/per-user-pkgs/edef/bin" is not valid (No such file or directory)
-set: Tried to change the read-only variable “_”
-edef@cheetah ~> 
-```
+Well, lua isn't in a really maintained state in nixpkgs AFAIK.  I know about this PR all the time, but I've just been unable to find enough time for it yet.
