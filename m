@@ -1,37 +1,66 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Mopidy-iris: init at 3.0.0
-Date: Sun, 11 Jun 2017 15:15:30 +0000
-Message-ID: <26518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mopidy-iris: init at 2.14.3
+Date: Sun, 11 Jun 2017 15:15:31 +0000
+Message-ID: <26518.patch.896c6844db7e@nixpkgs.nixlore.dev>
+In-Reply-To: <26518@nixpkgs.nixlore.dev>
+References: <26518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26518/commits/896c6844db7edf90f5d670c5ddf0d2fabebb3fe8
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_first PR to this repo_
-###### Motivation for this change
-Adds [Mopidy-Iris](https://github.com/jaedb/Iris), a frontend extension for Mopidy. Some packages had to be added/bumped along the way.
-
-I was not sure where to put `mopidy-local-images` - but decided to place it in the same location as all other `mopidy-*` packages reside. `fetchPypi`(not sure which of `fetchFromGitHub` and `fetchPypi` is the preferred solution) in the `mopidy-iris` is used due to the release being un-compiled source(also see jaedb/Iris#39), this eases the process a little bit.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../audio/mopidy-iris/default.nix             | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/audio/mopidy-iris/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26518
-base-commit: a93225fc6c714b3035bb81e449a8365bec81d7ae
+diff --git a/pkgs/applications/audio/mopidy-iris/default.nix b/pkgs/applications/audio/mopidy-iris/default.nix
+new file mode 100644
+index 000000000000..07c0da471317
+--- /dev/null
++++ b/pkgs/applications/audio/mopidy-iris/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, pythonPackages, mopidy, mopidy-local-images }:
++
++pythonPackages.buildPythonApplication rec {
++  name = "mopidy-iris-${version}";
++  version = "2.14.3";
++
++  src = pythonPackages.fetchPypi {
++    inherit version;
++    pname = "Mopidy-Iris";
++    sha256 = "04vxjn0jx6im3cay54dj1bhfiac2mxn2f96lj5450h8s30ah5xz3";
++  };
++
++  propagatedBuildInputs = [
++    mopidy
++    mopidy-local-images
++    pythonPackages.configobj
++    pythonPackages.pylast
++    pythonPackages.spotipy
++  ];
++
++  meta = with stdenv.lib; {
++    homepage = "https://github.com/jaedb/Iris";
++    description = "A fully-functional Mopidy web client encompassing Spotify and many other backends";
++    license = licenses.asl20;
++    maintainers = [ maintainers.rvolosatovs ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4964553e7d26..38ba6af6e25d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15005,6 +15005,8 @@ with pkgs;
+ 
+   mopidy-musicbox-webclient = callPackage ../applications/audio/mopidy-musicbox-webclient { };
+ 
++  mopidy-iris = callPackage ../applications/audio/mopidy-iris { };
++
+   motif = callPackage ../development/libraries/motif { };
+ 
+   mozplugger = callPackage ../applications/networking/browsers/mozilla-plugins/mozplugger {};
