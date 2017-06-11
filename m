@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
-Date: Sun, 11 Jun 2017 23:25:02 +0000
-Message-ID: <26520.rc121294366@nixpkgs.nixlore.dev>
-In-Reply-To: <26520.patch.e051f437758b@nixpkgs.nixlore.dev>
-References: <26520@nixpkgs.nixlore.dev> <26520.patch.e051f437758b@nixpkgs.nixlore.dev>
+Date: Sun, 11 Jun 2017 23:29:00 +0000
+Message-ID: <26520.rc121294438@nixpkgs.nixlore.dev>
+In-Reply-To: <26520.rc121294366@nixpkgs.nixlore.dev>
+References: <26520@nixpkgs.nixlore.dev> <26520.rc121294366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#discussion_r121294366
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#discussion_r121294438
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +        DefaultCPUAccounting=yes
 > +        DefaultBlockIOAccounting=yes
 
-`BlockIOAccounting` refers to the legacy cgroup hierarchy (while `IOWeight` used above belongs to the unified hierarchy).
+When testing on my own system, the CPU accounting didn't seem to work without this setting. (But worked just fine even though I accidentally put it in user.conf instead of system.conf the first time, so I'm not sure what's going on.)
 
-The way I read the manual, this is strictly redundant: enabling a type of resource control for one unit is said to imply enabling it for the slice it runs in and all parent slices.
+I can't test the IO accounting, you may well be right about that. What should I be using instead? My manual (man systemd-system.conf) just lists this one.
