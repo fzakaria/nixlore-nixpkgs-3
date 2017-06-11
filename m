@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 58.0.3029.110 -> 59.0.3071.86
-Date: Sun, 11 Jun 2017 11:34:31 +0000
-Message-ID: <26512.c307623628@nixpkgs.nixlore.dev>
-In-Reply-To: <26512@nixpkgs.nixlore.dev>
-References: <26512@nixpkgs.nixlore.dev>
+Subject: Re: Chromium won't start under hardened profile
+Date: Sun, 11 Jun 2017 11:40:21 +0000
+Message-ID: <26511.c307623879@nixpkgs.nixlore.dev>
+In-Reply-To: <26511@nixpkgs.nixlore.dev>
+References: <26511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512#issuecomment-307623628
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26511#issuecomment-307623879
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'm doing a test build now.
+re suid vs userns, I think it's easier to audit a suid stub than it is to audit the privilege checks within the kernel in the presence of namespacing, so you might be better off with the suid sandbox ...
