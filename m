@@ -1,19 +1,15 @@
 From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghc: 8.0.2 without link warnings
-Date: Sun, 11 Jun 2017 18:24:35 +0000
-Message-ID: <25998.r43325903@nixpkgs.nixlore.dev>
-In-Reply-To: <25998@nixpkgs.nixlore.dev>
-References: <25998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql service: change default data directory for 17.09
+Date: Sun, 11 Jun 2017 18:45:25 +0000
+Message-ID: <25931.c307648479@nixpkgs.nixlore.dev>
+In-Reply-To: <25931@nixpkgs.nixlore.dev>
+References: <25931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25998#pullrequestreview-43325903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25931#issuecomment-307648479
 X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Is it possible to download that patch from somewhere, like the GHC git repository, instead of checking it into our repository?
-
-If that is not possible, can you please call that patch file "ghc-8.0.2-no-cpp...patch" or something like that to make it obvious that it applies only to one particular version of GHC?
+For what it's worth, @grahamc, the way you've handled this PR really *sucked*. Your unwillingness to engage in a meaningful technical debate about the respective pros and cons of this change before hitting the merge button *sucks*. So, just in case you were wondering what my opinion about your role in this PR is, let me state it one last time before I move on: 👎.
