@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lua packages: propagate libs with a setupHook
-Date: Sun, 11 Jun 2017 18:15:08 +0000
-Message-ID: <25846.c307646753@nixpkgs.nixlore.dev>
-In-Reply-To: <25846@nixpkgs.nixlore.dev>
-References: <25846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghc: 8.0.2 without link warnings
+Date: Sun, 11 Jun 2017 18:24:35 +0000
+Message-ID: <25998.r43325903@nixpkgs.nixlore.dev>
+In-Reply-To: <25998@nixpkgs.nixlore.dev>
+References: <25998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25846#issuecomment-307646753
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25998#pullrequestreview-43325903
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, lua isn't in a really maintained state in nixpkgs AFAIK.  I know about this PR all the time, but I've just been unable to find enough time for it yet.
+Changes requested.
+
+Is it possible to download that patch from somewhere, like the GHC git repository, instead of checking it into our repository?
+
+If that is not possible, can you please call that patch file "ghc-8.0.2-no-cpp...patch" or something like that to make it obvious that it applies only to one particular version of GHC?
