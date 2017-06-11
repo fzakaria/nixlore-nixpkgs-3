@@ -1,34 +1,120 @@
-From: "ntruessel" <ntruessel@users.noreply.github.com>
+From: "Nicolas Truessel" <ntruessel@njsm.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: 58.0.3029.110 -> 59.0.3071.86
-Date: Sun, 11 Jun 2017 08:18:53 +0000
-Message-ID: <26512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 58.0.3029.110 -> 59.0.3071.86
+Date: Sun, 11 Jun 2017 08:18:54 +0000
+Message-ID: <26512.patch.74fd4de95679@nixpkgs.nixlore.dev>
+In-Reply-To: <26512@nixpkgs.nixlore.dev>
+References: <26512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512/commits/74fd4de95679bddaae7c1c6c58432c5bc207fc41
 X-GitHub-Login: ntruessel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://chromereleases.googleblog.com/2017/06/stable-channel-update-for-desktop.html
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/browsers/chromium/common.nix    | 10 +++-------
+ .../chromium/patches/fix-bootstrap-gn.patch    | 12 ------------
+ .../browsers/chromium/upstream-info.nix        | 18 +++++++++---------
+ 3 files changed, 12 insertions(+), 28 deletions(-)
+ delete mode 100644 pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26512
-base-commit: 425bc07d435face36888b2f4d244e93370081156
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index f36f28ac8801..e747db6a8b7b 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -3,7 +3,7 @@
+ # default dependencies
+ , bzip2, flac, speex, libopus
+ , libevent, expat, libjpeg, snappy
+-, libpng, libxml2, libxslt, libcap
++, libpng, libcap
+ , xdg_utils, yasm, minizip, libwebp
+ , libusb1, pciutils, nss, re2, zlib, libvpx
+ 
+@@ -57,7 +57,7 @@ let
+     in attrs: concatStringsSep " " (attrValues (mapAttrs toFlag attrs));
+ 
+   gnSystemLibraries = [
+-    "flac" "libwebp" "libxml" "libxslt" "snappy" "yasm"
++    "flac" "libwebp" "snappy" "yasm"
+   ];
+ 
+   opusWithCustomModes = libopus.override {
+@@ -67,7 +67,7 @@ let
+   defaultDependencies = [
+     bzip2 flac speex opusWithCustomModes
+     libevent expat libjpeg snappy
+-    libpng libxml2 libxslt libcap
++    libpng libcap
+     xdg_utils yasm minizip libwebp
+     libusb1 re2 zlib
+   ];
+@@ -105,7 +105,6 @@ let
+ 
+     patches = [
+       ./patches/nix_plugin_paths_52.patch
+-      ./patches/fix-bootstrap-gn.patch
+     ] ++ optional (versionOlder version "57.0") ./patches/glibc-2.24.patch
+       ++ optional enableWideVine ./patches/widevine.patch;
+ 
+@@ -134,9 +133,6 @@ let
+       # use our own nodejs
+       mkdir -p third_party/node/linux/node-linux-x64/bin
+       ln -s $(which node) third_party/node/linux/node-linux-x64/bin/node
+-    '' + optionalString (versionAtLeast version "52.0.0.0") ''
+-      sed -i -re 's/([^:])\<(isnan *\()/\1std::\2/g' \
+-        third_party/pdfium/xfa/fxbarcode/utils.h
+     '';
+ 
+     gnFlags = mkGnFlags ({
+diff --git a/pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch b/pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch
+deleted file mode 100644
+index 34efb4f7a456..000000000000
+--- a/pkgs/applications/networking/browsers/chromium/patches/fix-bootstrap-gn.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/tools/gn/bootstrap/bootstrap.py b/tools/gn/bootstrap/bootstrap.py
+-index 3148ccf..38cfb11 100755
+---- a/tools/gn/bootstrap/bootstrap.py
+-+++ b/tools/gn/bootstrap/bootstrap.py
+-@@ -385,6 +385,7 @@ def write_gn_ninja(path, root_gen_dir, options):
+-       'base/base_switches.cc',
+-       'base/build_time.cc',
+-       'base/callback_internal.cc',
+-+      'base/callback_helpers.cc',
+-       'base/command_line.cc',
+-       'base/debug/activity_tracker.cc',
+-       'base/debug/alias.cc',
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 7ee28c7fc279..0cc53a0c31e5 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -1,18 +1,18 @@
+ # This file is autogenerated from update.sh in the same directory.
+ {
+   beta = {
+-    sha256 = "1dcad79kfayagqiv85ycla3iv3gc99k0rvnvnpar9hd6x1iv8cfl";
+-    sha256bin64 = "0ywf50rfzv1kkfpld62fi5g0kz33an0p03xqf7wkcqi7hild607v";
+-    version = "59.0.3071.47";
++    sha256 = "151a7w2gqrv1svabhzmalrjr2pdbb9ys8zhrfz02779rjhzfz916";
++    sha256bin64 = "1957q2wdkymibxqzpcq71fj3q6gca888r7gr621z0c03p0izlb7z";
++    version = "60.0.3112.24";
+   };
+   dev = {
+-    sha256 = "05kxl938mh41341lh5xsxcqxv9hhx8yn6nkawgg241sfwdx72db8";
+-    sha256bin64 = "1mr2615r30zjxa55mdcbfi0k2grgyykzawslmg41aw0jy5hfamal";
+-    version = "60.0.3095.5";
++    sha256 = "15642f0nalx3zqdlr5ldcbrpxnadav3z6sl3imvzj2ssv3nbh25m";
++    sha256bin64 = "0lbma509m3ppy3hg34r10ijhw3m92qxm147qhw0k4lpwdcmm6fnm";
++    version = "60.0.3112.20";
+   };
+   stable = {
+-    sha256 = "1zvqim75mlqckvf7awrbyggis71dlkz4gjpfrmfdvydcs8yyyk7j";
+-    sha256bin64 = "0vfx2m5zqfvfb6sgd3dg1sji72dzjcd1sf4r6qwhnz38wadys7id";
+-    version = "58.0.3029.110";
++    sha256 = "1rxc555l3bxczg9vigr2p0y7j1gswy99gs5yhkbj3raakym32563";
++    sha256bin64 = "1bvkibhvxdcszbh44x77cynnaqhrm5ngf79fp7rdljfhlflvsnw9";
++    version = "59.0.3071.86";
+   };
+ }
