@@ -1,27 +1,36 @@
-From: "rht" <rht@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Use RFC 2119 convention to describe package naming convention
-Date: Sun, 11 Jun 2017 12:08:51 +0000
-Message-ID: <26513.rc121279747@nixpkgs.nixlore.dev>
-In-Reply-To: <26513.patch.febadf8ddb40@nixpkgs.nixlore.dev>
-References: <26513@nixpkgs.nixlore.dev> <26513.patch.febadf8ddb40@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdb: disable format warnings
+Date: Sun, 11 Jun 2017 12:13:17 +0000
+Message-ID: <26514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26513#discussion_r121279747
-X-GitHub-Login: rht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26514
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/coding-conventions.xml b/doc/coding-conventions.xml
-> @@ -244,30 +248,29 @@ bound to the variable name <varname>e2fsprogs</varname> in
-> [...]
->    <varname>http_parser</varname>.</para></listitem>
-> 
->    <listitem><para>If there are multiple versions of a package, this
-> -  should be reflected in the variable names in
-> +  SHOULD be reflected in the variable names in
->    <filename>all-packages.nix</filename>,
->    e.g. <varname>json-c-0-9</varname> and <varname>json-c-0-11</varname>.
->    If there is an obvious “default” version, make an attribute like
+Fixes #26145
 
-I think this can be more sharply stated as "if there is a version used by the majority/supermajority of the packages, make an attribute like...".
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26514
+base-commit: c4dbc30213423753f7e12558ab0b1077e0983884
