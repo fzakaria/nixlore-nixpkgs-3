@@ -1,15 +1,23 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Mopidy-iris: init at 3.0.0
-Date: Sun, 11 Jun 2017 15:15:40 +0000
-Message-ID: <26518.c307635137@nixpkgs.nixlore.dev>
-In-Reply-To: <26518@nixpkgs.nixlore.dev>
-References: <26518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb: 3.2.9 -> 3.4.4
+Date: Sun, 11 Jun 2017 15:36:35 +0000
+Message-ID: <26517.rc121284548@nixpkgs.nixlore.dev>
+In-Reply-To: <26517.patch.a970598cb0ab@nixpkgs.nixlore.dev>
+References: <26517@nixpkgs.nixlore.dev> <26517.patch.a970598cb0ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26518#issuecomment-307635137
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26517#discussion_r121284548
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvolosatovs, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy, @vcunat and @FRidh to be potential reviewers.
+> diff --git a/pkgs/servers/nosql/mongodb/default.nix b/pkgs/servers/nosql/mongodb/default.nix
+> @@ -7,7 +7,7 @@
+>  
+>  with stdenv.lib;
+>  
+> -let version = "3.2.9";
+> +let version = "3.4.4";
+
+you didn't update the hash, this will still build `3.2.9`
