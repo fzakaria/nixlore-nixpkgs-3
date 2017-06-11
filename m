@@ -1,19 +1,17 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 58.0.3029.110 -> 59.0.3071.86
-Date: Sun, 11 Jun 2017 11:15:41 +0000
-Message-ID: <26512.c307622782@nixpkgs.nixlore.dev>
-In-Reply-To: <26512@nixpkgs.nixlore.dev>
-References: <26512@nixpkgs.nixlore.dev>
+Subject: Re: Chromium won't start under hardened profile
+Date: Sun, 11 Jun 2017 11:34:13 +0000
+Message-ID: <26511.c307623611@nixpkgs.nixlore.dev>
+In-Reply-To: <26511@nixpkgs.nixlore.dev>
+References: <26511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512#issuecomment-307622782
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26511#issuecomment-307623611
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks great, @ntruessel! Thank you so much! Everything seems to be in order except for the second commit. Can you squash this in to the first one? If you're not sure how, or would rather me do it for you, I can do that -- just let me know.
+re: selinux, I believe it is compiled in but disabled by default. One problem with label based mac is that NARs don't store xattrs, so you'd have to relabel stuff all the time (which also meshes poorly with read-only stores).
 
-Thank you again!
-
-(p.s. on these big builds, travis never works :( )
+EDIT: not necessarily a complete show stopper ofc but makes it a little bit more of a hassle to use than on traditional distros.
