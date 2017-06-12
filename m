@@ -1,172 +1,99 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] ultrastardx-beta: init at 1.3.5
-Date: Mon, 12 Jun 2017 04:14:12 +0000
-Message-ID: <26524.patch.e4fd2cb53000@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] libbass, libbass_fx: init at 24
+Date: Mon, 12 Jun 2017 04:14:13 +0000
+Message-ID: <26524.patch.58dbdd252cec@nixpkgs.nixlore.dev>
 In-Reply-To: <26524@nixpkgs.nixlore.dev>
 References: <26524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26524/commits/e4fd2cb53000f6dd1b824e5466e10744f68457c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26524/commits/58dbdd252cec09c4a9c82eebb756af284a600500
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/ultrastardx/1.1.nix      | 32 +++++++++++++++++++
- pkgs/games/ultrastardx/1.3-beta.nix | 49 +++++++++++++++++++++++++++++
- pkgs/games/ultrastardx/default.nix  | 32 -------------------
- pkgs/top-level/all-packages.nix     |  6 +++-
- 4 files changed, 86 insertions(+), 33 deletions(-)
- create mode 100644 pkgs/games/ultrastardx/1.1.nix
- create mode 100644 pkgs/games/ultrastardx/1.3-beta.nix
- delete mode 100644 pkgs/games/ultrastardx/default.nix
+ .../libraries/audio/libbass/default.nix       | 59 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/libraries/audio/libbass/default.nix
 
-diff --git a/pkgs/games/ultrastardx/1.1.nix b/pkgs/games/ultrastardx/1.1.nix
+diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
 new file mode 100644
-index 000000000000..9810d5186b0e
+index 000000000000..dedfa5ceb352
 --- /dev/null
-+++ b/pkgs/games/ultrastardx/1.1.nix
-@@ -0,0 +1,32 @@
-+{stdenv, fetchurl, pkgconfig, lua, fpc, pcre, portaudio, freetype, libpng
-+, SDL, SDL_image, ffmpeg, sqlite, zlib, libX11 }:
-+
-+stdenv.mkDerivation rec {
-+  name = "ultrastardx-1.1";
-+  src = fetchurl {
-+    url = "mirror://sourceforge/ultrastardx/${name}-src.tar.gz";
-+    sha256 = "0sfj5rfgj302avcp6gj5hiypcxms1wc6h3qzjaf5i2a9kcvnibcd";
-+  };
-+
-+  buildInputs = [ pkgconfig fpc pcre portaudio freetype libpng SDL SDL_image ffmpeg
-+    sqlite lua ];
-+
-+
-+  # The fpc is not properly wrapped to add -rpath. I add this manually.
-+  # I even do a trick on lib/lib64 for libgcc, that I expect it will work.
-+  preBuild = ''
-+    export NIX_LDFLAGS="$NIX_LDFLAGS -rpath ${SDL.out}/lib -rpath ${SDL_image}/lib -rpath ${libpng.out}/lib -rpath ${freetype.out}/lib -rpath ${portaudio}/lib -rpath ${ffmpeg.out}/lib -rpath ${zlib.out}/lib -rpath ${sqlite.out}/lib -rpath ${libX11.out}/lib -rpath ${pcre.out}/lib -rpath ${lua}/lib -rpath ${stdenv.cc.cc.out}/lib64 -rpath ${stdenv.cc.cc.out}/lib"
-+
-+    sed -i 414,424d Makefile
-+  '';
-+
-+  # dlopened libgcc requires the rpath not to be shrinked
-+  dontPatchELF = true;
-+
-+  meta = {
-+    homepage = http://ultrastardx.sourceforge.net/;
-+    description = "Free and open source karaoke game";
-+    license = stdenv.lib.licenses.gpl2Plus;
-+    broken = true;
-+  };
-+}
-diff --git a/pkgs/games/ultrastardx/1.3-beta.nix b/pkgs/games/ultrastardx/1.3-beta.nix
-new file mode 100644
-index 000000000000..ca7d6b35a21b
---- /dev/null
-+++ b/pkgs/games/ultrastardx/1.3-beta.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, autoreconfHook, fetchFromGitHub, pkgconfig
-+, lua, fpc, pcre, portaudio, freetype, libpng
-+, SDL2, SDL2_image, SDL2_gfx, SDL2_mixer, SDL2_net, SDL2_ttf
-+, ffmpeg, sqlite, zlib, libX11, mesa }:
++++ b/pkgs/development/libraries/audio/libbass/default.nix
+@@ -0,0 +1,59 @@
++{ stdenv, unzip, fetchurl, writeText }:
 +
 +let
-+  sharedLibs = [
-+    pcre portaudio freetype
-+    SDL2 SDL2_image SDL2_gfx SDL2_mixer SDL2_net SDL2_ttf
-+    sqlite lua zlib libX11 mesa ffmpeg
-+  ];
++  version = "24";
 +
-+in stdenv.mkDerivation rec {
-+  name = "ultrastardx-${version}";
-+  version = "1.3.5-beta";
-+  src = fetchFromGitHub {
-+    owner = "UltraStar-Deluxe";
-+    repo = "USDX";
-+    rev = "v${version}";
-+    sha256 = "0qp64qsj29a08cbv3i52jm1w2pcklw6ya5sniycs24zxggza5pkn";
++  allBass = {
++    bass = {
++      h = "bass.h";
++      so = {
++        i686_linux = "libbass.so";
++        x86_64-linux = "x64/libbass.so";
++      };
++      urlpath = "bass${version}-linux.zip";
++      sha256 = "1a2z9isabkymz7qmkgklbjpj2wxkvv1cngfp9aj0c9178v97pjd7";
++    };
++
++    bass_fx = {
++      h = "C/bass_fx.h";
++      so = {
++        i686_linux = "libbass_fx.so";
++        x86_64-linux = "x64/libbass_fx.so";
++      };
++      urlpath = "z/0/bass_fx${version}-linux.zip";
++      sha256 = "0j1cbq88j3vnqf2bibcqnfhciz904w48ldgycyh9d8954hwyg22m";
++    };
 +  };
 +
-+  buildInputs = [
-+    pkgconfig autoreconfHook
-+    fpc libpng
-+  ] ++ sharedLibs;
++  dropBass = name: bass: stdenv.mkDerivation {
++    name = "lib${name}-${version}";
 +
-+  postPatch = ''
-+    # autoconf substitutes strange things otherwise
-+    substituteInPlace src/config.inc.in \
-+      --subst-var-by libpcre_LIBNAME libpcre.so.1
-+  '';
-+
-+  preBuild = with stdenv.lib;
-+    let items = concatMapStringsSep " " (x: "-rpath ${getLib x}/lib") sharedLibs;
-+    in ''
-+      export NIX_LDFLAGS="$NIX_LDFLAGS ${items}"
++    src = fetchurl {
++      url = "https://www.un4seen.com/files/${bass.urlpath}";
++      inherit (bass) sha256;
++    };
++    unpackCmd = ''
++      mkdir out
++      ${unzip}/bin/unzip $curSrc -d out
 +    '';
 +
-+  # dlopened libgcc requires the rpath not to be shrinked
-+  dontPatchELF = true;
++    lpropagatedBuildInputs = [ unzip ];
++    dontBuild = true;
++    installPhase =
++      let so =
++            if bass.so ? ${stdenv.system} then bass.so.${stdenv.system}
++            else abort "${name} not packaged for ${stdenv.system} (yet).";
++      in ''
++        mkdir -p $out/{lib,include}
++        install -m644 -t $out/lib/ ${so}
++        install -m644 -t $out/include/ ${bass.h}
++      '';
 +
-+  meta = with stdenv.lib; {
-+    homepage = http://ultrastardx.sourceforge.net/;
-+    description = "Free and open source karaoke game";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ profpatsch ];
++    meta = with stdenv.lib; {
++      description = "Shareware audio library";
++      homepage = https://www.un4seen.com/;
++      license = licenses.unfreeRedistributable;
++    };
 +  };
-+}
-diff --git a/pkgs/games/ultrastardx/default.nix b/pkgs/games/ultrastardx/default.nix
-deleted file mode 100644
-index 9810d5186b0e..000000000000
---- a/pkgs/games/ultrastardx/default.nix
-+++ /dev/null
-@@ -1,32 +0,0 @@
--{stdenv, fetchurl, pkgconfig, lua, fpc, pcre, portaudio, freetype, libpng
--, SDL, SDL_image, ffmpeg, sqlite, zlib, libX11 }:
--
--stdenv.mkDerivation rec {
--  name = "ultrastardx-1.1";
--  src = fetchurl {
--    url = "mirror://sourceforge/ultrastardx/${name}-src.tar.gz";
--    sha256 = "0sfj5rfgj302avcp6gj5hiypcxms1wc6h3qzjaf5i2a9kcvnibcd";
--  };
--
--  buildInputs = [ pkgconfig fpc pcre portaudio freetype libpng SDL SDL_image ffmpeg
--    sqlite lua ];
--
--
--  # The fpc is not properly wrapped to add -rpath. I add this manually.
--  # I even do a trick on lib/lib64 for libgcc, that I expect it will work.
--  preBuild = ''
--    export NIX_LDFLAGS="$NIX_LDFLAGS -rpath ${SDL.out}/lib -rpath ${SDL_image}/lib -rpath ${libpng.out}/lib -rpath ${freetype.out}/lib -rpath ${portaudio}/lib -rpath ${ffmpeg.out}/lib -rpath ${zlib.out}/lib -rpath ${sqlite.out}/lib -rpath ${libX11.out}/lib -rpath ${pcre.out}/lib -rpath ${lua}/lib -rpath ${stdenv.cc.cc.out}/lib64 -rpath ${stdenv.cc.cc.out}/lib"
--
--    sed -i 414,424d Makefile
--  '';
--
--  # dlopened libgcc requires the rpath not to be shrinked
--  dontPatchELF = true;
--
--  meta = {
--    homepage = http://ultrastardx.sourceforge.net/;
--    description = "Free and open source karaoke game";
--    license = stdenv.lib.licenses.gpl2Plus;
--    broken = true;
--  };
--}
++
++in stdenv.lib.mapAttrs dropBass allBass
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9fbad23713d6..3a2a0e8c3592 100644
+index 3a2a0e8c3592..b3c5ed2825d2 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -17329,7 +17329,11 @@ with pkgs;
- 
-   ultimatestunts = callPackage ../games/ultimatestunts { };
- 
--  ultrastardx = callPackage ../games/ultrastardx {
-+  ultrastardx = callPackage ../games/ultrastardx/1.1.nix {
-+    ffmpeg = ffmpeg_0;
-+    lua = lua5;
-+  };
-+  ultrastardx-beta = callPackage ../games/ultrastardx/1.3-beta.nix {
-     ffmpeg = ffmpeg_0;
-     lua = lua5;
+@@ -8353,6 +8353,9 @@ with pkgs;
+     inherit (ocamlPackages_4_02) bap ocaml findlib ctypes;
    };
+ 
++  libbass = (callPackage ../development/libraries/audio/libbass { }).bass;
++  libbass_fx = (callPackage ../development/libraries/audio/libbass { }).bass_fx;
++
+   libbluedevil = callPackage ../development/libraries/libbluedevil { };
+ 
+   libbdplus = callPackage ../development/libraries/libbdplus { };
