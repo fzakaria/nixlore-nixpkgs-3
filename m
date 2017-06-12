@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pijul: 0.4.4 -> 0.6.0
-Date: Mon, 12 Jun 2017 10:54:17 +0000
-Message-ID: <26527.rc121362834@nixpkgs.nixlore.dev>
-In-Reply-To: <26527.patch.1951578395ea@nixpkgs.nixlore.dev>
-References: <26527@nixpkgs.nixlore.dev> <26527.patch.1951578395ea@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2017 11:04:33 +0000
+Message-ID: <26527.rc121364570@nixpkgs.nixlore.dev>
+In-Reply-To: <26527.rc121362834@nixpkgs.nixlore.dev>
+References: <26527@nixpkgs.nixlore.dev> <26527.rc121362834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26527#discussion_r121362834
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26527#discussion_r121364570
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +     rm -rf ${name}
 > +  '';
 
-Did you try just `sourceRoot = ".";` instead of repacking?
-
-I do agree that it would be nice if the upstream tarball was what you obtain by repacking, though.
+0.7 should have a "nice" tarball, so it's only a temporary measure.
