@@ -1,63 +1,66 @@
 From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.bz2file: init at 0.98
-Date: Mon, 12 Jun 2017 08:27:56 +0000
-Message-ID: <26525.patch.8ef32b334ee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.smart_open: init at 1.5.3
+Date: Mon, 12 Jun 2017 08:27:57 +0000
+Message-ID: <26525.patch.4b3e5c9beac6@nixpkgs.nixlore.dev>
 In-Reply-To: <26525@nixpkgs.nixlore.dev>
 References: <26525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26525/commits/8ef32b334ee9c741fc40e09dcae2357b62455407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26525/commits/4b3e5c9beac6c874dce36d6dcd6cc01ae4f127d2
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bz2file/default.nix        | 25 +++++++++++++++++++
+ .../python-modules/smart_open/default.nix     | 28 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/development/python-modules/bz2file/default.nix
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/smart_open/default.nix
 
-diff --git a/pkgs/development/python-modules/bz2file/default.nix b/pkgs/development/python-modules/bz2file/default.nix
+diff --git a/pkgs/development/python-modules/smart_open/default.nix b/pkgs/development/python-modules/smart_open/default.nix
 new file mode 100644
-index 000000000000..9f7ef8d5521e
+index 000000000000..dbc3889406f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/bz2file/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/smart_open/default.nix
+@@ -0,0 +1,28 @@
 +{ lib
 +, buildPythonPackage
 +, isPy3k
 +, fetchPypi
++, boto
++, bz2file
++, moto
++, requests
++, responses
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "bz2file";
-+  version = "0.98";
++  pname = "smart_open";
 +  name = "${pname}-${version}";
++  version = "1.5.3";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "126s53fkpx04f33a829yqqk8fj4png3qwg4m66cvlmhmwc8zihb4";
++    sha256 = "0m5j71f7f36s17v4mwv0bxg4azknvcy82rbjp28b4vifrjd6dm7s";
 +  };
 +
-+  doCheck = false;
-+  # The test module (test_bz2file) is not available
-+
++  propagatedBuildInputs = [ boto bz2file requests responses moto ];
 +  meta = {
-+    description = "Bz2file is a Python library for reading and writing bzip2-compressed files";
-+    license = lib.licenses.asl20;
++    license = lib.licenses.mit;
++    description = "smart_open is a Python 2 & Python 3 library for efficient streaming of very large file";
 +    maintainers = with lib.maintainers; [ jpbernardy ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b33596dbf9ac..e38036ca6c74 100644
+index e38036ca6c74..bf5184ca6066 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30483,6 +30483,8 @@ EOF
+@@ -30485,6 +30485,8 @@ EOF
  
-   distro = callPackage ../development/python-modules/distro { };
+   bz2file =  callPackage ../development/python-modules/bz2file { };
  
-+  bz2file =  callPackage ../development/python-modules/bz2file { };
++  smart_open =  callPackage ../development/python-modules/smart_open { };
 +
  });
  
