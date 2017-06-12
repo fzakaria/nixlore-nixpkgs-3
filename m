@@ -1,99 +1,80 @@
 From: "Profpatsch" <mail@profpatsch.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libbass, libbass_fx: init at 24
-Date: Mon, 12 Jun 2017 04:14:13 +0000
-Message-ID: <26524.patch.58dbdd252cec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] ultrastar-creator: init at 2017-04-12
+Date: Mon, 12 Jun 2017 04:14:14 +0000
+Message-ID: <26524.patch.ac528f6b5189@nixpkgs.nixlore.dev>
 In-Reply-To: <26524@nixpkgs.nixlore.dev>
 References: <26524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26524/commits/58dbdd252cec09c4a9c82eebb756af284a600500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26524/commits/ac528f6b5189697a337c2c6cbec3695391ce0fa5
 X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/audio/libbass/default.nix       | 59 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  3 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/libraries/audio/libbass/default.nix
+ pkgs/tools/misc/ultrastar-creator/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/misc/ultrastar-creator/default.nix
 
-diff --git a/pkgs/development/libraries/audio/libbass/default.nix b/pkgs/development/libraries/audio/libbass/default.nix
+diff --git a/pkgs/tools/misc/ultrastar-creator/default.nix b/pkgs/tools/misc/ultrastar-creator/default.nix
 new file mode 100644
-index 000000000000..dedfa5ceb352
+index 000000000000..0700c43b26e5
 --- /dev/null
-+++ b/pkgs/development/libraries/audio/libbass/default.nix
-@@ -0,0 +1,59 @@
-+{ stdenv, unzip, fetchurl, writeText }:
++++ b/pkgs/tools/misc/ultrastar-creator/default.nix
+@@ -0,0 +1,41 @@
++{ stdenv, fetchFromGitHub
++, qmakeHook, qtbase, makeQtWrapper
++, pkgconfig, taglib, libbass, libbass_fx }:
 +
-+let
-+  version = "24";
++stdenv.mkDerivation rec {
++  name = "ultrastar-creator-${version}";
++  version = "2017-04-12";
 +
-+  allBass = {
-+    bass = {
-+      h = "bass.h";
-+      so = {
-+        i686_linux = "libbass.so";
-+        x86_64-linux = "x64/libbass.so";
-+      };
-+      urlpath = "bass${version}-linux.zip";
-+      sha256 = "1a2z9isabkymz7qmkgklbjpj2wxkvv1cngfp9aj0c9178v97pjd7";
-+    };
-+
-+    bass_fx = {
-+      h = "C/bass_fx.h";
-+      so = {
-+        i686_linux = "libbass_fx.so";
-+        x86_64-linux = "x64/libbass_fx.so";
-+      };
-+      urlpath = "z/0/bass_fx${version}-linux.zip";
-+      sha256 = "0j1cbq88j3vnqf2bibcqnfhciz904w48ldgycyh9d8954hwyg22m";
-+    };
++  src = fetchFromGitHub {
++    owner = "UltraStar-Deluxe";
++    repo = "UltraStar-Creator";
++    rev = "ac519a003f8283bfbe5e2d8e9cdff3a3faf97001";
++    sha256 = "00idr8a178gvmylq722n13bli59kpxlsy5d8hlplqn7fih48mnzi";
 +  };
 +
-+  dropBass = name: bass: stdenv.mkDerivation {
-+    name = "lib${name}-${version}";
++  postPatch = with stdenv.lib; ''
++    # we don’t want prebuild binaries checked into version control!
++    rm -rf lib include
++    sed -e "s|DESTDIR =.*$|DESTDIR = $out/bin|" \
++        -e 's|-L".*unix"||' \
++        -e "/QMAKE_POST_LINK/d" \
++        -e "s|../include/bass|${getLib libbass}/include|g" \
++        -e "s|../include/bass_fx|${getLib libbass_fx}/include|g" \
++        -e "s|../include/taglib|${getLib taglib}/include|g" \
++        -i src/UltraStar-Creator.pro
++  '';
 +
-+    src = fetchurl {
-+      url = "https://www.un4seen.com/files/${bass.urlpath}";
-+      inherit (bass) sha256;
-+    };
-+    unpackCmd = ''
-+      mkdir out
-+      ${unzip}/bin/unzip $curSrc -d out
-+    '';
++  preConfigure = ''
++    cd src
++  '';
 +
-+    lpropagatedBuildInputs = [ unzip ];
-+    dontBuild = true;
-+    installPhase =
-+      let so =
-+            if bass.so ? ${stdenv.system} then bass.so.${stdenv.system}
-+            else abort "${name} not packaged for ${stdenv.system} (yet).";
-+      in ''
-+        mkdir -p $out/{lib,include}
-+        install -m644 -t $out/lib/ ${so}
-+        install -m644 -t $out/include/ ${bass.h}
-+      '';
++  nativeBuildInputs = [ qmakeHook makeQtWrapper pkgconfig ];
++  buildInputs = [ qtbase taglib libbass libbass_fx ];
 +
-+    meta = with stdenv.lib; {
-+      description = "Shareware audio library";
-+      homepage = https://www.un4seen.com/;
-+      license = licenses.unfreeRedistributable;
-+    };
++  meta = with stdenv.lib; {
++    description = "Ultrastar karaoke song creation tool";
++    homepage = https://github.com/UltraStar-Deluxe/UltraStar-Creator;
++    license = licenses.gpl2;
++    maintainers = with maintainers; [ profpatsch ];
 +  };
-+
-+in stdenv.lib.mapAttrs dropBass allBass
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a2a0e8c3592..b3c5ed2825d2 100644
+index b3c5ed2825d2..2df09e65252e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -8353,6 +8353,9 @@ with pkgs;
-     inherit (ocamlPackages_4_02) bap ocaml findlib ctypes;
-   };
+@@ -17332,6 +17332,8 @@ with pkgs;
  
-+  libbass = (callPackage ../development/libraries/audio/libbass { }).bass;
-+  libbass_fx = (callPackage ../development/libraries/audio/libbass { }).bass_fx;
+   ultimatestunts = callPackage ../games/ultimatestunts { };
+ 
++  ultrastar-creator = libsForQt5.callPackage ../tools/misc/ultrastar-creator { };
 +
-   libbluedevil = callPackage ../development/libraries/libbluedevil { };
- 
-   libbdplus = callPackage ../development/libraries/libbdplus { };
+   ultrastardx = callPackage ../games/ultrastardx/1.1.nix {
+     ffmpeg = ffmpeg_0;
+     lua = lua5;
