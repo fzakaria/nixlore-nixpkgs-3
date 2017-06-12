@@ -1,22 +1,35 @@
-From: "periklis" <periklis@users.noreply.github.com>
+From: "jyp" <jyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdb: disable format warnings
-Date: Mon, 12 Jun 2017 07:26:34 +0000
-Message-ID: <26514.rc121324115@nixpkgs.nixlore.dev>
-In-Reply-To: <26514.patch.ca490a62906f@nixpkgs.nixlore.dev>
-References: <26514@nixpkgs.nixlore.dev> <26514.patch.ca490a62906f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.gensim: init at 2.1.0
+Date: Mon, 12 Jun 2017 08:27:54 +0000
+Message-ID: <26525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26514#discussion_r121324115
-X-GitHub-Login: periklis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26525
+X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
-> @@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
->    # darwin build fails with format hardening since v7.12
->    hardeningDisable = stdenv.lib.optionals stdenv.isDarwin [ "format" ];
->  
-> +  NIX_CFLAGS_COMPILE = "-Wno-format-nonliteral";
+###### Motivation for this change
 
-👍
+Adding the gensim library to python packages
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26525
+base-commit: f866cae200b9989faa0375e5dc8994fd0868479f
