@@ -1,12 +1,12 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lifelines: init at unstable-2019-05-07
-Date: Mon, 12 Jun 2017 22:00:33 +0000
-Message-ID: <26537.rc121537863@nixpkgs.nixlore.dev>
-In-Reply-To: <26537.patch.8f60b7c905c2@nixpkgs.nixlore.dev>
-References: <26537@nixpkgs.nixlore.dev> <26537.patch.8f60b7c905c2@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2017 22:00:50 +0000
+Message-ID: <26537.rc121537932@nixpkgs.nixlore.dev>
+In-Reply-To: <26537.rc121537863@nixpkgs.nixlore.dev>
+References: <26537@nixpkgs.nixlore.dev> <26537.rc121537863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26537#discussion_r121537863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26537#discussion_r121537932
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [
 
-`auto*`, `pkgconfig` &c can be speciifed as `nativeBuildInputs` instead.
+`autoreconfHook` is probably more appropriate here; it'd add most of those tools to the build environment and obviate the need for specifying the `preConfigure` below.
