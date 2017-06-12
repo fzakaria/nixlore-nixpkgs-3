@@ -1,23 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "danbst" <danbst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
-Date: Sun, 11 Jun 2017 23:34:23 +0000
-Message-ID: <26520.rc121294543@nixpkgs.nixlore.dev>
-In-Reply-To: <26520.rc121294366@nixpkgs.nixlore.dev>
-References: <26520@nixpkgs.nixlore.dev> <26520.rc121294366@nixpkgs.nixlore.dev>
+Subject: Setting `environment.noXlibs = true` causes openjdk to rebuild
+Date: Mon, 12 Jun 2017 00:40:51 +0000
+Message-ID: <26523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#discussion_r121294543
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26523
+X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-> @@ -725,6 +725,8 @@ in
->  
->        "systemd/system.conf".text = ''
->          [Manager]
-> +        DefaultCPUAccounting=yes
-> +        DefaultBlockIOAccounting=yes
+## Issue description
+Setting `environment.noXlibs = true` causes openjdk to rebuild from source.
+In particular, it changes `dbus` package, which is a dep for some graphical stuff in JDK.
 
-The manual can explain it better: https://www.freedesktop.org/software/systemd/man/systemd.resource-control.html#CPUAccounting=
+As a solution, I'd like `openjdk_minimal` and build it on hydra.
+Another solution, is not to use `environment.noXlibs = true` on JDK-enabled servers... Not a big deal, in fact. Just wanted to document this.
+
+### Steps to reproduce
+Set the above-mentioned option and configure `services.tomcat.enable = true;`
+
+## Technical details
+
+* System: nixos-17.03
+* Nixpkgs version: 05126bc8503a37bfd2fe80867eb5b0bea287c633
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26523
