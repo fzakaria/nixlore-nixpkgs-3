@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Mon, 12 Jun 2017 20:15:07 +0000
-Message-ID: <26021.c307911034@nixpkgs.nixlore.dev>
-In-Reply-To: <26021@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch service: remove postStart script
+Date: Mon, 12 Jun 2017 23:13:06 +0000
+Message-ID: <25701.merged.1497309186@nixpkgs.nixlore.dev>
+In-Reply-To: <25701@nixpkgs.nixlore.dev>
+References: <25701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-307911034
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25701
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood a quick skim found one that should actually be `buildPlatform.isCygwin` but the rest I think are good. Thanks for making these changes!
-
-No preference on redoing the history or not.
+Merged into master as 76430ecd9f36bcfd1682d34c47f69a8e7708df6b.
