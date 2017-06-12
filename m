@@ -1,29 +1,33 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Setting `environment.noXlibs = true` causes openjdk to rebuild
-Date: Mon, 12 Jun 2017 00:40:51 +0000
-Message-ID: <26523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Ultrastar
+Date: Mon, 12 Jun 2017 04:14:11 +0000
+Message-ID: <26524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26523
-X-GitHub-Login: danbst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26524
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Setting `environment.noXlibs = true` causes openjdk to rebuild from source.
-In particular, it changes `dbus` package, which is a dep for some graphical stuff in JDK.
+###### Motivation for this change
 
-As a solution, I'd like `openjdk_minimal` and build it on hydra.
-Another solution, is not to use `environment.noXlibs = true` on JDK-enabled servers... Not a big deal, in fact. Just wanted to document this.
+`UltrastarDX` has been broken for quite some time. 1.1 (2010) still is, but this packages the recent beta.
+It also packages `Creator` and `Manager`, two Qt applications for creating & managing karaoke songs for Ultrastar. They need the (sadly non-free) `libbass`, so that is packaged as well.
+A new `build-support` function is introduced to abstract over comparing plugins (extracted from `beets`).
 
-### Steps to reproduce
-Set the above-mentioned option and configure `services.tomcat.enable = true;`
+###### Things done
 
-## Technical details
-
-* System: nixos-17.03
-* Nixpkgs version: 05126bc8503a37bfd2fe80867eb5b0bea287c633
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26523
+GitHub: https://github.com/NixOS/nixpkgs/pull/26524
+base-commit: 5fbab5dfb3e4ef5ca35603bbe347e3fc6bda6111
