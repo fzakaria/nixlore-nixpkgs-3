@@ -1,34 +1,50 @@
-From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
+From: "Florent Becker" <Florent.Becker@ens-lyon.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pijul: 0.4.4 -> 0.6.0
-Date: Mon, 12 Jun 2017 10:38:33 +0000
-Message-ID: <26527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pijul: 0.4.4 -> 0.6.0
+Date: Mon, 12 Jun 2017 10:38:34 +0000
+Message-ID: <26527.patch.1951578395ea@nixpkgs.nixlore.dev>
+In-Reply-To: <26527@nixpkgs.nixlore.dev>
+References: <26527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26527/commits/1951578395eacc6cdb697080f3328561ba95d2fa
 X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update pijul to the latest version
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../version-management/pijul/default.nix             | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26527
-base-commit: 63e9d1c51ec0ad41c3ef729851442f199ce06a25
+diff --git a/pkgs/applications/version-management/pijul/default.nix b/pkgs/applications/version-management/pijul/default.nix
+index b9848f45aabb..d72c2945239a 100644
+--- a/pkgs/applications/version-management/pijul/default.nix
++++ b/pkgs/applications/version-management/pijul/default.nix
+@@ -4,21 +4,21 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   name = "pijul-${version}";
+-  version = "0.4.4";
++  version = "0.6.0";
+ 
+   src = fetchurl {
+     url = "https://pijul.org/releases/${name}.tar.gz";
+-    sha256 = "8f133b7e14bfa84156c103126d53b12c6dfb996dcdebcf1091199ff9c77f3713";
++    sha256 = "a6b066b49b25d1083320c5ab23941deee795e1fcbe1faa951e95189fd594cdb3";
+   };
+ 
+-  sourceRoot = "${name}/pijul";
++  sourceRoot = "pijul";
+ 
+-  buildInputs = [ perl ]++ stdenv.lib.optionals stdenv.isDarwin
++  buildInputs = stdenv.lib.optionals stdenv.isDarwin
+     (with darwin.apple_sdk.frameworks; [ Security ]);
+ 
+   doCheck = false;
+-  
+-  depsSha256 = "1zdvnarg182spgydmqwxxr929j44d771zkq7gyh152173i0xqb20";
++
++  depsSha256 = "0raim0ahqg6fkidb6picfzircdzwdbsdmmv8in70r5hw770bv67r";
+ 
+   meta = with stdenv.lib; {
+     description = "A distributed version control system";
