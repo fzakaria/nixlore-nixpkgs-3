@@ -1,19 +1,15 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Cleanup tahoe module
-Date: Sun, 11 Jun 2017 07:12:16 +0000
-Message-ID: <25271.r43313027@nixpkgs.nixlore.dev>
-In-Reply-To: <25271@nixpkgs.nixlore.dev>
-References: <25271@nixpkgs.nixlore.dev>
+Subject: Re: GHC generates link-time warnings on Darwin with LLVM/clang 4.0.0
+Date: Mon, 12 Jun 2017 10:32:33 +0000
+Message-ID: <25139.closed.1497263553@nixpkgs.nixlore.dev>
+In-Reply-To: <25139@nixpkgs.nixlore.dev>
+References: <25139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25271#pullrequestreview-43313027
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25139
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: MostAwesomeDude <MostAwesomeDude@users.noreply.github.com>
+Closed.
