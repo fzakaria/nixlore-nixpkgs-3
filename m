@@ -1,15 +1,15 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building python3Packages.protobuf3_2 on OS X fails due to string include
-Date: Mon, 12 Jun 2017 13:29:07 +0000
-Message-ID: <26531.c307789241@nixpkgs.nixlore.dev>
-In-Reply-To: <26531@nixpkgs.nixlore.dev>
-References: <26531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pijul: 0.4.4 -> 0.6.0
+Date: Mon, 12 Jun 2017 13:34:12 +0000
+Message-ID: <26527.merged.1497274452@nixpkgs.nixlore.dev>
+In-Reply-To: <26527@nixpkgs.nixlore.dev>
+References: <26527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26531#issuecomment-307789241
-X-GitHub-Login: robx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26527
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/16450 seems related.
+Merged into master as 36728c6eb844da93bdff9fd0caa525cbd15311b8.
