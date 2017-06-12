@@ -1,22 +1,17 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Mon, 12 Jun 2017 17:33:02 +0000
-Message-ID: <26021.rc121476564@nixpkgs.nixlore.dev>
-In-Reply-To: <26021.rc121143449@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev> <26021.rc121143449@nixpkgs.nixlore.dev>
+Date: Mon, 12 Jun 2017 17:39:40 +0000
+Message-ID: <26021.c307862204@nixpkgs.nixlore.dev>
+In-Reply-To: <26021@nixpkgs.nixlore.dev>
+References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#discussion_r121476564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-307862204
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-> @@ -22,7 +22,6 @@ let
->        ++ [ ./nix-ssl-cert-file.patch ]
->        ++ optional (versionOlder version "1.1.0")
->            (if stdenv.isDarwin then ./use-etc-ssl-certs-darwin.patch else ./use-etc-ssl-certs.patch)
-> -      ++ optional stdenv.isCygwin ./1.0.1-cygwin64.patch
+@Ericson2314 https://github.com/NixOS/nixpkgs/pull/26021/commits/f851fbace46c5f08d0382680135dcd66aaee57e8 is what I came up with for `isUnix`.  If I made all the patterns lists, then `matchAnyAttrs` might make sense in `attrsets.nix`, but I left it local for now.
 
-Done
+I didn't completely remove kernel families, because there is at least a conceivable use for them, but I can do that if you'd prefer.
