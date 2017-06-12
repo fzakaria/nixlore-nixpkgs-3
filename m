@@ -1,15 +1,24 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jarry9" <jarry9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
-Date: Mon, 12 Jun 2017 14:30:39 +0000
-Message-ID: <26520.c307806829@nixpkgs.nixlore.dev>
-In-Reply-To: <26520@nixpkgs.nixlore.dev>
-References: <26520@nixpkgs.nixlore.dev>
+Subject: How to reset all confgi files of a package?
+Date: Mon, 12 Jun 2017 14:50:44 +0000
+Message-ID: <26533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-307806829
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26533
+X-GitHub-Login: jarry9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If `CPUWeight` is enabled for one service, it will be enabled for all other services as well. This would mean that enabling this in nix-daemon will basically enable it for everyone globally. At the moment CPU controller support is not possible without out-of-tree patches according to this document: https://www.freedesktop.org/software/systemd/man/systemd.resource-control.html#CPU
+Hi,
+
+A nix package runs as native on operating system. It is not like docker or chroot. Thats why it uses HOME folder of the current user. And when we close the app, the config files are not deleting.
+
+I try many different versions of the same app on a user. So the app crashes sometimes. Because it reads old/new version's config files.
+
+I know it is not possible to reset the config files of an app. But on linux Hierarchy ( https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard) most of the config files are storing to HOME folder + "/etc" directory. So, Is there any way to start a package by setting "etc" and "Home" directory custom?
+
+Thank you
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26533
