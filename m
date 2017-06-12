@@ -1,35 +1,36 @@
-From: "jyp" <jyp@users.noreply.github.com>
+From: "Jean-Philippe Bernardy" <jeanphilippe.bernardy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] pythonPackages.gensim: init at 2.1.0
-Date: Mon, 12 Jun 2017 08:27:54 +0000
-Message-ID: <26525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] pythonPackages.boto: 2.45 -> 2.47
+Date: Mon, 12 Jun 2017 08:27:55 +0000
+Message-ID: <26525.patch.a12ae6171b37@nixpkgs.nixlore.dev>
+In-Reply-To: <26525@nixpkgs.nixlore.dev>
+References: <26525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26525/commits/a12ae6171b372ffe66c65585c7d7864c4aaed612
 X-GitHub-Login: jyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adding the gensim library to python packages
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26525
-base-commit: f866cae200b9989faa0375e5dc8994fd0868479f
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 87c469c937fc..b33596dbf9ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2969,11 +2969,11 @@ in {
+ 
+   boto = buildPythonPackage rec {
+     name = "boto-${version}";
+-    version = "2.45.0";
++    version = "2.47.0";
+ 
+     src = pkgs.fetchurl {
+       url = "https://github.com/boto/boto/archive/${version}.tar.gz";
+-      sha256 = "18z5nacnbdpw3pmzc56didhy4sfik8riap204px24350g9xlgz7i";
++      sha256 = "051gq8z9m2cir03jhc00qs36bnpla7zkqm9xqiqcqvdknmi2ndbq";
+     };
+ 
+     checkPhase = ''
