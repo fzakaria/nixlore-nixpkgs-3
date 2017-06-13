@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Generalize notion of arch-dependent modules
-Date: Tue, 13 Jun 2017 14:30:52 +0000
-Message-ID: <26287.c308135346@nixpkgs.nixlore.dev>
-In-Reply-To: <26287@nixpkgs.nixlore.dev>
-References: <26287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] purescript: fix closure size on OSX
+Date: Tue, 13 Jun 2017 14:31:04 +0000
+Message-ID: <26550.c308135405@nixpkgs.nixlore.dev>
+In-Reply-To: <26550@nixpkgs.nixlore.dev>
+References: <26550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287#issuecomment-308135346
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26550#issuecomment-308135405
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I expect each top-level set to be just a set of platforms, so that should be very cheap for all the unused platforms.
+That's what static means, it compiles haskell packages statically. Otherwise it does need to depend on warp.
+
+So we should only enable reference stripping for `pkgs.purescript`.
