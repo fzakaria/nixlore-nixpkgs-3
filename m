@@ -1,36 +1,38 @@
-From: "vaartis" <vaartis@users.noreply.github.com>
+From: "Ekaterina Vaartis" <TyanNN@cocaine.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [WIP] Bugzilla
-Date: Tue, 13 Jun 2017 10:27:32 +0000
-Message-ID: <26546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.ApacheSizeLimit: init at 0.97
+Date: Tue, 13 Jun 2017 10:27:33 +0000
+Message-ID: <26546.patch.4c842ab70bc0@nixpkgs.nixlore.dev>
+In-Reply-To: <26546@nixpkgs.nixlore.dev>
+References: <26546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546/commits/4c842ab70bc0442f1d1305095bff5aaa467010db
 X-GitHub-Login: vaartis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There was no bugzilla expression
-So.. This is my first contribution and i am not quite sure if everything is good, there probably should be some kind of systemd service to launch bugzilla but i don't really know how to write them. There are also some of bugzilla's CPAN dependencies. Please, help me on systemd service and finilizing the package
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26546
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 2282cdc2f32a..f6b3872c173a 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -223,6 +223,15 @@ let self = _self // overrides; _self = with self; {
+     };
+   };
+ 
++  ApacheSizeLimit = buildPerlPackage rec {
++      name = "Apache-SizeLimit-0.97";
++      src = fetchurl {
++          url = "http://search.cpan.org/CPAN/authors/id/P/PH/PHRED/${name}.tar.gz";
++          sha256 = "484fdfbd82833918c30347ffc4fcfe61b139b5a3a05d9919effb786ce264d636";
++      };
++      buildInputs = [ mod_perl2 ];
++  };
++
+   ApacheTest = buildPerlPackage {
+     name = "Apache-Test-1.38";
+     src = fetchurl {
