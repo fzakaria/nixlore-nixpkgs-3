@@ -1,17 +1,17 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "srivathsanmurali" <srivathsanmurali@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [WIP] bugzilla
-Date: Mon, 12 Jun 2017 16:38:28 +0000
-Message-ID: <21355.c307845391@nixpkgs.nixlore.dev>
+Date: Tue, 13 Jun 2017 06:22:13 +0000
+Message-ID: <21355.c308018703@nixpkgs.nixlore.dev>
 In-Reply-To: <21355@nixpkgs.nixlore.dev>
 References: <21355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21355#issuecomment-307845391
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21355#issuecomment-308018703
+X-GitHub-Login: srivathsanmurali
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srivathsanmurali I'd love to finish this, but I have zero Perl experience. I was hoping @dylanwh would have time to guide me.
+@garbas unfortunately no. I don't have any experience with perl. But I wouldn't mind trying something out. Will get back if I find anything :)
 
-Do you maybe know Perl? And its ecosystem?
+_Sent from my Samsung SM-G920I using [FastHub](https://play.google.com/store/apps/details?id=com.fastaccess.github)_
