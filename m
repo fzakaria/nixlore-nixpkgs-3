@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elasticsearch service: remove postStart script
-Date: Mon, 12 Jun 2017 23:13:06 +0000
-Message-ID: <25701.merged.1497309186@nixpkgs.nixlore.dev>
-In-Reply-To: <25701@nixpkgs.nixlore.dev>
-References: <25701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Cygwin fixes
+Date: Tue, 13 Jun 2017 11:36:28 +0000
+Message-ID: <26021.c308088826@nixpkgs.nixlore.dev>
+In-Reply-To: <26021@nixpkgs.nixlore.dev>
+References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25701
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-308088826
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76430ecd9f36bcfd1682d34c47f69a8e7708df6b.
+@Ericson2314 good catch.  I made that one change and squashed each package.
+
+Looks like CI is failing due to timeout / log limit?
