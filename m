@@ -1,22 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piwik & piwik service: init at 3.0.4
-Date: Mon, 12 Jun 2017 23:48:39 +0000
-Message-ID: <26073.rc121554490@nixpkgs.nixlore.dev>
-In-Reply-To: <26073@nixpkgs.nixlore.dev>
-References: <26073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wakatime: 7.0.4 -> 8.0.2
+Date: Tue, 13 Jun 2017 04:22:06 +0000
+Message-ID: <26133.c308002840@nixpkgs.nixlore.dev>
+In-Reply-To: <26133@nixpkgs.nixlore.dev>
+References: <26133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26073#discussion_r121554490
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26133#issuecomment-308002840
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-> @@ -295,6 +295,7 @@
->        aria2 = 277;
->        clickhouse = 278;
->        rslsync = 279;
-> +      piwik = 280;
-
-Why is a static uid required?
+Can someone sort out the hash issues?
