@@ -1,41 +1,37 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wrapped gcc -V error message is not correct
-Date: Tue, 13 Jun 2017 15:19:55 +0000
-Message-ID: <26556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django: 1.11.1 -> 1.11.2
+Date: Tue, 13 Jun 2017 15:21:43 +0000
+Message-ID: <26557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26556
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26557
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-nix-shell -p gcc48 --run "gcc -V"
-gcc: error: unrecognized command line option ‘-V’
-gcc: error: unrecognized command line option ‘-fstack-protector-strong’
-gcc: fatal error: no input files
-compilation terminated.
-```
-While it should be (I think):
-```
-nix-shell -p gcc48 --run "gcc -V"
-gcc: error: unrecognized command line option ‘-V’
-gcc: fatal error: no input files
-compilation terminated.
-```
-### Steps to reproduce
-Just run `gcc -V` and check if the output contains
-`gcc: error: unrecognized command line option ‘-fstack-protector-strong’`
+Bugfix release.
+See https://docs.djangoproject.com/en/1.11/releases/1.11.2/
 
-## Technical details
+###### Motivation for this change
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-unstable and 16.09
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26556
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26557
+base-commit: 90cf4cfabecad2b4e04d1c018f862868bb59b0ca
