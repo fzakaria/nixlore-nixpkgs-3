@@ -1,36 +1,34 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "michael bishop" <cleverca22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] purescript: fix closure size on OSX
-Date: Tue, 13 Jun 2017 12:31:52 +0000
-Message-ID: <26550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] justStaticExecutables: enable -dead_strip on mac to shrink closure
+Date: Tue, 13 Jun 2017 12:31:53 +0000
+Message-ID: <26550.patch.24d313e2039b@nixpkgs.nixlore.dev>
+In-Reply-To: <26550@nixpkgs.nixlore.dev>
+References: <26550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26550/commits/24d313e2039b6d89f8a1ba4c5be12b134479fe67
 X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-cabal generates a Warp_paths module for warp, which contains a bindir variable, pointing to warp's /bin/ folder
-
-without deadcode elimination, that string winds up in the final purs binary, which causes a dependency on warp, which depends on all of ghc, bringing the closure up to 2.9gig
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/lib.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26550
-base-commit: 3a9c7c6c1880b6b09fd29074d64ba8ffb54896c4
+diff --git a/pkgs/development/haskell-modules/lib.nix b/pkgs/development/haskell-modules/lib.nix
+index 6c718bafda55..30d82d3efc93 100644
+--- a/pkgs/development/haskell-modules/lib.nix
++++ b/pkgs/development/haskell-modules/lib.nix
+@@ -89,7 +89,10 @@ rec {
+     isLibrary = false;
+     doHaddock = false;
+     postFixup = "rm -rf $out/lib $out/nix-support $out/share/doc";
+-  });
++  } // (if pkgs.stdenv.isDarwin then {
++    configureFlags = (drv.configureFlags or []) ++ ["--ghc-option=-optl=-dead_strip"];
++  } else {})
++  );
+ 
+   buildFromSdist = pkg: pkgs.lib.overrideDerivation pkg (drv: {
+     unpackPhase = let src = sdistTarball pkg; tarname = "${pkg.pname}-${pkg.version}"; in ''
