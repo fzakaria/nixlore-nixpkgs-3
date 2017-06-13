@@ -1,21 +1,17 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hex2nix needs updating
-Date: Tue, 13 Jun 2017 09:38:03 +0000
-Message-ID: <26544.c308062425@nixpkgs.nixlore.dev>
-In-Reply-To: <26544@nixpkgs.nixlore.dev>
-References: <26544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
+Date: Tue, 13 Jun 2017 09:38:26 +0000
+Message-ID: <26520.c308062512@nixpkgs.nixlore.dev>
+In-Reply-To: <26520@nixpkgs.nixlore.dev>
+References: <26520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26544#issuecomment-308062425
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-308062512
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying the following now. So far so good.
+@joachifm Hah, I thought I commented on a similar PR recently but I couldn't find it :-)
 
-```
-hex2nix -r https://raw.githubusercontent.com/yurrriq/hex-pm-registry-snapshots/master/registry.ets.gz -o pkgs/development/beam-modules
-```
-
-Related: https://github.com/erlang-nix/hex-pm-registry-snapshots/pull/3
+@Baughn I don't object to setting some default values for CPUWeight etc. That's a separate issue from whether to add options.
