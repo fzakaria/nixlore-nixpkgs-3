@@ -1,10 +1,12 @@
-From: "tshaffe1" <tshaffe1@users.noreply.github.com>
+From: "Tim Shaffer" <tshaffe1@nd.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vim: update URL for vimrc
-Date: Tue, 13 Jun 2017 17:42:15 +0000
-Message-ID: <26559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vim: update URL for vimrc
+Date: Tue, 13 Jun 2017 17:42:16 +0000
+Message-ID: <26559.patch.e973c75d659f@nixpkgs.nixlore.dev>
+In-Reply-To: <26559@nixpkgs.nixlore.dev>
+References: <26559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26559/commits/e973c75d659f15897191d3e46e06a04744cc7358
 X-GitHub-Login: tshaffe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,20 @@ Content-Transfer-Encoding: 8bit
 
 Previous URL was returning a 404. Adjusting the query parameters fixes
 things.
-
-###### Motivation for this change
-Vim was failing to build
-
-###### Things done
-I updated the URL, and it built successfully
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26559
-base-commit: 6b1087d9b135c94b929fec3d4cf3724b9539c6b5
+diff --git a/pkgs/applications/editors/vim/default.nix b/pkgs/applications/editors/vim/default.nix
+index 8c9a725ddd66..98e9a47a7604 100644
+--- a/pkgs/applications/editors/vim/default.nix
++++ b/pkgs/applications/editors/vim/default.nix
+@@ -2,7 +2,7 @@
+ # default vimrc
+ , vimrc ? fetchurl {
+     name = "default-vimrc";
+-    url = https://projects.archlinux.org/svntogit/packages.git/plain/trunk/archlinux.vim?h=packages/vim?id=68f6d131750aa778807119e03eed70286a17b1cb;
++    url = https://git.archlinux.org/svntogit/packages.git/plain/trunk/archlinux.vim?id=68f6d131750aa778807119e03eed70286a17b1cb;
+     sha256 = "18ifhv5q9prd175q3vxbqf6qyvkk6bc7d2lhqdk0q78i68kv9y0c";
+   }
+ # apple frameworks
