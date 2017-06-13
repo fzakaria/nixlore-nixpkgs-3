@@ -1,15 +1,15 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Speed up parsing @args.rsp compiler arguments
-Date: Tue, 13 Jun 2017 18:50:53 +0000
-Message-ID: <26554.c308212855@nixpkgs.nixlore.dev>
-In-Reply-To: <26554@nixpkgs.nixlore.dev>
-References: <26554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snpeff: 4.3i -> 4.3p
+Date: Tue, 13 Jun 2017 19:30:59 +0000
+Message-ID: <26543.merged.1497382259@nixpkgs.nixlore.dev>
+In-Reply-To: <26543@nixpkgs.nixlore.dev>
+References: <26543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26554#issuecomment-308212855
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26543
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I started a build for a Haskell project to test this PR. Being a big rebuild it will likely take a while to complete but will post results once it finishes (unless this gets merged first).
+Merged into master as 58605e0acee89f4b4e5e777365ae4d3f99f4fdc2.
