@@ -1,23 +1,35 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: "haskellPackages.extend" and "haskellPackages.override" are incompatible
-Date: Tue, 13 Jun 2017 20:15:45 +0000
-Message-ID: <26561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.hug: Disable on python2
+Date: Tue, 13 Jun 2017 23:07:13 +0000
+Message-ID: <26562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26561
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26562
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you use `extend` to change stuff like the package set, it will remove `override`, preventing you from doing things like overriding the GHC used, or the `all-cabal-hashes`. Even if it didn't remove `override`, I'm guessing the `override` function installed by `nixpkgs.callPackage` would operate on the pre-`extend` object, thus eliminating any extensions added that way.
+###### Motivation for this change
+Hug is only supported on python3.
 
-Fundamentally, I think `nixpkgs.callPackage` just needs to install an `extend` function itself, rather than having `haskellPackages` make its own. It needs to use the `self: super:` style so that you can extend the package with overrides arbitrarily many times. If it had this, the `overrides` argument to [`haskell-modules/default.nix`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/haskell-modules/default.nix) wouldn't be necessary, since it would essentially be a strictly worse version of `extend`.
-```bash
-$ nix-repl "<nixpkgs>"
-nix-repl> ((haskellPackages.extend (self: super: {})).override {}).ghc
-error: attribute ‘override’ missing, at (string):1:2
-```
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26561
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26562
+base-commit: 3b1c4fce4fc18cd8ce51fc895527ecfa273d2761
