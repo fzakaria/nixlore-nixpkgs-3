@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond-with-fonts: fix quoting
-Date: Tue, 13 Jun 2017 04:35:19 +0000
-Message-ID: <26118.c308004352@nixpkgs.nixlore.dev>
-In-Reply-To: <26118@nixpkgs.nixlore.dev>
-References: <26118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kernel: enable audio jack reconfiguration
+Date: Tue, 13 Jun 2017 05:50:35 +0000
+Message-ID: <26123.merged.1497333035@nixpkgs.nixlore.dev>
+In-Reply-To: <26123@nixpkgs.nixlore.dev>
+References: <26123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26118#issuecomment-308004352
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26123
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/ping @Mic92
+Merged into master as d74f8351a525c604d85289119de4e65199365b58.
