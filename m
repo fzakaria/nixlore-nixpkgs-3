@@ -1,31 +1,29 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.hug: Disable on python2
-Date: Tue, 13 Jun 2017 23:07:14 +0000
-Message-ID: <26562.patch.7c43a4699b1a@nixpkgs.nixlore.dev>
-In-Reply-To: <26562@nixpkgs.nixlore.dev>
-References: <26562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] greybird: 3.22.3 -> 3.22.4
+Date: Wed, 14 Jun 2017 00:20:46 +0000
+Message-ID: <26563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26562/commits/7c43a4699b1aa147f153a4b924ab3f74f67aae4a
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26563
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hug is only supported on python3.
----
- pkgs/top-level/python-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Things done
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d2fa2c38ca32..79429c833a34 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11192,6 +11192,7 @@ in {
-       url = "mirror://pypi/h/hug/${name}.tar.gz";
-       sha256 = "93325e13706594933a9afb0d4f0b0748134494299038f07df41152baf6f89f4c";
-     };
-+    disabled = !isPy3k;
- 
-     propagatedBuildInputs = with self; [ falcon requests ];
- 
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26563
+base-commit: 3b1c4fce4fc18cd8ce51fc895527ecfa273d2761
