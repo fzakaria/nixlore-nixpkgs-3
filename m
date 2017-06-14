@@ -1,15 +1,15 @@
-From: "cleverca22" <cleverca22@users.noreply.github.com>
+From: "Mounium" <Mounium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] purescript: fix closure size on OSX
-Date: Wed, 14 Jun 2017 17:34:56 +0000
-Message-ID: <26550.c308503925@nixpkgs.nixlore.dev>
-In-Reply-To: <26550@nixpkgs.nixlore.dev>
-References: <26550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliza: init at 1.29.2
+Date: Wed, 14 Jun 2017 18:20:12 +0000
+Message-ID: <26352.c308516270@nixpkgs.nixlore.dev>
+In-Reply-To: <26352@nixpkgs.nixlore.dev>
+References: <26352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26550#issuecomment-308503925
-X-GitHub-Login: cleverca22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352#issuecomment-308516270
+X-GitHub-Login: Mounium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the latest commit enables -dead-strip for justStaticExecutables, which shrinks the closure for purescript, and also shrinks the main output for things like hlint from 30mb to 19mb and pandoc from 129mb to 106mb
+@Mic92 They've answered my email, unfortunately they won't host older releases, but they allowed me to do so. So I will host the last versions on my Google Drive account adding newer ones as I bump the nixos package, if it's okay with you.
