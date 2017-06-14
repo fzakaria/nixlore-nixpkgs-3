@@ -1,18 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of md5 support for fixed-output derivations
-Date: Fri, 12 May 2017 15:06:58 +0000
-Message-ID: <4491.c301102465@nixpkgs.nixlore.dev>
-In-Reply-To: <4491@nixpkgs.nixlore.dev>
-References: <4491@nixpkgs.nixlore.dev>
+Subject: Re: Multiple outputs for haskell ecosystem
+Date: Wed, 14 Jun 2017 13:58:51 +0000
+Message-ID: <4504.c308439768@nixpkgs.nixlore.dev>
+In-Reply-To: <4504@nixpkgs.nixlore.dev>
+References: <4504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4491#issuecomment-301102465
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/4504#issuecomment-308439768
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Baughn Nix's builtin fetchurl still supports md5, so you may be able to do:
-```
-import <nix/fetchurl.nix> { url = ...; md5 = "7f8b9cc5953a21f2e0fa58547db7bb6c"; }
-```
+I'd hope we can split `libdir` and `prefix`.
+
+With dead code elimination, most of the stuff in `Paths_pkgname` should be stripped out. If `libdir` is used then in `Paths_pkgname` is a very edge case we can fix per package.
