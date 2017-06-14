@@ -1,20 +1,25 @@
-From: "Jookia" <Jookia@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Novena platform support
-Date: Wed, 14 Jun 2017 11:25:09 +0000
-Message-ID: <16857.c308402651@nixpkgs.nixlore.dev>
-In-Reply-To: <16857@nixpkgs.nixlore.dev>
-References: <16857@nixpkgs.nixlore.dev>
+Subject: Re: Remove types.string
+Date: Wed, 14 Jun 2017 13:17:22 +0000
+Message-ID: <16750.c308427874@nixpkgs.nixlore.dev>
+In-Reply-To: <16750@nixpkgs.nixlore.dev>
+References: <16750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16857#issuecomment-308402651
-X-GitHub-Login: Jookia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16750#issuecomment-308427874
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Sat, Jun 10, 2017 at 03:21:04PM -0700, Jörg Thalheim wrote:
->    Do you still want this to be merged?
+1. Remove usage in nixpkgs
 
-At the moment I don't have a board to test this with, so not at the moment.
-Might be worth closing it until I do another one that involves platform-specific
-hacks.
+Scope:
+
+```
+$ git grep "types\.string;" | wc -l
+205
+```
+
+2. Use `builtins.trace` to deprecate it.
+3. Remove in next NixOS release
