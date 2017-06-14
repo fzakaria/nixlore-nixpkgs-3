@@ -1,27 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cntlm service: cleanup non working config options
-Date: Wed, 14 Jun 2017 21:42:18 +0000
-Message-ID: <26578.rc122072382@nixpkgs.nixlore.dev>
-In-Reply-To: <26578.patch.fafb0c4adc7d@nixpkgs.nixlore.dev>
-References: <26578@nixpkgs.nixlore.dev> <26578.patch.fafb0c4adc7d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Theano cleanup
+Date: Wed, 14 Jun 2017 21:47:04 +0000
+Message-ID: <26580.rc122073265@nixpkgs.nixlore.dev>
+In-Reply-To: <26580.patch.303a3f972eab@nixpkgs.nixlore.dev>
+References: <26580@nixpkgs.nixlore.dev> <26580.patch.303a3f972eab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26578#discussion_r122072382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#discussion_r122073265
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cntlm.nix b/nixos/modules/services/networking/cntlm.nix
-> @@ -5,110 +5,124 @@ with lib;
+> diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> -
-> -    users.extraUsers.cntlm =  {
 > +
-> +    users.extraUsers.cntlm = {
->        name = "cntlm";
->        description = "cntlm system-wide daemon";
->        home = "/var/empty";
-> +      uid = config.ids.uids.cntlm;
+> +  doCheck = false;
+> +
+> +  patches = [ ./compiler.patch ];
+> +  postPatch =
+> +    let
+> +      # Closure for running a command in a stdenv for building with given buildInputs
+> +      wrapped = command: buildInputs:
 
-Why?
+Is it possible to use `makeWrapper`/`wrapProgram`?
