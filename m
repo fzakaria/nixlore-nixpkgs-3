@@ -1,40 +1,34 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mplayer: Use system ffmpeg instead of vendored version.
-Date: Wed, 14 Jun 2017 14:06:33 +0000
-Message-ID: <26572.patch.2aeea3ccc5b7@nixpkgs.nixlore.dev>
-In-Reply-To: <26572@nixpkgs.nixlore.dev>
-References: <26572@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hostapd dependency fix for https://github.com/nixos/nixpkgs/issues/16090
+Date: Wed, 14 Jun 2017 14:44:30 +0000
+Message-ID: <26573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26572/commits/2aeea3ccc5b7adc3bfdb37c3ddb7a2ed62e49cd2
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26573
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes use of mplayer with https:// URL's.
----
- pkgs/applications/video/mplayer/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+https://github.com/nixos/nixpkgs/issues/16090
 
-diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-index ba02583a2744..37b424d922ba 100644
---- a/pkgs/applications/video/mplayer/default.nix
-+++ b/pkgs/applications/video/mplayer/default.nix
-@@ -93,6 +93,8 @@ stdenv.mkDerivation rec {
- 
-   prePatch = ''
-     sed -i /^_install_strip/d configure
-+
-+    rm -rf ffmpeg
-   '';
- 
-   buildInputs = with stdenv.lib;
-@@ -159,6 +161,7 @@ stdenv.mkDerivation rec {
-       ${optionalString stdenv.isLinux "--enable-vidix"}
-       ${optionalString stdenv.isLinux "--enable-fbdev"}
-       --disable-ossaudio
-+      --disable-ffmpeg_a
-     '';
- 
-   NIX_LDFLAGS = with stdenv.lib;
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] OS X
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26573
+base-commit: 0032e552324c7d61563ba393e4b5ed0431ba65aa
