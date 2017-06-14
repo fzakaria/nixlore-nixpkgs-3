@@ -1,15 +1,34 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages: init packages needed for bugzilla
-Date: Wed, 14 Jun 2017 12:18:57 +0000
-Message-ID: <26569.merged.1497442737@nixpkgs.nixlore.dev>
-In-Reply-To: <26569@nixpkgs.nixlore.dev>
-References: <26569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.netcdf4: add missing cython dependency
+Date: Wed, 14 Jun 2017 12:35:14 +0000
+Message-ID: <26570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26569
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26570
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b707e8c78f5370ede2e0f5c077745eef1fc60883.
+###### Motivation for this change
+
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26570
+base-commit: b707e8c78f5370ede2e0f5c077745eef1fc60883
