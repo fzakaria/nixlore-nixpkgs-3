@@ -1,17 +1,27 @@
-From: "vaartis" <vaartis@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Bugzilla
-Date: Wed, 14 Jun 2017 20:25:22 +0000
-Message-ID: <26546.c308547877@nixpkgs.nixlore.dev>
-In-Reply-To: <26546@nixpkgs.nixlore.dev>
-References: <26546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rigsofrods: 20160412 -> 0.4.7.0
+Date: Wed, 14 Jun 2017 21:54:42 +0000
+Message-ID: <26526.rc122074806@nixpkgs.nixlore.dev>
+In-Reply-To: <26526.rc121547476@nixpkgs.nixlore.dev>
+References: <26526@nixpkgs.nixlore.dev> <26526.rc121547476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-308547877
-X-GitHub-Login: vaartis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26526#discussion_r122074806
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Also, aparently there is an error in httpd module, which breaks mod_perl. Somebody moved httpd modules into `pkgs.apacheHttpdPackages`, but did not update httpd service, it seems
+> diff --git a/pkgs/games/rigsofrods/default.nix b/pkgs/games/rigsofrods/default.nix
+> @@ -4,14 +4,14 @@
+> [...]
+>    name = "rigsofrods-${version}";
+>  
+>    src = fetchFromGitHub {
+>      owner = "RigsOfRods";
+>      repo = "rigs-of-rods";
+> -    rev = "1ebd359dbd467b4c3171dd6d054e7d8ec39f78ba";
+> -    sha256 = "0h71nrgq5r5cnh20c7wl8jzyaf50dj1b5jdrwihnklpsfyfvjlw4";
+> +    rev = "81c2f9392933bbef0ad007c25489d4db7a1cf27d";
 
-mod_perl fix: #26579
+Sometimes upstream decides to move tags but that's very bad form; other than that I think referring to a rev by commit id or tag should be equivalent.
