@@ -1,15 +1,34 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hostapd dependency fix for https://github.com/nixos/nixpkgs/issues/16090
-Date: Wed, 14 Jun 2017 14:44:46 +0000
-Message-ID: <26573.merged.1497451486@nixpkgs.nixlore.dev>
-In-Reply-To: <26573@nixpkgs.nixlore.dev>
-References: <26573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mendeley: 1.17.9 -> 1.17.10
+Date: Wed, 14 Jun 2017 15:06:25 +0000
+Message-ID: <26574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26573
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26574
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca17f3b8efc48af4f8a6128c1d5de7146053af40.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26574
+base-commit: ca17f3b8efc48af4f8a6128c1d5de7146053af40
