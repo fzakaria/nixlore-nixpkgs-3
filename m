@@ -1,52 +1,37 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "robx" <robx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh module: disable agent by default
-Date: Thu, 15 Jun 2017 17:37:58 +0000
-Message-ID: <26605.patch.994ffc01a04e@nixpkgs.nixlore.dev>
-In-Reply-To: <26605@nixpkgs.nixlore.dev>
-References: <26605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python-modules/protobuf: fix darwin build by using $CXX instead of $CC
+Date: Thu, 15 Jun 2017 17:42:08 +0000
+Message-ID: <26606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26605/commits/994ffc01a04e4793fcfe360117564df904d44049
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26606
+X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1709.xml | 9 +++++++++
- nixos/modules/programs/ssh.nix             | 2 +-
- 2 files changed, 10 insertions(+), 1 deletion(-)
+fixes #26531 (or works around?)
 
-diff --git a/nixos/doc/manual/release-notes/rl-1709.xml b/nixos/doc/manual/release-notes/rl-1709.xml
-index b1bef8ef1c2a..34cfe1702e9c 100644
---- a/nixos/doc/manual/release-notes/rl-1709.xml
-+++ b/nixos/doc/manual/release-notes/rl-1709.xml
-@@ -104,6 +104,15 @@ rmdir /var/lib/ipfs/.ipfs
-       <literal>dataDir</literal>.
-     </para>
-   </listitem>
-+  <listitem>
-+    <para>
-+      The <literal>ssh-agent</literal> user service is not started by default
-+      anymore. Use <literal>programs.ssh.startAgent</literal> to enable it if
-+      needed. There is also a new <literal>programs.gnupg.agent</literal>
-+      module that creates a <literal>gpg-agent</literal> user service. It can
-+      also serve as a SSH agent if <literal>enableSSHSupport</literal> is set.
-+    </para>
-+  </listitem>
- </itemizedlist>
- 
- 
-diff --git a/nixos/modules/programs/ssh.nix b/nixos/modules/programs/ssh.nix
-index 4faef2c609bc..e0fbba897fa4 100644
---- a/nixos/modules/programs/ssh.nix
-+++ b/nixos/modules/programs/ssh.nix
-@@ -74,7 +74,7 @@ in
- 
-       startAgent = mkOption {
-         type = types.bool;
--        default = true;
-+        default = false;
-         description = ''
-           Whether to start the OpenSSH agent when you log in.  The OpenSSH agent
-           remembers private keys for you so that you don't have to type in
+###### Motivation for this change
+
+This is about issue #26531. The minimal change I could make to get the package to build for me locally. I doubt it's the best way to go about it.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26606
+base-commit: 1b6176e45b05cbb89cac49359ba15a15c9187f68
