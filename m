@@ -1,39 +1,24 @@
-From: "Fatih Altinok" <fatih@picussecurity.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flow: 0.46.0 -> 0.48.0
-Date: Thu, 15 Jun 2017 10:39:07 +0000
-Message-ID: <26591.patch.40cc466edbc3@nixpkgs.nixlore.dev>
-In-Reply-To: <26591@nixpkgs.nixlore.dev>
-References: <26591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-httpd service: fix mod_perl by refering to apacheHttpdPackages
+Date: Thu, 15 Jun 2017 10:43:07 +0000
+Message-ID: <26579.c308695693@nixpkgs.nixlore.dev>
+In-Reply-To: <26579@nixpkgs.nixlore.dev>
+References: <26579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26591/commits/40cc466edbc30fcca638a80be22b697d89e2b948
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26579#issuecomment-308695693
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/flow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+for `mellon` it is referenced like this:
+```
+optional mainCfg.enableMellon { name = "auth_mellon"; path = "${pkgs.apacheHttpdPackages.mod_auth_mellon}/modules/mod_auth_mellon.so"; }
+```
+`mod_perl` references it like this:
+```
+optional enablePerl { name = "perl"; path = "${mod_perl}/modules/mod_perl.so"; }
+```
 
-diff --git a/pkgs/development/tools/analysis/flow/default.nix b/pkgs/development/tools/analysis/flow/default.nix
-index d356caad1f64..9987996c95de 100644
---- a/pkgs/development/tools/analysis/flow/default.nix
-+++ b/pkgs/development/tools/analysis/flow/default.nix
-@@ -3,14 +3,14 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.46.0";
-+  version = "0.48.0";
-   name = "flow-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "flow";
-     rev = "v${version}";
--    sha256 = "05rnlckwiynkh0300f27xhrn53pf0hxlkb0iz3nlb81xmsk005a4";
-+    sha256 = "13f9z4jg1v34jpaswa8kvbxkfp7flabv616vyqfvy9hafgfyisff";
-   };
- 
-   installPhase = ''
+i wonder if this should be unified.  your patch looks fine to me. did you check already that perl works now?
