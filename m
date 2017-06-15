@@ -1,15 +1,15 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python attempts to import incorrect script because of wrappGapps rename
-Date: Wed, 14 Jun 2017 23:37:06 +0000
-Message-ID: <26225.c308587824@nixpkgs.nixlore.dev>
-In-Reply-To: <26225@nixpkgs.nixlore.dev>
-References: <26225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] FeedReader 2.0
+Date: Thu, 15 Jun 2017 04:55:38 +0000
+Message-ID: <26090.c308628545@nixpkgs.nixlore.dev>
+In-Reply-To: <26090@nixpkgs.nixlore.dev>
+References: <26090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26225#issuecomment-308587824
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26090#issuecomment-308628545
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh Is there be another way you can think of to exclude this file? I don't want to use unstable, but I want to be able to get this package working.
+Are you running any application providing `org.freedesktop.service` like `gnome-keyring`? I'm unsure what the KDE equivalent is, perhaps KWallet?
