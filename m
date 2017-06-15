@@ -1,15 +1,23 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dockerTools.buildImage result image created time is "47 years ago".
-Date: Thu, 15 Jun 2017 14:05:22 +0000
-Message-ID: <26593.c308742207@nixpkgs.nixlore.dev>
-In-Reply-To: <26593@nixpkgs.nixlore.dev>
-References: <26593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql module: add option to bind to an address
+Date: Thu, 15 Jun 2017 14:06:56 +0000
+Message-ID: <26598.rc122211327@nixpkgs.nixlore.dev>
+In-Reply-To: <26598.patch.d847b5c76323@nixpkgs.nixlore.dev>
+References: <26598@nixpkgs.nixlore.dev> <26598.patch.d847b5c76323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26593#issuecomment-308742207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26598#discussion_r122211327
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Timestamp normalization is a general packaging thing, I think it's mostly "expected" to occur. Is it a problem in the context of docker images? (I don't use docker). I suppose a small note saying not to be alarmed by creation dates far in the past wouldn't hurt, at worst it'd be redundant.
+> diff --git a/nixos/modules/services/databases/mysql.nix b/nixos/modules/services/databases/mysql.nix
+> @@ -58,6 +59,13 @@ in
+>          ";
+>        };
+>  
+> +      bind = mkOption {
+> +        type = types.nullOr types.string;
+
+I think `types.str` makes more sense here.
