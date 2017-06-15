@@ -1,35 +1,34 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.utop: allow utop to locate topfile
-Date: Thu, 15 Jun 2017 14:18:58 +0000
-Message-ID: <26599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.utop: allow utop to locate topfile
+Date: Thu, 15 Jun 2017 14:18:59 +0000
+Message-ID: <26599.patch.8ac0e688091d@nixpkgs.nixlore.dev>
+In-Reply-To: <26599@nixpkgs.nixlore.dev>
+References: <26599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26599/commits/8ac0e688091d7ce4e75c058918b4137b3fac2427
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 fixes #16085
-
-ping @Zimmi48 @regnat for review.
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ocaml/utop/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26599
-base-commit: 19f8213a3e49c0ba362c3715d90374e896d16068
+diff --git a/pkgs/development/tools/ocaml/utop/default.nix b/pkgs/development/tools/ocaml/utop/default.nix
+index c50e6a108bda..9e394751761a 100644
+--- a/pkgs/development/tools/ocaml/utop/default.nix
++++ b/pkgs/development/tools/ocaml/utop/default.nix
+@@ -61,8 +61,8 @@ stdenv.mkDerivation rec {
+       --argv0 "" \
+       --prefix CAML_LD_LIBRARY_PATH ":" "${get "CAML_LD_LIBRARY_PATH"}" \
+       --prefix OCAMLPATH ":" "${get "OCAMLPATH"}" \
+-      --prefix OCAMLPATH ":" $(unset OCAMLPATH; addOCamlPath "$out"; printf %s "$OCAMLPATH")
+-
++      --prefix OCAMLPATH ":" $(unset OCAMLPATH; addOCamlPath "$out"; printf %s "$OCAMLPATH") \
++      --add-flags "-I ${findlib}/lib/ocaml/${stdenv.lib.getVersion ocaml}/site-lib"
+    done
+    '';
+ 
