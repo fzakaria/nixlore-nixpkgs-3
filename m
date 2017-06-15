@@ -1,24 +1,20 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "vaartis" <vaartis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apache-httpd service: fix mod_perl by refering to apacheHttpdPackages
-Date: Thu, 15 Jun 2017 10:43:07 +0000
-Message-ID: <26579.c308695693@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2017 10:53:34 +0000
+Message-ID: <26579.c308697879@nixpkgs.nixlore.dev>
 In-Reply-To: <26579@nixpkgs.nixlore.dev>
 References: <26579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26579#issuecomment-308695693
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26579#issuecomment-308697879
+X-GitHub-Login: vaartis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for `mellon` it is referenced like this:
-```
-optional mainCfg.enableMellon { name = "auth_mellon"; path = "${pkgs.apacheHttpdPackages.mod_auth_mellon}/modules/mod_auth_mellon.so"; }
-```
-`mod_perl` references it like this:
-```
-optional enablePerl { name = "perl"; path = "${mod_perl}/modules/mod_perl.so"; }
-```
+>  did you check already that perl works now
 
-i wonder if this should be unified.  your patch looks fine to me. did you check already that perl works now?
+Yep, adding it to system packages works at least. I dont really know how to change the main source of expressions in `configuration.nix`...
+> i wonder if this should be unified
+
+mod_perl's definition it just kinda long, probably that's the reason it is defined with let, not inline
