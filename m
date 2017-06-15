@@ -1,13 +1,13 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "ltavard" <ltavard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Cdo: init at 1.7.2
-Date: Wed, 14 Jun 2017 19:23:56 +0000
-Message-ID: <22496.rc122041488@nixpkgs.nixlore.dev>
-In-Reply-To: <22496.patch.cc916873af4a@nixpkgs.nixlore.dev>
-References: <22496@nixpkgs.nixlore.dev> <22496.patch.cc916873af4a@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2017 07:19:45 +0000
+Message-ID: <22496.rc122134640@nixpkgs.nixlore.dev>
+In-Reply-To: <22496.rc122041488@nixpkgs.nixlore.dev>
+References: <22496@nixpkgs.nixlore.dev> <22496.rc122041488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22496#discussion_r122041488
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22496#discussion_r122134640
+X-GitHub-Login: ltavard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +, enable_cxx ? false        # Use CXX as default compiler [default=no]
 > +, with_gnu_ld ? false       # assume the C compiler uses GNU ld [default=no]
 
-Is it actually necessary to specify `--with-gnu-ld`? I can't recall that ever being an issue, autoconf seems to be able to figure it out.
-
-Also see other expressions that use feature flags; you normally use parameters named `fooSupport` or `withFoo`. For consistency, I recommend following that pattern.
+Thanks for the comment, after testing it's not necessary. So I deleted the option
