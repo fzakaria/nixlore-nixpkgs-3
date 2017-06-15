@@ -1,20 +1,15 @@
-From: "AlexanderKoshkarov" <AlexanderKoshkarov@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Julia Pkgs in NixOS
-Date: Thu, 15 Jun 2017 16:19:22 +0000
-Message-ID: <20649.c308792496@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2017 16:20:52 +0000
+Message-ID: <20649.c308792910@nixpkgs.nixlore.dev>
 In-Reply-To: <20649@nixpkgs.nixlore.dev>
 References: <20649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-308792496
-X-GitHub-Login: AlexanderKoshkarov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-308792910
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know it may be a wrong place to ask, but for this day, is there a way to at least install Julia packages  (IJulia.jl, Plots.jl, PyPlot.jl, DifferentialEquations.jl, Sundials.jl and so on)? It is the only thing which keeps me from trying NixOs one more time (last time all was good except I could not make Julia with packages work, it was a year ago)
-
-maybe you can comment here
-[https://www.reddit.com/r/NixOS/comments/6btseq/nixos_and_julia/](url)
-
-Sorry for the wrong place again, but I cannot find people who would share their experience with Julia under NixOs
+@AlexanderKoshkarov no, there is no "finished" implementation yet for installing Julia packages with Nix. The closest there is right now is, as far as I know, the branch I mentioned in https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-296804784.
