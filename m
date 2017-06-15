@@ -1,37 +1,35 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "Robert Vollmert" <rob@vllmrt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python-modules/protobuf: fix darwin build by using $CXX instead of $CC
-Date: Thu, 15 Jun 2017 17:42:08 +0000
-Message-ID: <26606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-modules/protobuf: fix darwin build by using $CXX instead of $CC
+Date: Thu, 15 Jun 2017 17:42:09 +0000
+Message-ID: <26606.patch.5bb710a5ac98@nixpkgs.nixlore.dev>
+In-Reply-To: <26606@nixpkgs.nixlore.dev>
+References: <26606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26606/commits/5bb710a5ac988574a62de8b76f89eb4039444a79
 X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #26531 (or works around?)
-
-###### Motivation for this change
-
-This is about issue #26531. The minimal change I could make to get the package to build for me locally. I doubt it's the best way to go about it.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes #26531 (or works around the issue), which is that python's
+build_ext target builds the C++ sources using $CC, which doesn't
+provide the C++ system headers with nix.
 ---
+ pkgs/development/python-modules/protobuf.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26606
-base-commit: 1b6176e45b05cbb89cac49359ba15a15c9187f68
+diff --git a/pkgs/development/python-modules/protobuf.nix b/pkgs/development/python-modules/protobuf.nix
+index f2f0f5025d11..1881424432eb 100644
+--- a/pkgs/development/python-modules/protobuf.nix
++++ b/pkgs/development/python-modules/protobuf.nix
+@@ -23,7 +23,9 @@ buildPythonPackage rec {
+     export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION_VERSION=2
+   '';
+ 
++  # force use of $CXX to ensure C++ system headers are available
+   preBuild = optionalString (versionAtLeast protobuf.version "2.6.0") ''
++    export CC=$CXX
+     ${python}/bin/${python.executable} setup.py build_ext --cpp_implementation
+   '';
+ 
