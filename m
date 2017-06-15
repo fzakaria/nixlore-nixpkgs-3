@@ -1,27 +1,19 @@
-From: "yacinehmito" <yacinehmito@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make zshrc more predictable
-Date: Thu, 15 Jun 2017 15:47:03 +0000
-Message-ID: <25648.rc122238714@nixpkgs.nixlore.dev>
-In-Reply-To: <25648.rc117305757@nixpkgs.nixlore.dev>
-References: <25648@nixpkgs.nixlore.dev> <25648.rc117305757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Cygwin fixes
+Date: Thu, 15 Jun 2017 19:03:31 +0000
+Message-ID: <26021.c308837365@nixpkgs.nixlore.dev>
+In-Reply-To: <26021@nixpkgs.nixlore.dev>
+References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#discussion_r122238714
-X-GitHub-Login: yacinehmito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-308837365
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
-> @@ -97,45 +95,6 @@ in
-> [...]
-> -        setopt HIST_IGNORE_DUPS SHARE_HISTORY HIST_FCNTL_LOCK
-> -
-> -        # Tell zsh how to find installed completions
-> -        for p in ''${(z)NIX_PROFILES}; do
-> -          fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions)
-> -        done
-> -
-> -        ${if cfg.enableCompletion then "autoload -U compinit && compinit" else ""}
+CI is failing because travis sucks and the hydra channels are broken for days, sniff. I suppose I could just throw my hands in the error and merge this like other PRs, but I was waiting in hopes the channels would eventually be fixed and then it could be properly tested.
 
-Actually it's the other way around. Auto-loaded may use `compadd` which require completion to be enable. There is no direct relationship between `compinit` and `fpath`. Therefore I will move `compinit`up.
+It's really awful that
+1. We allow master to be broken
+2. We allow merging PRs unrelated to fixing it once it is
