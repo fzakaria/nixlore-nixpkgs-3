@@ -1,27 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] piwik & piwik service: init at 3.0.4
-Date: Thu, 15 Jun 2017 20:42:50 +0000
-Message-ID: <26073.rc122308141@nixpkgs.nixlore.dev>
+Date: Thu, 15 Jun 2017 20:44:08 +0000
+Message-ID: <26073.rc122308405@nixpkgs.nixlore.dev>
 In-Reply-To: <26073.patch.55844c8380b2@nixpkgs.nixlore.dev>
 References: <26073@nixpkgs.nixlore.dev> <26073.patch.55844c8380b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26073#discussion_r122308141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26073#discussion_r122308405
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/piwik.nix b/nixos/modules/services/web-apps/piwik.nix
-> @@ -0,0 +1,225 @@
+> diff --git a/pkgs/servers/web-apps/piwik/default.nix b/pkgs/servers/web-apps/piwik/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +      # the update part of the script can only work if the database is already up and running
-> +      requires = [ "${databaseService}" ];
-> +      after = [ "${databaseService}" ];
-> +      path = [ pkgs.piwik ];
-> +      serviceConfig = {
-> +        Type = "oneshot";
-> +        User = user;
-> +        Group = user;
+> +  version = "3.0.4";
+> +
+> +  src = fetchurl {
+> +    url = "https://builds.piwik.org/${name}.tar.gz";
+> +    sha512 = "2i0vydr073ynv7wcn078zxhvywdv85c648hympkzicdd746g995878py9006m96iwkmk4q664wn3f8jnfqsl1jd9f26alz1nssizbn9";
+> +  };
+> +
+> +  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
 
-`Group` is strictly redundant, it defaults to the primary group of `User`.
+Please consider disabling problematic phases instead of listing phases; this is a known source of bugs.
