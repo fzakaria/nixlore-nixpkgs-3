@@ -1,15 +1,16 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vaartis" <vaartis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] utillinux: fix "fstrim --all"
-Date: Thu, 15 Jun 2017 11:10:22 +0000
-Message-ID: <26540.c308700975@nixpkgs.nixlore.dev>
-In-Reply-To: <26540@nixpkgs.nixlore.dev>
-References: <26540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Bugzilla
+Date: Thu, 15 Jun 2017 11:55:40 +0000
+Message-ID: <26546.c308709237@nixpkgs.nixlore.dev>
+In-Reply-To: <26546@nixpkgs.nixlore.dev>
+References: <26546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26540#issuecomment-308700975
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-308709237
+X-GitHub-Login: vaartis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Done, thanks! Upstream accepted it.
+`The option services.httpd.adminAddr is used but not defined.`
+Well, i don't even know what to do with this.. It really isn't defined in httpd, but used in several other expressions
