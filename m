@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird, thunderbird-bin: 52.1.1 -> 52.2.0 [Critical security fixes]
-Date: Thu, 15 Jun 2017 18:34:57 +0000
-Message-ID: <26601.merged.1497551697@nixpkgs.nixlore.dev>
-In-Reply-To: <26601@nixpkgs.nixlore.dev>
-References: <26601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.utop: allow utop to locate topfile
+Date: Thu, 15 Jun 2017 18:43:18 +0000
+Message-ID: <26599.merged.1497552198@nixpkgs.nixlore.dev>
+In-Reply-To: <26599@nixpkgs.nixlore.dev>
+References: <26599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26601
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26599
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2732104cc328b8ee064edf5705731e4f7cda1058.
+Merged into master as 10d0213d3f240c757ff9892ff044127a839e955b.
