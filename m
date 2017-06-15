@@ -1,22 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium: 58.0.3029.110 -> 59.0.3071.86
-Date: Thu, 15 Jun 2017 21:04:42 +0000
-Message-ID: <26512.c308865466@nixpkgs.nixlore.dev>
-In-Reply-To: <26512@nixpkgs.nixlore.dev>
-References: <26512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Bugzilla
+Date: Thu, 15 Jun 2017 21:09:30 +0000
+Message-ID: <26546.c308866577@nixpkgs.nixlore.dev>
+In-Reply-To: <26546@nixpkgs.nixlore.dev>
+References: <26546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512#issuecomment-308865466
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-308866577
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-chrome prints this on stderr before crashing:
+> I don't think nixos-rebuild -I nixpgs=/home/vaartis/Code/nixpkgs/ test is working..
 
-    (google-chrome:13350): GLib-GIO-ERROR **: No GSettings schemas are installed on the system
-
-I presume the crash is because of one of these possibilities:
-
-1. chrome 59 requires a new gtk package
-2. the chrome 59 processes somehow lose important env vars (e.g. `GTK_DATA_PREFIX`), compared to chrome 58
+Typo: nixpgs -> nixpkgs
