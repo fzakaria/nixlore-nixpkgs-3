@@ -1,21 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "seanparsons" <seanparsons@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Questions / issues about cross-compiling
-Date: Thu, 18 May 2017 15:44:21 +0000
-Message-ID: <15461.c302445149@nixpkgs.nixlore.dev>
-In-Reply-To: <15461@nixpkgs.nixlore.dev>
-References: <15461@nixpkgs.nixlore.dev>
+Subject: Re: quvi doesn't work
+Date: Thu, 15 Jun 2017 21:42:32 +0000
+Message-ID: <15554.c308873918@nixpkgs.nixlore.dev>
+In-Reply-To: <15554@nixpkgs.nixlore.dev>
+References: <15554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15461#issuecomment-302445149
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/15554#issuecomment-308873918
+X-GitHub-Login: seanparsons
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1: Do `hostPlatform != buildPlatform` or similar.
-
-3: I absolutely agree and that attribute is ~~on its way out~~ **edit** now gone.  `hostPlatform != buildPlatform` is more correct and more clear.
-
-4: Cross derivations are now the default so this issue is fixed.
-
-That just leaves 2. I didn't think we automatically passed `--build` and the moment, just `--host`. I'll hopefully be cleaning up that soon.
+I just tried to look at this a bunch and effectively got nowhere fast. Made both the lib and the tool use Lua 5.1 and the 5.1 sockets lib. Oddly in Googling around it there seems to be others elsewhere having issues with this particular combination.
