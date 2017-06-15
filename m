@@ -1,27 +1,41 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [WIP] Bugzilla
-Date: Thu, 15 Jun 2017 16:02:09 +0000
-Message-ID: <26546.c308784738@nixpkgs.nixlore.dev>
-In-Reply-To: <26546@nixpkgs.nixlore.dev>
-References: <26546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg agent module: Added extra and browser sockets to GnuPG agent, and added dirmngr, also made SSH support false by default due to programs.ssh.startAgent defaulting to true
+Date: Thu, 15 Jun 2017 16:57:04 +0000
+Message-ID: <26295.c308802505@nixpkgs.nixlore.dev>
+In-Reply-To: <26295@nixpkgs.nixlore.dev>
+References: <26295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-308784738
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26295#issuecomment-308802505
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# build the system
+Its probably better had ssh agent been disabled by default too. But now we
+try to be backwards compatible.
 
-    nixos-rebuild -I nixpkgs=../mymodified/nixpkgs/ switch
+Thanks for accepting!
 
-is the command you can use to build your new webserver. if you want to test on master, then you probably have to rebuild much software but only commits on `master` are valuable, since we always commit to master and not 17.03 (or similar).
+On 15 Jun 2017 23:14, "Franz Pletz" <notifications@github.com> wrote:
 
-to deveop a feature it might be a good idea to use 17.03 as basis (or whatever you are working on, see your nix-channel).
+*@fpletz* approved this pull request.
 
-# using nixos-container
+Thanks for the reminder and these additions. LGTM! 👍
 
-if you don't want to 'modify' your host operating system, in case you are working on nixos, you can either go for `VirtualBox` with `nixops` or use `nixos-containers`:
+My reasoning behind the ssh support was that if you enable the gpg-agent,
+you might not want to run two separate agents for gpg and ssh. So if an
+user enables the gpg-agent, it would get the informed by the error that
+there is a choice between ssh-agent and gpg-agent as an ssh agent (which is
+not obviously exposed in the module system).
 
-https://lastlog.de/blog/posts/advanced_webservices_on_nixos_revisited.html
+But defaulting to false is also fine by me. I wonder, though, if we should
+disable ssh-agent by default too.
+
+—
+You are receiving this because you authored the thread.
+Reply to this email directly, view it on GitHub
+<https://github.com/NixOS/nixpkgs/pull/26295#pullrequestreview-44293002>,
+or mute the thread
+<https://github.com/notifications/unsubscribe-auth/AAnHHXROBnMNubwUvRglqSfB1mgBvo2Iks5sES5AgaJpZM4NskLg>
+.
