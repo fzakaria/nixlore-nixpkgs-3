@@ -1,41 +1,41 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "jchildren" <jchildren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: dockerTools.buildImage result image created time is "47 years ago".
-Date: Thu, 15 Jun 2017 11:52:38 +0000
-Message-ID: <26593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] antlr4_7: init at 4.7
+Date: Thu, 15 Jun 2017 11:55:30 +0000
+Message-ID: <26594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26593
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26594
+X-GitHub-Login: jchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With following `bare.nix`
-``` nix
-{ pkgs ? import <nixpkgs> {} }:
-pkgs.dockerTools.buildImage { name = "minimal"; }
- ```
-and following commands
-``` bash
-$ nix-build bare.nix 
-/nix/store/qyr8h654yhm3f9bmi19cyy6cylsgjggg-docker-image-minimal.tar.gz
+###### Motivation for this change
 
-$ docker load < result
-ea33a194ef23: Loading layer [==========================================>] 10.24 kB/10.24 kB
+Antlr is a really useful tool for polyglot parser generation and this expression contains the tool and java run-time. Also included is the  `grun` testing rig.
 
-$ docker images
-REPOSITORY          TAG                 IMAGE ID            CREATED             SIZE
-minimal             latest              8ee38dc84775        47 years ago        0 B
+I have tested that it is possible to perform the steps described in the [getting started guide](https://github.com/antlr/antlr4/blob/master/doc/getting-started.md) on my local machine as well as used it to generate parsers in java, javascript and golang.
 
-$ date
-Thu Jun 15 19:00:30 ICT 2017
-```
-## Technical details
+Other run-times are not included in this expression, but they are typically installed by language specific package managers, with the exception of C++. I expect this dependency would be managed by the project using the tool however. 
 
-* System: NixOS: 17.09pre108553.0011f9065a (Hummingbird)
-* Nix version: nix-env (Nix) 1.12pre5350_7689181e
-* Nixpkgs version: "17.09pre108553.0011f9065a"
-* Sandboxing enabled: build-use-sandbox = false
+`grun` gui mode is gtk dependent which may vary based on environment, but I didn't want to include them as explicit dependencies as they are not needed to use `grun` in other modes.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26593
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26594
+base-commit: 908157c6c5517b6404c7ab13b9953a02f0f76229
