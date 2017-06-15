@@ -1,36 +1,23 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "Baughn" <Baughn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Speed up parsing @args.rsp compiler arguments
-Date: Thu, 15 Jun 2017 15:25:02 +0000
-Message-ID: <26554.c308772396@nixpkgs.nixlore.dev>
-In-Reply-To: <26554@nixpkgs.nixlore.dev>
-References: <26554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
+Date: Thu, 15 Jun 2017 15:26:28 +0000
+Message-ID: <26520.c308772784@nixpkgs.nixlore.dev>
+In-Reply-To: <26520@nixpkgs.nixlore.dev>
+References: <26520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26554#issuecomment-308772396
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-308772784
+X-GitHub-Login: Baughn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following [test build](https://gist.github.com/pbogdan/60239ec35776f30a32bc8d317872f395) succeeded. Built on top of master @ 90cf4cfabecad2b4e04d1c018f862868bb59b0ca.
+@edolstra So let's talk interfaces.
 
-The timings for building just the Haskell project once all dependencies are built:
+The reason I'd like to add the options is so people will know they exist, and because there already is a niceness option there. With reasonable defaults that becomes less important, but my first thought on seeing "Huh, nix-build is eating all my CPU time" was to look for options relating to nix-build, not systemd.
 
-before:
+On the other hand, long-term it would be good if systemd is the first place people look. It just isn't the case yet, since we haven't had these tools for very long.
 
-```
-real    19m26.297s
-user    19m5.064s
-sys     1m20.928s
-```
-
-after:
-
-```
-real    2m16.866s
-user    2m50.204s
-sys     0m44.228s
-```
-
-That's on a project with 13 modules in the library component, 3 executables, a dummy test suite and sizeable dependency footprint.
-Test was done in a VM but even on my desktop some of the rsp files involved would take close to 3 minutes to parse which is now down to 2.5s 😄
+How would you feel if, as a compromise:
+- I still add the option, with the same 20% default as in the current patch, but as an alias to the direct systemd option. I think it's too early to expect people to otherwise find it.
+- Optionally, I can deprecate and later remove the niceness option.
