@@ -1,23 +1,27 @@
-From: "Baughn" <Baughn@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-daemon: Add CPU and IO weight options
-Date: Thu, 15 Jun 2017 15:26:28 +0000
-Message-ID: <26520.c308772784@nixpkgs.nixlore.dev>
-In-Reply-To: <26520@nixpkgs.nixlore.dev>
-References: <26520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Bugzilla
+Date: Thu, 15 Jun 2017 16:02:09 +0000
+Message-ID: <26546.c308784738@nixpkgs.nixlore.dev>
+In-Reply-To: <26546@nixpkgs.nixlore.dev>
+References: <26546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26520#issuecomment-308772784
-X-GitHub-Login: Baughn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-308784738
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra So let's talk interfaces.
+# build the system
 
-The reason I'd like to add the options is so people will know they exist, and because there already is a niceness option there. With reasonable defaults that becomes less important, but my first thought on seeing "Huh, nix-build is eating all my CPU time" was to look for options relating to nix-build, not systemd.
+    nixos-rebuild -I nixpkgs=../mymodified/nixpkgs/ switch
 
-On the other hand, long-term it would be good if systemd is the first place people look. It just isn't the case yet, since we haven't had these tools for very long.
+is the command you can use to build your new webserver. if you want to test on master, then you probably have to rebuild much software but only commits on `master` are valuable, since we always commit to master and not 17.03 (or similar).
 
-How would you feel if, as a compromise:
-- I still add the option, with the same 20% default as in the current patch, but as an alias to the direct systemd option. I think it's too early to expect people to otherwise find it.
-- Optionally, I can deprecate and later remove the niceness option.
+to deveop a feature it might be a good idea to use 17.03 as basis (or whatever you are working on, see your nix-channel).
+
+# using nixos-container
+
+if you don't want to 'modify' your host operating system, in case you are working on nixos, you can either go for `VirtualBox` with `nixops` or use `nixos-containers`:
+
+https://lastlog.de/blog/posts/advanced_webservices_on_nixos_revisited.html
