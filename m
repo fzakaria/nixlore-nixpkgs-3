@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ply: init at v1-beta1(9e810b1)
-Date: Thu, 15 Jun 2017 16:56:13 +0000
-Message-ID: <26583.c308802164@nixpkgs.nixlore.dev>
-In-Reply-To: <26583@nixpkgs.nixlore.dev>
-References: <26583@nixpkgs.nixlore.dev>
+Subject: Re: Teach `fetchPypi` to fetch zips
+Date: Thu, 15 Jun 2017 16:59:06 +0000
+Message-ID: <26577.c308803325@nixpkgs.nixlore.dev>
+In-Reply-To: <26577@nixpkgs.nixlore.dev>
+References: <26577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26583#issuecomment-308802164
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26577#issuecomment-308803325
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You may want to use the `autoreconfHook` instead of `automake`, `autoconf` and the `preConfigure` hook.
+Would it be annoying to make it an explicit parameter? Or perhaps document the parameters?
