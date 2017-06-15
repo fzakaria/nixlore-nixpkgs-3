@@ -1,38 +1,75 @@
-From: "danbst" <danbst@users.noreply.github.com>
+From: "danbst" <abcz2.uprola@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] `zoom-us` fixes
-Date: Thu, 15 Jun 2017 13:11:49 +0000
-Message-ID: <26596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zoom-us: fix facebook and SSO login
+Date: Thu, 15 Jun 2017 13:11:50 +0000
+Message-ID: <26596.patch.8bc737d9d3cc@nixpkgs.nixlore.dev>
+In-Reply-To: <26596@nixpkgs.nixlore.dev>
+References: <26596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26596/commits/8bc737d9d3cc56fac746deda75b5f882b49c054b
 X-GitHub-Login: danbst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix some issues for `zoom-us`. In particular,
-- https://github.com/NixOS/nixpkgs/pull/26446#issuecomment-306904224 for not working SSO (cc @kamilchm )
-- crash with Facebook
-- warnings about `/home/levi/...` (by fixing `qt.conf`)
-- black screen from webcam (my Logitech C270). This change, however, isn't as straightforward as others, so I extracted it to separate commit. If you guys ( @shlevy @k0001 @kamilchm ) have webcam working currently, and that commit breaks it for you, i'll revert it.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Turns out, zoom couldn't launch QtWebEngineProcess because of wrong interpreter
+Also, there was a need for some extra deps, which I found when
+running debug version of zoom.
 ---
+ .../instant-messengers/zoom-us/default.nix       | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26596
-base-commit: b4576c510866bb9cf870cb8b7ba89acca7656a3b
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+index a1e94817b244..b3ea321d300a 100644
+--- a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+@@ -1,6 +1,6 @@
+ { stdenv, fetchurl, system, makeWrapper,
+   alsaLib, dbus, glib, gstreamer, fontconfig, freetype, libpulseaudio, libxml2,
+-  libxslt, mesa, nspr, nss, sqlite, utillinux, zlib, xorg }:
++  libxslt, mesa, nspr, nss, sqlite, utillinux, zlib, xorg, udev, expat }:
+ 
+ let
+ 
+@@ -35,6 +35,8 @@ in stdenv.mkDerivation {
+     sqlite
+     utillinux
+     zlib
++    udev
++    expat
+ 
+     xorg.libX11
+     xorg.libSM
+@@ -51,6 +53,7 @@ in stdenv.mkDerivation {
+     xorg.libXi
+     xorg.libXrender
+     xorg.libXcomposite
++    xorg.libXScrnSaver
+ 
+     stdenv.cc.cc
+   ];
+@@ -63,8 +66,10 @@ in stdenv.mkDerivation {
+     mkdir -p $out/bin
+     cp -ar * $packagePath
+ 
+-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
+-      $packagePath/zoom
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)"  $packagePath/zoom
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)"  $packagePath/QtWebEngineProcess
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)"  $packagePath/qtdiag
++    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)"  $packagePath/zopen
+     # included from https://github.com/NixOS/nixpkgs/commit/fc218766333a05c9352b386e0cbb16e1ae84bf53
+     # it works for me without it, but, well...
+     paxmark m $packagePath/zoom
+@@ -78,6 +83,11 @@ in stdenv.mkDerivation {
+         --set QTCOMPOSE "${xorg.libX11.out}/share/X11/locale"
+     ln -s "$packagePath/zoom" "$out/bin/zoom-us"
+ 
++    cat > $packagePath/qt.conf <<EOF
++    [Paths]
++    Prefix = $packagePath
++    EOF
++
+     $postInstallHooks
+   '';
+ 
