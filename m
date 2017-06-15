@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] generic-builder: Use buildInputs for haskell deps
-Date: Wed, 14 Jun 2017 23:29:12 +0000
-Message-ID: <26480.c308586608@nixpkgs.nixlore.dev>
-In-Reply-To: <26480@nixpkgs.nixlore.dev>
-References: <26480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 58.0.3029.110 -> 59.0.3071.86
+Date: Thu, 15 Jun 2017 01:34:19 +0000
+Message-ID: <26512.c308603628@nixpkgs.nixlore.dev>
+In-Reply-To: <26512@nixpkgs.nixlore.dev>
+References: <26512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26480#issuecomment-308586608
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512#issuecomment-308603628
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti looks like this one didn't screw up then? *wipes brow*
+`google-chrome-stable` crashes whenever I try to save a PDF (e.g. go to http://www.pdf995.com/samples/pdf.pdf and press Ctrl+S). Are you sure that the other changes -- aside from just changing the upstream urls/shas -- are correct? I'll try to bisect when I get a chance.
