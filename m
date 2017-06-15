@@ -1,13 +1,13 @@
-From: "qknight" <qknight@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hostapd service, degrated systemd dependencies
-Date: Wed, 14 Jun 2017 14:45:06 +0000
-Message-ID: <16090.closed.1497451506@nixpkgs.nixlore.dev>
-In-Reply-To: <16090@nixpkgs.nixlore.dev>
-References: <16090@nixpkgs.nixlore.dev>
+Subject: Re: OCaml findlib doesn't install topfind
+Date: Thu, 15 Jun 2017 18:43:18 +0000
+Message-ID: <16085.closed.1497552198@nixpkgs.nixlore.dev>
+In-Reply-To: <16085@nixpkgs.nixlore.dev>
+References: <16085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16090
-X-GitHub-Login: qknight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16085
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
