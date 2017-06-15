@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "edwtjo" <edwtjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 5.1.18 -> 5.1.22
-Date: Wed, 14 Jun 2017 22:52:54 +0000
-Message-ID: <25368.c308580540@nixpkgs.nixlore.dev>
-In-Reply-To: <25368@nixpkgs.nixlore.dev>
-References: <25368@nixpkgs.nixlore.dev>
+Subject: Re: kodi dont react to xbox controller after update to 17.03
+Date: Thu, 15 Jun 2017 06:09:26 +0000
+Message-ID: <25490.c308638304@nixpkgs.nixlore.dev>
+In-Reply-To: <25490@nixpkgs.nixlore.dev>
+References: <25490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25368#issuecomment-308580540
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490#issuecomment-308638304
+X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there a reason this PR doesn't get any attention?
+I've cherry picked some of the latest kodi plugins fixes, which includes the abi joystick support. Please let me know how it works out.
