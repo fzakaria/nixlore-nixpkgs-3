@@ -1,45 +1,33 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zynaddsubfx: 2.5.4 -> 3.0.1
-Date: Fri, 16 Jun 2017 11:56:45 +0000
-Message-ID: <26629.patch.075f43c8e6fa@nixpkgs.nixlore.dev>
-In-Reply-To: <26629@nixpkgs.nixlore.dev>
-References: <26629@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] rewritefs: Don't attempt to set special bits
+Date: Fri, 16 Jun 2017 11:56:46 +0000
+Message-ID: <26628.patch.7270b9b425af@nixpkgs.nixlore.dev>
+In-Reply-To: <26628@nixpkgs.nixlore.dev>
+References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26629/commits/075f43c8e6fa3eb8dd8eca8276a54f71711da941
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/7270b9b425af84a287ed25ae6b976e3dd48696f8
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/zynaddsubfx/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/os-specific/linux/rewritefs/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
-index ec803f2a9c52..42fe3e34cd42 100644
---- a/pkgs/applications/audio/zynaddsubfx/default.nix
-+++ b/pkgs/applications/audio/zynaddsubfx/default.nix
-@@ -1,17 +1,17 @@
--{ stdenv, fetchurl, alsaLib, cmake, libjack2, fftw, fltk13, libjpeg
--, minixml, pkgconfig, zlib, liblo
-+{ stdenv, fetchurl, alsaLib, cairo, cmake, libjack2, fftw, fltk13, lash,  libjpeg
-+, libXpm, minixml, ntk, pkgconfig, zlib, liblo
- }:
+diff --git a/pkgs/os-specific/linux/rewritefs/default.nix b/pkgs/os-specific/linux/rewritefs/default.nix
+index 362f3edbc92a..ac796c1fe589 100644
+--- a/pkgs/os-specific/linux/rewritefs/default.nix
++++ b/pkgs/os-specific/linux/rewritefs/default.nix
+@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
+  
+   buildInputs = [ pkgconfig fuse pcre ];
  
- stdenv.mkDerivation  rec {
-   name = "zynaddsubfx-${version}";
--  version = "2.5.4";
-+  version = "3.0.1";
++  prePatch = ''
++    substituteInPlace Makefile --replace 6755 0755
++  '';
++
+   preConfigure = "substituteInPlace Makefile --replace /usr/local $out";
  
-   src = fetchurl {
-     url = "mirror://sourceforge/zynaddsubfx/zynaddsubfx-${version}.tar.bz2";
--    sha256 = "16llaa2wg2gbgjhwp3632b2vx9jvanj4csv7d41k233ms6d1sjq1";
-+    sha256 = "1qijvlbv41lnqaqbp6gh1i42xzf1syviyxz8wr39xbz55cw7y0d8";
-   };
- 
--  buildInputs = [ alsaLib libjack2 fftw fltk13 libjpeg minixml zlib liblo ];
-+  buildInputs = [ alsaLib cairo libjack2 fftw fltk13 lash libjpeg libXpm minixml ntk zlib liblo ];
-   nativeBuildInputs = [ cmake pkgconfig ];
- 
-   hardeningDisable = [ "format" ];
+   meta = with stdenv.lib; {
