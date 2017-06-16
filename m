@@ -1,30 +1,17 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "ciil" <ciil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: command-not-found database may provide useless suggestions
-Date: Fri, 16 Jun 2017 19:02:55 +0000
-Message-ID: <26661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltris: init at 1.0.19
+Date: Fri, 16 Jun 2017 19:44:00 +0000
+Message-ID: <26652.c309117576@nixpkgs.nixlore.dev>
+In-Reply-To: <26652@nixpkgs.nixlore.dev>
+References: <26652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26661
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26652#issuecomment-309117576
+X-GitHub-Login: ciil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-command-not-found suggests mariadb for rcmysql, which is indeed included in mariadb, but is a broken link (to /etc/init.d/mariadb iirc) and as such unhelpful.
+Thanks for the link. I didn't even think to check the actual source for some unreleased code addressing the problem. Luckily, there's a subversion repository, so patch extraction was easy and with the patch applied it now builds locally with current gcc well enough.
 
-This is clearly a bug in the mariadb package, but should it perhaps also be considered a bug in the command-not-found database builder?
-
-### Steps to reproduce
-
-Enable command-not-found and type rcmysql in the shell. Install mariadb as it suggests and type rcmysql again.
-
-
-## Technical details
-- System: 17.03.1313.d10fe64124 (Gorilla)
-- Nix version: nix-env (Nix) 1.11.10
-- Nixpkgs version: "17.03.1313.d10fe64124"
-- Sandboxing enabled:  true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26661
+I think the patch name and content (including the simple ChangeLog at the beginning) should suffice as a comment for why it's there?
