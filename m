@@ -1,15 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "remche" <remche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
-Date: Fri, 16 Jun 2017 13:49:20 +0000
-Message-ID: <26622.c309030886@nixpkgs.nixlore.dev>
-In-Reply-To: <26622@nixpkgs.nixlore.dev>
-References: <26622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Yade: init at 2017.01a
+Date: Fri, 16 Jun 2017 13:57:03 +0000
+Message-ID: <26651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#issuecomment-309030886
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26651
+X-GitHub-Login: remche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor good point, I had missed that. I'll update the PR.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26651
+base-commit: d33c4b2b4ab2f664ba9710cabcd1178cd3cac882
