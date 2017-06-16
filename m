@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] musescore: 2.0.3 -> 2.1.0
-Date: Fri, 16 Jun 2017 21:47:12 +0000
-Message-ID: <26663.c309141850@nixpkgs.nixlore.dev>
-In-Reply-To: <26663@nixpkgs.nixlore.dev>
-References: <26663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mysql module: add option to bind to an address
+Date: Fri, 16 Jun 2017 21:50:05 +0000
+Message-ID: <26598.c309142362@nixpkgs.nixlore.dev>
+In-Reply-To: <26598@nixpkgs.nixlore.dev>
+References: <26598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26663#issuecomment-309141850
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26598#issuecomment-309142362
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vandenoever, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wkennington, @ttuegel and @codyopel to be potential reviewers.
+@moretea what do you have in mind? A dedicated test just for this might be considered excessive. Perhaps the existing test could be modified to use the bind option to ensure that code path is excercised.
