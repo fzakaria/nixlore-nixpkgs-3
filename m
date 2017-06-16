@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilv: 0.24.0 -> 0.24.2
-Date: Fri, 16 Jun 2017 13:43:11 +0000
-Message-ID: <26647.merged.1497620591@nixpkgs.nixlore.dev>
-In-Reply-To: <26647@nixpkgs.nixlore.dev>
-References: <26647@nixpkgs.nixlore.dev>
+Subject: ipmiview: KVM console doesn't work
+Date: Fri, 16 Jun 2017 13:46:05 +0000
+Message-ID: <26650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26647
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26650
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 100cd2af5aadfb457037a989a0ac5c4437b66ea5.
+Relevant discussion: https://github.com/NixOS/nixpkgs/pull/26337
+
+I never managed to fix it, but the idea was to set LD_LIBRARY_PATH to $out (or other paths if that's insufficient)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26650
