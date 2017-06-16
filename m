@@ -1,97 +1,24 @@
-From: "Charles Strahan" <charles@cstrahan.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flash: 26.0.0.126 -> 26.0.0.131
-Date: Fri, 16 Jun 2017 18:26:41 +0000
-Message-ID: <26659.patch.512b48258f64@nixpkgs.nixlore.dev>
-In-Reply-To: <26659@nixpkgs.nixlore.dev>
-References: <26659@nixpkgs.nixlore.dev>
+Subject: Clarifying default file standards along with the CLI tools?
+Date: Fri, 16 Jun 2017 18:32:06 +0000
+Message-ID: <26660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26659/commits/512b48258f64d020227b8dd50435c8b974b13371
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26660
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous releases were 404ing.
----
- .../networking/browsers/chromium/plugins.nix           |  4 ++--
- .../browsers/mozilla-plugins/flashplayer/default.nix   | 10 +++++-----
- .../mozilla-plugins/flashplayer/standalone.nix         |  6 +++---
- 3 files changed, 10 insertions(+), 10 deletions(-)
+The Nix ecosystem utilizes a number of default files, most prominently `default.nix`, but also `shell.nix` and `release.nix`. The standards and guidelines regarding the uses and specifications for these files are on occasion unclear, and in some cases clearly overloaded; having used NixOS for a year now, I feel that this ambiguity about how Nix expressions are used (or can be used) in certain contexts is one of the most confusing aspects of learning how to use Nix.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
-index 01f4b03e4ca3..4e2a2f84b968 100644
---- a/pkgs/applications/networking/browsers/chromium/plugins.nix
-+++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
-@@ -94,12 +94,12 @@ let
- 
-   flash = stdenv.mkDerivation rec {
-     name = "flashplayer-ppapi-${version}";
--    version = "26.0.0.126";
-+    version = "26.0.0.131";
- 
-     src = fetchzip {
-       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/"
-           + "${version}/flash_player_ppapi_linux.x86_64.tar.gz";
--      sha256 =  "17ivhkdkbnzxr10ln1ix30k1hmaak5p9zzcchdyrjxdpzfk5qq7s";
-+      sha256 = "1cw5pmzfyaaxxd3kf90nz8zn5r06qmkh8l793j3db4n0ffxg5c1s";
-       stripRoot = false;
-     };
- 
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-index 5936c86c1ccc..e7893d22717c 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
-@@ -73,7 +73,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "flashplayer-${version}";
--  version = "26.0.0.126";
-+  version = "26.0.0.131";
- 
-   src = fetchurl {
-     url =
-@@ -84,14 +84,14 @@ stdenv.mkDerivation rec {
-     sha256 =
-       if debug then
-         if arch == "x86_64" then
--          "0i5rr8bymbdzwqpns854i2r9390av89v1ikh8msincczq5vpj012"
-+          "0yqrw2gl9i0z33kcv5dpp3x3jyq9ksqfaqjgkk7xcy127ahric8s"
-         else
--          "1mzq3wvq6rxqfdlapd0b1ymw7389414jxwhkd6wk3677qdhr1y42"
-+          "0cmjqm5asqqcqavpkldm6wgjb49m9n018rixi7cj9zcwhfakm7zr"
-       else
-         if arch == "x86_64" then
--          "0684kizzfwfzaj0i54cdlkx3fqb3kyhb9jw88n031bjrzv7ddiz7"
-+          "0agz4k5319m5bd0nqzkzvy8r28nr6c5j9b0jr6a8yh9s844aga8w"
-         else
--          "1pn15wnldabacmahlqdsl8nd60982j77bghjlf2cdc7drysby3ns";
-+          "0jzvhyi1qgfjp9l85ffgcxqa87ymi899q2j68b9hfsn9hlw1sc5f";
-   };
- 
-   nativeBuildInputs = [ unzip ];
-diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-index e29af0eaf4e1..b290caaee3ed 100644
---- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-+++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/standalone.nix
-@@ -55,7 +55,7 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "flashplayer-standalone-${version}";
--  version = "26.0.0.126";
-+  version = "26.0.0.131";
- 
-   src = fetchurl {
-     url =
-@@ -65,9 +65,9 @@ stdenv.mkDerivation rec {
-         "https://fpdownload.macromedia.com/pub/flashplayer/updaters/26/flash_player_sa_linux.x86_64.tar.gz";
-     sha256 =
-       if debug then
--        "17s55b1ncjj0hnldjmxm133z0i4jf49wbh4sn1cfwrw6xrhgbkiw"
-+        "000a019x15yk6qkx8yg7l496lc5knvw0kqgzial491d73zw8qjhn"
-       else
--        "02j98ji2jw2sxrs9hhlkkdrhpf2c4hc336cfvqzdf1iajza5was8";
-+        "0rmsfi70hvp5vvdvcr8w7knz8bzf70r3ysnsgz3yv3b9p5dvsbjk";
-   };
- 
-   nativeBuildInputs = [ unzip ];
+Since I understand a revamp of the CLI is underway, it seems this would be a good time to streamline these standards, and clarify them in the documentation.
+
+As an example of what I mean,  while `shell.nix` would clearly be the default for `nix shell`, and I understand `release.nix` is to used with `nix ops` (and `nix env -i` ?), it seems `default.nix` has [a variety of uses](https://stackoverflow.com/questions/44088192/when-and-how-should-default-nix-shell-nix-and-release-nix-be-used). In particular, it is sometimes usable for `nix build`, and sometimes not.
+
+Would it make sense to also have `nix build` look for a `build.nix`, and fallback on `default.nix` otherwise? I imagine following this sort of naming convention would not make sense in many cases, since I imagine for example `release.nix` works for both `nix env` and `nix ops`. This suggests the correct solution is a sort of search tree of default files for which these files look, with `default.nix` being the root node.
+
+Of course, one will then possibly be concerned that a typical repo would end up cluttered with `.nix` files; an alternative would be a Nix expression library designed to help packagers a single `default.nix` file behave differently for these different tools.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26660
