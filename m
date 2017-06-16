@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk3: install gtk-launch
-Date: Fri, 16 Jun 2017 22:53:30 +0000
-Message-ID: <26621.merged.1497653610@nixpkgs.nixlore.dev>
-In-Reply-To: <26621@nixpkgs.nixlore.dev>
-References: <26621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Ardour: 5.8 -> 5.10
+Date: Fri, 16 Jun 2017 23:02:44 +0000
+Message-ID: <26646.merged.1497654164@nixpkgs.nixlore.dev>
+In-Reply-To: <26646@nixpkgs.nixlore.dev>
+References: <26646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26646
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c396360b7b4dfdcfeaf5e8d6861d995ed98430f5.
+Merged into master as ada9e9435570ca8a853ab7198c816bfa604f5646.
