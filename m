@@ -1,31 +1,33 @@
 From: "shak-mar" <shakmar@openmailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python/wrap.sh: Fix reference to magicalSedExpression
-Date: Fri, 16 Jun 2017 07:54:32 +0000
-Message-ID: <26616.patch.42759ca10f06@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Explain substituteInPlace
+Date: Fri, 16 Jun 2017 07:54:33 +0000
+Message-ID: <26616.patch.b9a3a3b6a25b@nixpkgs.nixlore.dev>
 In-Reply-To: <26616@nixpkgs.nixlore.dev>
 References: <26616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26616/commits/42759ca10f067c13f5f2ae362c3609640c62d9a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26616/commits/b9a3a3b6a25b998893a1d861849890792b9e664b
 X-GitHub-Login: photm5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Actually, the 'print…' substitutions wouldn't be necessary, but since
+the output confused me while packaging, I thought I'd protect others
+from wasting their precious time on the same matter.
 ---
- pkgs/development/interpreters/python/wrap.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/instant-messengers/pybitmessage/default.nix       | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-index 1c74e612b559..71d31e273382 100644
---- a/pkgs/development/interpreters/python/wrap.sh
-+++ b/pkgs/development/interpreters/python/wrap.sh
-@@ -30,7 +30,7 @@ patchPythonScript() {
+diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+index f3ab07b97296..582ff687d59b 100644
+--- a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
++++ b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+@@ -15,6 +15,7 @@ pythonPackages.buildPythonApplication rec {
+   propagatedBuildInputs = with pythonPackages; [ msgpack pyqt4 ] ++ [ openssl ];
  
-     # The magicalSedExpression will invoke a "$(basename "$f")", so
-     # if you change $f to something else, be sure to also change it
--    # in pkgs/top-level/python-packages.nix!
-+    # in wrap-python.nix!
-     # It also uses $program_PYTHONPATH.
-     sed -i "$f" -re '@magicalSedExpression@'
- }
+   preConfigure = ''
++    # Remove interaction and misleading output
+     substituteInPlace setup.py \
+       --replace "nothing = raw_input()" pass \
+       --replace 'print "It looks like building the package failed.\n" \' pass \
