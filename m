@@ -1,37 +1,67 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qtcreator: 4.2.1 -> 4.3.0
-Date: Fri, 16 Jun 2017 11:56:30 +0000
-Message-ID: <26627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qtcreator: 4.2.1 -> 4.3.0
+Date: Fri, 16 Jun 2017 11:56:31 +0000
+Message-ID: <26627.patch.936ed568885d@nixpkgs.nixlore.dev>
+In-Reply-To: <26627@nixpkgs.nixlore.dev>
+References: <26627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26627/commits/936ed568885d20f8b4c9bc66d053c0a4edb40055
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Update qtcreator to version 4.3.0.
 
-Update `qtcreator` to version 4.3.0.
-
-Remove explicit creation and installation of a desktop file, since one is already provided in the distribution package.
-
-[Announcement](http://blog.qt.io/blog/2017/05/24/qt-creator-4-3-0-released/)
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Remove explicit creation and installation of a desktop file, since one
+is already provided in the distribution package.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/26627
-base-commit: 72ff321f9ca92c9ad54d006ee78751e2a3739535
+ pkgs/development/qtcreator/default.nix | 20 ++++----------------
+ 1 file changed, 4 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
+index f66070be6944..49eae5aeaf1a 100644
+--- a/pkgs/development/qtcreator/default.nix
++++ b/pkgs/development/qtcreator/default.nix
+@@ -6,8 +6,8 @@
+ with stdenv.lib;
+ 
+ let
+-  baseVersion = "4.2";
+-  revision = "1";
++  baseVersion = "4.3";
++  revision = "0";
+ in
+ 
+ stdenv.mkDerivation rec {
+@@ -15,8 +15,8 @@ stdenv.mkDerivation rec {
+   version = "${baseVersion}.${revision}";
+ 
+   src = fetchurl {
+-    url = "http://download.qt-project.org/official_releases/qtcreator/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.gz";
+-    sha256 = "0f2slaf579q2anflf524lbhmpwrwy3hzjfxzs10n44r7s7yc4dr5";
++    url = "http://download.qt-project.org/official_releases/qtcreator/${baseVersion}/${version}/qt-creator-opensource-src-${version}.tar.xz";
++    sha256 = "1n3ihky72p6q69n6c8s5hacq8rxdqmmr6msg89w5amwd17sam7p9";
+   };
+ 
+   buildInputs = [ qtbase qtscript qtquickcontrols qtdeclarative ];
+@@ -36,18 +36,6 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    # Install desktop file
+-    mkdir -p "$out/share/applications"
+-    cat > "$out/share/applications/qtcreator.desktop" << __EOF__
+-    [Desktop Entry]
+-    Exec=$out/bin/qtcreator
+-    Name=Qt Creator
+-    GenericName=Cross-platform IDE for Qt
+-    Icon=QtProject-qtcreator.png
+-    Terminal=false
+-    Type=Application
+-    Categories=Qt;Development;IDE;
+-    __EOF__
+     wrapQtProgram $out/bin/qtcreator
+   '';
+ 
