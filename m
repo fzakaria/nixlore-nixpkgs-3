@@ -1,15 +1,34 @@
-From: "thufschmitt" <thufschmitt@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.utop: allow utop to locate topfile
-Date: Fri, 16 Jun 2017 12:30:10 +0000
-Message-ID: <26599.c309014121@nixpkgs.nixlore.dev>
-In-Reply-To: <26599@nixpkgs.nixlore.dev>
-References: <26599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotlin: 1.1.2 -> 1.1.2-5
+Date: Fri, 16 Jun 2017 12:32:35 +0000
+Message-ID: <26645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26599#issuecomment-309014121
-X-GitHub-Login: thufschmitt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26645
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just see this now, but I don't really see the point, as afaik `utop` directly uses `ocamlfind` without relying on `topfind`, and this already works with nix
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26645
+base-commit: 9f399c40e92c452d6133c04c46c0a41196db1f4a
