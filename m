@@ -1,84 +1,59 @@
-From: "Frederik Rietdijk" <fridh@fridh.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aspellWithDicts: create derivation with aspell and selected dictionaries
-Date: Fri, 16 Jun 2017 11:42:19 +0000
-Message-ID: <26622.patch.8992250a983a@nixpkgs.nixlore.dev>
-In-Reply-To: <26622@nixpkgs.nixlore.dev>
-References: <26622@nixpkgs.nixlore.dev>
+Subject: all distrho plugins segfault Ardour and jalv
+Date: Fri, 16 Jun 2017 11:44:46 +0000
+Message-ID: <26623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622/commits/8992250a983a33af4eba6330e604c71ba20515d1
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26623
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, `aspell` checks the active profiles for dictionaries. While
-this may be convenient, it does not work with `nix-shell` and it doesn't
-allow any isolation.
+## Issue description
+I get the following output as soon as I insert a distrho-ports plugin in ardour:
 
-This commit adds the possibility to use composition by creating a
-derivation with `buildEnv` that contains `aspell` and selected
-dictionaries.
+```
+Skip explicit buffer seconds, preset in use
+UI::flush_pending timed out after 10s.
+The program 'ardour-5.6.08353095' received an X Window System error.
+This probably reflects a bug in the program.
+The error was 'BadShmSeg (invalid shared segment parameter)'.
+  (Details: serial 48 error_code 128 request_code 130 minor_code 2)
+  (Note to programmers: normally, X errors are reported asynchronously;
+   that is, you will receive the error a while after causing it.
+   To debug your program, run it with the --sync command line
+   option to change this behavior. You can then get a meaningful
+   backtrace from your debugger if you break on the gdk_x_error() function.)
+[1]    28770 segmentation fault  ardour5 --sync /tmp/ArdourTest/ArdourTest.ardour
+```
 
-Nix example:
+`jalv.gtk --sync urn:juced:DrumSynth` gives me:
 
-my_aspell = aspellWithDicts(ps: with ps; [ en nl ])
+```
+The program 'jalv.gtk' received an X Window System error.
+This probably reflects a bug in the program.
+The error was 'BadShmSeg (invalid shared segment parameter)'.
+  (Details: serial 53 error_code 128 request_code 130 minor_code 2)
+  (Note to programmers: normally, X errors are reported asynchronously;
+   that is, you will receive the error a while after causing it.
+   To debug your program, run it with the --sync command line
+   option to change this behavior. You can then get a meaningful
+   backtrace from your debugger if you break on the gdk_x_error() function.)
+```
 
-`nix-shell` example:
+I also tried with the latest git of distrho; same issue.
+I don't know if this is a NixOS issue, or an upstream issue, see:
+https://github.com/DISTRHO/DISTRHO-Ports/issues/17
 
-nix-shell -p 'aspellWithDicts(ps: with ps; [ en nl ])'
+## Technical details
+
+Below is my current info, but this was also an issue with earlier versions of NixOS.
+
+* System: 17.03.git.62a2890 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.8
+* Nixpkgs version: "17.03.1264.9ed5dbafe3"
+* Sandboxing enabled: build-use-sandbox = true
+
 ---
- .../libraries/aspell/aspell-with-dicts.nix    | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/aspell/aspell-with-dicts.nix
-
-diff --git a/pkgs/development/libraries/aspell/aspell-with-dicts.nix b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-new file mode 100644
-index 000000000000..ccd89ea2f7b0
---- /dev/null
-+++ b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-@@ -0,0 +1,30 @@
-+# Create a derivation that contains aspell and selected dictionaries.
-+# Composition is done using `pkgs.buildEnv`.
-+
-+{ aspell
-+, buildEnv
-+, makeWrapper
-+, aspellDicts
-+}:
-+
-+f:
-+
-+let
-+  dicts = f aspellDicts;
-+in buildEnv {
-+  name = "aspell-env";
-+  paths = [ aspell ] ++ dicts;
-+  buildInputs = [ makeWrapper ];
-+  postBuild = ''
-+    # Remove the symbolic link to /bin and construct wrappers
-+    rm $out/bin
-+    mkdir -p $out/bin
-+    pushd "${aspell}/bin"
-+    for prg in *; do
-+      if [ -f "$prg" ]; then
-+        makeWrapper "${aspell}/bin/$prg" "$out/bin/$prg" --set ASPELL_CONF "data-dir $out/lib/aspell"
-+      fi
-+    done
-+    popd
-+  '';
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d929c23dd8cd..d54f994a504b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7280,6 +7280,8 @@ with pkgs;
- 
-   aspellDicts = recurseIntoAttrs (callPackages ../development/libraries/aspell/dictionaries.nix {});
- 
-+  aspellWithDicts = callPackage ../development/libraries/aspell/aspell-with-dicts.nix { };
-+
-   attica = callPackage ../development/libraries/attica { };
- 
-   attr = callPackage ../development/libraries/attr { };
+GitHub: https://github.com/NixOS/nixpkgs/issues/26623
