@@ -1,33 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/24] rewritefs: Don't attempt to set special bits
-Date: Fri, 16 Jun 2017 11:56:46 +0000
-Message-ID: <26628.patch.7270b9b425af@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/24] unnethack: override GAMEPERM to not include special bits
+Date: Fri, 16 Jun 2017 11:56:47 +0000
+Message-ID: <26628.patch.b20b2af59fea@nixpkgs.nixlore.dev>
 In-Reply-To: <26628@nixpkgs.nixlore.dev>
 References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/7270b9b425af84a287ed25ae6b976e3dd48696f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/b20b2af59fead38ef5d7839580de95106663cbbc
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/rewritefs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/games/unnethack/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/rewritefs/default.nix b/pkgs/os-specific/linux/rewritefs/default.nix
-index 362f3edbc92a..ac796c1fe589 100644
---- a/pkgs/os-specific/linux/rewritefs/default.nix
-+++ b/pkgs/os-specific/linux/rewritefs/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
-  
-   buildInputs = [ pkgconfig fuse pcre ];
+diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
+index ae32de2e7716..ea0186323c02 100644
+--- a/pkgs/games/unnethack/default.nix
++++ b/pkgs/games/unnethack/default.nix
+@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
+                      "--with-gamesdir=/tmp/unnethack"
+                    ];
  
-+  prePatch = ''
-+    substituteInPlace Makefile --replace 6755 0755
-+  '';
++  makeFlags = [ "GAMEPERM=744" ];
 +
-   preConfigure = "substituteInPlace Makefile --replace /usr/local $out";
- 
-   meta = with stdenv.lib; {
+   postInstall = ''
+     cp -r /tmp/unnethack $out/share/unnethack/profile
+     mv $out/bin/unnethack $out/bin/.wrapped_unnethack
