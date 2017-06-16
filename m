@@ -1,25 +1,34 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.0.a51 -> 2.1.0
-Date: Fri, 16 Jun 2017 12:26:09 +0000
-Message-ID: <26633.rc122429558@nixpkgs.nixlore.dev>
-In-Reply-To: <26633.rc122428424@nixpkgs.nixlore.dev>
-References: <26633@nixpkgs.nixlore.dev> <26633.rc122428424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gradle: 3.5 -> 4.0
+Date: Fri, 16 Jun 2017 12:29:36 +0000
+Message-ID: <26644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26633#discussion_r122429558
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26644
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-> @@ -194,8 +196,8 @@ let
->          # export parts of the build environment
->          for script in "$out"/bin/*; do
->            wrapProgram "$script" \
-> -            --set FAUSTLIB "${faust}/lib/faust" \
-> -            --set FAUST_LIB_PATH "${faust}/lib/faust" \
-> +            --set FAUSTLIB "${faust}/share/faust" \
+###### Motivation for this change
+Update
 
-idk: it stopped working after the update, and when I looked, the needed files where in this path...
-Should I file that as a bug upstream?
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26644
+base-commit: 9f399c40e92c452d6133c04c46c0a41196db1f4a
