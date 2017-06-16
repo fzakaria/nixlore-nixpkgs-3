@@ -1,33 +1,15 @@
-From: "shak-mar" <shakmar@openmailbox.org>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Explain substituteInPlace
-Date: Fri, 16 Jun 2017 07:54:33 +0000
-Message-ID: <26616.patch.b9a3a3b6a25b@nixpkgs.nixlore.dev>
-In-Reply-To: <26616@nixpkgs.nixlore.dev>
-References: <26616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dns-root-data: init at 2017-06-16
+Date: Fri, 16 Jun 2017 07:57:58 +0000
+Message-ID: <26613.c308960251@nixpkgs.nixlore.dev>
+In-Reply-To: <26613@nixpkgs.nixlore.dev>
+References: <26613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26616/commits/b9a3a3b6a25b998893a1d861849890792b9e664b
-X-GitHub-Login: photm5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26613#issuecomment-308960251
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, the 'print…' substitutions wouldn't be necessary, but since
-the output confused me while packaging, I thought I'd protect others
-from wasting their precious time on the same matter.
----
- .../networking/instant-messengers/pybitmessage/default.nix       | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
-index f3ab07b97296..582ff687d59b 100644
---- a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
-@@ -15,6 +15,7 @@ pythonPackages.buildPythonApplication rec {
-   propagatedBuildInputs = with pythonPackages; [ msgpack pyqt4 ] ++ [ openssl ];
- 
-   preConfigure = ''
-+    # Remove interaction and misleading output
-     substituteInPlace setup.py \
-       --replace "nothing = raw_input()" pass \
-       --replace 'print "It looks like building the package failed.\n" \' pass \
+:+1: on the new KSK but `unbound-anchor` only puts the current key into `root.keys` because the new one will be published via DNS on July 11, 2017. I didn't want to commit an unreproducible `root.keys`.
