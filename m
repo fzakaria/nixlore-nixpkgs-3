@@ -1,34 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zynaddsubfx: 2.5.4 -> 3.0.1
-Date: Fri, 16 Jun 2017 11:56:44 +0000
-Message-ID: <26629@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/24] xsokoban: Don't set special bits on install
+Date: Fri, 16 Jun 2017 11:56:45 +0000
+Message-ID: <26628.patch.479d9f9cd321@nixpkgs.nixlore.dev>
+In-Reply-To: <26628@nixpkgs.nixlore.dev>
+References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26629
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/479d9f9cd321910d49f2803f200042dde1c1a8ab
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/games/xsokoban/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26629
-base-commit: 72ff321f9ca92c9ad54d006ee78751e2a3739535
+diff --git a/pkgs/games/xsokoban/default.nix b/pkgs/games/xsokoban/default.nix
+index 47d05b7e3f6a..2ec47d5d8b2b 100644
+--- a/pkgs/games/xsokoban/default.nix
++++ b/pkgs/games/xsokoban/default.nix
+@@ -15,6 +15,10 @@ stdenv.mkDerivation rec {
+ 
+   hardeningDisable = [ "format" ];
+ 
++  prePatch = ''
++    substituteInPlace Makefile.in --replace 4755 0755
++  '';
++
+   preConfigure = ''
+     sed -e 's/getline/my_getline/' -i score.c
+ 
