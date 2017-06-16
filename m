@@ -1,31 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] cron: don't set special permissions
-Date: Fri, 16 Jun 2017 11:56:38 +0000
-Message-ID: <26628.patch.3d5409ac970d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] logcheck: Don't set special permissions
+Date: Fri, 16 Jun 2017 11:56:39 +0000
+Message-ID: <26628.patch.714cd37b2150@nixpkgs.nixlore.dev>
 In-Reply-To: <26628@nixpkgs.nixlore.dev>
 References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/3d5409ac970d624e5c75708e0176ca2e8b3b59b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/714cd37b2150407960305d789d759d5191750b51
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/cron/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/system/logcheck/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/tools/system/cron/default.nix b/pkgs/tools/system/cron/default.nix
-index 910bee727bb9..13e55405d70c 100644
---- a/pkgs/tools/system/cron/default.nix
-+++ b/pkgs/tools/system/cron/default.nix
-@@ -12,7 +12,7 @@ stdenv.mkDerivation {
-   hardeningEnable = [ "pie" ];
+diff --git a/pkgs/tools/system/logcheck/default.nix b/pkgs/tools/system/logcheck/default.nix
+index 40cee73dcd29..d551738b1f3a 100644
+--- a/pkgs/tools/system/logcheck/default.nix
++++ b/pkgs/tools/system/logcheck/default.nix
+@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1x4skb5nmv2xj8cygj8pq1rd1ws4m2fsibw54yslgdyjri4r2yq7";
+   };
  
-   preBuild = ''
--    substituteInPlace Makefile --replace ' -o root' ' ' --replace 111 755
-+    substituteInPlace Makefile --replace ' -o root' ' ' --replace 111 755 --replace 4755 0755
-     makeFlags="DESTROOT=$out CC=cc"
- 
-     # We want to ignore the $glibc/include/paths.h definition of
++  prePatch = ''
++    substituteInPlace Makefile --replace 2750 0750
++  '';
++
+   preConfigure = ''
+     substituteInPlace src/logtail --replace "/usr/bin/perl" "${perl}/bin/perl"
+     substituteInPlace src/logtail2 --replace "/usr/bin/perl" "${perl}/bin/perl"
