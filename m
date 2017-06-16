@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql: adding option to create databases and users
-Date: Sat, 20 May 2017 22:49:53 +0000
-Message-ID: <6963.c302903607@nixpkgs.nixlore.dev>
-In-Reply-To: <6963@nixpkgs.nixlore.dev>
-References: <6963@nixpkgs.nixlore.dev>
+Subject: Re: StrategoXT installation fails on Mac OS X 10.10.x
+Date: Fri, 16 Jun 2017 14:03:42 +0000
+Message-ID: <7018.c309034413@nixpkgs.nixlore.dev>
+In-Reply-To: <7018@nixpkgs.nixlore.dev>
+References: <7018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/6963#issuecomment-302903607
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/7018#issuecomment-309034413
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The difference between the current `initialDatabases` and what's proposed here is that `initialDatabases` is only run at the very first start after mysql got installed, and can't be used to add more databases later.
+As the Stratego/XT was removed a long time ago is this issue still relevant?
