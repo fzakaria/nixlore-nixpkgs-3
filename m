@@ -1,27 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
-Date: Fri, 16 Jun 2017 11:58:52 +0000
-Message-ID: <26622.rc122425668@nixpkgs.nixlore.dev>
-In-Reply-To: <26622.patch.8992250a983a@nixpkgs.nixlore.dev>
-References: <26622@nixpkgs.nixlore.dev> <26622.patch.8992250a983a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faustCompressors: 1.1.1 -> 1.2
+Date: Fri, 16 Jun 2017 12:00:25 +0000
+Message-ID: <26631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#discussion_r122425668
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26631
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aspell/aspell-with-dicts.nix b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +in buildEnv {
-> +  name = "aspell-env";
-> +  paths = dicts ++ [ aspell ];
-> +  buildInputs = [ makeWrapper ];
-> +  postBuild = ''
-> +#     wrapProgram $out/bin/aspell --set ASPELL_CONF "data-dir $out/lib/aspell"
-> +    # We cannot simply use wrapProgram because we're not allowed to modify items in $out/bin
-> +    unlink $out/bin
+###### Motivation for this change
 
-Why unlink rather than the more conventional rm?
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26631
+base-commit: 72ff321f9ca92c9ad54d006ee78751e2a3739535
