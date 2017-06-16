@@ -1,19 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 17.03's nixStable can't be used to build 17.03
-Date: Fri, 16 Jun 2017 08:02:00 +0000
-Message-ID: <26600.c308961089@nixpkgs.nixlore.dev>
-In-Reply-To: <26600@nixpkgs.nixlore.dev>
-References: <26600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gerbil: 0.10 -> 0.11
+Date: Fri, 16 Jun 2017 08:07:15 +0000
+Message-ID: <26592.merged.1497600435@nixpkgs.nixlore.dev>
+In-Reply-To: <26592@nixpkgs.nixlore.dev>
+References: <26592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26600#issuecomment-308961089
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26592
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the [security advisory](https://groups.google.com/forum/m/#!topic/nix-security-announce/oXnpAOSK4ws): 
-
->On macOS, the restriction is implemented using the existing sandbox
->mechanism, which now uses a minimal "allow all except the creation of
->setuid/setgid binaries" profile when regular sandboxing is disabled.
+Merged into master as 2f45c376461ec1153ebab48d87b074a82e143497.
