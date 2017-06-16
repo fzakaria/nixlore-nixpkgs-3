@@ -1,34 +1,31 @@
-From: "guillaumekoenig" <guillaumekoenig@users.noreply.github.com>
+From: "Guillaume Koenig" <guillaume.koenig@schibsted.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk3: install gtk-launch
-Date: Fri, 16 Jun 2017 11:36:14 +0000
-Message-ID: <26621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk3: install gtk-launch
+Date: Fri, 16 Jun 2017 11:36:15 +0000
+Message-ID: <26621.patch.60183a117750@nixpkgs.nixlore.dev>
+In-Reply-To: <26621@nixpkgs.nixlore.dev>
+References: <26621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26621/commits/60183a11775014f7487fe8c9715b0333824bb22a
 X-GitHub-Login: guillaumekoenig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I find gtk-launch useful in various places to open files. It's better than xdg-open in my opinion in particular because it handles multiple files, and xdg-open doesn't.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/gtk+/3.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26621
-base-commit: 72ff321f9ca92c9ad54d006ee78751e2a3739535
+diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
+index 8fbe2ba8dc99..917371678e9d 100644
+--- a/pkgs/development/libraries/gtk+/3.x.nix
++++ b/pkgs/development/libraries/gtk+/3.x.nix
+@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
+       --replace '-L${gmp.dev}/lib' '-L${gmp.out}/lib'
+     # The updater is needed for nixos env and it's tiny.
+     moveToOutput bin/gtk-update-icon-cache "$out"
++    # Launcher
++    moveToOutput bin/gtk-launch "$out"
+   '';
+ 
+   meta = with stdenv.lib; {
