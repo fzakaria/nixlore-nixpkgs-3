@@ -1,30 +1,30 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] sudo: add remark to patch
-Date: Fri, 16 Jun 2017 11:56:55 +0000
-Message-ID: <26628.patch.9e2f08cdc265@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] super: add remark to patch
+Date: Fri, 16 Jun 2017 11:56:56 +0000
+Message-ID: <26628.patch.cca6eb62c001@nixpkgs.nixlore.dev>
 In-Reply-To: <26628@nixpkgs.nixlore.dev>
 References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/9e2f08cdc265b0752f846228712ff891d0abed28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/cca6eb62c001f2fb5a06993979e717d04e0dcd7b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sudo/default.nix | 1 +
+ pkgs/tools/security/super/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index d6d979c9914d..840d24f6e67d 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/security/super/default.nix b/pkgs/tools/security/super/default.nix
+index 01e5dd4b20bc..866e1f41028b 100644
+--- a/pkgs/tools/security/super/default.nix
++++ b/pkgs/tools/security/super/default.nix
+@@ -10,6 +10,7 @@ stdenv.mkDerivation rec {
    };
  
    prePatch = ''
 +    # do not set sticky bit in nix store
-     substituteInPlace src/Makefile.in --replace 04755 0755
-   '';
- 
+     substituteInPlace Makefile.in \
+       --replace "-o root" "" \
+       --replace 04755 755
