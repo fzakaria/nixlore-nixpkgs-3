@@ -1,36 +1,34 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serd: 0.24.0 -> 0.26.0
-Date: Fri, 16 Jun 2017 13:03:19 +0000
-Message-ID: <26648.patch.53b6f15d3463@nixpkgs.nixlore.dev>
-In-Reply-To: <26648@nixpkgs.nixlore.dev>
-References: <26648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clipster: 2017-02-27 -> 1.0.1
+Date: Fri, 16 Jun 2017 13:06:23 +0000
+Message-ID: <26649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26648/commits/53b6f15d34630f005c4faeb53a5842b691235504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26649
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/serd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/serd/default.nix b/pkgs/development/libraries/serd/default.nix
-index d68503298fc0..0023427f1bab 100644
---- a/pkgs/development/libraries/serd/default.nix
-+++ b/pkgs/development/libraries/serd/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "serd-${version}";
--  version = "0.24.0";
-+  version = "0.26.0";
- 
-   src = fetchurl {
-     url = "http://download.drobilla.net/${name}.tar.bz2";
--    sha256 = "0v3a9xss5ailrnb3flfjyl6l9pmp51dc02p0lr6phvwsipg8mywc";
-+    sha256 = "164j43am4hka2vbzw4n52zy7rafgp6kmkgbcbvap368az644mr73";
-   };
- 
-   buildInputs = [ pcre pkgconfig python ];
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26649
+base-commit: ee2dbd6a546002a6b4a2767c19af2b2d0aa21bc0
