@@ -1,17 +1,27 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] piwik & piwik service: init at 3.0.4
-Date: Fri, 16 Jun 2017 20:51:52 +0000
-Message-ID: <26073.c309131271@nixpkgs.nixlore.dev>
-In-Reply-To: <26073@nixpkgs.nixlore.dev>
-References: <26073@nixpkgs.nixlore.dev>
+Date: Fri, 16 Jun 2017 20:57:49 +0000
+Message-ID: <26073.rc122532193@nixpkgs.nixlore.dev>
+In-Reply-To: <26073.rc122309895@nixpkgs.nixlore.dev>
+References: <26073@nixpkgs.nixlore.dev> <26073.rc122309895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26073#issuecomment-309131271
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26073#discussion_r122532193
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Added some nitpicks for you to consider. None of them blockers.
+> diff --git a/pkgs/servers/web-apps/piwik/default.nix b/pkgs/servers/web-apps/piwik/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +      --replace "\$absolutePath = PIWIK_USER_PATH" "\$absolutePath = PIWIK_DOCUMENT_ROOT"
+> +    cp ${./bootstrap.php} bootstrap.php
+> +  '';
+> +
+> +  # TODO: Move more unnecessary files from share/, especially using PIWIK_INCLUDE_PATH.
+> +  #       See https://forum.piwik.org/t/bootstrap-php/5926/10 and
+> +  #       https://github.com/piwik/piwik/issues/11654#issuecomment-297730843
+> +  installPhase = ''
 
-I can feel the packaging quality is increasing…✨ 😄
+Pretty much. At some point I think it's possible hooks may become implicit, making this a bit more natural.
