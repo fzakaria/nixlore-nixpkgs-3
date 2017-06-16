@@ -1,27 +1,30 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Theano cleanup
-Date: Fri, 16 Jun 2017 18:52:45 +0000
-Message-ID: <26580.rc122509999@nixpkgs.nixlore.dev>
-In-Reply-To: <26580.rc122253987@nixpkgs.nixlore.dev>
-References: <26580@nixpkgs.nixlore.dev> <26580.rc122253987@nixpkgs.nixlore.dev>
+Subject: command-not-found database may provide useless suggestions
+Date: Fri, 16 Jun 2017 19:02:55 +0000
+Message-ID: <26661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#discussion_r122509999
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26661
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/Theano/compiler.patch b/pkgs/development/python-modules/Theano/compiler.patch
-> @@ -0,0 +1,16 @@
-> [...]
-> + 
-> +-param = "g++"
-> ++param = "@g++@"
-> + 
-> + # Test whether or not g++ is present: disable C code if it is not.
-> + try:
-> +-    rc = call_subprocess_Popen(['g++', '-v'])
-> ++    rc = call_subprocess_Popen(['@g++@', '-v'])
+## Issue description
+command-not-found suggests mariadb for rcmysql, which is indeed included in mariadb, but is a broken link (to /etc/init.d/mariadb iirc) and as such unhelpful.
 
-yep, purge that mess :)
+This is clearly a bug in the mariadb package, but should it perhaps also be considered a bug in the command-not-found database builder?
+
+### Steps to reproduce
+
+Enable command-not-found and type rcmysql in the shell. Install mariadb as it suggests and type rcmysql again.
+
+
+## Technical details
+- System: 17.03.1313.d10fe64124 (Gorilla)
+- Nix version: nix-env (Nix) 1.11.10
+- Nixpkgs version: "17.03.1313.d10fe64124"
+- Sandboxing enabled:  true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26661
