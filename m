@@ -1,31 +1,31 @@
 From: "remche" <remche@remche.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] Yade: init at 2017.01a
-Date: Fri, 16 Jun 2017 13:57:07 +0000
-Message-ID: <26651.patch.9908a39c283a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Yade: init at 2017.01a
+Date: Fri, 16 Jun 2017 13:57:08 +0000
+Message-ID: <26651.patch.09fbc3574391@nixpkgs.nixlore.dev>
 In-Reply-To: <26651@nixpkgs.nixlore.dev>
 References: <26651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26651/commits/9908a39c283a6acee37ecf09cd6cc605dd626bdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26651/commits/09fbc35743910fccbb24963765fdd22341401302
 X-GitHub-Login: remche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/physics/yade/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/applications/science/physics/yade/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/science/physics/yade/default.nix b/pkgs/applications/science/physics/yade/default.nix
-index 5af04582ae33..eec68fcb40a2 100644
+index eec68fcb40a2..b3f5e833766d 100644
 --- a/pkgs/applications/science/physics/yade/default.nix
 +++ b/pkgs/applications/science/physics/yade/default.nix
-@@ -112,8 +112,6 @@ in
+@@ -32,7 +32,7 @@ let
+ in 
  
-     enableParallelBuilding = true;
  
--    system = builtins.currentSystem;
--
-     preConfigure = ''
-       cmakeFlags="-DCMAKE_INSTALL_PREFIX=$out -DENABLE_GUI=OFF -DSUFFIX=-${version}"
-     '';
+-  minieigen = minieigen;
++  inherit minieigen;
+ 
+   stdenv.mkDerivation rec {
+ 
