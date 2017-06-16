@@ -1,31 +1,32 @@
-From: "Guillaume Koenig" <guillaume.koenig@schibsted.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk3: install gtk-launch
-Date: Fri, 16 Jun 2017 11:36:15 +0000
-Message-ID: <26621.patch.60183a117750@nixpkgs.nixlore.dev>
-In-Reply-To: <26621@nixpkgs.nixlore.dev>
-References: <26621@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
+Date: Fri, 16 Jun 2017 11:42:18 +0000
+Message-ID: <26622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26621/commits/60183a11775014f7487fe8c9715b0333824bb22a
-X-GitHub-Login: guillaumekoenig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk+/3.x.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Currently, `aspell` checks the active profiles for dictionaries. While
+this may be convenient, it does not work with `nix-shell` and it doesn't
+allow any isolation.
 
-diff --git a/pkgs/development/libraries/gtk+/3.x.nix b/pkgs/development/libraries/gtk+/3.x.nix
-index 8fbe2ba8dc99..917371678e9d 100644
---- a/pkgs/development/libraries/gtk+/3.x.nix
-+++ b/pkgs/development/libraries/gtk+/3.x.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation rec {
-       --replace '-L${gmp.dev}/lib' '-L${gmp.out}/lib'
-     # The updater is needed for nixos env and it's tiny.
-     moveToOutput bin/gtk-update-icon-cache "$out"
-+    # Launcher
-+    moveToOutput bin/gtk-launch "$out"
-   '';
- 
-   meta = with stdenv.lib; {
+This commit adds the possibility to use composition by creating a
+derivation with `buildEnv` that contains `aspell` and selected
+dictionaries.
+
+Nix example:
+```
+my_aspell = aspellWithDicts(ps: with ps; [ en nl ])
+```
+`nix-shell` example:
+```
+nix-shell -p 'aspellWithDicts(ps: with ps; [ en nl ])'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26622
+base-commit: 100cd2af5aadfb457037a989a0ac5c4437b66ea5
