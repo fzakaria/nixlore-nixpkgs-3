@@ -1,31 +1,16 @@
-From: "remche" <remche@remche.org>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Yade: init at 2017.01a
-Date: Fri, 16 Jun 2017 13:57:08 +0000
-Message-ID: <26651.patch.09fbc3574391@nixpkgs.nixlore.dev>
-In-Reply-To: <26651@nixpkgs.nixlore.dev>
-References: <26651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
+Date: Fri, 16 Jun 2017 14:39:34 +0000
+Message-ID: <26622.c309043772@nixpkgs.nixlore.dev>
+In-Reply-To: <26622@nixpkgs.nixlore.dev>
+References: <26622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26651/commits/09fbc35743910fccbb24963765fdd22341401302
-X-GitHub-Login: remche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#issuecomment-309043772
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/physics/yade/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/physics/yade/default.nix b/pkgs/applications/science/physics/yade/default.nix
-index eec68fcb40a2..b3f5e833766d 100644
---- a/pkgs/applications/science/physics/yade/default.nix
-+++ b/pkgs/applications/science/physics/yade/default.nix
-@@ -32,7 +32,7 @@ let
- in 
- 
- 
--  minieigen = minieigen;
-+  inherit minieigen;
- 
-   stdenv.mkDerivation rec {
- 
+It may be good if the different spell checkers work similarly.
+For `hunspell` there is also a `hunspellWithDicts` which only wraps `hunspell` https://github.com/NixOS/nixpkgs/blob/release-17.03/pkgs/development/libraries/hunspell/wrapper.nix
