@@ -1,18 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ipmiview: KVM console doesn't work
-Date: Fri, 16 Jun 2017 13:46:05 +0000
-Message-ID: <26650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
+Date: Fri, 16 Jun 2017 13:46:30 +0000
+Message-ID: <26622.c309030201@nixpkgs.nixlore.dev>
+In-Reply-To: <26622@nixpkgs.nixlore.dev>
+References: <26622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26650
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#issuecomment-309030201
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Relevant discussion: https://github.com/NixOS/nixpkgs/pull/26337
-
-I never managed to fix it, but the idea was to set LD_LIBRARY_PATH to $out (or other paths if that's insufficient)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26650
+I prefer having the option of installing things in my profile. I don't think you need to remove that feature to get what you want. When ASPELL_CONF is set in the pure wrapper, the impure wrapper automatically disables profile traversal. (You can also unset NIX_PROFILES in the pure wrapper just to be sure.)
