@@ -1,15 +1,15 @@
-From: "lverns" <lverns@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Errors occurred while installation
-Date: Fri, 16 Jun 2017 01:32:41 +0000
-Message-ID: <26382.c308908673@nixpkgs.nixlore.dev>
-In-Reply-To: <26382@nixpkgs.nixlore.dev>
-References: <26382@nixpkgs.nixlore.dev>
+Subject: Re: Chrome broken, wont download or install
+Date: Fri, 16 Jun 2017 01:32:46 +0000
+Message-ID: <26464.c308908680@nixpkgs.nixlore.dev>
+In-Reply-To: <26464@nixpkgs.nixlore.dev>
+References: <26464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26382#issuecomment-308908673
-X-GitHub-Login: lverns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26464#issuecomment-308908680
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe I'm missing something, but I don't see anything related to Nixpkgs in what you wrote. Maybe you meant to post the question on the [the oh-my-zsh GitHub Page](https://github.com/robbyrussell/oh-my-zsh/)?
+Seems to be working again. I just got `/nix/store/sjkrivkdyfxh8l8vr8vqij39sc93kwzz-google-chrome-stable_58.0.3029.110-1_amd64.deb` when I did a `nixos-rebuild test --upgrade`.
