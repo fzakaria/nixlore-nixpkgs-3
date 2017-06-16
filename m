@@ -1,15 +1,15 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chrome broken, wont download or install
-Date: Fri, 16 Jun 2017 02:33:40 +0000
-Message-ID: <26464.closed.1497580420@nixpkgs.nixlore.dev>
-In-Reply-To: <26464@nixpkgs.nixlore.dev>
-References: <26464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: 58.0.3029.110 -> 59.0.3071.86
+Date: Fri, 16 Jun 2017 05:56:26 +0000
+Message-ID: <26512.c308940086@nixpkgs.nixlore.dev>
+In-Reply-To: <26512@nixpkgs.nixlore.dev>
+References: <26512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26464
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26512#issuecomment-308940086
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Pull request opened here: https://github.com/NixOS/nixpkgs/pull/26614
