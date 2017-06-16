@@ -1,31 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/24] unnethack: override GAMEPERM to not include special bits
-Date: Fri, 16 Jun 2017 11:56:47 +0000
-Message-ID: <26628.patch.b20b2af59fea@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/24] torque: Patch out attempts to set special bits
+Date: Fri, 16 Jun 2017 11:56:48 +0000
+Message-ID: <26628.patch.bb1e0b51de9f@nixpkgs.nixlore.dev>
 In-Reply-To: <26628@nixpkgs.nixlore.dev>
 References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/b20b2af59fead38ef5d7839580de95106663cbbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/bb1e0b51de9f40639fd4b4fca57421d72fb86df7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/unnethack/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/servers/computing/torque/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/games/unnethack/default.nix b/pkgs/games/unnethack/default.nix
-index ae32de2e7716..ea0186323c02 100644
---- a/pkgs/games/unnethack/default.nix
-+++ b/pkgs/games/unnethack/default.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
-                      "--with-gamesdir=/tmp/unnethack"
-                    ];
+diff --git a/pkgs/servers/computing/torque/default.nix b/pkgs/servers/computing/torque/default.nix
+index 6d0037f74bdb..d0b8567c7483 100644
+--- a/pkgs/servers/computing/torque/default.nix
++++ b/pkgs/servers/computing/torque/default.nix
+@@ -29,8 +29,9 @@ stdenv.mkDerivation rec {
  
-+  makeFlags = [ "GAMEPERM=744" ];
+    for f in $(find ./ -name Makefile.in); do
+      echo patching $f...
+-     sed -i $f -e '/PBS_MKDIRS/d'
++     sed -i $f -e '/PBS_MKDIRS/d' -e '/chmod u+s/d'
+    done
 +
+   '';
+ 
    postInstall = ''
-     cp -r /tmp/unnethack $out/share/unnethack/profile
-     mv $out/bin/unnethack $out/bin/.wrapped_unnethack
