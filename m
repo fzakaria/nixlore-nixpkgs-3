@@ -1,23 +1,34 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faust: 2.0.a51 -> 2.1.0
-Date: Fri, 16 Jun 2017 12:13:56 +0000
-Message-ID: <26633.rc122427677@nixpkgs.nixlore.dev>
-In-Reply-To: <26633.patch.74db22ab8296@nixpkgs.nixlore.dev>
-References: <26633@nixpkgs.nixlore.dev> <26633.patch.74db22ab8296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qjackctl: 0.4.4 -> 0.4.5
+Date: Fri, 16 Jun 2017 12:15:02 +0000
+Message-ID: <26639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26633#discussion_r122427677
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26639
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-> @@ -16,11 +16,13 @@ with stdenv.lib.strings;
->  
->  let
->  
-> -  version = "2.0.a51";
-> +  version = "2-1-0";
+###### Motivation for this change
 
-While upstream uses this tag, I don't think this is a valid version for in Nixpkgs and so recommend to use instead "2.1.0".
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26639
+base-commit: 9f399c40e92c452d6133c04c46c0a41196db1f4a
