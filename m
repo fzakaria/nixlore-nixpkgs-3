@@ -1,15 +1,31 @@
-From: "ixmatus" <ixmatus@users.noreply.github.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't send mail from php-fpm via sendmail
-Date: Fri, 16 Jun 2017 16:31:05 +0000
-Message-ID: <26611.c309072568@nixpkgs.nixlore.dev>
-In-Reply-To: <26611@nixpkgs.nixlore.dev>
-References: <26611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cockroachdb: beta-20160915 -> v1.0.2
+Date: Fri, 16 Jun 2017 16:31:43 +0000
+Message-ID: <26658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26611#issuecomment-309072568
-X-GitHub-Login: ixmatus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26658
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did find a bug in the `wrappers/default.nix` code as a result of investigating this too but I don't think it has any bearing on your issue here.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26658
+base-commit: 10493d393acc12b83e148b31d75c6f355d4a7e53
