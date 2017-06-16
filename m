@@ -1,27 +1,32 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
-Date: Fri, 16 Jun 2017 12:02:58 +0000
-Message-ID: <26622.rc122426218@nixpkgs.nixlore.dev>
-In-Reply-To: <26622.rc122425668@nixpkgs.nixlore.dev>
-References: <26622@nixpkgs.nixlore.dev> <26622.rc122425668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] faust: 2.0.a51 -> 2.1.0
+Date: Fri, 16 Jun 2017 12:05:27 +0000
+Message-ID: <26633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#discussion_r122426218
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26633
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/aspell/aspell-with-dicts.nix b/pkgs/development/libraries/aspell/aspell-with-dicts.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +in buildEnv {
-> +  name = "aspell-env";
-> +  paths = dicts ++ [ aspell ];
-> +  buildInputs = [ makeWrapper ];
-> +  postBuild = ''
-> +#     wrapProgram $out/bin/aspell --set ASPELL_CONF "data-dir $out/lib/aspell"
-> +    # We cannot simply use wrapProgram because we're not allowed to modify items in $out/bin
-> +    unlink $out/bin
 
-ah, of course, removing individual items with `rm` doesn't work because the directory containing them is a symbolic link itself. I actually hadn't tried using `rm` on symbolic link to `/bin`.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26633
+base-commit: c94491f959f3be134a89215c0ff0a7017d4e5af5
