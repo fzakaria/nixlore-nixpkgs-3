@@ -1,33 +1,30 @@
-From: "Will Dietz" <w@wdtz.org>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/24] sudo: fix attempt to set special perms
-Date: Fri, 16 Jun 2017 11:56:52 +0000
-Message-ID: <26628.patch.5ff8387f640a@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/24] cron: document patch
+Date: Fri, 16 Jun 2017 11:56:53 +0000
+Message-ID: <26628.patch.67655caf3707@nixpkgs.nixlore.dev>
 In-Reply-To: <26628@nixpkgs.nixlore.dev>
 References: <26628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/5ff8387f640aaaa44a69a7ccef607eccd46f4d06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628/commits/67655caf3707e846c754d905340cf3ff69d06b15
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sudo/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/system/cron/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
-index 785ba93f1371..d6d979c9914d 100644
---- a/pkgs/tools/security/sudo/default.nix
-+++ b/pkgs/tools/security/sudo/default.nix
-@@ -14,6 +14,10 @@ stdenv.mkDerivation rec {
-     sha256 = "07fvh8qy0l1h93lccc625f48d8yp0pkp5rjjykq13pb07ar0x64y";
-   };
+diff --git a/pkgs/tools/system/cron/default.nix b/pkgs/tools/system/cron/default.nix
+index 13e55405d70c..4a8babfd6302 100644
+--- a/pkgs/tools/system/cron/default.nix
++++ b/pkgs/tools/system/cron/default.nix
+@@ -12,6 +12,7 @@ stdenv.mkDerivation {
+   hardeningEnable = [ "pie" ];
  
-+  prePatch = ''
-+    substituteInPlace src/Makefile.in --replace 04755 0755
-+  '';
-+
-   configureFlags = [
-     "--with-env-editor"
-     "--with-editor=/run/current-system/sw/bin/nano"
+   preBuild = ''
++    # do not set sticky bit in /nix/store 
+     substituteInPlace Makefile --replace ' -o root' ' ' --replace 111 755 --replace 4755 0755
+     makeFlags="DESTROOT=$out CC=cc"
+ 
