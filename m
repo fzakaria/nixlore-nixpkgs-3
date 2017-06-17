@@ -1,122 +1,15 @@
-From: "Armijn Hemel" <armijn@tjaldur.nl>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] remove expression for bluez5_28, as it is no longer needed
-Date: Sat, 17 Jun 2017 09:44:05 +0000
-Message-ID: <26665.patch.6c3068ad4483@nixpkgs.nixlore.dev>
-In-Reply-To: <26665@nixpkgs.nixlore.dev>
-References: <26665@nixpkgs.nixlore.dev>
+Subject: Re: Can't send mail from php-fpm via sendmail
+Date: Sat, 17 Jun 2017 10:29:04 +0000
+Message-ID: <26611.c309207013@nixpkgs.nixlore.dev>
+In-Reply-To: <26611@nixpkgs.nixlore.dev>
+References: <26611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26665/commits/6c3068ad448363194319f56d2e07a92a0aad46d0
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26611#issuecomment-309207013
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/bluez/bluez5_28.nix | 82 ----------------------
- pkgs/top-level/all-packages.nix            |  3 -
- 2 files changed, 85 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/bluez/bluez5_28.nix
-
-diff --git a/pkgs/os-specific/linux/bluez/bluez5_28.nix b/pkgs/os-specific/linux/bluez/bluez5_28.nix
-deleted file mode 100644
-index 11aee0d88f2c..000000000000
---- a/pkgs/os-specific/linux/bluez/bluez5_28.nix
-+++ /dev/null
-@@ -1,82 +0,0 @@
--{ stdenv, fetchurl, pkgconfig, dbus, glib, alsaLib,
--  pythonPackages, readline, libsndfile, udev, libical,
--  systemd, enableWiimote ? false }:
--
--assert stdenv.isLinux;
--
--let
--  inherit (pythonPackages) python;
--in stdenv.mkDerivation rec {
--  name = "bluez-5.28";
--   
--  src = fetchurl {
--    url = "mirror://kernel/linux/bluetooth/${name}.tar.xz";
--    sha256 = "1a8qzh38wpq5c0rydpx9isf0jc6g14g2qs18j1rmi8a79f7v9fl5";
--  };
--
--  pythonPath = with pythonPackages;
--    [ dbus pygobject2 pygobject3 recursivePthLoader ];
--
--  buildInputs =
--    [ pkgconfig dbus glib alsaLib python pythonPackages.wrapPython
--      readline libsndfile udev libical
--      # Disables GStreamer; not clear what it gains us other than a
--      # zillion extra dependencies.
--      # gstreamer gst-plugins-base 
--    ];
--
--  preConfigure = ''
--      substituteInPlace tools/hid2hci.rules --replace /sbin/udevadm ${systemd}/bin/udevadm
--      substituteInPlace tools/hid2hci.rules --replace "hid2hci " "$out/lib/udev/hid2hci "
--    '';
--
--  configureFlags = [
--    "--localstatedir=/var"
--    "--enable-library"
--    "--enable-cups"
--    "--with-dbusconfdir=$(out)/etc"
--    "--with-dbussystembusdir=$(out)/share/dbus-1/system-services"
--    "--with-dbussessionbusdir=$(out)/share/dbus-1/services"
--    "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--    "--with-systemduserunitdir=$(out)/etc/systemd/user"
--    "--with-udevdir=$(out)/lib/udev"
--    ] ++
--    stdenv.lib.optional enableWiimote [ "--enable-wiimote" ];
--
--  # Work around `make install' trying to create /var/lib/bluetooth.
--  installFlags = "statedir=$(TMPDIR)/var/lib/bluetooth";
--
--  makeFlags = "rulesdir=$(out)/lib/udev/rules.d";
--
--  # FIXME: Move these into a separate package to prevent Bluez from
--  # depending on Python etc.
--  postInstall = ''
--    mkdir $out/test
--    cp -a test $out
--    pushd $out/test
--    for a in \
--            simple-agent \
--            test-adapter \
--            test-device \
--            test-thermometer \
--            list-devices \
--            monitor-bluetooth \
--            ; do
--      ln -s ../test/$a $out/bin/bluez-$a
--    done
--    popd
--    wrapPythonProgramsIn $out/test "$out/test $pythonPath"
--
--    # for bluez4 compatibility for NixOS
--    mkdir $out/sbin
--    ln -s ../libexec/bluetooth/bluetoothd $out/sbin/bluetoothd
--    ln -s ../libexec/bluetooth/obexd $out/sbin/obexd
--  '';
--
--  meta = with stdenv.lib; {
--    homepage = http://www.bluez.org/;
--    repositories.git = https://git.kernel.org/pub/scm/bluetooth/bluez.git;
--    description = "Bluetooth support for Linux";
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c87ab0a1c4ea..e5b83a3af727 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11526,9 +11526,6 @@ with pkgs;
- 
-   bluez4 = callPackage ../os-specific/linux/bluez { };
- 
--  # Needed for LibreOffice
--  bluez5_28 = lowPrio (callPackage ../os-specific/linux/bluez/bluez5_28.nix { });
--
-   bluez = bluez5;
- 
-   inherit (python3Packages) bedup;
+Oh, I misunderstood you.
