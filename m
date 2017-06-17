@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixos.ova build fails on Hydra
-Date: Fri, 16 Jun 2017 23:03:59 +0000
-Message-ID: <25901.c309158553@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jun 2017 08:28:14 +0000
+Message-ID: <25901.c309201736@nixpkgs.nixlore.dev>
 In-Reply-To: <25901@nixpkgs.nixlore.dev>
 References: <25901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901#issuecomment-309158553
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25901#issuecomment-309201736
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbogdan I'm in no position to evaluate if your patch is the best solution (I have no idea what I'm doing here,) however I can definitely appreciate your great digging and patch. Thank you!
+@grahamc you can safely skip the sticky bit in, when creating the image. It will be fixed by stage-2 automatically: https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/stage-2-init.sh#L62
