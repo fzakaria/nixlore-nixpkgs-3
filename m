@@ -1,15 +1,35 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
-Date: Sat, 17 Jun 2017 16:35:47 +0000
-Message-ID: <26668.c309225554@nixpkgs.nixlore.dev>
-In-Reply-To: <26668@nixpkgs.nixlore.dev>
-References: <26668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qstopmotion: init -> 2.3.2
+Date: Sat, 17 Jun 2017 16:37:00 +0000
+Message-ID: <26669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#issuecomment-309225554
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26669
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just glancing at this on my phone for now, but does it enable easy building of arbitrary Hex packages as dependencies (and injecting them into `beam.packages` or whatever)? That's something I've wanted for a while.
+###### Motivation for this change
+
+Current stop motion tools in Nixos were not able to correctly handle our camera, so I packaged qstopmotion, a descendant of Linux Stopmotion that is actively being developed.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26669
+base-commit: fd92d817a33c24041feba3df3c11dbc987b4f331
