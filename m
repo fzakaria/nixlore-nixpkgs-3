@@ -1,27 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "forficate" <forficate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Fix various setuid/setgid permissions fallout
-Date: Sat, 17 Jun 2017 11:31:30 +0000
-Message-ID: <26628.rc122566883@nixpkgs.nixlore.dev>
-In-Reply-To: <26628.rc122566736@nixpkgs.nixlore.dev>
-References: <26628@nixpkgs.nixlore.dev> <26628.rc122566736@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crashplan: refactor allowing local version bumping with overrideAttrs
+Date: Sat, 17 Jun 2017 11:40:39 +0000
+Message-ID: <26666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628#discussion_r122566883
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26666
+X-GitHub-Login: forficate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xsokoban/default.nix b/pkgs/games/xsokoban/default.nix
-> @@ -15,14 +15,18 @@ stdenv.mkDerivation rec {
-> [...]
->      sed -e 's/getline/my_getline/' -i score.c
-> 
->      chmod a+rw config.h
->      cat >>config.h <<EOF
->      #define HERE "@nixos-packaged"
->      #define WWW 0
-> -    #define OWNER "'$(whoami)'"
-> +    #define OWNER "$(whoami)"
+###### Motivation for this change
+It was not possible to increment the version of crashplan locally using overrideAttrs due to the hardcoded version in the installPhase.
 
-OMG, the build script checks if the user exist.  I'll just leave it; it's just a game...
+Now a user can modify the `src` and `name` values to increment the version manually in their configuration using overrideAttrs.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+cc @sztupi @domenkozar @jerith666
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26666
+base-commit: d88c0cf8678c7accbd95010bb20ea0812a48bac5
