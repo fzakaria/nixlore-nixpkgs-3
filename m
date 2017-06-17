@@ -1,23 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodiPlugins: fix path for shared object links
-Date: Sat, 17 Jun 2017 09:15:03 +0000
-Message-ID: <26653.rc122564856@nixpkgs.nixlore.dev>
-In-Reply-To: <26653.patch.587451a475f0@nixpkgs.nixlore.dev>
-References: <26653@nixpkgs.nixlore.dev> <26653.patch.587451a475f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluez5_28: remove expression for bluez5_28, as it is no longer needed
+Date: Sat, 17 Jun 2017 09:44:04 +0000
+Message-ID: <26665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26653#discussion_r122564856
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26665
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/commons.nix b/pkgs/applications/video/kodi/commons.nix
-> @@ -77,7 +77,7 @@ rec {
->      # them. Symlinking .so, as setting LD_LIBRARY_PATH is of no use
->      installPhase = let n = namespace; in ''
->        make install
-> -      ln -s $out/lib/addons/${n}/${n}.so.${version} $out/${pluginDir}/${n}.so
-> +      ln -s $out/lib/addons/${n}/${n}.so.${version} $out/${pluginDir}/${n}/${n}.so.${version}
+###### Motivation for this change
 
-Is it possible that sometimes both symlinks are needed?
+bluez5_28 was only needed for older versions of LibreOffice, but has not been needed for more than two years.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26665
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
