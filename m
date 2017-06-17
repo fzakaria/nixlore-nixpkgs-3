@@ -1,37 +1,27 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] onboard: 1.4.1
-Date: Fri, 16 Jun 2017 10:49:35 +0000
-Message-ID: <24986.c308995137@nixpkgs.nixlore.dev>
-In-Reply-To: <24986@nixpkgs.nixlore.dev>
-References: <24986@nixpkgs.nixlore.dev>
+Date: Sat, 17 Jun 2017 11:03:03 +0000
+Message-ID: <24986.rc122566483@nixpkgs.nixlore.dev>
+In-Reply-To: <24986.patch.58b281c3fbd9@nixpkgs.nixlore.dev>
+References: <24986@nixpkgs.nixlore.dev> <24986.patch.58b281c3fbd9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-308995137
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#discussion_r122566483
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the setting application actually runs.
+> diff --git a/pkgs/applications/misc/onboard/default.nix b/pkgs/applications/misc/onboard/default.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +        --replace "/usr/bin/yelp" "${pkgs.yelp}/bin/yelp"
+> +
+> +      substituteInPlace  ./Onboard/SpellChecker.py \
+> +        --replace "/usr/share/hunspell" ${pkgs.hunspell}/bin/hunspell \
+> +        --replace "/usr/lib" "$out/lib"
+> +
+> +      substituteInPlace  ./data/org.onboard.Onboard.service  \
+> +        --replace "/usr/bin" "out/bin"
 
-I hardcoded it to execute the specific executable of the settings module, how it was set before stopped settings from starting.
-
-```
-      substituteInPlace ./scripts/sokSettings.py \
-        --replace "#!/usr/bin/python3" "" \
-        --replace "PYTHON_EXECUTABLE," "\"$out/bin/onboard-settings\"" \
-        --replace '"-cfrom Onboard.settings import Settings\ns = Settings(False)"' ""
-```
-
-This ends up giving us the following:
-
-```
-def run():
-    GLib.spawn_async(argv=["/nix/store/7qwvy80hj1spg513944lrspwjl2nsrn9-onboard-1.4.1/bin/onboard-settings"
-                           ],
-                     flags=GLib.SpawnFlags.SEARCH_PATH)
-```
-
----
-
-The issue is the settings application doesn't do anything. It won't change any settings. I'm wondering if it could be related to the fact that the store is considered read only?
+you are missing '$' in $out here and below.
