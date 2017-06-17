@@ -1,75 +1,39 @@
-From: "Michiel Leenaars" <ml.software@leenaa.rs>
+From: "lverns" <lverns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qstopmotion: init -> 2.3.2
-Date: Sat, 17 Jun 2017 16:37:01 +0000
-Message-ID: <26669.patch.40e231172ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <26669@nixpkgs.nixlore.dev>
-References: <26669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice: fix #25831
+Date: Sat, 17 Jun 2017 16:37:14 +0000
+Message-ID: <26670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26669/commits/40e231172ad79a9e82e92b3bd34470a438dbaa9a
-X-GitHub-Login: leenaars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26670
+X-GitHub-Login: lverns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/qstopmotion/default.nix             | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/video/qstopmotion/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/video/qstopmotion/default.nix b/pkgs/applications/video/qstopmotion/default.nix
-new file mode 100644
-index 000000000000..310ac974fca7
---- /dev/null
-+++ b/pkgs/applications/video/qstopmotion/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchurl, qt5, gstreamer, gstreamermm, gst_plugins_bad
-+, gst_plugins_base, gst_plugins_good, ffmpeg, guvcview, automoc4
-+, cmake, libxml2, gettext, pkgconfig, libgphoto2, gphoto2, v4l_utils
-+, libv4l, pcre }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "qstopmotion";
-+  version = "2.3.2";
-+  name = "${pname}-${version}";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/project/${pname}/Version_2_3_2/${name}-Source.tar.gz";
-+    sha256 = "1vbiznwyc05jqg0dpmgxmvf7kdzmlck0i8v2c5d69kgrdnaypcrf";
-+  };
-+
-+  buildInputs = [ qt5.qtbase gstreamer gstreamermm gst_plugins_bad gst_plugins_good
-+                  gst_plugins_base ffmpeg guvcview v4l_utils libv4l pcre
-+		];
-+
-+  nativeBuildInputs = [ pkgconfig cmake gettext libgphoto2 gphoto2 libxml2 libv4l ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "http://www.qstopmotion.org";
-+    description = "Create stopmotion animation with a (web)camera";
-+    longDescription = ''
-+      Qstopmotion is a tool to create stopmotion
-+      animation. Its users are able to create stop-motions from pictures
-+      imported from a camera or from the harddrive and export the
-+      animation to different video formats such as mpeg or avi.
-+    '';
-+
-+    license = stdenv.lib.licenses.gpl2Plus;
-+    maintainers = [ maintainers.leenaars ];
-+    platforms = stdenv.lib.platforms.gnu;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b29525a1f77a..0165a255cca1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15511,6 +15511,8 @@ with pkgs;
-   # 0.5.7 segfaults when opening the main panel with qt 5.7 and fails to compile with qt 5.8
-   qsyncthingtray = libsForQt56.callPackage ../applications/misc/qsyncthingtray { };
- 
-+  qstopmotion = callPackage ../applications/video/qstopmotion { };
-+
-   qsynth = callPackage ../applications/audio/qsynth { };
- 
-   qtbitcointrader = callPackage ../applications/misc/qtbitcointrader { };
+Closes #25831. 
+
+Allows users to click on links in LibreOffice and have them opened in their default browser. Also allows them to use the `File > Send > ...` menu to send documents with their default mail program.
+
+I really think this is an upstream bug and have [reported](https://bugs.documentfoundation.org/show_bug.cgi?id=108591) it.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS *LibreOffice doesn't use xdg-open on macOS*
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files. They all work except for `spadmin`, but this is not a regression.
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26670
+base-commit: af4056f22ba52762c669551d90a3ec4d650bb233
