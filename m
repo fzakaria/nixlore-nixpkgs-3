@@ -1,26 +1,35 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtcreator: 4.2.1 -> 4.3.0
-Date: Sat, 17 Jun 2017 14:12:44 +0000
-Message-ID: <26627.rc122569432@nixpkgs.nixlore.dev>
-In-Reply-To: <26627.rc122566535@nixpkgs.nixlore.dev>
-References: <26627@nixpkgs.nixlore.dev> <26627.rc122566535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catch: 1.7.0 -> 1.9.5
+Date: Sat, 17 Jun 2017 15:25:14 +0000
+Message-ID: <26667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26627#discussion_r122569432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26667
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-> @@ -36,18 +36,6 @@ stdenv.mkDerivation rec {
->    '';
-> 
->    postInstall = ''
-> -    # Install desktop file
-> -    mkdir -p "$out/share/applications"
-> -    cat > "$out/share/applications/qtcreator.desktop" << __EOF__
-> -    [Desktop Entry]
-> -    Exec=$out/bin/qtcreator
+###### Motivation for this change
 
-Done.
+Update to version 1.9.5.
+
+[Changes](https://github.com/philsquared/Catch/releases)
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26667
+base-commit: af4056f22ba52762c669551d90a3ec4d650bb233
