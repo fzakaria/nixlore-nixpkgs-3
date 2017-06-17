@@ -1,26 +1,27 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qtcreator: 4.2.1 -> 4.3.0
-Date: Sat, 17 Jun 2017 11:07:23 +0000
-Message-ID: <26627.rc122566535@nixpkgs.nixlore.dev>
-In-Reply-To: <26627.patch.5a0d48f925b6@nixpkgs.nixlore.dev>
-References: <26627@nixpkgs.nixlore.dev> <26627.patch.5a0d48f925b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Fix various setuid/setgid permissions fallout
+Date: Sat, 17 Jun 2017 11:19:56 +0000
+Message-ID: <26628.rc122566736@nixpkgs.nixlore.dev>
+In-Reply-To: <26628.patch.794a4a5ce58d@nixpkgs.nixlore.dev>
+References: <26628@nixpkgs.nixlore.dev> <26628.patch.794a4a5ce58d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26627#discussion_r122566535
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26628#discussion_r122566736
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/qtcreator/default.nix b/pkgs/development/qtcreator/default.nix
-> @@ -36,18 +36,6 @@ stdenv.mkDerivation rec {
->    '';
+> diff --git a/pkgs/games/xsokoban/default.nix b/pkgs/games/xsokoban/default.nix
+> @@ -15,14 +15,18 @@ stdenv.mkDerivation rec {
+> [...]
+>      sed -e 's/getline/my_getline/' -i score.c
 > 
->    postInstall = ''
-> -    # Install desktop file
-> -    mkdir -p "$out/share/applications"
-> -    cat > "$out/share/applications/qtcreator.desktop" << __EOF__
-> -    [Desktop Entry]
-> -    Exec=$out/bin/qtcreator
+>      chmod a+rw config.h
+>      cat >>config.h <<EOF
+>      #define HERE "@nixos-packaged"
+>      #define WWW 0
+> -    #define OWNER "'$(whoami)'"
+> +    #define OWNER "$(whoami)"
 
-What about patching the full exe path into the distributed desktop file?
+Running `whoami` isn't a good idea at all, is it's an attempt for non-determinism.
