@@ -1,40 +1,42 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] plasma-workspace: requires libXtst
-Date: Sun, 18 Jun 2017 09:10:31 +0000
-Message-ID: <26688.patch.770e010c9665@nixpkgs.nixlore.dev>
-In-Reply-To: <26688@nixpkgs.nixlore.dev>
-References: <26688@nixpkgs.nixlore.dev>
+Subject: haskell-packages: ghc-syb-utils tests failing
+Date: Sun, 18 Jun 2017 09:18:13 +0000
+Message-ID: <26689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26688/commits/770e010c9665e6444c38504257e33ba1a790ed7f
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26689
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/plasma-workspace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+Regression test for this package fails:
+```
+running tests
+Running 1 test suites...
+Test suite regression-tests: RUNNING...
 
-diff --git a/pkgs/desktops/plasma-5/plasma-workspace/default.nix b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-index 8759c7d8c1e7..635bf7081d16 100644
---- a/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-+++ b/pkgs/desktops/plasma-5/plasma-workspace/default.nix
-@@ -9,7 +9,7 @@
-   kwayland, kwin, kxmlrpcclient, libkscreen, libksysguard, networkmanager-qt,
-   phonon, plasma-framework, qtgraphicaleffects, qtquickcontrols,
-   qtquickcontrols2, qtscript, qtx11extras, solid, isocodes, libdbusmenu, libSM,
--  libXcursor, pam, wayland
-+  libXcursor, libXtst, pam, wayland
- }:
- 
- plasmaPackage {
-@@ -17,7 +17,7 @@ plasmaPackage {
- 
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    isocodes libdbusmenu libSM libXcursor pam wayland
-+    isocodes libdbusmenu libSM libXcursor libXtst pam wayland
-   ];
-   propagatedBuildInputs = [
-     baloo kactivities kcmutils kconfig kcrash kdbusaddons kdeclarative
+<no location info>: error:
+    can't find file: /tmp/nix-build-ghc-syb-utils-0.2.3.1.drv-0/ghc-syb-utils-0.2.3.1/test/test-cases/GithubIssue9.hs
+Test suite regression-tests: FAIL
+Test suite logged to: dist/test/ghc-syb-utils-0.2.3.1-regression-tests.log
+0 of 1 test suites (0 of 1 test cases) passed.
+builder for ‘/nix/store/aj4rkxv1iwsna463cwjj8v7pihj5sdyx-ghc-syb-utils-0.2.3.1.drv’ failed with exit code 1
+error: build of ‘/nix/store/aj4rkxv1iwsna463cwjj8v7pihj5sdyx-ghc-syb-utils-0.2.3.1.drv’ failed
+/run/current-system/sw/bin/nix-shell: failed to build all dependencies
+```
+### Steps to reproduce
+On nixos-unstable:
+
+nix-shell -p haskellPackages.ghc-syb-utils
+
+## Technical details
+
+* System: 17.09pre109180.0d4431cfe9 (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.10
+* Nixpkgs version: 17.09pre109180.0d4431cfe9
+* Sandboxing enabled: No
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26689
