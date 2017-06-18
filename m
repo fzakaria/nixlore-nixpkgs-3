@@ -1,27 +1,35 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: Use rndc to control the daemon
-Date: Sun, 18 Jun 2017 11:46:05 +0000
-Message-ID: <26675.rc122588958@nixpkgs.nixlore.dev>
-In-Reply-To: <26675.rc122583442@nixpkgs.nixlore.dev>
-References: <26675@nixpkgs.nixlore.dev> <26675.rc122583442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxinator: 0.8.1 -> 0.9.0
+Date: Sun, 18 Jun 2017 11:47:52 +0000
+Message-ID: <26693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26675#discussion_r122588958
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26693
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
-> @@ -151,11 +156,19 @@ in
-> [...]
-> +        fi
-> +
->          ${pkgs.coreutils}/bin/mkdir -p /var/run/named
->          chown ${bindUser} /var/run/named
->        '';
->  
-> -      script = "${pkgs.bind.out}/sbin/named -u ${bindUser} ${optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} -f";
-> +      script  = "${pkgs.bind.out}/sbin/named -u ${bindUser} ${optionalString cfg.ipv4Only "-4"} -c ${cfg.configFile} -f";
+###### Motivation for this change
 
-Yes, I agree. I have no idea why so many services use `script` instead of `ExecStart` for single line commands. I just did not feel like I was the one to change that. But if you insist, I can :).
+Update tmuxinator to the last version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26693
+base-commit: 130082d012869ab4634a04bfef75e8a5cf08bb7b
