@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jbaum98" <jbaum98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh module: disable agent by default
-Date: Sun, 18 Jun 2017 20:04:00 +0000
-Message-ID: <26605.merged.1497816240@nixpkgs.nixlore.dev>
-In-Reply-To: <26605@nixpkgs.nixlore.dev>
-References: <26605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: Fix broken darwin build
+Date: Sun, 18 Jun 2017 20:53:23 +0000
+Message-ID: <26678.c309302217@nixpkgs.nixlore.dev>
+In-Reply-To: <26678@nixpkgs.nixlore.dev>
+References: <26678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26605
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26678#issuecomment-309302217
+X-GitHub-Login: jbaum98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ba1330b12e654f28f090a554be3b52ef8e01e046.
+I haven't experienced any crashes. So what's recommended for getting it to work on darwin?
