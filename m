@@ -1,24 +1,23 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zram-reloader.service broken by security.lockKernelModules
-Date: Sun, 18 Jun 2017 07:07:40 +0000
-Message-ID: <26686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Enable HSTS when forceSSL is on
+Date: Sun, 18 Jun 2017 07:12:29 +0000
+Message-ID: <26681.rc122583635@nixpkgs.nixlore.dev>
+In-Reply-To: <26681.patch.7072a932bb0b@nixpkgs.nixlore.dev>
+References: <26681@nixpkgs.nixlore.dev> <26681.patch.7072a932bb0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26686
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26681#discussion_r122583635
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that I'm using the hardened profile, which enables
-`security.lockKernelModules`, whenever I run `nixos-rebuild switch`,
-I'm told that the systemd unit `zram-reloader.service` failed with the
-error "Operation not permitted" while trying to unload the `zram`
-kernel module.
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -170,6 +170,9 @@ let
+>              ssl_certificate ${vhost.sslCertificate};
+>              ssl_certificate_key ${vhost.sslCertificateKey};
+>            ''}
+> +          ${optionalString vhost.forceSSL ''
+> +            add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
-I'm not saying this is a bug — it seems to be the `lockKernelModules`
-feature working as intended — but it's a bit annoying and I wonder
-whether something could be done about it.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26686
+This should be definitely mentioned in both documention for `forceSSL` and nixos release changelog. There might be also the use case for people wanting a redirect, but no `HSTS` (yet), when testing.
