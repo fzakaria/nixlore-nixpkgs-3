@@ -1,31 +1,24 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: libGL not working on non-NixOS (without setting up)
-Date: Sun, 18 Jun 2017 17:50:44 +0000
-Message-ID: <9415.c309292176@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2017 20:13:40 +0000
+Message-ID: <9415.c309300087@nixpkgs.nixlore.dev>
 In-Reply-To: <9415@nixpkgs.nixlore.dev>
 References: <9415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-309292176
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/9415#issuecomment-309300087
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I have this sytemd unit on ubuntu, horribly hardcoded to a specific driver version...
+@expipiplus1 Note you can use `ldconfig` to get the path of the nvidia driver, e.g.
 
-```systemd
-[Unit]
-Description="Link OpenGL driver for nix programs"
-
-[Service]
-Type=oneshot
-ExecStart=/bin/mkdir -p /run/opengl-driver/lib
-ExecStart=/bin/sh -c 'ln -s /usr/lib/x86_64-linux-gnu/libcuda.so* /usr/lib/x86_64-linux-gnu/libXext.so* /usr/lib/nvidia-375/* /run/opengl-driver/lib/'
-TimeoutSec=0
-StandardInput=tty
-RemainAfterExit=yes
-
-[Install]
-WantedBy=multi-user.target
+```
+$ ldconfig -f /etc/ld.so.conf -C /etc/ld.so.cache -p | grep libGL.so
+	libGL.so.1 (libc6,x86-64) => /usr/lib/nvidia-375/libGL.so.1
+	libGL.so.1 (libc6) => /usr/lib32/nvidia-375/libGL.so.1
+	libGL.so (libc6,x86-64) => /usr/lib/x86_64-linux-gnu/libGL.so
+	libGL.so (libc6,x86-64) => /usr/lib/nvidia-375/libGL.so
+	libGL.so (libc6) => /usr/lib32/nvidia-375/libGL.so
 ```
