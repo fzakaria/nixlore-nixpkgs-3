@@ -1,15 +1,39 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zram-reloader.service broken by security.lockKernelModules
-Date: Sun, 18 Jun 2017 08:39:14 +0000
-Message-ID: <26686.c309264491@nixpkgs.nixlore.dev>
-In-Reply-To: <26686@nixpkgs.nixlore.dev>
-References: <26686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kde-frameworks: 5.33 -> 5.34 and plasma 5.9.5 -> 5.10.2
+Date: Sun, 18 Jun 2017 09:10:28 +0000
+Message-ID: <26688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26686#issuecomment-309264491
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26688
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another idea is to make the reload service bail early if the lock is engaged or, equivalently, condition its execution on whether the locking unit is active. This combined with proper ordering should make using the reloader smoother. Ideally, it'd work once and then not bother trying after that.
+###### Motivation for this change
+
+Plasma 5.10 needs frameworks 5.34 so it doesn't make much sense to split them up.
+
+```nox``` is currently broken for me so I couldn't do ```nox-review --wip``` but I'm running this version here and so far there's been no problems.
+
+Cc: @ttuegel 
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26688
+base-commit: 5b96398b4d65908cc47748f61ccde8ea57fdac1f
