@@ -1,19 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 1.9.818.44-1 -> 1.10.867.38-1
-Date: Sun, 18 Jun 2017 13:34:24 +0000
-Message-ID: <26694.c309278051@nixpkgs.nixlore.dev>
-In-Reply-To: <26694@nixpkgs.nixlore.dev>
-References: <26694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: support "git@server:repo" URLs
+Date: Sun, 18 Jun 2017 13:34:47 +0000
+Message-ID: <26695.c309278074@nixpkgs.nixlore.dev>
+In-Reply-To: <26695@nixpkgs.nixlore.dev>
+References: <26695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26694#issuecomment-309278051
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26695#issuecomment-309278074
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> may be keep 1.9 for i386 ?
+I guess it's irrelevant to fetchgit, but not to the server that does the hosting. ```git://server/repo``` should hit the git-daemon (port 9418) whereas ```git@server:repo``` should hit ssh.
 
-I have asked on IRC and someone expressed the opinion that freezing a web browser engine sounds risky security-wise, and I agree.
-
-Vivaldi is evolving quickly and soon version 1.9 would be lacking too much from upstream. I do not think it should be kept in nixpkgs.
+I guess there are ways to write the URL to make it work with the current code, but I think the form I'm adding support for here is quite common with gitolite setups.
