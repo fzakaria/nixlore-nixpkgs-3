@@ -1,13 +1,13 @@
-From: "Dridus" <Dridus@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Sun, 18 Jun 2017 18:51:13 +0000
-Message-ID: <26007.rc122598265@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2017 18:58:25 +0000
+Message-ID: <26007.rc122598435@nixpkgs.nixlore.dev>
 In-Reply-To: <26007.rc122595504@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev> <26007.rc122595504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r122598265
-X-GitHub-Login: Dridus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r122598435
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          then
 > +            export ''${CMD^^}=${prefix}''${CMD};
 
-sorry, should have added context... it's true that in the build chain it'll be okay because all nix-controlled bash versions default to 4.4, but when using nix-shell it'll by default use the system bash, which on at least macOS 10.11 is 3.2. I can work around it with NIX_BUILD_SHELL=, but it makes for pretty awkward use of nix-shell when using the cross env.
+The wrappers' shebang should point to an appropriate bash to ensure things work as expected, I'd think.  Quick check says my local cc-wrapper's are this way, is that not happening on Darwin?
