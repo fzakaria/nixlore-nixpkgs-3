@@ -1,45 +1,37 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cannot create glib schema
-Date: Sun, 18 Jun 2017 22:03:26 +0000
-Message-ID: <26702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] expat: 2.2.0 -> 2.2.1
+Date: Sun, 18 Jun 2017 22:32:16 +0000
+Message-ID: <26703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26702
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26703
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I'm attempting to [package the on-screen keyboard 'onboard'](https://github.com/NixOS/nixpkgs/pull/24986) and I've run into a few problems with glib schemas.
+To bump to latest version. Also includes fixes for CVE-2017-9233 and CVE-2016-9063.
 
-### Steps to reproduce
+I did not do a `nox-review wip` since it wanted to rebuild 7000+ packages, should be perfectly backwards compatible, though.
 
-From what I can find on other packages I looked through, the right way to install a glib schema is to run: 
+CC @grahamc for security expertise
 
-```
-${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas 
-```
+###### Things done
 
-For some reason in my package whenever I attempt to move my schema to that location and run the command, it doesn't seem to work and the `$out/share/glib-2.0` folder is empty.
-
-```
-    postInstall = ''
-      mkdir -p $out/share/glib-2.0/schemas/ $out/lib/girepository-1.0
-      cp onboard-default-settings.gschema.override.example $out/share/glib-2.0/schemas/10_onboard-default-settings.gschema.override
-      ${glib.dev}/bin/glib-compile-schemas $out/share/glib-2.0/schemas
-      '';
-```
-
-Even the schemas folder I created is gone. I've tried creating the directory in different sections of the package build and nothing seems to work. Is there a reason this directory would be getting deleted? And am I running the schema command correctly?
-
-## Technical details
-
-* System: (NixOS: `17.03.1298.5bafc71b61 (Gorilla))
-* Nix version: (nix-env (Nix) 1.11.9)
-* Nixpkgs version: ("17.03.1298.5bafc71b61")
-* Sandboxing enabled: (Yes)
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26702
+GitHub: https://github.com/NixOS/nixpkgs/pull/26703
+base-commit: 9f14594cbc7313f6aac5ad58c1f789ad45ac6f24
