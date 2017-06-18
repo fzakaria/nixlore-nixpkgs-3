@@ -1,39 +1,36 @@
-From: "jluttine" <jluttine@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cloudflare not supported by ddclient configuration
-Date: Sun, 18 Jun 2017 11:58:05 +0000
-Message-ID: <26691.c309273257@nixpkgs.nixlore.dev>
-In-Reply-To: <26691@nixpkgs.nixlore.dev>
-References: <26691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchgit: support "git@server:repo" URLs
+Date: Sun, 18 Jun 2017 12:00:01 +0000
+Message-ID: <26695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26691#issuecomment-309273257
-X-GitHub-Login: jluttine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26695
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my workaround in case someone is interested:
+###### Motivation for this change
 
-```
-    services.ddclient = {
-      enable = true;
-      server = "www.cloudflare.com";
-      username = "my@email.com";
-      password = "myglobalapi";
-      protocol = "cloudflare";
-      domain = "";
-      extraConfig = ''
-        zone=mydomain1.com
-        mydomain1.com
-        zone=mydomain2.com
-        mydomain2.com
-      '';
+Update the code that extracts the base name from a git repo URL so that
+it can deal with URLs like "git@server:repo".
 
-    nixpkgs.config.packageOverrides = super: let self = super.pkgs; in {
-      ddclient = super.ddclient.overrideAttrs (
-        oldAttrs: rec {
-          buildInputs = oldAttrs.buildInputs ++ [ pkgs.perlPackages.JSONAny ];
-        }
-      );
-    };
-```
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26695
+base-commit: 3477f560279e362477f2620b6f9b825e919629d5
