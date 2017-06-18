@@ -1,15 +1,35 @@
-From: "armijnhemel" <armijnhemel@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez5_28: remove expression for bluez5_28, as it is no longer needed
-Date: Sun, 18 Jun 2017 09:55:23 +0000
-Message-ID: <26665.c309267553@nixpkgs.nixlore.dev>
-In-Reply-To: <26665@nixpkgs.nixlore.dev>
-References: <26665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustfmt: 0.8.3 -> 0.9.0
+Date: Sun, 18 Jun 2017 10:09:25 +0000
+Message-ID: <26692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26665#issuecomment-309267553
-X-GitHub-Login: armijnhemel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26692
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, missed those, sorry. I will try to see if I can test those in the next X days
+###### Motivation for this change
+
+Update rustfmt to 0.9.0
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26692
+base-commit: 76ea4df5f9aa27161d85d591b58fda6ed5c7b16b
