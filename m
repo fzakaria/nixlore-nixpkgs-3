@@ -1,42 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "DIzFer" <DIzFer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskell-packages: ghc-syb-utils tests failing
-Date: Sun, 18 Jun 2017 09:18:13 +0000
-Message-ID: <26689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tdesktop: 1.0.27 -> 1.1.7
+Date: Sun, 18 Jun 2017 09:18:35 +0000
+Message-ID: <26690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26689
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26690
+X-GitHub-Login: DIzFer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Regression test for this package fails:
-```
-running tests
-Running 1 test suites...
-Test suite regression-tests: RUNNING...
+###### Motivation for this change
 
-<no location info>: error:
-    can't find file: /tmp/nix-build-ghc-syb-utils-0.2.3.1.drv-0/ghc-syb-utils-0.2.3.1/test/test-cases/GithubIssue9.hs
-Test suite regression-tests: FAIL
-Test suite logged to: dist/test/ghc-syb-utils-0.2.3.1-regression-tests.log
-0 of 1 test suites (0 of 1 test cases) passed.
-builder for ‘/nix/store/aj4rkxv1iwsna463cwjj8v7pihj5sdyx-ghc-syb-utils-0.2.3.1.drv’ failed with exit code 1
-error: build of ‘/nix/store/aj4rkxv1iwsna463cwjj8v7pihj5sdyx-ghc-syb-utils-0.2.3.1.drv’ failed
-/run/current-system/sw/bin/nix-shell: failed to build all dependencies
-```
-### Steps to reproduce
-On nixos-unstable:
 
-nix-shell -p haskellPackages.ghc-syb-utils
+###### Things done
+Now using gcc6 as per official recommendation, and some pushd/popd magic to apply a patch that's not supposed to be applied from root. Do tell if there's a better way to do that.
+Also, GYP_DEFINES didn't look like they were being used, since compilation was failing at some doUpdateCheck invocation (which is supposed to be disabled), so I copied the `-Dbuild_defines=${GYP_DEFINES}` line from Arch's PKGBUILD and is now working.
 
-## Technical details
-
-* System: 17.09pre109180.0d4431cfe9 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.10
-* Nixpkgs version: 17.09pre109180.0d4431cfe9
-* Sandboxing enabled: No
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26689
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26690
+base-commit: 3e430a8ee55813f5d2b128316bf599924f084908
