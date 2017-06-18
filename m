@@ -1,45 +1,15 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Strange newline in output of nix-env, and nix-build
-Date: Sun, 18 Jun 2017 03:46:45 +0000
-Message-ID: <26685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: Fix broken darwin build
+Date: Sun, 18 Jun 2017 06:40:48 +0000
+Message-ID: <26678.c309260034@nixpkgs.nixlore.dev>
+In-Reply-To: <26678@nixpkgs.nixlore.dev>
+References: <26678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26685
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26678#issuecomment-309260034
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-Recently, I notice that sometime console output of `nix-env` and/or `nix-build` have something like this
-
-    %
-
-    T
-    o
-    t
-    a
-    l
-
-full log can be found [here](https://github.com/NixOS/nixpkgs/files/1082887/nl.txt)
-
-### Steps to reproduce
-
-Not sure if it can reproduce, the above example is form `nix-env -iA nixos.arp-scan`
-
-    $ echo $TERM && echo $PS1
-    xterm-termite
-    [\u@ \w] \n$
-
-The problem is just occurred recently, I don't remember change any thing.
-
-## Technical details
-
-* System: NixOS: 17.09pre108553.0011f9065a (Hummingbird)
-* Nix version: nix-env (Nix) 1.12pre5350_7689181e
-* Nixpkgs version: "17.09pre108553.0011f9065a"
-* Sandboxing enabled:  build-use-sandbox = false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26685
+That fix has been tried already but causes crashes (reportedly).  Please see discussion on https://github.com/NixOS/nixpkgs/commit/d6454e6a1.  /cc @copumpkin.
