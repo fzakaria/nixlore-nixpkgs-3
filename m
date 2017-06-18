@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Sun, 18 Jun 2017 17:21:05 +0000
-Message-ID: <26007.rc122596451@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2017 17:23:13 +0000
+Message-ID: <26007.rc122596497@nixpkgs.nixlore.dev>
 In-Reply-To: <26007.rc122595504@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev> <26007.rc122595504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r122596451
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r122596497
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          then
 > +            export ''${CMD^^}=${prefix}''${CMD};
 
-Do we use those? I'm fine changing it to is awk or whatever.
+Both bash and `stdenv.shell` are 4.4 now AFAIK.
