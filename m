@@ -1,15 +1,15 @@
-From: "jbaum98" <jbaum98@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnutls: Fix broken darwin build
-Date: Sun, 18 Jun 2017 20:53:23 +0000
-Message-ID: <26678.c309302217@nixpkgs.nixlore.dev>
-In-Reply-To: <26678@nixpkgs.nixlore.dev>
-References: <26678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polyml: 5.6 -> 5.7
+Date: Sun, 18 Jun 2017 21:12:52 +0000
+Message-ID: <26683.merged.1497820372@nixpkgs.nixlore.dev>
+In-Reply-To: <26683@nixpkgs.nixlore.dev>
+References: <26683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26678#issuecomment-309302217
-X-GitHub-Login: jbaum98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26683
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't experienced any crashes. So what's recommended for getting it to work on darwin?
+Merged into master as bdb731a57ad6e3cb6a17901f1edc3e82e5224a25.
