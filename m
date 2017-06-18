@@ -1,13 +1,13 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Dridus" <Dridus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/39] Get rid of gcc-cross-wrapper
-Date: Sun, 18 Jun 2017 19:05:58 +0000
-Message-ID: <26007.rc122598581@nixpkgs.nixlore.dev>
+Date: Sun, 18 Jun 2017 19:11:41 +0000
+Message-ID: <26007.rc122598703@nixpkgs.nixlore.dev>
 In-Reply-To: <26007.rc122595504@nixpkgs.nixlore.dev>
 References: <26007@nixpkgs.nixlore.dev> <26007.rc122595504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r122598581
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26007#discussion_r122598703
+X-GitHub-Login: Dridus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          then
 > +            export ''${CMD^^}=${prefix}''${CMD};
 
-ah, okay. awk it is, then! (or whichever)
+I have a patch with `export $(echo "$CMD" | tr "[:lower:]" "[:upper:]")=${prefix}''${CMD}` that I'm waiting for a rebuild to confirm works correctly. this is on account of my non-knowledge of awk 😅
