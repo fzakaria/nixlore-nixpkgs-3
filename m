@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "vaartis" <vaartis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Manual: Add paragraph on xserver keyboard layout
-Date: Sun, 18 Jun 2017 12:01:45 +0000
-Message-ID: <26677.c309273435@nixpkgs.nixlore.dev>
-In-Reply-To: <26677@nixpkgs.nixlore.dev>
-References: <26677@nixpkgs.nixlore.dev>
+Subject: Re: IntelliJ Ultimate - 403 Forbidden when downloading
+Date: Sun, 18 Jun 2017 12:37:12 +0000
+Message-ID: <26674.c309275228@nixpkgs.nixlore.dev>
+In-Reply-To: <26674@nixpkgs.nixlore.dev>
+References: <26674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26677#issuecomment-309273435
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26674#issuecomment-309275228
+X-GitHub-Login: vaartis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, indeed.
+It's already 2017.4 in the repo. But yeah, 2017.1 doesn't work because of 403 on their site
