@@ -1,20 +1,17 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Speed up parsing @args.rsp compiler arguments
-Date: Sat, 17 Jun 2017 17:28:00 +0000
-Message-ID: <26554.c309228709@nixpkgs.nixlore.dev>
-In-Reply-To: <26554@nixpkgs.nixlore.dev>
-References: <26554@nixpkgs.nixlore.dev>
+Subject: Re: Chromium won't start under hardened profile
+Date: Sun, 18 Jun 2017 07:19:18 +0000
+Message-ID: <26511.c309261418@nixpkgs.nixlore.dev>
+In-Reply-To: <26511@nixpkgs.nixlore.dev>
+References: <26511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26554#issuecomment-309228709
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26511#issuecomment-309261418
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It certainly is slower than parsing with eval in the release:
-```sh
-args=$(<"${p:1}")
-eval 'for arg in '${args//$/\\$}'; do params+=("$arg"); done'
-```
-which incorrectly parses some files with `$` and `\`. (Correct parsing is documented [here](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html#index-fdump-go-spec). In fact [this](https://github.com/NixOS/nixpkgs/commit/175461e09b4631d87716308431b5f83fb2db396e) workaround fixed some cases and broke the one that I noticed in #25205.)
+I've set the NixOS option `security.chromiumSuidSandbox.enable` to
+`true` and the sysctl parameter `user.max_user_namespaces` back to
+`0`, and Chromium seems to work.
