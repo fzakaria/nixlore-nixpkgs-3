@@ -1,38 +1,31 @@
 From: "Justin Wood" <justin.k.wood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] Remove Erlang specific version retrieval
-Date: Mon, 19 Jun 2017 17:28:47 +0000
-Message-ID: <26716.patch.a19f9668f219@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] Fix quoting in Elixir generic builder
+Date: Mon, 19 Jun 2017 17:28:48 +0000
+Message-ID: <26716.patch.6db77ccef456@nixpkgs.nixlore.dev>
 In-Reply-To: <26716@nixpkgs.nixlore.dev>
 References: <26716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716/commits/a19f9668f219a47e2c819797c952950486bbba86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716/commits/6db77ccef456fd2d7426fa77390f2c05ac412143
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/lib.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/interpreters/elixir/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/beam-modules/lib.nix b/pkgs/development/beam-modules/lib.nix
-index da21cc17bf2f..dd4ed5e1bbf8 100644
---- a/pkgs/development/beam-modules/lib.nix
-+++ b/pkgs/development/beam-modules/lib.nix
-@@ -12,15 +12,6 @@ rec {
+diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+index a3f60a7f22e4..ff63406aea36 100644
+--- a/pkgs/development/interpreters/elixir/generic-builder.nix
++++ b/pkgs/development/interpreters/elixir/generic-builder.nix
+@@ -48,7 +48,7 @@ in
  
-   callPackage = callPackageWith pkgs;
- 
--  /* Erlang/OTP-specific version retrieval, returns 19 for OTP R19 */
--  getVersion = x:
--   let
--     parse = drv: (builtins.parseDrvName drv).version;
--   in builtins.replaceStrings ["B" "-"] ["." "."] (
--      if builtins.isString x
--      then parse x
--      else x.version or (parse x.name));
--
-   /* Uses generic-builder to evaluate provided drv containing OTP-version
-   specific data.
- 
+       for f in $out/bin/*; do
+        b=$(basename $f)
+-        if [ $b == "mix" ]; then continue; fi
++        if [ "$b" = mix ]; then continue; fi
+         wrapProgram $f \
+           --prefix PATH ":" "${stdenv.lib.makeBinPath [ erlang coreutils curl bash ]}" \
+           --set CURL_CA_BUNDLE /etc/ssl/certs/ca-certificates.crt
