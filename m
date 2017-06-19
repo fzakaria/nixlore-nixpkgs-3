@@ -1,15 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaarli: 0.8.1 -> 0.8.4
-Date: Mon, 19 Jun 2017 07:35:59 +0000
-Message-ID: <26706.merged.1497857759@nixpkgs.nixlore.dev>
-In-Reply-To: <26706@nixpkgs.nixlore.dev>
-References: <26706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mopidy-spotify: 3.0.0 -> 3.1.0
+Date: Mon, 19 Jun 2017 07:38:09 +0000
+Message-ID: <26701.merged.1497857889@nixpkgs.nixlore.dev>
+In-Reply-To: <26701@nixpkgs.nixlore.dev>
+References: <26701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26701
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-17.03 as 066a82fe8154512d4b3122043cd12424f698759a.
+Merged into master as d1ca00d79bf4da673d5c614525394e53cb4fefd7.
