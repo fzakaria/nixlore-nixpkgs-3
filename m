@@ -1,31 +1,16 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "twhitehead" <twhitehead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: moreutils: 0.61 won't build on darwin
-Date: Mon, 19 Jun 2017 22:46:29 +0000
-Message-ID: <26720.c309594589@nixpkgs.nixlore.dev>
-In-Reply-To: <26720@nixpkgs.nixlore.dev>
-References: <26720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Theano cleanup
+Date: Mon, 19 Jun 2017 23:02:08 +0000
+Message-ID: <26580.c309597313@nixpkgs.nixlore.dev>
+In-Reply-To: <26580@nixpkgs.nixlore.dev>
+References: <26580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26720#issuecomment-309594589
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#issuecomment-309597313
+X-GitHub-Login: twhitehead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm the following diff solves the issue for me:
-
-```diff
-diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
-index 51ac3249fe..5633e1db36 100644
---- a/pkgs/tools/misc/moreutils/default.nix
-+++ b/pkgs/tools/misc/moreutils/default.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
- 
-   propagatedBuildInputs = [ perl IPCRun TimeDate TimeDuration ];
- 
-+  buildFlags = "CC=cc";
-+
-   installFlags = "PREFIX=$(out)";
- 
-   postInstall = "wrapProgram $out/bin/chronic --prefix PERL5LIB : $PERL5LIB";
-```
+1. Cleaned up all the compiler stuff as per the prior discussion (used substituteInPlace as a cleaner substitution system without as many escaping issues as sed for this).
+2. Locked nvcc to a Nix provided gcc as ran into issues with it using whatever one happens to be in the path as well (would be ideal if the nvcc package did this itself, but that seems outside the scope of the Theano work).
