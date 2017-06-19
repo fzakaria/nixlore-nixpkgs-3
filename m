@@ -1,25 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
-Date: Mon, 19 Jun 2017 18:45:32 +0000
-Message-ID: <26716.c309530410@nixpkgs.nixlore.dev>
-In-Reply-To: <26716@nixpkgs.nixlore.dev>
-References: <26716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
+Date: Mon, 19 Jun 2017 18:52:28 +0000
+Message-ID: <26668.c309532569@nixpkgs.nixlore.dev>
+In-Reply-To: <26668@nixpkgs.nixlore.dev>
+References: <26668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#issuecomment-309530410
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#issuecomment-309532569
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current state of PR built successfully built on NixOS with sandboxes:
-
-$ nix-shell -p nox --run "nox-review pr 26668"
-...
-Result in /run/user/1000/nox-review-982bk1l1
-total 0
-lrwxrwxrwx 1 gleber users 57 Jun 19 20:36 result -> /nix/store/lnxk39nmhg03pi5lniz3v8kih6vz0sxa-hex2nix-0.0.5
-lrwxrwxrwx 1 gleber users 56 Jun 19 20:36 result-2 -> /nix/store/4npkcs2ds1dga0903mjbvj4ya3h3rq77-rebar3-3.3.2
-lrwxrwxrwx 1 gleber users 59 Jun 19 20:36 result-3 -> /nix/store/mfdf6z2hjxpyk1rrnj0knpzxxdnrmlva-relx-exe-3.18.0
-lrwxrwxrwx 1 gleber users 53 Jun 19 20:36 result-4 -> /nix/store/wx7bvpfimz0n68dkgjkai0kajxsx1h0a-lfe-1.2.1
-lrwxrwxrwx 1 gleber users 56 Jun 19 20:36 result-5 -> /nix/store/n3j5kw7glc12g9gdvj83h39airmfinp1-rebar3-3.3.2
+`nox-review` passed on OSX.
