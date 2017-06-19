@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluez5_28: remove expression for bluez5_28, as it is no longer needed
-Date: Mon, 19 Jun 2017 10:55:23 +0000
-Message-ID: <26665.c309406532@nixpkgs.nixlore.dev>
-In-Reply-To: <26665@nixpkgs.nixlore.dev>
-References: <26665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Enable HSTS when forceSSL is on
+Date: Mon, 19 Jun 2017 11:05:20 +0000
+Message-ID: <26681.c309408477@nixpkgs.nixlore.dev>
+In-Reply-To: <26681@nixpkgs.nixlore.dev>
+References: <26681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26665#issuecomment-309406532
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26681#issuecomment-309408477
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like this breaks evaluation.
+It's very easy to lock users out of the website, I would never enable HSTS by default, but we can make it optional.
