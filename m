@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Get rid of depending on OSXPrivateSDK headers in runtime closures
-Date: Mon, 19 Jun 2017 12:00:21 +0000
-Message-ID: <26710.c309419260@nixpkgs.nixlore.dev>
-In-Reply-To: <26710@nixpkgs.nixlore.dev>
-References: <26710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust: 2.0.a51 -> 2.1.0
+Date: Mon, 19 Jun 2017 12:07:12 +0000
+Message-ID: <26633.c309420599@nixpkgs.nixlore.dev>
+In-Reply-To: <26633@nixpkgs.nixlore.dev>
+References: <26633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26710#issuecomment-309419260
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26633#issuecomment-309420599
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hoping we can use multiple outputs here, but @copumpkin might have a different plan :)
+@FRidh Thanks, I missed that.
