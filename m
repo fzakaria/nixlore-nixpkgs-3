@@ -1,15 +1,22 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Package sublime-dev build.
-Date: Mon, 19 Jun 2017 17:57:38 +0000
-Message-ID: <26718.c309517695@nixpkgs.nixlore.dev>
-In-Reply-To: <26718@nixpkgs.nixlore.dev>
-References: <26718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coturn: allow use of ports < 1024
+Date: Mon, 19 Jun 2017 17:57:52 +0000
+Message-ID: <26632.rc122778930@nixpkgs.nixlore.dev>
+In-Reply-To: <26632.patch.c9fdf3f4db3f@nixpkgs.nixlore.dev>
+References: <26632@nixpkgs.nixlore.dev> <26632.patch.c9fdf3f4db3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26718#issuecomment-309517695
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26632#discussion_r122778930
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably have a note somewhere that says that a license is required
+> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
+> @@ -320,6 +320,11 @@ in {
+>          RuntimeDirectory = "turnserver";
+>          User = "turnserver";
+>          Group = "turnserver";
+> +		AmbientCapabilities =
+
+Looks like a tab snuck into the indentation here.
