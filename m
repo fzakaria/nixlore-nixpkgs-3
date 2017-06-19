@@ -1,23 +1,15 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python package hook to add /include/pythonx.x/ in NIX_CFLAGS_COMPILE
-Date: Mon, 19 Jun 2017 19:17:53 +0000
-Message-ID: <26719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
+Date: Mon, 19 Jun 2017 19:40:29 +0000
+Message-ID: <26716.c309548816@nixpkgs.nixlore.dev>
+In-Reply-To: <26716@nixpkgs.nixlore.dev>
+References: <26716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26719
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#issuecomment-309548816
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-`gcc` cannot find `pyconfig.h` even if `pkgs.python` is a `buildInput`.
-
-### Steps to reproduce
-Try to compile a code that includes `pyconfig.h`.
-
-## Technical details
-Would it be pertinent to automatically add this path into `NIX_CFLAGS_COMPILE`?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26719
+@ankhers my previous work on LFE might be helpful if you do. There should be a link on the old generalized Erlang PR. Please don't update to 1.3.0 in the process because there are some known issues and we're waiting on 1.3.1.
