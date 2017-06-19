@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update alsa lib, plugins, tools and utils
-Date: Mon, 19 Jun 2017 18:34:11 +0000
-Message-ID: <26643.merged.1497897251@nixpkgs.nixlore.dev>
-In-Reply-To: <26643@nixpkgs.nixlore.dev>
-References: <26643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
+Date: Mon, 19 Jun 2017 18:45:32 +0000
+Message-ID: <26716.c309530410@nixpkgs.nixlore.dev>
+In-Reply-To: <26716@nixpkgs.nixlore.dev>
+References: <26716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26643
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#issuecomment-309530410
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 285b749976452e7848ee28bddfcc0c005bfe180d.
+Current state of PR built successfully built on NixOS with sandboxes:
+
+$ nix-shell -p nox --run "nox-review pr 26668"
+...
+Result in /run/user/1000/nox-review-982bk1l1
+total 0
+lrwxrwxrwx 1 gleber users 57 Jun 19 20:36 result -> /nix/store/lnxk39nmhg03pi5lniz3v8kih6vz0sxa-hex2nix-0.0.5
+lrwxrwxrwx 1 gleber users 56 Jun 19 20:36 result-2 -> /nix/store/4npkcs2ds1dga0903mjbvj4ya3h3rq77-rebar3-3.3.2
+lrwxrwxrwx 1 gleber users 59 Jun 19 20:36 result-3 -> /nix/store/mfdf6z2hjxpyk1rrnj0knpzxxdnrmlva-relx-exe-3.18.0
+lrwxrwxrwx 1 gleber users 53 Jun 19 20:36 result-4 -> /nix/store/wx7bvpfimz0n68dkgjkai0kajxsx1h0a-lfe-1.2.1
+lrwxrwxrwx 1 gleber users 56 Jun 19 20:36 result-5 -> /nix/store/n3j5kw7glc12g9gdvj83h39airmfinp1-rebar3-3.3.2
