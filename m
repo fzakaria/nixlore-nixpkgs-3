@@ -1,16 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackaudio: 1.9.10 -> 1.9.11-RC1
-Date: Mon, 19 Jun 2017 17:55:26 +0000
-Message-ID: <26626.c309517079@nixpkgs.nixlore.dev>
-In-Reply-To: <26626@nixpkgs.nixlore.dev>
-References: <26626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
+Date: Mon, 19 Jun 2017 17:55:35 +0000
+Message-ID: <26668.rc122778337@nixpkgs.nixlore.dev>
+In-Reply-To: <26668.rc122724331@nixpkgs.nixlore.dev>
+References: <26668@nixpkgs.nixlore.dev> <26668.rc122724331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26626#issuecomment-309517079
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#discussion_r122778337
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cillianderoiste The pleasure is all mine. For way too long I had a jack override to unstable, so I had to compile *a lot* of stuff on each upgrade.
-Soon, no more!
+> diff --git a/doc/languages-frameworks/beam.xml b/doc/languages-frameworks/beam.xml
+> @@ -181,6 +240,27 @@ $ nix-env -f &quot;&lt;nixpkgs&gt;&quot; -iA beamPackages.ibrowse
+> [...]
+> +        { buildHex, buildMix, plug, absinthe }:
+> +        buildHex {
+> +          name = "absinthe_plug";
+> +          version = "1.0.0";
+> +          sha256 =
+> +              "08459823fe1fd4f0325a8bf0c937a4520583a5a26d73b193040ab30a1dfc0b33";
+> +          builder = buildMix;
+> +          beamDeps  = [ plug absinthe];
+
+Done
