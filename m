@@ -1,27 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
-Date: Mon, 19 Jun 2017 08:30:11 +0000
-Message-ID: <25603.rc122647410@nixpkgs.nixlore.dev>
-In-Reply-To: <25603.patch.977f2ea9a014@nixpkgs.nixlore.dev>
-References: <25603@nixpkgs.nixlore.dev> <25603.patch.977f2ea9a014@nixpkgs.nixlore.dev>
+Subject: Re: pinentry-mac causes `nix-store --optimise` to fail
+Date: Mon, 19 Jun 2017 12:18:54 +0000
+Message-ID: <25819.c309422979@nixpkgs.nixlore.dev>
+In-Reply-To: <25819@nixpkgs.nixlore.dev>
+References: <25819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r122647410
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25819#issuecomment-309422979
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +  inInitrd = any (fs: fs == "bcachefs") config.boot.initrd.supportedFilesystems;
-> +
-> +in
-> +
-> +{
-> +  config = mkIf (any (fs: fs == "bcachefs") config.boot.supportedFilesystems) {
-> +
-> +    system.fsPackages = [ pkgs.bcachefs-tools ];
-
-Shouldn't this also change the kernel installed until bcachefs gets upstream?
+Did you remove the uchg bit on `/nix/store/.links/1666wf33g20gqagij48gmh2wk7vxq07kp0a0avqf13hyjfyii7wx`? That also needs to be removed, since otherwise the link count on that file cannot be changed, I think.
