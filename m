@@ -1,61 +1,64 @@
 From: "Justin Wood" <justin.k.wood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] Include Elixir 1.5 rc
-Date: Mon, 19 Jun 2017 17:28:42 +0000
-Message-ID: <26716.patch.909da3998e9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] Inherit the elixir versions for beam modules
+Date: Mon, 19 Jun 2017 17:28:43 +0000
+Message-ID: <26716.patch.803797c6d698@nixpkgs.nixlore.dev>
 In-Reply-To: <26716@nixpkgs.nixlore.dev>
 References: <26716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716/commits/909da3998e9c59c17d17f31a9713b9894a6f8374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716/commits/803797c6d6983ea2652247b8335aa1f96744d323
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Rename attributes from elixir-1_x to elixir_1_x
 ---
- pkgs/development/beam-modules/default.nix    | 5 +++++
- pkgs/development/interpreters/elixir/1.5.nix | 6 ++++++
- pkgs/top-level/beam-packages.nix             | 1 +
- 3 files changed, 12 insertions(+)
- create mode 100644 pkgs/development/interpreters/elixir/1.5.nix
+ pkgs/development/beam-modules/default.nix | 8 ++++----
+ pkgs/top-level/beam-packages.nix          | 5 +----
+ 2 files changed, 5 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 69265aa53e4d..d1907e07262d 100644
+index d1907e07262d..ffafe88cc7f8 100644
 --- a/pkgs/development/beam-modules/default.nix
 +++ b/pkgs/development/beam-modules/default.nix
-@@ -39,6 +39,11 @@ let
-         # BEAM-based languages.
-         elixir = elixir-1_4;
+@@ -37,19 +37,19 @@ let
+         buildMix = callPackage ./build-mix.nix {};
  
-+        elixir-1_5 = lib.callElixir ../interpreters/elixir/1.5.nix "18" {
-+                       inherit rebar erlang;
-+                       debugInfo = true;
-+                     };
-+
-         elixir-1_4 = lib.callElixir ../interpreters/elixir/1.4.nix "18" {
+         # BEAM-based languages.
+-        elixir = elixir-1_4;
++        elixir = elixir_1_4;
+ 
+-        elixir-1_5 = lib.callElixir ../interpreters/elixir/1.5.nix "18" {
++        elixir_1_5_rc = lib.callElixir ../interpreters/elixir/1.5.nix "18" {
                         inherit rebar erlang;
                         debugInfo = true;
-diff --git a/pkgs/development/interpreters/elixir/1.5.nix b/pkgs/development/interpreters/elixir/1.5.nix
-new file mode 100644
-index 000000000000..4ef30204ce31
---- /dev/null
-+++ b/pkgs/development/interpreters/elixir/1.5.nix
-@@ -0,0 +1,6 @@
-+{ mkDerivation }:
-+
-+mkDerivation rec {
-+  version = "1.5.0-rc.0";
-+  sha256 = "1p0sawz86w9na56c42ivdacqxzldjb9s9cvl2isj3sy4nwsa0l0j";
-+}
+                      };
+ 
+-        elixir-1_4 = lib.callElixir ../interpreters/elixir/1.4.nix "18" {
++        elixir_1_4 = lib.callElixir ../interpreters/elixir/1.4.nix "18" {
+                        inherit rebar erlang;
+                        debugInfo = true;
+                      };
+ 
+-        elixir-1_3 = lib.callElixir ../interpreters/elixir/1.3.nix "18" {
++        elixir_1_3 = lib.callElixir ../interpreters/elixir/1.3.nix "18" {
+                        inherit rebar erlang;
+                        debugInfo = true;
+                      };
 diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-index 877feaee8710..3a2d91617838 100644
+index 3a2d91617838..8d01ad36139d 100644
 --- a/pkgs/top-level/beam-packages.nix
 +++ b/pkgs/top-level/beam-packages.nix
-@@ -57,6 +57,7 @@ rec {
+@@ -56,10 +56,7 @@ rec {
+     # Other Beam languages. These are built with `beam.interpreters.erlang`. To
      # access for example elixir built with different version of Erlang, use
      # `beam.packages.erlangR19.elixir`.
-     elixir = packages.erlang.elixir;
-+    elixir-1_5 = packages.erlang.elixir-1_5;
-     elixir-1_4 = packages.erlang.elixir-1_4;
-     elixir-1_3 = packages.erlang.elixir-1_3;
+-    elixir = packages.erlang.elixir;
+-    elixir-1_5 = packages.erlang.elixir-1_5;
+-    elixir-1_4 = packages.erlang.elixir-1_4;
+-    elixir-1_3 = packages.erlang.elixir-1_3;
++    inherit (packages.erlang) elixir elixir_1_5_rc elixir_1_4 elixir_1_3;
  
+     lfe = packages.erlang.lfe;
+   };
