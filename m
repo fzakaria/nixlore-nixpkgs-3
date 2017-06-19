@@ -1,15 +1,34 @@
-From: "jazmit" <jazmit@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: allow use of ports < 1024
-Date: Mon, 19 Jun 2017 15:12:16 +0000
-Message-ID: <26632.c309470641@nixpkgs.nixlore.dev>
-In-Reply-To: <26632@nixpkgs.nixlore.dev>
-References: <26632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-*-bin: update to latest
+Date: Mon, 19 Jun 2017 15:14:44 +0000
+Message-ID: <26715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26632#issuecomment-309470641
-X-GitHub-Login: jazmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26715
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would you prefer that I squished the commits together?
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26715
+base-commit: cb90e6a0361554d01b7a576af6c6fae4c28d7513
