@@ -1,15 +1,31 @@
-From: "cillianderoiste" <cillianderoiste@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jackaudio: 1.9.10 -> 1.9.11-RC1
-Date: Mon, 19 Jun 2017 12:27:55 +0000
-Message-ID: <26626.c309424879@nixpkgs.nixlore.dev>
-In-Reply-To: <26626@nixpkgs.nixlore.dev>
-References: <26626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Enable HSTS when forceSSL is on
+Date: Mon, 19 Jun 2017 12:34:10 +0000
+Message-ID: <26681.c309426215@nixpkgs.nixlore.dev>
+In-Reply-To: <26681@nixpkgs.nixlore.dev>
+References: <26681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26626#issuecomment-309424879
-X-GitHub-Login: cillianderoiste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26681#issuecomment-309426215
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon Ah, if KXStudio has been using it for months, then I think it's fine. Can you delete the jack-gcc5.patch file too please? Do you think we need to keep jack2Unstable at all? I see it's only used in libsoundio, so I guess that can use 1.9.11-RC1 instead?
+> It's very easy to lock users out of the website
+
+Well, personally I do not think that HSTS is _that_ scary, it does not pin a certificate and obtaining a valid certificate nowadays is incredibly easy.
+
+Anyway, I’m thinking about something like:
+
+~~~~
+virtualHosts."example.com" = {
+  sslStrict = {
+    enable = false;
+    maxAge = 31536000;
+    includeSubDomains = true;
+  };
+};
+~~~~
+
+I am also inclined towards always sending the header, but setting `max-age=0` if `enable` is `false`. That way changing `enable` to `false` will actually _disable_ HSTS, not just stop sending the header.
