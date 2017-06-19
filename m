@@ -1,26 +1,27 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-mac causes `nix-store --optimise` to fail
-Date: Mon, 19 Jun 2017 06:37:57 +0000
-Message-ID: <25819.c309351473@nixpkgs.nixlore.dev>
-In-Reply-To: <25819@nixpkgs.nixlore.dev>
-References: <25819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] linux-testing-bcachefs: init at 87a9a6e
+Date: Mon, 19 Jun 2017 08:30:11 +0000
+Message-ID: <25603.rc122647410@nixpkgs.nixlore.dev>
+In-Reply-To: <25603.patch.977f2ea9a014@nixpkgs.nixlore.dev>
+References: <25603@nixpkgs.nixlore.dev> <25603.patch.977f2ea9a014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25819#issuecomment-309351473
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25603#discussion_r122647410
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No flags anywhere, still fails:
+> diff --git a/nixos/modules/tasks/filesystems/bcachefs.nix b/nixos/modules/tasks/filesystems/bcachefs.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  inInitrd = any (fs: fs == "bcachefs") config.boot.initrd.supportedFilesystems;
+> +
+> +in
+> +
+> +{
+> +  config = mkIf (any (fs: fs == "bcachefs") config.boot.supportedFilesystems) {
+> +
+> +    system.fsPackages = [ pkgs.bcachefs-tools ];
 
-```
-$ /bin/ls -lOd /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4{,/Applications{,/pinentry-mac.app{,/Contents{,/PkgInfo}}}}
-dr-xr-xr-x  3 root  nixbld  - 102 Jan  1  1970 /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4
-dr-xr-xr-x  3 root  nixbld  - 102 Jan  1  1970 /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4/Applications
-dr-xr-xr-x  3 root  nixbld  - 102 Jan  1  1970 /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4/Applications/pinentry-mac.app
-dr-xr-xr-x  6 root  nixbld  - 204 Jan  1  1970 /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4/Applications/pinentry-mac.app/Contents
--r--r--r--  1 root  nixbld  -   8 Jan  1  1970 /nix/store/diw4mj51kw8njrv36ah7b3bjmkmvamph-pinentry-mac-0.9.4/Applications/pinentry-mac.app/Contents/PkgInfo
-```
-
-(the `-` after `nixbld` is `uchg` if I set that flag, `schg,uchg` if I set both of those, etc)
+Shouldn't this also change the kernel installed until bcachefs gets upstream?
