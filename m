@@ -1,41 +1,42 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "Robert Vollmert" <rob@vllmrt.net>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python-modules/protobuf:_fix_darwin_build_by_passin?= =?utf-8?q?g_C++_includes_exp=E2=80=A6?=
-Date: Mon, 19 Jun 2017 11:29:23 +0000
-Message-ID: <26709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python-modules/protobuf: fix darwin build by passing C++ includes explicitly
+Date: Mon, 19 Jun 2017 11:29:24 +0000
+Message-ID: <26709.patch.9ea503fa5576@nixpkgs.nixlore.dev>
+In-Reply-To: <26709@nixpkgs.nixlore.dev>
+References: <26709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26709/commits/9ea503fa55763f52b5a750fd440e270fb41326c1
 X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…licitly
-
 Fixes #26531.
 
 Copies the matplotlib solution, as mentioned by @knedlsepp.
-
-###### Motivation for this change
-
-To fix the python-protobuf build on darwin. Obsoletes #26606.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/protobuf.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26709
-base-commit: 9193bcb6b4488a768ca96dc542f16866758a4b74
+diff --git a/pkgs/development/python-modules/protobuf.nix b/pkgs/development/python-modules/protobuf.nix
+index f2f0f5025d11..44b9ed70a185 100644
+--- a/pkgs/development/python-modules/protobuf.nix
++++ b/pkgs/development/python-modules/protobuf.nix
+@@ -1,5 +1,5 @@
+ { stdenv, python, buildPythonPackage
+-, protobuf, google_apputils, pyext
++, protobuf, google_apputils, pyext, libcxx
+ , disabled, doCheck ? true }:
+ 
+ with stdenv.lib;
+@@ -8,6 +8,9 @@ buildPythonPackage rec {
+   inherit (protobuf) name src;
+   inherit disabled doCheck;
+ 
++  # work around python distutils compiling C++ with $CC
++  NIX_CFLAGS_COMPILE = stdenv.lib.optionalString stdenv.isDarwin "-I${libcxx}/include/c++/v1";
++
+   propagatedBuildInputs = [ protobuf google_apputils ];
+   buildInputs = [ google_apputils pyext ];
+ 
