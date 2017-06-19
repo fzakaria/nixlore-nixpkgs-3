@@ -1,25 +1,27 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: allow use of ports < 1024
-Date: Mon, 19 Jun 2017 17:58:10 +0000
-Message-ID: <26632.rc122779027@nixpkgs.nixlore.dev>
-In-Reply-To: <26632.patch.c9fdf3f4db3f@nixpkgs.nixlore.dev>
-References: <26632@nixpkgs.nixlore.dev> <26632.patch.c9fdf3f4db3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
+Date: Mon, 19 Jun 2017 17:58:33 +0000
+Message-ID: <26668.rc122779133@nixpkgs.nixlore.dev>
+In-Reply-To: <26668.rc122772815@nixpkgs.nixlore.dev>
+References: <26668@nixpkgs.nixlore.dev> <26668.rc122772815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26632#discussion_r122779027
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#discussion_r122779133
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/coturn.nix b/nixos/modules/services/networking/coturn.nix
-> @@ -320,6 +320,11 @@ in {
->          RuntimeDirectory = "turnserver";
->          User = "turnserver";
->          Group = "turnserver";
-> +		AmbientCapabilities =
-> +          mkIf (
-> +            cfg.listening-port < 1024 || cfg.alt-listening-port < 1024
-> +            || cfg.tls-listening-port < 1024 || cfg.alt-tls-listening-port < 1024
+> diff --git a/pkgs/development/beam-modules/lib.nix b/pkgs/development/beam-modules/lib.nix
+> @@ -12,6 +12,15 @@ rec {
+> [...]
+>    callPackage = callPackageWith pkgs;
+>  
+> +  /* Erlang/OTP-specific version retrieval, returns 19 for OTP R19 */
+> +  getVersion = x:
+> +   let
+> +     parse = drv: (builtins.parseDrvName drv).version;
+> +   in builtins.replaceStrings ["B" "-"] ["." "."] (
+> +      if stdenv.lib.isString x
 
-Shouldn't this check `cfg.min-port` too?
+Made it into builtins.isString instead
