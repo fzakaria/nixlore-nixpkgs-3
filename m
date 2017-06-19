@@ -1,39 +1,65 @@
 From: "Justin Wood" <justin.k.wood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] Add the new elixir versions to the top level
-Date: Mon, 19 Jun 2017 17:28:45 +0000
-Message-ID: <26716.patch.dc2f1569b30a@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] Remove additional OTP version information
+Date: Mon, 19 Jun 2017 17:28:46 +0000
+Message-ID: <26716.patch.cc09faa6fb30@nixpkgs.nixlore.dev>
 In-Reply-To: <26716@nixpkgs.nixlore.dev>
 References: <26716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716/commits/dc2f1569b30a61f43a2870867910ee21c8d8d5b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716/commits/cc09faa6fb3052da94066a3f95d317f5c720e054
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/beam-modules/default.nix | 6 +++---
+ pkgs/development/beam-modules/lib.nix     | 3 +--
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d80777adc54f..c3c1be513ba4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5990,8 +5990,14 @@ with pkgs;
+diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+index ffafe88cc7f8..f0a049bb4b23 100644
+--- a/pkgs/development/beam-modules/default.nix
++++ b/pkgs/development/beam-modules/default.nix
+@@ -39,17 +39,17 @@ let
+         # BEAM-based languages.
+         elixir = elixir_1_4;
  
-   inherit (beam.interpreters)
-     erlang erlang_odbc erlang_javac erlang_odbc_javac
--    erlangR17 erlangR18 erlangR19 erlangR20
--    erlang_basho_R16B02 elixir lfe;
-+    elixir elixir_1_5_rc elixir_1_4 elixir_1_3
-+    lfe
-+    erlangR16 erlangR16_odbc
-+    erlang_basho_R16B02 erlang_basho_R16B02_odbc
-+    erlangR17 erlangR17_odbc erlangR17_javac erlangR17_odbc_javac
-+    erlangR18 erlangR18_odbc erlangR18_javac erlangR18_odbc_javac
-+    erlangR19 erlangR19_odbc erlangR19_javac erlangR19_odbc_javac
-+    erlangR20 erlangR20_odbc erlangR20_javac erlangR20_odbc_javac;
+-        elixir_1_5_rc = lib.callElixir ../interpreters/elixir/1.5.nix "18" {
++        elixir_1_5_rc = lib.callElixir ../interpreters/elixir/1.5.nix {
+                        inherit rebar erlang;
+                        debugInfo = true;
+                      };
  
-   inherit (beam.packages.erlang)
-     rebar rebar3-open rebar3
+-        elixir_1_4 = lib.callElixir ../interpreters/elixir/1.4.nix "18" {
++        elixir_1_4 = lib.callElixir ../interpreters/elixir/1.4.nix {
+                        inherit rebar erlang;
+                        debugInfo = true;
+                      };
+ 
+-        elixir_1_3 = lib.callElixir ../interpreters/elixir/1.3.nix "18" {
++        elixir_1_3 = lib.callElixir ../interpreters/elixir/1.3.nix {
+                        inherit rebar erlang;
+                        debugInfo = true;
+                      };
+diff --git a/pkgs/development/beam-modules/lib.nix b/pkgs/development/beam-modules/lib.nix
+index 43c1a3e45d52..da21cc17bf2f 100644
+--- a/pkgs/development/beam-modules/lib.nix
++++ b/pkgs/development/beam-modules/lib.nix
+@@ -47,7 +47,6 @@ rec {
+   specific data.
+ 
+   drv: package containing version-specific args;
+-  vsn: minimum OTP version that Elixir will build on;
+   builder: generic builder for all Erlang versions;
+   args: arguments merged into version-specific args, used mostly to customize
+         dependencies;
+@@ -57,7 +56,7 @@ rec {
+   Please note that "mkDerivation" defined here is the one called from 1.4.nix
+   and similar files.
+   */
+-  callElixir = drv: vsn: args:
++  callElixir = drv: args:
+     let
+       inherit (stdenv.lib) versionAtLeast;
+       builder = callPackage ../interpreters/elixir/generic-builder.nix args;
