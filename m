@@ -1,15 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
-Date: Mon, 19 Jun 2017 17:59:42 +0000
-Message-ID: <26668.c309518245@nixpkgs.nixlore.dev>
-In-Reply-To: <26668@nixpkgs.nixlore.dev>
-References: <26668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
+Date: Mon, 19 Jun 2017 18:13:57 +0000
+Message-ID: <26716.c309521930@nixpkgs.nixlore.dev>
+In-Reply-To: <26716@nixpkgs.nixlore.dev>
+References: <26716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#issuecomment-309518245
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#issuecomment-309521930
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, fixed all comments (by addressing them in appropriate commits, hence commit ids have changed).
+#26668 should be merged before this. Once it is, I will need to make a couple modifications.
