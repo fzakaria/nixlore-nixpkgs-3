@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concat: init
-Date: Mon, 19 Jun 2017 08:01:55 +0000
-Message-ID: <26699.c309367359@nixpkgs.nixlore.dev>
-In-Reply-To: <26699@nixpkgs.nixlore.dev>
-References: <26699@nixpkgs.nixlore.dev>
+Subject: Re: IntelliJ Ultimate - 403 Forbidden when downloading
+Date: Mon, 19 Jun 2017 09:47:22 +0000
+Message-ID: <26674.c309391764@nixpkgs.nixlore.dev>
+In-Reply-To: <26674@nixpkgs.nixlore.dev>
+References: <26674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26699#issuecomment-309367359
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26674#issuecomment-309391764
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The functionality provided by this function overlaps with `symlinkJoin`.
+The policy is to keep two last minor versions of each major version, which means that we need to update the expression faster :).
