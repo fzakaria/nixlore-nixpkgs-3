@@ -1,27 +1,16 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.intelhex init at 2.1
-Date: Tue, 20 Jun 2017 21:30:34 +0000
-Message-ID: <26581.rc123101107@nixpkgs.nixlore.dev>
-In-Reply-To: <26581.rc122601201@nixpkgs.nixlore.dev>
-References: <26581@nixpkgs.nixlore.dev> <26581.rc122601201@nixpkgs.nixlore.dev>
+Subject: Re: Chromium freezes at start
+Date: Tue, 20 Jun 2017 21:38:17 +0000
+Message-ID: <26730.c309899410@nixpkgs.nixlore.dev>
+In-Reply-To: <26730@nixpkgs.nixlore.dev>
+References: <26730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26581#discussion_r123101107
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26730#issuecomment-309899410
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/intelhex/default.nix b/pkgs/development/python-modules/intelhex/default.nix
-> @@ -13,13 +13,6 @@ buildPythonPackage rec {
-> [...]
->  
-> -  # FAIL: test_xrange_longint (intelhex.test.TestXrangeLongInt)
-> -  # AssertionError: OverflowError not raised
-> -  #
-> -  # Harmless test failure:
-> -  #  https://github.com/bialix/intelhex/issues/14
-> -  doCheck = false;
-> -
-
-It's my understanding that the test will only fail on 64-bit systems.  Please keep that in mind.
+I suspect that commit "chromium: apply patch to fix chromecast" broke it because I have a working Chromium previously built based on cherry-picking from master, and its chromium expressions are the same 
+ as currently is in release-17.03 except for the lack of that patch.
