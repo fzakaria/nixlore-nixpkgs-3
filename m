@@ -1,36 +1,29 @@
-From: "schneefux" <schneefux+commit@schneefux.xyz>
+From: "schneefux" <schneefux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaarli: 0.8.4 -> 0.9.0
-Date: Tue, 20 Jun 2017 13:03:02 +0000
-Message-ID: <26724.patch.63022fdfcbad@nixpkgs.nixlore.dev>
-In-Reply-To: <26724@nixpkgs.nixlore.dev>
-References: <26724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wallabag: 2.2.2 -> 2.2.3
+Date: Tue, 20 Jun 2017 13:03:25 +0000
+Message-ID: <26725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26724/commits/63022fdfcbad164cf7e54b8be73b769ac9600502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26725
 X-GitHub-Login: schneefux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/shaarli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/servers/web-apps/shaarli/default.nix b/pkgs/servers/web-apps/shaarli/default.nix
-index 26e3f92931b9..1c58194027ad 100644
---- a/pkgs/servers/web-apps/shaarli/default.nix
-+++ b/pkgs/servers/web-apps/shaarli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "shaarli-${version}";
--  version = "0.8.4";
-+  version = "0.9.0";
- 
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${version}/shaarli-v${version}-full.tar.gz";
--    sha256 = "1p6yljl8v8p74n71az1h68nnsvffw2hkcfk9p2dldspi4k51vnb7";
-+    sha256 = "1l8waa26cq9rjh8hvhnlrsvj4606pz81msdmhljgqx7fdn5wzs5c";
-   };
- 
-   outputs = [ "out" "doc" ];
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26725
+base-commit: 908157c6c5517b6404c7ab13b9953a02f0f76229
