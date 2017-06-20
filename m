@@ -1,31 +1,22 @@
-From: "Igor Sharonov" <igsha@users.noreply.github.com>
+From: "ambrop72" <ambrop72@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] languagetool: fix arguments passing
-Date: Tue, 20 Jun 2017 19:29:51 +0000
-Message-ID: <26729.patch.8506fc3653ec@nixpkgs.nixlore.dev>
-In-Reply-To: <26729@nixpkgs.nixlore.dev>
-References: <26729@nixpkgs.nixlore.dev>
+Subject: Chromium freezes at start
+Date: Tue, 20 Jun 2017 19:49:23 +0000
+Message-ID: <26730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26729/commits/8506fc3653ecf83c56da5e8993a40174c25b9d32
-X-GitHub-Login: igsha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26730
+X-GitHub-Login: ambrop72
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/languagetool/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Issue description
 
-diff --git a/pkgs/tools/text/languagetool/default.nix b/pkgs/tools/text/languagetool/default.nix
-index 62d544ff4083..e08a5941ba9a 100644
---- a/pkgs/tools/text/languagetool/default.nix
-+++ b/pkgs/tools/text/languagetool/default.nix
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-     for lt in languagetool{,-commandline,-server};do
-     cat > $out/bin/$lt <<EXE
-     #!${stdenv.shell}
--    ${jdk}/bin/java -cp $out/share/ -jar $out/share/$lt.jar $@
-+    ${jdk}/bin/java -cp $out/share/ -jar $out/share/$lt.jar "\$@"
-     EXE
-     chmod +x $out/bin/$lt
-     done
+With the current release-17.03 channel after the latest Chromium updates (58.0.3029.110), Chromium no longer works in NixOS, it starts up seemingly fine but freezes after about a second.
+
+## Technical details
+
+nixpkgs channels/nixos-17.03 76d649b59484607901f0c1b8f737d8376a904019
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26730
