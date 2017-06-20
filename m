@@ -1,17 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minikube: Cannot build glusterfs
-Date: Tue, 20 Jun 2017 18:55:24 +0000
-Message-ID: <26721.c309854456@nixpkgs.nixlore.dev>
-In-Reply-To: <26721@nixpkgs.nixlore.dev>
-References: <26721@nixpkgs.nixlore.dev>
+Subject: Re: Plymouth does not show password prompt with encrypted root
+Date: Tue, 20 Jun 2017 19:09:58 +0000
+Message-ID: <26722.c309858350@nixpkgs.nixlore.dev>
+In-Reply-To: <26722@nixpkgs.nixlore.dev>
+References: <26722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26721#issuecomment-309854456
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722#issuecomment-309858350
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this related to the glusterfs error for 17.03 on Hydra, I wonder?
-
-http://hydra.nixos.org/build/54712389
+I remember myself trying to implement this some time ago; this would probably need us moving from shell scripts based initrd to systemd. Maybe I'll take another look at this...
