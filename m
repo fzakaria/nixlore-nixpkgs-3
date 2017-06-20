@@ -1,15 +1,33 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "juliendehos" <juliendehos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli update
-Date: Tue, 20 Jun 2017 20:05:53 +0000
-Message-ID: <26731.merged.1497989153@nixpkgs.nixlore.dev>
-In-Reply-To: <26731@nixpkgs.nixlore.dev>
-References: <26731@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencv: add openblas support
+Date: Tue, 20 Jun 2017 21:10:43 +0000
+Message-ID: <26733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26731
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26733
+X-GitHub-Login: juliendehos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fd606bdf3a1718577b37d08c39b7c90b7dbbfb3.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26733
+base-commit: 065bb61330ba73025980e724242f8b5af13310bf
