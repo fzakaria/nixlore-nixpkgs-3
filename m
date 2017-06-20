@@ -1,19 +1,33 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "Slabity" <Slabity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: allow use of ports < 1024
-Date: Tue, 20 Jun 2017 02:53:17 +0000
-Message-ID: <26632.r45021660@nixpkgs.nixlore.dev>
-In-Reply-To: <26632@nixpkgs.nixlore.dev>
-References: <26632@nixpkgs.nixlore.dev>
+Subject: Plymouth does not show password prompt with encrypted root
+Date: Tue, 20 Jun 2017 05:33:26 +0000
+Message-ID: <26722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26632#pullrequestreview-45021660
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722
+X-GitHub-Login: Slabity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
+Plymouth has the ability to ask the user for their password to decrypt their root device if necessary. Currently, Plymouth runs after the user already decrypts their device in the TTY, and as far as I can tell there is no option to override this.
 
-LGTM! You should probably squash, since the original commit is mooted by the new one.
+### Steps to reproduce
+1. Encrypt your root with LUKS.
 
-Reviewed-by: Ralith <Ralith@users.noreply.github.com>
+2. Enable plymouth:
+
+```boot.plymouth.enable = true```
+
+3. Reboot. The init process will request your password before plymouth runs.
+
+## Technical details
+
+* System: NixOS 17.09pre108553.0011f9065a (HummingBird)
+* Nix version: 1.11.9
+* Nixpkgs version: 17.09pre108553.0011f9065a
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26722
