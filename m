@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Tue, 20 Jun 2017 03:35:37 +0000
-Message-ID: <26021.c309635659@nixpkgs.nixlore.dev>
+Date: Tue, 20 Jun 2017 03:39:29 +0000
+Message-ID: <26021.c309636117@nixpkgs.nixlore.dev>
 In-Reply-To: <26021@nixpkgs.nixlore.dev>
 References: <26021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-309635659
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-309636117
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this does look like a mass rebuild. You can use `nix-env -f . -qa --out-path | sort` and diff to track down hash breakages, or just send this PR to `staging` instead.
+While these changes should all still be valid, some of the core packages have been broken again after rebasing on master.  I'll do some more work on it and either fix the non-cygwin hash breakages or retarget to staging.
