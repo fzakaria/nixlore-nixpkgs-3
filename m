@@ -1,15 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] statifier: 1.7.3 -> 1.7.4
-Date: Tue, 20 Jun 2017 23:14:18 +0000
-Message-ID: <26734.c309917873@nixpkgs.nixlore.dev>
-In-Reply-To: <26734@nixpkgs.nixlore.dev>
-References: <26734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minikube: 0.19.0 -> 0.19.1
+Date: Tue, 20 Jun 2017 23:32:55 +0000
+Message-ID: <26735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26734#issuecomment-309917873
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26735
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the `my_gdb: can't PTRACE_PEEKTEXT - 'Input/output error' (errno=5)` error as per https://sourceforge.net/p/statifier/discussion/358807/thread/1e4b98e4/
+###### Motivation for this change
+Update
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26735
+base-commit: d04286be345c653a5b0f5ba377cabef76dec2afd
