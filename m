@@ -1,16 +1,15 @@
-From: "ambrop72" <ambrop72@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Chromium freezes at start
-Date: Tue, 20 Jun 2017 21:38:17 +0000
-Message-ID: <26730.c309899410@nixpkgs.nixlore.dev>
-In-Reply-To: <26730@nixpkgs.nixlore.dev>
-References: <26730@nixpkgs.nixlore.dev>
+Subject: Re: Cannot create glib schema
+Date: Tue, 20 Jun 2017 22:07:03 +0000
+Message-ID: <26702.c309905634@nixpkgs.nixlore.dev>
+In-Reply-To: <26702@nixpkgs.nixlore.dev>
+References: <26702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26730#issuecomment-309899410
-X-GitHub-Login: ambrop72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26702#issuecomment-309905634
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect that commit "chromium: apply patch to fix chromecast" broke it because I have a working Chromium previously built based on cherry-picking from master, and its chromium expressions are the same 
- as currently is in release-17.03 except for the lack of that patch.
+It looks like the error I was getting was unrelated to where the glib schema was being installed. The [fix for my problem](https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-309905055) was to install `pkgs.gnome3.dconf` system-wide.
