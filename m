@@ -1,33 +1,21 @@
-From: "Slabity" <Slabity@users.noreply.github.com>
+From: "gleber" <gleber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plymouth does not show password prompt with encrypted root
-Date: Tue, 20 Jun 2017 05:33:26 +0000
-Message-ID: <26722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
+Date: Tue, 20 Jun 2017 05:44:27 +0000
+Message-ID: <26668.c309650785@nixpkgs.nixlore.dev>
+In-Reply-To: <26668@nixpkgs.nixlore.dev>
+References: <26668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26722
-X-GitHub-Login: Slabity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#issuecomment-309650785
+X-GitHub-Login: gleber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Plymouth has the ability to ask the user for their password to decrypt their root device if necessary. Currently, Plymouth runs after the user already decrypts their device in the TTY, and as far as I can tell there is no option to override this.
+@yurrriq That's a good piece of feedback! I am not sure how this can be done better.
 
-### Steps to reproduce
-1. Encrypt your root with LUKS.
+I see two problems:
+- if you override `beam.interpreters.erlang` it should switch `beam.packages.erlang` to the same version automagically (this is probably fixable by adding a fixpoint inside `beam` itself);
+- the fact that you need to manually go first into `beam`, then into `interpreters` to do the override of `beam.interpreters.erlang` is a bit ugly - I suspect some sort of override function can be added inside `beam` to make this easier.
 
-2. Enable plymouth:
-
-```boot.plymouth.enable = true```
-
-3. Reboot. The init process will request your password before plymouth runs.
-
-## Technical details
-
-* System: NixOS 17.09pre108553.0011f9065a (HummingBird)
-* Nix version: 1.11.9
-* Nixpkgs version: 17.09pre108553.0011f9065a
-* Sandboxing enabled: false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26722
+I will take a look sometime this week.
