@@ -1,44 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] kig: fixup inputs and outputs
-Date: Wed, 21 Jun 2017 13:57:48 +0000
-Message-ID: <26748.patch.df34611b9a09@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] kio-extras: fixup inputs and outputs
+Date: Wed, 21 Jun 2017 13:57:49 +0000
+Message-ID: <26748.patch.03e702ebe7df@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/df34611b9a09f667205fcb06555d7290dfa17295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/03e702ebe7dfa7a993e01669db7a47f523a7271a
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kig.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/applications/kde/kio-extras.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/kig.nix b/pkgs/applications/kde/kig.nix
-index f2a1d275f6e5..7b8589077952 100644
---- a/pkgs/applications/kde/kig.nix
-+++ b/pkgs/applications/kde/kig.nix
-@@ -1,7 +1,8 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
--  kparts, qtsvg, qtxmlpatterns, ktexteditor, boost
-+  boost, karchive, kcrash, kiconthemes, kparts, ktexteditor, qtsvg,
-+  qtxmlpatterns,
- }:
- 
- mkDerivation {
-@@ -11,9 +12,8 @@ mkDerivation {
-     maintainers = with lib.maintainers; [ raskin ];
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index 50709a7ddef7..a78da6f48ca2 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -13,7 +13,7 @@ mkDerivation {
+     maintainers = [ lib.maintainers.ttuegel ];
    };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ boost ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools shared_mime_info ];
 -  propagatedBuildInputs = [
--    kparts qtsvg qtxmlpatterns ktexteditor
 +  buildInputs = [
-+    boost karchive kcrash kiconthemes kparts ktexteditor qtsvg qtxmlpatterns
-   ];
- }
- 
+     exiv2 kactivities karchive kbookmarks kconfig kconfigwidgets kcoreaddons
+     kdbusaddons kguiaddons kdnssd kiconthemes ki18n kio khtml kdelibs4support
+     kpty libmtp libssh openexr openslp phonon qtsvg samba solid
