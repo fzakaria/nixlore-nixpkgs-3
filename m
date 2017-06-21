@@ -1,60 +1,53 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] kdiagram: init at 2.6.0
-Date: Wed, 21 Jun 2017 13:58:41 +0000
-Message-ID: <26748.patch.082329d77271@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] kqtquickcharts: init at 17.04.0
+Date: Wed, 21 Jun 2017 13:58:42 +0000
+Message-ID: <26748.patch.e37fec3e5ea2@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/082329d772715c59b2c05b91102688a94cb3b1c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/e37fec3e5ea2cd6d7dc8ae862cb462eddabaae71
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/kdiagram/default.nix            | 21 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/libraries/kdiagram/default.nix
+ pkgs/applications/kde/default.nix        |  1 +
+ pkgs/applications/kde/kqtquickcharts.nix | 15 +++++++++++++++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/applications/kde/kqtquickcharts.nix
 
-diff --git a/pkgs/development/libraries/kdiagram/default.nix b/pkgs/development/libraries/kdiagram/default.nix
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 92b3af5834e2..288f9c66a1dc 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -107,6 +107,7 @@ let
+       kontact = callPackage ./kontact.nix {};
+       kontactinterface = callPackage ./kontactinterface.nix {};
+       kpimtextedit = callPackage ./kpimtextedit.nix {};
++      kqtquickcharts = callPackage ./kqtquickcharts.nix {};
+       krfb = callPackage ./krfb.nix {};
+       ktnef = callPackage ./ktnef.nix {};
+       kwalletmanager = callPackage ./kwalletmanager.nix {};
+diff --git a/pkgs/applications/kde/kqtquickcharts.nix b/pkgs/applications/kde/kqtquickcharts.nix
 new file mode 100644
-index 000000000000..853f02f566a0
+index 000000000000..2b3dc5313d9a
 --- /dev/null
-+++ b/pkgs/development/libraries/kdiagram/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/applications/kde/kqtquickcharts.nix
+@@ -0,0 +1,15 @@
 +{
-+  mkDerivation, fetchurl, lib,
-+  extra-cmake-modules, qttools,
-+  qtbase, qtsvg,
++  mkDerivation, lib,
++  extra-cmake-modules,
++  qtbase, qtdeclarative,
 +}:
 +
 +mkDerivation {
-+  name = "kdiagram-2.6.0";
-+  src = fetchurl {
-+    url = "https://download.kde.org/stable/kdiagram/2.6.0/src/kdiagram-2.6.0.tar.xz";
-+    sha256 = "10hqk12wwgbiq4q5145s8v7v96j621ckq1yil9s4pihmgsnqsy02";
-+  };
-+  nativeBuildInputs = [ extra-cmake-modules qttools ];
-+  propagatedBuildInputs = [ qtbase qtsvg ];
++  name = "kqtquickcharts";
 +  meta = {
-+    shortDescription = "Libraries for creating business diagrams";
-+    license = lib.licenses.gpl2;
-+    platforms = qtbase.meta.platforms;
++    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
 +    maintainers = [ lib.maintainers.ttuegel ];
 +  };
++  nativeBuildInputs = [ extra-cmake-modules ];
++  propagatedBuildInputs = [ qtbase qtdeclarative ];
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1637de70292f..fe751f823711 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9783,6 +9783,8 @@ with pkgs;
-       kirigami_1
-       kirigami_2;
- 
-+    kdiagram = callPackage ../development/libraries/kdiagram { };
-+
-     kirigami = kirigami_1;
- 
-     libcommuni = callPackage ../development/libraries/libcommuni { };
