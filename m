@@ -1,53 +1,56 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] kqtquickcharts: init at 17.04.0
-Date: Wed, 21 Jun 2017 13:58:42 +0000
-Message-ID: <26748.patch.e37fec3e5ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] eventviews: init at 17.04.0
+Date: Wed, 21 Jun 2017 13:58:43 +0000
+Message-ID: <26748.patch.ca74da2728a6@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/e37fec3e5ea2cd6d7dc8ae862cb462eddabaae71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/ca74da2728a660d1832071647d7f030563a4774d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix        |  1 +
- pkgs/applications/kde/kqtquickcharts.nix | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/applications/kde/kqtquickcharts.nix
+ pkgs/applications/kde/default.nix    |  1 +
+ pkgs/applications/kde/eventviews.nix | 18 ++++++++++++++++++
+ 2 files changed, 19 insertions(+)
+ create mode 100644 pkgs/applications/kde/eventviews.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 92b3af5834e2..288f9c66a1dc 100644
+index 288f9c66a1dc..c0aaaed3e03e 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -107,6 +107,7 @@ let
-       kontact = callPackage ./kontact.nix {};
-       kontactinterface = callPackage ./kontactinterface.nix {};
-       kpimtextedit = callPackage ./kpimtextedit.nix {};
-+      kqtquickcharts = callPackage ./kqtquickcharts.nix {};
-       krfb = callPackage ./krfb.nix {};
-       ktnef = callPackage ./ktnef.nix {};
-       kwalletmanager = callPackage ./kwalletmanager.nix {};
-diff --git a/pkgs/applications/kde/kqtquickcharts.nix b/pkgs/applications/kde/kqtquickcharts.nix
+@@ -64,6 +64,7 @@ let
+       calendarsupport = callPackage ./calendarsupport.nix {};
+       dolphin = callPackage ./dolphin.nix {};
+       dolphin-plugins = callPackage ./dolphin-plugins.nix {};
++      eventviews = callPackage ./eventviews.nix {};
+       ffmpegthumbs = callPackage ./ffmpegthumbs.nix { };
+       filelight = callPackage ./filelight.nix {};
+       grantleetheme = callPackage ./grantleetheme {};
+diff --git a/pkgs/applications/kde/eventviews.nix b/pkgs/applications/kde/eventviews.nix
 new file mode 100644
-index 000000000000..2b3dc5313d9a
+index 000000000000..cc1e83f6581d
 --- /dev/null
-+++ b/pkgs/applications/kde/kqtquickcharts.nix
-@@ -0,0 +1,15 @@
++++ b/pkgs/applications/kde/eventviews.nix
+@@ -0,0 +1,18 @@
 +{
-+  mkDerivation, lib,
-+  extra-cmake-modules,
-+  qtbase, qtdeclarative,
++  mkDerivation, lib, kdepimTeam,
++  extra-cmake-modules, kdoctools,
++  akonadi, calendarsupport, kcalutils, kdiagram, libkdepim, qtbase, qttools,
 +}:
 +
 +mkDerivation {
-+  name = "kqtquickcharts";
++  name = "eventviews";
 +  meta = {
 +    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
-+    maintainers = [ lib.maintainers.ttuegel ];
++    maintainers = kdepimTeam;
 +  };
-+  nativeBuildInputs = [ extra-cmake-modules ];
-+  propagatedBuildInputs = [ qtbase qtdeclarative ];
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [
++    akonadi calendarsupport kcalutils kdiagram libkdepim qtbase qttools
++  ];
++  outputs = [ "out" "dev" ];
 +}
