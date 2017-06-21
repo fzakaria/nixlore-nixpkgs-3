@@ -1,83 +1,68 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "Jos van den Oever" <jos@vandenoever.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] kmail: init at 17.04.0
-Date: Wed, 21 Jun 2017 13:58:20 +0000
-Message-ID: <26748.patch.47b59447cf16@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] grantleetheme: check for a null pointer
+Date: Wed, 21 Jun 2017 13:58:21 +0000
+Message-ID: <26748.patch.ded7d7395fde@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/47b59447cf1681878a45ba803def3de345000d76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/ded7d7395fde843b8b233c4e76ea720118f03d53
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix |  1 +
- pkgs/applications/kde/kmail.nix   | 29 +++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  4 ++--
- 3 files changed, 32 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/applications/kde/kmail.nix
+ pkgs/applications/kde/grantleetheme.nix       |  4 ++-
+ .../kde/grantleetheme_check_null.patch        | 25 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/kde/grantleetheme_check_null.patch
 
-diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index d4772fa7176c..2a2cad012250 100644
---- a/pkgs/applications/kde/default.nix
-+++ b/pkgs/applications/kde/default.nix
-@@ -84,6 +84,7 @@ let
-       kimap = callPackage ./kimap.nix {};
-       kio-extras = callPackage ./kio-extras.nix {};
-       kldap = callPackage ./kldap.nix {};
-+      kmail = callPackage ./kmail.nix {};
-       kmailtransport = callPackage ./kmailtransport.nix {};
-       kmbox = callPackage ./kmbox.nix {};
-       kmime = callPackage ./kmime.nix {};
-diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
+diff --git a/pkgs/applications/kde/grantleetheme.nix b/pkgs/applications/kde/grantleetheme.nix
+index 9555e153a301..976ccbe28ce6 100644
+--- a/pkgs/applications/kde/grantleetheme.nix
++++ b/pkgs/applications/kde/grantleetheme.nix
+@@ -10,9 +10,11 @@ mkDerivation {
+     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
+     maintainers = kdepimTeam;
+   };
++  output = [ "out" "dev" ];
++  patches = [ ./grantleetheme_check_null.patch ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     grantlee5 ki18n kiconthemes knewstuff kservice kxmlgui qtbase
+   ];
+-  output = [ "out" "dev" ];
++  propagatedBuildInputs = [ grantlee5 kiconthemes knewstuff ];
+ }
+diff --git a/pkgs/applications/kde/grantleetheme_check_null.patch b/pkgs/applications/kde/grantleetheme_check_null.patch
 new file mode 100644
-index 000000000000..ec8c98927795
+index 000000000000..730d5b0fe261
 --- /dev/null
-+++ b/pkgs/applications/kde/kmail.nix
-@@ -0,0 +1,29 @@
-+{
-+  mkDerivation, lib, kdepimTeam,
-+  extra-cmake-modules, kdoctools,
-+  akonadi-search, kbookmarks, kcalutils, kcmutils, kcompletion, kconfig,
-+  kconfigwidgets, kcoreaddons, kdelibs4support, kdepim-apps-libs,
-+  kdepim-runtime, kguiaddons, ki18n, kiconthemes, kinit, kio, kldap,
-+  kmail-account-wizard, kmailtransport, knotifications, knotifyconfig,
-+  kontactinterface, kparts, kpty, kservice, ktextwidgets, ktnef, kwallet,
-+  kwidgetsaddons, kwindowsystem, kxmlgui, libgravatar, libksieve, mailcommon,
-+  messagelib, pim-sieve-editor, qtscript, qtwebengine,
-+}:
-+
-+mkDerivation {
-+  name = "kmail";
-+  meta = {
-+    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
-+    maintainers = kdepimTeam;
-+  };
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    akonadi-search kbookmarks kcalutils kcmutils kcompletion kconfig
-+    kconfigwidgets kcoreaddons kdelibs4support kdepim-apps-libs kguiaddons ki18n
-+    kiconthemes kinit kio kldap kmail-account-wizard kmailtransport
-+    knotifications knotifyconfig kontactinterface kparts kpty kservice
-+    ktextwidgets ktnef kwidgetsaddons kwindowsystem kxmlgui libgravatar
-+    libksieve mailcommon messagelib pim-sieve-editor qtscript qtwebengine
-+  ];
-+  propagatedUserEnvPkgs = [ kdepim-runtime kwallet ];
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 818c73495e99..0bdea2b80b8a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14639,8 +14639,8 @@ with pkgs;
- 
-   inherit (kdeApplications)
-     akonadi ark dolphin ffmpegthumbs filelight gwenview kate kdenlive
--    kcachegrind kcalc kcolorchooser kcontacts kdf kgpg khelpcenter kig kmix
--    kolourpaint kompare konsole krfb kwalletmanager marble okteta okular
-+    kcachegrind kcalc kcolorchooser kcontacts kdf kgpg khelpcenter kig kmail
-+    kmix kolourpaint kompare konsole krfb kwalletmanager marble okteta okular
-     spectacle;
- 
-   kdeconnect = libsForQt5.callPackage ../applications/misc/kdeconnect { };
++++ b/pkgs/applications/kde/grantleetheme_check_null.patch
+@@ -0,0 +1,25 @@
++diff --git a/src/grantleetheme.cpp b/src/grantleetheme.cpp
++index b86fc3a..8af72f4 100644
++--- a/src/grantleetheme.cpp
+++++ b/src/grantleetheme.cpp
++@@ -102,7 +102,10 @@ QString ThemePrivate::errorTemplate(const QString &reason,
++     Grantlee::Context ctx = createContext();
++     ctx.insert(QStringLiteral("error"), reason);
++     ctx.insert(QStringLiteral("templateName"), origTemplateName);
++-    ctx.insert(QStringLiteral("errorMessage"), failedTemplate->errorString());
+++    const QString errorString = failedTemplate
+++            ? failedTemplate->errorString()
+++            : QStringLiteral("(null template)");
+++    ctx.insert(QStringLiteral("errorMessage"), errorString);
++     return tpl->render(&ctx);
++ }
++ 
++@@ -208,7 +211,7 @@ QString Theme::render(const QString &templateName, const QVariantHash &data, con
++     }
++ 
++     Grantlee::Template tpl = d->loader->loadByName(templateName, ThemePrivate::sEngine);
++-    if (tpl->error()) {
+++    if (!tpl || tpl->error()) {
++         return d->errorTemplate(i18n("Template parsing error"), templateName, tpl);
++     }
++ 
