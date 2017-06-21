@@ -1,29 +1,38 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] kdenetwork-filesharing: fixup inputs and outputs
-Date: Wed, 21 Jun 2017 13:57:44 +0000
-Message-ID: <26748.patch.eb1ab77bd298@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] kdf: fixup inputs and outputs
+Date: Wed, 21 Jun 2017 13:57:45 +0000
+Message-ID: <26748.patch.1ca5c1591433@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/eb1ab77bd298df8c98d216034ee2e279ae1a59c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/1ca5c1591433654f5b515727d1e5683fdbcf02ad
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kdenetwork-filesharing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/kde/kdf.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kdenetwork-filesharing.nix b/pkgs/applications/kde/kdenetwork-filesharing.nix
-index 62176f3f3bbd..d251eb74f274 100644
---- a/pkgs/applications/kde/kdenetwork-filesharing.nix
-+++ b/pkgs/applications/kde/kdenetwork-filesharing.nix
+diff --git a/pkgs/applications/kde/kdf.nix b/pkgs/applications/kde/kdf.nix
+index 333fea3df53e..eef94fd5eb24 100644
+--- a/pkgs/applications/kde/kdf.nix
++++ b/pkgs/applications/kde/kdf.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+-  kcmutils
++  kcmutils, ki18n, kiconthemes, kio, knotifications, kxmlgui,
+ }:
+ 
+ mkDerivation {
 @@ -11,5 +11,5 @@ mkDerivation {
-     maintainers = [ lib.maintainers.ttuegel ];
+     maintainers = [ lib.maintainers.peterhoeg ];
    };
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  propagatedBuildInputs = [ kcoreaddons ki18n kio kwidgetsaddons samba ];
-+  buildInputs = [ kcoreaddons ki18n kio kwidgetsaddons samba ];
+-  propagatedBuildInputs = [ kcmutils ];
++  buildInputs = [ kcmutils ki18n kiconthemes kio knotifications kxmlgui ];
  }
