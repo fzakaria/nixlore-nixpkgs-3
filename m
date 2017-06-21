@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: building python3Packages.protobuf3_2 on OS X fails due to string include
-Date: Wed, 21 Jun 2017 06:52:14 +0000
-Message-ID: <26531.closed.1498027934@nixpkgs.nixlore.dev>
-In-Reply-To: <26531@nixpkgs.nixlore.dev>
-References: <26531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdevelop: 5.0.4 -> 5.1.1
+Date: Wed, 21 Jun 2017 20:27:06 +0000
+Message-ID: <26404.c310195177@nixpkgs.nixlore.dev>
+In-Reply-To: <26404@nixpkgs.nixlore.dev>
+References: <26404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26531
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26404#issuecomment-310195177
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done
