@@ -1,35 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Arelle: init at 2017-06-01
-Date: Wed, 21 Jun 2017 10:54:31 +0000
-Message-ID: <26741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add roberth
+Date: Wed, 21 Jun 2017 10:54:32 +0000
+Message-ID: <26741.patch.66142b49a437@nixpkgs.nixlore.dev>
+In-Reply-To: <26741@nixpkgs.nixlore.dev>
+References: <26741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26741/commits/66142b49a4377f3d70c1f010349b46b70abe6f2f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Arelle was not packaged previously. It is the open source implementation of the W3C XBRL specifications.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26741
-base-commit: d3ceaccb42cb1b02c035ba1edc7e09e74bfbe004
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index d4f9d1c31a8e..e0b0d89c0169 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -467,6 +467,7 @@
+   rob = "Rob Vermaas <rob.vermaas@gmail.com>";
+   robberer = "Longrin Wischnewski <robberer@freakmail.de>";
+   robbinch = "Robbin C. <robbinch33@gmail.com>";
++  roberth = "Robert Hensing <nixpkgs@roberthensing.nl>";
+   robgssp = "Rob Glossop <robgssp@gmail.com>";
+   roblabla = "Robin Lambertz <robinlambertz+dev@gmail.com>";
+   roconnor = "Russell O'Connor <roconnor@theorem.ca>";
