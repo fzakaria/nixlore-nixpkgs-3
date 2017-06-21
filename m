@@ -1,44 +1,21 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "vanschelven" <vanschelven@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Revert "kdepim-runtime: patch from upstream to fix IMAP resource crash"
-Date: Wed, 21 Jun 2017 13:59:07 +0000
-Message-ID: <26748.patch.a2f3c4b56693@nixpkgs.nixlore.dev>
-In-Reply-To: <26748@nixpkgs.nixlore.dev>
-References: <26748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.terminal: 0.6.3 -> 0.8.5.1
+Date: Wed, 21 Jun 2017 14:36:34 +0000
+Message-ID: <26742.c310098766@nixpkgs.nixlore.dev>
+In-Reply-To: <26742@nixpkgs.nixlore.dev>
+References: <26742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/a2f3c4b56693475798971f144ac51d34b71c7dec
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26742#issuecomment-310098766
+X-GitHub-Login: vanschelven
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a6d746fbd12a6633e775e2cb52793f4baa8bab36.
----
- pkgs/applications/kde/kdepim-runtime.nix | 9 +--------
- 1 file changed, 1 insertion(+), 8 deletions(-)
+I can't really weight in on the "by design or not" from the perspective of NixOs; other than the fact that the fact that most packages are stuck on a pre-`gnome3` version might as well be explained by laziness (not to be understood as a language feature but rather a feature of humanity) as by being a design decision proper.
 
-diff --git a/pkgs/applications/kde/kdepim-runtime.nix b/pkgs/applications/kde/kdepim-runtime.nix
-index f267c6a83064..01683a6315c1 100644
---- a/pkgs/applications/kde/kdepim-runtime.nix
-+++ b/pkgs/applications/kde/kdepim-runtime.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, kdepimTeam, fetchpatch,
-+  mkDerivation, lib, kdepimTeam,
-   extra-cmake-modules, kdoctools,
-   shared_mime_info,
-   akonadi, akonadi-calendar, akonadi-contacts, akonadi-mime, akonadi-notes,
-@@ -20,13 +20,6 @@ mkDerivation {
-     kalarmcal kcalutils kcontacts kdav kdelibs4support kidentitymanagement kimap
-     kmailtransport kmbox kmime knotifications knotifyconfig qtwebengine
-   ];
--  patches = [
--    # Fix crash in IMAP Akonadi resource
--    (fetchpatch {
--      url = "https://cgit.kde.org/kdepim-runtime.git/patch/?id=611510d0a005bc93102aa4b9f1a5b5f9905c4179";
--      sha256 = "1zidfqwzj5waq01iqzgq1imr8aq7a2h5aysygi4ynakwgr4ypxcj";
--    })
--  ];
-   # Attempts to build some files before dependencies have been generated
-   enableParallelBuilding = false;
- }
+I did do a bit of research on whether there are any Xfce-given reasons to hold back to the GTK+2 versions, but I can't really find any such indication on their site. As a matter of fact I couldn't find any support schedules on the Xfce site, which leads me to understand their policy as "just push forward and let the distributions deal with the rest" - but I might be wrong.
+
+The first version of Xfce that contained GTK+3 components was Xfce 4.12, released on February 28, 2015. Also there's [this discussion](https://blog.alteroot.org/articles/2017-05-30/road-to-xfce-4.14-part-2.html)  on moving forward to Xfce 4.14, which talks of a full transition to GTK+3.
+
+And then there's "what is everyone else doing"; at least Ubuntu, Fedora & Arch are pushing forward to the new Xfce libraries. Millions of users can't be wrong :stuck_out_tongue:
