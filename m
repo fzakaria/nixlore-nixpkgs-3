@@ -1,58 +1,58 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] kidentitymanagement: init at 17.04.0
-Date: Wed, 21 Jun 2017 13:58:07 +0000
-Message-ID: <26748.patch.e39b5c7f06ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] kcalutils: init at 17.04.0
+Date: Wed, 21 Jun 2017 13:58:08 +0000
+Message-ID: <26748.patch.57467322d1ec@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/e39b5c7f06ea6cda7bf2cdf8a029e7c8c1688d05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/57467322d1ecb6746943e42b4f9c6cdda38a9c8d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix             |  1 +
- pkgs/applications/kde/kidentitymanagement.nix | 20 +++++++++++++++++++
+ pkgs/applications/kde/default.nix   |  1 +
+ pkgs/applications/kde/kcalutils.nix | 20 ++++++++++++++++++++
  2 files changed, 21 insertions(+)
- create mode 100644 pkgs/applications/kde/kidentitymanagement.nix
+ create mode 100644 pkgs/applications/kde/kcalutils.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 37769d24a1a9..2afb85615de2 100644
+index 2afb85615de2..3d11bdb6359c 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -75,6 +75,7 @@ let
-       kdf = callPackage ./kdf.nix {};
-       kgpg = callPackage ./kgpg.nix {};
-       khelpcenter = callPackage ./khelpcenter.nix {};
-+      kidentitymanagement = callPackage ./kidentitymanagement.nix {};
-       kig = callPackage ./kig.nix {};
-       kio-extras = callPackage ./kio-extras.nix {};
-       kldap = callPackage ./kldap.nix {};
-diff --git a/pkgs/applications/kde/kidentitymanagement.nix b/pkgs/applications/kde/kidentitymanagement.nix
+@@ -66,6 +66,7 @@ let
+       kcachegrind = callPackage ./kcachegrind.nix {};
+       kcalc = callPackage ./kcalc.nix {};
+       kcalcore = callPackage ./kcalcore.nix {};
++      kcalutils = callPackage ./kcalutils.nix {};
+       kcolorchooser = callPackage ./kcolorchooser.nix {};
+       kcontacts = callPackage ./kcontacts.nix {};
+       kdegraphics-mobipocket = callPackage ./kdegraphics-mobipocket.nix {};
+diff --git a/pkgs/applications/kde/kcalutils.nix b/pkgs/applications/kde/kcalutils.nix
 new file mode 100644
-index 000000000000..92fcc2387797
+index 000000000000..3f6821e08eae
 --- /dev/null
-+++ b/pkgs/applications/kde/kidentitymanagement.nix
++++ b/pkgs/applications/kde/kcalutils.nix
 @@ -0,0 +1,20 @@
 +{
 +  mkDerivation, lib, kdepimTeam,
 +  extra-cmake-modules, kdoctools,
-+  kcompletion, kcoreaddons, kemoticons, kiconthemes, kio, kpimtextedit,
-+  ktextwidgets, kxmlgui
++  grantlee5, kcalcore, kconfig, kontactinterface, kcoreaddons, kdelibs4support,
++  kidentitymanagement, kpimtextedit,
 +}:
 +
 +mkDerivation {
-+  name = "kidentitymanagement";
++  name = "kcalutils";
 +  meta = {
 +    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
 +    maintainers = kdepimTeam;
 +  };
 +  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
 +  buildInputs = [
-+    kcompletion kemoticons kiconthemes kio ktextwidgets kxmlgui
++    grantlee5 kcalcore kconfig kontactinterface kcoreaddons kdelibs4support
++    kidentitymanagement kpimtextedit
 +  ];
-+  propagatedBuildInputs = [ kcoreaddons kpimtextedit ];
 +  outputs = [ "out" "dev" ];
 +}
