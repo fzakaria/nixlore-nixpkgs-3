@@ -1,67 +1,57 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] messagelib: init at 17.04.0
-Date: Wed, 21 Jun 2017 13:58:12 +0000
-Message-ID: <26748.patch.6dc66a380681@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] mailimporter: init at 17.04.0
+Date: Wed, 21 Jun 2017 13:58:13 +0000
+Message-ID: <26748.patch.121848f64714@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/6dc66a380681e328a2e749d6f0829a7e4eb9fb7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/121848f647142c49a93d8db22a9c4f84e182476c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix    |  1 +
- pkgs/applications/kde/messagelib.nix | 29 ++++++++++++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/kde/messagelib.nix
+ pkgs/applications/kde/default.nix      |  1 +
+ pkgs/applications/kde/mailimporter.nix | 19 +++++++++++++++++++
+ 2 files changed, 20 insertions(+)
+ create mode 100644 pkgs/applications/kde/mailimporter.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index b71b7661f008..487d5bcb0d56 100644
+index 487d5bcb0d56..dc549ecb3763 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -101,6 +101,7 @@ let
+@@ -100,6 +100,7 @@ let
+       libkipi = callPackage ./libkipi.nix {};
        libkleo = callPackage ./libkleo.nix {};
        libkomparediff2 = callPackage ./libkomparediff2.nix {};
++      mailimporter = callPackage ./mailimporter.nix {};
        marble = callPackage ./marble.nix {};
-+      messagelib = callPackage ./messagelib.nix {};
+       messagelib = callPackage ./messagelib.nix {};
        okteta = callPackage ./okteta.nix {};
-       okular = callPackage ./okular.nix {};
-       pimcommon = callPackage ./pimcommon.nix {};
-diff --git a/pkgs/applications/kde/messagelib.nix b/pkgs/applications/kde/messagelib.nix
+diff --git a/pkgs/applications/kde/mailimporter.nix b/pkgs/applications/kde/mailimporter.nix
 new file mode 100644
-index 000000000000..f12158a1f71e
+index 000000000000..f002ff0f3403
 --- /dev/null
-+++ b/pkgs/applications/kde/messagelib.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/applications/kde/mailimporter.nix
+@@ -0,0 +1,19 @@
 +{
 +  mkDerivation, lib, kdepimTeam,
 +  extra-cmake-modules, kdoctools,
-+  akonadi, akonadi-mime, akonadi-notes, akonadi-search, gpgme, grantlee5,
-+  grantleetheme, karchive, kcodecs, kconfig, kconfigwidgets, kcontacts,
-+  kdepim-apps-libs, kiconthemes, kidentitymanagement, kio, kjobwidgets, kldap,
-+  kmailtransport, kmbox, kmime, kwindowsystem, libgravatar, libkdepim, libkleo,
-+  pimcommon, qtwebengine, qtwebkit, syntax-highlighting
++  akonadi, akonadi-mime, karchive, kcompletion, kconfig, kcoreaddons, ki18n,
++  kmime, kxmlgui, libkdepim
 +}:
 +
 +mkDerivation {
-+  name = "messagelib";
++  name = "mailimporter";
 +  meta = {
 +    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
 +    maintainers = kdepimTeam;
 +  };
 +  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
 +  buildInputs = [
-+    akonadi-notes akonadi-search gpgme grantlee5 grantleetheme karchive kcodecs
-+    kconfig kconfigwidgets kdepim-apps-libs kiconthemes kio kjobwidgets kldap
-+    kmailtransport kmbox kmime kwindowsystem libgravatar libkdepim qtwebkit
-+    syntax-highlighting
++    akonadi akonadi-mime karchive kcompletion kconfig kcoreaddons ki18n kmime
++    kxmlgui libkdepim
 +  ];
-+  propagatedBuildInputs = [
-+    akonadi akonadi-mime kcontacts kidentitymanagement kmime libkleo pimcommon
-+    qtwebengine
-+  ];
-+  outputs = [ "out" "dev" ];
 +}
