@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Arelle: init at 2017-06-01
-Date: Wed, 21 Jun 2017 10:54:41 +0000
-Message-ID: <26741.c310042719@nixpkgs.nixlore.dev>
-In-Reply-To: <26741@nixpkgs.nixlore.dev>
-References: <26741@nixpkgs.nixlore.dev>
+Subject: Re: vim is not compiled with clipboard support
+Date: Wed, 21 Jun 2017 11:02:08 +0000
+Message-ID: <26726.c310044295@nixpkgs.nixlore.dev>
+In-Reply-To: <26726@nixpkgs.nixlore.dev>
+References: <26726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26741#issuecomment-310042719
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26726#issuecomment-310044295
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy, @vcunat and @FRidh to be potential reviewers.
+We/nixpkgs want to avoid unreproducible behavior such as detecting "what is present on the system" (whatever that means actually).  Another thing to avoid is trying to support too many versions/configurations. (more resources to build, more difficult to test, etc.)
