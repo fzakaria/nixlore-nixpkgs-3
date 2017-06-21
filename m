@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineStaging, wineUnstable: 2.7 -> 2.10
-Date: Wed, 21 Jun 2017 06:09:07 +0000
-Message-ID: <26728.merged.1498025347@nixpkgs.nixlore.dev>
-In-Reply-To: <26728@nixpkgs.nixlore.dev>
-References: <26728@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python-modules/protobuf:_fix_darwin_build_by_pa?= =?utf-8?q?ssing_C++_includes_exp=E2=80=A6?=
+Date: Wed, 21 Jun 2017 06:49:39 +0000
+Message-ID: <26709.r45340889@nixpkgs.nixlore.dev>
+In-Reply-To: <26709@nixpkgs.nixlore.dev>
+References: <26709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26728
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26709#pullrequestreview-45340889
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb65640784e5d0a7bc4261eb37cfb0ace0d3ed03.
+Approved.
+
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
