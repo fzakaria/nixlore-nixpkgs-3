@@ -1,19 +1,28 @@
-From: "vanschelven" <vanschelven@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim is not compiled with clipboard support
-Date: Wed, 21 Jun 2017 08:18:47 +0000
-Message-ID: <26726.c310002387@nixpkgs.nixlore.dev>
-In-Reply-To: <26726@nixpkgs.nixlore.dev>
-References: <26726@nixpkgs.nixlore.dev>
+Subject: pythonPackages.pygraphviz is broken
+Date: Wed, 21 Jun 2017 09:07:07 +0000
+Message-ID: <26738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26726#issuecomment-310002387
-X-GitHub-Login: vanschelven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26738
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Indeed in `vim_configurable` both `libX11` and `libXt` are present as build inputs, which would lead to compilation with clipboard support.
+## Issue description
+The package pythonPackages.pygraphviz (also for python3Packages) fails to build. See nix-build output
+[pythonPackages.pygraphviz-1.4.rc1.txt](https://github.com/NixOS/nixpkgs/files/1090956/pythonPackages.pygraphviz-1.4.rc1.txt)
 
-The oddly named `vimHugeX` is simply a reference to `vim_configurable`, at least in NixOs 17.03 (https://github.com/NixOS/nixpkgs/blob/release-17.03/pkgs/top-level/all-packages.nix#L15549)
+### Steps to reproduce
+`nix-build -A pythonPackages.pygraphviz`
 
-I suppose whether this is a bug if a working alternative exists is a matter of taste.
+## Technical details
+
+* System: 17.03pre103552.cb90e6a036 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.10
+* Nixpkgs version: 17.03pre103552.cb90e6a036
+* Sandboxing enabled: false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26738
