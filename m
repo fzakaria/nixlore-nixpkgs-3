@@ -1,17 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Mitigate Stack Clash
-Date: Wed, 21 Jun 2017 19:54:33 +0000
-Message-ID: <26750.c310187269@nixpkgs.nixlore.dev>
-In-Reply-To: <26750@nixpkgs.nixlore.dev>
-References: <26750@nixpkgs.nixlore.dev>
+Subject: How to add my .vimrc straight to config file?
+Date: Wed, 21 Jun 2017 20:17:10 +0000
+Message-ID: <26754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26750#issuecomment-310187269
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26754
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added patches to mitigate Stack Clash in the kernel, exim & glibc. This is what Debian is doing in unstable and stable. The cc-wrapper change should IMHO be tested on master first and released with 17.09.
+Being a purist I want my vimrc settings in my configuration.nix file.
+How can I get config files like these into my configuration.nix file if its not an option in man configuration.nix such as adding wpa_supplicant config via netorking.wireless.networks?
 
-cc @grahamc @domenkozar @globin
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26754
