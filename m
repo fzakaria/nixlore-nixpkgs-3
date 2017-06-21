@@ -1,56 +1,64 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] grantleetheme: init at 17.04.0
-Date: Wed, 21 Jun 2017 13:58:09 +0000
-Message-ID: <26748.patch.910dfebcccce@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pimcommon: init at 17.04.0
+Date: Wed, 21 Jun 2017 13:58:10 +0000
+Message-ID: <26748.patch.28698dd16954@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/910dfebcccceb21e2a22e9797db9242a3826a75b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/28698dd16954b51152c8d49ef664fce697df2296
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix       |  1 +
- pkgs/applications/kde/grantleetheme.nix | 18 ++++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/applications/kde/grantleetheme.nix
+ pkgs/applications/kde/default.nix   |  1 +
+ pkgs/applications/kde/pimcommon.nix | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/kde/pimcommon.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 3d11bdb6359c..28fba34baa47 100644
+index 28fba34baa47..31ccac2bbbe9 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -60,6 +60,7 @@ let
-       dolphin-plugins = callPackage ./dolphin-plugins.nix {};
-       ffmpegthumbs = callPackage ./ffmpegthumbs.nix { };
-       filelight = callPackage ./filelight.nix {};
-+      grantleetheme = callPackage ./grantleetheme.nix {};
-       gwenview = callPackage ./gwenview.nix {};
-       k3b = callPackage ./k3b.nix {};
-       kate = callPackage ./kate.nix {};
-diff --git a/pkgs/applications/kde/grantleetheme.nix b/pkgs/applications/kde/grantleetheme.nix
+@@ -102,6 +102,7 @@ let
+       marble = callPackage ./marble.nix {};
+       okteta = callPackage ./okteta.nix {};
+       okular = callPackage ./okular.nix {};
++      pimcommon = callPackage ./pimcommon.nix {};
+       print-manager = callPackage ./print-manager.nix {};
+       spectacle = callPackage ./spectacle.nix {};
+ 
+diff --git a/pkgs/applications/kde/pimcommon.nix b/pkgs/applications/kde/pimcommon.nix
 new file mode 100644
-index 000000000000..9555e153a301
+index 000000000000..02e9a47274b4
 --- /dev/null
-+++ b/pkgs/applications/kde/grantleetheme.nix
-@@ -0,0 +1,18 @@
++++ b/pkgs/applications/kde/pimcommon.nix
+@@ -0,0 +1,26 @@
 +{
-+  mkDerivation, copyPathsToStore, lib, kdepimTeam,
++  mkDerivation, lib, kdepimTeam,
 +  extra-cmake-modules, kdoctools,
-+  grantlee5, ki18n, kiconthemes, knewstuff, kservice, kxmlgui, qtbase,
++  akonadi, akonadi-contacts, akonadi-mime, grantlee, karchive, kcodecs,
++  kcompletion, kconfig, kconfigwidgets, kcontacts, kdbusaddons, kdesignerplugin,
++  kiconthemes, kimap, kio, kitemmodels, kjobwidgets, knewstuff, kpimtextedit,
++  kwallet, kwindowsystem, libkdepim, qtwebengine
 +}:
 +
 +mkDerivation {
-+  name = "grantleetheme";
++  name = "pimcommon";
 +  meta = {
 +    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
 +    maintainers = kdepimTeam;
 +  };
 +  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
 +  buildInputs = [
-+    grantlee5 ki18n kiconthemes knewstuff kservice kxmlgui qtbase
++    akonadi-mime grantlee karchive kcodecs kcompletion kconfigwidgets
++    kdbusaddons kiconthemes kio kitemmodels kjobwidgets knewstuff kpimtextedit
++    kwallet kwindowsystem libkdepim qtwebengine
 +  ];
-+  output = [ "out" "dev" ];
++  propagatedBuildInputs = [
++    akonadi akonadi-contacts kconfig kcontacts kimap
++  ];
++  outputs = [ "out" "dev" ];
 +}
