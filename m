@@ -1,68 +1,59 @@
-From: "Jos van den Oever" <jos@vandenoever.info>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] grantleetheme: check for a null pointer
-Date: Wed, 21 Jun 2017 13:58:21 +0000
-Message-ID: <26748.patch.ded7d7395fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] kmail-account-wizard: init at 17.04.0
+Date: Wed, 21 Jun 2017 13:58:22 +0000
+Message-ID: <26748.patch.14258a2ed72a@nixpkgs.nixlore.dev>
 In-Reply-To: <26748@nixpkgs.nixlore.dev>
 References: <26748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/ded7d7395fde843b8b233c4e76ea720118f03d53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26748/commits/14258a2ed72a1661c3b746fa5e809a2c78d5a150
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/grantleetheme.nix       |  4 ++-
- .../kde/grantleetheme_check_null.patch        | 25 +++++++++++++++++++
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/applications/kde/grantleetheme_check_null.patch
+ pkgs/applications/kde/default.nix             |  1 +
+ .../applications/kde/kmail-account-wizard.nix | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/kde/kmail-account-wizard.nix
 
-diff --git a/pkgs/applications/kde/grantleetheme.nix b/pkgs/applications/kde/grantleetheme.nix
-index 9555e153a301..976ccbe28ce6 100644
---- a/pkgs/applications/kde/grantleetheme.nix
-+++ b/pkgs/applications/kde/grantleetheme.nix
-@@ -10,9 +10,11 @@ mkDerivation {
-     license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
-     maintainers = kdepimTeam;
-   };
-+  output = [ "out" "dev" ];
-+  patches = [ ./grantleetheme_check_null.patch ];
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
-     grantlee5 ki18n kiconthemes knewstuff kservice kxmlgui qtbase
-   ];
--  output = [ "out" "dev" ];
-+  propagatedBuildInputs = [ grantlee5 kiconthemes knewstuff ];
- }
-diff --git a/pkgs/applications/kde/grantleetheme_check_null.patch b/pkgs/applications/kde/grantleetheme_check_null.patch
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 2a2cad012250..8501fe3e9889 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -85,6 +85,7 @@ let
+       kio-extras = callPackage ./kio-extras.nix {};
+       kldap = callPackage ./kldap.nix {};
+       kmail = callPackage ./kmail.nix {};
++      kmail-account-wizard = callPackage ./kmail-account-wizard.nix {};
+       kmailtransport = callPackage ./kmailtransport.nix {};
+       kmbox = callPackage ./kmbox.nix {};
+       kmime = callPackage ./kmime.nix {};
+diff --git a/pkgs/applications/kde/kmail-account-wizard.nix b/pkgs/applications/kde/kmail-account-wizard.nix
 new file mode 100644
-index 000000000000..730d5b0fe261
+index 000000000000..9f3d5e2ea019
 --- /dev/null
-+++ b/pkgs/applications/kde/grantleetheme_check_null.patch
-@@ -0,0 +1,25 @@
-+diff --git a/src/grantleetheme.cpp b/src/grantleetheme.cpp
-+index b86fc3a..8af72f4 100644
-+--- a/src/grantleetheme.cpp
-++++ b/src/grantleetheme.cpp
-+@@ -102,7 +102,10 @@ QString ThemePrivate::errorTemplate(const QString &reason,
-+     Grantlee::Context ctx = createContext();
-+     ctx.insert(QStringLiteral("error"), reason);
-+     ctx.insert(QStringLiteral("templateName"), origTemplateName);
-+-    ctx.insert(QStringLiteral("errorMessage"), failedTemplate->errorString());
-++    const QString errorString = failedTemplate
-++            ? failedTemplate->errorString()
-++            : QStringLiteral("(null template)");
-++    ctx.insert(QStringLiteral("errorMessage"), errorString);
-+     return tpl->render(&ctx);
-+ }
-+ 
-+@@ -208,7 +211,7 @@ QString Theme::render(const QString &templateName, const QVariantHash &data, con
-+     }
-+ 
-+     Grantlee::Template tpl = d->loader->loadByName(templateName, ThemePrivate::sEngine);
-+-    if (tpl->error()) {
-++    if (!tpl || tpl->error()) {
-+         return d->errorTemplate(i18n("Template parsing error"), templateName, tpl);
-+     }
-+ 
++++ b/pkgs/applications/kde/kmail-account-wizard.nix
+@@ -0,0 +1,21 @@
++{
++  mkDerivation, lib, kdepimTeam,
++  extra-cmake-modules, kdoctools, shared_mime_info,
++  akonadi, kcmutils, kcrash, kdbusaddons, kidentitymanagement, kldap,
++  kmailtransport, knewstuff, knotifications, knotifyconfig, kparts, kross, ktexteditor,
++  kwallet, libkdepim, libkleo, pimcommon, qttools,
++}:
++
++mkDerivation {
++  name = "kmail-account-wizard";
++  meta = {
++    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
++    maintainers = kdepimTeam;
++  };
++  nativeBuildInputs = [ extra-cmake-modules kdoctools shared_mime_info ];
++  buildInputs = [
++    akonadi kcmutils kcrash kdbusaddons kidentitymanagement kldap kmailtransport
++    knewstuff knotifications knotifyconfig kparts kross ktexteditor kwallet libkdepim
++    libkleo pimcommon qttools
++  ];
++}
