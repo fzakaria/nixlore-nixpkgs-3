@@ -1,15 +1,17 @@
-From: "mdaiter" <mdaiter@users.noreply.github.com>
+From: "mxxz" <mxxz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR20: init
-Date: Thu, 22 Jun 2017 13:53:15 +0000
-Message-ID: <26764.c310386849@nixpkgs.nixlore.dev>
-In-Reply-To: <26764@nixpkgs.nixlore.dev>
-References: <26764@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] network interfaces: restore bridge slaves
+Date: Thu, 22 Jun 2017 13:54:54 +0000
+Message-ID: <26765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26764#issuecomment-310386849
-X-GitHub-Login: mdaiter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26765
+X-GitHub-Login: mxxz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 @copumpkin (Daniel Pebbles, I know you brought up your concern with having a superfluous amount of Erlang interpreters in the repo for maintenance reasons)
+I've noticed slaves not coming back up again after restarting the service. With this fix slaves are saved in a file in /run and restored again after start.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26765
+base-commit: 9c57f3b5c05621f0d1c207aa80f20ccc1d79ebfb
