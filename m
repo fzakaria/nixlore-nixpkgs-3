@@ -1,15 +1,35 @@
-From: "twhitehead" <twhitehead@users.noreply.github.com>
+From: "Moredread" <Moredread@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Theano cleanup
-Date: Thu, 22 Jun 2017 19:54:45 +0000
-Message-ID: <26580.c310485033@nixpkgs.nixlore.dev>
-In-Reply-To: <26580@nixpkgs.nixlore.dev>
-References: <26580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos: replaced "userns" with "user namespaces" for clarity
+Date: Thu, 22 Jun 2017 20:05:03 +0000
+Message-ID: <26773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#issuecomment-310485033
-X-GitHub-Login: twhitehead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26773
+X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed the non-gpu version had been updated to 0.9.0.  Added an update of the combined to 0.9.0.  Not sure why the travis failed on the prior.  Some sort of error about the python *dogpile cache* module.  Suspect it may have have been some (hopefully transient) issue with the travis system/scripts.
+###### Motivation for this change
+
+"userns" wasn't introduces as an abbreviation elsewhere as far as I can see, and I wasn't sure what was meant at first.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26773
+base-commit: aba574c4faeed0a359324d9fb89c7aeffb08314d
