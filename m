@@ -1,33 +1,44 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-mac fails to build (doesn't finish 'Fill Info.plist')
-Date: Thu, 22 Jun 2017 22:39:18 +0000
-Message-ID: <26774.c310521991@nixpkgs.nixlore.dev>
-In-Reply-To: <26774@nixpkgs.nixlore.dev>
-References: <26774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
+Date: Thu, 22 Jun 2017 22:49:28 +0000
+Message-ID: <26668.rc123639955@nixpkgs.nixlore.dev>
+In-Reply-To: <26668.patch.7797e1a1dda6@nixpkgs.nixlore.dev>
+References: <26668@nixpkgs.nixlore.dev> <26668.patch.7797e1a1dda6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26774#issuecomment-310521991
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#discussion_r123639955
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably an issue with the script. Sadly it's hard to keep track of these things because it's not listed as a job in Hydra (see #25930). Here's the source of the script:
+> diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+> @@ -1,16 +1,53 @@
+> [...]
+> +        hex = callPackage ./hex {};
+> +        webdriver = callPackage ./webdriver {};
+> +
+> +        hex2nix = callPackage ../tools/erlang/hex2nix {};
+> +        cuter = callPackage ../tools/erlang/cuter {};
+> +        relxExe = callPackage ../tools/erlang/relx-exe {};
+> +      };
+> +in fix' (extends overrides packages)
 
-```sh
-if [[ -d \"$DEPLOY_RESOURCES_DIR\" ]] ;then
-  source \"$DEPLOY_RESOURCES_DIR/config/versioning.sh\"
-else
-  source \"$SRCROOT/Version.config\"
-fi
-[[ -n \"$VERSION\" ]] || { echo \"Missing Version!\"; exit 1; }
+@gleber For the sake of consistency, you might want to leverage [`makeExtensible`](https://github.com/NixOS/nixpkgs/blob/87b4a91fc4145e04ca028c08754bd144b8d1d02d/lib/fixed-points.nix#L70) here. It's presently used by both the Haskell package sets and `linuxPackages` sets.
 
-/usr/libexec/PlistBuddy \\
-  -c \"Set CommitHash '${COMMIT_HASH:--}'\" \\
-  -c \"Set BuildNumber '${BUILD_NUMBER:-0}'\" \\
-  -c \"Set CFBundleVersion '${BUILD_VERSION:-0n}'\" \\
-  -c \"Set CFBundleShortVersionString '$VERSION'\" \\
-  "$BUILT_PRODUCTS_DIR/$INFOPLIST_PATH\" || exit 2
+The only change you'd need to make is replace this line with:
+
+```
+stdenv.lib.makeExtensible (extends overrides packages)
 ```
 
-Are you sure you're not on nix 1.11.11? I believe that sandboxing is the default and that could be what's breaking it.
+You could then remove the `overrides` argument, as you'll then be able to do `beam.packages.erlang.extend (self: super: { /* ... */ })`
+
+Aside from aesthetics, I think there's a growing sentiment that "override" is a little bit overloaded, as it has historically been used to mean two different things:
+
+* overriding the inputs into an expression, and
+* overriding the packages within a package set
+
+The use of "overriding" in the latter isn't exactly accurate, anyway -- you often want to "extend" the package set (and overriding can be seen as a subset of that concern). So the hope is that consistently using `.override` for modifying inputs and `.extend` for extending packages sets will make things more intuitive, and having one way of going about it (`lib.makeExtensible`) will ensure that each package set gets it right, for free.
+
+But, I'm not much involved in BEAM in Nixpkgs, so I figured I'd make the suggestion and leave the choice at your discretion :).
