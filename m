@@ -1,23 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] erlang: refactor: build packages per Erlang/OTP version.
-Date: Thu, 22 Jun 2017 17:04:44 +0000
-Message-ID: <26668.rc123567771@nixpkgs.nixlore.dev>
-In-Reply-To: <26668.rc123561998@nixpkgs.nixlore.dev>
-References: <26668@nixpkgs.nixlore.dev> <26668.rc123561998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pypi2nix: 1.6.0 -> 1.8.0 [backport]
+Date: Thu, 22 Jun 2017 17:40:55 +0000
+Message-ID: <26746.merged.1498153255@nixpkgs.nixlore.dev>
+In-Reply-To: <26746@nixpkgs.nixlore.dev>
+References: <26746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26668#discussion_r123567771
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26746
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/default.nix b/doc/default.nix
-> @@ -26,7 +26,7 @@ pkgs.stdenv.mkDerivation {
->        extraHeader = ''xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" '';
->      in ''
->        {
-> -        pandoc '${inputFile}' -w docbook ${lib.optionalString useChapters "--chapters"} \
-> +        pandoc '${inputFile}' -w docbook ${lib.optionalString useChapters "--top-level-division=chapter"} \
-
-I got a warning that `--chapters` was deprecated in favor of `--top-level-division=chapter`.
+Merged into release-17.03 as 9b948ea439ddbaa26740ce35543e7e35d2aa6d18.
