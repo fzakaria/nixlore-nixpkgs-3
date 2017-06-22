@@ -1,36 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5ct module: expose qtstyleplugins
-Date: Thu, 22 Jun 2017 07:43:18 +0000
-Message-ID: <26761@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5ct module: expose qtstyleplugins
+Date: Thu, 22 Jun 2017 07:43:19 +0000
+Message-ID: <26761.patch.9f61c7f947e2@nixpkgs.nixlore.dev>
+In-Reply-To: <26761@nixpkgs.nixlore.dev>
+References: <26761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26761/commits/9f61c7f947e256f12a2952e316007e3fbc74316c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add qtstyleplugins as runtime dependency, so GTK2 theme can be choosen as Qt 5 theme, like it was possible with Qt 4's qtconfig utility.
-https://wiki.archlinux.org/index.php/Uniform_look_for_Qt_and_GTK_applications#QGtkStyle
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/qt5ct.nix          | 2 +-
+ nixos/modules/services/misc/autorandr.nix | 1 +
+ nixos/modules/services/misc/fstrim.nix    | 1 +
+ 3 files changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26761
-base-commit: 239b694579ca8a9a64e86609d4e9f49d0b01be2b
+diff --git a/nixos/modules/programs/qt5ct.nix b/nixos/modules/programs/qt5ct.nix
+index 550634e65be9..aeb7fc508495 100644
+--- a/nixos/modules/programs/qt5ct.nix
++++ b/nixos/modules/programs/qt5ct.nix
+@@ -26,6 +26,6 @@ with lib;
+   ###### implementation
+   config = mkIf config.programs.qt5ct.enable {
+     environment.variables.QT_QPA_PLATFORMTHEME = "qt5ct";
+-    environment.systemPackages = [ pkgs.qt5ct ];
++    environment.systemPackages = with pkgs; [ qt5ct libsForQt5.qtstyleplugins ];
+   };
+ }
+diff --git a/nixos/modules/services/misc/autorandr.nix b/nixos/modules/services/misc/autorandr.nix
+index 792a4c8375d9..3020130ad1f6 100644
+--- a/nixos/modules/services/misc/autorandr.nix
++++ b/nixos/modules/services/misc/autorandr.nix
+@@ -30,4 +30,5 @@ in {
+ 
+   };
+ 
++  meta.maintainers = with maintainers; [ gnidorah ];
+ }
+diff --git a/nixos/modules/services/misc/fstrim.nix b/nixos/modules/services/misc/fstrim.nix
+index e89366cbafed..15f283f093c0 100644
+--- a/nixos/modules/services/misc/fstrim.nix
++++ b/nixos/modules/services/misc/fstrim.nix
+@@ -42,4 +42,5 @@ in {
+ 
+   };
+ 
++  meta.maintainers = with maintainers; [ gnidorah ];
+ }
