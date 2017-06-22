@@ -1,27 +1,36 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ghcWithHoogle no longer include any packages but the default set
-Date: Thu, 22 Jun 2017 07:40:39 +0000
-Message-ID: <26760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qt5ct module: expose qtstyleplugins
+Date: Thu, 22 Jun 2017 07:43:18 +0000
+Message-ID: <26761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26760
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26761
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti @shlevy: I rebuild pretty much nightly, and some time between these two generations, `ghcWithHoogle` was broken:
+###### Motivation for this change
 
-```
- 211   2017-06-10 21:25:38
- 212   2017-06-11 05:51:30
-```
+Add qtstyleplugins as runtime dependency, so GTK2 theme can be choosen as Qt 5 theme, like it was possible with Qt 4's qtconfig utility.
+https://wiki.archlinux.org/index.php/Uniform_look_for_Qt_and_GTK_applications#QGtkStyle
 
-These are PST local. I haven't been able to track down which commit yet, but reverting @shlevy 's `developPackage` changes doesn't seem to fix the problem (for what I can tell so far).
+###### Things done
 
-In generation 211, `ghcWithHoogle` includes `fgl`, for example, one of the packages I passed as an argument.  In generation 212, it includes almost no packages at all except for `base`, `ghc`, and a couple of others.
-
-I've read through the commit log between these dates (using `git log --date=local`), but nothing stood out to me.  If I have time tomorrow I'll try to `bisect` this, but I likely won't be able to until the weekend.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26760
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26761
+base-commit: 239b694579ca8a9a64e86609d4e9f49d0b01be2b
