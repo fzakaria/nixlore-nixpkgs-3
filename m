@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: 9.0.06 -> 10.0.01
-Date: Thu, 22 Jun 2017 07:07:19 +0000
-Message-ID: <26759.c310295004@nixpkgs.nixlore.dev>
-In-Reply-To: <26759@nixpkgs.nixlore.dev>
-References: <26759@nixpkgs.nixlore.dev>
+Subject: Re: How to add my .vimrc straight to config file?
+Date: Thu, 22 Jun 2017 07:26:53 +0000
+Message-ID: <26754.c310298849@nixpkgs.nixlore.dev>
+In-Reply-To: <26754@nixpkgs.nixlore.dev>
+References: <26754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26759#issuecomment-310295004
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26754#issuecomment-310298849
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix, thanks for your PR! By analyzing the history of the files in this pull request, we identified @7c6f434c, @edolstra and @rycee to be potential reviewers.
+Man you guys are awesome.  How did you learn that?
