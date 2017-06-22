@@ -1,31 +1,15 @@
-From: "mingchuan" <ming@culpring.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slock: Avoid chmod u+s (#26600)
-Date: Thu, 22 Jun 2017 14:53:29 +0000
-Message-ID: <26768.patch.722d61c2f251@nixpkgs.nixlore.dev>
-In-Reply-To: <26768@nixpkgs.nixlore.dev>
-References: <26768@nixpkgs.nixlore.dev>
+Subject: Re: The LLVM man pages change is miserable
+Date: Thu, 22 Jun 2017 15:01:41 +0000
+Message-ID: <26756.c310407106@nixpkgs.nixlore.dev>
+In-Reply-To: <26756@nixpkgs.nixlore.dev>
+References: <26756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26768/commits/722d61c2f251595c5021aeef13564082c5bd2923
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26756#issuecomment-310407106
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/slock/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/misc/screensavers/slock/default.nix b/pkgs/misc/screensavers/slock/default.nix
-index 2a2be06fde6a..55765a520da2 100644
---- a/pkgs/misc/screensavers/slock/default.nix
-+++ b/pkgs/misc/screensavers/slock/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation rec {
- 
-   installFlags = "DESTDIR=\${out} PREFIX=";
- 
-+  patchPhase = "sed -i '/chmod u+s/d' Makefile";
-+
-   preBuild = optionalString (conf != null) ''
-     cp ${writeText "config.def.h" conf} config.def.h
-   '';
+@edolstra would be kind of cool if we could pretend to be an output of a derivation so the existing machinery would work seamlessly with it (i.e., it would show up in `outputs`), even though it's a `passthru` attribute. Seems like it could be a cute Nix feature. Something like `fakeOutputs = { man = mkDerivation ...; }` and `fakeOutputs` would behave like `passthru` but show up in `outputs`.
