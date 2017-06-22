@@ -1,15 +1,35 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "aij" <aij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Please upgrade pypi2nix from 1.6.0 to 1.8.0 in NixOs 17.0.3
-Date: Thu, 22 Jun 2017 18:38:47 +0000
-Message-ID: <26739.closed.1498156727@nixpkgs.nixlore.dev>
-In-Reply-To: <26739@nixpkgs.nixlore.dev>
-References: <26739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libatomic_ops: Provide alternate URL
+Date: Thu, 22 Jun 2017 19:04:53 +0000
+Message-ID: <26771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26739
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26771
+X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+###### Motivation for this change
+
+www.ivmaisoft.com is currently down.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26771
+base-commit: c76f8d9c7ab01119bbf051529e78d541e6f25d41
