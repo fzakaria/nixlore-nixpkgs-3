@@ -1,18 +1,34 @@
-From: "8573" <8573@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tmux server exits when display-manager.service restarts
-Date: Thu, 22 Jun 2017 03:51:30 +0000
-Message-ID: <26687.c310268211@nixpkgs.nixlore.dev>
-In-Reply-To: <26687@nixpkgs.nixlore.dev>
-References: <26687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pidgin-sipe: 1.22.0 -> 1.22.1
+Date: Thu, 22 Jun 2017 04:03:17 +0000
+Message-ID: <26758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26687#issuecomment-310268211
-X-GitHub-Login: 8573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26758
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I worked around this by (at @eternaleye's suggestion) running the tmux
-server as a systemd user service, which causes the tmux server to
-survive display-manager restarts *so long as* I stay logged in outside
-the display manager, such as on a kernel console.
+###### Motivation for this change
+version 1.22.1 "Bug Fixes I" was released on 2017-06-11
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26758
+base-commit: 4007ee974c68a65444d939312ffe308297bdd3f6
