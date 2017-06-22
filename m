@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The LLVM man pages change is miserable
-Date: Thu, 22 Jun 2017 17:51:33 +0000
-Message-ID: <26756.c310454022@nixpkgs.nixlore.dev>
-In-Reply-To: <26756@nixpkgs.nixlore.dev>
-References: <26756@nixpkgs.nixlore.dev>
+Subject: Re: Please upgrade pypi2nix from 1.6.0 to 1.8.0 in NixOs 17.0.3
+Date: Thu, 22 Jun 2017 18:38:47 +0000
+Message-ID: <26739.c310466492@nixpkgs.nixlore.dev>
+In-Reply-To: <26739@nixpkgs.nixlore.dev>
+References: <26739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26756#issuecomment-310454022
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26739#issuecomment-310466492
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that would be pretty nice.
+closed with #26746
