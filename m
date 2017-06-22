@@ -1,35 +1,35 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "Ivan Jager" <aij+git@mrph.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libatomic_ops: Provide alternate URL
-Date: Thu, 22 Jun 2017 19:04:53 +0000
-Message-ID: <26771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libatomic_ops: Provide alternate URL
+Date: Thu, 22 Jun 2017 19:04:54 +0000
+Message-ID: <26771.patch.a9c9040a02ba@nixpkgs.nixlore.dev>
+In-Reply-To: <26771@nixpkgs.nixlore.dev>
+References: <26771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26771/commits/a9c9040a02ba4acce12c15b85c4dc967bcc752aa
 X-GitHub-Login: aij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 www.ivmaisoft.com is currently down.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libatomic_ops/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26771
-base-commit: c76f8d9c7ab01119bbf051529e78d541e6f25d41
+diff --git a/pkgs/development/libraries/libatomic_ops/default.nix b/pkgs/development/libraries/libatomic_ops/default.nix
+index 33209f2fd446..eedc0993d736 100644
+--- a/pkgs/development/libraries/libatomic_ops/default.nix
++++ b/pkgs/development/libraries/libatomic_ops/default.nix
+@@ -5,7 +5,10 @@ stdenv.mkDerivation rec {
+   version = "7.6.0";
+ 
+   src = fetchurl {
+-    url = "http://www.ivmaisoft.com/_bin/atomic_ops/libatomic_ops-${version}.tar.gz";
++    urls = [
++      "http://www.ivmaisoft.com/_bin/atomic_ops/libatomic_ops-${version}.tar.gz"
++      "https://github.com/ivmai/libatomic_ops/releases/download/v${version}/libatomic_ops-${version}.tar.gz"
++    ];
+     sha256 ="03ylfr29g9zc0r6b6axz3i68alj5qmxgzknxwam3jlx0sz8hcb4f";
+   };
+ 
