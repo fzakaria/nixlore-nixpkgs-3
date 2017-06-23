@@ -1,66 +1,35 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchnixpkgs: init
-Date: Fri, 23 Jun 2017 23:12:01 +0000
-Message-ID: <26802.patch.1fa8d8d87a55@nixpkgs.nixlore.dev>
-In-Reply-To: <26802@nixpkgs.nixlore.dev>
-References: <26802@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rkt: 1.26.0 -> 1.27.0
+Date: Fri, 23 Jun 2017 23:25:14 +0000
+Message-ID: <26803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26802/commits/1fa8d8d87a55914bdae8a3e56166fcfb510afd94
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26803
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchnixpkgs/default.nix | 27 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/build-support/fetchnixpkgs/default.nix
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/build-support/fetchnixpkgs/default.nix b/pkgs/build-support/fetchnixpkgs/default.nix
-new file mode 100644
-index 000000000000..22936eec22d7
---- /dev/null
-+++ b/pkgs/build-support/fetchnixpkgs/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+{ owner ? "NixOS"
-+, repo ? "nixpkgs"
-+, patches ? []
-+, ...
-+} @ args:
-+
-+let
-+  src = fetchFromGitHub (stdenv.lib.filterAttrs (n: _: !builtins.elem n ["patches"]) (args // { inherit owner repo; }));
-+
-+  drv = stdenv.mkDerivation rec {
-+    inherit (src) name;
-+    inherit src patches;
-+
-+    dontSubstitute = true;
-+    preferLocalBuild = true;
-+    phases = [ "unpackPhase" "patchPhase" "installPhase" ];
-+
-+    installPhase = ''
-+      mkdir $out
-+      cp -a . $out
-+    '';
-+  };
-+
-+in
-+  if patches == [] then src else drv
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b99290127f30..02e436759005 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -151,6 +151,8 @@ with pkgs;
- 
-   fetchMavenArtifact = callPackage ../build-support/fetchmavenartifact { };
- 
-+  fetchnixpkgs = callPackage ../build-support/fetchnixpkgs { };
-+
-   packer = callPackage ../development/tools/packer { };
- 
-   fetchpatch = callPackage ../build-support/fetchpatch { };
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26803
+base-commit: 06271b6eba7ce754a305df1d90925de976b915d2
