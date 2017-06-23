@@ -1,38 +1,34 @@
 From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] libtasn1: apply patch to fix CVE-2017-6891
-Date: Fri, 23 Jun 2017 16:28:42 +0000
-Message-ID: <26793.patch.e74d7f758c3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] imagemagick7: 7.0.4-6 -> 7.0.5-7
+Date: Fri, 23 Jun 2017 16:28:43 +0000
+Message-ID: <26793.patch.9530e9d9ed0f@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/e74d7f758c3de6c118e15f978e1b9514d27bbf65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/9530e9d9ed0f2c0b4137b9cfa634bc97ef8cb695
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5479f742e66e90b298353a8df858840d374e1515)
+(cherry picked from commit 2d04e5653a2c4cba39bf0881c41a7dd8b93de216)
 ---
- pkgs/development/libraries/libtasn1/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libtasn1/default.nix b/pkgs/development/libraries/libtasn1/default.nix
-index 3b74406d7bf1..dbd203b97cfc 100644
---- a/pkgs/development/libraries/libtasn1/default.nix
-+++ b/pkgs/development/libraries/libtasn1/default.nix
-@@ -8,6 +8,14 @@ stdenv.mkDerivation rec {
-     sha256 = "00jsix5hny0g768zv4hk78dib7w0qmk5fbizf4jj37r51nd4s6k8";
+diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
+index 2ee7f3bb160f..7455736ed024 100644
+--- a/pkgs/applications/graphics/ImageMagick/7.0.nix
++++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
+@@ -12,8 +12,8 @@ let
+     else throw "ImageMagick is not supported on this platform.";
+ 
+   cfg = {
+-    version = "7.0.4-6";
+-    sha256 = "1nm0hjijwhcp6rzcn7zksp2820dxvj4lmblj7kzpzd3s1ds09q0y";
++    version = "7.0.5-7";
++    sha256 = "11k53193az0bvdhp4gz2g9p8fb6r5fr1h74dnfx6ijfnfj80hbgp";
+     patches = [];
    };
- 
-+  patches = [
-+    (fetchurl {
-+      name = "CVE-2017-6891.patch";
-+      url = "https://git.savannah.gnu.org/gitweb/?p=libtasn1.git;a=patch;h=5520704d075802df25ce4ffccc010ba1641bd484";
-+      sha256 = "000r6wb87zkx8yhzkf1c3h7p5akwhjw51cv8f1yjnplrqqrr7h2k";
-+    })
-+  ];
-+
-   outputs = [ "out" "dev" "devdoc" ];
-   outputBin = "dev";
- 
+ in
