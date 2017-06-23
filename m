@@ -1,71 +1,48 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] darwin: add setup-hook to fix CF references
-Date: Fri, 23 Jun 2017 16:29:03 +0000
-Message-ID: <26793.patch.a6f1faf94fcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] darwin-frameworks: don't use pure CF
+Date: Fri, 23 Jun 2017 16:29:04 +0000
+Message-ID: <26793.patch.b8b7b32141fc@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/a6f1faf94fcd5bac7b03d55eb79b206f62cf43a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/b8b7b32141fc211dfdd7a3ef37f64a7e55bb6cc7
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 04fa8e006cf662a9cdefa52162e006304ad8877d)
+(cherry picked from commit 97a3e7cf52068f9e48d3d811f97638c73a513d85)
 ---
- .../setup-hooks/fix-darwin-frameworks.sh      | 31 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh
+ pkgs/os-specific/darwin/apple-sdk/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix               | 3 ++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh b/pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh
-new file mode 100644
-index 000000000000..e3a08b2598d9
---- /dev/null
-+++ b/pkgs/build-support/setup-hooks/fix-darwin-frameworks.sh
-@@ -0,0 +1,31 @@
-+# On Mac OS X, frameworks are linked to the system CoreFoundation but
-+# dynamic libraries built with nix use a pure version of CF this
-+# causes segfaults for binaries that depend on it at runtime.  This
-+# can be solved in two ways.
-+# 1. Rewrite references to the pure CF using this setup hook, this
-+# works for the simple case but this can still cause problems if other
-+# dependencies (eg. python) use the pure CF.
-+# 2. Create a wrapper for the binary that sets DYLD_FRAMEWORK_PATH to
-+# /System/Library/Frameworks.  This will make everything load the
-+# system's CoreFoundation framework while still keeping the
-+# dependencies pure for other packages.
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 19ae4569c1af..536e62f777e2 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -133,6 +133,9 @@ let
+ 
+     propagatedBuildInputs = deps;
+ 
++    # don't use pure CF for dylibs that depend on frameworks
++    setupHook = ../../../build-support/setup-hooks/fix-darwin-frameworks.sh;
 +
-+fixupOutputHooks+=('fixDarwinFrameworksIn $prefix')
-+
-+fixDarwinFrameworks() {
-+    local systemPrefix='/System/Library/Frameworks'
-+
-+    for fn in "$@"; do
-+        if [ -L "$fn" ]; then continue; fi
-+        echo "$fn: fixing dylib"
-+
-+        for framework in $(otool -L "$fn" | awk '/CoreFoundation\.framework/ {print $1}'); do
-+          install_name_tool -change "$framework" "$systemPrefix/CoreFoundation.framework/Versions/A/CoreFoundation" "$fn" >&2
-+        done
-+    done
-+}
-+
-+fixDarwinFrameworksIn() {
-+    local dir="$1"
-+    fixDarwinFrameworks $(find "$dir" -name "*.dylib")
-+}
+     # allows building the symlink tree
+     __impureHostDeps = [ "/System/Library/Frameworks/${name}.framework" ];
+ 
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 05580f94d9ea..b1b50178badd 100644
+index b1b50178badd..b63f16c8fd0a 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -307,6 +307,8 @@ with pkgs;
+@@ -8689,7 +8689,8 @@ with pkgs;
+   libusb = callPackage ../development/libraries/libusb {};
  
-   fixDarwinDylibNames = makeSetupHook { } ../build-support/setup-hooks/fix-darwin-dylib-names.sh;
+   libusb1 = callPackage ../development/libraries/libusb1 {
+-    inherit (darwin) libobjc IOKit;
++    inherit (darwin) libobjc;
++    inherit (darwin.apple_sdk.frameworks) IOKit;
+   };
  
-+  fixDarwinFrameworks = makeSetupHook { } ../build-support/setup-hooks/fix-darwin-frameworks.sh;
-+
-   keepBuildTree = makeSetupHook { } ../build-support/setup-hooks/keep-build-tree.sh;
- 
-   enableGCOVInstrumentation = makeSetupHook { } ../build-support/setup-hooks/enable-coverage-instrumentation.sh;
+   libusbmuxd = callPackage ../development/libraries/libusbmuxd { };
