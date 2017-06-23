@@ -1,16 +1,17 @@
-From: "MrSorcus" <MrSorcus@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SSHD doesn't work.
-Date: Fri, 23 Jun 2017 10:15:02 +0000
-Message-ID: <26776.c310628645@nixpkgs.nixlore.dev>
-In-Reply-To: <26776@nixpkgs.nixlore.dev>
-References: <26776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scyther: init at 1.1.3
+Date: Fri, 23 Jun 2017 10:17:16 +0000
+Message-ID: <26785.c310629071@nixpkgs.nixlore.dev>
+In-Reply-To: <26785@nixpkgs.nixlore.dev>
+References: <26785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26776#issuecomment-310628645
-X-GitHub-Login: MrSorcus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26785#issuecomment-310629071
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aszlig , thank you.
-`systemd.services.sshd.wantedBy = lib.mkOverride 40 [ "multi-user.target" ];` work very well without any problems.
+@Infinisil no, I haven't. I just saw your posts in the channel and decided to have a look at it.
+
+I have no idea how one commonly uses this package. Its easy to merge them into a single derivation again.
