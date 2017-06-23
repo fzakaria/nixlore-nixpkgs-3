@@ -1,37 +1,33 @@
-From: "Martin Wohlert" <martin@b-root-force.de>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] gnupg: 2.1.20 -> 2.1.21
-Date: Fri, 23 Jun 2017 16:28:48 +0000
-Message-ID: <26793.patch.9c8fc489487b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] php71: 7.1.2 -> 7.1.5
+Date: Fri, 23 Jun 2017 16:28:49 +0000
+Message-ID: <26793.patch.1497004507c3@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/9c8fc489487b1de0b8c1527af2e8737ec5480010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/1497004507c369ee7457a2087982d99076ece8f1
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b15baed9e72595032819dd6cc7879493484174ca)
+(cherry picked from commit 9bb358316fd86556d2b20e23e7d3a945cd404eed)
 ---
- pkgs/tools/security/gnupg/21.nix | 4 ++--
+ pkgs/development/interpreters/php/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/security/gnupg/21.nix b/pkgs/tools/security/gnupg/21.nix
-index 230ace078234..e74b0920f4a2 100644
---- a/pkgs/tools/security/gnupg/21.nix
-+++ b/pkgs/tools/security/gnupg/21.nix
-@@ -15,11 +15,11 @@ assert guiSupport -> pinentry != null;
- stdenv.mkDerivation rec {
-   name = "gnupg-${version}";
- 
--  version = "2.1.20";
-+  version = "2.1.21";
- 
-   src = fetchurl {
-     url = "mirror://gnupg/gnupg/${name}.tar.bz2";
--    sha256 = "03cnd6gz8f4lf69inskssw57idrswcdimhccdyglmrlv6rlrmkr4";
-+    sha256 = "1p97limv29p01y79mgnzpwixa50lv53wgdl3ymk9idkmpaldisks";
+diff --git a/pkgs/development/interpreters/php/default.nix b/pkgs/development/interpreters/php/default.nix
+index 7b1379ae6d7c..5fa936838687 100644
+--- a/pkgs/development/interpreters/php/default.nix
++++ b/pkgs/development/interpreters/php/default.nix
+@@ -322,7 +322,7 @@ in {
    };
  
-   buildInputs = [
+   php71 = generic {
+-    version = "7.1.2";
+-    sha256 = "013hlvzjmp7ilckqf3851xwmj37xzq6afsqm67i4whv64d723wp0";
++    version = "7.1.5";
++    sha256 = "15w60nrickdi0rlsy5yw6aa1j42m6z2chv90f7fbgn0v9xwa9si8";
+   };
+ }
