@@ -1,38 +1,34 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Joachim Fasting" <joachifm@fastmail.fm>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] ammonite: 0.8.5 -> 0.9.0
-Date: Fri, 23 Jun 2017 16:28:14 +0000
-Message-ID: <26793.patch.27b488f28ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nano: use https for meta.homepage
+Date: Fri, 23 Jun 2017 16:28:15 +0000
+Message-ID: <26793.patch.77194b2fad13@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/27b488f28edef7e21c1477e915dc304ee5a44d3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/77194b2fad134b3b0c42c38631702785c67220e5
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 207c4427b23b098b146908597dae1f7b3df65c39)
----
- pkgs/development/tools/ammonite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The http variant is a permanent redirect to https
 
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index 69f6fb47cb9e..58788a9290bd 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -2,12 +2,12 @@
+(cherry picked from commit 16b6ee36080a21416b53e0392a3aacac13656ba3)
+---
+ pkgs/applications/editors/nano/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index b1f581dc8417..24f186fc8b5f 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -47,7 +47,7 @@ in stdenv.mkDerivation rec {
+   '';
  
- stdenv.mkDerivation rec {
-   name = "ammonite-${version}";
--  version = "0.8.5";
-+  version = "0.9.0";
-   scalaVersion = "2.12";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
--    sha256 = "1n06w18wnkawfwd3xf37zv2010d6crldzgb78dqcjk91i5rdlnsx";
-+    sha256 = "12kmsj1phbbma9mfl0saa0hhjm702hccbb6mqpawmqwhkwz48iak";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+   meta = {
+-    homepage = http://www.nano-editor.org/;
++    homepage = https://www.nano-editor.org/;
+     description = "A small, user-friendly console text editor";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [
