@@ -1,49 +1,54 @@
-From: "John Ericson" <Ericson2314@Yahoo.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] ghc 8.0.2: Patch Cabal so --extra-*-dirs works right
-Date: Fri, 23 Jun 2017 19:48:00 +0000
-Message-ID: <26799.patch.60f45a2af12a@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] ghc 8.2.2: Add bgamari's STRIP detection fix
+Date: Fri, 23 Jun 2017 19:48:01 +0000
+Message-ID: <26799.patch.23c29ebc9041@nixpkgs.nixlore.dev>
 In-Reply-To: <26799@nixpkgs.nixlore.dev>
 References: <26799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799/commits/60f45a2af12abb27d6c3c55d3685cf405b39c8ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799/commits/23c29ebc9041c2bfd91f3b680c68ad81430a3ee2
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.0.2.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/ghc/8.2.2.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.0.2.nix b/pkgs/development/compilers/ghc/8.0.2.nix
-index 36e2fd0d4c0c..1625d6d0ef01 100644
---- a/pkgs/development/compilers/ghc/8.0.2.nix
-+++ b/pkgs/development/compilers/ghc/8.0.2.nix
+diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
+index f4e2c5577204..105f80b4eff8 100644
+--- a/pkgs/development/compilers/ghc/8.2.2.nix
++++ b/pkgs/development/compilers/ghc/8.2.2.nix
 @@ -3,7 +3,7 @@
  
  # build-tools
- , bootPkgs, hscolour
--, coreutils, fetchurl, perl, sphinx
-+, coreutils, fetchpatch, fetchurl, perl, sphinx
+ , bootPkgs, alex, happy, hscolour
+-, autoconf, automake, coreutils, fetchurl, perl, python3, sphinx
++, autoconf, autoreconfHook, automake, coreutils, fetchurl, fetchpatch, perl, python3, sphinx
  
  , libffi, libiconv ? null, ncurses
  
-@@ -75,8 +75,15 @@ stdenv.mkDerivation rec {
+@@ -80,6 +80,13 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "man" "doc" ];
+   outputs = [ "out" "doc" ];
  
--  patches = [ ./ghc-gold-linker.patch ]
--    ++ stdenv.lib.optional stdenv.isLinux ./ghc-no-madv-free.patch
 +  patches = [
-+    ./ghc-gold-linker.patch
-+    (fetchpatch { # Unreleased 1.24.x commit
-+      url = "https://github.com/haskell/cabal/commit/6394cb0b6eba91a8692a3d04b2b56935aed7cccd.patch";
-+      sha256 = "14xxjg0nb1j1pw0riac3v385ka92qhxxblfmwyvbghz7kry6axy0";
-+      stripLen = 1;
-+      extraPrefix = "libraries/Cabal/";
++    (fetchpatch { # Fix STRIP to be substituted from configure
++      url = "https://git.haskell.org/ghc.git/commitdiff_plain/2fc8ce5f0c8c81771c26266ac0b150ca9b75c5f3";
++      sha256 = "03253ci40np1v6k0wmi4aypj3nmj3rdyvb1k6rwqipb30nfc719f";
 +    })
-+  ] ++ stdenv.lib.optional stdenv.isLinux ./ghc-no-madv-free.patch
-     ++ stdenv.lib.optional stdenv.isDarwin ./ghc-8.0.2-no-cpp-warnings.patch;
++  ];
++
+   postPatch = "patchShebangs .";
  
    # GHC is a bit confused on its cross terminology.
+@@ -135,7 +142,7 @@ stdenv.mkDerivation rec {
+   # masss-rebuild.
+   crossConfig = true;
+ 
+-  nativeBuildInputs = [ alex autoconf automake ghc happy hscolour perl python3 sphinx ];
++  nativeBuildInputs = [ alex autoconf autoreconfHook automake ghc happy hscolour perl python3 sphinx ];
+ 
+   # For building runtime libs
+   depsBuildTarget = toolsForTarget;
