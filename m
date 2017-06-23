@@ -1,36 +1,31 @@
-From: "mt-caret" <mt-caret@users.noreply.github.com>
+From: "Masayuki Takeda" <mtakeda.enigsol@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: fix arping path
-Date: Fri, 23 Jun 2017 04:36:59 +0000
-Message-ID: <26779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: fix arping path
+Date: Fri, 23 Jun 2017 04:37:00 +0000
+Message-ID: <26779.patch.48ce5624c76e@nixpkgs.nixlore.dev>
+In-Reply-To: <26779@nixpkgs.nixlore.dev>
+References: <26779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26779/commits/48ce5624c76e0b7d062beeb04cb40a1d0b99f7e0
 X-GitHub-Login: mt-caret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-arping belongs to iputils, not inetutils, and this fixes it.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/network-manager/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26779
-base-commit: 63fb845fcf6ea02db7933f503948a01fb2f6c2a4
+diff --git a/pkgs/tools/networking/network-manager/default.nix b/pkgs/tools/networking/network-manager/default.nix
+index 585ffe1d3b19..3ef4188052b6 100644
+--- a/pkgs/tools/networking/network-manager/default.nix
++++ b/pkgs/tools/networking/network-manager/default.nix
+@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
+        --replace /usr/bin/ping ${inetutils}/bin/ping \
+        --replace /usr/bin/ping6 ${inetutils}/bin/ping
+     substituteInPlace src/devices/nm-arping-manager.c \
+-       --replace '("arping", NULL, NULL);' '("arping", "${inetutils}/bin/arping", NULL);'
++       --replace '("arping", NULL, NULL);' '("arping", "${iputils}/bin/arping", NULL);'
+     substituteInPlace src/NetworkManagerUtils.c --replace /sbin/modprobe ${kmod}/bin/modprobe
+     substituteInPlace data/84-nm-drivers.rules \
+       --replace /bin/sh ${stdenv.shell}
