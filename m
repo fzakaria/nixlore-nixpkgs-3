@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "abbradar" <abbradar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] grammalecte: init at v0.5.17
-Date: Fri, 23 Jun 2017 09:22:01 +0000
-Message-ID: <26505.closed.1498209721@nixpkgs.nixlore.dev>
-In-Reply-To: <26505@nixpkgs.nixlore.dev>
-References: <26505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Generalize notion of arch-dependent modules
+Date: Fri, 23 Jun 2017 10:01:43 +0000
+Message-ID: <26287.c310626086@nixpkgs.nixlore.dev>
+In-Reply-To: <26287@nixpkgs.nixlore.dev>
+References: <26287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26505
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26287#issuecomment-310626086
+X-GitHub-Login: abbradar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vcunat Won't that way also complicate users specifying their packages? For example, how'd I specify that I want libraries from package `foo` installed? Currently it's `libraries.packages = [ pkgs_multiarch.foo ]`. I still hope that we can figure out something better than all those `map (x : x.${system})`...
