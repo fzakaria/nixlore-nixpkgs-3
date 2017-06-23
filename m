@@ -1,40 +1,39 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] libqmi: enable MBIM support
-Date: Fri, 23 Jun 2017 16:28:40 +0000
-Message-ID: <26793.patch.d82736a3af58@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] samba: 4.5.8 -> 4.5.10
+Date: Fri, 23 Jun 2017 16:28:41 +0000
+Message-ID: <26793.patch.8c7460f890c5@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/d82736a3af588c31e8f341297c4cd5f20b412663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/8c7460f890c5c120253044c82676051d3fbb93a1
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c1609e4a4d59521953aefbed13e5888f85deb1fb)
----
- pkgs/development/libraries/libqmi/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Fixes CVE-2017-7494.
 
-diff --git a/pkgs/development/libraries/libqmi/default.nix b/pkgs/development/libraries/libqmi/default.nix
-index 40b44f64e25b..2e316a30a018 100644
---- a/pkgs/development/libraries/libqmi/default.nix
-+++ b/pkgs/development/libraries/libqmi/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, glib, python, libgudev }:
-+{ stdenv, fetchurl, pkgconfig, glib, python, libgudev, libmbim }:
+cc #26072
+---
+ pkgs/servers/samba/4.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
+index 98e798dd1bd9..85f80ffcd055 100644
+--- a/pkgs/servers/samba/4.x.nix
++++ b/pkgs/servers/samba/4.x.nix
+@@ -19,11 +19,11 @@ with lib;
  
  stdenv.mkDerivation rec {
-   name = "libqmi-1.18.0";
-@@ -14,7 +14,9 @@ stdenv.mkDerivation rec {
-     patchShebangs .
-   '';
+   name = "samba-${version}";
+-  version = "4.5.8";
++  version = "4.5.10";
  
--  buildInputs = [ pkgconfig glib python libgudev ];
-+  buildInputs = [ pkgconfig glib python libgudev libmbim ];
-+
-+  configureFlags = ["--enable-mbim-qmux" ];
+   src = fetchurl {
+     url = "mirror://samba/pub/samba/stable/${name}.tar.gz";
+-    sha256 = "1w41pxszv5z6gjclg6zymn47mk8n51lnpgcx1k2q18i3i1nnafzn";
++    sha256 = "053p8wc6l31rrdn91d04ndn8fz7vrbd4f7sc1ps7wlnmyvsm7dvw";
+   };
  
-   meta = with stdenv.lib; {
-     homepage = http://www.freedesktop.org/wiki/Software/libqmi/;
+   outputs = [ "out" "dev" "man" ];
