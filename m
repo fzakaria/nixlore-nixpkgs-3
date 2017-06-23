@@ -1,38 +1,39 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "Tuomas Tynkkynen" <tuomas@tuxera.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] linux: 4.9.28 -> 4.9.29
-Date: Fri, 23 Jun 2017 16:28:10 +0000
-Message-ID: <26793.patch.213b543126fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] kernel: 4.11 -> 4.11.1
+Date: Fri, 23 Jun 2017 16:28:11 +0000
+Message-ID: <26793.patch.1fadfc27ad98@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/213b543126fd962ab683d8f84e80ceb85f957ef0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/1fadfc27ad986f24718c022ccf41bc3155fe9014
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a551ca61b75affc190a2e1aa3e3ad0f7eee27b09)
+(cherry picked from commit c230aee1212de5dd68bdb76d449ac065658634e8)
 ---
- pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-4.11.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-index 5725045e4934..2e6dfa2f026d 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.11.nix b/pkgs/os-specific/linux/kernel/linux-4.11.nix
+index ee96cbee6cb5..6d2056eff68c 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.11.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.11.nix
+@@ -1,13 +1,12 @@
  { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
  import ./generic.nix (args // rec {
--  version = "4.9.28";
-+  version = "4.9.29";
-   extraMeta.branch = "4.9";
+-  version = "4.11";
++  version = "4.11.1";
+   extraMeta.branch = "4.11";
+-  modDirVersion = "4.11.0";
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0a59lhl3qbsag8lgj635dl15ssfjni6876hz3sry8ls81lpz7l85";
-+    sha256 = "1kr4zxndwj1bm5zzphbckpy8pqbblyk0j08v2vir7ra4fmvdzdji";
+-    sha256 = "b67ecafd0a42b3383bf4d82f0850cbff92a7e72a215a6d02f42ddbafcf42a7d6";
++    sha256 = "027646ynwf4n8cb3h29a9qfm0cyw12bvaavzn2q44ych2vigjiky";
    };
  
    kernelPatches = args.kernelPatches;
