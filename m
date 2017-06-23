@@ -1,47 +1,40 @@
-From: "spamntaters" <smurra28@uncc.edu>
+From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Opera: 44.0.2510.857 -> 45.0.2552.812
-Date: Fri, 23 Jun 2017 16:28:19 +0000
-Message-ID: <26793.patch.1ba4ab02072c@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] fish: source NixOS environment on non-login shells, when it hasn't been sourced (this fixes issue #25789: https://github.com/NixOS/nixpkgs/issues/25789#issuecomment-301577290 and the issue with git-annex mentioned here https://github.com/NixOS/nixpkgs/pull/24314#issuecomment-301587124 )
+Date: Fri, 23 Jun 2017 16:28:20 +0000
+Message-ID: <26793.patch.a895b0259706@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/1ba4ab02072cebcc14c92f318325679690e19f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/a895b0259706282c860ecfd8666382392d5f6d3f
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f455390a575dbf7484db456a21553fb71094cd4)
+(cherry picked from commit 3f91e0dbae6ce0d37166084f4b8b93c46fe08ad2)
 ---
- pkgs/applications/networking/browsers/opera/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/shells/fish/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
-index 731e1859b957..9230cebc7dca 100644
---- a/pkgs/applications/networking/browsers/opera/default.nix
-+++ b/pkgs/applications/networking/browsers/opera/default.nix
-@@ -37,7 +37,7 @@
- let
+diff --git a/pkgs/shells/fish/default.nix b/pkgs/shells/fish/default.nix
+index 32b7694ba34b..798d00b0be13 100644
+--- a/pkgs/shells/fish/default.nix
++++ b/pkgs/shells/fish/default.nix
+@@ -45,10 +45,15 @@ let
+   '';
  
-   mirror = https://get.geo.opera.com/pub/opera/desktop;
--  version = "44.0.2510.857";
-+  version = "45.0.2552.812";
+   fishPreInitHooks = ''
+-    # source nixos environment if we're a login shell
++    # source nixos environment
++    # note that this is required:
++    #   1. For all shells, not just login shells (mosh needs this as do some other command-line utilities)
++    #   2. Before the shell is initialized, so that config snippets can find the commands they use on the PATH
+     builtin status --is-login
++    or test -z "$__fish_nixos_env_preinit_sourced" -a -z "$ETC_PROFILE_SOURCED" -a -z "$ETC_ZSHENV_SOURCED"
+     and test -f /etc/fish/nixos-env-preinit.fish
+     and source /etc/fish/nixos-env-preinit.fish
++    and set -gx __fish_nixos_env_preinit_sourced 1
  
-   rpath = stdenv.lib.makeLibraryPath [
- 
-@@ -91,12 +91,12 @@ in stdenv.mkDerivation {
-     if stdenv.system == "i686-linux" then
-       fetchurl {
-         url = "${mirror}/${version}/linux/opera-stable_${version}_i386.deb";
--        sha256 = "1589phaxbzmsr70afzqkrlm4fy4nwf2c0gn4rbv2ah2bq62bcp36";
-+        sha256 = "0qhh7wwj3v8adz7ppjkpmfc04rxfjjhnnkawfvghlv77sjgnyml2";
-       }
-     else if stdenv.system == "x86_64-linux" then
-       fetchurl {
-         url = "${mirror}/${version}/linux/opera-stable_${version}_amd64.deb";
--        sha256 = "1fah9pm42ljdcdqgxjikb03c8393smhh3g2rbkhrvmjwknba05ym";
-+        sha256 = "0xf1j8abk8f0kbjarsk1y1yna1zwrn0qc4fi1swjsxf5rx027fir";
-       }
-     else throw "Opera is not supported on ${stdenv.system} (only i686-linux and x86_64 linux are supported)";
- 
+     test -n "$NIX_PROFILES"
+     and begin
