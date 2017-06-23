@@ -1,15 +1,39 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Strange newline in output of nix-env, and nix-build
-Date: Fri, 23 Jun 2017 17:48:41 +0000
-Message-ID: <26685.c310730568@nixpkgs.nixlore.dev>
-In-Reply-To: <26685@nixpkgs.nixlore.dev>
-References: <26685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang: remove erlangR16 and all versioned variants from all-packages
+Date: Fri, 23 Jun 2017 18:00:02 +0000
+Message-ID: <26797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26685#issuecomment-310730568
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26797
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this happens if you use the unstable version of nix with a stable daemon. If your daemon is version 1.11, try upgrading it (careful! Downgrading after that will be a bit of a pain because of database schema incompatibilities) or downgrading the nix that you use (safe).
+Fixes #24047
+
+All of the variants are still available in the beam.interpreters attrset.
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26797
+base-commit: 54a370ff5f216a19ba622d1b5d38ad3b0372c201
