@@ -1,57 +1,43 @@
-From: "Franz Pletz" <fpletz@fnordicwalking.de>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] geolite-legacy: 2016-07-08 -> 2017-05-26
-Date: Fri, 23 Jun 2017 16:29:05 +0000
-Message-ID: <26793.patch.5600895fd4da@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] spotify: 1.0.53.758 -> 1.0.55.487
+Date: Fri, 23 Jun 2017 16:29:06 +0000
+Message-ID: <26793.patch.9f4a10220c5e@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/5600895fd4dacb56ad5e943710b5d09597b24e18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/9f4a10220c5e1ad636440415131c92264ed3bc24
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45372b1cdc5dadafa5e27a5078b49ad620d1ed37)
----
- pkgs/data/misc/geolite-legacy/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+(cherry picked from commit b7290d3af5f9ea27ed4e60635bae469899e5e83e)
 
-diff --git a/pkgs/data/misc/geolite-legacy/default.nix b/pkgs/data/misc/geolite-legacy/default.nix
-index 07c5828a9e7e..282a0dd1596a 100644
---- a/pkgs/data/misc/geolite-legacy/default.nix
-+++ b/pkgs/data/misc/geolite-legacy/default.nix
-@@ -8,26 +8,26 @@ let
- in
- stdenv.mkDerivation rec {
-   name = "geolite-legacy-${version}";
--  version = "2016-07-08";
-+  version = "2017-05-26";
+Fixes #26141.
+---
+ pkgs/applications/audio/spotify/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+index 765f0e9e5a79..e5dbf0aab84d 100644
+--- a/pkgs/applications/audio/spotify/default.nix
++++ b/pkgs/applications/audio/spotify/default.nix
+@@ -8,7 +8,7 @@ let
+   # Please update the stable branch!
+   # Latest version number can be found at:
+   # http://repository-origin.spotify.com/pool/non-free/s/spotify-client/
+-  version = "1.0.53.758.gde3fc4b2-33";
++  version = "1.0.55.487.g256699aa-16";
  
-   srcGeoIP = fetchDB
-     "GeoLiteCountry/GeoIP.dat.gz" "GeoIP.dat.gz"
--    "03rp862snj4pxpz272az2mjp0vdw9a6rzbzcml9bzwvsi1ap5sl7";
-+    "04akk0jczvki8rdvz6z6v5s26ds0m27953lzvp3v0fsg7rl08q5n";
-   srcGeoIPv6 = fetchDB
-     "GeoIPv6.dat.gz" "GeoIPv6.dat.gz"
--    "1s5y6r4ji1ljsl1d3w9mcqppxy2kvxjk5aq5lldbj616rbcp2v72";
-+    "0i0885vvj0s5sysyafvk8pc8gr3znh7gmiy8rp4iiai7qnbylb7y";
-   srcGeoLiteCity = fetchDB
-     "GeoLiteCity.dat.xz" "GeoIPCity.dat.xz"
--    "07dp3wf5b6g62y6zgm9f1zfc7gn2wnss7fjdips879373kj3lgbr";
-+    "0bgf4kfg4mmqvgmrff27lbiglnnb3pnd7f3i4fxzl68c33bizmbm";
-   srcGeoLiteCityv6 = fetchDB
-     "GeoLiteCityv6-beta/GeoLiteCityv6.dat.gz" "GeoIPCityv6.dat.gz"
--    "1y7c8f84x99dbrqij124bylddc7bmcld1xp4h3qxvmmp8ch5hcxz";
-+    "06slyw2644y2z5bgn4yl79aa4smf94mdcddybldh1glc3ay3p4iz";
-   srcGeoIPASNum = fetchDB
-     "asnum/GeoIPASNum.dat.gz" "GeoIPASNum.dat.gz"
--    "168z6j6adrn80sl3ip41fa0jfv2p26lfa8qil6w17sqhg8f61rnp";
-+    "1gpvsqvq9z9pg9zfn86i50fb481llfyn79r1jwddwfflp1qqfrrv";
-   srcGeoIPASNumv6 = fetchDB
-     "asnum/GeoIPASNumv6.dat.gz" "GeoIPASNumv6.dat.gz"
--    "0q0vgjgxixcq5qnl5d6hxg3bpsbylmmjkhdp308vbbd68q6fws22";
-+    "0nmhz82dn9clm5w2y6z861ifj7i761spy1p1zcam93046cdpqqaa";
+   deps = [
+     alsaLib
+@@ -53,7 +53,7 @@ stdenv.mkDerivation {
  
-   meta = with stdenv.lib; {
-     description = "GeoLite Legacy IP geolocation databases";
+   src = fetchurl {
+     url = "https://repository-origin.spotify.com/pool/non-free/s/spotify-client/spotify-client_${version}_amd64.deb";
+-    sha256 = "1sh6bv23yx0fcbmf60c2yyi6411ij85k4jalpjlck2w26nfj1b3g";
++    sha256 = "09rhm0jp5prcvyf8zpw4pl422yiy8nkazcjc3lv61ngpznk3n1r0";
+   };
+ 
+   buildInputs = [ dpkg makeWrapper ];
