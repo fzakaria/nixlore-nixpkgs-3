@@ -1,86 +1,38 @@
-From: "Patrick Callahan" <pxcallahan@gmail.com>
+From: "Rhys" <rimmington@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] fish: (NixOS only) source configuration sections anew in all child shells this fixes issue #25800: https://github.com/NixOS/nixpkgs/issues/25800
-Date: Fri, 23 Jun 2017 16:28:21 +0000
-Message-ID: <26793.patch.3f889059857f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] cython: build on 32-bit ARM
+Date: Fri, 23 Jun 2017 16:28:22 +0000
+Message-ID: <26793.patch.9fd6417e27c2@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/3f889059857f7fe873372c0cc7b4030bd15f622f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/9fd6417e27c25f80a513742a1f37d2ea64eec81d
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 42c768c8e8ed393c392bb635fd963ff5c2e72698)
+(cherry picked from commit c46c3fa5aabd256167059a6f4cf04127dd9506b4)
 ---
- nixos/modules/programs/fish.nix | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-index eb969ee1ce0c..c8d94a47be28 100644
---- a/nixos/modules/programs/fish.nix
-+++ b/nixos/modules/programs/fish.nix
-@@ -104,8 +104,6 @@ in
-     environment.etc."fish/foreign-env/interactiveShellInit".text = cfge.interactiveShellInit;
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index bb9f4f055b11..797cca539ae8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4426,11 +4426,11 @@ in {
+       sha256 = "01h3lrf6d98j07iakifi81qjszh6faa37ibx7ylva1vsqbwx2hgi";
+     };
  
-     environment.etc."fish/nixos-env-preinit.fish".text = ''
--      # avoid clobbering the environment if it's been set by a parent shell
--
-       # This happens before $__fish_datadir/config.fish sets fish_function_path, so it is currently
-       # unset. We set it and then completely erase it, leaving its configuration to $__fish_datadir/config.fish
-       set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $__fish_datadir/functions
-@@ -120,7 +118,7 @@ in
-     environment.etc."fish/config.fish".text = ''
-       # /etc/fish/config.fish: DO NOT EDIT -- this file has been generated automatically.
- 
--      # if our parent shell didn't source the general config, do it
-+      # if we haven't sourced the general config, do it
-       if not set -q __fish_nixos_general_config_sourced
-         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
-         fenv source /etc/fish/foreign-env/shellInit > /dev/null
-@@ -128,11 +126,12 @@ in
-         
-         ${cfg.shellInit}
- 
--        # and leave a note to our children to spare them the same work
--        set -gx __fish_nixos_general_config_sourced 1
-+        # and leave a note so we don't source this config section again from
-+        # this very shell (children will source the general config anew)
-+        set -g __fish_nixos_general_config_sourced 1
-       end
- 
--      # if our parent shell didn't source the login config, do it
-+      # if we haven't sourced the login config, do it
-       status --is-login; and not set -q __fish_nixos_login_config_sourced
-       and begin
-         set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $fish_function_path
-@@ -141,11 +140,12 @@ in
-         
-         ${cfg.loginShellInit}
- 
--        # and leave a note to our children to spare them the same work
--        set -gx __fish_nixos_login_config_sourced 1
-+        # and leave a note so we don't source this config section again from
-+        # this very shell (children will source the general config anew)
-+        set -g __fish_nixos_login_config_sourced 1
-       end
- 
--      # if our parent shell didn't source the interactive config, do it
-+      # if we haven't sourced the interactive config, do it
-       status --is-interactive; and not set -q __fish_nixos_interactive_config_sourced
-       and begin
-         ${fishAliases}
-@@ -158,8 +158,10 @@ in
-         ${cfg.promptInit}
-         ${cfg.interactiveShellInit}
- 
--        # and leave a note to our children to spare them the same work
--        set -gx __fish_nixos_interactive_config_sourced 1
-+        # and leave a note so we don't source this config section again from
-+        # this very shell (children will source the general config anew,
-+        # allowing configuration changes in, e.g, aliases, to propagate)
-+        set -g __fish_nixos_interactive_config_sourced 1
-       end
+-    # On i686-linux and Python 2.x this test fails because the result is "3L"
+-    # instead of "3", so let's fix it in-place.
++    # With Python 2.x on i686-linux or 32-bit ARM this test fails because the
++    # result is "3L" instead of "3", so let's fix it in-place.
+     #
+     # Upstream issue: https://github.com/cython/cython/issues/1548
+-    postPatch = optionalString (stdenv.isi686 && !isPy3k) ''
++    postPatch = optionalString ((stdenv.isi686 || stdenv.isArm) && !isPy3k) ''
+       sed -i -e 's/\(>>> *\)\(verify_resolution_GH1533()\)/\1int(\2)/' \
+         tests/run/cpdef_enums.pyx
      '';
- 
