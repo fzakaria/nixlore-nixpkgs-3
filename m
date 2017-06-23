@@ -1,43 +1,35 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rkt: 1.26.0 -> 1.27.0
-Date: Fri, 23 Jun 2017 23:25:15 +0000
-Message-ID: <26803.patch.328617accdc4@nixpkgs.nixlore.dev>
-In-Reply-To: <26803@nixpkgs.nixlore.dev>
-References: <26803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] erlang: change default to R19
+Date: Fri, 23 Jun 2017 23:55:14 +0000
+Message-ID: <26804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26803/commits/328617accdc4e9d9f37d1d6e43f55e4fc52cbfd1
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26804
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/rkt/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/rkt/default.nix b/pkgs/applications/virtualization/rkt/default.nix
-index 41c2397d59ec..bca2e558b387 100644
---- a/pkgs/applications/virtualization/rkt/default.nix
-+++ b/pkgs/applications/virtualization/rkt/default.nix
-@@ -12,15 +12,15 @@ let
-   stage1Dir = "lib/rkt/stage1-images";
- 
- in stdenv.mkDerivation rec {
--  version = "1.26.0";
-+  version = "1.27.0";
-   name = "rkt-${version}";
-   BUILDDIR="build-${name}";
- 
-   src = fetchFromGitHub {
--      owner = "coreos";
--      repo = "rkt";
--      rev = "v${version}";
--      sha256 = "16zwrx5v6pjjw1c6nbl19cchq71fj0bp5ci52rrfvl5mbn8xrs70";
-+    owner = "coreos";
-+    repo = "rkt";
-+    rev = "v${version}";
-+    sha256 = "153nkl4mp2p0llv4bpdhdd6127qyaz27jsnxmjgvxhaia0ab79v2";
-   };
- 
-   stage1BaseImage = fetchurl {
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26804
+base-commit: 06271b6eba7ce754a305df1d90925de976b915d2
