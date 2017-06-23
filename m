@@ -1,38 +1,38 @@
-From: "Aleksey Zhukov" <drdaeman@drdaeman.pp.ru>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] pycharm-professional: 2017.1 -> 2017.1.3
-Date: Fri, 23 Jun 2017 16:28:54 +0000
-Message-ID: <26793.patch.f0c4be2873d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] linux: 4.11.2 -> 4.11.3
+Date: Fri, 23 Jun 2017 16:28:55 +0000
+Message-ID: <26793.patch.36439797cb59@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/f0c4be2873d40b3c116ce64660d0a609c782b1d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/36439797cb59dc63286fee45b6b37db442365690
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b6f2c44b8e5f42d5858b0641fb31a75514a74a07)
+(cherry picked from commit f618a6caa19dca54cf9d78c221b6c52e7c213b83)
 ---
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.11.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index fd20c680d943..1b368a034118 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -268,12 +268,12 @@ in
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.11.nix b/pkgs/os-specific/linux/kernel/linux-4.11.nix
+index a467cc3e156b..6680384a03a6 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.11.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.11.nix
+@@ -1,12 +1,12 @@
+ { stdenv, fetchurl, perl, buildLinux, ... } @ args:
  
-   pycharm-professional = buildPycharm rec {
-     name = "pycharm-professional-${version}";
--    version = "2017.1";
-+    version = "2017.1.3";
-     description = "PyCharm Professional Edition";
-     license = stdenv.lib.licenses.unfree;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/python/${name}.tar.gz";
--      sha256 = "1rvic3njsq480pslhw6rxld7jngchihkplq3dfnmkr2h9gx26lkf";
-+      sha256 = "1wzgh83504px7q93h9xkarih2qjchiavgysy4di82q7377s6xd0c";
-     };
-     wmClass = "jetbrains-pycharm";
+ import ./generic.nix (args // rec {
+-  version = "4.11.2";
++  version = "4.11.3";
+   extraMeta.branch = "4.11";
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0b32kyjr3bbb2381vg9zd59fk61njhq4r494r0l9gr77m6ar655v";
++    sha256 = "15xgm2hwp3liy400jgndzlf51bxhg1d6sr0qck6qvk8w5karxzav";
    };
+ 
+   kernelPatches = args.kernelPatches;
