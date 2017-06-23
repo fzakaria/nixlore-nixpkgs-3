@@ -1,20 +1,15 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to get list of all available packages?
-Date: Fri, 23 Jun 2017 05:16:17 +0000
-Message-ID: <26781@nixpkgs.nixlore.dev>
+Subject: Re: SSHD doesn't work.
+Date: Fri, 23 Jun 2017 06:15:30 +0000
+Message-ID: <26776.c310581694@nixpkgs.nixlore.dev>
+In-Reply-To: <26776@nixpkgs.nixlore.dev>
+References: <26776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26781
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26776#issuecomment-310581694
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know we can run "nix-env -qaP"
-But when I do this, it doesn't return all packages, because I can still put into my environment packages programs that are not listed in nix-env -qaP, such as discord and vim_configurable.
-
-nix-env -qaP does not return discord or vim_configurable.
-But I can add both to my configuration.nix and they get installed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26781
+To be clear, I meant the fact that you have to start sshd manually on an installation system.  I can see nothing wrong about that.  (Perhaps I misunderstood.)
