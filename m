@@ -1,33 +1,51 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Nikolay Amiantov" <ab@fmap.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] nixopsUnstable: correct tarball
-Date: Fri, 23 Jun 2017 16:27:56 +0000
-Message-ID: <26793.patch.3e47e6251930@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] ffmpeg: fix arm build
+Date: Fri, 23 Jun 2017 16:27:57 +0000
+Message-ID: <26793.patch.e4f02ef7ebb7@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/3e47e6251930294711d625a8123b7f395dd16b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/e4f02ef7ebb76d007b81020da2dcfa676397a026
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 6679dbbd60d2c04865411458b49a1d85eb99d461)
 ---
- pkgs/tools/package-management/nixops/unstable.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/ffmpeg/generic.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nixops/unstable.nix b/pkgs/tools/package-management/nixops/unstable.nix
-index 7ddc8835a77a..d951b2ba0a5e 100644
---- a/pkgs/tools/package-management/nixops/unstable.nix
-+++ b/pkgs/tools/package-management/nixops/unstable.nix
-@@ -3,7 +3,8 @@
- callPackage ./generic.nix (rec {
-   version = "2017-05-15";
-   src = fetchurl {
--    url = "https://static.domenkozar.com/rf5n6m8qwviaiv06sfmdwl8hndp0hxbp-nixops-1.5.1pre2159_db36cb7.tar.bz2";
--    sha256 = "01b4mgql5jxin2fb2ndr1qlc8171vbb1vdljdimy8nz49dgy0gkx";
-+    # Sadly hydra doesn't offer download links
-+    url = "https://static.domenkozar.com/nixops-tarball-1.5.1pre2165_b2fdc43.tar.bz2";
-+    sha256 = "1x8jiskxynx0rzw356sz406bi2vl0vjs7747sbacq0bp1jlnpb2n";
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 0ac82f98a24b..d5a37fcf30e5 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -55,6 +55,8 @@ let
+ 
+   # Disable dependency that needs fixes before it will work on Darwin or Arm
+   disDarwinOrArmFix = origArg: minVer: fixArg: if ((isDarwin || isArm) && reqMin minVer) then fixArg else origArg;
++
++  vaapiSupport = reqMin "0.6" && ((isLinux || isFreeBSD) && !isArm);
+ in
+ 
+ assert openglSupport -> mesa != null;
+@@ -121,7 +123,7 @@ stdenv.mkDerivation rec {
+       "--enable-libmp3lame"
+       (ifMinVer "1.2" "--enable-iconv")
+       "--enable-libtheora"
+-      (ifMinVer "0.6" (enableFeature (isLinux || isFreeBSD) "vaapi"))
++      (ifMinVer "0.6" (enableFeature vaapiSupport "vaapi"))
+       "--enable-vdpau"
+       "--enable-libvorbis"
+       (disDarwinOrArmFix (ifMinVer "0.6" "--enable-libvpx") "0.6" "--disable-libvpx")
+@@ -197,8 +199,7 @@ stdenv.mkDerivation rec {
+   installFlags = [ "install-man" ];
+ 
+   passthru = {
+-    vaapiSupport = if reqMin "0.6" && ((isLinux || isFreeBSD) && !isArm) then true else false;
+-    inherit vdpauSupport;
++    inherit vaapiSupport vdpauSupport;
    };
- })
+ 
+   meta = with stdenv.lib; {
