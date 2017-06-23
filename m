@@ -1,53 +1,37 @@
-From: "Martin Wohlert" <martin@b-root-force.de>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] libopus: 1.1.3 -> 1.1.4
-Date: Fri, 23 Jun 2017 16:28:24 +0000
-Message-ID: <26793.patch.50fdb3a7f758@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] jenkins: 2.49 -> 2.53
+Date: Fri, 23 Jun 2017 16:28:25 +0000
+Message-ID: <26793.patch.514985cb602b@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/50fdb3a7f758f42fbe9b9439691b0509bacf2efa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/514985cb602b2109b8dff9d4a3c73a623a17b71e
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 88af5025931f2fdc5b55845b1b677d099df2136c)
-
-Security release. See #25973.
-
-Fixes CVE-2017-0381.
+(cherry picked from commit 6049560e600d3f3072ff53680bb6428281041f94)
 ---
- pkgs/development/libraries/libopus/default.nix | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
-index 559caf8928b8..7bcfcef5788d 100644
---- a/pkgs/development/libraries/libopus/default.nix
-+++ b/pkgs/development/libraries/libopus/default.nix
-@@ -2,23 +2,16 @@
- , fixedPoint ? false, withCustomModes ? true }:
+diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+index 7b42e5877520..5a0cb4911e10 100644
+--- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
++++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
+@@ -2,11 +2,11 @@
  
- let
--  version = "1.1.3";
-+  version = "1.1.4";
- in
  stdenv.mkDerivation rec {
-   name = "libopus-${version}";
+   name = "jenkins-${version}";
+-  version = "2.49";
++  version = "2.53";
  
    src = fetchurl {
-     url = "http://downloads.xiph.org/releases/opus/opus-${version}.tar.gz";
--    sha256 = "0cxnd7pjxbgh6l3cbzsw29phpr5cq28fikfhjlp1hc3y5s0gxdjq";
-+    sha256 = "14l6kpapmcnvl7p9hrmbqcnzj13zfzyppyc9a5kd4788h2rvc8li";
+     url = "http://mirrors.jenkins-ci.org/war/${version}/jenkins.war";
+-    sha256 = "0c7qnrx87wrgxgh4im1i6sqlxq3hsrs119krh5vwjzx5wp6daa93";
++    sha256 = "16lgwgp4n161j4vjwkzzdz4v2d6vv62rrqmcfmb6zalyvp6wpj9r";
    };
  
--  patches = [
--    (fetchpatch { # CVE-2017-0381
--      url = "https://github.com/xiph/opus/commit/79e8f527b0344b0897a65be35e77f7885bd99409.patch";
--      sha256 = "0clm4ixqkaj0a6i5rhaqfv3nnxyk33b2b8xlm7vyfd0y8kbh996q";
--    })
--  ];
--
-   outputs = [ "out" "dev" ];
- 
-   configureFlags = stdenv.lib.optional fixedPoint "--enable-fixed-point"
+   buildCommand = ''
