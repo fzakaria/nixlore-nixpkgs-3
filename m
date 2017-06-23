@@ -1,36 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] nvidia module: allow .persistenced == null
-Date: Fri, 23 Jun 2017 16:29:14 +0000
-Message-ID: <26793.patch.7cbf7f54c179@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] sudo: 1.8.20 -> 1.8.20p1, fixes CVE-2017-1000367
+Date: Fri, 23 Jun 2017 16:29:15 +0000
+Message-ID: <26793.patch.ed9cfc75c9bb@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/7cbf7f54c1796673fc49d17da2144e39a67e2513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/ed9cfc75c9bb655b2a6f50f78059df8ac93ca244
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #26250.  This is fallout from PR #22304.
-It's null for 304 and 173 legacy drivers.
-
-(cherry picked from commit bc7b895aa57c52e30eb392ff2527dc850b72c87b)
+(cherry picked from commit 3c0114d4728aff4158730ccaf89cc1d9115c83ee)
 ---
- nixos/modules/hardware/video/nvidia.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/tools/security/sudo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 161ed9457af9..f2d71aa34e41 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -56,7 +56,8 @@ in
-     hardware.opengl.package = nvidiaPackage nvidia_x11 pkgs;
-     hardware.opengl.package32 = nvidiaPackage nvidia_libs32 pkgs_i686;
+diff --git a/pkgs/tools/security/sudo/default.nix b/pkgs/tools/security/sudo/default.nix
+index b8e0ebaa9bbe..785ba93f1371 100644
+--- a/pkgs/tools/security/sudo/default.nix
++++ b/pkgs/tools/security/sudo/default.nix
+@@ -4,14 +4,14 @@
+ }:
  
--    environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings nvidia_x11.persistenced ];
-+    environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
-+      ++ lib.filter (p: p != null) [ nvidia_x11.persistenced ];
+ stdenv.mkDerivation rec {
+-  name = "sudo-1.8.19p2";
++  name = "sudo-1.8.20p1";
  
-     boot.extraModulePackages = [ nvidia_x11.bin ];
+   src = fetchurl {
+     urls =
+       [ "ftp://ftp.sudo.ws/pub/sudo/${name}.tar.gz"
+         "ftp://ftp.sudo.ws/pub/sudo/OLD/${name}.tar.gz"
+       ];
+-    sha256 = "1q2j3b1xqw66kdd5h8a6j62cz7xhk1qp1dx4rz59xm9agkk1hzi3";
++    sha256 = "07fvh8qy0l1h93lccc625f48d8yp0pkp5rjjykq13pb07ar0x64y";
+   };
  
+   configureFlags = [
