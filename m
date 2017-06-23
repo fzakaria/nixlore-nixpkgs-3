@@ -1,13 +1,13 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flask-restplus: update to 0.10
-Date: Fri, 23 Jun 2017 17:08:31 +0000
-Message-ID: <26714.rc123799025@nixpkgs.nixlore.dev>
+Date: Fri, 23 Jun 2017 17:18:59 +0000
+Message-ID: <26714.rc123801181@nixpkgs.nixlore.dev>
 In-Reply-To: <26714.rc123424085@nixpkgs.nixlore.dev>
 References: <26714@nixpkgs.nixlore.dev> <26714.rc123424085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26714#discussion_r123799025
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26714#discussion_r123801181
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  checkInputs = [ nose blinker tzlocal mock rednose ];
 > +  propagatedBuildInputs = [ flask six jsonschema pytz aniso8601 flask-restful ];
 
-Wait, I don't think I did. You may be referring to `flask-restful`? These are different projects:
- * https://github.com/flask-restful/flask-restful
- * https://github.com/noirbizarre/flask-restplus
+AHH, indeed, my bad.
