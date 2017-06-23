@@ -1,55 +1,36 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <vcunat@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] tor-browser-bundle-bin: additional download urls
-Date: Fri, 23 Jun 2017 16:29:13 +0000
-Message-ID: <26793.patch.569742c78999@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] nvidia module: allow .persistenced == null
+Date: Fri, 23 Jun 2017 16:29:14 +0000
+Message-ID: <26793.patch.7cbf7f54c179@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/569742c7899924ed7cc30d109b61612de61e54ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/7cbf7f54c1796673fc49d17da2144e39a67e2513
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To better support users that are unable to access the official Tor
-distribution site, e.g., https://github.com/NixOS/nixpkgs/issues/26184
+Fixes #26250.  This is fallout from PR #22304.
+It's null for 304 and 173 legacy drivers.
 
-(cherry picked from commit 2262f892302a86ca413f6be9f0630d008f908784)
+(cherry picked from commit bc7b895aa57c52e30eb392ff2527dc850b72c87b)
 ---
- .../networking/browsers/torbrowser/default.nix        | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ nixos/modules/hardware/video/nvidia.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/torbrowser/default.nix b/pkgs/applications/networking/browsers/torbrowser/default.nix
-index 9bf8a184e72a..7457a6df2b22 100644
---- a/pkgs/applications/networking/browsers/torbrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/torbrowser/default.nix
-@@ -87,12 +87,18 @@ let
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 161ed9457af9..f2d71aa34e41 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -56,7 +56,8 @@ in
+     hardware.opengl.package = nvidiaPackage nvidia_x11 pkgs;
+     hardware.opengl.package32 = nvidiaPackage nvidia_libs32 pkgs_i686;
  
-   srcs = {
-     "x86_64-linux" = fetchurl {
--      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
-+      urls = [
-+        "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-+        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz"
-+      ];
-       sha256 = "0jn98arczlgjigpmql1qg5b7izabv4zy4mji6vvcg3b8g1ma108r";
-     };
+-    environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings nvidia_x11.persistenced ];
++    environment.systemPackages = [ nvidia_x11.bin nvidia_x11.settings ]
++      ++ lib.filter (p: p != null) [ nvidia_x11.persistenced ];
  
-     "i686-linux" = fetchurl {
--      url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
-+      urls = [
-+        "https://github.com/TheTorProject/gettorbrowser/releases/download/v${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-+        "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz"
-+      ];
-       sha256 = "0micxgkbys0py4bj6csbc8xz4gq0x5v2zirgi38krnm5x5riqj3w";
-     };
-   };
-@@ -105,6 +111,7 @@ stdenv.mkDerivation rec {
-   src = srcs."${stdenv.system}" or (throw "unsupported system: ${stdenv.system}");
+     boot.extraModulePackages = [ nvidia_x11.bin ];
  
-   preferLocalBuild = true;
-+  allowSubstitutes = false;
- 
-   desktopItem = makeDesktopItem {
-     name = "torbrowser";
