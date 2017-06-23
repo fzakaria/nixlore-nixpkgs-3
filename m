@@ -1,33 +1,36 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] kernelPackages.splUnstable: 0.7.0-rc3 -> 0.7.0-rc4
-Date: Fri, 23 Jun 2017 16:29:07 +0000
-Message-ID: <26793.patch.f98e0bb8ab48@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] kernelPackages.zfsUnstable: 0.7.0-rc3 -> 0.7.0-rc4
+Date: Fri, 23 Jun 2017 16:29:08 +0000
+Message-ID: <26793.patch.d32788ffe03d@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/f98e0bb8ab4817afa4a5a3832d8c970a05d34327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/d32788ffe03d1004919217e45cbb90605ad4f38e
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ea961ccc368c2f6ab9bda94643dd179cd7ba0cb)
+(cherry picked from commit 7765e5971c3eb882866bd5e333b91bbb96f9ccdb)
 ---
- pkgs/os-specific/linux/spl/default.nix | 4 ++--
+ pkgs/os-specific/linux/zfs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/spl/default.nix b/pkgs/os-specific/linux/spl/default.nix
-index 8e0bb935730d..a67c94268440 100644
---- a/pkgs/os-specific/linux/spl/default.nix
-+++ b/pkgs/os-specific/linux/spl/default.nix
-@@ -66,7 +66,7 @@ in
-       sha256 = "15qpx2nhprmk14jgb7yqp9dvfb6i3hhhspi77kvian171b0a6112";
-     };
-     splUnstable = common {
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 602031bab732..5932958bcfbc 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -141,10 +141,10 @@ in
+       # comment/uncomment if breaking kernel versions are known
+       incompatibleKernelVersion = null;
+ 
 -      version = "0.7.0-rc3";
--      sha256 = "09v5gh7mqdl3bfq5an9iiw9fw3l1skprclxdz7r19bw3ids3lfja";
 +      version = "0.7.0-rc4";
-+      sha256 = "13r5qwrdnaabqfy9fvizvdj4n4cvfv6zy4jh0vijzjvbjd4an9g1";
-     };
-   }
+ 
+       # this package should point to a version / git revision compatible with the latest kernel release
+-      sha256 = "0js3lazqq8wb4nklqxd6sgbvwqgwnjgz3xi3mm33xf4284gia6pc";
++      sha256 = "16jiq2h7m2ljg5xv7m5lqmsszzclkhvj1iq1wa9w740la4vl22kf";
+       extraPatches = [
+         (fetchpatch {
+           url = "https://github.com/Mic92/zfs/compare/zfs-0.7.0-rc3...nixos-zfs-0.7.0-rc3.patch";
