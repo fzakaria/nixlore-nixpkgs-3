@@ -1,32 +1,38 @@
-From: "Peter Simons" <simons@cryp.to>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] all-cabal-hashes: update to latest version of Hackage
-Date: Fri, 23 Jun 2017 16:28:30 +0000
-Message-ID: <26793.patch.05bc7686b31c@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] ammonite: 0.9.0 -> 0.9.1
+Date: Fri, 23 Jun 2017 16:28:31 +0000
+Message-ID: <26793.patch.2c6ef66d213d@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/05bc7686b31c92cecf97ab8ac674d76ca2d8176b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/2c6ef66d213d7343008573d58049f89fb58af348
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb838cad5cb7cec088bde25fb62ac797c82251bb)
+(cherry picked from commit 347cb0b4f748bd20ecc86be67b3a455449cb4df7)
 ---
- pkgs/data/misc/hackage/default.nix | 4 ++--
+ pkgs/development/tools/ammonite/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/misc/hackage/default.nix b/pkgs/data/misc/hackage/default.nix
-index fd8b50e4c0bd..5b54ea2178c7 100644
---- a/pkgs/data/misc/hackage/default.nix
-+++ b/pkgs/data/misc/hackage/default.nix
-@@ -6,6 +6,6 @@
- fetchFromGitHub {
-   owner = "commercialhaskell";
-   repo = "all-cabal-hashes";
--  rev = "53fcf983669a3f0cdfd795fec28ecb40740a64ca";
--  sha256 = "0jfrr6mjb3x1ybgrsinhm0nl3jmdjyf9mghpgsm75lgr83cm12a5";
-+  rev = "60443435510c1523ae4596f20595a274531dd485";
-+  sha256 = "1k3c0ix5rax92ywrpjxd7cmbzwsgrv03s6dvq6wjm8vljchqg4li";
- }
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index 58788a9290bd..e0deecac7084 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "ammonite-${version}";
+-  version = "0.9.0";
++  version = "0.9.1";
+   scalaVersion = "2.12";
+ 
+   src = fetchurl {
+     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
+-    sha256 = "12kmsj1phbbma9mfl0saa0hhjm702hccbb6mqpawmqwhkwz48iak";
++    sha256 = "0mc59hfic3211v4ai5zhis56hck9cpalf29pz0kl75wd7g9ymidv";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
