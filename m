@@ -1,21 +1,18 @@
-From: "aij" <aij@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libatomic_ops: Provide alternate URL
-Date: Fri, 23 Jun 2017 15:21:39 +0000
-Message-ID: <26771.c310694662@nixpkgs.nixlore.dev>
-In-Reply-To: <26771@nixpkgs.nixlore.dev>
-References: <26771@nixpkgs.nixlore.dev>
+Subject: Re: nix-store --verify --check-contents
+Date: Fri, 23 Jun 2017 15:32:26 +0000
+Message-ID: <26744.c310697681@nixpkgs.nixlore.dev>
+In-Reply-To: <26744@nixpkgs.nixlore.dev>
+References: <26744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26771#issuecomment-310694662
-X-GitHub-Login: aij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26744#issuecomment-310697681
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, Travis seems to be failing for completely unrelated reasons.
-```
-  File "/nix/store/w1yi5dklak5h496k4b470y4xd3i1p1qx-nox-0.0.5/lib/python3.6/site-packages/nox/cache.py", line 1, in <module>
-    from dogpile.cache import make_region
-ModuleNotFoundError: No module named 'dogpile.cache'
-```
-I'll try rebasing?
+> --repair
+           Fix corrupted or missing store paths by redownloading or rebuilding them. Note that this is slow
+           because it requires computing a cryptographic hash of the contents of every path in the closure of
+           the build. Also note the warning under nix-store --repair-path.
