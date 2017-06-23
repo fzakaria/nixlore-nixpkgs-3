@@ -1,54 +1,67 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] ghc 8.2.2: Add bgamari's STRIP detection fix
-Date: Fri, 23 Jun 2017 19:48:01 +0000
-Message-ID: <26799.patch.23c29ebc9041@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] ghcHEAD: Bump version ghc-8.5.20180118
+Date: Fri, 23 Jun 2017 19:48:02 +0000
+Message-ID: <26799.patch.a2516efb2638@nixpkgs.nixlore.dev>
 In-Reply-To: <26799@nixpkgs.nixlore.dev>
 References: <26799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799/commits/23c29ebc9041c2bfd91f3b680c68ad81430a3ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799/commits/a2516efb2638896df2f02e42b9f0978845db2e9f
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/ghc/8.2.2.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/ghc/head.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/ghc/8.2.2.nix b/pkgs/development/compilers/ghc/8.2.2.nix
-index f4e2c5577204..105f80b4eff8 100644
---- a/pkgs/development/compilers/ghc/8.2.2.nix
-+++ b/pkgs/development/compilers/ghc/8.2.2.nix
-@@ -3,7 +3,7 @@
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 3cda1b7b6e43..9b40a0ebd6ed 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -24,7 +24,7 @@
+   # platform). Static libs are always built.
+   enableShared ? true
  
- # build-tools
- , bootPkgs, alex, happy, hscolour
--, autoconf, automake, coreutils, fetchurl, perl, python3, sphinx
-+, autoconf, autoreconfHook, automake, coreutils, fetchurl, fetchpatch, perl, python3, sphinx
+-, version ? "8.5.20171209"
++, version ? "8.5.20180118"
+ }:
  
- , libffi, libiconv ? null, ncurses
+ assert !enableIntegerSimple -> gmp != null;
+@@ -32,8 +32,6 @@ assert !enableIntegerSimple -> gmp != null;
+ let
+   inherit (bootPkgs) ghc;
  
-@@ -80,6 +80,13 @@ stdenv.mkDerivation rec {
+-  rev = "4335c07ca7e64624819b22644d7591853826bd75";
+-
+   # TODO(@Ericson2314) Make unconditional
+   targetPrefix = stdenv.lib.optionalString
+     (targetPlatform != hostPlatform)
+@@ -69,13 +67,14 @@ let
  
-   outputs = [ "out" "doc" ];
+ in
+ stdenv.mkDerivation rec {
+-  inherit version rev;
++  inherit version;
++  inherit (src) rev;
+   name = "${targetPrefix}ghc-${version}";
  
-+  patches = [
-+    (fetchpatch { # Fix STRIP to be substituted from configure
-+      url = "https://git.haskell.org/ghc.git/commitdiff_plain/2fc8ce5f0c8c81771c26266ac0b150ca9b75c5f3";
-+      sha256 = "03253ci40np1v6k0wmi4aypj3nmj3rdyvb1k6rwqipb30nfc719f";
-+    })
-+  ];
-+
-   postPatch = "patchShebangs .";
+   src = fetchgit {
+     url = "git://git.haskell.org/ghc.git";
+-    inherit rev;
+-    sha256 = "19csad94sk0bw2nj97ppmnwh4c193jg0jmg5w2sx9rqm9ih4yg85";
++    rev = "e1d4140be4d2a1508015093b69e1ef53516e1eb6";
++    sha256 = "1gdcr10dd968d40qgljdwx9vfkva3yrvjm9a4nis7whaaac3ag58";
+   };
  
-   # GHC is a bit confused on its cross terminology.
-@@ -135,7 +142,7 @@ stdenv.mkDerivation rec {
-   # masss-rebuild.
-   crossConfig = true;
+   enableParallelBuilding = true;
+@@ -104,7 +103,7 @@ stdenv.mkDerivation rec {
  
--  nativeBuildInputs = [ alex autoconf automake ghc happy hscolour perl python3 sphinx ];
-+  nativeBuildInputs = [ alex autoconf autoreconfHook automake ghc happy hscolour perl python3 sphinx ];
- 
-   # For building runtime libs
-   depsBuildTarget = toolsForTarget;
+     echo -n "${buildMK}" > mk/build.mk
+     echo ${version} >VERSION
+-    echo ${rev} >GIT_COMMIT_ID
++    echo ${src.rev} >GIT_COMMIT_ID
+     ./boot
+     sed -i -e 's|-isysroot /Developer/SDKs/MacOSX10.5.sdk||' configure
+   '' + stdenv.lib.optionalString (!stdenv.isDarwin) ''
