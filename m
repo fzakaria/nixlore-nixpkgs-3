@@ -1,40 +1,58 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] nixos/gnome3: fix screen sharing
-Date: Fri, 23 Jun 2017 16:28:05 +0000
-Message-ID: <26793.patch.836e237ebec4@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] vino: use wrapGAppsHook
+Date: Fri, 23 Jun 2017 16:28:06 +0000
+Message-ID: <26793.patch.9ece08dee6b8@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/836e237ebec4014f7eb169b205a4ce38d586ec60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/9ece08dee6b8e0eb02deb3eb73a18bf66b0db64a
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this change there will be silent errors when enabling screen
-sharing. The GUI thinks it enables the service when it in fact does not
-(errors are seen in the system journal).
+Fixes this:
 
-vino is already in the closure of gnome-control-center, so this is
-basically free.
+  .vino-server-wr[8931]: Using the 'memory' GSettings backend. \
+  Your settings will not be saved or shared with other applications.
 
-Configuration of screen sharing is done in GNOME control center.
+Still, the screen sharing settings under "gnome-control-center sharing"
+does not seem to be persisted (except the enabling/disabling sharing
+flag itself). Making changes and then re-opening gnome-control-center
+shows the default screen sharing settings. Sigh.
 
-(cherry picked from commit f9633c779153f58f231bf65c0e87fade3ebc3f3a)
+(cherry picked from commit 0eff1d9f2af05353a827a3896ebcc2bce20d2fdd)
 ---
- nixos/modules/services/x11/desktop-managers/gnome3.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/desktops/gnome-3/3.22/core/vino/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome3.nix b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-index a1790ccd675c..09f7e0b8254e 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome3.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome3.nix
-@@ -123,6 +123,7 @@ in {
-     hardware.bluetooth.enable = mkDefault true;
-     services.xserver.libinput.enable = mkDefault true; # for controlling touchpad settings via gnome control center
-     services.udev.packages = [ pkgs.gnome3.gnome_settings_daemon ];
-+    systemd.packages = [ pkgs.gnome3.vino ];
+diff --git a/pkgs/desktops/gnome-3/3.22/core/vino/default.nix b/pkgs/desktops/gnome-3/3.22/core/vino/default.nix
+index f0fbc9c348b5..bd446623fc25 100644
+--- a/pkgs/desktops/gnome-3/3.22/core/vino/default.nix
++++ b/pkgs/desktops/gnome-3/3.22/core/vino/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, lib, makeWrapper
++{ stdenv, fetchurl, lib, wrapGAppsHook
+ , pkgconfig, gnome3, gtk3, glib, intltool, libXtst, libnotify, libsoup
+ , telepathySupport ? false, dbus_glib ? null, telepathy_glib ? null
+ , libsecret ? null, gnutls ? null, libgcrypt ? null, avahi ? null
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
-     # If gnome3 is installed, build vim for gtk3 too.
-     nixpkgs.config.vim.gui = "gtk3";
+   buildInputs = [
+-    makeWrapper
++    wrapGAppsHook
+     pkgconfig gnome3.defaultIconTheme gtk3 glib intltool libXtst libnotify libsoup
+   ] ++ optionals telepathySupport [ dbus_glib telepathy_glib ]
+     ++ optional gnomeKeyringSupport libgnome_keyring3
+@@ -25,8 +25,7 @@ stdenv.mkDerivation rec {
+     ];
+ 
+   preFixup = ''
+-    wrapProgram "$out/libexec/vino-server" \
+-      --prefix XDG_DATA_DIRS : "$out/share:$out/share/gsettings-schemas/${name}:$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH"
++    export GSETTINGS_SCHEMAS_PATH="$out/share/gsettings-schemas/${name}:$GSETTINGS_SCHEMAS_PATH"
+   '';
+ 
+   meta = with stdenv.lib; {
