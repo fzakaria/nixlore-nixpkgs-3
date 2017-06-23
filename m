@@ -1,36 +1,53 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Martin Wohlert" <martin@b-root-force.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixopsUnstable: 2017-05-15 -> 2017-05-22
-Date: Fri, 23 Jun 2017 16:28:23 +0000
-Message-ID: <26793.patch.fe62c993b5df@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] libopus: 1.1.3 -> 1.1.4
+Date: Fri, 23 Jun 2017 16:28:24 +0000
+Message-ID: <26793.patch.50fdb3a7f758@nixpkgs.nixlore.dev>
 In-Reply-To: <26793@nixpkgs.nixlore.dev>
 References: <26793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/fe62c993b5dfecb871a54eb6654b09bcd5595fe5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26793/commits/50fdb3a7f758f42fbe9b9439691b0509bacf2efa
 X-GitHub-Login: hirnpfirsich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nixops/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+(cherry picked from commit 88af5025931f2fdc5b55845b1b677d099df2136c)
 
-diff --git a/pkgs/tools/package-management/nixops/unstable.nix b/pkgs/tools/package-management/nixops/unstable.nix
-index d951b2ba0a5e..681cc3d883c8 100644
---- a/pkgs/tools/package-management/nixops/unstable.nix
-+++ b/pkgs/tools/package-management/nixops/unstable.nix
-@@ -1,10 +1,10 @@
- { callPackage, fetchurl }:
+Security release. See #25973.
+
+Fixes CVE-2017-0381.
+---
+ pkgs/development/libraries/libopus/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/libopus/default.nix b/pkgs/development/libraries/libopus/default.nix
+index 559caf8928b8..7bcfcef5788d 100644
+--- a/pkgs/development/libraries/libopus/default.nix
++++ b/pkgs/development/libraries/libopus/default.nix
+@@ -2,23 +2,16 @@
+ , fixedPoint ? false, withCustomModes ? true }:
  
- callPackage ./generic.nix (rec {
--  version = "2017-05-15";
-+  version = "2017-05-22";
+ let
+-  version = "1.1.3";
++  version = "1.1.4";
+ in
+ stdenv.mkDerivation rec {
+   name = "libopus-${version}";
+ 
    src = fetchurl {
-     # Sadly hydra doesn't offer download links
--    url = "https://static.domenkozar.com/nixops-tarball-1.5.1pre2165_b2fdc43.tar.bz2";
--    sha256 = "1x8jiskxynx0rzw356sz406bi2vl0vjs7747sbacq0bp1jlnpb2n";
-+    url = "https://static.domenkozar.com/nixops-1.5.1pre2169_8f4a67c.tar.bz2";
-+    sha256 = "0rma5npgkhlknmvm8z0ps54dsr07za1f32p6d6na3nis784h0slw";
+     url = "http://downloads.xiph.org/releases/opus/opus-${version}.tar.gz";
+-    sha256 = "0cxnd7pjxbgh6l3cbzsw29phpr5cq28fikfhjlp1hc3y5s0gxdjq";
++    sha256 = "14l6kpapmcnvl7p9hrmbqcnzj13zfzyppyc9a5kd4788h2rvc8li";
    };
- })
+ 
+-  patches = [
+-    (fetchpatch { # CVE-2017-0381
+-      url = "https://github.com/xiph/opus/commit/79e8f527b0344b0897a65be35e77f7885bd99409.patch";
+-      sha256 = "0clm4ixqkaj0a6i5rhaqfv3nnxyk33b2b8xlm7vyfd0y8kbh996q";
+-    })
+-  ];
+-
+   outputs = [ "out" "dev" ];
+ 
+   configureFlags = stdenv.lib.optional fixedPoint "--enable-fixed-point"
