@@ -1,463 +1,214 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/21] gcc: Let cc-wrapper's setup hook define any tool env vars we need
-Date: Sat, 24 Jun 2017 00:28:37 +0000
-Message-ID: <26805.patch.114a9b625386@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/21] gcc: Fix deps, for cross and consistency
+Date: Sat, 24 Jun 2017 00:28:38 +0000
+Message-ID: <26805.patch.9cda2f5559bc@nixpkgs.nixlore.dev>
 In-Reply-To: <26805@nixpkgs.nixlore.dev>
 References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805/commits/114a9b625386e3ca4e142dce6ce8bcfcabea8fe3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805/commits/9cda2f5559bcbc8ca279521561f6096b35c7f07a
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Mainly making sure we have tools to build target libs
 ---
- .../development/compilers/gcc/4.5/default.nix | 47 -------------------
- .../development/compilers/gcc/4.8/default.nix | 47 +------------------
- .../development/compilers/gcc/4.9/default.nix | 47 +------------------
- pkgs/development/compilers/gcc/5/default.nix  | 47 +------------------
- pkgs/development/compilers/gcc/6/default.nix  | 47 +------------------
- pkgs/development/compilers/gcc/7/default.nix  | 47 +------------------
- .../compilers/gcc/snapshot/default.nix        | 47 +------------------
- 7 files changed, 6 insertions(+), 323 deletions(-)
+ pkgs/development/compilers/gcc/4.5/default.nix  | 14 ++++++++++++--
+ pkgs/development/compilers/gcc/4.9/default.nix  | 14 ++++++++++++--
+ pkgs/development/compilers/gcc/5/default.nix    | 17 ++++++++++++-----
+ pkgs/development/compilers/gcc/6/default.nix    | 17 ++++++++++++-----
+ pkgs/development/compilers/gcc/7/default.nix    | 17 ++++++++++++-----
+ .../compilers/gcc/snapshot/default.nix          | 17 ++++++++++++-----
+ 6 files changed, 72 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
-index 9f8a3bd6fb6f..23dcacd837dc 100644
+index 23dcacd837dc..0d02d46d91bf 100644
 --- a/pkgs/development/compilers/gcc/4.5/default.nix
 +++ b/pkgs/development/compilers/gcc/4.5/default.nix
-@@ -315,56 +315,9 @@ stdenv.mkDerivation ({
+@@ -233,8 +233,18 @@ stdenv.mkDerivation ({
+   nativeBuildInputs = [ texinfo which gettext ]
+     ++ optional (perl != null) perl;
  
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs = {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
--
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-   };
- 
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
--  CC = "gcc";
--
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
-   #
-diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
-index 65f95846f02b..c828b7776adc 100644
---- a/pkgs/development/compilers/gcc/4.8/default.nix
-+++ b/pkgs/development/compilers/gcc/4.8/default.nix
-@@ -398,57 +398,12 @@ stdenv.mkDerivation ({
- 
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs =  {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
--
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-     buildFlags = "";
-   };
- 
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
-   # http://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  CC = if stdenv.system == "x86_64-solaris" then "gcc -m64" else "gcc";
-+  CC = if hostPlatform.system == "x86_64-solaris" then "gcc -m64" else "gcc";
- 
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
+-  buildInputs = [ gmp mpfr libmpc libelf ]
+-    ++ (optional (ppl != null) ppl)
++  # For building runtime libs
++  depsBuildTarget =
++    if hostPlatform == buildPlatform then [
++      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++    ] else assert targetPlatform == hostPlatform; [ # build != host == target
++      stdenv.cc
++    ];
++
++  buildInputs = [
++    gmp mpfr libmpc libelf
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ] ++ (optional (ppl != null) ppl)
+     ++ (optional (cloogppl != null) cloogppl)
+     ++ (optional (zlib != null) zlib)
+     ++ (optional langJava boehmgc)
 diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 5cc6dbffd151..7aa5610b5395 100644
+index 7aa5610b5395..f564a44ca46e 100644
 --- a/pkgs/development/compilers/gcc/4.9/default.nix
 +++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -396,57 +396,12 @@ stdenv.mkDerivation ({
+@@ -267,8 +267,18 @@ stdenv.mkDerivation ({
+     ++ (optional (perl != null) perl)
+     ++ (optional javaAwtGtk pkgconfig);
  
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs = {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
--
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-     buildFlags = "";
-   };
- 
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
-   # http://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  CC = if stdenv.system == "x86_64-solaris" then "gcc -m64" else "gcc";
-+  CC = if hostPlatform.system == "x86_64-solaris" then "gcc -m64" else "gcc";
- 
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
+-  buildInputs = [ gmp mpfr libmpc libelf ]
+-    ++ (optional (cloog != null) cloog)
++  # For building runtime libs
++  depsBuildTarget =
++    if hostPlatform == buildPlatform then [
++      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++    ] else assert targetPlatform == hostPlatform; [ # build != host == target
++      stdenv.cc
++    ];
++
++  buildInputs = [
++    gmp mpfr libmpc libelf
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ] ++ (optional (cloog != null) cloog)
+     ++ (optional (isl != null) isl)
+     ++ (optional (zlib != null) zlib)
+     ++ (optionals langJava [ boehmgc zip unzip ])
 diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index f109d20f5736..3a7ad0a4c590 100644
+index 3a7ad0a4c590..6ccd47c97291 100644
 --- a/pkgs/development/compilers/gcc/5/default.nix
 +++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -404,57 +404,12 @@ stdenv.mkDerivation ({
+@@ -49,9 +49,6 @@ assert libelf != null -> zlib != null;
+ # Make sure we get GNU sed.
+ assert hostPlatform.isDarwin -> gnused != null;
  
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs = {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
+-# Need c++filt on darwin
+-assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
 -
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-     buildFlags = "";
-   };
+ # The go frontend is written in c++
+ assert langGo -> langCC;
  
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
-   # http://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  CC = if stdenv.system == "x86_64-solaris" then "gcc -m64" else "gcc";
-+  CC = if hostPlatform.system == "x86_64-solaris" then "gcc -m64" else "gcc";
+@@ -282,8 +279,18 @@ stdenv.mkDerivation ({
+     ++ (optional (perl != null) perl)
+     ++ (optional javaAwtGtk pkgconfig);
  
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
+-  buildInputs = [ gmp mpfr libmpc libelf ]
+-    ++ (optional (isl != null) isl)
++  # For building runtime libs
++  depsBuildTarget =
++    if hostPlatform == buildPlatform then [
++      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++    ] else assert targetPlatform == hostPlatform; [ # build != host == target
++      stdenv.cc
++    ];
++
++  buildInputs = [
++    gmp mpfr libmpc libelf
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ] ++ (optional (isl != null) isl)
+     ++ (optional (zlib != null) zlib)
+     ++ (optionals langJava [ boehmgc zip unzip ])
+     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
 diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index d9e1a71ae3af..894abdb43fbc 100644
+index 894abdb43fbc..ab4cdfe4db6e 100644
 --- a/pkgs/development/compilers/gcc/6/default.nix
 +++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -406,57 +406,12 @@ stdenv.mkDerivation ({
+@@ -49,9 +49,6 @@ assert libelf != null -> zlib != null;
+ # Make sure we get GNU sed.
+ assert hostPlatform.isDarwin -> gnused != null;
  
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs = {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
+-# Need c++filt on darwin
+-assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
 -
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-     buildFlags = "";
-   };
+ # The go frontend is written in c++
+ assert langGo -> langCC;
  
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
-   # http://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  CC = if stdenv.system == "x86_64-solaris" then "gcc -m64" else "gcc";
-+  CC = if hostPlatform.system == "x86_64-solaris" then "gcc -m64" else "gcc";
+@@ -281,8 +278,18 @@ stdenv.mkDerivation ({
+     ++ (optional (perl != null) perl)
+     ++ (optional javaAwtGtk pkgconfig);
  
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
+-  buildInputs = [ gmp mpfr libmpc libelf ]
+-    ++ (optional (isl != null) isl)
++  # For building runtime libs
++  depsBuildTarget =
++    if hostPlatform == buildPlatform then [
++      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++    ] else assert targetPlatform == hostPlatform; [ # build != host == target
++      stdenv.cc
++    ];
++
++  buildInputs = [
++    gmp mpfr libmpc libelf
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ] ++ (optional (isl != null) isl)
+     ++ (optional (zlib != null) zlib)
+     ++ (optionals langJava [ boehmgc zip unzip ])
+     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
 diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 76a636bb2dc8..09e111f37fb7 100644
+index 09e111f37fb7..acf61aea002b 100644
 --- a/pkgs/development/compilers/gcc/7/default.nix
 +++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -400,57 +400,12 @@ stdenv.mkDerivation ({
+@@ -50,9 +50,6 @@ assert libelf != null -> zlib != null;
+ # Make sure we get GNU sed.
+ assert hostPlatform.isDarwin -> gnused != null;
  
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs = {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
+-# Need c++filt on darwin
+-assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
 -
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-     buildFlags = "";
-   };
+ # The go frontend is written in c++
+ assert langGo -> langCC;
  
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
-   # http://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  CC = if stdenv.system == "x86_64-solaris" then "gcc -m64" else "gcc";
-+  CC = if hostPlatform.system == "x86_64-solaris" then "gcc -m64" else "gcc";
+@@ -278,8 +275,18 @@ stdenv.mkDerivation ({
+     ++ (optional (perl != null) perl)
+     ++ (optional javaAwtGtk pkgconfig);
  
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
+-  buildInputs = [ gmp mpfr libmpc libelf flex ]
+-    ++ (optional (isl != null) isl)
++  # For building runtime libs
++  depsBuildTarget =
++    if hostPlatform == buildPlatform then [
++      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++    ] else assert targetPlatform == hostPlatform; [ # build != host == target
++      stdenv.cc
++    ];
++
++  buildInputs = [
++    gmp mpfr libmpc libelf flex
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ] ++ (optional (isl != null) isl)
+     ++ (optional (zlib != null) zlib)
+     ++ (optionals langJava [ boehmgc zip unzip ])
+     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
 diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
-index 4857eb5e517c..955347809775 100644
+index 955347809775..d48b7ba8d553 100644
 --- a/pkgs/development/compilers/gcc/snapshot/default.nix
 +++ b/pkgs/development/compilers/gcc/snapshot/default.nix
-@@ -387,57 +387,12 @@ stdenv.mkDerivation ({
+@@ -50,9 +50,6 @@ assert libelf != null -> zlib != null;
+ # Make sure we get GNU sed.
+ assert hostPlatform.isDarwin -> gnused != null;
  
-   /* For cross-built gcc (build != host == target) */
-   crossAttrs = {
--    AR_FOR_BUILD = "ar";
--    AS_FOR_BUILD = "as";
--    LD_FOR_BUILD = "ld";
--    NM_FOR_BUILD = "nm";
--    OBJCOPY_FOR_BUILD = "objcopy";
--    OBJDUMP_FOR_BUILD = "objdump";
--    RANLIB_FOR_BUILD = "ranlib";
--    SIZE_FOR_BUILD = "size";
--    STRINGS_FOR_BUILD = "strings";
--    STRIP_FOR_BUILD = "strip";
--    CC_FOR_BUILD = "gcc";
--    CXX_FOR_BUILD = "g++";
+-# Need c++filt on darwin
+-assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
 -
--    AR = "${targetPlatform.config}-ar";
--    AS = "${targetPlatform.config}-as";
--    LD = "${targetPlatform.config}-ld";
--    NM = "${targetPlatform.config}-nm";
--    OBJCOPY = "${targetPlatform.config}-objcopy";
--    OBJDUMP = "${targetPlatform.config}-objdump";
--    RANLIB = "${targetPlatform.config}-ranlib";
--    SIZE = "${targetPlatform.config}-size";
--    STRINGS = "${targetPlatform.config}-strings";
--    STRIP = "${targetPlatform.config}-strip";
--    CC = "${targetPlatform.config}-gcc";
--    CXX = "${targetPlatform.config}-g++";
--
--    AR_FOR_TARGET = "${targetPlatform.config}-ar";
--    AS_FOR_TARGET = "${targetPlatform.config}-as";
--    LD_FOR_TARGET = "${targetPlatform.config}-ld";
--    NM_FOR_TARGET = "${targetPlatform.config}-nm";
--    OBJCOPY_FOR_TARGET = "${targetPlatform.config}-objcopy";
--    OBJDUMP_FOR_TARGET = "${targetPlatform.config}-objdump";
--    RANLIB_FOR_TARGET = "${targetPlatform.config}-ranlib";
--    SIZE_FOR_TARGET = "${targetPlatform.config}-size";
--    STRINGS_FOR_TARGET = "${targetPlatform.config}-strings";
--    STRIP_FOR_TARGET = "${targetPlatform.config}-strip";
--    CC_FOR_TARGET = "${targetPlatform.config}-gcc";
--    CXX_FOR_TARGET = "${targetPlatform.config}-g++";
--
-     dontStrip = true;
-     buildFlags = "";
-   };
+ # The go frontend is written in c++
+ assert langGo -> langCC;
  
--  NIX_BUILD_BINTOOLS = buildPackages.stdenv.cc.bintools;
--  NIX_BUILD_CC = buildPackages.stdenv.cc;
--
--  # Needed for the cross compilation to work
--  AR = "ar";
--  LD = "ld";
-   # http://gcc.gnu.org/install/specific.html#x86-64-x-solaris210
--  CC = if stdenv.system == "x86_64-solaris" then "gcc -m64" else "gcc";
-+  CC = if hostPlatform.system == "x86_64-solaris" then "gcc -m64" else "gcc";
+@@ -265,8 +262,18 @@ stdenv.mkDerivation ({
+     ++ (optional (perl != null) perl)
+     ++ (optional javaAwtGtk pkgconfig);
  
-   # Setting $CPATH and $LIBRARY_PATH to make sure both `gcc' and `xgcc' find the
-   # library headers and binaries, regarless of the language being compiled.
+-  buildInputs = [ gmp mpfr libmpc libelf flex ]
+-    ++ (optional (isl != null) isl)
++  # For building runtime libs
++  depsBuildTarget =
++    if hostPlatform == buildPlatform then [
++      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
++    ] else assert targetPlatform == hostPlatform; [ # build != host == target
++      stdenv.cc
++    ];
++
++  buildInputs = [
++    gmp mpfr libmpc libelf flex
++    targetPackages.stdenv.cc.bintools # For linking code at run-time
++  ] ++ (optional (isl != null) isl)
+     ++ (optional (zlib != null) zlib)
+     ++ (optionals langJava [ boehmgc zip unzip ])
+     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
