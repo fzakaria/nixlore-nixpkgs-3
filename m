@@ -1,15 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmpi: 1.10.1 -> 1.10.7
-Date: Sat, 24 Jun 2017 11:12:27 +0000
-Message-ID: <26783.merged.1498302747@nixpkgs.nixlore.dev>
-In-Reply-To: <26783@nixpkgs.nixlore.dev>
-References: <26783@nixpkgs.nixlore.dev>
+Subject: Re: Set symlinks from configuration.nix
+Date: Sat, 24 Jun 2017 11:34:48 +0000
+Message-ID: <26808.c310833412@nixpkgs.nixlore.dev>
+In-Reply-To: <26808@nixpkgs.nixlore.dev>
+References: <26808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26783
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26808#issuecomment-310833412
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 909fb246fdecc4703772dcafed8044b30c037b8d.
+Not sure if its the preferred method, but I found a way to do this via```
+
+boot.postBootCommands = ''
+ln -s /etc/somefile /home/user/.somefile
+'';
+```
