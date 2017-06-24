@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.09.02 -> 6.10.00
-Date: Sat, 24 Jun 2017 19:48:08 +0000
-Message-ID: <26795.c310861874@nixpkgs.nixlore.dev>
-In-Reply-To: <26795@nixpkgs.nixlore.dev>
-References: <26795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Qt 5.9
+Date: Sat, 24 Jun 2017 20:19:37 +0000
+Message-ID: <26817.merged.1498335577@nixpkgs.nixlore.dev>
+In-Reply-To: <26817@nixpkgs.nixlore.dev>
+References: <26817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26795#issuecomment-310861874
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26817
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've disabled implicit multithreading which required Threading Building Blocks library. This is now tested on sandbox in NixOS and on OSX.
+Merged into master as 1593bd24235f2e9611f90fb914440b0d0ae5aeea.
