@@ -1,15 +1,17 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to get list of all available packages?
-Date: Sat, 24 Jun 2017 11:36:54 +0000
-Message-ID: <26781.c310833495@nixpkgs.nixlore.dev>
-In-Reply-To: <26781@nixpkgs.nixlore.dev>
-References: <26781@nixpkgs.nixlore.dev>
+Subject: Re: SDDM crashes with multiple monitors
+Date: Sat, 24 Jun 2017 11:45:55 +0000
+Message-ID: <26791.c310833910@nixpkgs.nixlore.dev>
+In-Reply-To: <26791@nixpkgs.nixlore.dev>
+References: <26791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26781#issuecomment-310833495
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26791#issuecomment-310833910
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Someone in IRC said theres packages within packages that don't get recursed over by a normal nix-env... users said they just check github to find exactly what they need.
+> The only slightly related issue which has existed for quite some time is that ksplashqml sometimes causes the nouveau driver to crash during login. But on the machine with intel graphics there are no issues and no problems with the nvidia driver either.
+
+On my test machine, I'm using radeonsi drivers. So far, these have not been affected by the problems plaguing nouveau, but next I will have to test with some other driver.
