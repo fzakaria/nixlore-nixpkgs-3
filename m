@@ -1,36 +1,30 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.uritools: init at 2.0.0
-Date: Sat, 24 Jun 2017 21:55:37 +0000
-Message-ID: <26826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add rvolosatovs
+Date: Sat, 24 Jun 2017 21:55:38 +0000
+Message-ID: <26826.patch.378c5e7689b5@nixpkgs.nixlore.dev>
+In-Reply-To: <26826@nixpkgs.nixlore.dev>
+References: <26826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26826/commits/378c5e7689b517ae56dcf85aa45ba56cd26c8143
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds a new python library
-_Extracted from #26518_
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26826
-base-commit: 6916f24e84ea4233f671ebc75de0ba10187c86b6
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index c4eed05f41c6..328a5d772db3 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -479,6 +479,7 @@
+   rushmorem = "Rushmore Mushambi <rushmore@webenchanter.com>";
+   rvl = "Rodney Lorrimar <dev+nix@rodney.id.au>";
+   rvlander = "Gaëtan André <rvlander@gaetanandre.eu>";
++  rvolosatovs = "Roman Volosatovs <rvolosatovs@riseup.net";
+   ryanartecona = "Ryan Artecona <ryanartecona@gmail.com>";
+   ryansydnor = "Ryan Sydnor <ryan.t.sydnor@gmail.com>";
+   ryantm = "Ryan Mulligan <ryan@ryantm.com>";
