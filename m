@@ -1,15 +1,30 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mopidy-local-images: init at 1.0.0
+Subject: [PATCH 1/3] maintainers: add rvolosatovs
 Date: Sat, 24 Jun 2017 22:07:09 +0000
-Message-ID: <26828.c310868673@nixpkgs.nixlore.dev>
+Message-ID: <26828.patch.378c5e7689b5@nixpkgs.nixlore.dev>
 In-Reply-To: <26828@nixpkgs.nixlore.dev>
 References: <26828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26828#issuecomment-310868673
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26828/commits/378c5e7689b517ae56dcf85aa45ba56cd26c8143
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvolosatovs, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy, @vcunat and @FRidh to be potential reviewers.
+---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index c4eed05f41c6..328a5d772db3 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -479,6 +479,7 @@
+   rushmorem = "Rushmore Mushambi <rushmore@webenchanter.com>";
+   rvl = "Rodney Lorrimar <dev+nix@rodney.id.au>";
+   rvlander = "Gaëtan André <rvlander@gaetanandre.eu>";
++  rvolosatovs = "Roman Volosatovs <rvolosatovs@riseup.net";
+   ryanartecona = "Ryan Artecona <ryanartecona@gmail.com>";
+   ryansydnor = "Ryan Sydnor <ryan.t.sydnor@gmail.com>";
+   ryantm = "Ryan Mulligan <ryan@ryantm.com>";
