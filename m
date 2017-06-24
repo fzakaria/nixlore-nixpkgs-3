@@ -1,27 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "hectorj" <hectorj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Sat, 24 Jun 2017 15:00:36 +0000
-Message-ID: <26805.rc123878837@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc123874707@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc123874707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix typo in comment
+Date: Sat, 24 Jun 2017 15:15:54 +0000
+Message-ID: <26819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r123878837
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26819
+X-GitHub-Login: hectorj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -264,11 +264,52 @@ runHook preHook
-> [...]
-> +#  - The path is only included if the subpaths sharing the starting point never
-> +#    go out of bounds (< -1, > 1). This is a fancy way of saying we prune as we
-> +#    go.
-> +#
-> +# Formally:
-> +#
-> +#   propagated-dep(m, A, B)
-> +#   propagated-dep(m, B, C)
+just a small typo
 
-hehe, too much copy paste
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26819
+base-commit: 69153f12e4706898588716d752351d0e887c789a
