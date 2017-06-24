@@ -1,17 +1,17 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM crashes with multiple monitors
-Date: Sat, 24 Jun 2017 04:27:38 +0000
-Message-ID: <26791.c310813189@nixpkgs.nixlore.dev>
-In-Reply-To: <26791@nixpkgs.nixlore.dev>
-References: <26791@nixpkgs.nixlore.dev>
+Subject: Re: Strange newline in output of nix-env, and nix-build
+Date: Sat, 24 Jun 2017 04:32:58 +0000
+Message-ID: <26685.c310813397@nixpkgs.nixlore.dev>
+In-Reply-To: <26685@nixpkgs.nixlore.dev>
+References: <26685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26791#issuecomment-310813189
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26685#issuecomment-310813397
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no such problem on the latest unstable on 2 physical machines with SDDM and plasm 5.10.
+The problem is minor, I can live with it.
 
-The only slightly related issue which has existed for quite some time is that ```ksplashqml``` sometimes causes the nouveau driver to crash during login. But on the machine with intel graphics there are no issues and no problems with the nvidia driver either.
+I created this issue just for notifying that something happened.
