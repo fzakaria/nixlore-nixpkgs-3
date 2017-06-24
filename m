@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: 1.0.55.487.g256699aa-16 -> 1.0.57.474.gca9c9538-30
-Date: Sat, 24 Jun 2017 19:43:28 +0000
-Message-ID: <26824.closed.1498333408@nixpkgs.nixlore.dev>
-In-Reply-To: <26824@nixpkgs.nixlore.dev>
-References: <26824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitlbee-facebook: 1.1.0 -> 1.1.1
+Date: Sat, 24 Jun 2017 19:45:19 +0000
+Message-ID: <26822.merged.1498333519@nixpkgs.nixlore.dev>
+In-Reply-To: <26822@nixpkgs.nixlore.dev>
+References: <26822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26822
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c0303c7110466e976cf89c824136264c11e90fd0.
