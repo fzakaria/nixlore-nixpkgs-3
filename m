@@ -1,15 +1,27 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang: remove erlangR16 and all versioned variants from all-packages
-Date: Sat, 24 Jun 2017 10:04:14 +0000
-Message-ID: <26797.c310829502@nixpkgs.nixlore.dev>
-In-Reply-To: <26797@nixpkgs.nixlore.dev>
-References: <26797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Sat, 24 Jun 2017 10:05:16 +0000
+Message-ID: <26805.rc123874707@nixpkgs.nixlore.dev>
+In-Reply-To: <26805.patch.469fd8983276@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev> <26805.patch.469fd8983276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26797#issuecomment-310829502
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r123874707
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-+1
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -264,11 +264,52 @@ runHook preHook
+> [...]
+> +#  - The path is only included if the subpaths sharing the starting point never
+> +#    go out of bounds (< -1, > 1). This is a fancy way of saying we prune as we
+> +#    go.
+> +#
+> +# Formally:
+> +#
+> +#   propagated-dep(m, A, B)
+> +#   propagated-dep(m, B, C)
+
+Should one of these "m"s be "n"?
