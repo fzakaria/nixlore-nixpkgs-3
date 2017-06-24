@@ -1,66 +1,35 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mopidy-local-images: init at 1.0.0
-Date: Sat, 24 Jun 2017 22:07:11 +0000
-Message-ID: <26828.patch.4ebaed854f9b@nixpkgs.nixlore.dev>
-In-Reply-To: <26828@nixpkgs.nixlore.dev>
-References: <26828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tiled: 0.18.2 -> 1.0.1
+Date: Sat, 24 Jun 2017 22:08:37 +0000
+Message-ID: <26829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26828/commits/4ebaed854f9b112d772050ce58dafc39fddff818
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26829
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/mopidy-local-images/default.nix     | 27 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/audio/mopidy-local-images/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/mopidy-local-images/default.nix b/pkgs/applications/audio/mopidy-local-images/default.nix
-new file mode 100644
-index 000000000000..e9538273568a
---- /dev/null
-+++ b/pkgs/applications/audio/mopidy-local-images/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchFromGitHub, pythonPackages, mopidy }:
-+
-+pythonPackages.buildPythonApplication rec {
-+  name = "mopidy-local-images-${version}";
-+
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "mopidy";
-+    repo = "mopidy-local-images";
-+    rev = "v${version}";
-+    sha256 = "0gdqxws0jish50mmi57mlqcs659wrllzv00czl18niz94vzvyc0d";
-+  };
-+
-+  propagatedBuildInputs = [
-+    mopidy
-+    pythonPackages.pykka
-+    pythonPackages.uritools
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/mopidy/mopidy-local-images";
-+    description = "Mopidy local library proxy extension for handling embedded album art";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.rvolosatovs ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 31fc83d45165..38b18997c5f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14986,6 +14986,8 @@ with pkgs;
- 
-   mopidy-gmusic = callPackage ../applications/audio/mopidy-gmusic { };
- 
-+  mopidy-local-images = callPackage ../applications/audio/mopidy-local-images { };
-+
-   mopidy-spotify = callPackage ../applications/audio/mopidy-spotify { };
- 
-   mopidy-moped = callPackage ../applications/audio/mopidy-moped { };
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26829
+base-commit: 6916f24e84ea4233f671ebc75de0ba10187c86b6
