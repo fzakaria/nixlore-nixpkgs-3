@@ -1,33 +1,27 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: What does it mean?
-Date: Sat, 24 Jun 2017 00:45:45 +0000
-Message-ID: <26800.c310802226@nixpkgs.nixlore.dev>
-In-Reply-To: <26800@nixpkgs.nixlore.dev>
-References: <26800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] haskell infra: Fix cross compilation to work with new system
+Date: Sat, 24 Jun 2017 00:46:41 +0000
+Message-ID: <26799.rc123866018@nixpkgs.nixlore.dev>
+In-Reply-To: <26799.r46114733@nixpkgs.nixlore.dev>
+References: <26799@nixpkgs.nixlore.dev> <26799.r46114733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26800#issuecomment-310802226
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#discussion_r123866018
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`*` and `<name>` have special meaning in option names:
+> diff --git a/pkgs/development/compilers/ghc/8.2.1.nix b/pkgs/development/compilers/ghc/8.2.1.nix
+> @@ -32,33 +61,111 @@ in stdenv.mkDerivation (rec {
+> [...]
+> +    "--with-gmp-includes=${__targetPackages.gmp.dev}/include"
+> +    "--with-gmp-libraries=${__targetPackages.gmp.out}/lib"
+> +  ] ++ stdenv.lib.optionals (targetPlatform == hostPlatform && targetPlatform.isDarwin) [
+> +    "--with-iconv-includes=${__targetPackages.libiconv}/include"
+> +    "--with-iconv-libraries=${__targetPackages.libiconv}/lib"
+> +  ] ++ stdenv.lib.optionals (targetPlatform != hostPlatform) [
+> +
+> +    # TODO: next rebuild make these unconditional
 
-- `interface.<name>`: The option `interface` has type attributes of submodules, `<name>` being the attribute name.
-- `peers.*`: The option `peers` has type list of submodules, `*` being the index in the list.
-
-There is an example for the `networking.wireguard` option that show how it can be used:
-```nix
-  networking.wireguard = {
-    wg0 = {
-      ips = [ "192.168.20.4/24" ];
-      privateKey = "yAnz5TF+lXXJte14tji3zlMNq+hd2rYUIgJBgB3fBmk=";
-      peers = [
-        { allowedIPs = [ "192.168.20.1/32" ];
-          publicKey  = "xTIBA5rboUvnH4htodjb6e697QjLERt1NAB4mZqp8Dg=";
-          endpoint   = "demo.wireguard.io:12913"; }
-       ];
-    };
-  };
-```
+Just open this against staging and do it now IMO
