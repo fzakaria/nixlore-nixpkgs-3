@@ -1,8 +1,8 @@
 From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hugo: 0.23 -> 0.24
-Date: Sat, 24 Jun 2017 14:46:28 +0000
-Message-ID: <26743.closed.1498315588@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jun 2017 14:46:30 +0000
+Message-ID: <26743.reopened.1498315590@nixpkgs.nixlore.dev>
 In-Reply-To: <26743@nixpkgs.nixlore.dev>
 References: <26743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
