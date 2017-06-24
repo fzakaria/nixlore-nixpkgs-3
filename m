@@ -1,15 +1,20 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos manual: segment into pages
-Date: Sat, 24 Jun 2017 10:14:05 +0000
-Message-ID: <26810.c310829885@nixpkgs.nixlore.dev>
-In-Reply-To: <26810@nixpkgs.nixlore.dev>
-References: <26810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Sat, 24 Jun 2017 10:16:46 +0000
+Message-ID: <26805.c310830004@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26810#issuecomment-310829885
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-310830004
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @cko and @aszlig to be potential reviewers.
+The commit message in "stdenv: Fix handling of dependencies and hooks" says
+
+* "... crops up more that one might think it old commonly used C libraries". I think you mean "in", not "it".
+* "... pick up any libraries for *it's* target platform". it's -> its.
+
+I think it'd be nice if the documentation in the commit message was added to "pkgs/stdenv/generic/setup.sh".
