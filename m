@@ -1,15 +1,16 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: propagate outputs
-Date: Fri, 23 Jun 2017 18:14:44 +0000
-Message-ID: <26153.closed.1498241684@nixpkgs.nixlore.dev>
-In-Reply-To: <26153@nixpkgs.nixlore.dev>
-References: <26153@nixpkgs.nixlore.dev>
+Subject: Re: Manual networking on NixOS install
+Date: Sat, 24 Jun 2017 07:51:55 +0000
+Message-ID: <26186.c310823297@nixpkgs.nixlore.dev>
+In-Reply-To: <26186@nixpkgs.nixlore.dev>
+References: <26186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26153
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26186#issuecomment-310823297
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Following the linux ip guide here: http://linux-ip.net/html/basic-changing.html
+I got nixos connected to the internet manually using ifconfig and ip
