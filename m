@@ -1,44 +1,41 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pythonPackages.pylast: 0.5.11 -> 1.8.0
-Date: Sat, 24 Jun 2017 21:44:53 +0000
-Message-ID: <26825.patch.d114cbb669c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pythonPackages.pylast: refactor
+Date: Sat, 24 Jun 2017 21:44:54 +0000
+Message-ID: <26825.patch.a508e62b0259@nixpkgs.nixlore.dev>
 In-Reply-To: <26825@nixpkgs.nixlore.dev>
 References: <26825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26825/commits/d114cbb669c7a1be18ab89d8ed0c1d3517c99ab5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26825/commits/a508e62b0259d9ea20f126c9a6de48da045ff15a
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Update homepage
+- Add rvolosatovs to maintainers
+- Fix test comment
 ---
- pkgs/top-level/python-packages.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/top-level/python-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 427fac20e41e..7235ae0a3625 100644
+index 7235ae0a3625..1acc26b4ac68 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12928,15 +12928,17 @@ in {
+@@ -12940,10 +12940,14 @@ in {
+       six
+     ];
  
-   pylast = buildPythonPackage rec {
-     name = "pylast-${version}";
--    version = "0.5.11";
-+    version = "1.8.0";
- 
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/pylast/${name}.tar.gz";
--      sha256 = "bf35820be35447d55564d36072d40b09ac8a7fd41a6f1a7a9d408f4d0eaefac4";
-+      sha256 = "85f8dd96aef0ccba5f80379c3d7bc1fabd72f59aebab040daf40a8b72268f9bd";
-     };
- 
--    # error: invalid command 'test'
--    doCheck = false;
-+    propagatedBuildInputs = with self; [
-+      certifi
-+      six
-+    ];
- 
++    # tests require last.fm credentials
++    doCheck = false;
++
      meta = {
-       homepage = http://code.google.com/p/pylast/;
+-      homepage = http://code.google.com/p/pylast/;
++      homepage = "https://github.com/pylast/pylast";
+       description = "A python interface to last.fm (and compatibles)";
+       license = licenses.asl20;
++      maintainers = with maintainers; [ rvolosatovs ];
+     };
+   };
+ 
