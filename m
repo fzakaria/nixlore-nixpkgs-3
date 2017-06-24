@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchnixpkgs: init
-Date: Sat, 24 Jun 2017 18:44:26 +0000
-Message-ID: <26802.c310858522@nixpkgs.nixlore.dev>
-In-Reply-To: <26802@nixpkgs.nixlore.dev>
-References: <26802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crashplan: 4.8.2 -> 4.8.3
+Date: Sat, 24 Jun 2017 18:57:28 +0000
+Message-ID: <26807.merged.1498330648@nixpkgs.nixlore.dev>
+In-Reply-To: <26807@nixpkgs.nixlore.dev>
+References: <26807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26802#issuecomment-310858522
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26807
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the chosen name is too generic. I use myself something similar but with `fetchTarball` and a hash.  This function is for IFD, right? Maybe the name should reflect that.
+Merged into master as 6741b3ac7cc2174efa13935d0502615b5f226753.
