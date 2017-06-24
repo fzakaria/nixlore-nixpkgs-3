@@ -1,59 +1,66 @@
 From: "Roman Volosatovs" <rvolosatovs@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.uritools: init at 2.0.0
-Date: Sat, 24 Jun 2017 22:07:10 +0000
-Message-ID: <26828.patch.90f85a2de550@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mopidy-local-images: init at 1.0.0
+Date: Sat, 24 Jun 2017 22:07:11 +0000
+Message-ID: <26828.patch.4ebaed854f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <26828@nixpkgs.nixlore.dev>
 References: <26828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26828/commits/90f85a2de5504bdd0a5f6c02ecb7f2989fc066e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26828/commits/4ebaed854f9b112d772050ce58dafc39fddff818
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/uritools/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/uritools/default.nix
+ .../audio/mopidy-local-images/default.nix     | 27 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/applications/audio/mopidy-local-images/default.nix
 
-diff --git a/pkgs/development/python-modules/uritools/default.nix b/pkgs/development/python-modules/uritools/default.nix
+diff --git a/pkgs/applications/audio/mopidy-local-images/default.nix b/pkgs/applications/audio/mopidy-local-images/default.nix
 new file mode 100644
-index 000000000000..d680c29e224e
+index 000000000000..e9538273568a
 --- /dev/null
-+++ b/pkgs/development/python-modules/uritools/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, ipaddress }:
++++ b/pkgs/applications/audio/mopidy-local-images/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, fetchFromGitHub, pythonPackages, mopidy }:
 +
-+buildPythonPackage rec {
-+  pname = "uritools";
-+  name = "uritools-${version}";
-+  version = "2.0.0";
++pythonPackages.buildPythonApplication rec {
++  name = "mopidy-local-images-${version}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "20d7881a947cd3c3bb452e2b541f44acc52febe9c4e3f6d05c55d559fb208c50";
++  version = "1.0.0";
++
++  src = fetchFromGitHub {
++    owner = "mopidy";
++    repo = "mopidy-local-images";
++    rev = "v${version}";
++    sha256 = "0gdqxws0jish50mmi57mlqcs659wrllzv00czl18niz94vzvyc0d";
 +  };
 +
-+  propagatedBuildInputs = [ ipaddress ];
++  propagatedBuildInputs = [
++    mopidy
++    pythonPackages.pykka
++    pythonPackages.uritools
++  ];
 +
 +  meta = with stdenv.lib; {
-+    description = "RFC 3986 compliant, Unicode-aware, scheme-agnostic replacement for urlparse";
-+    license = licenses.mit;
++    homepage = "https://github.com/mopidy/mopidy-local-images";
++    description = "Mopidy local library proxy extension for handling embedded album art";
++    license = licenses.asl20;
 +    maintainers = [ maintainers.rvolosatovs ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 427fac20e41e..103b584e4107 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -30444,6 +30444,8 @@ EOF
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 31fc83d45165..38b18997c5f1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14986,6 +14986,8 @@ with pkgs;
  
-   gensim = callPackage  ../development/python-modules/gensim { };
+   mopidy-gmusic = callPackage ../applications/audio/mopidy-gmusic { };
  
-+  uritools = callPackage ../development/python-modules/uritools { };
++  mopidy-local-images = callPackage ../applications/audio/mopidy-local-images { };
 +
- });
+   mopidy-spotify = callPackage ../applications/audio/mopidy-spotify { };
  
- in fix' (extends overrides packages)
+   mopidy-moped = callPackage ../applications/audio/mopidy-moped { };
