@@ -1,59 +1,36 @@
-From: "Roman Volosatovs" <rvolosatovs@riseup.net>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.uritools: init at 2.0.0
-Date: Sat, 24 Jun 2017 21:55:39 +0000
-Message-ID: <26826.patch.90f85a2de550@nixpkgs.nixlore.dev>
-In-Reply-To: <26826@nixpkgs.nixlore.dev>
-References: <26826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.spotipy: init at 2.4.4
+Date: Sat, 24 Jun 2017 22:01:52 +0000
+Message-ID: <26827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26826/commits/90f85a2de5504bdd0a5f6c02ecb7f2989fc066e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26827
 X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/uritools/default.nix       | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/development/python-modules/uritools/default.nix
+###### Motivation for this change
+Adds a new python library
+_Extracted from #26518_
 
-diff --git a/pkgs/development/python-modules/uritools/default.nix b/pkgs/development/python-modules/uritools/default.nix
-new file mode 100644
-index 000000000000..d680c29e224e
---- /dev/null
-+++ b/pkgs/development/python-modules/uritools/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi, ipaddress }:
-+
-+buildPythonPackage rec {
-+  pname = "uritools";
-+  name = "uritools-${version}";
-+  version = "2.0.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "20d7881a947cd3c3bb452e2b541f44acc52febe9c4e3f6d05c55d559fb208c50";
-+  };
-+
-+  propagatedBuildInputs = [ ipaddress ];
-+
-+  meta = with stdenv.lib; {
-+    description = "RFC 3986 compliant, Unicode-aware, scheme-agnostic replacement for urlparse";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.rvolosatovs ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 427fac20e41e..103b584e4107 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -30444,6 +30444,8 @@ EOF
- 
-   gensim = callPackage  ../development/python-modules/gensim { };
- 
-+  uritools = callPackage ../development/python-modules/uritools { };
-+
- });
- 
- in fix' (extends overrides packages)
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26827
+base-commit: 6916f24e84ea4233f671ebc75de0ba10187c86b6
