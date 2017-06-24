@@ -1,27 +1,28 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Sat, 24 Jun 2017 10:05:16 +0000
-Message-ID: <26805.rc123874707@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.patch.469fd8983276@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.patch.469fd8983276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos manual: segment into pages
+Date: Sat, 24 Jun 2017 10:14:03 +0000
+Message-ID: <26810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r123874707
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26810
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -264,11 +264,52 @@ runHook preHook
-> [...]
-> +#  - The path is only included if the subpaths sharing the starting point never
-> +#    go out of bounds (< -1, > 1). This is a fancy way of saying we prune as we
-> +#    go.
-> +#
-> +# Formally:
-> +#
-> +#   propagated-dep(m, A, B)
-> +#   propagated-dep(m, B, C)
+At the moment we have one unnavigable large page.
+This pull request puts each chapter into a separate file.
+The idea solution would be to have a navigation side-bar were only
+first-level chapters are shown (or even a page search like sphinx).
+However docbook seems to be too inflexible to do that.
 
-Should one of these "m"s be "n"?
+Is there a way to get nicer looking templates like the guix manual has?
+https://www.gnu.org/software/guix/manual/guix.html
+
+**Update** the template used on the website would be already enough.
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26810
+base-commit: 5e2de6d846e7e7f88378b730936b07f2fb410e0a
