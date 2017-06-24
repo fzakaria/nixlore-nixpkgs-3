@@ -1,18 +1,34 @@
 From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Link to libraries through absolute paths?
-Date: Sat, 24 Jun 2017 20:09:43 +0000
-Message-ID: <24844.c310862916@nixpkgs.nixlore.dev>
+Date: Sat, 24 Jun 2017 20:13:14 +0000
+Message-ID: <24844.c310863079@nixpkgs.nixlore.dev>
 In-Reply-To: <24844@nixpkgs.nixlore.dev>
 References: <24844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-310862916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24844#issuecomment-310863079
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `-v` to the flags shows that `collect2` still gets the absolute path, and calling `collect2` manually and adding `-v` to its flags shows that `ld` also gets the absolute path:
+
+For a less obtuse and more readable way of seeing this, you can do...
 ```
-/nix/store/b43ww9wkpwjxha7ql7mizxpa2vb6yk5r-gcc-wrapper-5.4.0/bin/ld -v -plugin /nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/libexec/gcc/x86_64-unknown-linux-gnu/5.4.0/liblto_plugin.so -plugin-opt=/nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/libexec/gcc/x86_64-unknown-linux-gnu/5.4.0/lto-wrapper -plugin-opt=-fresolution=/run/user/1000/ccR5OZQi.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --eh-frame-hdr -m elf_x86_64 -dynamic-linker /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib64/ld-linux-x86-64.so.2 -z relro -z now /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/crt1.o /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/crti.o /nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0/crtbegin.o -L/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib -L/nix/store/89bjrnjb8c9vvhzb92fz832x6fwg3kbj-gcc-5.4.0-lib/lib -L/nix/store/89bjrnjb8c9vvhzb92fz832x6fwg3kbj-gcc-5.4.0-lib/lib -L/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib -L/nix/store/b43ww9wkpwjxha7ql7mizxpa2vb6yk5r-gcc-wrapper-5.4.0/bin -L/nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0 -L/nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0/../../../../lib64-L/nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0/../../.. -dynamic-linker /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/ld-linux-x86-64.so.2 test.o result/lib/libfoo.so -rpath /nix/store/jdhfkxysk2li6h67wih3z6ikbqzmn30r-shell/lib64 -rpath /nix/store/jdhfkxysk2li6h67wih3z6ikbqzmn30r-shell/lib -lgcc --as-needed -lgcc_s --no-as-needed -lc -lgcc --as-needed -lgcc_s --no-as-needed /nix/store/my9f454r82wy6jv3x7bvvpx6hffcahsj-gcc-5.4.0/lib/gcc/x86_64-unknown-linux-gnu/5.4.0/crtend.o /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/crtn.o
+$ nix-build test.nix
+$ gcc -x c -c -o test.o - <<<"int foo(); int main() {return foo();}"
+$ ld test.o
+/nix/store/iz98xp5p48jayn034wq89y30plpx5xns-binutils-2.27/bin/ld: warning: cannot find entry symbol _start; defaulting to 00000000004000f0
+test.o: In function `main':
+:(.text.startup+0x3): undefined reference to `foo'
+$ ld test.o result/lib/libfoo.so
+/nix/store/iz98xp5p48jayn034wq89y30plpx5xns-binutils-2.27/bin/ld: warning: ld-linux-x86-64.so.2, needed by /nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6, not found (try using -rpath or -rpath-link)
+/nix/store/iz98xp5p48jayn034wq89y30plpx5xns-binutils-2.27/bin/ld: warning: cannot find entry symbol _start; defaulting to 00000000004003d0
+/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6: undefined reference to `_dl_argv@GLIBC_PRIVATE'
+/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6: undefined reference to `_dl_find_dso_for_object@GLIBC_PRIVATE'
+/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6: undefined reference to `__libc_enable_secure@GLIBC_PRIVATE'
+/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6: undefined reference to `_rtld_global@GLIBC_PRIVATE'
+/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6: undefined reference to `__tls_get_addr@GLIBC_2.3'
+/nix/store/7crrmih8c52r8fbnqb933dxrsp44md93-glibc-2.25/lib/libc.so.6: undefined reference to `_rtld_global_ro@GLIBC_PRIVATE'
 ```
+(ok, it doesn't work properly, but it does illustrate that the reference to `foo` is resolved)
