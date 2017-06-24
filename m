@@ -1,214 +1,166 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] gcc: Fix deps, for cross and consistency
-Date: Sat, 24 Jun 2017 00:28:38 +0000
-Message-ID: <26805.patch.9cda2f5559bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] gcc, binutils: Get rid of 32-bit ARM configure flag exception
+Date: Sat, 24 Jun 2017 00:28:39 +0000
+Message-ID: <26805.patch.0f5c80463176@nixpkgs.nixlore.dev>
 In-Reply-To: <26805@nixpkgs.nixlore.dev>
 References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805/commits/9cda2f5559bcbc8ca279521561f6096b35c7f07a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805/commits/0f5c80463176f7b146e8ef1943a3bbd61d4cbaf0
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mainly making sure we have tools to build target libs
+Now that we do `--enable-targes=all`, there is no risk of missing the
+needed emulation.
+
+This reverts commit ebc9b161cd184502bf4912b9348a507e2d0540da.
+This reverts commit 88efc22b44dedf423398491f9a55d1631b0b50ff.
 ---
- pkgs/development/compilers/gcc/4.5/default.nix  | 14 ++++++++++++--
- pkgs/development/compilers/gcc/4.9/default.nix  | 14 ++++++++++++--
- pkgs/development/compilers/gcc/5/default.nix    | 17 ++++++++++++-----
- pkgs/development/compilers/gcc/6/default.nix    | 17 ++++++++++++-----
- pkgs/development/compilers/gcc/7/default.nix    | 17 ++++++++++++-----
- .../compilers/gcc/snapshot/default.nix          | 17 ++++++++++++-----
- 6 files changed, 72 insertions(+), 24 deletions(-)
+ pkgs/development/compilers/gcc/4.5/default.nix      | 6 +-----
+ pkgs/development/compilers/gcc/4.8/default.nix      | 6 +-----
+ pkgs/development/compilers/gcc/4.9/default.nix      | 6 +-----
+ pkgs/development/compilers/gcc/5/default.nix        | 6 +-----
+ pkgs/development/compilers/gcc/6/default.nix        | 6 +-----
+ pkgs/development/compilers/gcc/7/default.nix        | 6 +-----
+ pkgs/development/compilers/gcc/snapshot/default.nix | 6 +-----
+ pkgs/development/tools/misc/binutils/default.nix    | 6 +-----
+ 8 files changed, 8 insertions(+), 40 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/4.5/default.nix b/pkgs/development/compilers/gcc/4.5/default.nix
-index 23dcacd837dc..0d02d46d91bf 100644
+index 0d02d46d91bf..a312276b33e4 100644
 --- a/pkgs/development/compilers/gcc/4.5/default.nix
 +++ b/pkgs/development/compilers/gcc/4.5/default.nix
-@@ -233,8 +233,18 @@ stdenv.mkDerivation ({
-   nativeBuildInputs = [ texinfo which gettext ]
-     ++ optional (perl != null) perl;
+@@ -256,11 +256,7 @@ stdenv.mkDerivation ({
+     ;
  
--  buildInputs = [ gmp mpfr libmpc libelf ]
--    ++ (optional (ppl != null) ppl)
-+  # For building runtime libs
-+  depsBuildTarget =
-+    if hostPlatform == buildPlatform then [
-+      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+    ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+      stdenv.cc
-+    ];
-+
-+  buildInputs = [
-+    gmp mpfr libmpc libelf
-+    targetPackages.stdenv.cc.bintools # For linking code at run-time
-+  ] ++ (optional (ppl != null) ppl)
-     ++ (optional (cloogppl != null) cloogppl)
-     ++ (optional (zlib != null) zlib)
-     ++ (optional langJava boehmgc)
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/compilers/gcc/4.8/default.nix b/pkgs/development/compilers/gcc/4.8/default.nix
+index c828b7776adc..a55820d7e13d 100644
+--- a/pkgs/development/compilers/gcc/4.8/default.nix
++++ b/pkgs/development/compilers/gcc/4.8/default.nix
+@@ -298,11 +298,7 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
+ 
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
 diff --git a/pkgs/development/compilers/gcc/4.9/default.nix b/pkgs/development/compilers/gcc/4.9/default.nix
-index 7aa5610b5395..f564a44ca46e 100644
+index f564a44ca46e..6bb1f35bd99f 100644
 --- a/pkgs/development/compilers/gcc/4.9/default.nix
 +++ b/pkgs/development/compilers/gcc/4.9/default.nix
-@@ -267,8 +267,18 @@ stdenv.mkDerivation ({
-     ++ (optional (perl != null) perl)
-     ++ (optional javaAwtGtk pkgconfig);
+@@ -307,11 +307,7 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
  
--  buildInputs = [ gmp mpfr libmpc libelf ]
--    ++ (optional (cloog != null) cloog)
-+  # For building runtime libs
-+  depsBuildTarget =
-+    if hostPlatform == buildPlatform then [
-+      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+    ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+      stdenv.cc
-+    ];
-+
-+  buildInputs = [
-+    gmp mpfr libmpc libelf
-+    targetPackages.stdenv.cc.bintools # For linking code at run-time
-+  ] ++ (optional (cloog != null) cloog)
-     ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-     ++ (optionals langJava [ boehmgc zip unzip ])
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags =
+     # Basic dependencies
 diff --git a/pkgs/development/compilers/gcc/5/default.nix b/pkgs/development/compilers/gcc/5/default.nix
-index 3a7ad0a4c590..6ccd47c97291 100644
+index 6ccd47c97291..64922d83b508 100644
 --- a/pkgs/development/compilers/gcc/5/default.nix
 +++ b/pkgs/development/compilers/gcc/5/default.nix
-@@ -49,9 +49,6 @@ assert libelf != null -> zlib != null;
- # Make sure we get GNU sed.
- assert hostPlatform.isDarwin -> gnused != null;
+@@ -316,11 +316,7 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
  
--# Need c++filt on darwin
--assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
--
- # The go frontend is written in c++
- assert langGo -> langCC;
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
  
-@@ -282,8 +279,18 @@ stdenv.mkDerivation ({
-     ++ (optional (perl != null) perl)
-     ++ (optional javaAwtGtk pkgconfig);
- 
--  buildInputs = [ gmp mpfr libmpc libelf ]
--    ++ (optional (isl != null) isl)
-+  # For building runtime libs
-+  depsBuildTarget =
-+    if hostPlatform == buildPlatform then [
-+      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+    ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+      stdenv.cc
-+    ];
-+
-+  buildInputs = [
-+    gmp mpfr libmpc libelf
-+    targetPackages.stdenv.cc.bintools # For linking code at run-time
-+  ] ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-     ++ (optionals langJava [ boehmgc zip unzip ])
-     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
+   configureFlags =
+     # Basic dependencies
 diff --git a/pkgs/development/compilers/gcc/6/default.nix b/pkgs/development/compilers/gcc/6/default.nix
-index 894abdb43fbc..ab4cdfe4db6e 100644
+index ab4cdfe4db6e..00f6cf8ab272 100644
 --- a/pkgs/development/compilers/gcc/6/default.nix
 +++ b/pkgs/development/compilers/gcc/6/default.nix
-@@ -49,9 +49,6 @@ assert libelf != null -> zlib != null;
- # Make sure we get GNU sed.
- assert hostPlatform.isDarwin -> gnused != null;
+@@ -319,11 +319,7 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
  
--# Need c++filt on darwin
--assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
--
- # The go frontend is written in c++
- assert langGo -> langCC;
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
  
-@@ -281,8 +278,18 @@ stdenv.mkDerivation ({
-     ++ (optional (perl != null) perl)
-     ++ (optional javaAwtGtk pkgconfig);
- 
--  buildInputs = [ gmp mpfr libmpc libelf ]
--    ++ (optional (isl != null) isl)
-+  # For building runtime libs
-+  depsBuildTarget =
-+    if hostPlatform == buildPlatform then [
-+      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+    ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+      stdenv.cc
-+    ];
-+
-+  buildInputs = [
-+    gmp mpfr libmpc libelf
-+    targetPackages.stdenv.cc.bintools # For linking code at run-time
-+  ] ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-     ++ (optionals langJava [ boehmgc zip unzip ])
-     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
+   configureFlags =
+     # Basic dependencies
 diff --git a/pkgs/development/compilers/gcc/7/default.nix b/pkgs/development/compilers/gcc/7/default.nix
-index 09e111f37fb7..acf61aea002b 100644
+index acf61aea002b..5016735b56c5 100644
 --- a/pkgs/development/compilers/gcc/7/default.nix
 +++ b/pkgs/development/compilers/gcc/7/default.nix
-@@ -50,9 +50,6 @@ assert libelf != null -> zlib != null;
- # Make sure we get GNU sed.
- assert hostPlatform.isDarwin -> gnused != null;
+@@ -312,11 +312,7 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
  
--# Need c++filt on darwin
--assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
--
- # The go frontend is written in c++
- assert langGo -> langCC;
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
  
-@@ -278,8 +275,18 @@ stdenv.mkDerivation ({
-     ++ (optional (perl != null) perl)
-     ++ (optional javaAwtGtk pkgconfig);
- 
--  buildInputs = [ gmp mpfr libmpc libelf flex ]
--    ++ (optional (isl != null) isl)
-+  # For building runtime libs
-+  depsBuildTarget =
-+    if hostPlatform == buildPlatform then [
-+      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+    ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+      stdenv.cc
-+    ];
-+
-+  buildInputs = [
-+    gmp mpfr libmpc libelf flex
-+    targetPackages.stdenv.cc.bintools # For linking code at run-time
-+  ] ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-     ++ (optionals langJava [ boehmgc zip unzip ])
-     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
+   configureFlags =
+     # Basic dependencies
 diff --git a/pkgs/development/compilers/gcc/snapshot/default.nix b/pkgs/development/compilers/gcc/snapshot/default.nix
-index 955347809775..d48b7ba8d553 100644
+index d48b7ba8d553..0b25d113b5ae 100644
 --- a/pkgs/development/compilers/gcc/snapshot/default.nix
 +++ b/pkgs/development/compilers/gcc/snapshot/default.nix
-@@ -50,9 +50,6 @@ assert libelf != null -> zlib != null;
- # Make sure we get GNU sed.
- assert hostPlatform.isDarwin -> gnused != null;
+@@ -299,11 +299,7 @@ stdenv.mkDerivation ({
+   dontDisableStatic = true;
  
--# Need c++filt on darwin
--assert hostPlatform.isDarwin -> targetPackages.stdenv.cc.bintools or null != null;
--
- # The go frontend is written in c++
- assert langGo -> langCC;
+   # TODO(@Ericson2314): Always pass "--target" and always prefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
  
-@@ -265,8 +262,18 @@ stdenv.mkDerivation ({
-     ++ (optional (perl != null) perl)
-     ++ (optional javaAwtGtk pkgconfig);
+   configureFlags =
+     # Basic dependencies
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 9cf0e1236e0c..31c86c785c2d 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -91,11 +91,7 @@ stdenv.mkDerivation rec {
+     else "-static-libgcc";
  
--  buildInputs = [ gmp mpfr libmpc libelf flex ]
--    ++ (optional (isl != null) isl)
-+  # For building runtime libs
-+  depsBuildTarget =
-+    if hostPlatform == buildPlatform then [
-+      targetPackages.stdenv.cc.bintools # newly-built gcc will be used
-+    ] else assert targetPlatform == hostPlatform; [ # build != host == target
-+      stdenv.cc
-+    ];
-+
-+  buildInputs = [
-+    gmp mpfr libmpc libelf flex
-+    targetPackages.stdenv.cc.bintools # For linking code at run-time
-+  ] ++ (optional (isl != null) isl)
-     ++ (optional (zlib != null) zlib)
-     ++ (optionals langJava [ boehmgc zip unzip ])
-     ++ (optionals javaAwtGtk ([ gtk2 libart_lgpl ] ++ xlibs))
+   # TODO(@Ericson2314): Always pass "--target" and always targetPrefix.
+-  configurePlatforms =
+-    # TODO(@Ericson2314): Figure out what's going wrong with Arm
+-    if hostPlatform == targetPlatform && targetPlatform.isArm
+-    then []
+-    else [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
++  configurePlatforms = [ "build" "host" ] ++ stdenv.lib.optional (targetPlatform != hostPlatform) "target";
+ 
+   configureFlags = [
+     "--enable-targets=all" "--enable-64-bit-bfd"
