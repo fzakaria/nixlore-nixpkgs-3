@@ -1,45 +1,35 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python-gflags: fix tests
-Date: Sun, 25 Jun 2017 20:24:23 +0000
-Message-ID: <26858.patch.37c9ee94d92e@nixpkgs.nixlore.dev>
-In-Reply-To: <26858@nixpkgs.nixlore.dev>
-References: <26858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thunderbird: 52.2.0 -> 52.2.1
+Date: Sun, 25 Jun 2017 21:15:18 +0000
+Message-ID: <26859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26858/commits/37c9ee94d92ea802dd35ef717c9c550e40ef39d3
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26859
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gflags/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+This change updates the Mozilla Thunderbird package to the latest release. See #26816
 
-diff --git a/pkgs/development/python-modules/gflags/default.nix b/pkgs/development/python-modules/gflags/default.nix
-index be14c4d5563f..48fff7230569 100644
---- a/pkgs/development/python-modules/gflags/default.nix
-+++ b/pkgs/development/python-modules/gflags/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildPythonPackage, fetchPypi }:
-+{ lib, buildPythonPackage, fetchPypi, six, pytest }:
- 
- buildPythonPackage rec {
-   version = "3.1.1";
-@@ -10,6 +10,16 @@ buildPythonPackage rec {
-     sha256 = "0qvcizlz6r4511kl4jlg6fr34y1ka956dr2jj1q0qcklr94n9zxa";
-   };
- 
-+  buildInputs = [ pytest ];
-+
-+  propagatedBuildInputs = [ six ];
-+
-+  checkPhase = ''
-+    # clashes with our pythhon wrapper (which is in argv0)
-+    # AssertionError: 'gflags._helpers_test' != 'nix_run_setup.py'
-+    py.test -k 'not testGetCallingModule'
-+  '';
-+
-   meta = {
-     homepage = https://github.com/google/python-gflags;
-     description = "A module for command line handling, similar to Google's gflags for C++";
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26859
+base-commit: bd63daae03d6a3c014d0b5a526f2698c60f69e6f
