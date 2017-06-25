@@ -1,27 +1,15 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vivaldi: add support for proprietary codecs
-Date: Sun, 25 Jun 2017 15:04:18 +0000
-Message-ID: <26842.rc123901033@nixpkgs.nixlore.dev>
-In-Reply-To: <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
-References: <26842@nixpkgs.nixlore.dev> <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geogebra: 5-0-361-0 -> 5-0-369-0
+Date: Sun, 25 Jun 2017 15:35:14 +0000
+Message-ID: <26836.merged.1498404914@nixpkgs.nixlore.dev>
+In-Reply-To: <26836@nixpkgs.nixlore.dev>
+References: <26836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842#discussion_r123901033
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26836
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, dbus_glib, gtk2, gtk3, libexif, libpulseaudio, libXScrnSaver, ninja, nss
-> +, pciutils, pkgconfig, python2, xdg_utils
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "${product}-${version}";
-> +  product = "vivaldi-ffmpeg-codecs";
-> +  version = "59.0.3071.104";
-
-The Chromium version has to match the one Vivaldi is using, so it should be updated in sync with the `vivaldi` package, not with the `chromium` one.
+Merged into master as 90d3a0314c9b8a9534320b78eb30c4ef949c2ba2.
