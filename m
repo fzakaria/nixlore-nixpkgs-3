@@ -1,39 +1,35 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krfb: add new qtx11extras dependency
-Date: Sun, 25 Jun 2017 20:22:18 +0000
-Message-ID: <26857.patch.cbb39f4382a8@nixpkgs.nixlore.dev>
-In-Reply-To: <26857@nixpkgs.nixlore.dev>
-References: <26857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python-gflags: 2.0 -> 3.1.1
+Date: Sun, 25 Jun 2017 20:24:20 +0000
+Message-ID: <26858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26857/commits/cbb39f4382a84c23ce4dbb6f77ef298e68e89afa
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26858
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/krfb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+gflags doesn't work with python 3 until version 3.1
 
-diff --git a/pkgs/applications/kde/krfb.nix b/pkgs/applications/kde/krfb.nix
-index 0f4aecb83d41..d6de25215339 100644
---- a/pkgs/applications/kde/krfb.nix
-+++ b/pkgs/applications/kde/krfb.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
--  kdelibs4support, kdnssd, libvncserver, libXtst
-+  kdelibs4support, kdnssd, libvncserver, libXtst, qtx11extras
- }:
- 
- mkDerivation {
-@@ -11,6 +11,6 @@ mkDerivation {
-     maintainers = with lib.maintainers; [ jerith666 ];
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ libvncserver libXtst ];
-+  buildInputs = [ libvncserver libXtst qtx11extras ];
-   propagatedBuildInputs = [ kdelibs4support kdnssd ];
- }
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26858
+base-commit: 9c68a8b2d23270cca2746706fbccb8815a962fb9
