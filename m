@@ -1,55 +1,42 @@
-From: "sjau" <sjau@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nox is broken
-Date: Sun, 25 Jun 2017 14:09:08 +0000
-Message-ID: <26843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: load default inputs and functions before setup hooks
+Date: Sun, 25 Jun 2017 14:17:44 +0000
+Message-ID: <26844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26843
-X-GitHub-Login: sjau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26844
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+The default build inputs are loaded first so that functions and variables
+defined in their setup hooks can be used in setup hooks defined by later build
+inputs.
 
-Nox is broken
+The stripHash function and the text substitution functions are defined before
+any build inputs are loaded to allow their use in setup hooks.
 
-### Steps to reproduce
+The goal of both changes is to run setup hooks in an environment closer to the
+actual build environment.
 
-Install nox
-run it:
-```
-nox virtualbox
-Traceback (most recent call last):
-  File "/nix/store/prfzq2z1nk95jklmzaabdbnnsyqgwk8k-nox-0.0.5/bin/.nox-wrapped", line 8, in <module>
-    from nox.search import main
-  File "/nix/store/prfzq2z1nk95jklmzaabdbnnsyqgwk8k-nox-0.0.5/lib/python3.6/site-packages/nox/search.py", line 8, in <module>
-    from .cache import region
-  File "/nix/store/prfzq2z1nk95jklmzaabdbnnsyqgwk8k-nox-0.0.5/lib/python3.6/site-packages/nox/cache.py", line 1, in <module>
-    from dogpile.cache import make_region
-ModuleNotFoundError: No module named 'dogpile.cache'
-```
-## Technical details
+### Things done
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-nixos-version
-17.09pre109180.0d4431cfe9 (Hummingbird)
-
-* Nix version: (run `nix-env --version`)
-
-nix-env --version
-nix-env (Nix) 1.11.10
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
-"17.09pre109180.0d4431cfe9"
-
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
-grep build-use-sandbox /etc/nix/nix.conf
-build-use-sandbox = false
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26843
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26844
+base-commit: 87fab3d6a548fe4e10d84a8f3d8abdea65c2a9cd
