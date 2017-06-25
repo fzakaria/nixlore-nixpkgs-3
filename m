@@ -1,35 +1,36 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuel_rosa@aol.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird: 52.2.0 -> 52.2.1
-Date: Sun, 25 Jun 2017 21:15:18 +0000
-Message-ID: <26859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird: 52.2.0 -> 52.2.1
+Date: Sun, 25 Jun 2017 21:15:19 +0000
+Message-ID: <26859.patch.e535c3df37a0@nixpkgs.nixlore.dev>
+In-Reply-To: <26859@nixpkgs.nixlore.dev>
+References: <26859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26859/commits/e535c3df37a02ded73fa69ba2c4c5783f726ec82
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change updates the Mozilla Thunderbird package to the latest release. See #26816
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../networking/mailreaders/thunderbird/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26859
-base-commit: bd63daae03d6a3c014d0b5a526f2698c60f69e6f
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index ccced87a5506..4374e51f6d1e 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -22,11 +22,11 @@ let
+   wrapperTool = if enableGTK3 then wrapGAppsHook else makeWrapper;
+ in stdenv.mkDerivation rec {
+   name = "thunderbird-${version}";
+-  version = "52.2.0";
++  version = "52.2.1";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/thunderbird/releases/${version}/source/thunderbird-${version}.source.tar.xz";
+-    sha512 = "e5c2ad5f7bbea4fb9abca94db6c149ee459c1c35b756b7840ee87b5fb631ccbcd323c743a12cddf8d504e0175bb93378beb7fe100b185ea6ab03a4968859ea89";
++    sha512 = "f30ba358b1bfc57265b26da3d2205a8a77c6cd1987278de40cde6c1c1241db3c2fedc60aebb6ff56ffb340492c5580294420158f4b7c4787f558e79f72e3d7fb";
+   };
+ 
+   # New sed no longer tolerates this mistake.
