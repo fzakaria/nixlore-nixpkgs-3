@@ -1,27 +1,37 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vivaldi: add support for proprietary codecs
-Date: Sun, 25 Jun 2017 18:59:17 +0000
-Message-ID: <26842.rc123906313@nixpkgs.nixlore.dev>
-In-Reply-To: <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
-References: <26842@nixpkgs.nixlore.dev> <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
+Subject: security-wrapper activation fails when stringAfter ["wrappers"] is used
+Date: Sun, 25 Jun 2017 19:21:21 +0000
+Message-ID: <26851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842#discussion_r123906313
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26851
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, dbus_glib, gtk2, gtk3, libexif, libpulseaudio, libXScrnSaver, ninja, nss
-> +, pciutils, pkgconfig, python2, xdg_utils
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "${product}-${version}";
-> +  product = "vivaldi-ffmpeg-codecs";
-> +  version = "59.0.3071.104";
+## Issue description / steps to reproduce
 
-I just noticed that the AUR package includes a check for the Chromium version and added that to the package. This also made me notice that the currently packaged Vivaldi version isn't the latest. Thanks for the feedback!
+When running `nixos-install` with a configuration that contains following snippet:
+
+```nix
+{
+  system.activationScripts.break-wrappers = lib.stringAfter [ "wrappers" ] "";
+}
+```
+
+Then [`system.activationScripts.wrappers`](https://github.com/NixOS/nixpkgs/blob/9b948ea439ddbaa26740ce35543e7e35d2aa6d18/nixos/modules/security/wrappers/default.nix#L173-L226) fails with following log message:
+
+```
+mktemp: failed to create directory via template '/run/wrappers/wrappers.XXXXXXXXXX': No such file or directory
+chmod: missing operand after 'a+rx'
+Try 'chmod --help' for more information.
+ln: failed to create symbolic link './bin': File exists
+```
+
+## Technical details
+
+Nixpkgs version: 9b948ea439ddbaa26740ce35543e7e35d2aa6d18
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26851
