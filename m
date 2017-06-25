@@ -1,27 +1,36 @@
-From: "juliendehos" <juliendehos@users.noreply.github.com>
+From: "umazalakain" <umazalakain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencv: add openblas support
-Date: Sun, 25 Jun 2017 10:02:01 +0000
-Message-ID: <26733.rc123894940@nixpkgs.nixlore.dev>
-In-Reply-To: <26733.rc123894500@nixpkgs.nixlore.dev>
-References: <26733@nixpkgs.nixlore.dev> <26733.rc123894500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qgo: init at unstable-2016-06-23
+Date: Sun, 25 Jun 2017 10:34:31 +0000
+Message-ID: <26835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26733#discussion_r123894940
-X-GitHub-Login: juliendehos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26835
+X-GitHub-Login: umazalakain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opencv/3.x.nix b/pkgs/development/libraries/opencv/3.x.nix
-> @@ -15,6 +15,7 @@
->  , enableFfmpeg    ? false, ffmpeg
->  , enableGStreamer ? false, gst_all_1
->  , enableEigen     ? false, eigen
-> +, enableOpenblas  ? false, openblas
+###### Motivation for this change
 
-The default implementation of blas/lapack is not optimized. Using openblas (or atlas) greatly improves performance. 
+I want to play go on something that resembles a go board.
 
-Ceres-solver may also benefit from this (http://ceres-solver.org/installation.html#dependencies):
-> On UNIX OSes other than Mac OS X we recommend ATLAS, which includes BLAS and LAPACK routines. It is also possible to use OpenBLAS. 
+###### Things done
 
-So maybe openblas should be enable in opencv.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26835
+base-commit: b4973a5bbbae610b465f7882aad5f99468a43a81
