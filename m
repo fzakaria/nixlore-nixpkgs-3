@@ -1,18 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: doc: Add TODO element
-Date: Sun, 25 Jun 2017 04:21:44 +0000
-Message-ID: <26833@nixpkgs.nixlore.dev>
+Subject: Re: Cannot update, getting openldap No such file or directory
+Date: Sun, 25 Jun 2017 06:03:45 +0000
+Message-ID: <26806.c310884673@nixpkgs.nixlore.dev>
+In-Reply-To: <26806@nixpkgs.nixlore.dev>
+References: <26806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26833
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26806#issuecomment-310884673
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As everyone knows, the manuals need some work, and while we can (and should!) certainly open issues for this, it can be nice to add something inline too.
-
-Now, there is XML comments, but I think something a bit more...embarrassing :D would be a useful prod. That way users can also bug us for now finishing writing, not just other doc contributors. Perhaps this TODO element would initially be collapsed, but could expand to look like like note/warning block?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26833
+Was able to fix it with `nix-store --verify --check-contents --repair`
