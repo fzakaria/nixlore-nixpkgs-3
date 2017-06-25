@@ -1,15 +1,15 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: uwsgi could use a minimum working example in the docs
-Date: Sun, 25 Jun 2017 22:31:28 +0000
-Message-ID: <26861.c310932951@nixpkgs.nixlore.dev>
-In-Reply-To: <26861@nixpkgs.nixlore.dev>
-References: <26861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Sun, 25 Jun 2017 22:31:39 +0000
+Message-ID: <26805.c310932965@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26861#issuecomment-310932951
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-310932965
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@abbradar As you are the author of original `uwsgi` service, I was hoping that you could maybe share a minimal working `configuration.nix` which uses uwsgi to serve some python.
+OK renamed patches and overhauled documentation.
