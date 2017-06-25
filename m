@@ -1,39 +1,38 @@
-From: "frigatefreedom" <frigatefreedom@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixpkgs cannot download xhost-1.0.7.tar.bz2 from any mirror
-Date: Sun, 25 Jun 2017 13:22:50 +0000
-Message-ID: <26841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] vivaldi: add support for proprietary codecs
+Date: Sun, 25 Jun 2017 13:31:57 +0000
+Message-ID: <26842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26841
-X-GitHub-Login: frigatefreedom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Trying to install xhost, but nixos-rebuild (nix-env too) says
+###### Motivation for this change
 
-> error: cannot download xhost-1.0.7.tar.bz2 from any mirror
+As described in #26413, Vivaldi currently doesn't support proprietary codecs such as H.264. This PR adds a `vivaldi-ffmpeg-codecs` package with a libffmpeg.so built from the Chromium source and makes Vivaldi load that library.
 
-but package is available on any mirror.
+The build steps are based on the [AUR package with the same name](https://aur.archlinux.org/packages/vivaldi-ffmpeg-codecs/).
 
-### Steps to reproduce
-1. type `nix-env -iA nixos.xorg.xhost`
-2. get the error message
+###### Things done
 
-It seems because of wrong sha256.
-
-```
-$ sha256sum xhost-1.0.7.tar.bz2
-93e619ee15471f576cfb30c663e18f5bc70aca577a63d2c2c03f006a7837c29a  xhost-1.0.7.tar.bz2
-
-```
-## Technical details
-
-* System: 17.09pre109180.0d4431cfe9 (Hummingbird)
-* Nix version: nix-env (Nix) 1.11.10
-* Nixpkgs version: 17.09pre109180.0d4431cfe9
-* Sandboxing enabled: `build-use-sandbox = false`
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26841
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26842
+base-commit: 27e9372d8ca55f7004ff2c12f74ca45c8af46979
