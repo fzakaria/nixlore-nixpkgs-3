@@ -1,17 +1,18 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SDDM crashes with multiple monitors
-Date: Sun, 25 Jun 2017 01:41:17 +0000
-Message-ID: <26791.c310876258@nixpkgs.nixlore.dev>
-In-Reply-To: <26791@nixpkgs.nixlore.dev>
-References: <26791@nixpkgs.nixlore.dev>
+Subject: doc: Add TODO element
+Date: Sun, 25 Jun 2017 04:21:44 +0000
+Message-ID: <26833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26791#issuecomment-310876258
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26833
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My machine with the nvidia gfx card is running with dual monitors FWIW.
+As everyone knows, the manuals need some work, and while we can (and should!) certainly open issues for this, it can be nice to add something inline too.
 
-Well, since I had the problem with amdgpu and with vesa drivers, it may be a hardware issue. I have one screen connected by DVI, the other by HDMI. At any rate, it's fixed now! 😄
+Now, there is XML comments, but I think something a bit more...embarrassing :D would be a useful prod. That way users can also bug us for now finishing writing, not just other doc contributors. Perhaps this TODO element would initially be collapsed, but could expand to look like like note/warning block?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26833
