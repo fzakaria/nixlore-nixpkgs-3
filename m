@@ -1,34 +1,36 @@
-From: "tv" <tv@krebsco.de>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] security-wrapper: run activation script after specialfs
-Date: Sun, 25 Jun 2017 20:00:01 +0000
-Message-ID: <26854.patch.6505174d59b7@nixpkgs.nixlore.dev>
-In-Reply-To: <26854@nixpkgs.nixlore.dev>
-References: <26854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 9.2.0 -> 9.3.0
+Date: Sun, 25 Jun 2017 20:18:29 +0000
+Message-ID: <26856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26854/commits/6505174d59b7c1b663544e6d150037659ee4e97a
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26856
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ensures that parentWrapperDir exists before it is used.
+###### Motivation for this change
 
-Closes #26851
+Update to latest version
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/security/wrappers/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/security/wrappers/default.nix b/nixos/modules/security/wrappers/default.nix
-index dc1227c5628d..a6dc8faaae98 100644
---- a/nixos/modules/security/wrappers/default.nix
-+++ b/nixos/modules/security/wrappers/default.nix
-@@ -171,7 +171,7 @@ in
- 
-     ###### setcap activation script
-     system.activationScripts.wrappers =
--      lib.stringAfter [ "users" ]
-+      lib.stringAfter [ "specialfs" "users" ]
-         ''
-           # Look in the system path and in the default profile for
-           # programs to be wrapped.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26856
+base-commit: c43a2d392ffbba0e9a4627a69c90dc30189208f9
