@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable hydra jobs for some of the darwin only packages
-Date: Sun, 25 Jun 2017 05:14:30 +0000
-Message-ID: <25930.c310883162@nixpkgs.nixlore.dev>
-In-Reply-To: <25930@nixpkgs.nixlore.dev>
-References: <25930@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox GUI crashes
+Date: Sun, 25 Jun 2017 09:35:06 +0000
+Message-ID: <25890.c310892554@nixpkgs.nixlore.dev>
+In-Reply-To: <25890@nixpkgs.nixlore.dev>
+References: <25890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25930#issuecomment-310883162
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25890#issuecomment-310892554
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah sorry, I forgot you couldn't merge this yourself. I'll gladly merge once the conflict is fixed.
+It was solved on my side with my latest update, but I'll leave it open for you!
