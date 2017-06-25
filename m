@@ -1,28 +1,38 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Minio service
-Date: Sun, 25 Jun 2017 17:43:01 +0000
-Message-ID: <26848.rc123904626@nixpkgs.nixlore.dev>
-In-Reply-To: <26848.rc123904215@nixpkgs.nixlore.dev>
-References: <26848@nixpkgs.nixlore.dev> <26848.rc123904215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skrooge: 2.7.0 -> 2.8.1
+Date: Sun, 25 Jun 2017 17:46:25 +0000
+Message-ID: <26849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26848#discussion_r123904626
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26849
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +      after = [ "network.target" ];
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = ''
-> +        # Make sure directories exist with correct owner
-> +        mkdir -p ${cfg.configDir}
-> +        chown -R minio:minio ${cfg.configDir}
-> +        mkdir -p ${cfg.dataDir}
-> +        chown -R minio:minio ${cfg.dataDir}
+###### Motivation for this change
 
-@Mic92 You are right, the puprose was to create the data directory if it doesn't already exists.
-But I think a `chown` without `-R` would be sufficient. I will change that.
+Upstream update.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I put `shared_mime_info` in `nativeBuildInputs`. I’m not sure if this is correct.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26849
+base-commit: ea5330c0e20b3c99c4f274f12ceda4e2cd1093bf
