@@ -1,27 +1,35 @@
-From: "bramd" <bramd@users.noreply.github.com>
+From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: 5.4 -> 5.5
-Date: Sun, 25 Jun 2017 12:14:20 +0000
-Message-ID: <26812.rc123897538@nixpkgs.nixlore.dev>
-In-Reply-To: <26812.rc123880346@nixpkgs.nixlore.dev>
-References: <26812@nixpkgs.nixlore.dev> <26812.rc123880346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mopidy-local-sqlite: init at 1.0.0
+Date: Sun, 25 Jun 2017 12:29:00 +0000
+Message-ID: <26838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26812#discussion_r123897538
-X-GitHub-Login: bramd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26838
+X-GitHub-Login: rvolosatovs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/brltty/default.nix b/pkgs/tools/misc/brltty/default.nix
-> @@ -4,14 +4,12 @@ assert alsaSupport -> alsaLib != null;
-> [...]
->    
->    src = fetchurl {
->      url = "http://brltty.com/archive/${name}.tar.gz";
-> -    sha256 = "1993brxa76yf7z3ckax0bbmqv6jp8vjwxp19h425v4gpm0m17k7l";
-> +    sha256 = "0slrqanwj9cm7ql0rpb296xq676zrc1sjyr13lh5lygp4b8qfpci";
->    };
-> -
-> -  patches = [ ./systemd.patch ];
+###### Motivation for this change
+Adds new Mopidy extension.
 
-The patch has been applied upstream. You are right, I removed the file as well.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26838
+base-commit: ed515c80803e975e454e654d2de9e692aa1f3af1
