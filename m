@@ -1,22 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Sun, 25 Jun 2017 15:51:22 +0000
-Message-ID: <26805.rc123902143@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc123893022@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc123893022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vivaldi: add support for proprietary codecs
+Date: Sun, 25 Jun 2017 16:10:22 +0000
+Message-ID: <26842.rc123902493@nixpkgs.nixlore.dev>
+In-Reply-To: <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
+References: <26842@nixpkgs.nixlore.dev> <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r123902143
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842#discussion_r123902493
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/unzip/default.nix b/pkgs/tools/archivers/unzip/default.nix
-> @@ -23,13 +22,13 @@ stdenv.mkDerivation {
->      ./CVE-2015-7697.diff
->      ./CVE-2014-9913.patch
->      ./CVE-2016-9844.patch
-> +    ./cross-cc.patch;
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, dbus_glib, gtk2, gtk3, libexif, libpulseaudio, libXScrnSaver, ninja, nss
+> +, pciutils, pkgconfig, python2, xdg_utils
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "${product}-${version}";
+> +  product = "vivaldi-ffmpeg-codecs";
+> +  version = "59.0.3071.104";
 
-Actually it is. I changed makefile to only define the c compiler as a fallback: `CC ?= cc`. What I can do is give the patch a better name :)
+Wouldn't that introduce a circular dependency between `vivaldi` and `vivaldi-ffmpeg-codecs`?
+
+In any case, this doesn't seem to work. I don't think it's possible to find the Chromium version without starting the browser and looking at vivaldi://about/ or checking the changelog.
