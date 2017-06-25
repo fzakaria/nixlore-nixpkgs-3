@@ -1,63 +1,55 @@
-From: "Lukas Werling" <lukas.werling@gmail.com>
+From: "sjau" <sjau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vivaldi: Add update script
-Date: Sun, 25 Jun 2017 13:32:02 +0000
-Message-ID: <26842.patch.74debc394585@nixpkgs.nixlore.dev>
-In-Reply-To: <26842@nixpkgs.nixlore.dev>
-References: <26842@nixpkgs.nixlore.dev>
+Subject: nox is broken
+Date: Sun, 25 Jun 2017 14:09:08 +0000
+Message-ID: <26843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842/commits/74debc3945852d72f7e9fb3d1233c5dd4fc6f9d2
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26843
+X-GitHub-Login: sjau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/vivaldi/update.sh     | 38 +++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100755 pkgs/applications/networking/browsers/vivaldi/update.sh
+## Issue description
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/update.sh b/pkgs/applications/networking/browsers/vivaldi/update.sh
-new file mode 100755
-index 000000000000..6ef6206c4f4a
---- /dev/null
-+++ b/pkgs/applications/networking/browsers/vivaldi/update.sh
-@@ -0,0 +1,38 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p libarchive curl common-updater-scripts
-+
-+set -eu -o pipefail
-+
-+cd "$(dirname "${BASH_SOURCE[0]}")"
-+root=../../../../..
-+export NIXPKGS_ALLOW_UNFREE=1
-+
-+version() {
-+	(cd "$root" && nix-instantiate --eval --strict -A "$1.version" | tr -d '"')
-+}
-+
-+vivaldi_version_old=$(version vivaldi)
-+vivaldi_version=$(curl -sS https://vivaldi.com/download/ | sed -rne 's/.*vivaldi-stable_([0-9]+\.[0-9]+\.[0-9]+\.[0-9]+-[0-9]+)_amd64\.deb.*/\1/p')
-+
-+if [[ "$vivaldi_version" = "$vivaldi_version_old" ]]; then
-+	echo "nothing to do, vivaldi $vivaldi_version is current"
-+	exit
-+fi
-+
-+# Download vivaldi and save hash and file path.
-+url="https://downloads.vivaldi.com/stable/vivaldi-stable_${vivaldi_version}_amd64.deb"
-+mapfile -t prefetch < <(nix-prefetch-url --print-path "$url")
-+hash=${prefetch[0]}
-+path=${prefetch[1]}
-+
-+echo "vivaldi: $vivaldi_version_old -> $vivaldi_version"
-+(cd "$root" && update-source-version vivaldi "$vivaldi_version" "$hash")
-+
-+# Check vivaldi-ffmpeg-codecs version.
-+chromium_version_old=$(version vivaldi-ffmpeg-codecs)
-+chromium_version=$(bsdtar xOf "$path" data.tar.xz | bsdtar xOf - ./opt/vivaldi/vivaldi-bin | strings | grep -A2 -i '^chrome\/' | grep '^[0-9]\+\.[0-9]\+\.[1-9][0-9]\+\.[0-9]\+')
-+
-+if [[ "$chromium_version" != "$chromium_version_old" ]]; then
-+	echo "vivaldi-ffmpeg-codecs: $chromium_version_old -> $chromium_version"
-+	(cd "$root" && update-source-version vivaldi-ffmpeg-codecs "$chromium_version")
-+fi
+Nox is broken
+
+### Steps to reproduce
+
+Install nox
+run it:
+```
+nox virtualbox
+Traceback (most recent call last):
+  File "/nix/store/prfzq2z1nk95jklmzaabdbnnsyqgwk8k-nox-0.0.5/bin/.nox-wrapped", line 8, in <module>
+    from nox.search import main
+  File "/nix/store/prfzq2z1nk95jklmzaabdbnnsyqgwk8k-nox-0.0.5/lib/python3.6/site-packages/nox/search.py", line 8, in <module>
+    from .cache import region
+  File "/nix/store/prfzq2z1nk95jklmzaabdbnnsyqgwk8k-nox-0.0.5/lib/python3.6/site-packages/nox/cache.py", line 1, in <module>
+    from dogpile.cache import make_region
+ModuleNotFoundError: No module named 'dogpile.cache'
+```
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+
+nixos-version
+17.09pre109180.0d4431cfe9 (Hummingbird)
+
+* Nix version: (run `nix-env --version`)
+
+nix-env --version
+nix-env (Nix) 1.11.10
+
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+
+nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion
+"17.09pre109180.0d4431cfe9"
+
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+grep build-use-sandbox /etc/nix/nix.conf
+build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26843
