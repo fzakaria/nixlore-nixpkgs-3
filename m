@@ -1,29 +1,15 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vivaldi: add support for proprietary codecs
-Date: Sun, 25 Jun 2017 16:10:22 +0000
-Message-ID: <26842.rc123902493@nixpkgs.nixlore.dev>
-In-Reply-To: <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
-References: <26842@nixpkgs.nixlore.dev> <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
+Subject: Re: nox is broken
+Date: Sun, 25 Jun 2017 16:10:26 +0000
+Message-ID: <26843.c310911789@nixpkgs.nixlore.dev>
+In-Reply-To: <26843@nixpkgs.nixlore.dev>
+References: <26843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842#discussion_r123902493
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26843#issuecomment-310911789
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +, dbus_glib, gtk2, gtk3, libexif, libpulseaudio, libXScrnSaver, ninja, nss
-> +, pciutils, pkgconfig, python2, xdg_utils
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "${product}-${version}";
-> +  product = "vivaldi-ffmpeg-codecs";
-> +  version = "59.0.3071.104";
-
-Wouldn't that introduce a circular dependency between `vivaldi` and `vivaldi-ffmpeg-codecs`?
-
-In any case, this doesn't seem to work. I don't think it's possible to find the Chromium version without starting the browser and looking at vivaldi://about/ or checking the changelog.
+The `nixpkgs-unstable` channel is currently at afd2bdbad2 and the issue doesn't occur there. I recall I have seen it happen before, but somehow it seems to be resolved again.
