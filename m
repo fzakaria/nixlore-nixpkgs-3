@@ -1,15 +1,15 @@
-From: "eskimor" <eskimor@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: <nixpkgs-overlays> unusable in NixOS but still causes errors
-Date: Sun, 25 Jun 2017 15:14:19 +0000
-Message-ID: <24907.c310908378@nixpkgs.nixlore.dev>
-In-Reply-To: <24907@nixpkgs.nixlore.dev>
-References: <24907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Introducing mkRustCrate
+Date: Mon, 26 Jun 2017 08:57:39 +0000
+Message-ID: <24991.c311001971@nixpkgs.nixlore.dev>
+In-Reply-To: <24991@nixpkgs.nixlore.dev>
+References: <24991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24907#issuecomment-310908378
-X-GitHub-Login: eskimor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24991#issuecomment-311001971
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just got bitten by this and searched a while for a reason why my overlays don't work, although they get evaluated - luckily I found this bug report now, setting nixpkgs.overlays explicitely is fine for me, but it should really be mentioned in the [overlays docs](http://nixos.org/nixpkgs/manual/#chap-overlays). I can file a PR, if this is the route to take!
+Any news about the "`let … in rec {…}`" solution? I'm eager to try and port at least some rust packages to `mkRustCrate`, but I don't want to short-cut something you're doing.
