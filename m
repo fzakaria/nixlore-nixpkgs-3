@@ -1,38 +1,31 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/68] kernel manual-config: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:21:18 +0000
-Message-ID: <26884.patch.1e3b45cfdb17@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/68] kernel perf: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:21:19 +0000
+Message-ID: <26884.patch.16781a389237@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/1e3b45cfdb17d6d83229c2ae677d31f8736d90f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/16781a389237acac3342f8440f5afd282627448f
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/manual-config.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/perf.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index 3466cafa2660..c295293fa2cc 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -1,5 +1,6 @@
- { stdenv, runCommand, nettools, bc, perl, gmp, libmpc, mpfr, kmod, openssl
- , writeTextFile, ubootChooser
-+, hostPlatform
- }:
- 
- let
-@@ -232,7 +233,7 @@ stdenv.mkDerivation ((drvAttrs config stdenv.platform (kernelPatches ++ nativeKe
- 
-   karch = stdenv.platform.kernelArch;
- 
--  crossAttrs = let cp = stdenv.cross.platform; in
-+  crossAttrs = let cp = hostPlatform.platform; in
-     (drvAttrs crossConfig cp (kernelPatches ++ crossKernelPatches) crossConfigfile) // {
-       makeFlags = commonMakeFlags ++ [
-         "ARCH=${cp.kernelArch}"
+diff --git a/pkgs/os-specific/linux/kernel/perf.nix b/pkgs/os-specific/linux/kernel/perf.nix
+index 0a3b4070be17..3fbad924568f 100644
+--- a/pkgs/os-specific/linux/kernel/perf.nix
++++ b/pkgs/os-specific/linux/kernel/perf.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation {
+     /* I don't want cross-python or cross-perl -
+        I don't know if cross-python even works */
+     propagatedBuildInputs = [ elfutils.crossDrv newt.crossDrv ];
+-    makeFlags = "CROSS_COMPILE=${stdenv.cross.config}-";
++    makeFlags = "CROSS_COMPILE=${stdenv.cc.prefix}";
+     elfutils = elfutils.crossDrv;
+     inherit (kernel.crossDrv) src patches;
+   };
