@@ -1,111 +1,123 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/68] ffmpeg: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:20:41 +0000
-Message-ID: <26884.patch.38dbd4b16103@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/68] libvpx: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:20:42 +0000
+Message-ID: <26884.patch.5c99b2f34157@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/38dbd4b1610362c67e6a17d0e103f459ff471002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/5c99b2f341572b025bf1c975e8604d55ecd9955d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/ffmpeg-full/default.nix         | 26 ++++---------------
- pkgs/development/libraries/ffmpeg/generic.nix | 26 ++++---------------
- 2 files changed, 10 insertions(+), 42 deletions(-)
+ pkgs/development/libraries/libvpx/default.nix | 30 +++++++++----------
+ pkgs/development/libraries/libvpx/git.nix     | 30 +++++++++----------
+ 2 files changed, 28 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
-index 3f847bc752f0..6246026e9ea7 100644
---- a/pkgs/development/libraries/ffmpeg-full/default.nix
-+++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
+index 09fc3a2a9da9..4b50fe090e38 100644
+--- a/pkgs/development/libraries/libvpx/default.nix
++++ b/pkgs/development/libraries/libvpx/default.nix
 @@ -1,4 +1,5 @@
- { stdenv, fetchurl, pkgconfig, perl, texinfo, yasm
+-{stdenv, fetchFromGitHub, perl, yasm
++{ stdenv, fetchFromGitHub, perl, yasm
 +, hostPlatform
- /*
-  *  Licensing options (yes some are listed twice, filters and such are not listed)
-  */
-@@ -428,30 +429,13 @@ stdenv.mkDerivation rec {
+ , vp8DecoderSupport ? true # VP8 decoder
+ , vp8EncoderSupport ? true # VP8 encoder
+ , vp9DecoderSupport ? true # VP9 decoder
+@@ -144,10 +145,7 @@ stdenv.mkDerivation rec {
  
-   /* Cross-compilation is untested, consider this an outline, more work
-      needs to be done to portions of the build to get it to work correctly */
+   postInstall = ''moveToOutput bin "$bin" '';
+ 
 -  crossAttrs = let
--    os = ''
--      if [ "${stdenv.cross.config}" = "*cygwin*" ] ; then
--        # Probably should look for mingw too
--        echo "cygwin"
--      elif [ "${stdenv.cross.config}" = "*darwin*" ] ; then
--        echo "darwin"
--      elif [ "${stdenv.cross.config}" = "*freebsd*" ] ; then
--        echo "freebsd"
--      elif [ "${stdenv.cross.config}" = "*linux*" ] ; then
--        echo "linux"
--      elif [ "${stdenv.cross.config}" = "*netbsd*" ] ; then
--        echo "netbsd"
--      elif [ "${stdenv.cross.config}" = "*openbsd*" ] ; then
--        echo "openbsd"
--      fi
--    '';
+-    isCygwin = stdenv.cross.libc == "msvcrt";
+-    isDarwin = stdenv.cross.libc == "libSystem";
 -  in {
 +  crossAttrs = {
      configurePlatforms = [];
      configureFlags = configureFlags ++ [
--      "--cross-prefix=${stdenv.cross.config}-"
-+      "--cross-prefix=${stdenv.cc.prefix}"
-       "--enable-cross-compile"
--      "--target_os=${os}"
--      "--arch=${stdenv.cross.arch}"
-+      "--target_os=${hostPlatform.parsed.kernel.name}"
-+      "--arch=${hostPlatform.arch}"
+       #"--extra-cflags="
+@@ -159,17 +157,17 @@ stdenv.mkDerivation rec {
+       # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
+       # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
+       # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
+-      "--force-target=${stdenv.cross.config}${(
+-              if isDarwin then (
+-                if      stdenv.cross.osxMinVersion == "10.10" then "14"
+-                else if stdenv.cross.osxMinVersion == "10.9"  then "13"
+-                else if stdenv.cross.osxMinVersion == "10.8"  then "12"
+-                else if stdenv.cross.osxMinVersion == "10.7"  then "11"
+-                else if stdenv.cross.osxMinVersion == "10.6"  then "10"
+-                else if stdenv.cross.osxMinVersion == "10.5"  then "9"
+-                else "8")
+-              else "")}-gcc"
+-      (if isCygwin then "--enable-static-msvcrt" else "")
++      "--force-target=${hostPlatform.config}${
++              if hostPlatform.isDarwin then
++                if      hostPlatform.osxMinVersion == "10.10" then "14"
++                else if hostPlatform.osxMinVersion == "10.9"  then "13"
++                else if hostPlatform.osxMinVersion == "10.8"  then "12"
++                else if hostPlatform.osxMinVersion == "10.7"  then "11"
++                else if hostPlatform.osxMinVersion == "10.6"  then "10"
++                else if hostPlatform.osxMinVersion == "10.5"  then "9"
++                else "8"
++              else ""}-gcc"
++      (if hostPlatform.isCygwin then "--enable-static-msvcrt" else "")
      ];
    };
  
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 762a4c9503fb..a34b378552a0 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -2,6 +2,7 @@
- , alsaLib, bzip2, fontconfig, freetype, gnutls, libiconv, lame, libass, libogg
- , libtheora, libva, libvorbis, libvpx, lzma, libpulseaudio, soxr
- , x264, x265, xvidcore, zlib, libopus
+diff --git a/pkgs/development/libraries/libvpx/git.nix b/pkgs/development/libraries/libvpx/git.nix
+index ceda1c263893..824449a347af 100644
+--- a/pkgs/development/libraries/libvpx/git.nix
++++ b/pkgs/development/libraries/libvpx/git.nix
+@@ -1,4 +1,5 @@
+-{stdenv, fetchgit, perl, yasm
++{ stdenv, fetchgit, perl, yasm
 +, hostPlatform
- , openglSupport ? false, mesa ? null
- # Build options
- , runtimeCpuDetectBuild ? true # Detect CPU capabilities at runtime
-@@ -169,30 +170,13 @@ stdenv.mkDerivation rec {
+ , vp8DecoderSupport ? true # VP8 decoder
+ , vp8EncoderSupport ? true # VP8 encoder
+ , vp9DecoderSupport ? true # VP9 decoder
+@@ -152,10 +153,7 @@ stdenv.mkDerivation rec {
  
-   /* Cross-compilation is untested, consider this an outline, more work
-      needs to be done to portions of the build to get it to work correctly */
+   postInstall = ''moveToOutput bin "$bin" '';
+ 
 -  crossAttrs = let
--    os = ''
--      if [ "${stdenv.cross.config}" = "*cygwin*" ] ; then
--        # Probably should look for mingw too
--        echo "cygwin"
--      elif [ "${stdenv.cross.config}" = "*darwin*" ] ; then
--        echo "darwin"
--      elif [ "${stdenv.cross.config}" = "*freebsd*" ] ; then
--        echo "freebsd"
--      elif [ "${stdenv.cross.config}" = "*linux*" ] ; then
--        echo "linux"
--      elif [ "${stdenv.cross.config}" = "*netbsd*" ] ; then
--        echo "netbsd"
--      elif [ "${stdenv.cross.config}" = "*openbsd*" ] ; then
--        echo "openbsd"
--      fi
--    '';
+-    isCygwin = stdenv.cross.libc == "msvcrt";
+-    isDarwin = stdenv.cross.libc == "libSystem";
 -  in {
 +  crossAttrs = {
      configurePlatforms = [];
      configureFlags = configureFlags ++ [
--      "--cross-prefix=${stdenv.cross.config}-"
-+      "--cross-prefix=${stdenv.cc.prefix}"
-       "--enable-cross-compile"
--      "--target_os=${os}"
--      "--arch=${stdenv.cross.arch}"
-+      "--target_os=${hostPlatform.parsed.kernel}"
-+      "--arch=${hostPlatform.arch}"
+       #"--extra-cflags="
+@@ -166,17 +164,17 @@ stdenv.mkDerivation rec {
+       # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
+       # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
+       # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
+-      "--force-target=${stdenv.cross.config}${(
+-              if isDarwin then (
+-                if      stdenv.cross.osxMinVersion == "10.10" then "14"
+-                else if stdenv.cross.osxMinVersion == "10.9"  then "13"
+-                else if stdenv.cross.osxMinVersion == "10.8"  then "12"
+-                else if stdenv.cross.osxMinVersion == "10.7"  then "11"
+-                else if stdenv.cross.osxMinVersion == "10.6"  then "10"
+-                else if stdenv.cross.osxMinVersion == "10.5"  then "9"
+-                else "8")
+-              else "")}-gcc"
+-      (if isCygwin then "--enable-static-msvcrt" else "")
++      "--force-target=${hostPlatform.config}${
++              if hostPlatform.isDarwin then
++                if      hostPlatform.osxMinVersion == "10.10" then "14"
++                else if hostPlatform.osxMinVersion == "10.9"  then "13"
++                else if hostPlatform.osxMinVersion == "10.8"  then "12"
++                else if hostPlatform.osxMinVersion == "10.7"  then "11"
++                else if hostPlatform.osxMinVersion == "10.6"  then "10"
++                else if hostPlatform.osxMinVersion == "10.5"  then "9"
++                else "8"
++              else ""}-gcc"
++      (if hostPlatform.isCygwin then "--enable-static-msvcrt" else "")
      ];
    };
  
