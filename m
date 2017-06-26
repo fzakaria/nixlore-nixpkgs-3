@@ -1,34 +1,36 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/68] fontconfig 2.10: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:20:54 +0000
-Message-ID: <26884.patch.0fa3d99f4ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/68] fontconfig default: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:20:55 +0000
+Message-ID: <26884.patch.9b2d1cbc7042@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/0fa3d99f4ee17dc9a639b9535aaa2df8f242f453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/9b2d1cbc7042056dd475f4c5aa41b04c992b9495
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fontconfig/2.10.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/fontconfig/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/2.10.nix b/pkgs/development/libraries/fontconfig/2.10.nix
-index 302992fc8c8a..7eaba8f75ec4 100644
---- a/pkgs/development/libraries/fontconfig/2.10.nix
-+++ b/pkgs/development/libraries/fontconfig/2.10.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, pkgconfig, freetype, expat }:
-+{ stdenv, fetchurl, pkgconfig, freetype, expat
+diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
+index 14983b744df9..f176aa0878c8 100644
+--- a/pkgs/development/libraries/fontconfig/default.nix
++++ b/pkgs/development/libraries/fontconfig/default.nix
+@@ -1,5 +1,7 @@
+-{ stdenv, fetchurl, fetchpatch, pkgconfig, freetype, expat, libxslt, dejavu_fonts
+-, substituteAll }:
++{ stdenv, substituteAll, fetchurl, fetchpatch
++, pkgconfig, freetype, expat, libxslt, dejavu_fonts
 +, hostPlatform
 +}:
  
- stdenv.mkDerivation rec {
-   name = "fontconfig-2.10.2";
-@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
+ /** Font configuration scheme
+  - ./config-compat.patch makes fontconfig try the following root configs, in order:
+@@ -53,7 +55,7 @@ stdenv.mkDerivation rec {
    ];
  
    # We should find a better way to access the arch reliably.
