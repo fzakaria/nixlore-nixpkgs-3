@@ -1,15 +1,35 @@
-From: "moretea" <moretea@users.noreply.github.com>
+From: "remche" <remche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'master' into gcloud-alpha-beta-update
-Date: Mon, 26 Jun 2017 09:58:58 +0000
-Message-ID: <26872.patch.7d830f4d3200@nixpkgs.nixlore.dev>
-In-Reply-To: <26872@nixpkgs.nixlore.dev>
-References: <26872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Yade: init at 2017.01a
+Date: Mon, 26 Jun 2017 10:19:35 +0000
+Message-ID: <26873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26872/commits/7d830f4d320068c094e623d0de221373ca058cd8
-X-GitHub-Login: moretea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873
+X-GitHub-Login: remche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7d830f4d320068c094e623d0de221373ca058cd8 is a merge and has no patch of its own.]
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26873
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
