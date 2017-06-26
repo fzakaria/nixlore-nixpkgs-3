@@ -1,27 +1,17 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:18:07 +0000
-Message-ID: <26805.rc124067713@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.patch.3a50395ef226@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.patch.3a50395ef226@nixpkgs.nixlore.dev>
+Subject: Re: darwin, python: nix-provided pip has trouble building some compiled packages in a virtualenv from within nix-shell
+Date: Mon, 26 Jun 2017 17:19:13 +0000
+Message-ID: <26876.c311124493@nixpkgs.nixlore.dev>
+In-Reply-To: <26876@nixpkgs.nixlore.dev>
+References: <26876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124067713
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26876#issuecomment-311124493
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -50,75 +50,22 @@ let
-> [...]
-> +  dynamicLinkerPat =
-> +    /**/ if !nativeLibc then null
-> +    else if targetPlatform.system == "i686-linux"     then "${libc_lib}/lib/ld-linux.so.2"
-> +    else if targetPlatform.system == "x86_64-linux"   then "${libc_lib}/lib/ld-linux-x86-64.so.2"
-> +    # ARM with a wildcard, which can be "" or "-armhf".
-> +    else if targetPlatform.isArm32                    then "${libc_lib}/lib/ld-linux*.so.3"
-> +    else if targetPlatform.system == "aarch64-linux"  then "${libc_lib}/lib/ld-linux-aarch64.so.1"
-> +    else if targetPlatform.system == "powerpc-linux"  then "${libc_lib}/lib/ld.so.1"
+First of all I want to say that using `virtualenv` through a `nix-shell` can work but isn't a supported workflow. I'm quite unhappy this part has actually gone into the Nixpkgs manual because there's some other issues with it as well.
 
-Please introduce a variable binding for repeated occurrences of the same constant.
+Now, back on topic. Sandboxing support has recently changed for Darwin, but since you say you're using 17.03 stable, that means the sandbox is off. But so is it then when building the package with Nix. Maybe `pip` installed some other things along the way?
