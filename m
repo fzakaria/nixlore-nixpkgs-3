@@ -1,27 +1,17 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:45:25 +0000
-Message-ID: <26805.rc124073948@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc124066923@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc124066923@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 17:49:21 +0000
+Message-ID: <26805.c311132258@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124073948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-311132258
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -111,37 +111,37 @@ fi
-> [...]
-> +        NIX_@infixSalt@_CFLAGS_COMPILE="$NIX_@infixSalt@_CFLAGS_COMPILE ${NIX_@infixSalt@_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}"
->      fi
-> -    NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK $NIX_CXXSTDLIB_LINK"
-> +    NIX_@infixSalt@_CFLAGS_LINK="$NIX_@infixSalt@_CFLAGS_LINK $NIX_@infixSalt@_CXXSTDLIB_LINK"
->  fi
->  
->  LD=@ldPath@/ld
->  source @out@/nix-support/add-hardening.sh
+@Ericson2314 The way I see it is as long as the code does more, and it's somewhat clear as to what it does, I'd prefer commits to be merged, because unmerged work is just hugely annoying and bad for the project. So, I personally would be fine with merging, as long as you promise to fix up details later. Even if your diff is 10KLOC, I wouldn't care. 
 
-I was talking about @out@/nix-support.
+This is not the opinion the people with direct commit rights have, unfortunately ;)
