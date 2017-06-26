@@ -1,39 +1,31 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/68] libssh2: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:21:06 +0000
-Message-ID: <26884.patch.9d5671441920@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/68] newt: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:21:07 +0000
+Message-ID: <26884.patch.8b726dc11654@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/9d56714419208e598f8c0b66024e419912d2c24b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/8b726dc11654901224b3142348b8a55460fae550
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libssh2/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/newt/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
-index 4320cacc590a..4d754dc80866 100644
---- a/pkgs/development/libraries/libssh2/default.nix
-+++ b/pkgs/development/libraries/libssh2/default.nix
-@@ -1,4 +1,6 @@
--{stdenv, fetchurlBoot, openssl, zlib, windows}:
-+{ stdenv, fetchurlBoot, openssl, zlib, windows
-+, hostPlatform
-+}:
+diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
+index 8a4b793cad79..9002d06693e5 100644
+--- a/pkgs/development/libraries/newt/default.nix
++++ b/pkgs/development/libraries/newt/default.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   NIX_LDFLAGS = "-lncurses";
  
- stdenv.mkDerivation rec {
-   name = "libssh2-1.8.0";
-@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
-       "--with-libz"
-       "--with-libz-prefix=${zlib.crossDrv}"
-     ];
--  } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
-+  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
-     # mingw needs import library of ws2_32 to build the shared library
-     preConfigure = ''
-       export LDFLAGS="-L${windows.mingw_w64}/lib $LDFLAGS"
+   crossAttrs = {
+-    makeFlags = "CROSS_COMPILE=${stdenv.cross.config}-";
++    makeFlags = "CROSS_COMPILE=${stdenv.cc.prefix}";
+   };
+ 
+   meta = with stdenv.lib; {
