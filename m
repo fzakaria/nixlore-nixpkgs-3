@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvm-packages: get rid of extra build depedencies for manpages
-Date: Mon, 26 Jun 2017 19:57:39 +0000
-Message-ID: <26818.c311164913@nixpkgs.nixlore.dev>
-In-Reply-To: <26818@nixpkgs.nixlore.dev>
-References: <26818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang: change default to R19
+Date: Mon, 26 Jun 2017 20:00:04 +0000
+Message-ID: <26804.merged.1498507204@nixpkgs.nixlore.dev>
+In-Reply-To: <26804@nixpkgs.nixlore.dev>
+References: <26804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26818#issuecomment-311164913
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26804
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @LnL7!
+Merged into master as 1389f28cd0e7d69f793e508a6adcbde01fe3c4b0.
