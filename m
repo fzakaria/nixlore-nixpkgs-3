@@ -1,61 +1,47 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/68] WIP: optipng: cc-wrapper can be relied on to export these env vars
-Date: Mon, 26 Jun 2017 23:20:48 +0000
-Message-ID: <26884.patch.895c361480d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/68] zlib: cc-wrapper can be relied on to export this env var
+Date: Mon, 26 Jun 2017 23:20:49 +0000
+Message-ID: <26884.patch.da668f66c79b@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/895c361480d489b620c96966ea653bb91db2628a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/da668f66c79bd031b7231e0bd1090ec2d48d87c4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/optipng/default.nix | 28 ++++++++++++-------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ pkgs/development/libraries/zlib/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/graphics/optipng/default.nix b/pkgs/tools/graphics/optipng/default.nix
-index 0f7f7e2da2a2..471e8ee8df47 100644
---- a/pkgs/tools/graphics/optipng/default.nix
-+++ b/pkgs/tools/graphics/optipng/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, libpng, static ? false }:
-+{ stdenv, fetchurl, libpng, static ? false
-+, buildPlatform, hostPlatform
-+}:
+diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+index e6468771cd40..40334f0b4624 100644
+--- a/pkgs/development/libraries/zlib/default.nix
++++ b/pkgs/development/libraries/zlib/default.nix
+@@ -60,7 +60,7 @@ stdenv.mkDerivation rec {
+   crossAttrs = {
+     dontStrip = static;
+     configurePlatforms = [];
+-  } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
++  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
+     installFlags = [
+       "BINARY_PATH=$(out)/bin"
+       "INCLUDE_PATH=$(dev)/include"
+@@ -68,14 +68,12 @@ stdenv.mkDerivation rec {
+     ];
+     makeFlags = [
+       "-f" "win32/Makefile.gcc"
+-      "PREFIX=${stdenv.cross.config}-"
++      "PREFIX=${stdenv.cc.prefix}"
+     ] ++ stdenv.lib.optional (!static) "SHARED_MODE=1";
  
- # This package comes with its own copy of zlib, libpng and pngxtern
+     # Non-typical naming confuses libtool which then refuses to use zlib's DLL
+     # in some cases, e.g. when compiling libpng.
+     postInstall = postInstall + "ln -s zlib1.dll $out/bin/libz.dll";
+-  } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "libSystem") {
+-    makeFlags = [ "RANLIB=${stdenv.cross.config}-ranlib" ];
+   };
  
-@@ -15,20 +17,16 @@ stdenv.mkDerivation rec {
-   buildInputs = [ libpng ];
- 
-   LDFLAGS = optional static "-static";
--  configureFlags = "--with-system-zlib --with-system-libpng";
--
--  crossAttrs = {
--    CC="${stdenv.cross.config}-gcc";
--    LD="${stdenv.cross.config}-gcc";
--    AR="${stdenv.cross.config}-ar";
--    RANLIB="${stdenv.cross.config}-ranlib";
--    configurePhase = ''
--      ./configure -prefix="$out" --with-system-zlib --with-system-libpng
--    '';
--    postInstall = optional (stdenv.cross.libc == "msvcrt") ''
--      mv "$out"/bin/optipng "$out"/bin/optipng.exe
--    '';
--  };
-+  configureFlags = [
-+    "--with-system-zlib"
-+    "--with-system-libpng"
-+  ] ++ stdenv.lib.optionals (hostPlatform != buildPlatform) [
-+    #"-prefix=$out"
-+  ];
-+
-+  postInstall = if hostPlatform != buildPlatform && hostPlatform.isWindows then ''
-+    mv "$out"/bin/optipng{,.exe}
-+  '' else null;
- 
-   meta = with stdenv.lib; {
-     homepage = http://optipng.sourceforge.net/;
+   passthru.version = version;
