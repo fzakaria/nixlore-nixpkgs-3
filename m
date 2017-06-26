@@ -1,123 +1,78 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/68] libvpx: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:20:42 +0000
-Message-ID: <26884.patch.5c99b2f34157@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/68] glew: Rely on cc-wrapper can to export these env vars
+Date: Mon, 26 Jun 2017 23:20:43 +0000
+Message-ID: <26884.patch.a40ceb2782a0@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/5c99b2f341572b025bf1c975e8604d55ecd9955d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/a40ceb2782a0f2554f854628a3bd5d8d941677d4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libvpx/default.nix | 30 +++++++++----------
- pkgs/development/libraries/libvpx/git.nix     | 30 +++++++++----------
- 2 files changed, 28 insertions(+), 32 deletions(-)
+ pkgs/development/libraries/glew/1.10.nix    | 14 ++++++--------
+ pkgs/development/libraries/glew/default.nix | 14 ++++++--------
+ 2 files changed, 12 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
-index 09fc3a2a9da9..4b50fe090e38 100644
---- a/pkgs/development/libraries/libvpx/default.nix
-+++ b/pkgs/development/libraries/libvpx/default.nix
-@@ -1,4 +1,5 @@
--{stdenv, fetchFromGitHub, perl, yasm
-+{ stdenv, fetchFromGitHub, perl, yasm
-+, hostPlatform
- , vp8DecoderSupport ? true # VP8 decoder
- , vp8EncoderSupport ? true # VP8 encoder
- , vp9DecoderSupport ? true # VP9 decoder
-@@ -144,10 +145,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/libraries/glew/1.10.nix b/pkgs/development/libraries/glew/1.10.nix
+index 9d5ded5be15e..8500a54f970c 100644
+--- a/pkgs/development/libraries/glew/1.10.nix
++++ b/pkgs/development/libraries/glew/1.10.nix
+@@ -1,5 +1,7 @@
+ { stdenv, fetchurl, mesa_glu, x11, libXmu, libXi
+-, AGL ? null }:
++, buildPlatform, hostPlatform
++, AGL ? null
++}:
  
-   postInstall = ''moveToOutput bin "$bin" '';
+ with stdenv.lib;
  
--  crossAttrs = let
--    isCygwin = stdenv.cross.libc == "msvcrt";
--    isDarwin = stdenv.cross.libc == "libSystem";
--  in {
-+  crossAttrs = {
-     configurePlatforms = [];
-     configureFlags = configureFlags ++ [
-       #"--extra-cflags="
-@@ -159,17 +157,17 @@ stdenv.mkDerivation rec {
-       # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
-       # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
-       # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
--      "--force-target=${stdenv.cross.config}${(
--              if isDarwin then (
--                if      stdenv.cross.osxMinVersion == "10.10" then "14"
--                else if stdenv.cross.osxMinVersion == "10.9"  then "13"
--                else if stdenv.cross.osxMinVersion == "10.8"  then "12"
--                else if stdenv.cross.osxMinVersion == "10.7"  then "11"
--                else if stdenv.cross.osxMinVersion == "10.6"  then "10"
--                else if stdenv.cross.osxMinVersion == "10.5"  then "9"
--                else "8")
--              else "")}-gcc"
--      (if isCygwin then "--enable-static-msvcrt" else "")
-+      "--force-target=${hostPlatform.config}${
-+              if hostPlatform.isDarwin then
-+                if      hostPlatform.osxMinVersion == "10.10" then "14"
-+                else if hostPlatform.osxMinVersion == "10.9"  then "13"
-+                else if hostPlatform.osxMinVersion == "10.8"  then "12"
-+                else if hostPlatform.osxMinVersion == "10.7"  then "11"
-+                else if hostPlatform.osxMinVersion == "10.6"  then "10"
-+                else if hostPlatform.osxMinVersion == "10.5"  then "9"
-+                else "8"
-+              else ""}-gcc"
-+      (if hostPlatform.isCygwin then "--enable-static-msvcrt" else "")
-     ];
-   };
+@@ -36,13 +38,9 @@ stdenv.mkDerivation rec {
+     cp -r README.txt LICENSE.txt doc $out/share/doc/glew
+   '';
  
-diff --git a/pkgs/development/libraries/libvpx/git.nix b/pkgs/development/libraries/libvpx/git.nix
-index ceda1c263893..824449a347af 100644
---- a/pkgs/development/libraries/libvpx/git.nix
-+++ b/pkgs/development/libraries/libvpx/git.nix
-@@ -1,4 +1,5 @@
--{stdenv, fetchgit, perl, yasm
-+{ stdenv, fetchgit, perl, yasm
-+, hostPlatform
- , vp8DecoderSupport ? true # VP8 decoder
- , vp8EncoderSupport ? true # VP8 encoder
- , vp9DecoderSupport ? true # VP9 decoder
-@@ -152,10 +153,7 @@ stdenv.mkDerivation rec {
+-  crossAttrs.makeFlags = [
+-    "CC=${stdenv.cross.config}-gcc"
+-    "LD=${stdenv.cross.config}-gcc"
+-    "AR=${stdenv.cross.config}-ar"
+-    "STRIP="
+-  ] ++ optional (stdenv.cross.libc == "msvcrt") "SYSTEM=mingw"
+-    ++ optional (stdenv.cross.libc == "libSystem") "SYSTEM=darwin";
++  makeFlags = if hostPlatform == buildPlatform then null else [
++    "SYSTEM=${if hostPlatform.isMinGW then "mingw" else hostPlatform.parsed.kernel}"
++  ];
  
-   postInstall = ''moveToOutput bin "$bin" '';
+   meta = with stdenv.lib; {
+     description = "An OpenGL extension loading library for C(++)";
+diff --git a/pkgs/development/libraries/glew/default.nix b/pkgs/development/libraries/glew/default.nix
+index 02c87cf709a7..f8df5d5baf0d 100644
+--- a/pkgs/development/libraries/glew/default.nix
++++ b/pkgs/development/libraries/glew/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, mesa_glu, xlibsWrapper, libXmu, libXi }:
++{ stdenv, fetchurl, mesa_glu, xlibsWrapper, libXmu, libXi
++, buildPlatform, hostPlatform
++}:
  
--  crossAttrs = let
--    isCygwin = stdenv.cross.libc == "msvcrt";
--    isDarwin = stdenv.cross.libc == "libSystem";
--  in {
-+  crossAttrs = {
-     configurePlatforms = [];
-     configureFlags = configureFlags ++ [
-       #"--extra-cflags="
-@@ -166,17 +164,17 @@ stdenv.mkDerivation rec {
-       # libvpx darwin targets include darwin version (ie. ARCH-darwinXX-gcc, XX being the darwin version)
-       # See all_platforms: https://github.com/webmproject/libvpx/blob/master/configure
-       # Darwin versions: 10.4=8, 10.5=9, 10.6=10, 10.7=11, 10.8=12, 10.9=13, 10.10=14
--      "--force-target=${stdenv.cross.config}${(
--              if isDarwin then (
--                if      stdenv.cross.osxMinVersion == "10.10" then "14"
--                else if stdenv.cross.osxMinVersion == "10.9"  then "13"
--                else if stdenv.cross.osxMinVersion == "10.8"  then "12"
--                else if stdenv.cross.osxMinVersion == "10.7"  then "11"
--                else if stdenv.cross.osxMinVersion == "10.6"  then "10"
--                else if stdenv.cross.osxMinVersion == "10.5"  then "9"
--                else "8")
--              else "")}-gcc"
--      (if isCygwin then "--enable-static-msvcrt" else "")
-+      "--force-target=${hostPlatform.config}${
-+              if hostPlatform.isDarwin then
-+                if      hostPlatform.osxMinVersion == "10.10" then "14"
-+                else if hostPlatform.osxMinVersion == "10.9"  then "13"
-+                else if hostPlatform.osxMinVersion == "10.8"  then "12"
-+                else if hostPlatform.osxMinVersion == "10.7"  then "11"
-+                else if hostPlatform.osxMinVersion == "10.6"  then "10"
-+                else if hostPlatform.osxMinVersion == "10.5"  then "9"
-+                else "8"
-+              else ""}-gcc"
-+      (if hostPlatform.isCygwin then "--enable-static-msvcrt" else "")
-     ];
-   };
+ with stdenv.lib;
  
+@@ -37,13 +39,9 @@ stdenv.mkDerivation rec {
+     rm $out/lib/*.a
+   '';
+ 
+-  crossAttrs.makeFlags = [
+-    "CC=${stdenv.cross.config}-gcc"
+-    "LD=${stdenv.cross.config}-gcc"
+-    "AR=${stdenv.cross.config}-ar"
+-    "STRIP="
+-  ] ++ optional (stdenv.cross.libc == "msvcrt") "SYSTEM=mingw"
+-    ++ optional (stdenv.cross.libc == "libSystem") "SYSTEM=darwin";
++  makeFlags = if hostPlatform == buildPlatform then null else [
++    "SYSTEM=${if hostPlatform.isMinGW then "mingw" else hostPlatform.parsed.kernel}"
++  ];
+ 
+   meta = with stdenv.lib; {
+     description = "An OpenGL extension loading library for C(++)";
