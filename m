@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Qt 5.7 / qt-installer-framework: Init at 2.0.3
-Date: Mon, 26 Jun 2017 17:50:44 +0000
-Message-ID: <23620.c311132621@nixpkgs.nixlore.dev>
-In-Reply-To: <23620@nixpkgs.nixlore.dev>
-References: <23620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cupsd: new option for specifying `printers.conf` declaratively.
+Date: Mon, 26 Jun 2017 21:34:12 +0000
+Message-ID: <23684.rc124128083@nixpkgs.nixlore.dev>
+In-Reply-To: <23684.patch.04e08388b260@nixpkgs.nixlore.dev>
+References: <23684@nixpkgs.nixlore.dev> <23684.patch.04e08388b260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23620#issuecomment-311132621
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23684#discussion_r124128083
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, `moveToOutput` supports wildcards.
+> diff --git a/nixos/modules/services/printing/cupsd.nix b/nixos/modules/services/printing/cupsd.nix
+> @@ -305,6 +321,16 @@ in
+>                  [ -L "$i" ] && rm "$i"
+
+Make that `rm -- "$i"`
