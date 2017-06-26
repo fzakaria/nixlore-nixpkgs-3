@@ -1,12 +1,12 @@
 From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Make hash-breaking cleanups avoided in #26007
-Date: Mon, 26 Jun 2017 21:56:34 +0000
-Message-ID: <26881.rc124132397@nixpkgs.nixlore.dev>
-In-Reply-To: <26881.patch.95c8277701fb@nixpkgs.nixlore.dev>
-References: <26881@nixpkgs.nixlore.dev> <26881.patch.95c8277701fb@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 21:56:58 +0000
+Message-ID: <26881.rc124132469@nixpkgs.nixlore.dev>
+In-Reply-To: <26881.rc124132397@nixpkgs.nixlore.dev>
+References: <26881@nixpkgs.nixlore.dev> <26881.rc124132397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26881#discussion_r124132397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26881#discussion_r124132469
 X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >      substituteInPlace configure \
 >        --replace '/usr/bin/libtool' 'ar' \
 
-An impurity like /usr/bin/ seems worth patching out regardless of the platform, right?
+Then again, you aren't really changing this logic here, so I guess it's not worth fixing here.
