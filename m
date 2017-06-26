@@ -1,27 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:25:56 +0000
-Message-ID: <26805.rc124069497@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc124067185@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc124067185@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 17:27:45 +0000
+Message-ID: <26805.rc124069924@nixpkgs.nixlore.dev>
+In-Reply-To: <26805.patch.469fd8983276@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev> <26805.patch.469fd8983276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124069497
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124069924
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -169,8 +169,8 @@ if [ -n "$NIX_DEBUG" ]; then
+> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
+> @@ -1,47 +1,67 @@
 > [...]
->  
-> -if [ -n "$NIX_CC_WRAPPER_EXEC_HOOK" ]; then
-> -    source "$NIX_CC_WRAPPER_EXEC_HOOK"
-> +if [ -n "$NIX_@infixSalt@_CC_WRAPPER_EXEC_HOOK" ]; then
-> +    source "$NIX_@infixSalt@_CC_WRAPPER_EXEC_HOOK"
->  fi
->  
->  PATH="$path_backup"
+> -        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -F$1/Library/Frameworks"
+> +        export NIX_@infixSalt@_CFLAGS_COMPILE="$NIX_@infixSalt@_CFLAGS_COMPILE -F$1/Library/Frameworks"
+>      fi
+>  }
+> 
+> -envHooks+=(addCVars)
+> -
+> +if [[ $offset >= -2 && $offset <= 0 ]]; then
 
-@0xABAB I'm not sure what `NIX_@infixSalt@_CC_WRAPPER_EXEC_HOOK` is, but I don't know if it needs to be a store path. It could contain spaces.
+I'd prefer to just use []-style tests and not Bashisms, especially considering that you use two styles now in one file. In fact, you use three, since you also use `test`.  Additionally, the `$1` needs to be quoted.
