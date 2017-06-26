@@ -1,17 +1,17 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS EBS AMI has a default root filesystem size that's uncomfortably small
-Date: Sun, 25 Jun 2017 09:18:24 +0000
-Message-ID: <22211.c310891877@nixpkgs.nixlore.dev>
-In-Reply-To: <22211@nixpkgs.nixlore.dev>
-References: <22211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Meta refactor
+Date: Mon, 26 Jun 2017 05:36:29 +0000
+Message-ID: <22277.c310967825@nixpkgs.nixlore.dev>
+In-Reply-To: <22277@nixpkgs.nixlore.dev>
+References: <22277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22211#issuecomment-310891877
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#issuecomment-310967825
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm currently experimenting with NixOS on AWS and just ran into this issue. I'm not using nixops and would like to increase the root partition. This seems to be possible by modifying the EBS Volume via the AWS console. However I have not yet figured out what I need in my `configuration.nix` so the root partition can make use of the additionally allocated space.
-Edit: I've found that `autoResize` should be enabled, but `nixos-rebuild switch` doesn't seem to care.
-Edit2: `autoResize` works fine for me since #26912
+@Ericson2314: I've been no good on nix* time in the past months an most of it was taken just by trying to fixup channels.  Still, I can't predict this well.
+
+You're interested in the laziness part? (d2e4af7c7e ATM)  I don't yet know how exactly is cross-compilation evaluated now, even :-)
