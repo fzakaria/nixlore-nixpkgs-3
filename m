@@ -1,45 +1,39 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/68] boost: Don't use stdenv ? cross
-Date: Mon, 26 Jun 2017 23:20:53 +0000
-Message-ID: <26884.patch.df8c390a5a93@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/68] fontconfig 2.10: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:20:54 +0000
+Message-ID: <26884.patch.0fa3d99f4ee1@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/df8c390a5a9398c51d8e9651b7f856f03eb6fdac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/0fa3d99f4ee17dc9a639b9535aaa2df8f242f453
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/fontconfig/2.10.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 14d0c251c96f..9a6c5d7b413a 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchurl, icu, expat, zlib, bzip2, python, fixDarwinDylibNames, libiconv
--, hostPlatform
-+, buildPlatform, hostPlatform
- , toolset ? if stdenv.cc.isClang then "clang" else null
- , enableRelease ? true
- , enableDebug ? false
-@@ -148,13 +148,13 @@ stdenv.mkDerivation {
-   enableParallelBuilding = true;
+diff --git a/pkgs/development/libraries/fontconfig/2.10.nix b/pkgs/development/libraries/fontconfig/2.10.nix
+index 302992fc8c8a..7eaba8f75ec4 100644
+--- a/pkgs/development/libraries/fontconfig/2.10.nix
++++ b/pkgs/development/libraries/fontconfig/2.10.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchurl, pkgconfig, freetype, expat }:
++{ stdenv, fetchurl, pkgconfig, freetype, expat
++, hostPlatform
++}:
  
-   buildInputs = [ expat zlib bzip2 libiconv ]
--    ++ stdenv.lib.optionals (! stdenv ? cross) [ python icu ]
-+    ++ stdenv.lib.optionals (hostPlatform == buildPlatform) [ python icu ]
-     ++ stdenv.lib.optional stdenv.isDarwin fixDarwinDylibNames;
+ stdenv.mkDerivation rec {
+   name = "fontconfig-2.10.2";
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
+   ];
  
-   configureScript = "./bootstrap.sh";
-   configureFlags = commonConfigureFlags
-     ++ [ "--with-python=${python.interpreter}" ]
--    ++ optional (! stdenv ? cross) "--with-icu=${icu.dev}"
-+    ++ optional (hostPlatform == buildPlatform) "--with-icu=${icu.dev}"
-     ++ optional (toolset != null) "--with-toolset=${toolset}";
+   # We should find a better way to access the arch reliably.
+-  crossArch = stdenv.cross.arch or null;
++  crossArch = hostPlatform.arch or null;
  
-   buildPhase = builder nativeB2Args;
+   preConfigure = ''
+     if test -n "$crossConfig"; then
