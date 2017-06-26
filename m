@@ -1,43 +1,39 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/68] libav: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:20:59 +0000
-Message-ID: <26884.patch.58196b607e18@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/68] libffi: Don't use stdenv ? cross
+Date: Mon, 26 Jun 2017 23:21:00 +0000
+Message-ID: <26884.patch.5a21bb6917ab@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/58196b607e18c3c99268d40a0fee60462dccbdaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/5a21bb6917abc75f294b49b7902bc9b5545aad82
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libav/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libffi/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libav/default.nix b/pkgs/development/libraries/libav/default.nix
-index 785e3599bf17..3d4fbab3e422 100644
---- a/pkgs/development/libraries/libav/default.nix
-+++ b/pkgs/development/libraries/libav/default.nix
-@@ -13,6 +13,7 @@
- , SDL # only for avplay in $bin, adds nontrivial closure to it
- , enableGPL ? true # ToDo: some additional default stuff may need GPL
- , enableUnfree ? faacSupport
-+, hostPlatform
- }:
+diff --git a/pkgs/development/libraries/libffi/default.nix b/pkgs/development/libraries/libffi/default.nix
+index b203f6346476..ca149bd3db35 100644
+--- a/pkgs/development/libraries/libffi/default.nix
++++ b/pkgs/development/libraries/libffi/default.nix
+@@ -1,4 +1,6 @@
+-{ fetchurl, stdenv, dejagnu, doCheck ? false }:
++{ fetchurl, stdenv, dejagnu, doCheck ? false
++, buildPlatform, hostPlatform
++}:
  
- assert faacSupport -> enableUnfree;
-@@ -107,10 +108,10 @@ let
-     crossAttrs = {
-       configurePlatforms = [];
-       configureFlags = configureFlags ++ [
--        "--cross-prefix=${stdenv.cross.config}-"
-+        "--cross-prefix=${stdenv.cc.prefix}"
-         "--enable-cross-compile"
-         "--target_os=linux"
--        "--arch=${stdenv.cross.arch}"
-+        "--arch=${hostPlatform.arch}"
-         ];
-     };
+ stdenv.mkDerivation rec {
+   name = "libffi-3.2.1";
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
  
+   inherit doCheck;
+ 
+-  dontStrip = stdenv ? cross; # Don't run the native `strip' when cross-compiling.
++  dontStrip = hostPlatform != buildPlatform; # Don't run the native `strip' when cross-compiling.
+ 
+   # Install headers and libs in the right places.
+   postFixup = ''
