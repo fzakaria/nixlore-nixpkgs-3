@@ -1,27 +1,27 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:50:36 +0000
-Message-ID: <26805.rc124075186@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc124067185@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc124067185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
+Date: Mon, 26 Jun 2017 17:53:27 +0000
+Message-ID: <26716.rc124075939@nixpkgs.nixlore.dev>
+In-Reply-To: <26716.patch.cc09faa6fb30@nixpkgs.nixlore.dev>
+References: <26716@nixpkgs.nixlore.dev> <26716.patch.cc09faa6fb30@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124075186
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#discussion_r124075939
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -169,8 +169,8 @@ if [ -n "$NIX_DEBUG" ]; then
+> diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
+> @@ -37,9 +37,23 @@ let
 > [...]
->  
-> -if [ -n "$NIX_CC_WRAPPER_EXEC_HOOK" ]; then
-> -    source "$NIX_CC_WRAPPER_EXEC_HOOK"
-> +if [ -n "$NIX_@infixSalt@_CC_WRAPPER_EXEC_HOOK" ]; then
-> +    source "$NIX_@infixSalt@_CC_WRAPPER_EXEC_HOOK"
->  fi
->  
->  PATH="$path_backup"
+> +        elixir = elixir-1_4;
+> +
+> +        elixir-1_5 = lib.callElixir ../interpreters/elixir/1.5.nix "18" {
+> +                       inherit rebar erlang;
+> +                       debugInfo = true;
+> +                     };
+> +
+> +        elixir-1_4 = lib.callElixir ../interpreters/elixir/1.4.nix "18" {
 
-I probably misguided you a couple of times by clicking the general area as to where the problem was. I meant.  `PATH="$path_backup"`
+I think it makes more sense to add the otp version as an optional argument for the elixir builder instead, then it could be overridden by the specific elixir expression if needed.
