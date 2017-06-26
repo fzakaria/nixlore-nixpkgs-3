@@ -1,15 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Precision strike
-Date: Mon, 12 Jun 2017 09:29:38 +0000
-Message-ID: <23560.c307737602@nixpkgs.nixlore.dev>
-In-Reply-To: <23560@nixpkgs.nixlore.dev>
-References: <23560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Qt 5.7 / qt-installer-framework: Init at 2.0.3
+Date: Mon, 26 Jun 2017 17:50:44 +0000
+Message-ID: <23620.c311132621@nixpkgs.nixlore.dev>
+In-Reply-To: <23620@nixpkgs.nixlore.dev>
+References: <23620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23560#issuecomment-307737602
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23620#issuecomment-311132621
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The only code that's almost copied verbatim is the option-getting part, and the code implementing the actual functionality is very different. I don't think it would be very beneficial to make the option-getting code common to the two.
+BTW, `moveToOutput` supports wildcards.
