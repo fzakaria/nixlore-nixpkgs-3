@@ -1,40 +1,32 @@
-From: "remche" <remche@remche.org>
+From: "WilliButz" <WilliButz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Yade: init at 2017.01a
-Date: Mon, 26 Jun 2017 10:19:42 +0000
-Message-ID: <26873.patch.488bc5ba36bc@nixpkgs.nixlore.dev>
-In-Reply-To: <26873@nixpkgs.nixlore.dev>
-References: <26873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freeradius: 3.0.12 -> 3.0.14
+Date: Mon, 26 Jun 2017 10:29:45 +0000
+Message-ID: <26874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873/commits/488bc5ba36bc637126e6b93d9d441b3880aaa8c3
-X-GitHub-Login: remche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26874
+X-GitHub-Login: WilliButz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/physics/yade/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Things done
 
-diff --git a/pkgs/applications/science/physics/yade/default.nix b/pkgs/applications/science/physics/yade/default.nix
-index 12c5d9cc9abe..509ca20538d5 100644
---- a/pkgs/applications/science/physics/yade/default.nix
-+++ b/pkgs/applications/science/physics/yade/default.nix
-@@ -2,7 +2,7 @@
- boost, cgal, loki, pythonFull, eigen3_3, bzip2, zlib, openblas, vtk, gmp, gts, metis,
- mpfr, suitesparse, glib, pcre } :
- 
--let 
-+let
- 
-     pythonPackages = python27Packages;
- 
-@@ -52,7 +52,7 @@ in
-       python2Packages.wrapPython
-     ];
- 
--    buildInputs = [ 
-+    buildInputs = [
-       boost
-       cgal
-       loki
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26874
+base-commit: ff04c361cf2b4f112706c53ffdd8faab1b4adbf8
