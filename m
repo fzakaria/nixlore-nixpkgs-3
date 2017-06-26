@@ -1,31 +1,39 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/68] newt: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:21:07 +0000
-Message-ID: <26884.patch.8b726dc11654@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/68] nlohmann_json: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:21:08 +0000
+Message-ID: <26884.patch.51856df2a1b4@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/8b726dc11654901224b3142348b8a55460fae550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/51856df2a1b465eb93d5966f2013f64a916d5a65
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/newt/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/nlohmann_json/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/newt/default.nix b/pkgs/development/libraries/newt/default.nix
-index 8a4b793cad79..9002d06693e5 100644
---- a/pkgs/development/libraries/newt/default.nix
-+++ b/pkgs/development/libraries/newt/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   NIX_LDFLAGS = "-lncurses";
+diff --git a/pkgs/development/libraries/nlohmann_json/default.nix b/pkgs/development/libraries/nlohmann_json/default.nix
+index a5a808c1f615..9fb614cd071a 100644
+--- a/pkgs/development/libraries/nlohmann_json/default.nix
++++ b/pkgs/development/libraries/nlohmann_json/default.nix
+@@ -1,4 +1,6 @@
+-{ stdenv, fetchFromGitHub, cmake }:
++{ stdenv, fetchFromGitHub, cmake
++, hostPlatform
++}:
  
+ stdenv.mkDerivation rec {
+   name = "nlohmann_json-${version}";
+@@ -21,7 +23,7 @@ stdenv.mkDerivation rec {
    crossAttrs = {
--    makeFlags = "CROSS_COMPILE=${stdenv.cross.config}-";
-+    makeFlags = "CROSS_COMPILE=${stdenv.cc.prefix}";
+     cmakeFlags = "-DBuildTests=OFF";
+     doCheck = false;
+-  } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
++  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
+     cmakeFlags = "-DBuildTests=OFF -DCMAKE_SYSTEM_NAME=Windows";
    };
  
-   meta = with stdenv.lib; {
