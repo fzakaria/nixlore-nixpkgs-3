@@ -1,55 +1,39 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/68] SDL: Don't use stdenv ? cross
-Date: Mon, 26 Jun 2017 23:20:51 +0000
-Message-ID: <26884.patch.784ffeaabda2@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/68] boehm-gc: Don't use stdenv ? cross
+Date: Mon, 26 Jun 2017 23:20:52 +0000
+Message-ID: <26884.patch.67ae0f03700d@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/784ffeaabda2d1b77d5d7c4d33e4d78297c16877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/67ae0f03700d1ad9a9a9f2f0812141ca8a7825f8
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simplify and finess logic a bit in a way that doesn't affect the
-default native build, too.
 ---
- pkgs/development/libraries/SDL/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/boehm-gc/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
-index eb470519b4ec..e71ad14b11fd 100644
---- a/pkgs/development/libraries/SDL/default.nix
-+++ b/pkgs/development/libraries/SDL/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, fetchurl, fetchpatch, pkgconfig, audiofile, libcap
- , openglSupport ? false, mesa_noglu, mesa_glu
- , alsaSupport ? true, alsaLib
--, x11Support ? true, libXext, libICE, libXrandr
-+, x11Support ? hostPlatform == buildPlatform, libXext, libICE, libXrandr
- , pulseaudioSupport ? true, libpulseaudio
- , OpenGL, CoreAudio, CoreServices, AudioUnit, Kernel, Cocoa
--, hostPlatform
-+, hostPlatform, buildPlatform
- }:
+diff --git a/pkgs/development/libraries/boehm-gc/default.nix b/pkgs/development/libraries/boehm-gc/default.nix
+index 96e41790aac8..d32ec6cbf58b 100644
+--- a/pkgs/development/libraries/boehm-gc/default.nix
++++ b/pkgs/development/libraries/boehm-gc/default.nix
+@@ -1,4 +1,6 @@
+-{ lib, stdenv, fetchurl, pkgconfig, libatomic_ops, enableLargeConfig ? false }:
++{ lib, stdenv, fetchurl, pkgconfig, libatomic_ops, enableLargeConfig ? false
++, buildPlatform, hostPlatform
++}:
  
- # OSS is no longer supported, for it's much crappier than ALSA and
- # PulseAudio.
--assert (stdenv.isLinux && !(stdenv ? cross)) -> alsaSupport || pulseaudioSupport;
-+assert hostPlatform.isLinux -> alsaSupport || pulseaudioSupport;
+ stdenv.mkDerivation rec {
+   name = "boehm-gc-7.6.0";
+@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
+   doCheck = true;
  
- let
-   inherit (stdenv.lib) optional optionals;
-@@ -53,9 +53,8 @@ stdenv.mkDerivation rec {
-     "--enable-rpath"
-     "--disable-pulseaudio-shared"
-     "--disable-osmesa-shared"
--  ] ++ optionals (stdenv ? cross) ([
--    "--without-x"
--  ] ++ optional alsaSupport "--with-alsa-prefix=${alsaLib.out}/lib");
-+  ] ++ optional (!x11Support) "--without-x"
-+    ++ optional (alsaSupport && hostPlatform != buildPlatform) "--with-alsa-prefix=${alsaLib.out}/lib";
+   # Don't run the native `strip' when cross-compiling.
+-  dontStrip = stdenv ? cross;
++  dontStrip = hostPlatform != buildPlatform;
  
-   patches = [
-     # Fix window resizing issues, e.g. for xmonad
+   postInstall =
+     ''
