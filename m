@@ -1,27 +1,27 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:44:06 +0000
-Message-ID: <26805.rc124073619@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc124067713@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc124067713@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 17:45:25 +0000
+Message-ID: <26805.rc124073948@nixpkgs.nixlore.dev>
+In-Reply-To: <26805.rc124066923@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev> <26805.rc124066923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124073619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124073948
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -50,75 +50,22 @@ let
+> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
+> @@ -111,37 +111,37 @@ fi
 > [...]
-> +  dynamicLinkerPat =
-> +    /**/ if !nativeLibc then null
-> +    else if targetPlatform.system == "i686-linux"     then "${libc_lib}/lib/ld-linux.so.2"
-> +    else if targetPlatform.system == "x86_64-linux"   then "${libc_lib}/lib/ld-linux-x86-64.so.2"
-> +    # ARM with a wildcard, which can be "" or "-armhf".
-> +    else if targetPlatform.isArm32                    then "${libc_lib}/lib/ld-linux*.so.3"
-> +    else if targetPlatform.system == "aarch64-linux"  then "${libc_lib}/lib/ld-linux-aarch64.so.1"
-> +    else if targetPlatform.system == "powerpc-linux"  then "${libc_lib}/lib/ld.so.1"
+> +        NIX_@infixSalt@_CFLAGS_COMPILE="$NIX_@infixSalt@_CFLAGS_COMPILE ${NIX_@infixSalt@_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}"
+>      fi
+> -    NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK $NIX_CXXSTDLIB_LINK"
+> +    NIX_@infixSalt@_CFLAGS_LINK="$NIX_@infixSalt@_CFLAGS_LINK $NIX_@infixSalt@_CXXSTDLIB_LINK"
+>  fi
+>  
+>  LD=@ldPath@/ld
+>  source @out@/nix-support/add-hardening.sh
 
-The literal /lib/ld.so.1 occurs multiple times.
+I was talking about @out@/nix-support.
