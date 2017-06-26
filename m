@@ -1,15 +1,24 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make hash-breaking cleanups avoided in #26007
-Date: Mon, 26 Jun 2017 20:27:19 +0000
-Message-ID: <26881.c311172190@nixpkgs.nixlore.dev>
-In-Reply-To: <26881@nixpkgs.nixlore.dev>
-References: <26881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Mon, 26 Jun 2017 20:31:04 +0000
+Message-ID: <26805.rc124112596@nixpkgs.nixlore.dev>
+In-Reply-To: <26805.rc124078174@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev> <26805.rc124078174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26881#issuecomment-311172190
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124112596
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What kind of prefix is `prefix`? Maybe the attribute name could describe it better.
+> diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+> @@ -1,6 +1,6 @@
+>  { stdenv
+>  , fetchurl, alsaLib
+> -, buildPlatform, hostPlatform
+> +, hostPlatform
+
+@Ericson2314 ```The "target platform" is black sheep. The other two intrinsically apply to all compiled software—or any build process with a notion of "build-time" followed by "run-time". The target platform only applies to programming tools, and even then only is a good for for some of them.``` Please remove the extra "for" here and make it "a black sheep" or simply say "is the exception", since you are now assuming that your audience is aware of the finer details of the English language without benefit.
+
+Otherwise, I am happy to see documentation being written.
