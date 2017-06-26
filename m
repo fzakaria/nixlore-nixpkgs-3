@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell: overrideScope loses previously applied overrides
-Date: Mon, 26 Jun 2017 06:09:25 +0000
-Message-ID: <26852.c310971396@nixpkgs.nixlore.dev>
-In-Reply-To: <26852@nixpkgs.nixlore.dev>
-References: <26852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch: 5.4.0 -> 5.4.2
+Date: Mon, 26 Jun 2017 06:47:29 +0000
+Message-ID: <26767.merged.1498459649@nixpkgs.nixlore.dev>
+In-Reply-To: <26767@nixpkgs.nixlore.dev>
+References: <26767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26852#issuecomment-310971396
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26767
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assigning myself, just out of interest (i.e. I can't work on this at the moment).
+Merged into master as 35e5719fe9ed67b1502b79616c51fd4211e51599.
