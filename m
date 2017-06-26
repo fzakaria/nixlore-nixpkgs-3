@@ -1,30 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make hash-breaking cleanups avoided in #26007
-Date: Mon, 26 Jun 2017 22:02:06 +0000
-Message-ID: <26881.rc124133418@nixpkgs.nixlore.dev>
-In-Reply-To: <26881.rc124132397@nixpkgs.nixlore.dev>
-References: <26881@nixpkgs.nixlore.dev> <26881.rc124132397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vivaldi: add support for proprietary codecs
+Date: Mon, 26 Jun 2017 22:57:06 +0000
+Message-ID: <26842.rc124142329@nixpkgs.nixlore.dev>
+In-Reply-To: <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
+References: <26842@nixpkgs.nixlore.dev> <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26881#discussion_r124133418
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842#discussion_r124142329
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
-> @@ -17,7 +16,7 @@ stdenv.mkDerivation rec {
->      sha256 = "c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1";
->    };
->  
-> -  postPatch = stdenv.lib.optionalString stdenv.isDarwin ''
-> +  postPatch = stdenv.lib.optionalString hostPlatform.isDarwin ''
->      substituteInPlace configure \
->        --replace '/usr/bin/libtool' 'ar' \
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, dbus_glib, gtk2, gtk3, libexif, libpulseaudio, libXScrnSaver, ninja, nss
+> +, pciutils, pkgconfig, python2, xdg_utils
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "${product}-${version}";
+> +  product = "vivaldi-ffmpeg-codecs";
+> +  version = "59.0.3071.104";
 
-@copumpkin you're looking at the person that just ran `s/stdenv\.is/hostPlatform.is/g' :D.
+It's not possible for the packages to go out of sync now, the vivaldi build will fail if vivaldi-ffmpeg-codecs isn't built from the same Chromium version.
 
-In seriousness, looks like `libtool` is being replaced with `ar`, which is kind of sketchy? I'd guess:
- - `libtool` should continue to be used where possible, though certainly not impurely
- - `ar` should be replaced with `$AR`
- - Is this impurity still there upstream? The Linux build doesn't fail with sandboxing at least, and I doubt the e.g. homebrew people want that hard-coded.
+A single project for both would probably mean rebuilding ffmpeg even when Vivaldi didn't update its Chromium version. As the Chromium source is pretty large (~3.5 GB) and compiles rather slowly, I'd like to avoid that.
