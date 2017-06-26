@@ -1,27 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:23:50 +0000
-Message-ID: <26805.rc124069014@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc124066923@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc124066923@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 17:25:52 +0000
+Message-ID: <26805.rc124069461@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124069014
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124069461
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -111,37 +111,37 @@ fi
-> [...]
-> +        NIX_@infixSalt@_CFLAGS_COMPILE="$NIX_@infixSalt@_CFLAGS_COMPILE ${NIX_@infixSalt@_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}"
->      fi
-> -    NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK $NIX_CXXSTDLIB_LINK"
-> +    NIX_@infixSalt@_CFLAGS_LINK="$NIX_@infixSalt@_CFLAGS_LINK $NIX_@infixSalt@_CXXSTDLIB_LINK"
->  fi
+> diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
+> @@ -155,7 +155,7 @@ fi
 >  
->  LD=@ldPath@/ld
->  source @out@/nix-support/add-hardening.sh
+>  # Only add --build-id if this is a final link. FIXME: should build gcc
+>  # with --enable-linker-build-id instead?
+> -if [ "$NIX_SET_BUILD_ID" = 1 ]; then
+> +if [ "$NIX_@infixSalt@_SET_BUILD_ID" = 1 ]; then
+>      for p in "${params[@]}"; do
+>          if [ "$p" = "-r" -o "$p" = "--relocatable" -o "$p" = "-i" ]; then
 
-To be clear, `infixSalt` is just the target platform with dashes replaced with underscores. There is no store path involved.
+Get rid of the repeated useless quoting. `[ "$p" = --relocatable ] ` also works (do not change the condition)
