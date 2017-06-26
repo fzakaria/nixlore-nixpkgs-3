@@ -1,12 +1,12 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 20:31:04 +0000
-Message-ID: <26805.rc124112596@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 20:36:22 +0000
+Message-ID: <26805.rc124113860@nixpkgs.nixlore.dev>
 In-Reply-To: <26805.rc124078174@nixpkgs.nixlore.dev>
 References: <26805@nixpkgs.nixlore.dev> <26805.rc124078174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124112596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124113860
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 > -, buildPlatform, hostPlatform
 > +, hostPlatform
 
-@Ericson2314 ```The "target platform" is black sheep. The other two intrinsically apply to all compiled software—or any build process with a notion of "build-time" followed by "run-time". The target platform only applies to programming tools, and even then only is a good for for some of them.``` Please remove the extra "for" here and make it "a black sheep" or simply say "is the exception", since you are now assuming that your audience is aware of the finer details of the English language without benefit.
-
-Otherwise, I am happy to see documentation being written.
+@Ericson2314 ```Tools like LLVM that don't need up-front target platforms can safely ignore it like normal packages, and it will do no harm.```. It can safely ignore it and it won't do harm? That's overly safe! Please, remove the ", and it will do no harm" part.
