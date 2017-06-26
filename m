@@ -1,15 +1,30 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "akatrevorjay" <akatrevorjay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] haskell infra: Fix cross compilation to work with new system
-Date: Mon, 26 Jun 2017 16:11:31 +0000
-Message-ID: <26799.c311106513@nixpkgs.nixlore.dev>
-In-Reply-To: <26799@nixpkgs.nixlore.dev>
-References: <26799@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iptstate: init at 2.2.6
+Date: Mon, 26 Jun 2017 16:36:05 +0000
+Message-ID: <26878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26799#issuecomment-311106513
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26878
+X-GitHub-Login: akatrevorjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy sorry for the delay in responding. If we really want to clean things up to send to staging, it might make sense to do on top of https://github.com/NixOS/nixpkgs/pull/26805 then. That will allow deduplicating the dependencies too.
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [M] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26878
+base-commit: a9ba1e101e0eb59dc0292790604b4e90c347eafa
