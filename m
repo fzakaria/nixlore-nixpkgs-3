@@ -1,15 +1,36 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8_3_16_14: fix OS X build by passing deployment version
-Date: Mon, 26 Jun 2017 09:20:41 +0000
-Message-ID: <26772.c311007203@nixpkgs.nixlore.dev>
-In-Reply-To: <26772@nixpkgs.nixlore.dev>
-References: <26772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dfhack: 0.43.05-alpha4 -> 0.43.05-r1
+Date: Mon, 26 Jun 2017 09:22:04 +0000
+Message-ID: <26871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26772#issuecomment-311007203
-X-GitHub-Login: robx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26871
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 Could we consider merging the initial commit as a way to fix the xcode build at least? Changing the build to handle GNU libtool and whatnot may be a worthy goal, but it's certainly out of my reach right now, and the initial commit seems to be a clear improvement of the current state.
+###### Motivation for this change
+
+Updating dfhack
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26871
+base-commit: ff04c361cf2b4f112706c53ffdd8faab1b4adbf8
