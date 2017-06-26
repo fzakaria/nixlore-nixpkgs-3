@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The LLVM man pages change is miserable
-Date: Mon, 26 Jun 2017 19:41:17 +0000
-Message-ID: <26756.closed.1498506077@nixpkgs.nixlore.dev>
-In-Reply-To: <26756@nixpkgs.nixlore.dev>
-References: <26756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvm-packages: get rid of extra build depedencies for manpages
+Date: Mon, 26 Jun 2017 19:57:39 +0000
+Message-ID: <26818.c311164913@nixpkgs.nixlore.dev>
+In-Reply-To: <26818@nixpkgs.nixlore.dev>
+References: <26818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26756
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26818#issuecomment-311164913
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks @LnL7!
