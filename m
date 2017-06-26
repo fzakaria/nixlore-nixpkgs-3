@@ -1,41 +1,50 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/68] fontconfig default: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:20:55 +0000
-Message-ID: <26884.patch.9b2d1cbc7042@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/68] freetype default: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:20:56 +0000
+Message-ID: <26884.patch.cebe4ee5c99d@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/9b2d1cbc7042056dd475f4c5aa41b04c992b9495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/cebe4ee5c99d50eaff7d0ffb280a17ff8d471c81
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/fontconfig/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/freetype/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/libraries/fontconfig/default.nix b/pkgs/development/libraries/fontconfig/default.nix
-index 14983b744df9..f176aa0878c8 100644
---- a/pkgs/development/libraries/fontconfig/default.nix
-+++ b/pkgs/development/libraries/fontconfig/default.nix
-@@ -1,5 +1,7 @@
--{ stdenv, fetchurl, fetchpatch, pkgconfig, freetype, expat, libxslt, dejavu_fonts
--, substituteAll }:
-+{ stdenv, substituteAll, fetchurl, fetchpatch
-+, pkgconfig, freetype, expat, libxslt, dejavu_fonts
+diff --git a/pkgs/development/libraries/freetype/default.nix b/pkgs/development/libraries/freetype/default.nix
+index 9b2c6fe11e15..8f16f85cabf7 100644
+--- a/pkgs/development/libraries/freetype/default.nix
++++ b/pkgs/development/libraries/freetype/default.nix
+@@ -1,12 +1,12 @@
+-{
+-  stdenv, lib, fetchurl, copyPathsToStore,
+-  pkgconfig, which,
+-  zlib, bzip2, libpng, gnumake, glib,
++{ stdenv, lib, fetchurl, copyPathsToStore
 +, hostPlatform
-+}:
++, pkgconfig, which
++, zlib, bzip2, libpng, gnumake, glib
  
- /** Font configuration scheme
-  - ./config-compat.patch makes fontconfig try the following root configs, in order:
-@@ -53,7 +55,7 @@ stdenv.mkDerivation rec {
-   ];
+-  # FreeType supports LCD filtering (colloquially referred to as sub-pixel rendering).
++, # FreeType supports LCD filtering (colloquially referred to as sub-pixel rendering).
+   # LCD filtering is also known as ClearType and covered by several Microsoft patents.
+   # This option allows it to be disabled. See http://www.freetype.org/patents.html.
+-  useEncumberedCode ? true,
++  useEncumberedCode ? true
+ }:
  
-   # We should find a better way to access the arch reliably.
--  crossArch = stdenv.cross.arch or null;
-+  crossArch = hostPlatform.arch or null;
+ let
+@@ -67,7 +67,7 @@ in stdenv.mkDerivation {
  
-   preConfigure = ''
-     if test -n "$crossConfig"; then
+   postInstall = glib.flattenInclude;
+ 
+-  crossAttrs = stdenv.lib.optionalAttrs (stdenv.cross.libc or null != "msvcrt") {
++  crossAttrs = stdenv.lib.optionalAttrs (hostPlatform.libc or null != "msvcrt") {
+     # Somehow it calls the unwrapped gcc, "i686-pc-linux-gnu-gcc", instead
+     # of gcc. I think it's due to the unwrapped gcc being in the PATH. I don't
+     # know why it's on the PATH.
