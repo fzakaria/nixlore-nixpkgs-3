@@ -1,19 +1,17 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python-gflags: 2.0 -> 3.1.1
-Date: Mon, 26 Jun 2017 08:25:18 +0000
-Message-ID: <26858.c310994953@nixpkgs.nixlore.dev>
-In-Reply-To: <26858@nixpkgs.nixlore.dev>
-References: <26858@nixpkgs.nixlore.dev>
+Subject: Re: Why isn't Intellij community edition build from source?
+Date: Mon, 26 Jun 2017 08:32:09 +0000
+Message-ID: <26866.c310996427@nixpkgs.nixlore.dev>
+In-Reply-To: <26866@nixpkgs.nixlore.dev>
+References: <26866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26858#issuecomment-310994953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26866#issuecomment-310996427
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have quite a few applications require gflags.
-It might make sense to keep both major releases 2.x and 3.x, because of breaking changes:
-https://github.com/google/python-gflags/blob/master/ChangeLog#L66
+Probably because nobody made the effort to build it from source. Archlinux seems to have taken the same route: https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/intellij-idea-community-edition
 
-This means I have not tested, if our packages also support the new version.
+It look like it requires intellij to build intellij, which would make bootstrapping challenging.
