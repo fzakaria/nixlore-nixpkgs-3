@@ -1,15 +1,15 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: "FlorentBecker" <FlorentBecker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen_4_8: init at 4.8.1
-Date: Mon, 26 Jun 2017 07:45:56 +0000
-Message-ID: <26492.c310986760@nixpkgs.nixlore.dev>
-In-Reply-To: <26492@nixpkgs.nixlore.dev>
-References: <26492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Do not verify SSL peer when fetching sources
+Date: Mon, 26 Jun 2017 08:53:30 +0000
+Message-ID: <26273.c311000979@nixpkgs.nixlore.dev>
+In-Reply-To: <26273@nixpkgs.nixlore.dev>
+References: <26273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26492#issuecomment-310986760
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26273#issuecomment-311000979
+X-GitHub-Login: FlorentBecker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to add security patches against this version of xen. Should I amend this PR, or create a new one?
+Should we just close this?
