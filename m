@@ -1,39 +1,38 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/68] libjpeg-turbo: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:21:02 +0000
-Message-ID: <26884.patch.737e344e503d@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/68] libmsgpack generic: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:21:03 +0000
+Message-ID: <26884.patch.a9c90df12ef0@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/737e344e503df91aef707649e82b1294e709f960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/a9c90df12ef0d462e42363e9613d7517ae333e53
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libjpeg-turbo/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libmsgpack/generic.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index a59a1702e173..cd8484170bdb 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -1,4 +1,6 @@
--{ stdenv, fetchurl, nasm }:
-+{ stdenv, fetchurl, nasm
+diff --git a/pkgs/development/libraries/libmsgpack/generic.nix b/pkgs/development/libraries/libmsgpack/generic.nix
+index 2da703da4cfd..c6870f77f1f3 100644
+--- a/pkgs/development/libraries/libmsgpack/generic.nix
++++ b/pkgs/development/libraries/libmsgpack/generic.nix
+@@ -1,5 +1,6 @@
+ { stdenv, cmake
+ , version, src, patches ? [ ]
 +, hostPlatform
-+}:
+ , ...
+ }:
  
- stdenv.mkDerivation rec {
-   name = "libjpeg-turbo-${version}";
-@@ -10,7 +12,7 @@ stdenv.mkDerivation rec {
-   }; # github releases still need autotools, surprisingly
+@@ -11,7 +12,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
  
-   patches =
--    stdenv.lib.optional (stdenv.cross.libc or null == "msvcrt")
-+    stdenv.lib.optional (hostPlatform.libc or null == "msvcrt")
-       ./mingw-boolean.patch;
+   crossAttrs = {
+-  } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
++  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
+     cmakeFlags = "-DMSGPACK_BUILD_EXAMPLES=OFF -DCMAKE_SYSTEM_NAME=Windows";
+   };
  
-   outputs = [ "bin" "dev" "out" "doc" ];
