@@ -1,49 +1,38 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/68] propcps: Rely on cc-wrapper to export this env var
-Date: Mon, 26 Jun 2017 23:21:23 +0000
-Message-ID: <26884.patch.b8ed3c65bb23@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/68] shadow: Don't use stdenv ? cross
+Date: Mon, 26 Jun 2017 23:21:24 +0000
+Message-ID: <26884.patch.a291194d2f38@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/b8ed3c65bb23aeb845b45bafd44d920219d891a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/a291194d2f38a7cf300d29ddd4a928409769a508
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/procps-ng/default.nix | 4 ----
- pkgs/os-specific/linux/procps/watch.nix      | 4 ----
- 2 files changed, 8 deletions(-)
+ pkgs/os-specific/linux/shadow/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/procps-ng/default.nix b/pkgs/os-specific/linux/procps-ng/default.nix
-index c52dfbe461ae..bccae52c3675 100644
---- a/pkgs/os-specific/linux/procps-ng/default.nix
-+++ b/pkgs/os-specific/linux/procps-ng/default.nix
-@@ -15,10 +15,6 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
+index 6d83c98a422e..0c0edde05e22 100644
+--- a/pkgs/os-specific/linux/shadow/default.nix
++++ b/pkgs/os-specific/linux/shadow/default.nix
+@@ -1,11 +1,13 @@
+ { stdenv, fetchpatch, fetchFromGitHub, autoreconfHook, libxslt, libxml2
+ , docbook_xml_dtd_412, docbook_xsl, gnome_doc_utils, flex, bison
+-, pam ? null, glibcCross ? null }:
++, pam ? null, glibcCross ? null
++, buildPlatform, hostPlatform
++}:
  
-   enableParallelBuilding = true;
+ let
  
--  crossAttrs = {
--    CC = stdenv.cross.config + "-gcc";
--  };
--
-   # Too red
-   configureFlags = [ "--disable-modern-top" ];
+   glibc =
+-    if stdenv ? cross
++    if hostPlatform != buildPlatform
+     then glibcCross
+     else assert stdenv ? glibc; stdenv.glibc;
  
-diff --git a/pkgs/os-specific/linux/procps/watch.nix b/pkgs/os-specific/linux/procps/watch.nix
-index 2547e26def4b..5fdd1287a647 100644
---- a/pkgs/os-specific/linux/procps/watch.nix
-+++ b/pkgs/os-specific/linux/procps/watch.nix
-@@ -15,10 +15,6 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
--  crossAttrs = {
--    CC = stdenv.cross.config + "-gcc";
--  };
--
-   installPhase = "mkdir $out; mkdir -p $out/bin; cp -p watch $out/bin";
- 
-   meta = {
