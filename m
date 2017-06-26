@@ -1,31 +1,44 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/68] fossil: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:20:33 +0000
-Message-ID: <26884.patch.ffa535a0cc32@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/68] omxplayer: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:20:34 +0000
+Message-ID: <26884.patch.9c163cebdd59@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/ffa535a0cc321a502d49240c859f2a761f0455d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/9c163cebdd5924b223745ec59928f456cd4587fc
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/fossil/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/omxplayer/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index 14a492f6cc2b..69c763acd836 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/video/omxplayer/default.nix b/pkgs/applications/video/omxplayer/default.nix
+index 01a85f3d9528..29345f7548d5 100644
+--- a/pkgs/applications/video/omxplayer/default.nix
++++ b/pkgs/applications/video/omxplayer/default.nix
+@@ -1,4 +1,7 @@
+-{ stdenv, fetchurl, raspberrypifw, pcre, boost, freetype, zlib }:
++{ stdenv, fetchurl
++, raspberrypifw, pcre, boost, freetype, zlib
++, hostPlatform
++}:
  
-   crossAttrs = {
-     doCheck = false;
--    makeFlagsArray = [ "TCC=${stdenv.cross.config}-gcc" ];
-+    makeFlags = [ "TCC=$CC" ];
-   };
+ let
+   ffmpeg = stdenv.mkDerivation rec {
+@@ -46,10 +49,10 @@ let
+     crossAttrs = {
+       configurePlatforms = [];
+       configureFlags = configureFlags ++ [
+-        "--cross-prefix=${stdenv.cross.config}-"
++        "--cross-prefix=${stdenv.cc.prefix}"
+         "--enable-cross-compile"
+         "--target_os=linux"
+-        "--arch=${stdenv.cross.arch}"
++        "--arch=${hostPlatform.arch}"
+         ];
+     };
  
-   meta = {
