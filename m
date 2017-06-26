@@ -1,27 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] Make cross compilation elegant
-Date: Mon, 26 Jun 2017 17:16:53 +0000
-Message-ID: <26805.rc124067449@nixpkgs.nixlore.dev>
-In-Reply-To: <26805.rc124066923@nixpkgs.nixlore.dev>
-References: <26805@nixpkgs.nixlore.dev> <26805.rc124066923@nixpkgs.nixlore.dev>
+Date: Mon, 26 Jun 2017 17:18:07 +0000
+Message-ID: <26805.rc124067713@nixpkgs.nixlore.dev>
+In-Reply-To: <26805.patch.3a50395ef226@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev> <26805.patch.3a50395ef226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124067449
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#discussion_r124067713
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/cc-wrapper.sh b/pkgs/build-support/cc-wrapper/cc-wrapper.sh
-> @@ -111,37 +111,37 @@ fi
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -50,75 +50,22 @@ let
 > [...]
-> +        NIX_@infixSalt@_CFLAGS_COMPILE="$NIX_@infixSalt@_CFLAGS_COMPILE ${NIX_@infixSalt@_CXXSTDLIB_COMPILE-@default_cxx_stdlib_compile@}"
->      fi
-> -    NIX_CFLAGS_LINK="$NIX_CFLAGS_LINK $NIX_CXXSTDLIB_LINK"
-> +    NIX_@infixSalt@_CFLAGS_LINK="$NIX_@infixSalt@_CFLAGS_LINK $NIX_@infixSalt@_CXXSTDLIB_LINK"
->  fi
->  
->  LD=@ldPath@/ld
->  source @out@/nix-support/add-hardening.sh
+> +  dynamicLinkerPat =
+> +    /**/ if !nativeLibc then null
+> +    else if targetPlatform.system == "i686-linux"     then "${libc_lib}/lib/ld-linux.so.2"
+> +    else if targetPlatform.system == "x86_64-linux"   then "${libc_lib}/lib/ld-linux-x86-64.so.2"
+> +    # ARM with a wildcard, which can be "" or "-armhf".
+> +    else if targetPlatform.isArm32                    then "${libc_lib}/lib/ld-linux*.so.3"
+> +    else if targetPlatform.system == "aarch64-linux"  then "${libc_lib}/lib/ld-linux-aarch64.so.1"
+> +    else if targetPlatform.system == "powerpc-linux"  then "${libc_lib}/lib/ld.so.1"
 
-@0xABAB good to know, but this `infixSalt` is something the derivation itself controls, so it's guaranteed to not break the identifier. Shouldn't that make it OK then?
+Please introduce a variable binding for repeated occurrences of the same constant.
