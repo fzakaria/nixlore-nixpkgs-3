@@ -1,69 +1,111 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/68] boost: Don't use stdenv.cross, and utilize new platform metadata
-Date: Mon, 26 Jun 2017 23:20:40 +0000
-Message-ID: <26884.patch.fcef0add76de@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/68] ffmpeg: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:20:41 +0000
+Message-ID: <26884.patch.38dbd4b16103@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/fcef0add76de4728b11cf9acba840a7e7d06abbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/38dbd4b1610362c67e6a17d0e103f459ff471002
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/boost/generic.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../libraries/ffmpeg-full/default.nix         | 26 ++++---------------
+ pkgs/development/libraries/ffmpeg/generic.nix | 26 ++++---------------
+ 2 files changed, 10 insertions(+), 42 deletions(-)
 
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index 174e9fe47769..14d0c251c96f 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -1,10 +1,11 @@
- { stdenv, fetchurl, icu, expat, zlib, bzip2, python, fixDarwinDylibNames, libiconv
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index 3f847bc752f0..6246026e9ea7 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -1,4 +1,5 @@
+ { stdenv, fetchurl, pkgconfig, perl, texinfo, yasm
 +, hostPlatform
- , toolset ? if stdenv.cc.isClang then "clang" else null
- , enableRelease ? true
- , enableDebug ? false
- , enableSingleThreaded ? false
- , enableMultiThreaded ? true
--, enableShared ? !(stdenv.cross.libc or null == "msvcrt") # problems for now
-+, enableShared ? !(hostPlatform.libc == "msvcrt") # problems for now
- , enableStatic ? !enableShared
- , enablePIC ? false
- , enableExceptions ? false
-@@ -76,11 +77,11 @@ let
-     "--user-config=user-config.jam"
-     "toolset=gcc-cross"
-     "--without-python"
--  ] ++ optionals (stdenv.cross.libc == "msvcrt") [
-+  ] ++ optionals (hostPlatform.libc == "msvcrt") [
-     "target-os=windows"
-     "threadapi=win32"
-     "binary-format=pe"
--    "address-model=${if hasPrefix "x86_64-" stdenv.cross.config then "64" else "32"}"
-+    "address-model=${toString hostPlatform.parsed.cpu.bits}"
-     "architecture=x86"
-   ];
-   crossB2Args = concatStringsSep " " (genericB2Flags ++ crossB2Flags);
-@@ -110,8 +111,8 @@ let
-       find include \( -name '*.hpp' -or -name '*.h' -or -name '*.ipp' \) \
-         -exec sed '1i#line 1 "{}"' -i '{}' \;
-     )
--  '' + optionalString (stdenv.cross.libc or null == "msvcrt") ''
--    ${stdenv.cross.config}-ranlib "$out/lib/"*.a
-+  '' + optionalString (hostPlatform.libc == "msvcrt") ''
-+    ${stdenv.cc.prefix}ranlib "$out/lib/"*.a
-   '';
+ /*
+  *  Licensing options (yes some are listed twice, filters and such are not listed)
+  */
+@@ -428,30 +429,13 @@ stdenv.mkDerivation rec {
  
- in
-@@ -177,7 +178,7 @@ stdenv.mkDerivation {
-     buildPhase = builder crossB2Args;
-     installPhase = installer crossB2Args;
-     postFixup = fixup;
--  } // optionalAttrs (stdenv.cross.libc == "msvcrt") {
-+  } // optionalAttrs (hostPlatform.libc == "msvcrt") {
-     patches = fetchurl {
-       url = "https://svn.boost.org/trac/boost/raw-attachment/ticket/7262/"
-           + "boost-mingw.patch";
+   /* Cross-compilation is untested, consider this an outline, more work
+      needs to be done to portions of the build to get it to work correctly */
+-  crossAttrs = let
+-    os = ''
+-      if [ "${stdenv.cross.config}" = "*cygwin*" ] ; then
+-        # Probably should look for mingw too
+-        echo "cygwin"
+-      elif [ "${stdenv.cross.config}" = "*darwin*" ] ; then
+-        echo "darwin"
+-      elif [ "${stdenv.cross.config}" = "*freebsd*" ] ; then
+-        echo "freebsd"
+-      elif [ "${stdenv.cross.config}" = "*linux*" ] ; then
+-        echo "linux"
+-      elif [ "${stdenv.cross.config}" = "*netbsd*" ] ; then
+-        echo "netbsd"
+-      elif [ "${stdenv.cross.config}" = "*openbsd*" ] ; then
+-        echo "openbsd"
+-      fi
+-    '';
+-  in {
++  crossAttrs = {
+     configurePlatforms = [];
+     configureFlags = configureFlags ++ [
+-      "--cross-prefix=${stdenv.cross.config}-"
++      "--cross-prefix=${stdenv.cc.prefix}"
+       "--enable-cross-compile"
+-      "--target_os=${os}"
+-      "--arch=${stdenv.cross.arch}"
++      "--target_os=${hostPlatform.parsed.kernel.name}"
++      "--arch=${hostPlatform.arch}"
+     ];
+   };
+ 
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 762a4c9503fb..a34b378552a0 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -2,6 +2,7 @@
+ , alsaLib, bzip2, fontconfig, freetype, gnutls, libiconv, lame, libass, libogg
+ , libtheora, libva, libvorbis, libvpx, lzma, libpulseaudio, soxr
+ , x264, x265, xvidcore, zlib, libopus
++, hostPlatform
+ , openglSupport ? false, mesa ? null
+ # Build options
+ , runtimeCpuDetectBuild ? true # Detect CPU capabilities at runtime
+@@ -169,30 +170,13 @@ stdenv.mkDerivation rec {
+ 
+   /* Cross-compilation is untested, consider this an outline, more work
+      needs to be done to portions of the build to get it to work correctly */
+-  crossAttrs = let
+-    os = ''
+-      if [ "${stdenv.cross.config}" = "*cygwin*" ] ; then
+-        # Probably should look for mingw too
+-        echo "cygwin"
+-      elif [ "${stdenv.cross.config}" = "*darwin*" ] ; then
+-        echo "darwin"
+-      elif [ "${stdenv.cross.config}" = "*freebsd*" ] ; then
+-        echo "freebsd"
+-      elif [ "${stdenv.cross.config}" = "*linux*" ] ; then
+-        echo "linux"
+-      elif [ "${stdenv.cross.config}" = "*netbsd*" ] ; then
+-        echo "netbsd"
+-      elif [ "${stdenv.cross.config}" = "*openbsd*" ] ; then
+-        echo "openbsd"
+-      fi
+-    '';
+-  in {
++  crossAttrs = {
+     configurePlatforms = [];
+     configureFlags = configureFlags ++ [
+-      "--cross-prefix=${stdenv.cross.config}-"
++      "--cross-prefix=${stdenv.cc.prefix}"
+       "--enable-cross-compile"
+-      "--target_os=${os}"
+-      "--arch=${stdenv.cross.arch}"
++      "--target_os=${hostPlatform.parsed.kernel}"
++      "--arch=${hostPlatform.arch}"
+     ];
+   };
+ 
