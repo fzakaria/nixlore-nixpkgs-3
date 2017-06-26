@@ -1,10 +1,12 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: =?utf-8?q?Micha=C5=82_Pa=C5=82ka?= <michal.palka@chalmers.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xen: patch for XSAs: 216, 217, 218, 219, 220, 221, 222, and 224 (release-17.03)
-Date: Mon, 26 Jun 2017 07:44:45 +0000
-Message-ID: <26868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xen: patch for XSAs: 216, 217, 218, 219, 220, 221, 222, and 224
+Date: Mon, 26 Jun 2017 07:44:46 +0000
+Message-ID: <26868.patch.96d840718b83@nixpkgs.nixlore.dev>
+In-Reply-To: <26868@nixpkgs.nixlore.dev>
+References: <26868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26868/commits/96d840718b83079202c0322d463f0e059c50d050
 X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -148,28 +150,149 @@ XSA-224 Issue Description:
 More: https://xenbits.xen.org/xsa/advisory-224.html
 
 (cherry picked and adapted from commit 80e0cda7ff92233edc94161eae5838a1c423e5e4)
-
-###### Motivation for this change
-
-Xen has released a new batch of security patches. This is a PR against `release-17.03`. Corresponding PR agains `master` can be found in #26867.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/virtualization/xen/4.5.nix | 60 ++++++++++++++++++++
+ pkgs/os-specific/linux/kernel/patches.nix    | 17 ++++++
+ pkgs/top-level/all-packages.nix              |  4 ++
+ 3 files changed, 81 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26868
-base-commit: 17e9509d661c111af4f3faf0f5d80e07d52acfac
+diff --git a/pkgs/applications/virtualization/xen/4.5.nix b/pkgs/applications/virtualization/xen/4.5.nix
+index 955fd4323e22..1a24686f0772 100644
+--- a/pkgs/applications/virtualization/xen/4.5.nix
++++ b/pkgs/applications/virtualization/xen/4.5.nix
+@@ -58,6 +58,10 @@ let
+               name = "211-qemuu-4.6";
+               sha256 = "1g090xs8ca8676vyi78b99z5yjdliw6mxkr521b8kimhf8crx4yg";
+             })
++            (xsaPatch {
++              name = "216-qemuu-4.5";
++              sha256 = "0nh5akbal93czia1gh1pzvwq7gc4zwiyr1hbyk1m6wwdmqv6ph61";
++            })
+           ];
+         }
+         { git = { name = "qemu-xen-traditional";
+@@ -266,6 +270,62 @@ let
+                        name = "215";
+                        sha256 = "0sv8ccc5xp09f1w1gj5a9n3mlsdsh96sdb1n560vh31f4kkd61xs";
+                      })
++                     (xsaPatch {
++                       name = "217-4.5";
++                       sha256 = "067pgsfrb9py2dhm1pk9g8f6fs40vyfrcxhj8c12vzamb6svzmn4";
++                     })
++                     (xsaPatch {
++                       name = "218-4.5/0001-IOMMU-handle-IOMMU-mapping-and-unmapping-failures";
++                       sha256 = "00y6j3yjxw0igpldsavikmhlxw711k2jsj1qx0s05w2k608gadkq";
++                     })
++                     (xsaPatch {
++                       name = "218-4.5/0002-gnttab-fix-unmap-pin-accounting-race";
++                       sha256 = "0qbbfnnjlpdcd29mzmacfmi859k92c213l91q7w1rg2k6pzx928k";
++                     })
++                     (xsaPatch {
++                       name = "218-4.5/0003-gnttab-Avoid-potential-double-put-of-maptrack-entry";
++                       sha256 = "1cndzvyhf41mk4my6vh3bk9jvh2y4gpmqdhvl9zhxhmppszslqkc";
++                     })
++                     (xsaPatch {
++                       name = "218-4.5/0004-gnttab-correct-maptrack-table-accesses";
++                       sha256 = "02zpb0ffigijacqvyyjylwx3qpgibwslrka7mbxwnclf4s9c03a2";
++                     })
++                     (xsaPatch {
++                       name = "219-4.5";
++                       sha256 = "003msr5vhsc66scmdpgn0lp3p01g4zfw5vj86y5lw9ajkbaywdsm";
++                     })
++                     (xsaPatch {
++                       name = "220-4.5";
++                       sha256 = "1dj9nn6lzxlipjb3nb7b9m4337fl6yn2bd7ap1lqrjn8h9zkk1pp";
++                     })
++                     (xsaPatch {
++                       name = "221";
++                       sha256 = "1mcr1nqgxyjrkywdg7qhlfwgz7vj2if1dhic425vgd41p9cdgl26";
++                     })
++                     (xsaPatch {
++                       name = "222-1-4.6";
++                       sha256 = "1g4dqm5qx4wqlv1520jpfiscph95vllcp4gqp1rdfailk8xi0mcf";
++                     })
++                     (xsaPatch {
++                       name = "222-2-4.5";
++                       sha256 = "1hw8rhc7q4v309f4w11gxfsn5x1pirvxkg7s4kr711fnmvp9hkzd";
++                     })
++                     (xsaPatch {
++                       name = "224-4.5/0001-gnttab-Fix-handling-of-dev_bus_addr-during-unmap";
++                       sha256 = "1aislj66ss4cb3v2bh12mrqsyrf288d4h54rj94jjq7h1hnycw7h";
++                     })
++                     (xsaPatch {
++                       name = "224-4.5/0002-gnttab-never-create-host-mapping-unless-asked-to";
++                       sha256 = "1j6fgm1ccb07gg0mi5qmdr0vqwwc3n12z433g1jrija2gbk1x8aq";
++                     })
++                     (xsaPatch {
++                       name = "224-4.5/0003-gnttab-correct-logic-to-get-page-references-during-m";
++                       sha256 = "166kmicwx280fjqjvgigbmhabjksa0hhvqx5h4v6kjlcjpmxqy08";
++                     })
++                     (xsaPatch {
++                       name = "224-4.5/0004-gnttab-__gnttab_unmap_common_complete-is-all-or-noth";
++                       sha256 = "1skc0yj1zsn8xgyq1y57bdc0scvvlmd0ynrjwwf1zkias1wlilav";
++                     })
+                    ];
+   };
+ 
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index 44468a9f8163..219a9680dd79 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -190,4 +190,21 @@ rec {
+         sha256 = "10dmv3d3gj8rvj9h40js4jh8xbr5wyaqiy0kd819mya441mj8ll2";
+       };
+     };
++
++  # https://xenbits.xen.org/xsa/advisory-216.html
++  xen_XSA_216 =
++    { name = "xen_XSA-216";
++      patch = fetchpatch {
++        url = "https://xenbits.xen.org/xsa/xsa216-linux-4.11.patch";
++        sha256 = "14h017n6qwnraw5bv72q9xkg2w7xvx290505kny5zfwx891xahs8";
++      };
++    };
++
++  xen_XSA_216_4-4 =
++    { name = "xen_XSA-216-4.4";
++      patch = fetchpatch {
++        url = "https://xenbits.xen.org/xsa/xsa216-linux-4.4.patch";
++        sha256 = "1lv50wpr4lr49i4vp04vl778wcs9xn1jm51hp91h87jr0g3pbvi2";
++      };
++    };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bec3d1d484e7..812245f94255 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11358,6 +11358,7 @@ with pkgs;
+       [ kernelPatches.bridge_stp_helper
+         kernelPatches.p9_fixes
+         kernelPatches.cpu-cgroup-v2."4.4"
++        kernelPatches.xen_XSA_216_4-4
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
+@@ -11372,6 +11373,7 @@ with pkgs;
+         kernelPatches.p9_fixes
+         kernelPatches.cpu-cgroup-v2."4.9"
+         kernelPatches.modinst_arg_list_too_long
++        kernelPatches.xen_XSA_216
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
+@@ -11388,6 +11390,7 @@ with pkgs;
+         # when adding a new linux version
+         kernelPatches.cpu-cgroup-v2."4.11"
+         kernelPatches.modinst_arg_list_too_long
++        kernelPatches.xen_XSA_216
+       ]
+       ++ lib.optionals ((platform.kernelArch or null) == "mips")
+       [ kernelPatches.mips_fpureg_emu
+@@ -11401,6 +11404,7 @@ with pkgs;
+       kernelPatches.bridge_stp_helper
+       kernelPatches.p9_fixes
+       kernelPatches.modinst_arg_list_too_long
++      kernelPatches.xen_XSA_216
+     ] ++ lib.optionals ((platform.kernelArch or null) == "mips") [
+       kernelPatches.mips_fpureg_emu
+       kernelPatches.mips_fpu_sigill
