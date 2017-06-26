@@ -1,39 +1,39 @@
 From: "hsloan" <ishaqsloan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/68] libpng default: Don't use stdenv.cross
-Date: Mon, 26 Jun 2017 23:21:05 +0000
-Message-ID: <26884.patch.a850ddbefc28@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/68] libssh2: Don't use stdenv.cross
+Date: Mon, 26 Jun 2017 23:21:06 +0000
+Message-ID: <26884.patch.9d5671441920@nixpkgs.nixlore.dev>
 In-Reply-To: <26884@nixpkgs.nixlore.dev>
 References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/a850ddbefc28f947833abb021aa2eb1390c900d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884/commits/9d56714419208e598f8c0b66024e419912d2c24b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libpng/default.nix | 6 ++++--
+ pkgs/development/libraries/libssh2/default.nix | 6 ++++--
  1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libpng/default.nix b/pkgs/development/libraries/libpng/default.nix
-index 92e0fa339b24..c2f50af84ca8 100644
---- a/pkgs/development/libraries/libpng/default.nix
-+++ b/pkgs/development/libraries/libpng/default.nix
+diff --git a/pkgs/development/libraries/libssh2/default.nix b/pkgs/development/libraries/libssh2/default.nix
+index 4320cacc590a..4d754dc80866 100644
+--- a/pkgs/development/libraries/libssh2/default.nix
++++ b/pkgs/development/libraries/libssh2/default.nix
 @@ -1,4 +1,6 @@
--{ stdenv, fetchurl, zlib, apngSupport ? true }:
-+{ stdenv, fetchurl, zlib, apngSupport ? true
-+, buildPlatform, hostPlatform
+-{stdenv, fetchurlBoot, openssl, zlib, windows}:
++{ stdenv, fetchurlBoot, openssl, zlib, windows
++, hostPlatform
 +}:
  
- assert zlib != null;
- 
-@@ -29,7 +31,7 @@ in stdenv.mkDerivation rec {
- 
-   # it's hard to cross-run tests and some check programs didn't compile anyway
-   makeFlags = stdenv.lib.optional (!doCheck) "check_PROGRAMS=";
--  doCheck = ! stdenv ? cross;
-+  doCheck = hostPlatform == buildPlatform;
- 
-   passthru = { inherit zlib; };
- 
+ stdenv.mkDerivation rec {
+   name = "libssh2-1.8.0";
+@@ -20,7 +22,7 @@ stdenv.mkDerivation rec {
+       "--with-libz"
+       "--with-libz-prefix=${zlib.crossDrv}"
+     ];
+-  } // stdenv.lib.optionalAttrs (stdenv.cross.libc == "msvcrt") {
++  } // stdenv.lib.optionalAttrs (hostPlatform.libc == "msvcrt") {
+     # mingw needs import library of ws2_32 to build the shared library
+     preConfigure = ''
+       export LDFLAGS="-L${windows.mingw_w64}/lib $LDFLAGS"
