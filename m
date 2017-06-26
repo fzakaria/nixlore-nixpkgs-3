@@ -1,23 +1,17 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
-Date: Mon, 26 Jun 2017 17:30:05 +0000
-Message-ID: <26716.rc124070448@nixpkgs.nixlore.dev>
-In-Reply-To: <26716.patch.803797c6d698@nixpkgs.nixlore.dev>
-References: <26716@nixpkgs.nixlore.dev> <26716.patch.803797c6d698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Mon, 26 Jun 2017 17:30:48 +0000
+Message-ID: <26805.c311127491@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#discussion_r124070448
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-311127491
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
-> @@ -49,6 +49,10 @@ rec {
->      # access for example elixir built with different version of Erlang, use
->      # `beam.packages.erlangR19.elixir`.
->      elixir = packages.erlang.elixir;
+@0xABAB Many of those latter changes might be good changes to make, but are out of scope of this PR. As others have said, it's probably already too big! `cc-wrapper` is very old part of nixpkgs, and while I have relatively few qualms about changing old code, if I got caught up with every last improvement I'd never finish the cross compilation stuff.
 
-You can replace these 4 lines with
-
-    inherit (packages.erlang) elixir elixir-1_5 elixir-1_4 elixir-1_3;
+If you would like to fix prior style and hardening points in a separate PR, that would be great! But for this PR I'd prefer if you kept to reviewing code I actually am modifying. [That if e.g. I change every occurrence of something but one, pointing out I missed the last is obviously fair game.]
