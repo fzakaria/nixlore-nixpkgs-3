@@ -1,15 +1,17 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-packages: ghc-syb-utils tests failing
-Date: Tue, 27 Jun 2017 18:19:29 +0000
-Message-ID: <26689.c311442368@nixpkgs.nixlore.dev>
-In-Reply-To: <26689@nixpkgs.nixlore.dev>
-References: <26689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnash: init at 0.8.11-2017-03-08 [WIP]
+Date: Tue, 27 Jun 2017 18:28:56 +0000
+Message-ID: <26620.c311444842@nixpkgs.nixlore.dev>
+In-Reply-To: <26620@nixpkgs.nixlore.dev>
+References: <26620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26689#issuecomment-311442368
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26620#issuecomment-311444842
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Investigated a bit more and relayed the details to upstream in https://github.com/nominolo/ghc-syb/issues/20 As noted on that issue I don't know what a proper fix might consist of but hopefully someone more knowledgeable will, and this will get addressed upstream.
+> The only alternative I could think of is running adobe flashplayer in wine.
+
+Heh, that's a pretty good justification for adding gnash back.  Is this ready to integrate?
