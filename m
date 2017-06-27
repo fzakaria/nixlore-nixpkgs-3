@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blackmagic init at 1.6.1
-Date: Tue, 27 Jun 2017 20:33:36 +0000
-Message-ID: <26584.rc124387863@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2017 20:34:17 +0000
+Message-ID: <26584.rc124388027@nixpkgs.nixlore.dev>
 In-Reply-To: <26584.rc124386862@nixpkgs.nixlore.dev>
 References: <26584@nixpkgs.nixlore.dev> <26584.rc124386862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#discussion_r124387863
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#discussion_r124388027
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildPhase = "${bash}/bin/bash ${./helper.sh}";
 
-If I recall correctly you're supposed to use `stdenv.shell`.
+`stdenv.shell` is bash; alternatively, you could simply call out to `sh`
