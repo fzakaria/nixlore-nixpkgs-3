@@ -1,18 +1,17 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: "garbas" <garbas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen_4_8: init at 4.8.1
-Date: Tue, 27 Jun 2017 12:31:32 +0000
-Message-ID: <26492.c311343829@nixpkgs.nixlore.dev>
-In-Reply-To: <26492@nixpkgs.nixlore.dev>
-References: <26492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
+Date: Tue, 27 Jun 2017 18:03:56 +0000
+Message-ID: <26275.c311438270@nixpkgs.nixlore.dev>
+In-Reply-To: <26275@nixpkgs.nixlore.dev>
+References: <26275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26492#issuecomment-311343829
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-311438270
+X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have pushed new versions of commits, which hopefully address all concerns.
-> It seems that I have dropped the reference to the patch, but not the patch itself–sorry for that, I will fix it.
+should we also cherry pick this to 17.03? since rust 1.x is backwards compatible
 
-Actually, the reference to the patch was also there. I must have pushed old (unamended) commits by mistake. Thanks for the vigilance.
+\cc @LnL7 @anderspapitto
