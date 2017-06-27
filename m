@@ -1,15 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnash: init at 0.8.11-2017-03-08 [WIP]
-Date: Tue, 27 Jun 2017 21:18:49 +0000
-Message-ID: <26620.c311488574@nixpkgs.nixlore.dev>
-In-Reply-To: <26620@nixpkgs.nixlore.dev>
-References: <26620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] django-polymorphic: init at 1.2
+Date: Tue, 27 Jun 2017 21:26:31 +0000
+Message-ID: <26914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26620#issuecomment-311488574
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26914
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's pretty good. The mp3 codec not working it's probably a issue within gstreamer itself and it's not critical as ffmpeg works fine. I would like the openGL renderer tested by someone else: it causes heavy artifacts and it's completely unusable so I disabled it but maybe it's a problem limited to my driver.
+###### Motivation for this change
+Tested compilation with both Python2 and Python3
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26914
+base-commit: 07dc20e436227cc54939a2365e9b19beaf99b234
