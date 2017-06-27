@@ -1,32 +1,27 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ncurses: look for terminfo entries in /etc
-Date: Tue, 27 Jun 2017 09:52:50 +0000
-Message-ID: <26897.patch.b73a862f1777@nixpkgs.nixlore.dev>
-In-Reply-To: <26897@nixpkgs.nixlore.dev>
-References: <26897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vivaldi: add support for proprietary codecs
+Date: Tue, 27 Jun 2017 10:27:31 +0000
+Message-ID: <26842.rc124236757@nixpkgs.nixlore.dev>
+In-Reply-To: <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
+References: <26842@nixpkgs.nixlore.dev> <26842.patch.38e4c28abf29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897/commits/b73a862f1777ad709b3088255d3967733549fbc9
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26842#discussion_r124236757
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ncurses/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix b/pkgs/applications/networking/browsers/vivaldi/ffmpeg-codecs.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +, dbus_glib, gtk2, gtk3, libexif, libpulseaudio, libXScrnSaver, ninja, nss
+> +, pciutils, pkgconfig, python2, xdg_utils
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "${product}-${version}";
+> +  product = "vivaldi-ffmpeg-codecs";
+> +  version = "59.0.3071.104";
 
-diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-index 827a556a4688..e6db7af6ee2d 100644
---- a/pkgs/development/libraries/ncurses/default.nix
-+++ b/pkgs/development/libraries/ncurses/default.nix
-@@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
-   buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
- 
-   preConfigure = ''
-+    # These paths end up in the default lookup chain.
-+    export TERMINFO_DIRS=/etc/terminfo
-+
-     export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
-     mkdir -p "$PKG_CONFIG_LIBDIR"
-     configureFlagsArray+=(
+Yeah, but it shouldn't have to be compiled if Vivaldi updates without changing the underlying Chromium version.
