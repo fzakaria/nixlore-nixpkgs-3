@@ -1,30 +1,17 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
-Date: Tue, 27 Jun 2017 06:07:29 +0000
-Message-ID: <26716.rc124184665@nixpkgs.nixlore.dev>
-In-Reply-To: <26716.patch.6db77ccef456@nixpkgs.nixlore.dev>
-References: <26716@nixpkgs.nixlore.dev> <26716.patch.6db77ccef456@nixpkgs.nixlore.dev>
+Subject: Re: split off perl-dependent components of groff?
+Date: Tue, 27 Jun 2017 06:48:02 +0000
+Message-ID: <26892.c311268589@nixpkgs.nixlore.dev>
+In-Reply-To: <26892@nixpkgs.nixlore.dev>
+References: <26892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#discussion_r124184665
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26892#issuecomment-311268589
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +, src ? fetchFromGitHub { inherit rev sha256; owner = "elixir-lang"; repo = "elixir"; }
-> +}:
-> +
-> +let
-> +  inherit (stdenv.lib) getVersion versionAtLeast;
-> +
-> +in
-> +  assert versionAtLeast (getVersion erlang) minimumOTPVersion;
+Yes, I'd add another output for the perl stuff and use `moveToOutput` on them.  Still, it's necessary to check if that breaks some internal groff "links".
 
-`stdenv.lib.getVersion` does not work at least for erlangR16 (I don't remember about other versions). That's the reason I have introduced erlang-specific version of this function here:
-https://github.com/NixOS/nixpkgs/blob/aba574c4faeed0a359324d9fb89c7aeffb08314d/pkgs/development/beam-modules/lib.nix#L15
-
-Can you double check it works well for all Erlang versions present in Nixpkgs?
+Reverse dependencies will also need some work, unless e.g. groff defaults to the perl output which also gets symlinks to the non-perl binaries.
