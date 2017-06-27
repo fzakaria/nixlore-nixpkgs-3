@@ -1,15 +1,36 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "radekbenkel" <radekbenkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v8_3_16_14: fix OS X build by passing deployment version
-Date: Tue, 27 Jun 2017 08:32:27 +0000
-Message-ID: <26772.c311290785@nixpkgs.nixlore.dev>
-In-Reply-To: <26772@nixpkgs.nixlore.dev>
-References: <26772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Update sauce-connect to 4.4.7
+Date: Tue, 27 Jun 2017 08:54:36 +0000
+Message-ID: <26893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26772#issuecomment-311290785
-X-GitHub-Login: robx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26893
+X-GitHub-Login: radekbenkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LnL7 done
+###### Motivation for this change
+
+Update `sauce-connect` to latest version.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26893
+base-commit: 32705450944254f3f49b09671efaadca31ed8a48
