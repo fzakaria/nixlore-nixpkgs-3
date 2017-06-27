@@ -1,28 +1,23 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] boost-build: update to version 2016.03
-Date: Tue, 27 Jun 2017 17:00:33 +0000
-Message-ID: <26903.rc124334745@nixpkgs.nixlore.dev>
-In-Reply-To: <26903.rc124333912@nixpkgs.nixlore.dev>
-References: <26903@nixpkgs.nixlore.dev> <26903.rc124333912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.caffeine: init at revision unstable-2017-06-21
+Date: Tue, 27 Jun 2017 17:03:15 +0000
+Message-ID: <26901.rc124335395@nixpkgs.nixlore.dev>
+In-Reply-To: <26901.patch.f2b1dd945292@nixpkgs.nixlore.dev>
+References: <26901@nixpkgs.nixlore.dev> <26901.patch.f2b1dd945292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26903#discussion_r124334745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26901#discussion_r124335395
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/boost-build/default.nix b/pkgs/development/tools/boost-build/default.nix
-> @@ -1,11 +1,14 @@
-> [...]
->  
->  stdenv.mkDerivation rec {
-> -  name = "boost-build-2.0-m12";
-> -
-> -  src = fetchurl {
-> -    url = "mirror://sourceforge/boost/${name}.tar.bz2";
-> -    sha256 = "10sbbkx2752r4i1yshyp47nw29lyi1p34sy6hj7ivvnddiliayca";
-> +  name = "boost-build-2.0-${version}";
+> diff --git a/pkgs/desktops/gnome-3/extensions/caffeine/default.nix b/pkgs/desktops/gnome-3/extensions/caffeine/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, fetchFromGitHub, glib, gettext, bash }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "gnome-shell-extension-caffeine-${version}";
+> +  version = "ce0d0d4d3a9fed4b35b82cf59609a00502862271";
 
-I am a little bit confused about the version schema. This tags seems newer: https://github.com/boostorg/build/releases/tag/boost-1.64.0
-Which version is preferred?
+We prefer `unstable-<year>-<month>-<day>` as version number for projects without releases over git hashes, as the first scheme is sortable, when updating packages with `nix-env`.
