@@ -1,17 +1,17 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "k0001" <k0001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] `zoom-us` fixes
-Date: Tue, 27 Jun 2017 17:45:36 +0000
-Message-ID: <26596.c311433337@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2017 17:57:55 +0000
+Message-ID: <26596.c311436606@nixpkgs.nixlore.dev>
 In-Reply-To: <26596@nixpkgs.nixlore.dev>
 References: <26596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26596#issuecomment-311433337
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26596#issuecomment-311436606
+X-GitHub-Login: k0001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@k0001 Ah, I wasn't aware of that option. I see `with pkgs; [ vaapiIntel libvdpau-va-gl vaapiVdpau ]` is suggested as an example setting, and I see that "vdpau" is in the binary when I grep the tree.
+@cstrahan I have `[ vaapiIntel ]` that apparently i forgot to comment out since I'm not using an Intel video card anymore 😄
 
-Out of curriousity, what do you have set for `opengl.extraPackages`?
+I'd expect enabling `vaapiVdpau` in a Nvidia system makes sense.
