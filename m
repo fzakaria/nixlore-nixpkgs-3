@@ -1,13 +1,13 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] blackmagic init at 1.6.1
-Date: Tue, 27 Jun 2017 19:58:32 +0000
-Message-ID: <26584.rc124379291@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2017 19:59:56 +0000
+Message-ID: <26584.rc124379638@nixpkgs.nixlore.dev>
 In-Reply-To: <26584.rc124374420@nixpkgs.nixlore.dev>
 References: <26584@nixpkgs.nixlore.dev> <26584.rc124374420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#discussion_r124379291
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#discussion_r124379638
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # installPhase is taken care of in buildPhase
 > +  phases = [ "unpackPhase" "patchPhase" "buildPhase" ];
 
-What is the proper way to disable specific phases?
+You could do `installPhase = ":"`
