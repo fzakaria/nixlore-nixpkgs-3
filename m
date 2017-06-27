@@ -1,34 +1,26 @@
-From: "Michael Fellinger" <m.fellinger@gmail.com>
+From: "photm5" <photm5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] using inherited instead
-Date: Tue, 27 Jun 2017 20:11:34 +0000
-Message-ID: <26911.patch.54419f301633@nixpkgs.nixlore.dev>
-In-Reply-To: <26911@nixpkgs.nixlore.dev>
-References: <26911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pybitmessage: 0.4.4 -> 0.6.2
+Date: Tue, 27 Jun 2017 20:14:16 +0000
+Message-ID: <26616.rc124383089@nixpkgs.nixlore.dev>
+In-Reply-To: <26616.rc124123508@nixpkgs.nixlore.dev>
+References: <26616@nixpkgs.nixlore.dev> <26616.rc124123508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26911/commits/54419f301633f1622b966f75dd07dcce2076e569
-X-GitHub-Login: manveru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26616#discussion_r124383089
+X-GitHub-Login: photm5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/docker/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
+> @@ -30,7 +30,7 @@ patchPythonScript() {
+>  
+>      # The magicalSedExpression will invoke a "$(basename "$f")", so
+>      # if you change $f to something else, be sure to also change it
+> -    # in pkgs/top-level/python-packages.nix!
+> +    # in wrap-python.nix!
+>      # It also uses $program_PYTHONPATH.
+>      sed -i "$f" -re '@magicalSedExpression@'
+>  }
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index a3a4b605a6d4..4ebe3c0615d3 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -389,10 +389,9 @@ rec {
- 
-       # Create a JSON blob of the configuration. Set the date to unix zero.
-       baseJson = writeText "${baseName}-config.json" (builtins.toJSON {
--        created = created;
-+        inherit created config;
-         architecture = "amd64";
-         os = "linux";
--        config = config;
-       });
- 
-       layer =
+Could you elaborate some more?  My intention was only to fix the broken reference to `wrap-python.nix`, nothing else.  If there's more to be done in `wrap.sh`, it should probably not be in this PR, since fixing that reference is already extraneous to this PR, which is about bitmessage.
