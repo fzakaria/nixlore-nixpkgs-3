@@ -1,32 +1,27 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "pjones" <pjones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `zoom-us` fixes
-Date: Tue, 27 Jun 2017 20:33:05 +0000
-Message-ID: <26596.c311476767@nixpkgs.nixlore.dev>
-In-Reply-To: <26596@nixpkgs.nixlore.dev>
-References: <26596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic init at 1.6.1
+Date: Tue, 27 Jun 2017 20:33:33 +0000
+Message-ID: <26584.rc124387847@nixpkgs.nixlore.dev>
+In-Reply-To: <26584.rc124387152@nixpkgs.nixlore.dev>
+References: <26584@nixpkgs.nixlore.dev> <26584.rc124387152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26596#issuecomment-311476767
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#discussion_r124387847
+X-GitHub-Login: pjones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebooting with `"nouveau"` results in `zoom-us` launching successfully:
+> diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  buildInputs = [
+> +    gcc-arm-embedded
+> +    libftdi
+> +    python
+> +    pythonPackages.intelhex
 
-```
-zoom started.
-libGL: screen 0 does not appear to be DRI2 capable
-libGL: OpenDriver: trying /run/opengl-driver/lib/dri/tls/swrast_dri.so
-libGL: OpenDriver: trying /run/opengl-driver/lib/dri/swrast_dri.so
-libGL: Can't open configuration file /etc/drirc: No such file or directory.
-libGL: Can't open configuration file /home/cstrahan/.drirc: No such file or directory.
-libGL: Can't open configuration file /etc/drirc: No such file or directory.
-libGL: Can't open configuration file /home/cstrahan/.drirc: No such file or directory.
-[CZPClientLogMgr::LogClientEnvironment] [MacAddr: XX:XX:XX:XX:XX:XX][client: Linux][OS: NixOS 17.09.git.f3aa499 (Hummingbird)][Hardware: CPU Core:6 Frenquency:3.79995 G Memory size:128856MB CPU Brand:Intel(R) Core(TM) i7-6850K CPU @ 3.60GHz][Req ID: ]
-Linux Client Version is 2.0.91373.0502
-QSG_RENDER_LOOP is
-Graphics Card Info:: 01:00.0 VGA compatible controller: NVIDIA Corporation GP104 [GeForce GTX 1080] (rev a1)
-Zoom package arch is 64bit, runing OS arch is x86_64
-AppIconMgr::systemDesktopName log Desktop Name:
-```
+It has one executable that can be used when you don't have the proper hardware.  When you do have the proper hardware the package includes the built firmware so you can flash your device.
