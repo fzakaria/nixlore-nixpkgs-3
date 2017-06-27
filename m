@@ -1,55 +1,100 @@
-From: "pbogdan" <pbogdan@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lxappearance unable to save gtk2 settings
-Date: Tue, 27 Jun 2017 19:40:27 +0000
-Message-ID: <26909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `zoom-us` fixes
+Date: Tue, 27 Jun 2017 19:54:48 +0000
+Message-ID: <26596.c311466952@nixpkgs.nixlore.dev>
+In-Reply-To: <26596@nixpkgs.nixlore.dev>
+References: <26596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26909
-X-GitHub-Login: pbogdan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26596#issuecomment-311466952
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-
-lxappearance 0.6.3 is no longer able to save gtk2 settings. This is a regression from 0.6.2.
-
-### Steps to reproduce
-
-1. Install (`nix-env -iA nixos.lxappearance`) and lauch lxappearance.
-2. Change any of the settings and save them.
-3. Observe that `~/.gtkrc-2.0` file doesn't change or doesn't get created if it didn't already exist.
-
-## Technical details
-
-[Relevant upstream commit](https://git.lxde.org/gitweb/?p=lxde/lxappearance.git;a=commitdiff;h=eae3cfa1e6b56288c7ec49a3f06f151b08aba9f2)
-Prior to that commit that's included starting with 0.6.3 release lxappearance.would always save gtk2 settings in `~/.gtkrc-2.0` file. This new commit implements different logic that decides where to save the settings based on result of `gtk_rc_get_default_files` function. To my understanding the logic goes as follows:
-
-- obtains a list of settings files via function mentioned above
-- iterate all of them trying the find the first item which prefix is `$HOME`
-- if no such item exists fallback to `~/.gtkrc-2.0`
-
-As for `gtk_rc_get_default_files` itself it will return the following paths:
-
-- if `$GTK2_RC_FILES` env variable is set return paths in that variable
-- otherwise return a set of the following:
-  - `GTK_DATA_PREFIX/share/gtk-2.0/gtkrc`
-  - for each path in `$XDG_CONFIG_DIRS` `$path/gtk-2.0/gtkrc`
-  - `$HOME/.gtkrc-2.0`
-
-Due to the order in which those are considered the first matching item will be the one residing under `$HOME/.nix-profile` coming from `$XDG_CONFIG_DIRS`, and since it is on a filesystem that's mounted read-only updating settings will fail:
+Hmmm... So here's where the `/run/opengl-drivers` env is created (in `nixos/modules/hardware/opengl.nix`):
 
 ```
-$ echo $XDG_CONFIG_DIRS
-/home/pbogdan/.nix-profile/etc/xdg:/nix/var/nix/profiles/default/etc/xdg:/run/current-system/sw/etc/xdg
+  makePackage = p: pkgs.buildEnv {
+    name = "mesa-drivers+txc-${p.mesa_drivers.version}";
+    paths =
+      [ p.mesa_drivers
+        p.mesa_drivers.out # mainly for libGL
+        (if cfg.s3tcSupport then p.libtxc_dxtn else p.libtxc_dxtn_s2tc)
+      ];
+  };
+
+  // As I'll note below, `cfg.package` defaults to the above expression,
+  // but enabling the "nvidia" driver will result in `cfg.package` being overriden,
+  // and that cfg.package doesn't include `p.mesa_drivers` etc.
+  package = pkgs.buildEnv {
+    name = "opengl-drivers";
+    paths = [ cfg.package ] ++ cfg.extraPackages;
+  };
+
 ```
 
-The question now is - could this be considered an upstream bug? Should lxappearance perhaps collect _all_ of the paths under `$HOME` and try writing to those until one succeeds? Since `$HOME/.gtkrc-2.0` is already included in the set returned from `gtk_rc_get_default_files` that would likely work, and wouldn't necessitate a need for the fallback behavior.
-Or could this be considered a nix specific bug that would require us to create a patch that filters out `~/.nix-profile` when considering where to save the settings?
+And here's what I get when I don't enable the `"nvidia"` driver:
 
-* system / packages version: 17.03 @ 9b948ea439
-* Nix version: 1.11.11
-* Sandboxing enabled: nope
+```
+/nix/store/imwpn4dkyz7wypgm9nnl0b533q9yw8n1-opengl-drivers/lib/dri
+├── gallium_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/gallium_dri.so
+├── gallium_drv_video.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/gallium_drv_video.so
+├── i915_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/i915_dri.so
+├── i965_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/i965_dri.so
+├── i965_drv_video.la -> /nix/store/nzwazgrr6lwsx6xaysj7xdrs42rv7rhj-libva-intel-driver-1.7.3/lib/dri/i965_drv_video.la
+├── i965_drv_video.so -> /nix/store/nzwazgrr6lwsx6xaysj7xdrs42rv7rhj-libva-intel-driver-1.7.3/lib/dri/i965_drv_video.so
+├── kms_swrast_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/kms_swrast_dri.so
+├── mesa_dri_drivers.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/mesa_dri_drivers.so
+├── nouveau_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/nouveau_dri.so
+├── nouveau_drv_video.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/nouveau_drv_video.so
+├── nouveau_vieux_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/nouveau_vieux_dri.so
+├── nvidia_drv_video.so -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/nvidia_drv_video.so
+├── r200_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/r200_dri.so
+├── r300_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/r300_dri.so
+├── r600_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/r600_dri.so
+├── r600_drv_video.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/r600_drv_video.so
+├── radeon_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/radeon_dri.so
+├── radeonsi_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/radeonsi_dri.so
+├── radeonsi_drv_video.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/radeonsi_drv_video.so
+├── s3g_drv_video.so -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/s3g_drv_video.so
+├── swrast_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/swrast_dri.so
+├── vdpau_drv_video.la -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/vdpau_drv_video.la
+├── vdpau_drv_video.so -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/vdpau_drv_video.so
+└── vmwgfx_dri.so -> /nix/store/9rwhmb7l66sf0dxgc2rnj5f85j5payg0-mesa-drivers+txc-17.1.1/lib/dri/vmwgfx_dri.so
+```
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26909
+But, interestingly, when the `"nvidia"` drver is enabled, the `opengl-driver` env is overridden with (in `nixos/modules/hardware/video/nvidia.nix`):
+
+```
+  nvidiaPackage = nvidia: pkgs:
+    if !nvidia.useGLVND then nvidia.out
+    else pkgs.buildEnv {
+      name = "nvidia-libs";
+      paths = [ pkgs.libglvnd nvidia.out ];
+    };
+```
+
+So `mesa_drivers` is no longer in the env, and now I'm left with this:
+
+```
+/nix/store/a2mb7pg6qjk1xh9alp3wlskv54h6ff38-opengl-drivers/lib/dri
+├── i965_drv_video.la -> /nix/store/nzwazgrr6lwsx6xaysj7xdrs42rv7rhj-libva-intel-driver-1.7.3/lib/dri/i965_drv_video.la
+├── i965_drv_video.so -> /nix/store/nzwazgrr6lwsx6xaysj7xdrs42rv7rhj-libva-intel-driver-1.7.3/lib/dri/i965_drv_video.so
+├── nvidia_drv_video.so -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/nvidia_drv_video.so
+├── s3g_drv_video.so -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/s3g_drv_video.so
+├── vdpau_drv_video.la -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/vdpau_drv_video.la
+└── vdpau_drv_video.so -> /nix/store/cjahl0i6zr50rd2lap5yvif9gdfjw5d0-libva-vdpau-driver-0.7.4/lib/dri/vdpau_drv_video.so
+```
+
+Also interesting (from `journalctl -u display-manager`):
+
+Jan 18 02:28:02 cstrahan-mbp-nixos display-manager[2871]: (II) Loading sub module "dri2"
+Jan 18 02:28:02 cstrahan-mbp-nixos display-manager[2871]: (II) LoadModule: "dri2"
+Jan 18 02:28:02 cstrahan-mbp-nixos display-manager[2871]: (II) Module "dri2" already built-in
+Jan 18 02:28:02 cstrahan-mbp-nixos display-manager[2871]: (II) NVIDIA(0): [DRI2] Setup complete
+Jan 18 02:28:02 cstrahan-mbp-nixos display-manager[2871]: (II) NVIDIA(0): [DRI2]   VDPAU driver: nvidia
+
+So I'm surprised by the `libGL: screen 0 does not appear to be DRI2 capable` message from `zoom-us`...
+
+I might try the `"nouveau"` driver and see if things look any different. If so, perhaps we need to tweak the way the proprietary nvidia drivers are handled.
