@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Mon, 26 Jun 2017 19:04:41 +0000
-Message-ID: <26021.merged.1498503881@nixpkgs.nixlore.dev>
-In-Reply-To: <26021@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev>
+Subject: Re: cabal2nix unusable from within a nix-shell
+Date: Tue, 27 Jun 2017 06:53:27 +0000
+Message-ID: <25717.c311269509@nixpkgs.nixlore.dev>
+In-Reply-To: <25717@nixpkgs.nixlore.dev>
+References: <25717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25717#issuecomment-311269509
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b686fd157062c9b738393c13b8c59f5685462fd2.
+it's not true for developers withoutNixOS at least by default
