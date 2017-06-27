@@ -1,19 +1,24 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "oxij" <oxij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Datadog: package update + module refactoring
-Date: Tue, 27 Jun 2017 06:55:46 +0000
-Message-ID: <26350.rc124190892@nixpkgs.nixlore.dev>
-In-Reply-To: <26350.rc124118930@nixpkgs.nixlore.dev>
-References: <26350@nixpkgs.nixlore.dev> <26350.rc124118930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xen_4_8: init at 4.8.1
+Date: Tue, 27 Jun 2017 11:09:27 +0000
+Message-ID: <26492.c311326896@nixpkgs.nixlore.dev>
+In-Reply-To: <26492@nixpkgs.nixlore.dev>
+References: <26492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26350#discussion_r124190892
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26492#issuecomment-311326896
+X-GitHub-Login: oxij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/dd-agent/trace-deps.nix b/pkgs/tools/networking/dd-agent/trace-deps.nix
-> @@ -0,0 +1,73 @@
-> +[ { goPackagePath = "github.com/cihub/seelog";
+michalpalka <notifications@github.com> writes:
 
-It was written by hand as I couldn't get go2nix to work on their setup as they use Rake or something and I'm not a Go guy to try and figure it out.
+> Is the idea to use ipxe packaged separately?
+
+Yes, to make xen-light even lighter.
+
+> Actually, this code has since been dropped from the PR–see comment below, which I reproduce here:
+
+No, I just fetched this branch and its still there.
+Also the tabs in xen-dom0.nix are still there.
