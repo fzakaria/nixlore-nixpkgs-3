@@ -1,36 +1,39 @@
-From: "selaux" <selaux@users.noreply.github.com>
+From: "Stefan Lau" <github@stefanlau.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustRegistry: 2017-06-25 -> 2017-06-27
-Date: Tue, 27 Jun 2017 19:07:38 +0000
-Message-ID: <26908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustRegistry: 2017-06-25 -> 2017-06-27
+Date: Tue, 27 Jun 2017 19:07:39 +0000
+Message-ID: <26908.patch.55fc963122e8@nixpkgs.nixlore.dev>
+In-Reply-To: <26908@nixpkgs.nixlore.dev>
+References: <26908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26908/commits/55fc963122e865e673581881bc15a79c4f930dc7
 X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Index update.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/rust-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26908
-base-commit: b475d5f04c5223b98ed0e731b815f1061728ddbf
+diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
+index aed51a448739..eb15da9dfdc7 100644
+--- a/pkgs/top-level/rust-packages.nix
++++ b/pkgs/top-level/rust-packages.nix
+@@ -7,13 +7,13 @@
+ { stdenv, fetchFromGitHub, git }:
+ 
+ stdenv.mkDerivation {
+-  name = "rustRegistry-2017-06-25";
++  name = "rustRegistry-2017-06-27";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "crates.io-index";
+-    rev = "9714616bf3b7836cb827d8d1eabef017d730fb5e";
+-    sha256 = "02lpmjsqwa16j14y3jzgw4dpzfy001nfyi78x9b8rgp1w3qdjbkr";
++    rev = "de7301b4aa5a933658ab14dba972cc2cab77da1c";
++    sha256 = "0dyx5n789pkmvk7x876v8rnagzp7xc8r2iysj2b70vcsqdvidnax";
+   };
+   phases = [ "unpackPhase" "installPhase" ];
+   installPhase = ''
