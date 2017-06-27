@@ -1,17 +1,36 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux bootstrap tools: Use same derivation whether cross compiling or not
-Date: Tue, 27 Jun 2017 20:11:03 +0000
-Message-ID: <26883.c311471079@nixpkgs.nixlore.dev>
-In-Reply-To: <26883@nixpkgs.nixlore.dev>
-References: <26883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockerTools.buildImage: configurable timestamp
+Date: Tue, 27 Jun 2017 20:11:32 +0000
+Message-ID: <26911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26883#issuecomment-311471079
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26911
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg Ah, that is because without `call-package`, the derivations aren't spliced with `buildDrv` and `crossDrv` so I need to use `buildPackages.foobar`.
+###### Motivation for this change
 
-Also, I realized from the fact that `glibc` wasn't cached that I also had was comparing the wrong target platforms too. The stdenv targets the platform it runs on, so `target == host` always. My `target != host` check should instead be `host != build` checks.
+This way not all images have to be from 47 years ago, making it much easier to find the one you're looking for.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26911
+base-commit: 2c30e5e75449729a903112044a2c9171310c6f2c
