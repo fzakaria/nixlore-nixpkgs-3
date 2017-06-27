@@ -1,58 +1,104 @@
-From: "danielfullmer" <danielfullmer@users.noreply.github.com>
+From: "Daniel Fullmer" <danielrf12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fixes for gnupg agent module
-Date: Tue, 27 Jun 2017 00:02:39 +0000
-Message-ID: <26888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnupg agent module: Remove unnecessary unit configuration
+Date: Tue, 27 Jun 2017 00:02:40 +0000
+Message-ID: <26888.patch.238996f5f6e0@nixpkgs.nixlore.dev>
+In-Reply-To: <26888@nixpkgs.nixlore.dev>
+References: <26888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26888/commits/238996f5f6e0a22b1d98ce182ad9c3f9aa696090
 X-GitHub-Login: danielfullmer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-1b6176e45b05cbb89cac49359ba15a15c9187f68 caused a few problems for me with the gnupg agent module in nixos.
-With `programs.gnupg.agent.enable` and `programs.gnupg.agent.enableSSHSupport` both set to `true`, logging in freezes for me while running `gpg-connect-agent`.
-
-Additionally, I get the following messages in the journal:
-> machine# [    6.342172] gpg-agent[837]: gpg-agent (GnuPG) 2.1.21 starting in supervised mode.
-> machine# [    6.343164] gpg-agent[837]: using fd 3 for std socket (/run/user/1000/gnupg/S.gpg-agent)
-> machine# [    6.344159] gpg-agent[837]: cannot listen on more than one std socket
-> machine# [    6.345041] gpg-agent[837]: using fd 5 for ssh socket (/run/user/1000/gnupg/S.gpg-agent.ssh)
-> machine# [    6.346120] gpg-agent[837]: cannot listen on more than one ssh socket
-> machine# [    6.347068] gpg-agent[837]: listening on: std=3 extra=-1 browser=-1 ssh=5
-
-It appears that duplicating the systemd units in both `systemd.packages` as well as `systemd.user.{sockets,services}` causes gpg-agent to try to bind to multiple sockets. Perhaps this causes gpg-connect-agent to freeze? In any case, I don't see why we can't just use the upstream systemd units, which fixes the problem for me anyway.
-
-In case it's useful, I'll mention that I also wrote some nixos tests to ensure the gpg agent config is working properly, since this seems to break for me frequently. These tests ensure pinentry displays properly when invoked through gpg-agent, both for console and x11 usage:
-https://github.com/danielfullmer/nixos-config/blob/master/tests/gpg-agent.nix
-https://github.com/danielfullmer/nixos-config/blob/master/tests/gpg-agent-x11.nix
-
-While writing these tests, I also noticed that the nixos test driver fails with:
-> machine# [    3.697077] backdoor-start[669]: gpg-connect-agent: failed to create temporary file '/root/.gnupg/.#lk0x0000000001795470.machine.675': No such file or directory
-
-I can't think of any reason why noninteractive shells would need to call `gpg-connect-agent`, so I restricted that to `interactiveShellInit`, but I might be overlooking something by doing so.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+These just seem to duplicate upstream systemd units, which are already
+included in nixos configuration by systemd.packages
 ---
+ nixos/modules/programs/gnupg.nix | 55 --------------------------------
+ 1 file changed, 55 deletions(-)
 
-CC @CMCDragonkai @fpletz
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26888
-base-commit: 271d3f7a432f60f6367ffcbf1096fed15b397fa5
+diff --git a/nixos/modules/programs/gnupg.nix b/nixos/modules/programs/gnupg.nix
+index 68adee94f79e..f2f5fe4ea80b 100644
+--- a/nixos/modules/programs/gnupg.nix
++++ b/nixos/modules/programs/gnupg.nix
+@@ -55,79 +55,24 @@ in
+   };
+ 
+   config = mkIf cfg.agent.enable {
+-    systemd.user.services.gpg-agent = {
+-      serviceConfig = {
+-        ExecStart = [
+-          ""
+-          ("${pkgs.gnupg}/bin/gpg-agent --supervised "
+-            + optionalString cfg.agent.enableSSHSupport "--enable-ssh-support")
+-        ];
+-        ExecReload = "${pkgs.gnupg}/bin/gpgconf --reload gpg-agent";
+-      };
+-    };
+-
+     systemd.user.sockets.gpg-agent = {
+       wantedBy = [ "sockets.target" ];
+-      listenStreams = [ "%t/gnupg/S.gpg-agent" ];
+-      socketConfig = {
+-        FileDescriptorName = "std";
+-        SocketMode = "0600";
+-        DirectoryMode = "0700";
+-      };
+     };
+ 
+     systemd.user.sockets.gpg-agent-ssh = mkIf cfg.agent.enableSSHSupport {
+       wantedBy = [ "sockets.target" ];
+-      listenStreams = [ "%t/gnupg/S.gpg-agent.ssh" ];
+-      socketConfig = {
+-        FileDescriptorName = "ssh";
+-        Service = "gpg-agent.service";
+-        SocketMode = "0600";
+-        DirectoryMode = "0700";
+-      };
+     };
+ 
+     systemd.user.sockets.gpg-agent-extra = mkIf cfg.agent.enableExtraSocket {
+       wantedBy = [ "sockets.target" ];
+-      listenStreams = [ "%t/gnupg/S.gpg-agent.extra" ];
+-      socketConfig = {
+-        FileDescriptorName = "extra";
+-        Service = "gpg-agent.service";
+-        SocketMode = "0600";
+-        DirectoryMode = "0700";
+-      };
+     };
+ 
+     systemd.user.sockets.gpg-agent-browser = mkIf cfg.agent.enableBrowserSocket {
+       wantedBy = [ "sockets.target" ];
+-      listenStreams = [ "%t/gnupg/S.gpg-agent.browser" ];
+-      socketConfig = {
+-        FileDescriptorName = "browser";
+-        Service = "gpg-agent.service";
+-        SocketMode = "0600";
+-        DirectoryMode = "0700";
+-      };
+-    };
+-
+-    systemd.user.services.dirmngr = {
+-      requires = [ "dirmngr.socket" ];
+-      after = [ "dirmngr.socket" ];
+-      unitConfig = {
+-        RefuseManualStart = "true";
+-      };
+-      serviceConfig = {
+-        ExecStart = "${pkgs.gnupg}/bin/dirmngr --supervised";
+-        ExecReload = "${pkgs.gnupg}/bin/gpgconf --reload dirmngr";
+-      };
+     };
+ 
+     systemd.user.sockets.dirmngr = {
+       wantedBy = [ "sockets.target" ];
+-      listenStreams = [ "%t/gnupg/S.dirmngr" ];
+-      socketConfig = {
+-        SocketMode = "0600";
+-        DirectoryMode = "0700";
+-      };
+     };
+ 
+     systemd.packages = [ pkgs.gnupg ];
