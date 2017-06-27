@@ -1,27 +1,29 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic init at 1.6.1
-Date: Tue, 27 Jun 2017 20:34:17 +0000
-Message-ID: <26584.rc124388027@nixpkgs.nixlore.dev>
-In-Reply-To: <26584.rc124386862@nixpkgs.nixlore.dev>
-References: <26584@nixpkgs.nixlore.dev> <26584.rc124386862@nixpkgs.nixlore.dev>
+Subject: firefox does not support gamepads
+Date: Tue, 27 Jun 2017 20:58:16 +0000
+Message-ID: <26913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#discussion_r124388027
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26913
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/blackmagic/default.nix b/pkgs/development/tools/misc/blackmagic/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +
-> +  # Prevent calling out to `git' to generate a version number:
-> +  postPatch = ''
-> +    substituteInPlace src/Makefile \
-> +      --replace '`git describe --always --dirty`' '${version}'
-> +  '';
-> +
-> +  buildPhase = "${bash}/bin/bash ${./helper.sh}";
+## Issue description
+No gamepads are detected in firefox. firefox-bin and chromium work fine.
 
-`stdenv.shell` is bash; alternatively, you could simply call out to `sh`
+
+### Steps to reproduce
+go to http://html5gamepad.com/ in firefox
+
+
+## Technical details
+
+- System: 17.03.1395.9b948ea439 (Gorilla)
+- Nix version: nix-env (Nix) 1.11.11
+- Nixpkgs version: "17.03.1395.9b948ea439"
+- Sandboxing enabled:  true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26913
