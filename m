@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_4: 4.0.0 -> 4.0.1
-Date: Tue, 27 Jun 2017 15:23:36 +0000
-Message-ID: <26905.c311393276@nixpkgs.nixlore.dev>
-In-Reply-To: <26905@nixpkgs.nixlore.dev>
-References: <26905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Yade: init at 2017.01a
+Date: Tue, 27 Jun 2017 15:27:45 +0000
+Message-ID: <26651.c311394536@nixpkgs.nixlore.dev>
+In-Reply-To: <26651@nixpkgs.nixlore.dev>
+References: <26651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26905#issuecomment-311393276
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26651#issuecomment-311394536
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that this is a mass darwin rebuild, I'd probably send it to staging. Otherwise looks good.
+I expect https://github.com/NixOS/nixpkgs/pull/26873 supercedes this PR, please re-open if I'm mistaken.
