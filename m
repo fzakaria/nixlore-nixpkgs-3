@@ -1,10 +1,12 @@
-From: "robx" <robx@users.noreply.github.com>
+From: "Robert Vollmert" <rob@vllmrt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bundix: upgrade to 2.2.1
-Date: Tue, 27 Jun 2017 08:57:24 +0000
-Message-ID: <26894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bundix: upgrade to 2.2.1
+Date: Tue, 27 Jun 2017 08:57:25 +0000
+Message-ID: <26894.patch.ed6d6ae2bd60@nixpkgs.nixlore.dev>
+In-Reply-To: <26894@nixpkgs.nixlore.dev>
+References: <26894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26894/commits/ed6d6ae2bd608c1ad8d86c187bc2df97477494d9
 X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,27 +21,27 @@ E.g.
 $ nix-build --argstr url https://rubygems.org/gems/nio4r-2.1.0.gem /nix/store/y6959dxal86l3alc0ryf7752prbbkzxg-bundix-2.2.0/lib/ruby/gems/2.3.0/gems/bundix-2.2.0/lib/bundix/fetchurl-force.nix
 error: getting status of ‘/nix/store/y6959dxal86l3alc0ryf7752prbbkzxg-bundix-2.2.0/lib/ruby/gems/2.3.0/gems/bundix-2.2.0/lib/bundix/fetchurl-force.nix’: No such file or directory
 ```
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ruby-modules/bundix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26894
-base-commit: 32705450944254f3f49b09671efaadca31ed8a48
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index 919b4b00319b..8ccc6dbf306f 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -5,13 +5,13 @@ buildRubyGem rec {
+ 
+   name = "${gemName}-${version}";
+   gemName = "bundix";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "manveru";
+     repo = "bundix";
+     rev = version;
+-    sha256 = "0lnzkwxprdz73axk54y5p5xkw56n3lra9v2dsvqjfw0ab66ld0iy";
++    sha256 = "1gh90yxm4k27jdjdl3r31fcg4sk7k54jlbw1zfm1p9q3i7k8x4i7";
+   };
+ 
+   buildInputs = [bundler];
