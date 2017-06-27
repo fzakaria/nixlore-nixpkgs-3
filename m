@@ -1,17 +1,15 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
-Date: Tue, 27 Jun 2017 18:03:56 +0000
-Message-ID: <26275.c311438270@nixpkgs.nixlore.dev>
+Date: Tue, 27 Jun 2017 18:07:03 +0000
+Message-ID: <26275.c311439059@nixpkgs.nixlore.dev>
 In-Reply-To: <26275@nixpkgs.nixlore.dev>
 References: <26275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-311438270
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-311439059
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should we also cherry pick this to 17.03? since rust 1.x is backwards compatible
-
-\cc @LnL7 @anderspapitto
+I have no opinion on cherry-picking to 17.03
