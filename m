@@ -1,15 +1,15 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rust: 1.15.0 -> 1.17.0
-Date: Tue, 27 Jun 2017 18:07:03 +0000
-Message-ID: <26275.c311439059@nixpkgs.nixlore.dev>
-In-Reply-To: <26275@nixpkgs.nixlore.dev>
-References: <26275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ranger: add imagePreviewSupport option and make previews work out of the box
+Date: Tue, 27 Jun 2017 19:40:57 +0000
+Message-ID: <26453.merged.1498592457@nixpkgs.nixlore.dev>
+In-Reply-To: <26453@nixpkgs.nixlore.dev>
+References: <26453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26275#issuecomment-311439059
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26453
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have no opinion on cherry-picking to 17.03
+Merged into master as 4e44b638929b4ef3d768a455854c13917710b74b.
