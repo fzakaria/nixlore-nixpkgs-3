@@ -1,26 +1,27 @@
-From: "photm5" <photm5@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pybitmessage: 0.4.4 -> 0.6.2
-Date: Tue, 27 Jun 2017 20:14:16 +0000
-Message-ID: <26616.rc124383089@nixpkgs.nixlore.dev>
-In-Reply-To: <26616.rc124123508@nixpkgs.nixlore.dev>
-References: <26616@nixpkgs.nixlore.dev> <26616.rc124123508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dockerTools.buildImage: configurable timestamp
+Date: Tue, 27 Jun 2017 20:14:29 +0000
+Message-ID: <26911.rc124383139@nixpkgs.nixlore.dev>
+In-Reply-To: <26911.patch.54419f301633@nixpkgs.nixlore.dev>
+References: <26911@nixpkgs.nixlore.dev> <26911.patch.54419f301633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26616#discussion_r124383089
-X-GitHub-Login: photm5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26911#discussion_r124383139
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/wrap.sh b/pkgs/development/interpreters/python/wrap.sh
-> @@ -30,7 +30,7 @@ patchPythonScript() {
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -380,14 +380,16 @@ rec {
+> [...]
+>    }:
 >  
->      # The magicalSedExpression will invoke a "$(basename "$f")", so
->      # if you change $f to something else, be sure to also change it
-> -    # in pkgs/top-level/python-packages.nix!
-> +    # in wrap-python.nix!
->      # It also uses $program_PYTHONPATH.
->      sed -i "$f" -re '@magicalSedExpression@'
->  }
+>      let
+>        baseName = baseNameOf name;
+>  
+>        # Create a JSON blob of the configuration. Set the date to unix zero.
+>        baseJson = writeText "${baseName}-config.json" (builtins.toJSON {
+> -        created = "1970-01-01T00:00:01Z";
 
-Could you elaborate some more?  My intention was only to fix the broken reference to `wrap-python.nix`, nothing else.  If there's more to be done in `wrap.sh`, it should probably not be in this PR, since fixing that reference is already extraneous to this PR, which is about bitmessage.
+you can use `inherit config created;` here
