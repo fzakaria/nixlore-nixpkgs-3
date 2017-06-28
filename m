@@ -1,13 +1,13 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
-Date: Wed, 28 Jun 2017 22:15:37 +0000
-Message-ID: <25600.rc124670637@nixpkgs.nixlore.dev>
-In-Reply-To: <25600.patch.407324faa9b1@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev> <25600.patch.407324faa9b1@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2017 22:20:30 +0000
+Message-ID: <25600.rc124671470@nixpkgs.nixlore.dev>
+In-Reply-To: <25600.rc124670637@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev> <25600.rc124670637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124670637
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124671470
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      fetchurl {
 > +        url = "https://edgehill.s3-us-west-2.amazonaws.com/${version}-${subVersion}/linux-deb/x64/NylasMail.deb";
 
-More users would be interested in packages built by Nix infrastructure, not some binary package created by some random person.
+This is coming [straight from them](https://www.nylas.com/nylas-mail/), not some random person. I tried to build it from source but there is a lot involved. You're welcome to create a package that builds it.
