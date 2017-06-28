@@ -1,73 +1,45 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] ndn-cxx, nfd, ndn-tools, repo-ng: Fix up quotes in configurePhase.
-Date: Wed, 28 Jun 2017 07:17:10 +0000
-Message-ID: <26923.patch.a2b5c0916821@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] ndn: Fix wrong outputs.
+Date: Wed, 28 Jun 2017 07:17:11 +0000
+Message-ID: <26923.patch.9d8c511fa8a5@nixpkgs.nixlore.dev>
 In-Reply-To: <26923@nixpkgs.nixlore.dev>
 References: <26923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923/commits/a2b5c091682110ffbf71b157fed70895b6459755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923/commits/9d8c511fa8a53a694c27f819977e16d5d4e6bdfb
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/named-data/nfd/default.nix                | 7 ++++---
- pkgs/tools/networking/named-data/ndn-tools/default.nix | 6 +++---
- pkgs/tools/networking/named-data/repo-ng/default.nix   | 6 +++---
- 3 files changed, 10 insertions(+), 9 deletions(-)
+ pkgs/development/libraries/ndn-cxx/default.nix | 2 ++
+ pkgs/servers/named-data/nfd/default.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/development/libraries/ndn-cxx/default.nix b/pkgs/development/libraries/ndn-cxx/default.nix
+index de1e5629c35a..e26bd5445cde 100644
+--- a/pkgs/development/libraries/ndn-cxx/default.nix
++++ b/pkgs/development/libraries/ndn-cxx/default.nix
+@@ -27,6 +27,8 @@ stdenv.mkDerivation {
+     LD_LIBRARY_PATH=build/ build/unit-tests
+   '';
+ 
++  outputs = [ "dev" "out" ];
++
+   meta = with stdenv.lib; {
+     homepage = "http://named-data.net/";
+     description = "A Named Data Neworking (NDN) or Content Centric Networking (CCN) abstraction";
 diff --git a/pkgs/servers/named-data/nfd/default.nix b/pkgs/servers/named-data/nfd/default.nix
-index 8386604d19d1..fb9e73aed003 100644
+index fb9e73aed003..e7350b5f2b12 100644
 --- a/pkgs/servers/named-data/nfd/default.nix
 +++ b/pkgs/servers/named-data/nfd/default.nix
-@@ -16,9 +16,10 @@ stdenv.mkDerivation {
-   preConfigure = ''
-     patchShebangs waf
-     ./waf configure \
--      --boost-includes=${boost.dev}/include \
--      --boost-libs=${boost.out}/lib \
--      --prefix=$out
-+      --boost-includes="${boost.dev}/include" \
-+      --boost-libs="${boost.out}/lib" \
-+      --without-websocket \
-+      --prefix="$out"
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
    '';
-   buildPhase = ''
-     ./waf
-diff --git a/pkgs/tools/networking/named-data/ndn-tools/default.nix b/pkgs/tools/networking/named-data/ndn-tools/default.nix
-index c93f552a7c9f..0332c407cfb3 100644
---- a/pkgs/tools/networking/named-data/ndn-tools/default.nix
-+++ b/pkgs/tools/networking/named-data/ndn-tools/default.nix
-@@ -16,9 +16,9 @@ in stdenv.mkDerivation {
-   preConfigure = ''
-     patchShebangs waf
-     ./waf configure \
--      --boost-includes=${boost.dev}/include \
--      --boost-libs=${boost.out}/lib \
--      --prefix=$out
-+      --boost-includes="${boost.dev}/include" \
-+      --boost-libs="${boost.out}/lib" \
-+      --prefix="$out"
-   '';
-   buildPhase = ''
-     ./waf
-diff --git a/pkgs/tools/networking/named-data/repo-ng/default.nix b/pkgs/tools/networking/named-data/repo-ng/default.nix
-index 102c0ac92fa3..4e6dbdc1f93f 100644
---- a/pkgs/tools/networking/named-data/repo-ng/default.nix
-+++ b/pkgs/tools/networking/named-data/repo-ng/default.nix
-@@ -16,10 +16,10 @@ stdenv.mkDerivation {
-   preConfigure = ''
-     patchShebangs waf
-     ./waf configure \
--      --boost-includes=${boost.dev}/include \
--      --boost-libs=${boost.out}/lib \
-+      --boost-includes="${boost.dev}/include" \
-+      --boost-libs="${boost.out}/lib" \
-       --with-tests \
--      --prefix=$out
-+      --prefix="$out"
-   '';
-   buildPhase = ''
-     ./waf
+   # Even though there are binaries, they don't get put in "bin" by default, so
+   # this ordering seems to be a better one. ~ C.
+-  outputs = [ "out" "dev" "doc" ];
++  outputs = [ "out" "dev" ];
+   meta = with stdenv.lib; {
+     homepage = "http://named-data.net/";
+     description = "Named Data Neworking (NDN) Forwarding Daemon";
