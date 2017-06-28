@@ -1,27 +1,37 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: installer.nix test: test ZFS install use case
-Date: Wed, 28 Jun 2017 12:46:56 +0000
-Message-ID: <26917.rc124530367@nixpkgs.nixlore.dev>
-In-Reply-To: <26917.rc124460649@nixpkgs.nixlore.dev>
-References: <26917@nixpkgs.nixlore.dev> <26917.rc124460649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mergerfs: 2.16.1 -> 2.22.1
+Date: Wed, 28 Jun 2017 12:49:49 +0000
+Message-ID: <26929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26917#discussion_r124530367
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26929
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-> @@ -332,6 +334,39 @@ in {
-> [...]
-> +    {
-> +      extraInstallerConfig = {
-> +        boot.supportedFilesystems = [ "zfs" ];
-> +      };
-> +
-> +      extraConfig = ''
-> +        boot.supportedFilesystems = [ "zfs" ];
-> +        boot.zfs.devNodes = "/dev/disk/by-uuid/";
+###### Motivation for this change
 
-This is unique to the qemu disks, as they don't have a `by-id` path.
+mergerfs: 2.16.1 -> 2.22.1
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @makefu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26929
+base-commit: 425e9ce493218acc5dd001cf7656e45f73b82596
