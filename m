@@ -1,18 +1,27 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skopeo: 0.1.18 -> 0.1.22
-Date: Wed, 28 Jun 2017 17:29:32 +0000
-Message-ID: <26935.c311731023@nixpkgs.nixlore.dev>
-In-Reply-To: <26935@nixpkgs.nixlore.dev>
-References: <26935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
+Date: Wed, 28 Jun 2017 17:55:53 +0000
+Message-ID: <26897.rc124610941@nixpkgs.nixlore.dev>
+In-Reply-To: <26897.rc124564508@nixpkgs.nixlore.dev>
+References: <26897@nixpkgs.nixlore.dev> <26897.rc124564508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26935#issuecomment-311731023
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124610941
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus you are right.
-There has to be a /etc/docker/certs.d directory that has to be readable by group docker.
+> diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +    environment.extraInit = ''
+> +
+> +      # reset TERM with new TERMINFO available (if any)
+> +      export TERM=$TERM
+> +    '';
+> +
+> +    security.sudo.extraConfig = ''
 
-because of the dependency https://github.com/projectatomic/skopeo/blob/master/vendor/github.com/containers/image/docker/docker_client.go that relies on this directory since https://github.com/containers/image/commit/3aeae04bfdb976b91cb9c6850aaef7194e1a1950
+I have just gathered scattered options in the same file. This is not a new feature. Adding an option could be good, but that's not related to this PR.
