@@ -1,27 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
-Date: Wed, 28 Jun 2017 05:23:56 +0000
-Message-ID: <25600.rc124454369@nixpkgs.nixlore.dev>
-In-Reply-To: <25600.rc124378927@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev> <25600.rc124378927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] BundlerEnv, now with groups and paths
+Date: Wed, 28 Jun 2017 06:40:38 +0000
+Message-ID: <25980.c311570778@nixpkgs.nixlore.dev>
+In-Reply-To: <25980@nixpkgs.nixlore.dev>
+References: <25980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124454369
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980#issuecomment-311570778
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
-> @@ -0,0 +1,137 @@
-> [...]
-> +    nodejs
-> +    nspr
-> +    nss
-> +    pango
-> +    python2
-> +    udev
-> +    wget
-> +    xorg.libX11
-
-Passing them as parameters to the expression
+It would be also nice to have an example in `nixpkgs/doc/language-frameworks/ruby.xml`. Also when to use `bundlerEnv` or when `bundlerApp` (or just `bundlerApp` when older variant is deprecated).
