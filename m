@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rcherrueau" <rcherrueau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing nixpkgs.ccl does not give me a ccl binary
-Date: Wed, 28 Jun 2017 16:26:51 +0000
-Message-ID: <26934.c311713835@nixpkgs.nixlore.dev>
-In-Reply-To: <26934@nixpkgs.nixlore.dev>
-References: <26934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-packages: use older version of apply-refact with ghc-8.0.x
+Date: Wed, 28 Jun 2017 16:41:53 +0000
+Message-ID: <26896.rc124593000@nixpkgs.nixlore.dev>
+In-Reply-To: <26896.rc124565221@nixpkgs.nixlore.dev>
+References: <26896@nixpkgs.nixlore.dev> <26896.rc124565221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26934#issuecomment-311713835
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26896#discussion_r124593000
+X-GitHub-Login: rcherrueau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package only contains `bin/lx86cl64`.  The same goes for current nixpkgs master. /cc maintainers: @7c6f434c, @muflax, @tohl.
+> diff --git a/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-8.0.x.nix
+> @@ -55,5 +55,6 @@ self: super: {
+>    # https://github.com/thoughtbot/yesod-auth-oauth2/pull/77
+>    yesod-auth-oauth2 = doJailbreak super.yesod-auth-oauth2;
+>  
+> -
+> +  # Newer version require ghc 8.2
+
+Done
