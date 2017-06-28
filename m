@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mergerfs: 2.16.1 -> 2.22.1
-Date: Wed, 28 Jun 2017 23:13:06 +0000
-Message-ID: <26929.rc124679255@nixpkgs.nixlore.dev>
-In-Reply-To: <26929.patch.8461e31dc95f@nixpkgs.nixlore.dev>
-References: <26929@nixpkgs.nixlore.dev> <26929.patch.8461e31dc95f@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2017 23:14:45 +0000
+Message-ID: <26929.rc124679486@nixpkgs.nixlore.dev>
+In-Reply-To: <26929.rc124679255@nixpkgs.nixlore.dev>
+References: <26929@nixpkgs.nixlore.dev> <26929.rc124679255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26929#discussion_r124679255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26929#discussion_r124679486
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      deepClone = true;
 > +    leaveDotGit = true;
 
-I got a different sha256 and probably this option is the fault. Is it really required for the build?
+builds also without `leaveDotGit`.
