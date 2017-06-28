@@ -1,15 +1,27 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/33] BundlerEnv, now with groups and paths
-Date: Wed, 28 Jun 2017 15:59:20 +0000
-Message-ID: <25980.c311705613@nixpkgs.nixlore.dev>
-In-Reply-To: <25980@nixpkgs.nixlore.dev>
-References: <25980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
+Date: Wed, 28 Jun 2017 17:13:58 +0000
+Message-ID: <25600.rc124600422@nixpkgs.nixlore.dev>
+In-Reply-To: <25600.rc124378927@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev> <25600.rc124378927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980#issuecomment-311705613
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124600422
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's reasonable.
+> diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    nodejs
+> +    nspr
+> +    nss
+> +    pango
+> +    python2
+> +    udev
+> +    wget
+> +    xorg.libX11
+
+Sorry, could you elaborate? Isn't that what i'm currently doing?
