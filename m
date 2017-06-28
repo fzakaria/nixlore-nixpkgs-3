@@ -1,48 +1,35 @@
-From: "Christian Albrecht" <christian.albrecht@mayflower.de>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] skopeo: 0.1.18 -> 0.1.22 fix whitespace
-Date: Wed, 28 Jun 2017 16:46:59 +0000
-Message-ID: <26935.patch.dd484418a194@nixpkgs.nixlore.dev>
-In-Reply-To: <26935@nixpkgs.nixlore.dev>
-References: <26935@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] docker: 17.03.1-ce -> 17.03.2-ce
+Date: Wed, 28 Jun 2017 16:51:25 +0000
+Message-ID: <26936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26935/commits/dd484418a194c46a861dae83cfd59671154dd1e2
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26936
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/skopeo/path.patch | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
+Update
 
-diff --git a/pkgs/development/tools/skopeo/path.patch b/pkgs/development/tools/skopeo/path.patch
-index 35dec5aecbfd..eb3c54ae66c4 100644
---- a/pkgs/development/tools/skopeo/path.patch
-+++ b/pkgs/development/tools/skopeo/path.patch
-@@ -6,7 +6,7 @@ index 50e29b2..7108df5 100644
-  import (
-  	"fmt"
-  	"os"
--+        "path/filepath"
-++	"path/filepath"
-  
-  	"github.com/Sirupsen/logrus"
-  	"github.com/containers/image/signature"
-@@ -14,11 +14,11 @@ index 50e29b2..7108df5 100644
-  	policyPath := c.GlobalString("policy")
-  	var policy *signature.Policy // This could be cached across calls, if we had an application context.
-  	var err error
--+        var dir string
--+        if policyPath == "" {
--+              dir, err = filepath.Abs(filepath.Dir(os.Args[0]))
--+              policyPath = dir + "/../etc/default-policy.json"
--+        }
-++	var dir string
-++	if policyPath == "" {
-++		dir, err = filepath.Abs(filepath.Dir(os.Args[0]))
-++		policyPath = dir + "/../etc/default-policy.json"
-++	}
-  	if c.GlobalBool("insecure-policy") {
-  		policy = &signature.Policy{Default: []signature.PolicyRequirement{signature.NewPRInsecureAcceptAnything()}}
-  	} else if policyPath == "" {
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26936
+base-commit: 24c59a445275b726cec33242d741db8ad97c8ee9
