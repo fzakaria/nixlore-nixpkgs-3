@@ -1,34 +1,39 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] mcron: Fix attempt to set +s during install
-Date: Wed, 28 Jun 2017 19:54:39 +0000
-Message-ID: <26939.patch.7492873014f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] netselect: Fix attempt to use unsupported permissions on files in store
+Date: Wed, 28 Jun 2017 19:54:40 +0000
+Message-ID: <26939.patch.59bf263a5937@nixpkgs.nixlore.dev>
 In-Reply-To: <26939@nixpkgs.nixlore.dev>
 References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/7492873014f64ab52bb945f8335364830530dc8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/59bf263a593748bf5bb0510c5c638ef9c7c91045
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/mcron/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/networking/netselect/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/system/mcron/default.nix b/pkgs/tools/system/mcron/default.nix
-index a90d6afdc61f..5863504c7040 100644
---- a/pkgs/tools/system/mcron/default.nix
-+++ b/pkgs/tools/system/mcron/default.nix
-@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/networking/netselect/default.nix b/pkgs/tools/networking/netselect/default.nix
+index f326059d9d77..6015ff9fbc7c 100644
+--- a/pkgs/tools/networking/netselect/default.nix
++++ b/pkgs/tools/networking/netselect/default.nix
+@@ -8,10 +8,13 @@ stdenv.mkDerivation {
+     sha256 = "0y69z59vylj9x9nk5jqn6ihx7dkzg09gpv2w1q1rs8fmi4jr90gy";
+   };
  
-   patches = [ ./install-vixie-programs.patch ];
- 
-+  # don't attempt to chmod +s files in the nix store
-+  postPatch = ''
-+    substituteInPlace makefile.in --replace "rwxs" "rwx"
+-  preBuild = "
++  preBuild = ''
+     makeFlagsArray=(PREFIX=$out)
+-    substituteInPlace Makefile --replace '-o root' '' --replace '-g root' ''
+-  ";
++    substituteInPlace Makefile \
++      --replace "-o root" "" \
++      --replace "-g root" "" \
++      --replace "4755"    "0755"
 +  '';
-+
-   buildInputs = [ guile which ed ];
- 
-   doCheck = true;
+   
+   meta = {
+     homepage = http://alumnit.ca/~apenwarr/netselect/;
