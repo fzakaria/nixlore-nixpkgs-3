@@ -1,31 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] firejail: don't try to set setuid bit
-Date: Wed, 28 Jun 2017 19:54:45 +0000
-Message-ID: <26939.patch.707145a955ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] irods: Don't ask cmake to grant setuid permissions
+Date: Wed, 28 Jun 2017 19:54:46 +0000
+Message-ID: <26939.patch.8e5759e7d255@nixpkgs.nixlore.dev>
 In-Reply-To: <26939@nixpkgs.nixlore.dev>
 References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/707145a955ad0e771154cc45479038282c87dc41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/8e5759e7d255f30253d7097c11da2f7e8e800fc7
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firejail/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/tools/filesystems/irods/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
-index cf7fe8fc8418..1bbe8dbb160b 100644
---- a/pkgs/os-specific/linux/firejail/default.nix
-+++ b/pkgs/os-specific/linux/firejail/default.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation {
-   '';
+diff --git a/pkgs/tools/filesystems/irods/default.nix b/pkgs/tools/filesystems/irods/default.nix
+index 72118cada9f1..db69fa64c84d 100644
+--- a/pkgs/tools/filesystems/irods/default.nix
++++ b/pkgs/tools/filesystems/irods/default.nix
+@@ -40,6 +40,8 @@ in rec {
+         -DCMAKE_MODULE_LINKER_FLAGS=-Wl,-rpath,$out/lib
+         -DCMAKE_SHARED_LINKER_FLAGS=-Wl,-rpath,$out/lib
+         "
++
++      substituteInPlace cmake/server.cmake --replace SETUID ""
+     '';
  
-   preBuild = ''
--    sed -e "s@/etc/@$out/etc/@g" -i Makefile
-+    sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
-   '';
- 
-   meta = {
+     meta = common.meta // {
