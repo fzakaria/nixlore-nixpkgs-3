@@ -1,15 +1,15 @@
-From: "MostAwesomeDude" <MostAwesomeDude@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Named Data Networking (NDN) Tools
-Date: Wed, 28 Jun 2017 07:18:54 +0000
-Message-ID: <26923.c311577874@nixpkgs.nixlore.dev>
-In-Reply-To: <26923@nixpkgs.nixlore.dev>
-References: <26923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogland: 171.4694.35 -> 171.4694.61
+Date: Wed, 28 Jun 2017 07:32:40 +0000
+Message-ID: <26922.c311580727@nixpkgs.nixlore.dev>
+In-Reply-To: <26922@nixpkgs.nixlore.dev>
+References: <26922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923#issuecomment-311577874
-X-GitHub-Login: MostAwesomeDude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26922#issuecomment-311580727
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm. These actually do have releases; I'm going to fix that and rebase.
+i tested in ce88027 our new update script for jetbrain products (`nixpkgs/pkgs/applications/editors/jetbrains/update.pl`)
