@@ -1,15 +1,21 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-machine: 0.10.0 -> 0.12.0
-Date: Wed, 28 Jun 2017 18:11:09 +0000
-Message-ID: <26875.c311742298@nixpkgs.nixlore.dev>
-In-Reply-To: <26875@nixpkgs.nixlore.dev>
-References: <26875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lkl: 2017-03-24 -> 2017-06-27
+Date: Wed, 28 Jun 2017 18:15:56 +0000
+Message-ID: <26937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26875#issuecomment-311742298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26937
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I take it this received no testing?
+Now based on Linux 4.11
+
+Tested basic `cptofs` usage.
+
+cc @copumpkin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26937
+base-commit: c7278cfc0bb83225f9ccc9cf946e09d85bc10f35
