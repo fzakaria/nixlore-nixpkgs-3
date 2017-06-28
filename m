@@ -1,35 +1,34 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] mailutils: Fix attempts to set unsupported ownership and perms
-Date: Wed, 28 Jun 2017 19:54:38 +0000
-Message-ID: <26939.patch.d339dc762c73@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] mcron: Fix attempt to set +s during install
+Date: Wed, 28 Jun 2017 19:54:39 +0000
+Message-ID: <26939.patch.7492873014f6@nixpkgs.nixlore.dev>
 In-Reply-To: <26939@nixpkgs.nixlore.dev>
 References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/d339dc762c73564cfbd20ab6c9be803e9c12e1e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/7492873014f64ab52bb945f8335364830530dc8b
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mailutils/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/system/mcron/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-index 0ae993db332e..f83ea004db63 100644
---- a/pkgs/tools/networking/mailutils/default.nix
-+++ b/pkgs/tools/networking/mailutils/default.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/tools/system/mcron/default.nix b/pkgs/tools/system/mcron/default.nix
+index a90d6afdc61f..5863504c7040 100644
+--- a/pkgs/tools/system/mcron/default.nix
++++ b/pkgs/tools/system/mcron/default.nix
+@@ -10,6 +10,11 @@ stdenv.mkDerivation rec {
  
-   patches = [ ./path-to-cat.patch ./no-gets.patch ./scm_c_string.patch ];
+   patches = [ ./install-vixie-programs.patch ];
  
++  # don't attempt to chmod +s files in the nix store
 +  postPatch = ''
-+    sed -i -e '/chown root:mail/d' \
-+           -e 's/chmod [24]755/chmod 0755/' \
-+      */Makefile{,.in,.am}
++    substituteInPlace makefile.in --replace "rwxs" "rwx"
 +  '';
 +
-   configureFlags = [
-     "--with-gsasl"
-     "--with-gssapi=${gss}"
+   buildInputs = [ guile which ed ];
+ 
+   doCheck = true;
