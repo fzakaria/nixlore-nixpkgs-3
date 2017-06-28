@@ -1,18 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove types.string
-Date: Sat, 17 Jun 2017 14:15:59 +0000
-Message-ID: <16750.c309217627@nixpkgs.nixlore.dev>
-In-Reply-To: <16750@nixpkgs.nixlore.dev>
-References: <16750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cataclysm-dda-git: init at 2017-07-12
+Date: Wed, 28 Jun 2017 23:47:51 +0000
+Message-ID: <16683.c311822995@nixpkgs.nixlore.dev>
+In-Reply-To: <16683@nixpkgs.nixlore.dev>
+References: <16683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/16750#issuecomment-309217627
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/16683#issuecomment-311822995
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> $ git grep "types\.string;" | wc -l
-> 205
-
-Oh, that’s interesting. My `ag` search turned up no usage, but maybe I did it wrong.
+@rardiol Please provide a status update on this.
