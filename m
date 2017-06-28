@@ -1,42 +1,42 @@
 From: "Luke Gorrie" <luke@snabb.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] pharo: Add PharoV60.sources to support newer images
-Date: Wed, 28 Jun 2017 09:32:36 +0000
-Message-ID: <26924.patch.448fe1685617@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pharo: Compile with -DPharoVM
+Date: Wed, 28 Jun 2017 09:32:37 +0000
+Message-ID: <26924.patch.af92427f46f8@nixpkgs.nixlore.dev>
 In-Reply-To: <26924@nixpkgs.nixlore.dev>
 References: <26924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924/commits/448fe16856176a633e4e05d82ac57983d5e61bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924/commits/af92427f46f866327d757df8c0ed05ba129847a6
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/pharo/vm/share.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+This is important. The VM was not compiled in "Pharo mode" and this
+made certain primitives return different values to the Smalltalk side.
 
-diff --git a/pkgs/development/pharo/vm/share.nix b/pkgs/development/pharo/vm/share.nix
-index aba42e3981cb..54e686c82feb 100644
---- a/pkgs/development/pharo/vm/share.nix
-+++ b/pkgs/development/pharo/vm/share.nix
-@@ -31,6 +31,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0ykl1y0a4yy5qn8fwz0wkl8fcn4pqv9q0w0r2llhzdz3jdg1k69g";
-   };
+(Practically speaking I am surprised that the VM has been working
+basically fine for me for weeks, but this resolves a problem with
+adding filetree:// repositories with Monticello that failed in an
+obscure way when the file permissions lookup primitive did not behave
+as expected.)
+
+See also:
+https://pharo.fogbugz.com/f/cases/20217/Image-does-not-detect-incompatible-opensmalltalk-vm
+---
+ pkgs/development/pharo/vm/build-vm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
+index 2f2e125ea39e..054b64db732f 100644
+--- a/pkgs/development/pharo/vm/build-vm.nix
++++ b/pkgs/development/pharo/vm/build-vm.nix
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+   configureFlags = [ "--without-npsqueak"
+                      "--with-vmversion=5.0"
+                      "--with-src=${vm}" ];
+-  CFLAGS = "-msse2 -D_GNU_SOURCE -DCOGMTVM=0 -g -O2 -DNDEBUG -DDEBUGVM=0";
++  CFLAGS = "-DPharoVM -DIMMUTABILITY=1 -msse2 -D_GNU_SOURCE -DCOGMTVM=0 -g -O2 -DNDEBUG -DDEBUGVM=0";
+   LDFLAGS = "-Wl,-z,now";
  
-+  sources60Zip = fetchurl {
-+    url = http://files.pharo.org/sources/PharoV60.sources.zip;
-+    sha256 = "0xbdi679ryb2zg412xy6zkh22l20pmbl92m3qhfgzjvgybna8z2a";
-+  };
-+
-   buildInputs = [ unzip ];
- 
-   installPhase = ''
-@@ -43,6 +48,7 @@ stdenv.mkDerivation rec {
-     unzip ${sources30Zip} -d $prefix/lib/
-     unzip ${sources40Zip} -d $prefix/lib/
-     unzip ${sources50Zip} -d $prefix/lib/
-+    unzip ${sources60Zip} -d $prefix/lib/
-   '';
- 
-   meta = {
+   # VM sources require some patching before build.
