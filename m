@@ -1,17 +1,36 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-packages: use older version of apply-refact with ghc-8.0.x
+Subject: [PATCH 1/3] elpa-packages: 2017-06-28
 Date: Wed, 28 Jun 2017 22:38:53 +0000
-Message-ID: <26896.c311811927@nixpkgs.nixlore.dev>
-In-Reply-To: <26896@nixpkgs.nixlore.dev>
-References: <26896@nixpkgs.nixlore.dev>
+Message-ID: <26943.patch.e636454c4023@nixpkgs.nixlore.dev>
+In-Reply-To: <26943@nixpkgs.nixlore.dev>
+References: <26943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26896#issuecomment-311811927
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26943/commits/e636454c4023aa557594c040284acae482f3bbac
+X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti One could modify the script generating the auto-generated file to include a comment `# this is an auto-generated file by <name of script> do not modify` on every line.  If we would standardize on the specific string being used, we could even automatically reject PRs containing such modifications.
+---
+ pkgs/applications/editors/emacs-modes/elpa-generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-(Clearly, it wasn't clear enough, because the universe just created a person who didn't follow your scheme.)
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+index 7c0a7df26491..a7ac2325eaca 100644
+--- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+@@ -821,10 +821,10 @@
+     gited = callPackage ({ cl-lib ? null, elpaBuild, emacs, fetchurl, lib }:
+     elpaBuild {
+         pname = "gited";
+-        version = "0.2.2";
++        version = "0.2.5";
+         src = fetchurl {
+-          url = "https://elpa.gnu.org/packages/gited-0.2.2.tar";
+-          sha256 = "0ncxcrmiqhfzy18ssfkvbzmzwjbmr41ac1x7fpykrgihqiqglzfq";
++          url = "https://elpa.gnu.org/packages/gited-0.2.5.tar";
++          sha256 = "186cyay7nk2khnhilrwzjipb3syxl0s4n96b48j9plaba48azz11";
+         };
+         packageRequires = [ cl-lib emacs ];
+         meta = {
