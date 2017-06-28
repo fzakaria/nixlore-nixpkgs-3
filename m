@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: installer.nix test: test ZFS install use case
-Date: Wed, 28 Jun 2017 21:20:31 +0000
-Message-ID: <26917.c311795534@nixpkgs.nixlore.dev>
-In-Reply-To: <26917@nixpkgs.nixlore.dev>
-References: <26917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Purge stdenv.cross
+Date: Wed, 28 Jun 2017 21:23:21 +0000
+Message-ID: <26884.c311796188@nixpkgs.nixlore.dev>
+In-Reply-To: <26884@nixpkgs.nixlore.dev>
+References: <26884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26917#issuecomment-311795534
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884#issuecomment-311796188
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, definitely :) although I would steer clear from swap on zfs being in the tests.
+@bjornfor that's my fault with the sed before the manual fix up. I hope there's a way to filter-branch to fix that....
