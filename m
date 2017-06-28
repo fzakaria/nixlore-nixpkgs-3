@@ -1,15 +1,19 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: installer.nix test: test ZFS install use case
-Date: Wed, 28 Jun 2017 21:51:51 +0000
-Message-ID: <26917.c311802735@nixpkgs.nixlore.dev>
-In-Reply-To: <26917@nixpkgs.nixlore.dev>
-References: <26917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Fixup various setuid/setgid permission problems, part 2
+Date: Wed, 28 Jun 2017 21:56:38 +0000
+Message-ID: <26939.c311803831@nixpkgs.nixlore.dev>
+In-Reply-To: <26939@nixpkgs.nixlore.dev>
+References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26917#issuecomment-311802735
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939#issuecomment-311803831
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc Github is most definitely broken here, since I cannot add single line comments anymore, making reviews impractical. The printf comment refers to not using `echo -n`, but instead using printf %s, because MacOSX doesn't do 'echo -n'.
+@0xABAB thanks for the review and comments.  See #26600 for a bit of background, but basically for security reasons Nix no longer allows builders to set various permissions at any point during the build.  Previously builders could "pretend" to set things like `setsid` but those permissions were purged after the build exited.
+
+These changes should not change permissions on the completed outputs.  The goal is to prevent security holes on builders that allow this behavior and un-break the build on hosts using newer Nix that disallows setting these permissions even temporarily.
+
+Separately from working towards ensuring we're on the same page (above), is there something to be done to improve on these changes?
