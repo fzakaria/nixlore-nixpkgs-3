@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nas: init at 1.9.4
-Date: Wed, 28 Jun 2017 11:56:00 +0000
-Message-ID: <26712.rc124520690@nixpkgs.nixlore.dev>
-In-Reply-To: <26712.rc124370683@nixpkgs.nixlore.dev>
-References: <26712@nixpkgs.nixlore.dev> <26712.rc124370683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fixes for gnupg agent module
+Date: Wed, 28 Jun 2017 12:27:44 +0000
+Message-ID: <26888.c311644789@nixpkgs.nixlore.dev>
+In-Reply-To: <26888@nixpkgs.nixlore.dev>
+References: <26888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26712#discussion_r124520690
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26888#issuecomment-311644789
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nas/default.nix b/pkgs/servers/nas/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  src = fetchurl {
-> +    url = "mirror://sourceforge/${pname}/${pname}-${version}.src.tar.gz";
-> +    sha256 = "17dk0ckm6mp1ajc0cd6bwyi638ynw2f6bhbn7gynrs0wfmiyldng";
-> +  };
-> +
-> +  nativeBuildInputs = [ imake bison flex_2_6_1 gccmakedep ];
-> +
-> +  buildInputs = with xorg; [ xproto libXau libXt libXext libXaw libXpm ];
+Does `systemd.packages = [ pkgs.gnupg ];` place the sockets and services as systemd user-services and user-sockets as well (this is apparently because gnupg services are user-specific and not whole-system)? I'm not entirely sure how `systemd.packages = [ pkgs.gnupg ];` is interacting with the `systemd.user` nix code. This is because my configuration had only the `systemd.user` config and not the that specific line. Also if the upstream systemd units supplied by gnupg package works, why bother specifying any `systemd.user` config at all, then they should not be needed.
 
-@joachifm Done, thank you!
+Also there's a bit of a balance between reifying configuration as nix code, or leaving config as upstream. In some places of nixos, we've been moving configuration to use the nix language, this makes it somewhat more flexible when working in a nix configuration since overrides are possible. In other cases, porting the configuration takes too long and we have just left them as raw text that gets substituted into the relevant locations. I'm not sure whether it's better to have the systemd config for gnupg reified as nix config, or left as just systemd unit files.
