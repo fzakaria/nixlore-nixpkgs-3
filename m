@@ -1,17 +1,23 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Automated Emacs Package updates
-Date: Wed, 28 Jun 2017 23:30:13 +0000
-Message-ID: <26943.c311820214@nixpkgs.nixlore.dev>
-In-Reply-To: <26943@nixpkgs.nixlore.dev>
-References: <26943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Fixup various setuid/setgid permission problems, part 2
+Date: Wed, 28 Jun 2017 23:32:36 +0000
+Message-ID: <26939.rc124681926@nixpkgs.nixlore.dev>
+In-Reply-To: <26939.rc124661613@nixpkgs.nixlore.dev>
+References: <26939@nixpkgs.nixlore.dev> <26939.rc124661613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26943#issuecomment-311820214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939#discussion_r124681926
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cool that this is automated. 
+> diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+> @@ -27,7 +27,7 @@ stdenv.mkDerivation {
+>    '';
+>  
+>    preBuild = ''
+> -    sed -e "s@/etc/@$out/etc/@g" -i Makefile
+> +    sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
 
-There is little point in having PRs for automated updates, right? So, can we please add the auto update script to e.g. Hydra, which just runs and applies these changes by itself, then we won't see GitHub spammed with such updates anymore.
+Oh, I am sorry for wasting your time here.
