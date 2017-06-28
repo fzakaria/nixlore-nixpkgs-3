@@ -1,15 +1,25 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux bootstrap tools: Use same derivation whether cross compiling or not
-Date: Wed, 28 Jun 2017 04:44:00 +0000
-Message-ID: <26883.c311555057@nixpkgs.nixlore.dev>
-In-Reply-To: <26883@nixpkgs.nixlore.dev>
-References: <26883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/68] Purge stdenv.cross
+Date: Wed, 28 Jun 2017 04:55:36 +0000
+Message-ID: <26884.rc124452008@nixpkgs.nixlore.dev>
+In-Reply-To: <26884.rc124224079@nixpkgs.nixlore.dev>
+References: <26884@nixpkgs.nixlore.dev> <26884.rc124224079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26883#issuecomment-311555057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884#discussion_r124452008
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed again with a way to make the cross file even smaller. (!)
+> diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+> @@ -1,7 +1,9 @@
+>  { stdenv, lib, fetchurl, fetchpatch
+>  , zlib, xz, python2, findXMLCatalogs, libiconv
+> -, pythonSupport ? (! stdenv ? cross)
+> +, buildPlatform, hostPlatform
+> +, pythonSupport ? buildPlatform == hostPlatform
+>  , icuSupport ? false, icu ? null }:
+> +}:
+
+Thanks; fixed
