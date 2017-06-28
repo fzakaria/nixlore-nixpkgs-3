@@ -1,15 +1,28 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] skopeo: 0.1.18 -> 0.1.22
-Date: Wed, 28 Jun 2017 23:42:23 +0000
-Message-ID: <26935.c311822070@nixpkgs.nixlore.dev>
-In-Reply-To: <26935@nixpkgs.nixlore.dev>
-References: <26935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mergerfs: 2.16.1 -> 2.22.1
+Date: Wed, 28 Jun 2017 23:43:11 +0000
+Message-ID: <26929.rc124683292@nixpkgs.nixlore.dev>
+In-Reply-To: <26929.rc124679938@nixpkgs.nixlore.dev>
+References: <26929@nixpkgs.nixlore.dev> <26929.rc124679938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26935#issuecomment-311822070
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26929#discussion_r124683292
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oooh, I see... So normally, we patch nix packages to not rely on these folders. Could we do that here, please?
+> diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
+> @@ -1,18 +1,19 @@
+> [...]
+> -    sha256 = "12fqgk54fnnibqiq82p4g2k6qnw3iy6dd64csmlf73yi67za5iwf";
+> +    sha256 = "1rw9jxzryn687ivfis44aaflqhk77arm71q8hzlrs8lnjk83fn20";
+>      deepClone = true;
+> +    leaveDotGit = true;
+>    };
+>  
+> -  buildInputs = [ fuse pkgconfig which attr pandoc git ];
+> +  buildInputs = [ fuse pkgconfig which attr pandoc git autoconf automake libiconv libtool gettext ];
+
+The difference between nativeBuildInputs and buildinputs is still a bit opaque for me. There is an Issue to document it #1915 but it is open for 3 years now.
+Why is it better to do the split here between nativeBuildInputs and buildInputs?
