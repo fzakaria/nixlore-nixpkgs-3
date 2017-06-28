@@ -1,27 +1,15 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Theano cleanup
-Date: Wed, 28 Jun 2017 08:48:36 +0000
-Message-ID: <26580.rc124485146@nixpkgs.nixlore.dev>
-In-Reply-To: <26580.patch.303a3f972eab@nixpkgs.nixlore.dev>
-References: <26580@nixpkgs.nixlore.dev> <26580.patch.303a3f972eab@nixpkgs.nixlore.dev>
+Date: Wed, 28 Jun 2017 08:48:52 +0000
+Message-ID: <26580.r46775821@nixpkgs.nixlore.dev>
+In-Reply-To: <26580@nixpkgs.nixlore.dev>
+References: <26580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#discussion_r124485146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#pullrequestreview-46775821
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/Theano/default.nix b/pkgs/development/python-modules/Theano/default.nix
-> @@ -0,0 +1,101 @@
-> [...]
-> +          chmod +x "$out"
-> +        '';
-> +
-> +      # Theano spews warnings and disabled flags if the compiler isn't named g++
-> +      cxx_compiler = wrapped "g++" [ libgpuarray cudnn ];
-> +    in ''
-> +      substituteInPlace theano/configdefaults.py \
-> +        --subst-var-by cxx_compiler '${cxx_compiler}'
-
-and here
+Changes requested.
