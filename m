@@ -1,17 +1,32 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "ikervagyok" <ikervagyok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmensamenu: init at 1.0.0
-Date: Wed, 28 Jun 2017 14:14:33 +0000
-Message-ID: <26926.r46851452@nixpkgs.nixlore.dev>
-In-Reply-To: <26926@nixpkgs.nixlore.dev>
-References: <26926@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-control-center: fix build
+Date: Wed, 28 Jun 2017 14:16:34 +0000
+Message-ID: <26930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26926#pullrequestreview-46851452
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26930
+X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+cracklib was missing in buildInputs
 
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26930
+base-commit: cc63c5d32ccca412d6af77eeb69c4af5490755f0
