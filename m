@@ -1,30 +1,29 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: 2.16.1 -> 2.22.1
-Date: Wed, 28 Jun 2017 23:18:01 +0000
-Message-ID: <26929.rc124679938@nixpkgs.nixlore.dev>
-In-Reply-To: <26929.patch.8461e31dc95f@nixpkgs.nixlore.dev>
-References: <26929@nixpkgs.nixlore.dev> <26929.patch.8461e31dc95f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
+Date: Wed, 28 Jun 2017 23:23:16 +0000
+Message-ID: <26716.rc124680648@nixpkgs.nixlore.dev>
+In-Reply-To: <26716.patch.6db77ccef456@nixpkgs.nixlore.dev>
+References: <26716@nixpkgs.nixlore.dev> <26716.patch.6db77ccef456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26929#discussion_r124679938
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716#discussion_r124680648
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
-> @@ -1,18 +1,19 @@
+> diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
+> @@ -0,0 +1,77 @@
 > [...]
-> -    sha256 = "12fqgk54fnnibqiq82p4g2k6qnw3iy6dd64csmlf73yi67za5iwf";
-> +    sha256 = "1rw9jxzryn687ivfis44aaflqhk77arm71q8hzlrs8lnjk83fn20";
->      deepClone = true;
-> +    leaveDotGit = true;
->    };
->  
-> -  buildInputs = [ fuse pkgconfig which attr pandoc git ];
-> +  buildInputs = [ fuse pkgconfig which attr pandoc git autoconf automake libiconv libtool gettext ];
+> +
+> +    postFixup = ''
+> +      # Elixir binaries are shell scripts which run erl. Add some stuff
+> +      # to PATH so the scripts can run without problems.
+> +
+> +      for f in $out/bin/*; do
+> +       b=$(basename $f)
+> +        if [ $b == "mix" ]; then continue; fi
 
-```
-nativeBuildInputs = [ autoreconfHook pkgconfig gettext libtool git gettext pandoc which ];
-buildInputs = [ fuse attr libiconv ];
-```
+Please fix your quoting everywhere. 
+
+` "$b" = mix` is correct and shorter, for example. Also instead of using `continue`, you can also just use `!=`
