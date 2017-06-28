@@ -1,33 +1,31 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] leafnode: patch around setting special bits
-Date: Wed, 28 Jun 2017 19:54:44 +0000
-Message-ID: <26939.patch.ed0ac2fece5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] firejail: don't try to set setuid bit
+Date: Wed, 28 Jun 2017 19:54:45 +0000
+Message-ID: <26939.patch.707145a955ad@nixpkgs.nixlore.dev>
 In-Reply-To: <26939@nixpkgs.nixlore.dev>
 References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/ed0ac2fece5baf028d44281f3f24a2815d47e6ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/707145a955ad0e771154cc45479038282c87dc41
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/news/leafnode/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/firejail/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/news/leafnode/default.nix b/pkgs/servers/news/leafnode/default.nix
-index a3579aa83099..9a8a0a80e522 100644
---- a/pkgs/servers/news/leafnode/default.nix
-+++ b/pkgs/servers/news/leafnode/default.nix
-@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/os-specific/linux/firejail/default.nix b/pkgs/os-specific/linux/firejail/default.nix
+index cf7fe8fc8418..1bbe8dbb160b 100644
+--- a/pkgs/os-specific/linux/firejail/default.nix
++++ b/pkgs/os-specific/linux/firejail/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
+   '';
  
-   configureFlags = "--enable-runas-user=nobody";
+   preBuild = ''
+-    sed -e "s@/etc/@$out/etc/@g" -i Makefile
++    sed -e "s@/etc/@$out/etc/@g" -e "/chmod u+s/d" -i Makefile
+   '';
  
-+  prePatch = ''
-+    substituteInPlace Makefile.in --replace 02770 0770
-+  '';
-+
-   preConfigure = ''
-     # configure uses id to check environment; we don't want this check
-     sed -re 's/^ID[=].*/ID="echo whatever"/' -i configure
+   meta = {
