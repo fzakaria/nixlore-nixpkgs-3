@@ -1,30 +1,39 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "romildo" <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moka-icon-theme: 2017-02-13 -> 5.3.6
-Date: Wed, 28 Jun 2017 01:56:05 +0000
-Message-ID: <26919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moka-icon-theme: 2017-02-13 -> 5.3.6
+Date: Wed, 28 Jun 2017 01:56:06 +0000
+Message-ID: <26919.patch.aad03268cb2d@nixpkgs.nixlore.dev>
+In-Reply-To: <26919@nixpkgs.nixlore.dev>
+References: <26919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26919/commits/aad03268cb2d6bd5f656b4210eb1929a375565fe
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/26919
-base-commit: 8e73afb2e13c3717044aea3de2ad6e7085caf589
+ pkgs/data/icons/moka-icon-theme/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/icons/moka-icon-theme/default.nix b/pkgs/data/icons/moka-icon-theme/default.nix
+index 57dfe0797fac..5ac2a13be4d1 100644
+--- a/pkgs/data/icons/moka-icon-theme/default.nix
++++ b/pkgs/data/icons/moka-icon-theme/default.nix
+@@ -3,13 +3,13 @@
+ stdenv.mkDerivation rec {
+   name = "${package-name}-${version}";
+   package-name = "moka-icon-theme";
+-  version = "2017-02-13";
++  version = "5.3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "snwh";
+     repo = package-name;
+-    rev = "5ac530d2394574bdbd5360de46391d0dfc7aa2ab";
+-    sha256 = "1zw1jm03706086gnplkkrdlrcyhgwm9kp4qax57wwc1s27bhc90n";
++    rev = "v${version}";
++    sha256 = "17f8k8z8xvib4hkxq0cw9j7bhdpqpv5frrkyc4sbyildcbavzzbr";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook ];
