@@ -1,54 +1,77 @@
-From: "Luke Gorrie" <luke@snabb.co>
+From: "Balletie" <skip_meesie@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] pharo: Update build-vm.nix for latest upstream
-Date: Wed, 28 Jun 2017 09:32:34 +0000
-Message-ID: <26924.patch.d55f8276ae44@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] pharo-vm: Add third-party libraries to LD_LIBRARY_PATH of legacy VM
+Date: Wed, 28 Jun 2017 09:32:35 +0000
+Message-ID: <26924.patch.96600d577045@nixpkgs.nixlore.dev>
 In-Reply-To: <26924@nixpkgs.nixlore.dev>
 References: <26924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924/commits/d55f8276ae4417b13c600ae86be1dff7ca0142cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924/commits/96600d57704536a3de652ea30814e047aa6a8ba5
 X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This commit adds the third party libraries needed by the default Pharo
+environment to the LD_LIBRARY_PATH, by using makeWrapper.
 ---
- pkgs/development/pharo/vm/build-vm.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/pharo/vm/build-vm-legacy.nix | 10 ++++++++--
+ pkgs/development/pharo/vm/default.nix         |  2 +-
+ pkgs/development/pharo/vm/vms.nix             |  2 +-
+ 3 files changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
-index 2f2db1293c72..2f2e125ea39e 100644
---- a/pkgs/development/pharo/vm/build-vm.nix
-+++ b/pkgs/development/pharo/vm/build-vm.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   # Regenerate the configure script.
-   # Unnecessary? But the build breaks without this.
-   autoreconfPhase = ''
--    pushd opensmalltalk-vm/platforms/unix/config
-+    pushd platforms/unix/config
-     make
-     popd
-   '';
-@@ -46,19 +46,18 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/pharo/vm/build-vm-legacy.nix b/pkgs/development/pharo/vm/build-vm-legacy.nix
+index 111b985bdb37..b2e37344afc3 100644
+--- a/pkgs/development/pharo/vm/build-vm-legacy.nix
++++ b/pkgs/development/pharo/vm/build-vm-legacy.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, cmake, bash, unzip, glibc, openssl, gcc, mesa, freetype, xorg, alsaLib, cairo, ... }:
++{ stdenv, fetchurl, cmake, bash, unzip, glibc, openssl, gcc, mesa, freetype, xorg, alsaLib, cairo, libuuid, makeWrapper, ... }:
  
-   # VM sources require some patching before build.
-   prePatch = ''
--    patchShebangs opensmalltalk-vm/build.${flavor}
-+    patchShebangs build.${flavor}
-     # Fix hard-coded path to /bin/rm in a script
--    sed -i -e 's:/bin/rm:rm:' opensmalltalk-vm/platforms/unix/config/mkmf
-+    sed -i -e 's:/bin/rm:rm:' platforms/unix/config/mkmf
-     # Fill in mandatory metadata about the VM source version
-     sed -i -e 's!\$Date\$!$Date: ${source-date} $!' \
-            -e 's!\$Rev\$!$Rev: ${version} $!' \
-            -e 's!\$URL\$!$URL: ${source-url} $!' \
--           opensmalltalk-vm/platforms/Cross/vm/sqSCCSVersion.h
-+           platforms/Cross/vm/sqSCCSVersion.h
+ { name, src, ... }:
+ 
+@@ -15,6 +15,7 @@ stdenv.mkDerivation rec {
+     cd build/
+   '';
+   resources = ./resources;
++
+   installPhase = ''
+     mkdir -p "$prefix/lib/$name"
+ 
+@@ -40,10 +41,15 @@ stdenv.mkDerivation rec {
+ 
+     chmod +x $prefix/bin/pharo-cog
+ 
++    # Add cairo library to the library path.
++    wrapProgram $prefix/bin/pharo-cog --prefix LD_LIBRARY_PATH : ${LD_LIBRARY_PATH}
++
+     ln -s "${pharo-share}/lib/"*.sources $prefix/lib/$name
    '';
  
-   # Note: --with-vmcfg configure option is broken so copy plugin specs to ./
-   preConfigure = ''
--    cd opensmalltalk-vm
-     cp build."${flavor}"/pharo.cog.spur/plugins.{ext,int} .
-   '';
+-  buildInputs = [ bash unzip cmake glibc openssl gcc mesa freetype xorg.libX11 xorg.libICE xorg.libSM alsaLib cairo pharo-share ];
++  LD_LIBRARY_PATH = stdenv.lib.makeLibraryPath [ cairo mesa freetype openssl libuuid alsaLib xorg.libICE xorg.libSM ];
++  nativeBuildInputs = [ unzip cmake gcc makeWrapper ];
++  buildInputs = [ bash glibc openssl mesa freetype xorg.libX11 xorg.libICE xorg.libSM alsaLib cairo pharo-share ];
  
+   meta = {
+     description = "Clean and innovative Smalltalk-inspired environment";
+diff --git a/pkgs/development/pharo/vm/default.nix b/pkgs/development/pharo/vm/default.nix
+index 6d84981e7add..e6269503a4c4 100644
+--- a/pkgs/development/pharo/vm/default.nix
++++ b/pkgs/development/pharo/vm/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, callPackage, callPackage_i686, ...} @pkgs:
++{ stdenv, callPackage, callPackage_i686, makeWrapper, ...} @pkgs:
+ 
+ let
+   i686    = callPackage_i686 ./vms.nix {};
+diff --git a/pkgs/development/pharo/vm/vms.nix b/pkgs/development/pharo/vm/vms.nix
+index 15e8c3ef06e9..bd1bddc69e96 100644
+--- a/pkgs/development/pharo/vm/vms.nix
++++ b/pkgs/development/pharo/vm/vms.nix
+@@ -1,4 +1,4 @@
+-{ cmake, stdenv, fetchurl, bash, unzip, glibc, openssl, gcc, mesa, freetype, xorg, alsaLib, cairo, libuuid, autoreconfHook, gcc6, fetchFromGitHub } @args:
++{ cmake, stdenv, fetchurl, bash, unzip, glibc, openssl, gcc, mesa, freetype, xorg, alsaLib, cairo, libuuid, autoreconfHook, gcc6, fetchFromGitHub, makeWrapper} @args:
+ 
+ let
+   pharo-vm-build = import ./build-vm.nix args;
