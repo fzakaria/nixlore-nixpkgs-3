@@ -1,84 +1,73 @@
 From: "Corbin" <cds@corbinsimpson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] ndn-repo-ng: init at 05zv7i
-Date: Wed, 28 Jun 2017 07:17:09 +0000
-Message-ID: <26923.patch.3cea5a49a60f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] ndn-cxx, nfd, ndn-tools, repo-ng: Fix up quotes in configurePhase.
+Date: Wed, 28 Jun 2017 07:17:10 +0000
+Message-ID: <26923.patch.a2b5c0916821@nixpkgs.nixlore.dev>
 In-Reply-To: <26923@nixpkgs.nixlore.dev>
 References: <26923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923/commits/3cea5a49a60f6f7ab1683e82899c816406a4b882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923/commits/a2b5c091682110ffbf71b157fed70895b6459755
 X-GitHub-Login: MostAwesomeDude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-repo-ng: Fix up name and pick a working revision.
-
-And use fetchFromGitHub too.
 ---
- .../networking/named-data/repo-ng/default.nix | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/networking/named-data/repo-ng/default.nix
+ pkgs/servers/named-data/nfd/default.nix                | 7 ++++---
+ pkgs/tools/networking/named-data/ndn-tools/default.nix | 6 +++---
+ pkgs/tools/networking/named-data/repo-ng/default.nix   | 6 +++---
+ 3 files changed, 10 insertions(+), 9 deletions(-)
 
+diff --git a/pkgs/servers/named-data/nfd/default.nix b/pkgs/servers/named-data/nfd/default.nix
+index 8386604d19d1..fb9e73aed003 100644
+--- a/pkgs/servers/named-data/nfd/default.nix
++++ b/pkgs/servers/named-data/nfd/default.nix
+@@ -16,9 +16,10 @@ stdenv.mkDerivation {
+   preConfigure = ''
+     patchShebangs waf
+     ./waf configure \
+-      --boost-includes=${boost.dev}/include \
+-      --boost-libs=${boost.out}/lib \
+-      --prefix=$out
++      --boost-includes="${boost.dev}/include" \
++      --boost-libs="${boost.out}/lib" \
++      --without-websocket \
++      --prefix="$out"
+   '';
+   buildPhase = ''
+     ./waf
+diff --git a/pkgs/tools/networking/named-data/ndn-tools/default.nix b/pkgs/tools/networking/named-data/ndn-tools/default.nix
+index c93f552a7c9f..0332c407cfb3 100644
+--- a/pkgs/tools/networking/named-data/ndn-tools/default.nix
++++ b/pkgs/tools/networking/named-data/ndn-tools/default.nix
+@@ -16,9 +16,9 @@ in stdenv.mkDerivation {
+   preConfigure = ''
+     patchShebangs waf
+     ./waf configure \
+-      --boost-includes=${boost.dev}/include \
+-      --boost-libs=${boost.out}/lib \
+-      --prefix=$out
++      --boost-includes="${boost.dev}/include" \
++      --boost-libs="${boost.out}/lib" \
++      --prefix="$out"
+   '';
+   buildPhase = ''
+     ./waf
 diff --git a/pkgs/tools/networking/named-data/repo-ng/default.nix b/pkgs/tools/networking/named-data/repo-ng/default.nix
-new file mode 100644
-index 000000000000..102c0ac92fa3
---- /dev/null
+index 102c0ac92fa3..4e6dbdc1f93f 100644
+--- a/pkgs/tools/networking/named-data/repo-ng/default.nix
 +++ b/pkgs/tools/networking/named-data/repo-ng/default.nix
-@@ -0,0 +1,43 @@
-+{ stdenv, fetchFromGitHub, openssl, doxygen, boost, sqlite, pkgconfig,
-+  python, pythonPackages, libpcap, ndn-cxx }:
-+let
-+  version = "42290b";
-+in
-+stdenv.mkDerivation {
-+  name = "repo-ng-0.1-${version}";
-+  src = fetchFromGitHub {
-+    owner = "named-data";
-+    repo = "repo-ng";
-+    rev = "42290b2b12b06ccbb028f04367f016f924f213e3";
-+    sha256 = "0xlgc6ahswpjq1fbxs5kr7xh0ilbkz7vpwaildd8fcglvi2814yn";
-+  };
-+  buildInputs = [ libpcap openssl doxygen boost sqlite pkgconfig
-+                  python pythonPackages.sphinx ndn-cxx ];
-+  preConfigure = ''
-+    patchShebangs waf
-+    ./waf configure \
-+      --boost-includes=${boost.dev}/include \
-+      --boost-libs=${boost.out}/lib \
-+      --with-tests \
-+      --prefix=$out
-+  '';
-+  buildPhase = ''
-+    ./waf
-+  '';
-+  # The tests can run but may fail. ~ C.
-+  doCheck = false;
-+  checkPhase = ''
-+    build/unit-tests
-+  '';
-+  installPhase = ''
-+    ./waf install
-+  '';
-+  # NB: Outputs not split because there's only binaries in the output. ~ C.
-+  meta = with stdenv.lib; {
-+    homepage = "http://named-data.net/";
-+    description = "Named Data Neworking (NDN) Repo";
-+    license = licenses.gpl3;
-+    platforms = stdenv.lib.platforms.unix;
-+    maintainers = [ maintainers.MostAwesomeDude ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 53e4640f2035..3dd5654eff50 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11360,6 +11360,7 @@ in
-   ndn-cxx = callPackage ../development/libraries/ndn-cxx { };
-   nfd = callPackage ../servers/named-data/nfd { };
-   ndn-tools = callPackage ../tools/networking/named-data/ndn-tools { };
-+  repo-ng = callPackage ../tools/networking/named-data/repo-ng { };
- 
-   cddlib = callPackage ../development/libraries/cddlib {};
- 
+@@ -16,10 +16,10 @@ stdenv.mkDerivation {
+   preConfigure = ''
+     patchShebangs waf
+     ./waf configure \
+-      --boost-includes=${boost.dev}/include \
+-      --boost-libs=${boost.out}/lib \
++      --boost-includes="${boost.dev}/include" \
++      --boost-libs="${boost.out}/lib" \
+       --with-tests \
+-      --prefix=$out
++      --prefix="$out"
+   '';
+   buildPhase = ''
+     ./waf
