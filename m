@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rubenmoor" <rubenmoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gqrx: 2.5.3 -> 2.6.1
-Date: Tue, 27 Jun 2017 20:16:32 +0000
-Message-ID: <24577.c311472475@nixpkgs.nixlore.dev>
-In-Reply-To: <24577@nixpkgs.nixlore.dev>
-References: <24577@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia, Bumblebee, Hybrid Graphics, Nothing Working on NixOS 17.03
+Date: Wed, 28 Jun 2017 02:50:07 +0000
+Message-ID: <24711.c311542226@nixpkgs.nixlore.dev>
+In-Reply-To: <24711@nixpkgs.nixlore.dev>
+References: <24711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24577#issuecomment-311472475
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24711#issuecomment-311542226
+X-GitHub-Login: rubenmoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope.
+Thanks, @cillianderoiste . That was spot on. I got it working now.
