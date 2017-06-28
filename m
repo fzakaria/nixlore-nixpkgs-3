@@ -1,33 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] libutempter: Fixup unsupported permissions here as well
-Date: Wed, 28 Jun 2017 19:54:43 +0000
-Message-ID: <26939.patch.0d871bd108b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] leafnode: patch around setting special bits
+Date: Wed, 28 Jun 2017 19:54:44 +0000
+Message-ID: <26939.patch.ed0ac2fece5b@nixpkgs.nixlore.dev>
 In-Reply-To: <26939@nixpkgs.nixlore.dev>
 References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/0d871bd108b4c10ddfa9a6ab845d0088c3bbde3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/ed0ac2fece5baf028d44281f3f24a2815d47e6ac
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libutempter/default.nix | 4 ++++
+ pkgs/servers/news/leafnode/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/libutempter/default.nix b/pkgs/development/libraries/libutempter/default.nix
-index 8481f857b2ce..d54c82ae7f21 100644
---- a/pkgs/development/libraries/libutempter/default.nix
-+++ b/pkgs/development/libraries/libutempter/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/servers/news/leafnode/default.nix b/pkgs/servers/news/leafnode/default.nix
+index a3579aa83099..9a8a0a80e522 100644
+--- a/pkgs/servers/news/leafnode/default.nix
++++ b/pkgs/servers/news/leafnode/default.nix
+@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ glib ];
+   configureFlags = "--enable-runas-user=nobody";
  
 +  prePatch = ''
-+    substituteInPlace Makefile --replace 2711 0711
++    substituteInPlace Makefile.in --replace 02770 0770
 +  '';
 +
-   installFlags = [
-     "libdir=\${out}/lib"
-     "libexecdir=\${out}/lib"
+   preConfigure = ''
+     # configure uses id to check environment; we don't want this check
+     sed -re 's/^ID[=].*/ID="echo whatever"/' -i configure
