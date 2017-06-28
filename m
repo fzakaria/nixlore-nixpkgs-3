@@ -1,19 +1,17 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Fixup various setuid/setgid permission problems, part 2
-Date: Wed, 28 Jun 2017 23:33:48 +0000
-Message-ID: <26939.r46995674@nixpkgs.nixlore.dev>
-In-Reply-To: <26939@nixpkgs.nixlore.dev>
-References: <26939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] GNOME: 3.22 -> 3.24
+Date: Wed, 28 Jun 2017 23:40:15 +0000
+Message-ID: <26879.c311821740@nixpkgs.nixlore.dev>
+In-Reply-To: <26879@nixpkgs.nixlore.dev>
+References: <26879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939#pullrequestreview-46995674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26879#issuecomment-311821740
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I looked at it and it seems pretty boring to me, which is a good thing. 
 
-I am very happy with how this was handled.
-
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+One way to improve the quality of the release would be to write automated tests that actually use the applications, which is just a suggestion, not something that would have to be part of this. Before this gets committed into an actual future release, I'd like to see independent verification of someone testing whatever Gnome apps they use, to see that it won't break everything.
