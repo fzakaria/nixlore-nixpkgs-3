@@ -1,28 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mergerfs: 2.16.1 -> 2.22.1
-Date: Wed, 28 Jun 2017 23:43:11 +0000
-Message-ID: <26929.rc124683292@nixpkgs.nixlore.dev>
-In-Reply-To: <26929.rc124679938@nixpkgs.nixlore.dev>
-References: <26929@nixpkgs.nixlore.dev> <26929.rc124679938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Yade: init at 2017.01a
+Date: Wed, 28 Jun 2017 23:43:36 +0000
+Message-ID: <26873.c311822281@nixpkgs.nixlore.dev>
+In-Reply-To: <26873@nixpkgs.nixlore.dev>
+References: <26873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26929#discussion_r124683292
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26873#issuecomment-311822281
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/mergerfs/default.nix b/pkgs/tools/filesystems/mergerfs/default.nix
-> @@ -1,18 +1,19 @@
-> [...]
-> -    sha256 = "12fqgk54fnnibqiq82p4g2k6qnw3iy6dd64csmlf73yi67za5iwf";
-> +    sha256 = "1rw9jxzryn687ivfis44aaflqhk77arm71q8hzlrs8lnjk83fn20";
->      deepClone = true;
-> +    leaveDotGit = true;
->    };
->  
-> -  buildInputs = [ fuse pkgconfig which attr pandoc git ];
-> +  buildInputs = [ fuse pkgconfig which attr pandoc git autoconf automake libiconv libtool gettext ];
-
-The difference between nativeBuildInputs and buildinputs is still a bit opaque for me. There is an Issue to document it #1915 but it is open for 3 years now.
-Why is it better to do the split here between nativeBuildInputs and buildInputs?
+I agree with the other reviewers.
