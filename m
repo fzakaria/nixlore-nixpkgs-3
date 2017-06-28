@@ -1,34 +1,33 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] wcslib: fix attempts to use unsupported permissions during install
-Date: Wed, 28 Jun 2017 19:54:41 +0000
-Message-ID: <26939.patch.15253a8dde07@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] kbdlight: Fix installation permissions
+Date: Wed, 28 Jun 2017 19:54:42 +0000
+Message-ID: <26939.patch.09d85c49c47c@nixpkgs.nixlore.dev>
 In-Reply-To: <26939@nixpkgs.nixlore.dev>
 References: <26939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/15253a8dde07bfaaeb9980bdbd9b7cc65913b08e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26939/commits/09d85c49c47c10f200ad377fa9940e613e016292
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Looks like NixOS creates a security wrapper for this already, FWIW.
 ---
- pkgs/development/libraries/wcslib/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/os-specific/linux/kbdlight/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/wcslib/default.nix b/pkgs/development/libraries/wcslib/default.nix
-index 6bbc77056710..64c5293fac7d 100644
---- a/pkgs/development/libraries/wcslib/default.nix
-+++ b/pkgs/development/libraries/wcslib/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 ="1s2nig327g4bimd9xshlk11ww09a7mrjmsbpdcd8smsmn2kl1glb";
-   };
+diff --git a/pkgs/os-specific/linux/kbdlight/default.nix b/pkgs/os-specific/linux/kbdlight/default.nix
+index 1bc07f357a8a..44a63c9f1ece 100644
+--- a/pkgs/os-specific/linux/kbdlight/default.nix
++++ b/pkgs/os-specific/linux/kbdlight/default.nix
+@@ -13,7 +13,8 @@ stdenv.mkDerivation rec {
  
-+  prePatch = ''
-+    substituteInPlace GNUmakefile --replace 2775 0775
-+    substituteInPlace C/GNUmakefile --replace 2775 0775
-+  '';
-+
-   enableParallelBuilding = true;
+   preConfigure = ''
+     substituteInPlace Makefile \
+-      --replace /usr/local $out
++      --replace /usr/local $out \
++      --replace 4755 0755
+   '';
  
-   meta = {
+   meta = with stdenv.lib; {
