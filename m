@@ -1,17 +1,20 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-control-center: fix build
-Date: Wed, 28 Jun 2017 15:14:09 +0000
-Message-ID: <26930.r46871244@nixpkgs.nixlore.dev>
-In-Reply-To: <26930@nixpkgs.nixlore.dev>
-References: <26930@nixpkgs.nixlore.dev>
+Subject: manual: navigation sidebar
+Date: Wed, 28 Jun 2017 15:24:50 +0000
+Message-ID: <26932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26930#pullrequestreview-46871244
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26932
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Issue description
 
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+It would be great to have a navigation sidebar in the manual: https://nixos.org/nixos/manual/
+
+Similar to: http://nix-cookbook.readthedocs.io/en/latest/installation.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26932
