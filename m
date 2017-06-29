@@ -1,27 +1,27 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
-Date: Thu, 29 Jun 2017 06:11:59 +0000
-Message-ID: <25600.rc124718845@nixpkgs.nixlore.dev>
-In-Reply-To: <25600.rc124378927@nixpkgs.nixlore.dev>
-References: <25600@nixpkgs.nixlore.dev> <25600.rc124378927@nixpkgs.nixlore.dev>
+Date: Thu, 29 Jun 2017 09:00:49 +0000
+Message-ID: <25600.rc124746610@nixpkgs.nixlore.dev>
+In-Reply-To: <25600.rc124669537@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev> <25600.rc124669537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124718845
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124746610
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
-> @@ -0,0 +1,137 @@
+> @@ -0,0 +1,136 @@
 > [...]
-> +    nodejs
-> +    nspr
-> +    nss
-> +    pango
-> +    python2
-> +    udev
-> +    wget
-> +    xorg.libX11
+> +
+> +    ffrp=$(patchelf --print-rpath $out/share/nylas-mail/libffmpeg.so)
+> +    patchelf --set-rpath $ffrp:$out/lib:${stdenv.cc.cc.lib}/lib:${lib.makeLibraryPath propagatedBuildInputs } \
+> +      $out/share/nylas-mail/libffmpeg.so
+> +
+> +    # Patch binaries
+> +    binrp=$(patchelf --print-rpath $out/share/nylas-mail/nylas)
+> +    patchelf --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
 
-@joachifm If you were talking about the `lib.makeLibraryPath` section I could do [this](https://github.com/johnramsden/NixOS/commit/159f14aaf36043714315110f0780ee690669a621), I just passed in the `propagatedBuildInputs` because they were the right packages.
+NIX_CC does not need quotes (though it doesn't hurt). No sane person would set the store prefix to something containing whitespace.
