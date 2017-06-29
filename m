@@ -1,27 +1,37 @@
-From: "4z3" <4z3@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
-Date: Thu, 29 Jun 2017 08:43:05 +0000
-Message-ID: <26897.rc124742886@nixpkgs.nixlore.dev>
-In-Reply-To: <26897.rc124564805@nixpkgs.nixlore.dev>
-References: <26897@nixpkgs.nixlore.dev> <26897.rc124564805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beets: 1.4.3 -> 1.4.5
+Date: Thu, 29 Jun 2017 08:44:12 +0000
+Message-ID: <26959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124742886
-X-GitHub-Login: 4z3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26959
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
->    buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
->  
->    preConfigure = ''
-> +    # These paths end up in the default lookup chain.
-> +    export TERMINFO_DIRS=/etc/terminfo
-> +
->      export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
+###### Motivation for this change
 
-IIUC, then unquoted values in `export a=$b` isn't yet part of POSIX. But bash does already support it (dash doesn't, but we care only for bash in nixpkgs, right? :))
+Update
 
-Refs: https://github.com/koalaman/shellcheck/issues/595, http://austingroupbugs.net/view.php?id=351#c943
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @aszlig @domenkozar @pjones @profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26959
+base-commit: ae953c22ede4b0c08dc15e2b472b543ba9b97fa8
