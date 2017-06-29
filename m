@@ -1,36 +1,36 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "Tristan Helmich" <tristan.helmich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emby: 3.2.19.0 -> 3.2.20.0
-Date: Thu, 29 Jun 2017 21:15:15 +0000
-Message-ID: <26976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emby: 3.2.19.0 -> 3.2.20.0
+Date: Thu, 29 Jun 2017 21:15:16 +0000
+Message-ID: <26976.patch.22216c574e53@nixpkgs.nixlore.dev>
+In-Reply-To: <26976@nixpkgs.nixlore.dev>
+References: <26976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26976/commits/22216c574e53c3dbe795d745532106edb6ed7d5a
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Improvements + fixes: https://github.com/MediaBrowser/Emby/releases/tag/3.2.20.0
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/emby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26976
-base-commit: c4430ba2489bae21a3502e7fc859199fafbe0d36
+diff --git a/pkgs/servers/emby/default.nix b/pkgs/servers/emby/default.nix
+index 1bf92b2247cf..24e6def856db 100644
+--- a/pkgs/servers/emby/default.nix
++++ b/pkgs/servers/emby/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emby-${version}";
+-  version = "3.2.19.0";
++  version = "3.2.20.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/MediaBrowser/Emby/releases/download/${version}/Emby.Mono.zip";
+-    sha256 = "14gwkglngaf29zzjqyph8pqz8i8i9j2vha9g2m17slgdxif4ijzc";
++    sha256 = "0n5b40vl0dg2pd0j7rzbck62cji6ws91jgsh8r1maig9p00xmwv7";
+   };
+ 
+   buildInputs = with pkgs; [
