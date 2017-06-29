@@ -1,42 +1,36 @@
-From: "Ryan Trinkle" <ryan.trinkle@gmail.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cc-wrapper: fix response file parsing on ios-cross
-Date: Thu, 29 Jun 2017 21:00:34 +0000
-Message-ID: <26974.patch.754c3f6ba4a3@nixpkgs.nixlore.dev>
-In-Reply-To: <26974@nixpkgs.nixlore.dev>
-References: <26974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radarr: 0.2.0.696 -> 0.2.0.778
+Date: Thu, 29 Jun 2017 21:14:37 +0000
+Message-ID: <26975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26974/commits/754c3f6ba4a33cfd4f573c1fee3b5df74ba00ee2
-X-GitHub-Login: ryantrinkle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26975
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/ios-cross/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Many bugfixes: https://github.com/Radarr/Radarr/releases/tag/v0.2.0.778
 
-diff --git a/pkgs/os-specific/darwin/ios-cross/default.nix b/pkgs/os-specific/darwin/ios-cross/default.nix
-index e0981d48c8c9..f56c8148317d 100644
---- a/pkgs/os-specific/darwin/ios-cross/default.nix
-+++ b/pkgs/os-specific/darwin/ios-cross/default.nix
-@@ -6,7 +6,9 @@
- , stdenv
- , coreutils
- , gnugrep
--, hostPlatform, targetPlatform
-+, buildPackages
-+, hostPlatform
-+, targetPlatform
- }:
- 
- /* As of this writing, known-good prefix/arch/simulator triples:
-@@ -29,7 +31,7 @@ let
-   sdk = "/Applications/Xcode.app/Contents/Developer/Platforms/iPhone${sdkType}.platform/Developer/SDKs/iPhone${sdkType}${sdkVer}.sdk";
- 
- in (import ../../../build-support/cc-wrapper {
--    inherit stdenv coreutils gnugrep runCommand;
-+    inherit stdenv coreutils gnugrep runCommand buildPackages;
-     nativeTools = false;
-     nativeLibc = false;
-     inherit binutils;
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26975
+base-commit: c4430ba2489bae21a3502e7fc859199fafbe0d36
