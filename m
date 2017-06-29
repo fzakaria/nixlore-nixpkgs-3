@@ -1,22 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "4z3" <4z3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs Contributors Guide refers to unquoted variables
-Date: Thu, 29 Jun 2017 09:06:44 +0000
-Message-ID: <26951.c311907935@nixpkgs.nixlore.dev>
-In-Reply-To: <26951@nixpkgs.nixlore.dev>
-References: <26951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
+Date: Thu, 29 Jun 2017 09:09:12 +0000
+Message-ID: <26897.rc124748428@nixpkgs.nixlore.dev>
+In-Reply-To: <26897.rc124564805@nixpkgs.nixlore.dev>
+References: <26897@nixpkgs.nixlore.dev> <26897.rc124564805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26951#issuecomment-311907935
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124748428
+X-GitHub-Login: 4z3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the way we pass buildInputs is guaranteed to break down in case 
-of prefix with spaces. Also, CFLAGS etc.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
+>    buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
+>  
+>    preConfigure = ''
+> +    # These paths end up in the default lookup chain.
+> +    export TERMINFO_DIRS=/etc/terminfo
+> +
+>      export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
 
-So NixPkgs doesn't even have a clear plan to support arbitrary prefix.
-
-Maybe the modern versions of Nix with improved string manipulation make
-it possible to be more robust, but it doesn't seem to be a current 
-priority.
+It is available at http://pubs.opengroup.org/onlinepubs/9699919799/
