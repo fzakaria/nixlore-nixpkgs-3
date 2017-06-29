@@ -1,15 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] Purge stdenv.cross
-Date: Thu, 29 Jun 2017 01:39:16 +0000
-Message-ID: <26884.merged.1498700356@nixpkgs.nixlore.dev>
-In-Reply-To: <26884@nixpkgs.nixlore.dev>
-References: <26884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
+Date: Thu, 29 Jun 2017 01:54:49 +0000
+Message-ID: <26897.rc124696898@nixpkgs.nixlore.dev>
+In-Reply-To: <26897.rc124564805@nixpkgs.nixlore.dev>
+References: <26897@nixpkgs.nixlore.dev> <26897.rc124564805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26884
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124696898
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1faeb574ae6f0946cdd8a3b32a5907e1d8e29da.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
+>    buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
+>  
+>    preConfigure = ''
+> +    # These paths end up in the default lookup chain.
+> +    export TERMINFO_DIRS=/etc/terminfo
+> +
+>      export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
+
+Why isn't quoting here appropriate? Where is it guaranteed that `dev` will never contain any characters that require quoting?
