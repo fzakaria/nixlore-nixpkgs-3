@@ -1,15 +1,19 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-packages: use older version of apply-refact with ghc-8.0.x
-Date: Thu, 29 Jun 2017 16:01:55 +0000
-Message-ID: <26896.c312012900@nixpkgs.nixlore.dev>
-In-Reply-To: <26896@nixpkgs.nixlore.dev>
-References: <26896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix systemd resolved nsswitch loading and clearly state NSS module's dependency on nscd
+Date: Thu, 29 Jun 2017 16:02:42 +0000
+Message-ID: <26967.c312013160@nixpkgs.nixlore.dev>
+In-Reply-To: <26967@nixpkgs.nixlore.dev>
+References: <26967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26896#issuecomment-312012900
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26967#issuecomment-312013160
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The needs of the Nix community are very diverse and it is very hard to predict what exactly other users will or won't find useful. Personally, I believe that we should support one compiler version at the time -- which is currently GHC 8.0.2 -- and that all packages in `haskellPackages` (which uses that compiler) should build. So, if you make a PR that modifies `configuration-hackage2nix.yaml` so that `apply-refact == 0.3.*` becomes the default version, that sounds like a good idea to me. Now, you *can* also add overrides for other compilers that switch their respective package set to a different version if you want to, but my impression is that those package sets aren't used much and therefore the effort might be wasted in the sense that nobody will ever try to install that package built with, say, ghc 7.10.x. Support for GHC 8.2.x might be more interesting, because at the time LTS 9.x comes out, that is going to become our new default compiler.
+@bjornfor Any idea for a good assertion? Failing an assertion would be nice, but just „if this option is used, assert nscd.enable = true;“ would currently mean all of nsswitch would always fail if nscd is disabled, because it is using this option itself when adding the systemd nss modules:
+
+https://github.com/florianjacob/nixpkgs/blob/9495cef848ba41574983b7e2183bc16d646d42e7/nixos/modules/config/nsswitch.nix#L83
+
+We could make that conditional on whether nscd is enabled, then. But then this still would not fail if a user enables `resolved` but disables `nscd`. It would guard nix module authors from using this option without nscd, though, which is better that not doing it.
