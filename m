@@ -1,38 +1,35 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "np" <np@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screen: 4.5.1 -> 4.6.0
-Date: Thu, 29 Jun 2017 07:54:04 +0000
-Message-ID: <26952.patch.e795cd9b187f@nixpkgs.nixlore.dev>
-In-Reply-To: <26952@nixpkgs.nixlore.dev>
-References: <26952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jd: init at 0.3.1
+Date: Thu, 29 Jun 2017 07:54:11 +0000
+Message-ID: <26953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26952/commits/e795cd9b187fc5fcce8da580545e5954a77a7408
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26953
+X-GitHub-Login: np
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2017-06/msg00015.html
-for release information
----
- pkgs/tools/misc/screen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
-index 7af602106ff3..45b04828b30d 100644
---- a/pkgs/tools/misc/screen/default.nix
-+++ b/pkgs/tools/misc/screen/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "screen-${version}";
--  version = "4.5.1";
-+  version = "4.6.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/screen/${name}.tar.gz";
--    sha256 = "0bbv16gpxrh64sn4bvjy3qjy7jsxjlqlilyysin02fwnvla23nwp";
-+    sha256 = "1m7yd2bs1i623kk27nfy3qa2mgjp5qjqxwj5qz21r51ycmmp0cwl";
-   };
- 
-   configureFlags= [
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26953
+base-commit: ae953c22ede4b0c08dc15e2b472b543ba9b97fa8
