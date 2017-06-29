@@ -1,25 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Named Data Networking (NDN) Tools
-Date: Thu, 29 Jun 2017 07:55:31 +0000
-Message-ID: <26923.rc124733762@nixpkgs.nixlore.dev>
-In-Reply-To: <26923.patch.884593b3c727@nixpkgs.nixlore.dev>
-References: <26923@nixpkgs.nixlore.dev> <26923.patch.884593b3c727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buku: 2.9 -> 3.0
+Date: Thu, 29 Jun 2017 07:56:42 +0000
+Message-ID: <26954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26923#discussion_r124733762
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26954
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/named-data/repo-ng/default.nix b/pkgs/tools/networking/named-data/repo-ng/default.nix
-> @@ -0,0 +1,42 @@
-> +{ stdenv, fetchgit, openssl, doxygen, boost, sqlite, pkgconfig,
-> +  python, pythonPackages, libpcap, ndn-cxx }:
-> +let
-> +  version = "2b7b83";
-> +in
-> +stdenv.mkDerivation {
-> +  name = "ndn-tools-0.1-${version}";
+###### Motivation for this change
 
-name is probably wrong.
+update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @matthiasbeyer @Infinisil
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26954
+base-commit: ae953c22ede4b0c08dc15e2b472b543ba9b97fa8
