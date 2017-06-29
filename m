@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Automated Emacs Package updates
-Date: Thu, 29 Jun 2017 06:04:01 +0000
-Message-ID: <26943.merged.1498716241@nixpkgs.nixlore.dev>
-In-Reply-To: <26943@nixpkgs.nixlore.dev>
-References: <26943@nixpkgs.nixlore.dev>
+Subject: Re: Installing nixpkgs.ccl does not give me a ccl binary
+Date: Thu, 29 Jun 2017 06:27:01 +0000
+Message-ID: <26934.c311874325@nixpkgs.nixlore.dev>
+In-Reply-To: <26934@nixpkgs.nixlore.dev>
+References: <26934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26943
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26934#issuecomment-311874325
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 332486fc13f93722e2009c3fed5c2d53af0b735b.
+I think tohl knows how it's done :-) https://github.com/NixOS/nixpkgs/pulls?utf8=✓&q=is:pr%20author:tohl
+
+It seems safe, so I picked to 17.03 as well.
