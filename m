@@ -1,23 +1,27 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-mac causes `nix-store --optimise` to fail
-Date: Thu, 29 Jun 2017 03:15:32 +0000
-Message-ID: <25819.c311851053@nixpkgs.nixlore.dev>
-In-Reply-To: <25819@nixpkgs.nixlore.dev>
-References: <25819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
+Date: Thu, 29 Jun 2017 05:51:30 +0000
+Message-ID: <25600.rc124716621@nixpkgs.nixlore.dev>
+In-Reply-To: <25600.rc124378927@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev> <25600.rc124378927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25819#issuecomment-311851053
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r124716621
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmmm... interesting, I just found this unanswered stack exchange post:
+> diff --git a/pkgs/applications/networking/mailreaders/nylas-mail/default.nix b/pkgs/applications/networking/mailreaders/nylas-mail/default.nix
+> @@ -0,0 +1,137 @@
+> [...]
+> +    nodejs
+> +    nspr
+> +    nss
+> +    pango
+> +    python2
+> +    udev
+> +    wget
+> +    xorg.libX11
 
-https://apple.stackexchange.com/questions/202780/why-can-i-not-make-a-hard-link-to-pkginfo
-
-and more links:
-https://groups.google.com/a/continuum.io/forum/#!topic/anaconda/CB0zClGfh3c
-https://mjtsai.com/blog/2016/07/22/xcode-8-illegal-hard-links-prevent-cloning/
-
-My recommendation is to move this over to a NixOS/nix issue because I think this will happen wirh any application bundle.
+No. Nevermind.
