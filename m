@@ -1,64 +1,57 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] rustNightlyBin: 2017-01-26 -> 2017-03-16 (#23988)
-Date: Thu, 29 Jun 2017 16:52:25 +0000
-Message-ID: <26970.patch.6667a74492bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] rustc: use llvm_39
+Date: Thu, 29 Jun 2017 16:52:26 +0000
+Message-ID: <26970.patch.1018d6a61cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <26970@nixpkgs.nixlore.dev>
 References: <26970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26970/commits/6667a74492bd270737a1e84825e273c58a5c78c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26970/commits/1018d6a61cb668adf2ca4f14840e0b825cfaad62
 X-GitHub-Login: garbas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks!
 ---
- pkgs/development/compilers/rust/nightlyBin.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/rust/default.nix | 8 ++++++--
+ pkgs/top-level/all-packages.nix             | 4 +++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/nightlyBin.nix b/pkgs/development/compilers/rust/nightlyBin.nix
-index 9916e4555c56..d8d0681a0c24 100644
---- a/pkgs/development/compilers/rust/nightlyBin.nix
-+++ b/pkgs/development/compilers/rust/nightlyBin.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, makeWrapper, cacert, zlib, buildRustPackage }:
-+{ stdenv, fetchurl, makeWrapper, cacert, zlib, buildRustPackage, curl }:
+diff --git a/pkgs/development/compilers/rust/default.nix b/pkgs/development/compilers/rust/default.nix
+index 91d7cda1c00a..afab703ae5b5 100644
+--- a/pkgs/development/compilers/rust/default.nix
++++ b/pkgs/development/compilers/rust/default.nix
+@@ -1,5 +1,8 @@
+-{ stdenv, callPackage, recurseIntoAttrs, makeRustPlatform,
+-  targets ? [], targetToolchains ? [], targetPatches ? [] }:
++{ stdenv, callPackage, recurseIntoAttrs, makeRustPlatform, llvm
++, targets ? []
++, targetToolchains ? []
++, targetPatches ? []
++}:
  
  let
-   inherit (stdenv.lib) optionalString;
-@@ -9,7 +9,7 @@ let
+   rustPlatform = recurseIntoAttrs (makeRustPlatform (callPackage ./bootstrap.nix {}));
+@@ -17,6 +20,7 @@ rec {
+       ./patches/darwin-disable-fragile-tcp-tests.patch
+     ] ++ stdenv.lib.optional stdenv.needsPax ./patches/grsec.patch;
  
-   bootstrapHash =
-     if stdenv.system == "x86_64-linux"
--    then "1v7jvwigb29m15wilzcrk5jmlpaccpzbkhlzf7z5qw08320gvc91"
-+    then "1d5h34dkm1r1ff562szygn9xk2qll1pjryvypl0lazzanxdh5gv5"
-     else throw "missing bootstrap hash for platform ${stdenv.system}";
- 
-   needsPatchelf = stdenv.isLinux;
-@@ -19,7 +19,7 @@ let
-      sha256 = bootstrapHash;
++    inherit llvm;
+     inherit targets;
+     inherit targetPatches;
+     inherit targetToolchains;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9678b4d7ef13..ba4e028523a9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5439,7 +5439,9 @@ with pkgs;
    };
  
--  version = "2017-01-26";
-+  version = "2017-03-16";
- in
- 
- rec {
-@@ -69,7 +69,7 @@ rec {
-       license = [ licenses.mit licenses.asl20 ];
-     };
- 
--    buildInputs = [ makeWrapper ];
-+    buildInputs = [ makeWrapper curl ];
-     phases = ["unpackPhase" "installPhase"];
- 
-     installPhase = ''
-@@ -78,6 +78,7 @@ rec {
- 
-       ${optionalString needsPatchelf ''
-         patchelf \
-+          --set-rpath "${stdenv.lib.makeLibraryPath [ curl zlib ]}" \
-           --set-interpreter $(cat $NIX_CC/nix-support/dynamic-linker) \
-           "$out/bin/cargo"
-       ''}
+   rust = rustStable;
+-  rustStable = callPackage ../development/compilers/rust {};
++  rustStable = callPackage ../development/compilers/rust {
++    inherit (llvmPackages_39) llvm;
++  };
+   rustBeta = lowPrio (recurseIntoAttrs (callPackage ../development/compilers/rust/beta.nix {}));
+   rustNightly = lowPrio (recurseIntoAttrs (callPackage ../development/compilers/rust/nightly.nix {
+     rustPlatform = recurseIntoAttrs (makeRustPlatform rustBeta);
