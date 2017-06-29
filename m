@@ -1,15 +1,25 @@
-From: "listx" <listx@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing nixpkgs.ccl does not give me a ccl binary
-Date: Thu, 29 Jun 2017 04:06:53 +0000
-Message-ID: <26934.c311857160@nixpkgs.nixlore.dev>
-In-Reply-To: <26934@nixpkgs.nixlore.dev>
-References: <26934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: Simplify dependency code
+Date: Thu, 29 Jun 2017 04:33:12 +0000
+Message-ID: <26948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26934#issuecomment-311857160
-X-GitHub-Login: listx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26948
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for responding so swiftly! My bad for not looking closely enough at the package to find `bin/lx86cl64`, doh.
+###### Motivation for this change
+
+This is a bit simpler now, but more importantly it scales better when I double the number of sorts of dependencies as part of my cross compilation work in https://github.com/NixOS/nixpkgs/pull/26805
+
+###### Things done
+
+No hashes of default CI'd builds should be changed. [Those hooks that are now appended to `nativeBuildInputs` are not added by default.]
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26948
+base-commit: c4430ba2489bae21a3502e7fc859199fafbe0d36
