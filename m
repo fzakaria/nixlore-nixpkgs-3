@@ -1,19 +1,25 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nixpkgs Contributors Guide refers to unquoted variables
-Date: Thu, 29 Jun 2017 07:40:02 +0000
-Message-ID: <26951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
+Date: Thu, 29 Jun 2017 07:43:17 +0000
+Message-ID: <26897.rc124731672@nixpkgs.nixlore.dev>
+In-Reply-To: <26897.rc124564805@nixpkgs.nixlore.dev>
+References: <26897@nixpkgs.nixlore.dev> <26897.rc124564805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26951
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124731672
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Nixpkgs Contributors Guide Version 17.03.1437.a2c7482319 refers to $out without double quotes in many locations in example code. (Same for other variables.) However, there is no stated semantics that $out can not ever contain a space. There are two ways to resolve this; one is to document that $out will never be able to contain a space (or any of the other characters that cause word splitting). Another is to fix the examples to say "$out" instead.
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
+>    buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
+>  
+>    preConfigure = ''
+> +    # These paths end up in the default lookup chain.
+> +    export TERMINFO_DIRS=/etc/terminfo
+> +
+>      export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
 
-Because this is done wrong in the documentation, many packages have also quoted $out incorrectly.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26951
+If answering the question doesn't work for you, you could try identifying the wrong assumption and explaining the error therein.
