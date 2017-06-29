@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go2nix: 1.2.0 -> 1.2.1
-Date: Thu, 29 Jun 2017 07:36:34 +0000
-Message-ID: <26950.merged.1498721794@nixpkgs.nixlore.dev>
-In-Reply-To: <26950@nixpkgs.nixlore.dev>
-References: <26950@nixpkgs.nixlore.dev>
+Subject: Nixpkgs Contributors Guide refers to unquoted variables
+Date: Thu, 29 Jun 2017 07:40:02 +0000
+Message-ID: <26951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26950
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26951
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae953c22ede4b0c08dc15e2b472b543ba9b97fa8.
+## Issue description
+Nixpkgs Contributors Guide Version 17.03.1437.a2c7482319 refers to $out without double quotes in many locations in example code. (Same for other variables.) However, there is no stated semantics that $out can not ever contain a space. There are two ways to resolve this; one is to document that $out will never be able to contain a space (or any of the other characters that cause word splitting). Another is to fix the examples to say "$out" instead.
+
+Because this is done wrong in the documentation, many packages have also quoted $out incorrectly.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26951
