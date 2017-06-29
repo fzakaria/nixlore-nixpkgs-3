@@ -1,27 +1,18 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
-Date: Thu, 29 Jun 2017 06:27:06 +0000
-Message-ID: <26897.rc124720676@nixpkgs.nixlore.dev>
-In-Reply-To: <26897.rc124564508@nixpkgs.nixlore.dev>
-References: <26897@nixpkgs.nixlore.dev> <26897.rc124564508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skopeo: 0.1.18 -> 0.1.22
+Date: Thu, 29 Jun 2017 06:44:58 +0000
+Message-ID: <26935.c311877225@nixpkgs.nixlore.dev>
+In-Reply-To: <26935@nixpkgs.nixlore.dev>
+References: <26935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124720676
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26935#issuecomment-311877225
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/terminfo.nix b/nixos/modules/config/terminfo.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +    environment.extraInit = ''
-> +
-> +      # reset TERM with new TERMINFO available (if any)
-> +      export TERM=$TERM
-> +    '';
-> +
-> +    security.sudo.extraConfig = ''
+@NeQuissimus i decided not to be that destructive and instead silently ignore the error caused by missing permissions.
+The original code does ignore the cert dir if it is missing so i added the same logic for the permission error.
 
-For context: the original motivation to disable this in sudo goes back to a bug in the 2000s: http://securityvulns.com/Adocument760.html
+In case someone cares about maintaining its certs.d folder everything works out as expected.
