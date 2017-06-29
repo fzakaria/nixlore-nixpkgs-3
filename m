@@ -1,29 +1,38 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nixpkgs Contributors Guide refers to unquoted variables
-Date: Thu, 29 Jun 2017 10:56:44 +0000
-Message-ID: <26951.c311932687@nixpkgs.nixlore.dev>
-In-Reply-To: <26951@nixpkgs.nixlore.dev>
-References: <26951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vaapiIntelG45H264: init at 1.8.2
+Date: Thu, 29 Jun 2017 11:08:56 +0000
+Message-ID: <26963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26951#issuecomment-311932687
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26963
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra This looks a lot like  "It's not a bug, it's a feature". 
+###### Motivation for this change
 
-It is a feature to change the location of the store, or are you also backing out of that? 
+The `vaapiIntel` package provides MPEG-2 decoding only for GMA 4500 series GPUs. The experimental g45-h264 branch enables H.264 decoding for those chipsets.
 
-http://nixos.org/releases/nix/nix-0.12/manual/ contains, just as the current manual(!):
+I've based this package upon the original `vaapiIntel` package as well as the [libva-intel-driver-g45-h264](https://aur.archlinux.org/packages/libva-intel-driver-g45-h264/) package in the Arch Linux User Repository which includes a patch for Ironlake graphics as well. The latter one is only available as an anonymous gist which is why I've added it here.
 
-> Nix is a purely functional package manager. This means that it treats packages like values in purely functional programming languages such as Haskell — they are built by functions that don’t have side-effects, and they never change after they have been built. Nix stores packages in the Nix store, usually the directory /nix/store,
+###### Things done
 
-Note the word "usually", which implies that the location of the store is modifiable. I have never seen any version of Nix mention that this path *has* to be of a certain format. As such, I am *highly* disappointed by your reaction, which goes against a long history of telling people that they can modify the location of the nix store, as long as they build from source. 
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-See also https://stackoverflow.com/questions/29236953/can-nix-be-installed-in-a-different-location-other-than-nix for further communication supporting my theory.
+---
 
-In short, unless you can demonstrate that $out was ever subject to any particular grammar, you are just being *obnoxious*. 
-
-@7c6f434c That sounds like "It is hard, so let's all pretend there is no bug".
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26963
+base-commit: ae953c22ede4b0c08dc15e2b472b543ba9b97fa8
