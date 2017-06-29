@@ -1,25 +1,32 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "kamilchm" <kamilchm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
-Date: Thu, 29 Jun 2017 07:23:51 +0000
-Message-ID: <26897.rc124728282@nixpkgs.nixlore.dev>
-In-Reply-To: <26897.rc124564805@nixpkgs.nixlore.dev>
-References: <26897@nixpkgs.nixlore.dev> <26897.rc124564805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go2nix: 1.2.0 -> 1.2.1
+Date: Thu, 29 Jun 2017 07:30:31 +0000
+Message-ID: <26950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124728282
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26950
+X-GitHub-Login: kamilchm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
->    buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
->  
->    preConfigure = ''
-> +    # These paths end up in the default lookup chain.
-> +    export TERMINFO_DIRS=/etc/terminfo
-> +
->      export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
+###### Things done
 
-@Ralith If you would be so kind to tell me how I can tell you in the kindest possible way that your assumptions are wrong, then I can tell you that.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26950
+base-commit: e5eccf311fd5f7941b32864046505b14a7b48443
