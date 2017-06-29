@@ -1,35 +1,28 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wxMSW: Fix syntax --- travis eval did not catch
-Date: Thu, 29 Jun 2017 02:39:24 +0000
-Message-ID: <26946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wxMSW: Fix syntax --- travis eval did not catch
+Date: Thu, 29 Jun 2017 02:39:25 +0000
+Message-ID: <26946.patch.b0ada07f36ab@nixpkgs.nixlore.dev>
+In-Reply-To: <26946@nixpkgs.nixlore.dev>
+References: <26946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26946/commits/b0ada07f36abc21c990000b5cdbe780157d6b92b
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/windows/wxMSW-2.8/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26946
-base-commit: db17c508ef019b422a4d546dd1c0b10216ac8b23
+diff --git a/pkgs/os-specific/windows/wxMSW-2.8/default.nix b/pkgs/os-specific/windows/wxMSW-2.8/default.nix
+index 6c52ce1e6f38..8770140cc633 100644
+--- a/pkgs/os-specific/windows/wxMSW-2.8/default.nix
++++ b/pkgs/os-specific/windows/wxMSW-2.8/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl, compat24 ? false, compat26 ? true, unicode ? true,
++{ stdenv, fetchurl, compat24 ? false, compat26 ? true, unicode ? true
+ , hostPlatform
+ }:
+ 
