@@ -1,27 +1,15 @@
-From: "matthewbauer" <matthewbauer@users.noreply.github.com>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buku: Enabled tests and added shell completion
-Date: Thu, 29 Jun 2017 18:21:55 +0000
-Message-ID: <26968.rc124876819@nixpkgs.nixlore.dev>
-In-Reply-To: <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
-References: <26968@nixpkgs.nixlore.dev> <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
+Subject: Re: lxappearance unable to save gtk2 settings
+Date: Thu, 29 Jun 2017 18:22:16 +0000
+Message-ID: <26909.c312053203@nixpkgs.nixlore.dev>
+In-Reply-To: <26909@nixpkgs.nixlore.dev>
+References: <26909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26968#discussion_r124876819
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26909#issuecomment-312053203
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-> @@ -12,20 +11,41 @@ with pythonPackages; buildPythonApplication rec {
-> [...]
-> -  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-> +  preCheck = ''
-> +    # Fixes two tests for wrong encoding
-> +    export PYTHONIOENCODING=utf-8
-> +
-> +    # https://github.com/jarun/Buku/pull/167
-> +    substituteInPlace setup.py \
-> +      --replace "hypothesis==3.7.0" "hypothesis>=3.7.0"
-
-This seems like something to fix upstream. I guess it's fine for now though... just make sure to get rid of it as soon as it's no longer needed.
+Based on git history ping @zimbatm and @romildo in case they have any thoughts on this issue.
