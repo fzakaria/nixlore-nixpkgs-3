@@ -1,65 +1,27 @@
-From: "Nicolas Pouillard" <nicolas.pouillard@gmail.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum-ltc: 2.6.4.2 -> 2.8.3.5
-Date: Thu, 29 Jun 2017 08:57:06 +0000
-Message-ID: <26960.patch.f0a09983b22d@nixpkgs.nixlore.dev>
-In-Reply-To: <26960@nixpkgs.nixlore.dev>
-References: <26960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
+Date: Thu, 29 Jun 2017 09:00:17 +0000
+Message-ID: <26897.rc124746493@nixpkgs.nixlore.dev>
+In-Reply-To: <26897.rc124564805@nixpkgs.nixlore.dev>
+References: <26897@nixpkgs.nixlore.dev> <26897.rc124564805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26960/commits/f0a09983b22d9f19e639b14cda70985ff6d8581a
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#discussion_r124746493
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/electrum-ltc/default.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -46,6 +46,9 @@ stdenv.mkDerivation rec {
+>    buildInputs = lib.optional (mouseSupport && stdenv.isLinux) gpm;
+>  
+>    preConfigure = ''
+> +    # These paths end up in the default lookup chain.
+> +    export TERMINFO_DIRS=/etc/terminfo
+> +
+>      export PKG_CONFIG_LIBDIR="$dev/lib/pkgconfig"
 
-diff --git a/pkgs/applications/misc/electrum-ltc/default.nix b/pkgs/applications/misc/electrum-ltc/default.nix
-index 50cc434f6319..89e312200f25 100644
---- a/pkgs/applications/misc/electrum-ltc/default.nix
-+++ b/pkgs/applications/misc/electrum-ltc/default.nix
-@@ -5,24 +5,29 @@
- 
- python2Packages.buildPythonApplication rec {
-   name = "electrum-ltc-${version}";
--  version = "2.6.4.2";
-+  version = "2.8.3.5";
- 
-   src = fetchurl {
-     url = "https://electrum-ltc.org/download/Electrum-LTC-${version}.tar.gz";
--    sha256 = "0sqcyk6n6kgaiinnwh6mzbbn4whk3ga59r5bw5rqmnnfqk1xdnb4";
-+    sha256 = "1g412p4mqicl27axcalsj7z4xx595cq0gifn6p66mr9pd7wafg5l";
-   };
- 
-   propagatedBuildInputs = with python2Packages; [
-     pyqt4
--    slowaes
-+    pysocks
-     ecdsa
-     pbkdf2
-     requests
-     qrcode
-     ltc_scrypt
--    protobuf3_0
-+    protobuf3_2
-+    pyaes
-     dns
-     jsonrpclib
-+
-+    # plugins
-+    keepkey
-+    trezor
-   ];
- 
-   preBuild = ''
-@@ -48,7 +53,7 @@ python2Packages.buildPythonApplication rec {
-     homepage = https://electrum-ltc.org/;
-     license = licenses.mit;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ asymmetric ];
-+    maintainers = with maintainers; [ asymmetric np ];
-   };
- }
- 
+Thank you @4z3 for providing references. I was unable to find any.
+Now I really refuse to make a change according to an undocumented implementation of an unpublished <strike>(and not freely available)</strike> standard ;-).
+I also agree that $out should never contain spaces, but again, look at the length of this discussion just to agree that not quoting is correct, while everybody agrees easily that quoting is correct.
