@@ -1,15 +1,15 @@
-From: "jazmit" <jazmit@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: allow use of ports < 1024
-Date: Thu, 29 Jun 2017 20:09:06 +0000
-Message-ID: <26632.c312089830@nixpkgs.nixlore.dev>
-In-Reply-To: <26632@nixpkgs.nixlore.dev>
-References: <26632@nixpkgs.nixlore.dev>
+Subject: Re: Installing nixpkgs.ccl does not give me a ccl binary
+Date: Thu, 29 Jun 2017 20:25:20 +0000
+Message-ID: <26934.c312093751@nixpkgs.nixlore.dev>
+In-Reply-To: <26934@nixpkgs.nixlore.dev>
+References: <26934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26632#issuecomment-312089830
-X-GitHub-Login: jazmit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26934#issuecomment-312093751
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, using `AmbientCapabalities` works great, and avoids using root so I think this is a good solution.  Thanks for all the advice, I've definitely learned more about linux doing this PR!
+Thanks, gitAndTools.hub looks like what I am after.
