@@ -1,15 +1,19 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgcrypt: 1.7.7 -> 1.7.8 [For CVE-2017-7526]
-Date: Thu, 29 Jun 2017 15:55:48 +0000
-Message-ID: <26969.c312011009@nixpkgs.nixlore.dev>
-In-Reply-To: <26969@nixpkgs.nixlore.dev>
-References: <26969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buku: Enabled tests and added shell completion
+Date: Thu, 29 Jun 2017 15:58:27 +0000
+Message-ID: <26968.r47171548@nixpkgs.nixlore.dev>
+In-Reply-To: <26968@nixpkgs.nixlore.dev>
+References: <26968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26969#issuecomment-312011009
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26968#pullrequestreview-47171548
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-17.03: 2e983f14f628dab9d83282eca5f85da0846ba0af
+Approved.
+
+Builds and works for me. Re-evaluating this on another machine, to be sure. :+1:
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
