@@ -1,35 +1,22 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: global: GTAGSCONF path
-Date: Thu, 29 Jun 2017 17:39:28 +0000
-Message-ID: <26971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] buku: Enabled tests and added shell completion
+Date: Thu, 29 Jun 2017 17:57:10 +0000
+Message-ID: <26968.rc124870564@nixpkgs.nixlore.dev>
+In-Reply-To: <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
+References: <26968@nixpkgs.nixlore.dev> <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26971
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26968#discussion_r124870564
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Discovery
-`helm-gtags-update-tags` in emacs was failing for me. I dug into it and found that it runs the `global` program.
+> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
+> @@ -12,20 +11,41 @@ with pythonPackages; buildPythonApplication rec {
+>      sha256 = "1a33x3197vi5s8rq5fvhy021jdlsc8ww8zc4kysss6r9mvdlk7ax";
+>    };
+>  
+> +  buildInputs = [
 
-## Issue description
-When I run `global`, I get an error like this,
-
-```
-$ global --single-update /Users/acowley/Documents/Projects/Foo/src/main.cpp
-gtags: config file '/nix/store/w7jasgcw1vpdf2baqbz82dpr2mcswhkk-global-6.5.7/share/gtags/gtags.conf:/nix/store/w7jasgcw1vpdf2baqbz82dpr2mcswhkk-global-6.5.7/share/gtags/gtags.conf' not found.
-```
-
-However, the `gtags` executable works fine.
-
-## Suggested Fix
-
-If I remove the `GTAGSCONF` environment variable update [in the `global` wrapper script](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/misc/global/default.nix#L40), the problem goes away.
-
-I did not change the `gtags` wrapper, so the issue reported in the [PR that added this setting](https://github.com/NixOS/nixpkgs/pull/24057) is still fixed as that issue only mentions the `gtags` executable.
-
-All that said, I am not a very deep user of `global`, so I may be inadvertently breaking something. If other people think my suggested change (removing the `GTAGSCONF` setting from the `global` wrapper) is fine, I can open a PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/26971
+these should be nativeBuildInputs, I think
