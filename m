@@ -1,36 +1,15 @@
-From: "np" <np@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] electrum-{ltc,dash}: use protobuf3_2
-Date: Thu, 29 Jun 2017 08:30:54 +0000
-Message-ID: <26958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electrum-{ltc,dash}: use protobuf3_2
+Date: Thu, 29 Jun 2017 08:30:55 +0000
+Message-ID: <26958.c311899110@nixpkgs.nixlore.dev>
+In-Reply-To: <26958@nixpkgs.nixlore.dev>
+References: <26958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26958
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26958#issuecomment-311899110
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix buid issues
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26958
-base-commit: ae953c22ede4b0c08dc15e2b472b543ba9b97fa8
+@np, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh to be a potential reviewer.
