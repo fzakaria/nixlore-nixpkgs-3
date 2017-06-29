@@ -1,36 +1,36 @@
-From: "Tristan Helmich" <tristan.helmich@gmail.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radarr: 0.2.0.696 -> 0.2.0.778
-Date: Thu, 29 Jun 2017 21:14:38 +0000
-Message-ID: <26975.patch.6344c22b7845@nixpkgs.nixlore.dev>
-In-Reply-To: <26975@nixpkgs.nixlore.dev>
-References: <26975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emby: 3.2.19.0 -> 3.2.20.0
+Date: Thu, 29 Jun 2017 21:15:15 +0000
+Message-ID: <26976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26975/commits/6344c22b78452ec939577c8725483562e7021c16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26976
 X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/radarr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Improvements + fixes: https://github.com/MediaBrowser/Emby/releases/tag/3.2.20.0
 
-diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
-index 861aaa71cde3..23969dc2a23d 100644
---- a/pkgs/servers/radarr/default.nix
-+++ b/pkgs/servers/radarr/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "radarr-${version}";
--  version = "0.2.0.696";
-+  version = "0.2.0.778";
- 
-   src = fetchurl {
-     url = "https://github.com/Radarr/Radarr/releases/download/v${version}/Radarr.develop.${version}.linux.tar.gz";
--    sha256 = "0rqxhzn8hmg6a8di1gaxlrfp5f7mykf2lxrzhri10zqs975i3a29";
-+    sha256 = "0145nsdnhsd3nbg2nml5malm4kn28k2siaimqb41dcmc88fws015";
-   };
- 
-   buildInputs = [ makeWrapper ];
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26976
+base-commit: c4430ba2489bae21a3502e7fc859199fafbe0d36
