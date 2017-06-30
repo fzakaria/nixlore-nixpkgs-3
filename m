@@ -1,17 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lxappearance unable to save gtk2 settings
-Date: Fri, 30 Jun 2017 13:56:53 +0000
-Message-ID: <26909.c312273941@nixpkgs.nixlore.dev>
-In-Reply-To: <26909@nixpkgs.nixlore.dev>
-References: <26909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update gambit and gerbil
+Date: Fri, 30 Jun 2017 14:03:38 +0000
+Message-ID: <26947.c312275689@nixpkgs.nixlore.dev>
+In-Reply-To: <26947@nixpkgs.nixlore.dev>
+References: <26947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26909#issuecomment-312273941
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26947#issuecomment-312275689
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like an upstream bug to me. Assuming that any of the paths in `$XDG_CONFIG_DIRS` is writeable is not correct (the default is `/etc/xdg` which is not user-writeable). The [XDG spec](https://standards.freedesktop.org/basedir-spec/basedir-spec-latest.html) reserves another environment variable for writes called `$XDG_CONFIG_HOME`.
-
-What it should do is read the config from both `$XDG_CONFIG_DIRS` and `$XDG_CONFIG_HOME` and write to `$XDG_CONFIG_HOME`.
+Yet another update, to enable various FFI libraries in gerbil.
