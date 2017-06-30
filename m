@@ -1,15 +1,15 @@
-From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
+From: "GuillaumeSeren" <GuillaumeSeren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] rust uplift for 17.03
-Date: Fri, 30 Jun 2017 10:31:37 +0000
-Message-ID: <26970.c312234023@nixpkgs.nixlore.dev>
-In-Reply-To: <26970@nixpkgs.nixlore.dev>
-References: <26970@nixpkgs.nixlore.dev>
+Subject: Re: mailutils broken again
+Date: Fri, 30 Jun 2017 10:37:14 +0000
+Message-ID: <26682.c312235054@nixpkgs.nixlore.dev>
+In-Reply-To: <26682@nixpkgs.nixlore.dev>
+References: <26682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26970#issuecomment-312234023
-X-GitHub-Login: sjmackenzie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26682#issuecomment-312235054
+X-GitHub-Login: GuillaumeSeren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qknight actually the original motivation was a mix of being able to describe dependencies in such a brief manner but also to facilitate incremental recompilation which is achieved by "builds all single dependencies" then "then links them all with the project object into the final ELF binary". Primarily the incremental compilation.
+I've tested d339dc762c73564cfbd20ab6c9be803e9c12e1e0 yesterday and worked fine thank you @dtzWill
