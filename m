@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux bootstrap tools: Use same derivation whether cross compiling or not
-Date: Fri, 30 Jun 2017 11:14:23 +0000
-Message-ID: <26883.c312241480@nixpkgs.nixlore.dev>
-In-Reply-To: <26883@nixpkgs.nixlore.dev>
-References: <26883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] rust uplift for 17.03
+Date: Fri, 30 Jun 2017 11:29:34 +0000
+Message-ID: <26970.c312244025@nixpkgs.nixlore.dev>
+In-Reply-To: <26970@nixpkgs.nixlore.dev>
+References: <26970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26883#issuecomment-312241480
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26970#issuecomment-312244025
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dezgeg Hmm, is that a regression of *this* PR though?
+@sjmackenzie thanks for bringing me back on track!
