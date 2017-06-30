@@ -1,15 +1,36 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulseaudio: Resolve conflicting asound.conf of pulseaudio and alsa
-Date: Fri, 30 Jun 2017 22:09:45 +0000
-Message-ID: <27000.c312383641@nixpkgs.nixlore.dev>
-In-Reply-To: <27000@nixpkgs.nixlore.dev>
-References: <27000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ipfs: 0.4.9 -> 0.4.10
+Date: Fri, 30 Jun 2017 23:03:43 +0000
+Message-ID: <27001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27000#issuecomment-312383641
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27001
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Balletie, thanks for your PR! By analyzing the history of the files in this pull request, we identified @rickynils, @edolstra and @Profpatsch to be potential reviewers.
+###### Motivation for this change
+
+package update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27001
+base-commit: e02064093218e71da56f73392250cfa85e2babd1
