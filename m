@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackage.markdownsuperscript: init at 2.0.0
-Date: Fri, 30 Jun 2017 15:49:20 +0000
-Message-ID: <26985.c312303729@nixpkgs.nixlore.dev>
-In-Reply-To: <26985@nixpkgs.nixlore.dev>
-References: <26985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] R: update to version 3.4.1
+Date: Fri, 30 Jun 2017 15:59:54 +0000
+Message-ID: <26987.merged.1498838394@nixpkgs.nixlore.dev>
+In-Reply-To: <26987@nixpkgs.nixlore.dev>
+References: <26987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26985#issuecomment-312303729
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26987
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your remarks. I took them into account.
+Merged into master as f0c3e5f519f82ee379182e94dc886b627930015d.
