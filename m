@@ -1,27 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buku: Enabled tests and added shell completion
-Date: Fri, 30 Jun 2017 12:50:18 +0000
-Message-ID: <26968.rc125031010@nixpkgs.nixlore.dev>
-In-Reply-To: <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
-References: <26968@nixpkgs.nixlore.dev> <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] firefox, firefox-bin: 54.0 -> 54.0.1, firefox-esr: 52.2.0esr -> 52.2.1esr
+Date: Fri, 30 Jun 2017 12:52:58 +0000
+Message-ID: <26988.c312259280@nixpkgs.nixlore.dev>
+In-Reply-To: <26988@nixpkgs.nixlore.dev>
+References: <26988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26968#discussion_r125031010
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26988#issuecomment-312259280
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-> @@ -12,20 +11,42 @@ with pythonPackages; buildPythonApplication rec {
-> [...]
->  
-> -  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-> +  preCheck = ''
-> +    # Fixes two tests for wrong encoding
-> +    export PYTHONIOENCODING=utf-8
-> +
-> +    ### Remove this for 3.1 ###
-> +    # See https://github.com/jarun/Buku/pull/167 (merged)
-
-https://github.com/jarun/Buku/pull/167 is merged, I added a note for the next version bump :)
+In 17.03 with 7f9ec267a673e7dba9457a06b4ec8052c0772355
