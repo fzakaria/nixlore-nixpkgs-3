@@ -1,24 +1,27 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd service: Create playlist directory
-Date: Fri, 30 Jun 2017 23:22:06 +0000
-Message-ID: <26990.rc125145894@nixpkgs.nixlore.dev>
-In-Reply-To: <26990.patch.0dd204ebfe55@nixpkgs.nixlore.dev>
-References: <26990@nixpkgs.nixlore.dev> <26990.patch.0dd204ebfe55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xserver: check case of multiple keyboard layouts
+Date: Fri, 30 Jun 2017 23:28:43 +0000
+Message-ID: <26984.rc125146405@nixpkgs.nixlore.dev>
+In-Reply-To: <26984.patch.00d328be1327@nixpkgs.nixlore.dev>
+References: <26984@nixpkgs.nixlore.dev> <26984.patch.00d328be1327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26990#discussion_r125145894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26984#discussion_r125146405
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -126,7 +128,10 @@ in {
->        description = "Music Player Daemon";
->        wantedBy = [ "multi-user.target" ];
->  
-> -      preStart = "mkdir -p ${cfg.dataDir} && chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}";
-> +      preStart = ''
-> +        mkdir -p ${cfg.dataDir} && chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
+> diff --git a/nixos/modules/services/x11/xserver.nix b/nixos/modules/services/x11/xserver.nix
+> @@ -651,25 +651,33 @@ in
+> [...]
+> -      then
+> -        touch "$out"
+> +      IFS=, read -a layouts <<<'${cfg.layout}'
+> +
+> +      missing=()
+> +      for layout in "''${layouts[@]}" ; do
+> +        if ! sed -n -e ':i /^! \(layout\|variant\) *$/ {
+> +            :l; n; /^!/bi; s/^ *\([^ ]\+\).*/\1/p; tl
 
-Add ""s on multiple lines.
+Holy Batman for your sed invocation. I doubt many people would be able to read that without consulting a manual.
