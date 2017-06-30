@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackage.markdownsuperscript: init at 2.0.0
-Date: Fri, 30 Jun 2017 10:49:02 +0000
-Message-ID: <26985.rc125013103@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2017 10:49:33 +0000
+Message-ID: <26985.rc125013179@nixpkgs.nixlore.dev>
 In-Reply-To: <26985.patch.ac86016094b5@nixpkgs.nixlore.dev>
 References: <26985@nixpkgs.nixlore.dev> <26985.patch.ac86016094b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26985#discussion_r125013103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26985#discussion_r125013179
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,5 +18,9 @@ Content-Transfer-Encoding: 8bit
 >    };
 >  
 > +  markdownsuperscript = buildPythonPackage rec {
+> +    version = "2.0.0";
+> +    name = "markdownsuperscript-${version}";
+> +
+> +    src = pkgs.fetchurl {
 
-Please move this expression to `python-modules` as described in the header of this file.
+`fetchPypi` is preferred.
