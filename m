@@ -1,15 +1,23 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2017-05-03 -> 2017-06-22
-Date: Fri, 30 Jun 2017 20:47:35 +0000
-Message-ID: <26996.merged.1498855655@nixpkgs.nixlore.dev>
-In-Reply-To: <26996@nixpkgs.nixlore.dev>
-References: <26996@nixpkgs.nixlore.dev>
+Subject: Document makeWrapper's --prefix
+Date: Fri, 30 Jun 2017 20:47:47 +0000
+Message-ID: <26999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26996
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26999
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e184b197ec1e92e2e9eba3d12f4a5d5fe6b03f7b.
+http://nixos.org/nixpkgs/manual/#ssec-stdenv-functions contains:
+
+> prefixes the binary paths of `hello` and `git`'
+> Be advised that paths often should be patched in directly
+>  (via string replacements or in `configurePhase`).
+> makeWrapper $out/bin/foo $wrapperfile --prefix PATH : ${lib.makeBinPath [ hello git ]}
+
+This cannot be considered documentation in its current form, since one needs to look at the implementation or experiment to see what it's doing. I can guess what it does, and it's 99% right, but let's not go there.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/26999
