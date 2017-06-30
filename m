@@ -1,36 +1,37 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sqlite: 3.17.0 -> 3.19.3
-Date: Fri, 30 Jun 2017 16:48:13 +0000
-Message-ID: <26992@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sqlite: 3.17.0 -> 3.19.3
+Date: Fri, 30 Jun 2017 16:48:14 +0000
+Message-ID: <26992.patch.87c84c0d7bc3@nixpkgs.nixlore.dev>
+In-Reply-To: <26992@nixpkgs.nixlore.dev>
+References: <26992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26992/commits/87c84c0d7bc374831b436f93b1ce93909cbddef5
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-changelog: https://sqlite.org/changes.html
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/sqlite/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/26992
-base-commit: f0c3e5f519f82ee379182e94dc886b627930015d
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index a80317162302..522fd2d71669 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -3,11 +3,11 @@
+ assert interactive -> readline != null && ncurses != null;
+ 
+ stdenv.mkDerivation {
+-  name = "sqlite-3.17.0";
++  name = "sqlite-3.19.3";
+ 
+   src = fetchurl {
+-    url = "http://sqlite.org/2017/sqlite-autoconf-3170000.tar.gz";
+-    sha256 = "0k472gq0p706jq4529p60znvw02hdf172qxgbdv59q0n7anqbr54";
++    url = "https://sqlite.org/2017/sqlite-autoconf-3190300.tar.gz";
++    sha256 = "00b3l2qglpl1inx21fckiwxnfq5xf6441flc79rqg7zdvh1rq4h6";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
