@@ -1,17 +1,15 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pharo: 5.0 -> 6.0
-Date: Fri, 30 Jun 2017 07:33:03 +0000
-Message-ID: <26924.c312197068@nixpkgs.nixlore.dev>
-In-Reply-To: <26924@nixpkgs.nixlore.dev>
-References: <26924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wireguard: 0.0.20170613 -> 0.0.20170629
+Date: Fri, 30 Jun 2017 07:40:41 +0000
+Message-ID: <26972.merged.1498808441@nixpkgs.nixlore.dev>
+In-Reply-To: <26972@nixpkgs.nixlore.dev>
+References: <26972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924#issuecomment-312197068
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26972
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> maybe we should remove the build-vm-legacy.nix file, since it won't be used anymore after your changes, no?
-
-Oops! I actually missed committing the file where it is referenced, `vms.nix`. Added in 4ed1d53. Guess I need to start paying attention to the Travis result. Had assumed the red was a false-negative.
+Merged into master as 79ecfb515f851f66bc35a8a8d005cb5297a5cdd3.
