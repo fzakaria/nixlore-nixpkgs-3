@@ -1,15 +1,37 @@
-From: "Balletie" <Balletie@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pharo: 5.0 -> 6.0
-Date: Fri, 30 Jun 2017 12:10:31 +0000
-Message-ID: <26924.c312250965@nixpkgs.nixlore.dev>
-In-Reply-To: <26924@nixpkgs.nixlore.dev>
-References: <26924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] firefox, firefox-bin: 54.0 -> 54.0.1, firefox-esr: 52.2.0esr -> 52.2.1esr
+Date: Fri, 30 Jun 2017 12:10:59 +0000
+Message-ID: <26988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924#issuecomment-312250965
-X-GitHub-Login: Balletie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26988
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukego You can cherry pick from my [pharo6-for-nixpkgs branch](https://github.com/Balletie/nixpkgs/tree/pharo6-for-nixpkgs) (it's this commit: https://github.com/Balletie/nixpkgs/commit/96600d57704536a3de652ea30814e047aa6a8ba5). That way this PR can stay open.
+###### Motivation for this change
+
+- Bug fixes
+https://www.mozilla.org/en-US/firefox/54.0.1/releasenotes/
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26988
+base-commit: 081a071371663ad6ea2b3dec54f24d067f5903e6
