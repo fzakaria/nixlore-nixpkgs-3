@@ -1,21 +1,19 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: virtualenvwrapper hurts the $PATH
-Date: Fri, 30 Jun 2017 21:11:11 +0000
-Message-ID: <26982.c312373888@nixpkgs.nixlore.dev>
-In-Reply-To: <26982@nixpkgs.nixlore.dev>
-References: <26982@nixpkgs.nixlore.dev>
+Subject: Re: global: GTAGSCONF path
+Date: Fri, 30 Jun 2017 21:27:31 +0000
+Message-ID: <26971.c312376683@nixpkgs.nixlore.dev>
+In-Reply-To: <26971@nixpkgs.nixlore.dev>
+References: <26971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26982#issuecomment-312373888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26971#issuecomment-312376683
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mickk-on-cpp The semantics you want cannot work in general, which is why it's not done like that. Consider that the python you are running did something at run-time to inspect the PATH to find gcc and crash if it was different from the build time version of gcc (which is possible in general).
+@acowley The PR was complete garbage and `GTAGSCONF` should never have been set and certainly not via `--prefix`. `--set` would have been an option, but would be equally stupid based on the documentation https://www.gsp.com/cgi-bin/man.cgi?section=5&topic=gtags.conf#4, because presumably a user would want to override `GTAGSCONF` by pointing to a location in their home dir, for example.
 
-As such, what you want to do requires knowledge about the specific operating conditions and environment, which presumably you have in this particular case. To fix this, one could introduce a script to selectively override certain entries on the PATH. Such a feature would be useful to have, but I wouldn't mind if such a feature didn't exist in nixpkgs.
+The author had an immediate problem and fixed it for his use case, but didn't care about the general case. So, what should have happened was an injection of the location of the default location of the configuration file into probably the source code and `GTAGSCONF` should be left alone, such that users can override it on a by need basis. 
 
-I think the best way forward is for @mickk-on-cpp to implement whatever he wants privately and then reports back in a year or so to share what is working great for him and then open a PR with the changes. 
-
-So, my recommendation would be to close this ticket as WONTFIX, because it's questionable whether it's in scope of the nixpkgs project and it's not actionable.
+With this analysis, this is now ready for implementation.
