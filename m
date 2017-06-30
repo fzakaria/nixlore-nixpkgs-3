@@ -1,97 +1,69 @@
-From: "other-mickk" <other-mickk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: virtualenvwrapper hurts the $PATH
-Date: Fri, 30 Jun 2017 06:05:57 +0000
-Message-ID: <26982@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3: add `configFile` to enable cutom configuration locations
+Date: Fri, 30 Jun 2017 06:35:32 +0000
+Message-ID: <26983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26982
-X-GitHub-Login: other-mickk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26983
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-A typical workflow when using virtualenvwrapper begins with something similar to the following:
-```bash
-source virtualenvwrapper.sh
+i3 loads its configuration from `~/.config/i3`, but in nix-based systems
+you might want to build the config in `~/.nix-profile` using a nix
+derivation, so `i3` needs to know where to look for the configuration
+file.
+
+I confirmed the change running `nix-build -A i3` with a `i3.configFile` parameter in `config.nix` to ensure that `i3` builds properly and I created a test VM using the following configuration:
+
+``` nix
+{
+  test = { pkgs, lib, ... }: with lib; {
+    users.extraUsers.vm = {
+      isNormalUser = true;
+      password = "vm";
+      extraGroups = [ "wheel" ];
+    };
+
+    nixpkgs.config = {
+      i3.configFile = "/home/vm/i3.conf";
+    };
+
+    services.xserver = {
+      enable = true;
+      windowManager = {
+        i3.enable = true;
+        default = "i3";
+      };
+      desktopManager = {
+        xterm.enable = false;
+        default = "none";
+      };
+    };
+  };
+}
 ```
-Unfortunately when using e.g. `python3Packages.virtualenvwrapper` this can be troublesome. Consider the following, starting from a system with `gcc7` installed:
-```bash
-mickk@behemoth-nixos:~$ echo "$PATH"
-/home/mickk/bin:/run/wrappers/bin:/etc/per-user-pkgs/mickk/bin:/home/mickk/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
-mickk@behemoth-nixos:~$ gcc --version
-gcc (GCC) 7.1.0
-Copyright (C) 2017 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-mickk@behemoth-nixos:~$ nix-shell --command bash --pure -p bashInteractive gcc7 python3Packages.virtualenvwrapper
-mickk@behemoth-nixos:~$ gcc --version
-gcc (GCC) 7.1.0
-Copyright (C) 2017 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+###### Things done
 
-mickk@behemoth-nixos:~$ source virtualenvwrapper.sh
-mickk@behemoth-nixos:~$ gcc --version
-gcc (GCC) 5.4.0
-Copyright (C) 2015 Free Software Foundation, Inc.
-This is free software; see the source for copying conditions.  There is NO
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
-
-```
-This is particularly annoying for a user that follows this advice from [the documentation](https://virtualenvwrapper.readthedocs.io/en/latest/):
-
-> You will want to add the command to `source /usr/local/bin/virtualenvwrapper.sh` to your shell startup file […]
-
-(For my part `virtualenvwrapper.sh` was being sourced at every zsh session by the Oh-My-Zsh [virtualenvwrapper plugin](https://github.com/robbyrussell/oh-my-zsh/blob/d848c94804918138375041a9f800f401bec12068/plugins/virtualenvwrapper/virtualenvwrapper.plugin.zsh#L22) that I enabled in my configuration.)
-
-### Possible cause
-
-As I understand it this is caused by the following, excerpted from the `python3Packages.virtualenvwrapper` derivation call in `pkgs/top-level/python-packages.nix`:
-```nix
-    postInstall = ''
-      # This might look like a dirty hack but we can't use the makeWrapper function because
-      # the wrapped file were then called via "exec". The virtualenvwrapper shell scripts
-      # aren't normal executables. Instead, the user has to evaluate them.
-
-      for file in "virtualenvwrapper.sh" "virtualenvwrapper_lazy.sh"; do
-        local wrapper="$out/bin/$file"
-        local wrapped="$out/bin/.$file-wrapped"
-        mv "$wrapper" "$wrapped"
-
-        # WARNING: Don't indent the lines below because that would break EOF
-        cat > "$wrapper" << EOF
-export PATH="$PATH:\$PATH"
-export VIRTUALENVWRAPPER_PYTHONPATH="$PYTHONPATH:$(toPythonPath $out)"
-source "$wrapped"
-EOF
-
-        chmod -x "$wrapped"
-        chmod +x "$wrapper"
-      done
-    '';
-```
-Namely the `export PATH="$PATH:\$PATH"` line which clobbers `PATH` when the virtualenvwrapper.sh wrapper is sourced. I'm not sure what the correct remedy should be.
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-  Nixos 17.09pre109180.0d4431cfe9 (Hummingbird)
-
-* Nix version: (run `nix-env --version`)
-
-  nix-env (Nix) 1.11.10
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-
-  "17.09pre109180.0d4431cfe9"
-
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-
-  No.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26982
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26983
+base-commit: 20d31d7f49513121dfb2484cccb4b246f050e682
