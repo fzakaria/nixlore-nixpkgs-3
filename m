@@ -1,66 +1,97 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "other-mickk" <other-mickk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: GNOME Shell browser integration needs native host connector
-Date: Fri, 30 Jun 2017 05:18:41 +0000
-Message-ID: <26981@nixpkgs.nixlore.dev>
+Subject: virtualenvwrapper hurts the $PATH
+Date: Fri, 30 Jun 2017 06:05:57 +0000
+Message-ID: <26982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26981
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26982
+X-GitHub-Login: other-mickk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
 
-I want to use <https://extensions.gnome.org/> to install gnome-shell extensions in my GNOME 3 desktop environment, but the site currently reports that "Although GNOME Shell integration extension is running, native host connector is not detected."
-
-### Steps to reproduce
-
-I set these options in `/etc/nixos/configuration.nix`:
+A typical workflow when using virtualenvwrapper begins with something similar to the following:
+```bash
+source virtualenvwrapper.sh
 ```
-  services.xserver.displayManager.gdm.enable = true;
-  services.xserver.desktopManager.gnome3.enable = true;
+Unfortunately when using e.g. `python3Packages.virtualenvwrapper` this can be troublesome. Consider the following, starting from a system with `gcc7` installed:
+```bash
+mickk@behemoth-nixos:~$ echo "$PATH"
+/home/mickk/bin:/run/wrappers/bin:/etc/per-user-pkgs/mickk/bin:/home/mickk/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/run/current-system/sw/bin
+mickk@behemoth-nixos:~$ gcc --version
+gcc (GCC) 7.1.0
+Copyright (C) 2017 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+mickk@behemoth-nixos:~$ nix-shell --command bash --pure -p bashInteractive gcc7 python3Packages.virtualenvwrapper
+mickk@behemoth-nixos:~$ gcc --version
+gcc (GCC) 7.1.0
+Copyright (C) 2017 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+mickk@behemoth-nixos:~$ source virtualenvwrapper.sh
+mickk@behemoth-nixos:~$ gcc --version
+gcc (GCC) 5.4.0
+Copyright (C) 2015 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
 ```
-and installed firefox-54.0 using `nix-env`.
+This is particularly annoying for a user that follows this advice from [the documentation](https://virtualenvwrapper.readthedocs.io/en/latest/):
 
-Visiting <https://extensions.gnome.org/> then told me to install the [Firefox "GNOME Shell integration" add-on](https://addons.mozilla.org/en-US/firefox/addon/gnome-shell-integration/), which I did using the in-browser "Add to Firefox" button.
+> You will want to add the command to `source /usr/local/bin/virtualenvwrapper.sh` to your shell startup file […]
 
-Visiting the GNOME Shell extensions site again, it now says, "Although GNOME Shell integration extension is running, native host connector is not detected."
+(For my part `virtualenvwrapper.sh` was being sourced at every zsh session by the Oh-My-Zsh [virtualenvwrapper plugin](https://github.com/robbyrussell/oh-my-zsh/blob/d848c94804918138375041a9f800f401bec12068/plugins/virtualenvwrapper/virtualenvwrapper.plugin.zsh#L22) that I enabled in my configuration.)
+
+### Possible cause
+
+As I understand it this is caused by the following, excerpted from the `python3Packages.virtualenvwrapper` derivation call in `pkgs/top-level/python-packages.nix`:
+```nix
+    postInstall = ''
+      # This might look like a dirty hack but we can't use the makeWrapper function because
+      # the wrapped file were then called via "exec". The virtualenvwrapper shell scripts
+      # aren't normal executables. Instead, the user has to evaluate them.
+
+      for file in "virtualenvwrapper.sh" "virtualenvwrapper_lazy.sh"; do
+        local wrapper="$out/bin/$file"
+        local wrapped="$out/bin/.$file-wrapped"
+        mv "$wrapper" "$wrapped"
+
+        # WARNING: Don't indent the lines below because that would break EOF
+        cat > "$wrapper" << EOF
+export PATH="$PATH:\$PATH"
+export VIRTUALENVWRAPPER_PYTHONPATH="$PYTHONPATH:$(toPythonPath $out)"
+source "$wrapped"
+EOF
+
+        chmod -x "$wrapped"
+        chmod +x "$wrapper"
+      done
+    '';
+```
+Namely the `export PATH="$PATH:\$PATH"` line which clobbers `PATH` when the virtualenvwrapper.sh wrapper is sourced. I'm not sure what the correct remedy should be.
 
 ## Technical details
 
-* System: NixOS 17.03.1447.9e5a13f6f1 (Gorilla)
-* Nix version: 1.11.11
-* Nixpkgs version: 17.03.1447.9e5a13f6f1
-* Sandboxing enabled: false
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
 
-I spent a little while trying to figure out how to write a nix expression to build the native host connector, modeling it after the documented [instructions for building chrome-gnome-shell from source](https://wiki.gnome.org/Projects/GnomeShellIntegrationForChrome/Installation#Cmake_installation), but I don't understand D-Bus services and such well enough. Also, this is my first nix packaging experiment...
+  Nixos 17.09pre109180.0d4431cfe9 (Hummingbird)
 
-Still, in case it might help, here's as far as I got:
-```
-with import <nixpkgs> {};
+* Nix version: (run `nix-env --version`)
 
-let
-  name = "chrome-gnome-shell";
-  version = "9";
-  src = fetchurl {
-    url = "https://git.gnome.org/browse/chrome-gnome-shell/snapshot/${name}-${version}.tar.xz";
-    sha256 = "0j6lzlp3jvkpnkk8s99y3m14xiq94rjwjzy2pbfqgv084ahzmz8i";
-  };
+  nix-env (Nix) 1.11.10
 
-  python = pkgs.pythonPackages;
-in
-python.buildPythonApplication {
-  inherit name version src;
-  sourceRoot = "${name}-${version}/connector";
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
 
-  propagatedBuildInputs = [ python.pygobject3 python.requests2 ];
+  "17.09pre109180.0d4431cfe9"
 
-  postInstall = ''
-    sed 's!\''${CMAKE_INSTALL_FULL_BINDIR}!'"$out/bin!" org.gnome.ChromeGnomeShell.service.in > $out/bin/org.gnome.ChromeGnomeShell.service
-  '';
-}
-```
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+  No.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/26981
+GitHub: https://github.com/NixOS/nixpkgs/issues/26982
