@@ -1,15 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cc-wrapper: improve response file parsing speed
-Date: Fri, 30 Jun 2017 14:34:59 +0000
-Message-ID: <26974.c312283815@nixpkgs.nixlore.dev>
-In-Reply-To: <26974@nixpkgs.nixlore.dev>
-References: <26974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emby: 3.2.19.0 -> 3.2.20.0
+Date: Fri, 30 Jun 2017 14:42:48 +0000
+Message-ID: <26976.merged.1498833768@nixpkgs.nixlore.dev>
+In-Reply-To: <26976@nixpkgs.nixlore.dev>
+References: <26976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26974#issuecomment-312283815
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26976
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If bash parser in `staging` needs to be replaced, I published a simpler C++ one at https://github.com/orivej/expand-compiler-args
+Merged into master as 786b952afc5443331ee0dc030063061bea19af18.
