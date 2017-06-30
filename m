@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ipfs: 0.4.9 -> 0.4.10
-Date: Fri, 30 Jun 2017 23:03:45 +0000
-Message-ID: <27001.c312390712@nixpkgs.nixlore.dev>
+Date: Fri, 30 Jun 2017 23:17:23 +0000
+Message-ID: <27001.r47512962@nixpkgs.nixlore.dev>
 In-Reply-To: <27001@nixpkgs.nixlore.dev>
 References: <27001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27001#issuecomment-312390712
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27001#pullrequestreview-47512962
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm, thanks for your PR! By analyzing the history of the files in this pull request, we identified @kamilchm, @mateon1 and @fpletz to be potential reviewers.
+Approved.
+
+I wouldn't mind if these kind of changes by people with commit access would not require review.
+
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
