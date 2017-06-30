@@ -1,15 +1,15 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terminfo: symlink terminfo to /etc for ncurses
-Date: Fri, 30 Jun 2017 09:19:23 +0000
-Message-ID: <26897.c312219224@nixpkgs.nixlore.dev>
-In-Reply-To: <26897@nixpkgs.nixlore.dev>
-References: <26897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpk: 4.61 -> 4.62
+Date: Fri, 30 Jun 2017 09:27:07 +0000
+Message-ID: <26587.c312220820@nixpkgs.nixlore.dev>
+In-Reply-To: <26587@nixpkgs.nixlore.dev>
+References: <26587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26897#issuecomment-312219224
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26587#issuecomment-312220820
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Rebased, and re-targeted the PR.
+Thanks!
