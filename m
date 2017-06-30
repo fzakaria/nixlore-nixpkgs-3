@@ -1,15 +1,34 @@
-From: "GuillaumeSeren" <GuillaumeSeren@users.noreply.github.com>
+From: "lo1tuma" <lo1tuma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mailutils broken again
-Date: Fri, 30 Jun 2017 10:37:14 +0000
-Message-ID: <26682.c312235054@nixpkgs.nixlore.dev>
-In-Reply-To: <26682@nixpkgs.nixlore.dev>
-References: <26682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 8.1.0 -> 8.1.3
+Date: Fri, 30 Jun 2017 10:46:09 +0000
+Message-ID: <26986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26682#issuecomment-312235054
-X-GitHub-Login: GuillaumeSeren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26986
+X-GitHub-Login: lo1tuma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested d339dc762c73564cfbd20ab6c9be803e9c12e1e0 yesterday and worked fine thank you @dtzWill
+###### Motivation for this change
+
+Update to latest nodejs version which contains [bug fixes](https://nodejs.org/en/blog/release/v8.1.3/) and security fixes.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/26986
+base-commit: 081a071371663ad6ea2b3dec54f24d067f5903e6
