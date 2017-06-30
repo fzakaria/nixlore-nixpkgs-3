@@ -1,27 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sjmackenzie" <sjmackenzie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buku: Enabled tests and added shell completion
-Date: Fri, 30 Jun 2017 11:40:01 +0000
-Message-ID: <26968.rc125019880@nixpkgs.nixlore.dev>
-In-Reply-To: <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
-References: <26968@nixpkgs.nixlore.dev> <26968.patch.ab162eeffca4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] rust uplift for 17.03
+Date: Fri, 30 Jun 2017 11:52:10 +0000
+Message-ID: <26970.c312247788@nixpkgs.nixlore.dev>
+In-Reply-To: <26970@nixpkgs.nixlore.dev>
+References: <26970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26968#discussion_r125019880
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26970#issuecomment-312247788
+X-GitHub-Login: sjmackenzie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/buku/default.nix b/pkgs/applications/misc/buku/default.nix
-> @@ -12,20 +11,41 @@ with pythonPackages; buildPythonApplication rec {
-> [...]
-> -  phases = [ "unpackPhase" "installPhase" "fixupPhase" ];
-> +  preCheck = ''
-> +    # Fixes two tests for wrong encoding
-> +    export PYTHONIOENCODING=utf-8
-> +
-> +    # Should be upstream, see https://github.com/jarun/Buku/pull/167
-> +    substituteInPlace setup.py \
-> +      --replace "hypothesis==3.7.0" "hypothesis>=3.7.0"
+I'm not sure it's possible to achieve the succinct dependency declaration, it requires a Cargo.toml + Cargo.lock + Cargo.lock.nix. 
 
-Update: This would get fixed with https://github.com/jarun/Buku/pull/167, thanks @rachmadaniHaryono! Can therefore be removed when Buku is bumped next time
+In an attempt to rescue the succinct dependency declaration the `default.nix` could call the `Cargo.lock.nix` file, this way users are only exposed to this:
+
+``` nix
+{ agent, edges, mods, pkgs }:
+
+agent {
+  src = ./.;
+  edges = with edges; [ PrimBool ];
+  mods = with mods.rs; [ ./Cargo.lock.nix ];
+  osdeps = with pkgs; [];
+}
+```
+
+Though the urgency of a functional dependency calculator is more important than aesthetics atm/imho.
