@@ -1,27 +1,17 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heartbeat service: init
-Date: Sat, 01 Jul 2017 23:38:24 +0000
-Message-ID: <27019.rc125170912@nixpkgs.nixlore.dev>
-In-Reply-To: <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
-References: <27019@nixpkgs.nixlore.dev> <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-plugins-bad: build gtksink plugin
+Date: Sat, 01 Jul 2017 23:40:06 +0000
+Message-ID: <27005.r47538792@nixpkgs.nixlore.dev>
+In-Reply-To: <27005@nixpkgs.nixlore.dev>
+References: <27005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27019#discussion_r125170912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27005#pullrequestreview-47538792
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +    };
-> +
-> +    systemd.services.heartbeat = with pkgs; {
-> +      description = "heartbeat log shipper";
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = ''
-> +        mkdir -p "${cfg.stateDir}"/{data,logs}
-> +        chown nobody "${cfg.stateDir}"/{data,logs}
+Approved.
 
-Also set the group explicitly.
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
