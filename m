@@ -1,17 +1,27 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exiftool: 10.48 -> 10.55
-Date: Sat, 01 Jul 2017 18:34:03 +0000
-Message-ID: <27022.r47534816@nixpkgs.nixlore.dev>
-In-Reply-To: <27022@nixpkgs.nixlore.dev>
-References: <27022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heartbeat service: init
+Date: Sat, 01 Jul 2017 18:36:58 +0000
+Message-ID: <27019.rc125166848@nixpkgs.nixlore.dev>
+In-Reply-To: <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
+References: <27019@nixpkgs.nixlore.dev> <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27022#pullrequestreview-47534816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27019#discussion_r125166848
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  config = mkIf cfg.enable {
+> +
+> +    systemd.services.heartbeat = with pkgs; {
+> +      description = "heartbeat log shipper";
+> +      wantedBy = [ "multi-user.target" ];
+> +      preStart = ''
+> +        mkdir -p ${cfg.stateDir}/data
+> +        mkdir -p ${cfg.stateDir}/logs
 
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+Replace with this exact code: `mkdir -p "${cfg.stateDir}"/{data,logs}`
