@@ -1,27 +1,15 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cc-wrapper: improve response file parsing speed
-Date: Sat, 01 Jul 2017 20:00:06 +0000
-Message-ID: <26974.rc125168164@nixpkgs.nixlore.dev>
-In-Reply-To: <26974.patch.2bc7b4e13407@nixpkgs.nixlore.dev>
-References: <26974@nixpkgs.nixlore.dev> <26974.patch.2bc7b4e13407@nixpkgs.nixlore.dev>
+Subject: Re: firefox does not support gamepads
+Date: Sat, 01 Jul 2017 20:08:11 +0000
+Message-ID: <26913.c312453072@nixpkgs.nixlore.dev>
+In-Reply-To: <26913@nixpkgs.nixlore.dev>
+References: <26913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26974#discussion_r125168164
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26913#issuecomment-312453072
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -120,6 +120,17 @@ let
-> [...]
->      else "";
->  
-> +  parseResponseFile = if buildPackages.stdenv.cc or null != null && buildPackages.stdenv.cc != "/dev/null"
-> +  then buildPackages.stdenv.mkDerivation {
-> +    name = "parse-response-file";
-> +    src = ./parseResponseFile.c;
-> +    buildCommand = ''
-> +      # Make sure the output file doesn't refer to the input nix path
-
-What do you mean? Why not `"$CC" -o "$out" "$src"`?
+Have you confirmed that gamepad support is enabled within Firefox's config? To do so, go to the URL *about:config*, then search for *gamepad*.
