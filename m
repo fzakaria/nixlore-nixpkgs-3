@@ -1,27 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heartbeat service: init
-Date: Sat, 01 Jul 2017 18:04:28 +0000
-Message-ID: <27019.rc125166362@nixpkgs.nixlore.dev>
-In-Reply-To: <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
-References: <27019@nixpkgs.nixlore.dev> <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update gambit and gerbil
+Date: Sat, 01 Jul 2017 18:04:37 +0000
+Message-ID: <26947.r47534367@nixpkgs.nixlore.dev>
+In-Reply-To: <26947@nixpkgs.nixlore.dev>
+References: <26947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27019#discussion_r125166362
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26947#pullrequestreview-47534367
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    systemd.services.heartbeat = with pkgs; {
-> +      description = "heartbeat log shipper";
-> +      wantedBy = [ "multi-user.target" ];
-> +      preStart = ''
-> +        mkdir -p ${cfg.stateDir}/data
-> +        mkdir -p ${cfg.stateDir}/logs
-> +      '';
-> +      serviceConfig = {
+Approved.
 
-Does the program implement its own privsep or does it end up running with full privileges?
+Thanks, now the code is obvious.
+
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
