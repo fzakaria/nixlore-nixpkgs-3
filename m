@@ -1,34 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mypaint: 1.1.0 -> 1.2.1
-Date: Sat, 01 Jul 2017 01:08:57 +0000
-Message-ID: <27004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: Add Jan Tojnar
+Date: Sat, 01 Jul 2017 01:08:58 +0000
+Message-ID: <27004.patch.b8c5c4207436@nixpkgs.nixlore.dev>
+In-Reply-To: <27004@nixpkgs.nixlore.dev>
+References: <27004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27004/commits/b8c5c4207436932a5fef770229a94c408648a9c8
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-cc @goibhniu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27004
-base-commit: 3dd29b2453d1065ae468c2637a24d415c6cd0695
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 711695d7faef..9b9d254e8033 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -267,6 +267,7 @@
+   jpierre03 = "Jean-Pierre PRUNARET <nix@prunetwork.fr>";
+   jpotier = "Martin Potier <jpo.contributes.to.nixos@marvid.fr>";
+   jraygauthier = "Raymond Gauthier <jraygauthier@gmail.com>";
++  jtojnar = "Jan Tojnar <jtojnar@gmail.com>";
+   juliendehos = "Julien Dehos <dehos@lisic.univ-littoral.fr>";
+   jwiegley = "John Wiegley <johnw@newartisans.com>";
+   jwilberding = "Jordan Wilberding <jwilberding@afiniate.com>";
