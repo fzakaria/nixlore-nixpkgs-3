@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncmpcpp: 0.7.7 -> 0.8
-Date: Sat, 01 Jul 2017 11:08:02 +0000
-Message-ID: <27009.merged.1498907282@nixpkgs.nixlore.dev>
-In-Reply-To: <27009@nixpkgs.nixlore.dev>
-References: <27009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock: 2.8 -> 2.9.1
+Date: Sat, 01 Jul 2017 11:10:10 +0000
+Message-ID: <27007.r47528612@nixpkgs.nixlore.dev>
+In-Reply-To: <27007@nixpkgs.nixlore.dev>
+References: <27007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27009
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27007#pullrequestreview-47528612
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1add3519dffca4fa40e539904c3c9522582167f7.
+Approved.
+
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
