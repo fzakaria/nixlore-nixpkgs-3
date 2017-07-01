@@ -1,27 +1,41 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mailcatcher: init at 0.6.5
-Date: Sat, 01 Jul 2017 23:19:56 +0000
-Message-ID: <27024.rc125170713@nixpkgs.nixlore.dev>
-In-Reply-To: <27024.patch.19cd9f557fa5@nixpkgs.nixlore.dev>
-References: <27024@nixpkgs.nixlore.dev> <27024.patch.19cd9f557fa5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: Provide unpacked source tree derivation for use in tools
+Date: Sat, 01 Jul 2017 23:21:04 +0000
+Message-ID: <27026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27024#discussion_r125170713
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27026
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/mailcatcher/default.nix b/pkgs/development/web/mailcatcher/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    makeWrapper ${env}/bin/mailcatcher $out/bin/mailcatcher
-> +    makeWrapper ${env}/bin/catchmail $out/bin/catchmail
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Catches mail and serves it through a dream";
+Racer doesn't function when RUST_SRC_PATH points to the source tarball.
 
-I assume you got the description from upstream, but I'd rather see something with any meaning. The name already says that it catches mail, so please make the words count in the description.
+I chose `unpackedSrc` instead of `src` to avoid any possibly breakage, but perhaps it's better to replace `src`?  It could also be made an additional output of the rustc derivation instead.
+
+Any thoughts?
+
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27026
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
