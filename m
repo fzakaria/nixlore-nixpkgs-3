@@ -1,10 +1,12 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <goaway1000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] splix: enable JBIG
-Date: Sat, 01 Jul 2017 23:44:39 +0000
-Message-ID: <27027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] splix: enable JBIG
+Date: Sat, 01 Jul 2017 23:44:40 +0000
+Message-ID: <27027.patch.0878ca7ab4c9@nixpkgs.nixlore.dev>
+In-Reply-To: <27027@nixpkgs.nixlore.dev>
+References: <27027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27027/commits/0878ca7ab4c9da80ba18357cfd29596dc0500973
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,20 @@ Enables JBIG given that according to OpenPrinting.org, the patents have expired.
 See https://www.openprinting.org/driver/splix/license/
 
 Closes #25929
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/cups/drivers/splix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27027
-base-commit: c440bacea3fab588e8e01309511e1e469ba8afa2
+diff --git a/pkgs/misc/cups/drivers/splix/default.nix b/pkgs/misc/cups/drivers/splix/default.nix
+index 2cdaca8d7832..8c253af736f9 100644
+--- a/pkgs/misc/cups/drivers/splix/default.nix
++++ b/pkgs/misc/cups/drivers/splix/default.nix
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   preBuild = ''
+-    makeFlags="V=1 DISABLE_JBIG=1 CUPSFILTER=$out/lib/cups/filter CUPSPPD=$out/share/cups/model"
++    makeFlags="V=1 CUPSFILTER=$out/lib/cups/filter CUPSPPD=$out/share/cups/model"
+   '';
+ 
+   buildInputs = [cups zlib];
