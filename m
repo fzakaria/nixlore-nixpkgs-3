@@ -1,17 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scyther: init at 1.1.3
-Date: Sat, 01 Jul 2017 06:08:27 +0000
-Message-ID: <27006.c312413502@nixpkgs.nixlore.dev>
-In-Reply-To: <27006@nixpkgs.nixlore.dev>
-References: <27006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd service: Create playlist directory
+Date: Sat, 01 Jul 2017 07:15:12 +0000
+Message-ID: <26990.rc125156464@nixpkgs.nixlore.dev>
+In-Reply-To: <26990.rc125145894@nixpkgs.nixlore.dev>
+References: <26990@nixpkgs.nixlore.dev> <26990.rc125145894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27006#issuecomment-312413502
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26990#discussion_r125156464
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now doesn't have any runtime problems (the problem I mentioned before was on both Ubuntu and NixOS btw). I added a simple execution of the program as a test. I couldn't get the default `installCheck` phase to work (maybe because of [this](https://github.com/NixOS/nixpkgs/blob/20d31d7f49513121dfb2484cccb4b246f050e682/pkgs/development/interpreters/python/mk-python-derivation.nix#L72-L73)?), so I just put in a custom `testPhase` which gets run at the very end.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -126,7 +128,10 @@ in {
+>        description = "Music Player Daemon";
+>        wantedBy = [ "multi-user.target" ];
+>  
+> -      preStart = "mkdir -p ${cfg.dataDir} && chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}";
+> +      preStart = ''
+> +        mkdir -p ${cfg.dataDir} && chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
 
-This package is done as far as I can tell. There are some issues when running certain protocols, but I'm 99.9% sure this is a bug in the package and has nothing to do with Nix.
+Done.
