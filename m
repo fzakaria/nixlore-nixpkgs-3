@@ -1,15 +1,15 @@
-From: "zarelit" <zarelit@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Support non-Linux kernels in NixOS
-Date: Sat, 01 Jul 2017 22:03:34 +0000
-Message-ID: <26850.c312457991@nixpkgs.nixlore.dev>
-In-Reply-To: <26850@nixpkgs.nixlore.dev>
-References: <26850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiftool: 10.48 -> 10.55
+Date: Sat, 01 Jul 2017 22:16:25 +0000
+Message-ID: <27022.merged.1498947385@nixpkgs.nixlore.dev>
+In-Reply-To: <27022@nixpkgs.nixlore.dev>
+References: <27022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26850#issuecomment-312457991
-X-GitHub-Login: zarelit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27022
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue depends on this one: https://github.com/NixOS/nixpkgs/issues/26067
+Merged into master as c440bacea3fab588e8e01309511e1e469ba8afa2.
