@@ -1,13 +1,13 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackage.markdownsuperscript: init at 2.0.0
-Date: Sat, 01 Jul 2017 17:10:43 +0000
-Message-ID: <26985.rc125165549@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jul 2017 17:18:17 +0000
+Message-ID: <26985.rc125165651@nixpkgs.nixlore.dev>
 In-Reply-To: <26985.rc125078009@nixpkgs.nixlore.dev>
 References: <26985@nixpkgs.nixlore.dev> <26985.rc125078009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26985#discussion_r125165549
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26985#discussion_r125165651
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false; # Tests depend on packages which are not available yet in nixpkgs
 
-@FRidh OK thanks. I suppose I should change the comment on the `doCheck = false;` then. What do you think of:
-
+@Zimmi48 
 ```
-doCheck = false; # Did not manage to get the tests to work, see PR #26985 for details on the failed attempt.
+# Missing test dependencies, see https://github.com/NixOS/nixpkgs/pull/26985
 ```
