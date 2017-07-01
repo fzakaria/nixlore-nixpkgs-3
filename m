@@ -1,32 +1,27 @@
-From: "np" <np@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum-ltc: 2.6.4.2 -> 2.8.3.5
-Date: Sat, 01 Jul 2017 19:59:03 +0000
-Message-ID: <26960.c312452675@nixpkgs.nixlore.dev>
-In-Reply-To: <26960@nixpkgs.nixlore.dev>
-References: <26960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cc-wrapper: improve response file parsing speed
+Date: Sat, 01 Jul 2017 20:00:06 +0000
+Message-ID: <26974.rc125168164@nixpkgs.nixlore.dev>
+In-Reply-To: <26974.patch.2bc7b4e13407@nixpkgs.nixlore.dev>
+References: <26974@nixpkgs.nixlore.dev> <26974.patch.2bc7b4e13407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26960#issuecomment-312452675
-X-GitHub-Login: np
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26974#discussion_r125168164
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was meant as a placeholder waiting for the release. Feel free to close
-the issue.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -120,6 +120,17 @@ let
+> [...]
+>      else "";
+>  
+> +  parseResponseFile = if buildPackages.stdenv.cc or null != null && buildPackages.stdenv.cc != "/dev/null"
+> +  then buildPackages.stdenv.mkDerivation {
+> +    name = "parse-response-file";
+> +    src = ./parseResponseFile.c;
+> +    buildCommand = ''
+> +      # Make sure the output file doesn't refer to the input nix path
 
-On Sat, Jul 1, 2017, 18:58 Frederik Rietdijk <notifications@github.com>
-wrote:
-
-> @np <https://github.com/np> we typically only include final releases, not
-> beta's. Sometimes beta's are added next to the final release. What is the
-> reason to replace the final release with the beta?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/26960#issuecomment-312443282>, or mute
-> the thread
-> <https://github.com/notifications/unsubscribe-auth/AAAVrFRbY3ic8y847FSU6QHQqBvQ5Lckks5sJnqlgaJpZM4OJAnz>
-> .
->
+What do you mean? Why not `"$CC" -o "$out" "$src"`?
