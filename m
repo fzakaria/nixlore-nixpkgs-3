@@ -1,20 +1,27 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pvgrub_image: add package
-Date: Sat, 01 Jul 2017 17:50:05 +0000
-Message-ID: <25724.rc125166150@nixpkgs.nixlore.dev>
-In-Reply-To: <25724.patch.55208cc2e18b@nixpkgs.nixlore.dev>
-References: <25724@nixpkgs.nixlore.dev> <25724.patch.55208cc2e18b@nixpkgs.nixlore.dev>
+Date: Sat, 01 Jul 2017 17:51:41 +0000
+Message-ID: <25724.rc125166163@nixpkgs.nixlore.dev>
+In-Reply-To: <25724.rc125166127@nixpkgs.nixlore.dev>
+References: <25724@nixpkgs.nixlore.dev> <25724.rc125166127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724#discussion_r125166150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724#discussion_r125166163
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/grub/pvgrub_image/configs/grub.cfg b/pkgs/tools/misc/grub/pvgrub_image/configs/grub.cfg
-> @@ -0,0 +1,9 @@
-> +if search -s -f /boot/grub/grub.cfg ; then
-> +	echo "Reading (${root})/boot/grub/grub.cfg"
+> diff --git a/pkgs/tools/misc/grub/pvgrub_image/default.nix b/pkgs/tools/misc/grub/pvgrub_image/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  buildCommand = ''
+> +    cp ${configs}/* .
+> +    tar -cf memdisk.tar grub.cfg
+> +    # We include all modules except all_video.mod as otherwise grub will fail printing "no symbol table"
+> +    # if we include it.
+> +    grub-mkimage -O ${efiSystemsBuild.${stdenv.system}.target}-xen -c grub-bootstrap.cfg \
+> +      -m memdisk.tar -o grub-${efiSystemsBuild.${stdenv.system}.target}-xen.bin \
+> +      `ls ${grub2_xen}/lib/grub/${efiSystemsBuild.${stdenv.system}.target}-xen/ |grep 'mod''$'|grep -v '^all_video\.mod''$'`
 
-The parentheses and ${root} might make sense in a larger context, but they don't to me in this small context.
+Also don't use back ticks, but $().
