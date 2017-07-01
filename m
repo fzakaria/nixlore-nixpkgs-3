@@ -1,17 +1,16 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xen_4_8: init at 4.8.1
-Date: Sat, 01 Jul 2017 06:08:08 +0000
-Message-ID: <26492.c312413484@nixpkgs.nixlore.dev>
-In-Reply-To: <26492@nixpkgs.nixlore.dev>
-References: <26492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Bugzilla
+Date: Sat, 01 Jul 2017 08:53:20 +0000
+Message-ID: <26546.c312420156@nixpkgs.nixlore.dev>
+In-Reply-To: <26546@nixpkgs.nixlore.dev>
+References: <26546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26492#issuecomment-312413484
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-312420156
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @Mic92 @oxij @0xABAB @joachifm for reviewing and merging!
-
-It would be great if some of you could also take a look at #25724, which adds pvgrub that is useful to have with xen.
+@vaartis You want the `-I` option
+`  PerlSwitches -I/home/httpd/project2/lib` (see: https://perl.apache.org/docs/2.0/user/config/config.html )
