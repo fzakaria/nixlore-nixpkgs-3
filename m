@@ -1,23 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "vaartis" <vaartis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toggl: init at 7.4.45
-Date: Sat, 01 Jul 2017 14:02:29 +0000
-Message-ID: <26510.rc125162746@nixpkgs.nixlore.dev>
-In-Reply-To: <26510.rc125124690@nixpkgs.nixlore.dev>
-References: <26510@nixpkgs.nixlore.dev> <26510.rc125124690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [WIP] Bugzilla
+Date: Sat, 01 Jul 2017 16:37:13 +0000
+Message-ID: <26546.c312442059@nixpkgs.nixlore.dev>
+In-Reply-To: <26546@nixpkgs.nixlore.dev>
+References: <26546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26510#discussion_r125162746
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26546#issuecomment-312442059
+X-GitHub-Login: vaartis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/toggl/default.nix b/pkgs/misc/toggl/default.nix
-> @@ -0,0 +1,27 @@
-> +{ qtbase, poco, fetchFromGitHub, stdenv, makeQtWrapper, perl, readline,
-> +  qtx11extras, qtwebkit, qmakeHook ,uncrustify, libXScrnSaver, scrnsaverproto }:
-> +stdenv.mkDerivation {
-> +  name = "toggl";
-
-Thanks, I'll fix this.
-but it's still non working package...
+@0xABAB can't work on this right now, feel free to copy my working branch and finish this one..
