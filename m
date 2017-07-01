@@ -1,62 +1,52 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt5: Add qtcharts submodule
-Date: Sat, 01 Jul 2017 13:50:38 +0000
-Message-ID: <27013.patch.5abfed0e0bfb@nixpkgs.nixlore.dev>
-In-Reply-To: <27013@nixpkgs.nixlore.dev>
-References: <27013@nixpkgs.nixlore.dev>
+Subject: fontconfig: unable to disable font substitions.
+Date: Sat, 01 Jul 2017 14:25:14 +0000
+Message-ID: <27014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27013/commits/5abfed0e0bfb260c005191563ecac1278b9df7ec
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27014
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qt-5/5.9/default.nix  |  7 ++++---
- pkgs/development/libraries/qt-5/5.9/qtcharts.nix | 10 ++++++++++
- 2 files changed, 14 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/qt-5/5.9/qtcharts.nix
+## Issue description
 
-diff --git a/pkgs/development/libraries/qt-5/5.9/default.nix b/pkgs/development/libraries/qt-5/5.9/default.nix
-index 7aba54fb883b..8f9be38fc882 100644
---- a/pkgs/development/libraries/qt-5/5.9/default.nix
-+++ b/pkgs/development/libraries/qt-5/5.9/default.nix
-@@ -99,6 +99,7 @@ let
-         inherit developerBuild decryptSslTraffic;
-       };
- 
-+      qtcharts = callPackage ./qtcharts.nix {};
-       qtconnectivity = callPackage ./qtconnectivity.nix {};
-       qtdeclarative = callPackage ./qtdeclarative {};
-       qtdoc = callPackage ./qtdoc.nix {};
-@@ -128,10 +129,10 @@ let
- 
-       env = callPackage ../qt-env.nix {};
-       full = env "qt-${qtbase.version}" ([
--        qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
-+        qtcharts qtconnectivity qtdeclarative qtdoc qtgraphicaleffects
-         qtimageformats qtlocation qtmultimedia qtquickcontrols qtscript
--        qtsensors qtserialport qtsvg qttools qttranslations
--        qtwebsockets qtx11extras qtxmlpatterns
-+        qtsensors qtserialport qtsvg qttools qttranslations qtwebsockets
-+        qtx11extras qtxmlpatterns
-       ] ++ optional (!stdenv.isDarwin) qtwayland
-         ++ optional (stdenv.isDarwin) qtmacextras);
- 
-diff --git a/pkgs/development/libraries/qt-5/5.9/qtcharts.nix b/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
-new file mode 100644
-index 000000000000..46713eb7a9e7
---- /dev/null
-+++ b/pkgs/development/libraries/qt-5/5.9/qtcharts.nix
-@@ -0,0 +1,10 @@
-+{ qtSubmodule, qtbase }:
-+
-+qtSubmodule {
-+  name = "qtcharts";
-+  qtInputs = [ qtbase ];
-+  outputs = [ "out" "dev" "bin" ];
-+  postInstall = ''
-+    moveToOutput "$qtQmlPrefix" "$bin"
-+  '';
-+}
+Documentation of `fonts.fontconfig.ultimate.substitutions` suggests disabling substitutions should be possible by setting the option's value to "none". This fails with the following error:
+
+```
+building Nix...                                      
+building the system configuration...
+error: The option value `fonts.fontconfig.ultimate.substitutions' in `/etc/nixos/configuration.nix' is not a null or one of "free", "combi", "ms".
+(use ‘--show-trace’ to show detailed location information)
+```
+
+Trying to set the option's value to null produces:
+
+```
+building Nix...
+building the system configuration...
+error: cannot coerce null to a string, at /home/pbogdan/nixpkgs/nixos/modules/config/fonts/fontconfig-ultimate.nix:81:54
+```
+
+### Steps to reproduce
+
+Add one of the following to /etc/nixos/configuration.nix:
+
+-  fonts.fontconfig.ultimate.substitutions = "none";
+-  fonts.fontconfig.ultimate.substitutions = null;
+
+## Technical details
+
+https://github.com/NixOS/nixpkgs/blob/release-17.03/nixos/modules/config/fonts/fontconfig-ultimate.nix#L80
+https://github.com/NixOS/nixpkgs/blob/release-17.03/nixos/modules/config/fonts/fontconfig-ultimate.nix#L155
+
+There appears to be a mismatch in the type definition of the option and how it is being used within the module.
+
+* System: NixOS 17.03 @ 2e983f14f6 + plus few custom commits not related to fontconfig
+* Nix version: 1.11.11
+* Nixpkgs version: 2e983f14f6
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27014
