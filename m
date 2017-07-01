@@ -1,15 +1,17 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autotrace: init at 0.31.1
-Date: Fri, 30 Jun 2017 14:34:49 +0000
-Message-ID: <26026.merged.1498833289@nixpkgs.nixlore.dev>
-In-Reply-To: <26026@nixpkgs.nixlore.dev>
-References: <26026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: Add hdf4 support
+Date: Sat, 01 Jul 2017 08:24:34 +0000
+Message-ID: <26039.r47526416@nixpkgs.nixlore.dev>
+In-Reply-To: <26039@nixpkgs.nixlore.dev>
+References: <26039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26026
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26039#pullrequestreview-47526416
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58a231d944fb87e434d88bf999697beaaf114d7a.
+Approved.
+
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
