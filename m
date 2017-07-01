@@ -1,15 +1,27 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock: 2.8 -> 2.9.1
-Date: Sat, 01 Jul 2017 17:59:19 +0000
-Message-ID: <27007.merged.1498931959@nixpkgs.nixlore.dev>
-In-Reply-To: <27007@nixpkgs.nixlore.dev>
-References: <27007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heartbeat service: init
+Date: Sat, 01 Jul 2017 18:04:28 +0000
+Message-ID: <27019.rc125166362@nixpkgs.nixlore.dev>
+In-Reply-To: <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
+References: <27019@nixpkgs.nixlore.dev> <27019.patch.97e8422541d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27007
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27019#discussion_r125166362
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13c8c847f42a5b0328ff0305351151cc0d65ab6e.
+> diff --git a/nixos/modules/services/logging/heartbeat.nix b/nixos/modules/services/logging/heartbeat.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    systemd.services.heartbeat = with pkgs; {
+> +      description = "heartbeat log shipper";
+> +      wantedBy = [ "multi-user.target" ];
+> +      preStart = ''
+> +        mkdir -p ${cfg.stateDir}/data
+> +        mkdir -p ${cfg.stateDir}/logs
+> +      '';
+> +      serviceConfig = {
+
+Does the program implement its own privsep or does it end up running with full privileges?
