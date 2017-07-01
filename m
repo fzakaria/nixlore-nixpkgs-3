@@ -1,24 +1,37 @@
 From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd service: Create playlist directory
-Date: Sat, 01 Jul 2017 07:15:12 +0000
-Message-ID: <26990.rc125156464@nixpkgs.nixlore.dev>
-In-Reply-To: <26990.rc125145894@nixpkgs.nixlore.dev>
-References: <26990@nixpkgs.nixlore.dev> <26990.rc125145894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3lock: 2.8 -> 2.9.1
+Date: Sat, 01 Jul 2017 07:38:05 +0000
+Message-ID: <27007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26990#discussion_r125156464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27007
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
-> @@ -126,7 +128,10 @@ in {
->        description = "Music Player Daemon";
->        wantedBy = [ "multi-user.target" ];
->  
-> -      preStart = "mkdir -p ${cfg.dataDir} && chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}";
-> +      preStart = ''
-> +        mkdir -p ${cfg.dataDir} && chown -R ${cfg.user}:${cfg.group} ${cfg.dataDir}
+###### Motivation for this change
 
-Done.
+Update
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @garbas @malyn @domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27007
+base-commit: 20d31d7f49513121dfb2484cccb4b246f050e682
