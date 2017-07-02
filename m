@@ -1,27 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "mimame" <mimame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mypaint: 1.1.0 -> 1.2.1
-Date: Sun, 02 Jul 2017 08:31:36 +0000
-Message-ID: <27004.rc125177345@nixpkgs.nixlore.dev>
-In-Reply-To: <27004.rc125165374@nixpkgs.nixlore.dev>
-References: <27004@nixpkgs.nixlore.dev> <27004.rc125165374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vifm: 0.8.2 -> 0.9
+Date: Sun, 02 Jul 2017 08:31:46 +0000
+Message-ID: <27034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27004#discussion_r125177345
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27034
+X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mypaint/default.nix b/pkgs/applications/graphics/mypaint/default.nix
-> @@ -1,41 +1,40 @@
-> [...]
->    name = "mypaint-${version}";
-> -  version = "1.1.0";
-> +  version = "1.2.1";
->  
-> -  src = fetchurl {
-> -    url = "http://download.gna.org/mypaint/${name}.tar.bz2";
-> -    sha256 = "0f7848hr65h909c0jkcx616flc0r4qh53g3kd1cgs2nr1pjmf3bq";
-> +  src = fetchgit {
+###### Motivation for this change
 
-pass `fetchSubmodules = true;`
+Update vifm to the last version
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27034
+base-commit: b1ebe7a72c9aa0da8884a946e362bbd965ba82aa
