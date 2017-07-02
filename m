@@ -1,31 +1,36 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Consider changing `nixpkgs-overlays` to a list of paths
-Date: Sun, 02 Jul 2017 21:20:40 +0000
-Message-ID: <27065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucspi-tcp: remove setuid from install script
+Date: Sun, 02 Jul 2017 21:23:28 +0000
+Message-ID: <27066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27065
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27066
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I recently started investigating what would be the most convenient way for an inexperienced nix user to be able to use `nix` to install software from a privately managed set of expressions, which I would maintain for our team.
-Turns out that pointing `nixpkgs-overlays` in your `$NIX_PATH` to a git-repository tarball is a real nice way to do that:
-`"nixpkgs-overlays=https://github.com/knedlsepp/nixpkgs-overlays/archive/master.tar.gz"`.
-This has the benefits of not manually having to go to `~/.config/nixpkgs/overlays` and `git pull`ing in eventual changes. It has basically the same semantics as subscribing to a channel.
-To be able to take this to the next level however I would really love to be able to specify a list of overlays instead of a single path.
-Since we want overlays to be stackable it seems like a no-brainer to want something like:
-```
-NIX_PATH="nixpkgs=['http://nixos.org/channels/nixos-17.03/nixexprs.tar.xz', 'http://www.github.com/overlay1/master.tar.gz', 'http://www.github.com/overlay2/master.tar.gz']:nixpkgs-16-09=[...]"
-```
-I'm not sure what would be the best syntax for that, since this might not be as easily achievable with the current colon notation, but this would certainly be a nice and tidy way to have a custom package set without the hassle of manually managing some `~/.config` directory.
+###### Motivation for this change
 
-Maybe something along the following lines would be doable
-```
-NIX_PATH="nixpkgs='<pkgs>':'<overlay1>':'<overlay2>':nixpkgs-16-09='<pkgs-16-09>':'<overlay3>':'<overlay4>'"
-```
+fixes https://github.com/NixOS/nixpkgs/issues/27063
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27065
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27066
+base-commit: 75f47a54989f683b2a86aa82c40341e9854f025d
