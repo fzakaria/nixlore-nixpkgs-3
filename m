@@ -1,35 +1,30 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "Samuel W. Flint" <swflint@flintfam.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] x11idle: init at unstable-2017-07-01
-Date: Sun, 02 Jul 2017 19:50:29 +0000
-Message-ID: <27062@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Add myself to the maintainers list
+Date: Sun, 02 Jul 2017 19:50:30 +0000
+Message-ID: <27062.patch.702afc4e9f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <27062@nixpkgs.nixlore.dev>
+References: <27062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27062/commits/702afc4e9f7e35f58823863568ed79215f9e5964
 X-GitHub-Login: swflint
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Define the x11idle package from Emacs Org Mode to make use easier.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27062
-base-commit: c5e314dabe45142d4790cdc9169438ba6e133ec5
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 711695d7faef..422c86469f8e 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -530,6 +530,7 @@
+   steveej = "Stefan Junker <mail@stefanjunker.de>";
+   SuprDewd = "Bjarki Ágúst Guðmundsson <suprdewd@gmail.com>";
+   swarren83 = "Shawn Warren <shawn.w.warren@gmail.com>";
++  swflint = "Samuel W. Flint <swflint@flintfam.org>";
+   swistak35 = "Rafał Łasocha <me@swistak35.com>";
+   szczyp = "Szczyp <qb@szczyp.com>";
+   sztupi = "Attila Sztupak <attila.sztupak@gmail.com>";
