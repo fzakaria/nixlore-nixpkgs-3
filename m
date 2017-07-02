@@ -1,82 +1,38 @@
-From: "Nadrieril" <nadrieril@gmail.com>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bitlbee service: Add option to load libpurple plugins into bitlbee
-Date: Sun, 02 Jul 2017 18:26:15 +0000
-Message-ID: <27057.patch.65e38b7c5297@nixpkgs.nixlore.dev>
-In-Reply-To: <27057@nixpkgs.nixlore.dev>
-References: <27057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: Include fzf shell scripts in output
+Date: Sun, 02 Jul 2017 18:35:06 +0000
+Message-ID: <27058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27057/commits/65e38b7c52976007a2bed5d6b971073cdb9f5bbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27058
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/bitlbee.nix | 27 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+###### Motivation for this change
+`fzf` provides some useful shell scripts to setup key bindings and completion for various shells (https://github.com/junegunn/fzf/tree/master/shell).
+Those scripts were previously unaccessible from the built package.
 
-diff --git a/nixos/modules/services/networking/bitlbee.nix b/nixos/modules/services/networking/bitlbee.nix
-index e72ea20cccee..bd26804788f3 100644
---- a/nixos/modules/services/networking/bitlbee.nix
-+++ b/nixos/modules/services/networking/bitlbee.nix
-@@ -7,6 +7,10 @@ let
-   cfg = config.services.bitlbee;
-   bitlbeeUid = config.ids.uids.bitlbee;
- 
-+  bitlbeePkg = if cfg.libpurple_plugins == []
-+  then pkgs.bitlbee
-+  else pkgs.bitlbee.override { enableLibPurple = true; };
-+
-   bitlbeeConfig = pkgs.writeText "bitlbee.conf"
-     ''
-     [settings]
-@@ -25,6 +29,12 @@ let
-     ${cfg.extraDefaults}
-     '';
- 
-+  purple_plugin_path =
-+    lib.concatMapStringsSep ":"
-+      (plugin: "${plugin}/lib/pidgin/")
-+      cfg.libpurple_plugins
-+    ;
-+
- in
- 
- {
-@@ -90,6 +100,15 @@ in
-         '';
-       };
- 
-+      libpurple_plugins = mkOption {
-+        type = types.listOf types.package;
-+        default = [];
-+        example = literalExample "[ pkgs.purple-matrix ]";
-+        description = ''
-+          The list of libpurple plugins to install.
-+        '';
-+      };
-+
-       configDir = mkOption {
-         default = "/var/lib/bitlbee";
-         type = types.path;
-@@ -144,14 +163,16 @@ in
-       };
- 
-     systemd.services.bitlbee =
--      { description = "BitlBee IRC to other chat networks gateway";
-+      {
-+        environment.PURPLE_PLUGIN_PATH = purple_plugin_path;
-+        description = "BitlBee IRC to other chat networks gateway";
-         after = [ "network.target" ];
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig.User = "bitlbee";
--        serviceConfig.ExecStart = "${pkgs.bitlbee}/sbin/bitlbee -F -n -c ${bitlbeeConfig}";
-+        serviceConfig.ExecStart = "${bitlbeePkg}/sbin/bitlbee -F -n -c ${bitlbeeConfig}";
-       };
- 
--    environment.systemPackages = [ pkgs.bitlbee ];
-+    environment.systemPackages = [ bitlbeePkg ];
- 
-   };
- 
+This PR makes those scripts accessible from `${fzf.out}/share/shell`, alongside the vim plugin.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27058
+base-commit: 79df6e80681ac4364d9dc7a6833ce8bbd93dd516
