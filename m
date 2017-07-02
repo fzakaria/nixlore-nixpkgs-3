@@ -1,17 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlc: 0.0.8 -> 0.0.9
-Date: Sun, 02 Jul 2017 11:15:56 +0000
-Message-ID: <27040.r47548074@nixpkgs.nixlore.dev>
-In-Reply-To: <27040@nixpkgs.nixlore.dev>
-References: <27040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vifm: 0.8.2 -> 0.9
+Date: Sun, 02 Jul 2017 11:26:01 +0000
+Message-ID: <27034.merged.1498994761@nixpkgs.nixlore.dev>
+In-Reply-To: <27034@nixpkgs.nixlore.dev>
+References: <27034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27040#pullrequestreview-47548074
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27034
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+Merged into master as b084b93faa725ccbf86634965e443d1e667a066f.
