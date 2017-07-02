@@ -1,19 +1,15 @@
-From: "miroi" <miroi@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-settings could not find the registry key file
-Date: Mon, 19 Jun 2017 07:19:39 +0000
-Message-ID: <17810.c309358770@nixpkgs.nixlore.dev>
-In-Reply-To: <17810@nixpkgs.nixlore.dev>
-References: <17810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] releaseTools: add channel function
+Date: Sun, 02 Jul 2017 08:46:17 +0000
+Message-ID: <17681.merged.1498985177@nixpkgs.nixlore.dev>
+In-Reply-To: <17681@nixpkgs.nixlore.dev>
+References: <17681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17810#issuecomment-309358770
-X-GitHub-Login: miroi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17681
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I already fixed it - the reason was that nvidia card was asking to emulated graphics on remote server (via ssh -X), not on home server.
-
-The solution was installing vncserver on card's host server and reach it's graphics via vncclient.
-
-Nvidia packages from elrepo-nvidia are fine.
+Merged into master as d88f83de6b90e7d96b357287d252e5f746d57433.
