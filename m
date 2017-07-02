@@ -1,36 +1,43 @@
-From: "LutzCle" <LutzCle@users.noreply.github.com>
+From: "Clemens Lutz" <lutzcle@cml.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] makemkv: 1.10.5 -> 1.10.6
-Date: Sun, 02 Jul 2017 20:43:17 +0000
-Message-ID: <27064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makemkv: 1.10.5 -> 1.10.6
+Date: Sun, 02 Jul 2017 20:43:18 +0000
+Message-ID: <27064.patch.4c1ecbb669cf@nixpkgs.nixlore.dev>
+In-Reply-To: <27064@nixpkgs.nixlore.dev>
+References: <27064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27064/commits/4c1ecbb669cffe32f424f2e15157712cfdb12a8e
 X-GitHub-Login: LutzCle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version 1.10.5 is not available anymore on www.makemkv.com.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/makemkv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27064
-base-commit: c5e314dabe45142d4790cdc9169438ba6e133ec5
+diff --git a/pkgs/applications/video/makemkv/default.nix b/pkgs/applications/video/makemkv/default.nix
+index bb9054404982..1559535f342b 100644
+--- a/pkgs/applications/video/makemkv/default.nix
++++ b/pkgs/applications/video/makemkv/default.nix
+@@ -4,17 +4,17 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "makemkv-${ver}";
+-  ver = "1.10.5";
++  ver = "1.10.6";
+   builder = ./builder.sh;
+ 
+   src_bin = fetchurl {
+     url = "http://www.makemkv.com/download/makemkv-bin-${ver}.tar.gz";
+-    sha256 = "00jym62yga4m146lbz6dwdy6rgrwbc0kgmpcarri0prdwjsb8l6x";
++    sha256 = "99d68e4e0166c9a4e2dce6638e19cbe312b5981f6e1811ed0987578ceefac3e3";
+   };
+ 
+   src_oss = fetchurl {
+     url = "http://www.makemkv.com/download/makemkv-oss-${ver}.tar.gz";
+-    sha256 = "0kanj0mh09sn5wlc4jl5ykbhdq1kpwjhmh1ck990dhkxb2m3rvaa";
++    sha256 = "ab028ba05364f2d899b76e6a7392c9ef555379de2ef4732e1de27c23fd78d235";
+   };
+ 
+   buildInputs = [openssl qt4 mesa zlib pkgconfig libav];
