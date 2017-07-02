@@ -1,27 +1,27 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cc-wrapper: improve response file parsing speed
-Date: Sun, 02 Jul 2017 00:43:19 +0000
-Message-ID: <26974.rc125171556@nixpkgs.nixlore.dev>
-In-Reply-To: <26974.rc125168164@nixpkgs.nixlore.dev>
-References: <26974@nixpkgs.nixlore.dev> <26974.rc125168164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: Provide unpacked source tree derivation for use in tools
+Date: Sun, 02 Jul 2017 02:21:15 +0000
+Message-ID: <27026.rc125172326@nixpkgs.nixlore.dev>
+In-Reply-To: <27026.rc125170889@nixpkgs.nixlore.dev>
+References: <27026@nixpkgs.nixlore.dev> <27026.rc125170889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26974#discussion_r125171556
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27026#discussion_r125172326
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-> @@ -120,6 +120,17 @@ let
+> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
+> @@ -56,7 +56,18 @@ stdenv.mkDerivation {
 > [...]
->      else "";
->  
-> +  parseResponseFile = if buildPackages.stdenv.cc or null != null && buildPackages.stdenv.cc != "/dev/null"
-> +  then buildPackages.stdenv.mkDerivation {
-> +    name = "parse-response-file";
-> +    src = ./parseResponseFile.c;
-> +    buildCommand = ''
-> +      # Make sure the output file doesn't refer to the input nix path
+> +    unpackedSrc = stdenv.mkDerivation {
+> +      name = "rust-src-${version}";
+> +      inherit src;
+> +      installPhase = ''
+> +        mkdir -p $out
+> +        cp -r . $out/
+> +      '';
+> +      phases = [ "unpackPhase" "installPhase" ];
 
-That's plausible, but why is it undesirable?
+Fixed
