@@ -1,31 +1,33 @@
-From: "Silvan Mosberger" <infinisil@icloud.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luksroot: fix typo
-Date: Sun, 02 Jul 2017 02:39:53 +0000
-Message-ID: <27030.patch.cf07fc6b160c@nixpkgs.nixlore.dev>
-In-Reply-To: <27030@nixpkgs.nixlore.dev>
-References: <27030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cnijfilter: init at 2.80
+Date: Sun, 02 Jul 2017 03:21:26 +0000
+Message-ID: <27031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27030/commits/cf07fc6b160cffc0360674c69be2ff3c5a282e95
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27031
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/luksroot.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+this driver reads libraries from `lib/bjlib` as well as `lib/cups`,
+which is why the path in `cupsd.nix` is tweaked
 
-diff --git a/nixos/modules/system/boot/luksroot.nix b/nixos/modules/system/boot/luksroot.nix
-index 59ebb88582ad..3ca679b479a0 100644
---- a/nixos/modules/system/boot/luksroot.nix
-+++ b/nixos/modules/system/boot/luksroot.nix
-@@ -241,7 +241,7 @@ in
-       description = ''
-         The encrypted disk that should be opened before the root
-         filesystem is mounted. Both LVM-over-LUKS and LUKS-over-LVM
--        setups are sypported. The unencrypted devices can be accessed as
-+        setups are supported. The unencrypted devices can be accessed as
-         <filename>/dev/mapper/<replaceable>name</replaceable></filename>.
-       '';
- 
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27031
+base-commit: b4387e7c2f78f7977ddae8ea3e4f5c7d408cf0bd
