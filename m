@@ -1,36 +1,15 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factorio: 0.15.16 -> 0.15.26
-Date: Sun, 02 Jul 2017 12:59:47 +0000
-Message-ID: <27047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: 0.15.16 -> 0.15.26
+Date: Sun, 02 Jul 2017 12:59:48 +0000
+Message-ID: <27047.c312490482@nixpkgs.nixlore.dev>
+In-Reply-To: <27047@nixpkgs.nixlore.dev>
+References: <27047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27047
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27047#issuecomment-312490482
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Demo's been updated as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27047
-base-commit: b084b93faa725ccbf86634965e443d1e667a066f
+@elitak, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Baughn, @layus and @jbarthelmes to be potential reviewers.
