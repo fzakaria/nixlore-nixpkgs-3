@@ -1,22 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "i3: add `configFile` to enable cutom configuration locations"
-Date: Sun, 02 Jul 2017 15:25:25 +0000
-Message-ID: <27046.c312498343@nixpkgs.nixlore.dev>
-In-Reply-To: <27046@nixpkgs.nixlore.dev>
-References: <27046@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox wrapper: add libudev to libs
+Date: Sun, 02 Jul 2017 15:26:21 +0000
+Message-ID: <27053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27046#issuecomment-312498343
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27053
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with you that we don't need two ways of setting the configuration file for `i3`.
+###### Motivation for this change
+Fixes #26913.
 
-However I'd rather drop the `services.xserver.windowManager.i3.configFile` option because of the following reasons:
+###### Things done
 
-- people using `Nix` without `NixOS` have the possibility to amend the configuration file using `config.nix`
-- the change is analogous to the structure of packages like `termite` (optional `configFile` argument, `symlinkJoin` expression), so this would be more consistent
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-just my 2 cents...
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27053
+base-commit: fa1153980ccee106f8c3a6dabbf2c240e412cf4d
