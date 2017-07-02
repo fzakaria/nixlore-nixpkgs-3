@@ -1,79 +1,60 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Reduce redundant ways to inspect the platforms
-Date: Sun, 02 Jul 2017 23:32:04 +0000
-Message-ID: <27069@nixpkgs.nixlore.dev>
+Subject: Tinc -netdev systemd service can fail with ioctl(TUNSETIFF): Device or resource busy
+Date: Sun, 02 Jul 2017 23:54:11 +0000
+Message-ID: <27070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27069
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27070
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel having too many ways to do the same thing confuses new users, who assume the different ways do different things for reasons they don't know. I also don't like how the older ones are ambiguous given the "always cross" philosophy (native and identity cross should be same thing): it's not immediately clear which of the 3 platforms is being referred to. To that end, I propose deprecating, and maybe eventually removing, a bunch of interfaces.
+The tinc nixos service currently has [these lines](https://github.com/NixOS/nixpkgs/blob/19c298e97328ee78e639682ec195ce3e820d8387/nixos/modules/services/networking/tinc.nix#L143-L149):
 
-### Bad for being at the top level, rather in `stdenv`
+```nix
+    networking.interfaces = flip mapAttrs' cfg.networks (network: data: nameValuePair
+      ("tinc.${network}")
+      ({
+        virtual = true;
+        virtualType = "${data.interfaceType}";
+      })
+    );
+```
 
-These can all go.
+I have found that in rare cases this can lead to the error `ioctl(TUNSETIFF): Device or resource busy`on startup
 
-| Attribute | Use instead | Deprecated in | Removed in |
-|-----------------------------------------|--------------------------------------|---------------------------------------------|------------|
-| top level `{build,host,target}Platform` | `stdenv.{build,host,target}Platform` | https://github.com/NixOS/nixpkgs/pull/209816 |  |
-| top level `system` | `stdenv.hostPlatform.system` |  |  |
-| top level `platform` | `stdenv.hostPlatform.platform` |  | https://github.com/NixOS/nixpkgs/pull/45403 |
+In particular, the `*-netdev` systemd service created by [`createTunDevice` in `network-interfaces-scripted.nix`](https://github.com/NixOS/nixpkgs/blob/19c298e97328ee78e639682ec195ce3e820d8387/nixos/modules/tasks/network-interfaces-scripted.nix#L200) can fail; it runs [this code](https://github.com/NixOS/nixpkgs/blob/19c298e97328ee78e639682ec195ce3e820d8387/nixos/modules/tasks/network-interfaces-scripted.nix#L213-L215):
 
-### In `stdenv` but bad for being unclear which platform
+```nix
+            script = ''
+              ip tuntap add dev "${i.name}" \
+              ${optionalString (i.virtualType != null) "mode ${i.virtualType}"} \
+              user "${i.virtualOwner}"
+            '';
+```
 
-We may wish to keep some of these to "steer" people towards the host platform, however.
+I suspect that this is because it races with the tinc [systemd service's `tincd` startup](https://github.com/NixOS/nixpkgs/blob/19c298e97328ee78e639682ec195ce3e820d8387/nixos/modules/services/networking/tinc.nix#L183), which itself creates the tun device, so if tinc creates the interface first and starts sending data on it, the `*-netdev` service can't do its `ip tuntap`/`mode` setting on the running device.
 
-| Attribute | Use instead | Deprecated in | Removed in |
-|-------------------|--------------------------------|---------------|---------------------------------------------|
-| `stdenv.system` | `stdenv.hostPlatform.system` |  |  |
-| `stdenv.platform` | `stdenv.hostPlatform.platform` |  | https://github.com/NixOS/nixpkgs/pull/45403 |
-| `stdenv.is*` | `stdenv.hostPlatform.is*` |  |  |
+Note I'm using tinc 1.1 pre here ([this nixpkgs package](https://github.com/NixOS/nixpkgs/blob/19c298e97328ee78e639682ec195ce3e820d8387/pkgs/tools/networking/tinc/pre.nix)).
 
-Note for `stdenv.system`: it appears Nix needs `system` on all derivations, including `stdenv`, to decide where to build them. But we can `builtins.removeAttrs` after creating the derivation.
+As per the [Tinc 1.1 manual](https://www.tinc-vpn.org/documentation-1.1/tinc.pdf) (just before section `9.2 Routes`), tinc is OK with the user creating the interface first (with `ip tuntap add dev`).
 
-### In `stdenv` and fully explicit, so good
+However, I think the problem here is that our nixos service's systemd configuration doesn't ensure it runs after that `-netdev` script has finished.
 
-Just putting here for reference
+Also, it is not clear to me why `networking.interfaces` was used in the first place. As the manual says:
 
-- `stdenv.{build,host,target}Platform.system`
-- `stdenv.{build,host,target}Platform.platform`
-- `stdenv.{build,host,target}Platform.is*`
+> On Linux, it is possible to create a persistent tun/tap interface which will continue to exist even
+if tinc quit, although this is normally not required.  It can be useful to set up a tun/tap interface
+owned by a non-root user, so tinc can be started without needing any root privileges at all.
 
--------
+The typical motivation here is to have tinc run without root priviliges. But our nixos service seem to need that. It [adds a tinc user](https://github.com/NixOS/nixpkgs/blob/19c298e97328ee78e639682ec195ce3e820d8387/nixos/modules/services/networking/tinc.nix#L188-L193) and uses `tincd -U theuser` to drop privileges to that user after it has created the VPN tun network device as root.
 
-Original description
-
-Would it be better if we did `stdenv.{build, host, target}Platform` instead of just `{build, host, target}Platform` with that being an additional argument? Should both be possible? @bjornfor at least mentioned this once.
-
-Steps to change:
-
- - [x] `pkgs/stdenv/generic/default.nix` will take `buildPlatform`, `hostPlatform`, `targetPlatform`, ~~and `postTargetPlatform`. This is because those are the platforms of the stdenv itself---not packages built with the stdenv. The parameters are not inherited, but rather bound one shifted over:~~
-   ```nix
-   let
-     buildPlatform = hostPlatform;
-     hostPlatform = targetPlatform;
-     targetPlatform = postTargetPlatform;
-   ``` 
-   ~~`mkDerivation` will get it's platforms from the stdenv fields to get the shifted directions.~~ Nah, no stdenvs care about what platform they are built on. So, let's just skip this for now. It's more correct in a pedantic way, but it is also annoying. **Edit**: with https://github.com/NixOS/nixpkgs/issues/27178, the simple way is plenty correct as stdenv no longer has it's own build phase: it's just a nix expression.
-
- - [x] `pkgs/top-level/stage.nix` will loose its platform parameters; the stage's platforms will be defined by the stdenv. The documentation of those parameters I suppose can be moved to their new home in `pkgs/stdenv/generic/default.nix`?
-
- - [x] If we want to support what I have been doing so far, we will inherit the platforms in some extends function in the fixpoint in `stage.nix`, rather than the other way around. Conversely `s/^(, (build|host|target)Platform)*//` on every file is easy and will probably work. I learn towards having one way to do things.
-
-- ~~Would `stdenv.{build, host, target}` (no `Platform` suffix) be more convenient or more confusing?~~ The crowd has spoken. That would be confusing.
-
-Relatedly, here are some other attributes and the fate I want to destine them:
-_(see above)_
-I don't know if we need a deprecation cycle, or we can just remove right now.
-
-I am coming around to this, because it makes removing old attributes easier. Comment and vote!
+So I don't think the `networking.interfaces` is needed, and it seems I can run it all fine without that entry (so far; the error only happens on some of my nixops deploys). @wkennington, could you let me know why you added it in the [original commit](https://github.com/NixOS/nixpkgs/commit/9ddb6c9cc9231cf85c5cdaba3964be2ad63cbcd7#diff-455294f358c7db591da86e8d6edc3712R110)?
 
 ---
 
-CC @Dridus @matthewbauer @vcunat @dezgeg @copumpkin @nbp
+CC the tinc service commiters @ericsagnes @fadenb @joachifm @tg-x
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27069
+GitHub: https://github.com/NixOS/nixpkgs/issues/27070
