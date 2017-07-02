@@ -1,27 +1,17 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: Refactor meta checks
-Date: Sun, 02 Jul 2017 20:39:20 +0000
-Message-ID: <27045.rc125192054@nixpkgs.nixlore.dev>
-In-Reply-To: <27045.patch.e8e57452f4a3@nixpkgs.nixlore.dev>
-References: <27045@nixpkgs.nixlore.dev> <27045.patch.e8e57452f4a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perl: update patches so that they can be applied to perl 5.22.3
+Date: Sun, 02 Jul 2017 20:54:10 +0000
+Message-ID: <27042.r47558730@nixpkgs.nixlore.dev>
+In-Reply-To: <27042@nixpkgs.nixlore.dev>
+References: <27042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27045#discussion_r125192054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27042#pullrequestreview-47558730
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -343,37 +148,48 @@ let
-> [...]
-> +      # The meta attribute is passed in the resulting attribute set,
-> +      # but it's not part of the actual derivation, i.e., it's not
-> +      # passed to the builder and is not a dependency.  But since we
-> +      # include it in the result, it *is* available to nix-env for queries.
-> +      meta = { }
-> +          # If the packager hasn't specified `outputsToInstall`, choose a default,
-> +          # which is the name of `p.bin or p.out or p`;
-> +          # if he has specified it, it will be overridden below in `// meta`.
+This is horrible to review. Can you elaborate a bit on the back story on why we need to have this patch in our repository in the first place and why the Perl people can't supply a patch that just works out of the box? Perhaps this is a problem that Nix creates, but since it's annoying to review in patch format (it's basically a patch of a patch), I'd like to never see that again.
 
-Just write `if specified, it will be ..`.
+Having said that, thanks for taking the time to work on this horrible thing.
