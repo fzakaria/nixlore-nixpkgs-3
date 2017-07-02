@@ -1,23 +1,17 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update gambit and gerbil
-Date: Sun, 02 Jul 2017 21:12:31 +0000
-Message-ID: <26947.c312517258@nixpkgs.nixlore.dev>
-In-Reply-To: <26947@nixpkgs.nixlore.dev>
-References: <26947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] Make cross compilation elegant
+Date: Sun, 02 Jul 2017 21:27:06 +0000
+Message-ID: <26805.c312518011@nixpkgs.nixlore.dev>
+In-Reply-To: <26805@nixpkgs.nixlore.dev>
+References: <26805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26947#issuecomment-312517258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26805#issuecomment-312518011
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some options:
-* You are patient and just wait. 
-* You can ping someone who is a 'Member' and not a mere 'Contributor' (like I am) and who has been recently active.
-* You can look on IRC whether you see someone speak with a nickname matching one of the member's nicknames.
-* You can send an e-mail to the mailing list
+@Ericson2314 https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/ferm.nix is an example, and my guess is that your tests need to be written in that directory, AFAIK, but your question was slightly ambiguous, so I might have told you something you already know. 
 
-The strategy I would recommend to you is to use the code you have produced yourself and then just hope that it will be merged and see PRs as a kind of asynchronous system. 
-
-This could be handled better, sure.
+If you just want to test an individual package during build time, there are phases for that.
