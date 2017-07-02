@@ -1,53 +1,34 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "praduca" <praduca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ucspi-tcp: remove setuid from install script
-Date: Sun, 02 Jul 2017 21:23:29 +0000
-Message-ID: <27066.patch.d461e64b632a@nixpkgs.nixlore.dev>
-In-Reply-To: <27066@nixpkgs.nixlore.dev>
-References: <27066@nixpkgs.nixlore.dev>
+Subject: pgadmin3 not end up on system menu after install
+Date: Sun, 02 Jul 2017 21:28:14 +0000
+Message-ID: <27067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27066/commits/d461e64b632a0f031f818960a2450b36964f5ba6
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27067
+X-GitHub-Login: praduca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ucspi-tcp/default.nix       |  1 +
- .../networking/ucspi-tcp/remove-setuid.patch      | 15 +++++++++++++++
- 2 files changed, 16 insertions(+)
- create mode 100644 pkgs/tools/networking/ucspi-tcp/remove-setuid.patch
+## Issue description
+After installing pgadmin3, it fails to put an icon on the system launcher menu.
 
-diff --git a/pkgs/tools/networking/ucspi-tcp/default.nix b/pkgs/tools/networking/ucspi-tcp/default.nix
-index 0bcd35b21ef9..fc46c6a15bc5 100644
---- a/pkgs/tools/networking/ucspi-tcp/default.nix
-+++ b/pkgs/tools/networking/ucspi-tcp/default.nix
-@@ -14,6 +14,7 @@ stdenv.mkDerivation rec {
-       url = "http://ftp.de.debian.org/debian/pool/main/u/ucspi-tcp/ucspi-tcp_0.88-3.diff.gz";
-       sha256 = "0mzmhz8hjkrs0khmkzs5i0s1kgmgaqz07h493bd5jj5fm5njxln6";
-     })
-+    ./remove-setuid.patch
-   ];
- 
-   # Apply Debian patches
-diff --git a/pkgs/tools/networking/ucspi-tcp/remove-setuid.patch b/pkgs/tools/networking/ucspi-tcp/remove-setuid.patch
-new file mode 100644
-index 000000000000..dd6933208046
---- /dev/null
-+++ b/pkgs/tools/networking/ucspi-tcp/remove-setuid.patch
-@@ -0,0 +1,15 @@
-+diff --git a/hier.c b/hier.c
-+index 5663ada..1d73b84 100644
-+--- a/hier.c
-++++ b/hier.c
-+@@ -2,8 +2,8 @@
-+ 
-+ void hier()
-+ {
-+-  h(auto_home,-1,-1,02755);
-+-  d(auto_home,"bin",-1,-1,02755);
-++  h(auto_home,-1,-1,0755);
-++  d(auto_home,"bin",-1,-1,0755);
-+ 
-+   c(auto_home,"bin","tcpserver",-1,-1,0755);
-+   c(auto_home,"bin","tcprules",-1,-1,0755);
+### Steps to reproduce
+
+Install (nix-env -i pgadmin3)
+log out OR reboot
+try to locate the app on launcher menu
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+17.03.1449.2e983f14f6 (Gorilla)
+nix-env (Nix) 1.11.11
+"17.03.1449.2e983f14f6"
+build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27067
