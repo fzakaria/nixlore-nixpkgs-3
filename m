@@ -1,46 +1,40 @@
-From: "jokogr" <jokogr@users.noreply.github.com>
+From: "Ioannis Koutras" <ioannis.koutras@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdiff3: add dependency to kcrash
-Date: Sun, 02 Jul 2017 10:51:20 +0000
-Message-ID: <27039@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdiff3: add dependency to kcrash
+Date: Sun, 02 Jul 2017 10:51:21 +0000
+Message-ID: <27039.patch.bf9e5d2111ac@nixpkgs.nixlore.dev>
+In-Reply-To: <27039@nixpkgs.nixlore.dev>
+References: <27039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27039
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27039/commits/bf9e5d2111acbc8574bb9f4327f3469fb5301286
 X-GitHub-Login: jokogr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-During the build of kdiff3 I was getting the following error:
-
-```
-CMake Error at /nix/store/5dh82kd6qppsap7b12llcbp6w4d2i6a9-cmake-3.8.2/share/cmake-3.8/Modules/FindPackageHandleStandardArgs.cmake:137 (message):
-  Could NOT find KF5 (missing: Crash) (found suitable version "5.34.0",
-  minimum required is "5.16.0")
-Call Stack (most recent call first):
-  /nix/store/5dh82kd6qppsap7b12llcbp6w4d2i6a9-cmake-3.8.2/share/cmake-3.8/Modules/FindPackageHandleStandardArgs.cmake:377 (_FPHSA_FAILURE_MESSAGE)
-  /nix/store/yk2v9qp15989i9pnb7bmik9y3fbly8kk-extra-cmake-modules-5.34.0/share/ECM/find-modules/FindKF5.cmake:110 (find_package_handle_standard_args)
-  CMakeLists.txt:34 (find_package)
-```
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/kdiff3/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27039
-base-commit: c2576ac2d37882709be41227202a1dc691b22192
+diff --git a/pkgs/tools/text/kdiff3/default.nix b/pkgs/tools/text/kdiff3/default.nix
+index e1a2f157085f..38362333cadd 100644
+--- a/pkgs/tools/text/kdiff3/default.nix
++++ b/pkgs/tools/text/kdiff3/default.nix
+@@ -1,7 +1,7 @@
+ {
+   mkDerivation, lib, fetchgit, fetchpatch,
+   extra-cmake-modules, kdoctools, wrapGAppsHook,
+-  kconfig, kinit, kparts
++  kcrash, kconfig, kinit, kparts
+ }:
+ 
+ mkDerivation rec {
+@@ -32,7 +32,7 @@ mkDerivation rec {
+ 
+   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
+ 
+-  propagatedBuildInputs = [ kconfig kinit kparts ];
++  propagatedBuildInputs = [ kconfig kcrash kinit kparts ];
+ 
+   meta = with lib; {
+     homepage = http://kdiff3.sourceforge.net/;
