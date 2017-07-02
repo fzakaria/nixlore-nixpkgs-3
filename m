@@ -1,20 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: Add site.tmac to fix man page coloring
-Date: Sun, 02 Jul 2017 20:20:06 +0000
-Message-ID: <27061.rc125191525@nixpkgs.nixlore.dev>
-In-Reply-To: <27061.patch.6eada39cbfa7@nixpkgs.nixlore.dev>
-References: <27061@nixpkgs.nixlore.dev> <27061.patch.6eada39cbfa7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: 1.5.6 -> 1.6.6
+Date: Sun, 02 Jul 2017 20:37:20 +0000
+Message-ID: <27060.c312515545@nixpkgs.nixlore.dev>
+In-Reply-To: <27060@nixpkgs.nixlore.dev>
+References: <27060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27061#discussion_r125191525
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27060#issuecomment-312515545
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-> @@ -59,6 +59,9 @@ stdenv.mkDerivation rec {
->    postInstall = ''
->      rm $doc/share/doc/groff/examples/hdtbl/*color*ps
-
-`"$doc"`
+We should indeed pool the work in one PR
