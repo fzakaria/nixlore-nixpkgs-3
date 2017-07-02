@@ -1,36 +1,37 @@
-From: "mimame" <mimame@users.noreply.github.com>
+From: "mimadrid" <mimadrid@ucm.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vifm: 0.8.2 -> 0.9
-Date: Sun, 02 Jul 2017 08:31:46 +0000
-Message-ID: <27034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vifm: 0.8.2 -> 0.9
+Date: Sun, 02 Jul 2017 08:31:47 +0000
+Message-ID: <27034.patch.fd488c4a2ad1@nixpkgs.nixlore.dev>
+In-Reply-To: <27034@nixpkgs.nixlore.dev>
+References: <27034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27034/commits/fd488c4a2ad10dee98e8ce8b86a73184fba80abd
 X-GitHub-Login: mimame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update vifm to the last version
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/vifm/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27034
-base-commit: b1ebe7a72c9aa0da8884a946e362bbd965ba82aa
+diff --git a/pkgs/applications/misc/vifm/default.nix b/pkgs/applications/misc/vifm/default.nix
+index 00e1d10df10e..f0f5e8e22889 100644
+--- a/pkgs/applications/misc/vifm/default.nix
++++ b/pkgs/applications/misc/vifm/default.nix
+@@ -6,11 +6,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "vifm-${version}";
+-  version = "0.8.2";
++  version = "0.9";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/vifm/vifm/${name}.tar.bz2";
+-    sha256 = "07r15kq7kjl3a41sd11ncpsii866xxps4f90zh3lv8jqcrv6silb";
++    url = "https://github.com/vifm/vifm/releases/download/v${version}/vifm-${version}.tar.bz2";
++    sha256 = "1zd72vcgir3g9rhs2iyca13qf5fc0b1f22y20f5gy92c3sfwj45b";
+   };
+ 
+   nativeBuildInputs = [ pkgconfig ];
