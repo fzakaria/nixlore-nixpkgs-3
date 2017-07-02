@@ -1,32 +1,24 @@
-From: "Emmanuel Rosa" <goaway1000@gmail.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "splix: enable JBIG"
-Date: Sun, 02 Jul 2017 16:27:00 +0000
-Message-ID: <27054.patch.ea7d7587b0be@nixpkgs.nixlore.dev>
-In-Reply-To: <27054@nixpkgs.nixlore.dev>
-References: <27054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox wrapper: add libudev to libs
+Date: Sun, 02 Jul 2017 16:27:27 +0000
+Message-ID: <27053.rc125187087@nixpkgs.nixlore.dev>
+In-Reply-To: <27053.patch.b97747a05261@nixpkgs.nixlore.dev>
+References: <27053@nixpkgs.nixlore.dev> <27053.patch.b97747a05261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27054/commits/ea7d7587b0be3e0e396b548eeb982c90c8453294
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27053#discussion_r125187087
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0878ca7ab4c9da80ba18357cfd29596dc0500973.
----
- pkgs/misc/cups/drivers/splix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+> @@ -48,7 +49,8 @@ let
+>           ++ lib.optionals (cfg.enableQuakeLive or false)
+>           (with xorg; [ stdenv.cc libX11 libXxf86dga libXxf86vm libXext libXt alsaLib zlib ])
+>           ++ lib.optional (enableAdobeFlash && (cfg.enableAdobeFlashDRM or false)) hal-flash
+> -         ++ lib.optional (config.pulseaudio or false) libpulseaudio;
+> +         ++ lib.optional (config.pulseaudio or false) libpulseaudio
+> +         ++ [ libudev ];
 
-diff --git a/pkgs/misc/cups/drivers/splix/default.nix b/pkgs/misc/cups/drivers/splix/default.nix
-index 8c253af736f9..2cdaca8d7832 100644
---- a/pkgs/misc/cups/drivers/splix/default.nix
-+++ b/pkgs/misc/cups/drivers/splix/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   preBuild = ''
--    makeFlags="V=1 CUPSFILTER=$out/lib/cups/filter CUPSPPD=$out/share/cups/model"
-+    makeFlags="V=1 DISABLE_JBIG=1 CUPSFILTER=$out/lib/cups/filter CUPSPPD=$out/share/cups/model"
-   '';
- 
-   buildInputs = [cups zlib];
+Adding it to line 50 seems better.
