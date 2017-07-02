@@ -1,34 +1,15 @@
-From: "praduca" <praduca@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pgadmin3 not end up on system menu after install
-Date: Sun, 02 Jul 2017 21:28:14 +0000
-Message-ID: <27067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes: 1.5.6 -> 1.6.6
+Date: Sun, 02 Jul 2017 21:37:56 +0000
+Message-ID: <27060.c312518543@nixpkgs.nixlore.dev>
+In-Reply-To: <27060@nixpkgs.nixlore.dev>
+References: <27060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27067
-X-GitHub-Login: praduca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27060#issuecomment-312518543
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-After installing pgadmin3, it fails to put an icon on the system launcher menu.
-
-### Steps to reproduce
-
-Install (nix-env -i pgadmin3)
-log out OR reboot
-try to locate the app on launcher menu
-
-## Technical details
-
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-17.03.1449.2e983f14f6 (Gorilla)
-nix-env (Nix) 1.11.11
-"17.03.1449.2e983f14f6"
-build-use-sandbox = false
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27067
+@0xABAB I missed that one. It contains some more improvements, but uses upstream images for the services instead of building from source.
