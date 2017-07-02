@@ -1,27 +1,28 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mypaint: 1.1.0 -> 1.2.1
-Date: Sun, 02 Jul 2017 11:57:00 +0000
-Message-ID: <27004.rc125181498@nixpkgs.nixlore.dev>
-In-Reply-To: <27004.rc125165374@nixpkgs.nixlore.dev>
-References: <27004@nixpkgs.nixlore.dev> <27004.rc125165374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3: add `configFile` to enable cutom configuration locations
+Date: Sun, 02 Jul 2017 12:38:02 +0000
+Message-ID: <26983.c312489441@nixpkgs.nixlore.dev>
+In-Reply-To: <26983@nixpkgs.nixlore.dev>
+References: <26983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27004#discussion_r125181498
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26983#issuecomment-312489441
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/mypaint/default.nix b/pkgs/applications/graphics/mypaint/default.nix
-> @@ -1,41 +1,40 @@
-> [...]
->    name = "mypaint-${version}";
-> -  version = "1.1.0";
-> +  version = "1.2.1";
->  
-> -  src = fetchurl {
-> -    url = "http://download.gna.org/mypaint/${name}.tar.bz2";
-> -    sha256 = "0f7848hr65h909c0jkcx616flc0r4qh53g3kd1cgs2nr1pjmf3bq";
-> +  src = fetchgit {
+FWIW this was unneeded:
 
-Weird, I tried that previously and it did not work, now it seems to be fine.
+```
+  services = {
+    xserver = {
+      windowManager.i3 = {
+        enable = true;
+        configFile = ./i3.config;
+      };
+```
+
+IMO we should revert this change to avoid duplicate / confusing configuration changes
+
+Note, searching for `i3` in the options shows this: https://nixos.org/nixos/options.html#i3
