@@ -1,27 +1,36 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: Refactor meta checks
-Date: Sun, 02 Jul 2017 12:54:34 +0000
-Message-ID: <27045.rc125182696@nixpkgs.nixlore.dev>
-In-Reply-To: <27045@nixpkgs.nixlore.dev>
-References: <27045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: 0.15.16 -> 0.15.26
+Date: Sun, 02 Jul 2017 12:59:47 +0000
+Message-ID: <27047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27045#discussion_r125182696
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27047
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/check-meta.nix b/lib/check-meta.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +      hasLicense attrs && builtins.elem attrs.meta.license blacklist;
-> +
-> +    allowBroken = config.allowBroken or false || builtins.getEnv "NIXPKGS_ALLOW_BROKEN" == "1";
-> +
-> +    isUnfree = licenses: lib.lists.any (l:
-> +      !l.free or true || l == "unfree" || l == "unfree-redistributable") licenses;
-> +
-> +    # Alow granular checks to allow only some unfree packages
+###### Motivation for this change
 
-typo: Allow
+Demo's been updated as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27047
+base-commit: b084b93faa725ccbf86634965e443d1e667a066f
