@@ -1,15 +1,36 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] splix: enable JBIG
-Date: Sun, 02 Jul 2017 08:39:58 +0000
-Message-ID: <27027.c312478447@nixpkgs.nixlore.dev>
-In-Reply-To: <27027@nixpkgs.nixlore.dev>
-References: <27027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] streamlink: 0.6.0 -> 0.7.0
+Date: Sun, 02 Jul 2017 08:47:08 +0000
+Message-ID: <27036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27027#issuecomment-312478447
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27036
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahh, I didn't check whether you tested it. Did you test it?
+###### Motivation for this change
+
+Update to 0.7.0
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27036
+base-commit: d88f83de6b90e7d96b357287d252e5f746d57433
