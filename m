@@ -1,22 +1,19 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: Include fzf shell scripts in output
-Date: Sun, 02 Jul 2017 22:32:58 +0000
-Message-ID: <27058.rc125194118@nixpkgs.nixlore.dev>
-In-Reply-To: <27058.rc125193719@nixpkgs.nixlore.dev>
-References: <27058@nixpkgs.nixlore.dev> <27058.rc125193719@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] i3 man & doc
+Date: Sun, 02 Jul 2017 23:24:42 +0000
+Message-ID: <27068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27058#discussion_r125194118
-X-GitHub-Login: Nadrieril
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27068
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-> @@ -39,6 +39,7 @@ buildGoPackage rec {
->      cp -r $src/man/man1 $man/share/man
->      mkdir -p $out/share/vim-plugins
->      ln -s $out/share/go/src/github.com/junegunn/fzf $out/share/vim-plugins/${name}
-> +    cp -R $src/shell $out/share/shell
+###### Motivation for this change
 
-Could you not be a dick and make a sentence please ?
+man pages and documentation have been missing. Introduces a helper to correctly copy manpages. See commits.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27068
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
