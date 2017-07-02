@@ -1,12 +1,12 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: allow use of ports < 1024
-Date: Sun, 02 Jul 2017 11:07:51 +0000
-Message-ID: <26632.r47547764@nixpkgs.nixlore.dev>
-In-Reply-To: <26632@nixpkgs.nixlore.dev>
-References: <26632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skrooge: drop kdelibs4support dependency
+Date: Sun, 02 Jul 2017 11:11:48 +0000
+Message-ID: <27041.r47547859@nixpkgs.nixlore.dev>
+In-Reply-To: <27041@nixpkgs.nixlore.dev>
+References: <27041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26632#pullrequestreview-47547764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27041#pullrequestreview-47547859
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
