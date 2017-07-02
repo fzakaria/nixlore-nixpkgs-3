@@ -1,40 +1,66 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] neovim: Allow overriding the derivation of neovim even through the c...
-Date: Sun, 02 Jul 2017 17:50:19 +0000
-Message-ID: <27056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] neovim: Allow overriding the derivation of neovim even through the configuration wrapper
+Date: Sun, 02 Jul 2017 17:50:20 +0000
+Message-ID: <27056.patch.1eec22bfa78a@nixpkgs.nixlore.dev>
+In-Reply-To: <27056@nixpkgs.nixlore.dev>
+References: <27056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27056/commits/1eec22bfa78a6f1609b89eae8c395ebb1de873cb
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…onfiguration wrapper
-
-###### Motivation for this change
-When using the neovim configuration options, the neovim derivation gets replaced by a wrapper that links to the actual neovim derivation output. In doing so, it hides the normal neovim derivation.
-The problem is that if one wants to override an attribute of the underlying neovim (say, to patch it), using `overrideAttrs` will instead modify the wrapper, which is not the desired behavior.
-
-This PR makes it so that calling `pkgs.neovim.overrideAttrs` always overrides the expected derivation, even when neovim gets configured before of after.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/neovim/default.nix | 40 +++++++++++---------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27056
-base-commit: 79df6e80681ac4364d9dc7a6833ce8bbd93dd516
+diff --git a/pkgs/applications/editors/neovim/default.nix b/pkgs/applications/editors/neovim/default.nix
+index ca915b3e6d1b..348d009d6e01 100644
+--- a/pkgs/applications/editors/neovim/default.nix
++++ b/pkgs/applications/editors/neovim/default.nix
+@@ -168,20 +168,26 @@ let
+     };
+   };
+ 
+-in if (vimAlias == false && configure == null) then neovim else stdenv.mkDerivation {
+-  name = "neovim-${neovim.version}-configured";
+-  inherit (neovim) version meta;
+-
+-  nativeBuildInputs = [ makeWrapper ];
+-
+-  buildCommand = ''
+-    mkdir -p $out/bin
+-    for item in ${neovim}/bin/*; do
+-      ln -s $item $out/bin/
+-    done
+-  '' + optionalString vimAlias ''
+-    ln -s $out/bin/nvim $out/bin/vim
+-  '' + optionalString (configure != null) ''
+-    wrapProgram $out/bin/nvim --add-flags "-u ${vimUtils.vimrcFile configure}"
+-  '';
+-}
++  wrapNeovim = neovim: stdenv.mkDerivation {
++    name = "neovim-${neovim.version}-configured";
++    inherit (neovim) version meta;
++
++    nativeBuildInputs = [ makeWrapper ];
++
++    buildCommand = ''
++      mkdir -p $out/bin
++      for item in ${neovim}/bin/*; do
++        ln -s $item $out/bin/
++      done
++    '' + optionalString vimAlias ''
++      ln -s $out/bin/nvim $out/bin/vim
++    '' + optionalString (configure != null) ''
++      wrapProgram $out/bin/nvim --add-flags "-u ${vimUtils.vimrcFile configure}"
++    '';
++
++    passthru = {
++      overrideAttrs = attrs: (wrapNeovim (neovim.overrideAttrs attrs));
++    };
++  };
++
++in if (vimAlias == false && configure == null) then neovim else wrapNeovim neovim
