@@ -1,15 +1,24 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "i3: add `configFile` to enable cutom configuration locations"
-Date: Sun, 02 Jul 2017 12:49:31 +0000
-Message-ID: <27046.c312489972@nixpkgs.nixlore.dev>
-In-Reply-To: <27046@nixpkgs.nixlore.dev>
-References: <27046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] stdenv: Refactor meta checks
+Date: Sun, 02 Jul 2017 12:51:56 +0000
+Message-ID: <27045.rc125182639@nixpkgs.nixlore.dev>
+In-Reply-To: <27045@nixpkgs.nixlore.dev>
+References: <27045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27046#issuecomment-312489972
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27045#discussion_r125182639
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc, thanks for your PR! By analyzing the history of the files in this pull request, we identified @Ma27, @rbvermaa and @fpletz to be potential reviewers.
+> diff --git a/lib/check-meta.nix b/lib/check-meta.nix
+> @@ -0,0 +1,200 @@
+> +let
+> +  lib = import ./default.nix;
+> +in rec {
+> +
+> +  # Extend a derivation with checks for brokenness, license, etc.
+> +  # Throw a descriptive error when the check fails; return derivaitonArg otherwise.
+
+typo: derivationArg
