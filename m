@@ -1,35 +1,42 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsv: 0.11.0 -> 0.12.1
-Date: Sun, 02 Jul 2017 09:05:28 +0000
-Message-ID: <27037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsv: 0.11.0 -> 0.12.1
+Date: Sun, 02 Jul 2017 09:05:29 +0000
+Message-ID: <27037.patch.8197e4dffada@nixpkgs.nixlore.dev>
+In-Reply-To: <27037@nixpkgs.nixlore.dev>
+References: <27037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27037/commits/8197e4dffada57690b2de86cf50251273d4f7f7c
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/xsv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27037
-base-commit: a5a98f98a05ed73d45e52b9409b8a494d9ce072a
+diff --git a/pkgs/tools/text/xsv/default.nix b/pkgs/tools/text/xsv/default.nix
+index 9e15649133f6..12061b75a9de 100644
+--- a/pkgs/tools/text/xsv/default.nix
++++ b/pkgs/tools/text/xsv/default.nix
+@@ -4,16 +4,16 @@ with rustPlatform;
+ 
+ buildRustPackage rec {
+   name = "xsv-${version}";
+-  version = "0.11.0";
++  version = "0.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "BurntSushi";
+     repo = "xsv";
+     rev = "${version}";
+-    sha256 = "169rp4izcjhhlrqrhvlvsbiz7wqfi6g3kjfgrddgvahp0ls29hls";
++    sha256 = "0xmjx5grwjrx2zsqmpblid9pqpwkk9pv468ffqlza3w35n9x5dax";
+   };
+ 
+-  depsSha256 = "006sp66l2gybyk1n7lxp645k6drz5cgxcix376k8qr0v9jwadlqa";
++  depsSha256 = "0gdbxgykhy6wm89mbdvl7ck2v0f66hwlm0m1q7r64bkb7i10fmkd";
+ 
+   meta = with stdenv.lib; {
+     description = "A fast CSV toolkit written in Rust";
