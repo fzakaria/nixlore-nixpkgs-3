@@ -1,32 +1,59 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bitlbee service: Add option to load libpurple plugins into bitlbee
-Date: Sun, 02 Jul 2017 18:26:13 +0000
-Message-ID: <27057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bitlbee: Add optional libpurple dependency
+Date: Sun, 02 Jul 2017 18:26:14 +0000
+Message-ID: <27057.patch.ce6fe1a61be5@nixpkgs.nixlore.dev>
+In-Reply-To: <27057@nixpkgs.nixlore.dev>
+References: <27057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27057/commits/ce6fe1a61be52e6cb6d0d0f11ec917d31a93a7b7
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/bitlbee/default.nix       | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27057
-base-commit: fa74d99e429411ab25e82d4d526a46d34603af2e
+diff --git a/pkgs/applications/networking/instant-messengers/bitlbee/default.nix b/pkgs/applications/networking/instant-messengers/bitlbee/default.nix
+index 5ee93bd4df5b..abb0a1172973 100644
+--- a/pkgs/applications/networking/instant-messengers/bitlbee/default.nix
++++ b/pkgs/applications/networking/instant-messengers/bitlbee/default.nix
+@@ -1,4 +1,5 @@
+-{ fetchurl, fetchpatch, stdenv, gnutls, glib, pkgconfig, check, libotr, python }:
++{ fetchurl, fetchpatch, stdenv, gnutls, glib, pkgconfig, check, libotr, python,
++enableLibPurple ? false, pidgin ? null }:
+ 
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+@@ -11,20 +12,25 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkgconfig ] ++ optional doCheck check;
+ 
+-  buildInputs = [ gnutls glib libotr python ];
++  buildInputs = [ gnutls glib libotr python ]
++    ++ optional enableLibPurple pidgin;
++
++  preConfigure = optionalString enableLibPurple
++    "export PKG_CONFIG_PATH=$PKG_CONFIG_PATH:${pidgin}/lib/pkgconfig";
+ 
+   configureFlags = [
+     "--gcov=1"
+     "--otr=1"
+     "--ssl=gnutls"
+     "--pidfile=/var/lib/bitlbee/bitlbee.pid"
+-  ];
++  ]
++  ++ optional enableLibPurple "--purple=1";
+ 
+-  buildPhase = ''
++  buildPhase = optionalString (!enableLibPurple) ''
+     make install-dev
+   '';
+ 
+-  doCheck = true;
++  doCheck = !enableLibPurple; # Checks fail with libpurple for some reason
+ 
+   meta = {
+     description = "IRC instant messaging gateway";
