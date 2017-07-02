@@ -1,15 +1,17 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heartbeat service: init
-Date: Sun, 02 Jul 2017 10:42:59 +0000
-Message-ID: <27019.c312483903@nixpkgs.nixlore.dev>
-In-Reply-To: <27019@nixpkgs.nixlore.dev>
-References: <27019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsv: 0.11.0 -> 0.12.1
+Date: Sun, 02 Jul 2017 10:44:44 +0000
+Message-ID: <27037.r47547227@nixpkgs.nixlore.dev>
+In-Reply-To: <27037@nixpkgs.nixlore.dev>
+References: <27037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27019#issuecomment-312483903
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27037#pullrequestreview-47547227
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you
+Approved.
+
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
