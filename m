@@ -1,80 +1,94 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] dnspython: 1.14.0 -> 1.15.0
-Date: Mon, 03 Jul 2017 23:37:49 +0000
-Message-ID: <27106.patch.8cde368fc924@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] formencode: update for dnspython
+Date: Mon, 03 Jul 2017 23:37:50 +0000
+Message-ID: <27106.patch.54ac9907134d@nixpkgs.nixlore.dev>
 In-Reply-To: <27106@nixpkgs.nixlore.dev>
 References: <27106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106/commits/8cde368fc9244f96ea0b2ef3d974a359bbea5bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106/commits/54ac9907134d4ce28c242b3ba448c1508cd4a18f
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dns/default.nix            | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 20 +---------------
- 2 files changed, 24 insertions(+), 19 deletions(-)
- create mode 100644 pkgs/development/python-modules/dns/default.nix
+ .../python-modules/FormEncode/default.nix     | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 25 +--------------
+ 2 files changed, 33 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/python-modules/FormEncode/default.nix
 
-diff --git a/pkgs/development/python-modules/dns/default.nix b/pkgs/development/python-modules/dns/default.nix
+diff --git a/pkgs/development/python-modules/FormEncode/default.nix b/pkgs/development/python-modules/FormEncode/default.nix
 new file mode 100644
-index 000000000000..0548c5a1098e
+index 000000000000..f0ccead6059c
 --- /dev/null
-+++ b/pkgs/development/python-modules/dns/default.nix
-@@ -0,0 +1,23 @@
-+{ buildPythonPackage, fetchPypi, lib }:
++++ b/pkgs/development/python-modules/FormEncode/default.nix
+@@ -0,0 +1,32 @@
++{ stdenv, buildPythonPackage, fetchPypi, dns, pycountry, nose }:
 +
 +buildPythonPackage rec {
-+  pname = "dnspython";
-+  version = "1.15.0";
++  pname = "FormEncode";
++  version = "1.3.0";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
 +    extension = "zip";
-+    sha256 = "0z5d9vwf211v54bybrhm3qpxclys4dfdfsp7lk2hvf57yzhn7xa0";
++    sha256 = "0y5gywq0l79l85ylr55p4xy0h921zgmfw6zmrvlh83aa4j074xg6";
 +  };
 +
-+  # needs networking for some tests
-+  doCheck = false;
++  buildInputs = [ dns pycountry nose ];
 +
-+  meta = {
-+    description = "A DNS toolkit for Python 3.x";
-+    homepage = http://www.dnspython.org;
-+    # BSD-like, check http://www.dnspython.org/LICENSE for details
-+    license = lib.licenses.free;
++  patchPhase = ''
++    # dnspython3 has been superseded, see its PyPI page
++    substituteInPlace setup.py --replace dnspython3 dnspython
++  '';
++
++  preCheck = ''
++    # two tests require dns resolving
++    sed -i 's/test_cyrillic_email/noop/' formencode/tests/test_email.py
++    sed -i 's/test_unicode_ascii_subgroup/noop/' formencode/tests/test_email.py
++  '';
++
++  meta = with stdenv.lib; {
++    description = "FormEncode validates and converts nested structures";
++    homepage = "http://formencode.org";
++    license = licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ca3ace2083f..554d64e2ea53 100644
+index 554d64e2ea53..4491b44d2369 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5466,25 +5466,7 @@ in {
-     };
+@@ -16095,30 +16095,7 @@ in {
+     '';
    };
  
--  dns = buildPythonPackage rec {
--    name = "dnspython-${version}";
--    version = "1.14.0";
+-  FormEncode = buildPythonPackage rec {
+-    name = "FormEncode-${version}";
+-    version = "1.3.0";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/dnspython/${name}.zip";
--      sha256 = "1p1i46fyhxfic8mfh3gfckpn2pn7282xqabhihiqymrp4sa8ni91";
+-      url = "mirror://pypi/F/FormEncode/${name}.zip";
+-      sha256 = "0y5gywq0l79l85ylr55p4xy0h921zgmfw6zmrvlh83aa4j074xg6";
 -    };
 -
--    # needs networking for some tests
--    doCheck = false;
+-    buildInputs = with self; [
+-      dns pycountry nose
+-    ];
 -
--    meta = {
--      description = "A DNS toolkit for Python 3.x";
--      homepage = http://www.dnspython.org;
--      # BSD-like, check http://www.dnspython.org/LICENSE for details
--      license = licenses.free;
+-    preCheck = ''
+-      # two tests require dns resolving
+-      sed -i 's/test_cyrillic_email/noop/' formencode/tests/test_email.py
+-      sed -i 's/test_unicode_ascii_subgroup/noop/' formencode/tests/test_email.py
+-    '';
+-
+-    meta = with stdenv.lib; {
+-      description = "FormEncode validates and converts nested structures";
+-      homepage = "http://formencode.org";
 -    };
 -  };
-+  dns = callPackage ../development/python-modules/dns { };
++  FormEncode = callPackage ../development/python-modules/FormEncode { };
  
-   docker = callPackage ../development/python-modules/docker.nix {};
- 
+   pycountry = buildPythonPackage rec {
+     name = "pycountry-${version}";
