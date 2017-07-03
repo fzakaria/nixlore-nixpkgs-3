@@ -1,94 +1,66 @@
 From: "Langston Barrett" <langston.barrett@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] formencode: update for dnspython
-Date: Mon, 03 Jul 2017 23:37:50 +0000
-Message-ID: <27106.patch.54ac9907134d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] email_validator: init at 1.0.2
+Date: Mon, 03 Jul 2017 23:37:51 +0000
+Message-ID: <27106.patch.268221a60397@nixpkgs.nixlore.dev>
 In-Reply-To: <27106@nixpkgs.nixlore.dev>
 References: <27106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106/commits/54ac9907134d4ce28c242b3ba448c1508cd4a18f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106/commits/268221a60397385b1a23f37349b7e9223372ca21
 X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/FormEncode/default.nix     | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +--------------
- 2 files changed, 33 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/FormEncode/default.nix
+ .../email-validator/default.nix               | 27 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/development/python-modules/email-validator/default.nix
 
-diff --git a/pkgs/development/python-modules/FormEncode/default.nix b/pkgs/development/python-modules/FormEncode/default.nix
+diff --git a/pkgs/development/python-modules/email-validator/default.nix b/pkgs/development/python-modules/email-validator/default.nix
 new file mode 100644
-index 000000000000..f0ccead6059c
+index 000000000000..4fc78d8bd1e1
 --- /dev/null
-+++ b/pkgs/development/python-modules/FormEncode/default.nix
-@@ -0,0 +1,32 @@
-+{ stdenv, buildPythonPackage, fetchPypi, dns, pycountry, nose }:
++++ b/pkgs/development/python-modules/email-validator/default.nix
+@@ -0,0 +1,27 @@
++{ stdenv, lib, buildPythonPackage, fetchPypi, isPy3k, dns, idna, ipaddress }:
 +
 +buildPythonPackage rec {
-+  pname = "FormEncode";
-+  version = "1.3.0";
++  pname = "email_validator";
++  version = "1.0.2";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    extension = "zip";
-+    sha256 = "0y5gywq0l79l85ylr55p4xy0h921zgmfw6zmrvlh83aa4j074xg6";
++    sha256 = "1ja9149l9ck5n45a72h3is7v476hjny5ybxbcamx1nw6iplsm7k6";
 +  };
 +
-+  buildInputs = [ dns pycountry nose ];
++  doCheck = false;
 +
-+  patchPhase = ''
-+    # dnspython3 has been superseded, see its PyPI page
-+    substituteInPlace setup.py --replace dnspython3 dnspython
-+  '';
++  propagatedBuildInputs = [
++    dns
++    idna
++  ] ++ (if isPy3k then [ ] else [ ipaddress ]);
 +
-+  preCheck = ''
-+    # two tests require dns resolving
-+    sed -i 's/test_cyrillic_email/noop/' formencode/tests/test_email.py
-+    sed -i 's/test_unicode_ascii_subgroup/noop/' formencode/tests/test_email.py
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "FormEncode validates and converts nested structures";
-+    homepage = "http://formencode.org";
-+    license = licenses.mit;
++  meta = with lib; {
++    description = "A robust email syntax and deliverability validation library for Python 2.x/3.x.";
++    homepage    = https://github.com/JoshData/python-email-validator;
++    license     = licenses.cc0;
++    maintainers = with maintainers; [ siddharthist ];
++    platforms   = platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 554d64e2ea53..4491b44d2369 100644
+index 4491b44d2369..f4e21b8c4128 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16095,30 +16095,7 @@ in {
-     '';
+@@ -132,6 +132,8 @@ in {
+ 
+   emcee = callPackage ../development/python-modules/emcee { };
+ 
++  email_validator = callPackage ../development/python-modules/email-validator { };
++
+   dbus-python = callPackage ../development/python-modules/dbus {
+     dbus = pkgs.dbus;
    };
- 
--  FormEncode = buildPythonPackage rec {
--    name = "FormEncode-${version}";
--    version = "1.3.0";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/F/FormEncode/${name}.zip";
--      sha256 = "0y5gywq0l79l85ylr55p4xy0h921zgmfw6zmrvlh83aa4j074xg6";
--    };
--
--    buildInputs = with self; [
--      dns pycountry nose
--    ];
--
--    preCheck = ''
--      # two tests require dns resolving
--      sed -i 's/test_cyrillic_email/noop/' formencode/tests/test_email.py
--      sed -i 's/test_unicode_ascii_subgroup/noop/' formencode/tests/test_email.py
--    '';
--
--    meta = with stdenv.lib; {
--      description = "FormEncode validates and converts nested structures";
--      homepage = "http://formencode.org";
--    };
--  };
-+  FormEncode = callPackage ../development/python-modules/FormEncode { };
- 
-   pycountry = buildPythonPackage rec {
-     name = "pycountry-${version}";
