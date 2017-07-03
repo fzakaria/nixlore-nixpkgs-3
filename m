@@ -1,32 +1,35 @@
-From: "Valentin Shirokov" <regellosigkeitsaxiom@yandex.ru>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] Deprecation warning for networking.extraHosts
-Date: Mon, 03 Jul 2017 23:23:23 +0000
-Message-ID: <27105.patch.635ecd802fd1@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
+Date: Mon, 03 Jul 2017 23:37:47 +0000
+Message-ID: <27106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105/commits/635ecd802fd1928db0b33b396744b620c7b82ffe
-X-GitHub-Login: regellosigkeitsaxiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/networking.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index 3a643943d3d4..055e45e4a51a 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -199,6 +199,9 @@ in
- 
-   config = {
- 
-+    warnings = optional (cfg.extraHosts != "")
-+      "networking.extraHosts is deprecated, please use networking.hosts instead";
-+
-     environment.etc =
-       { # /etc/services: TCP/UDP port assignments.
-         "services".source = pkgs.iana-etc + "/etc/services";
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27106
+base-commit: 00512470ec241949148b61e1c120fa76d685cf9a
