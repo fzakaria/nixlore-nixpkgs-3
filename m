@@ -1,15 +1,27 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dr14_tmeter: init at 1.0.16
-Date: Mon, 03 Jul 2017 17:41:01 +0000
-Message-ID: <27092.c312701745@nixpkgs.nixlore.dev>
-In-Reply-To: <27092@nixpkgs.nixlore.dev>
-References: <27092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noice: init at 0.6
+Date: Mon, 03 Jul 2017 17:43:49 +0000
+Message-ID: <27091.rc125335040@nixpkgs.nixlore.dev>
+In-Reply-To: <27091.rc125326388@nixpkgs.nixlore.dev>
+References: <27091@nixpkgs.nixlore.dev> <27091.rc125326388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27092#issuecomment-312701745
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27091#discussion_r125335040
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis, thanks for your PR! By analyzing the history of the files in this pull request, we identified @zimbatm, @zraexy and @vcunat to be potential reviewers.
+> diff --git a/pkgs/applications/misc/noice/default.nix b/pkgs/applications/misc/noice/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  src = fetchgit {
+> +    url = "git://git.2f30.org/noice.git";
+> +    rev = "refs/tags/v${version}";
+> +    sha256 = "03rwglcy47fh6rb630vws10m95bxpcfv47nxrlws2li2ljam8prw";
+> +  };
+> +
+> +  configFile = optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
+> +  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
+
+Also, I guess `toFile` is guaranteed to be "dumber" and so may be preferred.
