@@ -1,55 +1,33 @@
-From: "Orivej Desh" <orivej@gmx.fr>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libunwind: fix version macros
-Date: Mon, 03 Jul 2017 19:57:00 +0000
-Message-ID: <27099.patch.9ccdf60be6bf@nixpkgs.nixlore.dev>
-In-Reply-To: <27099@nixpkgs.nixlore.dev>
-References: <27099@nixpkgs.nixlore.dev>
+Subject: Better mirror for latex packages at lipa.ms.mff.cuni.cz?
+Date: Mon, 03 Jul 2017 19:59:50 +0000
+Message-ID: <27100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27099/commits/9ccdf60be6bf512918e951ef2cdc75dfd2149442
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27100
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes julia_05 build: #26891
----
- pkgs/development/libraries/libunwind/default.nix    |  4 ++++
- .../libraries/libunwind/version-1.2.1.patch         | 13 +++++++++++++
- 2 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/libraries/libunwind/version-1.2.1.patch
+This site `lipa.ms.mff.cuni.cz` appears to be down, causing some latex package builds to fail.
 
-diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
-index 474b91751507..8565bc75ff9f 100644
---- a/pkgs/development/libraries/libunwind/default.nix
-+++ b/pkgs/development/libraries/libunwind/default.nix
-@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
-     sha256 = "1jsslwkilwrsj959dc8b479qildawz67r8m4lzxm7glcwa8cngiz";
-   };
- 
-+  patches = [
-+    ./version-1.2.1.patch
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook ];
- 
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/libraries/libunwind/version-1.2.1.patch b/pkgs/development/libraries/libunwind/version-1.2.1.patch
-new file mode 100644
-index 000000000000..63202937084c
---- /dev/null
-+++ b/pkgs/development/libraries/libunwind/version-1.2.1.patch
-@@ -0,0 +1,13 @@
-+diff --git a/configure.ac b/configure.ac
-+index a254bbe..fe0247b 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -1,6 +1,6 @@
-+ define(pkg_major, 1)
-+-define(pkg_minor, 2.1)
-+-define(pkg_extra, )
-++define(pkg_minor, 2)
-++define(pkg_extra, 1)
-+ define(pkg_maintainer, libunwind-devel@nongnu.org)
-+ define(mkvers, $1.$2$3)
-+ dnl Process this file with autoconf to produce a configure script.
+```
+building path(s) ‘/nix/store/5m0ls3hc0qklqp5kzc9ayv3v53wnlfv6-marginfix-1.1’
+building path(s) ‘/nix/store/xfzbrkii39pl7p0d46dr93y8d2vx002a-tikz-cd-0.9e’
+
+trying http://lipa.ms.mff.cuni.cz/~cunav5am/nix/texlive-2016/tikz-cd.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+trying http://lipa.ms.mff.cuni.cz/~cunav5am/nix/texlive-2016/marginfix.tar.xz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:--  0:02:06 --:--:--     0curl: (7) Failed to connect to lipa.ms.mff.cuni.cz port 80: Connection timed out
+curl: (7) Failed to connect to lipa.ms.mff.cuni.cz port 80: Connection timed out
+error: cannot download marginfix-1.1 from any mirror
+error: cannot download tikz-cd-0.9e from any mirror
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27100
