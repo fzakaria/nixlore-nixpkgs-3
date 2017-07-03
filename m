@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Eclipse 4.7 oxygen: cpp & modeling
-Date: Mon, 03 Jul 2017 19:10:05 +0000
-Message-ID: <27073.c312716322@nixpkgs.nixlore.dev>
-In-Reply-To: <27073@nixpkgs.nixlore.dev>
-References: <27073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dr14_tmeter: init at 1.0.16
+Date: Mon, 03 Jul 2017 19:10:51 +0000
+Message-ID: <27092.rc125345601@nixpkgs.nixlore.dev>
+In-Reply-To: <27092.patch.c6f572639866@nixpkgs.nixlore.dev>
+References: <27092@nixpkgs.nixlore.dev> <27092.patch.c6f572639866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27073#issuecomment-312716322
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27092#discussion_r125345601
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks very good. I think it would be nice to keep the 4.6 expressions for a little while, but I might be alone in this opinion.
+> diff --git a/pkgs/applications/audio/dr14_tmeter/default.nix b/pkgs/applications/audio/dr14_tmeter/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  ];
+> +
+> +  # There are no tests
+> +  doCheck = false;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "Compute the DR14 of a given audio file according to the procedure described by the Pleasurize Music Foundation";
+> +    license = stdenv.lib.licenses.gpl3Plus;
+
+Using `with stdenv.lib` you bring everything into scope that is in `stdenv.lib`. Therefore you can just write `license = licenses.gpl3Plus;`
