@@ -1,35 +1,55 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "Orivej Desh" <orivej@gmx.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libunwind: fix version macros
-Date: Mon, 03 Jul 2017 19:56:59 +0000
-Message-ID: <27099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libunwind: fix version macros
+Date: Mon, 03 Jul 2017 19:57:00 +0000
+Message-ID: <27099.patch.9ccdf60be6bf@nixpkgs.nixlore.dev>
+In-Reply-To: <27099@nixpkgs.nixlore.dev>
+References: <27099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27099/commits/9ccdf60be6bf512918e951ef2cdc75dfd2149442
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes julia_05 build: https://github.com/NixOS/nixpkgs/pull/26891#issuecomment-312704756
-Upstream bug: https://github.com/libunwind/libunwind/issues/30
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes julia_05 build: #26891
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/27099
-base-commit: dc7cc77111a49f332c3f4c430685890a1f004c9b
+ pkgs/development/libraries/libunwind/default.nix    |  4 ++++
+ .../libraries/libunwind/version-1.2.1.patch         | 13 +++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/libraries/libunwind/version-1.2.1.patch
+
+diff --git a/pkgs/development/libraries/libunwind/default.nix b/pkgs/development/libraries/libunwind/default.nix
+index 474b91751507..8565bc75ff9f 100644
+--- a/pkgs/development/libraries/libunwind/default.nix
++++ b/pkgs/development/libraries/libunwind/default.nix
+@@ -9,6 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1jsslwkilwrsj959dc8b479qildawz67r8m4lzxm7glcwa8cngiz";
+   };
+ 
++  patches = [
++    ./version-1.2.1.patch
++  ];
++
+   nativeBuildInputs = [ autoreconfHook ];
+ 
+   outputs = [ "out" "dev" ];
+diff --git a/pkgs/development/libraries/libunwind/version-1.2.1.patch b/pkgs/development/libraries/libunwind/version-1.2.1.patch
+new file mode 100644
+index 000000000000..63202937084c
+--- /dev/null
++++ b/pkgs/development/libraries/libunwind/version-1.2.1.patch
+@@ -0,0 +1,13 @@
++diff --git a/configure.ac b/configure.ac
++index a254bbe..fe0247b 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -1,6 +1,6 @@
++ define(pkg_major, 1)
++-define(pkg_minor, 2.1)
++-define(pkg_extra, )
+++define(pkg_minor, 2)
+++define(pkg_extra, 1)
++ define(pkg_maintainer, libunwind-devel@nongnu.org)
++ define(mkvers, $1.$2$3)
++ dnl Process this file with autoconf to produce a configure script.
