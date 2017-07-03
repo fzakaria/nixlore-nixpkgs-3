@@ -1,36 +1,27 @@
-From: "romildo" <malaquias@gmail.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbittorrent: 3.3.12 -> 3.3.13
-Date: Mon, 03 Jul 2017 19:40:55 +0000
-Message-ID: <27098.patch.fd92bd0d805f@nixpkgs.nixlore.dev>
-In-Reply-To: <27098@nixpkgs.nixlore.dev>
-References: <27098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csmith: init at 2.3.0, pull in Sys::CPU as dependency.
+Date: Mon, 03 Jul 2017 19:41:59 +0000
+Message-ID: <27095.rc125348734@nixpkgs.nixlore.dev>
+In-Reply-To: <27095.rc125348350@nixpkgs.nixlore.dev>
+References: <27095@nixpkgs.nixlore.dev> <27095.rc125348350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27098/commits/fd92bd0d805f015eb0254ffe15753f412cfc1202
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27095#discussion_r125348734
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/p2p/qbittorrent/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/misc/csmith/default.nix b/pkgs/development/tools/misc/csmith/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A random generator of C programs";
+> +    homepage = "https://embed.cs.utah.edu/csmith";
+> +    # Officially, the license is this: https://github.com/csmith-project/csmith/blob/master/COPYING
+> +    license = licenses.bsd;
 
-diff --git a/pkgs/applications/networking/p2p/qbittorrent/default.nix b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-index 458aa677b89f..c848f13b0d98 100644
---- a/pkgs/applications/networking/p2p/qbittorrent/default.nix
-+++ b/pkgs/applications/networking/p2p/qbittorrent/default.nix
-@@ -10,11 +10,11 @@ assert guiSupport -> (dbus_libs != null);
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "qbittorrent-${version}";
--  version = "3.3.12";
-+  version = "3.3.13";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/qbittorrent/${name}.tar.xz";
--    sha256 = "0vs626khavhqqnq2hrwrxyc8ihbngharcf1fd37nwccvy13qqljn";
-+    sha256 = "13a6rv4f4xgbjh6nai7fnqb04rh7i2kjpp7y2z5j1wyy4x8pncc4";
-   };
- 
-   nativeBuildInputs = [ pkgconfig which ];
+It broke. Look at the last travis build :-)
