@@ -1,70 +1,27 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nnn: init at 1.2
-Date: Mon, 03 Jul 2017 19:36:14 +0000
-Message-ID: <27097.patch.c2a37617ead7@nixpkgs.nixlore.dev>
-In-Reply-To: <27097@nixpkgs.nixlore.dev>
-References: <27097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] csmith: init at 2.3.0, pull in Sys::CPU as dependency.
+Date: Mon, 03 Jul 2017 19:37:59 +0000
+Message-ID: <27095.rc125348350@nixpkgs.nixlore.dev>
+In-Reply-To: <27095.patch.050ee80ddb71@nixpkgs.nixlore.dev>
+References: <27095@nixpkgs.nixlore.dev> <27095.patch.050ee80ddb71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27097/commits/c2a37617ead77161d7d646a90ec5e2029ea5e49e
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27095#discussion_r125348350
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/nnn/default.nix | 31 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/applications/misc/nnn/default.nix
+> diff --git a/pkgs/development/tools/misc/csmith/default.nix b/pkgs/development/tools/misc/csmith/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with stdenv.lib; {
+> +    description = "A random generator of C programs";
+> +    homepage = "https://embed.cs.utah.edu/csmith";
+> +    # Officially, the license is this: https://github.com/csmith-project/csmith/blob/master/COPYING
+> +    license = licenses.bsd;
 
-diff --git a/pkgs/applications/misc/nnn/default.nix b/pkgs/applications/misc/nnn/default.nix
-new file mode 100644
-index 000000000000..1005006c4027
---- /dev/null
-+++ b/pkgs/applications/misc/nnn/default.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, fetchFromGitHub, pkgconfig, ncurses, readline, conf ? null }:
-+
-+with stdenv.lib;
-+
-+stdenv.mkDerivation rec {
-+  name = "nnn-${version}";
-+  version = "1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "jarun";
-+    repo = "nnn";
-+    rev = "v${version}";
-+    sha256 = "1idrwm02218q7qd2pg2m8ld76bg32wbzl8y1h8ch7gzxihgn4559";
-+  };
-+
-+  configFile = optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
-+  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
-+
-+  nativeBuildInputs = [ pkgconfig ];
-+  buildInputs = [ ncurses readline ];
-+
-+  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+
-+  meta = {
-+    description = "Small ncurses-based file browser forked from noice";
-+    homepage = https://github.com/jarun/nnn;
-+    license = licenses.bsd2;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [ jfrankenau ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b9a55eb84cf5..06af856f855e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3364,6 +3364,8 @@ with pkgs;
-     graphicalSupport = true;
-   };
- 
-+  nnn = callPackage ../applications/misc/nnn { };
-+
-   notify-osd = callPackage ../applications/misc/notify-osd { };
- 
-   nox = callPackage ../tools/package-management/nox {
+`licenses.bsd` is not a valid option. This looks like a 2-clause BSD license with is called `licenses.bsd2`. See https://github.com/NixOS/nixpkgs/blob/master/lib/licenses.nix#L78
