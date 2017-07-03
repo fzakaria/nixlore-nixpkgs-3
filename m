@@ -1,27 +1,36 @@
-From: "pSub" <pSub@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csmith: init at 2.3.0, pull in Sys::CPU as dependency.
-Date: Mon, 03 Jul 2017 19:36:04 +0000
-Message-ID: <27095.rc125348203@nixpkgs.nixlore.dev>
-In-Reply-To: <27095.patch.050ee80ddb71@nixpkgs.nixlore.dev>
-References: <27095@nixpkgs.nixlore.dev> <27095.patch.050ee80ddb71@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nnn: init at 1.2
+Date: Mon, 03 Jul 2017 19:36:13 +0000
+Message-ID: <27097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27095#discussion_r125348203
-X-GitHub-Login: pSub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27097
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/csmith/default.nix b/pkgs/development/tools/misc/csmith/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ m4 makeWrapper ];
-> +  buildInputs = [ libbsd perl SysCPU ];
-> +
-> +  postInstall = ''
-> +    substituteInPlace $out/bin/compiler_test.pl \
-> +      --replace '$CSMITH_HOME/runtime' $out/include/${name} \
-> +      --replace ' ''${CSMITH_HOME}/runtime' " $out/include/${name}" \
+###### Motivation for this change
 
-Maybe I am wrong but those single quotes seem wrong. I guess you mean something like  `--replace '${CSMITH_HOME}/runtime' " $out/include/${name}" \ `
+And another small and fast TUI file browser which was forked from noice.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27097
+base-commit: 24ec6634f4df0683bcf7b32dcf5499d4409a4030
