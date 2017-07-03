@@ -1,17 +1,17 @@
-From: "clacke" <clacke@users.noreply.github.com>
+From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pinentry-mac causes `nix-store --optimise` to fail
-Date: Mon, 03 Jul 2017 14:13:27 +0000
-Message-ID: <25819.c312656383@nixpkgs.nixlore.dev>
-In-Reply-To: <25819@nixpkgs.nixlore.dev>
-References: <25819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Abiword 3.0.2
+Date: Mon, 03 Jul 2017 19:31:51 +0000
+Message-ID: <26015.c312719526@nixpkgs.nixlore.dev>
+In-Reply-To: <26015@nixpkgs.nixlore.dev>
+References: <26015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25819#issuecomment-312656383
-X-GitHub-Login: clacke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26015#issuecomment-312719526
+X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh. That's really disappointing. I guess the fix is to not try to optimize files with that name in a directory of that name, when the OS is MacOS. :-/
+I wanted to update abiword for a long time. However the flickering is a deal breaker for me. It does not occur with the old version. I'm guessing this problem is due to an interplay of abiword and gtk. However I currently don't have the time to really look into this.
 
-Is it possible for someone to actually-move an issue, or do I just close this one and reference it from a nix issue?
+By the way, we are not the only distro having this problem: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=851052
