@@ -1,19 +1,38 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "regellosigkeitsaxiom" <regellosigkeitsaxiom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib: Include darwin in isUnix
-Date: Mon, 03 Jul 2017 22:38:58 +0000
-Message-ID: <27089.c312744826@nixpkgs.nixlore.dev>
-In-Reply-To: <27089@nixpkgs.nixlore.dev>
-References: <27089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] More correct form of /etc/hosts
+Date: Mon, 03 Jul 2017 23:23:15 +0000
+Message-ID: <27105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27089#issuecomment-312744826
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105
+X-GitHub-Login: regellosigkeitsaxiom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ericson2314 Are you sure the `runTests` function used in `misc.nix` and `systems.nix` tests are actually running anything?  I think you might be using, and that the `nix-instantiate` command does not do what you expect.
+Makes management of `/etc/hosts` more declarative by using `networking.hosts`.
 
-https://github.com/NixOS/nixpkgs/blob/5d5c0d590f35934bab23aadc2e1d8d6b6b2118b0/nixos/lib/testing.nix#L40
+###### Motivation for this change
 
-It might be worth to add an expected failing test, to check that the `runTests` does catch simple failures.
+It makes possible to point multiple domains to `localhost` in correct way: just adding `127.0.0.1 localhost.localdomain` to `networking.extraHosts` will not always work and is [incorrect](https://unix.stackexchange.com/questions/102660/hosts-file-is-it-incorrect-to-have-the-same-ip-address-on-multiple-lines).
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27105
+base-commit: c31d21c9b1b81cf78e08a85d298d3f09ddc7c0ae
