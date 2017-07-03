@@ -1,35 +1,43 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] virtualenvwrapper: only add Python to $PATH, fixes #26982
-Date: Mon, 03 Jul 2017 08:18:09 +0000
-Message-ID: <27079@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] virtualenvwrapper: only add Python to $PATH, fixes #26982
+Date: Mon, 03 Jul 2017 08:18:10 +0000
+Message-ID: <27079.patch.196273e177f2@nixpkgs.nixlore.dev>
+In-Reply-To: <27079@nixpkgs.nixlore.dev>
+References: <27079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27079/commits/196273e177f2270d6d29b56e238f184c83394133
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27079
-base-commit: 43ca91106d7d53e5e9214da12dacfdaa9e4672e4
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 37f78d211abb..0d540f6ca7c6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -25215,9 +25215,9 @@ in {
+       stevedore
+       virtualenv
+       virtualenv-clone
+-    ] ++ optional isPy26 argparse;
++    ];
+ 
+-    patchPhase = ''
++    postPatch = ''
+       for file in "virtualenvwrapper.sh" "virtualenvwrapper_lazy.sh"; do
+         substituteInPlace "$file" --replace "which" "${pkgs.which}/bin/which"
+ 
+@@ -25248,7 +25248,7 @@ in {
+ 
+         # WARNING: Don't indent the lines below because that would break EOF
+         cat > "$wrapper" << EOF
+-export PATH="$PATH:\$PATH"
++export PATH="${python}/bin:\$PATH"
+ export VIRTUALENVWRAPPER_PYTHONPATH="$PYTHONPATH:$(toPythonPath $out)"
+ source "$wrapped"
+ EOF
