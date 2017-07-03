@@ -1,51 +1,39 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "sh01" <sh01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] eclipse-modeling: 4.6 -> 4.7
-Date: Mon, 03 Jul 2017 01:23:15 +0000
-Message-ID: <27073.patch.2bcf19e8401c@nixpkgs.nixlore.dev>
-In-Reply-To: <27073@nixpkgs.nixlore.dev>
-References: <27073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kmod-debian-aliases: Fix source tarball URL.
+Date: Mon, 03 Jul 2017 02:02:17 +0000
+Message-ID: <27074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27073/commits/2bcf19e8401c8e1196cf18a3364cd0069937c517
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27074
+X-GitHub-Login: sh01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+The original URL for this package was pointed at a location that wasn't
+longterm-stable, and has by now been removed by Debian.
+This commit fixes the URL to point at a debian snapshot entry, which should
+stick around for the long run.
 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index de7fae6a5362..b039bd168d87 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -56,21 +56,21 @@ rec {
- 
-   ### Eclipse Modeling
- 
--  eclipse-modeling = eclipse-modeling-46; # always point to latest
-+  eclipse-modeling = eclipse-modeling-47; # always point to latest
- 
--  eclipse-modeling-46 = buildEclipse {
--    name = "eclipse-modeling-4.6";
-+  eclipse-modeling-47 = buildEclipse {
-+    name = "eclipse-modeling-4.7";
-     description = "Eclipse Modeling Tools";
-     src =
-       if stdenv.system == "x86_64-linux" then
-         fetchurl {
--          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/neon/1a/eclipse-modeling-neon-1a-linux-gtk-x86_64.tar.gz;
--          sha1 = "3695fd049c4cca2d235f424557e19877795a8183";
-+          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/oxygen/R/eclipse-modeling-oxygen-R-linux-gtk-x86_64.tar.gz;
-+          sha512 = "3b9a7ad4b5d6b77fbdd64e8d323e0adb6c2904763ad042b374b4d87cef8607408cb407e395870fc755d58c0c800e20818adcf456ebe193d76cede16c5fe12271";
-         }
-       else
-         fetchurl {
--          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/neon/1a/eclipse-modeling-neon-1a-linux-gtk.tar.gz;
--          sha1 = "fa0694a0b44e8e9c2301417f84dba45cf9ac6e61";
-+          url = https://www.eclipse.org/downloads/download.php?r=1&nf=1&file=/technology/epp/downloads/release/oxygen/R/eclipse-modeling-oxygen-R-linux-gtk.tar.gz;
-+          sha512 = "b8597c1dec117e69c72a5e1a53e09b1f81a7c9de86ed7e71a9d007664603202df301745f186ded02b2e76410345863e80a2ba40867d6848e5375601289999206";
-         };
-   };
- 
+Hash is unchanged, so this is safe.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27074
+base-commit: c5e314dabe45142d4790cdc9169438ba6e133ec5
