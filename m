@@ -1,27 +1,15 @@
 From: "pSub" <pSub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csmith: init at 2.3.0, pull in Sys::CPU as dependency.
-Date: Mon, 03 Jul 2017 19:42:10 +0000
-Message-ID: <27095.rc125348746@nixpkgs.nixlore.dev>
-In-Reply-To: <27095.rc125348203@nixpkgs.nixlore.dev>
-References: <27095@nixpkgs.nixlore.dev> <27095.rc125348203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbittorrent: 3.3.12 -> 3.3.13
+Date: Mon, 03 Jul 2017 19:43:25 +0000
+Message-ID: <27098.merged.1499111005@nixpkgs.nixlore.dev>
+In-Reply-To: <27098@nixpkgs.nixlore.dev>
+References: <27098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27095#discussion_r125348746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27098
 X-GitHub-Login: pSub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/csmith/default.nix b/pkgs/development/tools/misc/csmith/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ m4 makeWrapper ];
-> +  buildInputs = [ libbsd perl SysCPU ];
-> +
-> +  postInstall = ''
-> +    substituteInPlace $out/bin/compiler_test.pl \
-> +      --replace '$CSMITH_HOME/runtime' $out/include/${name} \
-> +      --replace ' ''${CSMITH_HOME}/runtime' " $out/include/${name}" \
-
-Ah, I see. That makes sense.
+Merged into master as dc7cc77111a49f332c3f4c430685890a1f004c9b.
