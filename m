@@ -1,27 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add support for Brother MFC-L2700DN
-Date: Sun, 02 Jul 2017 22:06:46 +0000
-Message-ID: <25654.rc125193697@nixpkgs.nixlore.dev>
-In-Reply-To: <25654.patch.ba096d8ddf26@nixpkgs.nixlore.dev>
-References: <25654@nixpkgs.nixlore.dev> <25654.patch.ba096d8ddf26@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/33] BundlerEnv, now with groups and paths
+Date: Mon, 03 Jul 2017 00:58:42 +0000
+Message-ID: <25980.c312527957@nixpkgs.nixlore.dev>
+In-Reply-To: <25980@nixpkgs.nixlore.dev>
+References: <25980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25654#discussion_r125193697
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25980#issuecomment-312527957
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/cups/drivers/mfcl2700dnlpr/default.nix b/pkgs/misc/cups/drivers/mfcl2700dnlpr/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +    dir=$out/opt/brother/Printers/MFCL2700DN
-> +
-> +    substituteInPlace $dir/lpd/filter_MFCL2700DN \
-> +      --replace /usr/bin/perl ${perl}/bin/perl \
-> +      --replace "BR_PRT_PATH =~" "BR_PRT_PATH = \"$dir\"; #" \
-> +      --replace "PRINTER =~" "PRINTER = \"MFCL2700DN\"; #"
-> +
-> +    wrapProgram $dir/lpd/filter_MFCL2700DN \
-
-Same
+I've added docs about bundlerApp - it seems presumptuous at this point to say "bundlerEnv is deprecated" - especially since there are several derivations that use it. Once this lands, perhaps a survey to see if bundlerEnv can be replaced by bundlerApp and if not, what shortcomings exist to be addressed.
