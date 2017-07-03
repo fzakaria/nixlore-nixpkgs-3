@@ -1,33 +1,36 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cache.nixos.org highly unstable/unusable
-Date: Mon, 03 Jul 2017 11:19:54 +0000
-Message-ID: <27087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yarn: 0.24.6 -> 0.27.5
+Date: Mon, 03 Jul 2017 11:21:34 +0000
+Message-ID: <27088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27087
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27088
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I can only download one file per 10 seconds or so, instead of the 1000s required for a full installation while doing a new installation (i.e. on a computer which has never run NixOS before). 
+###### Motivation for this change
 
-I either get "Cannot resolve host cache.nixos.org" or I get "Cannot connect to server" messages from curl. The network itself is fine otherwise. So, I suppose this is a question of verifying whether everything is working on your end and related to that having some kind of dashboard to see whether cache.nixos.org is working as designed (e.g. with bandwidth graphs would be nice to have). 
+Update yarn to [v0.27.5](https://github.com/yarnpkg/yarn/releases/tag/v0.27.5)
 
-I am connecting via wifi, but usually wifi is fast on the network and I am not seeing any warnings in dmesg regarding the wireless chip or anything like that. 
+###### Things done
 
-I can download at full speed from another host on the Internet.
-
-I am currently running from an USB stick.
-
-This message is also not what I expect, since I don't even want to use IPv6. As I don't have an external ipv6 address. 
-
-`IPv6: wlp2s0: IPv6 duplicate address fe80::c7e:f1c4:903c:4683 detected!` 
-
-
-## Technical details
-17.03.1458.057f89b934 (Gorilla)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27087
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27088
+base-commit: 01c3847b9c656d3829dd947395aacd0f84178eb2
