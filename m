@@ -1,17 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cyrus-sasl: Add saslauthd service and LDAP support
-Date: Sun, 02 Jul 2017 21:57:10 +0000
-Message-ID: <26419.r47559752@nixpkgs.nixlore.dev>
-In-Reply-To: <26419@nixpkgs.nixlore.dev>
-References: <26419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amarok-kf5: init at 2.8.91-20170228
+Date: Mon, 03 Jul 2017 06:19:45 +0000
+Message-ID: <26436.c312558631@nixpkgs.nixlore.dev>
+In-Reply-To: <26436@nixpkgs.nixlore.dev>
+References: <26436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26419#pullrequestreview-47559752
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26436#issuecomment-312558631
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+For those of you who might be interested in this, amarok-kf5 is quite unstable.
