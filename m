@@ -1,25 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "i3: add `configFile` to enable cutom configuration locations"
-Date: Mon, 03 Jul 2017 16:28:44 +0000
-Message-ID: <27046.c312688578@nixpkgs.nixlore.dev>
-In-Reply-To: <27046@nixpkgs.nixlore.dev>
-References: <27046@nixpkgs.nixlore.dev>
+Subject: Re: python2Packages.protobuf3_2 build is failing
+Date: Mon, 03 Jul 2017 17:02:29 +0000
+Message-ID: <27016.c312694930@nixpkgs.nixlore.dev>
+In-Reply-To: <27016@nixpkgs.nixlore.dev>
+References: <27016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27046#issuecomment-312688578
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27016#issuecomment-312694930
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Users can configure i3 by making a wrapper script which passes `-c`.
+None that I'm aware of. How can I be sure? I tried building this and it still fails:
+```nix
+{ pkgs ? import <nixpkgs> {} }:
 
-well, I did something similar in my change, so we support such a behavior natively ATM :-)
-
-> Most notable ones embed their config at compile time, making it mandatory
-
-this is exactly what I and @bennofs wanted to avoid
-
-> One notable huge advantage to something like [...] is a nixos-rebuild switch can take effect without restarting display-manager, just via `$mod+Shift+p`.
-
-could you elaborate? I'm not 100% sure what you mean with this (AFAIK the `windowManager` session requires a restart when changes were applied, e.g. by a `nixos-rebuild`, right?)
+let
+  src = pkgs.fetchFromGitHub {
+    owner  = "nixos";
+    repo   = "nixpkgs";
+    rev    = "57f394572d2236c77f99aa48d98e62a4362d510c";
+    sha256 = "0sxbcay5a8ccs3ldwcmhzb8nvlfmy1nmga0rk2i1nmz63k58fqm1";
+  };
+  nixpkgs = import src { };
+in
+  nixpkgs.python2Packages.protobuf3_2
+```
