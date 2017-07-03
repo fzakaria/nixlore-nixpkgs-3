@@ -1,15 +1,15 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "zetok" <zetok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Terraform 0.9.10
-Date: Mon, 03 Jul 2017 19:22:55 +0000
-Message-ID: <27003.c312718204@nixpkgs.nixlore.dev>
-In-Reply-To: <27003@nixpkgs.nixlore.dev>
-References: <27003@nixpkgs.nixlore.dev>
+Subject: Re: command-t fails to build
+Date: Mon, 03 Jul 2017 21:34:06 +0000
+Message-ID: <26862.c312737495@nixpkgs.nixlore.dev>
+In-Reply-To: <26862@nixpkgs.nixlore.dev>
+References: <26862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27003#issuecomment-312718204
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26862#issuecomment-312737495
+X-GitHub-Login: zetok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cstrahan Yeah, we should add them back with comments on the ones we want to keep
+Upgrading now works.
