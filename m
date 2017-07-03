@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 17.03's nixStable can't be used to build 17.03
-Date: Mon, 03 Jul 2017 18:12:24 +0000
-Message-ID: <26600.c312707012@nixpkgs.nixlore.dev>
-In-Reply-To: <26600@nixpkgs.nixlore.dev>
-References: <26600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.codecov: init at 2.0.9
+Date: Mon, 03 Jul 2017 18:12:47 +0000
+Message-ID: <27018.merged.1499105567@nixpkgs.nixlore.dev>
+In-Reply-To: <27018@nixpkgs.nixlore.dev>
+References: <27018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26600#issuecomment-312707012
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27018
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB rssh should have been fixed with https://github.com/NixOS/nixpkgs/commit/7eaa7adf4e7f3e32be85dcf3bd34ffd6b4cf23be which is now on master.  I'm not sure what plans there are, or might be, regarding cherry-picking these onto the 17.03 branch.
+Merged into master as 753aab14947c987fc8be1538d828e74a4665bdd2.
