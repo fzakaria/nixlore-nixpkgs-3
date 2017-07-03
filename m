@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "alexeymuranov" <alexeymuranov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] releaseTools: add channel function
-Date: Sun, 02 Jul 2017 08:46:17 +0000
-Message-ID: <17681.merged.1498985177@nixpkgs.nixlore.dev>
-In-Reply-To: <17681@nixpkgs.nixlore.dev>
-References: <17681@nixpkgs.nixlore.dev>
+Subject: Re: linphone does not build
+Date: Mon, 03 Jul 2017 19:53:36 +0000
+Message-ID: <17793.c312722744@nixpkgs.nixlore.dev>
+In-Reply-To: <17793@nixpkgs.nixlore.dev>
+References: <17793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/17681
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17793#issuecomment-312722744
+X-GitHub-Login: alexeymuranov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d88f83de6b90e7d96b357287d252e5f746d57433.
+This issue looks a bit outdated (#18334).  Linphone 4.0 is out, and the next version is expected next week.
