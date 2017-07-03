@@ -1,18 +1,35 @@
-From: "nyarly" <nyarly@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Incomplete TAP support in ruby-modules
-Date: Mon, 03 Jul 2017 00:18:08 +0000
-Message-ID: <27071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Swig 3.0.10 -> 3.0.12
+Date: Mon, 03 Jul 2017 00:20:06 +0000
+Message-ID: <27072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27071
-X-GitHub-Login: nyarly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27072
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-There's a testing framework in pkgs/development/ruby-modules/testing which implements the required parts of [TAP](http://testanything.org/tap-specification.html). Notably, output for a the test directive and test YAML are currently omitted. At @0xABAB's urging [here](https://github.com/NixOS/nixpkgs/pull/25980#pullrequestreview-46989380) I've created this issue to track expanding TAP support to include those outputs.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27071
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27072
+base-commit: c5e314dabe45142d4790cdc9169438ba6e133ec5
