@@ -1,54 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Downgrade glibc in FHS user environment
-Date: Sun, 02 Jul 2017 21:33:18 +0000
-Message-ID: <26167.c312518326@nixpkgs.nixlore.dev>
-In-Reply-To: <26167@nixpkgs.nixlore.dev>
-References: <26167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gnuradio: [3.7.10.1->3.7.11] [Enable Darwin support]
+Date: Mon, 03 Jul 2017 19:38:59 +0000
+Message-ID: <26144.c312720602@nixpkgs.nixlore.dev>
+In-Reply-To: <26144@nixpkgs.nixlore.dev>
+References: <26144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26167#issuecomment-312518326
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26144#issuecomment-312720602
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now this is becoming problematic. After a channel update I'm getting:
-```
-/usr/lib/libc.so.6: version `GLIBC_2.25' not found (required by /nix/store/hfxg6wnh0vm1vybn6973yfskwf55ih2m-expat-2.2.1/lib/libexpat.so.1)
-```
-It means I must be doing something wrong as I thought nothing depending on the newer libc could have been pulled in. This is (part) of the expression I'm using.
-```nix
-{ pkgs ? import <nixpkgs> {} }:
+@fpletz : I noticed you merged 3.7.11, which is awesome!
+Regarding PythonPath, is it acceptable to make gnuradio-* act like pythonpackages?
+Essentially, "plugins" would be used  by calling `nix-shell -p gnuradio -p gnuradio-osmosdr` for example (which would dynamically set GRC_BLOCKS_PATH and PYTHONPATH). I have this functionality working on my local copy but wanted to get your thoughts.
 
-let
-  pkgsOld = import (pkgs.fetchFromGitHub {
-    owner  = "NixOS";
-    repo   = "nixpkgs-channels";
-    rev    = "55cc7700e968001c9ac79190fbcf25ed3620680a";
-    sha256 = "0mpg08hzgzp0ncr3z741w9sb9chi0xc70pshyv34zazgjk13nn4k";
-  }) {};
-
-  deps = pkgs:
-  with pkgs;
-  with pkgs.xorg; [
-    alsaLib udev freetype fontconfig
-    glib cairo pango gtk2 gdk_pixbuf
-    zlib xdg_utils SDL2 mesa_glu openal
-    libSM libpng12 libogg curl
-    libnghttp2 libssh2 openssl 
-    libX11 libXxf86vm libXcursor
-    libXft libXrandr libXext 
-    libXi libXinerama
-  ];
-
-  fhs = {
-    name = "sandbox";
-    multiPkgs = deps; 
-    runScript = ''
-      #!${pkgs.stdenv.shell}
-      exec "$1" "''${@:2}"
-    '';
-  };
-
-in pkgsOld.buildFHSUserEnv fhs
-```
+This method prevents the need for any interpreter patching and eliminates potential user profile conflicts (e.g. GNUr-enabled python 2 being linked in the user profile), and also makes all gnuradio executables and example scripts "just work" when used within the shell.
