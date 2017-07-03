@@ -1,32 +1,37 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] csmith: Workaround broken libbsd on Darwin
-Date: Mon, 03 Jul 2017 19:28:49 +0000
-Message-ID: <27095.patch.5516a2b6a14f@nixpkgs.nixlore.dev>
-In-Reply-To: <27095@nixpkgs.nixlore.dev>
-References: <27095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] maxx: init at 1.1.0
+Date: Mon, 03 Jul 2017 19:29:03 +0000
+Message-ID: <27096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27095/commits/5516a2b6a14f30788575913fbf998b379b17fc2c
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27096
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5088bd5a32a0..7681f1aa386d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6666,6 +6666,9 @@ with pkgs;
- 
-   csmith = callPackage ../development/tools/misc/csmith {
-     inherit (perlPackages) perl SysCPU;
-+    # Workaround optional dependency on libbsd that's
-+    # currently broken on Darwin.
-+    libbsd = if stdenv.isDarwin then null else libbsd;
-   };
- 
-   csslint = callPackage ../development/web/csslint { };
+Add MaXX - retro desktop environment
+http://www.maxxinteractive.com/
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27096
+base-commit: b087618ac06256cb3c06278e7eaba45841f4ea91
