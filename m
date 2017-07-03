@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "clacke" <clacke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cygwin fixes
-Date: Mon, 03 Jul 2017 13:30:19 +0000
-Message-ID: <26021.c312646018@nixpkgs.nixlore.dev>
-In-Reply-To: <26021@nixpkgs.nixlore.dev>
-References: <26021@nixpkgs.nixlore.dev>
+Subject: Re: pinentry-mac causes `nix-store --optimise` to fail
+Date: Mon, 03 Jul 2017 14:13:27 +0000
+Message-ID: <25819.c312656383@nixpkgs.nixlore.dev>
+In-Reply-To: <25819@nixpkgs.nixlore.dev>
+References: <25819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26021#issuecomment-312646018
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25819#issuecomment-312656383
+X-GitHub-Login: clacke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the quick fixup.  Job counts on Hydra seem OK now.
+Oh. That's really disappointing. I guess the fix is to not try to optimize files with that name in a directory of that name, when the OS is MacOS. :-/
+
+Is it possible for someone to actually-move an issue, or do I just close this one and reference it from a nix issue?
