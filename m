@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libunwind: 1.1 -> 1.2.1
-Date: Mon, 03 Jul 2017 17:58:27 +0000
-Message-ID: <26891.c312704756@nixpkgs.nixlore.dev>
+Date: Mon, 03 Jul 2017 18:10:46 +0000
+Message-ID: <26891.c312706735@nixpkgs.nixlore.dev>
 In-Reply-To: <26891@nixpkgs.nixlore.dev>
 References: <26891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26891#issuecomment-312704756
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26891#issuecomment-312706735
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke `julia_05`. Updating it to version `0.5.2` does not seem to help. Updating to version `0.6.0` seems non-trivial. Any idea?
+In the worst case, one can always bring back an old version privately for julia...
