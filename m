@@ -1,31 +1,37 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: Include darwin in isUnix
-Date: Mon, 03 Jul 2017 12:34:33 +0000
-Message-ID: <27089.patch.bb3c8a164c03@nixpkgs.nixlore.dev>
-In-Reply-To: <27089@nixpkgs.nixlore.dev>
-References: <27089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sxiv: Add support for custom config
+Date: Mon, 03 Jul 2017 12:43:39 +0000
+Message-ID: <27090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27089/commits/bb3c8a164c037a5c5697bb411c5b965c7e01d1a7
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27090
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/systems/inspect.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/lib/systems/inspect.nix b/lib/systems/inspect.nix
-index ec71592d1190..8228705272e7 100644
---- a/lib/systems/inspect.nix
-+++ b/lib/systems/inspect.nix
-@@ -15,7 +15,7 @@ rec {
-     LittleEndian = { cpu = { significantByte = significantBytes.littleEndian; }; };
- 
-     BSD          = { kernel = { families = { inherit (kernelFamilies) bsd; }; }; };
--    Unix         = [ BSD Linux SunOS Hurd Cygwin ];
-+    Unix         = [ BSD Darwin Linux SunOS Hurd Cygwin ];
- 
-     Darwin       = { kernel = kernels.darwin; };
-     Linux        = { kernel = kernels.linux; };
+sxiv does not have support for runtime configuration. It however can be configured at build time by using a `config.def.h`. This commit adds support for specifiying a custom configuration.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @Fuuzetsu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27090
+base-commit: 01c3847b9c656d3829dd947395aacd0f84178eb2
