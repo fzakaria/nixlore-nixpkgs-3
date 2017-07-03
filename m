@@ -1,15 +1,32 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "rzetterberg" <rzetterberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cache.nixos.org highly unstable/unusable
-Date: Mon, 03 Jul 2017 13:57:08 +0000
-Message-ID: <27087.c312652473@nixpkgs.nixlore.dev>
-In-Reply-To: <27087@nixpkgs.nixlore.dev>
-References: <27087@nixpkgs.nixlore.dev>
+Subject: Re: emacsWithPackages uses dependencies from wrong package set
+Date: Mon, 03 Jul 2017 15:04:15 +0000
+Message-ID: <27083.c312669575@nixpkgs.nixlore.dev>
+In-Reply-To: <27083@nixpkgs.nixlore.dev>
+References: <27083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27087#issuecomment-312652473
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27083#issuecomment-312669575
+X-GitHub-Login: rzetterberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this was a DNS problem caused by a misconfigured router, which is not under my control.
+@mdorman thanks for the tip!
+
+I tried adding `counsel` as a separate dependency:
+
+*emacs3.nix*
+```nix
+{ system ? builtins.currentSystem }:
+
+let
+  pkgs = import <nixpkgs> { inherit system; };
+  emacsWithPackages = with pkgs; (emacsPackagesNgGen emacs).emacsWithPackages;
+in
+  emacsWithPackages (epkgs: (with epkgs.melpaPackages; [
+    counsel
+    counsel-projectile
+  ]))
+```
+But it doesn't change anything, I still get the same result as in my example *emacs1.nix* when only `counsel-projectile` is added.
