@@ -1,27 +1,35 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: Allow overriding the derivation of neovim even through the c...
-Date: Mon, 03 Jul 2017 07:49:45 +0000
-Message-ID: <27056.c312574141@nixpkgs.nixlore.dev>
-In-Reply-To: <27056@nixpkgs.nixlore.dev>
-References: <27056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] virtualenvwrapper: only add Python to $PATH, fixes #26982
+Date: Mon, 03 Jul 2017 08:18:09 +0000
+Message-ID: <27079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27056#issuecomment-312574141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27079
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> When using the neovim configuration options, the neovim derivation gets replaced by a wrapper that links to the actual neovim derivation output. In doing so, it hides the normal neovim derivation.
+###### Motivation for this change
 
-In my opinion a wrapper should always be returned for the sake of consistency.
 
-> The problem is that if one wants to override an attribute of the underlying neovim (say, to patch it), using overrideAttrs will instead modify the wrapper, which is not the desired behavior.
+###### Things done
 
-`overrideAttrs` should override the call to `stdenv.mkDerivation` of the derivation that is returned. If it returns the wrapped one, then `overrideAttrs` should override that. 
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-> This PR makes it so that calling pkgs.neovim.overrideAttrs always overrides the expected derivation, even when neovim gets configured before of after.
+---
 
-Maybe its better to have an `overrideNeovim` method then instead for overriding the underlying derivation.
-
-Anyway, I don't use `neovim` and don't know how its build.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27079
+base-commit: 43ca91106d7d53e5e9214da12dacfdaa9e4672e4
