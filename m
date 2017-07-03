@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zarelit" <zarelit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "splix: enable JBIG"
-Date: Mon, 03 Jul 2017 07:09:54 +0000
-Message-ID: <27054.merged.1499065794@nixpkgs.nixlore.dev>
-In-Reply-To: <27054@nixpkgs.nixlore.dev>
-References: <27054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailcatcher: init at 0.6.5
+Date: Mon, 03 Jul 2017 07:14:48 +0000
+Message-ID: <27024.rc125222140@nixpkgs.nixlore.dev>
+In-Reply-To: <27024.rc125191514@nixpkgs.nixlore.dev>
+References: <27024@nixpkgs.nixlore.dev> <27024.rc125191514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27054
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27024#discussion_r125222140
+X-GitHub-Login: zarelit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ec7aa0bb1ab2c5e66a34803461ac0f929eca729.
+> diff --git a/pkgs/development/web/mailcatcher/default.nix b/pkgs/development/web/mailcatcher/default.nix
+> @@ -0,0 +1,33 @@
+> +{ stdenv, lib, bundlerEnv, ruby, makeWrapper }:
+
+`lib` parameter removed :)
