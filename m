@@ -1,35 +1,38 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Swig 3.0.10 -> 3.0.12
-Date: Mon, 03 Jul 2017 00:20:06 +0000
-Message-ID: <27072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Swig 3.0.10 -> 3.0.12
+Date: Mon, 03 Jul 2017 00:20:07 +0000
+Message-ID: <27072.patch.c16297654e59@nixpkgs.nixlore.dev>
+In-Reply-To: <27072@nixpkgs.nixlore.dev>
+References: <27072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27072/commits/c16297654e59030e46df9e25a6c847d0b080748c
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/misc/swig/3.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27072
-base-commit: c5e314dabe45142d4790cdc9169438ba6e133ec5
+diff --git a/pkgs/development/tools/misc/swig/3.x.nix b/pkgs/development/tools/misc/swig/3.x.nix
+index 2a6b6880183a..9b4fd05dc0a0 100644
+--- a/pkgs/development/tools/misc/swig/3.x.nix
++++ b/pkgs/development/tools/misc/swig/3.x.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "swig-${version}";
+-  version = "3.0.10";
++  version = "3.0.12";
+ 
+   src = fetchFromGitHub {
+     owner = "swig";
+     repo = "swig";
+     rev = "rel-${version}";
+-    sha256 = "049rj883r9mf2bgabj3b03p7cnmqgl5939lmh8v5nnia24zb51jg";
++    sha256 = "1wyffskbkzj5zyhjnnpip80xzsjcr3p0q5486z3wdwabnysnhn8n";
+   };
+ 
+   nativeBuildInputs = [ autoconf automake libtool bison ];
