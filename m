@@ -1,30 +1,15 @@
-From: "Will Dietz" <w@wdtz.org>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Sys::CPU: Try to fix Darwin build.
-Date: Tue, 04 Jul 2017 16:30:22 +0000
-Message-ID: <27118.patch.ec117f27ca04@nixpkgs.nixlore.dev>
-In-Reply-To: <27118@nixpkgs.nixlore.dev>
-References: <27118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] papirus-icon-theme: init at 20170616
+Date: Tue, 04 Jul 2017 16:32:24 +0000
+Message-ID: <27115.c312915970@nixpkgs.nixlore.dev>
+In-Reply-To: <27115@nixpkgs.nixlore.dev>
+References: <27115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27118/commits/ec117f27ca04823560c5a0aaff1e2b4d3e7a0056
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27115#issuecomment-312915970
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/perl-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index d5d4cb995828..558f51948b83 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -12628,6 +12628,7 @@ let self = _self // overrides; _self = with self; {
-       url = "mirror://cpan/authors/id/M/MZ/MZSANFORD/${name}.tar.gz";
-       sha256 = "1r6976bs86j7zp51m5vh42xlyah951jgdlkimv202413kjvqc2i5";
-     };
-+    buildInputs = stdenv.lib.optional stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.Carbon;
-   };
- 
-   SysHostnameLong = buildPerlPackage rec {
+Please use `git rebase` in future instead of `git pull` if you update your branch. This makes review easier.
