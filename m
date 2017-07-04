@@ -1,10 +1,12 @@
-From: "adamscott" <adamscott@users.noreply.github.com>
+From: "Adam Scott" <ascott.ca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wla-dx-git: 2016-02-27 -> 2017-06-05
-Date: Tue, 04 Jul 2017 01:11:02 +0000
-Message-ID: <27107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wla-dx-git: 2016-02-27 -> 2017-06-05
+Date: Tue, 04 Jul 2017 01:11:03 +0000
+Message-ID: <27107.patch.6e91d26de810@nixpkgs.nixlore.dev>
+In-Reply-To: <27107@nixpkgs.nixlore.dev>
+References: <27107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27107/commits/6e91d26de8103c703063f2ee22c9042ba9389e5e
 X-GitHub-Login: adamscott
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,31 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 - Change to version 2017-06-05
 - Add version attribute
-
-###### Motivation for this change
-Added version attribute as it is easier:
-- to know that the package name is "wla-dx-git"
-- to update the version from now on
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/wla-dx/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-cc @matthewbauer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27107
-base-commit: cb703f1314987fe22a9a5fc3b468b7f311cc1ab7
+diff --git a/pkgs/development/compilers/wla-dx/default.nix b/pkgs/development/compilers/wla-dx/default.nix
+index 13a48aaaa30c..2ea2faa3e09e 100644
+--- a/pkgs/development/compilers/wla-dx/default.nix
++++ b/pkgs/development/compilers/wla-dx/default.nix
+@@ -1,13 +1,14 @@
+ {stdenv, fetchFromGitHub, cmake}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "wla-dx-git-2016-02-27";
++  version = "2017-06-05";
++  name = "wla-dx-git-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "vhelin";
+     repo = "wla-dx";
+-    rev = "8189fe8d5620584ea16563875ff3c5430527c86a";
+-    sha256 = "02zgkcyfx7y8j6jvyi12lm29fydnd7m3rxv6g2psv23fyzmpkkir";
++    rev = "ae6843f9711cbc2fa6dd8c200877b40bd2bcad7f";
++    sha256 = "09c2kz12ld97ad41j6r8r65jknllrak1x8r43fgr26x7hdlxz5c6";
+   };
+ 
+   hardeningDisable = [ "format" ];
