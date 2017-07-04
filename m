@@ -1,17 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jd-gui: Fix interpreter, add many missing deps, un-upx.
-Date: Tue, 04 Jul 2017 18:31:49 +0000
-Message-ID: <27122.c312932463@nixpkgs.nixlore.dev>
-In-Reply-To: <27122@nixpkgs.nixlore.dev>
-References: <27122@nixpkgs.nixlore.dev>
+Subject: Re: What wrong with snat (nftables)?
+Date: Tue, 04 Jul 2017 19:08:41 +0000
+Message-ID: <27093.c312936290@nixpkgs.nixlore.dev>
+In-Reply-To: <27093@nixpkgs.nixlore.dev>
+References: <27093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27122#issuecomment-312932463
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27093#issuecomment-312936290
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, no I don't know the differences I just was running with the result of debugging the issue :innocent:.
-
-The jar might be the way to go (it's how I've used it in the past, I was surprised there was a non-jar version haha).
+Work with iptables `ip6tables -t nat -A POSTROUTING -o ens3 -j SNAT --to-source 2a01:4f8:xx:xx::5`, not with nftables...
