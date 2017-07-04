@@ -1,39 +1,50 @@
-From: "jascase901" <jascase901@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nix instantiate failes on fresh clone of release-17.03
-Date: Tue, 04 Jul 2017 22:58:15 +0000
-Message-ID: <27128@nixpkgs.nixlore.dev>
+Subject: iwlwifi firmware fails to load with kernel 4.12
+Date: Tue, 04 Jul 2017 23:25:21 +0000
+Message-ID: <27129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27128
-X-GitHub-Login: jascase901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27129
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-I was following this tutorial
-http://lethalman.blogspot.it/2014/09/nix-pill-15-nix-search-paths.html
-and a received a notice saying
+This is a summary from `dmesg | grep -i iwlwifi`:
+```
+[  211.266516] Intel(R) Wireless WiFi driver for Linux
+[  211.266809] iwlwifi 0000:02:00.0: enabling device (0000 -> 0002)
+[  211.273676] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-30.ucode failed with error -2
+[  211.273802] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-29.ucode failed with error -2
+[  211.273815] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-28.ucode failed with error -2
+[  211.273826] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-27.ucode failed with error -2
+[  211.273836] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-26.ucode failed with error -2
+[  211.273846] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-25.ucode failed with error -2
+[  211.273856] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-24.ucode failed with error -2
+[  211.273866] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-23.ucode failed with error -2
+[  211.273877] iwlwifi 0000:02:00.0: Direct firmware load for iwlwifi-8000C-22.ucode failed with error -2
+[  211.273878] iwlwifi 0000:02:00.0: no suitable firmware found!
+[  211.273879] iwlwifi 0000:02:00.0: minimum version required: iwlwifi-8000C-22
+[  211.273880] iwlwifi 0000:02:00.0: maximum version supported: iwlwifi-8000C-30
+[  211.273881] iwlwifi 0000:02:00.0: check git://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git
+```
 
-error: Package ‘Agda-Sheaves-8a06162a8f0f7df308458db91d720cf8f7345d69’ in ‘/home/jason/nixpkgs/pkgs/development/libraries/agda/Agda-Sheaves/default.nix:18’ is marked as broken, refusing to evaluate.
+Here's the output of `lspci`:
+```
+02:00.0 Network controller: Intel Corporation Wireless 8260 (rev 3a)
+```
+Might it be that [this issue](https://github.com/NixOS/nixpkgs/issues/22365#issuecomment-282658013) is somehow related? Humbly summoning @fpletz for advice.
 
-a) For `nixos-rebuild` you can set
-  { nixpkgs.config.allowBroken = true; }
-in configuration.nix to override this.
-
-b) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
-  { allowBroken = true; }
-to ~/.config/nixpkgs/config.nix.
 ### Steps to reproduce
-`git clone https://github.com/NixOS/nixpkgs.git mypkgs`
-`cd mypkgs/`
-`git fetch`
-`git checkout release-17.03`
-`export NIX_PATH=mypkgs=/home/jason/mypkgs:$NIX_PATH`
-`nix-instantiate  '<mypkgs>'`
+Have above mentioned wireless controller, and boot kernel 4.12 on NixOS from Git (built on @aszlig's Hydra).
 
 ## Technical details
-17.03.1395.9b948ea439 (Gorilla)
+
+* System: `17.09pre110080.641bd6e0ca-vuizvui (Hummingbird)`
+* Nix version: `nix-env (Nix) 1.11.11`
+* Nixpkgs version: N/A
+* Sandboxing enabled: `true`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27128
+GitHub: https://github.com/NixOS/nixpkgs/issues/27129
