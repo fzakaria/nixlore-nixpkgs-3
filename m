@@ -1,21 +1,29 @@
-From: "pjones" <pjones@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic init at 1.6.1
-Date: Tue, 04 Jul 2017 00:14:19 +0000
-Message-ID: <26584.c312752831@nixpkgs.nixlore.dev>
-In-Reply-To: <26584@nixpkgs.nixlore.dev>
-References: <26584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd service: Start when needed and harden
+Date: Tue, 04 Jul 2017 05:56:19 +0000
+Message-ID: <27055.rc125393947@nixpkgs.nixlore.dev>
+In-Reply-To: <27055.rc125232999@nixpkgs.nixlore.dev>
+References: <27055@nixpkgs.nixlore.dev> <27055.rc125232999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584#issuecomment-312752831
-X-GitHub-Login: pjones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27055#discussion_r125393947
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh I'm confused.  That error is not happening for me because all my NixOS systems have a `/usr/bin/env` that points to the coreutils package in the nix store.  Even if I build with a sandbox that error doesn't occur:
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -123,10 +133,24 @@ in {
+> [...]
+>  
+> +    systemd.sockets.mpd = mkIf cfg.startWhenNeeded {
+> +      description = "Music Player Daemon Socket";
+> +      wantedBy = [ "sockets.target" ];
+> +      listenStreams = [
+> +        "/run/mpd/socket"
+> +        "${cfg.network.listenAddress}:${toString cfg.network.port}"
+> +      ];
 
-~~~
-nix-build . -A blackmagic --option build-use-sandbox true
-~~~
+This is more of a general problem, but hardcoding "/run/mpd/socket" here and in other places is a not a modular solution. 
 
-Is it normal to patch all script interpreters in a `postPatch`?
+It means that if I later want to add another service which is also called `mpd`, but does something completely different that I need to care about the existence of this particular service; something a well designed system would not require.
