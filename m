@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wla-dx-git: 2016-02-27 -> 2017-06-05
-Date: Tue, 04 Jul 2017 07:26:29 +0000
-Message-ID: <27107.merged.1499153189@nixpkgs.nixlore.dev>
-In-Reply-To: <27107@nixpkgs.nixlore.dev>
-References: <27107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noice: init at 0.6
+Date: Tue, 04 Jul 2017 07:30:37 +0000
+Message-ID: <27091.merged.1499153437@nixpkgs.nixlore.dev>
+In-Reply-To: <27091@nixpkgs.nixlore.dev>
+References: <27091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27107
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27091
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e31dff80391608b3209db7d11a596fc17c4a946d.
+Merged into master as 7e86d0e539532adb137fc13b0fc842faff5fd9c6.
