@@ -1,23 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd.nspawn: fix missing suffix
-Date: Tue, 04 Jul 2017 14:28:55 +0000
-Message-ID: <27117.c312891915@nixpkgs.nixlore.dev>
-In-Reply-To: <27117@nixpkgs.nixlore.dev>
-References: <27117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbot: 0.9.7 -> 0.9.9.post2
+Date: Tue, 04 Jul 2017 14:58:40 +0000
+Message-ID: <27094.rc125491699@nixpkgs.nixlore.dev>
+In-Reply-To: <27094.rc125402588@nixpkgs.nixlore.dev>
+References: <27094@nixpkgs.nixlore.dev> <27094.rc125402588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27117#issuecomment-312891915
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#discussion_r125491699
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange. I have an nspawn container and the extension is added:
+> diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
+> @@ -1,85 +1,82 @@
+>  { stdenv, pythonPackages }:
+>  
+> -let
+> -  buildbot-pkg = pythonPackages.buildPythonPackage rec {
+> +# NOTE: buildbot plugins available as wheels
 
-```
-$ cd /etc/systemd/nspawn
-$ ls -la foo.nspawn
-lrwxrwxrwx 1 root root 70 Jan  1  1970 foo.nspawn -> /nix/store/dxx5f1bd4gvkc5d3rmkc32v9xnfyp4x5-unit-foo.nspawn/foo.nspawn
-```
-
-what does it look like on your machine?
+For the main release there is now a tar.gz. I didn't check for the plugins; that might be different.
