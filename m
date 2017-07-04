@@ -1,17 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wla-dx-git: 2016-02-27 -> 2017-06-05
-Date: Tue, 04 Jul 2017 06:22:11 +0000
-Message-ID: <27107.r47780356@nixpkgs.nixlore.dev>
-In-Reply-To: <27107@nixpkgs.nixlore.dev>
-References: <27107@nixpkgs.nixlore.dev>
+Subject: Re: TexLive is outdated
+Date: Tue, 04 Jul 2017 06:30:49 +0000
+Message-ID: <27086.c312791971@nixpkgs.nixlore.dev>
+In-Reply-To: <27086@nixpkgs.nixlore.dev>
+References: <27086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27107#pullrequestreview-47780356
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27086#issuecomment-312791971
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+@vcunat erm, in what branch is that `repstopdf` fix?
