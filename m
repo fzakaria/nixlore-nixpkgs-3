@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TexLive is outdated
-Date: Tue, 04 Jul 2017 06:36:38 +0000
-Message-ID: <27086.c312792824@nixpkgs.nixlore.dev>
-In-Reply-To: <27086@nixpkgs.nixlore.dev>
-References: <27086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi: 5.5.11 -> 5.5.19
+Date: Tue, 04 Jul 2017 06:42:15 +0000
+Message-ID: <27103.r47782770@nixpkgs.nixlore.dev>
+In-Reply-To: <27103@nixpkgs.nixlore.dev>
+References: <27103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27086#issuecomment-312792824
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27103#pullrequestreview-47782770
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be easiest to simply run `curl https://github.com/NixOS/nixpkgs/commit/7aa140488aa.patch | git am` in such cases...
+Approved.
+
+Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
