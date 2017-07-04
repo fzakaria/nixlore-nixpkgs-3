@@ -1,33 +1,15 @@
-From: "Robert Vollmert" <rob@vllmrt.net>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix: short TMPDIR for tests on Darwin
-Date: Tue, 04 Jul 2017 19:58:33 +0000
-Message-ID: <27124.patch.57a0224a426f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: short TMPDIR for tests on Darwin (fixes #27121)
+Date: Tue, 04 Jul 2017 19:58:34 +0000
+Message-ID: <27124.c312941498@nixpkgs.nixlore.dev>
 In-Reply-To: <27124@nixpkgs.nixlore.dev>
 References: <27124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27124/commits/57a0224a426f1623e4cc2559b1a0f3169f67c561
-X-GitHub-Login: robx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27124#issuecomment-312941498
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes test failures due to overly long nix-daemon socket paths.
----
- pkgs/tools/package-management/nix/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 45dfd52dba19..a90f38ccc095 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -79,6 +79,9 @@ let
- 
-     doInstallCheck = true;
- 
-+    # socket path becomes too long otherwise
-+    preInstallCheck = lib.optional stdenv.isDarwin "export TMPDIR=/tmp";
-+
-     separateDebugInfo = stdenv.isLinux;
- 
-     crossAttrs = {
+@robx, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @hSloan and @l2dy to be potential reviewers.
