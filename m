@@ -1,36 +1,30 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Sys::CPU: Try to fix Darwin build.
-Date: Tue, 04 Jul 2017 16:30:21 +0000
-Message-ID: <27118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Sys::CPU: Try to fix Darwin build.
+Date: Tue, 04 Jul 2017 16:30:22 +0000
+Message-ID: <27118.patch.ec117f27ca04@nixpkgs.nixlore.dev>
+In-Reply-To: <27118@nixpkgs.nixlore.dev>
+References: <27118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27118/commits/ec117f27ca04823560c5a0aaff1e2b4d3e7a0056
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Don't have a Darwin machine to test, so (ab)using Travis to try to fix this, hopefully straightforward :).
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27118
-base-commit: 92df3cc98e4b7a964f8c25b1bbd2589bac093db0
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index d5d4cb995828..558f51948b83 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -12628,6 +12628,7 @@ let self = _self // overrides; _self = with self; {
+       url = "mirror://cpan/authors/id/M/MZ/MZSANFORD/${name}.tar.gz";
+       sha256 = "1r6976bs86j7zp51m5vh42xlyah951jgdlkimv202413kjvqc2i5";
+     };
++    buildInputs = stdenv.lib.optional stdenv.isDarwin pkgs.darwin.apple_sdk.frameworks.Carbon;
+   };
+ 
+   SysHostnameLong = buildPerlPackage rec {
