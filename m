@@ -1,35 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "cjxgm" <cjxgm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnomeExtensions.topicons-plus: glib is a buildInput
-Date: Tue, 04 Jul 2017 11:53:30 +0000
-Message-ID: <27116.patch.226ed5108c9b@nixpkgs.nixlore.dev>
-In-Reply-To: <27116@nixpkgs.nixlore.dev>
-References: <27116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systemd.nspawn: fix missing suffix
+Date: Tue, 04 Jul 2017 13:33:18 +0000
+Message-ID: <27117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27116/commits/226ed5108c9bd66c301dc499dac4134bdc56ca3e
-X-GitHub-Login: emanueleperuffo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27117
+X-GitHub-Login: cjxgm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Files placed in `/etc/systemd/nspawn/` should have `.nspawn` suffix.
 
-diff --git a/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix b/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix
-index ff26ff532abd..4612c35ad250 100644
---- a/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix
-+++ b/pkgs/desktops/gnome-3/extensions/topicons-plus/default.nix
-@@ -11,9 +11,9 @@ stdenv.mkDerivation rec {
-     sha256 = "0pwpg72ihgj2jl9pg63y0hibdsl27srr3mab881w0gh17vwyixzi";
-   };
- 
--  nativeBuildInputs = [
--    glib gettext
--  ];
-+  buildInputs = [ glib ];
-+
-+  nativeBuildInputs = [ gettext ];
- 
-   makeFlags = [ "INSTALL_PATH=$(out)/share/gnome-shell/extensions" ];
- 
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+CC @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27117
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
