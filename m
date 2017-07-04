@@ -1,17 +1,19 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Tue, 04 Jul 2017 07:47:54 +0000
-Message-ID: <27105.c312805987@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: Re: Consider changing `nixpkgs-overlays` to a list of paths
+Date: Tue, 04 Jul 2017 08:00:24 +0000
+Message-ID: <27065.c312808659@nixpkgs.nixlore.dev>
+In-Reply-To: <27065@nixpkgs.nixlore.dev>
+References: <27065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#issuecomment-312805987
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27065#issuecomment-312808659
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hrm, it occurred to me that you're probably talking about names other than localhost ...
+@7c6f434c I wasn't going for precise. 
 
-EDIT: but then it seems like we're trying to support odd use cases; who would try to map a name to localhost *and* some other address in the same hosts file configuration? That just seems confused.
+It appears that we are in the NixOS place `https://github.com/NixOS`, just because NixPkgs is a sub project doesn't make it less true. 
+
+I could have been more precise, but you assumed things for no reason and called me out on it, while you know very well that I do know the relation between NixOS and NixPkgs.
