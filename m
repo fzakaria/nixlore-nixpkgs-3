@@ -1,15 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] papirus-icon-theme: init at 20170616
-Date: Tue, 04 Jul 2017 16:32:24 +0000
-Message-ID: <27115.c312915970@nixpkgs.nixlore.dev>
-In-Reply-To: <27115@nixpkgs.nixlore.dev>
-References: <27115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ntfs3g: change package name
+Date: Tue, 04 Jul 2017 16:37:34 +0000
+Message-ID: <27119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27115#issuecomment-312915970
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27119
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please use `git rebase` in future instead of `git pull` if you update your branch. This makes review easier.
+It was being parsed incorrectly, as noted on
+https://github.com/NixOS/nix/issues/1440
+nix-repl> builtins.parseDrvName ntfs3g.name
+{ name = "ntfs"; version = "3g-2017.3.23"; }
+
+@dezgeg: any better idea?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27119
+base-commit: 92df3cc98e4b7a964f8c25b1bbd2589bac093db0
