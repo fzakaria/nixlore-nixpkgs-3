@@ -1,27 +1,19 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbs: init at 1.8
-Date: Tue, 04 Jul 2017 15:19:03 +0000
-Message-ID: <27015.rc125495890@nixpkgs.nixlore.dev>
-In-Reply-To: <27015.rc125187781@nixpkgs.nixlore.dev>
-References: <27015@nixpkgs.nixlore.dev> <27015.rc125187781@nixpkgs.nixlore.dev>
+Subject: Re: 17.03's nixStable can't be used to build 17.03
+Date: Tue, 04 Jul 2017 15:28:15 +0000
+Message-ID: <26600.c312904704@nixpkgs.nixlore.dev>
+In-Reply-To: <26600@nixpkgs.nixlore.dev>
+References: <26600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27015#discussion_r125495890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26600#issuecomment-312904704
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/qbs/default.nix b/pkgs/development/tools/build-managers/qbs/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  buildInputs = with qt5; [
-> +    qtbase
-> +    qtscript
-> +  ];
-> +
-> +  installFlags = [ "INSTALL_ROOT=$(out)" ];
+I actually had an idea regarding the whole sticky bit thing, which you might consider to be gross, but we could compile chmod in such a way that it does a noop for all the things that we don't want it to do. That would eliminate a ton of 'sed' commands.
 
-I meant those in `$(out)`. Shouldn't that be `${out}`? (Given that you see nothing wrong, I am probably just unaware of something.)
+For `cp` a similar thing could be done. The disadvantage is that a huge combination of these things would confuse someone reading and executing the code on their machine, although we could also add a debug mode in which it would print out something like `Not setting sticky bit here, because of Nix security issue documented at <url>`.
+
+The assumption here is that tools like `chmod` and `cp` don't change a lot and patching a single branch is unlikely to break.
