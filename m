@@ -1,17 +1,17 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update gambit and gerbil
-Date: Tue, 04 Jul 2017 20:59:46 +0000
-Message-ID: <26947.c312951858@nixpkgs.nixlore.dev>
-In-Reply-To: <26947@nixpkgs.nixlore.dev>
-References: <26947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_4: 4.0.0 -> 4.0.1
+Date: Tue, 04 Jul 2017 21:30:03 +0000
+Message-ID: <26905.r47927685@nixpkgs.nixlore.dev>
+In-Reply-To: <26905@nixpkgs.nixlore.dev>
+References: <26905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26947#issuecomment-312951858
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26905#pullrequestreview-47927685
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NB: Meanwhile I'll keep updating those commits, mostly to take advantage of gambit and gerbil updates.
+Approved.
 
-Please make sure to review again before you merge, though it should be mostly version changes and build script tweaks.
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
