@@ -1,38 +1,15 @@
-From: "bugworm" <bugworm@zoho.com>
+From: "bugworm" <bugworm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Fix build
-Date: Tue, 04 Jul 2017 09:50:43 +0000
-Message-ID: <27112.patch.99b678d12c65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Merge branch 'master' of git://github.com/NixOS/nixpkgs
+Date: Tue, 04 Jul 2017 09:50:44 +0000
+Message-ID: <27112.patch.da345710a167@nixpkgs.nixlore.dev>
 In-Reply-To: <27112@nixpkgs.nixlore.dev>
 References: <27112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27112/commits/99b678d12c6544cb12522a8c18b9341982ffaad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27112/commits/da345710a1672286c8d7b3c7744e0809385922d2
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/partition-manager/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/partition-manager/default.nix b/pkgs/tools/misc/partition-manager/default.nix
-index 52183a3fff35..af5a45902bb4 100644
---- a/pkgs/tools/misc/partition-manager/default.nix
-+++ b/pkgs/tools/misc/partition-manager/default.nix
-@@ -1,7 +1,7 @@
- { mkDerivation, fetchurl, lib
- , extra-cmake-modules, kdoctools, wrapGAppsHook
- , kconfig, kinit, kpmcore
--, eject, libatasmart }:
-+, kcrash, eject, libatasmart }:
- 
- let
-   pname = "partitionmanager";
-@@ -22,5 +22,5 @@ in mkDerivation rec {
-   nativeBuildInputs = [ extra-cmake-modules kdoctools wrapGAppsHook ];
-   # refer to kpmcore for the use of eject
-   buildInputs = [ eject libatasmart ];
--  propagatedBuildInputs = [ kconfig kinit kpmcore ];
-+  propagatedBuildInputs = [ kconfig kcrash kinit kpmcore ];
- }
+[nixlore: commit da345710a1672286c8d7b3c7744e0809385922d2 is a merge and has no patch of its own.]
