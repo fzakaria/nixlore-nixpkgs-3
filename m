@@ -1,23 +1,17 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildbot: 0.9.7 -> 0.9.9.post2
-Date: Tue, 04 Jul 2017 07:12:07 +0000
-Message-ID: <27094.rc125402588@nixpkgs.nixlore.dev>
-In-Reply-To: <27094.patch.f6a7b851d4f6@nixpkgs.nixlore.dev>
-References: <27094@nixpkgs.nixlore.dev> <27094.patch.f6a7b851d4f6@nixpkgs.nixlore.dev>
+Date: Tue, 04 Jul 2017 07:12:51 +0000
+Message-ID: <27094.r47786833@nixpkgs.nixlore.dev>
+In-Reply-To: <27094@nixpkgs.nixlore.dev>
+References: <27094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#discussion_r125402588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#pullrequestreview-47786833
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/buildbot/plugins.nix b/pkgs/development/tools/build-managers/buildbot/plugins.nix
-> @@ -1,85 +1,82 @@
->  { stdenv, pythonPackages }:
->  
-> -let
-> -  buildbot-pkg = pythonPackages.buildPythonPackage rec {
-> +# NOTE: buildbot plugins available as wheels
+Changes requested.
 
-They only distribute wheels? Bleh...
+Thanks for the update. Some minor fixes are needed and then I think its ready to go in.
