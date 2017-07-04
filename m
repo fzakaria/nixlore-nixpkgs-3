@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dns-root-data: init at 2017-06-16
-Date: Tue, 04 Jul 2017 11:53:48 +0000
-Message-ID: <26613.c312858791@nixpkgs.nixlore.dev>
-In-Reply-To: <26613@nixpkgs.nixlore.dev>
-References: <26613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network interfaces: restore bridge slaves
+Date: Tue, 04 Jul 2017 12:42:40 +0000
+Message-ID: <26765.c312868314@nixpkgs.nixlore.dev>
+In-Reply-To: <26765@nixpkgs.nixlore.dev>
+References: <26765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26613#issuecomment-312858791
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26765#issuecomment-312868314
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB There is no default location for the root anchors, so on non-NixOS systems we won't be able to find them. Therefore it should be implemented in nixpkgs itself rather than a NixOS module.
+The case where this is relevant and cannot be fixed with dependency definitions, is where interfaces are dynamically added. This happens e.g. when using KVM/libvirt and using the bridge for the VMs, we have this problem a lot and this would fix it. I cannot see a way to define any dependencies in order to fix this or any other solution currently.
