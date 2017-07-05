@@ -1,37 +1,45 @@
 From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ammonite: 0.9.9 -> 1.0.0
-Date: Wed, 05 Jul 2017 01:36:41 +0000
-Message-ID: <27133.patch.aebe8586bc94@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ammonite: add test
+Date: Wed, 05 Jul 2017 01:36:42 +0000
+Message-ID: <27133.patch.fbbf926ce956@nixpkgs.nixlore.dev>
 In-Reply-To: <27133@nixpkgs.nixlore.dev>
 References: <27133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27133/commits/aebe8586bc94ffe6c828abd2712475a14b681108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27133/commits/fbbf926ce956808509fc94fafcd8ce12b4d93934
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ammonite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/ammonite.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+ create mode 100644 nixos/tests/ammonite.nix
 
-diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
-index 12551ed741c1..feb6865566f0 100644
---- a/pkgs/development/tools/ammonite/default.nix
-+++ b/pkgs/development/tools/ammonite/default.nix
-@@ -5,12 +5,12 @@
- with stdenv.lib;
- stdenv.mkDerivation rec {
-   name = "ammonite-${version}";
--  version = "0.9.9";
-+  version = "1.0.0";
-   scalaVersion = "2.12";
- 
-   src = fetchurl {
-     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
--    sha256 = "0qiqy681y1w21gjxw30kn44vxh9615j3825v06aq690p56w3rc63";
-+    sha256 = "0d74b3aasgg4ap5ishzzm4jbf1k4dxv7gzd88d69miyapsaa4p0c";
-   };
- 
-   propagatedBuildInputs = [ jre ] ;
+diff --git a/nixos/tests/ammonite.nix b/nixos/tests/ammonite.nix
+new file mode 100644
+index 000000000000..e1dee71fddf2
+--- /dev/null
++++ b/nixos/tests/ammonite.nix
+@@ -0,0 +1,20 @@
++import ./make-test.nix ({ pkgs, ...} : {
++  name = "ammonite";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ nequissimus ];
++  };
++
++  nodes = {
++    amm =
++      { config, pkgs, ... }:
++        {
++          environment.systemPackages = [ pkgs.ammonite ];
++        };
++    };
++
++  testScript = ''
++    startAll;
++
++    $amm->succeed("amm -c 'val foo = 21; println(foo * 2)' | grep 42")
++  '';
++})
