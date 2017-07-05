@@ -1,27 +1,15 @@
-From: "spinus" <spinus@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toggl: init at 7.4.45
-Date: Tue, 04 Jul 2017 23:23:09 +0000
-Message-ID: <26510.rc125536020@nixpkgs.nixlore.dev>
-In-Reply-To: <26510.rc125124865@nixpkgs.nixlore.dev>
-References: <26510@nixpkgs.nixlore.dev> <26510.rc125124865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] Unwrap Qt 5 packages
+Date: Wed, 05 Jul 2017 08:12:18 +0000
+Message-ID: <26336.c313033602@nixpkgs.nixlore.dev>
+In-Reply-To: <26336@nixpkgs.nixlore.dev>
+References: <26336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26510#discussion_r125536020
-X-GitHub-Login: spinus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26336#issuecomment-313033602
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/toggl/default.nix b/pkgs/misc/toggl/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  enableParallelBuilding=true;
-> +  installFlags=["INSTALL_ROOT=$(out)"];
-> +  qmakeFlags=["PREFIX=/"];
-> +  prePatch = ''
-> +    sed -i 's@/usr/local/bin/@@' ./third_party/Xcode-formatter/CodeFormatter/scripts/formatAllSources.sh
-> +  '';
-> +  preBuild = ''
-> +    command -v perl
-
-it's probably not, I had an issue when build mechanism wanted perl  but couldn't find that, so I added this line to make sure it's there. I'll def remove that before merge, after this is "buildable".
+Thanks, the related problems I know are fixed on master, after 43ca91106 and a couple preceding commits.
