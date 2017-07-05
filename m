@@ -1,35 +1,37 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Tim Steinbach" <tim@nequissimus.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ammonite: 0.9.9 -> 1.0.0
-Date: Wed, 05 Jul 2017 01:36:40 +0000
-Message-ID: <27133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ammonite: 0.9.9 -> 1.0.0
+Date: Wed, 05 Jul 2017 01:36:41 +0000
+Message-ID: <27133.patch.aebe8586bc94@nixpkgs.nixlore.dev>
+In-Reply-To: <27133@nixpkgs.nixlore.dev>
+References: <27133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27133/commits/aebe8586bc94ffe6c828abd2712475a14b681108
 X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update, add test
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/ammonite/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27133
-base-commit: c22bf27fa031a5c3b709a9121e2d19973e8cd436
+diff --git a/pkgs/development/tools/ammonite/default.nix b/pkgs/development/tools/ammonite/default.nix
+index 12551ed741c1..feb6865566f0 100644
+--- a/pkgs/development/tools/ammonite/default.nix
++++ b/pkgs/development/tools/ammonite/default.nix
+@@ -5,12 +5,12 @@
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+   name = "ammonite-${version}";
+-  version = "0.9.9";
++  version = "1.0.0";
+   scalaVersion = "2.12";
+ 
+   src = fetchurl {
+     url = "https://github.com/lihaoyi/Ammonite/releases/download/${version}/${scalaVersion}-${version}";
+-    sha256 = "0qiqy681y1w21gjxw30kn44vxh9615j3825v06aq690p56w3rc63";
++    sha256 = "0d74b3aasgg4ap5ishzzm4jbf1k4dxv7gzd88d69miyapsaa4p0c";
+   };
+ 
+   propagatedBuildInputs = [ jre ] ;
