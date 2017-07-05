@@ -1,33 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: Refactor meta checks
-Date: Wed, 05 Jul 2017 13:50:40 +0000
-Message-ID: <27045.rc125647896@nixpkgs.nixlore.dev>
-In-Reply-To: <27045.rc125191842@nixpkgs.nixlore.dev>
-References: <27045@nixpkgs.nixlore.dev> <27045.rc125191842@nixpkgs.nixlore.dev>
+Subject: Re: 17.03's nixStable can't be used to build 17.03
+Date: Wed, 05 Jul 2017 14:28:07 +0000
+Message-ID: <26600.c313119852@nixpkgs.nixlore.dev>
+In-Reply-To: <26600@nixpkgs.nixlore.dev>
+References: <26600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27045#discussion_r125647896
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26600#issuecomment-313119852
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/check-meta.nix b/lib/check-meta.nix
-> @@ -0,0 +1,200 @@
-> [...]
-> +        if metaTypes.${k}.check v then null else "key '${k}' has a value ${v} of an invalid type ${builtins.typeOf v}; expected ${metaTypes.${k}.description}"
-> +      else "key '${k}' is unrecognized; expected one of: \n\t      [${lib.concatMapStringsSep ", " (x: "'${x}'") (lib.attrNames metaTypes)}]";
-> +    checkMeta = meta: if shouldCheckMeta then lib.remove null (lib.mapAttrsToList checkMetaAttr meta) else [];
-> +
-> +    # Check if a derivation is valid, that is whether it passes checks for
-> +    # e.g brokenness or license.
-> +    #
-> +    # Return { valid: Bool } and additionally
+@vcunat The injected via stdenv approach was also how I envisioned it. 
 
-It's more of a:
-
-```haskell
-data  Result = Valid | Invalid { reason :: String, ErrorMsg :: String }
-```
-
-Where `valid: Bool` is the tag in the tagged union, and thus must always be present.
+Let's say I have a program named `sui` which on Debian would have the `suid` bit set in `/usr/bin/sui`. How can I replicate the same end user behaviour for a user named bob on NixOS who could just execute `sui` in their shell before this change? (I can think of some terrible hacks, but I just would like to know how this was envisioned.)
