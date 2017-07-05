@@ -1,27 +1,37 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PostGIS/GDAL/hdf4: Make unfree szip dependency optional.
-Date: Wed, 05 Jul 2017 14:56:52 +0000
-Message-ID: <27152.rc125666918@nixpkgs.nixlore.dev>
-In-Reply-To: <27152.rc125664351@nixpkgs.nixlore.dev>
-References: <27152@nixpkgs.nixlore.dev> <27152.rc125664351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] NixOS snapper integration
+Date: Wed, 05 Jul 2017 14:56:55 +0000
+Message-ID: <27154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27152#discussion_r125666918
-X-GitHub-Login: phile314-fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27154
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-> @@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
-> [...]
->      "-DHDF4_ENABLE_NETCDF=OFF"
-> -    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
-> -    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
->      "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
->      "-DHDF4_BUILD_FORTRAN=OFF"
->      "-DJPEG_DIR=${libjpeg}"
-> +  ] ++ stdenv.lib.optionals (szip != null) [
-> +    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
+Integrated snapper into NixOS
 
-Or put differently, how do you suggest to solve this issue?
+###### Motivation for this change
+Integrate the existing snapper package into NixOS
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27154
+base-commit: 8210d86041ec189a5d0a1eb5f69e85fee742ab02
