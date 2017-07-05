@@ -1,37 +1,36 @@
-From: "travisbhartwell" <travisbhartwell@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vcsh: test suite failure
-Date: Wed, 05 Jul 2017 02:50:16 +0000
-Message-ID: <27134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gtk-engine-bluecurve: init at 1.0
+Date: Wed, 05 Jul 2017 03:57:33 +0000
+Message-ID: <27136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134
-X-GitHub-Login: travisbhartwell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27136
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-With the latest NixOS unstable update, vcsh fails to build. I'm guessing this is related to commit f59104bc736cd47d98814da073db772298ae32d9.
+Add one more gtk2 engine & theme.
 
-This is the build output log:
+###### Things done
 
-https://gist.github.com/anonymous/fc7676adf4768cde590737048310016b
-
-### Steps to reproduce
-
-The above log is the relevant portion of the output from:
-
-```
-sudo nixos-rebuild switch --upgrade 2>&1 | tee ~/rebuild.out
-```
-
-## Technical details
-
-* System: 17.09pre109180.0d4431cfe9 (Hummingbird)                                                                                                                                                                            
-* Nix version: nix-env (Nix) 1.11.10                                                                                                                                                                                              
-* Nixpkgs version: 17.09pre110094.1add3519df
-* Sandboxing enabled: Yes
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27134
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27136
+base-commit: 05aa2a58db2de248cc2ef516b21fa319ca72613e
