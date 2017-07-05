@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: Refactor meta checks
-Date: Wed, 05 Jul 2017 21:21:17 +0000
-Message-ID: <27045.c313230493@nixpkgs.nixlore.dev>
-In-Reply-To: <27045@nixpkgs.nixlore.dev>
-References: <27045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic init at 1.6.1
+Date: Wed, 05 Jul 2017 21:35:16 +0000
+Message-ID: <26584.merged.1499290516@nixpkgs.nixlore.dev>
+In-Reply-To: <26584@nixpkgs.nixlore.dev>
+References: <26584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27045#issuecomment-313230493
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26584
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat I fixed both things I mentioned at https://github.com/obsidiansystems/nixpkgs/tree/meta-refactor-2. Also I rebased it onto the latest nixpkgs-unstable (which my `ericson2314-nixpkgs-base` will soon point to).
-
-I made it not reevaluate lib (by simply passing it in), which seems to be sharing enough to eliminate most of the performance gap. Either way, I don't think that should prevent merge. I trust it can be made as good or better than before with little effort.
+Merged into master as 8dee8d5f5c04b4b9fe39d1e6cdffcd0c881bf0fc.
