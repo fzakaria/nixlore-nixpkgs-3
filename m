@@ -1,27 +1,39 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.4.11 -> 0.4.12
-Date: Wed, 05 Jul 2017 18:16:02 +0000
-Message-ID: <27150.rc125719344@nixpkgs.nixlore.dev>
-In-Reply-To: <27150.rc125715005@nixpkgs.nixlore.dev>
-References: <27150@nixpkgs.nixlore.dev> <27150.rc125715005@nixpkgs.nixlore.dev>
+Subject: Re: Consider changing `nixpkgs-overlays` to a list of paths
+Date: Wed, 05 Jul 2017 18:19:24 +0000
+Message-ID: <27065.c313184810@nixpkgs.nixlore.dev>
+In-Reply-To: <27065@nixpkgs.nixlore.dev>
+References: <27065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150#discussion_r125719344
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27065#issuecomment-313184810
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -1,28 +1,30 @@
-> [...]
->  
->    patchPhase = ''
-> -    echo >commit_hash.txt ${commit}
-> +    echo >commit_hash.txt ${rev}
->      echo >prerelease.txt
->      substituteInPlace deps/jsoncpp.cmake \
-> -      --replace https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz ${jsoncpp}
-> +      --replace ${jsoncppURL} ${jsoncpp}
+I think NIX_PATH should remain as simple as possible. The `key=val` format is already overloading the traditional use of shell variables. If you want dynamic behavior, you can do just about anything with shell scripting, where manipulations of the environment are most apposite, anyway. For instance, you can inject overlays into existing channels using something like this, embedded in a user's bashrc:
 
-By the way, is there a "shellquote" function? Putting a variable reference in quotes when you know for sure that the value doesn't contain any special characters seems a bit paranoid, especially since theoretically it could still break if there was a quotation mark in the value?
+    declare -A overlays
+    overlays[overlay1]=https://github.com/knedlsepp/nixpkgs-overlays/archive/master.tar.gz
+    overlays[overlay2]=https://github.com/knedlsepp/nixpkgs-overlays/archive/master.tar.gz
+
+    injectOverlays() {
+      local base="$1"; shift
+      local -a overlay_names=("$@")
+      nix-build --no-out-link -E "{ pkgs ? import <$base> {} }: pkgs.writeText ''hooked-$base-default.nix'' ''{ overlays ? [], ... }@args: import \${pkgs.path} (args // { overlays = [ $(for k in "${overlay_names[@]}"; do echo "(import <$k>) "; done)] ++ overlays; })''"
+    }
+
+    ORIG_NIX_PATH=$NIX_PATH
+    HOOKED_NIX_PATH=$(for k in "${!overlays[@]}"; do echo -n $k=${overlays[$k]}: ; done)
+    HOOKED_NIX_PATH+=nixpkgs-untouched=$(injectOverlays nixpkgs):
+    HOOKED_NIX_PATH+=nixpkgs=$(injectOverlays nixpkgs overlay1 overlay2):
+    HOOKED_NIX_PATH+=nixpkgs2=$(injectOverlays nixpkgs overlay2):
+    HOOKED_NIX_PATH+=$ORIG_NIX_PATH
+
+    NIX_PATH=$HOOKED_NIX_PATH
+    nix-build '<nixpkgs-untouched>' --no-out-link -A pythonPackages.pytest-flask # not found because overlays are absent
+    nix-build '<nixpkgs>' --no-out-link -A pythonPackages.pytest-flask
+    nix-build '<nixpkgs2>' --no-out-link -A pythonPackages.pytest-flask
+
+(Change the `overlays` associative array, the compositions in HOOKED_NIX_PATHS, and the `pythonPackages` built at the end, to test)
