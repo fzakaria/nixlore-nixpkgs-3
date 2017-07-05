@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvgrub_image: add package
-Date: Wed, 05 Jul 2017 20:48:49 +0000
-Message-ID: <25724.merged.1499287729@nixpkgs.nixlore.dev>
-In-Reply-To: <25724@nixpkgs.nixlore.dev>
-References: <25724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] nylas-mail: 2.0.32
+Date: Wed, 05 Jul 2017 21:12:30 +0000
+Message-ID: <25600.rc125758921@nixpkgs.nixlore.dev>
+In-Reply-To: <25600.rc125752440@nixpkgs.nixlore.dev>
+References: <25600@nixpkgs.nixlore.dev> <25600.rc125752440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25600#discussion_r125758921
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38d3d1096c8deb2bd1bfc45c8f675b71d74fb21.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -15910,6 +15910,8 @@ with pkgs;
+>  
+>    thinkingRock = callPackage ../applications/misc/thinking-rock { };
+>  
+> +  nylas-mail = callPackage ../applications/networking/mailreaders/nylas-mail { };
+
+@7c6f434c Even though there's no other version? Wont that be confusing for users?
