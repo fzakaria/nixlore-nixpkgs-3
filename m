@@ -1,65 +1,35 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solc: 0.4.11 -> 0.4.12
-Date: Wed, 05 Jul 2017 14:36:38 +0000
-Message-ID: <27150.patch.5b9f4e160d3e@nixpkgs.nixlore.dev>
-In-Reply-To: <27150@nixpkgs.nixlore.dev>
-References: <27150@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seth: 0.5.1 -> 0.5.6
+Date: Wed, 05 Jul 2017 14:37:02 +0000
+Message-ID: <27151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150/commits/5b9f4e160d3e57713f22b9c7124f4ec5e1c0e4b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27151
 X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/solc/default.nix | 26 +++++++++++----------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-index 3ed5a2bef722..6ace7d96be8c 100644
---- a/pkgs/development/compilers/solc/default.nix
-+++ b/pkgs/development/compilers/solc/default.nix
-@@ -1,28 +1,30 @@
- { stdenv, fetchzip, fetchgit, boost, cmake }:
- 
--let jsoncpp = fetchzip {
--  url = https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz;
--  sha256 = "0jz93zv17ir7lbxb3dv8ph2n916rajs8i96immwx9vb45pqid3n0";
--}; in
--
--let commit = "68ef5810593e7c8092ed41d5f474dd43141624eb"; in
-+let
-+  version = "0.4.12";
-+  rev = "194ff033ae44944ac59aa7bd3da89ba94ec5893c";
-+  sha256 = "0gkg3nay0625qmhxxxax1d1c4dl554ri3pkwd12qfg6g1w6j04w7";
-+  jsoncppURL = https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz;
-+  jsoncpp = fetchzip {
-+    url = jsoncppURL;
-+    sha256 = "0jz93zv17ir7lbxb3dv8ph2n916rajs8i96immwx9vb45pqid3n0";
-+  };
-+in
- 
--stdenv.mkDerivation rec {
--  version = "0.4.11";
-+stdenv.mkDerivation {
-   name = "solc-${version}";
- 
-   # Cannot use `fetchFromGitHub' because of submodules
-   src = fetchgit {
-     url = "https://github.com/ethereum/solidity";
--    rev = commit;
--    sha256 = "13zycybf23yvf3hkf9zgw9gbc1y4ifzxaf7sll69bsn24fcyq961";
-+    inherit rev sha256;
-   };
- 
-   patchPhase = ''
--    echo >commit_hash.txt ${commit}
-+    echo >commit_hash.txt '${rev}'
-     echo >prerelease.txt
-     substituteInPlace deps/jsoncpp.cmake \
--      --replace https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz ${jsoncpp}
-+      --replace '${jsoncppURL}' ${jsoncpp}
-     substituteInPlace cmake/EthCompilerSettings.cmake \
-       --replace 'add_compile_options(-Werror)' ""
-   '';
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27151
+base-commit: 8210d86041ec189a5d0a1eb5f69e85fee742ab02
