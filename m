@@ -1,33 +1,20 @@
-From: "Florian Jacob" <projects+git@florianjacob.de>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] resolved: use resolved's static resolv.conf because it is upstream's recommended mode of operation: https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
-Date: Wed, 05 Jul 2017 11:57:15 +0000
-Message-ID: <27144.patch.d8d2c25ea442@nixpkgs.nixlore.dev>
-In-Reply-To: <27144@nixpkgs.nixlore.dev>
-References: <27144@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] git-fame: init at 2.5.2
+Date: Wed, 05 Jul 2017 12:05:29 +0000
+Message-ID: <27145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27144/commits/d8d2c25ea44298a1e9804977533b1321ae2b76e6
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27145
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/config/networking.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+If some ruby boffin could help with this that would be super. At the moment the
+git-fame binary doesn't end up in `/bin`. calling
+`/nix/store/jxq90d7jlfj1d457lkasmi03g9l0vykh-ruby2.3.3-git_fame-2017-01-14/lib/ruby/gems/2.3.0/bundler/gems/git-fame-rb-64748dfb18b0/bin/git-fame`
+works however.
 
-diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-index d503f5a8b20e..cc967947dffb 100644
---- a/nixos/modules/config/networking.nix
-+++ b/nixos/modules/config/networking.nix
-@@ -223,7 +223,9 @@ in
-             '';
- 
-       } // optionalAttrs config.services.resolved.enable {
--        "resolv.conf".source = "/run/systemd/resolve/resolv.conf";
-+        # symlink the static version of resolv.conf as recommended by upstream:
-+        # https://www.freedesktop.org/software/systemd/man/systemd-resolved.html#/etc/resolv.conf
-+        "resolv.conf".source = "${pkgs.systemd}/lib/systemd/resolv.conf";
-       } // optionalAttrs (config.services.resolved.enable && dnsmasqResolve) {
-         "dnsmasq-resolv.conf".source = "/run/systemd/resolve/resolv.conf";
-       };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27145
+base-commit: f46f98ad31e60d512732fb56c3230ab916a9f64b
