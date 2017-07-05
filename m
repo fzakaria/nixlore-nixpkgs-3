@@ -1,37 +1,45 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: =?utf-8?q?Bastian_K=C3=B6cher?= <git@kchr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Kwallet: Fixes bug that dbus could not find the kwallet service
-Date: Wed, 05 Jul 2017 18:48:11 +0000
-Message-ID: <27157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Kwallet: Fixes bug that dbus could not find the kwallet service
+Date: Wed, 05 Jul 2017 18:48:12 +0000
+Message-ID: <27157.patch.a63732f9b22f@nixpkgs.nixlore.dev>
+In-Reply-To: <27157@nixpkgs.nixlore.dev>
+References: <27157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27157/commits/a63732f9b22f4687c647b2837afd0742640efb8b
 X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-By using this patch, dbus is able to find the kwallet5d executable. I also submitted the patch upstream(https://phabricator.kde.org/D6519).
-
-Fixes: #27038
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../libraries/kde-frameworks/kwallet-dbus.patch          | 9 +++++++++
+ pkgs/development/libraries/kde-frameworks/kwallet.nix    | 1 +
+ 2 files changed, 10 insertions(+)
+ create mode 100644 pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27157
-base-commit: 2521af87ad0ce3fbf4a22891a68a507a1c197844
+diff --git a/pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch b/pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch
+new file mode 100644
+index 000000000000..00f3d8baedf9
+--- /dev/null
++++ b/pkgs/development/libraries/kde-frameworks/kwallet-dbus.patch
+@@ -0,0 +1,9 @@
++diff --git a/src/runtime/kwalletd/org.kde.kwalletd5.service.in b/src/runtime/kwalletd/org.kde.kwalletd5.service.in
++index 76eb90e..7a78e83 100644
++--- a/src/runtime/kwalletd/org.kde.kwalletd5.service.in
+++++ b/src/runtime/kwalletd/org.kde.kwalletd5.service.in
++@@ -1,3 +1,3 @@
++ [D-BUS Service]
++ Name=org.kde.kwalletd5
++-Exec=@CMAKE_INSTALL_PREFIX@/bin/kwalletd5
+++Exec=@CMAKE_INSTALL_BINDIR@/kwalletd5
+diff --git a/pkgs/development/libraries/kde-frameworks/kwallet.nix b/pkgs/development/libraries/kde-frameworks/kwallet.nix
+index fca0dedd083e..ece915071ad0 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwallet.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwallet.nix
+@@ -15,4 +15,5 @@ mkDerivation {
+     knotifications kservice kwidgetsaddons kwindowsystem libgcrypt qgpgme
+   ];
+   propagatedBuildInputs = [ qtbase ];
++  patches = [ ./kwallet-dbus.patch ];
+ }
