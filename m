@@ -1,8 +1,8 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/0]_=E2=80=8B?=
-Date: Wed, 05 Jul 2017 05:19:06 +0000
-Message-ID: <26755.reopened.1499231946@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2017 05:19:25 +0000
+Message-ID: <26755.closed.1499231965@nixpkgs.nixlore.dev>
 In-Reply-To: <26755@nixpkgs.nixlore.dev>
 References: <26755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
