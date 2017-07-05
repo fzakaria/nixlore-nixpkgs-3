@@ -1,20 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: Add site.tmac to fix man page coloring
-Date: Wed, 05 Jul 2017 07:35:33 +0000
-Message-ID: <27061.rc125572806@nixpkgs.nixlore.dev>
-In-Reply-To: <27061.rc125191525@nixpkgs.nixlore.dev>
-References: <27061@nixpkgs.nixlore.dev> <27061.rc125191525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [wip] docker: 17.03.2-ce -> 17.06.0-ce
+Date: Wed, 05 Jul 2017 07:56:55 +0000
+Message-ID: <27137.c313030281@nixpkgs.nixlore.dev>
+In-Reply-To: <27137@nixpkgs.nixlore.dev>
+References: <27137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27061#discussion_r125572806
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27137#issuecomment-313030281
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-> @@ -59,6 +59,9 @@ stdenv.mkDerivation rec {
->    postInstall = ''
->      rm $doc/share/doc/groff/examples/hdtbl/*color*ps
-
-Done in 1db1ba904.
+/cc @offlinehacker @NeQuissimus 👼
