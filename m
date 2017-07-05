@@ -1,13 +1,13 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "michalpalka" <michalpalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pvgrub_image: add package
-Date: Wed, 05 Jul 2017 11:50:29 +0000
-Message-ID: <25724.rc125621795@nixpkgs.nixlore.dev>
-In-Reply-To: <25724.patch.55208cc2e18b@nixpkgs.nixlore.dev>
-References: <25724@nixpkgs.nixlore.dev> <25724.patch.55208cc2e18b@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2017 12:22:17 +0000
+Message-ID: <25724.rc125627525@nixpkgs.nixlore.dev>
+In-Reply-To: <25724.rc125621795@nixpkgs.nixlore.dev>
+References: <25724@nixpkgs.nixlore.dev> <25724.rc125621795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724#discussion_r125621795
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724#discussion_r125627525
+X-GitHub-Login: michalpalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    tar -cf memdisk.tar grub.cfg
 > +    # We include all modules except all_video.mod as otherwise grub will fail printing "no symbol table"
 
-https://wiki.xenproject.org/wiki/Xen_EFI lists all_video.mod in one particular configuration, so your statement doesn't seem precise enough.
+The comment is based on my observation that pvgrub fails when we include that module. The website that you linked to concerns booting Xen itself using EFI, which requires compiling grub as an EFI loader. The `all_video.mod` module is probably working in that setup, which does not contradict what I wrote. Please let me know if I should include any clarification in the comment.
