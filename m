@@ -1,39 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtcreator broken on nixos-unstable
-Date: Wed, 05 Jul 2017 14:27:18 +0000
-Message-ID: <27148@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: 1.4.7 -> 1.6.6
+Date: Wed, 05 Jul 2017 14:35:40 +0000
+Message-ID: <27149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27148
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27149
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-```
-/nix/store/x9v0yxy5iybp2m2ccqwqkvxgjy7zrw8f-binutils-2.28/bin/ld: cannot find -lQt5Widgets
-/nix/store/x9v0yxy5iybp2m2ccqwqkvxgjy7zrw8f-binutils-2.28/bin/ld: cannot find -lQt5Gui
-/nix/store/x9v0yxy5iybp2m2ccqwqkvxgjy7zrw8f-binutils-2.28/bin/ld: cannot find -lQt5Core
-````
-when compiling new or existing project in QtCreator. No such issue on nixos-17.03 branch.
-Is it only for me?
+###### Motivation for this change
 
-### Steps to reproduce
-(careful) rm -r ~/.config/QtProject*
-```
-nix-shell -p qtcreator qt5.full gnumake gcc --command qtcreator
-````
-try to compile new or existing project
+Need to use the same C compiler as Go.
 
-## Technical details
+###### Things done
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-
-17.09.git.01c3847 (Hummingbird)
-* Nix version: (run `nix-env --version`)
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27148
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27149
+base-commit: 8210d86041ec189a5d0a1eb5f69e85fee742ab02
