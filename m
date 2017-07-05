@@ -1,19 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mosquitto service default config is insecure
-Date: Wed, 05 Jul 2017 08:09:35 +0000
-Message-ID: <27130.c313032974@nixpkgs.nixlore.dev>
-In-Reply-To: <27130@nixpkgs.nixlore.dev>
-References: <27130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosquitto: Explicitly configure password file
+Date: Wed, 05 Jul 2017 08:09:55 +0000
+Message-ID: <27131.c313033050@nixpkgs.nixlore.dev>
+In-Reply-To: <27131@nixpkgs.nixlore.dev>
+References: <27131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27130#issuecomment-313032974
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27131#issuecomment-313033050
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this fix is within the spirit of the Mosquitto project. The Mosquitto project makes it easy to get started with the service, but you are now throwing that away too. 
-
-The way I would like to see it work is to have a boolean option "insecure" where true means the behavior as it was before the PR. 
-
-Additionally, when the password file is not set, a helpful hint is given pointing at the insecure option with a big warning about the security implications as well as the option for setting the password file to a real secure configuration.
+Nixos services are not covered by travis ci at all. Please use `git-rebase` instead of `git-merge` in future to resolve merge conflicts, as the result is easier to review. Is there a use case, where people want to avoid having the password or password hash stored in nix store? If yes, how can it be achieved with your solution? Now as the password is mandatory and no longer opt-out this would also require a changelog note as it is a breaking change. An alternative would be to only set `password_file` if a password is configured.
