@@ -1,13 +1,13 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rambox: 0.5.9 -> 0.5.10
-Date: Wed, 05 Jul 2017 01:39:14 +0000
-Message-ID: <27132.rc125542175@nixpkgs.nixlore.dev>
-In-Reply-To: <27132.patch.a4c6e02b6323@nixpkgs.nixlore.dev>
-References: <27132@nixpkgs.nixlore.dev> <27132.patch.a4c6e02b6323@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2017 01:43:22 +0000
+Message-ID: <27132.rc125542431@nixpkgs.nixlore.dev>
+In-Reply-To: <27132.rc125542175@nixpkgs.nixlore.dev>
+References: <27132@nixpkgs.nixlore.dev> <27132.rc125542175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27132#discussion_r125542175
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27132#discussion_r125542431
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  runtimeDeps = [
 
-This should probably be its own commit
+@NeQuissimus Done, thanks!
