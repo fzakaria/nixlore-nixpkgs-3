@@ -1,38 +1,72 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "Philipp Hausmann" <ph_git@314.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] PostGIS/GDAL/hdf4: Make unfree szip dependency optional.
-Date: Wed, 05 Jul 2017 14:42:01 +0000
-Message-ID: <27152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hdf4: Make szip dependency optional.
+Date: Wed, 05 Jul 2017 14:42:02 +0000
+Message-ID: <27152.patch.a1ec03a22333@nixpkgs.nixlore.dev>
+In-Reply-To: <27152@nixpkgs.nixlore.dev>
+References: <27152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27152/commits/a1ec03a22333019ea20ff84a54980419816f0732
 X-GitHub-Login: phile314-fh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Make unfree dependency of hdf4 optional. Without this change, PostGIS depends on unfree software unconditionally.
-
-https://github.com/NixOS/nixpkgs/issues/27146
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (Postgres service starts fine)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/hdf4/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix  | 4 +++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27152
-base-commit: 8210d86041ec189a5d0a1eb5f69e85fee742ab02
+diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+index a227030f0bc4..bc8ea769e8be 100644
+--- a/pkgs/tools/misc/hdf4/default.nix
++++ b/pkgs/tools/misc/hdf4/default.nix
+@@ -2,8 +2,8 @@
+ , fetchurl
+ , cmake
+ , libjpeg
+-, szip
+ , zlib
++, szip ? null
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     zlib
+   ];
+ 
+-  preConfigure = "export SZIP_INSTALL=${szip}";
++  preConfigure = stdenv.lib.optionalString (szip != null) "export SZIP_INSTALL=${szip}";
+ 
+   cmakeFlags = [
+     "-DBUILD_SHARED_LIBS=ON"
+@@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
+     "-DHDF4_BUILD_WITH_INSTALL_NAME=OFF"
+     "-DHDF4_ENABLE_JPEG_LIB_SUPPORT=ON"
+     "-DHDF4_ENABLE_NETCDF=OFF"
+-    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
+-    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+     "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
+     "-DHDF4_BUILD_FORTRAN=OFF"
+     "-DJPEG_DIR=${libjpeg}"
++  ] ++ stdenv.lib.optionals (szip != null) [
++    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
++    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+   ];
+ 
+   doCheck = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56bd308b6bd7..ee9cd76605fd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2363,7 +2363,9 @@ with pkgs;
+ 
+   hddtemp = callPackage ../tools/misc/hddtemp { };
+ 
+-  hdf4 = callPackage ../tools/misc/hdf4 { };
++  hdf4 = callPackage ../tools/misc/hdf4 {
++    szip = null;
++  };
+ 
+   hdf5 = callPackage ../tools/misc/hdf5 {
+     gfortran = null;
