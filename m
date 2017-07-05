@@ -1,69 +1,35 @@
-From: "gnidorah" <gnidorah@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rambox: 0.5.9 -> 0.5.10
-Date: Wed, 05 Jul 2017 01:36:35 +0000
-Message-ID: <27132.patch.c8eb4d102f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <27132@nixpkgs.nixlore.dev>
-References: <27132@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ammonite: 0.9.9 -> 1.0.0
+Date: Wed, 05 Jul 2017 01:36:40 +0000
+Message-ID: <27133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27132/commits/c8eb4d102f1e7950fe95a8bdc15339e4171e707c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27133
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/rambox/default.nix     | 28 +++++++++----------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+###### Motivation for this change
+Update, add test
 
-diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-index 8f650e889f64..7cb89f019e0e 100644
---- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
-@@ -6,7 +6,18 @@ let
-   bits = if stdenv.system == "x86_64-linux" then "x64"
-          else "ia32";
- 
--  version = "0.5.9";
-+  version = "0.5.10";
-+
-+  runtimeDeps = [
-+    udev libnotify
-+  ];
-+  deps = (with xorg; [
-+    libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
-+    libXrender libX11 libXtst libXScrnSaver libxcb
-+  ]) ++ [
-+    gtk2 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
-+    gnome2.GConf nss nspr alsaLib cups expat stdenv.cc.cc
-+  ] ++ runtimeDeps;
- 
-   myIcon = fetchurl {
-     url = "https://raw.githubusercontent.com/saenzramiro/rambox/9e4444e6297dd35743b79fe23f8d451a104028d5/resources/Icon.png";
-@@ -25,24 +36,13 @@ in stdenv.mkDerivation rec {
-   src = fetchurl {
-     url = "https://github.com/saenzramiro/rambox/releases/download/${version}/Rambox-${version}-${bits}.tar.gz";
-     sha256 = if bits == "x64" then
--      "0wx1cj3h1h28lhvl8ysmvr2wxq39lklk37361i598vph2pvnibi0" else
--      "1dqjd5rmml63h3y43n1r68il3pn8zwy0wwr0866cnpizsbis96fy";
-+      "1i5jbhsfdbhr0rsb5w2pfpwjiagz47ppxk65qny3ay3lr4lbccn3" else
-+      "1p1m6vsa9xvl3pjf3pygvllyk7j4q9vnlzmrizb8f5q30fpls25x";
-   };
- 
-   # don't remove runtime deps
-   dontPatchELF = true;
- 
--  deps = (with xorg; [
--    libXi libXcursor libXdamage libXrandr libXcomposite libXext libXfixes
--    libXrender libX11 libXtst libXScrnSaver libxcb
--  ]) ++ [
--    gtk2 atk glib pango gdk_pixbuf cairo freetype fontconfig dbus
--    gnome2.GConf nss nspr alsaLib cups expat stdenv.cc.cc
--  # runtime deps
--  ] ++ [
--    udev libnotify
--  ];
--
-   installPhase = ''
-     patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" rambox
-     patchelf --set-rpath "$out/opt/rambox:${stdenv.lib.makeLibraryPath deps}" rambox
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27133
+base-commit: c22bf27fa031a5c3b709a9121e2d19973e8cd436
