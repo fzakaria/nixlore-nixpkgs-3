@@ -1,234 +1,142 @@
 From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] NixOS snapper integration
-Date: Wed, 05 Jul 2017 14:56:56 +0000
-Message-ID: <27154.patch.305afd7ffcd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] NixOS Snapper extentions
+Date: Wed, 05 Jul 2017 14:56:57 +0000
+Message-ID: <27154.patch.7a318c47fccb@nixpkgs.nixlore.dev>
 In-Reply-To: <27154@nixpkgs.nixlore.dev>
 References: <27154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27154/commits/305afd7ffcd166d4018fd9742e1f1c522eee2f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27154/commits/7a318c47fccb4008b42ceb703266005c2c80ff8f
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Integrated snapper into NixOS
+* added option to set global displays difference filter
+* instead of mountPoints all paths are allowed
+* added hint to user, that she/he is responsible for creating the
+  subvolumes of given path and its child .snapshots
 ---
- nixos/modules/module-list.nix           |   1 +
- nixos/modules/services/misc/snapper.nix | 132 ++++++++++++++++++++++++
- nixos/release.nix                       |   1 +
- nixos/tests/snapper.nix                 |  42 ++++++++
- 4 files changed, 176 insertions(+)
- create mode 100644 nixos/modules/services/misc/snapper.nix
- create mode 100644 nixos/tests/snapper.nix
+ nixos/modules/services/misc/snapper.nix | 58 ++++++++++++++++---------
+ nixos/tests/snapper.nix                 |  3 +-
+ 2 files changed, 39 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 1f6b7caba81f..b7af5bee5794 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -324,6 +324,7 @@
-   ./services/misc/ripple-data-api.nix
-   ./services/misc/rogue.nix
-   ./services/misc/siproxd.nix
-+  ./services/misc/snapper.nix
-   ./services/misc/sonarr.nix
-   ./services/misc/spice-vdagentd.nix
-   ./services/misc/ssm-agent.nix
 diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-new file mode 100644
-index 000000000000..b9603ed7fd78
---- /dev/null
+index b9603ed7fd78..922b3b46b54d 100644
+--- a/nixos/modules/services/misc/snapper.nix
 +++ b/nixos/modules/services/misc/snapper.nix
-@@ -0,0 +1,132 @@
-+{ config, pkgs, lib, ... }:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.snapper;
-+in
-+
-+{
-+  options.services.snapper = {
-+
-+    snapshotInterval = mkOption {
-+      type = types.str;
-+      default = "hourly";
+@@ -33,11 +33,19 @@ in
+       '';
+     };
+ 
++    filters = mkOption {
++      type = types.nullOr types.lines;
++      default = null;
 +      description = ''
-+        Snapshot interval.
-+
-+        The format is described in
-+        <citerefentry><refentrytitle>systemd.time</refentrytitle>
-+        <manvolnum>7</manvolnum></citerefentry>.
++        Global display difference filter. See man:snapper(8) for more details.
 +      '';
 +    };
 +
-+    cleanupInterval = mkOption {
-+      type = types.str;
-+      default = "1d";
-+      description = ''
-+        Cleanup interval.
-+
-+        The format is described in
-+        <citerefentry><refentrytitle>systemd.time</refentrytitle>
-+        <manvolnum>7</manvolnum></citerefentry>.
-+      '';
-+    };
-+
-+    configs = mkOption {
-+      default = { };
-+      example = literalExample {
-+        "home" = {
-+          mountPoint = "/home";
-+          extraConfig = ''
-+            ALLOW_USERS="alice"
-+          '';
-+        };
-+      };
-+
-+      type = types.attrsOf (types.submodule {
-+        options = {
-+          mountPoint = mkOption {
-+            type = types.string;
-+          };
-+
-+          extraConfig = mkOption {
-+            type = types.lines;
-+            default = "";
+     configs = mkOption {
+       default = { };
+       example = literalExample {
+         "home" = {
+-          mountPoint = "/home";
++          snapshot = "/home";
+           extraConfig = ''
+             ALLOW_USERS="alice"
+           '';
+@@ -46,17 +54,30 @@ in
+ 
+       type = types.attrsOf (types.submodule {
+         options = {
+-          mountPoint = mkOption {
+-            type = types.string;
++          subvolume = mkOption {
++            type = types.path;
 +            description = ''
-+              see man:snapper(8)
-+
-+              Note: FSTYPE and SUBVOLUME are already set
++              Path of the subvolume or mount point.
++              This path is a subvolume and has to contain a subvolumed named
++              .snapshots.
++              See also man:snapper(8) section PERMISSIONS.
 +            '';
 +          };
-+        };
++
++          fstype = mkOption {
++            type = types.enum [ "btrfs" ];
++            default = "btrfs";
++            description = ''
++              Filesystem type. Only btrfs is stable and tested.
++            '';
+           };
+ 
+           extraConfig = mkOption {
+             type = types.lines;
+             default = "";
+             description = ''
+-              see man:snapper(8)
+-
+-              Note: FSTYPE and SUBVOLUME are already set
++              Additional configuration next to SUBVOLUME and FSTYPE.
++              See man:snapper-configs(5).
+             '';
+           };
+         };
+@@ -72,33 +93,28 @@ in
+ 
+       systemPackages = [ pkgs.snapper ];
+ 
+-      # Note: snapper/config-templates/default is not needed
++      # Note: snapper/config-templates/default is only needed for create-config
++      #       which is not the NixOS way to configure.
+       etc = {
+ 
+         "sysconfig/snapper".text = ''
+           SNAPPER_CONFIGS="${lib.concatStringsSep " " (builtins.attrNames cfg.configs)}"
+         '';
+ 
+-      } // mapAttrs' (name: subvolume: nameValuePair "snapper/configs/${name}" (
+-      {
++      }
++      // (mapAttrs' (name: subvolume: nameValuePair "snapper/configs/${name}" ({
+         text = ''
+           ${subvolume.extraConfig}
+-
+-          # mandatory for rollback!
+-          FSTYPE="${(builtins.getAttr subvolume.mountPoint config.fileSystems).fsType}"
+-
+-          SUBVOLUME="${subvolume.mountPoint}"
++          FSTYPE="${subvolume.fstype}"
++          SUBVOLUME="${subvolume.subvolume}"
+         '';
+-      })) cfg.configs;
++      })) cfg.configs)
++      // (lib.optionalAttrs (cfg.filters != null) {
++        "snapper/filters/default.txt".text = cfg.filters;
 +      });
-+    };
-+  };
-+
-+  config = mkIf (cfg.configs != {}) (let
-+    documentation = [ "man:snapper(8)" "man:snapper-configs(5)" ];
-+  in {
-+
-+    environment = {
-+
-+      systemPackages = [ pkgs.snapper ];
-+
-+      # Note: snapper/config-templates/default is not needed
-+      etc = {
-+
-+        "sysconfig/snapper".text = ''
-+          SNAPPER_CONFIGS="${lib.concatStringsSep " " (builtins.attrNames cfg.configs)}"
-+        '';
-+
-+      } // mapAttrs' (name: subvolume: nameValuePair "snapper/configs/${name}" (
-+      {
-+        text = ''
-+          ${subvolume.extraConfig}
-+
-+          # mandatory for rollback!
-+          FSTYPE="${(builtins.getAttr subvolume.mountPoint config.fileSystems).fsType}"
-+
-+          SUBVOLUME="${subvolume.mountPoint}"
-+        '';
-+      })) cfg.configs;
-+
-+    };
-+
-+    # TODO: automatically create subvolume .snapshots for each config
-+    #
-+    # Only possible if filesystem is mounted
-+    #   system.activationScripts is executed during boot before mounting
-+    #   systemd.mounts.<mountPoint> could be a way to go
-+
-+    services.dbus.packages = [ pkgs.snapper ];
-+
-+    systemd.services.snapper-timeline = {
-+      description = "Timeline of Snapper Snapshots";
-+      inherit documentation;
-+      serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --timeline";
-+    };
-+
-+    systemd.timers.snapper-timeline = {
-+      description = "Timeline of Snapper Snapshots";
-+      inherit documentation;
-+      wantedBy = [ "basic.target" ];
-+      timerConfig.OnCalender = cfg.snapshotInterval;
-+    };
-+
-+    systemd.services.snapper-cleanup = {
-+      description = "Cleanup of Snapper Snapshots";
-+      inherit documentation;
-+      serviceConfig.ExecStart = "${pkgs.snapper}/lib/snapper/systemd-helper --cleanup";
-+    };
-+
-+    systemd.timers.snapper-cleanup = {
-+      description = "Cleanup of Snapper Snapshots";
-+      inherit documentation;
-+      wantedBy = [ "basic.target" ];
-+      timerConfig.OnBootSec = "10m";
-+      timerConfig.OnUnitActiveSec = cfg.cleanupInterval;
-+    };
-+  });
-+}
-+
-diff --git a/nixos/release.nix b/nixos/release.nix
-index 467e3bb8cd61..0dbdadf97816 100644
---- a/nixos/release.nix
-+++ b/nixos/release.nix
-@@ -303,6 +303,7 @@ in rec {
-   tests.simple = callTest tests/simple.nix {};
-   tests.slim = callTest tests/slim.nix {};
-   tests.smokeping = callTest tests/smokeping.nix {};
-+  tests.snapper = callTest tests/snapper.nix {};
-   tests.taskserver = callTest tests/taskserver.nix {};
-   tests.tomcat = callTest tests/tomcat.nix {};
-   tests.udisks2 = callTest tests/udisks2.nix {};
+ 
+     };
+ 
+-    # TODO: automatically create subvolume .snapshots for each config
+-    #
+-    # Only possible if filesystem is mounted
+-    #   system.activationScripts is executed during boot before mounting
+-    #   systemd.mounts.<mountPoint> could be a way to go
+-
+     services.dbus.packages = [ pkgs.snapper ];
+ 
+     systemd.services.snapper-timeline = {
 diff --git a/nixos/tests/snapper.nix b/nixos/tests/snapper.nix
-new file mode 100644
-index 000000000000..163eb1d1bc33
---- /dev/null
+index 163eb1d1bc33..74ec22fd3499 100644
+--- a/nixos/tests/snapper.nix
 +++ b/nixos/tests/snapper.nix
-@@ -0,0 +1,42 @@
-+import ./make-test.nix ({ ... }:
-+{
-+  name = "snapper";
-+
-+  machine = { pkgs, lib, ... }: {
-+    boot.initrd.postDeviceCommands = ''
-+      ${pkgs.btrfs-progs}/bin/mkfs.btrfs -f -L aux /dev/vdb
-+    '';
-+
-+    virtualisation.emptyDiskImages = [ 4096 ];
-+
-+    fileSystems = lib.mkVMOverride {
-+      "/home" = {
-+        device = "/dev/disk/by-label/aux";
-+        fsType = "btrfs";
-+      };
-+    };
-+    services.snapper.configs.home.mountPoint = "/home";
-+  };
-+
-+  testScript = ''
-+    $machine->succeed("btrfs subvolume create /home/.snapshots");
-+
-+    $machine->succeed("snapper -c home list");
-+
-+    $machine->succeed("snapper -c home create --description empty");
-+
-+    $machine->succeed("echo test > /home/file");
-+    $machine->succeed("snapper -c home create --description file");
-+
-+    $machine->succeed("snapper -c home status 1..2");
-+
-+    $machine->succeed("snapper -c home undochange 1..2");
-+    $machine->fail("ls /home/file");
-+
-+    $machine->succeed("snapper -c home delete 2");
-+
-+    $machine->succeed("systemctl --wait start snapper-timeline.service");
-+
-+    $machine->succeed("systemctl --wait start snapper-cleanup.service");
-+  '';
-+})
+@@ -15,7 +15,8 @@ import ./make-test.nix ({ ... }:
+         fsType = "btrfs";
+       };
+     };
+-    services.snapper.configs.home.mountPoint = "/home";
++    services.snapper.configs.home.subvolume = "/home";
++    services.snapper.filters = "/nix";
+   };
+ 
+   testScript = ''
