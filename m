@@ -1,31 +1,36 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] NixOS Snapper: updated example of configs
-Date: Wed, 05 Jul 2017 14:57:01 +0000
-Message-ID: <27154.patch.2648be7f5941@nixpkgs.nixlore.dev>
-In-Reply-To: <27154@nixpkgs.nixlore.dev>
-References: <27154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner_1_11: 1.11.4 -> 1.11.5
+Date: Wed, 05 Jul 2017 15:32:13 +0000
+Message-ID: <27155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27154/commits/2648be7f594169bc14dceb7bd4ac5dbcd666456b
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27155
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/snapper.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/services/misc/snapper.nix b/nixos/modules/services/misc/snapper.nix
-index 5cc6cf4f16ee..62b344d11b06 100644
---- a/nixos/modules/services/misc/snapper.nix
-+++ b/nixos/modules/services/misc/snapper.nix
-@@ -45,7 +45,7 @@ in
-       default = { };
-       example = literalExample {
-         "home" = {
--          snapshot = "/home";
-+          subvolume = "/home";
-           extraConfig = ''
-             ALLOW_USERS="alice"
-           '';
+Update to latest patch version.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27155
+base-commit: 49250054d2a9ec473feeb5eb3a222dbb870c9412
