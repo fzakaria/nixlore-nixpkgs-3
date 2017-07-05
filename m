@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Meta refactor
-Date: Wed, 05 Jul 2017 19:20:08 +0000
-Message-ID: <22277.rc125734086@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2017 19:28:46 +0000
+Message-ID: <22277.rc125735867@nixpkgs.nixlore.dev>
 In-Reply-To: <22277.rc123839903@nixpkgs.nixlore.dev>
 References: <22277@nixpkgs.nixlore.dev> <22277.rc123839903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#discussion_r125734086
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#discussion_r125735867
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      else { valid = true; };
 > +  # ^ checkMetaValidity
 
-You have the precedence wrong, perhaps? Read it as `(meta.platforms or null) != null`. It's a shorter way of doing `meta ? platforms && meta.platforms != null`
+Yes, the `or` operator binds even closer than function application.  https://github.com/NixOS/nix/issues/629
