@@ -1,17 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: texlive broken because mirrors are down
-Date: Tue, 04 Jul 2017 21:26:58 +0000
-Message-ID: <24683.c312957437@nixpkgs.nixlore.dev>
+Date: Wed, 05 Jul 2017 06:53:04 +0000
+Message-ID: <24683.c313017310@nixpkgs.nixlore.dev>
 In-Reply-To: <24683@nixpkgs.nixlore.dev>
 References: <24683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24683#issuecomment-312957437
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24683#issuecomment-313017310
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think you can easily override this currently. The simple way would be to edit nixpkgs... I think we could use fetchurl with mirrors to provide backup using my mirror. If somebody could implement a PR that'd be nice.
+Oh, I haven't realized &ndash; these don't work like regular tarballs and that might be why `tarballs.nixos.org` doesn't work ATM.  (I don't remember if we did try to mirror all texlive in there or not.)
 
-@volth As far as I understand, hashes depends on the store path, so that feature would not work for many sudo-less installations. I'm not saying that it isn't worth having working though.
+The problem is that the output of the fetch isn't the tarball itself, but it's an unpacked tree with additional fixes, therefore the hash of the tarball and hash of the output differ. (This is to avoid having the data in nix store multiple times, as full texlive takes gigabytes.)  It's possible the upload script used the tarball hash instead of the output hash...
