@@ -1,31 +1,37 @@
-From: "nonsequitur" <cornelius.mika@gmail.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Release notes: Fix syntax in code sample
-Date: Wed, 05 Jul 2017 11:15:35 +0000
-Message-ID: <27141.patch.47054fa06f98@nixpkgs.nixlore.dev>
-In-Reply-To: <27141@nixpkgs.nixlore.dev>
-References: <27141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkd: Allow new MulticastDNS setting
+Date: Wed, 05 Jul 2017 11:52:29 +0000
+Message-ID: <27142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27141/commits/47054fa06f98232b01c54d8960a7d8c71f73cdf6
-X-GitHub-Login: nonsequitur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27142
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-1703.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+which gained an implementation in systemd v233
 
-diff --git a/nixos/doc/manual/release-notes/rl-1703.xml b/nixos/doc/manual/release-notes/rl-1703.xml
-index 28c573e6d231..6147b9830137 100644
---- a/nixos/doc/manual/release-notes/rl-1703.xml
-+++ b/nixos/doc/manual/release-notes/rl-1703.xml
-@@ -315,7 +315,7 @@ following incompatible changes:</para>
-   let
-     pkgs = import &lt;nixpkgs&gt; {};
-   in
--    import pkgs.path { overlays = [(self: super: ...)] }
-+    import pkgs.path { overlays = [(self: super: ...)]; }
- </programlisting>
- 
-     </para>
+###### Motivation for this change
+This allows to replace avahi-daemon with systemd-resolved for MulticastDNS name resolution.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27142
+base-commit: 730a394e755102fadfb7b378ad7297c695944601
