@@ -1,20 +1,15 @@
-From: "aneeshusa" <aneeshusa@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff: Add site.tmac to fix man page coloring
-Date: Wed, 05 Jul 2017 00:31:44 +0000
-Message-ID: <27061.rc125538693@nixpkgs.nixlore.dev>
-In-Reply-To: <27061.rc125191525@nixpkgs.nixlore.dev>
-References: <27061@nixpkgs.nixlore.dev> <27061.rc125191525@nixpkgs.nixlore.dev>
+Subject: Re: Copperhead 4.12 does not build
+Date: Wed, 05 Jul 2017 00:57:41 +0000
+Message-ID: <27127.c312972588@nixpkgs.nixlore.dev>
+In-Reply-To: <27127@nixpkgs.nixlore.dev>
+References: <27127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27061#discussion_r125538693
-X-GitHub-Login: aneeshusa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27127#issuecomment-312972588
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
-> @@ -59,6 +59,9 @@ stdenv.mkDerivation rec {
->    postInstall = ''
->      rm $doc/share/doc/groff/examples/hdtbl/*color*ps
-
-This is unrelated to the change, so I'm going to leave it untouched in this PR.
+I have reverted the 4.12.a update in cd1f998289 and will hold off on 4.12 builds until I can confirm they work properly. As per discussion on the linked comment, `4.12.a` is a pre-release.
