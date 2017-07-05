@@ -1,27 +1,40 @@
-From: "nand0p" <nand0p@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.7 -> 0.9.9.post2
-Date: Wed, 05 Jul 2017 21:12:45 +0000
-Message-ID: <27094.rc125758967@nixpkgs.nixlore.dev>
-In-Reply-To: <27094.rc125395918@nixpkgs.nixlore.dev>
-References: <27094@nixpkgs.nixlore.dev> <27094.rc125395918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
+Date: Wed, 05 Jul 2017 22:06:08 +0000
+Message-ID: <27159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#discussion_r125758967
-X-GitHub-Login: nand0p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-> @@ -225,11 +225,7 @@ in {
-> [...]
->          Group = cfg.group;
->          WorkingDirectory = cfg.home;
-> -        Environment = "PYTHONPATH=${cfg.package}/lib/python2.7/site-packages:${pkgs.buildbot-plugins.www}/lib/python2.7/site-packages:${pkgs.buildbot-plugins.waterfall-view}/lib/python2.7/site-packages:${pkgs.buildbot-plugins.console-view}/lib/python2.7/site-packages:${pkgs.python27Packages.future}/lib/python2.7/site-packages:${pkgs.python27Packages.dateutil}/lib/python2.7/site-packages:${pkgs.python27Packages.six}/lib/python2.7/site-packages:${pkgs.python27Packages.sqlalchemy}/lib/python2.7/site-packages:${pkgs.python27Packages.jinja2}/lib/python2.7/site-packages:${pkgs.python27Packages.markupsafe}/lib/python2.7/site-packages:${pkgs.python27Packages.sqlalchemy_migrate}/lib/python2.7/site-packages:${pkgs.python27Packages.tempita}/lib/python2.7/site-packages:${pkgs.python27Packages.decorator}/lib/python2.7/site-packages:${pkgs.python27Packages.sqlparse}/lib/python2.7/site-packages:${pkgs.python27Packages.txaio}/lib/python2.7/site-packages:${pkgs.python27Packages.autobahn}/lib/python2.7/site-packages:${pkgs.python27Packages.pyjwt}/lib/python2.7/site-packages:${pkgs.python27Packages.distro}/lib/python2.7/site-packages:${pkgs.python27Packages.pbr}/lib/python2.7/site-packages:${pkgs.python27Packages.urllib3}/lib/python2.7/site-packages";
-> -
-> -        # NOTE: call twistd directly with stdout logging for systemd
-> -        #ExecStart = "${cfg.package}/bin/buildbot start --nodaemon ${cfg.buildbotDir}";
-> -        ExecStart = "${pkgs.python27Packages.twisted}/bin/twistd -n -l - -y ${cfg.buildbotDir}/buildbot.tac";
-> +        ExecStart = "${cfg.package}/bin/buildbot start --nodaemon ${cfg.buildbotDir}";
+###### Motivation for this change
 
-yes, i think that is the correct expected behavior on linux/unix systems.
+I needed the latest features of gitlab, mostly subgroups introduced in gitlab 9
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+So this PR is huge, mostly because gitlab is a gigantic pain in the ass to package properly for nixos. In gitlab 9 they started using webpack on the front-end, which means nodejs dependency along with the ruby ones ! Fortunately enough, they use yarn, and `yarn2nix` was very simple to adapt to this. I included [buildYarnPackageDeps](https://github.com/NixOS/nixpkgs/compare/master...roblabla:update-gitlab#diff-0c101fc5429e2575d64c90df35442981R10), but it'd be nice if it was included in a canonical place in NixOS. CF https://github.com/NixOS/nixpkgs/issues/20637
+
+They also added (yet another) service, gitaly, that's supposed to be a cache layer on top of git.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27159
+base-commit: 74f55017d26bb0931184bbcb54630000ce5ee107
