@@ -1,27 +1,15 @@
-From: "bzizou" <bzizou@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: init at jul17a
-Date: Thu, 06 Jul 2017 07:45:48 +0000
-Message-ID: <27138.rc125831063@nixpkgs.nixlore.dev>
-In-Reply-To: <27138.rc125829649@nixpkgs.nixlore.dev>
-References: <27138@nixpkgs.nixlore.dev> <27138.rc125829649@nixpkgs.nixlore.dev>
+Subject: Re: nix instantiate failes on fresh clone of release-17.03
+Date: Thu, 06 Jul 2017 07:46:49 +0000
+Message-ID: <27128.c313322173@nixpkgs.nixlore.dev>
+In-Reply-To: <27128@nixpkgs.nixlore.dev>
+References: <27128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27138#discussion_r125831063
-X-GitHub-Login: bzizou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27128#issuecomment-313322173
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +      ln -s $out/bin/gildas-wrapper.sh $out/bin/`basename $i`
-> +    done
-> +  '';
-> +
-> +  meta = {
-> +    description = "Radioastronomy data analysis software";
-> +    longDescription = ''
-> +      GILDAS is a collection of state-of-the-art softwares
-
-ok
+As the error mentions that specific package is currently broken. The Nix pills you're reading are some nice docs, but they're relatively old already and so by now some of the examples are broken or outdated.
