@@ -1,27 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "phile314-fh" <phile314-fh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-engine-bluecurve: init at 1.0
-Date: Thu, 06 Jul 2017 06:50:25 +0000
-Message-ID: <27136.rc125822887@nixpkgs.nixlore.dev>
-In-Reply-To: <27136.rc125716093@nixpkgs.nixlore.dev>
-References: <27136@nixpkgs.nixlore.dev> <27136.rc125716093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PostGIS/GDAL/hdf4: Make unfree szip dependency optional.
+Date: Thu, 06 Jul 2017 06:50:38 +0000
+Message-ID: <27152.rc125822910@nixpkgs.nixlore.dev>
+In-Reply-To: <27152.rc125664351@nixpkgs.nixlore.dev>
+References: <27152@nixpkgs.nixlore.dev> <27152.rc125664351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27136#discussion_r125822887
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27152#discussion_r125822910
+X-GitHub-Login: phile314-fh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/themes/gtk2/gtk-engine-bluecurve/default.nix b/pkgs/misc/themes/gtk2/gtk-engine-bluecurve/default.nix
-> @@ -0,0 +1,19 @@
+> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
+> @@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
 > [...]
-> +
-> +  src = fetchurl {
-> +    url = "http://ftp.gnome.org/pub/gnome/teams/art.gnome.org/archive/themes/gtk2/GTK2-Wonderland-Engine-1.0.tar.bz2";
-> +    sha256 = "1nim3lhmbs5mw1hh76d9258c1p923854x2j6i30gmny812c7qjnm";
-> +  };
-> +
-> +  buildInputs = [ pkgconfig intltool gtk2 ];
-> +
+>      "-DHDF4_ENABLE_NETCDF=OFF"
+> -    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
+> -    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
+>      "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
+>      "-DHDF4_BUILD_FORTRAN=OFF"
+>      "-DJPEG_DIR=${libjpeg}"
+> +  ] ++ stdenv.lib.optionals (szip != null) [
+> +    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
 
-@pbogdan Done, thanks!
+Because of different contexts I read/understood it in different ways.
+
+If there are any technical issues I am happy to discuss them, apart from that I will be ignoring any further comments here.
