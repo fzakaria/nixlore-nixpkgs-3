@@ -1,36 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchFromGithub doesn't work with fetchSubmodules when using tag as rev
-Date: Thu, 06 Jul 2017 15:59:32 +0000
-Message-ID: <27180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-ftp: init at 1.4.0
+Date: Thu, 06 Jul 2017 15:59:54 +0000
+Message-ID: <27177.rc125942595@nixpkgs.nixlore.dev>
+In-Reply-To: <27177.patch.14f208344542@nixpkgs.nixlore.dev>
+References: <27177@nixpkgs.nixlore.dev> <27177.patch.14f208344542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27180
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27177#discussion_r125942595
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm trying
+> diff --git a/pkgs/development/tools/git-ftp/default.nix b/pkgs/development/tools/git-ftp/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchFromGitHub, pandoc, man-db }:
+> +stdenv.mkDerivation rec {
+> +  name = "git-ftp-${version}";
+> +  version = "1.4.0";
+> +  src = fetchFromGitHub {
+> +    owner = "git-ftp";
+> +    repo = "git-ftp";
+> +    rev = "2c22f5118d61070449532a524db77bf810c13b97";
 
-```nix
-  src = fetchFromGitHub {
-    owner = "KDAB";
-    repo = "hotspot";
-    rev = "v1.0.0";
-    sha256 = "09ly15yafpk31p3w7h2xixf1xdmx803w9fyb2aq7mhmc7pcxqjsx";
-    fetchSubmodules = true;
-  };
+should be:
+
 ```
-
-But when building I just get `Bad commit hash or bad reference.`.
-
-It works when I change to an explicit SHA (`rev = "352687bf620529e9887616651f123f922cb421a4";`).
-
-It also works when I remove `fetchSubmodules = true;`.
-
----
-
-CC @copumpkin; original support for `fetchSubmodules` in `fetchFromGithub` was added in #15559
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27180
+ rev = version;
+```
