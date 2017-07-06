@@ -1,17 +1,20 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ob7" <ob7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtcreator broken on nixos-unstable
-Date: Thu, 06 Jul 2017 08:01:27 +0000
-Message-ID: <27148.c313325249@nixpkgs.nixlore.dev>
-In-Reply-To: <27148@nixpkgs.nixlore.dev>
-References: <27148@nixpkgs.nixlore.dev>
+Subject: Pass an IP address as kernel parameter?
+Date: Thu, 06 Jul 2017 08:07:43 +0000
+Message-ID: <27166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27148#issuecomment-313325249
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27166
+X-GitHub-Login: ob7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found that on nixos-17.03, qt5 has dynamic libraries (/nix/store/0ah3j5zvngvy46xp9r1xba9g0snm2l81-qt-5.6.2/lib/\*.so), while they are missing on nixos-unstable (no /nix/store/2avh0a9yjfr807b4lw677zjnqajhmjjp-qt-5.9.0/lib/\*.so)
+I'm installing nixos on VM's on a dedicated.  To automate this, I need to somehow pass the VM's failover IP to the installer at boot, so that it can automate the networking setup for me.
 
-Perhaps things broke with NixOS update of qt5.8 to qt5.9 [I remember it worked while unstable used qt5.8]
+Any ideas on how this would be possible?
+
+I'll need have it saved as a environment variable so I can run post networking commands via the configuration.nix that reference a variable rather than a static value.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27166
