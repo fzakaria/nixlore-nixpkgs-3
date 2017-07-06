@@ -1,15 +1,15 @@
-From: "michalpalka" <michalpalka@users.noreply.github.com>
+From: "IreneKnapp" <IreneKnapp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pvgrub_image: add package
-Date: Thu, 06 Jul 2017 08:40:23 +0000
-Message-ID: <25724.c313333645@nixpkgs.nixlore.dev>
-In-Reply-To: <25724@nixpkgs.nixlore.dev>
-References: <25724@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox GUI crashes
+Date: Thu, 06 Jul 2017 20:32:16 +0000
+Message-ID: <25890.c313511012@nixpkgs.nixlore.dev>
+In-Reply-To: <25890@nixpkgs.nixlore.dev>
+References: <25890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25724#issuecomment-313333645
-X-GitHub-Login: michalpalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25890#issuecomment-313511012
+X-GitHub-Login: IreneKnapp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot @0xABAB and @7c6f434c !
+I believe my experience was caused by #24512. I worked around it, as described there. So I'm closing this bug.
