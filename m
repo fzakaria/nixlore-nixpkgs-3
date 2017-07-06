@@ -1,15 +1,24 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Kwallet: Fixes bug that dbus could not find the kwallet service
-Date: Thu, 06 Jul 2017 11:12:08 +0000
-Message-ID: <27157.merged.1499339528@nixpkgs.nixlore.dev>
-In-Reply-To: <27157@nixpkgs.nixlore.dev>
-References: <27157@nixpkgs.nixlore.dev>
+Subject: Re: Adding undetected screen resolution is broken in nixos-unstable
+Date: Thu, 06 Jul 2017 11:41:34 +0000
+Message-ID: <27168.c313372515@nixpkgs.nixlore.dev>
+In-Reply-To: <27168@nixpkgs.nixlore.dev>
+References: <27168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27157
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27168#issuecomment-313372515
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 039dda7a277a747fd5094563eac011e7c2cc96b9.
+Do you use the kernelmodesetting driver? I think that this is an upstream bug in the kernel. However, I switched to the preferred way and scale up everything and use the native resolution of my monitor.
+
+However, I also still have the following script, maybe it helps you:
+```
+modeline=$(cvt -v 1920 1080 | grep Modeline | sed -e "s/Modeline //")
+xrandr --newmode $modeline
+modename=$(echo $modeline | awk '{ print $1; }')
+xrandr --addmode eDP-1 $modename
+```
+But it should do the same as your old workaround :/
