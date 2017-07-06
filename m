@@ -1,35 +1,69 @@
-From: "ikervagyok" <ikervagyok@users.noreply.github.com>
+From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <balazs.lengyel@tuwien.ac.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] add `tmpOnTmpfs` feature from #23912
-Date: Thu, 06 Jul 2017 20:56:02 +0000
-Message-ID: <27189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix #23912
+Date: Thu, 06 Jul 2017 20:56:03 +0000
+Message-ID: <27189.patch.ce09887b3c04@nixpkgs.nixlore.dev>
+In-Reply-To: <27189@nixpkgs.nixlore.dev>
+References: <27189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27189/commits/ce09887b3c04a6eacddcaa5cb5a94fb59c479379
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-wanted this feature already, implemented it now.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/system/boot/tmp.nix | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27189
-base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
+diff --git a/nixos/modules/system/boot/tmp.nix b/nixos/modules/system/boot/tmp.nix
+index 5bf5e2eb2ec5..427e862f7504 100644
+--- a/nixos/modules/system/boot/tmp.nix
++++ b/nixos/modules/system/boot/tmp.nix
+@@ -2,6 +2,14 @@
+ 
+ with lib;
+ 
++let
++
++  conf = config.boot.tmpOnTmpfs;
++
++  size = if isString conf then "size=${conf}" else "";
++
++in
++
+ {
+ 
+   ###### interface
+@@ -17,10 +25,11 @@ with lib;
+     };
+ 
+     boot.tmpOnTmpfs = mkOption {
+-      type = types.bool;
++      type = with types; either bool string;
+       default = false;
+       description = ''
+          Whether to mount a tmpfs on <filename>/tmp</filename> during boot.
++         Setting this to `true` is equivalent to 50% of available memory. For details about valid strings, see `man mount`.
+       '';
+     };
+ 
+@@ -30,10 +39,15 @@ with lib;
+ 
+   config = {
+ 
+-    systemd.additionalUpstreamSystemUnits = optional config.boot.tmpOnTmpfs "tmp.mount";
++    systemd.mounts = mkIf (conf != false) [{
++      what = "tmpfs";
++      where = "/tmp";
++      type = "tmpfs";
++      options = concatStringsSep "," (lists.filter (x : x != "") [ "mode=1777" "strictatime" "nosuid" "nodev" size ]);
+ 
++    }];
+     systemd.tmpfiles.rules = optional config.boot.cleanTmpDir "D! /tmp 1777 root root";
+ 
+   };
+ 
+-}
+\ No newline at end of file
++}
