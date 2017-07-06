@@ -1,15 +1,36 @@
-From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Child Bash shells misbehave
-Date: Thu, 06 Jul 2017 00:10:55 +0000
-Message-ID: <27126.c313260120@nixpkgs.nixlore.dev>
-In-Reply-To: <27126@nixpkgs.nixlore.dev>
-References: <27126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: Clean up kernel config warnings
+Date: Thu, 06 Jul 2017 00:12:53 +0000
+Message-ID: <27161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27126#issuecomment-313260120
-X-GitHub-Login: DavidEGrayson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27161
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, yeah, it's hard to say where this issue should be placed.  I'm OK if someone wants to close it.  I filed it here because I think nixpkgs is doing something special to make the top-level shell work nicely, because when I make a derivation in my own naive way with Nix's built-in `derivation` command and `bash` from nixpkgs as the builder, I get the same bad behavior at the top level Bash process (e.g. the up arrow doesn't work).  I'd be interested to know what nixpkgs is doing to make the top-level Bash work properly, because that would help me for my use case and that could help make the child processes work too.
+###### Motivation for this change
+Our kernel builds have various warnings about removed/new config options.
+This commit cleans up those warnings.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27161
+base-commit: 05aa2a58db2de248cc2ef516b21fa319ca72613e
