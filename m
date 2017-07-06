@@ -1,20 +1,17 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pass an IP address as kernel parameter?
-Date: Thu, 06 Jul 2017 08:07:43 +0000
-Message-ID: <27166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
+Date: Thu, 06 Jul 2017 08:12:19 +0000
+Message-ID: <27165.c313327513@nixpkgs.nixlore.dev>
+In-Reply-To: <27165@nixpkgs.nixlore.dev>
+References: <27165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27166
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#issuecomment-313327513
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm installing nixos on VM's on a dedicated.  To automate this, I need to somehow pass the VM's failover IP to the installer at boot, so that it can automate the networking setup for me.
+It seems that the license is not free. Below the [download link](https://damieng.com/blog/tag/envy-code-r), on can read:
 
-Any ideas on how this would be possible?
-
-I'll need have it saved as a environment variable so I can run post networking commands via the configuration.nix that reference a variable rather than a static value.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27166
+> These files are free to download and use from damieng.com but CAN NOT be redistributed either by other web sites or be included in your package, download, product or source repository at this time.
