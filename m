@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
-Date: Thu, 06 Jul 2017 09:39:29 +0000
-Message-ID: <27165.c313347943@nixpkgs.nixlore.dev>
-In-Reply-To: <27165@nixpkgs.nixlore.dev>
-References: <27165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bundix: 2.2.0 -> 2.3.1
+Date: Thu, 06 Jul 2017 09:48:40 +0000
+Message-ID: <27167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#issuecomment-313347943
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27167
+X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe it's clear that the font is non-redistributable and therefore unfree.  I think it can be included in nixpkgs, with `licenses.unfree`.
+###### Motivation for this change
+
+This should make bundix work for pretty much all environments again.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27167
+base-commit: d9a90a4dfbbb93ded54e9965a69346ffcb51ef5f
