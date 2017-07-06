@@ -1,29 +1,35 @@
-From: "phile314-fh" <phile314-fh@users.noreply.github.com>
+From: "wheatdog" <wheatdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PostGIS/GDAL/hdf4: Make unfree szip dependency optional.
-Date: Thu, 06 Jul 2017 06:50:38 +0000
-Message-ID: <27152.rc125822910@nixpkgs.nixlore.dev>
-In-Reply-To: <27152.rc125664351@nixpkgs.nixlore.dev>
-References: <27152@nixpkgs.nixlore.dev> <27152.rc125664351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ttf_envy_code_r: init at preview7
+Date: Thu, 06 Jul 2017 06:53:13 +0000
+Message-ID: <27165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27152#discussion_r125822910
-X-GitHub-Login: phile314-fh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165
+X-GitHub-Login: wheatdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hdf4/default.nix b/pkgs/tools/misc/hdf4/default.nix
-> @@ -31,11 +31,12 @@ stdenv.mkDerivation rec {
-> [...]
->      "-DHDF4_ENABLE_NETCDF=OFF"
-> -    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
-> -    "-DHDF4_ENABLE_SZIP_SUPPORT=ON"
->      "-DHDF4_ENABLE_Z_LIB_SUPPORT=ON"
->      "-DHDF4_BUILD_FORTRAN=OFF"
->      "-DJPEG_DIR=${libjpeg}"
-> +  ] ++ stdenv.lib.optionals (szip != null) [
-> +    "-DHDF4_ENABLE_SZIP_ENCODING=ON"
+###### Motivation for this change
+I want to use Envy Code R.
 
-Because of different contexts I read/understood it in different ways.
+###### Things done
 
-If there are any technical issues I am happy to discuss them, apart from that I will be ignoring any further comments here.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] This package has no commands but fonts are stored in `share/fonts/truetype`
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27165
+base-commit: eb2be6d97e30559dda2ae4855a5431db42d4e2fa
