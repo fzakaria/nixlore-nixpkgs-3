@@ -1,36 +1,79 @@
-From: "tw-360vier" <tw-360vier@users.noreply.github.com>
+From: "Thorsten Weber" <tw@360vier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-ftp: init at 1.4.0
-Date: Thu, 06 Jul 2017 15:26:15 +0000
-Message-ID: <27177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-ftp: init at 1.4.0
+Date: Thu, 06 Jul 2017 15:26:16 +0000
+Message-ID: <27177.patch.14f208344542@nixpkgs.nixlore.dev>
+In-Reply-To: <27177@nixpkgs.nixlore.dev>
+References: <27177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27177/commits/14f20834454215c311b48a6932ca8a0f1c57e3a3
 X-GitHub-Login: tw-360vier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-git-ftp is a nice tool when developing for web and hosting is not under your control.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix                        |  1 +
+ pkgs/development/tools/git-ftp/default.nix | 27 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 3 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/tools/git-ftp/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27177
-base-commit: 6e4a343fa4922ecc67b94350250bd375e8d67a0e
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index d095029f5b0e..406f3a6094e1 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -561,6 +561,7 @@
+   tv = "Tomislav Viljetić <tv@shackspace.de>";
+   tvestelind = "Tomas Vestelind <tomas.vestelind@fripost.org>";
+   tvorog = "Marsel Zaripov <marszaripov@gmail.com>";
++  tweber = "Thorsten Weber <tw+nixpkgs@360vier.de>";
+   twey = "James ‘Twey’ Kay <twey@twey.co.uk>";
+   uralbash = "Svintsov Dmitry <root@uralbash.ru>";
+   utdemir = "Utku Demir <me@utdemir.com>";
+diff --git a/pkgs/development/tools/git-ftp/default.nix b/pkgs/development/tools/git-ftp/default.nix
+new file mode 100644
+index 000000000000..b4bc680a19aa
+--- /dev/null
++++ b/pkgs/development/tools/git-ftp/default.nix
+@@ -0,0 +1,27 @@
++{ lib, stdenv, fetchFromGitHub, pandoc, man }:
++stdenv.mkDerivation rec {
++  name = "git-ftp-${version}";
++  version = "1.4.0";
++  src = fetchFromGitHub {
++    owner = "git-ftp";
++    repo = "git-ftp";
++    rev = version;
++    sha256 = "0n8q1azamf10qql8f8c4ppbd3iisy460gwxx09v5d9hji5md27s3";
++  };
++
++  dontBuild = true;
++
++  installPhase = ''
++    make install-all prefix=$out
++  '';
++
++  buildInputs = [pandoc man];
++
++  meta = with stdenv.lib; {
++    description = "Git powered FTP client written as shell script.";
++    homepage = https://git-ftp.github.io/;
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ tweber ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 56bd308b6bd7..6587a3b78f5e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2066,6 +2066,8 @@ with pkgs;
+ 
+   git-lfs = callPackage ../applications/version-management/git-lfs { };
+ 
++  git-ftp = callPackage ../development/tools/git-ftp { };
++
+   git-series = callPackage ../development/tools/git-series { };
+ 
+   git-up = callPackage ../applications/version-management/git-up { };
