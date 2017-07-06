@@ -1,13 +1,13 @@
-From: "dbrock" <dbrock@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solc: 0.4.11 -> 0.4.12
-Date: Thu, 06 Jul 2017 21:43:07 +0000
-Message-ID: <27150.rc126023865@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2017 22:22:30 +0000
+Message-ID: <27150.rc126030893@nixpkgs.nixlore.dev>
 In-Reply-To: <27150.rc125715005@nixpkgs.nixlore.dev>
 References: <27150@nixpkgs.nixlore.dev> <27150.rc125715005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150#discussion_r126023865
-X-GitHub-Login: dbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150#discussion_r126030893
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -      --replace https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz ${jsoncpp}
 > +      --replace ${jsoncppURL} ${jsoncpp}
 
-Why should we use the quotes at all to begin with?
+@dbrock There are two levels of code injection possible. One is in the builder (it should be safe to modify the URL to any value) and the other is in CMake. 
 
-Please advise.
+I am not sure whether this level of correctness is actually achieved by the rest of NixPkgs and assuming you are just interested in getting this into NixPkgs, I am not the one holding back this PR, in case you were thinking that.
