@@ -1,78 +1,50 @@
 From: "Michael Alan Dorman" <mdorman@ironicdesign.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] elpa-packages: 2017-07-06
-Date: Thu, 06 Jul 2017 15:19:18 +0000
-Message-ID: <27176.patch.54f2ded821a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] org-packages: 2017-07-06
+Date: Thu, 06 Jul 2017 15:19:19 +0000
+Message-ID: <27176.patch.47bd7537875b@nixpkgs.nixlore.dev>
 In-Reply-To: <27176@nixpkgs.nixlore.dev>
 References: <27176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27176/commits/54f2ded821a619ed6dc187a9e4cde3f4ebbc3c70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27176/commits/47bd7537875b5a16f6b8e7508873d0068b956fbe
 X-GitHub-Login: mdorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs-modes/elpa-generated.nix    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../editors/emacs-modes/org-generated.nix            | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-index a7ac2325eaca..98b8282b999d 100644
---- a/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-+++ b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
-@@ -95,10 +95,10 @@
-     ahungry-theme = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
-     elpaBuild {
-         pname = "ahungry-theme";
--        version = "1.3.0";
-+        version = "1.4.0";
-         src = fetchurl {
--          url = "https://elpa.gnu.org/packages/ahungry-theme-1.3.0.tar";
--          sha256 = "1p2zaq0s4bbl5cx6wyab24wamw7m0mysb0v47dqjmnvfc25z84rq";
-+          url = "https://elpa.gnu.org/packages/ahungry-theme-1.4.0.tar";
-+          sha256 = "1n8k12mfn01f20j0pyd7ycj77x0y3a008xc94frklaaqjc0v26s4";
-         };
-         packageRequires = [ emacs ];
-         meta = {
-@@ -821,10 +821,10 @@
-     gited = callPackage ({ cl-lib ? null, elpaBuild, emacs, fetchurl, lib }:
-     elpaBuild {
-         pname = "gited";
--        version = "0.2.5";
-+        version = "0.3.1";
-         src = fetchurl {
--          url = "https://elpa.gnu.org/packages/gited-0.2.5.tar";
--          sha256 = "186cyay7nk2khnhilrwzjipb3syxl0s4n96b48j9plaba48azz11";
-+          url = "https://elpa.gnu.org/packages/gited-0.3.1.tar";
-+          sha256 = "14ng63hxd6l76r8m54gzqq9j66cqz48ad1zaamn100h4b2rzf2q8";
-         };
-         packageRequires = [ cl-lib emacs ];
-         meta = {
-@@ -1445,10 +1445,10 @@
-       }) {};
+diff --git a/pkgs/applications/editors/emacs-modes/org-generated.nix b/pkgs/applications/editors/emacs-modes/org-generated.nix
+index 7e8715f32a9e..82bd5ea0c528 100644
+--- a/pkgs/applications/editors/emacs-modes/org-generated.nix
++++ b/pkgs/applications/editors/emacs-modes/org-generated.nix
+@@ -1,10 +1,10 @@
+ { callPackage }: {
      org = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
          pname = "org";
 -        version = "20170622";
 +        version = "20170703";
          src = fetchurl {
--          url = "https://elpa.gnu.org/packages/org-20170622.tar";
--          sha256 = "0922lcbr2r7bkswljqzbm5y3ny1n67qfrmf7h7z9hsw2wy0505dp";
-+          url = "https://elpa.gnu.org/packages/org-20170703.tar";
-+          sha256 = "04rg2fldbsxizq84xl6613s8xnwyp8iwmxm167v69bc85xaf7s9s";
+-          url = "http://orgmode.org/elpa/org-20170622.tar";
+-          sha256 = "0z4ypv6q4nx4icir69xchzn58xzndnxlkg0v4pb62gqghdxng6vy";
++          url = "http://orgmode.org/elpa/org-20170703.tar";
++          sha256 = "0l590ygknlbz3r0w9zzljwqn8vasz5w82wsivi9bi60lf0d0hx58";
          };
          packageRequires = [];
          meta = {
-@@ -1651,10 +1651,10 @@
+@@ -14,10 +14,10 @@
        }) {};
-     rnc-mode = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
-         pname = "rnc-mode";
--        version = "0.1";
-+        version = "0.2";
+     org-plus-contrib = callPackage ({ elpaBuild, fetchurl, lib }: elpaBuild {
+         pname = "org-plus-contrib";
+-        version = "20170622";
++        version = "20170703";
          src = fetchurl {
--          url = "https://elpa.gnu.org/packages/rnc-mode-0.1.el";
--          sha256 = "18hm9g05ld8i1apr28dmd9ccq6dc0w6rdqhi0k7ka95jxxdr9m6d";
-+          url = "https://elpa.gnu.org/packages/rnc-mode-0.2.el";
-+          sha256 = "0xhvcfqjkb010wc7r218xcjidv1c8597vayyv09vk97z4qxqkrbd";
+-          url = "http://orgmode.org/elpa/org-plus-contrib-20170622.tar";
+-          sha256 = "0ix4gmr6y9nrna9sc9cy30533mxlnvlfnf25492ky6dkssbxb10s";
++          url = "http://orgmode.org/elpa/org-plus-contrib-20170703.tar";
++          sha256 = "0l7hsz6rbq1zw6wdlm3ryxb60md44rvx0waii98hww89zpdi0gmw";
          };
          packageRequires = [];
          meta = {
