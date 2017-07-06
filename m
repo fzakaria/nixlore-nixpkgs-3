@@ -1,29 +1,36 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtcreator broken on nixos-unstable
-Date: Thu, 06 Jul 2017 13:49:39 +0000
-Message-ID: <27148.c313401573@nixpkgs.nixlore.dev>
-In-Reply-To: <27148@nixpkgs.nixlore.dev>
-References: <27148@nixpkgs.nixlore.dev>
+Subject: nix-shell -p qt5.qtbase drops files into my current directory
+Date: Thu, 06 Jul 2017 14:59:37 +0000
+Message-ID: <27174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27148#issuecomment-313401573
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27174
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is it only for me?
+Running `nix-shell -p qt5.qtbase` the first time works.
 
-I am able to reproduce the issue.
+Running it again produces `mkdir: cannot create directory ‘/path/to/pwd/__nix_qt5__/bin’: File exists`.
 
->     nix-shell -p qtcreator qt5.full gnumake gcc --command qtcreator
-
-**Fix**: add `qt5.qtbase` to package list:
+And indeed the first invocation created:
 
 ```
-nix-shell -p qtcreator qt5.full qt5.qtbase gnumake gcc --command qtcreator
+$ find __nix_qt5__/
+__nix_qt5__/
+__nix_qt5__/lib
+__nix_qt5__/bin
+__nix_qt5__/bin/qt.conf
+__nix_qt5__/bin/qmake
+__nix_qt5__/share
+__nix_qt5__/mkspecs
+__nix_qt5__/nix-support
+__nix_qt5__/nix-support/qt-inputs
+__nix_qt5__/include
 ```
 
-With that the project compiles and runs.
+Is this expected? I thought nix-shell by itself should never put stuff into my current dir. Am I wrong?
 
-Probably `qt5.full` used to contain `qt5.qtbase` and does not anymore.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27174
