@@ -1,22 +1,27 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gildas: init at jul17a
 Date: Thu, 06 Jul 2017 07:47:21 +0000
-Message-ID: <27138.rc125831351@nixpkgs.nixlore.dev>
-In-Reply-To: <27138.rc125829296@nixpkgs.nixlore.dev>
-References: <27138@nixpkgs.nixlore.dev> <27138.rc125829296@nixpkgs.nixlore.dev>
+Message-ID: <27138.rc125831353@nixpkgs.nixlore.dev>
+In-Reply-To: <27138.rc125830201@nixpkgs.nixlore.dev>
+References: <27138@nixpkgs.nixlore.dev> <27138.rc125830201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27138#discussion_r125831351
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27138#discussion_r125831353
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-> @@ -0,0 +1,55 @@
-> +{ stdenv, fetchurl, gtk2 , pkgconfig , python27 , gfortran , python27Packages , lesstif , cfitsio , getopt , perl , groff }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "feb17d";
+> diff --git a/pkgs/applications/science/astronomy/gildas/format-security.patch b/pkgs/applications/science/astronomy/gildas/format-security.patch
+> @@ -0,0 +1,32 @@
+> [...]
+> +     sprintf( exec_argv[i++], "-x");
+> +-    sprintf( exec_argv[i++], gdb_cmd_file);
+> +-    sprintf( exec_argv[i++], app_name);
+> ++    sprintf( exec_argv[i++], "%s", gdb_cmd_file);
+> ++    sprintf( exec_argv[i++], "%s", app_name);
+> +     exec_argv[i++] = NULL;
+> +     if (i >= MAX_ARGC) {
+> +         gcore_c_message(seve_e, "SIC", "Too much arguments, exiting");
 
-@bzizou In order to make your life (and that of everyone else) easier, you could e-mail the author of Gildas. Alternatively, you could parse the format they are using and compute the version based on their version. This way, if you ever automate the update process, there is no manual work required anymore.
+Well, this comes from the upstream code. I can also patch this, and I4ll suggest the patch to the upstream
