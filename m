@@ -1,18 +1,32 @@
-From: "bkchr" <bkchr@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Adding undetected screen resolution is broken in nixos-unstable
-Date: Thu, 06 Jul 2017 11:56:07 +0000
-Message-ID: <27168.c313375292@nixpkgs.nixlore.dev>
-In-Reply-To: <27168@nixpkgs.nixlore.dev>
-References: <27168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: fix unaligned __tls_get_addr issue
+Date: Thu, 06 Jul 2017 11:59:52 +0000
+Message-ID: <27169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27168#issuecomment-313375292
-X-GitHub-Login: bkchr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27169
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah you could try this, however, if possible I would stick to modesetting. 
+###### Motivation for this change
+See https://bugzilla.redhat.com/show_bug.cgi?id=1440287
 
-You could try the following:
-Use amdgpu.audio=0 as kernel parameter (Source: https://wiki.archlinux.org/index.php/AMDGPU)
+###### Things done
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s)
+- [ ] Tested compilation of all pkgs that depend on this change
+- [x] Tested execution of all binary files (none)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27169
+base-commit: 74f55017d26bb0931184bbcb54630000ce5ee107
