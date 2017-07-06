@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nfs-utils: Replace reference to /bin/true
-Date: Thu, 06 Jul 2017 18:45:09 +0000
-Message-ID: <27186.c313484587@nixpkgs.nixlore.dev>
-In-Reply-To: <27186@nixpkgs.nixlore.dev>
-References: <27186@nixpkgs.nixlore.dev>
+Subject: Re: Reduce redundant ways to inspect the platforms
+Date: Thu, 06 Jul 2017 18:47:26 +0000
+Message-ID: <27069.c313485179@nixpkgs.nixlore.dev>
+In-Reply-To: <27069@nixpkgs.nixlore.dev>
+References: <27069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27186#issuecomment-313484587
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27069#issuecomment-313485179
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@0xABAB, thanks for your PR! By analyzing the history of the files in this pull request, we identified @abbradar, @MarcWeber and @lethalman to be potential reviewers.
+@joachifm In the linked PR, I didn't shorten the names. Thanks for leading the vote.
