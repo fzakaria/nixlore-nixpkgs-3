@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Document usage and purpose of (propagated)nativeBuildInputs in nixpkgs manual
-Date: Thu, 06 Jul 2017 18:27:42 +0000
-Message-ID: <1915.c313480175@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2017 20:04:03 +0000
+Message-ID: <1915.c313504124@nixpkgs.nixlore.dev>
 In-Reply-To: <1915@nixpkgs.nixlore.dev>
 References: <1915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1915#issuecomment-313480175
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/1915#issuecomment-313504124
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no way to specify a default role. That would be nice though. You could hack something one-off in `pkgs/top-level/splice.nix`, though.
+Unless you have a good theory of how to specify bootstrapping compilers across evaluation environments, and how to specify that some paths are equivalent to others, please make it the default that there is a constraint that requires native=target.
