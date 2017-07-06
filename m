@@ -1,24 +1,19 @@
-From: "Danl2620" <Danl2620@users.noreply.github.com>
+From: "emorikawa" <emorikawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gimp import pygtk error
-Date: Thu, 08 Jun 2017 17:52:39 +0000
-Message-ID: <223.c307178703@nixpkgs.nixlore.dev>
-In-Reply-To: <223@nixpkgs.nixlore.dev>
-References: <223@nixpkgs.nixlore.dev>
+Subject: Re: Set zip_safe to false for python to avoid: "ZIP does not support timestamps before 1980"
+Date: Thu, 06 Jul 2017 21:17:46 +0000
+Message-ID: <270.c313522024@nixpkgs.nixlore.dev>
+In-Reply-To: <270@nixpkgs.nixlore.dev>
+References: <270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/223#issuecomment-307178703
-X-GitHub-Login: Danl2620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270#issuecomment-313522024
+X-GitHub-Login: emorikawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've just hit this issue installing and running gimp from nix on macOS Sierra. From nix I've installed gimp-2.8.20 and python-2.7.13. Is there another package I need?
-```
-Traceback (most recent call last):
-  File "/nix/store/c8ximh4mvdgkj3dllffy9c46ra71p9dl-gimp-2.8.20/lib/gimp/2.0/plug-ins/.text-brush.py-wrapped", line 21, in <module>
-    from gimpfu import *
-  File "/Users/danl/.nix-profile/lib/gimp/2.0/python/gimpfu.py", line 76, in <module>
-    import gimp
-ImportError: could not import pygtk
+For those coming in from Google on this error, it's very possible there are in fact files that have corrupt touch dates older than 1980. This raises when the `mtime` of a file in the packaging tree is older than 1980. This even happened for me when zip_safe was set to `False`
 
-```
+You can see if you have any of these files with: `find . -mtime +13700 -ls`
+
+In my case, there were uglify.js node_modules with corrupt dates that I simply needed to exclude through my Manifest.in. Also see https://github.com/aws/aws-cli/issues/2639
