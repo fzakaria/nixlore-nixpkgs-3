@@ -1,17 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elvish: 0.5 -> 0.9
-Date: Thu, 06 Jul 2017 10:20:09 +0000
-Message-ID: <27158.c313357182@nixpkgs.nixlore.dev>
-In-Reply-To: <27158@nixpkgs.nixlore.dev>
-References: <27158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix: short TMPDIR for tests on Darwin (fixes #27121)
+Date: Thu, 06 Jul 2017 10:35:49 +0000
+Message-ID: <27124.r48294895@nixpkgs.nixlore.dev>
+In-Reply-To: <27124@nixpkgs.nixlore.dev>
+References: <27124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27158#issuecomment-313357182
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27124#pullrequestreview-48294895
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kamilchm works fine, but only when installed via `sudo nixos-rebuild switch -I nixpkgs=/home/tjik/nixpkgs/`
+Approved.
 
-Binary from ./result/bin/ does not work (https://github.com/elves/elvish/issues/378)
+LGTM. Let's leave a day or two for @edolstra to take a look and then ping me again to merge this.
+
+Reviewed-by: shlevy <shlevy@users.noreply.github.com>
