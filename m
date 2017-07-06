@@ -1,34 +1,54 @@
 From: "Alexandre Peyroux" <alex@xn--wxa.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] grammalecte: fix unit test failed with import ibdawg
-Date: Thu, 06 Jul 2017 21:30:14 +0000
-Message-ID: <27190.patch.ed5e65f5ba2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] grammalecte: replace "substitute" with a patch
+Date: Thu, 06 Jul 2017 21:30:15 +0000
+Message-ID: <27190.patch.afbbd8441f12@nixpkgs.nixlore.dev>
 In-Reply-To: <27190@nixpkgs.nixlore.dev>
 References: <27190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27190/commits/ed5e65f5ba2d5040198595e7e9427505b6d27f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27190/commits/afbbd8441f12aedd8d60ce449017986623754671
 X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/grammalecte/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../python-modules/grammalecte/default.nix          |  2 +-
+ .../python-modules/grammalecte/spellchecker.patch   | 13 +++++++++++++
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/grammalecte/spellchecker.patch
 
 diff --git a/pkgs/development/python-modules/grammalecte/default.nix b/pkgs/development/python-modules/grammalecte/default.nix
-index 961b6a78ba14..431edc7edc7a 100644
+index 431edc7edc7a..214371eae461 100644
 --- a/pkgs/development/python-modules/grammalecte/default.nix
 +++ b/pkgs/development/python-modules/grammalecte/default.nix
-@@ -17,10 +17,9 @@ buildPythonPackage rec {
+@@ -17,9 +17,9 @@ buildPythonPackage rec {
  
    propagatedBuildInputs = [ bottle ];
  
--  doCheck = false;
--
++  patches = [ ./spellchecker.patch ];
    preBuild = "cd ..";
    postInstall = ''
-+    substitute grammalecte/spellchecker.py grammalecte/spellchecker.py --replace "import ibdawg" "from grammalecte import ibdawg"
+-    substitute grammalecte/spellchecker.py grammalecte/spellchecker.py --replace "import ibdawg" "from grammalecte import ibdawg"
      mkdir $out/bin
      cp $out/cli.py $out/bin/gramalecte
      cp $out/server.py $out/bin/gramalected
+diff --git a/pkgs/development/python-modules/grammalecte/spellchecker.patch b/pkgs/development/python-modules/grammalecte/spellchecker.patch
+new file mode 100644
+index 000000000000..151eaa62f4a5
+--- /dev/null
++++ b/pkgs/development/python-modules/grammalecte/spellchecker.patch
+@@ -0,0 +1,13 @@
++diff --git a/spellchecker.py b/spellchecker.py
++index 37ac0ea..a60b3a9 100644
++--- a/spellchecker.py
+++++ b/spellchecker.py
++@@ -2,7 +2,7 @@
++ # Wrapper for the IBDAWG class.
++ # Useful to check several dictionaries at once.
++ 
++-import ibdawg
+++from grammalecte import ibdawg
++ 
++ 
++ dDictionaries = {
