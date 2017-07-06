@@ -1,19 +1,28 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "rubenmoor" <rubenmoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build working standalone executables using racket
-Date: Wed, 05 Jul 2017 22:13:06 +0000
-Message-ID: <11698.c313241546@nixpkgs.nixlore.dev>
-In-Reply-To: <11698@nixpkgs.nixlore.dev>
-References: <11698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3blocks: 1.4 (NEW) (WIP)
+Date: Thu, 06 Jul 2017 11:01:59 +0000
+Message-ID: <11626.c313365257@nixpkgs.nixlore.dev>
+In-Reply-To: <11626@nixpkgs.nixlore.dev>
+References: <11626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/11698#issuecomment-313241546
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/11626#issuecomment-313365257
+X-GitHub-Login: rubenmoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just realized that creating an executable with the `--gui` flag works fine. This flag is for graphical executables based on `gracket` instead of `racket`.
-However, the simple program above does work fine this way, even if it does nothing GUI-related.
+Can you point me to the right direction how to configure i3blocks? I can't get it to work and I suspect the `command` attribute in my config blocks of `~/.i3blocks.conf`, e.g.
 
-`raco exe main.rkt` produces a *failing executable* as described above.
-`raco exe --gui main.rkt` seems to work fine.
+```
+[volume]
+label=VOL
+#label=♪
+instance=Master
+command=volume
+#instance=PCM
+interval=once
+signal=10
+```
+
+Unfortunately I'm not fluent enough in the nix syntax to understand the package code itself. I'm aware that it somehow deals with the required scripts (in this case: alsaUtils).
