@@ -1,15 +1,20 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fossil: 1.36 -> 2.2
-Date: Thu, 06 Jul 2017 21:08:48 +0000
-Message-ID: <26796.merged.1499375328@nixpkgs.nixlore.dev>
-In-Reply-To: <26796@nixpkgs.nixlore.dev>
-References: <26796@nixpkgs.nixlore.dev>
+Subject: Re: nox is broken
+Date: Thu, 06 Jul 2017 22:15:27 +0000
+Message-ID: <26843.c313534192@nixpkgs.nixlore.dev>
+In-Reply-To: <26843@nixpkgs.nixlore.dev>
+References: <26843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26796
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26843#issuecomment-313534192
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f8f8bf5f6fc1f2e04ba0266b12df26939d980a3.
+I had fixed this by adding the following at the beginning of nox/cache.py:
+```
+import setuptools
+```
+
+For some reason this fixed it; I didn't have the patience to figure out why.
