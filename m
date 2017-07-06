@@ -1,22 +1,17 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "bkchr" <bkchr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: init at jul17a
-Date: Thu, 06 Jul 2017 15:04:18 +0000
-Message-ID: <27138.rc125926908@nixpkgs.nixlore.dev>
-In-Reply-To: <27138.rc125829296@nixpkgs.nixlore.dev>
-References: <27138@nixpkgs.nixlore.dev> <27138.rc125829296@nixpkgs.nixlore.dev>
+Subject: Re: Adding undetected screen resolution is broken in nixos-unstable
+Date: Thu, 06 Jul 2017 15:10:23 +0000
+Message-ID: <27168.c313425388@nixpkgs.nixlore.dev>
+In-Reply-To: <27168@nixpkgs.nixlore.dev>
+References: <27168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27138#discussion_r125926908
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27168#issuecomment-313425388
+X-GitHub-Login: bkchr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/astronomy/gildas/default.nix b/pkgs/applications/science/astronomy/gildas/default.nix
-> @@ -0,0 +1,55 @@
-> +{ stdenv, fetchurl, gtk2 , pkgconfig , python27 , gfortran , python27Packages , lesstif , cfitsio , getopt , perl , groff }:
-> +
-> +stdenv.mkDerivation rec {
-> +  version = "feb17d";
-
-If versions must start with a digit, then we should have an assertion somewhere.
+This all really sounds like an upstream bug. Maybe you can report your bug [here?](https://bugs.freedesktop.org/buglist.cgi?quicksearch=amdgpu)
+But I really don't know where to report these bugs^^ Or maybe some mailinglist. 
+Ahh, one idea maybe, do you tried to update your kernel? I assume that you still use 4.9?
