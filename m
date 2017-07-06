@@ -1,17 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: New user on Ubuntu can not use nix-env commands
-Date: Thu, 06 Jul 2017 19:47:16 +0000
-Message-ID: <27184.c313499969@nixpkgs.nixlore.dev>
-In-Reply-To: <27184@nixpkgs.nixlore.dev>
-References: <27184@nixpkgs.nixlore.dev>
+Subject: Re: nfs-utils.service executes /bin/true???
+Date: Thu, 06 Jul 2017 19:47:41 +0000
+Message-ID: <27185.c313500079@nixpkgs.nixlore.dev>
+In-Reply-To: <27185@nixpkgs.nixlore.dev>
+References: <27185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27184#issuecomment-313499969
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27185#issuecomment-313500079
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like you're missing the multi-user setup. Have you completed the multi-user setup steps? 
-
-See https://nixos.org/nix/manual/#ssec-multi-user
+I don't think NixOS uses that service file does it? We generally manage the content of the service files almost entirely through the NixOS module system, so it's quite possible someone just didn't notice it there.
