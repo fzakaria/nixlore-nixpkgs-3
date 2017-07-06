@@ -1,27 +1,45 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solc: 0.4.11 -> 0.4.12
-Date: Thu, 06 Jul 2017 18:05:21 +0000
-Message-ID: <27150.rc125973533@nixpkgs.nixlore.dev>
-In-Reply-To: <27150.rc125715005@nixpkgs.nixlore.dev>
-References: <27150@nixpkgs.nixlore.dev> <27150.rc125715005@nixpkgs.nixlore.dev>
+Subject: nfs-utils.service executes /bin/true???
+Date: Thu, 06 Jul 2017 18:18:53 +0000
+Message-ID: <27185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150#discussion_r125973533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27185
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-> @@ -1,28 +1,30 @@
-> [...]
->  
->    patchPhase = ''
-> -    echo >commit_hash.txt ${commit}
-> +    echo >commit_hash.txt ${rev}
->      echo >prerelease.txt
->      substituteInPlace deps/jsoncpp.cmake \
-> -      --replace https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz ${jsoncpp}
-> +      --replace ${jsoncppURL} ${jsoncpp}
+## Issue description
 
-@dbrock No, because you would require a cmake escape function.
+`/bin/true` doesn't even exist on NixOS, so why would it reference it? @abbradar 
+
+```
+cat /nix/store/b3ld96a0fb6w2dqajhm34g8j4j6ffnnk-nfs-utils-2.1.1/etc/systemd/system/nfs-utils.service
+[Unit]
+Description=NFS server and client services
+# This service should never be stopped, only restarted.
+# When it is re-started, all other services which declare
+# themselves to be "PartOf" this service will also be
+# restarted. Thus
+#   systemctl restart nfs-utils
+# will restart all daemons which are part of nfs-utils
+# and which are running.  This is useful after a software
+# update.
+
+# This is a "service" rather than "target" so that we
+# don't need to say "systemctl restart nfs-utils.target".
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/bin/true
+```
+
+### Steps to reproduce
+
+## Technical details
+
+* System: (NixOS: 17.03.git.81fceb2 (Gorilla))
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27185
