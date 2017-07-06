@@ -1,12 +1,12 @@
 From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] solc: 0.4.11 -> 0.4.12
-Date: Thu, 06 Jul 2017 21:42:13 +0000
-Message-ID: <27150.rc126023697@nixpkgs.nixlore.dev>
+Date: Thu, 06 Jul 2017 21:43:07 +0000
+Message-ID: <27150.rc126023865@nixpkgs.nixlore.dev>
 In-Reply-To: <27150.rc125715005@nixpkgs.nixlore.dev>
 References: <27150@nixpkgs.nixlore.dev> <27150.rc125715005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150#discussion_r126023697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27150#discussion_r126023865
 X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -      --replace https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz ${jsoncpp}
 > +      --replace ${jsoncppURL} ${jsoncpp}
 
-What's a cmake escape function?
+Why should we use the quotes at all to begin with?
+
+Please advise.
