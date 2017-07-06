@@ -1,35 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hotspot: init at 1.0.0
-Date: Thu, 06 Jul 2017 16:20:15 +0000
-Message-ID: <27181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: Add nh2
+Date: Thu, 06 Jul 2017 16:20:16 +0000
+Message-ID: <27181.patch.b2108c37474d@nixpkgs.nixlore.dev>
+In-Reply-To: <27181@nixpkgs.nixlore.dev>
+References: <27181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27181/commits/b2108c37474d1b1c5425acd2575be9119dfcef9e
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ lib/maintainers.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27181
-base-commit: 154efd8ec558f6117c8a1341887bb7b14012a73f
+diff --git a/lib/maintainers.nix b/lib/maintainers.nix
+index 69bb69c8e201..459a84977c58 100644
+--- a/lib/maintainers.nix
++++ b/lib/maintainers.nix
+@@ -385,6 +385,7 @@
+   neeasade = "Nathan Isom <nathanisom27@gmail.com>";
+   nequissimus = "Tim Steinbach <tim@nequissimus.com>";
+   nfjinjing = "Jinjing Wang <nfjinjing@gmail.com>";
++  nh2 = "Niklas Hambüchen <mail@nh2.me>";
+   nhooyr = "Anmol Sethi <anmol@aubble.com>";
+   nickhu = "Nick Hu <me@nickhu.co.uk>";
+   nicknovitski = "Nick Novitski <nixpkgs@nicknovitski.com>";
