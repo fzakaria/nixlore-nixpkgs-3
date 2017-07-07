@@ -1,29 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ffmpegthumbs: fixup inputs and outputs
-Date: Fri, 07 Jul 2017 20:26:41 +0000
-Message-ID: <27224.patch.da47cdfffb0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] kcachegrind: fixup inputs and outputs
+Date: Fri, 07 Jul 2017 20:26:42 +0000
+Message-ID: <27224.patch.79a882da5481@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/da47cdfffb0c795ac38cb2ddf59c2cc1d4b09910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/79a882da54819cd31f68b1eb2f22c0cb4d65d8de
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/ffmpegthumbs.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/kde/kcachegrind.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/kde/ffmpegthumbs.nix b/pkgs/applications/kde/ffmpegthumbs.nix
-index 4e915422d147..aa03425f36a0 100644
---- a/pkgs/applications/kde/ffmpegthumbs.nix
-+++ b/pkgs/applications/kde/ffmpegthumbs.nix
-@@ -11,5 +11,5 @@ mkDerivation {
-     maintainers = [ lib.maintainers.ttuegel ];
+diff --git a/pkgs/applications/kde/kcachegrind.nix b/pkgs/applications/kde/kcachegrind.nix
+index 19e01aeebe9e..91faaef623a4 100644
+--- a/pkgs/applications/kde/kcachegrind.nix
++++ b/pkgs/applications/kde/kcachegrind.nix
+@@ -1,8 +1,7 @@
+ {
+   mkDerivation, lib,
+   extra-cmake-modules, kdoctools,
+-  kio, ki18n, karchive, qttools,
+-  perl, python, php
++  karchive, ki18n, kio, perl, python, php, qttools,
+ }:
+ 
+ mkDerivation {
+@@ -12,6 +11,5 @@ mkDerivation {
+     maintainers = with lib.maintainers; [ orivej ];
    };
-   nativeBuildInputs = [ extra-cmake-modules ];
--  propagatedBuildInputs = [ ffmpeg kio ];
-+  buildInputs = [ ffmpeg kio ];
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  propagatedBuildInputs = [ kio ];
+-  buildInputs = [ perl python php ki18n karchive qttools ];
++  buildInputs = [ karchive ki18n kio perl python php qttools ];
  }
