@@ -1,33 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nonexistent directories in PATH
-Date: Fri, 07 Jul 2017 17:32:49 +0000
-Message-ID: <27195.c313745287@nixpkgs.nixlore.dev>
-In-Reply-To: <27195@nixpkgs.nixlore.dev>
-References: <27195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Define {build,host,target}Platform in stdenv
+Date: Fri, 07 Jul 2017 17:36:07 +0000
+Message-ID: <27179.c313746093@nixpkgs.nixlore.dev>
+In-Reply-To: <27179@nixpkgs.nixlore.dev>
+References: <27179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313745287
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27179#issuecomment-313746093
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about something like this?
-```patch
-diff --git a/functions/fenv.apply.fish b/functions/fenv.apply.fish
-index 34a25e3..6a68185 100644
---- a/functions/fenv.apply.fish
-+++ b/functions/fenv.apply.fish
-@@ -29,7 +29,10 @@ function fenv.apply
-         set value (echo $variable | sed 's/[^=]*=//')
- 
-         if test "$key" = 'PATH'
--          set value (echo $value | tr ':' '\n')
-+          for i in (echo $value | tr ':' '\n')
-+            test -d "$i"; and set path $path "$i"
-+          end
-+          set value $path
-         end
- 
-         set -g -x $key $value
-```
+Ok, with the doc changes I made, this should be ready. I'm going to hop on the subway, but be very tempted to merge when I got off 😁. Last call, reviewers!
