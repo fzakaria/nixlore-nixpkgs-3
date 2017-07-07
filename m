@@ -1,15 +1,32 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] Merge branch 'master' into openjdk-9-ea
-Date: Fri, 07 Jul 2017 00:29:51 +0000
-Message-ID: <27194.patch.a7543d79ccb4@nixpkgs.nixlore.dev>
-In-Reply-To: <27194@nixpkgs.nixlore.dev>
-References: <27194@nixpkgs.nixlore.dev>
+Subject: Re: What wrong with snat (nftables)?
+Date: Fri, 07 Jul 2017 00:42:13 +0000
+Message-ID: <27093.c313556630@nixpkgs.nixlore.dev>
+In-Reply-To: <27093@nixpkgs.nixlore.dev>
+References: <27093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27194/commits/a7543d79ccb491d0f80d4c0c0cc1b25158af8e8a
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27093#issuecomment-313556630
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a7543d79ccb491d0f80d4c0c0cc1b25158af8e8a is a merge and has no patch of its own.]
+I don't know why this happens.
+I only know that it requires `conntrack` to reverse SNAT:
+
+```
+$ lsmod | grep conntrack                                                                                                                                             
+nf_conntrack_netlink    32768  0                                                                                                                                                              
+nf_conntrack_ipv4      16384  3                                                                                                                                                               
+nf_defrag_ipv4         16384  1 nf_conntrack_ipv4                                                                                                                                             
+nf_conntrack_ipv6      20480  3                                                                                                                                                               
+nf_defrag_ipv6         36864  1 nf_conntrack_ipv6                                                                                                                                             
+nf_conntrack           86016  8 nft_ct,nf_conntrack_ipv6,nf_conntrack_ipv4,nf_conntrack_netlink,nf_nat_ipv6,nf_nat_masquerade_ipv4,nf_nat_ipv4,nf_nat                                         
+nfnetlink              16384  3 nfnetlink_log,nf_conntrack_netlink,nf_tables                                                                                                                  
+ipv6                  389120  1475 esp6,nf_conntrack_ipv6,nf_reject_ipv6,ip6_gre,nf_defrag_ipv6,wireguard,nf_nat_ipv6,ip6_tunnel,bridge 
+```
+
+tracked connection can be also listed with `conntrack -L` from `conntrack_tools`. Apart from that the only two workarounds comes to my mind are: 
+- Use public ipv6 addresses and do routing
+- Try to dnat the reverse path (and make it stateless this way).
