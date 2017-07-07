@@ -1,17 +1,15 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "calvertvl" <calvertvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.mechanize: 0.2.5 -> 0.3.5
-Date: Thu, 06 Jul 2017 23:31:26 +0000
-Message-ID: <27191.r48490459@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2017 00:21:01 +0000
+Message-ID: <27191.c313553906@nixpkgs.nixlore.dev>
 In-Reply-To: <27191@nixpkgs.nixlore.dev>
 References: <27191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27191#pullrequestreview-48490459
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27191#issuecomment-313553906
+X-GitHub-Login: calvertvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-See Travis  `Could not find a version that satisfies the requirement html5lib>=0.999999999 (from mechanize->python-suseapi==0.25) (from versions: )`
+Let's see if propagating html5lib fixes it...I thought there was a problem in calibre if I included it in propagatedBuildInputs, but re-testing seems to indicate it is a non-issue.
