@@ -1,47 +1,37 @@
-From: "mrobbetts" <mrobbetts@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nonexistent directories in PATH
-Date: Fri, 07 Jul 2017 00:53:34 +0000
-Message-ID: <27195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] enable split-output builds for all haskellPackages
+Date: Fri, 07 Jul 2017 01:50:32 +0000
+Message-ID: <27196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195
-X-GitHub-Login: mrobbetts
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-My PATH appears to have several directory entries that do not really exist. Specifically, I have:
-```
-/home/[USER]/bin
-/etc/per-user-pkgs/[USER]/bin
-/home/[USER]/.nix-profile/bin
-/nix/var/nix/profiles/default/bin
-```
-Where do these come from? Are they needed in some instances or are they truly erroneous?
+for the packages i have tested, data and doc do not have the 1gig chunk of ghc in their closure
 
-It wouldn't matter much, but I use the Fish shell, and receive:
-```
-set: Warning: $PATH entry "/home/[USER]/bin" is not valid (No such file or directory)
-set: Warning: $PATH entry "/etc/per-user-pkgs/[USER]/bin" is not valid (No such file or directory)
-set: Warning: $PATH entry "/home/[USER]/.nix-profile/bin" is not valid (No such file or directory)
-set: Warning: $PATH entry "/nix/var/nix/profiles/default/bin" is not valid (No such file or directory)
-```
-each time I log in :)
+###### Motivation for this change
 
-## Technical details
+without this change, any haskell library that references its datadir will cause all programs using it to depend on ghc (over 1gig) at runtime
+###### Things done
 
-* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
-`17.09.git.3f8f8bf (Hummingbird)`
-
-* Nix version: (run `nix-env --version`)
-`nix-env (Nix) 1.11.11`
-
-* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
-`"17.09.git.3f8f8bf5f6"`
-
-* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
-`build-use-sandbox = true`
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27195
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27196
+base-commit: e420be7ab5febf16a6e5612b0ce31b37d9587b98
