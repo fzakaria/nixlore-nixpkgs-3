@@ -1,20 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: autofs documentation incorrect
-Date: Fri, 07 Jul 2017 12:00:42 +0000
-Message-ID: <27202.c313662710@nixpkgs.nixlore.dev>
-In-Reply-To: <27202@nixpkgs.nixlore.dev>
-References: <27202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
+Date: Fri, 07 Jul 2017 12:02:14 +0000
+Message-ID: <27165.c313663009@nixpkgs.nixlore.dev>
+In-Reply-To: <27165@nixpkgs.nixlore.dev>
+References: <27165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27202#issuecomment-313662710
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#issuecomment-313663009
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following change might help:
+@wheatdog, if you squash those two commits, the PR will be ready to be merged.
 
-```diff
-- ${if cfg.debug then "exec &> /var/log/autofs" else ""}
-+ ${if cfg.debug then "exec 2>&1 &> /var/log/autofs" else ""}
-```
+However, I am not sure if the license allows redistributing this font, as Hydra will inevitably package it and provide a binary package. Or is there a way to deactivate it for this one package? Maybe by setting `preferLocalBuild`?
