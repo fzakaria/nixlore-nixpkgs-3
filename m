@@ -1,31 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] libgnome-keyring: separate $dev output
-Date: Fri, 07 Jul 2017 20:27:59 +0000
-Message-ID: <27224.patch.d0337b0874e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] kdesignerplugin: propagate qttools build input
+Date: Fri, 07 Jul 2017 20:28:00 +0000
+Message-ID: <27224.patch.2978918f63c7@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/d0337b0874e530e87bf34fb1b90366400ae54c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/2978918f63c73e2703fbb438dcc88ef2db3fa398
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/gnome-3/3.22/core/libgnome-keyring/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/core/libgnome-keyring/default.nix b/pkgs/desktops/gnome-3/3.22/core/libgnome-keyring/default.nix
-index c6c9323c010a..689ece9ad788 100644
---- a/pkgs/desktops/gnome-3/3.22/core/libgnome-keyring/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/core/libgnome-keyring/default.nix
-@@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
-     sha256 = "c4c178fbb05f72acc484d22ddb0568f7532c409b0a13e06513ff54b91e947783";
-   };
- 
-+  outputs = [ "out" "dev" ];
-+
-   propagatedBuildInputs = [ glib gobjectIntrospection dbus_libs libgcrypt ];
-   nativeBuildInputs = [ pkgconfig intltool ];
- 
+diff --git a/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix b/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix
+index 91b596cc4d38..8418863eabb5 100644
+--- a/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix
++++ b/pkgs/development/libraries/kde-frameworks/kdesignerplugin.nix
+@@ -11,6 +11,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+     kcompletion kconfig kconfigwidgets kcoreaddons kiconthemes kio kitemviews
+-    kplotting ktextwidgets kwidgetsaddons kxmlgui qttools sonnet
++    kplotting ktextwidgets kwidgetsaddons kxmlgui sonnet
+   ];
++  propagatedBuildInputs = [ qttools ];
+ }
