@@ -1,15 +1,15 @@
-From: "jarry9" <jarry9@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to reset all confgi files of a package?
-Date: Thu, 06 Jul 2017 05:42:56 +0000
-Message-ID: <26533.closed.1499319776@nixpkgs.nixlore.dev>
-In-Reply-To: <26533@nixpkgs.nixlore.dev>
-References: <26533@nixpkgs.nixlore.dev>
+Subject: Re: Allow setting timezone via timedatectl
+Date: Fri, 07 Jul 2017 12:15:33 +0000
+Message-ID: <26469.c313665438@nixpkgs.nixlore.dev>
+In-Reply-To: <26469@nixpkgs.nixlore.dev>
+References: <26469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26533
-X-GitHub-Login: jarry9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26469#issuecomment-313665438
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Setting the timezone has a use on servers. Ignoring that use case is a bad idea. Adding support for the mobile international user is a good idea. Using `null` is a hack. Just add a flag like `imperativeTimezonemanagement` (or come up with a better name).
