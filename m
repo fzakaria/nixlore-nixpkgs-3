@@ -1,86 +1,64 @@
 From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] openjdk 9: make two more warnings-as-errors non-fatal
-Date: Fri, 07 Jul 2017 00:29:45 +0000
-Message-ID: <27194.patch.46fc73689f5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] openjdk 9: update installPhase for modularization
+Date: Fri, 07 Jul 2017 00:29:46 +0000
+Message-ID: <27194.patch.fb55bb519eb2@nixpkgs.nixlore.dev>
 In-Reply-To: <27194@nixpkgs.nixlore.dev>
 References: <27194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27194/commits/46fc73689f5b699f1d14d2d678bcdd7ceb0d1038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27194/commits/fb55bb519eb234986cf6e71bc064e5346c958fc6
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this requires that we switch to configureFlagsArray to deal with
-whitespace
+* separate jdk and jre images are now present under build/*/images
 
-the errors being suppressed are show below:
+* samples have been removed (JEP 298)
+  -- TODO that JEP says demos will be gone too, but it seems some are still present?
 
-* For target support_native_java.desktop_libawt_xawt_awt_Robot.o:
-/tmp/nix-build-openjdk-9ea-b176.drv-0/jdk9-jdk-9+176/jdk/src/java.desktop/unix/native/libawt_xawt/awt/awt_Robot.c: In function 'isXCompositeDisplay':
-/tmp/nix-build-openjdk-9ea-b176.drv-0/jdk9-jdk-9+176/jdk/src/java.desktop/unix/native/libawt_xawt/awt/awt_Robot.c:152:50: error: embedded '\0' in format
-[-Werror=format-contains-nul]
-     snprintf(NET_WM_CM_Sn, sizeof(NET_WM_CM_Sn), "_NET_WM_CM_S%d\0", screenNumber);
-                                                  ^
-/tmp/nix-build-openjdk-9ea-b176.drv-0/jdk9-jdk-9+176/jdk/src/java.desktop/unix/native/libawt_xawt/awt/awt_Robot.c:152:50: error: embedded '\0' in format
-[-Werror=format-contains-nul]
-cc1: all warnings being treated as errors
-* For target support_native_jdk.hotspot.agent_libsa_ps_core.o:
-/tmp/nix-build-openjdk-9ea-b176.drv-0/jdk9-jdk-9+176/hotspot/src/jdk.hotspot.agent/linux/native/libsaproc/ps_core.c: In function 'read_exec_segments':
-/tmp/nix-build-openjdk-9ea-b176.drv-0/jdk9-jdk-9+176/hotspot/src/jdk.hotspot.agent/linux/native/libsaproc/ps_core.c:834:7: error: ignoring return value of 'pread', declared
-with attribute warn_unused_result [-Werror=unused-result]
-       pread(ph->core->exec_fd, interp_name, exec_php->p_filesz, exec_php->p_offset);
-       ^
-cc1: all warnings being treated as errors
+* bina directory is no longer present
 ---
- pkgs/development/compilers/openjdk/9.nix | 35 ++++++++++++------------
- 1 file changed, 18 insertions(+), 17 deletions(-)
+ pkgs/development/compilers/openjdk/9.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/compilers/openjdk/9.nix b/pkgs/development/compilers/openjdk/9.nix
-index 58c1b84722b6..a9f07c632a6f 100644
+index a9f07c632a6f..e2a23fe1ffea 100644
 --- a/pkgs/development/compilers/openjdk/9.nix
 +++ b/pkgs/development/compilers/openjdk/9.nix
-@@ -100,24 +100,25 @@ let
-     preConfigure = ''
-       chmod +x configure
-       substituteInPlace configure --replace /bin/bash "${bash}/bin/bash"
--    '';
+@@ -131,7 +131,7 @@ let
+     installPhase = ''
+       mkdir -p $out/lib/openjdk $out/share $jre/lib/openjdk
  
--    configureFlags = [
--      "--with-boot-jdk=${bootjdk.home}"
--      "--with-update-version=${update}"
--      "--with-build-number=${build}"
--      "--with-milestone=fcs"
--      "--enable-unlimited-crypto"
--      "--disable-debug-symbols"
--      "--disable-freetype-bundling"
--      "--with-zlib=system"
--      "--with-giflib=system"
--      "--with-stdc++lib=dynamic"
--
--      # glibc 2.24 deprecated readdir_r so we need this
--      # See https://www.mail-archive.com/openembedded-devel@lists.openembedded.org/msg49006.html
--      "--with-extra-cflags=\"-Wno-error=deprecated-declarations\""
--    ] ++ lib.optional minimal "--disable-headful";
-+      configureFlagsArray=(
-+        "--with-boot-jdk=${bootjdk.home}"
-+        "--with-update-version=${update}"
-+        "--with-build-number=${build}"
-+        "--with-milestone=fcs"
-+        "--enable-unlimited-crypto"
-+        "--disable-debug-symbols"
-+        "--disable-freetype-bundling"
-+        "--with-zlib=system"
-+        "--with-giflib=system"
-+        "--with-stdc++lib=dynamic"
-+
-+        # glibc 2.24 deprecated readdir_r so we need this
-+        # See https://www.mail-archive.com/openembedded-devel@lists.openembedded.org/msg49006.html
-+        "--with-extra-cflags=-Wno-error=deprecated-declarations -Wno-error=format-contains-nul -Wno-error=unused-result"
-+    ''
-+    + lib.optionalString minimal "\"--disable-headful\""
-+    + ");";
+-      cp -av build/*/images/j2sdk-image/* $out/lib/openjdk
++      cp -av build/*/images/jdk/* $out/lib/openjdk
  
-     NIX_LDFLAGS= lib.optionals (!minimal) [
-       "-lfontconfig" "-lcups" "-lXinerama" "-lXrandr" "-lmagic"
+       # Remove some broken manpages.
+       rm -rf $out/lib/openjdk/man/ja*
+@@ -145,15 +145,15 @@ let
+       ln -s $out/include/linux/*_md.h $out/include/
+ 
+       # Remove crap from the installation.
+-      rm -rf $out/lib/openjdk/demo $out/lib/openjdk/sample
++      rm -rf $out/lib/openjdk/demo
+       ${lib.optionalString minimal ''
+         rm $out/lib/openjdk/jre/lib/${architecture}/{libjsound,libjsoundalsa,libsplashscreen,libawt*,libfontmanager}.so
+         rm $out/lib/openjdk/jre/bin/policytool
+         rm $out/lib/openjdk/bin/{policytool,appletviewer}
+       ''}
+ 
+-      # Move the JRE to a separate output and setup fallback fonts
+-      mv $out/lib/openjdk/jre $jre/lib/openjdk/
++      # Copy the JRE to a separate output and setup fallback fonts
++      cp -av build/*/images/jre $jre/lib/openjdk/
+       mkdir $out/lib/openjdk/jre
+       ${lib.optionalString (!minimal) ''
+         mkdir -p $jre/lib/openjdk/jre/lib/fonts/fallback
+@@ -161,7 +161,6 @@ let
+       ''}
+       lndir $jre/lib/openjdk/jre $out/lib/openjdk/jre
+ 
+-      rm -rf $out/lib/openjdk/jre/bina
+       ln -s $out/lib/openjdk/bin $out/lib/openjdk/jre/bin
+ 
+       # Make sure cmm/*.pf are not symlinks:
