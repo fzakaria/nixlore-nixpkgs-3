@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-ftp: init at 1.4.0
-Date: Fri, 07 Jul 2017 14:44:53 +0000
-Message-ID: <27177.rc126164535@nixpkgs.nixlore.dev>
-In-Reply-To: <27177.rc125942875@nixpkgs.nixlore.dev>
-References: <27177@nixpkgs.nixlore.dev> <27177.rc125942875@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2017 14:45:09 +0000
+Message-ID: <27177.merged.1499438709@nixpkgs.nixlore.dev>
+In-Reply-To: <27177@nixpkgs.nixlore.dev>
+References: <27177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27177#discussion_r126164535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27177
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/git-ftp/default.nix b/pkgs/development/tools/git-ftp/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  # fixupPhase is needed for manpages
-> +  phases = ["unpackPhase" "installPhase" "fixupPhase"];
-> +
-> +  installPhase = ''
-> +    make install${lib.optionalString (!stdenv.isDarwin) "-all"} prefix=$out
-> +  '';
-> +
-> +  buildInputs = lib.optionals (!stdenv.isDarwin) [pandoc man-db];
-
-afaik manpages are still usable on darwin.
+Merged into master as 515d5d577bbcdaa28c8ec76116d61ae3af3e6ee1.
