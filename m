@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
-Date: Fri, 07 Jul 2017 16:13:27 +0000
-Message-ID: <27165.c313726043@nixpkgs.nixlore.dev>
-In-Reply-To: <27165@nixpkgs.nixlore.dev>
-References: <27165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] network-manager: fix hard-coded path for modprobe
+Date: Fri, 07 Jul 2017 16:13:59 +0000
+Message-ID: <27187.c313726198@nixpkgs.nixlore.dev>
+In-Reply-To: <27187@nixpkgs.nixlore.dev>
+References: <27187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#issuecomment-313726043
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27187#issuecomment-313726198
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some distros, e.g. one pseudo-fork, don't even allow unfree stuff into the main repo, typically for "ideological reasons" :-)  If we distributed non-distributable packages, that could be quite a legal problem.
+Thanks. I've pushed 21ef8d5c89281a71750cdf51ef7c8d69c52b63ed to staging.
