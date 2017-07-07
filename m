@@ -1,21 +1,36 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "zraexy" <zraexy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nonexistent directories in PATH
-Date: Fri, 07 Jul 2017 21:03:28 +0000
-Message-ID: <27195.c313792354@nixpkgs.nixlore.dev>
-In-Reply-To: <27195@nixpkgs.nixlore.dev>
-References: <27195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qsyncthingtray: 0.5.7 -> 0.5.8
+Date: Fri, 07 Jul 2017 21:05:21 +0000
+Message-ID: <27225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313792354
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27225
+X-GitHub-Login: zraexy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's good for our purposes, but I also think it deviates from expected behavior for `fenv` in general because `bash` doesn't do such checks and will happily add such paths, and it also means that NixOS users using fish will have additional environment differences to NixOS users using bash. Do we care about that?
+###### Motivation for this change
 
-Maybe as an alternative (I don't love this) , we can check for a non-existent path and in that case redirect stderr for that ´set´ call to a log file or `/dev/null`?
 
-This way we'll get identical environments to those of bash users but still suppress those warnings.
 
-What do you think?
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27225
+base-commit: 89fcb633266e4b96bd206393df333b773a64f260
