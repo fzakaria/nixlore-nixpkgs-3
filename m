@@ -1,27 +1,26 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.7 -> 0.9.9.post2
-Date: Fri, 07 Jul 2017 13:08:23 +0000
-Message-ID: <27094.rc126141995@nixpkgs.nixlore.dev>
-In-Reply-To: <27094.rc125395918@nixpkgs.nixlore.dev>
-References: <27094@nixpkgs.nixlore.dev> <27094.rc125395918@nixpkgs.nixlore.dev>
+Subject: Re: Nonexistent directories in PATH
+Date: Fri, 07 Jul 2017 13:09:44 +0000
+Message-ID: <27195.c313676294@nixpkgs.nixlore.dev>
+In-Reply-To: <27195@nixpkgs.nixlore.dev>
+References: <27195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#discussion_r126141995
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313676294
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/buildbot/master.nix b/nixos/modules/services/continuous-integration/buildbot/master.nix
-> @@ -225,11 +225,7 @@ in {
-> [...]
->          Group = cfg.group;
->          WorkingDirectory = cfg.home;
-> -        Environment = "PYTHONPATH=${cfg.package}/lib/python2.7/site-packages:${pkgs.buildbot-plugins.www}/lib/python2.7/site-packages:${pkgs.buildbot-plugins.waterfall-view}/lib/python2.7/site-packages:${pkgs.buildbot-plugins.console-view}/lib/python2.7/site-packages:${pkgs.python27Packages.future}/lib/python2.7/site-packages:${pkgs.python27Packages.dateutil}/lib/python2.7/site-packages:${pkgs.python27Packages.six}/lib/python2.7/site-packages:${pkgs.python27Packages.sqlalchemy}/lib/python2.7/site-packages:${pkgs.python27Packages.jinja2}/lib/python2.7/site-packages:${pkgs.python27Packages.markupsafe}/lib/python2.7/site-packages:${pkgs.python27Packages.sqlalchemy_migrate}/lib/python2.7/site-packages:${pkgs.python27Packages.tempita}/lib/python2.7/site-packages:${pkgs.python27Packages.decorator}/lib/python2.7/site-packages:${pkgs.python27Packages.sqlparse}/lib/python2.7/site-packages:${pkgs.python27Packages.txaio}/lib/python2.7/site-packages:${pkgs.python27Packages.autobahn}/lib/python2.7/site-packages:${pkgs.python27Packages.pyjwt}/lib/python2.7/site-packages:${pkgs.python27Packages.distro}/lib/python2.7/site-packages:${pkgs.python27Packages.pbr}/lib/python2.7/site-packages:${pkgs.python27Packages.urllib3}/lib/python2.7/site-packages";
-> -
-> -        # NOTE: call twistd directly with stdout logging for systemd
-> -        #ExecStart = "${cfg.package}/bin/buildbot start --nodaemon ${cfg.buildbotDir}";
-> -        ExecStart = "${pkgs.python27Packages.twisted}/bin/twistd -n -l - -y ${cfg.buildbotDir}/buildbot.tac";
-> +        ExecStart = "${cfg.package}/bin/buildbot start --nodaemon ${cfg.buildbotDir}";
+> Nope, unless your definition of "recently" stretches to 2006
 
-`buildbotDir` containing whitespace didn't work before this PR, so it's not really the job of this PR to fix it.
+That's strange, I believe it started to appear since fish 2.3.0.
+
+> Which script is responsible for getting the paths into fish?
+> Why does it set them unconditionally?
+
+I believe the source is nixos/modules/programs/environment.nix.
+The file itself says the options should be moved in more appropriate places.
+
+The environment file is then sourced using foreign-environment in nixos/modules/programs/fish.nix
+(`fenv source ${config.system.build.setEnvironment}`)
