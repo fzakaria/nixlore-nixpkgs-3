@@ -1,16 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nonexistent directories in PATH
-Date: Fri, 07 Jul 2017 11:14:53 +0000
-Message-ID: <27195.c313654465@nixpkgs.nixlore.dev>
-In-Reply-To: <27195@nixpkgs.nixlore.dev>
-References: <27195@nixpkgs.nixlore.dev>
+Subject: [printing] Add PPD driver for Dell-MFP-Laser-3115cn
+Date: Fri, 07 Jul 2017 11:21:57 +0000
+Message-ID: <27204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313654465
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27204
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The warning was only recently added into fish and I'm not aware of any way to hide it.
-The motivation probably was when you manually do `set PATH <not-existing-path> $PATH` you can save yourself some time finding a typo but having non-existing directories in PATH should cause no problem at all.
+## Issue description
+Please turn the attached PPD driver for the Dell-MFP-Laser-3115cn [1] into something which can be pointed to in a CUPS configuration. Unmodified redistribution is permitted by the copyright holder.
+
+I had to rename the file to .txt instead of the original .ppd, because GitHub doesn't allow one to upload ppd files.
+
+[Dell-MFP-Laser-3115cn.txt](https://github.com/NixOS/nixpkgs/files/1130809/Dell-MFP-Laser-3115cn.txt)
+
+`nixpkgs/pkgs/misc/drivers/dell-3115cn` would be a good place to put it. 
+
+[1] http://www.dell.com/support/home/us/en/04/product-support/product/dell-3115cn/drivers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27204
