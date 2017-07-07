@@ -1,36 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux: Enable more I/O schedulers
-Date: Fri, 07 Jul 2017 08:58:27 +0000
-Message-ID: <27201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux: Enable more I/O schedulers
+Date: Fri, 07 Jul 2017 08:58:28 +0000
+Message-ID: <27201.patch.ff348f4b6dc3@nixpkgs.nixlore.dev>
+In-Reply-To: <27201@nixpkgs.nixlore.dev>
+References: <27201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27201/commits/ff348f4b6dc3e3c95370489d002ba7b7a04ae7d3
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-We only have cfq and noop, so add other I/O schedulers (deadline, mq-deadline, mq-kyber and mq-bfq). Values are default ones, except the mq-bfq, which is disabled by default, but it makes no harm to build it as module for early adopters.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/kernel/common-config.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27201
-base-commit: b8726c346cdb12a1537c94a2f18f46dc822c8e1b
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 912fb8dcee49..cdae5b289902 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -92,6 +92,14 @@ with stdenv.lib;
+   # module, so that the initrd gets a good I/O scheduler.
+   IOSCHED_CFQ y
+   BLK_CGROUP y # required by CFQ
++  IOSCHED_DEADLINE y
++  ${optionalString (versionAtLeast version "4.11") ''
++    MQ_IOSCHED_DEADLINE y
++  ''}
++  ${optionalString (versionAtLeast version "4.12") ''
++    MQ_IOSCHED_KYBER y
++    IOSCHED_BFQ m
++  ''}
+ 
+   # Enable NUMA.
+   NUMA? y
