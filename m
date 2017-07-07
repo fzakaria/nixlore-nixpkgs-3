@@ -1,17 +1,16 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "tw-360vier" <tw-360vier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] NixOS snapper integration
-Date: Fri, 07 Jul 2017 15:04:44 +0000
-Message-ID: <27154.r48632290@nixpkgs.nixlore.dev>
-In-Reply-To: <27154@nixpkgs.nixlore.dev>
-References: <27154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-ftp: init at 1.4.0
+Date: Fri, 07 Jul 2017 15:08:30 +0000
+Message-ID: <27177.c313708823@nixpkgs.nixlore.dev>
+In-Reply-To: <27177@nixpkgs.nixlore.dev>
+References: <27177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27154#pullrequestreview-48632290
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27177#issuecomment-313708823
+X-GitHub-Login: tw-360vier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xABAB <0xABAB@users.noreply.github.com>
+thank you!
+keep up the good work!
