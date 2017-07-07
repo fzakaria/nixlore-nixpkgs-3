@@ -1,22 +1,27 @@
-From: "wheatdog" <wheatdog@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
-Date: Fri, 07 Jul 2017 15:42:34 +0000
-Message-ID: <27165.rc126178722@nixpkgs.nixlore.dev>
-In-Reply-To: <27165.rc126157479@nixpkgs.nixlore.dev>
-References: <27165@nixpkgs.nixlore.dev> <27165.rc126157479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Harden stdenv in two misc ways
+Date: Fri, 07 Jul 2017 15:46:50 +0000
+Message-ID: <27215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#discussion_r126178722
-X-GitHub-Login: wheatdog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27215
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -13096,6 +13096,8 @@ with pkgs;
->  
->    ttf_bitstream_vera = callPackage ../data/fonts/ttf-bitstream-vera { };
->  
-> +  ttf_envy_code_r = callPackage ../data/fonts/ttf-envy-code-r {};
+###### Motivation for this change
 
-Actually, I prefer dahes, too. I will fix it.
+This is a few easy things pulled out of https://github.com/NixOS/nixpkgs/pull/26805 . The one downside is that a fairly new system bash will be required for impure `nix-shell` to work with these "namerefs"---this affects MacOS last I checked.
+
+###### Things done
+
+Manually built part of the linux stdenv with the original PR.
+
+---
+
+CC @Dridus
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27215
+base-commit: 7e3a1a58cf8e5bf6cac5811493389953090f678a
