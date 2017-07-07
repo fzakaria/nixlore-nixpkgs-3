@@ -1,36 +1,69 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] spectacle: fixup inputs and outputs
-Date: Fri, 07 Jul 2017 20:27:02 +0000
-Message-ID: <27224.patch.668b0aa1a8d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] kmbox: init at 17.04.0
+Date: Fri, 07 Jul 2017 20:27:03 +0000
+Message-ID: <27224.patch.47c74997a46e@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/668b0aa1a8d575b40f37c9779c63e43da6021711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/47c74997a46e3c74916d668fab06902718672b44
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/spectacle.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/kde/default.nix |  5 +++--
+ pkgs/applications/kde/kmbox.nix   | 16 ++++++++++++++++
+ 2 files changed, 19 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/applications/kde/kmbox.nix
 
-diff --git a/pkgs/applications/kde/spectacle.nix b/pkgs/applications/kde/spectacle.nix
-index 1be07fe6fe86..6deec6aaabb4 100644
---- a/pkgs/applications/kde/spectacle.nix
-+++ b/pkgs/applications/kde/spectacle.nix
-@@ -11,10 +11,9 @@ mkDerivation {
-   name = "spectacle";
-   meta = with lib; { maintainers = with maintainers; [ ttuegel ]; };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
--  buildInputs = [ ki18n xcb-util-cursor ];
--  propagatedBuildInputs = [
--    kconfig kcoreaddons kdbusaddons kdeclarative kio knotifications
--    kscreen kwidgetsaddons kwindowsystem kxmlgui libkipi qtx11extras
-+  buildInputs = [
-+    kconfig kcoreaddons kdbusaddons kdeclarative ki18n kio knotifications
-+    kscreen kwidgetsaddons kwindowsystem kxmlgui libkipi qtx11extras xcb-util-cursor
-   ];
-   propagatedUserEnvPkgs = [ kipi-plugins libkipi ];
- }
+diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
+index 90af8bf1611b..1864605daf98 100644
+--- a/pkgs/applications/kde/default.nix
++++ b/pkgs/applications/kde/default.nix
+@@ -63,19 +63,20 @@ let
+       gwenview = callPackage ./gwenview.nix {};
+       k3b = callPackage ./k3b.nix {};
+       kate = callPackage ./kate.nix {};
+-      kdenlive = callPackage ./kdenlive.nix {};
+-      kcalc = callPackage ./kcalc.nix {};
+       kcachegrind = callPackage ./kcachegrind.nix {};
++      kcalc = callPackage ./kcalc.nix {};
+       kcolorchooser = callPackage ./kcolorchooser.nix {};
+       kcontacts = callPackage ./kcontacts.nix {};
+       kdegraphics-mobipocket = callPackage ./kdegraphics-mobipocket.nix {};
+       kdegraphics-thumbnailers = callPackage ./kdegraphics-thumbnailers.nix {};
+       kdenetwork-filesharing = callPackage ./kdenetwork-filesharing.nix {};
++      kdenlive = callPackage ./kdenlive.nix {};
+       kdf = callPackage ./kdf.nix {};
+       kgpg = callPackage ./kgpg.nix {};
+       khelpcenter = callPackage ./khelpcenter.nix {};
+       kig = callPackage ./kig.nix {};
+       kio-extras = callPackage ./kio-extras.nix {};
++      kmbox = callPackage ./kmbox.nix {};
+       kmime = callPackage ./kmime.nix {};
+       kmix = callPackage ./kmix.nix {};
+       kolourpaint = callPackage ./kolourpaint.nix {};
+diff --git a/pkgs/applications/kde/kmbox.nix b/pkgs/applications/kde/kmbox.nix
+new file mode 100644
+index 000000000000..4b6b72a37344
+--- /dev/null
++++ b/pkgs/applications/kde/kmbox.nix
+@@ -0,0 +1,16 @@
++{
++  mkDerivation, lib, kdepimTeam,
++  extra-cmake-modules, kdoctools,
++  kmime, qtbase,
++}:
++
++mkDerivation {
++  name = "kmbox";
++  meta = {
++    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
++    maintainers = kdepimTeam;
++  };
++  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
++  buildInputs = [ kmime qtbase ];
++  outputs = [ "out" "dev" ];
++}
