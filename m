@@ -1,48 +1,41 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] okteta: fixup inputs
-Date: Fri, 07 Jul 2017 20:28:10 +0000
-Message-ID: <27224.patch.46ecfa19085d@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] ark: use plain unzip
+Date: Fri, 07 Jul 2017 20:28:11 +0000
+Message-ID: <27224.patch.933f384fc720@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/46ecfa19085d74cad42b9c0a2a22733cbe497323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/933f384fc72008ea60b4772be1f2a5cd0e01da1e
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Use plain unzip instead of unzipNLS, which is unnecessary and also broken.
 ---
- pkgs/applications/kde/okteta.nix | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/applications/kde/ark/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/okteta.nix b/pkgs/applications/kde/okteta.nix
-index 1d44bb27fa3e..b985d7170d9e 100644
---- a/pkgs/applications/kde/okteta.nix
-+++ b/pkgs/applications/kde/okteta.nix
-@@ -1,9 +1,7 @@
- {
-   mkDerivation, lib,
--  extra-cmake-modules, kdoctools,
--  qtscript, kconfig, kinit, karchive,
--  kcmutils, kconfigwidgets, knewstuff, kparts, qca-qt5,
--  shared_mime_info
-+  extra-cmake-modules, kdoctools, shared_mime_info,
-+  kconfig, kinit, kcmutils, kconfigwidgets, knewstuff, kparts, qca-qt5, qtscript
- }:
+diff --git a/pkgs/applications/kde/ark/default.nix b/pkgs/applications/kde/ark/default.nix
+index df15f6b0f188..013e2e63f599 100644
+--- a/pkgs/applications/kde/ark/default.nix
++++ b/pkgs/applications/kde/ark/default.nix
+@@ -7,7 +7,7 @@
+   khtml, kio, kparts, kpty, kservice, kwidgetsaddons, libarchive,
  
- mkDerivation {
-@@ -12,10 +10,8 @@ mkDerivation {
-     license = with lib.licenses; [ gpl2 ];
-     maintainers = with lib.maintainers; [ peterhoeg ];
-   };
--  nativeBuildInputs = [ qtscript extra-cmake-modules kdoctools ];
--  buildInputs = [ shared_mime_info ];
--  propagatedBuildInputs = [
--    kconfig kinit kcmutils kconfigwidgets knewstuff kparts qca-qt5
--    karchive
-+  nativeBuildInputs = [ extra-cmake-modules kdoctools shared_mime_info ];
-+  buildInputs = [
-+    kconfig kinit kcmutils kconfigwidgets knewstuff kparts qca-qt5 qtscript
-   ];
- }
+   # Archive tools
+-  p7zip, unzipNLS, zip,
++  p7zip, unzip, zip,
+ 
+   # Unfree tools
+   unfreeEnableUnrar ? false, unrar,
+@@ -25,7 +25,7 @@ mkDerivation {
+     let
+       PATH =
+         lib.makeBinPath
+-        ([ p7zip unzipNLS zip ] ++ lib.optional unfreeEnableUnrar unrar);
++        ([ p7zip unzip zip ] ++ lib.optional unfreeEnableUnrar unrar);
+     in ''
+       wrapProgram "$out/bin/ark" --prefix PATH: "${PATH}"
+     '';
