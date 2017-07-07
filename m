@@ -1,27 +1,23 @@
-From: "regellosigkeitsaxiom" <regellosigkeitsaxiom@users.noreply.github.com>
+From: "jamessan" <jamessan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Fri, 07 Jul 2017 18:51:12 +0000
-Message-ID: <27105.rc126219902@nixpkgs.nixlore.dev>
-In-Reply-To: <27105.rc125394296@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev> <27105.rc125394296@nixpkgs.nixlore.dev>
+Subject: neovim: Should statically link against jemalloc on OSX
+Date: Fri, 07 Jul 2017 18:51:43 +0000
+Message-ID: <27223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#discussion_r126219902
-X-GitHub-Login: regellosigkeitsaxiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27223
+X-GitHub-Login: jamessan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/networking.nix b/nixos/modules/config/networking.nix
-> @@ -187,11 +199,11 @@ in
->          "rpc".source = pkgs.glibc.out + "/etc/rpc";
->  
->          # /etc/hosts: Hostname-to-IP mappings.
-> -        "hosts".text =
-> +        "hosts".text = let foo = concatStringsSep " " cfg.extraLocalHosts; in
+## Issue description
 
-By naming this "variable" `foo` I meant that its name does not hold any significance in semantic space of whole program. It is just a technical variable for text that occurs in several (two in this case) places, an its purpose is minor increase in bug-proofness in a way that one will not change this text in one place and forget to do same in the other.
+When dynamically linking to jemalloc on OSX, neovim can encounter this jemalloc bug --
+ https://github.com/jemalloc/jemalloc/issues/895.  Static linking somehow avoids that jemalloc bug, thus preventing people from running into issues like https://github.com/neovim/neovim/issues/5681 and https://github.com/neovim/neovim/issues/6972.
 
-Its scope is limited to several lines, and its use is kinda obvious, so it should not be a problem (except greping source).
+We're changing neovim to [prefer static linkage for jemalloc on OSX](https://github.com/neovim/neovim/pull/6979), but that won't be released soon.  It may be worthwhile to change the NixOS package to static link.
 
-It is just a coding style thing, and I do not hold it dear. So if you propose how should be done, it should not be a problem at all.
+Also, there was some concern that the upstream change could break the part of the package build that [changes the path to the dynamic library](https://github.com/NixOS/nixpkgs/blob/3abfc161f947fd3487a2ff65a0fdf24415df3505/pkgs/applications/editors/neovim/default.nix#L132-L136).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27223
