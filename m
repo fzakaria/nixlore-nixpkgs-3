@@ -1,90 +1,30 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] grantlee5: multiple outputs
-Date: Fri, 07 Jul 2017 20:27:50 +0000
-Message-ID: <27224.patch.5a609e389a28@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] kwallet: remove legacy D-Bus service
+Date: Fri, 07 Jul 2017 20:27:51 +0000
+Message-ID: <27224.patch.597a1c6a9edd@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/5a609e389a28915c949c4c37d304c6ebf52adbb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/597a1c6a9edd76ef9e32ee3f0122e758d2205756
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/grantlee/5/default.nix          | 23 ++++++++++++++++---
- .../libraries/grantlee/5/setup-hook.sh        | 23 +++++++++++++++++++
- 2 files changed, 43 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/grantlee/5/setup-hook.sh
+ pkgs/development/libraries/kde-frameworks/kwallet.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/grantlee/5/default.nix b/pkgs/development/libraries/grantlee/5/default.nix
-index 7025877c8477..571ad98c38cc 100644
---- a/pkgs/development/libraries/grantlee/5/default.nix
-+++ b/pkgs/development/libraries/grantlee/5/default.nix
-@@ -1,8 +1,10 @@
--{ stdenv, lib, copyPathsToStore, fetchurl, qtbase, qtscript, cmake }:
-+{ mkDerivation, lib, copyPathsToStore, fetchurl, qtbase, qtscript, cmake }:
- 
--stdenv.mkDerivation rec {
-+mkDerivation rec {
-   name = "grantlee-${version}";
-   version = "5.1.0";
-+  grantleeCompatVersion = "5.1";
-+  grantleePluginPrefix = "lib/grantlee/${grantleeCompatVersion}";
- 
-   src = fetchurl {
-     url = "https://github.com/steveire/grantlee/archive/v${version}.tar.gz";
-@@ -15,7 +17,22 @@ stdenv.mkDerivation rec {
-   buildInputs = [ qtbase qtscript ];
-   nativeBuildInputs = [ cmake ];
- 
--  meta = with stdenv.lib; {
-+  outputs = [ "out" "dev" "bin" ];
-+  postInstall = ''
-+    moveToOutput "$grantleePluginPrefix" "$bin"
-+
-+    # CMake checks that the provided libraries and plugins exist
-+    # Link libraries into $dev to satisfy CMake
-+    mkdir -p $dev/lib
-+    find $out/lib -name '*.so.*' -exec ln -s \{\} $dev/lib \;
-+
-+    # Link plugins into $dev to satisfy CMake
-+    ln -s $bin/lib/grantlee $dev/lib
+diff --git a/pkgs/development/libraries/kde-frameworks/kwallet.nix b/pkgs/development/libraries/kde-frameworks/kwallet.nix
+index ece915071ad0..66c8301215b4 100644
+--- a/pkgs/development/libraries/kde-frameworks/kwallet.nix
++++ b/pkgs/development/libraries/kde-frameworks/kwallet.nix
+@@ -16,4 +16,7 @@ mkDerivation {
+   ];
+   propagatedBuildInputs = [ qtbase ];
+   patches = [ ./kwallet-dbus.patch ];
++  postFixup = ''
++    rm "''${!outputBin}/share/dbus-1/services/org.kde.kwalletd.service"
 +  '';
-+
-+  setupHook = ./setup-hook.sh;
-+
-+  meta = with lib; {
-     description = "Qt5 port of Django template system";
-     longDescription = ''
-       Grantlee is a plugin based String Template system written using the Qt
-diff --git a/pkgs/development/libraries/grantlee/5/setup-hook.sh b/pkgs/development/libraries/grantlee/5/setup-hook.sh
-new file mode 100644
-index 000000000000..d11ef5883a1f
---- /dev/null
-+++ b/pkgs/development/libraries/grantlee/5/setup-hook.sh
-@@ -0,0 +1,23 @@
-+grantleePluginPrefix=@grantleePluginPrefix@
-+
-+providesGrantleeRuntime() {
-+    [ -d "$1/$grantleePluginPrefix" ]
-+}
-+
-+_grantleeCrossEnvHook() {
-+    if providesQtRuntime "$1"; then
-+        propagatedBuildInputs+=" $1"
-+        propagatedUserEnvPkgs+=" $1"
-+    fi
-+}
-+crossEnvHooks+=(_grantleeCrossEnvHook)
-+
-+_grantleeEnvHook() {
-+    if providesGrantleeRuntime "$1"; then
-+        propagatedNativeBuildInputs+=" $1"
-+        if [ -z "$crossConfig" ]; then
-+        propagatedUserEnvPkgs+=" $1"
-+        fi
-+    fi
-+}
-+envHooks+=(_grantleeEnvHook)
+ }
