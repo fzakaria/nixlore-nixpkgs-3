@@ -1,55 +1,55 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] kontactinterface: init at 17.04.0
-Date: Fri, 07 Jul 2017 20:27:07 +0000
-Message-ID: <27224.patch.0601524c047a@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] kldap: init at 17.04.0
+Date: Fri, 07 Jul 2017 20:27:08 +0000
+Message-ID: <27224.patch.2d60e62d3676@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/0601524c047a68914e65021e94ca8ca0e96a935a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/2d60e62d3676d2c65970ab384505026b4f6132d6
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/default.nix          |  1 +
- pkgs/applications/kde/kontactinterface.nix | 17 +++++++++++++++++
+ pkgs/applications/kde/default.nix |  1 +
+ pkgs/applications/kde/kldap.nix   | 17 +++++++++++++++++
  2 files changed, 18 insertions(+)
- create mode 100644 pkgs/applications/kde/kontactinterface.nix
+ create mode 100644 pkgs/applications/kde/kldap.nix
 
 diff --git a/pkgs/applications/kde/default.nix b/pkgs/applications/kde/default.nix
-index 062a2b03b091..ae2edf3bf615 100644
+index ae2edf3bf615..52b612095ef3 100644
 --- a/pkgs/applications/kde/default.nix
 +++ b/pkgs/applications/kde/default.nix
-@@ -84,6 +84,7 @@ let
-       kolourpaint = callPackage ./kolourpaint.nix {};
-       kompare = callPackage ./kompare.nix {};
-       konsole = callPackage ./konsole.nix {};
-+      kontactinterface = callPackage ./kontactinterface.nix {};
-       kpimtextedit = callPackage ./kpimtextedit.nix {};
-       krfb = callPackage ./krfb.nix {};
-       kwalletmanager = callPackage ./kwalletmanager.nix {};
-diff --git a/pkgs/applications/kde/kontactinterface.nix b/pkgs/applications/kde/kontactinterface.nix
+@@ -77,6 +77,7 @@ let
+       khelpcenter = callPackage ./khelpcenter.nix {};
+       kig = callPackage ./kig.nix {};
+       kio-extras = callPackage ./kio-extras.nix {};
++      kldap = callPackage ./kldap.nix {};
+       kmailtransport = callPackage ./kmailtransport.nix {};
+       kmbox = callPackage ./kmbox.nix {};
+       kmime = callPackage ./kmime.nix {};
+diff --git a/pkgs/applications/kde/kldap.nix b/pkgs/applications/kde/kldap.nix
 new file mode 100644
-index 000000000000..f2df628f3018
+index 000000000000..14a8aea5e67a
 --- /dev/null
-+++ b/pkgs/applications/kde/kontactinterface.nix
++++ b/pkgs/applications/kde/kldap.nix
 @@ -0,0 +1,17 @@
 +{
 +  mkDerivation, lib, kdepimTeam,
 +  extra-cmake-modules, kdoctools,
-+  kiconthemes, kparts, kwindowsystem, kxmlgui
++  cyrus_sasl, ki18n, kio, kmbox, openldap
 +}:
 +
 +mkDerivation {
-+  name = "kontactinterface";
++  name = "kldap";
 +  meta = {
 +    license = with lib.licenses; [ gpl2 lgpl21 fdl12 ];
 +    maintainers = kdepimTeam;
 +  };
 +  nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-+  buildInputs = [
-+    kiconthemes kparts kwindowsystem kxmlgui
-+  ];
++  buildInputs = [ ki18n kio kmbox ];
++  propagatedBuildInputs = [ cyrus_sasl openldap ];
++  outputs = [ "out" "dev" ];
 +}
