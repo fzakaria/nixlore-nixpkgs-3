@@ -1,49 +1,48 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] libkscreen: fix circular references
-Date: Fri, 07 Jul 2017 20:28:03 +0000
-Message-ID: <27224.patch.7c850a0fd6ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] Revert "kcmutils: fix kcm plugin path"
+Date: Fri, 07 Jul 2017 20:28:04 +0000
+Message-ID: <27224.patch.6ba0ab1b92c8@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/7c850a0fd6ada32eb3e24b63222caa32f9de960b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/6ba0ab1b92c89aa09847e06df27dda0938a3a45c
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit cb922bbd5855aba00b96f223dce50c4556472a25.
 ---
- pkgs/desktops/plasma-5/default.nix            | 2 ++
- pkgs/desktops/plasma-5/libkscreen/default.nix | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ .../kcmutils/kcmutils-fix-plugin-path.patch         | 13 -------------
+ .../libraries/kde-frameworks/kcmutils/series        |  1 -
+ 2 files changed, 14 deletions(-)
+ delete mode 100644 pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch
 
-diff --git a/pkgs/desktops/plasma-5/default.nix b/pkgs/desktops/plasma-5/default.nix
-index e386f3a319a1..a962d3054f81 100644
---- a/pkgs/desktops/plasma-5/default.nix
-+++ b/pkgs/desktops/plasma-5/default.nix
-@@ -71,6 +71,8 @@ let
-       propagateBin = propagate "bin";
- 
-       callPackage = self.newScope {
-+        inherit propagate propagateBin;
-+
-         mkDerivation = args:
-           let
-             inherit (args) name;
-diff --git a/pkgs/desktops/plasma-5/libkscreen/default.nix b/pkgs/desktops/plasma-5/libkscreen/default.nix
-index b81755ed7579..5625aa656ceb 100644
---- a/pkgs/desktops/plasma-5/libkscreen/default.nix
-+++ b/pkgs/desktops/plasma-5/libkscreen/default.nix
-@@ -1,5 +1,5 @@
- {
--  mkDerivation, lib, copyPathsToStore,
-+  mkDerivation, lib, copyPathsToStore, propagate,
-   extra-cmake-modules,
-   kwayland, libXrandr, qtx11extras
- }:
-@@ -13,4 +13,5 @@ mkDerivation {
-   preConfigure = ''
-     NIX_CFLAGS_COMPILE+=" -DNIXPKGS_LIBKSCREEN_BACKENDS=\"''${!outputBin}/$qtPluginPrefix/kf5/kscreen\""
-   '';
-+  setupHook = propagate "out";
- }
+diff --git a/pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch b/pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch
+deleted file mode 100644
+index e82ce7d592c8..000000000000
+--- a/pkgs/development/libraries/kde-frameworks/kcmutils/kcmutils-fix-plugin-path.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-Index: kcmutils-5.33.0/src/kcmoduleloader.cpp
+-===================================================================
+---- kcmutils-5.33.0.orig/src/kcmoduleloader.cpp
+-+++ kcmutils-5.33.0/src/kcmoduleloader.cpp
+-@@ -93,7 +93,7 @@ KCModule *KCModuleLoader::loadModule(con
+-         if (module) {
+-             return module;
+-         } else {
+--            KPluginLoader loader(KPluginLoader::findPlugin(QLatin1String("kcms/") + mod.service()->library()));
+-+            KPluginLoader loader(KPluginLoader::findPlugin(mod.service()->library()));
+-             KPluginFactory* factory = loader.factory();
+-             if (!factory) {
+-                 qWarning() << "Error loading KCM plugin" << mod.service()->library() << loader.errorString();
+diff --git a/pkgs/development/libraries/kde-frameworks/kcmutils/series b/pkgs/development/libraries/kde-frameworks/kcmutils/series
+index 6fbc4ca65635..f2c22554a455 100644
+--- a/pkgs/development/libraries/kde-frameworks/kcmutils/series
++++ b/pkgs/development/libraries/kde-frameworks/kcmutils/series
+@@ -1,3 +1,2 @@
+ kcmutils-follow-symlinks.patch
+ kcmutils-debug-module-loader.patch
+-kcmutils-fix-plugin-path.patch
