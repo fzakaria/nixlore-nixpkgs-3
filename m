@@ -1,61 +1,60 @@
 From: "Kevin Quick" <quick@sparq.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Add poly library for manipulating polynomials.
-Date: Fri, 07 Jul 2017 04:38:15 +0000
-Message-ID: <27197.patch.8ff05c85ee89@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] Update yices to add libpoly/mcsat functionality and add soname target.
+Date: Fri, 07 Jul 2017 04:38:16 +0000
+Message-ID: <27197.patch.6387a7ec8bd6@nixpkgs.nixlore.dev>
 In-Reply-To: <27197@nixpkgs.nixlore.dev>
 References: <27197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27197/commits/8ff05c85ee89bbb3241a194d85db2f37b057d178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27197/commits/6387a7ec8bd626ffae610bc08d4bc441f9afef15
 X-GitHub-Login: kquick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/logic/poly/default.nix            | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/science/logic/poly/default.nix
+ .../applications/science/logic/yices/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/poly/default.nix b/pkgs/applications/science/logic/poly/default.nix
-new file mode 100644
-index 000000000000..f573f0c15b4b
---- /dev/null
-+++ b/pkgs/applications/science/logic/poly/default.nix
-@@ -0,0 +1,22 @@
-+{stdenv, fetchurl, gmp, cmake, python}:
-+
-+let version = "0.1.3";
-+in
-+
-+stdenv.mkDerivation {
-+  name = "libpoly-${version}";
-+
-+  src = fetchurl {
-+    url = "https://github.com/SRI-CSL/libpoly/archive/v${version}.tar.gz";
-+    sha256 = "0nd90585imnznyp04vg6a5ixxkd3bavhv1437397aj2k3dfc0y2k";
-+  };
-+
-+  buildInputs = [ cmake gmp python ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = https://github.com/SRI-CSL/libpoly;
-+    description = "C library for manipulating polynomials";
-+    license = licenses.gplv3;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 61406ae271d7..07a6a422e8eb 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18091,6 +18091,8 @@ with pkgs;
+diff --git a/pkgs/applications/science/logic/yices/default.nix b/pkgs/applications/science/logic/yices/default.nix
+index cf5114b4a417..0ec7f93d26f5 100644
+--- a/pkgs/applications/science/logic/yices/default.nix
++++ b/pkgs/applications/science/logic/yices/default.nix
+@@ -1,12 +1,12 @@
+-{ stdenv, fetchurl, gmp-static, gperf, autoreconfHook }:
++{ stdenv, fetchurl, gmp-static, gperf, autoreconfHook, libpoly }:
  
-   picosat = callPackage ../applications/science/logic/picosat {};
+ stdenv.mkDerivation rec {
+   name    = "yices-${version}";
+   version = "2.5.1";
  
-+  libpoly = callPackage ../applications/science/logic/poly/default.nix {};
-+
-   prooftree = (with ocamlPackages_4_01_0;
-     callPackage  ../applications/science/logic/prooftree {
-       camlp5 = camlp5_transitional;
+   src = fetchurl {
+-    url = "http://yices.csl.sri.com/cgi-bin/yices2-newnewdownload.cgi?file=yices-${version}-src.tar.gz&accept=I+Agree";
+-    name = "yices-${version}-src.tar.gz";
++    url = "http://yices.csl.sri.com/cgi-bin/yices2-newnewdownload.cgi?file=${name}-src.tar.gz&accept=I+Agree";
++    name = "${name}-src.tar.gz";
+     sha256 = "1wfq6hcm54h0mqmbs1ip63i0ywlwnciav86sbzk3gafxyzg1nd0c";
+   };
+ 
+@@ -14,13 +14,19 @@ stdenv.mkDerivation rec {
+ 
+   configureFlags = [ "--with-static-gmp=${gmp-static.out}/lib/libgmp.a"
+                      "--with-static-gmp-include-dir=${gmp-static.dev}/include"
++                     "--enable-mcsat"
+                    ];
+-  buildInputs = [ gmp-static gperf autoreconfHook ];
++  buildInputs = [ gmp-static gperf autoreconfHook libpoly ];
+ 
+   enableParallelBuilding = true;
+   doCheck = true;
+ 
+-  installPhase = ''make install LDCONFIG=true'';
++  # Includes a fix for the embedded soname being libyices.so.2.5, but
++  # only installing the libyices.so.2.5.1 file.
++  installPhase = ''
++      make install LDCONFIG=true
++      (cd $out/lib && ln -s -f libyices.so.2.5.1 libyices.so.2.5)
++  '';
+ 
+   meta = with stdenv.lib; {
+     description = "A high-performance theorem prover and SMT solver";
