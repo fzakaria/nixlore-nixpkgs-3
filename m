@@ -1,32 +1,66 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish-foreign-env: hide warnings when setting PATH
-Date: Fri, 07 Jul 2017 21:50:10 +0000
-Message-ID: <27227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish-foreign-env: hide warnings when setting PATH
+Date: Fri, 07 Jul 2017 21:50:11 +0000
+Message-ID: <27227.patch.cca61e0371fd@nixpkgs.nixlore.dev>
+In-Reply-To: <27227@nixpkgs.nixlore.dev>
+References: <27227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27227/commits/cca61e0371fd1d0293d9c4dfcac05402da1f5e77
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-2° proposal for #27195 
-
-###### Things done
-
-- [x] Tested using sandboxing
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change
-- [ ] Tested compilation of all pkgs that depend on this change
-- [x] Tested execution
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/shells/fish-foreign-env/default.nix         |  6 ++++--
+ .../fish-foreign-env/hide-path-warnings.patch    | 16 ++++++++++++++++
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/shells/fish-foreign-env/hide-path-warnings.patch
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27227
-base-commit: 1a7d9f573b6c8f763461a6166cb629968fe33301
+diff --git a/pkgs/shells/fish-foreign-env/default.nix b/pkgs/shells/fish-foreign-env/default.nix
+index 477c103c095e..76a979bcda1b 100644
+--- a/pkgs/shells/fish-foreign-env/default.nix
++++ b/pkgs/shells/fish-foreign-env/default.nix
+@@ -11,15 +11,17 @@ stdenv.mkDerivation rec {
+     sha256 = "0lwp6hy3kfk7xfx4xvbk1ir8zkzm7gfjbm4bf6xg1y6iw9jq9dnl";
+   };
+ 
+-  buildCommand = ''
++  installPhase = ''
+     mkdir -p $out/share/fish-foreign-env/functions/
+-    cp $src/functions/* $out/share/fish-foreign-env/functions/
++    cp functions/* $out/share/fish-foreign-env/functions/
+     sed -e "s|sed|${gnused}/bin/sed|" \
+         -e "s|bash|${bash}/bin/bash|" \
+         -e "s|\| tr|\| ${coreutils}/bin/tr|" \
+         -i $out/share/fish-foreign-env/functions/*
+   '';
+ 
++  patches = [ ./hide-path-warnings.patch ];
++
+   meta = with stdenv.lib; {
+     description = "A foreign environment interface for Fish shell";
+     license = licenses.mit;
+diff --git a/pkgs/shells/fish-foreign-env/hide-path-warnings.patch b/pkgs/shells/fish-foreign-env/hide-path-warnings.patch
+new file mode 100644
+index 000000000000..b7ac4edc5189
+--- /dev/null
++++ b/pkgs/shells/fish-foreign-env/hide-path-warnings.patch
+@@ -0,0 +1,16 @@
++diff --git a/functions/fenv.apply.fish b/functions/fenv.apply.fish
++index 34a25e3..6837e7f 100644
++--- a/functions/fenv.apply.fish
+++++ b/functions/fenv.apply.fish
++@@ -30,8 +30,9 @@ function fenv.apply
++ 
++         if test "$key" = 'PATH'
++           set value (echo $value | tr ':' '\n')
+++          set -g -x $key $value ^/dev/null
+++        else
+++          set -g -x $key $value
++         end
++-
++-        set -g -x $key $value
++     end
++ end
