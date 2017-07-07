@@ -1,28 +1,44 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] syndication: multiple outputs
-Date: Fri, 07 Jul 2017 20:28:01 +0000
-Message-ID: <27224.patch.dd3f3de3e3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] sddm: no propagatedBuildInputs
+Date: Fri, 07 Jul 2017 20:28:02 +0000
+Message-ID: <27224.patch.91b99ec92965@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/dd3f3de3e3d746522a854a7fd695eeeeb6008a71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/91b99ec9296536e1a6090d269564330502996ce2
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/syndication.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/display-managers/sddm/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/kde/syndication.nix b/pkgs/applications/kde/syndication.nix
-index 43a4ea005bd1..42782d449d58 100644
---- a/pkgs/applications/kde/syndication.nix
-+++ b/pkgs/applications/kde/syndication.nix
-@@ -12,4 +12,5 @@ mkDerivation {
+diff --git a/pkgs/applications/display-managers/sddm/default.nix b/pkgs/applications/display-managers/sddm/default.nix
+index dd9cae32ba4b..920e5ba9abd2 100644
+--- a/pkgs/applications/display-managers/sddm/default.nix
++++ b/pkgs/applications/display-managers/sddm/default.nix
+@@ -14,7 +14,7 @@ let
    };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   propagatedBuildInputs = [ kio ];
-+  outputs = [ "out" "dev" ];
- }
+ 
+ in mkDerivation rec {
+-  name = "sddm-unwrapped-${version}";
++  name = "sddm-${version}";
+ 
+   src = fetchFromGitHub {
+     owner = "sddm";
+@@ -36,11 +36,7 @@ in mkDerivation rec {
+   nativeBuildInputs = [ cmake extra-cmake-modules pkgconfig qttools ];
+ 
+   buildInputs = [
+-    libxcb libpthreadstubs libXdmcp libXau pam systemd
+-  ];
+-
+-  propagatedBuildInputs = [
+-    qtbase qtdeclarative
++    libxcb libpthreadstubs libXdmcp libXau pam qtbase qtdeclarative systemd
+   ];
+ 
+   cmakeFlags = [
