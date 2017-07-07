@@ -1,36 +1,31 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Sarah Brofeldt" <sbrofeldt@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.inline-java: Add jdk build dependency
-Date: Fri, 07 Jul 2017 10:59:49 +0000
-Message-ID: <27203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.inline-java: Add jdk build dependency
+Date: Fri, 07 Jul 2017 10:59:50 +0000
+Message-ID: <27203.patch.4b719eb6ba1c@nixpkgs.nixlore.dev>
+In-Reply-To: <27203@nixpkgs.nixlore.dev>
+References: <27203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27203/commits/4b719eb6ba1c86fbb539c540951571665e3ff0e7
 X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-haskellPackages.inline-java fails building on nixos-unstable
-
-###### Things done
-Added jdk build dependency to inline-java. I believe that configuration-common.nix is the right place to avoid being clobbered by automatic updates.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27203
-base-commit: acde126002ccacb74e6bb68ef48022ec098b122a
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 230016d78c8c..d9b185b4751d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -198,6 +198,8 @@ self: super: {
+         '';
+       })) pkgs.libcxx;
+ 
++  inline-java = addBuildDepend super.inline-java pkgs.jdk;
++
+   # tests don't compile for some odd reason
+   jwt = dontCheck super.jwt;
+ 
