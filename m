@@ -1,15 +1,21 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix homepage
-Date: Fri, 07 Jul 2017 20:59:49 +0000
-Message-ID: <27220.c313791627@nixpkgs.nixlore.dev>
-In-Reply-To: <27220@nixpkgs.nixlore.dev>
-References: <27220@nixpkgs.nixlore.dev>
+Subject: Re: Nonexistent directories in PATH
+Date: Fri, 07 Jul 2017 21:03:28 +0000
+Message-ID: <27195.c313792354@nixpkgs.nixlore.dev>
+In-Reply-To: <27195@nixpkgs.nixlore.dev>
+References: <27195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27220#issuecomment-313791627
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313792354
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the configuration https://github.com/NixOS/nixos-org-configurations/blob/b48e1e1438df7d1bd24f31aefdb991ad51769368/nixos-org/webserver.nix#L203
+I think that's good for our purposes, but I also think it deviates from expected behavior for `fenv` in general because `bash` doesn't do such checks and will happily add such paths, and it also means that NixOS users using fish will have additional environment differences to NixOS users using bash. Do we care about that?
+
+Maybe as an alternative (I don't love this) , we can check for a non-existent path and in that case redirect stderr for that ´set´ call to a log file or `/dev/null`?
+
+This way we'll get identical environments to those of bash users but still suppress those warnings.
+
+What do you think?
