@@ -1,39 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] qgpgme: build with -DQT_NO_DEBUG
-Date: Fri, 07 Jul 2017 20:27:56 +0000
-Message-ID: <27224.patch.5ba0dd1ad7aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] kholidays: add to libsForQt5
+Date: Fri, 07 Jul 2017 20:27:57 +0000
+Message-ID: <27224.patch.55e6c1b8e1e1@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/5ba0dd1ad7aa54b2d695d4c91251c73b7d2551b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/55e6c1b8e1e189d3a3166752e5ecc620133225ae
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qgpgme uses Q_ASSERT which causes build inputs to be retained unnecessarily at
-runtime unless debugging is disabled.
 ---
- pkgs/development/libraries/gpgme/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gpgme/default.nix b/pkgs/development/libraries/gpgme/default.nix
-index aae245873023..9773ef8b896e 100644
---- a/pkgs/development/libraries/gpgme/default.nix
-+++ b/pkgs/development/libraries/gpgme/default.nix
-@@ -32,9 +32,12 @@ stdenv.mkDerivation rec {
-     "--enable-fixed-path=${gnupg}/bin"
-   ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b67fbe5107f..11dabac2ea7d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9969,7 +9969,7 @@ with pkgs;
+     ### KDE APPLICATIONS
  
--  # https://www.gnupg.org/documentation/manuals/gpgme/Largefile-Support-_0028LFS_0029.html
-   NIX_CFLAGS_COMPILE =
--    lib.optional (system == "i686-linux") "-D_FILE_OFFSET_BITS=64";
-+    # qgpgme uses Q_ASSERT which retains build inputs at runtime unless
-+    # debugging is disabled
-+    lib.optional (qtbase != null) "-DQT_NO_DEBUG"
-+    # https://www.gnupg.org/documentation/manuals/gpgme/Largefile-Support-_0028LFS_0029.html
-+    ++ lib.optional (system == "i686-linux") "-D_FILE_OFFSET_BITS=64";
+     inherit (kdeApplications.override { libsForQt5 = self; })
+-      libkdcraw libkexiv2 libkipi libkomparediff2;
++      kholidays libkdcraw libkexiv2 libkipi libkomparediff2;
  
-   meta = with stdenv.lib; {
-     homepage = https://gnupg.org/software/gpgme/index.html;
+     ### LIBRARIES
+ 
