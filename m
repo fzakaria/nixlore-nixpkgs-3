@@ -1,13 +1,13 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "nand0p" <nand0p@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildbot: 0.9.7 -> 0.9.9.post2
-Date: Fri, 07 Jul 2017 14:20:10 +0000
-Message-ID: <27094.rc126158346@nixpkgs.nixlore.dev>
+Date: Fri, 07 Jul 2017 14:24:14 +0000
+Message-ID: <27094.rc126159375@nixpkgs.nixlore.dev>
 In-Reply-To: <27094.rc125395918@nixpkgs.nixlore.dev>
 References: <27094@nixpkgs.nixlore.dev> <27094.rc125395918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#discussion_r126158346
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#discussion_r126159375
+X-GitHub-Login: nand0p
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,12 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        ExecStart = "${pkgs.python27Packages.twisted}/bin/twistd -n -l - -y ${cfg.buildbotDir}/buildbot.tac";
 > +        ExecStart = "${cfg.package}/bin/buildbot start --nodaemon ${cfg.buildbotDir}";
 
-@edolstra OK, perhaps there has been a misunderstanding, but I expect that every replacement line committed does not contain any potential flaw. So, while it might be true that BuildBot currently does not support spaces, at some point that limitation might be gone. In that case a version with properly escaped arguments would just work. 
-
-I don't think we should encourage bad practices. 
-
-If, on the other hand you mean that it's OK to open PRs for things that just make things slightly better as opposed to fixing things completely, then that's a policy which seems questionable. 
-
-The way I see it is that if an author modifies an existing line, they are reintroducing the same mistake, i.e. creating a bug. 
-
-I have the impression that you see this differently.
+`you mean that it's OK to open PRs for things that just make things slightly better as opposed to fixing things completely` yes. we have been maintaining the buildbot package iteratively.
