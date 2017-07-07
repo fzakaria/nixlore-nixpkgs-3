@@ -1,21 +1,19 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim: Should statically link against jemalloc on OSX
-Date: Fri, 07 Jul 2017 21:57:52 +0000
-Message-ID: <27223.c313802884@nixpkgs.nixlore.dev>
-In-Reply-To: <27223@nixpkgs.nixlore.dev>
-References: <27223@nixpkgs.nixlore.dev>
+Subject: Re: Haskell library builds via cabal but not via nix
+Date: Fri, 07 Jul 2017 21:57:57 +0000
+Message-ID: <27170.c313802898@nixpkgs.nixlore.dev>
+In-Reply-To: <27170@nixpkgs.nixlore.dev>
+References: <27170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27223#issuecomment-313802884
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27170#issuecomment-313802898
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamessan You claim that the semantics of that program is simple and that's exactly where you are wrong. It's not simple, because otherwise someone didn't take the time to write it and you wouldn't be asking me, right? 
+I notice the actual error here appears to be: "`ld: framework not found Cocoa`". I think https://github.com/NixOS/nixpkgs/issues/6390#issuecomment-170625325 and the several comments before it should address your issue.
 
-I didn't give the advice for nothing. If you cannot prove that a particular program should work, what's there to discuss? Why even open an issue in the first place? 
+I found that from this section of the nixpkgs manual, which did not immediately seem like the right answer: http://nixos.org/nixpkgs/manual/#builds-on-darwin-fail-with-math.h-not-found
 
-I could tell you what's wrong in detail, but that would take quite some time to write down and even then I have my doubts whether or not you would recognize what I would say as correct; it would likely result in another round of questions.
-
-It would also send the wrong message; that I will debug the problems that others create carelessly. I want programmers to think before they write down a program. If that's too much to ask, I'd rather have these programs full of bugs, such that users will flock to other programs with fewer or no problems.
+So I think there's more documentation that needs to be written for people using nixpkgs with Haskell on non-NixOS systems.
