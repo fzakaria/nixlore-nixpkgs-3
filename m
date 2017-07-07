@@ -1,31 +1,49 @@
-From: "Dmitry Marakasov" <amdmi3@amdmi3.ru>
+From: "aschmolck" <aschmolck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix homepage
-Date: Fri, 07 Jul 2017 16:50:52 +0000
-Message-ID: <27220.patch.382285b34b20@nixpkgs.nixlore.dev>
-In-Reply-To: <27220@nixpkgs.nixlore.dev>
-References: <27220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] git: add missing deps for filter-branch etc
+Date: Fri, 07 Jul 2017 16:52:12 +0000
+Message-ID: <27221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27220/commits/382285b34b20f578b4ca1af5ba243213f7f59394
-X-GitHub-Login: AMDmi3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27221
+X-GitHub-Login: aschmolck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/openpts/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/openpts/default.nix b/pkgs/servers/openpts/default.nix
-index b1f33ff99cf0..8b17da99b9a3 100644
---- a/pkgs/servers/openpts/default.nix
-+++ b/pkgs/servers/openpts/default.nix
-@@ -45,7 +45,7 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "TCG Platform Trust Service (PTS)";
--    homepage = "ttp://sourceforge.jp/projects/openpts";
-+    homepage = "http://sourceforge.jp/projects/openpts";
-     license = stdenv.lib.licenses.cpl10;
-     platforms = stdenv.lib.platforms.linux;
-     maintainers = with stdenv.lib.maintainers; [ tstrobel ];
+Several git commands are implemented as shell scripts that run awk, sed, grep
+and perl as well as coreutils such as cut, wc, basedir and dirname. There is some existing patching in the postinstall for perl to rewrite
+it to an absolute reference to pkgs.perl, but several other packages are both
+missing as a dependency and have no rewrite logic.
+
+In particular git filter-branch depends on sed and grep.
+
+Additionally, the perl logic also seds git-am, which is now a binary not a shell
+script anymore (see <github.com/git/git/blob/master/builtin/am.c>), so this part
+was obsolete.
+
+I tested this by grepping all shell scripts for the relevant commands and then
+comparing the diffs of the new version to what is produced in master. All
+changes in the scripts seem good to me. I'll attach the patch in a comment. I als
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"` (tried to but I got fatal: reference is not a tree: 3d89df66b3f00f8d7d744eb865b857c7f2d69cf5)
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27221
+base-commit: 3678981f9f90815230eaaa656611b59885b037ad
