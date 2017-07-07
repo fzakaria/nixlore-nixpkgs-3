@@ -1,17 +1,22 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "wheatdog" <wheatdog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbot: 0.9.7 -> 0.9.9.post2
-Date: Fri, 07 Jul 2017 15:38:52 +0000
-Message-ID: <27094.r48641605@nixpkgs.nixlore.dev>
-In-Reply-To: <27094@nixpkgs.nixlore.dev>
-References: <27094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
+Date: Fri, 07 Jul 2017 15:42:34 +0000
+Message-ID: <27165.rc126178722@nixpkgs.nixlore.dev>
+In-Reply-To: <27165.rc126157479@nixpkgs.nixlore.dev>
+References: <27165@nixpkgs.nixlore.dev> <27165.rc126157479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27094#pullrequestreview-48641605
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#discussion_r126178722
+X-GitHub-Login: wheatdog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13096,6 +13096,8 @@ with pkgs;
+>  
+>    ttf_bitstream_vera = callPackage ../data/fonts/ttf-bitstream-vera { };
+>  
+> +  ttf_envy_code_r = callPackage ../data/fonts/ttf-envy-code-r {};
 
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+Actually, I prefer dahes, too. I will fix it.
