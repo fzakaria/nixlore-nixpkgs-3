@@ -1,17 +1,15 @@
-From: "sopvop" <sopvop@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
-Date: Fri, 07 Jul 2017 07:58:32 +0000
-Message-ID: <27196.c313614618@nixpkgs.nixlore.dev>
-In-Reply-To: <27196@nixpkgs.nixlore.dev>
-References: <27196@nixpkgs.nixlore.dev>
+Subject: Re: Libvirt, KVM USB redirection fails
+Date: Fri, 07 Jul 2017 07:59:43 +0000
+Message-ID: <27199.c313614883@nixpkgs.nixlore.dev>
+In-Reply-To: <27199@nixpkgs.nixlore.dev>
+References: <27199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#issuecomment-313614618
-X-GitHub-Login: sopvop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27199#issuecomment-313614883
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it would be beneficial to also split `--dynlibdir` and `--libdir` described [here](https://cabal.readthedocs.io/en/latest/installing-packages.html#cmdoption-setup-configure-dynlibdir), so you can have `dev` output with static libs and interface files, and `out` with runtime dynamically linked libraries.
-
-I think it only works with ghc 8.0+, so it should be conditionally enabled.
+This needs more information. For example, you are not specifying via which user you are trying to do these things.
