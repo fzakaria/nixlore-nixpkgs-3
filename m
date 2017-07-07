@@ -1,15 +1,15 @@
-From: "evrim" <evrim@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-store --verify --check-contents
-Date: Fri, 07 Jul 2017 13:35:59 +0000
-Message-ID: <26744.closed.1499434559@nixpkgs.nixlore.dev>
-In-Reply-To: <26744@nixpkgs.nixlore.dev>
-References: <26744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update gambit and gerbil
+Date: Fri, 07 Jul 2017 14:05:50 +0000
+Message-ID: <26947.c313691935@nixpkgs.nixlore.dev>
+In-Reply-To: <26947@nixpkgs.nixlore.dev>
+References: <26947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26744
-X-GitHub-Login: evrim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26947#issuecomment-313691935
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@Mic92 The diff was way bigger. It seems you missed some files.
