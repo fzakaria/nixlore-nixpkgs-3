@@ -1,31 +1,54 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] kholidays: add to libsForQt5
-Date: Fri, 07 Jul 2017 20:27:57 +0000
-Message-ID: <27224.patch.55e6c1b8e1e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] grantlee5: don't link plugins into $dev
+Date: Fri, 07 Jul 2017 20:27:58 +0000
+Message-ID: <27224.patch.b4780249c645@nixpkgs.nixlore.dev>
 In-Reply-To: <27224@nixpkgs.nixlore.dev>
 References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/55e6c1b8e1e189d3a3166752e5ecc620133225ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224/commits/b4780249c64548dff25387d527f193a3b4f555bf
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../libraries/grantlee/5/default.nix          | 21 +++++++------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4b67fbe5107f..11dabac2ea7d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9969,7 +9969,7 @@ with pkgs;
-     ### KDE APPLICATIONS
+diff --git a/pkgs/development/libraries/grantlee/5/default.nix b/pkgs/development/libraries/grantlee/5/default.nix
+index 571ad98c38cc..6fae90a8d890 100644
+--- a/pkgs/development/libraries/grantlee/5/default.nix
++++ b/pkgs/development/libraries/grantlee/5/default.nix
+@@ -12,23 +12,18 @@ mkDerivation rec {
+     name = "${name}.tar.gz";
+   };
  
-     inherit (kdeApplications.override { libsForQt5 = self; })
--      libkdcraw libkexiv2 libkipi libkomparediff2;
-+      kholidays libkdcraw libkexiv2 libkipi libkomparediff2;
+-  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+-
+   buildInputs = [ qtbase qtscript ];
+   nativeBuildInputs = [ cmake ];
  
-     ### LIBRARIES
+-  outputs = [ "out" "dev" "bin" ];
+-  postInstall = ''
+-    moveToOutput "$grantleePluginPrefix" "$bin"
+-
+-    # CMake checks that the provided libraries and plugins exist
+-    # Link libraries into $dev to satisfy CMake
+-    mkdir -p $dev/lib
+-    find $out/lib -name '*.so.*' -exec ln -s \{\} $dev/lib \;
++  patches = copyPathsToStore (lib.readPathsFromFile ./. ./series);
+ 
+-    # Link plugins into $dev to satisfy CMake
+-    ln -s $bin/lib/grantlee $dev/lib
+-  '';
++  outputs = [ "out" "dev" ];
++  postFixup =
++    # Disabuse CMake of the notion that libraries are in $dev
++    ''
++      sed -i $dev/lib/cmake/Grantlee5/GrantleeTargets-release.cmake \
++          -e "s|\''${_IMPORT_PREFIX}|$out|"
++    '';
+ 
+   setupHook = ./setup-hook.sh;
  
