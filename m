@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.mechanize: 0.2.5 -> 0.3.5
-Date: Fri, 07 Jul 2017 16:37:42 +0000
-Message-ID: <27191.closed.1499445462@nixpkgs.nixlore.dev>
-In-Reply-To: <27191@nixpkgs.nixlore.dev>
-References: <27191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Harden stdenv in two misc ways
+Date: Fri, 07 Jul 2017 16:40:32 +0000
+Message-ID: <27215.c313732565@nixpkgs.nixlore.dev>
+In-Reply-To: <27215@nixpkgs.nixlore.dev>
+References: <27215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27191
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27215#issuecomment-313732565
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> I think that given all that, asking MacOS users to nix-env -A nixpkgs.bash if they wish to use nix-shell is pretty lightweight.
+
+Why not just make nix-shell depend on a Nix version of bash then on MacOSX? In that case, you don't need to educate MacOSX users.
