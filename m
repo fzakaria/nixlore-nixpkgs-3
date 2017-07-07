@@ -1,19 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nonexistent directories in PATH
-Date: Fri, 07 Jul 2017 12:05:43 +0000
-Message-ID: <27195.c313663601@nixpkgs.nixlore.dev>
-In-Reply-To: <27195@nixpkgs.nixlore.dev>
-References: <27195@nixpkgs.nixlore.dev>
+Subject: kactivitymanager crashes
+Date: Fri, 07 Jul 2017 12:07:05 +0000
+Message-ID: <27205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313663601
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27205
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following seems to work in fish:
+## Issue description
+Same problem as  the comment with text `Applied fedeliallalinea's patch on qtcore 5.6.2: ` 
+ at https://forums.gentoo.org/viewtopic-t-1030398-start-0.html.
 
-```fish
-set PATH /i/do/not/exists $PATH ^/dev/null
-```
+Gentoo already fixed this, I think.
+
+nixpkgs version: 17.03.1482.1b57bf274a
+NixOS 17.03.1482.1b57bf274a (Gorilla)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27205
