@@ -1,27 +1,24 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrexlib: 2.7.2 (broken) -> 2.8.0
-Date: Sat, 08 Jul 2017 22:06:33 +0000
-Message-ID: <27243.rc126291071@nixpkgs.nixlore.dev>
-In-Reply-To: <27243.rc126290982@nixpkgs.nixlore.dev>
-References: <27243@nixpkgs.nixlore.dev> <27243.rc126290982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio service: add additional config options
+Date: Sat, 08 Jul 2017 23:48:04 +0000
+Message-ID: <27229.rc126292710@nixpkgs.nixlore.dev>
+In-Reply-To: <27229.patch.0fb8456b1316@nixpkgs.nixlore.dev>
+References: <27229@nixpkgs.nixlore.dev> <27229.patch.0fb8456b1316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27243#discussion_r126291071
-X-GitHub-Login: richardipsum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27229#discussion_r126292710
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-> @@ -311,24 +311,23 @@ let
-> [...]
+> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+> @@ -29,6 +29,38 @@ in
+>        description = "The config directory, for the access keys and other settings.";
 >      };
->      buildInputs = [ unzip luastdlib pcre luarocks oniguruma gnulib tre glibc ];
 >  
->      buildPhase = let
-> -      luaVariable = "LUA_PATH=${luastdlib}/share/lua/${lua.luaversion}/?.lua";
-> +      luaVariable = ''LUA_PATH="${luastdlib}/share/lua/${lua.luaversion}/?/init.lua;${luastdlib}/share/lua/${lua.luaversion}/?.lua"'';
->  
->        pcreVariable = "PCRE_DIR=${pcre.dev}";
+> +    accessKey = mkOption {
+> +      default = "";
+> +      type = types.string;
 
-Yeah, this needs to use both pcre.dev for the header files, and pcre.out for the shared object, I'll push this fix shortly.
+I expect you want `types.str` (`string` has potentially surprising merge semantics & is deprecated).
