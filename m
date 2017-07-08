@@ -1,19 +1,35 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] KDE PIM Applications
-Date: Sat, 08 Jul 2017 07:01:27 +0000
-Message-ID: <27224.c313839165@nixpkgs.nixlore.dev>
-In-Reply-To: <27224@nixpkgs.nixlore.dev>
-References: <27224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
+Date: Sat, 08 Jul 2017 07:27:13 +0000
+Message-ID: <27236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-313839165
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I start kmail in  clean environment on a non-kde desktop (lumina), it crashes when doing the first run wizard. It says: "The Email program encountered a fatal error and will terminate now.
-The error was:
-Invalid parent"
+###### Motivation for this change
+it fixes the cosmetic issues related to https://github.com/NixOS/nixpkgs/issues/27195 by suppressing a specific, expected error message only when necessary
 
-Maybe it's due to the kuiserver not being found.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27236
+base-commit: eb2be6d97e30559dda2ae4855a5431db42d4e2fa
