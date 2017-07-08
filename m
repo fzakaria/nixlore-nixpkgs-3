@@ -1,16 +1,15 @@
-From: "ob7" <ob7@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Disabling UEFI booting
-Date: Sat, 08 Jul 2017 01:29:28 +0000
-Message-ID: <27233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-foreign-env: hide warnings when setting PATH
+Date: Sat, 08 Jul 2017 02:30:12 +0000
+Message-ID: <27227.c313828025@nixpkgs.nixlore.dev>
+In-Reply-To: <27227@nixpkgs.nixlore.dev>
+References: <27227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27233
-X-GitHub-Login: ob7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27227#issuecomment-313828025
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need to make a custom iso for nixos that does not have UEFI enabled at all.  Old mother board that doesnt understand it can't boot with UEFI enabled ISO.  I can build the custom ISO, but who knows what setting I need in my configuration.nix that will build the nixos installert without UEFI support?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27233
+@Mic92 I implemented your suggestion.
