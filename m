@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lrexlib: 2.7.2 (broken) -> 2.8.0
-Date: Sat, 08 Jul 2017 19:20:20 +0000
-Message-ID: <27243.c313875841@nixpkgs.nixlore.dev>
-In-Reply-To: <27243@nixpkgs.nixlore.dev>
-References: <27243@nixpkgs.nixlore.dev>
+Subject: Re: Nonexistent directories in PATH
+Date: Sat, 08 Jul 2017 19:23:13 +0000
+Message-ID: <27195.c313875978@nixpkgs.nixlore.dev>
+In-Reply-To: <27195@nixpkgs.nixlore.dev>
+References: <27195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27243#issuecomment-313875841
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27195#issuecomment-313875978
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@richardipsum, thanks for your PR! By analyzing the history of the files in this pull request, we identified @wyvie, @vcunat and @k0ral to be potential reviewers.
+@therealpxc I don't see the point of adding code that doesn't *completely* solve a problem, because it means a project will never be done.
+
+I have never approved of any solution, in case you didn't notice. I rejected your solution, remember? I only said it was superior to what was merged now. That doesn't mean it's *good*.
