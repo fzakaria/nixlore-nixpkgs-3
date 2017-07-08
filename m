@@ -1,25 +1,37 @@
-From: "vandenoever" <vandenoever@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] KDE PIM Applications
-Date: Sat, 08 Jul 2017 15:35:45 +0000
-Message-ID: <27224.c313863314@nixpkgs.nixlore.dev>
-In-Reply-To: <27224@nixpkgs.nixlore.dev>
-References: <27224@nixpkgs.nixlore.dev>
+Subject: google-chrome-beta: fails to run due to missing libgtk-3.so.0
+Date: Sat, 08 Jul 2017 16:03:16 +0000
+Message-ID: <27241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-313863314
-X-GitHub-Login: vandenoever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kmail has no icons. Installing oxygen with nix-env does not solve that issue.
+## Issue description
 
-I can run `kmail` for a second time and then it does not crash. I can then choose a maildir. This causes 1000's of messages to the console:
+I can't run `google-chrome-beta` (google-chrome-beta-59.0.3071.47) because of the following error:
+
 ```
-org.kde.pim.akonadicore: Resource id's don't match: "akonadi_maildir_resource_1" "akonadi.maildir_resource_0"
+/nix/store/5v3yy53mczjq3qpxixfaghr0wjxjsa4v-google-chrome-beta-59.0.3071.47/share/google/chrome-beta/google-chrome-beta: error while loading shared libraries: libgtk-3.so.0: cannot open shared object file: No such file or directory
 ```
-This is in a clean home directory.
 
-The 'invalid parent' error also happens when running in a plasma5 environment.
 
-In a plasma5 environment, the icons are present and I can configure a maildir and read mails there. This is more functionality than any previous attempt! In fact, it's better than kmail 1 because search works.
+### Steps to reproduce
+
+```
+nix-env -i google-chrome-beta
+google-chrome-beta
+```
+
+## Technical details
+
+* System: `17.03.1482.1b57bf274a (Gorilla)`
+* Nix version: `nix-env (Nix) 1.11.11`
+* Nixpkgs version: `"17.03.1482.1b57bf274a"`
+* Sandboxing enabled: `build-use-sandbox = false`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27241
