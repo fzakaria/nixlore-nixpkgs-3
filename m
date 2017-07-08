@@ -1,19 +1,20 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
-Date: Sat, 08 Jul 2017 17:22:26 +0000
-Message-ID: <27236.c313869284@nixpkgs.nixlore.dev>
-In-Reply-To: <27236@nixpkgs.nixlore.dev>
-References: <27236@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-beta: fails to run due to missing libgtk-3.so.0
+Date: Sat, 08 Jul 2017 17:28:54 +0000
+Message-ID: <27241.c313869669@nixpkgs.nixlore.dev>
+In-Reply-To: <27241@nixpkgs.nixlore.dev>
+References: <27241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236#issuecomment-313869284
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241#issuecomment-313869669
+X-GitHub-Login: vaibhavsagar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@therealpxc Your solution is superior to the one currently merged. Perhaps @Mic92 will reconsider.
+```bash
+[vaibhavsagar@nixos:~]$ find /nix/store -type f -name libgtk-3.so.0
 
-I think @Mic92 is also optimizing for likeability in order to make the number of Nixpkgs contributors grow. It's difficult to say what's optimal behavior, but I would rather set the bar higher and be as consistent as possible.
-
-Thanks for playing regardless.
+[vaibhavsagar@nixos:~]$ ldd `which google-chrome-beta`
+        not a dynamic executable
+```
