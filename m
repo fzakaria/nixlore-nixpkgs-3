@@ -1,15 +1,15 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttf_envy_code_r: init at preview7
-Date: Sat, 08 Jul 2017 08:11:56 +0000
-Message-ID: <27165.c313842165@nixpkgs.nixlore.dev>
-In-Reply-To: <27165@nixpkgs.nixlore.dev>
-References: <27165@nixpkgs.nixlore.dev>
+Subject: Re: Update list of available packages
+Date: Sat, 08 Jul 2017 08:13:23 +0000
+Message-ID: <27237.c313842223@nixpkgs.nixlore.dev>
+In-Reply-To: <27237@nixpkgs.nixlore.dev>
+References: <27237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27165#issuecomment-313842165
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27237#issuecomment-313842223
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wheatdog, another section in the Nixpkgs manual implies this: https://nixos.org/nixpkgs/manual/#sec-meta-license
+`packages-unstable.json` was on a two months old commit yesterday (c5badb123a2).
