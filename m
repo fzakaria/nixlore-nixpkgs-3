@@ -1,24 +1,36 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "thall" <thall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Possible strategy to resolve the neverending CoreFoundation purity woes on Darwin
-Date: Thu, 06 Jul 2017 08:09:22 +0000
-Message-ID: <24693.c313326870@nixpkgs.nixlore.dev>
-In-Reply-To: <24693@nixpkgs.nixlore.dev>
-References: <24693@nixpkgs.nixlore.dev>
+Subject: Re: power management is not loaded in plasma 5
+Date: Sat, 08 Jul 2017 17:12:16 +0000
+Message-ID: <24563.c313868698@nixpkgs.nixlore.dev>
+In-Reply-To: <24563@nixpkgs.nixlore.dev>
+References: <24563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24693#issuecomment-313326870
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24563#issuecomment-313868698
+X-GitHub-Login: thall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A complete proposal of a design should reference Apple documentation for every assertion made.
+Im getting the same error message atm.
 
-So, a strategy I would recommend is:
-* Write an experiment on your own machine
-* Announce outcome of experiment
-* Write some tests to make your experiment reproducible for others, so they don't need to take your word for it and it can be used to see if Apple breaks certain contracts
-* Based on the experiments, write a complete proposal for a design, which could have additional insights/optimizations
-* Implement based on the design a production ready solution
+Running:
+KDE Plasma 5.10.3
+KDE Framework 5.34.0
+Qt 5.9.0
+Kernel 4.9.35
 
-I think some split of these tasks would be good, in order to avoid a two year long issue.
+```
+$ journalctl --user --since today | grep powerdevil
+Jul 08 00:02:06 nixos xsession[804]: ksmserver: startKilling: client  "/nix/store/q9bp0za2aa67j5vji9g5wva3m1mi1l56-powerdevil-5.9.5/lib/libexec/org_kde_powerdevil" ( 10e169786f000149738273300000145910008 )
+Jul 08 00:02:06 nixos xsession[804]: powerdevil: Core unloading
+Jul 08 00:02:06 nixos xsession[804]: 7f84a093b000-7f84a094d000 r-xp 00000000 fe:00 1713408                    /nix/store/nj58y1hxb9smqwz9vfh38msxqhncmacy-plasma-workspace-5.10.3-bin/lib/qt-5.9/plugins/krunner_powerdevil.so
+Jul 08 00:02:06 nixos xsession[804]: 4a094d000-7f84a0b4d000 ---p 00012000 fe:00 1713408                    /nix/store/nj58y1hxb9smqwz9vfh38msxqhncmacy-plasma-workspace-5.10.3-bin/lib/qt-5.9/plugins/krunner_powerdevil.so
+Jul 08 00:02:06 nixos xsession[804]: 7f84a0b4d000-7f84a0b4e000 r--p 00012000 fe:00 1713408                    /nix/store/nj58y1hxb9smqwz9vfh38msxqhncmacy-plasma-workspace-5.10.3-bin/lib/qt-5.9/plugins/krunner_powerdevil.so
+Jul 08 00:02:06 nixos xsession[804]: 7f84a0b4e000-7f84a0b4f000 rw-p 00013000 fe:00 1713408                    /nix/store/nj58y1hxb9smqwz9vfh38msxqhncmacy-plasma-workspace-5.10.3-bin/lib/qt-5.9/plugins/krunner_powerdevil.so
+Jul 08 08:45:19 nixos xsession[774]: kscreen.kded: PowerDevil SuspendSession action not available!
+Jul 08 08:45:20 nixos xsession[774]: ksmserver: Starting autostart service  "/run/current-system/sw/etc/xdg/autostart/powerdevil.desktop"
+Jul 08 08:45:20 nixos xsession[774]: powerdevil: "The shared library was not found."
+Jul 08 08:45:20 nixos xsession[774]: powerdevil: KDE Power Management System init failed!
+Jul 08 08:45:20 nixos xsession[774]: ksmserver: autostart service ("/nix/store/d8nm0vlsvgdzw06ipp8hc47wpx3l8bmr-powerdevil-5.10.3/lib/libexec/org_kde_powerdevil") finished with exit code  0
+```
