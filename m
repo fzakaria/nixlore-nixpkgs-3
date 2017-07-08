@@ -1,20 +1,28 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome-beta: fails to run due to missing libgtk-3.so.0
-Date: Sat, 08 Jul 2017 18:07:52 +0000
-Message-ID: <27241.c313872014@nixpkgs.nixlore.dev>
-In-Reply-To: <27241@nixpkgs.nixlore.dev>
-References: <27241@nixpkgs.nixlore.dev>
+Subject: wine: libcap.so not found
+Date: Sat, 08 Jul 2017 18:15:18 +0000
+Message-ID: <27242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241#issuecomment-313872014
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27242
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```bash
-[vaibhavsagar@nixos:~]$ ldd /nix/store/5v3yy53mczjq3qpxixfaghr0wjxjsa4v-google-chrome-beta-59.0.3071.47/bin/google-chrome-beta
-        not a dynamic executable
-```
+## Issue description
 
-Are you not able to reproduce this issue?
+I'm getting this error from wine:
+
+    err:module:load_builtin_dll failed to load .so lib for builtin L"winebus.sys": libcap.so.2: cannot open shared object file: No such file or directory
+
+The only references of this error on the internet are in #nixos IRC so I guess it's a problem with our package. I tried wine (winWow) on both stable and staging channel but the error is present regardless.
+
+### Steps to reproduce
+It seem to happen when running any Unreal Engine game.
+
+## Technical details
+NixOS 17.09pre110425.05aa2a58db
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27242
