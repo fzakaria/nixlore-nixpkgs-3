@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
-Date: Sat, 08 Jul 2017 10:05:19 +0000
-Message-ID: <27196.c313846801@nixpkgs.nixlore.dev>
-In-Reply-To: <27196@nixpkgs.nixlore.dev>
-References: <27196@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/=E2=80=A6/swap.nix:_don't_create_a_LUKS_h?= =?utf-8?q?eader_for_randomEncryption?=
+Date: Sat, 08 Jul 2017 10:19:04 +0000
+Message-ID: <27188.c313847380@nixpkgs.nixlore.dev>
+In-Reply-To: <27188@nixpkgs.nixlore.dev>
+References: <27188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#issuecomment-313846801
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27188#issuecomment-313847380
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing to check is if `stack` still works with multiple outputs changes.
+cc @abbradar
