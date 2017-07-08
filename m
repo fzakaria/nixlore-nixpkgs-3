@@ -1,27 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
-Date: Sat, 08 Jul 2017 15:25:18 +0000
-Message-ID: <27236.rc126284305@nixpkgs.nixlore.dev>
-In-Reply-To: <27236.patch.d5684e320eca@nixpkgs.nixlore.dev>
-References: <27236@nixpkgs.nixlore.dev> <27236.patch.d5684e320eca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] KDE PIM Applications
+Date: Sat, 08 Jul 2017 15:35:45 +0000
+Message-ID: <27224.c313863314@nixpkgs.nixlore.dev>
+In-Reply-To: <27224@nixpkgs.nixlore.dev>
+References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236#discussion_r126284305
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-313863314
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -107,9 +107,19 @@ in
-> [...]
-> +      # Here we prepare to filter out warnings about non-existent $PATH entries
-> +      # because NixOS uses them intentionally.
-> +      set -l warnings_filter_pattern '^set: Warning: \$PATH entry ".*" is not valid \(No such file or directory\)$'
-> +
-> +      # `fenv` should not attempt to modify $_, but it seems to do so when
-> +      # used to run the bash `source` builtin. We don't need to hear about it,
-> +      # either.
-> +      set warnings_filter_pattern $warnings_filter_pattern"|"'|^set: Tried to change the read-only variable “_”$'
+kmail has no icons. Installing oxygen with nix-env does not solve that issue.
 
-ok, I did not considered this one on the first spot. I will also look into it.
+I can run `kmail` for a second time and then it does not crash. I can then choose a maildir. This causes 1000's of messages to the console:
+```
+org.kde.pim.akonadicore: Resource id's don't match: "akonadi_maildir_resource_1" "akonadi.maildir_resource_0"
+```
+This is in a clean home directory.
+
+The 'invalid parent' error also happens when running in a plasma5 environment.
+
+In a plasma5 environment, the icons are present and I can configure a maildir and read mails there. This is more functionality than any previous attempt! In fact, it's better than kmail 1 because search works.
