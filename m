@@ -1,27 +1,15 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] WIP: OpenJDK 9 ea
-Date: Sat, 08 Jul 2017 19:16:33 +0000
-Message-ID: <27194.rc126288301@nixpkgs.nixlore.dev>
-In-Reply-To: <27194.patch.609e9d2eb412@nixpkgs.nixlore.dev>
-References: <27194@nixpkgs.nixlore.dev> <27194.patch.609e9d2eb412@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2017 19:17:47 +0000
+Message-ID: <27194.c313875686@nixpkgs.nixlore.dev>
+In-Reply-To: <27194@nixpkgs.nixlore.dev>
+References: <27194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27194#discussion_r126288301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27194#issuecomment-313875686
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/swing-use-gtk-jdk9.patch b/pkgs/development/compilers/openjdk/swing-use-gtk-jdk9.patch
-> @@ -0,0 +1,26 @@
-> [...]
-> +--- a/jdk/src/java.desktop/share/classes/javax/swing/UIManager.java	2016-07-26 00:41:37.000000000 +0300
-> ++++ b/jdk/src/java.desktop/share/classes/javax/swing/UIManager.java	2016-10-02 22:46:01.890071761 +0300
-> +@@ -607,11 +607,9 @@
-> +         if (osType == OSInfo.OSType.WINDOWS) {
-> +             return "com.sun.java.swing.plaf.windows.WindowsLookAndFeel";
-> +         } else {
-> +-            String desktop = AccessController.doPrivileged(new GetPropertyAction("sun.desktop"));
-> +             Toolkit toolkit = Toolkit.getDefaultToolkit();
-
-Can't this be done upstream?
+This is going in the right direction.
