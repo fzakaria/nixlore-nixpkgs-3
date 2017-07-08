@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get rid of some usages of osx_private_sdk
-Date: Sat, 08 Jul 2017 22:03:34 +0000
-Message-ID: <27245.c313883619@nixpkgs.nixlore.dev>
-In-Reply-To: <27245@nixpkgs.nixlore.dev>
-References: <27245@nixpkgs.nixlore.dev>
+Subject: Re: Cannot comment anymore
+Date: Sat, 08 Jul 2017 22:06:09 +0000
+Message-ID: <27244.c313883740@nixpkgs.nixlore.dev>
+In-Reply-To: <27244@nixpkgs.nixlore.dev>
+References: <27244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27245#issuecomment-313883619
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27244#issuecomment-313883740
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar, thanks for your PR! By analyzing the history of the files in this pull request, we identified @pikajude to be a potential reviewer.
+Ah, yes, [that's probably what's happened](https://help.github.com/articles/blocking-a-user-from-your-personal-account/).
