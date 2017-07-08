@@ -1,35 +1,44 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
-Date: Sat, 08 Jul 2017 07:27:13 +0000
-Message-ID: <27236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fish: hide expected warnings during init on NixOS
+Date: Sat, 08 Jul 2017 07:27:14 +0000
+Message-ID: <27236.patch.d5684e320eca@nixpkgs.nixlore.dev>
+In-Reply-To: <27236@nixpkgs.nixlore.dev>
+References: <27236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236/commits/d5684e320eca828da225a3f1ae2364a484b3b3af
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-it fixes the cosmetic issues related to https://github.com/NixOS/nixpkgs/issues/27195 by suppressing a specific, expected error message only when necessary
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/fish.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27236
-base-commit: eb2be6d97e30559dda2ae4855a5431db42d4e2fa
+diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
+index c8d94a47be28..99c7775046f7 100644
+--- a/nixos/modules/programs/fish.nix
++++ b/nixos/modules/programs/fish.nix
+@@ -107,9 +107,19 @@ in
+       # This happens before $__fish_datadir/config.fish sets fish_function_path, so it is currently
+       # unset. We set it and then completely erase it, leaving its configuration to $__fish_datadir/config.fish
+       set fish_function_path ${pkgs.fish-foreign-env}/share/fish-foreign-env/functions $__fish_datadir/functions
+-      
++
++
++      # Here we prepare to filter out warnings about non-existent $PATH entries
++      # because NixOS uses them intentionally.
++      set -l warnings_filter_pattern '^set: Warning: \$PATH entry ".*" is not valid \(No such file or directory\)$'
++
++      # `fenv` should not attempt to modify $_, but it seems to do so when
++      # used to run the bash `source` builtin. We don't need to hear about it,
++      # either.
++      set warnings_filter_pattern $warnings_filter_pattern"|"'|^set: Tried to change the read-only variable “_”$'
++
+       # source the NixOS environment config
+-      fenv source ${config.system.build.setEnvironment}
++      fenv source ${config.system.build.setEnvironment} ^| string match -rv $warnings_filter_pattern
+ 
+       # clear fish_function_path so that it will be correctly set when we return to $__fish_datadir/config.fish
+       set -e fish_function_path
