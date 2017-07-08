@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Cannot comment anymore
-Date: Sat, 08 Jul 2017 21:03:17 +0000
-Message-ID: <27244.c313880924@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2017 21:05:26 +0000
+Message-ID: <27244.c313881008@nixpkgs.nixlore.dev>
 In-Reply-To: <27244@nixpkgs.nixlore.dev>
 References: <27244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27244#issuecomment-313880924
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27244#issuecomment-313881008
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think so.  The conversation is unlocked and I haven't seen ability to block particular contributor-thread pairs.  Sometimes I got such errors transiently due to network failures.  Still, there might be stuff I've missed...
+@vcunat I just tried in another random thread opened by @grahamc and I suspect he has me on his blocked users list. I didn't know that was how the feature worked, but I suspect that's how it works.
