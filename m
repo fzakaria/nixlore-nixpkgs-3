@@ -1,15 +1,15 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
-Date: Sat, 08 Jul 2017 16:40:16 +0000
-Message-ID: <27236.c313866869@nixpkgs.nixlore.dev>
-In-Reply-To: <27236@nixpkgs.nixlore.dev>
-References: <27236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_6: Fix darwin (sierra) compile, backport systime syscall fix
+Date: Sat, 08 Jul 2017 16:44:19 +0000
+Message-ID: <27230.c313867101@nixpkgs.nixlore.dev>
+In-Reply-To: <27230@nixpkgs.nixlore.dev>
+References: <27230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236#issuecomment-313866869
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27230#issuecomment-313867101
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm glad a solution was merged, even if I'm partial to the one I made just because I made it. It was good to be part of the discussion and to see fish support become smoother on NixOS. :-)
+Awesome, I hated this bug enough to file an issue with Go asking them to stop writing their own syscall wrappers 😄 I don't use Go 1.6 anymore, but this looks good, thanks!
