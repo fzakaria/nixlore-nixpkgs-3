@@ -1,15 +1,15 @@
-From: "vaibhavsagar" <vaibhavsagar@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome-beta: fails to run due to missing libgtk-3.so.0
-Date: Sat, 08 Jul 2017 16:19:43 +0000
-Message-ID: <27241.c313865670@nixpkgs.nixlore.dev>
-In-Reply-To: <27241@nixpkgs.nixlore.dev>
-References: <27241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
+Date: Sat, 08 Jul 2017 16:40:16 +0000
+Message-ID: <27236.c313866869@nixpkgs.nixlore.dev>
+In-Reply-To: <27236@nixpkgs.nixlore.dev>
+References: <27236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241#issuecomment-313865670
-X-GitHub-Login: vaibhavsagar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236#issuecomment-313866869
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue with `google-chrome-dev`
+I'm glad a solution was merged, even if I'm partial to the one I made just because I made it. It was good to be part of the discussion and to see fish support become smoother on NixOS. :-)
