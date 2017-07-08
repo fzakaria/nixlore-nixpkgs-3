@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Sat, 08 Jul 2017 11:03:02 +0000
-Message-ID: <27105.c313849307@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: Re: Update list of available packages
+Date: Sat, 08 Jul 2017 11:05:55 +0000
+Message-ID: <27237.c313849431@nixpkgs.nixlore.dev>
+In-Reply-To: <27237@nixpkgs.nixlore.dev>
+References: <27237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#issuecomment-313849307
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27237#issuecomment-313849431
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@regellosigkeitsaxiom no, the current implementation emits `127.0.0.1 localhost` before `extraHosts`.
+https://repology.org/statistics kind of shows how badly *all* distributions do their work, assuming the tool works at all.
