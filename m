@@ -1,15 +1,20 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yices library: enable full functionality by adding libpoly polynomial library and fix soname linking.
-Date: Sat, 08 Jul 2017 20:37:13 +0000
-Message-ID: <27197.merged.1499546233@nixpkgs.nixlore.dev>
-In-Reply-To: <27197@nixpkgs.nixlore.dev>
-References: <27197@nixpkgs.nixlore.dev>
+Subject: Cannot comment anymore
+Date: Sat, 08 Jul 2017 20:39:13 +0000
+Message-ID: <27244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27197
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27244
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcbe96d260ce05c554a0b3152aaa703d343ad8be.
+## Issue description
+GitHub says "You can't comment at this time.".
+
+### Steps to reproduce
+User grahamc has put me on his personal block list, which resulted in me not being able to comment on https://github.com/NixOS/nixpkgs/issues/18223. This feature is documented at https://help.github.com/articles/blocking-a-user-from-your-personal-account/.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27244
