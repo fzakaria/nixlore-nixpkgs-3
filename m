@@ -1,15 +1,15 @@
-From: "gleber" <gleber@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot search beamPackages
-Date: Sat, 08 Jul 2017 17:38:39 +0000
-Message-ID: <26279.c313870206@nixpkgs.nixlore.dev>
-In-Reply-To: <26279@nixpkgs.nixlore.dev>
-References: <26279@nixpkgs.nixlore.dev>
+Subject: Re: Allow setting timezone via timedatectl
+Date: Sat, 08 Jul 2017 21:41:16 +0000
+Message-ID: <26469.c313882682@nixpkgs.nixlore.dev>
+In-Reply-To: <26469@nixpkgs.nixlore.dev>
+References: <26469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26279#issuecomment-313870206
-X-GitHub-Login: gleber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26469#issuecomment-313882682
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will use #11748 to track this work. I am currently busy with other stuff, but I expect to get back to this topic soon-ish.
+@lheckemann I have no disagreement anymore, if others are in favor.
