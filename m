@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Make zshrc more predictable
-Date: Sat, 08 Jul 2017 17:45:12 +0000
-Message-ID: <25648.c313870556@nixpkgs.nixlore.dev>
-In-Reply-To: <25648@nixpkgs.nixlore.dev>
-References: <25648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] swap: extend randomEncryption to plainOpen and ability to select cipher
+Date: Sat, 08 Jul 2017 18:25:30 +0000
+Message-ID: <25999.c313873095@nixpkgs.nixlore.dev>
+In-Reply-To: <25999@nixpkgs.nixlore.dev>
+References: <25999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#issuecomment-313870556
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25999#issuecomment-313873095
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry, kind of forgot about this.
+@gentoofreak You didn't respond to all my feedback. (See the code comment.)
