@@ -1,27 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Meta refactor
-Date: Wed, 05 Jul 2017 19:30:58 +0000
-Message-ID: <22277.rc125736273@nixpkgs.nixlore.dev>
-In-Reply-To: <22277.rc123839903@nixpkgs.nixlore.dev>
-References: <22277@nixpkgs.nixlore.dev> <22277.rc123839903@nixpkgs.nixlore.dev>
+Subject: Re: phantomjs2 does not build on darwin
+Date: Sat, 08 Jul 2017 05:50:38 +0000
+Message-ID: <22172.c313836147@nixpkgs.nixlore.dev>
+In-Reply-To: <22172@nixpkgs.nixlore.dev>
+References: <22172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/22277#discussion_r125736273
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22172#issuecomment-313836147
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/check-meta.nix b/lib/check-meta.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +      else if hasBlacklistedLicense meta then
-> +        { valid = false; reason = "blacklisted"; errormsg = "has a blacklisted license (‘${showLicense meta.license}’)"; }
-> +      else if !allowBroken && meta.broken or false then
-> +        { valid = false; reason = "broken"; errormsg = "is marked as broken"; }
-> +      else if !allowBroken && meta.platforms or null != null && !lib.lists.elem system meta.platforms then
-> +        { valid = false; reason = "broken"; errormsg = "is not supported on ‘${system}’"; }
-> +      else { valid = true; };
-> +  # ^ checkMetaValidity
+I'm still seeing this issue, this time due to `openssl` it seems.
 
-In any case, this discussion thread is on a stale diff.  Current PR is: https://github.com/NixOS/nixpkgs/pull/27045
+Steps to reproduce: `nix-shell -p phantomjs2`
+```
+/private/var/folders/x4/92d7c1vd7wl88gdw6668rnr80000gp/T/nix-build-phantomjs-2.1.1.drv-0/phantomjs/src/qt /private/var/folders/x4/92d7c1vd7wl88gdw6668rnr80000gp/T/nix-build-phantomjs-2.1.1.drv-0/phantomjs
+/private/var/folders/x4/92d7c1vd7wl88gdw6668rnr80000gp/T/nix-build-phantomjs-2.1.1.drv-0/phantomjs
+configuring
+no configure script, doing nothing
+building
+
+ERROR: Failed to build PhantomJS! Could not find OpenSSL
+configuring Qt Base, please wait...
+builder for ‘/nix/store/hhhcfakn9knzr8xwzbc5548dwx010cjj-phantomjs-2.1.1.drv’ failed with exit code 1
+```
