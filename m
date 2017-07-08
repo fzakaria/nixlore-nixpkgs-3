@@ -1,19 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/types.nix: add intBetween
-Date: Sat, 08 Jul 2017 18:52:00 +0000
-Message-ID: <27239.c313874444@nixpkgs.nixlore.dev>
-In-Reply-To: <27239@nixpkgs.nixlore.dev>
-References: <27239@nixpkgs.nixlore.dev>
+Subject: Re: google-chrome-beta: fails to run due to missing libgtk-3.so.0
+Date: Sat, 08 Jul 2017 18:56:21 +0000
+Message-ID: <27241.c313874639@nixpkgs.nixlore.dev>
+In-Reply-To: <27241@nixpkgs.nixlore.dev>
+References: <27241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27239#issuecomment-313874444
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241#issuecomment-313874639
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, before we merge we should maybe think about that:
-
-> there is a whole range of such functions that would be of interest
-
-If so, a new namespace for these types should probably be created?
+@vaibhavsagar I am pretty sure that's not the real binary. I should have said binary, not "executable". On this system I don't have any tools, so I can't reproduce it here, but anyone with NixOX in front of them can diagnose this in 10 seconds.
