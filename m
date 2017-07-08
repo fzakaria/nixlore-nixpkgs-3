@@ -1,66 +1,68 @@
 From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] moby: init at 2017-07-06
-Date: Sat, 08 Jul 2017 14:25:20 +0000
-Message-ID: <27240.patch.0b6a50428357@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxkit: init at 2017-07-08
+Date: Sat, 08 Jul 2017 14:25:21 +0000
+Message-ID: <27240.patch.ceff05aa4f25@nixpkgs.nixlore.dev>
 In-Reply-To: <27240@nixpkgs.nixlore.dev>
 References: <27240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27240/commits/0b6a5042835787bcfe9ab4901d8f364058998ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27240/commits/ceff05aa4f25ce8d0d0b7a81761017c406497393
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/moby/default.nix | 27 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/tools/misc/moby/default.nix
+ .../tools/misc/linuxkit/default.nix           | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/misc/linuxkit/default.nix
 
-diff --git a/pkgs/development/tools/misc/moby/default.nix b/pkgs/development/tools/misc/moby/default.nix
+diff --git a/pkgs/development/tools/misc/linuxkit/default.nix b/pkgs/development/tools/misc/linuxkit/default.nix
 new file mode 100644
-index 000000000000..e6f7ac3290b4
+index 000000000000..71bc3b87a7ac
 --- /dev/null
-+++ b/pkgs/development/tools/misc/moby/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/tools/misc/linuxkit/default.nix
+@@ -0,0 +1,29 @@
 +{ lib, buildGoPackage, go, fetchFromGitHub }:
 +
 +buildGoPackage rec {
-+  name = "moby-${version}";
-+  version = "2017-07-06";
-+  rev = "d87a3f9990ed24ebbb51695879cd640cb07a4b40";
++  name = "linuxkit-${version}";
++  version = "2017-07-08";
++  rev = "8ca19a84d5281b1b15c7a48c21e5786943b47f1c";
 +
-+  goPackagePath = "github.com/moby/tool";
++  goPackagePath = "github.com/linuxkit/linuxkit";
 +
 +  src = fetchFromGitHub {
-+    owner = "moby";
-+    repo = "tool";
++    owner = "linuxkit";
++    repo = "linuxkit";
 +    inherit rev;
-+    sha256 = "0xhasm69g5gwihcm8g7rff9nkx7iffvd642bknky6j3w133gs5lp";
++    sha256 = "150y7hnjhi81iik7np27y5466ldaackq72mpi7vmybbl7vr1wgw4";
 +  };
++
++  subPackages = [ "src/cmd/linuxkit" ];
 +
 +  preBuild = ''
 +    buildFlagsArray+=("-ldflags" "-X main.GitCommit=${builtins.substring 0 7 rev} -X main.Version=0.0.0")
 +  '';
 +
 +  meta = {
-+    description = "Assembly tool for the Moby project, an open framework to assemble specialized container systems without reinventing the wheel";
++    description = "A toolkit for building secure, portable and lean operating systems for containers";
 +    license = lib.licenses.asl20;
-+    homepage = https://mobyproject.org;
++    homepage = https://github.com/linuxkit/linuxkit;
 +    platforms = lib.platforms.unix;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 350180b5dc6e..a6d1b0a1bbc4 100644
+index a6d1b0a1bbc4..b2c79f77edbe 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6967,6 +6967,8 @@ with pkgs;
+@@ -6942,6 +6942,8 @@ with pkgs;
  
-   mk = callPackage ../development/tools/build-managers/mk { };
+   libtool_2 = callPackage ../development/tools/misc/libtool/libtool2.nix { };
  
-+  moby = callPackage ../development/tools/misc/moby { };
++  linuxkit = callPackage ../development/tools/misc/linuxkit { };
 +
-   msgpack-tools = callPackage ../development/tools/msgpack-tools { };
+   lit = callPackage ../development/tools/misc/lit { };
  
-   msitools = callPackage ../development/tools/misc/msitools { };
+   lsof = callPackage ../development/tools/misc/lsof { };
