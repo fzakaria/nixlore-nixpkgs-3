@@ -1,28 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: wine: libcap.so not found
-Date: Sat, 08 Jul 2017 18:15:18 +0000
-Message-ID: <27242@nixpkgs.nixlore.dev>
+Subject: Re: Haskell library builds via cabal but not via nix
+Date: Sat, 08 Jul 2017 18:17:52 +0000
+Message-ID: <27170.c313872666@nixpkgs.nixlore.dev>
+In-Reply-To: <27170@nixpkgs.nixlore.dev>
+References: <27170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27242
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27170#issuecomment-313872666
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+With the caveat that I am neither an OS X user nor a nixpkgs expert, just a fellow nix user hoping to be helpful…
 
-I'm getting this error from wine:
-
-    err:module:load_builtin_dll failed to load .so lib for builtin L"winebus.sys": libcap.so.2: cannot open shared object file: No such file or directory
-
-The only references of this error on the internet are in #nixos IRC so I guess it's a problem with our package. I tried wine (winWow) on both stable and staging channel but the error is present regardless.
-
-### Steps to reproduce
-It seem to happen when running any Unreal Engine game.
-
-## Technical details
-NixOS 17.09pre110425.05aa2a58db
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27242
+Does it work if you either: 1) add `pkgs` to your top-level function arguments on line 1, or 2) add `darwin` there and use `executableToolDepends = [ darwin.apple_sdk.frameworks.Cocoa ];` instead?
