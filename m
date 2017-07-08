@@ -1,22 +1,21 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Sat, 08 Jul 2017 10:25:32 +0000
-Message-ID: <27105.c313847670@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
+Date: Sat, 08 Jul 2017 10:43:55 +0000
+Message-ID: <27236.r48754142@nixpkgs.nixlore.dev>
+In-Reply-To: <27236@nixpkgs.nixlore.dev>
+References: <27236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#issuecomment-313847670
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236#pullrequestreview-48754142
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@regellosigkeitsaxiom would using a higher merge priority work for you? As in, specifying
-```
-extraHosts = mkBefore ''
-  127.0.0.1 foo.bar.baz
-  127.0.0.1 a.b.c
-''
-```
-Then these entries should come immediately after the standard localhost mappings in the resulting hosts file. That'd accomplish the same thing as this new option, right?
+Changes requested.
+
+I really hate to be that guy, but this solution does not match the requirements I specified. 
+
+Now, it might be that others want to approve it, but all the issues resulting from this will be on them.
+
+Why do you implement this, while it so clearly doesn't meet the requirements?
