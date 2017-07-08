@@ -1,15 +1,19 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager service: use resolved if enabled
-Date: Sat, 08 Jul 2017 18:41:29 +0000
-Message-ID: <27143.c313873896@nixpkgs.nixlore.dev>
-In-Reply-To: <27143@nixpkgs.nixlore.dev>
-References: <27143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types.nix: add intBetween
+Date: Sat, 08 Jul 2017 18:52:00 +0000
+Message-ID: <27239.c313874444@nixpkgs.nixlore.dev>
+In-Reply-To: <27239@nixpkgs.nixlore.dev>
+References: <27239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27143#issuecomment-313873896
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27239#issuecomment-313874444
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@7c6f434c Can you merge this?
+Hm, before we merge we should maybe think about that:
+
+> there is a whole range of such functions that would be of interest
+
+If so, a new namespace for these types should probably be created?
