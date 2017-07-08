@@ -1,13 +1,13 @@
-From: "richardipsum" <richardipsum@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lrexlib: 2.7.2 (broken) -> 2.8.0
-Date: Sat, 08 Jul 2017 19:45:53 +0000
-Message-ID: <27243.rc126288797@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2017 19:49:03 +0000
+Message-ID: <27243.rc126288848@nixpkgs.nixlore.dev>
 In-Reply-To: <27243.rc126288591@nixpkgs.nixlore.dev>
 References: <27243@nixpkgs.nixlore.dev> <27243.rc126288591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27243#discussion_r126288797
-X-GitHub-Login: richardipsum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27243#discussion_r126288848
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -      luaVariable = "LUA_PATH=${luastdlib}/share/lua/${lua.luaversion}/?.lua";
 > +      luaVariable = "LUA_PATH=\"${luastdlib}/share/lua/${lua.luaversion}/?/init.lua;${luastdlib}/share/lua/${lua.luaversion}/?.lua\"";
 
-wow, thanks for such a speedy review, will swap for double single quotes now :smile_cat:
+@richardipsum Don't get your hopes up; my opinion does not matter in this project, since I am only a "Contributor". 
+
+Thanks for your contribution.
