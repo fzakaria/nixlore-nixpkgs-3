@@ -1,15 +1,27 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] WIP: Add frakti to run kubernetes pods in KVM
-Date: Sat, 08 Jul 2017 15:34:22 +0000
-Message-ID: <21966.c313863230@nixpkgs.nixlore.dev>
-In-Reply-To: <21966@nixpkgs.nixlore.dev>
-References: <21966@nixpkgs.nixlore.dev>
+Date: Sat, 08 Jul 2017 19:42:31 +0000
+Message-ID: <21966.rc126288753@nixpkgs.nixlore.dev>
+In-Reply-To: <21966.patch.962ad88f3e95@nixpkgs.nixlore.dev>
+References: <21966@nixpkgs.nixlore.dev> <21966.patch.962ad88f3e95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21966#issuecomment-313863230
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/21966#discussion_r126288753
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the end I've yet to get it to work, hyperctl is unable to connect to the daemon, I'm still trying to figure that out
+> diff --git a/pkgs/applications/virtualization/hyperd/default.nix b/pkgs/applications/virtualization/hyperd/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  unpackPhase = ''
+> +    export GOPATH=`pwd`
+> +    mkdir src
+> +    mkdir -p src/${goPackagePath}
+> +    cp -r ${src}/* src/${goPackagePath}
+> +    cp -r ${src}/.git src/${goPackagePath}
+> +    chmod -R +w *
+
+./*
