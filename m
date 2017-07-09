@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Generalize building of Elixir interpreter
-Date: Sun, 09 Jul 2017 08:50:24 +0000
-Message-ID: <26716.merged.1499590224@nixpkgs.nixlore.dev>
-In-Reply-To: <26716@nixpkgs.nixlore.dev>
-References: <26716@nixpkgs.nixlore.dev>
+Subject: Re: Strange newline in output of nix-env, and nix-build
+Date: Sun, 09 Jul 2017 12:55:35 +0000
+Message-ID: <26685.c313918347@nixpkgs.nixlore.dev>
+In-Reply-To: <26685@nixpkgs.nixlore.dev>
+References: <26685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26716
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26685#issuecomment-313918347
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ba05aaab9adfe2cd1f701c52e85f78c471cd9b6.
+The problem is gone, I will close this issue.
+
+If anyone else still having this problem, please reopen.
