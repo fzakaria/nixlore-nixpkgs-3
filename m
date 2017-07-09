@@ -1,15 +1,17 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opera: 45.0.2552.898 -> 46.0.2597.39
-Date: Sun, 09 Jul 2017 19:35:13 +0000
-Message-ID: <27265.c313949486@nixpkgs.nixlore.dev>
-In-Reply-To: <27265@nixpkgs.nixlore.dev>
-References: <27265@nixpkgs.nixlore.dev>
+Subject: Re: pbkbfd: Use getdelim instead of fgets
+Date: Sun, 09 Jul 2017 19:37:58 +0000
+Message-ID: <27258.c313949624@nixpkgs.nixlore.dev>
+In-Reply-To: <27258@nixpkgs.nixlore.dev>
+References: <27258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27265#issuecomment-313949486
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27258#issuecomment-313949624
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@239, thanks for your PR! By analyzing the history of the files in this pull request, we identified @phunehehe, @edolstra and @peti to be potential reviewers.
+> There are two ways of constructing a software design: One way is to make it so simple that there are obviously no deficiencies, and the other way is to make it so complicated that there are no obvious deficiencies. The first method is far more difficult.
+
+There is a reason I remembered this quote when I read your message.
