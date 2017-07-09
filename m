@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Get rid of some usages of osx_private_sdk
-Date: Sun, 09 Jul 2017 20:49:32 +0000
-Message-ID: <27245.merged.1499633372@nixpkgs.nixlore.dev>
-In-Reply-To: <27245@nixpkgs.nixlore.dev>
-References: <27245@nixpkgs.nixlore.dev>
+Subject: Re: pgadmin3 not end up on system menu after install
+Date: Sun, 09 Jul 2017 20:55:27 +0000
+Message-ID: <27067.c313954248@nixpkgs.nixlore.dev>
+In-Reply-To: <27067@nixpkgs.nixlore.dev>
+References: <27067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27245
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27067#issuecomment-313954248
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca76954e492007c88435482441141a672a368b98.
+I've got a fix. I simply ran out of time to finish it up. I should be able to submit a PR next weekend.
