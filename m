@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libargon2: init at 20161029
-Date: Sun, 09 Jul 2017 21:54:04 +0000
-Message-ID: <27264.rc126316340@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2017 22:29:19 +0000
+Message-ID: <27264.rc126317207@nixpkgs.nixlore.dev>
 In-Reply-To: <27264.rc126316047@nixpkgs.nixlore.dev>
 References: <27264@nixpkgs.nixlore.dev> <27264.rc126316047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27264#discussion_r126316340
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27264#discussion_r126317207
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +-Version: @UPSTREAM_VER@
 > ++Version: ${version}
 
-usually '@variables@' are replaced by the builds-system (autotools) during installation
+That doesn't seem to be done for this one.
+Also, presumably I still need to patch the `prefix=/usr` to say `prefix=@PREFIX@` or some such thing, right?
