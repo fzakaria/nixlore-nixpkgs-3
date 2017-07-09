@@ -1,25 +1,35 @@
-From: "MoritzMaxeiner" <MoritzMaxeiner@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pbkbfd: Use getdelim instead of fgets
-Date: Sun, 09 Jul 2017 17:32:23 +0000
-Message-ID: <27258.c313933720@nixpkgs.nixlore.dev>
-In-Reply-To: <27258@nixpkgs.nixlore.dev>
-References: <27258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pjsip: 2.5.5 -> 2.6
+Date: Sun, 09 Jul 2017 17:34:51 +0000
+Message-ID: <27262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27258#issuecomment-313933720
-X-GitHub-Login: MoritzMaxeiner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27262
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Truncation occurs because of strlen(), which getdelim() solves by reporting the number of bytes it read.
+###### Motivation for this change
+Needed to bump the version for another package I want to add
 
-Thanks, I overlooked that; this is a good argument for replacing the `fgets`+`strlen` pair with `getdelim`, though as I said, I haven't used this (in a long time) and unless someone else still does you should just drop the whole thing (and keep it from bitrotting further).
+###### Things done
 
-> Presumably, the strength of the derived key would be unaffected by truncation, but it seems recovering the key could accidentally become easier.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-No, because the derived key is used exclusively for accessing an [already encrypted LUKS volume](https://github.com/NixOS/nixpkgs/commit/09f9af17b46c8c6dad4df82214afa9f0b15af3b9).
+---
 
-> As long as users never feed strange inputs to the program, there's no problem, but I think it's unfair to discount the potential (whether or not it's worth doing anything about it).
-
-The input is retrieved [via explicit shell prompt at boot time](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/luksroot.nix#L91) and [then fed into the program](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/luksroot.nix#L96) and you can't enter a null byte on the kernel tty (so you wouldn't use one when setting up the LUKS volume, anyway).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27262
+base-commit: ebaff599ba0e76ab3c505c4039df979d3799a17c
