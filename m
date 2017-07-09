@@ -1,39 +1,40 @@
-From: "Jens Binkert" <jensbin@protonmail.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corebird: 1.5 -> 1.5.1
-Date: Sun, 09 Jul 2017 06:02:36 +0000
-Message-ID: <27249.patch.cf515b0f9fe9@nixpkgs.nixlore.dev>
-In-Reply-To: <27249@nixpkgs.nixlore.dev>
-References: <27249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emsciptenStdenv: allow reuse without ./autogen.sh
+Date: Sun, 09 Jul 2017 06:14:13 +0000
+Message-ID: <27250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27249/commits/cf515b0f9fe941cf709cb2aac513786f35b983cc
-X-GitHub-Login: jensbin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27250
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/corebird/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The configure phase of emscriptenStdenv expects an ./autogen.sh script,
+which is annoying when this step is not needed. Good example is
+emscriptenPackages.zlib which needs to override configurePhase.
 
-diff --git a/pkgs/applications/networking/corebird/default.nix b/pkgs/applications/networking/corebird/default.nix
-index 7b67ad235e3a..86a93309b1f6 100644
---- a/pkgs/applications/networking/corebird/default.nix
-+++ b/pkgs/applications/networking/corebird/default.nix
-@@ -3,14 +3,14 @@
- , glib_networking }:
- 
- stdenv.mkDerivation rec {
--  version = "1.5";
-+  version = "1.5.1";
-   name = "corebird-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "baedert";
-     repo = "corebird";
-     rev = version;
--    sha256 = "0nll3ns1riylxg33w6myz5x8h6ai39k5fw2bkf96g5rgmi6zsjma";
-+    sha256 = "1qajb4xms3vsfm5sg91z9ka0nrzgfi0fjgjxqm7snhkfgxlkph7w";
-   };
- 
-   preConfigure = ''
+###### Testing
+I built all emscriptenPackages (json_c, zlib, libxml2) without regression.
+Libxml2 still failes and the rest is building, but the output is not usable.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27250
+base-commit: 1108d973657c196bd5a2ff4fafa9fae2653e2c4c
