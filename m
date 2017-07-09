@@ -1,42 +1,208 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] squid service: initial service based on default config
-Date: Sun, 09 Jul 2017 10:41:24 +0000
-Message-ID: <27256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] squid service: intial service based on default config
+Date: Sun, 09 Jul 2017 10:41:25 +0000
+Message-ID: <27256.patch.2ed89eddf3b8@nixpkgs.nixlore.dev>
+In-Reply-To: <27256@nixpkgs.nixlore.dev>
+References: <27256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27256/commits/2ed89eddf3b83553f5a74cb65e13c4737259b84b
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow to run squid as a NixOS service.
-
-This is work in progress the configuration is based on the the default configuration to make the service work. Currently only the port can be configured.
-
-I'm planning to allow some more configuration by taking inspiration from [NethServer](https://github.com/NethServer/nethserver-squid).
-
-This is still work in progress but as I'm new to squid and the config is pretty complex I already share my work in case there is a squid expert around wanting to help out.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/networking/squid.nix | 169 ++++++++++++++++++++
+ 2 files changed, 170 insertions(+)
+ create mode 100644 nixos/modules/services/networking/squid.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27256
-base-commit: 40e538210945986bea62e7ff9ff3365e6f921b81
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index a46448b94378..2cb2b045e2fd 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -508,6 +508,7 @@
+   ./services/networking/smokeping.nix
+   ./services/networking/softether.nix
+   ./services/networking/spiped.nix
++  ./services/networking/squid.nix
+   ./services/networking/sslh.nix
+   ./services/networking/ssh/lshd.nix
+   ./services/networking/ssh/sshd.nix
+diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
+new file mode 100644
+index 000000000000..b220c21b604f
+--- /dev/null
++++ b/nixos/modules/services/networking/squid.nix
+@@ -0,0 +1,169 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++
++  cfg = config.services.squid;
++
++
++  squidConfig = pkgs.writeText "squid.conf"
++    (if cfg.configText != null then cfg.configText else
++    ''
++    #
++    # Recommended minimum configuration (3.5):
++    #
++
++    # Example rule allowing access from your local networks.
++    # Adapt to list your (internal) IP networks from where browsing
++    # should be allowed
++    acl localnet src 10.0.0.0/8     # RFC 1918 possible internal network
++    acl localnet src 172.16.0.0/12  # RFC 1918 possible internal network
++    acl localnet src 192.168.0.0/16 # RFC 1918 possible internal network
++    acl localnet src 169.254.0.0/16 # RFC 3927 link-local (directly plugged) machines
++    acl localnet src fc00::/7       # RFC 4193 local private network range
++    acl localnet src fe80::/10      # RFC 4291 link-local (directly plugged) machines
++
++    acl SSL_ports port 443          # https
++    acl Safe_ports port 80          # http
++    acl Safe_ports port 21          # ftp
++    acl Safe_ports port 443         # https
++    acl Safe_ports port 70          # gopher
++    acl Safe_ports port 210         # wais
++    acl Safe_ports port 1025-65535  # unregistered ports
++    acl Safe_ports port 280         # http-mgmt
++    acl Safe_ports port 488         # gss-http
++    acl Safe_ports port 591         # filemaker
++    acl Safe_ports port 777         # multiling http
++    acl CONNECT method CONNECT
++
++    #
++    # Recommended minimum Access Permission configuration:
++    #
++    # Deny requests to certain unsafe ports
++    http_access deny !Safe_ports
++
++    # Deny CONNECT to other than secure SSL ports
++    http_access deny CONNECT !SSL_ports
++
++    # Only allow cachemgr access from localhost
++    http_access allow localhost manager
++    http_access deny manager
++
++    # We strongly recommend the following be uncommented to protect innocent
++    # web applications running on the proxy server who think the only
++    # one who can access services on "localhost" is a local user
++    http_access deny to_localhost
++
++    # Application logs to syslog, access and store logs have specific files
++    cache_log       syslog
++    access_log      stdio:/var/log/squid/access.log
++    cache_store_log stdio:/var/log/squid/store.log
++
++    # Required by systemd service
++    pid_filename    /run/squid.pid
++
++    # Run as user and group squid
++    cache_effective_user squid squid
++
++    #
++    # INSERT YOUR OWN RULE(S) HERE TO ALLOW ACCESS FROM YOUR CLIENTS
++    #
++    ${cfg.extraConfig}
++
++    # Example rule allowing access from your local networks.
++    # Adapt localnet in the ACL section to list your (internal) IP networks
++    # from where browsing should be allowed
++    http_access allow localnet
++    http_access allow localhost
++
++    # And finally deny all other access to this proxy
++    http_access deny all
++
++    # Squid normally listens to port 3128
++    http_port ${toString cfg.proxyPort}
++
++    # Leave coredumps in the first cache dir
++    coredump_dir /var/cache/squid
++
++    #
++    # Add any of your own refresh_pattern entries above these.
++    #
++    refresh_pattern ^ftp:           1440    20%     10080
++    refresh_pattern ^gopher:        1440    0%      1440
++    refresh_pattern -i (/cgi-bin/|\?) 0     0%      0
++    refresh_pattern .               0       20%     4320
++  '');
++
++in
++
++{
++
++  options = {
++
++    services.squid = {
++
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = "Whether to run squid web proxy.";
++      };
++
++      proxyPort = mkOption {
++        type = types.int;
++        default = 3128;
++        description = "TCP port on which squid will listen.";
++      };
++
++      extraConfig = mkOption {
++        type = types.lines;
++        default = "";
++        description = ''
++          Squid configuration. Contents will be added
++          verbatim to the configuration file.
++        '';
++      };
++
++      configText = mkOption {
++        type = types.nullOr types.lines;
++        default = null;
++        description = ''
++          Verbatim contents of squid.conf. If null (default), use the
++          autogenerated file from NixOS instead.
++        '';
++      };
++
++    };
++
++  };
++
++  config = mkIf cfg.enable {
++
++    users.users.squid = {
++      isSystemUser = true;
++      group = "squid";
++      home = "/var/cache/squid";
++      createHome = true;
++    };
++
++    users.groups.squid = {};
++
++    systemd.services.squid = {
++      description = "Squid caching web proxy";
++      after = [ "network.target" "nss-lookup.target" ];
++      wantedBy = [ "multi-user.target"];
++      preStart = ''
++        mkdir -p "/var/log/squid"
++        chown squid:squid "/var/log/squid"
++      '';
++      serviceConfig = {
++        Type="forking";
++        PIDFile="/run/squid.pid";
++        PermissionsStartOnly = true;
++        ExecStart  = "${pkgs.squid}/bin/squid -YCs -f ${squidConfig}";
++      };
++    };
++
++  };
++
++}
+\ No newline at end of file
