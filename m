@@ -1,15 +1,26 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 2.18.2 -> 2.19
-Date: Sun, 09 Jul 2017 06:56:02 +0000
-Message-ID: <27251.c313902943@nixpkgs.nixlore.dev>
-In-Reply-To: <27251@nixpkgs.nixlore.dev>
-References: <27251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs : fix bash-completion
+Date: Sun, 09 Jul 2017 07:37:31 +0000
+Message-ID: <27235.rc126298103@nixpkgs.nixlore.dev>
+In-Reply-To: <27235.rc126288131@nixpkgs.nixlore.dev>
+References: <27235@nixpkgs.nixlore.dev> <27235.rc126288131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27251#issuecomment-313902943
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27235#discussion_r126298103
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jfrankenau, thanks for your PR! By analyzing the history of the files in this pull request, we identified @viric, @vcunat and @ndowens to be potential reviewers.
+> diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+> @@ -21,6 +21,11 @@ stdenv.mkDerivation rec {
+>    # This should be fine on all platforms so apply universally
+>    patchPhase = "sed -i s/-O1/-O2/ configure";
+>  
+> +  postInstall = ''
+> +    install -vd $out/etc/bash_completion.d
+> +    install -vm 644 btrfs-completion $out/etc/bash_completion.d/btrfs
+
+Thanks, change as suggested (25028cb)
+
+Can you explain why `444` mode should be using instead of `644`?
