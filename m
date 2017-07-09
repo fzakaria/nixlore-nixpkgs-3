@@ -1,15 +1,27 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zipkin-server: init at 1.28.1
-Date: Sun, 09 Jul 2017 13:55:15 +0000
-Message-ID: <27257.c313921305@nixpkgs.nixlore.dev>
-In-Reply-To: <27257@nixpkgs.nixlore.dev>
-References: <27257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hotspot: init at 1.0.0
+Date: Sun, 09 Jul 2017 14:00:31 +0000
+Message-ID: <27181.rc126305488@nixpkgs.nixlore.dev>
+In-Reply-To: <27181.rc126091558@nixpkgs.nixlore.dev>
+References: <27181@nixpkgs.nixlore.dev> <27181.rc126091558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27257#issuecomment-313921305
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27181#discussion_r126305488
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hectorj You pretty much have to build on your own machine if you want to be sure. Travis problems are not new, but the consensus seems to be that it has non-negative value.
+> diff --git a/pkgs/development/tools/analysis/hotspot/default.nix b/pkgs/development/tools/analysis/hotspot/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +    kitemviews
+> +    libelf
+> +    qtbase
+> +    threadweaver
+> +  ];
+> +  nativeBuildInputs = [ makeQtWrapper ];
+> +
+> +  patchPhase = ''
+
+Fixed.
