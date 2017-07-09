@@ -1,15 +1,17 @@
 From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-chrome-beta: fails to run due to missing libgtk-3.so.0
-Date: Sun, 09 Jul 2017 11:01:34 +0000
-Message-ID: <27241.c313913129@nixpkgs.nixlore.dev>
-In-Reply-To: <27241@nixpkgs.nixlore.dev>
-References: <27241@nixpkgs.nixlore.dev>
+Subject: Re: Can't install intellij even though it's present in nixpkgs
+Date: Sun, 09 Jul 2017 11:16:16 +0000
+Message-ID: <27234.c313913760@nixpkgs.nixlore.dev>
+In-Reply-To: <27234@nixpkgs.nixlore.dev>
+References: <27234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27241#issuecomment-313913129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27234#issuecomment-313913760
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That version check doesn't seem to exist on 17.03 despite `-dev` and `-beta` versions being >= 59 so I'm guessing that change would need to be backported.
+Does it make a difference if you try `nix-env -iA nixos.jetbrains.idea-community` or `nix-env -i idea-community`.
+For the unfree packages like `clion` you would need to set `allowUnfree = true;` in your `~/.config/nixpkgs/config.nix`., or if you try installing them `nix-env` should throw an error message containing instructions.
+If neither of those work then it would seem it could be something in your configuration. `NIX_PATH` seems OK on a first glance so I'm unsure at this point what could be causing that :-(.
