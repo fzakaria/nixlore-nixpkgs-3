@@ -1,22 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "bzizou" <bzizou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libargon2: init at 20161029
-Date: Sun, 09 Jul 2017 21:40:51 +0000
-Message-ID: <27264.rc126316068@nixpkgs.nixlore.dev>
-In-Reply-To: <27264.rc126315898@nixpkgs.nixlore.dev>
-References: <27264@nixpkgs.nixlore.dev> <27264.rc126315898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: init at jul17a
+Date: Sun, 09 Jul 2017 21:41:33 +0000
+Message-ID: <27138.c313966345@nixpkgs.nixlore.dev>
+In-Reply-To: <27138@nixpkgs.nixlore.dev>
+References: <27138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27264#discussion_r126316068
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27138#issuecomment-313966345
+X-GitHub-Login: bzizou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11889,6 +11889,8 @@ with pkgs;
->  
->    libaio = callPackage ../os-specific/linux/libaio { };
->  
-> +  libargon2 = callPackage ../development/libraries/libargon { };
-
-Thanks. Fixed.
+@0xABAB Sure, I'll amend my commit very soon. I just wanted one of my users to test the new package, as I upgraded gildas by the way...
