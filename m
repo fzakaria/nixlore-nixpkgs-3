@@ -1,35 +1,30 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wine: add missing dependency libcap on Linux
-Date: Sun, 09 Jul 2017 08:42:31 +0000
-Message-ID: <27253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wine: add missing dependency libcap on Linux
+Date: Sun, 09 Jul 2017 08:42:32 +0000
+Message-ID: <27253.patch.784240de3e75@nixpkgs.nixlore.dev>
+In-Reply-To: <27253@nixpkgs.nixlore.dev>
+References: <27253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27253/commits/784240de3e75867efa8d1f73d90b9ef03aba2fac
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix https://github.com/NixOS/nixpkgs/issues/27242
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/emulators/wine/base.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27253
-base-commit: 3a891c67fc87b3c591e75ca78af1c8d9b33445c5
+diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+index 92815ffaa0af..348b52dd492e 100644
+--- a/pkgs/misc/emulators/wine/base.nix
++++ b/pkgs/misc/emulators/wine/base.nix
+@@ -22,6 +22,7 @@ stdenv.mkDerivation ((lib.optionalAttrs (! isNull buildScript) {
+ 
+   buildInputs = toBuildInputs pkgArches (with supportFlags; (pkgs:
+   [ pkgs.freetype ]
++  ++ lib.optional stdenv.isLinux         pkgs.libcap
+   ++ lib.optional pngSupport             pkgs.libpng
+   ++ lib.optional jpegSupport            pkgs.libjpeg
+   ++ lib.optional cupsSupport            pkgs.cups
