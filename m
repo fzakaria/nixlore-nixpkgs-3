@@ -1,15 +1,36 @@
-From: "abbradar" <abbradar@users.noreply.github.com>
+From: "jensbin" <jensbin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/=E2=80=A6/swap.nix:_don't_create_a_LUKS_h?= =?utf-8?q?eader_for_randomEncryption?=
-Date: Sun, 09 Jul 2017 04:41:04 +0000
-Message-ID: <27188.c313898250@nixpkgs.nixlore.dev>
-In-Reply-To: <27188@nixpkgs.nixlore.dev>
-References: <27188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] corebird: 1.5 -> 1.5.1
+Date: Sun, 09 Jul 2017 06:02:35 +0000
+Message-ID: <27249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27188#issuecomment-313898250
-X-GitHub-Login: abbradar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27249
+X-GitHub-Login: jensbin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Quick heads-up -- I won't be able to work on NixOS (and generally be available online) for two more weeks.
+###### Motivation for this change
+
+Version update
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27249
+base-commit: 6e2579c46566b9784e09db890e97c95215332cf3
