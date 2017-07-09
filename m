@@ -1,15 +1,22 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "nthorne" <nthorne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-engine-bluecurve: init at 1.0
-Date: Sun, 09 Jul 2017 19:18:24 +0000
-Message-ID: <27136.merged.1499627904@nixpkgs.nixlore.dev>
-In-Reply-To: <27136@nixpkgs.nixlore.dev>
-References: <27136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-big-picture: init at 0.9.0
+Date: Sun, 09 Jul 2017 19:23:19 +0000
+Message-ID: <27206.rc126313137@nixpkgs.nixlore.dev>
+In-Reply-To: <27206.rc126150202@nixpkgs.nixlore.dev>
+References: <27206@nixpkgs.nixlore.dev> <27206.rc126150202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27136
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27206#discussion_r126313137
+X-GitHub-Login: nthorne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c1c2a5bd46ac901340232f2ede097b3dafe8c86.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-big-picture/default.nix b/pkgs/applications/version-management/git-and-tools/git-big-picture/default.nix
+> @@ -0,0 +1,23 @@
+> +{ fetchgit, python2Packages, stdenv, git, graphviz }:
+> +
+> +python2Packages.buildPythonApplication rec {
+> +    pname = "git-big-picture";
+
+Indeed. Sorry about that.
