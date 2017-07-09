@@ -1,22 +1,35 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner service: add graceful termination
-Date: Sun, 09 Jul 2017 18:29:16 +0000
-Message-ID: <27222.rc126312015@nixpkgs.nixlore.dev>
-In-Reply-To: <27222.patch.3d9ea26ac082@nixpkgs.nixlore.dev>
-References: <27222@nixpkgs.nixlore.dev> <27222.patch.3d9ea26ac082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asio: 1.10.6 -> 1.10.8
+Date: Sun, 09 Jul 2017 18:30:45 +0000
+Message-ID: <27263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27222#discussion_r126312015
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27263
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/gitlab-runner.nix b/nixos/modules/services/continuous-integration/gitlab-runner.nix
-> @@ -15,6 +15,23 @@ in
->        description = "Verbatim config.toml to use";
->      };
->  
-> +    graceful = mkOption {
+###### Motivation for this change
+needed to bump version for upcoming GNU ring package
 
-Maybe rename `gracefulRestart`? This sounds more informative to me.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27263
+base-commit: 37d9a9b9bb260bc7846b915c61381233ee30f80e
