@@ -1,27 +1,22 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "hectorj" <hectorj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/auditd: init at 2.7.6
-Date: Sun, 09 Jul 2017 16:16:28 +0000
-Message-ID: <27261.rc126309000@nixpkgs.nixlore.dev>
-In-Reply-To: <27261.rc126308396@nixpkgs.nixlore.dev>
-References: <27261@nixpkgs.nixlore.dev> <27261.rc126308396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zipkin-server: init at 1.28.1
+Date: Sun, 09 Jul 2017 16:16:38 +0000
+Message-ID: <27257.rc126309005@nixpkgs.nixlore.dev>
+In-Reply-To: <27257.rc126303253@nixpkgs.nixlore.dev>
+References: <27257@nixpkgs.nixlore.dev> <27257.rc126303253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27261#discussion_r126309000
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27257#discussion_r126309005
+X-GitHub-Login: hectorj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +let
-> +  cfg = config.security.auditd;
-> +in {
-> +  options = {
-> +    security.auditd = {
-> +      enable = mkOption {
-> +        type        = types.enum [ false true ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -11556,6 +11556,8 @@ with pkgs;
+>    zabbix20 = callPackage ../servers/monitoring/zabbix/2.0.nix { };
+>    zabbix22 = callPackage ../servers/monitoring/zabbix/2.2.nix { };
+>  
+> +  zipkin = callPackage ../servers/monitoring/zipkin { };
 
-ah sorry :) copy pasta
+oops, just saw your comments after I went with `zipkin-server`. Reverting then
