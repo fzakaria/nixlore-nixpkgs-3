@@ -1,15 +1,27 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zipkin-server: init at 1.28.1
-Date: Sun, 09 Jul 2017 16:00:33 +0000
-Message-ID: <27257.c313928571@nixpkgs.nixlore.dev>
-In-Reply-To: <27257@nixpkgs.nixlore.dev>
-References: <27257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moby, linuxkit: init at 2017-07-07, 2017-07-08
+Date: Sun, 09 Jul 2017 16:08:01 +0000
+Message-ID: <27240.rc126308789@nixpkgs.nixlore.dev>
+In-Reply-To: <27240.patch.ceff05aa4f25@nixpkgs.nixlore.dev>
+References: <27240@nixpkgs.nixlore.dev> <27240.patch.ceff05aa4f25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27257#issuecomment-313928571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27240#discussion_r126308789
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This build runs into travis limitations. You can ignore them.
+> diff --git a/pkgs/development/tools/misc/linuxkit/default.nix b/pkgs/development/tools/misc/linuxkit/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    buildFlagsArray+=("-ldflags" "-X main.GitCommit=${builtins.substring 0 7 rev} -X main.Version=0.0.0")
+> +  '';
+> +
+> +  meta = {
+> +    description = "A toolkit for building secure, portable and lean operating systems for containers";
+> +    license = lib.licenses.asl20;
+> +    homepage = https://github.com/linuxkit/linuxkit;
+> +    platforms = lib.platforms.unix;
+
+so you do not want to add yourself as maintainer?
