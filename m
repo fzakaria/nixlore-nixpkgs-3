@@ -1,46 +1,37 @@
-From: "skyvine" <skyvine@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't install intellij even though it's present in nixpkgs
-Date: Sun, 09 Jul 2017 06:19:30 +0000
-Message-ID: <27234.c313901748@nixpkgs.nixlore.dev>
-In-Reply-To: <27234@nixpkgs.nixlore.dev>
-References: <27234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] feh: 2.18.2 -> 2.19
+Date: Sun, 09 Jul 2017 06:56:00 +0000
+Message-ID: <27251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27234#issuecomment-313901748
-X-GitHub-Login: skyvine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27251
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Output of `nix-env -qaP --arg config {} | grep jetbrains`:
-```
-nixos.jetbrains.idea14-community                                idea-community-14.1.7
-nixos.jetbrains.idea-community                                  idea-community-2017.1.3
-nixos.jetbrains.pycharm-community                               pycharm-community-2017.1.3
-```
+###### Motivation for this change
 
-Output of `nix-env -qaP --arg config '{ allowUnfree = true; }' | grep jetbrains`:
-```
-nixos.jetbrains.clion                                           clion-2016.3.3
-nixos.jetbrains.datagrip                                        datagrip-2016.3.2
-nixos.jetbrains.idea14-community                                idea-community-14.1.7
-nixos.jetbrains.idea-community                                  idea-community-2017.1.3
-nixos.jetbrains.idea14-ultimate                                 idea-ultimate-14.1.7
-nixos.jetbrains.idea15-ultimate                                 idea-ultimate-15.0.6
-nixos.jetbrains.idea-ultimate                                   idea-ultimate-2017.1.4
-nixos.jetbrains.phpstorm10                                      phpstorm-10.0.4
-nixos.jetbrains.phpstorm                                        phpstorm-2017.1.4
-nixos.jetbrains.pycharm-community                               pycharm-community-2017.1.3
-nixos.jetbrains.pycharm-professional                            pycharm-professional-2017.1.3
-nixos.jetbrains.ruby-mine                                       ruby-mine-2016.3.1
-nixos.jetbrains.ruby-mine7                                      ruby-mine-7.1.5
-nixos.jetbrains.ruby-mine8                                      ruby-mine-8.0.4
-nixos.jetbrains.webstorm10                                      webstorm-10.0.5
-nixos.jetbrains.webstorm11                                      webstorm-11.0.4
-nixos.jetbrains.webstorm                                        webstorm-2017.1.4
-```
+Update which also fixes [CVE-2017-7875](https://nvd.nist.gov/vuln/detail/CVE-2017-7875).
 
-So, it definitely seems like something is wrong with my config; I tried `nix-env -i  nixos.jetbrains.idea-community`, but it told my that it matched no derivations again. I searched through my nix config directory (I have a number of modules) for instances of 'pkgs' to see if anything looked suspicious, but the only thing other than accepting pkgs as an argument or referencing items in the pkgs set (ie `pkgs.something` or `with pkgs`) is allowing unfree packages.
+###### Things done
 
-I've modified NIX_PATH so that some packages I can reference packages I'm working on as 'saffpkgs'. I don't think this should be causing the bug, but here's the current value just in case:
-`saffpkgs=/usr/pkgs:saffpkgs=/usr/pkgs:nixpkgs=/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs:nixos-config=/etc/nixos/configuration.nix:/nix/var/nix/profiles/per-user/root/channels`
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+cc @viric
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27251
+base-commit: 6e2579c46566b9784e09db890e97c95215332cf3
