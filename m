@@ -1,37 +1,36 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "Johannes Frankenau" <johannes@frankenau.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] feh: 2.18.2 -> 2.19
-Date: Sun, 09 Jul 2017 06:56:00 +0000
-Message-ID: <27251@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] feh: 2.18.2 -> 2.19
+Date: Sun, 09 Jul 2017 06:56:01 +0000
+Message-ID: <27251.patch.1df820cd3df6@nixpkgs.nixlore.dev>
+In-Reply-To: <27251@nixpkgs.nixlore.dev>
+References: <27251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27251/commits/1df820cd3df68cbf281f37c92b5ee620dfefd6ac
 X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update which also fixes [CVE-2017-7875](https://nvd.nist.gov/vuln/detail/CVE-2017-7875).
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-cc @viric
+ pkgs/applications/graphics/feh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27251
-base-commit: 6e2579c46566b9784e09db890e97c95215332cf3
+diff --git a/pkgs/applications/graphics/feh/default.nix b/pkgs/applications/graphics/feh/default.nix
+index b7949b4d4f97..5de8e7892abe 100644
+--- a/pkgs/applications/graphics/feh/default.nix
++++ b/pkgs/applications/graphics/feh/default.nix
+@@ -6,11 +6,11 @@ with stdenv.lib;
+ 
+ stdenv.mkDerivation rec {
+   name = "feh-${version}";
+-  version = "2.18.2";
++  version = "2.19";
+ 
+   src = fetchurl {
+     url = "http://feh.finalrewind.org/${name}.tar.bz2";
+-    sha256 = "09f5rfzls4h5jcrp7ylwbiljp5qzc2nbw9p2csv0pnlaixj69gil";
++    sha256 = "1sfhr6628xpj9p6bqihdq35y139x2gmrpydjlrwsl1rs77c2bgnf";
+   };
+ 
+   outputs = [ "out" "man" "doc" ];
