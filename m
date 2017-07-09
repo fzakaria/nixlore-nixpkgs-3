@@ -1,17 +1,22 @@
-From: "avnik" <avnik@users.noreply.github.com>
+From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: What is the difference between wrapped and unwrapped packages? (Firefox e.g.)
-Date: Sun, 09 Jul 2017 13:49:30 +0000
-Message-ID: <27164.c313921020@nixpkgs.nixlore.dev>
-In-Reply-To: <27164@nixpkgs.nixlore.dev>
-References: <27164@nixpkgs.nixlore.dev>
+Subject: pbkbfd: Use getdelim instead of fgets
+Date: Sun, 09 Jul 2017 13:53:04 +0000
+Message-ID: <27258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27164#issuecomment-313921020
-X-GitHub-Login: avnik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27258
+X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wrapped packages (usually named like somethingWithPlugins) have environmet variables added, and/or plugins populated into proper dirs via symlinking)
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/pbkdf2-sha512.c#L28 should be using the POSIX 2008 http://pubs.opengroup.org/onlinepubs/9699919799/functions/getdelim.html instead of fgets.
 
-For example gimpWithPlugins does ``wrapProgram $out/bin/$each   --set GIMP2_PLUGINDIR "$out/lib/gimp/2.0"``, where $out have all selected plugins blended-in.
+If, for some reason there are targets that do not have POSIX 2008, add configuration flags to also accommodate for non-POSIX 2008 systems, develop a NixOS module to control this behavior with sane defaults set depending on the platform (which also should be integrated with the installer eventually). (Feel free to create other tickets for these tasks, if need arises.)
+
+@Calrama 
+
+Version: master
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27258
