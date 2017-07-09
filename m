@@ -1,15 +1,15 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "kirelagin" <kirelagin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Strange newline in output of nix-env, and nix-build
-Date: Sun, 09 Jul 2017 12:55:35 +0000
-Message-ID: <26685.closed.1499604935@nixpkgs.nixlore.dev>
-In-Reply-To: <26685@nixpkgs.nixlore.dev>
-References: <26685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: Enable HSTS when forceSSL is on
+Date: Sun, 09 Jul 2017 18:18:48 +0000
+Message-ID: <26681.c313936323@nixpkgs.nixlore.dev>
+In-Reply-To: <26681@nixpkgs.nixlore.dev>
+References: <26681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26685
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26681#issuecomment-313936323
+X-GitHub-Login: kirelagin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+In case someone wonders, I still hope to get to this some time soon.
