@@ -1,17 +1,26 @@
-From: "char16t" <char16t@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: install NixOS without internet connection
-Date: Sun, 09 Jul 2017 09:32:29 +0000
-Message-ID: <27252.c313909242@nixpkgs.nixlore.dev>
-In-Reply-To: <27252@nixpkgs.nixlore.dev>
-References: <27252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio service: add additional config options
+Date: Sun, 09 Jul 2017 09:39:11 +0000
+Message-ID: <27229.rc126300356@nixpkgs.nixlore.dev>
+In-Reply-To: <27229.rc126292710@nixpkgs.nixlore.dev>
+References: <27229@nixpkgs.nixlore.dev> <27229.rc126292710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27252#issuecomment-313909242
-X-GitHub-Login: char16t
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27229#discussion_r126300356
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After connecting and removing ethernet cable I can connect to WiFi (networks menu is shown).
+> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+> @@ -29,6 +29,38 @@ in
+>        description = "The config directory, for the access keys and other settings.";
+>      };
+>  
+> +    accessKey = mkOption {
+> +      default = "";
+> +      type = types.string;
 
-But I still would like to be able install nixos without internet (if it need someone else).
+Thanks for pointing this out. I wasn't even aware of the difference.
+
+I changed all to `types.str` now.
