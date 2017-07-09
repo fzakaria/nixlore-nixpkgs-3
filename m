@@ -1,12 +1,12 @@
 From: "bugworm" <bugworm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antigen: init at 2.2.1
-Date: Sun, 09 Jul 2017 21:36:32 +0000
-Message-ID: <27266.rc126316007@nixpkgs.nixlore.dev>
+Date: Sun, 09 Jul 2017 21:38:16 +0000
+Message-ID: <27266.rc126316033@nixpkgs.nixlore.dev>
 In-Reply-To: <27266.rc126315657@nixpkgs.nixlore.dev>
 References: <27266@nixpkgs.nixlore.dev> <27266.rc126315657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27266#discussion_r126316007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27266#discussion_r126316033
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  src = fetchurl {
 > +    url = "git.io/antigen";
 
-There are releases, I can fetch file from there. Or clone a repo and build it
+Is fetching from `https://github.com/zsh-users/antigen/releases/download/v${version}/antigen.zsh` will be ok?
