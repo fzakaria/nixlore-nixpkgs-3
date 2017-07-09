@@ -1,39 +1,47 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "qknight" <qknight@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: What wrong with snat (nftables)?
-Date: Sun, 09 Jul 2017 15:16:24 +0000
-Message-ID: <27093.c313925965@nixpkgs.nixlore.dev>
-In-Reply-To: <27093@nixpkgs.nixlore.dev>
-References: <27093@nixpkgs.nixlore.dev>
+Subject: opendkim: unix domain sockets
+Date: Sun, 09 Jul 2017 15:17:00 +0000
+Message-ID: <27260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27093#issuecomment-313925965
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27260
+X-GitHub-Login: qknight
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the netfilter related modules on my system:
+@abbradar 
 
-```
-$ lsmod | grep nf_
-nf_conntrack_netlink    32768  0                                                                                                                                            
-nf_reject_ipv4         16384  1 nft_reject_inet                                                                                                                             
-nf_reject_ipv6         16384  1 nft_reject_inet                                                                                                                             
-nf_nat_masquerade_ipv4    16384  1 nft_masq_ipv4                                                                                                                            
-nf_conntrack_ipv4      16384  3                                                                                                                                             
-nf_defrag_ipv4         16384  1 nf_conntrack_ipv4                                                                                                                           
-nf_nat_ipv4            16384  1 nft_chain_nat_ipv4                                                                                                                          
-nf_conntrack_ipv6      20480  3                                                                                                                                             
-nf_defrag_ipv6         36864  1 nf_conntrack_ipv6                                                                                                                           
-nf_nat_ipv6            16384  1 nft_chain_nat_ipv6                                                                                                                          
-nf_nat                 24576  4 nft_nat,nf_nat_ipv6,nf_nat_masquerade_ipv4,nf_nat_ipv4                                                                                      
-nf_conntrack           86016  8 nft_ct,nf_conntrack_ipv6,nf_conntrack_ipv4,nf_conntrack_netlink,nf_nat_ipv6,nf_nat_masquerade_ipv4,nf_nat_ipv4,nf_nat                       
-nf_tables_inet         16384  4                                                                                                                                             
-nf_tables_ipv6         16384  3 nf_tables_inet                                                                                                                              
-nf_tables_ipv4         16384  3 nf_tables_inet                                                                                                                              
-nf_tables              69632  2707 nft_ct,nft_nat,nft_chain_nat_ipv6,nft_chain_nat_ipv4,nft_reject,nft_set_hash,nf_tables_ipv6,nf_tables_ipv4,nft_masq,nft_reject_inet,nft_meta,nft_set_rbtree,nft_masq_ipv4,nft_counter,nft_log,nf_tables_inet                                                                                                          
-nfnetlink              16384  3 nfnetlink_log,nf_conntrack_netlink,nf_tables                                                                                                
-ipv6                  389120  1497 esp6,nf_conntrack_ipv6,nf_reject_ipv6,ip6_gre,nf_defrag_ipv6,wireguard,nf_nat_ipv6,ip6_tunnel,bridge  
-```
+# issue 
+can we have a default `opendkim.conf` file instead of passing a `types.path` configuration file?
 
-nf_conntrack might be important for your use case.
+# our usage
+
+at nixcloud we are currently creating a default mail abstraction and we are using opendkim with unix domain sockets but your opendkim abstraction requires a `types.path` file:
+
+so we are doing:
+
+      services.opendkim = {
+        enable = true;
+        selector = "mail";
+        keyPath = "/var/lib/dkim/keys/";
+        domains = "csl:nix.lt";
+        configFile = pkgs.writeText "opendkim.conf" ''
+          UMask 0002
+        '';
+      };
+
+https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/mail/opendkim.nix#L16
+
+the `UMask 0002` is the important line as it gives the socket 775 permissions and since we added:
+
+    users.users.postfix.extraGroups = [ "opendkim" ];
+
+# proper socket permissions 
+after adding the `UMask 0002` to the configuration, we can access the unix domain socket in `/run/opendkim/opendkim.sock`:
+
+    ls -lathr  /run/opendkim/opendkim.sock  
+    srwxrwxr-x 1 opendkim opendkim 0 Jul  9 16:33 /run/opendkim/opendkim.sock
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27260
