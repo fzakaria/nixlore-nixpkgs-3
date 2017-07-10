@@ -1,21 +1,22 @@
-From: "celldee" <celldee@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sway: 0.12.2 -> 0.13.0
+Subject: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
 Date: Mon, 10 Jul 2017 21:22:21 +0000
-Message-ID: <27291@nixpkgs.nixlore.dev>
+Message-ID: <27292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27291
-X-GitHub-Login: celldee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If you base your branch off `nixos-version` and that commit happens to be cherry picked the rebase onto master will fail.
+
 ###### Motivation for this change
 
-1. Upgrade to version 0.13.
-2. Allow swaylock lock screen utility to be built by adding build inputs pam and gdk_pixbuf. This was not getting built by the previous package derivation.
-3. Allow swaybg to work correctly by including gdk_pixbuf. Background setting did not work for me using the previous package.
-4. Add version number via cmake flag so that sway -v displays the version number instead of a date and branch.
+I experience this case (72c9ed78d0) and even though I resolved it quite easily someone less versed in git might have more trouble.
+
+Not sure if it common enough to make it worth adding though? Now that we have a wiki it might be a better place.
 
 ###### Things done
 
@@ -29,11 +30,11 @@ Content-Transfer-Encoding: 8bit
    - [ ] Linux
 - [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
 - [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/27291
-base-commit: 46dc5394cd995f0b5ba6c842424d1de594fead31
+GitHub: https://github.com/NixOS/nixpkgs/pull/27292
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
