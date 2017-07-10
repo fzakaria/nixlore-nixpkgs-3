@@ -1,31 +1,27 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nginx: add listen option
-Date: Mon, 10 Jul 2017 17:40:02 +0000
-Message-ID: <27287@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell -p qt5.qtbase drops files into my current directory
+Date: Mon, 10 Jul 2017 17:48:13 +0000
+Message-ID: <27174.c314182220@nixpkgs.nixlore.dev>
+In-Reply-To: <27174@nixpkgs.nixlore.dev>
+References: <27174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27287
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27174#issuecomment-314182220
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> So for you, nix-shell -p qt5.qtbase doesn't create the mentioned directory in $PWD?
 
-I have a server that has multiple IPs. The HTTP/S server should be able to listen only on a specific IP. (Other ip must also be able to listen 80 or 443).
+@nh2 No, I mean: when I wrote the code, I wanted the directory to be in `$TMP` and I consider anything else a bug. I was not aware or did not recall the changes @avnix mentions.
 
-In a "normal" configuration I will add:
-```
-listen 195.154.xxx.xxx:80; 
-listen 195.154.xxx.xxx:443;
-```
-In the "modules/services/web-servers/nginx/default.nix" file ( https://github.com/NixOS/nixpkgs/blob/02129a8788423cb0b3dd4248c1ae342866d0d7ad/nixos/modules/services/web-servers/nginx/default.nix#L129 ) there is a section with a variable "listenString". This variable is not "overloadable" via the configuration.
+> hack with nix_qt5 was introduced to avoid impurity from mktemp -d, because that paths somehow hit executables.
 
-Can we add a listen option that takes a list of ip to listen to? Example:
+@avnik The builder is ultimately still impure because it would contain the value of `$TMP`, which can change from build to build.
 
-`services.nginx.virtualHosts.<name>.listen = [ "192.xxx.xxx.xxx:80", "192.xxx.xxx.xxx:443 ..."] `
+I don't know which paths are included, but an educated guess: paths to header files, pulled in by `assert()`?
 
-Nginx doc : http://nginx.org/en/docs/http/ngx_http_core_module.html#listen
+> What you think about make these temporary location a derivation (one per packages set)?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27287
+@avnik That would be great, but I do not know a way to create a derivation inside a builder.
