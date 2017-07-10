@@ -1,43 +1,38 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stdenv: Stop reversing the list of sandbox stuff
-Date: Mon, 10 Jul 2017 14:41:51 +0000
-Message-ID: <27279.patch.5896d84dbbcf@nixpkgs.nixlore.dev>
-In-Reply-To: <27279@nixpkgs.nixlore.dev>
-References: <27279@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.django: 1.11.2 -> 1.11.3
+Date: Mon, 10 Jul 2017 14:49:34 +0000
+Message-ID: <27280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27279/commits/5896d84dbbcff1b1e589e274e3addb6a0f1d2e4d
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27280
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're breaking hashes anyways
----
- pkgs/stdenv/generic/make-derivation.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+See https://docs.djangoproject.com/en/1.11/releases/1.11.3/ for release
+informations
 
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index e2f072d81497..05221e2f3c10 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -62,15 +62,14 @@ rec {
-            "__impureHostDeps" "__propagatedImpureHostDeps"
-            "sandboxProfile" "propagatedSandboxProfile"])
-         // (let
--          # TODO(@Ericson2314): Reversing of dep lists is just temporary to avoid Darwin mass rebuild.
-           computedSandboxProfile =
--            lib.concatMap (input: input.__propagatedSandboxProfile or []) (stdenv.extraBuildInputs ++ lib.concatLists (lib.reverseList dependencies'));
-+            lib.concatMap (input: input.__propagatedSandboxProfile or []) (stdenv.extraBuildInputs ++ lib.concatLists dependencies');
-           computedPropagatedSandboxProfile =
--            lib.concatMap (input: input.__propagatedSandboxProfile or []) (lib.concatLists (lib.reverseList propagatedDependencies'));
-+            lib.concatMap (input: input.__propagatedSandboxProfile or []) (lib.concatLists propagatedDependencies');
-           computedImpureHostDeps =
--            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (stdenv.extraBuildInputs ++ lib.concatLists (lib.reverseList dependencies')));
-+            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (stdenv.extraBuildInputs ++ lib.concatLists dependencies'));
-           computedPropagatedImpureHostDeps =
--            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (lib.concatLists (lib.reverseList propagatedDependencies')));
-+            lib.unique (lib.concatMap (input: input.__propagatedImpureHostDeps or []) (lib.concatLists propagatedDependencies'));
-         in
-         {
-           builder = attrs.realBuilder or stdenv.shell;
+###### Motivation for this change
+
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27280
+base-commit: 08743fe0a31c788d45143e23406777d65535633f
