@@ -1,17 +1,30 @@
-From: "MoritzMaxeiner" <MoritzMaxeiner@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pbkbfd: Use getdelim instead of fgets
-Date: Mon, 10 Jul 2017 00:04:08 +0000
-Message-ID: <27258.c313974449@nixpkgs.nixlore.dev>
-In-Reply-To: <27258@nixpkgs.nixlore.dev>
-References: <27258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unionfs-fuse: 1.0 -> 2.0
+Date: Mon, 10 Jul 2017 00:15:53 +0000
+Message-ID: <27269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27258#issuecomment-313974449
-X-GitHub-Login: MoritzMaxeiner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27269
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Calrama The hole you been digging for yourself is now so deep that all I have to do now is to give you a little push.
+###### Things done
 
-Since after a civil reminder you insist on keeping up the hostile and - frankly - abusive behaviour, I won't spend more of my time on you (feel free to interpret that as you wish, of course, I don't mind) :)
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27269
+base-commit: 456c76169d57919cae92f0bb5314dfd3c12417e1
