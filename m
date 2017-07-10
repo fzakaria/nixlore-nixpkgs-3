@@ -1,44 +1,17 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifont: 10.0.02 -> 10.0.04
-Date: Mon, 10 Jul 2017 10:51:30 +0000
-Message-ID: <27277.patch.2570595b9c14@nixpkgs.nixlore.dev>
-In-Reply-To: <27277@nixpkgs.nixlore.dev>
-References: <27277@nixpkgs.nixlore.dev>
+Subject: Re: pbkbfd: Use getdelim instead of fgets
+Date: Mon, 10 Jul 2017 11:00:22 +0000
+Message-ID: <27258.c314073889@nixpkgs.nixlore.dev>
+In-Reply-To: <27258@nixpkgs.nixlore.dev>
+References: <27258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27277/commits/2570595b9c14d5f133bc852793ba605b1d35be2c
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27258#issuecomment-314073889
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2017-07/msg00004.html
-for release announcement
----
- pkgs/data/fonts/unifont/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Calrama Don’t let that behaviour get to you; the person suddenly appeared a few days ago (see their profile) and started commenting hundreds of issues/PRs, always with a doubtful attitude. I wasn’t sure what to make of it because it seemed like they were contributing, but apparently they just wanted to burn stuff.
 
-diff --git a/pkgs/data/fonts/unifont/default.nix b/pkgs/data/fonts/unifont/default.nix
-index 6fef0c1b6cbb..bd99d20480bf 100644
---- a/pkgs/data/fonts/unifont/default.nix
-+++ b/pkgs/data/fonts/unifont/default.nix
-@@ -2,16 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   name = "unifont-${version}";
--  version = "10.0.02";
-+  version = "10.0.04";
- 
-   ttf = fetchurl {
-     url = "mirror://gnu/unifont/${name}/${name}.ttf";
--    sha256 = "1g7iaw2vx7yq8d3z625p6ainkn35wpfsimbl75lyj3d8206fhx0z";
-+    sha256 = "0qp9zf8cx86syr8wl2z8yxlr5r83n156744ylzc0cg3rlmkx6r22";
-   };
- 
-   pcf = fetchurl {
-     url = "mirror://gnu/unifont/${name}/${name}.pcf.gz";
--    sha256 = "1l2cnkshpsg3mw5ps1ghzqm2a1nr7jfdn2bxqyvw7d0l5xyxvg3d";
-+    sha256 = "1mj2np6j4jdbfnl0i3zlpg95ic9zq8bhvz8wf3pxkc85zmnk6w62";
-   };
- 
-   buildInputs = [ mkfontscale mkfontdir ];
+Nothing gained, nothing lost I’d say.
