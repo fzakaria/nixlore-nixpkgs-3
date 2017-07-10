@@ -1,19 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Add release test for installing NixOS without internet connection
-Date: Mon, 10 Jul 2017 14:17:36 +0000
-Message-ID: <27255.c314119376@nixpkgs.nixlore.dev>
+Date: Mon, 10 Jul 2017 14:32:11 +0000
+Message-ID: <27255.c314123903@nixpkgs.nixlore.dev>
 In-Reply-To: <27255@nixpkgs.nixlore.dev>
 References: <27255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27255#issuecomment-314119376
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27255#issuecomment-314123903
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, from the linked issue it seems like the specific problem is:
+@copumpkin  test explicitly add grub2 and grub2-efi to install media https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/installer.nix#L235 , should that be moved to default install media?
 
-> Confirm, install media miss stuff for bootloader installation (grub/grub-efi).
-
-So we need to add a test for that.
+I think installer profile should have extra packages list, which not hit installer' systemEnvironment,  but definelly included to /nix/store on installer media.
