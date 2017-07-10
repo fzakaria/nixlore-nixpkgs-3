@@ -1,18 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pharo: 5.0 -> 6.0
-Date: Mon, 10 Jul 2017 04:01:55 +0000
-Message-ID: <26924.c313996521@nixpkgs.nixlore.dev>
-In-Reply-To: <26924@nixpkgs.nixlore.dev>
-References: <26924@nixpkgs.nixlore.dev>
+Subject: Re: Plasma display manager in configuration.nix crashes some applications
+Date: Mon, 10 Jul 2017 05:56:55 +0000
+Message-ID: <26837.c314012681@nixpkgs.nixlore.dev>
+In-Reply-To: <26837@nixpkgs.nixlore.dev>
+References: <26837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924#issuecomment-313996521
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26837#issuecomment-314012681
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... Since this PR is still open I will continue to push my Pharo related fixes here. The latest is a downgrade to gcc 4.8 to work-around a segfault crash when forking a subprocess (2b3dcfa
-). Have to revisit this when upstream work out what is happening there.
+I have noticed this on recent unstable as well but it's most of the KDE applications that are crashing if I try ```nixos-rebuild test``` inside a running KDE session. I'll try to find the last good revision.
 
-I have reached out for help with identifying a suitable test suite for the VM to find this problems more proactively.
+@ttuegel, any thoughts?
