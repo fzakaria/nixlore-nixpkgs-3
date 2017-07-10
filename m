@@ -1,17 +1,17 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgadmin: make desktop item
-Date: Mon, 10 Jul 2017 16:29:57 +0000
-Message-ID: <27285.c314160324@nixpkgs.nixlore.dev>
-In-Reply-To: <27285@nixpkgs.nixlore.dev>
-References: <27285@nixpkgs.nixlore.dev>
+Subject: Re: nix-shell -p qt5.qtbase drops files into my current directory
+Date: Mon, 10 Jul 2017 16:44:47 +0000
+Message-ID: <27174.c314164613@nixpkgs.nixlore.dev>
+In-Reply-To: <27174@nixpkgs.nixlore.dev>
+References: <27174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27285#issuecomment-314160324
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27174#issuecomment-314164613
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't test it on MacOS since it doesn't use the .desktop file, nor on another Linux distro since they'd expect the .desktop file to be located elsewhere rather than in the Nix store; hence it would be a no-op.
+> The temporary prefix is supposed be in $TMP created using mktemp -d, which should always be writable. I don't know why it is created in your current directory.
 
-I did a *smoke test* on NixOS unstable, which consisted of checking for a *pgAdmin* menu entry and then launching the application.
+@ttuegel So for you, `nix-shell -p qt5.qtbase` doesn't create the mentioned directory in `$PWD`?
