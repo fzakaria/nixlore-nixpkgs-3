@@ -1,40 +1,39 @@
-From: "Chris Duncan" <celldee@gmail.com>
+From: =?utf-8?q?Ole_J=C3=B8rgen_Br=C3=B8nner?= <olejorgenb@yahoo.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sway: Add pam, gdk_pixbuf build inputs
+Subject: [PATCH 1/1] doc: Add note about possible cause of rebase onto master failing
 Date: Mon, 10 Jul 2017 21:22:22 +0000
-Message-ID: <27291.patch.82ddeaba8824@nixpkgs.nixlore.dev>
-In-Reply-To: <27291@nixpkgs.nixlore.dev>
-References: <27291@nixpkgs.nixlore.dev>
+Message-ID: <27292.patch.ab6c1292338a@nixpkgs.nixlore.dev>
+In-Reply-To: <27292@nixpkgs.nixlore.dev>
+References: <27292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27291/commits/82ddeaba8824cca0213ef7548c153af2449eafc8
-X-GitHub-Login: celldee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292/commits/ab6c1292338ad94d8022d4c29cd2e152d76011c1
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+If the branch parent is a cherry picked commit the rebase will fail.
 ---
- pkgs/applications/window-managers/sway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ doc/submitting-changes.xml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index f392945b36dd..7f08ce3686e3 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -1,7 +1,7 @@
- { stdenv, fetchFromGitHub, pango, libinput
- , makeWrapper, cmake, pkgconfig, asciidoc, libxslt, docbook_xsl, cairo
- , wayland, wlc, libxkbcommon, pixman, fontconfig, pcre, json_c, dbus_libs, libcap
--, xwayland
-+, xwayland, pam, gdk_pixbuf
- }:
+diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+index 0b09dffbb2d3..1481a4e0e8ac 100644
+--- a/doc/submitting-changes.xml
++++ b/doc/submitting-changes.xml
+@@ -179,6 +179,10 @@ Additional information.
  
- let
-@@ -19,7 +19,7 @@ in
+ <listitem>
+ <para>Rebase you branch against current <command>master</command>.</para>
++<note>
++  <para>If the rebase fails it might be because the commit from <command>nixos-version</command> happened to be cherry-picked (not an ancestor of master). This is usually mentioned in the commit message.</para>
++  <para>To correct: <command>git rebase --onto upstream/master &lt;SHA_FIRST_COMMIT&gt; HEAD</command> (Where <command>upstream</command> is the nixpkgs remote (not your fork))</para>
++</note>
+ </listitem>
+ </itemizedlist>
+ </section>
+@@ -329,4 +333,3 @@ the stone age.
  
-     nativeBuildInputs = [ makeWrapper cmake pkgconfig asciidoc libxslt docbook_xsl ];
- 
--    buildInputs = [ wayland wlc libxkbcommon pixman fontconfig pcre json_c dbus_libs pango cairo libinput libcap xwayland ];
-+    buildInputs = [ wayland wlc libxkbcommon pixman fontconfig pcre json_c dbus_libs pango cairo libinput libcap xwayland pam gdk_pixbuf ];
- 
-     patchPhase = ''
-       sed -i s@/etc/sway@$out/etc/sway@g CMakeLists.txt;
+ </section>
+ </chapter>
+-
