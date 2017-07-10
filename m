@@ -1,19 +1,33 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "anderspapitto" <anderspapitto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell -p qt5.qtbase drops files into my current directory
-Date: Mon, 10 Jul 2017 01:18:17 +0000
-Message-ID: <27174.c313979156@nixpkgs.nixlore.dev>
-In-Reply-To: <27174@nixpkgs.nixlore.dev>
-References: <27174@nixpkgs.nixlore.dev>
+Subject: linuxPackages.perf fails to build on unstable
+Date: Mon, 10 Jul 2017 03:45:30 +0000
+Message-ID: <27270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27174#issuecomment-313979156
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27270
+X-GitHub-Login: anderspapitto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not the `qmake` hook specifically, it actually belongs to `qtbase`.
+```
+$ nixos-version
+17.09.git.0011f90 (Hummingbird)
+```
 
-Qt *absolutely cannot* tolerate having different modules installed in different prefixes. At the start of each build, we link all the active modules for the current build into a temporary location. Then we lie to Qt and pretend it was installed to that temporary prefix. The only alternative is going back to building all Qt modules as one giant monster package.
+possibly due to changes to default compiler warnings or something, because it seems to be a -Werror problem
 
-The temporary prefix is supposed be in `$TMP` created using `mktemp -d`, which should always be writable. I don't know why it is created in your current directory.
+```
+util/probe-event.c: In function 'post_process_module_probe_trace_events':
+util/probe-event.c:669:9: error: implicit declaration of function 'post_process_probe_trace_point' [-Werror=implicit-function-declaration]
+   ret = post_process_probe_trace_point(&tevs[i].point,
+         ^
+util/probe-event.c:669:3: error: nested extern declaration of 'post_process_probe_trace_point' [-Werror=nested-externs]
+   ret = post_process_probe_trace_point(&tevs[i].point,
+   ^
+cc1: all warnings being treated as errors
+mv: cannot stat 'util/.probe-event.o.tmp': No such file or directory
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27270
