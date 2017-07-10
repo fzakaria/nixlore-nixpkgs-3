@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.14.0 -> 0.15.0
-Date: Mon, 10 Jul 2017 09:40:44 +0000
-Message-ID: <27274.merged.1499679644@nixpkgs.nixlore.dev>
-In-Reply-To: <27274@nixpkgs.nixlore.dev>
-References: <27274@nixpkgs.nixlore.dev>
+Subject: Re: pbkbfd: Use getdelim instead of fgets
+Date: Mon, 10 Jul 2017 09:42:06 +0000
+Message-ID: <27258.c314057285@nixpkgs.nixlore.dev>
+In-Reply-To: <27258@nixpkgs.nixlore.dev>
+References: <27258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27274
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27258#issuecomment-314057285
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48248d735cb036523629a41d8bb8ff93135792a9.
+@0xABAB I've blocked you from the NixOS organization. This isn't the first time you've engaged in personal attacks on contributors, and I've had enough.
