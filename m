@@ -1,37 +1,33 @@
 From: "Alastair Pharo" <asppsa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] jruby: only wrap jruby executables
-Date: Mon, 10 Jul 2017 08:07:08 +0000
-Message-ID: <27273.patch.5c6e4ea4beb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bundix: use same ruby as bundler
+Date: Mon, 10 Jul 2017 08:07:09 +0000
+Message-ID: <27273.patch.68935892abf9@nixpkgs.nixlore.dev>
 In-Reply-To: <27273@nixpkgs.nixlore.dev>
 References: <27273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273/commits/5c6e4ea4beb54ed9470e34d902ac05256b2b2d78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273/commits/68935892abf9a308afd9dcee3522124e08c575c4
 X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Other executables all invoke jruby, and so don't need to be wrapped.
-
-In some cases wrapping breaks the executables because one file is a ruby
-script that directly loads the other (e.g. `gem` is a wrapper that loads
-`jgem`).  In this case, if the latter script has been wrapped by nix,
-loading will fail.
 ---
- pkgs/development/interpreters/jruby/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ruby-modules/bundix/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
-index 74203eca3807..5c5ede3517cb 100644
---- a/pkgs/development/interpreters/jruby/default.nix
-+++ b/pkgs/development/interpreters/jruby/default.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
-      rm $out/bin/*.{bat,dll,exe,sh}
-      mv $out/COPYING $out/LICENSE* $out/docs
+diff --git a/pkgs/development/ruby-modules/bundix/default.nix b/pkgs/development/ruby-modules/bundix/default.nix
+index 0caa8b226f08..17f09724d189 100644
+--- a/pkgs/development/ruby-modules/bundix/default.nix
++++ b/pkgs/development/ruby-modules/bundix/default.nix
+@@ -1,8 +1,8 @@
+-{ buildRubyGem, fetchFromGitHub, makeWrapper, lib, bundler, ruby, nix,
++{ buildRubyGem, fetchFromGitHub, makeWrapper, lib, bundler, nix,
+   nix-prefetch-git }:
  
--     for i in $out/bin/*; do
-+     for i in $out/bin/jruby{,.bash}; do
-        wrapProgram $i \
-          --set JAVA_HOME ${jre}
-      done
+ buildRubyGem rec {
+-  inherit ruby;
++  inherit (bundler) ruby;
+ 
+   name = "${gemName}-${version}";
+   gemName = "bundix";
