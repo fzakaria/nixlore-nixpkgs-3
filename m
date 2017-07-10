@@ -1,19 +1,31 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jnettop: patch (from Debian) to use 64bit counters for transfer totals.
-Date: Mon, 10 Jul 2017 16:01:09 +0000
-Message-ID: <27283.rc126465184@nixpkgs.nixlore.dev>
-In-Reply-To: <27283@nixpkgs.nixlore.dev>
-References: <27283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv: Store one package per line in nix-support/propagated-*
+Date: Mon, 10 Jul 2017 16:06:23 +0000
+Message-ID: <27284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27283#discussion_r126465184
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27284
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/jnettop/0001-Use-64-bit-integers-for-byte-totals-support-bigger-u.patch b/pkgs/tools/networking/jnettop/0001-Use-64-bit-integers-for-byte-totals-support-bigger-u.patch
-> @@ -0,0 +1,104 @@
-> +From: Ari Pollak <aripollak@gmail.com>
+###### Motivation for this change
 
-Is it feasible to fetch this from an external source?
+This makes those files a bit easier to read. Also, for what it's worth, it brings us one tiny step closer to handling spaces in store paths.
+
+Also, I optimized handling of many transitive deps with read. Probably, not very beneficial, but nice to enforce the pkg-per-line structure. Doing so let me find much dubious code and fix it.
+
+Two misc notes:
+
+ - `propagated-user-env-packages` also needed to be adjusted as sometimes it is copied to/from the propagated input files.
+
+ - `local fd` should ensure that file descriptors aren't clobbered during recursion.
+
+###### Things done
+
+Built stdenv on Darwin and Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27284
+base-commit: f385e224e5962cc80026171249a230d7111cc9bf
