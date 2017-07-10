@@ -1,27 +1,15 @@
 From: "0xABAB" <0xABAB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squid service: initial service based on default config
-Date: Mon, 10 Jul 2017 08:40:07 +0000
-Message-ID: <27256.rc126363108@nixpkgs.nixlore.dev>
-In-Reply-To: <27256.patch.2ed89eddf3b8@nixpkgs.nixlore.dev>
-References: <27256@nixpkgs.nixlore.dev> <27256.patch.2ed89eddf3b8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maxx: init at 1.1.0
+Date: Mon, 10 Jul 2017 08:44:01 +0000
+Message-ID: <27096.c314043475@nixpkgs.nixlore.dev>
+In-Reply-To: <27096@nixpkgs.nixlore.dev>
+References: <27096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27256#discussion_r126363108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27096#issuecomment-314043475
 X-GitHub-Login: 0xABAB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/squid.nix b/nixos/modules/services/networking/squid.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +        mkdir -p "/var/log/squid"
-> +        chown squid:squid "/var/log/squid"
-> +      '';
-> +      serviceConfig = {
-> +        Type="forking";
-> +        PIDFile="/run/squid.pid";
-> +        PermissionsStartOnly = true;
-> +        ExecStart  = "${pkgs.squid}/bin/squid -YCs -f ${squidConfig}";
-
-Use `lib.escapeShellArg`
+@Mic92 Please merge this. It's not important enough to discuss pretty much anything about it (because there are no known users(!)).
