@@ -1,40 +1,36 @@
-From: "Chris Duncan" <celldee@gmail.com>
+From: "char16t" <char16t@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sway: 0.12.2 -> 0.13.0
-Date: Mon, 10 Jul 2017 21:22:24 +0000
-Message-ID: <27291.patch.cca84bc6c943@nixpkgs.nixlore.dev>
-In-Reply-To: <27291@nixpkgs.nixlore.dev>
-References: <27291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vagrant: 1.9.5 -> 1.9.7
+Date: Mon, 10 Jul 2017 21:23:13 +0000
+Message-ID: <27293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27291/commits/cca84bc6c9430db748168dc8344cf5598c4ee8c9
-X-GitHub-Login: celldee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27293
+X-GitHub-Login: char16t
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/sway/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/window-managers/sway/default.nix b/pkgs/applications/window-managers/sway/default.nix
-index 1299540e5ee2..ac725733d647 100644
---- a/pkgs/applications/window-managers/sway/default.nix
-+++ b/pkgs/applications/window-managers/sway/default.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "0.12.2";
-+  version = "0.13.0";
- in
-   stdenv.mkDerivation rec {
-     name = "sway-${version}";
-@@ -14,7 +14,7 @@ in
-       owner = "Sircmpwn";
-       repo = "sway";
-       rev = "${version}";
--      sha256 = "1hkr6pmz45xa5w5y21ijz7i2dwb62rifhcy28r8kh5r2hwbil2hs";
-+      sha256 = "1vgk4rl51nx66yzpwg4yhnbj7wc30k5q0hh5lf8y0i1nvpal0p3q";
-     };
- 
-     nativeBuildInputs = [ makeWrapper cmake pkgconfig asciidoc libxslt docbook_xsl ];
+Update to latest release version.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27293
+base-commit: 596e279979d3da1c510aa356a97231b1399ec2b8
