@@ -1,58 +1,37 @@
-From: "asppsa" <asppsa@users.noreply.github.com>
+From: "Alastair Pharo" <asppsa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] jruby: changes to make it possible to use in development environment
-Date: Mon, 10 Jul 2017 08:07:07 +0000
-Message-ID: <27273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] jruby: only wrap jruby executables
+Date: Mon, 10 Jul 2017 08:07:08 +0000
+Message-ID: <27273.patch.5c6e4ea4beb5@nixpkgs.nixlore.dev>
+In-Reply-To: <27273@nixpkgs.nixlore.dev>
+References: <27273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273/commits/5c6e4ea4beb54ed9470e34d902ac05256b2b2d78
 X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Other executables all invoke jruby, and so don't need to be wrapped.
 
-When attempting to run JRuby (in Linux), I encountered a number of issues:
-
-* running `gem` errored out with `syntax error, unexpected tSTRING_BEG`;
-* it was not possible to use the jruby package with the bundler and bundix packages, due to errors to do with missing attributes in the jruby derivation, and missing environment variables.
-
-This pull request does the following:
-
-- Updates jruby to the latest version;
-- Removes unnecessary `JAVA_HOME` wrapping from some jruby executables, such as `gem`;
-- Adds the `rubyEngine` and `gemPath` attributes, required by gem packages (e.g. bundler);
-- Copies some `GEM_PATH` envvar magic from the `ruby` package;
-- Adds a `ruby -> jruby` symlink, so that `/usr/bin/env ruby` hashbangs get resolved correctly;
-- Fixes the bundix package to inherit its ruby runtime from bundler (otherwise bundler could be built with one ruby, and bundix with another);
-
-These changes make it possible for me to create a development environment for jruby as follows:
-
-~~~
-myJRubyEnv = callPackage <nixpkgs/pkgs/development/interpreters/ruby/dev.nix> {
-  ruby = jruby;
-};
-~~~
-
-I haven't been able to run nox-review due to some errors to do with golang and GHC.  I am presuming that these are not errors caused by my patch.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+In some cases wrapping breaks the executables because one file is a ruby
+script that directly loads the other (e.g. `gem` is a wrapper that loads
+`jgem`).  In this case, if the latter script has been wrapped by nix,
+loading will fail.
 ---
+ pkgs/development/interpreters/jruby/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27273
-base-commit: 699f8e2f656247311be27201ad297dc6ce6c9379
+diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
+index 74203eca3807..5c5ede3517cb 100644
+--- a/pkgs/development/interpreters/jruby/default.nix
++++ b/pkgs/development/interpreters/jruby/default.nix
+@@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
+      rm $out/bin/*.{bat,dll,exe,sh}
+      mv $out/COPYING $out/LICENSE* $out/docs
+ 
+-     for i in $out/bin/*; do
++     for i in $out/bin/jruby{,.bash}; do
+        wrapProgram $i \
+          --set JAVA_HOME ${jre}
+      done
