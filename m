@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.django: 1.11.2 -> 1.11.3
-Date: Mon, 10 Jul 2017 14:49:34 +0000
-Message-ID: <27280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.django: 1.11.2 -> 1.11.3
+Date: Mon, 10 Jul 2017 14:49:35 +0000
+Message-ID: <27280.patch.7bff117c89cf@nixpkgs.nixlore.dev>
+In-Reply-To: <27280@nixpkgs.nixlore.dev>
+References: <27280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27280/commits/7bff117c89cf814aaaa0f8efe3f1558395393457
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 See https://docs.djangoproject.com/en/1.11/releases/1.11.3/ for release
 informations
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/django/1_11.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27280
-base-commit: 08743fe0a31c788d45143e23406777d65535633f
+diff --git a/pkgs/development/python-modules/django/1_11.nix b/pkgs/development/python-modules/django/1_11.nix
+index f0035095b04e..20f9d8505abd 100644
+--- a/pkgs/development/python-modules/django/1_11.nix
++++ b/pkgs/development/python-modules/django/1_11.nix
+@@ -5,13 +5,13 @@
+ buildPythonPackage rec {
+   pname = "Django";
+   name = "${pname}-${version}";
+-  version = "1.11.2";
++  version = "1.11.3";
+ 
+   disabled = pythonOlder "2.7";
+ 
+   src = fetchurl {
+     url = "http://www.djangoproject.com/m/releases/1.11/${name}.tar.gz";
+-    sha256 = "05q6bgm3vkdqg72i1m1z8bp2jdrm9n1c37aka1brwkyzh820fnrw";
++    sha256 = "0swgmwnfi6sa5fg5yxcs4k554cj9zp92w5n454xfsibjjl5dxycy";
+   };
+ 
+   patches = [
