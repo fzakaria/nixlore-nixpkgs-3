@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vagrant: 1.9.5 -> 1.9.7
-Date: Mon, 10 Jul 2017 21:23:15 +0000
-Message-ID: <27293.c314250740@nixpkgs.nixlore.dev>
-In-Reply-To: <27293@nixpkgs.nixlore.dev>
-References: <27293@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages: attribute "webkitgtk24x" missing
+Date: Mon, 10 Jul 2017 21:38:08 +0000
+Message-ID: <27288.c314257060@nixpkgs.nixlore.dev>
+In-Reply-To: <27288@nixpkgs.nixlore.dev>
+References: <27288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27293#issuecomment-314250740
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27288#issuecomment-314257060
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@char16t, thanks for your PR! By analyzing the history of the files in this pull request, we identified @cstrahan, @aneeshusa and @lovek323 to be potential reviewers.
+This should get fixed on next haskell-updates, it is already merged into upstream cabal2nix: https://github.com/NixOS/cabal2nix/pull/283
