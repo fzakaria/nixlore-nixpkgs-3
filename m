@@ -1,33 +1,36 @@
-From: "anderspapitto" <anderspapitto@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: linuxPackages.perf fails to build on unstable
-Date: Mon, 10 Jul 2017 03:45:30 +0000
-Message-ID: <27270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Nix zsh completions update and add missing version to name
+Date: Mon, 10 Jul 2017 05:08:10 +0000
+Message-ID: <27271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27270
-X-GitHub-Login: anderspapitto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27271
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ nixos-version
-17.09.git.0011f90 (Hummingbird)
-```
+###### Motivation for this change
 
-possibly due to changes to default compiler warnings or something, because it seems to be a -Werror problem
+The version was missing from the derivation name. Updated to new minor release when I already made changes.
 
-```
-util/probe-event.c: In function 'post_process_module_probe_trace_events':
-util/probe-event.c:669:9: error: implicit declaration of function 'post_process_probe_trace_point' [-Werror=implicit-function-declaration]
-   ret = post_process_probe_trace_point(&tevs[i].point,
-         ^
-util/probe-event.c:669:3: error: nested extern declaration of 'post_process_probe_trace_point' [-Werror=nested-externs]
-   ret = post_process_probe_trace_point(&tevs[i].point,
-   ^
-cc1: all warnings being treated as errors
-mv: cannot stat 'util/.probe-event.o.tmp': No such file or directory
-```
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27270
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27271
+base-commit: 3365fdea045779cb888a5473979f567043a3a2ff
