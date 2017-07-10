@@ -1,41 +1,34 @@
-From: =?utf-8?q?Ole_J=C3=B8rgen_Br=C3=B8nner?= <olejorgenb@yahoo.no>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-zsh-completions: add missing version to derivation name
-Date: Mon, 10 Jul 2017 05:08:12 +0000
-Message-ID: <27271.patch.22aebcf1e1dd@nixpkgs.nixlore.dev>
-In-Reply-To: <27271@nixpkgs.nixlore.dev>
-References: <27271@nixpkgs.nixlore.dev>
+Subject: Re: Use systemd automounts to support a client using NFS over wifi
+Date: Mon, 10 Jul 2017 06:02:10 +0000
+Message-ID: <27219.c314013320@nixpkgs.nixlore.dev>
+In-Reply-To: <27219@nixpkgs.nixlore.dev>
+References: <27219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27271/commits/22aebcf1e1ddc5505b54b590b2ab93dc660216a5
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27219#issuecomment-314013320
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/nix-zsh-completions/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+The systemd automount part is straight forward, but it still doesn't fix the issue with a hanging plasma session when the mount is gone. This is how I use it:
 
-diff --git a/pkgs/shells/nix-zsh-completions/default.nix b/pkgs/shells/nix-zsh-completions/default.nix
-index 46b3ce37b35f..1261a4429a4e 100644
---- a/pkgs/shells/nix-zsh-completions/default.nix
-+++ b/pkgs/shells/nix-zsh-completions/default.nix
-@@ -1,12 +1,16 @@
- { stdenv, fetchFromGitHub }:
- 
-+let
-+  version = "0.3.1";
-+in
-+
- stdenv.mkDerivation rec {
--  name = "nix-zsh-completions";
-+  name = "nix-zsh-completions-${version}";
- 
-   src = fetchFromGitHub {
-     owner = "spwhitt";
-     repo = "nix-zsh-completions";
--    rev = "0.3.1";
-+    rev = "${version}";
-     sha256 = "1sbc52f5818bcygljrji84dyvgw727x50m9v6qfrsdaji3zkqga1";
-   };
- 
+```nix
+{
+  fileSystems = {
+    "/storage/media" = {
+      device = "nas:/exports/media";
+      fsType = "nfs";
+      noCheck = true;
+      options = [
+        "proto=tcp"
+        "soft"
+        "nofail"
+        "_netdev"
+        "x-systemd.automount"
+      ];
+    };
+  };
+}
+```
