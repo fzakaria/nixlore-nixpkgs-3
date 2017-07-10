@@ -1,15 +1,22 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [wip] docker: 17.03.2-ce -> 17.06.0-ce
-Date: Mon, 10 Jul 2017 11:08:37 +0000
-Message-ID: <27137.merged.1499684917@nixpkgs.nixlore.dev>
-In-Reply-To: <27137@nixpkgs.nixlore.dev>
-References: <27137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types.nix: add intBetween
+Date: Mon, 10 Jul 2017 11:44:07 +0000
+Message-ID: <27239.c314082089@nixpkgs.nixlore.dev>
+In-Reply-To: <27239@nixpkgs.nixlore.dev>
+References: <27239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27137
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27239#issuecomment-314082089
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37f59d2e7284e275eafb627cbe4764dc0c30c79e.
+I’m thinking about maybe having `types.ints.<subtype>` to bundle all of these.
+```
+ints = rec {
+  between = …
+  uint16 = between 0 65535
+  …
+};
+```
