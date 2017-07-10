@@ -1,27 +1,17 @@
-From: "0xABAB" <0xABAB@users.noreply.github.com>
+From: "lukego" <lukego@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scyther: init at 1.1.3
-Date: Mon, 10 Jul 2017 08:55:50 +0000
-Message-ID: <27006.rc126366445@nixpkgs.nixlore.dev>
-In-Reply-To: <27006.patch.313b8b7e4bc2@nixpkgs.nixlore.dev>
-References: <27006@nixpkgs.nixlore.dev> <27006.patch.313b8b7e4bc2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pharo: 5.0 -> 6.0
+Date: Mon, 10 Jul 2017 09:21:31 +0000
+Message-ID: <26924.c314052481@nixpkgs.nixlore.dev>
+In-Reply-To: <26924@nixpkgs.nixlore.dev>
+References: <26924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27006#discussion_r126366445
-X-GitHub-Login: 0xABAB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26924#issuecomment-314052481
+X-GitHub-Login: lukego
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/programming/scyther/default.nix b/pkgs/applications/science/programming/scyther/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  propagatedBuildInputs = [] ++ lib.optional includeGUI [
-> +    python27Packages.wxPython
-> +    graphviz
-> +  ];
-> +  
-> +  dontUseCmakeBuildDir = true;
-> +  cmakeFlags = [ "-DCMAKE_C_FLAGS=\"-std=gnu89\"" ];
+@0xABAB Please bear with me for a bit. I am frustrated because I don't understand the process for contributing to nixpkgs (what is a "merge request"? who is "Mic92"?) and I don't enjoy the feedback you are giving me (feels a bit gratuitously negative to me and I am not sure if/how I am supposed to respond in this context i.e. on a PR that I have open.)
 
-`"-DCMAKE_C_FLAGS=-std=gnu89"` does the same.
+I am just looking for the lowest friction way to share the work that I am doing on packaging Pharo in order to avoid duplication by other people who want to use it too.
