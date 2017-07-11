@@ -1,15 +1,20 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Store one package per line in nix-support/propagated-*
-Date: Tue, 11 Jul 2017 18:20:39 +0000
-Message-ID: <27284.c314529786@nixpkgs.nixlore.dev>
-In-Reply-To: <27284@nixpkgs.nixlore.dev>
-References: <27284@nixpkgs.nixlore.dev>
+Subject: Installer builds derivations on host store
+Date: Tue, 11 Jul 2017 18:24:04 +0000
+Message-ID: <27307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27284#issuecomment-314529786
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27307
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems fine to me, though I don't see a huge advantage - these files are not intended for human consumption so the readability is not really important, and as @dezgeg mentioned, whitespace is unlikely to ever work well (also this solution wouldn't support newlines in filenames).
+## Issue description
+
+The current installer builds the derivations on the store of the installer's image, which means that if you install a large config the install will fail since there is not enough space available.
+
+Tested with nixpkgs unstable minimal install image.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27307
