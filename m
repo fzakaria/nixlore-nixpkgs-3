@@ -1,27 +1,36 @@
-From: "regellosigkeitsaxiom" <regellosigkeitsaxiom@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] More correct form of /etc/hosts
-Date: Tue, 11 Jul 2017 07:46:34 +0000
-Message-ID: <27105.c314362761@nixpkgs.nixlore.dev>
-In-Reply-To: <27105@nixpkgs.nixlore.dev>
-References: <27105@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] pythonPackages.django_compressor: 1.5 -> 2.1.1
+Date: Tue, 11 Jul 2017 08:01:50 +0000
+Message-ID: <27296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27105#issuecomment-314362761
-X-GitHub-Login: regellosigkeitsaxiom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27296
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat will this configuration work for your purpose?
+###### Motivation for this change
 
-```Nix
-{
-  networking.hostname="foobar";
-  networking.fqdn = cfg.networking.hostname + ".example.com.";
-  networking.hosts = {
-    "93.184.216.34" = [ cfg.networking.fqdn ];
-  };
-}
-```
+`django_compressor` is outdated and not working. This makes it up to date as well as its dependencies.
 
-While it might be nice to have options like `networking.domain` and `networking.publicIP`, I have no idea what places beside /etc/hosts they should affect (and if nowadays they make any sense at all), so I myself would rather refrain from adding them until I gain this knowledge.
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27296
+base-commit: 0be14a588f69f980b547cb067c2363b78fbb8ab9
