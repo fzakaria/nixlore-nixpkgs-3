@@ -1,17 +1,17 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "MrSorcus" <MrSorcus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installer builds derivations on host store
-Date: Tue, 11 Jul 2017 23:05:24 +0000
-Message-ID: <27307.c314596450@nixpkgs.nixlore.dev>
-In-Reply-To: <27307@nixpkgs.nixlore.dev>
-References: <27307@nixpkgs.nixlore.dev>
+Subject: Re: What wrong with snat (nftables)?
+Date: Tue, 11 Jul 2017 23:24:45 +0000
+Message-ID: <27093.c314599594@nixpkgs.nixlore.dev>
+In-Reply-To: <27093@nixpkgs.nixlore.dev>
+References: <27093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27307#issuecomment-314596450
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27093#issuecomment-314599594
+X-GitHub-Login: MrSorcus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my fault, sorry. I welcome suggestions for how to fix without duplicating all the logic that led to this change in the first place! 😦 
-
-Edit: this is the PR in question: https://github.com/NixOS/nixpkgs/pull/23026
+@Mic92 nothing changed... I don't know how to fix it.
+Can you show me your nix files for installation?
+I think that i'm doing something wrong... But what?
