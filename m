@@ -1,15 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: When to rebase, and when not to?
-Date: Tue, 11 Jul 2017 09:17:22 +0000
-Message-ID: <27298.c314384644@nixpkgs.nixlore.dev>
-In-Reply-To: <27298@nixpkgs.nixlore.dev>
-References: <27298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Generalize building of LFE
+Date: Tue, 11 Jul 2017 09:42:55 +0000
+Message-ID: <27295.c314391520@nixpkgs.nixlore.dev>
+In-Reply-To: <27295@nixpkgs.nixlore.dev>
+References: <27295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27298#issuecomment-314384644
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27295#issuecomment-314391520
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO rebasing is not necessary (or even desirable for longer-lived branches, since it can obscure the real history). For example, we don't rebase the staging branch either.
+We use PropEr for testing, for now anyway. Is there a reason you removed it? The tests won't be able to pass without it.
