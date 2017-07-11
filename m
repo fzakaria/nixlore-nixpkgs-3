@@ -1,36 +1,36 @@
-From: "Michael Fellinger" <michael.fellinger@xing.com>
+From: "manveru" <manveru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] di: 4.43 -> 4.44
-Date: Tue, 11 Jul 2017 20:04:51 +0000
-Message-ID: <27309.patch.71304fa3bf6d@nixpkgs.nixlore.dev>
-In-Reply-To: <27309@nixpkgs.nixlore.dev>
-References: <27309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phraseapp-client: 1.4.3 -> 1.4.5
+Date: Tue, 11 Jul 2017 20:05:14 +0000
+Message-ID: <27310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27309/commits/71304fa3bf6dadee2f3c57c76f108626ac16cddb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27310
 X-GitHub-Login: manveru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/di/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/di/default.nix b/pkgs/tools/system/di/default.nix
-index 3e00ee795ff0..8bc94b64be99 100644
---- a/pkgs/tools/system/di/default.nix
-+++ b/pkgs/tools/system/di/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "di-${version}";
--  version = "4.43";
-+  version = "4.44";
- 
-   src = fetchurl {
-     url = "http://gentoo.com/di/${name}.tar.gz";
--    sha256 = "1q25jy51qfzsym9b2w0cqzscq2j492gn60dy6gbp88m8nwm4sdy8";
-+    sha256 = "0803lp8kd3mp1jcm17i019xiqxdy85hhs6xk67zib8gmvg500gcn";
-   };
- 
-   makeFlags = [ "INSTALL_DIR=$(out)" ];
+minor upgrade
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27310
+base-commit: c79e0b2ba03250aa2dd3977db40a4dcbf3493cbe
