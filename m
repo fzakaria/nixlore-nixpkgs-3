@@ -1,59 +1,27 @@
-From: "Justin Wood" <justin.k.wood@gmail.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] LFE 1.2 does not support OTP 20
-Date: Tue, 11 Jul 2017 00:31:12 +0000
-Message-ID: <27295.patch.8dc7d34942bf@nixpkgs.nixlore.dev>
-In-Reply-To: <27295@nixpkgs.nixlore.dev>
-References: <27295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
+Date: Tue, 11 Jul 2017 01:04:28 +0000
+Message-ID: <27106.c314292897@nixpkgs.nixlore.dev>
+In-Reply-To: <27106@nixpkgs.nixlore.dev>
+References: <27106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27295/commits/8dc7d34942bfe6a6631967284596a3990451fbcb
-X-GitHub-Login: ankhers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106#issuecomment-314292897
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lfe/1.2.nix             | 1 +
- pkgs/development/interpreters/lfe/generic-builder.nix | 6 ++++++
- 2 files changed, 7 insertions(+)
+Works just fine.
+Master (as of right now) lists all the good stuff :)
 
-diff --git a/pkgs/development/interpreters/lfe/1.2.nix b/pkgs/development/interpreters/lfe/1.2.nix
-index 2bd1df41fb60..b81acdaa499e 100644
---- a/pkgs/development/interpreters/lfe/1.2.nix
-+++ b/pkgs/development/interpreters/lfe/1.2.nix
-@@ -3,4 +3,5 @@
- mkDerivation {
-   version = "1.2.1";
-   sha256 = "0j5gjlsk92y14kxgvd80q9vwyhmjkphpzadcswyjxikgahwg1avz";
-+  maximumOTPVersion = "19";
- }
-diff --git a/pkgs/development/interpreters/lfe/generic-builder.nix b/pkgs/development/interpreters/lfe/generic-builder.nix
-index 9595337bd56c..fb034a471e7c 100644
---- a/pkgs/development/interpreters/lfe/generic-builder.nix
-+++ b/pkgs/development/interpreters/lfe/generic-builder.nix
-@@ -2,12 +2,17 @@
- 
- { baseName ? "lfe"
- , version
-+, maximumOTPVersion
- , sha256 ? null
- , rev ? version
- , src ? fetchFromGitHub { inherit rev sha256; owner = "rvirding"; repo = "lfe"; }
- }:
- 
- let
-+  inherit (stdenv.lib) getVersion versionAtLeast splitString head;
-+
-+  mainVersion = head (splitString "." (getVersion erlang));
-+
-   proper = buildHex {
-     name = "proper";
-     version = "1.1.1-beta";
-@@ -20,6 +25,7 @@ let
-   };
- 
- in
-+assert versionAtLeast maximumOTPVersion mainVersion;
- 
- buildRebar3 {
-   name = baseName;
+Also:
+
+```bash
+~ λ nix-env --version
+nix-env (Nix) 1.11.11
+~ λ readlink -e $(type -p nix-env) 
+/nix/store/ypy3xhz1p5bf472nphhdq1z73khsx8rc-nix-1.11.11/bin/nix-env
+~ λ readlink -e $(type -p nox-review)
+/nix/store/jqbxpps9nmagav3fx328s59l42h8rl69-nox-0.0.5/bin/nox-review
+```
