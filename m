@@ -1,27 +1,27 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "asppsa" <asppsa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: suppress expected warnings in fish init on NixOS
-Date: Tue, 11 Jul 2017 14:48:17 +0000
-Message-ID: <27236.rc126711438@nixpkgs.nixlore.dev>
-In-Reply-To: <27236.rc126284305@nixpkgs.nixlore.dev>
-References: <27236@nixpkgs.nixlore.dev> <27236.rc126284305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jruby: changes to make it possible to use in development environment
+Date: Tue, 11 Jul 2017 14:58:41 +0000
+Message-ID: <27273.rc126714984@nixpkgs.nixlore.dev>
+In-Reply-To: <27273.rc126684448@nixpkgs.nixlore.dev>
+References: <27273@nixpkgs.nixlore.dev> <27273.rc126684448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27236#discussion_r126711438
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273#discussion_r126714984
+X-GitHub-Login: asppsa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -107,9 +107,19 @@ in
+> diff --git a/pkgs/development/interpreters/jruby/default.nix b/pkgs/development/interpreters/jruby/default.nix
+> @@ -18,12 +18,28 @@ stdenv.mkDerivation rec {
 > [...]
-> +      # Here we prepare to filter out warnings about non-existent $PATH entries
-> +      # because NixOS uses them intentionally.
-> +      set -l warnings_filter_pattern '^set: Warning: \$PATH entry ".*" is not valid \(No such file or directory\)$'
+> +       }
 > +
-> +      # `fenv` should not attempt to modify $_, but it seems to do so when
-> +      # used to run the bash `source` builtin. We don't need to hear about it,
-> +      # either.
-> +      set warnings_filter_pattern $warnings_filter_pattern"|"'|^set: Tried to change the read-only variable “_”$'
+> +       envHooks+=(addGemPath)
+> +     EOF
+>    '';
+> 
+> +  rubyEngine = "jruby";
+> +  gemPath = "lib/${rubyEngine}/gems/${version}";
 
-I think something like that would work, if only because fenv doesn't correctly detect and address erased variables. If fenv did that, it would detect a change and still attempt to set (because $_ is always see to something initially). Should we go for it anyway?
+I don't really understand `passthru` very well, but my understanding was that variables go in there so that they can be changed without requiring a rebuild.  However, the `gemPath` (which depends on `rubyEngine`) is used in the `installPhase`, so it doesn't seem to fit that requirement.  Happy to make this change though if you think it best.
