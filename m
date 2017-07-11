@@ -1,23 +1,32 @@
-From: "Hinidu" <Hinidu@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unity3D: build or package games fpr NixOS
-Date: Tue, 11 Jul 2017 12:08:26 +0000
-Message-ID: <27300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jackline: 2017-05-21 -> 2017-05-24
+Date: Tue, 11 Jul 2017 12:32:54 +0000
+Message-ID: <27301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27300
-X-GitHub-Login: Hinidu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27301
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello!
-I'm trying to run a game on NixOS built with Unity3D on Windows and I can't because it assumes FHS-compliant paths to linter and dynamic libraries. And the same is still the true when I build the game using Unity3D installed on NixOS.
-I found some information about patchelf and buildFHSUserEnv but I have not enough experience to find out what exactly I should do. My experiments with patchelf and ldd have been failed :cry:
-Maybe we can add some helper to nixpkgs or provide some information in documentation about this topic?
-Thank you in advance!
+###### Motivation for this change
 
-PS: I'm not sure whether it is the right place to ask but I didn't get any response on irc channel.
-ping @jb55 @abbradar
+Persistent MUC w/ passwords.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27300
+GitHub: https://github.com/NixOS/nixpkgs/pull/27301
+base-commit: 1434128a18f6083e5a3834dc1bd794dc555395c3
