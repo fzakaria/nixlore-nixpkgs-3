@@ -1,15 +1,26 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Tue, 11 Jul 2017 21:09:49 +0000
-Message-ID: <27311.r49328999@nixpkgs.nixlore.dev>
-In-Reply-To: <27311@nixpkgs.nixlore.dev>
-References: <27311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] add system.copySystemNixpkgs nixos option
+Date: Tue, 11 Jul 2017 21:12:35 +0000
+Message-ID: <27313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#pullrequestreview-49328999
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27313
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a few notes for your consideration.
+This option copies the version of nixpkgs that was used to build the system to
+the system path. This is useful for two reasons:
+
+* it allows for reproducing a given system state
+* you can easily keep the nixpkgs version that your user uses and that the
+  system uses in sync
+
+---
+
+If no one disagrees, I will merge this in 2 weeks (2017-25-07).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27313
+base-commit: 88c16a63c6e4355f1e7f78e1727f19a1c8eabee0
