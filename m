@@ -1,82 +1,83 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] pythonPackages.django_appconf: 1.0.1 -> 1.0.2
-Date: Tue, 11 Jul 2017 08:01:53 +0000
-Message-ID: <27296.patch.73076f325223@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] pythonPackages.django_compressor: 1.5 -> 2.1.1
+Date: Tue, 11 Jul 2017 08:01:54 +0000
+Message-ID: <27296.patch.e200a97d6a36@nixpkgs.nixlore.dev>
 In-Reply-To: <27296@nixpkgs.nixlore.dev>
 References: <27296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27296/commits/73076f325223bb47c00dcfe5b24772f47e17412f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27296/commits/e200a97d6a36c5a40722c03d283c3eb60e25de8b
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django_appconf/default.nix | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 22 +-----------------
- 2 files changed, 24 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/development/python-modules/django_appconf/default.nix
+ .../django_compressor/default.nix             | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 22 +----------------
+ 2 files changed, 25 insertions(+), 21 deletions(-)
+ create mode 100644 pkgs/development/python-modules/django_compressor/default.nix
 
-diff --git a/pkgs/development/python-modules/django_appconf/default.nix b/pkgs/development/python-modules/django_appconf/default.nix
+diff --git a/pkgs/development/python-modules/django_compressor/default.nix b/pkgs/development/python-modules/django_compressor/default.nix
 new file mode 100644
-index 000000000000..77fc708a50b4
+index 000000000000..5d8626ec5760
 --- /dev/null
-+++ b/pkgs/development/python-modules/django_appconf/default.nix
-@@ -0,0 +1,23 @@
-+{ stdenv, buildPythonPackage, fetchPypi, six }:
++++ b/pkgs/development/python-modules/django_compressor/default.nix
+@@ -0,0 +1,24 @@
++{ stdenv, buildPythonPackage, fetchPypi,
++  rcssmin, rjsmin, django_appconf }:
 +buildPythonPackage rec {
-+  pname = "django-appconf";
-+  version = "1.0.2";
-+  name = "${pname}-${version}";
++    pname = "django_compressor";
++    version = "2.1.1";
++    name = "${pname}-${version}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0qdjdx35g66xjsc50v0c5h3kg6njs8df33mbjx6j4k1vd3m9lkba";
-+  };
++    src = fetchPypi {
++      inherit pname version;
++      sha256 = "1s42dkq3qp1niaf69markd7m3ljgf2bspyz2nk0sa07f8q04004j";
++    };
 +
-+  # No tests in archive
-+  doCheck = false;
++    # Need to setup django testing
++    doCheck = false;
 +
-+  propagatedBuildInputs = [ six ];
++    propagatedBuildInputs = [ rcssmin rjsmin django_appconf ];
 +
-+  meta = with stdenv.lib; {
-+    description = "A helper class for handling configuration defaults of packaged apps gracefully";
-+    homepage = http://django-appconf.readthedocs.org/;
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ desiderius ];
-+  };
++    meta = with stdenv.lib; {
++      description = "Compresses linked and inline JavaScript or CSS into single cached files";
++      homepage = http://django-compressor.readthedocs.org/en/latest/;
++      license = licenses.mit;
++      maintainers = with maintainers; [ desiderius ];
++    };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 15936af03004..42cd541f7c18 100644
+index 42cd541f7c18..e5cc154ee9d1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9865,27 +9865,7 @@ in {
+@@ -9889,27 +9889,7 @@ in {
      };
    };
  
--  django_appconf = buildPythonPackage rec {
--    name = "django-appconf-${version}";
--    version = "1.0.1";
+-  django_compressor = buildPythonPackage rec {
+-    name = "django-compressor-${version}";
+-    version = "1.5";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/django-appconf/django-appconf-${version}.tar.gz";
--      sha256 = "0q3fg17qi4vwpipbj075zn4wk58p6a946kah8wayks1423xpa4xs";
+-      url = "mirror://pypi/d/django_compressor/django_compressor-${version}.tar.gz";
+-      sha256 = "0bp2acagc6b1mmcajlmjf5vvp6zj429bq7p2wks05n47pwfzv281";
 -    };
 -
--    # No tests in archive
+-    # Need to setup django testing
 -    doCheck = false;
 -
--    propagatedBuildInputs = with self; [ six ];
+-    propagatedBuildInputs = with self; [ django_appconf ];
 -
 -    meta = {
--      description = "A helper class for handling configuration defaults of packaged apps gracefully";
--      homepage = http://django-appconf.readthedocs.org/;
--      license = licenses.bsd2;
+-      description = "Compresses linked and inline JavaScript or CSS into single cached files";
+-      homepage = http://django-compressor.readthedocs.org/en/latest/;
+-      license = licenses.mit;
 -      maintainers = with maintainers; [ desiderius ];
 -    };
 -  };
-+  django_appconf = callPackage ../development/python-modules/django_appconf { };
++  django_compressor = callPackage ../development/python-modules/django_compressor { };
  
-   django_colorful = buildPythonPackage rec {
-     name = "django-colorful-${version}";
+   django_compat = callPackage ../development/python-modules/django-compat { };
+ 
