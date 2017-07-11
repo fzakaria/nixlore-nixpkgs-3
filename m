@@ -1,15 +1,27 @@
-From: "garbas" <garbas@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim: Should statically link against jemalloc on OSX
-Date: Tue, 11 Jul 2017 21:24:06 +0000
-Message-ID: <27223.c314576509@nixpkgs.nixlore.dev>
-In-Reply-To: <27223@nixpkgs.nixlore.dev>
-References: <27223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
+Date: Tue, 11 Jul 2017 21:27:47 +0000
+Message-ID: <27311.rc126812675@nixpkgs.nixlore.dev>
+In-Reply-To: <27311.rc126807941@nixpkgs.nixlore.dev>
+References: <27311@nixpkgs.nixlore.dev> <27311.rc126807941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27223#issuecomment-314576509
-X-GitHub-Login: garbas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r126812675
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jamessan @matthewbauer probably best would be to just include the [patch](https://github.com/neovim/neovim/pull/6979.patch) directly from GitHub as Homebrew did it.
+> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
+> @@ -0,0 +1,133 @@
+> [...]
+> +  src = fetchgit {
+> +    url = https://gitlab.savoirfairelinux.com/ring/ring-daemon.git;
+> +    rev = "006b8dc7be08fe9beb68709af71004e7bc1ceb5c";
+> +    sha256 = "0ih9g0rismrhx6nqcy3jqfbcs166grg0shnfmrnmykl9h0xy8z47";
+> +  };
+> +
+> +  buildInputs = [
+> +    which
+
+Does this go for all of them, or just `which`? Or do I have to test each one?
