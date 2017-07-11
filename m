@@ -1,39 +1,100 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Patrick Callahan" <pxcallahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] groff: split out perl dependencies
-Date: Tue, 11 Jul 2017 15:03:09 +0000
-Message-ID: <27305@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] groff: split out perl dependencies
+Date: Tue, 11 Jul 2017 15:03:10 +0000
+Message-ID: <27305.patch.bd04a0ff0a59@nixpkgs.nixlore.dev>
+In-Reply-To: <27305@nixpkgs.nixlore.dev>
+References: <27305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27305/commits/bd04a0ff0a59d2f77ecfe196ad63e82e9d1e300f
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This resolves issue https://github.com/NixOS/nixpkgs/issues/26892 , and results in a ~50MB closure reduction for some packages including the `fish` shell!
-
-I tried at least running all of the executables that use perl, although I'm not really sure what inputs they use. I've grepped through the nixpkgs tree a little bit and none of the perl-dependent executables are directly referenced in any packages, although they may be in use there. There seem to be several which only use groff's `nroff` command, which means this PR will benefit those packages w/r/t closure reduction as well.
-
-I will try to do some more testing this week of the individual perl-dependent groff executables to make sure their output in some simple cases is complete and correct; I'm not sure that I've adequately tested this but would like to put it up at this point for advice nonetheless. 
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/groff/default.nix | 45 ++++++++++++++++++++++++++++---
+ 1 file changed, 41 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27305
-base-commit: ac522cbe95c909507cb113d1f7133d80b9c381a1
+diff --git a/pkgs/tools/text/groff/default.nix b/pkgs/tools/text/groff/default.nix
+index 2f37f6394bac..b11f3cb4b8cd 100644
+--- a/pkgs/tools/text/groff/default.nix
++++ b/pkgs/tools/text/groff/default.nix
+@@ -5,14 +5,15 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  name = "groff-1.22.3";
++  name = "groff-${version}";
++  version = "1.22.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/groff/${name}.tar.gz";
+     sha256 = "1998v2kcs288d3y7kfxpvl369nqi06zbbvjzafyvyl3pr7bajj1s";
+   };
+ 
+-  outputs = [ "out" "man" "doc" "info" ];
++  outputs = [ "out" "man" "doc" "info" "perl" ];
+ 
+   enableParallelBuilding = false;
+ 
+@@ -30,8 +31,7 @@ stdenv.mkDerivation rec {
+       --replace "@PNMTOPS_NOSETPAGE@" "${netpbm}/bin/pnmtops -nosetpage"
+   '';
+ 
+-  buildInputs = [ ghostscript psutils netpbm ];
+-  nativeBuildInputs = [ perl ];
++  buildInputs = [ ghostscript psutils netpbm perl ];
+ 
+   # Builds running without a chroot environment may detect the presence
+   # of /usr/X11 in the host system, leading to an impure build of the
+@@ -62,6 +62,41 @@ stdenv.mkDerivation rec {
+     for f in 'man.local' 'mdoc.local'; do
+         cat '${./site.tmac}' >>"$out/share/groff/site-tmac/$f"
+     done
++
++    moveToOutput bin/gropdf $perl
++    moveToOutput bin/pdfmom $perl
++    moveToOutput bin/roff2text $perl
++    moveToOutput bin/roff2pdf $perl
++    moveToOutput bin/roff2ps $perl
++    moveToOutput bin/roff2dvi $perl
++    moveToOutput bin/roff2ps $perl
++    moveToOutput bin/roff2html $perl
++    moveToOutput bin/glilypond $perl
++    moveToOutput bin/mmroff $perl
++    moveToOutput bin/roff2x $perl
++    moveToOutput bin/afmtodit $perl
++    moveToOutput bin/gperl $perl
++    moveToOutput bin/chem $perl
++    moveToOutput share/groff/${version}/font/devpdf $perl
++
++    # idk if this is needed, but Fedora does it
++    moveToOutput share/groff/${version}/tmac/pdf.tmac $perl
++
++    moveToOutput bin/gpinyin $perl
++    moveToOutput lib/groff/gpinyin $perl
++    substituteInPlace $perl/bin/gpinyin \
++      --replace $out/lib/groff/gpinyin $perl/lib/groff/gpinyin
++
++    moveToOutput bin/groffer $perl
++    moveToOutput lib/groff/groffer $perl
++    substituteInPlace $perl/bin/groffer \
++      --replace $out/lib/groff/groffer $perl/lib/groff/groffer
++
++    moveToOutput bin/grog $perl
++    moveToOutput lib/groff/grog $perl
++    substituteInPlace $perl/bin/grog \
++      --replace $out/lib/groff/grog $perl/lib/groff/grog
++
+   '';
+ 
+   meta = with stdenv.lib; {
+@@ -82,5 +117,7 @@ stdenv.mkDerivation rec {
+       version gxditview of the X11 xditview previewer, and an
+       implementation of the -mm macros.
+     '';
++
++    outputsToInstall = [ "out" "perl" ];
+   };
+ }
