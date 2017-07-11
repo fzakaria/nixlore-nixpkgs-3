@@ -1,15 +1,15 @@
-From: "liamwigney" <liamwigney@users.noreply.github.com>
+From: "yacinehmito" <yacinehmito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: The option `services.gnome3.gnome-disks' defined in `/etc/nixos/configuration.nix' does not exist.
-Date: Mon, 10 Jul 2017 11:49:56 +0000
-Message-ID: <25606.closed.1499687396@nixpkgs.nixlore.dev>
-In-Reply-To: <25606@nixpkgs.nixlore.dev>
-References: <25606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Make zshrc more predictable
+Date: Tue, 11 Jul 2017 00:56:54 +0000
+Message-ID: <25648.c314291802@nixpkgs.nixlore.dev>
+In-Reply-To: <25648@nixpkgs.nixlore.dev>
+References: <25648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25606
-X-GitHub-Login: liamwigney
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25648#issuecomment-314291802
+X-GitHub-Login: yacinehmito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks!
