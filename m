@@ -1,18 +1,39 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "ankhers" <ankhers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
-Date: Tue, 11 Jul 2017 00:22:21 +0000
-Message-ID: <27106.c314286917@nixpkgs.nixlore.dev>
-In-Reply-To: <27106@nixpkgs.nixlore.dev>
-References: <27106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Generalize building of LFE
+Date: Tue, 11 Jul 2017 00:31:08 +0000
+Message-ID: <27295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106#issuecomment-314286917
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27295
+X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NeQuissimus Is it possible that you're using a different version of `nix`? What happens when you run `nix-env -qaPf . --out-path` on `master`? That's how `nox` is producing the above error, I get the message:
-```
-error: attribute ‘webkitgtk24x’ missing, at /home/siddharthist/code/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:202442:10
-```
+###### Motivation for this change
+This is based on #17240
+
+This only includes LFE generalization. It only includes a derivation for 1.2. I am holding off on 1.3 for now as there is apparently an issue with it.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+/cc @LnL7 @gleber @yurrriq
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27295
+base-commit: 42e6b754fbc5c0d887f4730fcc1de77800000b93
