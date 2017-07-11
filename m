@@ -1,21 +1,41 @@
-From: "nico202" <nico202@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Julia Pkgs in NixOS
-Date: Fri, 16 Jun 2017 10:07:20 +0000
-Message-ID: <20649.c308987495@nixpkgs.nixlore.dev>
-In-Reply-To: <20649@nixpkgs.nixlore.dev>
-References: <20649@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_In_`lib/trivial/makeExtensible*`_allow_extender?= =?utf-8?q?s_to_refer_to_refixer_=E2=80=A6?=
+Date: Tue, 11 Jul 2017 21:53:19 +0000
+Message-ID: <20927.c314583234@nixpkgs.nixlore.dev>
+In-Reply-To: <20927@nixpkgs.nixlore.dev>
+References: <20927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20649#issuecomment-308987495
-X-GitHub-Login: nico202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/20927#issuecomment-314583234
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AlexanderKoshkarov like @FRidh said, my solution is not that nix-y; nonetheless, if you are on NixOS and you want to use julia, this is the only way I found to install packages.
+@Ericson2314 With this PR, if one were to use
+```
+makeExtensible (self: <... some expr involving self.extend ...>)
+```
+that would be no different than the current approach of
+```
+let topSelf = makeExtensible (self: <... some expr involving topSelf.extend ...>; in <...>
+```
+right?
 
-Here's a gist with an example
-https://gist.github.com/nico202/9377b3b378eab950dc05566e733ea320
-The hard part is figuring out what dependencies are needed by the packages you want to install, but I successfully installed GTK.jl, Plots.jl and others.
-To figure out the dependencies I just enter the env, try to install the package, see any error message, if any just delete the .julia_pkgs dir (just to be sure to have a clean env), add the dependency and start over.
-For example, Requests neets MBedTLS, which requires mbedtls and Libz, so in my LD_LIBRARY_PATH for projects needing Requests.jl I add ${pkgs.zlib}/lib:${pkgs.mbedtls}/lib
+Actually, now that I've thought about it some more, I suppose the difference is that `topSelf` in the above example captures the fixpoint of a given set of extensions, so `topSelf.extend` is _not_ identical to `(topSelf.extend (self: super: <...>)).extend`, and therefore composition breaks down in comparison to feeding `extend` into the attrs _before_ fixing (as this PR does).
+
+If we were worried about shadowing `extend` as a potential package name we could, alternatively, expose `__fix__` before fixing, so for the (probably rare/esoteric) cases where one might otherwise want to use `self.extend`, they could instead use `self.__fix__` directly (less convenient, but doesn't use up another attr name). The idea being that we'd change `fix'` to:
+```
+# current def:
+# fix' = f: let x = f x // { __unfix__ = f; }; in x;
+
+# new def:
+fix' = f: let x = f (x // { __unfix__ = f; }) // { __unfix__ = f; }; in x;
+```
+**EDIT**: No need to change `fix'` -- that's already how it behaves. Need more caffeine.
+
+Another thought: worrying about shadowing `extend` is a little silly: we're already doing that from the point of view of the person using the package set (e.g. if the package set defines an `extend` package, no one from outside can make use of it anyway -- though other packages _inside_ can still refer to it). That's pretty inconsistent, and this PR addresses just that.
+
+**TL;DR: I'm thinking we should merge this PR.** Thoughts, @Ericson2314?
+
+Sorry for the winding, stream of consciousness style prose. I figure if anyone is as sleepy as I am, they too might miss some of the finer details, so I figured I'd leave this comment as is.
