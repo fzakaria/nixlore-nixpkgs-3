@@ -1,15 +1,17 @@
-From: "aschmolck" <aschmolck@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: add missing deps for filter-branch etc
-Date: Tue, 11 Jul 2017 13:50:15 +0000
-Message-ID: <27221.c314449582@nixpkgs.nixlore.dev>
-In-Reply-To: <27221@nixpkgs.nixlore.dev>
-References: <27221@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phpcbf: init at 2.6.0
+Date: Tue, 11 Jul 2017 13:59:06 +0000
+Message-ID: <27303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27221#issuecomment-314449582
-X-GitHub-Login: aschmolck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27303
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm broke something, debugging (must be trivial though).
+Added phpcbf following the same format as phpcs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27303
+base-commit: 04aa269fb1f74a2623dff62e355621244f430604
