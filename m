@@ -1,15 +1,23 @@
-From: "aschmolck" <aschmolck@users.noreply.github.com>
+From: "Hinidu" <Hinidu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] git: add missing deps for filter-branch etc
-Date: Tue, 11 Jul 2017 11:55:40 +0000
-Message-ID: <27221.c314420652@nixpkgs.nixlore.dev>
-In-Reply-To: <27221@nixpkgs.nixlore.dev>
-References: <27221@nixpkgs.nixlore.dev>
+Subject: Unity3D: build or package games fpr NixOS
+Date: Tue, 11 Jul 2017 12:08:26 +0000
+Message-ID: <27300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27221#issuecomment-314420652
-X-GitHub-Login: aschmolck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27300
+X-GitHub-Login: Hinidu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm: thanks for cleaning up the formatting!
+Hello!
+I'm trying to run a game on NixOS built with Unity3D on Windows and I can't because it assumes FHS-compliant paths to linter and dynamic libraries. And the same is still the true when I build the game using Unity3D installed on NixOS.
+I found some information about patchelf and buildFHSUserEnv but I have not enough experience to find out what exactly I should do. My experiments with patchelf and ldd have been failed :cry:
+Maybe we can add some helper to nixpkgs or provide some information in documentation about this topic?
+Thank you in advance!
+
+PS: I'm not sure whether it is the right place to ask but I didn't get any response on irc channel.
+ping @jb55 @abbradar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27300
