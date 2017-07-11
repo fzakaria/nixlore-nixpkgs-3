@@ -1,28 +1,18 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nix-shell -p qt5.qtbase drops files into my current directory
-Date: Mon, 10 Jul 2017 23:40:27 +0000
-Message-ID: <27174.c314280182@nixpkgs.nixlore.dev>
-In-Reply-To: <27174@nixpkgs.nixlore.dev>
-References: <27174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
+Date: Tue, 11 Jul 2017 00:22:21 +0000
+Message-ID: <27106.c314286917@nixpkgs.nixlore.dev>
+In-Reply-To: <27106@nixpkgs.nixlore.dev>
+References: <27106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27174#issuecomment-314280182
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106#issuecomment-314286917
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not in builder, but in expression (I put example in one of comments above)
-
-The problem with this approach is:
-The package being built will refer to the intermediate expression, which cannot be garbage collected. The `.dev` outputs and symlink farms are very big, so we do not want to retain them at runtime. (I know, symlink farms seem lightweight, but until I removed them, KDE had ~100MB of symlinks.)
-
-In the immediate term:
-I believe we can check for `IN_NIX_SHELL` and fall back to using `mktemp -d` in the `qtbase` setup hook if it is being run from `nix-shell`. In this case, I think the principle of "don't litter in $PWD" overrides the principle "be totally predictable".
-
-Long term, I think the only solution which solves all our problems is to fix Qt so it does not reference the temporary paths.
-
-> you was approved this (current) approach in #20856 and specifically, because $PWD/__nix__qt5__ replace random paths with more predictabe (/tmp/$derivation path is always same now)
-
-It is... probable... that I did not understand what I was agreeing to. 😺
-Sorry for the churn. ☹️
+@NeQuissimus Is it possible that you're using a different version of `nix`? What happens when you run `nix-env -qaPf . --out-path` on `master`? That's how `nox` is producing the above error, I get the message:
+```
+error: attribute ‘webkitgtk24x’ missing, at /home/siddharthist/code/nixpkgs/pkgs/development/haskell-modules/hackage-packages.nix:202442:10
+```
