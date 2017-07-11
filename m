@@ -1,61 +1,70 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "taku0" <mxxouy6x3m_github@tatapa.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] flashplayer: 26.0.0.131 -> 26.0.0.137 [Critical security fixes]
-Date: Tue, 11 Jul 2017 22:52:22 +0000
-Message-ID: <27315@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flashplayer: 26.0.0.131 -> 26.0.0.137
+Date: Tue, 11 Jul 2017 22:52:23 +0000
+Message-ID: <27315.patch.eca15bd0c240@nixpkgs.nixlore.dev>
+In-Reply-To: <27315@nixpkgs.nixlore.dev>
+References: <27315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27315/commits/eca15bd0c240d7bda132b70a551173f1022cc1db
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Critical security fixes
-- Other bug fixes
-
-https://helpx.adobe.com/flash-player/release-note/fp_26_air_26_release_notes.html
-https://helpx.adobe.com/security/products/flash-player/apsb17-21.html
-
-Some tests failed. See below for details.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-- Built packages
-  - `nix-env -i -f . -A pkgs.flashplayer`
-  - `nix-build -I nixpkgs=. -A pkgsi686Linux.flashplayer`
-  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).flashplayer.override { debug = true; }"`
-  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).pkgsi686Linux.flashplayer.override { debug = true; }"`
-  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone`
-  - `nix-build -I nixpkgs=. -A pkgs.flashplayer-standalone-debugger`
-  - `nix-build -I nixpkgs=. -E "(import <nixpkgs> {}).chromium.override { enablePepperFlash = true; }"`
-- Played a video with Firefox (x86_64)
-- Played a video with Chromium (x86_64)
-- Checked the version with Firefox (x86_64) http://www.adobe.com/software/flash/about/
-- Checked the version with Chromium (x86_64) http://www.adobe.com/software/flash/about/
-
-Some tests failed. `flashplayer-standalone` and `flashplayer-standalone-debugger` (x86_64) cannot play a video like http://www.dhs.state.il.us/accessibility/tests/flash/video.swf (source: http://www.dhs.state.il.us/accessibility/tests/flash/video.html).
-It can play simple flash files like http://get.adobe.com/jp/flashplayer/about/flashAbout_info_small_jp.swf and http://wwwimages.adobe.com/www.adobe.com/swf/software/flash/about/flash_about_793x170.swf.
-Browser plugins works well.
-
-Please merge only browser plugins if you also cannot play those sample videos.
-
 ---
+ .../networking/browsers/chromium/plugins.nix           |  4 ++--
+ .../browsers/mozilla-plugins/flashplayer/default.nix   | 10 +++++-----
+ 2 files changed, 7 insertions(+), 7 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27315
-base-commit: 47868cbfb8659c16736e2cfbeb5bc67d6aceccf1
+diff --git a/pkgs/applications/networking/browsers/chromium/plugins.nix b/pkgs/applications/networking/browsers/chromium/plugins.nix
+index 4e2a2f84b968..be9aa16e1515 100644
+--- a/pkgs/applications/networking/browsers/chromium/plugins.nix
++++ b/pkgs/applications/networking/browsers/chromium/plugins.nix
+@@ -94,12 +94,12 @@ let
+ 
+   flash = stdenv.mkDerivation rec {
+     name = "flashplayer-ppapi-${version}";
+-    version = "26.0.0.131";
++    version = "26.0.0.137";
+ 
+     src = fetchzip {
+       url = "https://fpdownload.adobe.com/pub/flashplayer/pdc/"
+           + "${version}/flash_player_ppapi_linux.x86_64.tar.gz";
+-      sha256 = "1cw5pmzfyaaxxd3kf90nz8zn5r06qmkh8l793j3db4n0ffxg5c1s";
++      sha256 = "0zmslmy7i7ywb2frckg5afkmfqb2lm2mahq0qs8msjzcx9jk4pyx";
+       stripRoot = false;
+     };
+ 
+diff --git a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
+index e7893d22717c..c25390a7c99a 100644
+--- a/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
++++ b/pkgs/applications/networking/browsers/mozilla-plugins/flashplayer/default.nix
+@@ -73,7 +73,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   name = "flashplayer-${version}";
+-  version = "26.0.0.131";
++  version = "26.0.0.137";
+ 
+   src = fetchurl {
+     url =
+@@ -84,14 +84,14 @@ stdenv.mkDerivation rec {
+     sha256 =
+       if debug then
+         if arch == "x86_64" then
+-          "0yqrw2gl9i0z33kcv5dpp3x3jyq9ksqfaqjgkk7xcy127ahric8s"
++          "1kdwprrrxbdgll05x148vhg86ph77ygr99ycfblblj8wjkcz9s0z"
+         else
+-          "0cmjqm5asqqcqavpkldm6wgjb49m9n018rixi7cj9zcwhfakm7zr"
++          "1ldv0fca43kdda949095r3gk1bc9p8n94z61qijkmrpv91zv5qvl"
+       else
+         if arch == "x86_64" then
+-          "0agz4k5319m5bd0nqzkzvy8r28nr6c5j9b0jr6a8yh9s844aga8w"
++          "0db6dcqal7p79q26kglnsbiv3ysx9r3c7rkdiynww18gzr40vwls"
+         else
+-          "0jzvhyi1qgfjp9l85ffgcxqa87ymi899q2j68b9hfsn9hlw1sc5f";
++          "1fm6p91c63pyr0lra29vcq2dplb2c7a5114nm4r9rrrzjxakqw5w";
+   };
+ 
+   nativeBuildInputs = [ unzip ];
