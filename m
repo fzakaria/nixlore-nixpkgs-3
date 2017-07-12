@@ -1,18 +1,27 @@
-From: "spiderbit" <spiderbit@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kodi dont react to xbox controller after update to 17.03
-Date: Sun, 09 Jul 2017 21:45:28 +0000
-Message-ID: <25490.c313967557@nixpkgs.nixlore.dev>
-In-Reply-To: <25490@nixpkgs.nixlore.dev>
-References: <25490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Weechat plugin split
+Date: Wed, 12 Jul 2017 05:20:21 +0000
+Message-ID: <25274.rc126866145@nixpkgs.nixlore.dev>
+In-Reply-To: <25274.rc119173077@nixpkgs.nixlore.dev>
+References: <25274@nixpkgs.nixlore.dev> <25274.rc119173077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25490#issuecomment-313967557
-X-GitHub-Login: spiderbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25274#discussion_r126866145
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait a second, is that current X log?
-[144104.457] (++) Log file: "/var/log/X.0.log", Time: Sun Jul  9 18:06:26 2017
+> diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+> @@ -1,81 +1,129 @@
+> [...]
+> +      availablePlugins = let
+> +          simplePlugin = name: {pluginFile = "${weechat.${name}}/lib/weechat/plugins/${name}.so";};
+> +        in rec {
+> +          python = {
+> +            pluginFile = "${weechat.python}/lib/weechat/plugins/python.so";
+> +            withPackages = pkgsFun: (python // {
+> +              extraEnv = ''
+> +                export PYTHONHOME="${pythonPackages.python.withPackages pkgsFun}"
 
-Thats the right date but its 11-12 p.m. when I did that tests. I am confused
+What python.withPackages does is build an environment containing symlinks to all the packages *and* a python wrapper which sets `PYTHONHOME` to the location of the resulting environment. The wrapper won't actually be used by weechat's python plugin, but the python plugin does load the python interpreter as a shared library and at that point the interpreter looks at PYTHONHOME to see where to import stuff from.
