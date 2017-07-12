@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Ask for docs
-Date: Wed, 12 Jul 2017 14:07:36 +0000
-Message-ID: <27331.c314780292@nixpkgs.nixlore.dev>
-In-Reply-To: <27331@nixpkgs.nixlore.dev>
-References: <27331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add system.copySystemNixpkgs nixos option
+Date: Wed, 12 Jul 2017 14:09:16 +0000
+Message-ID: <27313.c314780765@nixpkgs.nixlore.dev>
+In-Reply-To: <27313@nixpkgs.nixlore.dev>
+References: <27313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27331#issuecomment-314780292
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27313#issuecomment-314780765
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2, thanks for your PR! By analyzing the history of the files in this pull request, we identified @domenkozar, @vcunat and @edef1c to be potential reviewers.
+@FRidh: hmm, is it common to have symlinks in your nixpkgs? Most people just build from a nixpkgs checkout with a few additional commits on top, I'd assume. And the nixpkgs repo currently contains not a single symlink.
