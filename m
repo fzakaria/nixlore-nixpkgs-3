@@ -1,19 +1,27 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to maintain a long-lived custom nixpkgs tree?
-Date: Wed, 12 Jul 2017 08:54:03 +0000
-Message-ID: <27312.c314699359@nixpkgs.nixlore.dev>
-In-Reply-To: <27312@nixpkgs.nixlore.dev>
-References: <27312@nixpkgs.nixlore.dev>
+Subject: No support for canon lasor printer. (CAPT Printer Driver for Linux)
+Date: Wed, 12 Jul 2017 09:16:12 +0000
+Message-ID: <27323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27312#issuecomment-314699359
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27323
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@volth Thanks for the experience report!
+I want to use LBP-3050 printer but there is no driver. 
 
-I suppose this method mostly works for one-person projects. If you are rebasing your branch all the time then you don't have a stable history so other people can't fork and pull from you.
+~~I would love to create a package for it but don't know how to start.~~
 
-I am looking for a solution that allows me to collaborate with other people "downstream." It needs to be possible for other people to contribute to our tree and help to maintain it, much like the way the upstream nixpkgs master branch is maintained (except that downstream we will be making changes specifically to support one application.)
+~~While I am researching, if anyone can help, feel free to post any suggestion.~~
+
+This is [link](http://support-asia.canon-asia.com/contents/ASIA/EN/0100459601.html) to printer driver.
+
+~~The problem I try to solve / progress so far:
+[ ] I don't understand the license, is direct fetching allowed?
+[ ] There was no direct-link to use with `fetchurl`
+[ ] I will create WIP PR when I have some progress~~
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27323
