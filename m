@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
-Date: Wed, 12 Jul 2017 19:40:00 +0000
-Message-ID: <27336.rc127051654@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2017 19:41:53 +0000
+Message-ID: <27336.rc127052060@nixpkgs.nixlore.dev>
 In-Reply-To: <27336.rc127051277@nixpkgs.nixlore.dev>
 References: <27336@nixpkgs.nixlore.dev> <27336.rc127051277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127051654
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127052060
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    local input=$1; shift
 > +    local output=$1; shift
 
-I short of like the "one variable, one shift" correspondence, but I'd be happy to change it.
+Looks a bit odd to me, but it's entirely superficial :)
