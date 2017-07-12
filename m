@@ -1,47 +1,40 @@
-From: "calvertvl" <calvertvl@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package QtWebKit-NG
-Date: Wed, 12 Jul 2017 19:01:33 +0000
-Message-ID: <27337@nixpkgs.nixlore.dev>
+Subject: `nginx.<vhost>.enableSSL` also disables non-SSL HTTP connections, breaks ACME
+Date: Wed, 12 Jul 2017 19:03:41 +0000
+Message-ID: <27338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27337
-X-GitHub-Login: calvertvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27338
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
+I expected adding `enableSSL` to just enable SSL connections, but it actually replaces the normal connection entirely.
 
-QtWebKit-NG is not part of nixpkgs.
+This causes problems in conjunction with `enableACME` - the request for the challenge response comes in over normal HTTP, so it gets rejected. Adding `forceSSL` makes it work, because the request is then redirected to HTTPS which actually works.
 
-The version of QtWebKit bundled in the source distro for Qt is outdated relative to WebKit upstream, and is not receiving security updates (nor distributed in binary form anymore).
-
-The QtWebKit-NG project is updating this to use the upstream WebKit, based on WebKitGTK.
-
-This library is supposed to be a drop-in replacement for the existing QtWebKit; including it in the library path prior to Qt should cause it to be used preferentially, but it would be best to stop building QtWebKit as part of `qtbase` so that any dependent packages would fail and could have the QtWebKit-NG dependency added.
-
-Here are some links that should help when packaging:
-* the latest release (5.212.0 alpha 2) at annulen/webkit@6d0ad27b6bc4209fb8d8cee2692dc0c6a5462051
-* [Releases list](https://github.com/annulen/webkit/releases)
-* [Linux build dependencies and instructions](https://github.com/annulen/webkit/wiki/Building-QtWebKit-on-Linux)
-* [End-user snapshot repo, as the dev repo has extra stuff](http://code.qt.io/cgit/qt/qtwebkit.git/)
-* [Current tracking branch for snapshots](http://code.qt.io/cgit/qt/qtwebkit.git/log/?h=5.212)
-
-
-### Known dependent packages
-
-* qutebrowser
+I think a sensible fix would be for `enableSSL` to simply *add* the additional listen port, and for `forceSSL` to remove it in conjunction with adding the redirect.
 
 ### Steps to reproduce
 
-
+```
+services.nginx = {
+  enable = true;
+  virtualHosts.whatever = {
+    enableSSL = true;
+    enableACME = true;
+  };
+};
+```
 
 ## Technical details
 
-* System: 17.09.git.412da32 (Hummingbird)
-    * Also applies to any system for which `qtbase` is available through nixpkgs.
+* System: 17.09pre110213.01c3847b9c
 * Nix version: 1.11.11
-* Nixpkgs version: 17.09.git.412da32
+* Nixpkgs version: 17.09pre110213.01c3847b9c
+* Sandboxing enabled: true
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27337
+GitHub: https://github.com/NixOS/nixpkgs/issues/27338
