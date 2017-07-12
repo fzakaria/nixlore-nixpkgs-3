@@ -1,27 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Wed, 12 Jul 2017 19:45:01 +0000
-Message-ID: <27311.rc127052691@nixpkgs.nixlore.dev>
-In-Reply-To: <27311.patch.484df87ab13f@nixpkgs.nixlore.dev>
-References: <27311@nixpkgs.nixlore.dev> <27311.patch.484df87ab13f@nixpkgs.nixlore.dev>
+Subject: Re: New user on Ubuntu can not use nix-env commands
+Date: Wed, 12 Jul 2017 19:49:16 +0000
+Message-ID: <27184.c314877160@nixpkgs.nixlore.dev>
+In-Reply-To: <27184@nixpkgs.nixlore.dev>
+References: <27184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127052691
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27184#issuecomment-314877160
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    url = https://gitlab.savoirfairelinux.com/ring/ring-daemon.git;
-> +    rev = "006b8dc7be08fe9beb68709af71004e7bc1ceb5c";
-> +    sha256 = "0ih9g0rismrhx6nqcy3jqfbcs166grg0shnfmrnmykl9h0xy8z47";
-> +  };
-> +
-> +  patchdir = "${src}/contrib/src";
-> +
-> +  restbed = import ./restbed.nix {
+It's [stated in the docs](https://nixos.org/nix/manual/#ch-installing-binary) that what you did
+> will perform a single-user installation of Nix, meaning that /nix is owned by the invoking user
 
-`import` inside a package prevents the use `ring-daemon.override {}`. It might be a better idea to make `restbed` a dedicated package in `all-packages`.
+Thus your issue is expected behaviour and can probably be closed.
+To set up a multi-user installation you should follow the instructions in the chapter [Multi-user mode](https://nixos.org/nix/manual/#ssec-multi-user)
