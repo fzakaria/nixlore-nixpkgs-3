@@ -1,15 +1,20 @@
-From: "dmjio" <dmjio@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miso: init at 0.2.0.0
-Date: Wed, 12 Jul 2017 16:29:40 +0000
-Message-ID: <27322.c314823885@nixpkgs.nixlore.dev>
-In-Reply-To: <27322@nixpkgs.nixlore.dev>
-References: <27322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
+Date: Wed, 12 Jul 2017 16:54:52 +0000
+Message-ID: <27311.rc127010720@nixpkgs.nixlore.dev>
+In-Reply-To: <27311.rc126808034@nixpkgs.nixlore.dev>
+References: <27311@nixpkgs.nixlore.dev> <27311.rc126808034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27322#issuecomment-314823885
-X-GitHub-Login: dmjio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127010720
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peti, have made more changes in response to the review, please advise.
+> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
+> @@ -0,0 +1,133 @@
+> +{ stdenv
+> +, lib
+
+done
