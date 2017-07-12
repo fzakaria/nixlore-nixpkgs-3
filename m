@@ -1,31 +1,39 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nftables: drop services prefix in an error message
-Date: Tue, 11 Jul 2017 23:57:16 +0000
-Message-ID: <27316.patch.f2c0e09a8707@nixpkgs.nixlore.dev>
-In-Reply-To: <27316@nixpkgs.nixlore.dev>
-References: <27316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotsies: init
+Date: Wed, 12 Jul 2017 00:39:05 +0000
+Message-ID: <27317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27316/commits/f2c0e09a87077bb4079b40636200241a723f9089
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27317
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nftables.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Dotsies is an experimental font, designed for fast reading.
+I did'nt find any licensing information, so dotsies is added as unfree.
 
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index 56b942054140..617f952a2d4f 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -99,7 +99,7 @@ in
-   config = mkIf cfg.enable {
-     assertions = [{
-       assertion = config.networking.firewall.enable == false;
--      message = "You can not use nftables with services.networking.firewall.";
-+      message = "You can not use nftables with networking.firewall.";
-     }];
-     boot.blacklistedKernelModules = [ "ip_tables" ];
-     environment.systemPackages = [ pkgs.nftables ];
+Also there originally exists no versioning, so I thought it would'nt be helpful to introduce it in nixpkgs.
+
+http://dotsies.org/
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27317
+base-commit: 47868cbfb8659c16736e2cfbeb5bc67d6aceccf1
