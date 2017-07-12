@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "afrepues" <afrepues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sway: 0.12.2 -> 0.13.0
-Date: Wed, 12 Jul 2017 20:23:23 +0000
-Message-ID: <27291.c314885847@nixpkgs.nixlore.dev>
-In-Reply-To: <27291@nixpkgs.nixlore.dev>
-References: <27291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
+Date: Wed, 12 Jul 2017 20:46:05 +0000
+Message-ID: <27159.rc127067073@nixpkgs.nixlore.dev>
+In-Reply-To: <27159.patch.0c7c421baa25@nixpkgs.nixlore.dev>
+References: <27159@nixpkgs.nixlore.dev> <27159.patch.0c7c421baa25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27291#issuecomment-314885847
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159#discussion_r127067073
+X-GitHub-Login: afrepues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+> @@ -10,9 +10,10 @@ let
+>    ruby = cfg.packages.gitlab.ruby;
+>    bundler = pkgs.bundler;
+>  
+> -  gemHome = "${cfg.packages.gitlab.env}/${ruby.gemPath}";
+> +  gemHome = "${cfg.packages.gitlab.ruby-env}/${ruby.gemPath}";
+
+Why this change? Shouldn't this be in a separate commit?
