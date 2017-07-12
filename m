@@ -1,29 +1,22 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
-Date: Wed, 12 Jul 2017 22:36:27 +0000
-Message-ID: <27292.rc127090031@nixpkgs.nixlore.dev>
-In-Reply-To: <27292.patch.ab6c1292338a@nixpkgs.nixlore.dev>
-References: <27292@nixpkgs.nixlore.dev> <27292.patch.ab6c1292338a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
+Date: Wed, 12 Jul 2017 22:39:57 +0000
+Message-ID: <27344.rc127090575@nixpkgs.nixlore.dev>
+In-Reply-To: <27344.rc127088300@nixpkgs.nixlore.dev>
+References: <27344@nixpkgs.nixlore.dev> <27344.rc127088300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#discussion_r127090031
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r127090575
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -179,6 +179,10 @@ Additional information.
-> 
->  <listitem>
->  <para>Rebase you branch against current <command>master</command>.</para>
-> +<note>
-> +  <para>If the rebase fails it might be because the commit from <command>nixos-version</command> happened to be cherry-picked (not an ancestor of master). This is usually mentioned in the commit message.</para>
-> +  <para>A simple fix is to extract the commits (<command>git format-patch SHA_FIRST_COMMIT..HEAD --stdout > temp-changes</command>), recreate the branch from master, and replay the commits (<command>git am temp-changes</command>)</para>
-> +</note>
+> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
+> @@ -26,11 +26,15 @@ stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> +  patches = [ ./fix-volk.patch ];
 
-The following might be easier:
-```
-git rebase --onto upstream/master <SHA_FIRST_COMMIT> HEAD
-```
-where `upstream` is the nixpkgs remote (not your fork)
+Upstream hasn't had any activity in 2+yr. [Macports seems to have taken the same route and  included the patch with the build definition](https://github.com/macports/macports-ports/tree/master/science/gr-ais)
