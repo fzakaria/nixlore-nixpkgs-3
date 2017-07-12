@@ -1,41 +1,27 @@
-From: "Nick Hu" <me@nickhu.co.uk>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminus: 4.40 -> 4.46
-Date: Wed, 12 Jul 2017 11:40:33 +0000
-Message-ID: <27328.patch.1f1001c0f718@nixpkgs.nixlore.dev>
-In-Reply-To: <27328@nixpkgs.nixlore.dev>
-References: <27328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] KDE PIM Applications
+Date: Wed, 12 Jul 2017 11:58:23 +0000
+Message-ID: <27224.c314747482@nixpkgs.nixlore.dev>
+In-Reply-To: <27224@nixpkgs.nixlore.dev>
+References: <27224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27328/commits/1f1001c0f7182c8e8c5072015285ae214fe19710
-X-GitHub-Login: NickHu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27224#issuecomment-314747482
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/terminus-font/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> Simply installing 'breeze-icons' does not give kmail icons.
+> 
+> 'qt5ct' on lumina tells me 'The QT_QPA_PLATFORMTHEME environment variable is not set correctly'.
 
-diff --git a/pkgs/data/fonts/terminus-font/default.nix b/pkgs/data/fonts/terminus-font/default.nix
-index 29c4c250fb96..c1ee2250c9a2 100644
---- a/pkgs/data/fonts/terminus-font/default.nix
-+++ b/pkgs/data/fonts/terminus-font/default.nix
-@@ -1,14 +1,14 @@
--{ stdenv, fetchurl, perl, bdftopcf, mkfontdir, mkfontscale }:
-+{ stdenv, fetchurl, python3, bdftopcf, mkfontdir, mkfontscale }:
- 
- stdenv.mkDerivation rec {
--  name = "terminus-font-4.40";
-+  name = "terminus-font-4.46";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/project/terminus-font/${name}/${name}.tar.gz";
--    sha256 = "0487cyx5h1f0crbny5sg73a22gmym5vk1i7646gy7hgiscj2rxb4";
-+    sha256 = "1kavqw38aarz0vpwz4b7l6l8xkyc5096zaf9ypqnvdwraqz46aaf";
-   };
- 
--  buildInputs = [ perl bdftopcf mkfontdir mkfontscale ];
-+  buildInputs = [ python3 bdftopcf mkfontdir mkfontscale ];
- 
-   patchPhase = ''
-     substituteInPlace Makefile --replace 'fc-cache' '#fc-cache'
+Yes, there is some special value you must set for `QT_QPA_PLATFORMTHEME` to have `qt5ct` work correctly. I don't remember the magic word, but it is in the documentation on the `qt5ct` homepage.
+
+I am going to try to track down this error, 
+
+> But most importantly, without the rest of kde, the maildir does not work. Probably other mail plugins also do not work.
+> 
+> One of the errors is "Error loading KCM plugin "kcm_kmail" "The shared library was not found."
+
+assuming for the moment that the missing icons are not related to this problem, because I have gotten that error before, yet I see all the icons!
