@@ -1,35 +1,34 @@
-From: "Daniel Brockman" <daniel@brockman.se>
+From: "Mikael Brockman" <mikael@brockman.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] solc: 0.4.12 -> 0.4.13
-Date: Wed, 12 Jul 2017 13:53:16 +0000
-Message-ID: <27329.patch.6dcba74af6aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] solc: make sure to use dynamic Boost libs
+Date: Wed, 12 Jul 2017 13:53:17 +0000
+Message-ID: <27329.patch.442d04d1dde2@nixpkgs.nixlore.dev>
 In-Reply-To: <27329@nixpkgs.nixlore.dev>
 References: <27329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27329/commits/6dcba74af6aa44ef662499070a6c36c8a7c56a3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27329/commits/442d04d1dde24a628fd2427926724219a5c4dc6b
 X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For some reason the default options enable static Boost libs on Darwin,
+but that doesn't work for us.
 ---
- pkgs/development/compilers/solc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/solc/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/compilers/solc/default.nix b/pkgs/development/compilers/solc/default.nix
-index 6ace7d96be8c..c2b1413b4826 100644
+index c2b1413b4826..24bd7d4f5177 100644
 --- a/pkgs/development/compilers/solc/default.nix
 +++ b/pkgs/development/compilers/solc/default.nix
-@@ -1,9 +1,9 @@
- { stdenv, fetchzip, fetchgit, boost, cmake }:
+@@ -27,6 +27,9 @@ stdenv.mkDerivation {
+       --replace '${jsoncppURL}' ${jsoncpp}
+     substituteInPlace cmake/EthCompilerSettings.cmake \
+       --replace 'add_compile_options(-Werror)' ""
++    substituteInPlace cmake/EthDependencies.cmake \
++      --replace 'set(Boost_USE_STATIC_LIBS ON)'   \
++                'set(Boost_USE_STATIC_LIBS OFF)'
+   '';
  
- let
--  version = "0.4.12";
--  rev = "194ff033ae44944ac59aa7bd3da89ba94ec5893c";
--  sha256 = "0gkg3nay0625qmhxxxax1d1c4dl554ri3pkwd12qfg6g1w6j04w7";
-+  version = "0.4.13";
-+  rev = "0fb4cb1ab9bb4b6cc72e28cc5a1753ad14781f14";
-+  sha256 = "0rhrm0bmk5s2358j40yx7dzr1938q17dchzflrxw6y7yvkhscxrm";
-   jsoncppURL = https://github.com/open-source-parsers/jsoncpp/archive/1.7.7.tar.gz;
-   jsoncpp = fetchzip {
-     url = jsoncppURL;
+   buildInputs = [ boost cmake ];
