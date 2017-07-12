@@ -1,23 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polari: unbreak
-Date: Wed, 12 Jul 2017 14:07:14 +0000
-Message-ID: <27320.c314780191@nixpkgs.nixlore.dev>
-In-Reply-To: <27320@nixpkgs.nixlore.dev>
-References: <27320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Ask for docs
+Date: Wed, 12 Jul 2017 14:07:34 +0000
+Message-ID: <27331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27320#issuecomment-314780191
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27331
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After reloading dbus using `systemctl --user reload dbus`, Polari can be run using app launcher and idle starts. Unfortunately, it crashes immediately, possibly related to #26113.
+###### Motivation for this change
 
-```
-Jul 12 16:01:23 kaiser dbus-daemon[1124]: Activating service name='org.freedesktop.Telepathy.ConnectionManager.idle'
-Jul 12 16:01:23 kaiser dbus-daemon[1124]: Successfully activated service 'org.freedesktop.Telepathy.ConnectionManager.idle'
-Jul 12 16:01:24 kaiser telepathy-idle[10329]: No GSettings schemas are installed on the system
-Jul 12 16:01:24 kaiser kernel: traps: pool[10331] trap int3 ip:7f18a46c5941 sp:7f18a27ceed0 error:0
-Jul 12 16:01:24 kaiser kernel:  in libglib-2.0.so.0.5200.1[7f18a4676000+111000]
-```
+Based on a discussion in the `#nixos` IRC channel, we want to put a higher emphasis on docs.
+
+This PR puts `Added/updated the necessary docs` as the first step into the `Things done` list.
+
+We want to make clear to contributors that we care about docs.
+
+A later PR should link to specific instructions (probably in `CONTRIBUTING.md`) that ease beginners into contributing docs to remove any possible barriers.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27331
+base-commit: 6a2963f6813c2f1397b53a9aa45e0d92802f58d0
