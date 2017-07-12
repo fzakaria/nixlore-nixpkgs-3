@@ -1,15 +1,15 @@
-From: "cstrahan" <cstrahan@users.noreply.github.com>
+From: "8573" <8573@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fixed meteor Future is not defined error
-Date: Tue, 11 Jul 2017 21:59:52 +0000
-Message-ID: <26127.merged.1499810392@nixpkgs.nixlore.dev>
-In-Reply-To: <26127@nixpkgs.nixlore.dev>
-References: <26127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Google compute image
+Date: Wed, 12 Jul 2017 04:15:47 +0000
+Message-ID: <26214.c314639773@nixpkgs.nixlore.dev>
+In-Reply-To: <26214@nixpkgs.nixlore.dev>
+References: <26214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26127
-X-GitHub-Login: cstrahan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26214#issuecomment-314639773
+X-GitHub-Login: 8573
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47868cbfb8659c16736e2cfbeb5bc67d6aceccf1.
+Okay; I don't understand GCE enough to help, so I'll wait. Thanks!
