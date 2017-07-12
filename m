@@ -1,42 +1,37 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pythonPackages.django_raster: fix and 0.4 -> 0.5
-Date: Wed, 12 Jul 2017 10:41:06 +0000
-Message-ID: <27324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pythonPackages.kombu: fix tests for python3.6
+Date: Wed, 12 Jul 2017 10:41:07 +0000
+Message-ID: <27324.patch.975a60acf7d4@nixpkgs.nixlore.dev>
+In-Reply-To: <27324@nixpkgs.nixlore.dev>
+References: <27324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27324/commits/975a60acf7d4fb008592abfb99473ed5f7f36da8
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`pythonPackages.django-raster` have been broken by 6b999f3c42607342231b6fe119fcf0f934f40fd8. This PR fixes it (and updates it while I am at it).
-
-It also includes updates and fixes for python-3.6 related issues where necessary.
-
-I have not yet rebuilt all dependencies impacted by the Pillow update (not enough space disk here to build them all).
-
-cc @FRidh 
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27324
-base-commit: 8f5f9864539df229554b25737f3f02dfd1e3db45
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index cfb5a901f5a9..5e125cb15557 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12852,6 +12852,14 @@ in {
+       sha256 = "18hiricdnbnlz6hx3hbaa4dni6npv8rbid4dhf7k02k16qm6zz6h";
+     };
+ 
++    # Backport fix for python-3.6 from master (see issue https://github.com/celery/kombu/issues/675)
++    # TODO remove at next update
++    patches = [ (pkgs.fetchpatch {
++      url = "https://github.com/celery/kombu/commit/dc3fceff59d79ceac3f8f11a5d697beabb4b7a7f.patch";
++      sha256 = "0s6gsihzjvmpffc7xrrcijw00r56yb74jg0sbjgng2v1324z1da9";
++      name = "don-t-modify-dict-size-while-iterating-over-it";
++    }) ];
++
+     buildInputs = with self; [ pytest case pytz ];
+ 
+     propagatedBuildInputs = with self; [ amqp ];
