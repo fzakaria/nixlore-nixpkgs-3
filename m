@@ -1,17 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: macOS Sierra and Haskell "malformed mach-o: load commands size"
-Date: Wed, 12 Jul 2017 15:19:22 +0000
-Message-ID: <22810.c314803035@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2017 15:21:46 +0000
+Message-ID: <22810.c314803747@nixpkgs.nixlore.dev>
 In-Reply-To: <22810@nixpkgs.nixlore.dev>
 References: <22810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22810#issuecomment-314803035
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22810#issuecomment-314803747
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had an idea for a workaround here... not sure it belongs in Nix though.
-
-Mach-O dylibs have the option to re-export other dylibs. We can create "intermediate" dylibs that re-export all the other libraries, as deep as we want. So if the first re-exporting dylib fills up, we create another one. And if needed, we do it recursively. I hope we don't get that big though 😄
+FWIW we're still seeing this issue, though this fix delayed it for a while. Also seeing it in a pure stack build, so it's not just nix related....
