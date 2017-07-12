@@ -1,19 +1,15 @@
-From: "The-Compiler" <The-Compiler@users.noreply.github.com>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qutebrowser: 0.10.1 -> 0.11.0
-Date: Wed, 12 Jul 2017 10:53:48 +0000
-Message-ID: <27193.c314731285@nixpkgs.nixlore.dev>
-In-Reply-To: <27193@nixpkgs.nixlore.dev>
-References: <27193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] undaemonize: init at 2017-07-11
+Date: Wed, 12 Jul 2017 10:56:38 +0000
+Message-ID: <27325.c314732534@nixpkgs.nixlore.dev>
+In-Reply-To: <27325@nixpkgs.nixlore.dev>
+References: <27325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27193#issuecomment-314731285
-X-GitHub-Login: The-Compiler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27325#issuecomment-314732534
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for kind of hijacking this, qutebrowser upstream here :wink:
-
-There's actually a discussion open about what support to drop in the next release (v1.0), see https://github.com/qutebrowser/qutebrowser/issues/2742 - would be great if someone can comment on it from NixOS' perspective, also for the other things I'm considering to drop.
-
-And 👍 on packaging the new QtWebKit - others are doing the same (Fedora, Archlinux, soon Debian and Void), and it's a drop-in replacement with some >3 years of security fixes compared to the current one. Should I open an issue, or will @calvertvl do so?
+I'm not sure how I'm supposed to add software that isn't versioned, or if we have a policy on that. This is a very simple little tool that comes from here: https://github.com/nickstenning/undaemonize (and only has two commits). I could maybe call it v1.0, maybe @nickstenning has an opinion?
