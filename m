@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dmjio" <dmjio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-fonts: 2016-08-30 -> 2017-06-28
-Date: Wed, 12 Jul 2017 16:15:46 +0000
-Message-ID: <27333.rc127001401@nixpkgs.nixlore.dev>
-In-Reply-To: <27333.rc126994531@nixpkgs.nixlore.dev>
-References: <27333@nixpkgs.nixlore.dev> <27333.rc126994531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miso: init at 0.2.0.0
+Date: Wed, 12 Jul 2017 16:29:40 +0000
+Message-ID: <27322.c314823885@nixpkgs.nixlore.dev>
+In-Reply-To: <27322@nixpkgs.nixlore.dev>
+References: <27322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27333#discussion_r127001401
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27322#issuecomment-314823885
+X-GitHub-Login: dmjio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
-> @@ -2,18 +2,18 @@
->  
->  stdenv.mkDerivation rec {
->    name = "google-fonts-${version}";
-> -  version = "2016-08-30";
-> +  version = "2016-07-28";
-
-Oh, I forgot changing the year, thanks!
+@peti, have made more changes in response to the review, please advise.
