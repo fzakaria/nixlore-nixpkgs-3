@@ -1,17 +1,31 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miso: init at 0.2.0.0
-Date: Wed, 12 Jul 2017 18:21:10 +0000
-Message-ID: <27322.c314854583@nixpkgs.nixlore.dev>
-In-Reply-To: <27322@nixpkgs.nixlore.dev>
-References: <27322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Stdenv setup misc cleanups
+Date: Wed, 12 Jul 2017 18:30:42 +0000
+Message-ID: <27336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27322#issuecomment-314854583
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Overriding is necessary because the derivation on hackage-packages.nix was not created with `--compiler ghcjs`.
+###### Motivation for this change
 
-Yes, I understand that. But other people might not, and it would be great if you could document the purpose of the override *in the source code* so could that casual readers who look at that file can see what is going on without having to resort to `git annotate` and whatnot.
+@grahamc showed me shellcheck, which I am now quite fond of. In order to tightening things up so https://github.com/NixOS/nixpkgs/pull/26805 is easier to debug, I did these clean ups.
+
+I left the `# shellcheck disable=...` in there in hopes we can eventually make it a test. A lot of this quoting doesn't by us much since other things block store paths with whitespace, but shellcheck can also make switching to`set -u` feasible, which is definitely worthy of static analysis.
+
+This is easiest to review commit-by-commit:
+
+1. Use associative arrays to accumulate deps. Then instead of doing huge pattern match just check the key, and do get out deps iterator through keys.
+2. Shell check
+3. Few style + error handling things on `substitue`
+
+###### Things done
+
+Rebuilt Linux and Darwin stdenvs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27336
+base-commit: a889454869e4f7d5ba6067ebcc0ba7fcd26e4417
