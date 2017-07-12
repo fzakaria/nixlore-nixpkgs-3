@@ -1,35 +1,36 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dbrock" <dbrock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] polari: unbreak
-Date: Wed, 12 Jul 2017 13:40:51 +0000
-Message-ID: <27320.c314772289@nixpkgs.nixlore.dev>
-In-Reply-To: <27320@nixpkgs.nixlore.dev>
-References: <27320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] solc: 0.4.12 -> 0.4.13
+Date: Wed, 12 Jul 2017 13:53:15 +0000
+Message-ID: <27329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27320#issuecomment-314772289
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27329
+X-GitHub-Login: dbrock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Travis build failed due to no space left on device from a rebuild of gapps.
+###### Motivation for this change
+
+Update to latest version and also make the package build on Darwin.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
 
-As for the connection problem, journal contains the following:
-
-```
-request_connection_cb: RequestConnection failed: The name org.freedesktop.Telepathy.ConnectionManager.idle was not provided by any .service files
-```
-
-It looks like both the problems are caused by a dbus services not recognized, even though they are installed.
-
-```
-$ ls /run/current-system/sw/share/dbus-1/services/ | grep 'Telepathy\|Polari'
-org.freedesktop.Telepathy.AccountManager.service
-org.freedesktop.Telepathy.Client.Polari.service
-org.freedesktop.Telepathy.Client.Vino.service
-org.freedesktop.Telepathy.ConnectionManager.idle.service
-org.freedesktop.Telepathy.MissionControl5.service
-org.gnome.Polari.service
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27329
+base-commit: 07e7527fdb14769b6ecb39a787fa2c053895f9f0
