@@ -1,34 +1,36 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Installer changes
-Date: Wed, 12 Jul 2017 21:09:44 +0000
-Message-ID: <27342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos-install: only search for nixpkgs when needed
+Date: Wed, 12 Jul 2017 21:09:45 +0000
+Message-ID: <27342.patch.8b1f1d93fa8e@nixpkgs.nixlore.dev>
+In-Reply-To: <27342@nixpkgs.nixlore.dev>
+References: <27342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342/commits/8b1f1d93fa8e3524e0e01378dbe813e6eb06712e
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This introduces some additional changes on top of the bug fix in #27341. I've put these in a separate PR as they not as obviously correct and probably warrant further discussion. Feedback is very welcome!
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/27342
-base-commit: 598d79ae7d3d53d4bb4e317cb8f8a035c7151b35
+ nixos/modules/installer/tools/nixos-install.sh | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+index 087fbcd4512f..7fae915871e4 100644
+--- a/nixos/modules/installer/tools/nixos-install.sh
++++ b/nixos/modules/installer/tools/nixos-install.sh
+@@ -106,8 +106,11 @@ extraBuildFlags+=(--option "build-users-group" "$buildUsersGroup")
+ binary_caches="$(@perl@/bin/perl -I @nix@/lib/perl5/site_perl/*/* -e 'use Nix::Config; Nix::Config::readConfig; print $Nix::Config::config{"binary-caches"};')"
+ extraBuildFlags+=(--option "binary-caches" "$binary_caches")
+ 
+-nixpkgs="$(readlink -f "$(nix-instantiate --find-file nixpkgs)")"
+-export NIX_PATH="nixpkgs=$nixpkgs:nixos-config=$mountPoint/$NIXOS_CONFIG"
++# We only need nixpkgs in the path if we don't already have a system closure to install
++if [[ -z "$closure" ]]; then
++    nixpkgs="$(readlink -f "$(nix-instantiate --find-file nixpkgs)")"
++    export NIX_PATH="nixpkgs=$nixpkgs:nixos-config=$mountPoint/$NIXOS_CONFIG"
++fi
+ unset NIXOS_CONFIG
+ 
+ # TODO: do I need to set NIX_SUBSTITUTERS here or is the --option binary-caches above enough?
