@@ -1,27 +1,25 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Wed, 12 Jul 2017 19:50:23 +0000
-Message-ID: <27311.rc127053862@nixpkgs.nixlore.dev>
-In-Reply-To: <27311.rc127052691@nixpkgs.nixlore.dev>
-References: <27311@nixpkgs.nixlore.dev> <27311.rc127052691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
+Date: Wed, 12 Jul 2017 19:50:33 +0000
+Message-ID: <27336.rc127053891@nixpkgs.nixlore.dev>
+In-Reply-To: <27336.rc127051277@nixpkgs.nixlore.dev>
+References: <27336@nixpkgs.nixlore.dev> <27336.rc127051277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127053862
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127053891
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    url = https://gitlab.savoirfairelinux.com/ring/ring-daemon.git;
-> +    rev = "006b8dc7be08fe9beb68709af71004e7bc1ceb5c";
-> +    sha256 = "0ih9g0rismrhx6nqcy3jqfbcs166grg0shnfmrnmykl9h0xy8z47";
-> +  };
-> +
-> +  patchdir = "${src}/contrib/src";
-> +
-> +  restbed = import ./restbed.nix {
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -422,50 +421,52 @@ fi
+>  
+>  
+>  substitute() {
+> -    local input="$1"
+> -    local output="$2"
+> +    local input=$1; shift
+> +    local output=$1; shift
 
-How so?
+Ah I can avoid binding `p` doing this. Swayed :).
