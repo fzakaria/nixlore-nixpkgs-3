@@ -1,56 +1,23 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Improve organization of PHP ecosystem
-Date: Tue, 11 Jul 2017 19:23:36 +0000
-Message-ID: <24432.c314545983@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2017 03:23:35 +0000
+Message-ID: <24432.c314633897@nixpkgs.nixlore.dev>
 In-Reply-To: <24432@nixpkgs.nixlore.dev>
 References: <24432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-314545983
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-314633897
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A couple of days ago, I implemented a very minimal prototype/proof of
-concept implementation of composer2nix (
-https://github.com/svanderburg/composer2nix). It can already be used for
-some small/limited use cases. However, it is far from complete/functional
-yet.
+@svanderburg Will your tool support deriving the extension dependencies specified inside the composer.json?
 
-I thought I was the first one to start this effort, but a thorough search
-revealed that somebody else did an attempt before me. Like my attempt, this
-implementation is in the very early stages:
-https://github.com/mogria/composer2nix . Furthermore, the project seems to
-be inactive for a while.
+I noticed that installing a PHP extension along with PHP inside a nix-shell, the php doesn't pick up the extension automatically. This is unlike the python infrastructure, where a python package will be picked up automatically by the python interpreter inside a nix-shell instance (but not within a nix-env instance). Is it not possible to use shared libraries as extensions for PHP?
 
-I just contacted the author of the older implementation to see what his
-plans are.
+Looking over all the implementations right now, I think it might be a good idea to differentiate "packages" from "extensions". Newbies might get confused when they see "packages", when they really are extensions. PHP/composer "packages" can't actually get bundled into the php interpreter, the developer must supply some form of autoloader.
 
-I only need it for a couple of side projects, but working on another
-generator looks like a nice technical challenge.
+Therefore I think for building a PHP environment, one should supply an overridden list of extensions which builds the relevant php environment.
 
-On Tue, Jul 11, 2017 at 2:15 PM, Roger Qiu <notifications@github.com> wrote:
-
-> Is there some sort of easy way to install new extensions for the current
-> method of integrating nix with php? It appears that there's some sort of
-> flag configuration on the interpreter default.nix. Perhaps overriding it
-> and adding paths to the new extensions can work?
->
-> Installing extensions and installing packages are slightly different. I
-> think installing extensions may need to work like how we need to build a
-> new python environment with packages by overriding the extraLibs
-> property, while php packages are generally loaded project specific similar
-> to npm. But unlike node, there's no global package loader part of the
-> language specification, instead the community settled around "autoloader"
-> variants, one of which is the composer autoloader, but there are other ones
-> available too.
->
-> —
-> You are receiving this because you are subscribed to this thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-314457707>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ABGY90pmbM-zkN6fO8xwQICUlTJCUraxks5sM4OCgaJpZM4Msefc>
-> .
->
+There are also php "apps" that are currently under the phpPackages namespace, such as phpcs and my PRed phpcbf. Do these make sense to be under phpPackages, since they are command line executables, and expose nothing to the php interpreter.
