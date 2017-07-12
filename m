@@ -1,12 +1,12 @@
 From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Wed, 12 Jul 2017 16:54:52 +0000
-Message-ID: <27311.rc127010720@nixpkgs.nixlore.dev>
-In-Reply-To: <27311.rc126808034@nixpkgs.nixlore.dev>
-References: <27311@nixpkgs.nixlore.dev> <27311.rc126808034@nixpkgs.nixlore.dev>
+Date: Wed, 12 Jul 2017 16:55:05 +0000
+Message-ID: <27311.rc127010771@nixpkgs.nixlore.dev>
+In-Reply-To: <27311.rc126808590@nixpkgs.nixlore.dev>
+References: <27311@nixpkgs.nixlore.dev> <27311.rc126808590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127010720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127010771
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,5 +16,6 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,133 @@
 > +{ stdenv
 > +, lib
+> +, callPackage
 
-done
+done.
