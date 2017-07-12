@@ -1,23 +1,31 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
-Date: Wed, 12 Jul 2017 21:46:16 +0000
-Message-ID: <27159.rc127080823@nixpkgs.nixlore.dev>
-In-Reply-To: <27159.rc127068145@nixpkgs.nixlore.dev>
-References: <27159@nixpkgs.nixlore.dev> <27159.rc127068145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Installer changes
+Date: Wed, 12 Jul 2017 21:47:08 +0000
+Message-ID: <27342.rc127080987@nixpkgs.nixlore.dev>
+In-Reply-To: <27342.patch.77ce02201e1b@nixpkgs.nixlore.dev>
+References: <27342@nixpkgs.nixlore.dev> <27342.patch.77ce02201e1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159#discussion_r127080823
-X-GitHub-Login: roblabla
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#discussion_r127080987
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -105,22 +119,22 @@ let
->      GITLAB_UPLOADS_PATH = "${cfg.statePath}/uploads";
->      GITLAB_LOG_PATH = "${cfg.statePath}/log";
->      GITLAB_SHELL_PATH = "${cfg.packages.gitlab-shell}";
-> -    GITLAB_SHELL_CONFIG_PATH = "${cfg.statePath}/shell/config.yml";
-> +    GITLAB_SHELL_CONFIG_PATH = "${cfg.statePath}/home/config.yml";
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -123,6 +126,10 @@ function closure() {
+>  }
+>  
+>  system_closure="$tmpdir/system.closure"
+> +# Create a FIFO — this prevents this from breaking when $tmpdir is on a small
+> +# tmpfs (e.g. in image-building VMs) by essentially piping straight into
+> +# nix-store --import as called in nixos-prepare-root
 
-Gitlab shell now has a component written in go, and is at the $HOME by default. It's easier to just move everything in the HOME.
+`this prevents this` sounds strange. 
+
+From the perspective of a future reader the following might be easier to read:
+
+```
+# Pipes `nix-store --export` into `nix-store --import` using a FIFO to save disk io/temporary disk space.
+# `nix-store --import` will be called from nixos-prepare-root.
+```
