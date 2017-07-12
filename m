@@ -1,37 +1,58 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.kombu: fix tests for python3.6
-Date: Wed, 12 Jul 2017 10:41:07 +0000
-Message-ID: <27324.patch.975a60acf7d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.olefile: init at 0.44
+Date: Wed, 12 Jul 2017 10:41:08 +0000
+Message-ID: <27324.patch.597651552485@nixpkgs.nixlore.dev>
 In-Reply-To: <27324@nixpkgs.nixlore.dev>
 References: <27324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27324/commits/975a60acf7d4fb008592abfb99473ed5f7f36da8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27324/commits/597651552485bc889e397fa1ddb1dd8e2f260c82
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/python-packages.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../python-modules/olefile/default.nix        | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/olefile/default.nix
 
+diff --git a/pkgs/development/python-modules/olefile/default.nix b/pkgs/development/python-modules/olefile/default.nix
+new file mode 100644
+index 000000000000..5cf51b841329
+--- /dev/null
++++ b/pkgs/development/python-modules/olefile/default.nix
+@@ -0,0 +1,19 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
++buildPythonPackage rec {
++  pname = "olefile";
++  version = "0.44";
++  name = "${pname}-${version}";
++
++  src = fetchPypi {
++    inherit pname version;
++    extension = "zip";
++    sha256 = "1bbk1xplmrhymqpk6rkb15sg7v9qfih7zh23p6g2fxxas06cmwk1";
++  };
++
++  meta = with stdenv.lib; {
++    description = "Python package to parse, read and write Microsoft OLE2 files";
++    homepage = https://www.decalage.info/python/olefileio;
++    # BSD like + reference to Pillow
++    license = "http://olefile.readthedocs.io/en/latest/License.html";
++  };
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cfb5a901f5a9..5e125cb15557 100644
+index 5e125cb15557..7ef2fca4ead8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12852,6 +12852,14 @@ in {
-       sha256 = "18hiricdnbnlz6hx3hbaa4dni6npv8rbid4dhf7k02k16qm6zz6h";
+@@ -16892,6 +16892,8 @@ in {
      };
+   };
  
-+    # Backport fix for python-3.6 from master (see issue https://github.com/celery/kombu/issues/675)
-+    # TODO remove at next update
-+    patches = [ (pkgs.fetchpatch {
-+      url = "https://github.com/celery/kombu/commit/dc3fceff59d79ceac3f8f11a5d697beabb4b7a7f.patch";
-+      sha256 = "0s6gsihzjvmpffc7xrrcijw00r56yb74jg0sbjgng2v1324z1da9";
-+      name = "don-t-modify-dict-size-while-iterating-over-it";
-+    }) ];
++  olefile = callPackage ../development/python-modules/olefile { };
 +
-     buildInputs = with self; [ pytest case pytz ];
- 
-     propagatedBuildInputs = with self; [ amqp ];
+   oslo-log = buildPythonPackage rec {
+     name = "oslo.log-${version}";
+     version = "1.12.1";
