@@ -1,58 +1,39 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] polari: unbreak
-Date: Wed, 12 Jul 2017 04:33:01 +0000
-Message-ID: <27320.patch.ec6f8320f407@nixpkgs.nixlore.dev>
-In-Reply-To: <27320@nixpkgs.nixlore.dev>
-References: <27320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] Add cmakeFlags for auto-type and yubikey
+Date: Wed, 12 Jul 2017 04:39:14 +0000
+Message-ID: <27321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27320/commits/ec6f8320f4070d82b89c44bc7f9b52484853ee98
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27321
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build was failing due to missing telepathy_logger dependency,
-I added it. Additionally, the connection to server was failing due to
-telepathy executables not having an access to dconf, which was fixed
-in #26113. Lastly, when I tried running Polari directly, it terminated
-with SIGTRAP and the following error:
+This is my first pull request, and I'm not a C/C++ developer at all, so I may need some guidance.
 
-    (org.gnome.Polari:22998): GLib-GIO-ERROR **: Settings schema 'org.gnome.desktop.interface' is not installed
+###### Motivation for this change
 
-adding `gnome3.gsettings_desktop_schemas` as a buildInput fixed that.
+1. Auto-type feature was no longer present.  A look in the KeepassXC wiki shows that it's now a separate cmake flag.
+2. Enable YubiKey support introduced in KeepassXC 2.2.0.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/desktops/gnome-3/3.22/apps/polari/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/3.22/apps/polari/default.nix b/pkgs/desktops/gnome-3/3.22/apps/polari/default.nix
-index a827831c801c..f14a1ef3c47d 100644
---- a/pkgs/desktops/gnome-3/3.22/apps/polari/default.nix
-+++ b/pkgs/desktops/gnome-3/3.22/apps/polari/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, intltool, fetchurl, gdk_pixbuf, adwaita-icon-theme
- , telepathy_glib, gjs, itstool, telepathy_idle, libxml2
- , pkgconfig, gtk3, glib, librsvg, libsecret, libsoup
--, gnome3, wrapGAppsHook }:
-+, gnome3, wrapGAppsHook, telepathy_logger }:
- 
- stdenv.mkDerivation rec {
-   inherit (import ./src.nix fetchurl) name src;
- 
--  propagatedUserEnvPkgs = [ telepathy_idle ];
-+  propagatedUserEnvPkgs = [ telepathy_idle telepathy_logger ];
- 
--  buildInputs = [ pkgconfig gtk3 glib intltool itstool adwaita-icon-theme wrapGAppsHook
--                  telepathy_glib gjs gdk_pixbuf librsvg libxml2 libsecret libsoup ];
-+  buildInputs = [ pkgconfig gtk3 glib intltool itstool adwaita-icon-theme wrapGAppsHook gnome3.gsettings_desktop_schemas
-+                  telepathy_glib telepathy_logger gjs gdk_pixbuf librsvg libxml2 libsecret libsoup ];
- 
-   enableParallelBuilding = true;
- 
-@@ -19,6 +19,5 @@ stdenv.mkDerivation rec {
-     maintainers = gnome3.maintainers;
-     license = licenses.gpl2;
-     platforms = platforms.linux;
--    broken = true;
-   };
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27321
+base-commit: 9ee892cac74acf3ded98cf56f195778949c1f714
