@@ -1,27 +1,27 @@
 From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Thu, 13 Jul 2017 16:23:08 +0000
-Message-ID: <27311.rc127264304@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2017 16:23:28 +0000
+Message-ID: <27311.rc127264375@nixpkgs.nixlore.dev>
 In-Reply-To: <27311.patch.484df87ab13f@nixpkgs.nixlore.dev>
 References: <27311@nixpkgs.nixlore.dev> <27311.patch.484df87ab13f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127264304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127264375
 X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/restbed.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/restbed.nix
-> @@ -0,0 +1,41 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
+> @@ -0,0 +1,149 @@
 > [...]
-> +, asio
-> +, openssl
-> +, patches
-> +}:
+> +    substitute ./tools/dringctrl/dringctrl.py $out/dringctrl/dringctrl.py \
+> +      --replace '#!/usr/bin/env python3' "#!${myPython}/bin/python3"
+> +    chmod +x $out/dringctrl/dringctrl.py
+> +    ln -s $out/dringctrl/dringctrl.py $out/bin/dringctrl.py
+> +  '';
 > +
-> +stdenv.mkDerivation rec {
-> +  name = "restbed-${version}";
-> +  version = "34187502642144ab9f749ab40f5cdbd8cb17a54a";
+> +  meta = with stdenv.lib; {
+> +    description = "a Voice-over-IP software phone";
 
-I guess this is strictly an internal component, but in general using revisions for version strings is not recommended. It is important that `new > old` so that name based package management will be able to pick up on updated versions. You can use the date of the revision in `year-month-day` format instead.
+Please capitalize `description`
