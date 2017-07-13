@@ -1,27 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] osquery: init at 2.5.2
-Date: Thu, 13 Jul 2017 07:38:39 +0000
-Message-ID: <27347.rc127147261@nixpkgs.nixlore.dev>
-In-Reply-To: <27347.rc127143721@nixpkgs.nixlore.dev>
-References: <27347@nixpkgs.nixlore.dev> <27347.rc127143721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pycodestyle: 2.0.0 -> 2.3.1
+Date: Thu, 13 Jul 2017 07:46:25 +0000
+Message-ID: <27346.merged.1499931985@nixpkgs.nixlore.dev>
+In-Reply-To: <27346@nixpkgs.nixlore.dev>
+References: <27346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27347#discussion_r127147261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27346
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/osquery/misc.patch b/pkgs/tools/system/osquery/misc.patch
-> @@ -0,0 +1,187 @@
-> [...]
-> +--- a/CMakeLists.txt
-> ++++ b/CMakeLists.txt
-> +@@ -125,14 +125,13 @@ else()
-> +     set(CXX_COMPILE_FLAGS "${CXX_COMPILE_FLAGS} -std=c++14 -stdlib=libc++")
-> +   else()
-> +     set(LINUX TRUE)
-> +-    set(CXX_COMPILE_FLAGS "${CXX_COMPILE_FLAGS} -std=c++14 -stdlib=libstdc++")
-> ++    set(CXX_COMPILE_FLAGS "${CXX_COMPILE_FLAGS} -std=c++14")
-
-Do think we could run into subtle runtime bugs due not using clang++ on nixos?
+Merged into master as 8559e5269c1d12bdc38a5156af09925f7e15185e.
