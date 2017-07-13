@@ -1,15 +1,25 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pycodestyle: 2.0.0 -> 2.3.1
-Date: Thu, 13 Jul 2017 16:54:11 +0000
-Message-ID: <27346.c315137852@nixpkgs.nixlore.dev>
-In-Reply-To: <27346@nixpkgs.nixlore.dev>
-References: <27346@nixpkgs.nixlore.dev>
+Subject: newlines broken in docker interactive output
+Date: Thu, 13 Jul 2017 17:05:30 +0000
+Message-ID: <27360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27346#issuecomment-315137852
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27360
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 Thank you 😄
+## Issue description
+See https://github.com/moby/moby/issues/33101
+
+After the docker 17.06ce update, console output from interactive containers doesn't correctly reset the cursor to the start of lines after a linefeed.
+
+It looks like there is a fix for this in https://github.com/moby/moby/pull/33128 if someone can figure out how to apply it.
+
+## Technical details
+
+* System: 17.09.git.47868cb (Hummingbird)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27360
