@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] osquery: init at 2.5.2
-Date: Thu, 13 Jul 2017 07:03:41 +0000
-Message-ID: <27347.rc127141580@nixpkgs.nixlore.dev>
-In-Reply-To: <27347.patch.53426f6cb93f@nixpkgs.nixlore.dev>
-References: <27347@nixpkgs.nixlore.dev> <27347.patch.53426f6cb93f@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2017 07:09:44 +0000
+Message-ID: <27347.rc127142499@nixpkgs.nixlore.dev>
+In-Reply-To: <27347.rc127141580@nixpkgs.nixlore.dev>
+References: <27347@nixpkgs.nixlore.dev> <27347.rc127141580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27347#discussion_r127141580
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27347#discussion_r127142499
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,9 @@ Content-Transfer-Encoding: 8bit
 > +      preStart = ''
 > +        mkdir -p ${escapeShellArg cfg.loggerPath}
 
-`escapeShellArg` will not add quotes around the argument. You have to add them manually.
+That's not what it looks like:
+
+    nix-repl> lib.escapeShellArg "this is a test"
+    "'this is a test'"
+
+Note, specifically, the inner single quotes (`'`).
