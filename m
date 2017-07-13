@@ -1,22 +1,36 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
-Date: Thu, 13 Jul 2017 14:44:17 +0000
-Message-ID: <27159.rc127237232@nixpkgs.nixlore.dev>
-In-Reply-To: <27159.rc127073635@nixpkgs.nixlore.dev>
-References: <27159@nixpkgs.nixlore.dev> <27159.rc127073635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] r-pbdZMQ: fix Darwin install
+Date: Thu, 13 Jul 2017 15:15:44 +0000
+Message-ID: <27358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159#discussion_r127237232
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27358
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -475,6 +526,7 @@ in {
->          gitAndTools.git
->          openssh
->          nodejs
-> +        procps
+###### Motivation for this change
 
-That is addressed in the `postPatch` phase in the Gitlab package, maybe there is where an update is needed?
+In pbdZMQ installation on Darwin, src/install.libs.R invokes `which install_name_tool` and `which otool`, and this causes failure.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] ~~Tested execution of all binary files (usually in `./result/bin/`)~~
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27358
+base-commit: 40cf34aaaeac3c94569b70d697b6b2715f946ca2
