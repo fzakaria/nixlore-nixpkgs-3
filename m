@@ -1,16 +1,36 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "selaux" <selaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio-preview: init at 3.0.0.5 canary 6
-Date: Thu, 13 Jul 2017 09:58:14 +0000
-Message-ID: <27354.c315032199@nixpkgs.nixlore.dev>
-In-Reply-To: <27354@nixpkgs.nixlore.dev>
-References: <27354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: 8.1.0 -> 8.1.4
+Date: Thu, 13 Jul 2017 10:19:13 +0000
+Message-ID: <27355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27354#issuecomment-315032199
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27355
+X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not  sure what licence the preview version uses.
-I assume that it is the same as `stable`. (asl20)
+###### Motivation for this change
+
+A high impact DoS vulnerability was fixed in Node 8.1.4
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27355
+base-commit: 9d28cd9ca4169c5850e4b193e4a5eb9b7b451e93
