@@ -1,27 +1,38 @@
-From: "afrepues" <afrepues@users.noreply.github.com>
+From: "dtzWill" <dtzWill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
-Date: Thu, 13 Jul 2017 16:43:49 +0000
-Message-ID: <27159.rc127269297@nixpkgs.nixlore.dev>
-In-Reply-To: <27159.rc127068145@nixpkgs.nixlore.dev>
-References: <27159@nixpkgs.nixlore.dev> <27159.rc127068145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensmtpd: Fix attempt to set unsupported permissions during install
+Date: Thu, 13 Jul 2017 16:53:34 +0000
+Message-ID: <27359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159#discussion_r127269297
-X-GitHub-Login: afrepues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27359
+X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-> @@ -105,22 +119,22 @@ let
->      GITLAB_UPLOADS_PATH = "${cfg.statePath}/uploads";
->      GITLAB_LOG_PATH = "${cfg.statePath}/log";
->      GITLAB_SHELL_PATH = "${cfg.packages.gitlab-shell}";
-> -    GITLAB_SHELL_CONFIG_PATH = "${cfg.statePath}/shell/config.yml";
-> +    GITLAB_SHELL_CONFIG_PATH = "${cfg.statePath}/home/config.yml";
+###### Motivation for this change
 
-I don't see that, in `bin/compile` they move all the binaries to that same directory from `$BUILD_DIR/bin`. It gets its configuration from the [current directory](https://gitlab.com/gitlab-org/gitlab-shell/blob/v5.1.1/go/internal/config/config.go#L30) though, so it seems it assumes it will run from the root of `gitlab-shell` directory.
+#26600
 
-A much better approach would be to either to patch that code or change their running directories.
+###### Things done
 
-If they are going to be moved, it would be best to keep `shell` in their name to make it clear what component of the Gitlab architecture they are part of.
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+I don't know enough about this software to test the resulting binaries, but the change is straightforward and we already patch the software to cope with smtpctl not having special permissions, so I think this is pretty safe.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27359
+base-commit: f90d7b23a77df2b80c7eed9f6d0c7911c7fc7c5c
