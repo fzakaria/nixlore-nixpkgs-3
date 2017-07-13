@@ -1,73 +1,73 @@
-From: "adisbladis" <adis@blad.is>
+From: "robx" <robx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vulnix: use zope.interface from pythonPackages
-Date: Thu, 13 Jul 2017 09:06:22 +0000
-Message-ID: <27352.patch.4f174769f2b9@nixpkgs.nixlore.dev>
-In-Reply-To: <27352@nixpkgs.nixlore.dev>
-References: <27352@nixpkgs.nixlore.dev>
+Subject: Go SSL segfault on nix darwin
+Date: Thu, 13 Jul 2017 09:20:41 +0000
+Message-ID: <27353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27352/commits/4f174769f2b9a0d7e048eb2d17835d7db4559d4b
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27353
+X-GitHub-Login: robx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/vulnix/requirements.nix | 25 +++------------------
- 1 file changed, 3 insertions(+), 22 deletions(-)
+## Issue description
 
-diff --git a/pkgs/tools/security/vulnix/requirements.nix b/pkgs/tools/security/vulnix/requirements.nix
-index 280fc2279b47..11faca44ef93 100644
---- a/pkgs/tools/security/vulnix/requirements.nix
-+++ b/pkgs/tools/security/vulnix/requirements.nix
-@@ -10,8 +10,7 @@ rec {
-     propagatedBuildInputs = [
-       persistent
-       transaction
--      zope_interface
--    ] ++ (with pythonPackages; [ coverage ]);
-+    ] ++ (with pythonPackages; [ zope_interface coverage ]);
- 
-     meta = with stdenv.lib; {
-       homepage = "";
-@@ -62,9 +61,7 @@ rec {
-       url = "https://pypi.python.org/packages/3d/71/3302512282b606ec4d054e09be24c065915518903b29380b6573bff79c24/persistent-4.2.2.tar.gz";
-       sha256 = "52ececc6dbba5ef572d3435189318b4dff07675bafa9620e32f785e147c6563c";
-     };
--    propagatedBuildInputs = [
--      zope_interface
--    ] ++ (with pythonPackages; [ six wheel ]);
-+    propagatedBuildInputs = with pythonPackages; [ zope_interface six wheel ];
-     meta = with stdenv.lib; {
-       homepage = "";
-       license = licenses.zpt21;
-@@ -78,9 +75,7 @@ rec {
-       url = "https://pypi.python.org/packages/8c/af/3ffafe85bcc93ecb09459f3f2bd8fbe142e9ab34048f9e2774543b470cbd/transaction-2.0.3.tar.gz";
-       sha256 = "67bfb81309ba9717edbb2ca2e5717c325b78beec0bf19f44e5b4b9410f82df7f";
-     };
--    propagatedBuildInputs = [
--      zope_interface
--    ] ++ (with pythonPackages; [ six wheel ]);
-+    propagatedBuildInputs = with pythonPackages; [ zope_interface six wheel ];
-     meta = with stdenv.lib; {
-       homepage = "";
-       license = licenses.zpt21;
-@@ -115,18 +110,4 @@ rec {
-       description = "Fork of Python 3 pickle module.";
-     };
-   };
--
--  zope_interface = pythonPackages.buildPythonPackage {
--    name = "zope.interface-4.3.3";
--    src = fetchurl {
--      url = "https://pypi.python.org/packages/44/af/cea1e18bc0d3be0e0824762d3236f0e61088eeed75287e7b854d65ec9916/zope.interface-4.3.3.tar.gz";
--      sha256 = "8780ef68ca8c3fe1abb30c058a59015129d6e04a6b02c2e56b9c7de6078dfa88";
--    };
--    propagatedBuildInputs = [ ];
--    meta = with stdenv.lib; {
--      homepage = "";
--      license = licenses.zpt21;
--      description = "Interfaces for Python";
--    };
--  };
- }
+This is from the comments #18223 (which might be closed because go1.6 does build on darwin).
+
+Go programs that use SSL segfault when neither SSL_CERT_FILE nor NIX_SSL_CERT_FILE environment variables are set.
+
+I'm not sure about the impact of this and the whole story around `{NIX_,}SSL_CERT_FILE`, but it seems that the program shouldn't segfault, but error out at worst.
+
+### Steps to reproduce
+
+Put the expression below (due to @zimbatm) in `default.nix`, run `nix-build`.
+```
+{ pkgs ? import <nixpkgs> {} }:
+let
+  inherit (pkgs) stdenv buildGoPackage;
+in
+  buildGoPackage {
+    name = "foo";
+    goPackagePath = "github.com/foo/bar";
+    src = stdenv.mkDerivation {
+      name = "foo-src";
+      phases = [ "installPhase" ];
+      installPhase = ''
+        mkdir $out
+        cat <<MAIN > $out/main.go
+package main
+
+import (
+        "fmt"
+        "net/http"
+)
+
+func main() {
+        resp, err := http.Get("https://google.com/")
+        fmt.Println("all good", resp, err)
+}
+MAIN
+      '';
+    };
+  }
+```
+(or see https://gist.githubusercontent.com/zimbatm/8a67bd43242eaaed75924bd25e6fb5c6/raw/1537770e6db2d908fd524c4ff66caf2224e73139/default.nix)
+
+Then run:
+```
+$ unset NIX_SSL_CERTFILE
+$ unset SSL_CERTFILE
+$ ./result-bin/bin/bar
+fatal error: unexpected signal during runtime execution
+[signal SIGSEGV: segmentation violation code=0x1 addr=0x0 pc=0x144c05b]
+...
+```
+## Technical details
+
+* System: darwin 16.6.0
+* Nix version: 1.11.11
+* Nixpkgs version: 17.09pre110532.50831d543d
+* Sandboxing enabled: no
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27353
