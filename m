@@ -1,31 +1,36 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] lhapdf: update hash
-Date: Thu, 13 Jul 2017 23:32:51 +0000
-Message-ID: <27366.patch.ae8eff8b7b3a@nixpkgs.nixlore.dev>
-In-Reply-To: <27366@nixpkgs.nixlore.dev>
-References: <27366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grub module: assume /nix/store is a bind mount even if it is not read only
+Date: Thu, 13 Jul 2017 23:44:57 +0000
+Message-ID: <27367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27366/commits/ae8eff8b7b3a792236aaf3ac828e26edc0fe96ec
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27367
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/physics/lhapdf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Fixes #14999
 
-diff --git a/pkgs/development/libraries/physics/lhapdf/default.nix b/pkgs/development/libraries/physics/lhapdf/default.nix
-index ed8c4daa38b0..1a203172d2c8 100644
---- a/pkgs/development/libraries/physics/lhapdf/default.nix
-+++ b/pkgs/development/libraries/physics/lhapdf/default.nix
-@@ -6,7 +6,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "http://www.hepforge.org/archive/lhapdf/LHAPDF-${version}.tar.gz";
--    sha256 = "005jfapdj3mmk62p9qgvw7nyg93pqy249p1xy2ws1qx42xj76lih";
-+    sha256 = "0gfjps7v93n0rrdndkhp22d93y892bf76pnzdhqbish0cigkkxph";
-   };
- 
-   buildInputs = [ python2 ];
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested with nixos tests
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27367
+base-commit: 0eb4f6fd2547442d8c51f73d4fe11225951ee663
