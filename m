@@ -1,15 +1,15 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bump slurm, add pyslurm
-Date: Thu, 13 Jul 2017 05:29:19 +0000
-Message-ID: <27350.c314974939@nixpkgs.nixlore.dev>
-In-Reply-To: <27350@nixpkgs.nixlore.dev>
-References: <27350@nixpkgs.nixlore.dev>
+Subject: Re: lein repl fails
+Date: Thu, 13 Jul 2017 06:08:19 +0000
+Message-ID: <27349.c314980781@nixpkgs.nixlore.dev>
+In-Reply-To: <27349@nixpkgs.nixlore.dev>
+References: <27349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27350#issuecomment-314974939
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27349#issuecomment-314980781
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@veprbl, thanks for your PR! By analyzing the history of the files in this pull request, we identified @jagajaga, @rickynils, @mitchty and @FRidh to be potential reviewers.
+Yikes, it looks like this may not be a packaging/nixos issue. I thought that had to be it since Googling for the error only pulled up one very obscure result, but it looks like we may not have anything to do with it. I've opened an issue on the Leiningen GitHub instead.
