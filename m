@@ -1,27 +1,36 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "GRBurst" <GRBurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Thu, 13 Jul 2017 00:24:40 +0000
-Message-ID: <27311.rc127104142@nixpkgs.nixlore.dev>
-In-Reply-To: <27311.rc127052691@nixpkgs.nixlore.dev>
-References: <27311@nixpkgs.nixlore.dev> <27311.rc127052691@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Xcwd: init at 2016-09-30, add me as maintainer
+Date: Thu, 13 Jul 2017 00:31:14 +0000
+Message-ID: <27345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127104142
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27345
+X-GitHub-Login: GRBurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    url = https://gitlab.savoirfairelinux.com/ring/ring-daemon.git;
-> +    rev = "006b8dc7be08fe9beb68709af71004e7bc1ceb5c";
-> +    sha256 = "0ih9g0rismrhx6nqcy3jqfbcs166grg0shnfmrnmykl9h0xy8z47";
-> +  };
-> +
-> +  patchdir = "${src}/contrib/src";
-> +
-> +  restbed = import ./restbed.nix {
+###### Motivation for this change
 
-It's also an old version of restbed
+xcwd is a nice tool that helps me friends in various scripts and tools.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27345
+base-commit: eb28340bacf12fa795802c7a8a9c923271c70d12
