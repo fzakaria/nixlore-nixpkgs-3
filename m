@@ -1,27 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Thu, 13 Jul 2017 23:32:17 +0000
-Message-ID: <27319.rc127356562@nixpkgs.nixlore.dev>
-In-Reply-To: <27319.patch.05f9db601abd@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev> <27319.patch.05f9db601abd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] bump rivet, yoda, lhapdf
+Date: Thu, 13 Jul 2017 23:32:43 +0000
+Message-ID: <27366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#discussion_r127356562
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27366
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -71,8 +71,19 @@ rec {
-> [...]
-> +  # argument: a function that takes the final result and the `extend`
-> +  # function as arguments, and returns a transformed result
-> +  # (preferably one that contains the `extend` function). This is
-> +  # mainly useful for getting to choose what to name the `extend`
-> +  # function in the resulting attribute set. But it's also useful for
-> +  # having an internal structure that extensions can see, but the user
-> +  # facing code cannot.
-> +  makeExtensibleWithInterface = interface: fext: interface
+###### Motivation for this change
 
-@cstrahan I need to write something longer up another time, but I want to close my PR in lieu of this generalization.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27366
+base-commit: 1d78df27294017d464e60bf9b0595e7e42cfca55
