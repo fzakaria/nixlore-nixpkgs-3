@@ -1,28 +1,26 @@
-From: "dezgeg" <dezgeg@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
-Date: Thu, 13 Jul 2017 20:01:18 +0000
-Message-ID: <27336.rc127316584@nixpkgs.nixlore.dev>
-In-Reply-To: <27336.patch.30a14204149c@nixpkgs.nixlore.dev>
-References: <27336@nixpkgs.nixlore.dev> <27336.patch.30a14204149c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nova-filters: bug fix and add maintainer
+Date: Thu, 13 Jul 2017 20:13:40 +0000
+Message-ID: <27343.rc127319303@nixpkgs.nixlore.dev>
+In-Reply-To: <27343.rc127084562@nixpkgs.nixlore.dev>
+References: <27343@nixpkgs.nixlore.dev> <27343.rc127084562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127316584
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27343#discussion_r127319303
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -422,50 +421,55 @@ fi
-> [...]
-> -
-> -    # a slightly hacky way to keep newline at the end
-> -    content="$(cat "$input"; printf "%s" X)"
-> -    content="${content%X}"
-> +    local content
-> +    # read returns non-0 on EOF, so we want read to fail
-> +    if IFS='' read -r -N 0 content < "$input"; then
-> +        echo "${FUNCNAME[0]}(): ERROR: File \"$input\" has null bytes, won't process" >&2
+> diff --git a/pkgs/applications/audio/nova-filters/default.nix b/pkgs/applications/audio/nova-filters/default.nix
+> @@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+>      sed -i -e '4d' SConstruct
+>      sed -i "s@mfpmath=sse@mfpmath=sse -I ${boost.dev}/include@g" SConstruct
+>      sed -i "s@ladspa.h@${ladspaH}/include/ladspa.h@g" filters.cpp
+> +    sed -i "s@LADSPA_HINT_SAMPLE_RATE, 0, 0.5@LADSPA_HINT_SAMPLE_RATE, 0.0001, 0.5@g" filters.cpp
 
-`substitute` is documented to work on binaries in the manual:
-> It supports performing substitutions on binary files (such as executables), though there you’ll probably want to make sure that the replacement string is as long as the replaced string.
+Sorry for omitting that.
+In the original code the user set frequencies have a range of 0 to samplerate/2.
+At the same time the scaling is set to log, cause it's a frequency.
+Since log 0 doesn't make sense here, I set the lower frequency to  0.0001*samplerate.
+Not sure how elaborate I should be in my comment.
