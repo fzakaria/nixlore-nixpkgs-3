@@ -1,27 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "seagreen" <seagreen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bochs: 2.6.8 -> 2.6.9
-Date: Thu, 13 Jul 2017 03:41:02 +0000
-Message-ID: <27278.rc127121929@nixpkgs.nixlore.dev>
-In-Reply-To: <27278.rc126400771@nixpkgs.nixlore.dev>
-References: <27278@nixpkgs.nixlore.dev> <27278.rc126400771@nixpkgs.nixlore.dev>
+Subject: lein repl fails
+Date: Thu, 13 Jul 2017 03:57:31 +0000
+Message-ID: <27349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27278#discussion_r127121929
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27349
+X-GitHub-Login: seagreen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/bochs/default.nix b/pkgs/applications/virtualization/bochs/default.nix
-> @@ -1,10 +1,49 @@
-> [...]
->  , pkgconfig, libtool
->  , gtk2, mesa, readline, libX11, libXpm
->  , docbook_xml_dtd_45, docbook_xsl
->  , sdlSupport ? true, SDL2 ? null
-> -, termSupport ? true , ncurses ? null
-> +, termSupport ? true, ncurses ? null
->  , wxSupport ? true, wxGTK ? null
-> +# A plethora of configurable options
+## Issue description
 
-So I will write a giant configureFlags!
+`lein repl` (using Clojure's Leiningen package manager to start a REPL) fails with a "cannot allocate memory" error, even though plenty of memory is free.
+
+### Steps to reproduce
+
+```zsh
+[~/code/mine/clojure]traveller@nivian $ nix-shell -p leiningen
+
+[nix-shell:~/code/mine/clojure]$ lein repl
+#
+# There is insufficient memory for the Java Runtime Environment to continue.
+# Native memory allocation (malloc) failed to allocate 32744 bytes for ChunkPool::allocate
+# An error report file with more information is saved as:
+# /home/traveller/code/mine/clojure/hs_err_pid28042.log
+#
+# Can't open file to dump replay data. Error: Cannot allocate memory
+```
+
+This creates a file with more error info, which [I've posted here](https://gist.github.com/seagreen/47c41c080ea4037ea0faae10dcccfc3b).
+
+## Technical details
+
+* System: NixOS 17.09.git.0afb6d7 (Hummingbird)
+* Sandboxing enabled: false
+* `lein --version`: Leiningen 2.7.1 on Java 1.8.0_131 OpenJDK 64-Bit Server VM
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27349
