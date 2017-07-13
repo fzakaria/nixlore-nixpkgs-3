@@ -1,106 +1,62 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] apt: init at 1.4.6
-Date: Thu, 13 Jul 2017 01:04:58 +0000
-Message-ID: <27347.patch.7f8e3f87b3d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] linenoise-ng: init at 1.0.1
+Date: Thu, 13 Jul 2017 01:04:59 +0000
+Message-ID: <27347.patch.dc21851707e8@nixpkgs.nixlore.dev>
 In-Reply-To: <27347@nixpkgs.nixlore.dev>
 References: <27347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27347/commits/7f8e3f87b3d7bfd7a1ad32d155b411c809bfa7d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27347/commits/dc21851707e8a515539f666816dcb85393622b2b
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/apt/default.nix | 65 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  4 ++
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/tools/package-management/apt/default.nix
+ .../libraries/linenoise-ng/default.nix        | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/linenoise-ng/default.nix
 
-diff --git a/pkgs/tools/package-management/apt/default.nix b/pkgs/tools/package-management/apt/default.nix
+diff --git a/pkgs/development/libraries/linenoise-ng/default.nix b/pkgs/development/libraries/linenoise-ng/default.nix
 new file mode 100644
-index 000000000000..de1c24050761
+index 000000000000..b3333d58242e
 --- /dev/null
-+++ b/pkgs/tools/package-management/apt/default.nix
-@@ -0,0 +1,65 @@
-+{ stdenv, lib, fetchzip, pkgconfig, cmake, perl, curl, gtest, lzma, bzip2 , lz4
-+, db, dpkg, libxslt, docbook_xsl, docbook_xml_dtd_45
-+
-+# used when WITH_DOC=ON
-+, w3m
-+, Po4a
-+, doxygen
-+
-+# used when WITH_NLS=ON
-+, gettext
-+
-+# opts
-+, withDocs ? true
-+, withNLS ? true
-+}:
++++ b/pkgs/development/libraries/linenoise-ng/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, fetchFromGitHub, cmake }:
 +
 +stdenv.mkDerivation rec {
-+  name = "apt-${version}";
++  name = "linenoise-ng-${version}";
++  version = "1.0.1";
 +
-+  version = "1.4.6";
-+
-+  src = fetchzip {
-+    url = "https://launchpad.net/ubuntu/+archive/primary/+files/apt_${version}.tar.xz";
-+    sha256 = "0ahwhmscrmnpvl1r732wg93dzkhv8c1sph2yrqgsrhr73c1616ix";
++  src = fetchFromGitHub {
++    owner = "arangodb";
++    repo = "linenoise-ng";
++    rev = "v${version}";
++    sha256 = "176iz0kj0p8d8i3jqps4z8xkxwl3f1986q88i9xg5fvqgpzsxp20";
 +  };
 +
-+  buildInputs = [
-+    pkgconfig cmake perl curl gtest lzma bzip2 lz4 db dpkg libxslt.bin
-+  ] ++ lib.optionals withDocs [
-+    doxygen Po4a w3m
-+  ] ++ lib.optionals withNLS [
-+    gettext
-+  ];
++  nativeBuildInputs = [ cmake ];
 +
-+  preConfigure = ''
-+    export PERL5LIB="$PERL5LIB''${PERL5LIB:+:}${Po4a}/lib/perl5";
-+
-+    cmakeFlagsArray+=(
-+      -DBERKELEY_DB_INCLUDE_DIRS="${db}"/include
-+      -DDOCBOOK_XSL="${docbook_xsl}"/share/xml/docbook-xsl
-+      -DROOT_GROUP=root
-+      -DWITH_DOC=${if withDocs then "ON" else "OFF"}
-+      -DUSE_NLS=${if withNLS then "ON" else "OFF"}
-+    )
-+
-+    for f in doc/*; do
-+      if [[ -f "$f" ]]; then
-+        substituteInPlace "$f" \
-+          --replace \
-+            "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" \
-+            "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
-+      fi
-+    done
-+  '';
-+
-+  enableParallelBuilding = true;
-+
-+  meta = with lib; {
-+    description = "";
-+    homepage = "https://launchpad.net/ubuntu/+source/apt";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ cstrahan ];
++  meta = {
++    homepage = "https://github.com/arangodb/linenoise-ng";
++    description = "A small, portable GNU readline replacement for Linux, Windows and MacOS which is capable of handling UTF-8 characters";
++    maintainers = with stdenv.lib.maintainers; [ cstrahan ];
++    platforms = stdenv.lib.platforms.all;
++    license = stdenv.lib.licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ff58787a2865..e10d81430345 100644
+index e10d81430345..bb95941adf26 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -523,6 +523,10 @@ with pkgs;
+@@ -9227,6 +9227,8 @@ with pkgs;
  
-   apg = callPackage ../tools/security/apg { };
+   linenoise = callPackage ../development/libraries/linenoise { };
  
-+  apt = callPackage ../tools/package-management/apt {
-+    inherit (perlPackages) Po4a;
-+  };
++  linenoise-ng = callPackage ../development/libraries/linenoise-ng { };
 +
-   autorevision = callPackage ../tools/misc/autorevision { };
+   lirc = callPackage ../development/libraries/lirc { };
  
-   bcachefs-tools = callPackage ../tools/filesystems/bcachefs-tools { };
+   liquid-dsp = callPackage ../development/libraries/liquid-dsp { };
