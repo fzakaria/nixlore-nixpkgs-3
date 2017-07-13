@@ -1,24 +1,22 @@
-From: "michaelpj" <michaelpj@users.noreply.github.com>
+From: "lukeadams" <lukeadams@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xfce plugins aren't found on reboot
-Date: Thu, 13 Jul 2017 19:10:38 +0000
-Message-ID: <27339.c315174098@nixpkgs.nixlore.dev>
-In-Reply-To: <27339@nixpkgs.nixlore.dev>
-References: <27339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
+Date: Thu, 13 Jul 2017 19:13:18 +0000
+Message-ID: <27344.rc127306289@nixpkgs.nixlore.dev>
+In-Reply-To: <27344.rc127088300@nixpkgs.nixlore.dev>
+References: <27344@nixpkgs.nixlore.dev> <27344.rc127088300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27339#issuecomment-315174098
-X-GitHub-Login: michaelpj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r127306289
+X-GitHub-Login: lukeadams
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the sequence of events:
-1. Add package to `systemPackages`
-2. `nixos-rebuild switch`
-3. Plugins seem to be there, add to panel.
-4. Reboot.
-5. Plugins (apparently) missing. Panel lacks plugin items, they don't appear to be added.
-6. `nixos-rebuild switch`
-7. Plugins seem to be there, can add to panel again.
+> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
+> @@ -26,11 +26,15 @@ stdenv.mkDerivation rec {
+>      done
+>    '';
+>  
+> +  patches = [ ./fix-volk.patch ];
 
-This seems to be pretty reproducible, so I'm quite confused as to what's going on. Perhaps something to do with the order in which systemd starts things on boot? The `switch` might force some things to be reloaded.
+Unless you have an objection, I'm going to change the `rev` to point to my PR commit, since it removes the need to include the patch here
