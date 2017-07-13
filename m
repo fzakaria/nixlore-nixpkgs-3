@@ -1,15 +1,25 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Thu, 13 Jul 2017 18:33:01 +0000
-Message-ID: <27311.c315164199@nixpkgs.nixlore.dev>
-In-Reply-To: <27311@nixpkgs.nixlore.dev>
-References: <27311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
+Date: Thu, 13 Jul 2017 18:35:55 +0000
+Message-ID: <27336.rc127296875@nixpkgs.nixlore.dev>
+In-Reply-To: <27336.patch.30a14204149c@nixpkgs.nixlore.dev>
+References: <27336@nixpkgs.nixlore.dev> <27336.patch.30a14204149c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#issuecomment-315164199
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127296875
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't, so it looks like using the command line option works fine (from what I read in the nix manual). Alright, I tested using that and it still works fine.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -422,50 +421,55 @@ fi
+>  
+>  
+>  substitute() {
+> -    local input="$1"
+> -    local output="$2"
+> +    local input=$1
+> +    local output=$2
+
+Why no quotes here?
