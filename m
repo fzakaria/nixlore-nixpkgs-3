@@ -1,15 +1,38 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
-Date: Thu, 13 Jul 2017 22:41:34 +0000
-Message-ID: <27336.merged.1499985694@nixpkgs.nixlore.dev>
-In-Reply-To: <27336@nixpkgs.nixlore.dev>
-References: <27336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slurm: add alias attribute for backward compatibility
+Date: Thu, 13 Jul 2017 23:01:19 +0000
+Message-ID: <27364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27364
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ea9af6e3bd6aaaf27524ccbe195980887532d67e.
+Fixes: b917a8760 ('slurm: 15-08-5-1 -> 17.02.6, slurm-llnl -> slurm')
+
+###### Motivation for this change
+
+Do as best as we can in absence of #19315
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27364
+base-commit: 6943cd3ebd8273fae88b74c791f0acef433719c1
