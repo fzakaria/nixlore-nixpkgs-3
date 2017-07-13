@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_darkhttpd:_platforms.linux_=E2=86=92_platforms.?= =?utf-8?q?all?=
-Date: Thu, 13 Jul 2017 22:13:40 +0000
-Message-ID: <27361.c315216643@nixpkgs.nixlore.dev>
-In-Reply-To: <27361@nixpkgs.nixlore.dev>
-References: <27361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensmtpd: Fix attempt to set unsupported permissions during install
+Date: Thu, 13 Jul 2017 22:23:17 +0000
+Message-ID: <27359.merged.1499984597@nixpkgs.nixlore.dev>
+In-Reply-To: <27359@nixpkgs.nixlore.dev>
+References: <27359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27361#issuecomment-315216643
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27359
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as 04aa269fb1f74a2623dff62e355621244f430604.
