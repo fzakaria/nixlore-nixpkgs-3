@@ -1,12 +1,12 @@
 From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
-Date: Thu, 13 Jul 2017 00:24:31 +0000
-Message-ID: <27311.rc127104132@nixpkgs.nixlore.dev>
+Date: Thu, 13 Jul 2017 00:24:40 +0000
+Message-ID: <27311.rc127104142@nixpkgs.nixlore.dev>
 In-Reply-To: <27311.rc127052691@nixpkgs.nixlore.dev>
 References: <27311@nixpkgs.nixlore.dev> <27311.rc127052691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127104132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#discussion_r127104142
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  restbed = import ./restbed.nix {
 
-Yeah. I'm using a really specific version of restbed though, so I figured it wasn't worth making into a package. And then someone on IRC agreed with me. I'm happy to make a separate package though if that's the consensus.
+It's also an old version of restbed
