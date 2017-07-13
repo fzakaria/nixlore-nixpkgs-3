@@ -1,80 +1,103 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonpackages.zope_interface: 4.1.3 -> 4.4.2
-Date: Thu, 13 Jul 2017 08:59:58 +0000
-Message-ID: <27351.patch.8ea9602ed8fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.zconfig: 3.0.3 -> 3.2.0
+Date: Thu, 13 Jul 2017 08:59:59 +0000
+Message-ID: <27351.patch.7d19959ac5c1@nixpkgs.nixlore.dev>
 In-Reply-To: <27351@nixpkgs.nixlore.dev>
 References: <27351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27351/commits/8ea9602ed8fea10d619a16a6c050fb8f129754c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27351/commits/7d19959ac5c17361e6fc56df303e4b4ee9e75816
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/zope_interface/default.nix | 25 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 17 +------------
- 2 files changed, 26 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/zope_interface/default.nix
+ .../python-modules/zconfig/default.nix        | 27 +++++++++++++++++++
+ .../zconfig/skip-broken-test.patch            | 12 +++++++++
+ pkgs/top-level/python-packages.nix            | 18 +------------
+ 3 files changed, 40 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zconfig/default.nix
+ create mode 100644 pkgs/development/python-modules/zconfig/skip-broken-test.patch
 
-diff --git a/pkgs/development/python-modules/zope_interface/default.nix b/pkgs/development/python-modules/zope_interface/default.nix
+diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
 new file mode 100644
-index 000000000000..bfde1f0a2151
+index 000000000000..aa90bf0ce1a6
 --- /dev/null
-+++ b/pkgs/development/python-modules/zope_interface/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/zconfig/default.nix
+@@ -0,0 +1,27 @@
 +{ stdenv
-+, buildPythonPackage
 +, fetchPypi
-+, zope_event
++, buildPythonPackage
++, zope_testrunner
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "zope.interface";
-+  version = "4.4.2";
++  pname = "ZConfig";
++  version = "3.2.0";
 +  name = "${pname}-${version}";
-+  
++
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "4e59e427200201f69ef82956ddf9e527891becf5b7cde8ec3ce39e1d0e262eb0";
++    sha256 = "de0a802e5dfea3c0b3497ccdbe33a5023c4265f950f33e35dd4cf078d2a81b19";
 +  };
 +
-+  propagatedBuildInputs = [ zope_event ];
++  patches = [ ./skip-broken-test.patch ];
++
++  propagatedBuildInputs = [ zope_testrunner ];
 +
 +  meta = with stdenv.lib; {
-+    description = "Zope.Interface";
-+    homepage = http://zope.org/Products/ZopeInterface;
++    description = "Structured Configuration Library";
++    homepage = http://pypi.python.org/pypi/ZConfig;
 +    license = licenses.zpt20;
 +    maintainers = [ maintainers.goibhniu ];
 +  };
 +}
+diff --git a/pkgs/development/python-modules/zconfig/skip-broken-test.patch b/pkgs/development/python-modules/zconfig/skip-broken-test.patch
+new file mode 100644
+index 000000000000..ee3fcff49036
+--- /dev/null
++++ b/pkgs/development/python-modules/zconfig/skip-broken-test.patch
+@@ -0,0 +1,12 @@
++diff --git a/ZConfig/tests/test_schema2html.py b/ZConfig/tests/test_schema2html.py
++index 838cf7c..52daf4e 100644
++--- a/ZConfig/tests/test_schema2html.py
+++++ b/ZConfig/tests/test_schema2html.py
++@@ -74,6 +74,7 @@ else:
++ 
++ class TestSchema2HTML(unittest.TestCase):
++ 
+++    @unittest.skip('broken test (https://github.com/zopefoundation/ZConfig/issues/34)')
++     def test_no_schema(self):
++         self.assertRaises(SystemExit,
++                           run_transform)
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0cafc8ff15b7..113a0255170f 100644
+index 113a0255170f..99cd6acb4d78 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -26298,23 +26298,8 @@ EOF
-   };
+@@ -25660,24 +25660,8 @@ EOF
+     };
+   });
  
- 
--  zope_interface = buildPythonPackage rec {
--    name = "zope.interface-4.1.3";
-+  zope_interface = callPackage ../development/python-modules/zope_interface { };
+-  zconfig = buildPythonPackage rec {
+-    name = "zconfig-${version}";
+-    version = "3.0.3";
  
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/z/zope.interface/${name}.tar.gz";
--      sha256 = "0ks8h73b2g4bkad821qbv0wzjppdrwys33i7ka45ik3wxjg1l8if";
+-      url = "mirror://pypi/Z/ZConfig/ZConfig-${version}.tar.gz";
+-      sha256 = "6577da957511d8c2f805fefd2e31cacc4117bb5c54aec03ad8ce374020c021f3";
 -    };
 -
--    propagatedBuildInputs = with self; [ zope_event ];
+-    propagatedBuildInputs = with self; [ zope_testrunner ];
 -
 -    meta = {
--      description = "Zope.Interface";
--      homepage = http://zope.org/Products/ZopeInterface;
+-      description = "Structured Configuration Library";
+-      homepage = http://pypi.python.org/pypi/ZConfig;
 -      license = licenses.zpt20;
 -      maintainers = with maintainers; [ goibhniu ];
 -    };
 -  };
++  zconfig = callPackage ../development/python-modules/zconfig { };
  
-   hgsvn = buildPythonPackage rec {
-     name = "hgsvn-0.3.11";
+ 
+   zc_lockfile = buildPythonPackage rec {
