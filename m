@@ -1,22 +1,25 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Thu, 13 Jul 2017 19:13:18 +0000
-Message-ID: <27344.rc127306289@nixpkgs.nixlore.dev>
-In-Reply-To: <27344.rc127088300@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev> <27344.rc127088300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
+Date: Thu, 13 Jul 2017 19:21:01 +0000
+Message-ID: <27336.rc127307941@nixpkgs.nixlore.dev>
+In-Reply-To: <27336.rc127296875@nixpkgs.nixlore.dev>
+References: <27336@nixpkgs.nixlore.dev> <27336.rc127296875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r127306289
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127307941
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
-> @@ -26,11 +26,15 @@ stdenv.mkDerivation rec {
->      done
->    '';
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -422,50 +421,55 @@ fi
 >  
-> +  patches = [ ./fix-volk.patch ];
+>  
+>  substitute() {
+> -    local input="$1"
+> -    local output="$2"
+> +    local input=$1
+> +    local output=$2
 
-Unless you have an objection, I'm going to change the `rev` to point to my PR commit, since it removes the need to include the patch here
+This is covered under PARAMETERS in the bash manual. Word splitting & pathname expansion is not performed on assignment.
