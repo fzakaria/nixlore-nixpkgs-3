@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] screen: 4.6.0 -> 4.6.1
-Date: Thu, 13 Jul 2017 11:08:40 +0000
-Message-ID: <27356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] screen: 4.6.0 -> 4.6.1
+Date: Thu, 13 Jul 2017 11:08:41 +0000
+Message-ID: <27356.patch.fd96e809d89f@nixpkgs.nixlore.dev>
+In-Reply-To: <27356@nixpkgs.nixlore.dev>
+References: <27356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27356/commits/fd96e809d89f46d045bdd3ce29602ea988cb708e
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,27 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See http://lists.gnu.org/archive/html/info-gnu/2017-07/msg00005.html
 for release announcement
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/screen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27356
-base-commit: 9d28cd9ca4169c5850e4b193e4a5eb9b7b451e93
+diff --git a/pkgs/tools/misc/screen/default.nix b/pkgs/tools/misc/screen/default.nix
+index 45b04828b30d..6ef042abb159 100644
+--- a/pkgs/tools/misc/screen/default.nix
++++ b/pkgs/tools/misc/screen/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "screen-${version}";
+-  version = "4.6.0";
++  version = "4.6.1";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/screen/${name}.tar.gz";
+-    sha256 = "1m7yd2bs1i623kk27nfy3qa2mgjp5qjqxwj5qz21r51ycmmp0cwl";
++    sha256 = "0r3wpfxnr5kw73b8ndja26jk03nfbks06iyfmgb5aqb2rdkazadb";
+   };
+ 
+   configureFlags= [
