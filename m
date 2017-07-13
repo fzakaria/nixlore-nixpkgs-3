@@ -1,25 +1,15 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: newlines broken in docker interactive output
-Date: Thu, 13 Jul 2017 17:05:30 +0000
-Message-ID: <27360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ring-daemon: init at 2017-07-11
+Date: Thu, 13 Jul 2017 17:09:36 +0000
+Message-ID: <27311.c315141949@nixpkgs.nixlore.dev>
+In-Reply-To: <27311@nixpkgs.nixlore.dev>
+References: <27311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27360
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27311#issuecomment-315141949
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-See https://github.com/moby/moby/issues/33101
-
-After the docker 17.06ce update, console output from interactive containers doesn't correctly reset the cursor to the start of lines after a linefeed.
-
-It looks like there is a fix for this in https://github.com/moby/moby/pull/33128 if someone can figure out how to apply it.
-
-## Technical details
-
-* System: 17.09.git.47868cb (Hummingbird)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27360
+Is there a reason the checks are failing? It builds on my computer with `nix-build -A ring-daemon`
