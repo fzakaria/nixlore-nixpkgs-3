@@ -1,37 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/libvirt: prevent OVMF path from being garbage collected
-Date: Fri, 14 Jul 2017 15:35:10 +0000
-Message-ID: <27387.patch.b8e109d6acf6@nixpkgs.nixlore.dev>
-In-Reply-To: <27387@nixpkgs.nixlore.dev>
-References: <27387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Unify and improve dynamic linker flag logic
+Date: Fri, 14 Jul 2017 15:37:33 +0000
+Message-ID: <27368.rc127485236@nixpkgs.nixlore.dev>
+In-Reply-To: <27368.patch.aca5ba405e95@nixpkgs.nixlore.dev>
+References: <27368@nixpkgs.nixlore.dev> <27368.patch.aca5ba405e95@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27387/commits/b8e109d6acf61df5c02825f5b485239649f4ea31
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27368#discussion_r127485236
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use xmlstarlet to update the OVMF path on each startup, like we do for
-<emulator>...qemu-kvm</emulator>.
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -175,39 +173,38 @@ stdenv.mkDerivation {
+> [...]
+> -      echo $dynamicLinker > $out/nix-support/dynamic-linker
+> -
+> -      if [ -e ${libc_lib}/lib/32/ld-linux.so.2 ]; then
+> -        echo ${libc_lib}/lib/32/ld-linux.so.2 > $out/nix-support/dynamic-linker-m32
+> +    + optionalString (libc != null) (''
+> +      set | grep nullglob
+> +      if [[ -z ''${dynamicLinker+x} ]]; then
+> +        echo "Don't know the name of the dynamic linker for platform '${targetPlatform.config}', so guessing instead." >&2
 
-A libvirt domain using UEFI cannot start if the OVMF path is garbage
-collected/missing.
----
- nixos/modules/virtualisation/libvirtd.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index c8742b27c6d5..b24ea0f33c9e 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -167,6 +167,9 @@ in {
-             new_emulator=$(PATH=${pkgs.libvirt}/libexec:$PATH command -v $(basename "$emulator"))
-             # write back
-             "${pkgs.xmlstarlet}/bin/xmlstarlet" edit --inplace --update "/domain/devices/emulator" -v "$new_emulator" "$file"
-+
-+            # Also refresh the OVMF path. Files with no matches are ignored.
-+            "${pkgs.xmlstarlet}/bin/xmlstarlet" edit --inplace --update "/domain/os/loader" -v "${pkgs.OVMF.fd}/FV/OVMF_CODE.fd" "$file"
-         done
-       ''; # */
- 
+Is the guessing part really necessary/likely to succeed? I'd just fail 😄 but I guess my platforms are easier to deal with!
