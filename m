@@ -1,83 +1,66 @@
 From: "Piotr Bogdan" <ppbogdan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] chromium: fix build beta and dev build failures.
-Date: Fri, 14 Jul 2017 18:26:50 +0000
-Message-ID: <27390.patch.1e95dcd673e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] chrome: make sure settings can be saved.
+Date: Fri, 14 Jul 2017 18:26:51 +0000
+Message-ID: <27390.patch.7c661d15dd51@nixpkgs.nixlore.dev>
 In-Reply-To: <27390@nixpkgs.nixlore.dev>
 References: <27390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27390/commits/1e95dcd673e0c9a45ac0c849a14fe25b3d18752c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27390/commits/7c661d15dd51cc3d2e401f5d9f81df67e652be33
 X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/browsers/chromium/common.nix      | 16 ++++++++++------
- .../browsers/chromium/upstream-info.nix          |  6 +++---
- 2 files changed, 13 insertions(+), 9 deletions(-)
+ pkgs/applications/networking/browsers/chromium/default.nix  | 6 ++++--
+ .../networking/browsers/google-chrome/default.nix           | 5 ++++-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 79bba3e1826b..09fce2e9e15c 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -57,8 +57,10 @@ let
-     in attrs: concatStringsSep " " (attrValues (mapAttrs toFlag attrs));
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 30a16d824d01..ca09f17d28cf 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -82,7 +82,7 @@ in stdenv.mkDerivation {
  
-   gnSystemLibraries = [
--    "flac" "libwebp" "libxml" "libxslt" "snappy" "yasm"
+     # needed for XDG_ICON_DIRS
+     gnome.defaultIconTheme
 -  ];
-+    "flac" "libwebp" "snappy" "yasm"
-+  ]
-+  # versions >= 59 don't build with system libxml / libxslt
-+  ++ optionals (versionOlder upstream-info.version "59.0.0.0") [ "libxml" "libxslt" ];
++  ] ++ stdenv.lib.optional (versionAtLeast version "59.0.0.0") gnome3.dconf;
  
-   opusWithCustomModes = libopus.override {
-     withCustomModes = true;
-@@ -67,10 +69,12 @@ let
-   defaultDependencies = [
-     bzip2 flac speex opusWithCustomModes
-     libevent expat libjpeg snappy
--    libpng libxml2 libxslt libcap
-+    libpng libcap
-     xdg_utils yasm minizip libwebp
-     libusb1 re2 zlib
+   outputs = ["out" "sandbox"];
+ 
+@@ -110,7 +110,9 @@ in stdenv.mkDerivation {
+     export LD_PRELOAD="\$(echo -n "\$LD_PRELOAD" | tr ':' '\n' | grep -v /lib/libredirect\\\\.so$ | tr '\n' ':')"
+ 
+     export XDG_DATA_DIRS=$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH\''${XDG_DATA_DIRS:+:}\$XDG_DATA_DIRS
+-
++    ${stdenv.lib.optionalString (versionAtLeast version "59.0.0.0") ''
++    export GIO_EXTRA_MODULES=${gnome3.dconf}/lib/gio/modules\''${GIO_EXTRA_MODULES:+:}\$GIO_EXTRA_MODULES
++    ''}
+     .
+     w
+     EOF
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+index 0fc1e245bdfa..44d7dbfa7151 100644
+--- a/pkgs/applications/networking/browsers/google-chrome/default.nix
++++ b/pkgs/applications/networking/browsers/google-chrome/default.nix
+@@ -79,7 +79,7 @@ in stdenv.mkDerivation rec {
+ 
+     # needed for XDG_ICON_DIRS
+     gnome.defaultIconTheme
 -  ];
-+  ]
-+  # versions >= 59 don't build with system libxml / libxslt
-+  ++ optionals (versionOlder upstream-info.version "59.0.0.0") [ libxml2 libxslt ];
++  ] ++ stdenv.lib.optional (versionAtLeast version "59.0.0.0") gnome3.dconf;
  
-   # build paths and release info
-   packageName = extraAttrs.packageName or extraAttrs.name;
-@@ -105,12 +109,12 @@ let
- 
-     patches = [
-       ./patches/nix_plugin_paths_52.patch
--      ./patches/fix-bootstrap-gn.patch
-       # To enable ChromeCast, go to chrome://flags and set "Load Media Router Component Extension" to Enabled
-       # Fixes Chromecast: https://bugs.chromium.org/p/chromium/issues/detail?id=734325
-       ./patches/fix_network_api_crash.patch
-     ] ++ optional (versionOlder version "57.0") ./patches/glibc-2.24.patch
--      ++ optional enableWideVine ./patches/widevine.patch;
-+      ++ optional enableWideVine ./patches/widevine.patch
-+      ++ optional (versionOlder version "59.0.0.0") ./patches/fix-bootstrap-gn.patch;
- 
-     postPatch = ''
-       # We want to be able to specify where the sandbox is via CHROME_DEVEL_SANDBOX
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-index 7ee28c7fc279..90e9543ad26e 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
-@@ -1,9 +1,9 @@
- # This file is autogenerated from update.sh in the same directory.
- {
-   beta = {
--    sha256 = "1dcad79kfayagqiv85ycla3iv3gc99k0rvnvnpar9hd6x1iv8cfl";
--    sha256bin64 = "0ywf50rfzv1kkfpld62fi5g0kz33an0p03xqf7wkcqi7hild607v";
--    version = "59.0.3071.47";
-+    sha256 = "1rxc555l3bxczg9vigr2p0y7j1gswy99gs5yhkbj3raakym32563";
-+    sha256bin64 = "1j29njdfmby3ym8a7r4v3id645d1804j8s3kpi430jkl7dx7sla6";
-+    version = "59.0.3071.86";
-   };
-   dev = {
-     sha256 = "05kxl938mh41341lh5xsxcqxv9hhx8yn6nkawgg241sfwdx72db8";
+   unpackPhase = ''
+     ar x $src
+@@ -125,6 +125,9 @@ in stdenv.mkDerivation rec {
+     export LD_LIBRARY_PATH=$rpath\''${LD_LIBRARY_PATH:+:\$LD_LIBRARY_PATH}
+     export PATH=$binpath\''${PATH:+:\$PATH}
+     export XDG_DATA_DIRS=$XDG_ICON_DIRS:$GSETTINGS_SCHEMAS_PATH\''${XDG_DATA_DIRS:+:}\$XDG_DATA_DIRS
++    ${stdenv.lib.optionalString (versionAtLeast version "59.0.0.0") ''
++    export GIO_EXTRA_MODULES=${gnome3.dconf}/lib/gio/modules\''${GIO_EXTRA_MODULES:+:}\$GIO_EXTRA_MODULES
++    ''}
+     $out/share/google/$appname/google-$appname ${commandLineArgs} "\$@"
+     EOF
+     chmod +x $exe
