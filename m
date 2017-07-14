@@ -1,15 +1,25 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Fri, 14 Jul 2017 13:48:21 +0000
-Message-ID: <27379.c315363884@nixpkgs.nixlore.dev>
-In-Reply-To: <27379@nixpkgs.nixlore.dev>
-References: <27379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Installer changes
+Date: Fri, 14 Jul 2017 13:54:46 +0000
+Message-ID: <27342.rc127461439@nixpkgs.nixlore.dev>
+In-Reply-To: <27342.patch.77ce02201e1b@nixpkgs.nixlore.dev>
+References: <27342@nixpkgs.nixlore.dev> <27342.patch.77ce02201e1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#issuecomment-315363884
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#discussion_r127461439
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wizzup just don't pass in `pkgs` or `pythonPackages` but use individual packages as function parameters.
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -132,7 +138,9 @@ else
+>      system_root=$closure
+>      # Create a temporary file ending in .closure (so nixos-prepare-root knows to --import it) to transport the store closure
+>      # to the filesytem we're preparing. Also delete it on exit!
+> -    nix-store --export $(nix-store -qR $closure) > $system_closure
+> +    # Run in background to avoid blocking while trying to write to the FIFO
+> +    # $system_closure refers to
+> +    nix-store --export $(nix-store -qR $closure) > $system_closure &
+
+Adding concurrency makes me a bit uneasy here, but is probably fine
