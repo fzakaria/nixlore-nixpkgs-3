@@ -1,22 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nova-filters: bug fix and add maintainer
-Date: Fri, 14 Jul 2017 07:38:26 +0000
-Message-ID: <27343.rc127401695@nixpkgs.nixlore.dev>
-In-Reply-To: <27343.rc127084562@nixpkgs.nixlore.dev>
-References: <27343@nixpkgs.nixlore.dev> <27343.rc127084562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.zc_lockfile: 1.0.2 -> 1.2.1
+Date: Fri, 14 Jul 2017 07:45:23 +0000
+Message-ID: <27371.rc127402752@nixpkgs.nixlore.dev>
+In-Reply-To: <27371.patch.66cb8f484ff3@nixpkgs.nixlore.dev>
+References: <27371@nixpkgs.nixlore.dev> <27371.patch.66cb8f484ff3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27343#discussion_r127401695
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27371#discussion_r127402752
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/nova-filters/default.nix b/pkgs/applications/audio/nova-filters/default.nix
-> @@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
->      sed -i -e '4d' SConstruct
->      sed -i "s@mfpmath=sse@mfpmath=sse -I ${boost.dev}/include@g" SConstruct
->      sed -i "s@ladspa.h@${ladspaH}/include/ladspa.h@g" filters.cpp
-> +    sed -i "s@LADSPA_HINT_SAMPLE_RATE, 0, 0.5@LADSPA_HINT_SAMPLE_RATE, 0.0001, 0.5@g" filters.cpp
+> diff --git a/pkgs/development/python-modules/zc_lockfile/default.nix b/pkgs/development/python-modules/zc_lockfile/default.nix
+> @@ -0,0 +1,18 @@
+> +{ buildPythonPackage, pkgs, stdenv }:
 
-Can you also send this patch to upstream?
+just pass in `fetchurl` (or `fetchPypi`!) and not `pkgs`)
