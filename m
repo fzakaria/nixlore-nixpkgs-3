@@ -1,13 +1,13 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Fri, 14 Jul 2017 00:27:59 +0000
-Message-ID: <27319.rc127363047@nixpkgs.nixlore.dev>
-In-Reply-To: <27319.patch.05f9db601abd@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev> <27319.patch.05f9db601abd@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 00:29:16 +0000
+Message-ID: <27319.rc127363181@nixpkgs.nixlore.dev>
+In-Reply-To: <27319.rc127363047@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev> <27319.rc127363047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#discussion_r127363047
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#discussion_r127363181
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    let f = if builtins.isFunction fn then fn else import fn;
 > +    in callPackageCommon (builtins.functionArgs f) autoArgs (iself: args: _: f args iself ) args;
 
-Right  I think the last parameter should also be passed in----it is what mk-haskell-packages is supposed to feed into the `(extend _ (extend _ ...))` chain.
+I don't know if that's true. It definitely needs the final output for the scope, which is sort of expected to be the same thing as the `self` in the extensions chain.
