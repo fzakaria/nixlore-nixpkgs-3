@@ -1,95 +1,72 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/23] python.pkgs.vega move to separate expression
-Date: Fri, 14 Jul 2017 10:28:12 +0000
-Message-ID: <27379.patch.0fa5f704be45@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/23] python.pkgs.acme move to separate expression
+Date: Fri, 14 Jul 2017 10:28:13 +0000
+Message-ID: <27379.patch.704658373d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/0fa5f704be458867fa893acc31c4aea3ea0592d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/704658373d5d1d9074023b07d253173127816d58
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vega/default.nix           | 32 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +--------------
- 2 files changed, 33 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/vega/default.nix
+ .../python-modules/acme/default.nix           | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 14 +------------
+ 2 files changed, 22 insertions(+), 13 deletions(-)
+ create mode 100644 pkgs/development/python-modules/acme/default.nix
 
-diff --git a/pkgs/development/python-modules/vega/default.nix b/pkgs/development/python-modules/vega/default.nix
+diff --git a/pkgs/development/python-modules/acme/default.nix b/pkgs/development/python-modules/acme/default.nix
 new file mode 100644
-index 000000000000..7d6e74da3105
+index 000000000000..6a5602238cac
 --- /dev/null
-+++ b/pkgs/development/python-modules/vega/default.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/development/python-modules/acme/default.nix
+@@ -0,0 +1,21 @@
 +{
 +stdenv, lib, buildPythonPackage, fetchPypi,
-+pytest, jupyter_core, pandas
++certbot, nose, cryptography, pyasn1, pyopenssl, pyRFC3339, pytz,
++requests, six, werkzeug, mock, ndg-httpsclient
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vega";
-+  version = "0.4.4";
++  inherit (certbot) src version;
++
++  pname = "acme";
 +  name = "${pname}-${version}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "08k92afnk0bivm07h1l5nh26xl2rfp7qn03aq17q1hr3fs5r6cdm";
-+  };
++  propagatedBuildInputs = [
++    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
++    ndg-httpsclient
++  ];
 +
-+  buildInputs = [ pytest ];
-+  propagatedBuildInputs = [ jupyter_core pandas ];
++  buildInputs = [ nose ];
 +
-+  meta = {
-+    description = "An IPython/Jupyter widget for Vega and Vega-Lite";
-+    longDescription = ''
-+      To use this you have to enter a nix-shell with vega. Then run:
-+
-+      jupyter nbextension install --user --py vega
-+      jupyter nbextension enable --user vega
-+    '';
-+    homepage = https://github.com/vega/ipyvega;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ teh ];
-+    platforms = lib.platforms.linux;
-+  };
++  postUnpack = "sourceRoot=\${sourceRoot}/acme";
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index edd28db386cd..20129606562e 100644
+index 20129606562e..d5c7e09a9a84 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -265,31 +265,8 @@ in {
-   aafigure = callPackage ../development/python-modules/aafigure { };
+@@ -268,19 +268,7 @@ in {
  
-   altair = callPackage ../development/python-modules/altair { };
--  vega = buildPythonPackage rec {
--    name = "vega-0.4.4";
+   vega = callPackage ../development/python-modules/vega { };
  
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/v/vega/${name}.tar.gz";
--      sha256 = "08k92afnk0bivm07h1l5nh26xl2rfp7qn03aq17q1hr3fs5r6cdm";
--    };
+-  acme = buildPythonPackage rec {
+-    inherit (pkgs.certbot) src version;
 -
--    buildInputs = [ self.pytest ];
--    propagatedBuildInputs = with self; [ jupyter_core pandas ];
+-    name = "acme-${version}";
 -
--    meta = {
--      description = " An IPython/Jupyter widget for Vega and Vega-Lite.";
--      longDescription = ''
--        To use this you have to enter a nix-shell with vega. Then run:
+-    propagatedBuildInputs = with self; [
+-      cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
+-      ndg-httpsclient
+-    ];
 -
--        jupyter nbextension install --user --py vega
--        jupyter nbextension enable --user vega
--      '';
--      homepage = https://github.com/vega/ipyvega;
--      license = licenses.bsd3;
--      platforms = platforms.linux;
--      maintainers = with maintainers; [ teh ];
--    };
+-    buildInputs = with self; [ nose ];
+-    postUnpack = "sourceRoot=\${sourceRoot}/acme";
 -  };
-+  vega = callPackage ../development/python-modules/vega { };
++  acme = callPackage ../development/python-modules/acme { };
  
-   acme = buildPythonPackage rec {
-     inherit (pkgs.certbot) src version;
+   acme-tiny = buildPythonPackage rec {
+     name = "acme-tiny-${version}";
