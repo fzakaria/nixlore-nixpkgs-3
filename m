@@ -1,25 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Stdenv setup misc cleanups
-Date: Fri, 14 Jul 2017 16:37:12 +0000
-Message-ID: <27336.rc127497363@nixpkgs.nixlore.dev>
-In-Reply-To: <27336.rc127296875@nixpkgs.nixlore.dev>
-References: <27336@nixpkgs.nixlore.dev> <27336.rc127296875@nixpkgs.nixlore.dev>
+Subject: Re: SageMath is broken and outdated
+Date: Fri, 14 Jul 2017 16:43:33 +0000
+Message-ID: <27335.c315407479@nixpkgs.nixlore.dev>
+In-Reply-To: <27335@nixpkgs.nixlore.dev>
+References: <27335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27336#discussion_r127497363
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27335#issuecomment-315407479
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -422,50 +421,55 @@ fi
->  
->  
->  substitute() {
-> -    local input="$1"
-> -    local output="$2"
-> +    local input=$1
-> +    local output=$2
+Me myself being a miserable loser who has failed to update Sage in the past, I hope you succeed… 
 
-Uh, I hate how the bash language is so complex.
+My attempt hit the following wall. It is unbearably slow to let Sage build everything, but when I had convinced it to use the system versions of majority of dependencies it began to complain cryptically about their interaction in some case.
