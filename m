@@ -1,85 +1,101 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] python.pkgs.unifi move to separate expression
-Date: Fri, 14 Jul 2017 10:28:09 +0000
-Message-ID: <27379.patch.1a8fbb925a59@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] python.pkgs.aafigure move to separate expression
+Date: Fri, 14 Jul 2017 10:28:10 +0000
+Message-ID: <27379.patch.5bb3bb0459ba@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/1a8fbb925a5994550beb4b1c9e560f9ae142dc88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/5bb3bb0459bacbdc3ea6f02f8491af4d06e4bf9a
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/unifi/default.nix          | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 28 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/unifi/default.nix
+ .../python-modules/aafigure/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 29 +--------------
+ 2 files changed, 36 insertions(+), 28 deletions(-)
+ create mode 100644 pkgs/development/python-modules/aafigure/default.nix
 
-diff --git a/pkgs/development/python-modules/unifi/default.nix b/pkgs/development/python-modules/unifi/default.nix
+diff --git a/pkgs/development/python-modules/aafigure/default.nix b/pkgs/development/python-modules/aafigure/default.nix
 new file mode 100644
-index 000000000000..991e94710eb6
+index 000000000000..f5bc4eb80b1d
 --- /dev/null
-+++ b/pkgs/development/python-modules/unifi/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/aafigure/default.nix
+@@ -0,0 +1,35 @@
 +{
 +stdenv, lib, buildPythonPackage, fetchPypi,
-+urllib3
++pillow
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "unifi";
-+  version = "1.2.5";
++  pname = "aafigure";
++  version = "0.5";
 +  name = "${pname}-${version}";
-+
-+  propagatedBuildInputs = [ urllib3 ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "An API towards the Ubiquity Networks UniFi controller";
-+    homepage    = https://pypi.python.org/pypi/unifi/;
-+    license     = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ peterhoeg ];
-+  };
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0prgx01hzs49prrazgxrinm7ivqzy57ch06qm2h7s1p957sazds8";
++    sha256 = "090c88beb091d28a233f854e239713aa15d8d1906ea16211855345c912e8a091";
++  };
++
++  propagatedBuildInputs = [ pillow ];
++
++  # error: invalid command 'test'
++  doCheck = false;
++
++  # Fix impurity. TODO: Do the font lookup using fontconfig instead of this
++  # manual method. Until that is fixed, we get this whenever we run aafigure:
++  #   WARNING: font not found, using PIL default font
++  patchPhase = ''
++    sed -i "s|/usr/share/fonts|/nonexisting-fonts-path|" aafigure/PILhelper.py
++  '';
++
++  meta = {
++    description = "ASCII art to image converter";
++    homepage = https://launchpad.net/aafigure/;
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ bjornfor ];
++    platforms = lib.platforms.linux;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 579b21a953cf..44bd507bca4b 100644
+index 44bd507bca4b..6e0602650b16 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -256,26 +256,7 @@ in {
-     hdf5 = pkgs.hdf5.override { zlib = pkgs.zlib; };
-   };
+@@ -262,34 +262,7 @@ in {
  
--  unifi = buildPythonPackage rec {
--    name = "unifi-1.2.5";
--
--    propagatedBuildInputs = with self; [ urllib3 ];
--
--    # upstream has no tests
--    doCheck = false;
--
--    meta = {
--      description = "An API towards the Ubiquity Networks UniFi controller";
--      homepage    = https://pypi.python.org/pypi/unifi/;
--      license     = licenses.mit;
--      maintainers = with maintainers; [ peterhoeg ];
--    };
+   # packages defined here
+ 
+-  aafigure = buildPythonPackage rec {
+-    name = "aafigure-0.5";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/u/unifi/${name}.tar.gz";
--      sha256 = "0prgx01hzs49prrazgxrinm7ivqzy57ch06qm2h7s1p957sazds8";
+-      url = "mirror://pypi/a/aafigure/${name}.tar.gz";
+-      sha256 = "090c88beb091d28a233f854e239713aa15d8d1906ea16211855345c912e8a091";
+-    };
+-
+-    propagatedBuildInputs = with self; [ pillow ];
+-
+-    # error: invalid command 'test'
+-    doCheck = false;
+-
+-    # Fix impurity. TODO: Do the font lookup using fontconfig instead of this
+-    # manual method. Until that is fixed, we get this whenever we run aafigure:
+-    #   WARNING: font not found, using PIL default font
+-    patchPhase = ''
+-      sed -i "s|/usr/share/fonts|/nonexisting-fonts-path|" aafigure/PILhelper.py
+-    '';
+-
+-    meta = {
+-      description = "ASCII art to image converter";
+-      homepage = https://launchpad.net/aafigure/;
+-      license = licenses.bsd2;
+-      platforms = platforms.linux;
+-      maintainers = with maintainers; [ bjornfor ];
 -    };
 -  };
-+  unifi = callPackage ../development/python-modules/unifi { };
++  aafigure = callPackage ../development/python-modules/aafigure { };
  
-   pyunbound = callPackage ../tools/networking/unbound/python.nix { };
- 
+   altair = buildPythonPackage rec {
+     name = "altair-1.2.0";
