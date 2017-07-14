@@ -1,15 +1,23 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: Unify and improve dynamic linker flag logic
-Date: Fri, 14 Jul 2017 21:26:36 +0000
-Message-ID: <27368.merged.1500067596@nixpkgs.nixlore.dev>
-In-Reply-To: <27368@nixpkgs.nixlore.dev>
-References: <27368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duti: init at 1.5.4pre
+Date: Fri, 14 Jul 2017 22:08:32 +0000
+Message-ID: <27376.rc127558159@nixpkgs.nixlore.dev>
+In-Reply-To: <27376.patch.9111b533257d@nixpkgs.nixlore.dev>
+References: <27376@nixpkgs.nixlore.dev> <27376.patch.9111b533257d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27368
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27376#discussion_r127558159
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9e28e56f200d1158c4a126c48ff99b9909ab1f7d.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19145,4 +19145,6 @@ with pkgs;
+>    undaemonize = callPackage ../tools/system/undaemonize {};
+>  
+>    houdini = callPackage ../applications/misc/houdini {};
+> +
+> +  duti = callPackage ../os-specific/darwin/duti {};
+
+Do we give up on the alphabetic ordering now?
