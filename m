@@ -1,84 +1,98 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] python.pkgs.yamllint move to separate expression
-Date: Fri, 14 Jul 2017 10:28:17 +0000
-Message-ID: <27379.patch.a840b2ee6019@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] python.pkgs.pypandoc move to separate expression
+Date: Fri, 14 Jul 2017 10:28:18 +0000
+Message-ID: <27379.patch.603082bde1e8@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/a840b2ee6019545e8f8db0924321b9349f304f2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/603082bde1e880464958c6a53c93661cea1b0541
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/yamllint/default.nix       | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 27 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/yamllint/default.nix
+ .../python-modules/pypandoc/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 26 +-------------
+ 2 files changed, 36 insertions(+), 25 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pypandoc/default.nix
 
-diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
+diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
 new file mode 100644
-index 000000000000..5f4e75618053
+index 000000000000..9902565ef481
 --- /dev/null
-+++ b/pkgs/development/python-modules/yamllint/default.nix
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/python-modules/pypandoc/default.nix
+@@ -0,0 +1,35 @@
 +{
-+stdenv, lib, buildPythonPackage, fetchPypi,
-+nose, pyyaml
++stdenv, buildPythonPackage, fetchPypi,
++pip, pandoc, glibcLocales,
++haskellPackages, texlive
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "yamllint";
-+  version = "0.5.2";
++  pname = "pypandoc";
++  version = "1.3.3";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0brdy1crhfng10hlw0420bv10c2xnjk8ndnhssybkzym47yrzg84";
++    sha256 = "0628f2kn4gqimnhpf251fgzl723hwgyl3idy69dkzyjvi45s5zm6";
 +  };
 +
-+  buildInputs = [ nose ];
++  # Fix tests: first requires network access, second is a bug (reported upstream)
++  preConfigure = ''
++    substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
++    substituteInPlace tests.py --replace "pypandoc.convert_file(file_name, lua_file_name)" "'<h1 id=\"title\">title</h1>'"
++  '';
 +
-+  propagatedBuildInputs = [  pyyaml ];
++  LC_ALL="en_US.UTF-8";
 +
-+  meta = {
-+    description = "A linter for YAML files";
-+    homepage = "https://github.com/adrienverge/yamllint";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ mikefaille ];
++  propagatedBuildInputs = [ pip ];
++
++  buildInputs = [ pandoc texlive.combined.scheme-small haskellPackages.pandoc-citeproc glibcLocales ];
++
++  meta = with stdenv.lib; {
++    description = "Thin wrapper for pandoc";
++    homepage = "https://github.com/bebraw/pypandoc";
++    license = licenses.mit;
++    maintainers = with maintainers; [ bennofs kristoff3r ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c84751760c5c..2d641bc7c323 100644
+index 2d641bc7c323..fd51170f95e6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29961,26 +29961,7 @@ EOF
+@@ -29935,31 +29935,7 @@ EOF
      };
    };
  
--  yamllint = buildPythonPackage rec {
--    name = "${pname}-${version}";
--    pname = "yamllint";
--    version = "0.5.2";
--
--    src = pkgs.fetchurl{
--      url = "mirror://pypi/y/${pname}/${name}.tar.gz";
--      sha256 = "0brdy1crhfng10hlw0420bv10c2xnjk8ndnhssybkzym47yrzg84";
+-  pypandoc = buildPythonPackage rec {
+-    name = "pypandoc-1.3.3";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/pypandoc/${name}.tar.gz";
+-      sha256 = "0628f2kn4gqimnhpf251fgzl723hwgyl3idy69dkzyjvi45s5zm6";
 -    };
 -
--    buildInputs = with self; [ nose ];
--    propagatedBuildInputs = with self; [  pyyaml ];
+-    # Fix tests: first requires network access, second is a bug (reported upstream)
+-    preConfigure = ''
+-      substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
+-      substituteInPlace tests.py --replace "pypandoc.convert_file(file_name, lua_file_name)" "'<h1 id=\"title\">title</h1>'"
+-    '';
 -
--    meta = {
--      homepage = "https://github.com/adrienverge/yamllint";
--      description = "A linter for YAML files";
--      license = licenses.gpl3;
--      maintainers = with maintainers; [ mikefaille ];
+-    LC_ALL="en_US.UTF-8";
+-
+-    propagatedBuildInputs = with self; [ self.pip ];
+-    buildInputs = [ pkgs.pandoc pkgs.texlive.combined.scheme-small pkgs.haskellPackages.pandoc-citeproc pkgs.glibcLocales ];
+-
+-    meta = with pkgs.stdenv.lib; {
+-      description = "Thin wrapper for pandoc";
+-      homepage = "https://github.com/bebraw/pypandoc";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ bennofs kristoff3r ];
 -    };
 -  };
-+  yamllint = callPackage ../development/python-modules/yamllint { };
++  pypandoc = callPackage ../development/python-modules/pypandoc { };
  
-   yarl = callPackage ../development/python-modules/yarl { };
+   yamllint = callPackage ../development/python-modules/yamllint { };
  
