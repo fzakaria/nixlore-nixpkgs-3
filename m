@@ -1,28 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/trunk-combined fails to evaluate
-Date: Fri, 14 Jul 2017 11:42:46 +0000
-Message-ID: <27381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
+Date: Fri, 14 Jul 2017 11:49:51 +0000
+Message-ID: <27292.rc127440238@nixpkgs.nixlore.dev>
+In-Reply-To: <27292.rc127090031@nixpkgs.nixlore.dev>
+References: <27292@nixpkgs.nixlore.dev> <27292.rc127090031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27381
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#discussion_r127440238
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-http://hydra.nixos.org/jobset/nixos/trunk-combined#tabs-errors
+> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+> @@ -179,6 +179,10 @@ Additional information.
+> 
+>  <listitem>
+>  <para>Rebase you branch against current <command>master</command>.</para>
+> +<note>
+> +  <para>If the rebase fails it might be because the commit from <command>nixos-version</command> happened to be cherry-picked (not an ancestor of master). This is usually mentioned in the commit message.</para>
+> +  <para>A simple fix is to extract the commits (<command>git format-patch SHA_FIRST_COMMIT..HEAD --stdout > temp-changes</command>), recreate the branch from master, and replay the commits (<command>git am temp-changes</command>)</para>
+> +</note>
 
-```
-hydra-eval-jobs returned signal 6:
-Too many heap sections: Increase MAXHINCR or MAX_HEAP_SECTS
-```
+Ah, yeah that's much easier. (and goes to show how much git I'm not familiar with :)) 
 
-According to http://hydra.nixos.org/job/nixpkgs/trunk/metrics#tabs-charts, there are two diffs related to stdenv changes that decrease performance:
-
-- http://hydra.nixos.org/api/scmdiff?type=git&uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&branch=&rev1=0f2db06540bac596ac47816b76c189f4715c8ea5&rev2=3abfc161f947fd3487a2ff65a0fdf24415df3505
-- http://hydra.nixos.org/api/scmdiff?uri=https%3A%2F%2Fgithub.com%2FNixOS%2Fnixpkgs.git&type=git&rev2=dc9f69c260139c23fa4944826acc3d46ef1a3237&rev1=e10e3c1d1aaa8d4ba15468d0351af370a663cbc9&branch=
-
-cc @edolstra @Ericson2314
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27381
+(force pushed fix)
