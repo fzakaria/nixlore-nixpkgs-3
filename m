@@ -1,15 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "jhenahan" <jhenahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Node security releases
-Date: Fri, 14 Jul 2017 04:37:23 +0000
-Message-ID: <27372.c315267770@nixpkgs.nixlore.dev>
-In-Reply-To: <27372@nixpkgs.nixlore.dev>
-References: <27372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Support High Sierra on Darwin
+Date: Fri, 14 Jul 2017 04:43:00 +0000
+Message-ID: <27318.c315268310@nixpkgs.nixlore.dev>
+In-Reply-To: <27318@nixpkgs.nixlore.dev>
+References: <27318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27372#issuecomment-315267770
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27318#issuecomment-315268310
+X-GitHub-Login: jhenahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+What's the right thing to do to point `nix-channel` at the tree in this PR? I gave it a shot but I think I still ended up with an old `stdenv-darwin`.
