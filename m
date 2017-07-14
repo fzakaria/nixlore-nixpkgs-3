@@ -1,90 +1,84 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/23] python.pkgs.stripe move to separate expression
-Date: Fri, 14 Jul 2017 10:28:16 +0000
-Message-ID: <27379.patch.880379669fe3@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/23] python.pkgs.yamllint move to separate expression
+Date: Fri, 14 Jul 2017 10:28:17 +0000
+Message-ID: <27379.patch.a840b2ee6019@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/880379669fe3a2550369cc27c273bb1b31a2e7fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/a840b2ee6019545e8f8db0924321b9349f304f2b
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/stripe/default.nix         | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +--------------
- 2 files changed, 30 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/stripe/default.nix
+ .../python-modules/yamllint/default.nix       | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +--------------
+ 2 files changed, 27 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/yamllint/default.nix
 
-diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
+diff --git a/pkgs/development/python-modules/yamllint/default.nix b/pkgs/development/python-modules/yamllint/default.nix
 new file mode 100644
-index 000000000000..71939c6b26dd
+index 000000000000..5f4e75618053
 --- /dev/null
-+++ b/pkgs/development/python-modules/stripe/default.nix
-@@ -0,0 +1,29 @@
++++ b/pkgs/development/python-modules/yamllint/default.nix
+@@ -0,0 +1,26 @@
 +{
 +stdenv, lib, buildPythonPackage, fetchPypi,
-+unittest2, mock, requests
++nose, pyyaml
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "stripe";
-+  version = "1.41.1";
++  pname = "yamllint";
++  version = "0.5.2";
 +  name = "${pname}-${version}";
-+
-+  # Tests require network connectivity and there's no easy way to disable
-+  # them. ~ C.
-+  doCheck = false;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0zvffvq933ia5w5ll6xhx2zgvppgc6zc2mxhc6f0kypw5g2fxvz5";
++    sha256 = "0brdy1crhfng10hlw0420bv10c2xnjk8ndnhssybkzym47yrzg84";
 +  };
 +
-+  buildInputs = [ unittest2 mock ];
++  buildInputs = [ nose ];
 +
-+  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [  pyyaml ];
 +
 +  meta = {
-+    description = "Stripe Python bindings";
-+    homepage = "https://github.com/stripe/stripe-python";
-+    license = lib.licenses.mit;
++    description = "A linter for YAML files";
++    homepage = "https://github.com/adrienverge/yamllint";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ mikefaille ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 623db1934995..c84751760c5c 100644
+index c84751760c5c..2d641bc7c323 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30009,29 +30009,7 @@ EOF
+@@ -29961,26 +29961,7 @@ EOF
+     };
+   };
  
-   typed-ast = callPackage ../development/python-modules/typed-ast { };
- 
--  stripe = buildPythonPackage rec {
+-  yamllint = buildPythonPackage rec {
 -    name = "${pname}-${version}";
--    pname = "stripe";
--    version = "1.41.1";
+-    pname = "yamllint";
+-    version = "0.5.2";
 -
--    # Tests require network connectivity and there's no easy way to disable
--    # them. ~ C.
--    doCheck = false;
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
--      sha256 = "0zvffvq933ia5w5ll6xhx2zgvppgc6zc2mxhc6f0kypw5g2fxvz5";
+-    src = pkgs.fetchurl{
+-      url = "mirror://pypi/y/${pname}/${name}.tar.gz";
+-      sha256 = "0brdy1crhfng10hlw0420bv10c2xnjk8ndnhssybkzym47yrzg84";
 -    };
 -
--    buildInputs = with self; [ unittest2 mock ];
--    propagatedBuildInputs = with self; [ requests ];
+-    buildInputs = with self; [ nose ];
+-    propagatedBuildInputs = with self; [  pyyaml ];
 -
 -    meta = {
--      homepage = "https://github.com/stripe/stripe-python";
--      description = "Stripe Python bindings";
--      license = licenses.mit;
+-      homepage = "https://github.com/adrienverge/yamllint";
+-      description = "A linter for YAML files";
+-      license = licenses.gpl3;
+-      maintainers = with maintainers; [ mikefaille ];
 -    };
 -  };
-+  stripe = callPackage ../development/python-modules/stripe { };
++  yamllint = callPackage ../development/python-modules/yamllint { };
  
-   uranium = callPackage ../development/python-modules/uranium { };
+   yarl = callPackage ../development/python-modules/yarl { };
  
