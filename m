@@ -1,23 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "billksun" <billksun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub module: assume /nix/store is a bind mount even if it is not read only
-Date: Fri, 14 Jul 2017 06:35:32 +0000
-Message-ID: <27367.rc127393540@nixpkgs.nixlore.dev>
-In-Reply-To: <27367.patch.bbf745f6e5ed@nixpkgs.nixlore.dev>
-References: <27367@nixpkgs.nixlore.dev> <27367.patch.bbf745f6e5ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add cmakeFlags for auto-type and yubikey
+Date: Fri, 14 Jul 2017 06:38:58 +0000
+Message-ID: <27321.rc127393888@nixpkgs.nixlore.dev>
+In-Reply-To: <27321.rc127387380@nixpkgs.nixlore.dev>
+References: <27321@nixpkgs.nixlore.dev> <27321.rc127387380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27367#discussion_r127393540
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27321#discussion_r127393888
+X-GitHub-Login: billksun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -122,7 +122,7 @@ sub GetFs {
->          my @superOptions = split /,/, $fields[$n + 2];
->  
->          # Skip the read-only bind-mount on /nix/store.
-> -        next if $mountPoint eq "/nix/store" && (grep { $_ eq "rw" } @superOptions) && (grep { $_ eq "ro" } @mountOptions);
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -1,5 +1,5 @@
+>  { stdenv, fetchFromGitHub, fetchpatch,
+> -  cmake, libgcrypt, zlib, libmicrohttpd, libXtst, qtbase, qttools, libgpgerror, glibcLocales
+> +  cmake, libgcrypt, zlib, libmicrohttpd, libXtst, qtbase, qttools, libgpgerror, glibcLocales, libyubikey, libxi, libxtst, qtx11extras
 
-This might cause problems, if somebody uses a dedicated partition mounted on `/nix/store`.
-Is there a smarter way to detect bind mounts? Also the comment above should be updated.
+Hi @Mic92, thanks for your patience with me.  Finally got the LInux build building, but looks like there's some problems with the Mac build, any ideas?
