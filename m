@@ -1,84 +1,80 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] python.pkgs.pytoml move to separate expression
-Date: Fri, 14 Jul 2017 10:28:19 +0000
-Message-ID: <27379.patch.c27bc8c12fd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] python.pkgs.packaging move to separate expression
+Date: Fri, 14 Jul 2017 10:28:20 +0000
+Message-ID: <27379.patch.6a11a2501b58@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/c27bc8c12fd826f31743e65a795a68226b6fd44f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/6a11a2501b58d2e655a59cff2b9e4ff252ff1032
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytoml/default.nix         | 26 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 27 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/pytoml/default.nix
+ .../python-modules/packaging/default.nix      | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +-----------
+ 2 files changed, 27 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/packaging/default.nix
 
-diff --git a/pkgs/development/python-modules/pytoml/default.nix b/pkgs/development/python-modules/pytoml/default.nix
+diff --git a/pkgs/development/python-modules/packaging/default.nix b/pkgs/development/python-modules/packaging/default.nix
 new file mode 100644
-index 000000000000..98cf2b79e7e2
+index 000000000000..65cabb739371
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytoml/default.nix
++++ b/pkgs/development/python-modules/packaging/default.nix
 @@ -0,0 +1,26 @@
 +{
-+stdenv, lib, buildPythonPackage, fetchgit,
-+python
++stdenv, lib, buildPythonPackage, fetchPypi,
++pyparsing, six, pytest, pretend
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytoml";
-+  version = "0.1.11";
++  pname = "packaging";
++  version = "16.8";
 +  name = "${pname}-${version}";
 +
-+  checkPhase = "${python.interpreter} test/test.py";
-+
-+  # fetchgit used to ensure test submodule is available
-+  src = fetchgit {
-+    url = "${meta.homepage}.git";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "1jiw04zk9ccynr8kb1vqh9r1p2kh0al7g7b1f94911iazg7dgs9j";
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "5d50835fdf0a7edf0b55e311b7c887786504efea1177abd7e69329a8e5ea619e";
 +  };
 +
-+  meta = {
-+    description = "A TOML parser/writer for Python";
-+    homepage    = https://github.com/avakar/pytoml;
-+    license     = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ peterhoeg ];
++  propagatedBuildInputs = [ pyparsing six ];
++
++  buildInputs = [ pytest pretend ];
++
++  meta = with stdenv.lib; {
++    description = "Core utilities for Python packages";
++    homepage = "https://github.com/pypa/packaging";
++    license = [ licenses.bsd2 licenses.asl20 ];
++    maintainers = with maintainers; [ bennofs ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd51170f95e6..2efbf110f211 100644
+index 2efbf110f211..4e63cf54c3b2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29914,26 +29914,7 @@ EOF
+@@ -29897,22 +29897,7 @@ EOF
      };
    };
  
--  pytoml = buildPythonPackage rec {
--    name = "pytoml-${version}";
--    version = "0.1.11";
--
--    checkPhase = "${python.interpreter} test/test.py";
--
--    # fetchgit used to ensure test submodule is available
--    src = pkgs.fetchgit {
--      url = "${meta.homepage}.git";
--      rev = "refs/tags/v${version}";
--      sha256 = "1jiw04zk9ccynr8kb1vqh9r1p2kh0al7g7b1f94911iazg7dgs9j";
+-  packaging = buildPythonPackage rec {
+-    name = "packaging-16.8";
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/p/packaging/${name}.tar.gz";
+-      sha256 = "5d50835fdf0a7edf0b55e311b7c887786504efea1177abd7e69329a8e5ea619e";
 -    };
+-    propagatedBuildInputs = with self; [ pyparsing six ];
+-    buildInputs = with self; [ pytest pretend ];
 -
--    meta = {
--      description = "A TOML parser/writer for Python";
--      homepage    = https://github.com/avakar/pytoml;
--      license     = licenses.mit;
--      maintainers = with maintainers; [ peterhoeg ];
+-    meta = with pkgs.stdenv.lib; {
+-      description = "Core utilities for Python packages";
+-      homepage = "https://github.com/pypa/packaging";
+-      license = [ licenses.bsd2 licenses.asl20 ];
+-      maintainers = with maintainers; [ bennofs ];
 -    };
 -  };
-+  pytoml = callPackage ../development/python-modules/pytoml { };
++  packaging = callPackage ../development/python-modules/packaging { };
  
-   pypandoc = callPackage ../development/python-modules/pypandoc { };
+   pytoml = callPackage ../development/python-modules/pytoml { };
  
