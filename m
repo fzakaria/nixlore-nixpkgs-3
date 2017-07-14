@@ -1,12 +1,12 @@
 From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Installer changes
-Date: Fri, 14 Jul 2017 14:11:59 +0000
-Message-ID: <27342.rc127465331@nixpkgs.nixlore.dev>
-In-Reply-To: <27342.rc127461439@nixpkgs.nixlore.dev>
-References: <27342@nixpkgs.nixlore.dev> <27342.rc127461439@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 14:12:22 +0000
+Message-ID: <27342.rc127465423@nixpkgs.nixlore.dev>
+In-Reply-To: <27342.patch.77ce02201e1b@nixpkgs.nixlore.dev>
+References: <27342@nixpkgs.nixlore.dev> <27342.patch.77ce02201e1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#discussion_r127465331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#discussion_r127465423
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,9 +17,5 @@ Content-Transfer-Encoding: 8bit
 >      system_root=$closure
 >      # Create a temporary file ending in .closure (so nixos-prepare-root knows to --import it) to transport the store closure
 >      # to the filesytem we're preparing. Also delete it on exit!
-> -    nix-store --export $(nix-store -qR $closure) > $system_closure
-> +    # Run in background to avoid blocking while trying to write to the FIFO
-> +    # $system_closure refers to
-> +    nix-store --export $(nix-store -qR $closure) > $system_closure &
 
-Presumably this will all go away with Nix 1.12 where we can do a `nix copy` between stores.
+"Also delete it on exit" no longer applies right?
