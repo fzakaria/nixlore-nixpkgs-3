@@ -1,25 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Installer changes
-Date: Fri, 14 Jul 2017 14:15:45 +0000
-Message-ID: <27342.rc127466202@nixpkgs.nixlore.dev>
-In-Reply-To: <27342.rc127461439@nixpkgs.nixlore.dev>
-References: <27342@nixpkgs.nixlore.dev> <27342.rc127461439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dropbox: 29.4.20 -> 30.4.22
+Date: Fri, 14 Jul 2017 14:16:41 +0000
+Message-ID: <27382.merged.1500041801@nixpkgs.nixlore.dev>
+In-Reply-To: <27382@nixpkgs.nixlore.dev>
+References: <27382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#discussion_r127466202
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27382
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
-> @@ -132,7 +138,9 @@ else
->      system_root=$closure
->      # Create a temporary file ending in .closure (so nixos-prepare-root knows to --import it) to transport the store closure
->      # to the filesytem we're preparing. Also delete it on exit!
-> -    nix-store --export $(nix-store -qR $closure) > $system_closure
-> +    # Run in background to avoid blocking while trying to write to the FIFO
-> +    # $system_closure refers to
-> +    nix-store --export $(nix-store -qR $closure) > $system_closure &
-
-`nixos-prepare-root` is already using some 1.12 features for copying, but it's probably worth revising the overall mechanism to better take advantage of 1.12. It should also help with the space issues.
+Merged into master as 8c9273a8e963370fb2de20d6b738b15eb0eb9bb4.
