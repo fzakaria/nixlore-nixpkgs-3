@@ -1,23 +1,40 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grub module: assume /nix/store is a bind mount even if it is not read only
-Date: Fri, 14 Jul 2017 10:09:43 +0000
-Message-ID: <27367.rc127426405@nixpkgs.nixlore.dev>
-In-Reply-To: <27367.rc127393540@nixpkgs.nixlore.dev>
-References: <27367@nixpkgs.nixlore.dev> <27367.rc127393540@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
+Date: Fri, 14 Jul 2017 10:28:00 +0000
+Message-ID: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27367#discussion_r127426405
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/grub/install-grub.pl b/nixos/modules/system/boot/loader/grub/install-grub.pl
-> @@ -122,7 +122,7 @@ sub GetFs {
->          my @superOptions = split /,/, $fields[$n + 2];
->  
->          # Skip the read-only bind-mount on /nix/store.
-> -        next if $mountPoint eq "/nix/store" && (grep { $_ eq "rw" } @superOptions) && (grep { $_ eq "ro" } @mountOptions);
+###### Motivation for this change
 
-they refer to the same device as another mountpoint which is a prefix.
-My perl knowledge would be insufficient to implement this, though.
+This is the first batch of `python-packages.nix` cleanup as discuss [here](https://github.com/NixOS/nixpkgs/issues/25375#issuecomment-315313691).
+
+###### Things done
+
+- [X] Tested using sandboxing : [nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution :  tested using [this](https://github.com/NixOS/nixpkgs/pull/27379#issuecomment-315525672) scripts
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Additional information
+
+`altair` and `pygame_sdl2` failed to build on python 3.6 **before** this PR, I test against upstream/master 
+
+Try to run following command on your system, if there is no error please reply to me so I can fix them.
+
+    $ nix-shell -p python36Packages.altair
+    $ nix-shell -p python36Packages.pygame_sdl2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27379
+base-commit: 78fc7269be11dbe85921a5d40ff9d526cdf7ea6e
