@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Fri, 14 Jul 2017 10:36:35 +0000
-Message-ID: <27379.rc127430178@nixpkgs.nixlore.dev>
-In-Reply-To: <27379.patch.071e09559e7e@nixpkgs.nixlore.dev>
-References: <27379@nixpkgs.nixlore.dev> <27379.patch.071e09559e7e@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 10:40:00 +0000
+Message-ID: <27379.rc127430592@nixpkgs.nixlore.dev>
+In-Reply-To: <27379.rc127430178@nixpkgs.nixlore.dev>
+References: <27379@nixpkgs.nixlore.dev> <27379.rc127430178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127430178
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127430592
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  src = fetchurl {
 
-do you also want to convert instances of `fetchurl` to `fetchPypi` or do you want to keep this out of scope of pull request?
+I think for now, to make it easy for me, just moving `buildPythonPackges` out and use `callPackage` first.
