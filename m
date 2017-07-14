@@ -1,17 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jfrankenau" <jfrankenau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stable upstream branch?
-Date: Fri, 14 Jul 2017 16:30:04 +0000
-Message-ID: <27385.c315404523@nixpkgs.nixlore.dev>
-In-Reply-To: <27385@nixpkgs.nixlore.dev>
-References: <27385@nixpkgs.nixlore.dev>
+Subject: Update Evince due to CVE-2017-1000083
+Date: Fri, 14 Jul 2017 16:33:09 +0000
+Message-ID: <27388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27385#issuecomment-315404523
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27388
+X-GitHub-Login: jfrankenau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think your suggestion is likely to create some fewer conflicts, specifically on files where exactly the same changes have been picked from master to stable.  Those could be auto-solved by `git-rerere` in the approach I suggested, but it seems better to get rid of them.
+There is a [bug](https://bugzilla.gnome.org/show_bug.cgi?id=784630) in Evince which has been assigned CVE-2017-1000083. The fix should be cherry-picked to release. I have no idea how to do this as the update script for Gnome only picks tagged application releases if I understand correctly. The backported fix for Gnome 3.22 can be found here: https://git.gnome.org/browse/evince/commit/?h=gnome-3-22&id=fa072dbbfd964e85b4a54f8e34751cf62c77d0ea
 
-I believe you can easily use the approach even without having an official branch like this.  Still, there could be one, as there won't be much work due to periodical re-merges due to multiple stable branches getting commits "in parallel" sometimes.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27388
