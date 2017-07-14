@@ -1,89 +1,75 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/23] python.pkgs.acoustics move to separate expression
-Date: Fri, 14 Jul 2017 10:28:03 +0000
-Message-ID: <27379.patch.38b5d69d9519@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/23] python.pkgs.ansicolor move to separate expression
+Date: Fri, 14 Jul 2017 10:28:04 +0000
+Message-ID: <27379.patch.55664cf63755@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/38b5d69d9519ed34c440cfebf12de4383eea5241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/55664cf63755b3f8085e27be70eb2205f2dcac17
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/acoustics/default.nix      | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 24 +---------------
- 2 files changed, 29 insertions(+), 23 deletions(-)
- create mode 100644 pkgs/development/python-modules/acoustics/default.nix
+ .../python-modules/ansicolor/default.nix      | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 17 +--------------
+ 2 files changed, 22 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/ansicolor/default.nix
 
-diff --git a/pkgs/development/python-modules/acoustics/default.nix b/pkgs/development/python-modules/acoustics/default.nix
+diff --git a/pkgs/development/python-modules/ansicolor/default.nix b/pkgs/development/python-modules/ansicolor/default.nix
 new file mode 100644
-index 000000000000..2c1ef8ebcc92
+index 000000000000..f196ad364da4
 --- /dev/null
-+++ b/pkgs/development/python-modules/acoustics/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/ansicolor/default.nix
+@@ -0,0 +1,21 @@
 +{
-+stdenv, lib, buildPythonPackage, fetchPypi,
-+cython, pytest, numpy, scipy, matplotlib, pandas, tabulate
++stdenv, lib, buildPythonPackage, fetchPypi
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "acoustics";
-+  version = "0.1.2";
++  pname = "ansicolor";
++  version = "0.2.4";
 +  name = "${pname}-${version}";
-+
-+  buildInputs = [ cython pytest ];
-+  propagatedBuildInputs = [ numpy scipy matplotlib pandas tabulate ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "b75a47de700d01e704de95953a6e969922b2f510d7eefe59f7f8980ad44ad1b7";
++    sha256 = "0zlkk9706xn5yshwzdn8xsfkim8iv44zsl6qjwg2f4gn62rqky1h";
 +  };
 +
-+  # Tests not distributed
-+  doCheck = false;
-+
 +  meta = {
-+    description = "A package for acousticians";
-+    maintainer = with lib.maintainers; [ fridh ];
-+    license = with lib.licenses; [ bsd3 ];
-+    homepage = https://github.com/python-acoustics/python-acoustics;
++    homepage = "https://github.com/numerodix/ansicolor/";
++    description = "A library to produce ansi color output and colored highlighting and diffing";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ andsild ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index afcee02e6c17..fa3eff7cdfb2 100644
+index fa3eff7cdfb2..5af46618c33e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -84,29 +84,7 @@ in {
+@@ -100,22 +100,7 @@ in {
  
-   vowpalwabbit = callPackage ../development/python-modules/vowpalwabbit { pythonPackages = self; };
+   agate-sql = callPackage ../development/python-modules/agate-sql { };
  
--  acoustics = buildPythonPackage rec {
--    pname = "acoustics";
--    version = "0.1.2";
--    name = pname + "-" + version;
+-  ansicolor = buildPythonPackage rec {
+-    name = "ansicolor-${version}";
+-    version = "0.2.4";
 -
--    buildInputs = with self; [ cython pytest ];
--    propagatedBuildInputs = with self; [ numpy scipy matplotlib pandas tabulate ];
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/${builtins.substring 0 1 pname}/${pname}/${name}.tar.gz";
--      sha256 = "b75a47de700d01e704de95953a6e969922b2f510d7eefe59f7f8980ad44ad1b7";
+-    src = pkgs.fetchurl{
+-      url = "mirror://pypi/a/ansicolor/${name}.tar.gz";
+-      sha256 = "0zlkk9706xn5yshwzdn8xsfkim8iv44zsl6qjwg2f4gn62rqky1h";
 -    };
--
--    # Tests not distributed
--    doCheck = false;
 -
 -    meta = {
--      description = "A package for acousticians";
--      maintainer = with maintainers; [ fridh ];
--      license = with licenses; [ bsd3 ];
--      homepage = https://github.com/python-acoustics/python-acoustics;
+-      homepage = "https://github.com/numerodix/ansicolor/";
+-      description = "A library to produce ansi color output and colored highlighting and diffing";
+-      license = licenses.asl20;
+-      maintainers = with maintainers; [ andsild ];
 -    };
 -  };
-+  acoustics = callPackage ../development/python-modules/acoustics { };
++  ansicolor = callPackage ../development/python-modules/ansicolor { };
  
-   "3to2" = callPackage ../development/python-modules/3to2 { };
+   asn1crypto = callPackage ../development/python-modules/asn1crypto { };
  
