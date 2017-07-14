@@ -1,15 +1,22 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nova-filters: bug fix and add maintainer
-Date: Fri, 14 Jul 2017 10:50:25 +0000
-Message-ID: <27343.merged.1500029425@nixpkgs.nixlore.dev>
-In-Reply-To: <27343@nixpkgs.nixlore.dev>
-References: <27343@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 10:50:31 +0000
+Message-ID: <27343.rc127431993@nixpkgs.nixlore.dev>
+In-Reply-To: <27343.rc127084562@nixpkgs.nixlore.dev>
+References: <27343@nixpkgs.nixlore.dev> <27343.rc127084562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27343#discussion_r127431993
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df34c92af5f5f3df127dceb7b796d3283f3dadd2.
+> diff --git a/pkgs/applications/audio/nova-filters/default.nix b/pkgs/applications/audio/nova-filters/default.nix
+> @@ -16,6 +16,7 @@ stdenv.mkDerivation rec {
+>      sed -i -e '4d' SConstruct
+>      sed -i "s@mfpmath=sse@mfpmath=sse -I ${boost.dev}/include@g" SConstruct
+>      sed -i "s@ladspa.h@${ladspaH}/include/ladspa.h@g" filters.cpp
+> +    sed -i "s@LADSPA_HINT_SAMPLE_RATE, 0, 0.5@LADSPA_HINT_SAMPLE_RATE, 0.0001, 0.5@g" filters.cpp
+
+ok then.
