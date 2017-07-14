@@ -1,36 +1,37 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dropbox: 29.4.20 -> 30.4.22
-Date: Fri, 14 Jul 2017 12:16:14 +0000
-Message-ID: <27382@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dropbox: 29.4.20 -> 30.4.22
+Date: Fri, 14 Jul 2017 12:16:15 +0000
+Message-ID: <27382.patch.640137d2cb44@nixpkgs.nixlore.dev>
+In-Reply-To: <27382@nixpkgs.nixlore.dev>
+References: <27382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27382/commits/640137d2cb444c1a97caebd39ec61d891d5d4f2f
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
-The Dropbox client stops working when a new stable version is released.
-
-### Testing
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/dropbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27382
-base-commit: df34c92af5f5f3df127dceb7b796d3283f3dadd2
+diff --git a/pkgs/applications/networking/dropbox/default.nix b/pkgs/applications/networking/dropbox/default.nix
+index 8eed4b7856ad..155c8787430d 100644
+--- a/pkgs/applications/networking/dropbox/default.nix
++++ b/pkgs/applications/networking/dropbox/default.nix
+@@ -24,11 +24,11 @@
+ let
+   # NOTE: When updating, please also update in current stable,
+   # as older versions stop working
+-  version = "29.4.20";
++  version = "30.4.22";
+   sha256 =
+     {
+-      "x86_64-linux" = "0w8n8q846mqq8f3yisn9xazf323sn579zyp1kwrdrmmqalwiwcl2";
+-      "i686-linux"   = "0zgdnpizgkw2q6wglkdhpzzrhnpplfi2ldcw1z0k9r6slici5mfk";
++      "x86_64-linux" = "0qc99j6hpd1k5bmvcll3rjglksrjw0mw2nrwj3s3kh55j6fy8a0r";
++      "i686-linux"   = "0zyl1q76cpwly4k7h4klnyrv50nyxi2wpz5sii1a00jbmr7snhab";
+     }."${stdenv.system}" or (throw "system ${stdenv.system} not supported");
+ 
+   arch =
