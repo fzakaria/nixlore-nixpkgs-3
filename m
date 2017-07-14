@@ -1,35 +1,41 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/libvirt: prevent OVMF path from being garbage collected
-Date: Fri, 14 Jul 2017 15:35:08 +0000
-Message-ID: <27387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/libvirt: modify xml with xmlstarlet
+Date: Fri, 14 Jul 2017 15:35:09 +0000
+Message-ID: <27387.patch.292827b0e0a5@nixpkgs.nixlore.dev>
+In-Reply-To: <27387@nixpkgs.nixlore.dev>
+References: <27387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27387/commits/292827b0e0a52312a1abe67bfc8baa44afd04e27
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Prevent probable issue when using libvirt service with OVMF due to the path to OVMF being garbage collected.
+Instead of grep and sed, which is brittle.
 
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(I don't know how to preserve the comment we currently add to say that
+this line is auto-updated. But I don't think it adds much value, so I'm
+not spending any effort on it.)
 ---
+ nixos/modules/virtualisation/libvirtd.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27387
-base-commit: 407b56986e1915847f4526ffb9aa9465c73f746f
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 10a38b99f871..c8742b27c6d5 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -162,11 +162,11 @@ in {
+         for file in /var/lib/libvirt/qemu/*.xml /var/lib/libvirt/lxc/*.xml; do
+             test -f "$file" || continue
+             # get (old) emulator path from config file
+-            emulator=$(grep "^[[:space:]]*<emulator>" "$file" | sed 's,^[[:space:]]*<emulator>\(.*\)</emulator>.*,\1,')
++            emulator=$("${pkgs.xmlstarlet}/bin/xmlstarlet" select --template --value-of "/domain/devices/emulator" "$file")
+             # get a (definitely) working emulator path by re-scanning $PATH
+             new_emulator=$(PATH=${pkgs.libvirt}/libexec:$PATH command -v $(basename "$emulator"))
+             # write back
+-            sed -i "s,^[[:space:]]*<emulator>.*,    <emulator>$new_emulator</emulator> <!-- WARNING: emulator dirname is auto-updated by the nixos libvirtd module -->," "$file"
++            "${pkgs.xmlstarlet}/bin/xmlstarlet" edit --inplace --update "/domain/devices/emulator" -v "$new_emulator" "$file"
+         done
+       ''; # */
+ 
