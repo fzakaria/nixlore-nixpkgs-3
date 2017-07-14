@@ -1,128 +1,48 @@
-From: "Joachim Fasting" <joachifm@fastmail.fm>
+From: "pbogdan" <pbogdan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] OVMF: separate output for ovmf binaries
-Date: Fri, 14 Jul 2017 18:21:48 +0000
-Message-ID: <27389.patch.1436cc45afe5@nixpkgs.nixlore.dev>
-In-Reply-To: <27389@nixpkgs.nixlore.dev>
-References: <27389@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] chrome/chromium: beta and dev fixes for release-17.03.
+Date: Fri, 14 Jul 2017 18:26:46 +0000
+Message-ID: <27390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27389/commits/1436cc45afe583e513dec3421e9833a49fe38a99
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27390
+X-GitHub-Login: pbogdan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OVMF{,CODE,VARS}.fd are now available in a dedicated fd output, greatly
-reducing the closure in the common case where only those files are used (a
-few MBs versus several hundred MBs for the full OVMF).
+###### Motivation for this change
 
-Note: it's unclear why `dontPatchELF` is now necessary for the build to
-pass (on my end, at any rate) but it doesn't make much sense to run this
-fixup anyway,
+https://github.com/NixOS/nixpkgs/issues/27241 chrome / chromium versions >= 59 are currently not functional on the release-17.03 branch. On release-17.03 this only impacts beta and dev variants. 
+This is an attempt to backport, and adapt if necessary, a minimum set of changes from unstable to address the issue. 
+I need to note that I'm quite new to Nix ecosystem and it's first time I'm working on chrome / chromium expressions, or anything related to those packages in general.
+Rough overview of changes / commits as they currently stand:
 
-Note: my reading of xen's INSTALL suggests that --with-system-ovmf should
-point directly to the OVMF binary.  As such, the previous invocation was
-incorrect (it pointed to the root of the OVMF tree).  In any case, I have
-only built xen with `--with-system-ovmf`, I have not tested it.
+Changes backported from unstable:
 
-Fixes https://github.com/NixOS/nixpkgs/issues/25854
-Closes https://github.com/NixOS/nixpkgs/pull/25855
+- 9872fb2 cherry-picked from unstable, introduces initial support for gtk3 in chrome / chromium.
+- aa0654b cherry-picked from unstable, https://github.com/NixOS/nixpkgs/pull/26512
+- 58d7712 Removes a patch that's no longer needed for 58.x.x.x, and breaks chromium build for 59.x.x.x. This has already been implemented in unstable as part of https://github.com/NixOS/nixpkgs/commit/74fd4de95679bddaae7c1c6c58432c5bc207fc41#diff-f286bd0559a1a8a82983af7fe0830d69L137 
 
-(cherry picked from commit 252dcd62f39ec9163832805dd41286c75f802530)
+Changes to adapt those to release-17.03:
 
-[Bjørn: Conflicts in pkgs/applications/virtualization/xen/4.5.nix were
-resolved by dropping the changes. In branch release-17.03
-.../xen/4.5.nix doesn't use OVMF at all.]
+- 1e95dcd - beta and dev variants would fail to build when using system versions of libxml2 / libxslt. This has been addressed in the commit referenced above (https://github.com/NixOS/nixpkgs/commit/74fd4de95679bddaae7c1c6c58432c5bc207fc41#diff-f286bd0559a1a8a82983af7fe0830d69L137) Unfortunately this required a manual bump of beta in `upstream-info.nix` as beta wouldn't build at all, either using system or bundled versions of the libraries.
+- 7c661d1 - addresses issue of chrome / chromium not being able to save its settings. This one I'm unsure of as it seems unlikely this wouldn't have been caught in https://github.com/NixOS/nixpkgs/pull/26512 referenced above. And yet settings would be lost for me upon a restart of the programme without this change. I don't run a desktop environment such as GNOME which could be relevant, or perhaps it's related to some other changes that are present in unstable but not in release-17.03
+- 517e23a - I suspect this isn't an issue on unstable, when resolving the `defaultIconTheme` attribute it may refer to either `gnome2.defaultIconTheme` or `gnome3.defaultIconTheme` depending on whether browser version is >= 59. Since on unstable all of them satisfy this condition it will always be `gnome3`, on release-17.03 where the stable version are 58.x.x.x.x it resolves to `gnome2.defaultIconTheme` attribute which doesn't exist.
+
+`nixos/tests/chromium.nix` test passes for all chromium variants, brief user testing shows all browsers to be functional, and issues from https://github.com/NixOS/nixpkgs/pull/26512 appear to be addressed.
+
+###### Things done
+
+- [x] Tested using sandboxing  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)  on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- nixos/modules/virtualisation/libvirtd.nix         | 2 +-
- nixos/modules/virtualisation/qemu-vm.nix          | 2 +-
- nixos/tests/boot.nix                              | 4 ++--
- nixos/tests/installer.nix                         | 2 +-
- pkgs/applications/virtualization/OVMF/default.nix | 9 +++++++++
- 5 files changed, 14 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 58581eed74a1..10a38b99f871 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -15,7 +15,7 @@ let
-   '';
-   qemuConfigFile = pkgs.writeText "qemu.conf" ''
-     ${optionalString cfg.qemuOvmf ''
--      nvram = ["${pkgs.OVMF}/FV/OVMF_CODE.fd:${pkgs.OVMF}/FV/OVMF_VARS.fd"]
-+      nvram = ["${pkgs.OVMF.fd}/FV/OVMF_CODE.fd:${pkgs.OVMF.fd}/FV/OVMF_VARS.fd"]
-     ''}
-     ${cfg.qemuVerbatimConfig}
-   '';
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 1933f11d1fff..03c9fc3424f6 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -125,7 +125,7 @@ let
-               bootFlash=$out/bios.bin
-               ${qemu}/bin/qemu-img create -f qcow2 $diskImage "40M"
-               ${if cfg.useEFIBoot then ''
--                cp ${pkgs.OVMF-CSM}/FV/OVMF.fd $bootFlash
-+                cp ${pkgs.OVMF-CSM.fd}/FV/OVMF.fd $bootFlash
-                 chmod 0644 $bootFlash
-               '' else ''
-               ''}
-diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-index 3ea0df65c8b5..69ab4755e444 100644
---- a/nixos/tests/boot.nix
-+++ b/nixos/tests/boot.nix
-@@ -40,12 +40,12 @@ in {
- 
-     uefiCdrom = makeBootTest "uefi-cdrom" ''
-         cdrom => glob("${iso}/iso/*.iso"),
--        bios => '${pkgs.OVMF}/FV/OVMF.fd'
-+        bios => '${pkgs.OVMF.fd}/FV/OVMF.fd'
-       '';
- 
-     uefiUsb = makeBootTest "uefi-usb" ''
-         usb => glob("${iso}/iso/*.iso"),
--        bios => '${pkgs.OVMF}/FV/OVMF.fd'
-+        bios => '${pkgs.OVMF.fd}/FV/OVMF.fd'
-       '';
- 
-     netboot = let
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index 35dd00fe630f..c5298f8b4243 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -57,7 +57,7 @@ let
-         (if system == "x86_64-linux" then "-m 768 " else "-m 512 ") +
-         (optionalString (system == "x86_64-linux") "-cpu kvm64 ");
-       hdFlags = ''hda => "vm-state-machine/machine.qcow2", hdaInterface => "${iface}", ''
--        + optionalString (bootLoader == "systemd-boot") ''bios => "${pkgs.OVMF}/FV/OVMF.fd", '';
-+        + optionalString (bootLoader == "systemd-boot") ''bios => "${pkgs.OVMF.fd}/FV/OVMF.fd", '';
-     in
-     ''
-       $machine->start;
-diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-index fc3c679d414d..6401ecc22e15 100644
---- a/pkgs/applications/virtualization/OVMF/default.nix
-+++ b/pkgs/applications/virtualization/OVMF/default.nix
-@@ -14,6 +14,8 @@ in
- stdenv.mkDerivation (edk2.setup "OvmfPkg/OvmfPkg${targetArch}.dsc" {
-   name = "OVMF-2014-12-10";
- 
-+  outputs = [ "out" "fd" ];
-+
-   # TODO: properly include openssl for secureBoot
-   buildInputs = [nasm iasl] ++ stdenv.lib.optionals (secureBoot == true) [ openssl ];
- 
-@@ -47,6 +49,13 @@ stdenv.mkDerivation (edk2.setup "OvmfPkg/OvmfPkg${targetArch}.dsc" {
-       build -D CSM_ENABLE -D FD_SIZE_2MB ${if secureBoot then "-DSECURE_BOOT_ENABLE=TRUE" else ""}
-     '';
- 
-+  postFixup = ''
-+    mkdir -p $fd/FV
-+    mv $out/FV/OVMF{,_CODE,_VARS}.fd $fd/FV
-+  '';
-+
-+  dontPatchELF = true;
-+
-   meta = {
-     description = "Sample UEFI firmware for QEMU and KVM";
-     homepage = http://sourceforge.net/apps/mediawiki/tianocore/index.php?title=OVMF;
+GitHub: https://github.com/NixOS/nixpkgs/pull/27390
+base-commit: 2d491aafd03246e505d96959c9af833293f24947
