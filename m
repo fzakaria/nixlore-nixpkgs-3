@@ -1,25 +1,17 @@
-From: "olejorgenb" <olejorgenb@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
-Date: Fri, 14 Jul 2017 17:07:16 +0000
-Message-ID: <27292.rc127503301@nixpkgs.nixlore.dev>
-In-Reply-To: <27292.rc127090031@nixpkgs.nixlore.dev>
-References: <27292@nixpkgs.nixlore.dev> <27292.rc127090031@nixpkgs.nixlore.dev>
+Subject: Re: nginx: add listen option
+Date: Fri, 14 Jul 2017 17:26:14 +0000
+Message-ID: <27287.c315417345@nixpkgs.nixlore.dev>
+In-Reply-To: <27287@nixpkgs.nixlore.dev>
+References: <27287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#discussion_r127503301
-X-GitHub-Login: olejorgenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27287#issuecomment-315417345
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -179,6 +179,10 @@ Additional information.
-> 
->  <listitem>
->  <para>Rebase you branch against current <command>master</command>.</para>
-> +<note>
-> +  <para>If the rebase fails it might be because the commit from <command>nixos-version</command> happened to be cherry-picked (not an ancestor of master). This is usually mentioned in the commit message.</para>
-> +  <para>A simple fix is to extract the commits (<command>git format-patch SHA_FIRST_COMMIT..HEAD --stdout > temp-changes</command>), recreate the branch from master, and replay the commits (<command>git am temp-changes</command>)</para>
-> +</note>
+Ok, It's not so trivial. What should `forceSSL` do when there are multiple addresses and ports?
 
-Ups, sorry. Fixed.
+Here is my attempt: https://github.com/rnhmjoj/nixpkgs/commit/e40f3bea3e20127aced4f7b806173b6868bd0724
