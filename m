@@ -1,99 +1,90 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/23] python.pkgs.vine move to separate expression
-Date: Fri, 14 Jul 2017 10:28:15 +0000
-Message-ID: <27379.patch.8f243814fb52@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/23] python.pkgs.stripe move to separate expression
+Date: Fri, 14 Jul 2017 10:28:16 +0000
+Message-ID: <27379.patch.880379669fe3@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/8f243814fb520edf7f0c6f7931acc505238eb884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/880379669fe3a2550369cc27c273bb1b31a2e7fb
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vine/default.nix           | 25 +++++++++++++++++
- pkgs/top-level/python-packages.nix            | 28 +++----------------
- 2 files changed, 29 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/vine/default.nix
+ .../python-modules/stripe/default.nix         | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 30 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/stripe/default.nix
 
-diff --git a/pkgs/development/python-modules/vine/default.nix b/pkgs/development/python-modules/vine/default.nix
+diff --git a/pkgs/development/python-modules/stripe/default.nix b/pkgs/development/python-modules/stripe/default.nix
 new file mode 100644
-index 000000000000..02e6058dc4ae
+index 000000000000..71939c6b26dd
 --- /dev/null
-+++ b/pkgs/development/python-modules/vine/default.nix
-@@ -0,0 +1,25 @@
++++ b/pkgs/development/python-modules/stripe/default.nix
+@@ -0,0 +1,29 @@
 +{
 +stdenv, lib, buildPythonPackage, fetchPypi,
-+case, pytest, pythonOlder
++unittest2, mock, requests
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vine";
-+  version = "1.1.3";
++  pname = "stripe";
++  version = "1.41.1";
 +  name = "${pname}-${version}";
 +
-+  disable = pythonOlder "2.7";
++  # Tests require network connectivity and there's no easy way to disable
++  # them. ~ C.
++  doCheck = false;
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "0h94x9mc9bspg23lb1f73h7smdzc39ps7z7sm0q38ds9jahmvfc7";
++    sha256 = "0zvffvq933ia5w5ll6xhx2zgvppgc6zc2mxhc6f0kypw5g2fxvz5";
 +  };
 +
-+  buildInputs = [ case pytest ];
++  buildInputs = [ unittest2 mock ];
++
++  propagatedBuildInputs = [ requests ];
 +
 +  meta = {
-+    description = "Python promises";
-+    homepage = https://github.com/celery/vine;
-+    license = lib.licenses.bsd3;
++    description = "Stripe Python bindings";
++    homepage = "https://github.com/stripe/stripe-python";
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 103307a1095b..623db1934995 100644
+index 623db1934995..c84751760c5c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -30035,25 +30035,7 @@ EOF
+@@ -30009,29 +30009,7 @@ EOF
+ 
+   typed-ast = callPackage ../development/python-modules/typed-ast { };
+ 
+-  stripe = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "stripe";
+-    version = "1.41.1";
+-
+-    # Tests require network connectivity and there's no easy way to disable
+-    # them. ~ C.
+-    doCheck = false;
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/s/${pname}/${name}.tar.gz";
+-      sha256 = "0zvffvq933ia5w5ll6xhx2zgvppgc6zc2mxhc6f0kypw5g2fxvz5";
+-    };
+-
+-    buildInputs = with self; [ unittest2 mock ];
+-    propagatedBuildInputs = with self; [ requests ];
+-
+-    meta = {
+-      homepage = "https://github.com/stripe/stripe-python";
+-      description = "Stripe Python bindings";
+-      license = licenses.mit;
+-    };
+-  };
++  stripe = callPackage ../development/python-modules/stripe { };
  
    uranium = callPackage ../development/python-modules/uranium { };
  
--  vine = buildPythonPackage rec {
--    name = "vine-${version}";
--    version = "1.1.3";
--
--    disable = pythonOlder "2.7";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/v/vine/${name}.tar.gz";
--      sha256 = "0h94x9mc9bspg23lb1f73h7smdzc39ps7z7sm0q38ds9jahmvfc7";
--    };
--
--    buildInputs = with self; [ case pytest ];
--
--    meta = {
--      homepage = https://github.com/celery/vine;
--      description = "python promises";
--      license = licenses.bsd3;
--    };
--  };
-+  vine = callPackage ../development/python-modules/vine { };
- 
-   wp_export_parser = buildPythonPackage rec {
-     name = "${pname}-${version}";
-@@ -30067,13 +30049,11 @@ EOF
-     };
-   };
- 
--  wptserve = callPackage ../development/python-modules/wptserve {};
-+  wptserve = callPackage ../development/python-modules/wptserve { };
- 
--  yenc = callPackage ../development/python-modules/yenc {
--  };
-+  yenc = callPackage ../development/python-modules/yenc { };
- 
--  zeep = callPackage ../development/python-modules/zeep {
--  };
-+  zeep = callPackage ../development/python-modules/zeep { };
- 
-   zeitgeist = if isPy3k then throw "zeitgeist not supported for interpreter ${python.executable}" else
-     (pkgs.zeitgeist.override{python2Packages=self;}).py;
