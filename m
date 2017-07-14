@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Stable upstream branch?
-Date: Fri, 14 Jul 2017 14:12:53 +0000
-Message-ID: <27385.c315369793@nixpkgs.nixlore.dev>
-In-Reply-To: <27385@nixpkgs.nixlore.dev>
-References: <27385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Installer changes
+Date: Fri, 14 Jul 2017 14:15:45 +0000
+Message-ID: <27342.rc127466202@nixpkgs.nixlore.dev>
+In-Reply-To: <27342.rc127461439@nixpkgs.nixlore.dev>
+References: <27342@nixpkgs.nixlore.dev> <27342.rc127461439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27385#issuecomment-315369793
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27342#discussion_r127466202
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, stable branches are cut from master and they're dead-end.  The other way you suggest seems less flexible, e.g. I can't see how to well do changes that are specific to a stable branch.  For example, a CVE might be solved by update on master and by a patch on stable.
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -132,7 +138,9 @@ else
+>      system_root=$closure
+>      # Create a temporary file ending in .closure (so nixos-prepare-root knows to --import it) to transport the store closure
+>      # to the filesytem we're preparing. Also delete it on exit!
+> -    nix-store --export $(nix-store -qR $closure) > $system_closure
+> +    # Run in background to avoid blocking while trying to write to the FIFO
+> +    # $system_closure refers to
+> +    nix-store --export $(nix-store -qR $closure) > $system_closure &
+
+`nixos-prepare-root` is already using some 1.12 features for copying, but it's probably worth revising the overall mechanism to better take advantage of 1.12. It should also help with the space issues.
