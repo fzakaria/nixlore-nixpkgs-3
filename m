@@ -1,20 +1,25 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "olejorgenb" <olejorgenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Fri, 14 Jul 2017 16:56:37 +0000
-Message-ID: <27379.rc127501132@nixpkgs.nixlore.dev>
-In-Reply-To: <27379.patch.a9ab6fd782bd@nixpkgs.nixlore.dev>
-References: <27379@nixpkgs.nixlore.dev> <27379.patch.a9ab6fd782bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
+Date: Fri, 14 Jul 2017 17:07:16 +0000
+Message-ID: <27292.rc127503301@nixpkgs.nixlore.dev>
+In-Reply-To: <27292.rc127090031@nixpkgs.nixlore.dev>
+References: <27292@nixpkgs.nixlore.dev> <27292.rc127090031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127501132
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#discussion_r127503301
+X-GitHub-Login: olejorgenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +stdenv, lib, pkgs, buildPythonPackage, fetchFromGitHub,
+> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
+> @@ -179,6 +179,10 @@ Additional information.
+> 
+>  <listitem>
+>  <para>Rebase you branch against current <command>master</command>.</para>
+> +<note>
+> +  <para>If the rebase fails it might be because the commit from <command>nixos-version</command> happened to be cherry-picked (not an ancestor of master). This is usually mentioned in the commit message.</para>
+> +  <para>A simple fix is to extract the commits (<command>git format-patch SHA_FIRST_COMMIT..HEAD --stdout > temp-changes</command>), recreate the branch from master, and replay the commits (<command>git am temp-changes</command>)</para>
+> +</note>
 
-pkgs is not used here
+Ups, sorry. Fixed.
