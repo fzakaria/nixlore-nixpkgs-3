@@ -1,25 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: Add note about possible cause of rebase onto master failing
-Date: Fri, 14 Jul 2017 12:44:12 +0000
-Message-ID: <27292.rc127448007@nixpkgs.nixlore.dev>
-In-Reply-To: <27292.rc127090031@nixpkgs.nixlore.dev>
-References: <27292@nixpkgs.nixlore.dev> <27292.rc127090031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] make-autostartitem: Use the right path for storing the desktop files
+Date: Fri, 14 Jul 2017 12:47:14 +0000
+Message-ID: <27160.merged.1500036434@nixpkgs.nixlore.dev>
+In-Reply-To: <27160@nixpkgs.nixlore.dev>
+References: <27160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27292#discussion_r127448007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27160
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/submitting-changes.xml b/doc/submitting-changes.xml
-> @@ -179,6 +179,10 @@ Additional information.
-> 
->  <listitem>
->  <para>Rebase you branch against current <command>master</command>.</para>
-> +<note>
-> +  <para>If the rebase fails it might be because the commit from <command>nixos-version</command> happened to be cherry-picked (not an ancestor of master). This is usually mentioned in the commit message.</para>
-> +  <para>A simple fix is to extract the commits (<command>git format-patch SHA_FIRST_COMMIT..HEAD --stdout > temp-changes</command>), recreate the branch from master, and replay the commits (<command>git am temp-changes</command>)</para>
-> +</note>
-
-you did not change anything.
+Merged into master as ce39a9c837d31759a28e5ab22381dbc5622c7880.
