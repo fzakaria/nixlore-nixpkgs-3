@@ -1,15 +1,35 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Node security releases
+Subject: [PATCH 2/3] nodejs: 6.9.5 -> 6.11.1
 Date: Fri, 14 Jul 2017 04:33:56 +0000
-Message-ID: <27372.c315267428@nixpkgs.nixlore.dev>
+Message-ID: <27372.patch.fffe1efa03b4@nixpkgs.nixlore.dev>
 In-Reply-To: <27372@nixpkgs.nixlore.dev>
 References: <27372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27372#issuecomment-315267428
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27372/commits/fffe1efa03b4c59cfabf22d672745a373e22aade
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adisbladis, thanks for your PR! By analyzing the history of the files in this pull request, we identified @LnL7, @gilligan and @cko to be potential reviewers.
+---
+ pkgs/development/web/nodejs/v6.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v6.nix b/pkgs/development/web/nodejs/v6.nix
+index 5fb122aefa86..9419b59e9212 100644
+--- a/pkgs/development/web/nodejs/v6.nix
++++ b/pkgs/development/web/nodejs/v6.nix
+@@ -10,10 +10,10 @@ let
+   baseName = if enableNpm then "nodejs" else "nodejs-slim";
+ in
+   stdenv.mkDerivation (nodejs // rec {
+-    version = "6.9.5";
++    version = "6.11.1";
+     name = "${baseName}-${version}";
+     src = fetchurl {
+       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
+-      sha256 = "1cxnsprv2sy2djskx6yfw14f578s1fwzvmvnw7rh75djajix3znp";
++      sha256 = "6f6655b85919aa54cb045a6d69a226849802fcc26491d0db4ce59873e41cc2b8";
+     };
+   })
