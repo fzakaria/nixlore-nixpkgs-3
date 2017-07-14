@@ -1,85 +1,105 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] python.pkgs.discid move to separate expression
-Date: Fri, 14 Jul 2017 10:28:06 +0000
-Message-ID: <27379.patch.e890258297bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] python.pkgs.pygame_sdl2 move to separate expression
+Date: Fri, 14 Jul 2017 10:28:07 +0000
+Message-ID: <27379.patch.290a6460d890@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/e890258297bfdccba1ef0e83164d05ba3284868b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/290a6460d89092c319c5e982b9d657b71cbdce10
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/discid/default.nix         | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +--------------
- 2 files changed, 28 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/discid/default.nix
+ .../python-modules/pygame_sdl2/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 32 ++---------------
+ 2 files changed, 36 insertions(+), 30 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pygame_sdl2/default.nix
 
-diff --git a/pkgs/development/python-modules/discid/default.nix b/pkgs/development/python-modules/discid/default.nix
+diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
 new file mode 100644
-index 000000000000..5eb000c6bb8f
+index 000000000000..e632674a5b75
 --- /dev/null
-+++ b/pkgs/development/python-modules/discid/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/pygame_sdl2/default.nix
+@@ -0,0 +1,34 @@
 +{
-+  stdenv, lib, pkgs,
-+  buildPythonPackage, fetchPypi
++stdenv, lib, pkgs, buildPythonPackage, fetchFromGitHub,
++cython, SDL2, SDL2_image, SDL2_ttf, SDL2_mixer, libjpeg, libpng
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "discid";
-+  version = "1.1.0";
++  pname = "pygame_sdl2";
++  version = "6.99.10.1227";
 +  name = "${pname}-${version}";
 +
 +  meta = {
-+    description = "Python binding of libdiscid";
-+    homepage    = "https://python-discid.readthedocs.org/";
-+    license     = lib.licenses.lgpl3Plus;
-+    platforms   = lib.platforms.linux;
++    description = "A reimplementation of parts of pygame API using SDL2";
++    homepage    = "https://github.com/renpy/pygame_sdl2";
++    # Some parts are also available under Zlib License
++    license     = lib.licenses.lgpl2;
++    maintainers = with lib.maintainers; [ raskin ];
 +  };
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "b39d443051b26d0230be7a6c616243daae93337a8711dd5d4119bb6a0e516fa8";
-+  };
++  buildInputs = [
++    SDL2 SDL2_image SDL2_ttf SDL2_mixer
++    cython libjpeg libpng ];
 +
-+  patchPhase = ''
-+    substituteInPlace discid/libdiscid.py \
-+      --replace '_open_library(_LIB_NAME)' "_open_library('${pkgs.libdiscid}/lib/libdiscid.so.0')"
++  postInstall = ''
++    ( cd "$out"/include/python*/ ;
++      ln -s pygame-sdl2 pygame_sdl2 || true ; )
 +  '';
++
++  src = fetchFromGitHub {
++    owner = "renpy";
++    repo = "${pname}";
++    rev = "renpy-${version}";
++    sha256 = "10n6janvqh5adn7pcijqwqfh234sybjz788kb8ac6b4l11hy2lx1";
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8d38538208eb..11cec72cca2a 100644
+index 11cec72cca2a..579b21a953cf 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -136,26 +136,7 @@ in {
-     dbus = pkgs.dbus;
-   };
+@@ -196,38 +196,10 @@ in {
  
--  discid = buildPythonPackage rec {
--    name = "discid-1.1.0";
+   pygame-git = callPackage ../development/python-modules/pygame/git.nix { };
+ 
+-  pygame_sdl2 = buildPythonPackage rec {
+-    pname = "pygame_sdl2";
+-    version = "6.99.10.1227";
+-    name = "${pname}-${version}";
 -
 -    meta = {
--      description = "Python binding of libdiscid";
--      homepage    = "https://python-discid.readthedocs.org/";
--      license     = licenses.lgpl3Plus;
--      platforms   = platforms.linux;
+-      description = "A reimplementation of parts of pygame API using SDL2";
+-      homepage    = "https://github.com/renpy/pygame_sdl2";
+-      # Some parts are also available under Zlib License
+-      license     = licenses.lgpl2;
+-      maintainers = with maintainers; [ raskin ];
 -    };
 -
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/d/discid/${name}.tar.gz";
--      sha256 = "b39d443051b26d0230be7a6c616243daae93337a8711dd5d4119bb6a0e516fa8";
--    };
+-    propagatedBuildInputs = with self; [ ];
+-    buildInputs = with pkgs; with self; [
+-      SDL2 SDL2_image SDL2_ttf SDL2_mixer
+-      cython libjpeg libpng ];
 -
--    patchPhase = ''
--      substituteInPlace discid/libdiscid.py \
--        --replace '_open_library(_LIB_NAME)' "_open_library('${pkgs.libdiscid}/lib/libdiscid.so.0')"
+-    postInstall = ''
+-      ( cd "$out"/include/python*/ ;
+-        ln -s pygame-sdl2 pygame_sdl2 || true ; )
 -    '';
+-
+-    src = pkgs.fetchFromGitHub {
+-      owner = "renpy";
+-      repo = "${pname}";
+-      rev = "renpy-${version}";
+-      sha256 = "10n6janvqh5adn7pcijqwqfh234sybjz788kb8ac6b4l11hy2lx1";
+-    };
 -  };
-+  discid = callPackage ../development/python-modules/discid { };
++  pygame_sdl2 = callPackage ../development/python-modules/pygame_sdl2 { };
  
-   discordpy = callPackage ../development/python-modules/discordpy { };
+   pygobject2 = callPackage ../development/python-modules/pygobject { };
++
+   pygobject3 = callPackage ../development/python-modules/pygobject/3.nix { };
  
+   pygtk = callPackage ../development/python-modules/pygtk { libglade = null; };
