@@ -1,30 +1,21 @@
-From: "svanderburg" <svanderburg@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Improve organization of PHP ecosystem
-Date: Wed, 12 Jul 2017 08:59:03 +0000
-Message-ID: <24432.c314700596@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 14:03:55 +0000
+Message-ID: <24432.c315367620@nixpkgs.nixlore.dev>
 In-Reply-To: <24432@nixpkgs.nixlore.dev>
 References: <24432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-314700596
-X-GitHub-Login: svanderburg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-315367620
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think so, but there are still many aspects I need to investigate. This
-will take some time.
+Was reading this https://static.domenkozar.com/nixpkgs-manual-sphinx-exp/stdenv.xml.html
 
-On Wed, Jul 12, 2017 at 5:23 AM, Roger Qiu <notifications@github.com> wrote:
+And it mentioned that:
 
-> @svanderburg <https://github.com/svanderburg> Will your tool support
-> deriving the extension dependencies specified inside the composer.json?
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-314633897>,
-> or mute the thread
-> <https://github.com/notifications/unsubscribe-auth/ABGY93AcEyXKqkvj1odkJjTWhU1WMUyJks5sNDw4gaJpZM4Msefc>
-> .
->
+> A list of dependencies used by stdenv to set up the environment for the build. For each dependency dir, the directory /bin, if it exists, is added to the PATH environment variable. Other environment variables are also set up via a pluggable mechanism. For instance, if buildInputs contains Perl, then the lib/site_perl subdirectory of each input is added to the PERL5LIB environment variable. See ? for details.
+
+Perhaps a similar technique can be used for PHP extensions when they are just supplied as part of `buildInputs`.
