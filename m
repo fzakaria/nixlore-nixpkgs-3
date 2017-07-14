@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginx: add listen option
-Date: Fri, 14 Jul 2017 17:26:14 +0000
-Message-ID: <27287.c315417345@nixpkgs.nixlore.dev>
-In-Reply-To: <27287@nixpkgs.nixlore.dev>
-References: <27287@nixpkgs.nixlore.dev>
+Subject: Re: SageMath is broken and outdated
+Date: Fri, 14 Jul 2017 17:39:22 +0000
+Message-ID: <27335.c315420627@nixpkgs.nixlore.dev>
+In-Reply-To: <27335@nixpkgs.nixlore.dev>
+References: <27335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27287#issuecomment-315417345
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27335#issuecomment-315420627
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, It's not so trivial. What should `forceSSL` do when there are multiple addresses and ports?
+@7c6f434c Can you elaborate? Do you have a branch that has that work? 
 
-Here is my attempt: https://github.com/rnhmjoj/nixpkgs/commit/e40f3bea3e20127aced4f7b806173b6868bd0724
+Also, to be clear: I probably don't have the skills or time to upgrade Sage by myself, I was hoping that if we shared our knowledge and de-duplicated efforts we might be able to get closer together 😄
