@@ -1,72 +1,81 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] python.pkgs.acme move to separate expression
-Date: Fri, 14 Jul 2017 10:28:13 +0000
-Message-ID: <27379.patch.704658373d5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] python.pkgs.zeroconf move to separate expression
+Date: Fri, 14 Jul 2017 10:28:14 +0000
+Message-ID: <27379.patch.3b8b9fea909d@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/704658373d5d1d9074023b07d253173127816d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/3b8b9fea909d152b773b1c0d90674d66aa1deab3
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/acme/default.nix           | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 14 +------------
- 2 files changed, 22 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/development/python-modules/acme/default.nix
+ .../python-modules/zeroconf/default.nix       | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 20 +---------------
+ 2 files changed, 25 insertions(+), 19 deletions(-)
+ create mode 100644 pkgs/development/python-modules/zeroconf/default.nix
 
-diff --git a/pkgs/development/python-modules/acme/default.nix b/pkgs/development/python-modules/acme/default.nix
+diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
 new file mode 100644
-index 000000000000..6a5602238cac
+index 000000000000..72702b3b2d8d
 --- /dev/null
-+++ b/pkgs/development/python-modules/acme/default.nix
-@@ -0,0 +1,21 @@
++++ b/pkgs/development/python-modules/zeroconf/default.nix
+@@ -0,0 +1,24 @@
 +{
 +stdenv, lib, buildPythonPackage, fetchPypi,
-+certbot, nose, cryptography, pyasn1, pyopenssl, pyRFC3339, pytz,
-+requests, six, werkzeug, mock, ndg-httpsclient
++netifaces, six, enum-compat
 +}:
 +
 +buildPythonPackage rec {
-+  inherit (certbot) src version;
-+
-+  pname = "acme";
++  pname = "zeroconf";
++  version = "0.18.0";
 +  name = "${pname}-${version}";
 +
-+  propagatedBuildInputs = [
-+    cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
-+    ndg-httpsclient
-+  ];
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0s1840v2h4h19ad8lfadbm3dhzs8bw9c5c3slkxql1zsaiycvjy2";
++  };
 +
-+  buildInputs = [ nose ];
++  propagatedBuildInputs = [ netifaces six enum-compat ];
 +
-+  postUnpack = "sourceRoot=\${sourceRoot}/acme";
++  meta = {
++    description = "A pure python implementation of multicast DNS service discovery";
++    homepage = "https://github.com/jstasiak/python-zeroconf";
++    license = lib.licenses.lgpl21;
++    maintainers = with lib.maintainers; [ abbradar ];
++  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20129606562e..d5c7e09a9a84 100644
+index d5c7e09a9a84..103307a1095b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -268,19 +268,7 @@ in {
+@@ -30078,25 +30078,7 @@ EOF
+   zeitgeist = if isPy3k then throw "zeitgeist not supported for interpreter ${python.executable}" else
+     (pkgs.zeitgeist.override{python2Packages=self;}).py;
  
-   vega = callPackage ../development/python-modules/vega { };
- 
--  acme = buildPythonPackage rec {
--    inherit (pkgs.certbot) src version;
+-  zeroconf = buildPythonPackage rec {
+-    pname = "zeroconf";
+-    version = "0.18.0";
+-    name = "${pname}-${version}";
 -
--    name = "acme-${version}";
+-    src = fetchPypi {
+-      inherit pname version;
+-      sha256 = "0s1840v2h4h19ad8lfadbm3dhzs8bw9c5c3slkxql1zsaiycvjy2";
+-    };
 -
--    propagatedBuildInputs = with self; [
--      cryptography pyasn1 pyopenssl pyRFC3339 pytz requests six werkzeug mock
--      ndg-httpsclient
--    ];
+-    propagatedBuildInputs = with self; [ netifaces six enum-compat ];
 -
--    buildInputs = with self; [ nose ];
--    postUnpack = "sourceRoot=\${sourceRoot}/acme";
+-    meta = {
+-      description = "A pure python implementation of multicast DNS service discovery";
+-      homepage = "https://github.com/jstasiak/python-zeroconf";
+-      license = licenses.lgpl21;
+-      maintainers = with maintainers; [ abbradar ];
+-    };
 -  };
-+  acme = callPackage ../development/python-modules/acme { };
++  zeroconf = callPackage ../development/python-modules/zeroconf { };
  
-   acme-tiny = buildPythonPackage rec {
-     name = "acme-tiny-${version}";
+   zipfile36 = buildPythonPackage rec {
+     pname = "zipfile36";
