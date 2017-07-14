@@ -1,29 +1,27 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Fri, 14 Jul 2017 10:46:05 +0000
-Message-ID: <27379.rc127431398@nixpkgs.nixlore.dev>
-In-Reply-To: <27379.rc127430178@nixpkgs.nixlore.dev>
-References: <27379@nixpkgs.nixlore.dev> <27379.rc127430178@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 10:48:14 +0000
+Message-ID: <27379.rc127431676@nixpkgs.nixlore.dev>
+In-Reply-To: <27379.rc127431251@nixpkgs.nixlore.dev>
+References: <27379@nixpkgs.nixlore.dev> <27379.rc127431251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127431398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127431676
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django_tagging/default.nix b/pkgs/development/python-modules/django_tagging/default.nix
-> @@ -0,0 +1,20 @@
-> +{ stdenv, buildPythonPackage, fetchurl, django }:
-> +
-> +buildPythonPackage rec {
-> +  name = "django-tagging-0.4.5";
-> +
-> +  src = fetchurl {
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -9938,24 +9938,7 @@ in {
+> [...]
+> -    meta = {
+> -      description = "A generic tagging application for Django projects";
+> -      homepage = https://github.com/Fantomas42/django-tagging;
+> -    };
+> -  };
+> +  django_tagging = callPackage ../development/python-modules/django_tagging { };
+>  
+>    django_tagging_0_3 = self.django_tagging.override (attrs: rec {
 
-I recommend making several changes at the same time. Most importantly is using
-
-1. `fetchPypi` when possible
-2. have `pname`, `version` and `name` attributes so we can more easily update packages
-
-Example https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/jupyter_client/default.nix
+Good point, but it should be `overrideAttrs` then since we want to override the call to `stdenv.mkDerivation` and not to `derivation`.
