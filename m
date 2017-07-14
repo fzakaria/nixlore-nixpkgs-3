@@ -1,27 +1,28 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Fri, 14 Jul 2017 00:29:16 +0000
-Message-ID: <27319.rc127363181@nixpkgs.nixlore.dev>
-In-Reply-To: <27319.rc127363047@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev> <27319.rc127363047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-wrapper: Unify and improve dynamic linker flag logic
+Date: Fri, 14 Jul 2017 00:30:11 +0000
+Message-ID: <27368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#discussion_r127363181
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27368
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -109,12 +196,34 @@ rec {
-> [...]
-> +
-> +
-> +  # Like `callPackageWith`, but provides the function with the `self`
-> +  # argument. `fn` is called with the new `self` whenever an override
-> +  # or extension is added.
-> +  callPackageWithSelfWith = autoArgs: fn: args:
-> +    let f = if builtins.isFunction fn then fn else import fn;
-> +    in callPackageCommon (builtins.functionArgs f) autoArgs (iself: args: _: f args iself ) args;
+###### Motivation for this change
 
-I don't know if that's true. It definitely needs the final output for the scope, which is sort of expected to be the same thing as the `self` in the extensions chain.
+Besides deduplicating overlapping logic, clear warning messages were added for:
+
+ - No glob/path for dynamic linker provided (use default glob)
+ - Glob did not expand to anything (don't append flag)
+ - glob expanded to multiple things (take first, like before)
+
+
+###### Things done
+
+Build stdenv on both Linux and Darwin.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27368
+base-commit: 1ebb05993248af41a0fa2b6c95f02410e6f86a6a
