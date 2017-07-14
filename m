@@ -1,98 +1,84 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/23] python.pkgs.pypandoc move to separate expression
-Date: Fri, 14 Jul 2017 10:28:18 +0000
-Message-ID: <27379.patch.603082bde1e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/23] python.pkgs.pytoml move to separate expression
+Date: Fri, 14 Jul 2017 10:28:19 +0000
+Message-ID: <27379.patch.c27bc8c12fd8@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/603082bde1e880464958c6a53c93661cea1b0541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/c27bc8c12fd826f31743e65a795a68226b6fd44f
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypandoc/default.nix       | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 26 +-------------
- 2 files changed, 36 insertions(+), 25 deletions(-)
- create mode 100644 pkgs/development/python-modules/pypandoc/default.nix
+ .../python-modules/pytoml/default.nix         | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +--------------
+ 2 files changed, 27 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytoml/default.nix
 
-diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
+diff --git a/pkgs/development/python-modules/pytoml/default.nix b/pkgs/development/python-modules/pytoml/default.nix
 new file mode 100644
-index 000000000000..9902565ef481
+index 000000000000..98cf2b79e7e2
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypandoc/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/pytoml/default.nix
+@@ -0,0 +1,26 @@
 +{
-+stdenv, buildPythonPackage, fetchPypi,
-+pip, pandoc, glibcLocales,
-+haskellPackages, texlive
++stdenv, lib, buildPythonPackage, fetchgit,
++python
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pypandoc";
-+  version = "1.3.3";
++  pname = "pytoml";
++  version = "0.1.11";
 +  name = "${pname}-${version}";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0628f2kn4gqimnhpf251fgzl723hwgyl3idy69dkzyjvi45s5zm6";
++  checkPhase = "${python.interpreter} test/test.py";
++
++  # fetchgit used to ensure test submodule is available
++  src = fetchgit {
++    url = "${meta.homepage}.git";
++    rev = "refs/tags/v${version}";
++    sha256 = "1jiw04zk9ccynr8kb1vqh9r1p2kh0al7g7b1f94911iazg7dgs9j";
 +  };
 +
-+  # Fix tests: first requires network access, second is a bug (reported upstream)
-+  preConfigure = ''
-+    substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
-+    substituteInPlace tests.py --replace "pypandoc.convert_file(file_name, lua_file_name)" "'<h1 id=\"title\">title</h1>'"
-+  '';
-+
-+  LC_ALL="en_US.UTF-8";
-+
-+  propagatedBuildInputs = [ pip ];
-+
-+  buildInputs = [ pandoc texlive.combined.scheme-small haskellPackages.pandoc-citeproc glibcLocales ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Thin wrapper for pandoc";
-+    homepage = "https://github.com/bebraw/pypandoc";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ bennofs kristoff3r ];
++  meta = {
++    description = "A TOML parser/writer for Python";
++    homepage    = https://github.com/avakar/pytoml;
++    license     = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ peterhoeg ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d641bc7c323..fd51170f95e6 100644
+index fd51170f95e6..2efbf110f211 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29935,31 +29935,7 @@ EOF
+@@ -29914,26 +29914,7 @@ EOF
      };
    };
  
--  pypandoc = buildPythonPackage rec {
--    name = "pypandoc-1.3.3";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/pypandoc/${name}.tar.gz";
--      sha256 = "0628f2kn4gqimnhpf251fgzl723hwgyl3idy69dkzyjvi45s5zm6";
+-  pytoml = buildPythonPackage rec {
+-    name = "pytoml-${version}";
+-    version = "0.1.11";
+-
+-    checkPhase = "${python.interpreter} test/test.py";
+-
+-    # fetchgit used to ensure test submodule is available
+-    src = pkgs.fetchgit {
+-      url = "${meta.homepage}.git";
+-      rev = "refs/tags/v${version}";
+-      sha256 = "1jiw04zk9ccynr8kb1vqh9r1p2kh0al7g7b1f94911iazg7dgs9j";
 -    };
 -
--    # Fix tests: first requires network access, second is a bug (reported upstream)
--    preConfigure = ''
--      substituteInPlace tests.py --replace "pypandoc.convert(url, 'html')" "'GPL2 license'"
--      substituteInPlace tests.py --replace "pypandoc.convert_file(file_name, lua_file_name)" "'<h1 id=\"title\">title</h1>'"
--    '';
--
--    LC_ALL="en_US.UTF-8";
--
--    propagatedBuildInputs = with self; [ self.pip ];
--    buildInputs = [ pkgs.pandoc pkgs.texlive.combined.scheme-small pkgs.haskellPackages.pandoc-citeproc pkgs.glibcLocales ];
--
--    meta = with pkgs.stdenv.lib; {
--      description = "Thin wrapper for pandoc";
--      homepage = "https://github.com/bebraw/pypandoc";
--      license = licenses.mit;
--      maintainers = with maintainers; [ bennofs kristoff3r ];
+-    meta = {
+-      description = "A TOML parser/writer for Python";
+-      homepage    = https://github.com/avakar/pytoml;
+-      license     = licenses.mit;
+-      maintainers = with maintainers; [ peterhoeg ];
 -    };
 -  };
-+  pypandoc = callPackage ../development/python-modules/pypandoc { };
++  pytoml = callPackage ../development/python-modules/pytoml { };
  
-   yamllint = callPackage ../development/python-modules/yamllint { };
+   pypandoc = callPackage ../development/python-modules/pypandoc { };
  
