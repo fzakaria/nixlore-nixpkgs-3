@@ -1,13 +1,13 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Fri, 14 Jul 2017 10:48:14 +0000
-Message-ID: <27379.rc127431676@nixpkgs.nixlore.dev>
+Date: Fri, 14 Jul 2017 10:48:23 +0000
+Message-ID: <27379.rc127431695@nixpkgs.nixlore.dev>
 In-Reply-To: <27379.rc127431251@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev> <27379.rc127431251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127431676
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127431695
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 >  
 >    django_tagging_0_3 = self.django_tagging.override (attrs: rec {
 
-Good point, but it should be `overrideAttrs` then since we want to override the call to `stdenv.mkDerivation` and not to `derivation`.
+This package can be also removed at some point, when graphite-web is upgraded:
+
+```
+https://github.com/graphite-project/graphite-web/blob/master/requirements.txt
+```
