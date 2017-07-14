@@ -1,97 +1,90 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] python.pkgs.intervaltree move to separate expression
-Date: Fri, 14 Jul 2017 10:28:21 +0000
-Message-ID: <27379.patch.abb200f8244f@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] python.pkgs.jsonref move to separate expression
+Date: Fri, 14 Jul 2017 10:28:22 +0000
+Message-ID: <27379.patch.5f94a0ad6900@nixpkgs.nixlore.dev>
 In-Reply-To: <27379@nixpkgs.nixlore.dev>
 References: <27379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/abb200f8244fa41685c68f3f540ac4df9c20d147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379/commits/5f94a0ad69008ac1c3e399a13908863d106b09c3
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/intervaltree/default.nix   | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +------------
- 2 files changed, 36 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/intervaltree/default.nix
+ .../python-modules/jsonref/default.nix        | 29 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 24 +--------------
+ 2 files changed, 30 insertions(+), 23 deletions(-)
+ create mode 100644 pkgs/development/python-modules/jsonref/default.nix
 
-diff --git a/pkgs/development/python-modules/intervaltree/default.nix b/pkgs/development/python-modules/intervaltree/default.nix
+diff --git a/pkgs/development/python-modules/jsonref/default.nix b/pkgs/development/python-modules/jsonref/default.nix
 new file mode 100644
-index 000000000000..3a63090f6e6c
+index 000000000000..88c5027e6eae
 --- /dev/null
-+++ b/pkgs/development/python-modules/intervaltree/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/python-modules/jsonref/default.nix
+@@ -0,0 +1,29 @@
 +{
 +stdenv, lib, buildPythonPackage, fetchPypi,
-+python, pytest, sortedcontainers
++pytest, mock
 +}:
 +
 +buildPythonPackage rec {
-+  version = "2.1.0";
-+  pname = "intervaltree";
++  pname = "jsonref";
++  version = "0.1";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "02w191m9zxkcjqr1kv2slxvhymwhj3jnsyy3a28b837pi15q19dc";
++    sha256 = "1lqa8dy1sr1bxi00ri79lmbxvzxi84ki8p46zynyrgcqhwicxq2n";
 +  };
 +
-+  buildInputs = [ pytest ];
-+
-+  propagatedBuildInputs = [ sortedcontainers ];
++  buildInputs = [ pytest mock ];
 +
 +  checkPhase = ''
-+    runHook preCheck
-+    # pytest will try to run tests for nix_run_setup.py / files in build/lib which fails
-+    mv nix_run_setup.py run_setup
-+    rm build -rf
-+    ${python.interpreter} run_setup test
-+    runHook postCheck
++    py.test tests.py
 +  '';
 +
-+  meta = with stdenv.lib; {
-+    description = "Editable interval tree data structure for Python 2 and 3";
-+    homepage =  https://github.com/chaimleib/intervaltree;
-+    license = [ licenses.asl20 ];
-+    maintainers =  [ maintainers.bennofs ];
++  meta = {
++    description = "An implementation of JSON Reference for Python";
++    homepage    = "http://github.com/gazpachoking/jsonref";
++    license     = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ nand0p ];
++    platforms   = lib.platforms.all;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e63cf54c3b2..c926811b32a3 100644
+index c926811b32a3..22dcd48a01d4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -29872,30 +29872,7 @@ EOF
-     };
-   };
+@@ -29776,29 +29776,7 @@ EOF
  
--  intervaltree = buildPythonPackage rec {
--    name = "intervaltree-${version}";
--    version = "2.1.0";
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/i/intervaltree/${name}.tar.gz";
--      sha256 = "02w191m9zxkcjqr1kv2slxvhymwhj3jnsyy3a28b837pi15q19dc";
+   autobahn = callPackage ../development/python-modules/autobahn { };
+ 
+-  jsonref = buildPythonPackage rec {
+-    name = "${pname}-${version}";
+-    pname = "jsonref";
+-    version = "0.1";
+-
+-    meta = {
+-      description = "An implementation of JSON Reference for Python.";
+-      homepage    = "http://github.com/gazpachoking/jsonref";
+-      license     = licenses.mit;
+-      maintainers = with maintainers; [ nand0p ];
+-      platforms   = platforms.all;
 -    };
--    buildInputs = with self; [ pytest ];
--    propagatedBuildInputs = with self; [ sortedcontainers ];
+-
+-    buildInputs = with self; [ pytest mock ];
 -    checkPhase = ''
--      runHook preCheck
--      # pytest will try to run tests for nix_run_setup.py / files in build/lib which fails
--      mv nix_run_setup.py run_setup
--      rm build -rf
--      ${python.interpreter} run_setup test
--      runHook postCheck
+-      py.test tests.py
 -    '';
--    meta = with pkgs.stdenv.lib; {
--      description = "Editable interval tree data structure for Python 2 and 3";
--      homepage =  https://github.com/chaimleib/intervaltree;
--      license = [ licenses.asl20 ];
--      maintainers =  [ maintainers.bennofs ];
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/j/${pname}/${name}.tar.gz";
+-      sha256 = "1lqa8dy1sr1bxi00ri79lmbxvzxi84ki8p46zynyrgcqhwicxq2n";
 -    };
 -  };
-+  intervaltree = callPackage ../development/python-modules/intervaltree { };
++  jsonref = callPackage ../development/python-modules/jsonref { };
  
-   packaging = callPackage ../development/python-modules/packaging { };
+   whoosh = callPackage ../development/python-modules/whoosh { };
  
