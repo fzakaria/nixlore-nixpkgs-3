@@ -1,21 +1,24 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox: 0.74 -> svn
-Date: Sat, 15 Jul 2017 19:34:31 +0000
-Message-ID: <26763.r50195260@nixpkgs.nixlore.dev>
-In-Reply-To: <26763@nixpkgs.nixlore.dev>
-References: <26763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scyther: init at 1.1.3
+Date: Sat, 15 Jul 2017 20:16:06 +0000
+Message-ID: <27006.rc127592150@nixpkgs.nixlore.dev>
+In-Reply-To: <27006.patch.313b8b7e4bc2@nixpkgs.nixlore.dev>
+References: <27006@nixpkgs.nixlore.dev> <27006.patch.313b8b7e4bc2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26763#pullrequestreview-50195260
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27006#discussion_r127592150
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/science/programming/scyther/default.nix b/pkgs/applications/science/programming/scyther/default.nix
+> @@ -0,0 +1,84 @@
+> +{ stdenv, lib, fetchFromGitHub, glibc, flex, bison, python27Packages, graphviz, cmake
+> +, includeGUI ? false
+> +, includeProtocols ? true
+> +}:
+> +let
+> +  version = "v1.1.3";
 
-I agree that the situation with dosbox is unfortunate. The latest release is quite old, but according to #dosbox on freenode should be stable.
-
-So I think we should do the same as for wine: keep the old version, but add the svn version as `dosbox-unstable` until  a new dosbox version is released. To do that, copy `default.nix` to a new `unstable.nix` file, restore the original `default.nix` and include the new package as `dosbox-unstable` in `all-packages.nix`.
-
-Additionally, it would be nice if you could list yourself as a maintainer of the new package. For this, you first need to add yourself to `lib/maintainers.nix` if you haven't done so already and then set `meta.maintainers` (look at other packages to see how this is done).
+This version string is invalid. See `builtins.parseDrvName`. A version string must begin with a digit.
