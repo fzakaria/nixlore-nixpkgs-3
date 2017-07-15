@@ -1,30 +1,22 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: debootstrap --foreign does not produce compatible results
-Date: Sat, 15 Jul 2017 08:04:56 +0000
-Message-ID: <27396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
+Date: Sat, 15 Jul 2017 08:05:12 +0000
+Message-ID: <27379.rc127579463@nixpkgs.nixlore.dev>
+In-Reply-To: <27379.patch.603082bde1e8@nixpkgs.nixlore.dev>
+References: <27379@nixpkgs.nixlore.dev> <27379.patch.603082bde1e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27396
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127579463
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The debootstrap script created by `debootstrap --foreign` in `/debootstrap/debootstrap` contains a reference to the nix system's `sh` and `dpkg` rather than an `sh` and `dpkg` which can actually be found in the chroot it creates.
+> diff --git a/pkgs/development/python-modules/pypandoc/default.nix b/pkgs/development/python-modules/pypandoc/default.nix
+> @@ -0,0 +1,35 @@
+> +{
+> +stdenv, buildPythonPackage, fetchPypi,
+> +pip, pandoc, glibcLocales,
+> +haskellPackages, texlive
 
-
-### Steps to reproduce
-
-```
-# nix-shell -p debootstrap --run 'debootstrap --foreign stretch /some/dir http://http.debian.net/debian'
-```
-
-## Technical details
-- System: 17.03.1482.1b57bf274a (Gorilla)
-- Nix version: nix-env (Nix) 1.11.11
-- Nixpkgs version: "17.03.1482.1b57bf274a"
-- Sandboxing enabled:  true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27396
+@FRidh How can I not use `haskellPacakges` and `texlive` here (for line 27)? reference to [this contex](https://github.com/NixOS/nixpkgs/pull/27379/files/024f77f924b19fcac4c6b4083782b2cefa474bba#r127500764)
