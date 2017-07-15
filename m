@@ -1,30 +1,38 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "selaux" <selaux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS-17.03: mathematica 11.0.1 broken
-Date: Sat, 15 Jul 2017 13:04:18 +0000
-Message-ID: <27401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dunst: 1.1.0 -> 1.2.0
+Date: Sat, 15 Jul 2017 13:05:05 +0000
+Message-ID: <27402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27401
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27402
+X-GitHub-Login: selaux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Mathematica fails to start.
+###### Motivation for this change
 
-### Steps to reproduce
-`$ nix-env -i mathematica`
-....
-`$ mathematica`
-`/nix/store/g7nd2syi8fdd1hf0kx3bsivmiasws3jj-mathematica-11.0.1/libexec/Mathematica/SystemFiles/FrontEnd/Binaries/Linux-x86-64/Mathematica: /nix/store/g7nd2syi8fdd1hf0kx3bsivmiasws3jj-mathematica-11.0.1/libexec/Mathematica/SystemFiles/Libraries/Linux-x86-64/libz.so.1: version 'ZLIB_1.2.9' not found (required by /nix/store/12sh2w6gq9wg6fhj0dbpd2g3qmp65nl8-libpng-apng-1.6.28/lib/libpng16.so.16)`
+New version after a long time of stalled development.
 
-## Technical details
+As far as I can read from the changelog, SVGs are supported in this version as well, so no more patching necessary.
 
-* System: NixOS: 17.03.1517.849b5a5193 (Gorilla)
-* Nix version: 1.11.11
-* Nixpkgs version: 17.03.1517.849b5a5193
-* Sandboxing enabled: no
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27401
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27402
+base-commit: d30fc3be985ceb78c39669907ffa1bce6bff7728
