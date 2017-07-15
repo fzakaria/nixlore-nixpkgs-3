@@ -1,20 +1,23 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Sat, 15 Jul 2017 04:58:01 +0000
-Message-ID: <27379.rc127576822@nixpkgs.nixlore.dev>
-In-Reply-To: <27379.rc127501132@nixpkgs.nixlore.dev>
-References: <27379@nixpkgs.nixlore.dev> <27379.rc127501132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duti: init at 1.5.4pre
+Date: Sat, 15 Jul 2017 05:41:04 +0000
+Message-ID: <27376.rc127577402@nixpkgs.nixlore.dev>
+In-Reply-To: <27376.rc127558159@nixpkgs.nixlore.dev>
+References: <27376@nixpkgs.nixlore.dev> <27376.rc127558159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#discussion_r127576822
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27376#discussion_r127577402
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pygame_sdl2/default.nix b/pkgs/development/python-modules/pygame_sdl2/default.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +stdenv, lib, pkgs, buildPythonPackage, fetchFromGitHub,
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19145,4 +19145,6 @@ with pkgs;
+>    undaemonize = callPackage ../tools/system/undaemonize {};
+>  
+>    houdini = callPackage ../applications/misc/houdini {};
+> +
+> +  duti = callPackage ../os-specific/darwin/duti {};
 
-This one I do really forget to remove.
+I can try to find a better place for it. It used to be categorical then alphabetical, right? I guess it's a "tool" but I've never really liked the categories.
