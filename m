@@ -1,71 +1,120 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] include missing doc code
-Date: Sat, 15 Jul 2017 03:18:24 +0000
-Message-ID: <27394.patch.9a7ec5589c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/18] generate all the docbook in one place
+Date: Sat, 15 Jul 2017 03:18:25 +0000
+Message-ID: <27394.patch.7c831fb5562f@nixpkgs.nixlore.dev>
 In-Reply-To: <27394@nixpkgs.nixlore.dev>
 References: <27394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394/commits/9a7ec5589c376720ca2ad5f2295ea8d95bd75b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394/commits/7c831fb5562f2039751eb2047c38a2a3d25071a0
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/default.nix | 22 ++++++++++++++++++++--
- lib/default.nix |  1 +
- 2 files changed, 21 insertions(+), 2 deletions(-)
+ doc/default.nix | 46 +++++++++++++++++++++++++++++++++++++---------
+ lib/docs.nix    | 12 ++++++++++++
+ lib/lists.nix   |  4 ++--
+ 3 files changed, 51 insertions(+), 11 deletions(-)
+ create mode 100644 lib/docs.nix
 
 diff --git a/doc/default.nix b/doc/default.nix
-index 8d67d0b2166f..8c55184dad8c 100644
+index 8c55184dad8c..92f230711e69 100644
 --- a/doc/default.nix
 +++ b/doc/default.nix
-@@ -4,7 +4,9 @@ let
-   sources = lib.sourceFilesBySuffices ./. [".xml"];
-   sources-langs = ./languages-frameworks;
+@@ -6,18 +6,46 @@ let
  
--  libDocFragments = lib.mapAttrsToList
-+  attrsOnly = attrset: lib.filterAttrs (k: v: builtins.isAttrs v) attrset;
+   attrsOnly = attrset: lib.filterAttrs (k: v: builtins.isAttrs v) attrset;
+ 
++  docbookFromDoc = { name, pos }: {
++        # MUST match lib/doc.nix's mkDoc function signature
++        description,
++        examples ? [],
++        type ? false
++      }:
++    let
++      exampleDocbook = lib.strings.concatMapStrings ({title, body}: ''
++        <example>
++          <title>${title}</title>
++          <programlisting><![CDATA[${body}]]></programlisting>
++        </example>
 +
-+  libSetDocFragments = libset: lib.mapAttrsToList
++      '') examples;
++
++      typeDocbook = if type == false then ""
++        else ''
++        <para>${type}</para>
++        '';
++
++    in ''
++      <section>
++        <title>${name}</title>
++        ${typeDocbook}
++        <para>${pos.file}:${toString pos.line}</para>
++
++        <para>${description}</para>
++
++        ${exampleDocbook}
++      </section>
++
++    '';
++
++
++
+   libSetDocFragments = libset: lib.mapAttrsToList
      (name: value:
        let
-         pos = builtins.unsafeGetAttrPos name lib;
-@@ -17,7 +19,23 @@ let
-         </section>
-       ''
+-        pos = builtins.unsafeGetAttrPos name lib;
+-      in ''
+-        <section>
+-          <title>${name}</title>
+-          <para>${pos.file}:${toString pos.line}</para>
+-
+-        ${value}
+-        </section>
+-      ''
++        pos = builtins.unsafeGetAttrPos name libset;
++      in docbookFromDoc { inherit pos name; } value
      )
--    lib.docs;
-+    (if builtins.hasAttr "docs" libset then libset.docs else {});
+     (if builtins.hasAttr "docs" libset then libset.docs else {});
+ 
+diff --git a/lib/docs.nix b/lib/docs.nix
+new file mode 100644
+index 000000000000..239cf27013cc
+--- /dev/null
++++ b/lib/docs.nix
+@@ -0,0 +1,12 @@
++{ lib }:
++{
++  mkDoc = x:
 +
-+  libDocFragments = lib.mapAttrsToList
-+    (name: value:
-+      let
-+        docs = (lib.strings.concatStrings (libSetDocFragments value));
-+      in if builtins.stringLength docs == 0
-+      then ""
-+      else ''
-+        <section>
-+          <title>${name}</title>
++    let
++      validate = {
++        description,
++        examples ? [],
++        type ? false
++      }: x;
++    in validate x;
++}
+diff --git a/lib/lists.nix b/lib/lists.nix
+index db4d75eaa043..ffe8640e7b77 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -29,14 +29,14 @@ rec {
+ 
+ 
+   docs.foldr = mkDoc {
++    type = "foldr :: (a -> b -> b) -> b -> [a] -> b";
 +
-+          ${docs}
-+        </section>
-+      ''
-+    )
-+    (attrsOnly lib);
+     description = ''
+       "Right fold" a binary function <literal>op</literal> between
+       successive elements of <literal>list</literal> with
+       <literal>nul</literal> as the starting value, i.e.,
+       <literal>fold op nul [x_1 x_2 ... x_n] == op x_1 (op x_2 ... (op x_n nul))</literal>.
+       (This is Haskell's <literal>foldr</literal>).
+-
+-      Type: foldr :: (a -> b -> b) -> b -> [a] -> b
+     '';
  
-   libListDocs = pkgs.writeTextDir "lib-funcs.xml"
-     ''
-diff --git a/lib/default.nix b/lib/default.nix
-index 3e30ec515fcb..49e0928d1fcb 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -37,6 +37,7 @@ let
- 
-     # misc
-     debug = callLibs ./debug.nix;
-+    docs = callLibs ./docs.nix;
- 
-     generators = callLibs ./generators.nix;
-     misc = callLibs ./deprecated.nix;
+     examples =[
