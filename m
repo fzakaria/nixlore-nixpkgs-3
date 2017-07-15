@@ -1,50 +1,38 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CONTRIBUTING.md: suggest "nixos/<module>" prefix for NixOS changes
-Date: Sat, 15 Jul 2017 14:40:36 +0000
-Message-ID: <27404.patch.8537cf0f818a@nixpkgs.nixlore.dev>
-In-Reply-To: <27404@nixpkgs.nixlore.dev>
-References: <27404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresql: fix nixos tests and add xml support
+Date: Sat, 15 Jul 2017 15:00:25 +0000
+Message-ID: <27405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27404/commits/8537cf0f818a95073e93ac755e9fa17c30982caa
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27405
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggest prefixing commit messages that touches NixOS code with
-"nixos/<module>" instead of the current "<name> service" prefix.
+###### Motivation for this change
 
-"<name> service" is limiting in that NixOS code is more than the
-services. It is also easier to spot NixOS changes with explicit
-"nixos/..." prefix.
+Was looking at the [XML functions](https://www.postgresql.org/docs/9.6/static/functions-xml.html), and thought it might be generally useful to enable them by default, as is done in Ubuntu and Arch.
+
+Also noticed that the tests could not be invoked with `nix-build nixos/tests/postgresql.nix`, so fixed that.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [X] Linux
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`) -- only `postgres` and `psql`
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/cc @zagy @ocharles
+
 ---
- .github/CONTRIBUTING.md | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
-index 14f60b936f81..b77ca7eefb9f 100644
---- a/.github/CONTRIBUTING.md
-+++ b/.github/CONTRIBUTING.md
-@@ -15,7 +15,7 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
- * Format the commits in the following way:
- 
-   ```
--  (pkg-name | service-name): (from -> to | init at version | refactor | etc)
-+  (pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)
-   
-   (Motivation for change. Additional information.)
-   ```
-@@ -24,10 +24,10 @@ under the terms of [COPYING](../COPYING), which is an MIT-like license.
- 
-   * nginx: init at 2.0.1
-   * firefox: 3.0 -> 3.1.1
--  * hydra service: add bazBaz option
-+  * nixos/hydra: add bazBaz option
-   
-     Dual baz behavior is needed to do foo.
--  * nginx service: refactor config generation
-+  * nixos/nginx: refactor config generation
-     
-     The old config generation system used impure shell scripts and could break in specific circumstances (see #1234).
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/27405
+base-commit: 81736497a4dcf9f79591a12685f616e56f4a086c
