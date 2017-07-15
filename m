@@ -1,38 +1,39 @@
 From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] Relocate the Source link
-Date: Sat, 15 Jul 2017 03:18:37 +0000
-Message-ID: <27394.patch.f61e7bcf162a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] Improve the return type formating
+Date: Sat, 15 Jul 2017 03:18:38 +0000
+Message-ID: <27394.patch.b23b7fa89d5b@nixpkgs.nixlore.dev>
 In-Reply-To: <27394@nixpkgs.nixlore.dev>
 References: <27394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394/commits/f61e7bcf162a65e677dbc2adb324e4e38a4b64c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394/commits/b23b7fa89d5b66b47d04f8a2cd16c1dd8959d0a6
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/lib.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ doc/lib.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/doc/lib.nix b/doc/lib.nix
-index 80ec4b43dbfa..3e31fbdd6e16 100644
+index 3e31fbdd6e16..727e8ddb21e4 100644
 --- a/doc/lib.nix
 +++ b/doc/lib.nix
-@@ -103,14 +103,10 @@ let
-           <refpurpose>${typeDocbook}</refpurpose>
-         </refnamediv>
+@@ -88,11 +88,11 @@ let
  
--        <refsect1>
--          <title></title>
--          <para>${mkGithubLink pos.file pos.line}</para>
--        </refsect1>
--
-         <refsect1 role="description">
-           <title>Description</title>
-           <para>${description}</para>
-+          <para>Source: ${mkGithubLink pos.file pos.line}</para>
-         </refsect1>
+         in ''
+           <refsect1 role="returnvalues">
+-           <title>Return Values</title>
+-           <para>
+-             <type>${return.type}</type>
+-             ${return.description}
+-           </para>
++            <title>Return Values</title>
++            <para>Type: <type>${return.type}</type></para>
++            <para>
++              ${return.description}
++            </para>
+           </refsect1>
+         '';
  
-         ${paramsDocbook}
