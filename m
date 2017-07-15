@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linuxPackages.perf fails to build on unstable
-Date: Sat, 15 Jul 2017 07:29:48 +0000
-Message-ID: <27270.closed.1500103788@nixpkgs.nixlore.dev>
-In-Reply-To: <27270@nixpkgs.nixlore.dev>
-References: <27270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: temp fix for font size on Retina displays
+Date: Sat, 15 Jul 2017 07:44:07 +0000
+Message-ID: <27392.c315517164@nixpkgs.nixlore.dev>
+In-Reply-To: <27392@nixpkgs.nixlore.dev>
+References: <27392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27270
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27392#issuecomment-315517164
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+My nixpkgs might just have had an old version of something (perhaps pango), now I have rebased this change on the latest nixpkgs it does not seem to be needed.
