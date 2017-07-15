@@ -1,33 +1,35 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "florianjacob" <florianjacob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bashSnippets: init at 1.12.0
-Date: Sat, 15 Jul 2017 20:23:08 +0000
-Message-ID: <27408.rc127592244@nixpkgs.nixlore.dev>
-In-Reply-To: <27408.rc127591285@nixpkgs.nixlore.dev>
-References: <27408@nixpkgs.nixlore.dev> <27408.rc127591285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] journalwatch & journalwatch service: init at 1.1.0
+Date: Sat, 15 Jul 2017 20:30:53 +0000
+Message-ID: <27410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27408#discussion_r127592244
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27410
+X-GitHub-Login: florianjacob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/bashSnippets/default.nix b/pkgs/applications/misc/bashSnippets/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "alexanderepstein";
-> +    repo = "Bash-Snippets";
-> +    rev = "v${version}";
-> +    sha256 = "0kx2a8z3jbmmardw9z8fpghbw5mrbz4knb3wdihq35iarcbrddrg";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+###### Motivation for this change
+journalwatch is similar to tools like logcheck, but for systemd's journal.
 
-I thought about that, but:
-- The dependencies are pretty minimal, the only thing I could image not being installed already is mvp
-- This is the perfect opportunity for Nix to show that it can actually manage dependencies well and that you can expect the commands you just installed to work
+###### Things done
 
-I also thought about enabling the user to install each snippet separately, but I think this would be more work than it's worth.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What do you think of just adding mvp as an optional component?
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27410
+base-commit: dc696e2800bdcfc35a3ef8870f242e38864f61da
