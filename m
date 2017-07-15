@@ -1,27 +1,42 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] Cleanup pkgs/top-level/python-packages.nix
-Date: Sat, 15 Jul 2017 10:53:09 +0000
-Message-ID: <27379.c315526432@nixpkgs.nixlore.dev>
-In-Reply-To: <27379@nixpkgs.nixlore.dev>
-References: <27379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 59.0.3071.109 -> 59.0.3071.115
+Date: Sat, 15 Jul 2017 11:18:05 +0000
+Message-ID: <27399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27379#issuecomment-315526432
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27399
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would propose the following approach:
+use several system libraries instead of bundled
 
-Leave the commits as they are, but keep them a more descriptive commit title like:
+see http://www.linuxfromscratch.org/blfs/view/cvs/xsoft/chromium.html
 
-```
-python.pkgs.$name: move to separate expression
-```
+###### Motivation for this change
 
-You can probably also automated this (https://davidwalsh.name/update-git-commit-messages)
-Then mark the pull request as non-WIP and wait for it to merge.
+Security update and build fix
 
-This is a tedious task, but unless we have to tools to automate moving out python expressions,
-we need to ensure to not breaking something accidentally.
+please backport to stable
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27399
+base-commit: 7383d69514f2ec11f8fab4d7bf04c142a5ab57fd
