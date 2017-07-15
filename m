@@ -1,19 +1,26 @@
 From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meshlab: 1.3.3 -> 2016.12
-Date: Sat, 15 Jul 2017 18:05:19 +0000
-Message-ID: <26680.c315551713@nixpkgs.nixlore.dev>
-In-Reply-To: <26680@nixpkgs.nixlore.dev>
-References: <26680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dosbox: 0.74 -> svn
+Date: Sat, 15 Jul 2017 18:48:41 +0000
+Message-ID: <26763.rc127590642@nixpkgs.nixlore.dev>
+In-Reply-To: <26763.patch.a78a719e9e20@nixpkgs.nixlore.dev>
+References: <26763@nixpkgs.nixlore.dev> <26763.patch.a78a719e9e20@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26680#issuecomment-315551713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26763#discussion_r127590642
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nh2: I get the following error when I try to `nix-build` this:
+> diff --git a/pkgs/misc/emulators/dosbox/default.nix b/pkgs/misc/emulators/dosbox/default.nix
+> @@ -1,11 +1,13 @@
+> -{ stdenv, fetchurl, SDL, makeDesktopItem, mesa }:
+> +{ stdenv, fetchurl, fetchsvn, SDL, SDL_net, SDL_sound, libpng, makeDesktopItem, mesa, autoreconfHook }:
+>  
+> -stdenv.mkDerivation rec { 
+> -  name = "dosbox-0.74";
+> +let revision = "4024";
+> +in stdenv.mkDerivation rec {
+> +  name = "dosbox-0.74-${revision}";
 
-```
-RPATH of binary /nix/store/rhp66hl8ws6zis2ph6qyfpigfvzsbbhs-meshlab-2016.12/opt/meshlab/libcommon.so.1.0.0 contains a forbidden reference to /tmp/nix-build-meshlab-2016.12.drv-0
-```
+As per the [Nixpkgs manual's Naming Conventions](https://nixos.org/nixpkgs/manual/#sec-package-naming), the name should be `dosbox-unstable-2017-06-19`.
