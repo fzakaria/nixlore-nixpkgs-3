@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staging: fetchurl failures
-Date: Sat, 15 Jul 2017 16:49:43 +0000
-Message-ID: <27406.c315546675@nixpkgs.nixlore.dev>
-In-Reply-To: <27406@nixpkgs.nixlore.dev>
-References: <27406@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install --max-jobs 16 --cores 16 downloads sequentially
+Date: Sat, 15 Jul 2017 16:51:57 +0000
+Message-ID: <27400.c315546832@nixpkgs.nixlore.dev>
+In-Reply-To: <27400@nixpkgs.nixlore.dev>
+References: <27400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27406#issuecomment-315546675
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27400#issuecomment-315546832
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/commit/1ebb05993248af41a0fa2b6c95f02410e6f86a6a is only a breaking change because `configureFlags` now defaults to `[]` instead of being unset when not cross compiling. That would correspond to an empty environment variable being defined.
+@nagisa, no that's the cmdline for `bash` calling `nixos-prepare-root`
 
-I assume that would not adversely impact anything, but I could be wrong?
+What you can try from the live CD is installing `tmux` or `screen` (whichever you're comfortable with) and `psmisc` using `nix-env`. Then, kick off the installer in one *screen* and run `pstree -p` in the other. Then hopefully you'll catch the PID for `nix-build`.
+
+You can also use `top` (which I believe is already on the live CD) or `htop` instead of `pstree`.
