@@ -1,15 +1,17 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "elitak" <elitak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Generalize building of LFE
-Date: Sun, 16 Jul 2017 12:36:25 +0000
-Message-ID: <27295.merged.1500208585@nixpkgs.nixlore.dev>
-In-Reply-To: <27295@nixpkgs.nixlore.dev>
-References: <27295@nixpkgs.nixlore.dev>
+Subject: Re: Factorio alpha hash on master appears to be wrong.
+Date: Sun, 16 Jul 2017 12:39:42 +0000
+Message-ID: <27411.c315606590@nixpkgs.nixlore.dev>
+In-Reply-To: <27411@nixpkgs.nixlore.dev>
+References: <27411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27295
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27411#issuecomment-315606590
+X-GitHub-Login: elitak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa74d99e429411ab25e82d4d526a46d34603af2e.
+Good call, thanks.
+
+In the future, I'll try to predict which of Factorio's "experimental" releases are going to be permanently hosted, before updating the hashes. I'll email them to inquire about the disappearing builds, too.
