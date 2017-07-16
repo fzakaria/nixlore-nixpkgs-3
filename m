@@ -1,32 +1,25 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Sun, 16 Jul 2017 17:31:05 +0000
-Message-ID: <27319.c315623995@nixpkgs.nixlore.dev>
-In-Reply-To: <27319@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk8: armv7l support
+Date: Sun, 16 Jul 2017 17:48:02 +0000
+Message-ID: <27419.rc127612656@nixpkgs.nixlore.dev>
+In-Reply-To: <27419.patch.00335098a5cd@nixpkgs.nixlore.dev>
+References: <27419@nixpkgs.nixlore.dev> <27419.patch.00335098a5cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-315623995
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27419#discussion_r127612656
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if rather than supporting `extend` directory, `makeOverridable` should just detect and wrap it like it does with `overrideAttr`s.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5619,8 +5619,8 @@ with pkgs;
+>      (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
+>        (openjdk7.jre // { outputs = [ "jre" ]; }));
+>  
+> -  jdk8 = openjdk8 // { outputs = [ "out" ]; };
+> -  jre8 = lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
+> +  jdk8 = if stdenv.isArm then oraclejdk8 else openjdk8 // { outputs = [ "out" ]; };
+> +  jre8 = if stdenv.isArm then oraclejre8 else lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
 
-First of all, note that `overrideDerivation` should really put on by `mkDerivation`, not `makeOverridable`/`callPackages`. Then we have:
-
-- `override`: Override args to `callPackage`d function.
-- `overrideAttrs`: Override args to `mkDerivation`.
-- `overrideDerivation`: Override final value.
-
-As we can see, `callPackage something` (i.e. partially applied `callPackage`) and `mkDerivation` are perfectly analogous.
-
-In general, one can imagine a bunch of functions composed such that the output of one is the input of the next. Each argument set and the final value may also be a fixed point. These combinations stem from a grammar like
-```bnf
-overridable-thing ::= any-type-not-fixed
-                   |  any-type-fixed-point 
-                   |  attrset -> overridable-thing
-```
-
-@ElvishJerricco's work is strictly better than what exists so far, but handles just the `attrset -> (attset-fixed-point | any-type-not-fixed` cases. I'd ideally like to follow the grammar and make `makeOverridable` responsible for the entire `attrset -> overridable-thing` non-terminal, and then use it in the definition of both `mkDerivation` and `makeOverridable`.
+I am not sure about this one. Is it a good idea to provided the closed variant only on a single platform, where other plattforms get openjdk? Is openjdk non-functional on ARM? If you want to have a shortcut to not having to compile jdk on your device, you can still use `packageOverrides`.
