@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "AveryLychee" <AveryLychee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tarsnap: 1.0.37 -> 1.0.38
-Date: Sun, 16 Jul 2017 10:14:29 +0000
-Message-ID: <27418.c315599417@nixpkgs.nixlore.dev>
-In-Reply-To: <27418@nixpkgs.nixlore.dev>
-References: <27418@nixpkgs.nixlore.dev>
+Subject: Re: systemctl privilages lost on update to 17.03.1437.a2c7482319
+Date: Sun, 16 Jul 2017 10:16:16 +0000
+Message-ID: <27254.c315599472@nixpkgs.nixlore.dev>
+In-Reply-To: <27254@nixpkgs.nixlore.dev>
+References: <27254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27418#issuecomment-315599417
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27254#issuecomment-315599472
+X-GitHub-Login: AveryLychee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed tarsnapper, as it seemed to be broken as well. Did you also test the nixos module? I don't use `tarsnap`, but it might be inconvenient if we broke someones backup.
+Sorry, the version number is actually `17.03.1437.a2c7482319` (a2 instead of a3). This does actually correspond to a change in `systemd`.
+
+`loginctl` and `loginctl show-seat seat0` are identical to those above, aside from username
