@@ -1,42 +1,48 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] e2fsprogs: Split info pages to own output
-Date: Sun, 16 Jul 2017 14:33:01 +0000
-Message-ID: <27424.patch.6aa074f17b92@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] stdenv: Don't move info pages to the 'man' output
+Date: Sun, 16 Jul 2017 14:33:02 +0000
+Message-ID: <27424.patch.aeeb23853a55@nixpkgs.nixlore.dev>
 In-Reply-To: <27424@nixpkgs.nixlore.dev>
 References: <27424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424/commits/6aa074f17b92a742dc21d3b3d907cb5f95c43e45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424/commits/aeeb23853a5569cc6ef9279a58a6b0b60034cba9
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They weren't actually getting built due to missing texinfo, but it was
-creating an empty $man/share/info anyway.
+Because if you were to disable man pages via 'programs.man.enable',
+the "man" output wouldn't be installed and the info pages would go
+missing.
 ---
- pkgs/tools/filesystems/e2fsprogs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/multiple-output.xml                            | 2 +-
+ pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/filesystems/e2fsprogs/default.nix b/pkgs/tools/filesystems/e2fsprogs/default.nix
-index 8703e81fb1dc..7c3ab92fa88a 100644
---- a/pkgs/tools/filesystems/e2fsprogs/default.nix
-+++ b/pkgs/tools/filesystems/e2fsprogs/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchurl, pkgconfig, libuuid, gettext }:
-+{ stdenv, fetchurl, pkgconfig, libuuid, gettext, texinfo }:
+diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
+index a9151b2da3e9..a2acc91e55a2 100644
+--- a/doc/multiple-output.xml
++++ b/doc/multiple-output.xml
+@@ -83,7 +83,7 @@
  
- stdenv.mkDerivation rec {
-   name = "e2fsprogs-1.43.4";
-@@ -8,9 +8,9 @@ stdenv.mkDerivation rec {
-     sha256 = "a648a90a513f1b25113c7f981af978b8a19f832b3a32bd10707af3ff682ba66d";
-   };
+       <varlistentry><term><varname>
+         $outputInfo</varname></term><listitem><para>
+-        is for info pages. They go to <varname>info</varname> or <varname>$outputMan</varname> by default.
++        is for info pages. They go to <varname>info</varname> or <varname>$outputBin</varname> by default.
+       </para></listitem></varlistentry>
  
--  outputs = [ "bin" "dev" "out" "man" ];
-+  outputs = [ "bin" "dev" "out" "man" "info" ];
+     </variablelist>
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index ddd1eafb4f90..60d4ccf99ed1 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -42,7 +42,7 @@ _overrideFirst outputDevdoc "devdoc" REMOVE # documentation for developers
+ # man and info pages are small and often useful to distribute with binaries
+ _overrideFirst outputMan "man" "$outputBin"
+ _overrideFirst outputDevman "devman" "devdoc" "$outputMan"
+-_overrideFirst outputInfo "info" "$outputMan"
++_overrideFirst outputInfo "info" "$outputBin"
  
--  nativeBuildInputs = [ pkgconfig ];
-+  nativeBuildInputs = [ pkgconfig texinfo ];
-   buildInputs = [ libuuid ] ++ stdenv.lib.optional (!stdenv.isLinux) gettext;
  
-   crossAttrs = {
+ # Add standard flags to put files into the desired outputs.
