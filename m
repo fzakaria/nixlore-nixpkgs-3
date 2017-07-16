@@ -1,19 +1,17 @@
-From: "clefru" <clefru@users.noreply.github.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos-unstable channel not updating
-Date: Sun, 16 Jul 2017 18:26:26 +0000
-Message-ID: <27429@nixpkgs.nixlore.dev>
+Subject: Re: Some KDE apps are broken on nixos-unstable
+Date: Sun, 16 Jul 2017 18:26:29 +0000
+Message-ID: <27334.c315627428@nixpkgs.nixlore.dev>
+In-Reply-To: <27334@nixpkgs.nixlore.dev>
+References: <27334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27429
-X-GitHub-Login: clefru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27334#issuecomment-315627428
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://howoldis.herokuapp.com shows a channel, 10 days old.
-http://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents shows a successful build 3 days ago, which is http://hydra.nixos.org/build/56231260
+I'm not sure if this is the same issue, but for me Konsole launches fine, but then when I try to open a URL from it, I get the error you were getting
 
-(Sorry, I know too little about hydra to diagnose this further.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27429
+    Unable to create io-slave. Cannot talk to klauncher: The name org.kde.klauncher5 was not provided by any .service files
