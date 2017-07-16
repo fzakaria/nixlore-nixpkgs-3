@@ -1,17 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixpkgs: poor mans doc blocks wip / rfc / etc
-Date: Sat, 15 Jul 2017 23:59:37 +0000
-Message-ID: <27394.c315571450@nixpkgs.nixlore.dev>
-In-Reply-To: <27394@nixpkgs.nixlore.dev>
-References: <27394@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cc-wrapper: Always export environment variables for binutils
+Date: Sun, 16 Jul 2017 00:26:02 +0000
+Message-ID: <27415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394#issuecomment-315571450
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27415
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice if the function could embed the metadata somehow, that would allow to query any function and not have to worry of it's location or where it came from. But that would require a language change.
+###### Motivation for this change
 
-Even in it's current implementation I think that it's an improvement over writing XML.
+Before, this only happened when cross compiling. This is less of a hack (and soon the entire `preWrap` script will go), uniformity is good.
+
+###### Things done
+
+Built Linux and Darwin stdenvs.
+
+----
+
+CC @ali-abrar This narrows down the bugs we've seen to the `infixSalt`-ing, basically.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27415
+base-commit: c3d9ec531b53aa42fce7c6df8527d8b591d56a68
