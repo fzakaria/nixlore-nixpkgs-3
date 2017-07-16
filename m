@@ -1,51 +1,15 @@
-From: "Rhys" <rimmington@gmail.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/oauth2_proxy: actually pass provider-specific options
-Date: Sun, 16 Jul 2017 22:08:11 +0000
-Message-ID: <27435.patch.4e4bcc6c7e4f@nixpkgs.nixlore.dev>
-In-Reply-To: <27435@nixpkgs.nixlore.dev>
-References: <27435@nixpkgs.nixlore.dev>
+Subject: Re: Consider changing `nixpkgs-overlays` to a list of paths
+Date: Sun, 16 Jul 2017 22:17:20 +0000
+Message-ID: <27065.c315641394@nixpkgs.nixlore.dev>
+In-Reply-To: <27065@nixpkgs.nixlore.dev>
+References: <27065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27435/commits/4e4bcc6c7e4f73f0440d9389e4864c7348381506
-X-GitHub-Login: rimmington
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27065#issuecomment-315641394
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Syntax errors prevented important parameters from being passed to
-oauth2_proxy, which could have permitted unauthorised access to
-services behind the proxy.
----
- nixos/modules/services/security/oauth2_proxy.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/modules/services/security/oauth2_proxy.nix b/nixos/modules/services/security/oauth2_proxy.nix
-index e292fd9851e3..3e5087766b1c 100644
---- a/nixos/modules/services/security/oauth2_proxy.nix
-+++ b/nixos/modules/services/security/oauth2_proxy.nix
-@@ -21,21 +21,20 @@ let
-     '';
- 
-     github = cfg: ''
--      $(optionalString (!isNull cfg.github.org) "--github-org=${cfg.github.org}") \
--      $(optionalString (!isNull cfg.github.team) "--github-org=${cfg.github.team}") \
-+      ${optionalString (!isNull cfg.github.org) "--github-org=${cfg.github.org}"} \
-+      ${optionalString (!isNull cfg.github.team) "--github-org=${cfg.github.team}"} \
-     '';
- 
-     google = cfg: ''
-       --google-admin-email=${cfg.google.adminEmail} \
-       --google-service-account=${cfg.google.serviceAccountJSON} \
--      $(repeatedArgs (group: "--google-group=${group}") cfg.google.groups) \
-+      ${repeatedArgs (group: "--google-group=${group}") cfg.google.groups} \
-     '';
-   };
- 
-   authenticatedEmailsFile = pkgs.writeText "authenticated-emails" cfg.email.addresses;
- 
--  getProviderOptions = cfg: provider:
--    if providerSpecificOptions ? provider then providerSpecificOptions.provider cfg else "";
-+  getProviderOptions = cfg: provider: providerSpecificOptions.${provider} or (_: "") cfg;
- 
-   mkCommandLine = cfg: ''
-     --provider='${cfg.provider}' \
+@elitak: I see. I can definitely see there are good reasons that it works the way it does. However I'm currently trying to get the `nix-channel --update` or the NixOS `autoUpgrade` feature but for overlays managed via a git repository. Do you know if there's any way to get this behavior? I somehow really dislike the current ways of doing it: `cd ~/.config/nixpkgs/overlays/my-overlays; git pull`.
