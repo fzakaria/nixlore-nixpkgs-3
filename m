@@ -1,53 +1,38 @@
-From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
+From: "chrissound" <chrissound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] makeWrapper: use consistent style
-Date: Sun, 16 Jul 2017 14:33:06 +0000
-Message-ID: <27424.patch.58834f727fab@nixpkgs.nixlore.dev>
-In-Reply-To: <27424@nixpkgs.nixlore.dev>
-References: <27424@nixpkgs.nixlore.dev>
+Subject: Not able to start X, unknown host?
+Date: Sun, 16 Jul 2017 14:39:31 +0000
+Message-ID: <27425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424/commits/58834f727fab8c1c7d47c6f59b99ac42780b690a
-X-GitHub-Login: dezgeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27425
+X-GitHub-Login: chrissound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All the other plain variable references (before e1d46c0c4) are without
-braces.
----
- pkgs/build-support/setup-hooks/make-wrapper.sh | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Issue description
+`startx` produces an error of: 
+```
+hostname: Unknown host
+xauth: file /home/demo/.serverauth.2821 does not exist
+```
 
-diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-index cde28fbbcaf1..f9d435df655b 100644
---- a/pkgs/build-support/setup-hooks/make-wrapper.sh
-+++ b/pkgs/build-support/setup-hooks/make-wrapper.sh
-@@ -3,8 +3,8 @@
- # assertExecutable FILE
- assertExecutable() {
-     local file="$1"
--    [[ -f "${file}" && -x "${file}" ]] || \
--        die "Cannot wrap ${file} because it is not an executable file"
-+    [[ -f "$file" && -x "$file" ]] || \
-+        die "Cannot wrap '$file' because it is not an executable file"
- }
- 
- # construct an executable file that wraps the actual executable
-@@ -33,7 +33,7 @@ makeWrapper() {
-     local params varName value command separator n fileNames
-     local argv0 flagsBefore flags
- 
--    assertExecutable "${original}"
-+    assertExecutable "$original"
- 
-     mkdir -p "$(dirname "$wrapper")"
- 
-@@ -131,7 +131,7 @@ wrapProgram() {
-     local prog="$1"
-     local hidden
- 
--    assertExecutable "${prog}"
-+    assertExecutable "$prog"
- 
-     hidden="$(dirname "$prog")/.$(basename "$prog")"-wrapped
-     while [ -e "$hidden" ]; do
+### Steps to reproduce
+Using the minimal virtualbox image. 
+```
+services.xserver.enable = true;
+services.xserver.desktopManager.xfce.enable = true;
+services.xserver.videoDrivers = mkOverride 40 [ "virtualbox" , "vmware", "cirrus", "vesa", "modesetting"]
+```
+
+nix-env -i xinit
+sudo nixos-rebuild-switch
+
+## Technical details
+
+nixos-version: 16.09.773.b8ede35
+nix-env --version: nix-env (Nix) 1.11.4
+build-use-sandbox = false
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27425
