@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mopidy-iris: 3.0.3 -> 3.0.5
-Date: Sun, 16 Jul 2017 18:24:43 +0000
-Message-ID: <27428.merged.1500229483@nixpkgs.nixlore.dev>
-In-Reply-To: <27428@nixpkgs.nixlore.dev>
-References: <27428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildenv: read propagated-user-env-packages line-by-line
+Date: Sun, 16 Jul 2017 18:25:44 +0000
+Message-ID: <27427.r50217113@nixpkgs.nixlore.dev>
+In-Reply-To: <27427@nixpkgs.nixlore.dev>
+References: <27427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27428
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27427#pullrequestreview-50217113
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d29744f4dc2c8d62fc5a99f896aa96ea440874d.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
