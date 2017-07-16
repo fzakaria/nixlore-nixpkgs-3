@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elastix: init at 4.8
-Date: Sat, 15 Jul 2017 18:15:45 +0000
-Message-ID: <26036.merged.1500142545@nixpkgs.nixlore.dev>
-In-Reply-To: <26036@nixpkgs.nixlore.dev>
-References: <26036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups: mount private /tmp
+Date: Sun, 16 Jul 2017 20:41:34 +0000
+Message-ID: <25670.merged.1500237694@nixpkgs.nixlore.dev>
+In-Reply-To: <25670@nixpkgs.nixlore.dev>
+References: <25670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26036
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25670
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 063e81145d67c3e0233491e4f16c9ad78a53d34b.
+Merged into master as 3d176b7ff1a23e12d007d8c108463dc636959a68.
