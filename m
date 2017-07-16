@@ -1,27 +1,17 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wireguard: allow not storing private keys in world-readable /nix/store
-Date: Sun, 16 Jul 2017 20:55:20 +0000
-Message-ID: <27433.rc127616532@nixpkgs.nixlore.dev>
-In-Reply-To: <27433.rc127616101@nixpkgs.nixlore.dev>
-References: <27433@nixpkgs.nixlore.dev> <27433.rc127616101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: suggest "nixos/<module>" prefix for NixOS changes
+Date: Sun, 16 Jul 2017 20:55:33 +0000
+Message-ID: <27404.r50220120@nixpkgs.nixlore.dev>
+In-Reply-To: <27404@nixpkgs.nixlore.dev>
+References: <27404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27433#discussion_r127616532
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27404#pullrequestreview-50220120
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -153,35 +182,43 @@ let
-> [...]
->          wantedBy = [ "multi-user.target" ];
-> +        script = builtins.concatStringsSep "\n" (lib.flatten([
-> +          values.preSetup
-> +
-> +          ''
-> +          ${ipCommand} link del dev "${name}" || true
-> +          ${ipCommand} link add dev ${name} type wireguard
-> +          ${wgCommand} setconf ${name} /dev/stdin <<EOF
+Approved.
 
-@zx2c4 Are there any downsides to using `wg set`?
+Reviewed-by: bennofs <bennofs@users.noreply.github.com>
