@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] scyther: init at 1.1.3
-Date: Sat, 15 Jul 2017 21:38:32 +0000
-Message-ID: <27006.c315564906@nixpkgs.nixlore.dev>
-In-Reply-To: <27006@nixpkgs.nixlore.dev>
-References: <27006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
+Date: Sun, 16 Jul 2017 12:17:08 +0000
+Message-ID: <26622.c315605612@nixpkgs.nixlore.dev>
+In-Reply-To: <26622@nixpkgs.nixlore.dev>
+References: <26622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27006#issuecomment-315564906
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#issuecomment-315605612
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can somebody tell my why travis complains about wrong platform on Darwin even though I explicitly set platforms to linux only? https://travis-ci.org/NixOS/nixpkgs/jobs/254011342#L1544
+@FRidh can you update the PR to the alternate version? I'd really like to see this in nixpkgs :+1:
