@@ -1,15 +1,35 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "uskudnik" <uskudnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Factorio alpha hash on master appears to be wrong.
-Date: Sun, 16 Jul 2017 11:51:29 +0000
-Message-ID: <27411.c315604010@nixpkgs.nixlore.dev>
-In-Reply-To: <27411@nixpkgs.nixlore.dev>
-References: <27411@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains.idea-ultimate: 2017.1.4 -> 2017.1.5
+Date: Sun, 16 Jul 2017 11:52:09 +0000
+Message-ID: <27420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27411#issuecomment-315604010
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27420
+X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Turns out the file was just 404 upstream. Maybe they removed it because it was buggy/unstable. In any case, the fetch code needs to be revised because it does not handle 404 appropriately, like the basic fetchurl does. I will make a separate PR for that in the future. For now, I'll just bump to the available 0.15.30.
+###### Motivation for this change
+New version got released
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27420
+base-commit: 951b932456a01521661916355366faed1c2f3f30
