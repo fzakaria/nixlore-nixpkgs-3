@@ -1,35 +1,38 @@
-From: "Nadrieril" <Nadrieril@users.noreply.github.com>
+From: "Nadrieril" <nadrieril@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tt-rss: 16.3 -> 17.4
-Date: Sun, 16 Jul 2017 21:42:28 +0000
-Message-ID: <27434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tt-rss: 16.3 -> 17.4
+Date: Sun, 16 Jul 2017 21:42:29 +0000
+Message-ID: <27434.patch.8e60d82f0698@nixpkgs.nixlore.dev>
+In-Reply-To: <27434@nixpkgs.nixlore.dev>
+References: <27434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27434/commits/8e60d82f0698446bce2856564c5faaf90a47b6d3
 X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/tt-rss/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27434
-base-commit: d3ee993a274e9e33d60d7f789fc40a499858de77
+diff --git a/pkgs/servers/tt-rss/default.nix b/pkgs/servers/tt-rss/default.nix
+index d42656cf0f6b..2cc0cac8a60a 100644
+--- a/pkgs/servers/tt-rss/default.nix
++++ b/pkgs/servers/tt-rss/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "tt-rss-${version}";
+-  version = "16.3";
++  version = "17.4";
+ 
+   src = fetchgit {
+-    url = "https://tt-rss.org/gitlab/fox/tt-rss.git";
++    url = "https://git.tt-rss.org/git/tt-rss.git";
+     rev = "refs/tags/${version}";
+-    sha256 = "1584lcq6kcy9f8ik5djb9apck9hxvfpl54sn6yhl3pdfrfdj3nw5";
++    sha256 = "07ng21n4pva56cxnxkzd6vzs381zn67psqpm51ym5wnl644jqh08";
+   };
+ 
+   buildPhases = ["unpackPhase" "installPhase"];
