@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildenv: read propagated-user-env-packages line-by-line
-Date: Sun, 16 Jul 2017 18:25:44 +0000
-Message-ID: <27427.r50217113@nixpkgs.nixlore.dev>
-In-Reply-To: <27427@nixpkgs.nixlore.dev>
-References: <27427@nixpkgs.nixlore.dev>
+Subject: nixos-unstable channel not updating
+Date: Sun, 16 Jul 2017 18:26:26 +0000
+Message-ID: <27429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27427#pullrequestreview-50217113
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27429
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://howoldis.herokuapp.com shows a channel, 10 days old.
+http://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents shows a successful build 3 days ago, which is http://hydra.nixos.org/build/56231260
 
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+(Sorry, I know too little about hydra to diagnose this further.)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27429
