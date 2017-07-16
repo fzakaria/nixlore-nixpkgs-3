@@ -1,29 +1,24 @@
-From: "elitak" <elitak@users.noreply.github.com>
+From: "zx2c4" <zx2c4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oraclejdk8: armv7l support
-Date: Sun, 16 Jul 2017 21:06:50 +0000
-Message-ID: <27419.rc127616777@nixpkgs.nixlore.dev>
-In-Reply-To: <27419.rc127612656@nixpkgs.nixlore.dev>
-References: <27419@nixpkgs.nixlore.dev> <27419.rc127612656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wireguard: allow not storing private keys in world-readable /nix/store
+Date: Sun, 16 Jul 2017 21:11:42 +0000
+Message-ID: <27433.rc127616875@nixpkgs.nixlore.dev>
+In-Reply-To: <27433.rc127616220@nixpkgs.nixlore.dev>
+References: <27433@nixpkgs.nixlore.dev> <27433.rc127616220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27419#discussion_r127616777
-X-GitHub-Login: elitak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27433#discussion_r127616875
+X-GitHub-Login: zx2c4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -5619,8 +5619,8 @@ with pkgs;
->      (lib.addMetaAttrs { outputsToInstall = [ "jre" ]; }
->        (openjdk7.jre // { outputs = [ "jre" ]; }));
+> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+> @@ -153,35 +182,43 @@ let
+>    wgCommand = "${pkgs.wireguard}/bin/wg";
 >  
-> -  jdk8 = openjdk8 // { outputs = [ "out" ]; };
-> -  jre8 = lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
-> +  jdk8 = if stdenv.isArm then oraclejdk8 else openjdk8 // { outputs = [ "out" ]; };
-> +  jre8 = if stdenv.isArm then oraclejre8 else lib.setName "openjre-${lib.getVersion pkgs.openjdk8.jre}"
+>    generateUnit = name: values:
+> +    assert (values.privateKey != null || values.privateKeyFile != null);
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/bootstrap.nix#L32
+Erm, right.
 
-Actually, there's no bootstrap for openjdk on ARM. I think oraclejdk is a sensible default until someone invests the time to get openjdk building on ARM. It won't install unless they have `allowUnfree = true`, anyway.
-
-The dropbox-hosted bootstraps are a clear indicator of the sort of rabbit-hole I'm indisposed to explore, at the moment. If you really think having a nonfree dist as the default is worse than having no runtime at all for any java packages, then I can remove these lines, but I fail to see what the harm could be.
+You should error out if both privateKey and privateKeyFile are set, or if both presharedKey and presharedKeyFile are set.
