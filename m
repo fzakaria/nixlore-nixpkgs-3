@@ -1,35 +1,37 @@
-From: "uskudnik" <uskudnik@users.noreply.github.com>
+From: =?utf-8?q?Urban_=C5=A0kudnik?= <urban.skudnik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains.idea-ultimate: 2017.1.4 -> 2017.1.5
-Date: Sun, 16 Jul 2017 11:52:09 +0000
-Message-ID: <27420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains.idea-ultimate: 2017.1.4 -> 2017.1.5
+Date: Sun, 16 Jul 2017 11:52:10 +0000
+Message-ID: <27420.patch.f6d9c724b1b7@nixpkgs.nixlore.dev>
+In-Reply-To: <27420@nixpkgs.nixlore.dev>
+References: <27420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27420/commits/f6d9c724b1b718ad8527b70b48f88685c533e99d
 X-GitHub-Login: uskudnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version got released
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27420
-base-commit: 951b932456a01521661916355366faed1c2f3f30
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 99a1837f9f22..4dfdbf6f2d63 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -304,12 +304,12 @@ in
+ 
+   idea-ultimate = buildIdea rec {
+     name = "idea-ultimate-${version}";
+-    version = "2017.1.4";
++    version = "2017.1.5";
+     description = "Integrated Development Environment (IDE) by Jetbrains, requires paid license";
+     license = stdenv.lib.licenses.unfree;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIU-${version}-no-jdk.tar.gz";
+-      sha256 = "0byrsbsscpzb0syamzpavny879src5dlclnissa7173rh8hgkna4";
++      sha256 = "0gjj2g9fcrbbbp3v4clg0kj48qdw0gqcn9im4h8p3z2zscpg16ag";
+     };
+     wmClass = "jetbrains-idea";
+     update-channel = "IDEA_Release";
