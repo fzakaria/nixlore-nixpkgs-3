@@ -1,27 +1,19 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "dezgeg" <dezgeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
-Date: Sun, 16 Jul 2017 14:32:21 +0000
-Message-ID: <27196.rc127608227@nixpkgs.nixlore.dev>
-In-Reply-To: <27196.patch.a39cad9e8ef0@nixpkgs.nixlore.dev>
-References: <27196@nixpkgs.nixlore.dev> <27196.patch.a39cad9e8ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] stdenv: Don't put man pages into `doc` outputs
+Date: Sun, 16 Jul 2017 14:32:53 +0000
+Message-ID: <27424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#discussion_r127608227
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424
+X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -871,4 +872,63 @@ self: super: {
-> [...]
-> +  pcre-light = hasNoDataOutput super.pcre-light;
-> +  hostname = hasNoDataOutput super.hostname;
-> +  prelude-extras = hasNoDataOutput super.prelude-extras;
-> +  hxt-charproperties = hasNoDataOutput super.hxt-charproperties;
-> +  hxt-unicode = hasNoDataOutput super.hxt-unicode;
-> +  primitive = hasNoDataOutput super.primitive;
-> +  regex-base = hasNoDataOutput super.regex-base;
-> +  logict = hasNoDataOutput super.logict;
+These changes make stdenv no longer put manpages into the `doc` output, as that output is not installed into user environments by default. Also GNU info pages aren't put into the `man` output anymore because if `programs.man.enable = false`, the `man` outputs won't be installed and such info pages would again disappear.
 
-Can't we infer this automatically somehow?
+Affected packages have been compile tested.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27424
+base-commit: 486e1c3c16b922818c182de37c9f21a6c2d5309a
