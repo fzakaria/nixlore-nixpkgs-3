@@ -1,15 +1,15 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GNOME Shell browser integration needs native host connector
-Date: Sun, 16 Jul 2017 14:45:32 +0000
-Message-ID: <26981.closed.1500216332@nixpkgs.nixlore.dev>
-In-Reply-To: <26981@nixpkgs.nixlore.dev>
-References: <26981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchnixpkgs: init
+Date: Sun, 16 Jul 2017 20:14:58 +0000
+Message-ID: <26802.c315634126@nixpkgs.nixlore.dev>
+In-Reply-To: <26802@nixpkgs.nixlore.dev>
+References: <26802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26981
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26802#issuecomment-315634126
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'd love to get this merged. @LnL7 what do you think about @FRidh's comment?
