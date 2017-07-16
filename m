@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tarsnap: 1.0.37 -> 1.0.38
-Date: Sun, 16 Jul 2017 19:02:29 +0000
-Message-ID: <27418.c315629740@nixpkgs.nixlore.dev>
-In-Reply-To: <27418@nixpkgs.nixlore.dev>
-References: <27418@nixpkgs.nixlore.dev>
+Subject: Re: `nginx.<vhost>.enableSSL` also disables non-SSL HTTP connections, breaks ACME
+Date: Sun, 16 Jul 2017 19:05:32 +0000
+Message-ID: <27338.c315629917@nixpkgs.nixlore.dev>
+In-Reply-To: <27338@nixpkgs.nixlore.dev>
+References: <27338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27418#issuecomment-315629740
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27338#issuecomment-315629917
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Tarsnap/tarsnap/blob/master/NEWS.md looks pretty safe
+Related issues: https://github.com/NixOS/nixpkgs/issues/23711 https://github.com/NixOS/nixpkgs/issues/25533 https://github.com/NixOS/nixpkgs/pull/25604
