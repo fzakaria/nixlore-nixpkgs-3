@@ -1,17 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Handling hunter package manager
-Date: Sun, 16 Jul 2017 20:58:53 +0000
-Message-ID: <27431.c315636753@nixpkgs.nixlore.dev>
-In-Reply-To: <27431@nixpkgs.nixlore.dev>
-References: <27431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tarsnap: 1.0.37 -> 1.0.38
+Date: Sun, 16 Jul 2017 21:02:30 +0000
+Message-ID: <27418.merged.1500238950@nixpkgs.nixlore.dev>
+In-Reply-To: <27418@nixpkgs.nixlore.dev>
+References: <27418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27431#issuecomment-315636753
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27418
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Correct, as far as I know there's nothing in Nixpkgs to handle hunter-based builds. But there's nothing stopping you from creating one :)
-
-Take a look at how other build tools and package managers are handled here: https://nixos.org/nixpkgs/manual/#chap-language-support
+Merged into master as b6f9047d0193f3275e5e837e33ed21505e0c682b.
