@@ -1,15 +1,15 @@
-From: "bennofs" <bennofs@users.noreply.github.com>
+From: "ixxie" <ixxie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aspellWithDicts: create derivation with aspell and selected dictionaries
-Date: Sun, 16 Jul 2017 12:17:08 +0000
-Message-ID: <26622.c315605612@nixpkgs.nixlore.dev>
-In-Reply-To: <26622@nixpkgs.nixlore.dev>
-References: <26622@nixpkgs.nixlore.dev>
+Subject: Re: GNOME Shell browser integration needs native host connector
+Date: Sun, 16 Jul 2017 14:28:42 +0000
+Message-ID: <26981.c315612752@nixpkgs.nixlore.dev>
+In-Reply-To: <26981@nixpkgs.nixlore.dev>
+References: <26981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26622#issuecomment-315605612
-X-GitHub-Login: bennofs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/26981#issuecomment-315612752
+X-GitHub-Login: ixxie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FRidh can you update the PR to the alternate version? I'd really like to see this in nixpkgs :+1:
+I was wondering about this, and it seems @dyrnade has [already packaged](https://github.com/NixOS/nixpkgs/blob/master/pkgs/desktops/gnome-3/extensions/chrome-gnome-shell/default.nix) it; I guess you need to be on unstable to use it now though.
