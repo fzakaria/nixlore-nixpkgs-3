@@ -1,19 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Handling hunter package manager
-Date: Sun, 16 Jul 2017 19:13:56 +0000
-Message-ID: <27431@nixpkgs.nixlore.dev>
+Subject: Re: No IPv6 Routers available
+Date: Sun, 16 Jul 2017 19:25:21 +0000
+Message-ID: <27111.c315631075@nixpkgs.nixlore.dev>
+In-Reply-To: <27111@nixpkgs.nixlore.dev>
+References: <27111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27431
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27111#issuecomment-315631075
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-I have come across a [program](https://github.com/Genoil/cpp-ethereum) using the [hunter](https://docs.hunter.sh/en/latest/) package manager and I have no idea how to package it. Hunter is designed to [ignore](https://docs.hunter.sh/en/latest/faq/interaction-with-other-package-managers.html) any system-installed package and instead fetch them on its own.
+Do I understand correctly that your issue is that you do not receive ip6 routers announced via DHCPv6 when you configure ip6 statically?
 
-it seem no hunter program has been package in nixpkgs before.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27431
+Or is the issue that you do not have ip6 connectivity? Your gateway is not in the same /64 as the IPs you configured. You would have to ensure the gateway is reachable (by adding a route specifying over which interface to reach it)
