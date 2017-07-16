@@ -1,27 +1,60 @@
-From: "Dridus" <Dridus@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: Always export environment variables for binutils
-Date: Sun, 16 Jul 2017 00:44:51 +0000
-Message-ID: <27415.rc127596056@nixpkgs.nixlore.dev>
-In-Reply-To: <27415.rc127595955@nixpkgs.nixlore.dev>
-References: <27415@nixpkgs.nixlore.dev> <27415.rc127595955@nixpkgs.nixlore.dev>
+Subject: KDE wallet broken
+Date: Sun, 16 Jul 2017 01:22:20 +0000
+Message-ID: <27416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27415#discussion_r127596056
-X-GitHub-Login: Dridus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27416
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/setup-hook.sh b/pkgs/build-support/cc-wrapper/setup-hook.sh
-> @@ -39,9 +37,26 @@ if [ -n "@coreutils_bin@" ]; then
-> [...]
-> +for CMD in \
-> +    cpp \
-> +    ar as nm objcopy ranlib strip strings size ld windres
-> +do
-> +    if
-> +        PATH=$_PATH type -p "@binPrefix@$CMD" > /dev/null
-> +    then
-> +        export "${ENV_PREFIX}${CMD^^}=@binPrefix@${CMD}";
+## Issue description
+My KDE wallet has gone missing.  Here's what shows up in syslog:
 
-yeah I saw, no worries
+```
+xsession[2964]: Pass a valid window to KWallet::Wallet::openWallet().
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Invalid DBus reply:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: plasma-nm: Error opening kwallet.
+xsession[2964]: Pass a valid window to KWallet::Wallet::openWallet().
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Couldn't start kwalletd:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: The kwalletd service is still not registered
+xsession[2964]: Invalid DBus reply:  QDBusError("org.freedesktop.DBus.Error.Spawn.ExecFailed", "Failed to execute program org.kde.kwalletd5: No such file or directory")
+xsession[2964]: plasma-nm: Error opening kwallet.
+```
+
+Probably related to the kde/plasma 5.8 to 5.9 upgrade? I'm really not sure.
+
+
+## Technical details
+
+* System: 17.09pre110213.01c3847b9c (Hummingbird)
+* Nix version: nix-env (Nix) 1.11.11
+* Nixpkgs version: "17.09pre110213.01c3847b9c"
+* Sandboxing enabled: yes
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27416
