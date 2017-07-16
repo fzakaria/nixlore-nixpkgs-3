@@ -1,21 +1,17 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve organization of PHP ecosystem
-Date: Fri, 14 Jul 2017 14:03:55 +0000
-Message-ID: <24432.c315367620@nixpkgs.nixlore.dev>
-In-Reply-To: <24432@nixpkgs.nixlore.dev>
-References: <24432@nixpkgs.nixlore.dev>
+Subject: Re: SDDM can not find QtQuick module
+Date: Sun, 16 Jul 2017 21:03:02 +0000
+Message-ID: <24290.c315637047@nixpkgs.nixlore.dev>
+In-Reply-To: <24290@nixpkgs.nixlore.dev>
+References: <24290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24432#issuecomment-315367620
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/24290#issuecomment-315637047
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was reading this https://static.domenkozar.com/nixpkgs-manual-sphinx-exp/stdenv.xml.html
+@globin Do you know what commit this was fixed? I'm seeing this error again on master: f1b45f7d4136a04526d5b4ab09664e1dc005d38d
 
-And it mentioned that:
-
-> A list of dependencies used by stdenv to set up the environment for the build. For each dependency dir, the directory /bin, if it exists, is added to the PATH environment variable. Other environment variables are also set up via a pluggable mechanism. For instance, if buildInputs contains Perl, then the lib/site_perl subdirectory of each input is added to the PERL5LIB environment variable. See ? for details.
-
-Perhaps a similar technique can be used for PHP extensions when they are just supplied as part of `buildInputs`.
+And I think the same happened on [hydra](https://hydra.nixos.org/build/56404757).
