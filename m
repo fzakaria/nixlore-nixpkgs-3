@@ -1,46 +1,40 @@
 From: "Aristid Breitkreuz" <aristidb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] wireguard: do not use '' quotes unnecessarily
-Date: Sun, 16 Jul 2017 20:23:27 +0000
-Message-ID: <27433.patch.0a286ad3e6b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] wireguard: cannot use bashism in ExecStart
+Date: Sun, 16 Jul 2017 20:23:28 +0000
+Message-ID: <27433.patch.4b59eb92d105@nixpkgs.nixlore.dev>
 In-Reply-To: <27433@nixpkgs.nixlore.dev>
 References: <27433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27433/commits/0a286ad3e6b14013ecc56f8d8085a10e1f87f7da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27433/commits/4b59eb92d105599db93cc274298266ce7ef5f0b5
 X-GitHub-Login: aristidb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/wireguard.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ nixos/modules/services/networking/wireguard.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-index edca5eb7fcab..f63900fb908f 100644
+index f63900fb908f..56f5b3bb1abd 100644
 --- a/nixos/modules/services/networking/wireguard.nix
 +++ b/nixos/modules/services/networking/wireguard.nix
-@@ -184,11 +184,11 @@ let
-           ExecStart = flatten([
-             values.preSetup
+@@ -170,7 +170,7 @@ let
+   generateUnit = name: values:
+     # exactly one way to specify the private key must be set
+     assert (values.privateKey != null) != (values.privateKeyFile != null);
+-    let privKey = if values.privateKeyFile != null then values.privateKeyFile else "<(echo ${values.privateKey})";
++    let privKey = if values.privateKeyFile != null then values.privateKeyFile else pkgs.writeText "wg-key" values.privateKey;
+     in
+     nameValuePair "wireguard-${name}"
+       {
+@@ -196,7 +196,7 @@ let
  
--            ''-${ipCommand} link del dev "${name}"''
--            ''${ipCommand} link add dev ${name} type wireguard''
-+            "-${ipCommand} link del dev ${name}"
-+            "${ipCommand} link add dev ${name} type wireguard"
- 
-             (map (ip:
--            ''${ipCommand} address add ${ip} dev ${name}''
-+            "${ipCommand} address add ${ip} dev ${name}"
-             ) values.ips)
- 
-             ("${wgCommand} set ${name} private-key ${privKey}" +
-@@ -214,7 +214,7 @@ let
-             values.postSetup
-           ]);
-           ExecStop = flatten([
--            ''${ipCommand} link del dev "${name}"''
-+            "${ipCommand} link del dev ${name}"
-             values.postShutdown
-           ]);
-         };
+             (flatten (map (peer:
+             assert (peer.presharedKeyFile == null) || (peer.presharedKey == null); # at most one of the two must be set
+-            let psk = if peer.presharedKey != null then "<(echo ${peer.presharedKey})" else peer.presharedKeyFile;
++            let psk = if peer.presharedKey != null then pkgs.writeText "wg-psk" peer.presharedKey else peer.presharedKeyFile;
+             in
+             "${wgCommand} set ${name} peer ${peer.publicKey}" +
+             optionalString (psk != null) " preshared-key ${psk}" +
