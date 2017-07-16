@@ -1,48 +1,34 @@
 From: "Tuomas Tynkkynen" <tuomas.tynkkynen@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] stdenv: Don't move info pages to the 'man' output
-Date: Sun, 16 Jul 2017 14:33:02 +0000
-Message-ID: <27424.patch.aeeb23853a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/13] utftp: Fix manpage fallout from previous commits
+Date: Sun, 16 Jul 2017 14:33:03 +0000
+Message-ID: <27424.patch.81c360d94833@nixpkgs.nixlore.dev>
 In-Reply-To: <27424@nixpkgs.nixlore.dev>
 References: <27424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424/commits/aeeb23853a5569cc6ef9279a58a6b0b60034cba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27424/commits/81c360d94833815c686d99c84bd0581a27349ac4
 X-GitHub-Login: dezgeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because if you were to disable man pages via 'programs.man.enable',
-the "man" output wouldn't be installed and the info pages would go
-missing.
 ---
- doc/multiple-output.xml                            | 2 +-
- pkgs/build-support/setup-hooks/multiple-outputs.sh | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/uftp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/doc/multiple-output.xml b/doc/multiple-output.xml
-index a9151b2da3e9..a2acc91e55a2 100644
---- a/doc/multiple-output.xml
-+++ b/doc/multiple-output.xml
-@@ -83,7 +83,7 @@
+diff --git a/pkgs/servers/uftp/default.nix b/pkgs/servers/uftp/default.nix
+index 524fb8c14c4d..2e32f75c8673 100644
+--- a/pkgs/servers/uftp/default.nix
++++ b/pkgs/servers/uftp/default.nix
+@@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
+   '';
  
-       <varlistentry><term><varname>
-         $outputInfo</varname></term><listitem><para>
--        is for info pages. They go to <varname>info</varname> or <varname>$outputMan</varname> by default.
-+        is for info pages. They go to <varname>info</varname> or <varname>$outputBin</varname> by default.
-       </para></listitem></varlistentry>
+   installPhase = ''
+-    mkdir -p $out/bin $doc/share/man/man1
++    mkdir -p $out/bin $man/share/man/man1
+     cp {uftp,uftpd,uftp_keymgt,uftpproxyd} $out/bin/
+-    cp {uftp.1,uftpd.1,uftp_keymgt.1,uftpproxyd.1} $doc/share/man/man1
++    cp {uftp.1,uftpd.1,uftp_keymgt.1,uftpproxyd.1} $man/share/man/man1
+   '';
  
-     </variablelist>
-diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-index ddd1eafb4f90..60d4ccf99ed1 100644
---- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
-+++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-@@ -42,7 +42,7 @@ _overrideFirst outputDevdoc "devdoc" REMOVE # documentation for developers
- # man and info pages are small and often useful to distribute with binaries
- _overrideFirst outputMan "man" "$outputBin"
- _overrideFirst outputDevman "devman" "devdoc" "$outputMan"
--_overrideFirst outputInfo "info" "$outputMan"
-+_overrideFirst outputInfo "info" "$outputBin"
- 
- 
- # Add standard flags to put files into the desired outputs.
+   meta = {
