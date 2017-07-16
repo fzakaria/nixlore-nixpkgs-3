@@ -1,34 +1,80 @@
-From: "teh" <teh@users.noreply.github.com>
+From: "Tom Hunger" <tehunger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pytorch: init at 0.1.12
-Date: Sun, 16 Jul 2017 19:31:56 +0000
-Message-ID: <27432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pytorch: init at 0.1.12
+Date: Sun, 16 Jul 2017 19:31:57 +0000
+Message-ID: <27432.patch.dca456bf8cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <27432@nixpkgs.nixlore.dev>
+References: <27432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27432/commits/dca456bf8cc55e97f4bb5c1ad66aaac3b1883901
 X-GitHub-Login: teh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've only tested this on Linux and without cuda. 
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytorch/default.nix        | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytorch/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27432
-base-commit: c0cf19608faf447d4b78f77ff36a770462b19a22
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+new file mode 100644
+index 000000000000..2a00e3a0f779
+--- /dev/null
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -0,0 +1,41 @@
++{ buildPythonPackage, fetchFromGitHub, lib, numpy, pyyaml, cffi, cmake,
++  gcc, git, openblas, stdenv }:
++buildPythonPackage rec {
++  version = "v0.1.12";
++  name = "pytorch-${version}";
++
++  src = fetchFromGitHub {
++    owner = "pytorch";
++    repo = "pytorch";
++    rev = version;
++    sha256 = "0r8mf4xya76gz83y5z3hfxh0rydkydafhipl8g7d0bfrgw961jy9";
++  };
++
++  checkPhase = ''
++    ${stdenv.shell} test/run_test.sh
++  '';
++
++  buildInputs = [
++     cmake
++     git
++     numpy.blas
++  ];
++  
++  propagatedBuildInputs = [
++    cffi
++    numpy
++    pyyaml
++  ];
++
++  preConfigure = ''
++    export NO_CUDA=1
++  '';
++  
++  meta = {
++    description = "Tensors and Dynamic neural networks in Python with strong GPU acceleration.";
++    homepage = http://pytorch.org/;
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ teh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4b6d1bf82e38..dd0fc6c2cd7a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10762,6 +10762,8 @@ in {
+     };
+   };
+ 
++  pytorch = callPackage ../development/python-modules/pytorch { };
++
+   python_tvrage = buildPythonPackage (rec {
+     version = "0.4.1";
+     name = "tvrage-${version}";
