@@ -1,50 +1,15 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_html-xml-utils:_6.9_=E2=86=92_7.1,_macOS_support?=
-Date: Mon, 17 Jul 2017 18:48:25 +0000
-Message-ID: <27454.patch.90f0c3b93ee5@nixpkgs.nixlore.dev>
-In-Reply-To: <27454@nixpkgs.nixlore.dev>
-References: <27454@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_html-xml-utils:_6.9_=E2=86=92_7.1,_platforms.li?= =?utf-8?q?nux_=E2=86=92_all?=
+Date: Mon, 17 Jul 2017 18:49:14 +0000
+Message-ID: <27453.c315846395@nixpkgs.nixlore.dev>
+In-Reply-To: <27453@nixpkgs.nixlore.dev>
+References: <27453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27454/commits/90f0c3b93ee5f87e6ea2b3b3f71aaf3f7ea925f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27453#issuecomment-315846395
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/xml/html-xml-utils/default.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/tools/text/xml/html-xml-utils/default.nix b/pkgs/tools/text/xml/html-xml-utils/default.nix
-index 93655df64df2..e2445e39e3cb 100644
---- a/pkgs/tools/text/xml/html-xml-utils/default.nix
-+++ b/pkgs/tools/text/xml/html-xml-utils/default.nix
-@@ -1,18 +1,20 @@
--{ stdenv, fetchurl }:
-+{ stdenv, fetchurl, curl, libiconv }:
- 
- stdenv.mkDerivation rec {
--  name = "html-xml-utils-6.9";
-+  name = "html-xml-utils-${version}";
-+  version = "7.1";
- 
-   src = fetchurl {
-     url = "http://www.w3.org/Tools/HTML-XML-utils/${name}.tar.gz";
--
--    sha256 = "1cpshwz60h7xsw1rvv84jl4bn9zjqii9hb8zvwm7a0fahkf03x4w";
-+    sha256 = "0vnmcrbnc7irrszx5h71s3mqlp9wqh19zig519zbnr5qccigs3pc";
-   };
- 
--  meta = {
-+  buildInputs = [curl libiconv];
-+
-+  meta = with stdenv.lib; {
-     description = "Utilities for manipulating HTML and XML files";
-     homepage = http://www.w3.org/Tools/HTML-XML-utils/;
--    license = stdenv.lib.licenses.w3c;
--    platforms = stdenv.lib.platforms.linux;
-+    license = licenses.w3c;
-+    platforms = platforms.all;
-   };
- }
+See #27454.
