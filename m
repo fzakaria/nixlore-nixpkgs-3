@@ -1,15 +1,16 @@
-From: "PierreR" <PierreR@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcsh: test suite failure
-Date: Mon, 17 Jul 2017 10:33:47 +0000
-Message-ID: <27134.c315720015@nixpkgs.nixlore.dev>
-In-Reply-To: <27134@nixpkgs.nixlore.dev>
-References: <27134@nixpkgs.nixlore.dev>
+Subject: Re: RFC: mysqlBackup / postgresqlBackup filename patterns
+Date: Mon, 17 Jul 2017 10:34:44 +0000
+Message-ID: <27267.c315720165@nixpkgs.nixlore.dev>
+In-Reply-To: <27267@nixpkgs.nixlore.dev>
+References: <27267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134#issuecomment-315720015
-X-GitHub-Login: PierreR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27267#issuecomment-315720165
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For information, it is also happening on the nixos-stable channel (`17.03`) now.
+Deleting the last X backups is possible, however care must be taken that only backups of the respective module are removed by the script in this directory.
+Also for KISS reasons: if `pattern = "$(date +%e)"` a history of one month will be kept without any need for deletion.
