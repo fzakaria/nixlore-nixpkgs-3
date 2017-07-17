@@ -1,27 +1,27 @@
-From: "apeyroux" <apeyroux@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipfs: fix fusermount: executable file not found
-Date: Mon, 17 Jul 2017 07:56:40 +0000
-Message-ID: <27437.c315688929@nixpkgs.nixlore.dev>
-In-Reply-To: <27437@nixpkgs.nixlore.dev>
-References: <27437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytorch: init at 0.1.12
+Date: Mon, 17 Jul 2017 07:59:45 +0000
+Message-ID: <27432.rc127649116@nixpkgs.nixlore.dev>
+In-Reply-To: <27432.patch.dca456bf8cc5@nixpkgs.nixlore.dev>
+References: <27432@nixpkgs.nixlore.dev> <27432.patch.dca456bf8cc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27437#issuecomment-315688929
-X-GitHub-Login: apeyroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27432#discussion_r127649116
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the pre fixup hook, it does not find the ipfs binary. Is this the right hook to use or I missed something?
+> diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +    owner = "pytorch";
+> +    repo = "pytorch";
+> +    rev = version;
+> +    sha256 = "0r8mf4xya76gz83y5z3hfxh0rydkydafhipl8g7d0bfrgw961jy9";
+> +  };
+> +
+> +  checkPhase = ''
+> +    bash test/run_test.sh
 
-```nix
-nativeBuildInputs = [ makeWrapper ];
-preFixup = ''
-  wrapProgram $out/bin/ipfs --prefix PATH : "${stdenv.lib.makeBinPath [ fuse ]}"
-'';
-```
-
-```
-post-installation fixup
-mv: cannot stat '/nix/store/hcvhgkp6zvkydzj2ssx0a2myxjzp5dr0-ipfs-0.4.10/bin/ipfs': No such file or directory
-```
+`${stdenv.shell}` ?
