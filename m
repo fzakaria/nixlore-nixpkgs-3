@@ -1,17 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd: allow setting timezone via timedatectl
-Date: Mon, 17 Jul 2017 17:09:48 +0000
-Message-ID: <26608.r50383581@nixpkgs.nixlore.dev>
-In-Reply-To: <26608@nixpkgs.nixlore.dev>
-References: <26608@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2017 17:15:20 +0000
+Message-ID: <26608.rc127767188@nixpkgs.nixlore.dev>
+In-Reply-To: <26608.patch.6e9d506f5fd4@nixpkgs.nixlore.dev>
+References: <26608@nixpkgs.nixlore.dev> <26608.patch.6e9d506f5fd4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26608#pullrequestreview-50383581
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26608#discussion_r127767188
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/timezone.nix b/nixos/tests/timezone.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  timezone-imperative = import ./make-test.nix ({ pkgs, ... }: {
+> +    name = "timezone-imperative";
+> +    meta.maintainers = with pkgs.lib.maintainers; [ lheckemann ];
+> +
+> +    machine = {
+> +      time.timeZone = null;
+> +      systemd.package = pkgs.callPackage ../../pkgs/os-specific/linux/systemd/new.nix {};
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+this line has to be removed.
