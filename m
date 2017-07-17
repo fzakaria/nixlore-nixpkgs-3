@@ -1,16 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Theano cleanup
-Date: Mon, 17 Jul 2017 08:22:12 +0000
-Message-ID: <26580.c315693432@nixpkgs.nixlore.dev>
-In-Reply-To: <26580@nixpkgs.nixlore.dev>
-References: <26580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchnixpkgs: init
+Date: Mon, 17 Jul 2017 11:28:14 +0000
+Message-ID: <26802.c315729977@nixpkgs.nixlore.dev>
+In-Reply-To: <26802@nixpkgs.nixlore.dev>
+References: <26802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26580#issuecomment-315693432
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26802#issuecomment-315729977
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem. It can be hard, especially in the beginning, to see what's all happening. Just check with `$ nix-store -qR $(nix-build -A python.pkgs.Theano)` what it needs during run-time and 
-`$ nix-store -qR $(nix-instantiate -A python.pkgs.Theano)` during build-time.
+:-1: on ad hoc fetch functions like this. See my recent comment <https://github.com/NixOS/nixpkgs/pull/27327#issuecomment-314797154> on `fetchFromGitHub`. It's also questionable whether we want to promote the use of IFD. And given that `fetchTarball` supports a similar use case, this function adds technical debt that we'll end up having to support forever.
