@@ -1,15 +1,15 @@
-From: "aristidb" <aristidb@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Keybase updates
-Date: Mon, 17 Jul 2017 20:27:48 +0000
-Message-ID: <27436.merged.1500323268@nixpkgs.nixlore.dev>
-In-Reply-To: <27436@nixpkgs.nixlore.dev>
-References: <27436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solvespace: Fix path in desktop entry file
+Date: Mon, 17 Jul 2017 20:30:19 +0000
+Message-ID: <27441.merged.1500323419@nixpkgs.nixlore.dev>
+In-Reply-To: <27441@nixpkgs.nixlore.dev>
+References: <27441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27436
-X-GitHub-Login: aristidb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27441
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6793f27b2309c295a0c1f2460c54bc5aafe958bc.
+Merged into master as aa7d840bee8a888de914138283315a5f51291bc2.
