@@ -1,22 +1,27 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnijfilter: init at 2.80
-Date: Mon, 17 Jul 2017 11:33:26 +0000
-Message-ID: <27031.rc127684722@nixpkgs.nixlore.dev>
-In-Reply-To: <27031.rc127636416@nixpkgs.nixlore.dev>
-References: <27031@nixpkgs.nixlore.dev> <27031.rc127636416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pybitmessage: 0.4.4 -> 0.6.2
+Date: Mon, 17 Jul 2017 12:14:56 +0000
+Message-ID: <26616.rc127691722@nixpkgs.nixlore.dev>
+In-Reply-To: <26616.patch.b9a3a3b6a25b@nixpkgs.nixlore.dev>
+References: <26616@nixpkgs.nixlore.dev> <26616.patch.b9a3a3b6a25b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27031#discussion_r127684722
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26616#discussion_r127691722
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18255,6 +18255,8 @@ with pkgs;
+> diff --git a/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix b/pkgs/applications/networking/instant-messengers/pybitmessage/default.nix
+> @@ -1,33 +1,29 @@
+> [...]
+> +  propagatedBuildInputs = with pythonPackages; [ msgpack pyqt4 ] ++ [ openssl ];
 >  
->    cups-bjnp = callPackage ../misc/cups/drivers/cups-bjnp { };
->  
-> +  cnijfilter = callPackage_i686 ../misc/cups/drivers/cnijfilter { };
+>    preConfigure = ''
+> -    substituteInPlace Makefile \
+> -      --replace "PREFIX?=/usr/local" "" \
+> -      --replace "/usr" ""
+> -  '';
+> +    substituteInPlace setup.py \
 
-Good point, will do so and push a new version in the next couple of days.
+Why are you making these replacements? Add a comment explaining what its for.
