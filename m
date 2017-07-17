@@ -1,17 +1,25 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildenv: read propagated-user-env-packages line-by-line
-Date: Mon, 17 Jul 2017 11:20:52 +0000
-Message-ID: <27427.c315728700@nixpkgs.nixlore.dev>
-In-Reply-To: <27427@nixpkgs.nixlore.dev>
-References: <27427@nixpkgs.nixlore.dev>
+Subject: Re: vcsh: test suite failure
+Date: Mon, 17 Jul 2017 11:26:31 +0000
+Message-ID: <27134.c315729703@nixpkgs.nixlore.dev>
+In-Reply-To: <27134@nixpkgs.nixlore.dev>
+References: <27134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-315728700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134#issuecomment-315729703
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There's also a buildenv script in nix-env – does that mean it's broken now?
+Hmm, the failure in stable channel was caused by one of four commits. Excluding the security patches, we are left with
+```
+commit f4b4edc290377a402ad949c6c178785bebd6efe8
+Author: Franz Pletz <fpletz@fnordicwalking.de>
+Date:   Wed Jun 21 20:27:57 2017 +0200
 
-Yes. Both the Perl script in the released version and the unreleased C++ version are now broken.
+    coreutils: fix tests depending on setuid/setgid bits
+    
+    (cherry picked from commit 6a850d2b11f22a22729b49f012fc26ff3c602f3f)
+```
+That is suspicious.
