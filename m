@@ -1,85 +1,15 @@
-From: "Mikael Brockman" <mikael@brockman.se>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dapp: init at v0.5.2
-Date: Mon, 17 Jul 2017 14:20:05 +0000
-Message-ID: <27445.patch.8d9740e100e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dapp: init at v0.5.2
+Date: Mon, 17 Jul 2017 14:20:07 +0000
+Message-ID: <27445.c315769769@nixpkgs.nixlore.dev>
 In-Reply-To: <27445@nixpkgs.nixlore.dev>
 References: <27445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27445/commits/8d9740e100e9f2d9d2d2f075404e33295013560d
-X-GitHub-Login: mbrock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27445#issuecomment-315769769
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple tool for creating Ethereum-based dapps
----
- pkgs/applications/altcoins/dapp.nix    | 33 ++++++++++++++++++++++++++
- pkgs/applications/altcoins/default.nix |  1 +
- pkgs/top-level/all-packages.nix        |  1 +
- 3 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/altcoins/dapp.nix
-
-diff --git a/pkgs/applications/altcoins/dapp.nix b/pkgs/applications/altcoins/dapp.nix
-new file mode 100644
-index 000000000000..e80dd6429feb
---- /dev/null
-+++ b/pkgs/applications/altcoins/dapp.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchFromGitHub, makeWrapper
-+, seth, git, solc, shellcheck, nodejs, hsevm }:
-+
-+stdenv.mkDerivation rec {
-+  name = "dapp";
-+  version = "0.5.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "dapphub";
-+    repo = "dapp";
-+    rev = "v${version}";
-+    sha256 = "1529ml5r1l5g6xcak7k3h3ih214mgnk87jsxyk0rvk245jkard1y";
-+  };
-+
-+  nativeBuildInputs = [makeWrapper shellcheck];
-+  buildPhase = "true";
-+  doCheck = false;
-+  checkPhase = "make test";
-+  makeFlags = ["prefix=$(out)"];
-+  postInstall = let path = lib.makeBinPath [
-+    nodejs solc git seth hsevm
-+  ]; in ''
-+    wrapProgram "$out/bin/dapp" --prefix PATH : "${path}"
-+  '';
-+
-+  meta = {
-+    description = "Simple tool for creating Ethereum-based dapps";
-+    homepage = https://github.com/dapphub/dapp/;
-+    maintainers = [stdenv.lib.maintainers.dbrock];
-+    license = lib.licenses.gpl3;
-+    inherit version;
-+  };
-+}
-diff --git a/pkgs/applications/altcoins/default.nix b/pkgs/applications/altcoins/default.nix
-index a2d995c36b93..1fbabc338f2a 100644
---- a/pkgs/applications/altcoins/default.nix
-+++ b/pkgs/applications/altcoins/default.nix
-@@ -38,6 +38,7 @@ rec {
-   ethabi = callPackage ./ethabi.nix { };
-   ethrun = callPackage ./ethrun.nix { };
-   seth = callPackage ./seth.nix { };
-+  dapp = callPackage ./dapp.nix { };
- 
-   hsevm = (pkgs.haskellPackages.callPackage ./hsevm.nix {});
- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 600c0a8f63a6..76a4594e3db5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13337,6 +13337,7 @@ with pkgs;
-   ethabi = self.altcoins.ethabi;
-   ethrun = self.altcoins.ethrun;
-   seth = self.altcoins.seth;
-+  dapp = self.altcoins.dapp;
-   hsevm = self.altcoins.hsevm;
- 
-   stellar-core = self.altcoins.stellar-core;
+@mbrock, thanks for your PR! By analyzing the history of the files in this pull request, we identified @AndersonTorres, @dbrock and @chris-martin to be potential reviewers.
