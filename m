@@ -1,36 +1,39 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] breeze-icons: generate icon cache
-Date: Mon, 17 Jul 2017 22:15:12 +0000
-Message-ID: <27458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] breeze-icons: generate icon cache
+Date: Mon, 17 Jul 2017 22:15:13 +0000
+Message-ID: <27458.patch.0d06192c4f5f@nixpkgs.nixlore.dev>
+In-Reply-To: <27458@nixpkgs.nixlore.dev>
+References: <27458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27458/commits/0d06192c4f5f82637aee54395cabb7d01153a63d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
 Fixes #21345 by generating the icon cache when the theme is installed.
-
-### Testing
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../development/libraries/kde-frameworks/breeze-icons.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27458
-base-commit: 5442484c5f5acd855b5e139212db2e98bebf0edd
+diff --git a/pkgs/development/libraries/kde-frameworks/breeze-icons.nix b/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
+index 9e4a40b22aba..c8382ed3408b 100644
+--- a/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
++++ b/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
+@@ -1,9 +1,13 @@
+-{ mkDerivation, lib, extra-cmake-modules, qtsvg }:
++{ mkDerivation, lib, extra-cmake-modules, gtk3, qtsvg }:
+ 
+ mkDerivation {
+   name = "breeze-icons";
+   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
+-  nativeBuildInputs = [ extra-cmake-modules ];
++  nativeBuildInputs = [ extra-cmake-modules gtk3 ];
+   buildInputs = [ qtsvg ];
+   outputs = [ "out" ]; # only runtime outputs
++  postInstall = ''
++    gtk-update-icon-cache "''${out:?}/share/icons/breeze"
++    gtk-update-icon-cache "''${out:?}/share/icons/breeze-dark"
++  '';
+ }
