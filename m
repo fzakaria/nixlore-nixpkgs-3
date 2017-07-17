@@ -1,36 +1,31 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Wout Mertens" <Wout.Mertens@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx: add gzip_vary to recommended settings
-Date: Mon, 17 Jul 2017 13:13:10 +0000
-Message-ID: <27443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: add gzip_vary to recommended settings
+Date: Mon, 17 Jul 2017 13:13:11 +0000
+Message-ID: <27443.patch.15eb492d6925@nixpkgs.nixlore.dev>
+In-Reply-To: <27443@nixpkgs.nixlore.dev>
+References: <27443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27443/commits/15eb492d6925ad4d14b439f282210d1f25ee8978
 X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Google PageSpeed recommends turning this on to allow proxies to cache. Is only a problem for IE6 and below which then don't cache.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Google PageSpeed recommends turning this on to allow proxies to cache
 ---
+ nixos/modules/services/web-servers/nginx/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27443
-base-commit: 42cdad0a03494eb044aeaee8d8901f68e9bb7a8f
+diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+index f83413b4534e..2310912d0fde 100644
+--- a/nixos/modules/services/web-servers/nginx/default.nix
++++ b/nixos/modules/services/web-servers/nginx/default.nix
+@@ -65,6 +65,7 @@ let
+         gzip_proxied any;
+         gzip_comp_level 9;
+         gzip_types text/plain text/css application/json application/javascript text/xml application/xml application/xml+rss text/javascript;
++        gzip_vary on;
+       ''}
+ 
+       ${optionalString (cfg.recommendedProxySettings) ''
