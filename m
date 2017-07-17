@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manual: add "declarative package management" section
-Date: Sun, 16 Jul 2017 20:50:15 +0000
-Message-ID: <25955.merged.1500238215@nixpkgs.nixlore.dev>
-In-Reply-To: <25955@nixpkgs.nixlore.dev>
-References: <25955@nixpkgs.nixlore.dev>
+Subject: Re: Pulseaudio and sound.extraConfig step on each other
+Date: Mon, 17 Jul 2017 06:36:31 +0000
+Message-ID: <25790.c315677318@nixpkgs.nixlore.dev>
+In-Reply-To: <25790@nixpkgs.nixlore.dev>
+References: <25790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25955
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25790#issuecomment-315677318
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6504df6732963ae8c7d2a4a8fc110a367055a834.
+Should be fixed with #27000. If there still is a problem, please reopen this issue.
