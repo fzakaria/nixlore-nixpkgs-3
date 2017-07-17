@@ -1,39 +1,17 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "hamishmack" <hamishmack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] breeze-icons: generate icon cache
-Date: Mon, 17 Jul 2017 22:15:13 +0000
-Message-ID: <27458.patch.0d06192c4f5f@nixpkgs.nixlore.dev>
-In-Reply-To: <27458@nixpkgs.nixlore.dev>
-References: <27458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pango: temp fix for font size on Retina displays
+Date: Mon, 17 Jul 2017 22:20:52 +0000
+Message-ID: <27392.c315902059@nixpkgs.nixlore.dev>
+In-Reply-To: <27392@nixpkgs.nixlore.dev>
+References: <27392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27458/commits/0d06192c4f5f82637aee54395cabb7d01153a63d
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27392#issuecomment-315902059
+X-GitHub-Login: hamishmack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #21345 by generating the icon cache when the theme is installed.
----
- .../development/libraries/kde-frameworks/breeze-icons.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+@vbgl I think I messed up my testing.  You are right, this patch does make things better for me too.
 
-diff --git a/pkgs/development/libraries/kde-frameworks/breeze-icons.nix b/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
-index 9e4a40b22aba..c8382ed3408b 100644
---- a/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
-+++ b/pkgs/development/libraries/kde-frameworks/breeze-icons.nix
-@@ -1,9 +1,13 @@
--{ mkDerivation, lib, extra-cmake-modules, qtsvg }:
-+{ mkDerivation, lib, extra-cmake-modules, gtk3, qtsvg }:
- 
- mkDerivation {
-   name = "breeze-icons";
-   meta = { maintainers = [ lib.maintainers.ttuegel ]; };
--  nativeBuildInputs = [ extra-cmake-modules ];
-+  nativeBuildInputs = [ extra-cmake-modules gtk3 ];
-   buildInputs = [ qtsvg ];
-   outputs = [ "out" ]; # only runtime outputs
-+  postInstall = ''
-+    gtk-update-icon-cache "''${out:?}/share/icons/breeze"
-+    gtk-update-icon-cache "''${out:?}/share/icons/breeze-dark"
-+  '';
- }
+It does make some fonts smaller than they should be (in Leksah at least).  The ones it makes smaller though (at least in Leksah) have easy configuration options to make them bigger again.
