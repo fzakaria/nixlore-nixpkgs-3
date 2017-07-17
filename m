@@ -1,15 +1,17 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
-Date: Mon, 17 Jul 2017 17:15:09 +0000
-Message-ID: <27196.c315819488@nixpkgs.nixlore.dev>
-In-Reply-To: <27196@nixpkgs.nixlore.dev>
-References: <27196@nixpkgs.nixlore.dev>
+Subject: Re: Haskell packages: attribute "webkitgtk24x" missing
+Date: Mon, 17 Jul 2017 17:45:00 +0000
+Message-ID: <27288.c315828062@nixpkgs.nixlore.dev>
+In-Reply-To: <27288@nixpkgs.nixlore.dev>
+References: <27288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#issuecomment-315819488
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27288#issuecomment-315828062
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I extended `cabal2nix` to generate a `hasDataDir` attribute for all expressions in https://github.com/NixOS/cabal2nix/commit/e7801191983fe37a45cc2371fcf5d493a3e82c38. An updated package set is in 1c79c4dc98e8a9231cbbf40fcaeecab67cfe5cf1.
+Is there any ETA for haskell-updates? I see that until two weeks ago, the index was being updated every [two to five days](https://github.com/volth/nixpkgs/commits/ab8af93b2693cbc97ff1836f2b1518c0e7f58b57/pkgs/development/haskell-modules/hackage-packages.nix].
+
+/cc @peti
