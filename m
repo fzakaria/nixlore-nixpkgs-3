@@ -1,31 +1,18 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "bennofs" <bennofs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Add missing 'math'
-Date: Mon, 17 Jul 2017 03:55:30 +0000
-Message-ID: <27440.patch.fb2302e115b5@nixpkgs.nixlore.dev>
-In-Reply-To: <27440@nixpkgs.nixlore.dev>
-References: <27440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] add system.copySystemNixpkgs nixos option
+Date: Mon, 17 Jul 2017 05:44:42 +0000
+Message-ID: <27313.c315672117@nixpkgs.nixlore.dev>
+In-Reply-To: <27313@nixpkgs.nixlore.dev>
+References: <27313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440/commits/fb2302e115b518ccb5349ac3a4827a3cbdb38640
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27313#issuecomment-315672117
+X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/mathematica/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@grahamc IMO, adding to `NIX_PATH` should be a separate option (that would also enable this option of course). Two reasons for this:
 
-diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-index d2c62cdf21d5..10737a92f8c2 100644
---- a/pkgs/applications/science/math/mathematica/default.nix
-+++ b/pkgs/applications/science/math/mathematica/default.nix
-@@ -97,7 +97,7 @@ stdenv.mkDerivation rec {
- 
-     # Fix library paths
-     cd $out/libexec/Mathematica/Executables
--    for path in mathematica MathKernel Mathematica WolframKernel wolfram; do
-+    for path in mathematica MathKernel Mathematica WolframKernel wolfram math; do
-       sed -i -e 's#export LD_LIBRARY_PATH$#export LD_LIBRARY_PATH=${zlib}/lib:\''${LD_LIBRARY_PATH}#' $path
-     done
-   '';
+* You may want to use this option only for backup purposes. Then, you don't want `NIX_PATH` to be modified
+* Adding to `NIX_PATH` makes `nix-env` and `nix-build` inconsistent: `nix-env` uses `~/.nix-defexpr` and not `NIX_PATH`
