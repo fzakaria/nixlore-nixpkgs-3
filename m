@@ -1,34 +1,24 @@
-From: "Johannes Frankenau" <johannes@frankenau.net>
+From: "Nadrieril" <Nadrieril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solvespace: Fix path in desktop entry file
-Date: Mon, 17 Jul 2017 09:26:56 +0000
-Message-ID: <27441.patch.ff22d73d2e58@nixpkgs.nixlore.dev>
-In-Reply-To: <27441@nixpkgs.nixlore.dev>
-References: <27441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinc service: BindToAddress and ListenAddress are different options, they should not be mistaken
+Date: Mon, 17 Jul 2017 09:50:20 +0000
+Message-ID: <27423.rc127668347@nixpkgs.nixlore.dev>
+In-Reply-To: <27423.rc127617232@nixpkgs.nixlore.dev>
+References: <27423@nixpkgs.nixlore.dev> <27423.rc127617232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27441/commits/ff22d73d2e58e6e79c3be4e73723064d522d3c72
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27423#discussion_r127668347
+X-GitHub-Login: Nadrieril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/solvespace/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/nixos/modules/services/networking/tinc.nix b/nixos/modules/services/networking/tinc.nix
+> @@ -131,7 +139,8 @@ in
+>                Name = ${if data.name == null then "$HOST" else data.name}
+>                DeviceType = ${data.interfaceType}
+>                ${optionalString (data.ed25519PrivateKeyFile != null) "Ed25519PrivateKeyFile = ${data.ed25519PrivateKeyFile}"}
+> -              ${optionalString (data.listenAddress != null) "BindToAddress = ${data.listenAddress}"}
+> +              ${optionalString (data.listenAddress != null) "ListenAddress = ${data.listenAddress}"}
+> +              ${optionalString (data.bindToAddress != null) "BindToAddress = ${data.bindToAddress}"}
 
-diff --git a/pkgs/applications/graphics/solvespace/default.nix b/pkgs/applications/graphics/solvespace/default.nix
-index a55b19dc5b60..9026fc5d7cbb 100644
---- a/pkgs/applications/graphics/solvespace/default.nix
-+++ b/pkgs/applications/graphics/solvespace/default.nix
-@@ -32,6 +32,11 @@ stdenv.mkDerivation rec {
-     EOF
-   '';
- 
-+  postInstall = ''
-+    substituteInPlace $out/share/applications/solvespace.desktop \
-+      --replace /usr/bin/ $out/bin/ \
-+  '';
-+
-   meta = {
-     description = "A parametric 3d CAD program";
-     license = stdenv.lib.licenses.gpl3;
+Oh I didn't know about those x) I'll do that
