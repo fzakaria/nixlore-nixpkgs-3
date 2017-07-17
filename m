@@ -1,27 +1,15 @@
-From: "ericsagnes" <ericsagnes@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wireguard: allow not storing private keys in world-readable /nix/store
-Date: Mon, 17 Jul 2017 14:08:25 +0000
-Message-ID: <27433.rc127717577@nixpkgs.nixlore.dev>
-In-Reply-To: <27433.rc127688547@nixpkgs.nixlore.dev>
-References: <27433@nixpkgs.nixlore.dev> <27433.rc127688547@nixpkgs.nixlore.dev>
+Subject: Re: Strange aws-sdk-cpp rpath-fu leads to huge Nix closures
+Date: Mon, 17 Jul 2017 14:15:55 +0000
+Message-ID: <27348.c315768621@nixpkgs.nixlore.dev>
+In-Reply-To: <27348@nixpkgs.nixlore.dev>
+References: <27348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27433#discussion_r127717577
-X-GitHub-Login: ericsagnes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27348#issuecomment-315768621
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -134,14 +164,17 @@ let
-> [...]
->  
-> -    ${concatStringsSep "\n\n" (map (peer: ''
-> +    ${concatStringsSep "\n\n" (map (peer:
-> +    assert (peer.presharedKeyFile != null) != (peer.presharedKey != null);
-> +    ''
->      [Peer]
->      PublicKey = ${peer.publicKey}
-> +    ${optionalString (peer.presharedKeyFile != null) "PresharedKey = $(cat ${peer.presharedKeyFile})"}
-
-Note that there is a nix function to get a file contents, `lib.strings.fileContents`.
+Oh, I guess the `lib` output of `gcc` is a lot smaller than `clang`, which might not even have split outputs right now. I still don't know why the manual rpath-ing is necessary though?
