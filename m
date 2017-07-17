@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix "mv: argument list too long" for fetchzip in darwin.
-Date: Mon, 17 Jul 2017 15:24:14 +0000
-Message-ID: <27449.c315788019@nixpkgs.nixlore.dev>
-In-Reply-To: <27449@nixpkgs.nixlore.dev>
-References: <27449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcsh: Patch for Git 2.13.2
+Date: Mon, 17 Jul 2017 15:32:55 +0000
+Message-ID: <27446.r50356229@nixpkgs.nixlore.dev>
+In-Reply-To: <27446@nixpkgs.nixlore.dev>
+References: <27446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27449#issuecomment-315788019
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27446#pullrequestreview-50356229
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@luigy, thanks for your PR! By analyzing the history of the files in this pull request, we identified @edolstra, @cstrahan and @vcunat to be potential reviewers.
+Approved.
+
+Looks good to me. Thank you very much for figuring out how to fix the test suite!
+
+Reviewed-by: peti <peti@users.noreply.github.com>
