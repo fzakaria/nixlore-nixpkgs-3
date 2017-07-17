@@ -1,15 +1,19 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "mnacamura" <mnacamura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lftp: 4.7.7 -> 4.8.0
-Date: Mon, 17 Jul 2017 03:27:18 +0000
-Message-ID: <27439.c315661774@nixpkgs.nixlore.dev>
-In-Reply-To: <27439@nixpkgs.nixlore.dev>
-References: <27439@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mathematica: fix library paths
+Date: Mon, 17 Jul 2017 03:55:27 +0000
+Message-ID: <27440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27439#issuecomment-315661774
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440
+X-GitHub-Login: mnacamura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @vbgl, @c0bw3b and @7c6f434c to be potential reviewers.
+This PR may fix https://github.com/NixOS/nixpkgs/issues/27401.
+
+I applied this patch to my local nix expression of Mathematica 11.1.1 Japanese version and the problem has been solved. As I have only this version, I am not sure about whether this patch can fix the problem in the other versions. Sorry.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27440
+base-commit: 27e503f00cf39755dcc1f59e592e727c5c9f3b71
