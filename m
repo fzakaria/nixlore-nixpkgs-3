@@ -1,17 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Haskell packages: attribute "webkitgtk24x" missing
-Date: Mon, 17 Jul 2017 17:45:00 +0000
-Message-ID: <27288.c315828062@nixpkgs.nixlore.dev>
-In-Reply-To: <27288@nixpkgs.nixlore.dev>
-References: <27288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginx: make enabling SSL port-specific
+Date: Mon, 17 Jul 2017 18:07:25 +0000
+Message-ID: <27426.c315834610@nixpkgs.nixlore.dev>
+In-Reply-To: <27426@nixpkgs.nixlore.dev>
+References: <27426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27288#issuecomment-315828062
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27426#issuecomment-315834610
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any ETA for haskell-updates? I see that until two weeks ago, the index was being updated every [two to five days](https://github.com/volth/nixpkgs/commits/ab8af93b2693cbc97ff1836f2b1518c0e7f58b57/pkgs/development/haskell-modules/hackage-packages.nix].
-
-/cc @peti
+```nix
+(mkRenamedOptionModule [ "services" "nginx" "virtualHosts" "<name>" "enableSSL" ] [ "services" "nginx" "virtualHosts" "<name>" "onySSL" ])
+```
+gives this error:
+```
+error: The option `services.nginx.virtualHosts' in `src/nixpkgs/nixos/modules/services/web-servers/nginx/default.nix' is a prefix of options in `src/nixpkgs/nixos/modules/rename.nix'.
+```
