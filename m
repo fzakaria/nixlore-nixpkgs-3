@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "johnramsden" <johnramsden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hunspellDicts: add spanish dictionaries.
-Date: Sun, 16 Jul 2017 20:36:23 +0000
-Message-ID: <24720.c315635291@nixpkgs.nixlore.dev>
-In-Reply-To: <24720@nixpkgs.nixlore.dev>
-References: <24720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onboard: 1.4.1
+Date: Mon, 17 Jul 2017 05:34:51 +0000
+Message-ID: <24986.c315671282@nixpkgs.nixlore.dev>
+In-Reply-To: <24986@nixpkgs.nixlore.dev>
+References: <24986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24720#issuecomment-315635291
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/24986#issuecomment-315671282
+X-GitHub-Login: johnramsden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checking the hashes, they were correct.
+@grahamc All done, let me know if there's anything else.
