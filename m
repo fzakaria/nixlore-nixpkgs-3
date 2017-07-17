@@ -1,23 +1,27 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "apeyroux" <apeyroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mathematica: fix library paths
-Date: Mon, 17 Jul 2017 07:43:12 +0000
-Message-ID: <27440.rc127646850@nixpkgs.nixlore.dev>
-In-Reply-To: <27440.patch.fb2302e115b5@nixpkgs.nixlore.dev>
-References: <27440@nixpkgs.nixlore.dev> <27440.patch.fb2302e115b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfs: fix fusermount: executable file not found
+Date: Mon, 17 Jul 2017 07:56:40 +0000
+Message-ID: <27437.c315688929@nixpkgs.nixlore.dev>
+In-Reply-To: <27437@nixpkgs.nixlore.dev>
+References: <27437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440#discussion_r127646850
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27437#issuecomment-315688929
+X-GitHub-Login: apeyroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
->  
->      echo "=== Running MathInstaller ==="
->      ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/Mathematica -silent
-> +
-> +    # Fix library paths
+In the pre fixup hook, it does not find the ipfs binary. Is this the right hook to use or I missed something?
 
-In the preFixup the rpath is already being fixed. Adding `zlib` to `buildInputs` should be sufficient. Please test.
+```nix
+nativeBuildInputs = [ makeWrapper ];
+preFixup = ''
+  wrapProgram $out/bin/ipfs --prefix PATH : "${stdenv.lib.makeBinPath [ fuse ]}"
+'';
+```
+
+```
+post-installation fixup
+mv: cannot stat '/nix/store/hcvhgkp6zvkydzj2ssx0a2myxjzp5dr0-ipfs-0.4.10/bin/ipfs': No such file or directory
+```
