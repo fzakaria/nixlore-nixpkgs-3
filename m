@@ -1,25 +1,24 @@
 From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: vcsh: test suite failure
-Date: Mon, 17 Jul 2017 11:26:31 +0000
-Message-ID: <27134.c315729703@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2017 11:48:57 +0000
+Message-ID: <27134.c315733745@nixpkgs.nixlore.dev>
 In-Reply-To: <27134@nixpkgs.nixlore.dev>
 References: <27134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134#issuecomment-315729703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27134#issuecomment-315733745
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, the failure in stable channel was caused by one of four commits. Excluding the security patches, we are left with
-```
-commit f4b4edc290377a402ad949c6c178785bebd6efe8
-Author: Franz Pletz <fpletz@fnordicwalking.de>
-Date:   Wed Jun 21 20:27:57 2017 +0200
+I don't know why Hydra thinks that is responsible for the failure.
 
-    coreutils: fix tests depending on setuid/setgid bits
-    
-    (cherry picked from commit 6a850d2b11f22a22729b49f012fc26ff3c602f3f)
+On master, the failure is introduced by
 ```
-That is suspicious.
+commit 1a25495b6344c832dc3750dc9b8a95fd2d68583c
+Author: Tim Steinbach <tim@nequissimus.com>
+Date:   Sun Jun 25 21:13:23 2017 -0400
+
+    git: 2.13.1 -> 2.13.2
+```
