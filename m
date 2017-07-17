@@ -1,26 +1,15 @@
-From: "zx2c4" <zx2c4@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wireguard: allow not storing private keys in world-readable /nix/store
-Date: Mon, 17 Jul 2017 11:59:24 +0000
-Message-ID: <27433.rc127689022@nixpkgs.nixlore.dev>
-In-Reply-To: <27433.patch.a93e3a98dbc1@nixpkgs.nixlore.dev>
-References: <27433@nixpkgs.nixlore.dev> <27433.patch.a93e3a98dbc1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pytorch: init at 0.1.12
+Date: Mon, 17 Jul 2017 12:08:57 +0000
+Message-ID: <27432.c315737835@nixpkgs.nixlore.dev>
+In-Reply-To: <27432@nixpkgs.nixlore.dev>
+References: <27432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27433#discussion_r127689022
-X-GitHub-Login: zx2c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27432#issuecomment-315737835
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
-> @@ -134,14 +164,17 @@ let
->  
->    };
->  
-> -  generateConf = name: values: pkgs.writeText "wireguard-${name}.conf" ''
-> +  generateConf = name: values: ''
->      [Interface]
-> -    PrivateKey = ${values.privateKey}
-> +    PrivateKey = ${if values.privateKeyFile != null then "$(cat ${values.privateKeyFile})" else values.privateKey}
-
-(Since you're in bash, you can do `$(< path/to/file)` to avoid execing cat.)
+pushed https://github.com/NixOS/nixpkgs/commit/567b84dd50f9800f8563793946ca6fb99dc71777
