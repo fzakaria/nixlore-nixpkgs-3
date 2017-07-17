@@ -1,39 +1,22 @@
 From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cnijfilter: init at 2.80
-Date: Mon, 17 Jul 2017 11:29:27 +0000
-Message-ID: <27031.c315730189@nixpkgs.nixlore.dev>
-In-Reply-To: <27031@nixpkgs.nixlore.dev>
-References: <27031@nixpkgs.nixlore.dev>
+Date: Mon, 17 Jul 2017 11:33:26 +0000
+Message-ID: <27031.rc127684722@nixpkgs.nixlore.dev>
+In-Reply-To: <27031.rc127636416@nixpkgs.nixlore.dev>
+References: <27031@nixpkgs.nixlore.dev> <27031.rc127636416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27031#issuecomment-315730189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27031#discussion_r127684722
 X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What it reads from `lib/bjlib` are not `.so` files, but some kind of ancillary data files that (I guess) contain information about the printers it supports:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -18255,6 +18255,8 @@ with pkgs;
+>  
+>    cups-bjnp = callPackage ../misc/cups/drivers/cups-bjnp { };
+>  
+> +  cnijfilter = callPackage_i686 ../misc/cups/drivers/cnijfilter { };
 
-```
-$ file /var/lib/cups/path/lib/bjlib/*
-/var/lib/cups/path/lib/bjlib/cifip3500.conf:  ASCII text
-/var/lib/cups/path/lib/bjlib/cifip4500.conf:  ASCII text
-/var/lib/cups/path/lib/bjlib/cifmp140.conf:   ASCII text
-/var/lib/cups/path/lib/bjlib/cifmp210.conf:   ASCII text
-/var/lib/cups/path/lib/bjlib/cifmp520.conf:   ASCII text
-/var/lib/cups/path/lib/bjlib/cifmp610.conf:   ASCII text
-/var/lib/cups/path/lib/bjlib/cnb_3150.tbl:    TrueType font data
-/var/lib/cups/path/lib/bjlib/cnb_3160.tbl:    TrueType font data
-/var/lib/cups/path/lib/bjlib/cnb_3190.tbl:    TrueType font data
-/var/lib/cups/path/lib/bjlib/cnb_3260.tbl:    TrueType font data
-/var/lib/cups/path/lib/bjlib/cnb_3270.tbl:    TrueType font data
-/var/lib/cups/path/lib/bjlib/cnb_3280.tbl:    TrueType font data
-/var/lib/cups/path/lib/bjlib/cnbpname315.tbl: TrueType font data
-/var/lib/cups/path/lib/bjlib/cnbpname316.tbl: TrueType font data
-/var/lib/cups/path/lib/bjlib/cnbpname319.tbl: TrueType font data
-/var/lib/cups/path/lib/bjlib/cnbpname326.tbl: TrueType font data
-/var/lib/cups/path/lib/bjlib/cnbpname327.tbl: TrueType font data
-/var/lib/cups/path/lib/bjlib/cnbpname328.tbl: TrueType font data
-```
-
-(I don't think those `.tbl` files are actually fonts, I think they're some kind of proprietary format.)
+Good point, will do so and push a new version in the next couple of days.
