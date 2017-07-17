@@ -1,56 +1,22 @@
-From: "luigy" <luigy@outlook.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Fix #27448 argument list too long in fetchzip for darwin.
-Date: Mon, 17 Jul 2017 23:08:04 +0000
-Message-ID: <27459.patch.3a819e4acf87@nixpkgs.nixlore.dev>
-In-Reply-To: <27459@nixpkgs.nixlore.dev>
-References: <27459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Add cmakeFlags for auto-type and yubikey
+Date: Mon, 17 Jul 2017 23:08:55 +0000
+Message-ID: <27321.rc127848949@nixpkgs.nixlore.dev>
+In-Reply-To: <27321.patch.9dd2c39eb83a@nixpkgs.nixlore.dev>
+References: <27321@nixpkgs.nixlore.dev> <27321.patch.9dd2c39eb83a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27459/commits/3a819e4acf872e17542a5d9890a501185fb10c72
-X-GitHub-Login: luigy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27321#discussion_r127848949
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Paired with @Ericson2314
----
- pkgs/build-support/fetchzip/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
+> @@ -20,7 +20,6 @@ stdenv.mkDerivation rec {
+>      "-DWITH_GUI_TESTS=ON" 
+>      "-DWITH_XC_AUTOTYPE=ON"
+>      "-DWITH_XC_YUBIKEY=ON"
+> -    "-DCMAKE_BUILD_TYPE=Release"
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index 1145d32ba022..751dba56930e 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -23,7 +23,6 @@ lib.overrideDerivation (fetchurl ({
-   postFetch =
-     ''
-       export PATH=${unzip}/bin:$PATH
--      mkdir $out
- 
-       unpackDir="$TMPDIR/unpack"
-       mkdir "$unpackDir"
-@@ -32,8 +31,6 @@ lib.overrideDerivation (fetchurl ({
-       renamed="$TMPDIR/${baseNameOf url}"
-       mv "$downloadedFile" "$renamed"
-       unpackFile "$renamed"
--
--      shopt -s dotglob
-     ''
-     + (if stripRoot then ''
-       if [ $(ls "$unpackDir" | wc -l) != 1 ]; then
-@@ -43,12 +40,11 @@ lib.overrideDerivation (fetchurl ({
-       fi
-       fn=$(cd "$unpackDir" && echo *)
-       if [ -f "$unpackDir/$fn" ]; then
--        mv "$unpackDir/$fn" "$out"
--      else
--        mv "$unpackDir/$fn"/* "$out/"
-+        mkdir $out
-       fi
-+      mv "$unpackDir/$fn" "$out"
-     '' else ''
--      mv "$unpackDir"/* "$out/"
-+      mv "$unpackDir" "$out"
-     '') #*/
-     + extraPostFetch;
- } // removeAttrs args [ "stripRoot" "extraPostFetch" ]))
+This flag is already added by default.
