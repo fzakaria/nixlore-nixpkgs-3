@@ -1,43 +1,28 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qtbase-5.9.0 build failing on Darwin
-Date: Tue, 18 Jul 2017 17:45:57 +0000
-Message-ID: <27474@nixpkgs.nixlore.dev>
+Subject: mailutils fails to build on master
+Date: Tue, 18 Jul 2017 18:17:45 +0000
+Message-ID: <27475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27474
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27475
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Issue description
-qtbase-5.6.0 seems fine on Darwin, but 5.9.0 [always fails](https://hydra.nixos.org/job/nixpkgs/trunk/qt5.qtbase.x86_64-darwin).
+The package mailutils fails to build on master for some time now: https://hydra.nixos.org/build/56249845
+I was able to reproduce the error on my machine. Git bisect lead me to commit d07f30f628f52186aa68b0c918c88aa9ed36f988 as first bad one but I do not know why it would cause the failure.
 
+ping @ryantrinkle (author of suspected commit), @vrthra (maintainer of mailutils)
 
 ### Steps to reproduce
-nix-shell -p qt5.qtbase
-
+With current nixpkgs master:
+```nix-build '<nixpkgs>' --option build-use-chroot true --option build-use-sandbox true --keep-going -A mailutils```
 ## Technical details
-Fails with 
-```
-Prior to reconfiguration, make sure you remove any leftovers from
-the previous build.
+https://nix-cache.s3.amazonaws.com/log/sxc52lb5c1gd9idldqq0drz3nln65xap-mailutils-2.2.drv
 
-/private/tmp/nix-build-qtbase-5.9.0.drv-0/qtbase-opensource-src-5.9.0/mkspecs/features/mac/default_post.prf:26: Missing closing brace(s).
-building
-make flags: SHELL=/nix/store/12qf1944cjxm9nbv0qv805zjdsqczv10-bash-4.4-p12/bin/bash    
-cd src/ && ( test -e Makefile || /private/tmp/nix-build-qtbase-5.9.0.drv-0/qtbase-opensource-src-5.9.0/bin/qmake -o Makefile /private/tmp/nix-build-qtbase-5.9.0.drv-0/qtbase-opensource-src-5.9.0/src/src.pro ) && make -f Makefile 
-/private/tmp/nix-build-qtbase-5.9.0.drv-0/qtbase-opensource-src-5.9.0/mkspecs/features/mac/default_post.prf:26: Missing closing brace(s).
-Project ERROR: Unknown module(s) in QT: core gui
-make: *** [Makefile:50: sub-src-make_first] Error 3
-
-builder for ‘/nix/store/p01v4ldlf4b31h57jwzggcqz30z3nl2a-qtbase-5.9.0.drv’ failed with exit code 2
-```
-Cause of https://github.com/NixOS/nixpkgs/issues/27268
-* System: (MacOS Sierra)
-* Nix version: (1.11.12)
-* Nixpkgs version: ("17.09pre110532.50831d543d")
-* Sandboxing enabled: (true)
+* Nix version: 1.11.11
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27474
+GitHub: https://github.com/NixOS/nixpkgs/issues/27475
