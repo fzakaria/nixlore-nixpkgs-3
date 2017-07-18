@@ -1,36 +1,43 @@
 From: "Stefan Siegl" <stesie@brokenpipe.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] keepass: 2.35 -> 2.36
-Date: Tue, 18 Jul 2017 19:28:50 +0000
-Message-ID: <27477.patch.7c6b42a28c91@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] keepass-keepasshttp: 1.8.4.1 -> 1.8.4.2
+Date: Tue, 18 Jul 2017 19:28:51 +0000
+Message-ID: <27477.patch.11bbd1701537@nixpkgs.nixlore.dev>
 In-Reply-To: <27477@nixpkgs.nixlore.dev>
 References: <27477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27477/commits/7c6b42a28c91a8480fa0aa5b8675080e3b401aa0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27477/commits/11bbd17015376addc1453de5ef4f0839a22e7941
 X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/keepass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../misc/keepass-plugins/keepasshttp/default.nix         | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/keepass/default.nix b/pkgs/applications/misc/keepass/default.nix
-index 57f6cfc4c4b4..e36fbfa0f3f9 100644
---- a/pkgs/applications/misc/keepass/default.nix
-+++ b/pkgs/applications/misc/keepass/default.nix
-@@ -8,11 +8,11 @@
- # plugin derivations in the Nix store and nowhere else.
- with builtins; buildDotnetPackage rec {
-   baseName = "keepass";
--  version = "2.35";
-+  version = "2.36";
+diff --git a/pkgs/applications/misc/keepass-plugins/keepasshttp/default.nix b/pkgs/applications/misc/keepass-plugins/keepasshttp/default.nix
+index 5e43486b0752..e64632d529b1 100644
+--- a/pkgs/applications/misc/keepass-plugins/keepasshttp/default.nix
++++ b/pkgs/applications/misc/keepass-plugins/keepasshttp/default.nix
+@@ -1,14 +1,17 @@
+ { stdenv, buildEnv, fetchFromGitHub, mono }:
  
-   src = fetchurl {
-     url = "mirror://sourceforge/keepass/KeePass-${version}-Source.zip";
--    sha256 = "1pv3x1lr2kymjpm6z26fqx997jivzy0diqsysq4diygj38wdkajz";
-+    sha256 = "1j6qhy8h3z6higbpq3q9v04amvgbn90yj3kbsvj17azdkffkwzny";
-   };
+ let
+-  version = "1.8.4.1";
++  version = "1.8.4.2";
+   drv = stdenv.mkDerivation {
+     name = "keepasshttp-${version}";
+     src = fetchFromGitHub {
+       owner = "pfn";
+       repo = "keepasshttp";
+-      rev = "${version}";
+-      sha256 = "1074yv0pmzdwfwkx9fh7n2igdqwsyxypv55khkyng6synbv2p2fd";
++      #rev = "${version}";
++      # for 1.8.4.2 the tag is at the wrong commit (they fixed stuff
++      # afterwards and didn't move the tag), hence reference by commitid
++      rev = "c2c4eb5388a02169400cba7a67be325caabdcc37";
++      sha256 = "0bkzxggbqx7sql3sp46bqham6r457in0vrgh3ai3lw2jrw79pwmh";
+     };
  
-   sourceRoot = ".";
+     meta = {
