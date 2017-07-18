@@ -1,15 +1,15 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: make enabling SSL port-specific
-Date: Mon, 17 Jul 2017 23:52:56 +0000
-Message-ID: <27426.c315917866@nixpkgs.nixlore.dev>
-In-Reply-To: <27426@nixpkgs.nixlore.dev>
-References: <27426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] WIP: OpenJDK 9 ea
+Date: Tue, 18 Jul 2017 00:38:08 +0000
+Message-ID: <27194.c315924421@nixpkgs.nixlore.dev>
+In-Reply-To: <27194@nixpkgs.nixlore.dev>
+References: <27194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27426#issuecomment-315917866
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27194#issuecomment-315924421
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edolstra, @nbp, do you know how to specify a `mkRenamedOptionModule` with submodules?
+The cleanup commit conflicts with 3cb745d5a69018829ac15f7d5a508135f6bda123.  It'll be trivial to resolve, just waiting for what I assume is the resulting mass-rebuild to happen before rebasing on top of it.  :)
