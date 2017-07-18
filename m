@@ -1,63 +1,31 @@
 From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] hid-listen: init at 1.01
-Date: Tue, 18 Jul 2017 12:28:57 +0000
-Message-ID: <27467.patch.ff41ec7d80f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] hid-listen: fix typo
+Date: Tue, 18 Jul 2017 12:28:58 +0000
+Message-ID: <27467.patch.75454c3122e2@nixpkgs.nixlore.dev>
 In-Reply-To: <27467@nixpkgs.nixlore.dev>
 References: <27467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27467/commits/ff41ec7d80f0c932573ea10740a921c1ff6704b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27467/commits/75454c3122e230c4ad21582e6a48468e0fe9c62c
 X-GitHub-Login: bennofs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/hid-listen/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/misc/hid-listen/default.nix
+ pkgs/tools/misc/hid-listen/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/misc/hid-listen/default.nix b/pkgs/tools/misc/hid-listen/default.nix
-new file mode 100644
-index 000000000000..0695fb915e96
---- /dev/null
+index 0695fb915e96..916a6afa66b1 100644
+--- a/pkgs/tools/misc/hid-listen/default.nix
 +++ b/pkgs/tools/misc/hid-listen/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, fetchzip }:
-+stdenv.mkDerivation rec {
-+  name = "hid-listen";
-+  version = "1.01";
-+
-+  src = fetchzip {
-+    name = "hid_listen_${version}";
-+    url = "https://www.pjrc.com/teensy/hid_listen_${version}.zip";
-+    sha256 = "0sd4dvi39fl4vy880mg531ryks5zglfz5mdyyqr7x6qv056ffx9w";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv ./hid_listen $out/bin/$hid_listen
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "A tool thats prints debugging information from usb HID devices";
-+    homepage = https://www.pjrc.com/teensy/hid_listen.html;
-+    license = licenses.gpl3;
-+    maintainers = with maintainers; [ tomsmeets ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f49741b320b3..71a4736267f6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1033,6 +1033,8 @@ with pkgs;
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
  
-   hexio = callPackage ../development/tools/hexio { };
+   installPhase = ''
+     mkdir -p $out/bin
+-    mv ./hid_listen $out/bin/$hid_listen
++    mv ./hid_listen $out/bin/hid_listen
+   '';
  
-+  hid-listen = callPackage ../tools/misc/hid-listen { };
-+
-   hostsblock = callPackage ../tools/misc/hostsblock { };
- 
-   hr = callPackage ../applications/misc/hr { };
+   meta = with stdenv.lib; {
