@@ -1,57 +1,51 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] pinentry: make GTK3 the default front-end
-Date: Tue, 18 Jul 2017 14:55:49 +0000
-Message-ID: <27468.patch.3f7e3db74426@nixpkgs.nixlore.dev>
-In-Reply-To: <27468@nixpkgs.nixlore.dev>
-References: <27468@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] programs.zsh.ohMyZsh: add `package` option to make package overrides on module-base easier
+Date: Tue, 18 Jul 2017 15:01:46 +0000
+Message-ID: <27469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27468/commits/3f7e3db74426f658b4625505d262c1f7b288606d
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27469
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://github.com/NixOS/nixpkgs/issues/18559
----
- nixos/modules/config/no-x-libs.nix | 2 +-
- pkgs/top-level/all-packages.nix    | 8 +++++---
- 2 files changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/config/no-x-libs.nix b/nixos/modules/config/no-x-libs.nix
-index ae3e17ac27b6..ec3103b4a401 100644
---- a/nixos/modules/config/no-x-libs.nix
-+++ b/nixos/modules/config/no-x-libs.nix
-@@ -35,7 +35,7 @@ with lib;
-       networkmanager_pptp = pkgs.networkmanager_pptp.override { withGnome = false; };
-       networkmanager_vpnc = pkgs.networkmanager_vpnc.override { withGnome = false; };
-       networkmanager_iodine = pkgs.networkmanager_iodine.override { withGnome = false; };
--      pinentry = pkgs.pinentry.override { gtk2 = null; qt4 = null; };
-+      pinentry = pkgs.pinentry.override { gcr = null; gtk2 = null; qt4 = null; };
-     };
-   };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 97815af90458..b778fa331462 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3860,14 +3860,16 @@ with pkgs;
-   pinentry = callPackage ../tools/security/pinentry {
-     libcap = if stdenv.isDarwin then null else libcap;
-     qt4 = null;
-+    gtk2 = null;
-+    gcr = gnome3.gcr;
-   };
- 
-   pinentry_ncurses = pinentry.override {
--    gtk2 = null;
-+    gcr = null;
-   };
- 
--  pinentry_gnome = pinentry_ncurses.override {
--    gcr = gnome3.gcr;
-+  pinentry_gtk2 = pinentry_ncurses.override {
-+    inherit gtk2;
-   };
- 
-   pinentry_qt4 = pinentry_ncurses.override {
+To override the `oh-my-zsh` package easier (e.g. adding patches from the `oh-my-zsh` repo that weren't accepted yet) a `package` option is helpful.
+
+Now sth. like this is possible:
+
+``` nix
+{ pkgs, ... }:
+{
+  programs.zsh = {
+    enable = true;
+    ohMyZsh = {
+      enable = true;
+      package = pkgs.oh-my-zsh.overrideAttrs (a: { });
+    };
+  };
+}
+```
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27469
+base-commit: bbafe64bddac90ac1ca7ee5dcdfb2f90dc21b5e4
