@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tomboy: 1.15.7 -> 1.15.9
-Date: Tue, 18 Jul 2017 21:37:21 +0000
-Message-ID: <27478.merged.1500413841@nixpkgs.nixlore.dev>
-In-Reply-To: <27478@nixpkgs.nixlore.dev>
-References: <27478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python-gnupg: 0.4.0 -> 0.4.1 and enable tests
+Date: Tue, 18 Jul 2017 21:43:44 +0000
+Message-ID: <27472.merged.1500414224@nixpkgs.nixlore.dev>
+In-Reply-To: <27472@nixpkgs.nixlore.dev>
+References: <27472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27478
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27472
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b73cf3d9030541088ec1104d43dcf6d183ad6ac9.
+Merged into master as 2f9f70ba89b4591a267c7d812827557d2dc71d52.
