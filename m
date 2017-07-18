@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] network interfaces: restore bridge slaves
-Date: Tue, 18 Jul 2017 00:29:44 +0000
-Message-ID: <26765.closed.1500337784@nixpkgs.nixlore.dev>
-In-Reply-To: <26765@nixpkgs.nixlore.dev>
-References: <26765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cnijfilter: init at 2.80
+Date: Tue, 18 Jul 2017 00:31:07 +0000
+Message-ID: <27031.c315923454@nixpkgs.nixlore.dev>
+In-Reply-To: <27031@nixpkgs.nixlore.dev>
+References: <27031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26765
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27031#issuecomment-315923454
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@bennofs requested updates have been made in 67d02cd60a
