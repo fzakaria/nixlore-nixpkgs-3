@@ -1,38 +1,49 @@
-From: "mguentner" <mguentner@users.noreply.github.com>
+From: =?utf-8?q?Maximilian_G=C3=BCntner?= <code@sourcediver.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python-gnupg: 0.4.0 -> 0.4.1 and enable tests
-Date: Tue, 18 Jul 2017 16:48:19 +0000
-Message-ID: <27472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python-gnupg: 0.4.0 -> 0.4.1 and enable tests
+Date: Tue, 18 Jul 2017 16:48:20 +0000
+Message-ID: <27472.patch.e7abb9b8ecc0@nixpkgs.nixlore.dev>
+In-Reply-To: <27472@nixpkgs.nixlore.dev>
+References: <27472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27472/commits/e7abb9b8ecc038caf5a9a254f26bb564707fb28b
 X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-
-This did not work since a couple of tests of `nix-build -A python27Packages.jedi` fail first.
-
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/top-level/python-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27472
-base-commit: adb178c0e5e7fea2bd2bfa8def7d4bd1d841b327
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c4025e2c2ad6..ad3fe27fc326 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -517,11 +517,11 @@ in {
+ 
+   python-gnupg = buildPythonPackage rec {
+     name    = "python-gnupg-${version}";
+-    version = "0.4.0";
++    version = "0.4.1";
+ 
+     src = pkgs.fetchurl {
+       url    = "mirror://pypi/p/python-gnupg/${name}.tar.gz";
+-      sha256 = "1yd88acafs9nwk6gzpbxjzpx0zd04qrvc6hmwhj1i89ghm2g7ap6";
++      sha256 = "06hfw9cmiw5306fyisp3kzg1hww260qzip829g7y7pj1mwpb0izg";
+     };
+ 
+     propagatedBuildInputs = [ pkgs.gnupg1 ];
+@@ -530,10 +530,10 @@ in {
+     patchPhase = ''
+       substituteInPlace gnupg.py \
+         --replace "gpgbinary='gpg'" "gpgbinary='${pkgs.gnupg1}/bin/gpg'"
++      substituteInPlace test_gnupg.py \
++        --replace "gpgbinary=GPGBINARY" "gpgbinary='${pkgs.gnupg1}/bin/gpg'"
+     '';
+ 
+-    doCheck = false;
+-
+     meta = {
+       description = "A wrapper for the Gnu Privacy Guard";
+       homepage    = "https://pypi.python.org/pypi/python-gnupg";
