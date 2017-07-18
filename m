@@ -1,23 +1,35 @@
-From: "mnacamura" <mnacamura@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mathematica: fix library paths
-Date: Tue, 18 Jul 2017 09:46:06 +0000
-Message-ID: <27440.rc127929416@nixpkgs.nixlore.dev>
-In-Reply-To: <27440.rc127646850@nixpkgs.nixlore.dev>
-References: <27440@nixpkgs.nixlore.dev> <27440.rc127646850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nixos/lighttpd: misc improvements
+Date: Tue, 18 Jul 2017 09:48:06 +0000
+Message-ID: <27465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440#discussion_r127929416
-X-GitHub-Login: mnacamura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27465
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
->  
->      echo "=== Running MathInstaller ==="
->      ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/Mathematica -silent
-> +
-> +    # Fix library paths
+###### Motivation for this change
+Mostly to get full mimetype list from upstream, but also misc improvements. See commits.
 
-I tested but adding `zlib` to `buildInputs` is not sufficient.
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27465
+base-commit: a99c2556f437425256ca85c22ce4a1f987e12878
