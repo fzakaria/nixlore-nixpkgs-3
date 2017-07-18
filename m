@@ -1,17 +1,17 @@
-From: "lukego" <lukego@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: How to maintain a long-lived custom nixpkgs tree?
-Date: Tue, 18 Jul 2017 09:58:27 +0000
-Message-ID: <27312.c316016668@nixpkgs.nixlore.dev>
-In-Reply-To: <27312@nixpkgs.nixlore.dev>
-References: <27312@nixpkgs.nixlore.dev>
+Subject: Re: Really obscure rust crash when compiling seemingly innocent library
+Date: Tue, 18 Jul 2017 10:09:12 +0000
+Message-ID: <27370.c316019092@nixpkgs.nixlore.dev>
+In-Reply-To: <27370@nixpkgs.nixlore.dev>
+References: <27370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27312#issuecomment-316016668
-X-GitHub-Login: lukego
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27370#issuecomment-316019092
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have moved my development from a nixpkgs fork to a [private overlay repository](https://github.com/studio/studio/tree/master/nixpkgs) now. This makes my life easier because I only need to worry about my own use cases. I would prefer to be cooperating with the upstream repo but the workflows that I have found so far have not been that comfortable.
+@copumpkin what llvm version is used by upstream rustc? In doubt we are not the only one using the shared `llvm` at least on linux: https://git.archlinux.org/svntogit/community.git/tree/trunk/PKGBUILD?h=packages/rust#n34
 
-I feel like nixpkgs is mostly setup for people working on the master branch and also somewhat optimized for people who have commit access. I'm a downstream person who wants to stay at a safe distance from the bleeding edge and to avoid doing too much porting/rebasing busy-work.
+Maybe you could try to build `rust` from git on your machine in a nix-shell.
