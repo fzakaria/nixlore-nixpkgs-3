@@ -1,53 +1,70 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gnome3.gcr: propagate pkg-config dependencies
-Date: Tue, 18 Jul 2017 14:55:44 +0000
-Message-ID: <27468.patch.adbba9d5f6f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pinentry: add GNOME 3 frontend support
+Date: Tue, 18 Jul 2017 14:55:45 +0000
+Message-ID: <27468.patch.4ad98786a0dd@nixpkgs.nixlore.dev>
 In-Reply-To: <27468@nixpkgs.nixlore.dev>
 References: <27468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27468/commits/adbba9d5f6f1769fe3bedc7033910cfbd8c9c2c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27468/commits/4ad98786a0dd5b87f0d200ec27c05e02fceee3b9
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pinentry_gnome package requires gcr. Unfortunately, when configure
-asks about the library (or `pkg-config --libs gcr-base-3` is used) it
-fails because glib is not in scope.
-
-```
-$ pkg-config --libs gcr-base-3
-Package glib-2.0 was not found in the pkg-config search path.
-Perhaps you should add the directory containing `glib-2.0.pc'
-to the PKG_CONFIG_PATH environment variable
-Package 'glib-2.0', required by 'gcr-base-3', not found
-```
-
-This commit moves glib and gtk to `propagatedBuildInputs` so pkgconfig
-could find them.
-
-See also 38b58bab62d60c3cd8a1cb0d3ccf3ade5d9cb2ee
 ---
- pkgs/desktops/gnome-3/core/gcr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/security/pinentry/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix          | 4 ++++
+ 2 files changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/desktops/gnome-3/core/gcr/default.nix b/pkgs/desktops/gnome-3/core/gcr/default.nix
-index 0798d69f9e65..e04bb734aea3 100644
---- a/pkgs/desktops/gnome-3/core/gcr/default.nix
-+++ b/pkgs/desktops/gnome-3/core/gcr/default.nix
-@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" ];
+diff --git a/pkgs/tools/security/pinentry/default.nix b/pkgs/tools/security/pinentry/default.nix
+index 667831373c55..51fd47141611 100644
+--- a/pkgs/tools/security/pinentry/default.nix
++++ b/pkgs/tools/security/pinentry/default.nix
+@@ -1,12 +1,12 @@
+ { fetchurl, fetchpatch, stdenv, lib, pkgconfig
+-, libgpgerror, libassuan, libcap ? null, ncurses ? null, gtk2 ? null, qt4 ? null
++, libgpgerror, libassuan, libcap ? null, ncurses ? null, gtk2 ? null, gcr ? null, qt4 ? null
+ }:
  
-   buildInputs = [
--    pkgconfig intltool gnupg glib gobjectIntrospection libxslt
--    libgcrypt libtasn1 dbus_glib gtk pango gdk_pixbuf atk makeWrapper vala_0_32
-+    pkgconfig intltool gnupg gobjectIntrospection libxslt
-+    libgcrypt libtasn1 dbus_glib pango gdk_pixbuf atk makeWrapper vala_0_32
+ let
+   mkFlag = pfxTrue: pfxFalse: cond: name: "--${if cond then pfxTrue else pfxFalse}-${name}";
+   mkEnable = mkFlag "enable" "disable";
+   mkWith = mkFlag "with" "without";
+-  hasX = gtk2 != null || qt4 != null;
++  hasX = gtk2 != null || gcr != null || qt4 != null;
+ in
+ with stdenv.lib;
+ stdenv.mkDerivation rec {
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+     sha256 = "0ni7g4plq6x78p32al7m8h2zsakvg1rhfz0qbc3kdc7yq7nw4whn";
+   };
+ 
+-  buildInputs = [ libgpgerror libassuan libcap gtk2 ncurses qt4 ];
++  buildInputs = [ libgpgerror libassuan libcap gtk2 gcr ncurses qt4 ];
+ 
+   prePatch = ''
+     substituteInPlace pinentry/pinentry-curses.c --replace ncursesw ncurses
+@@ -44,6 +44,7 @@ stdenv.mkDerivation rec {
+     (mkEnable (ncurses != null) "pinentry-curses")
+     (mkEnable true              "pinentry-tty")
+     (mkEnable (gtk2 != null)    "pinentry-gtk2")
++    (mkEnable (gcr != null)     "pinentry-gnome3")
+     (mkEnable (qt4 != null)     "pinentry-qt4")
    ];
  
--  propagatedBuildInputs = [ p11_kit ];
-+  propagatedBuildInputs = [ glib gtk p11_kit ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fced3a1bb81..97815af90458 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3866,6 +3866,10 @@ with pkgs;
+     gtk2 = null;
+   };
  
-   #doCheck = true;
- 
++  pinentry_gnome = pinentry_ncurses.override {
++    gcr = gnome3.gcr;
++  };
++
+   pinentry_qt4 = pinentry_ncurses.override {
+     inherit qt4;
+   };
