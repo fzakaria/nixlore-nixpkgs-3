@@ -1,27 +1,17 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "wizzup" <wizzup@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hid-listen: init at 1.01
-Date: Tue, 18 Jul 2017 08:35:47 +0000
-Message-ID: <27455.rc127913679@nixpkgs.nixlore.dev>
-In-Reply-To: <27455.rc127831754@nixpkgs.nixlore.dev>
-References: <27455@nixpkgs.nixlore.dev> <27455.rc127831754@nixpkgs.nixlore.dev>
+Subject: Re: No support for canon lasor printer. (CAPT Printer Driver for Linux)
+Date: Tue, 18 Jul 2017 08:54:38 +0000
+Message-ID: <27323.c316001024@nixpkgs.nixlore.dev>
+In-Reply-To: <27323@nixpkgs.nixlore.dev>
+References: <27323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27455#discussion_r127913679
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27323#issuecomment-316001024
+X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/hid-listen/default.nix b/pkgs/tools/misc/hid-listen/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +    name = "hid_listen_${version}";
-> +    url = "https://www.pjrc.com/teensy/hid_listen_${version}.zip";
-> +    sha256 = "0sd4dvi39fl4vy880mg531ryks5zglfz5mdyyqr7x6qv056ffx9w";
-> +  };
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    mv ./hid_listen $out/bin/$hid_listen
+Thank you but my printer just broke yesterday, :(
 
-@bennofs Fixed with 75454c3122e230c4ad21582e6a48468e0fe9c62c
+I will leave this issue opened for others to confirm your solution.
