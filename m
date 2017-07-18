@@ -1,10 +1,12 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "Jamey Sharp" <jamey@minilop.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-fhs-userenv: Propagate $XAUTHORITY
-Date: Tue, 18 Jul 2017 07:05:44 +0000
-Message-ID: <27462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-fhs-userenv: Propagate $XAUTHORITY
+Date: Tue, 18 Jul 2017 07:05:45 +0000
+Message-ID: <27462.patch.09bae7cb706b@nixpkgs.nixlore.dev>
+In-Reply-To: <27462@nixpkgs.nixlore.dev>
+References: <27462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27462/commits/09bae7cb706bf37f2da1e4d49c38e6bc78efb611
 X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,27 +22,19 @@ set to something like `/run/user/1000/gdm/Xauthority` instead of the X
 default of `~/.Xauthority`, which doesn't exist in that setup.
 
 Fixes #21532.
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/build-support/build-fhs-userenv/chroot-user.rb | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27462
-base-commit: f59e71e9c7a41618908fbab1f7517fd3af2c6855
+diff --git a/pkgs/build-support/build-fhs-userenv/chroot-user.rb b/pkgs/build-support/build-fhs-userenv/chroot-user.rb
+index 11f672acb9ff..833aab16ceb1 100755
+--- a/pkgs/build-support/build-fhs-userenv/chroot-user.rb
++++ b/pkgs/build-support/build-fhs-userenv/chroot-user.rb
+@@ -16,6 +16,7 @@ mounts = { '/' => 'host',
+ # Propagate environment variables
+ envvars = [ 'TERM',
+             'DISPLAY',
++            'XAUTHORITY',
+             'HOME',
+             'XDG_RUNTIME_DIR',
+             'LANG',
