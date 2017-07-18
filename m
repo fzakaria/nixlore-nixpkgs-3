@@ -1,33 +1,37 @@
-From: "Svend Sorensen" <svend@ciffer.net>
+From: "stesie" <stesie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminal-notifier: add shebang line to wrapper
-Date: Tue, 18 Jul 2017 19:28:46 +0000
-Message-ID: <27476.patch.50df14d16368@nixpkgs.nixlore.dev>
-In-Reply-To: <27476@nixpkgs.nixlore.dev>
-References: <27476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update keepass + keepasshttp plugin
+Date: Tue, 18 Jul 2017 19:28:49 +0000
+Message-ID: <27477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27476/commits/50df14d16368f4a21e6ee2bc15c3e0620e016d86
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27477
+X-GitHub-Login: stesie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add shebang line to terminal-notifier to wrapper script. Without this line, the
-script fails with "Exec format error" when called outside a shell (e.g. from
-the Emacs alert package).
----
- pkgs/applications/misc/terminal-notifier/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/terminal-notifier/default.nix b/pkgs/applications/misc/terminal-notifier/default.nix
-index d9046c55e12a..47cea34d4a54 100644
---- a/pkgs/applications/misc/terminal-notifier/default.nix
-+++ b/pkgs/applications/misc/terminal-notifier/default.nix
-@@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/bin
-     cp -r terminal-notifier.app $out/Applications
-     cat >$out/bin/terminal-notifier <<EOF
-+    #!${stdenv.shell}
-     cd $out/Applications/terminal-notifier.app
-     exec ./Contents/MacOS/terminal-notifier "\$@"
-     EOF
+Update keepass itself 2.35 -> 2.36
+and its keepasshttp plugin 1.8.4.1 -> 1.8.4.2
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27477
+base-commit: c71233f12cb976b259e88ee4300687df26e5377d
