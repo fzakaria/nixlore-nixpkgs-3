@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bump Zope packages to support Python 3.6
-Date: Tue, 18 Jul 2017 07:00:37 +0000
-Message-ID: <27351.c315975960@nixpkgs.nixlore.dev>
-In-Reply-To: <27351@nixpkgs.nixlore.dev>
-References: <27351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
+Date: Tue, 18 Jul 2017 07:03:33 +0000
+Message-ID: <27196.c315976518@nixpkgs.nixlore.dev>
+In-Reply-To: <27196@nixpkgs.nixlore.dev>
+References: <27196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27351#issuecomment-315975960
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#issuecomment-315976518
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc maintainer @cillianderoiste
+I rebased`haskell-updates` to the new `master` during clean up. Sorry. The new revision id is d39c92433f73293711634f9242bf33c49886b78f.
