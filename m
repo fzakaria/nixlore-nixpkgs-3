@@ -1,38 +1,38 @@
-From: "johnramsden" <johnramsden@users.noreply.github.com>
+From: "mguentner" <mguentner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ZnapZend doesn't start
-Date: Tue, 18 Jul 2017 15:47:58 +0000
-Message-ID: <27471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python-gnupg: 0.4.0 -> 0.4.1 and enable tests
+Date: Tue, 18 Jul 2017 16:48:19 +0000
+Message-ID: <27472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27471
-X-GitHub-Login: johnramsden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27472
+X-GitHub-Login: mguentner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-ZnapZend doesn't start on boot despite being enabled. 
 
-```
-● znapzend.service - ZnapZend - ZFS Backup System
-   Loaded: loaded (/nix/store/fpj2vhcbcxk38w57nfvn0bn5dna312is-unit-znapzend.service/znapzend.service; link
-   Active: inactive (dead)
-```
+###### Things done
 
-There was a [recent pull request](https://github.com/NixOS/nixpkgs/pull/25802) that was supposed to to fix this problem, after [cherry picking it](https://github.com/johnramsden/nixpkgs/commit/e5c4b3f792a9b065ca16fc768fa35b19967387a6) into my nixpkgs channel, [my ZnapZend](https://github.com/johnramsden/nixos) still doesn't start on boot.
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
 
-### Steps to reproduce
+This did not work since a couple of tests of `nix-build -A python27Packages.jedi` fail first.
 
-Use 17.03 release and enable ZnapZend.
-Cherry pick [pr fix](https://github.com/johnramsden/nixpkgs/commit/e5c4b3f792a9b065ca16fc768fa35b19967387a6) 
-
-## Technical details
-
-* System: (NixOS: 17.03.git.e5c4b3f792 (Gorilla))
-* Nix version: (nix-env (Nix) 1.11.11)
-* Nixpkgs version: ("17.03.git.e5c4b3f792")
-* Sandboxing enabled: (true)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27471
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27472
+base-commit: adb178c0e5e7fea2bd2bfa8def7d4bd1d841b327
