@@ -1,27 +1,17 @@
-From: "nagisa" <nagisa@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unstable channel is severely outdated
-Date: Wed, 19 Jul 2017 17:46:16 +0000
-Message-ID: <27502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma5: 5.10.3 -> 5.10.4
+Date: Wed, 19 Jul 2017 17:48:03 +0000
+Message-ID: <27491.c316464500@nixpkgs.nixlore.dev>
+In-Reply-To: <27491@nixpkgs.nixlore.dev>
+References: <27491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27502
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27491#issuecomment-316464500
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> I'd preferably like this one #27485 merged at the same time to cause a bit less rebuilds.
 
-https://nixos.org/channels/nixos-unstable still redirects to a hydra build from july 4th.
-
-### Steps to reproduce
-
-Visit in your browser/use https://nixos.org/channels/nixos-unstable channel. Observe it being fairly outdated.
-
-## Technical details
-
-* System: 17.09pre110213.01c3847b9c
-* Nix version: nix-env (Nix) 1.11.11
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27502
+That is my plan!
