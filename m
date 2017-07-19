@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotsies: init
-Date: Wed, 19 Jul 2017 16:45:51 +0000
-Message-ID: <27317.closed.1500482751@nixpkgs.nixlore.dev>
-In-Reply-To: <27317@nixpkgs.nixlore.dev>
-References: <27317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttyrec: fix build on Darwin
+Date: Wed, 19 Jul 2017 16:46:34 +0000
+Message-ID: <27500.merged.1500482794@nixpkgs.nixlore.dev>
+In-Reply-To: <27500@nixpkgs.nixlore.dev>
+References: <27500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27317
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27500
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 010163d04de8ebf6db119501eee844191c1dea77.
