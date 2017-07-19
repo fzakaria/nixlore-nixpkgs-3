@@ -1,31 +1,36 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ttyrec: remove pointless empty list
-Date: Wed, 19 Jul 2017 16:30:29 +0000
-Message-ID: <27500.patch.9b8dca00915b@nixpkgs.nixlore.dev>
-In-Reply-To: <27500@nixpkgs.nixlore.dev>
-References: <27500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] android-studio-preview: 3.0.0.5 -> 3.0.0.6
+Date: Wed, 19 Jul 2017 16:34:17 +0000
+Message-ID: <27501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27500/commits/9b8dca00915be38b04f20351872ce96873e7ee0e
-X-GitHub-Login: therealpxc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27501
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/ttyrec/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update `android-studio-preview` to Canary 7.
+I also set myself as the maintainer of the `preview` channel for `android-studio`.
 
-diff --git a/pkgs/tools/misc/ttyrec/default.nix b/pkgs/tools/misc/ttyrec/default.nix
-index 9380b69c660e..238d2d73d3bb 100644
---- a/pkgs/tools/misc/ttyrec/default.nix
-+++ b/pkgs/tools/misc/ttyrec/default.nix
-@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
- 
-   patches = [ ./clang-fixes.patch ];
- 
--  makeFlags = [] ++ stdenv.lib.optional buildPlatform.isLinux "CFLAGS=-DSVR4"
-+  makeFlags = stdenv.lib.optional buildPlatform.isLinux "CFLAGS=-DSVR4"
-     ++ stdenv.lib.optional stdenv.cc.isClang "CC=clang";
- 
-   installPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27501
+base-commit: b66858582ce71aaa753a8277571e66f541658c90
