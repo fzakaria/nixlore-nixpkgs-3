@@ -1,20 +1,18 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "x42" <x42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: x42-plugins: do not know how to unpack source archive
-Date: Wed, 19 Jul 2017 19:05:52 +0000
-Message-ID: <20950.c316485946@nixpkgs.nixlore.dev>
+Date: Wed, 19 Jul 2017 19:40:07 +0000
+Message-ID: <20950.c316494521@nixpkgs.nixlore.dev>
 In-Reply-To: <20950@nixpkgs.nixlore.dev>
 References: <20950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20950#issuecomment-316485946
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/20950#issuecomment-316494521
+X-GitHub-Login: x42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@x42 The error is intermittent. 
-The build environment is the same each time, so the software to unpack is present.
-The ``sha256 `` sum is checked each time, directly after the download, and never errors.
+I thought maybe download fails on occasion but If the sha256 sum matches that cannot be the case.
+I don't have an explanation for that: If an identical file only works sometimes, it must be something on  NixOS side.
 
-This error has been occurring on and of trough many versions of your plugins.
-AFAIK it has never happened on other packages.
+https://github.com/NixOS/nixpkgs/issues/8694 has the same error message for a different package, file-extension being the issue there.
