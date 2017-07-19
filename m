@@ -1,27 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixpkgs: poor mans doc blocks wip / rfc / etc
-Date: Wed, 19 Jul 2017 14:18:49 +0000
-Message-ID: <27394.c316402342@nixpkgs.nixlore.dev>
-In-Reply-To: <27394@nixpkgs.nixlore.dev>
-References: <27394@nixpkgs.nixlore.dev>
+Subject: Re: stdenv for nix-shell is broken on master
+Date: Wed, 19 Jul 2017 15:03:47 +0000
+Message-ID: <27493.c316416484@nixpkgs.nixlore.dev>
+In-Reply-To: <27493@nixpkgs.nixlore.dev>
+References: <27493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394#issuecomment-316402342
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27493#issuecomment-316416484
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe an example like
-```
-  body = ''
-    id x
-    => x
-  '';
-```
-should be
-```
-  input = "id 123";
-  output = "123";
-```
-That way we get more flexibility in rendering the examples, and they can be tested automatically.
+Can we just have the Nix bash code be explicit about which bash it wants (e.g., in the shebang) when it wants to use recent features? I hate stuff (and it seems anti-Nix-ish) that implicitly depends on stuff being set up correctly in the environment.
+
+cc @Ericson2314
