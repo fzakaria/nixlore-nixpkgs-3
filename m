@@ -1,31 +1,21 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "jameysharp" <jameysharp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elastix: change platforms to "linux" from "unix"
-Date: Wed, 19 Jul 2017 21:44:33 +0000
-Message-ID: <27511.patch.d1d0824b2f6e@nixpkgs.nixlore.dev>
-In-Reply-To: <27511@nixpkgs.nixlore.dev>
-References: <27511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnss-sdr: init at 0.0.9 (and patch armadillo's buildInputs)
+Date: Wed, 19 Jul 2017 21:44:35 +0000
+Message-ID: <27505.c316527154@nixpkgs.nixlore.dev>
+In-Reply-To: <27505@nixpkgs.nixlore.dev>
+References: <27505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27511/commits/d1d0824b2f6e828eb9529dbb6666cbadd3e95726
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27505#issuecomment-316527154
+X-GitHub-Login: jameysharp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/science/biology/elastix/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Afaik openblas should include all lapack routines, so I think we should check why armadillo depends on an extra library for that.
 
-diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
-index 55647713e6ee..06550372ba8a 100644
---- a/pkgs/development/libraries/science/biology/elastix/default.nix
-+++ b/pkgs/development/libraries/science/biology/elastix/default.nix
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     homepage = http://elastix.isi.uu.nl/;
-     description = "Image registration toolkit based on ITK";
-     maintainers = with maintainers; [ bcdarwin ];
--    platforms = platforms.unix;
-+    platforms = platforms.linux;
-     license = licenses.asl20;
-   };
- }
+Huh. All I know so far is that the armadillo build reports "LAPACK_FOUND = NO" (for instance in <http://hydra.nixos.org/build/56592131/log>), and that adding `liblapack` to its `buildInputs` is all that's necessary to make it not die with error messages like "`svd(): use of LAPACK must be enabled`", which are reported using `arma_stop_logic_error`.
+
+Any suggestions on how to investigate this?
+
+(Also, I botched my `fetchurl` call, so I've pushed a revised version that should actually build this time...)
