@@ -1,34 +1,36 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash-completion: 2.5 -> 2.7
-Date: Wed, 19 Jul 2017 22:01:31 +0000
-Message-ID: <27512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash-completion: 2.5 -> 2.7
+Date: Wed, 19 Jul 2017 22:01:32 +0000
+Message-ID: <27512.patch.d00e53dc1ac7@nixpkgs.nixlore.dev>
+In-Reply-To: <27512@nixpkgs.nixlore.dev>
+References: <27512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27512/commits/d00e53dc1ac7341d06e662293721fcbf06bfa95a
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To bump bash-completion to latest version.
-
-###### Things done
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/27512
-base-commit: b1189b7a6331bf90e10852037cd0f2e58254245a
+ pkgs/shells/bash-completion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/bash-completion/default.nix b/pkgs/shells/bash-completion/default.nix
+index 3ac1ca2172dd..1c1b83d67b95 100644
+--- a/pkgs/shells/bash-completion/default.nix
++++ b/pkgs/shells/bash-completion/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bash-completion-${version}";
+-  version = "2.5";
++  version = "2.7";
+ 
+   src = fetchurl {
+     url = "https://github.com/scop/bash-completion/releases/download/${version}/${name}.tar.xz";
+-    sha256 = "1kwmii1z1ljx5i4z702ynsr8jgrq64bj9w9hl3n2aa2kcl659fdh";
++    sha256 = "07j484vb3k90f4989xh1g1x99g01akrp69p3dml4lza27wnqkfj1";
+   };
+ 
+   doCheck = true;
