@@ -1,82 +1,15 @@
-From: "wisut hantanong" <wizzup@gmail.com>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python.pkgs.python-uinput : move to separate expression
-Date: Wed, 19 Jul 2017 11:28:03 +0000
-Message-ID: <27497.patch.ccf0468a84a6@nixpkgs.nixlore.dev>
-In-Reply-To: <27497@nixpkgs.nixlore.dev>
-References: <27497@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_houdini:_change_sha256,_add_missing_libs,_fix_l?= =?utf-8?q?icense_dir_patch,_fix_=E2=80=A6?=
+Date: Wed, 19 Jul 2017 11:36:17 +0000
+Message-ID: <27480.c316357948@nixpkgs.nixlore.dev>
+In-Reply-To: <27480@nixpkgs.nixlore.dev>
+References: <27480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497/commits/ccf0468a84a61ddb85b6007af9fe5842cc6f7f47
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27480#issuecomment-316357948
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-uinput/default.nix  | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +---------------
- 2 files changed, 25 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-uinput/default.nix
-
-diff --git a/pkgs/development/python-modules/python-uinput/default.nix b/pkgs/development/python-modules/python-uinput/default.nix
-new file mode 100644
-index 000000000000..93b67fe4782e
---- /dev/null
-+++ b/pkgs/development/python-modules/python-uinput/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, udev }:
-+
-+buildPythonPackage rec {
-+  pname = "python-uinput";
-+  version = "0.11.2";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "033zqiypjz0nigav6vz0s57pbzikvds55mxphrdpkdbpdikjnfcr";
-+  };
-+
-+  buildInputs = [ udev ];
-+
-+  NIX_CFLAGS_LINK = [ "-ludev" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Pythonic API to Linux uinput kernel module";
-+    homepage = "http://tjjr.fi/sw/python-uinput/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ abbradar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 21f17b303c2a..16f0ce0099cc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -323,26 +323,7 @@ in {
- 
-   python-gnupg = callPackage ../development/python-modules/python-gnupg {};
- 
--  python-uinput = buildPythonPackage rec {
--    name = "python-uinput-${version}";
--    version = "0.11.2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-uinput/${name}.tar.gz";
--      sha256 = "033zqiypjz0nigav6vz0s57pbzikvds55mxphrdpkdbpdikjnfcr";
--    };
--
--    buildInputs = [ pkgs.udev ];
--
--    NIX_CFLAGS_LINK = [ "-ludev" ];
--
--    meta = with stdenv.lib; {
--      description = "Pythonic API to Linux uinput kernel module";
--      homepage = "http://tjjr.fi/sw/python-uinput/";
--      license = licenses.gpl3Plus;
--      maintainers = with maintainers; [ abbradar ];
--    };
--  };
-+  python-uinput = callPackage ../development/python-modules/python-uinput {};
- 
-   python-sybase = buildPythonPackage rec {
-     name = "python-sybase-${version}";
+I just went to download the installer from their website and it looks like the minor version number has changed (633 => 671). Which would explain the checksum failure. @antonxy could you change that in the PR aswell?
