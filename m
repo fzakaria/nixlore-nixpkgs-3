@@ -1,76 +1,69 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python.pkgs.aniso8601 : move to separate expression
-Date: Wed, 19 Jul 2017 11:28:01 +0000
-Message-ID: <27497.patch.ff6797e8aa0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python.pkgs.python-editor : move to separate expression
+Date: Wed, 19 Jul 2017 11:28:02 +0000
+Message-ID: <27497.patch.84c305562035@nixpkgs.nixlore.dev>
 In-Reply-To: <27497@nixpkgs.nixlore.dev>
 References: <27497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497/commits/ff6797e8aa0e3cca42acb7416f058d39eb0fa630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497/commits/84c305562035a7a7d2d8557735470d2d96e8b11a
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aniso8601/default.nix      | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +---------------
- 2 files changed, 22 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/aniso8601/default.nix
+ .../python-modules/python-editor/default.nix    | 17 +++++++++++++++++
+ pkgs/top-level/python-packages.nix              | 15 +--------------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/python-editor/default.nix
 
-diff --git a/pkgs/development/python-modules/aniso8601/default.nix b/pkgs/development/python-modules/aniso8601/default.nix
+diff --git a/pkgs/development/python-modules/python-editor/default.nix b/pkgs/development/python-modules/python-editor/default.nix
 new file mode 100644
-index 000000000000..bc49e991b4fa
+index 000000000000..98ed980588e3
 --- /dev/null
-+++ b/pkgs/development/python-modules/aniso8601/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, dateutil }:
++++ b/pkgs/development/python-modules/python-editor/default.nix
+@@ -0,0 +1,17 @@
++{ stdenv, buildPythonPackage, fetchPypi }:
 +
 +buildPythonPackage rec {
-+  pname = "aniso8601";
-+  version = "1.2.0";
++  version = "0.4";
++  pname = "python-editor";
 +  name = "${pname}-${version}";
-+
-+  meta = with stdenv.lib; {
-+    description = "Parses ISO 8601 strings.";
-+    homepage    = "https://bitbucket.org/nielsenb/aniso8601";
-+    license     = licenses.bsd3;
-+  };
-+
-+  propagatedBuildInputs = [ dateutil ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
++    sha256 = "1gykxn16anmsbcrwhx3rrhwjif95mmwvq9gjcrr9bbzkdc8sf8a4";
++  };
++
++  meta = with stdenv.lib; {
++    description = "A library that provides the `editor` module for programmatically";
++    homepage = "https://github.com/fmoo/python-editor";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7d977a6eaac6..102db6618119 100644
+index 102db6618119..21f17b303c2a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -311,23 +311,7 @@ in {
+@@ -319,20 +319,7 @@ in {
  
-   ansicolors = callPackage ../development/python-modules/ansicolors {};
+   asgi_redis = callPackage ../development/python-modules/asgi_redis { };
  
--  aniso8601 = buildPythonPackage rec {
--    name = "aniso8601-${version}";
--    version = "1.2.0";
--
--    meta = {
--      description = "Parses ISO 8601 strings.";
--      homepage    = "https://bitbucket.org/nielsenb/aniso8601";
--      license     = licenses.bsd3;
--    };
--
--    propagatedBuildInputs = with self; [ dateutil ];
+-  python-editor = buildPythonPackage rec {
+-    name = "python-editor-${version}";
+-    version = "0.4";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/aniso8601/${name}.tar.gz";
--      sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
+-      url = "mirror://pypi/p/python-editor/${name}.tar.gz";
+-      sha256 = "1gykxn16anmsbcrwhx3rrhwjif95mmwvq9gjcrr9bbzkdc8sf8a4";
+-    };
+-
+-    meta = with stdenv.lib; {
+-      description = "`python-editor` is a library that provides the `editor` module for programmatically";
+-      homepage = "https://github.com/fmoo/python-editor";
 -    };
 -  };
-+  aniso8601 = callPackage ../development/python-modules/aniso8601 {};
++  python-editor = callPackage ../development/python-modules/python-editor { };
  
-   asgiref = callPackage ../development/python-modules/asgiref { };
+   python-gnupg = callPackage ../development/python-modules/python-gnupg {};
  
