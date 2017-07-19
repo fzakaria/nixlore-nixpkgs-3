@@ -1,21 +1,34 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnss-sdr: init at 0.0.9 (and patch armadillo's buildInputs)
-Date: Wed, 19 Jul 2017 21:44:35 +0000
-Message-ID: <27505.c316527154@nixpkgs.nixlore.dev>
-In-Reply-To: <27505@nixpkgs.nixlore.dev>
-References: <27505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bash-completion: 2.5 -> 2.7
+Date: Wed, 19 Jul 2017 22:01:31 +0000
+Message-ID: <27512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27505#issuecomment-316527154
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27512
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Afaik openblas should include all lapack routines, so I think we should check why armadillo depends on an extra library for that.
+###### Motivation for this change
 
-Huh. All I know so far is that the armadillo build reports "LAPACK_FOUND = NO" (for instance in <http://hydra.nixos.org/build/56592131/log>), and that adding `liblapack` to its `buildInputs` is all that's necessary to make it not die with error messages like "`svd(): use of LAPACK must be enabled`", which are reported using `arma_stop_logic_error`.
+To bump bash-completion to latest version.
 
-Any suggestions on how to investigate this?
+###### Things done
 
-(Also, I botched my `fetchurl` call, so I've pushed a revised version that should actually build this time...)
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27512
+base-commit: b1189b7a6331bf90e10852037cd0f2e58254245a
