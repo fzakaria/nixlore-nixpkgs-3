@@ -1,39 +1,87 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker service: add option to do automatic pruning
-Date: Wed, 19 Jul 2017 18:02:00 +0000
-Message-ID: <27503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker service: add option to do automatic pruning
+Date: Wed, 19 Jul 2017 18:02:01 +0000
+Message-ID: <27503.patch.71145d74416e@nixpkgs.nixlore.dev>
+In-Reply-To: <27503@nixpkgs.nixlore.dev>
+References: <27503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27503/commits/71145d74416e701a0dbee019a3377fec29ecfbbc
 X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This allows to run the prune job periodically on a machine.
 By default the if enabled the job is run once a week.
 
 The structure is similar to how system.autoUpgrade works.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/docker.nix | 47 +++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27503
-base-commit: 3cc46829c74dacd11c7803ab5298e59fbab9e794
+diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+index c26cae06cd1d..25274c440e68 100644
+--- a/nixos/modules/virtualisation/docker.nix
++++ b/nixos/modules/virtualisation/docker.nix
+@@ -94,6 +94,37 @@ in
+             <command>docker</command> daemon.
+           '';
+       };
++
++    autoPrune = {
++      enable = mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to periodically prune Docker resources. If enabled, a systemd timer will run
++          <literal>docker system prune -f</literal> once a day.
++        '';
++      };
++
++      flags = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "--all" ];
++        description = ''
++          Any additional flags passed to <command>docker system prune</command>.
++        '';
++      };
++
++      dates = mkOption {
++        default = "weekly";
++        type = types.str;
++        description = ''
++          Specification (in the format described by
++          <citerefentry><refentrytitle>systemd.time</refentrytitle>
++          <manvolnum>7</manvolnum></citerefentry>) of the time at
++          which the prune will occur.
++        '';
++      };
++    };
+   };
+ 
+   ###### implementation
+@@ -137,6 +168,22 @@ in
+           SocketGroup = "docker";
+         };
+       };
++
++
++      systemd.services.docker-prune = {
++        description = "Prune docker resources";
++
++        restartIfChanged = false;
++        unitConfig.X-StopOnRemoval = false;
++
++        serviceConfig.Type = "oneshot";
++
++        script = ''
++          ${pkgs.docker}/bin/docker system prune -f ${toString cfg.autoPrune.flags}
++        '';
++
++        startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
++      };
+     }
+   ]);
+ 
