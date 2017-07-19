@@ -1,15 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: build with own zlib again
-Date: Wed, 19 Jul 2017 12:18:52 +0000
-Message-ID: <27495.merged.1500466732@nixpkgs.nixlore.dev>
-In-Reply-To: <27495@nixpkgs.nixlore.dev>
-References: <27495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Cleanup pkgs/top-level/python-packages.nix
+Date: Wed, 19 Jul 2017 12:19:27 +0000
+Message-ID: <27497.c316367782@nixpkgs.nixlore.dev>
+In-Reply-To: <27497@nixpkgs.nixlore.dev>
+References: <27497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27495
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497#issuecomment-316367782
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b628d7c03df05b445ba1a962bd5b09f7ae8e584.
+With some regex magic, it might be possible speed up this work (creating files, remove `with self;`, rewrite fetchurl etc). To bad we have no easy to use library to modify the AST instead.
