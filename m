@@ -1,37 +1,37 @@
-From: "jirkadanek" <jirkadanek@users.noreply.github.com>
+From: "Jiri Danek" <jdanek@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] idea-community: 2017.1.5 -> 2017.2
-Date: Wed, 19 Jul 2017 10:02:08 +0000
-Message-ID: <27494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] idea-community: 2017.1.5 -> 2017.2
+Date: Wed, 19 Jul 2017 10:02:09 +0000
+Message-ID: <27494.patch.22644615e382@nixpkgs.nixlore.dev>
+In-Reply-To: <27494@nixpkgs.nixlore.dev>
+References: <27494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27494/commits/22644615e3820ed015fa49d78d6299525680e289
 X-GitHub-Login: jirkadanek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A new minor version was released. Main usability feature (for me) is commit message editing with a simple F2 key press (no manual rebase necessary).
-
-I did not use the version update script (to update all JB editors at the same time), because I am unable to then test running all the updated IDE flavors.
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/jetbrains/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27494
-base-commit: ebc712f2b1a3a573af4411d7c1e56a745f249fc1
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+index 9bd002137c49..87895fc51136 100644
+--- a/pkgs/applications/editors/jetbrains/default.nix
++++ b/pkgs/applications/editors/jetbrains/default.nix
+@@ -265,12 +265,12 @@ in
+ 
+   idea-community = buildIdea rec {
+     name = "idea-community-${version}";
+-    version = "2017.1.5"; /* updated by script */
++    version = "2017.2";
+     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
+     license = stdenv.lib.licenses.asl20;
+     src = fetchurl {
+       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
+-      sha256 = "830c662c517e8d0131dc2df150d6f75adb3d8becaf9de96393730b0f4ae6ccf0"; /* updated by script */
++      sha256 = "0z5abj41f5l9ilznr34lm4fsivrl2yjdxb2kdcis5abij6zl0g3f";
+     };
+     wmClass = "jetbrains-idea-ce";
+     update-channel = "IDEA_Release";
