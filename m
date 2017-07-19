@@ -1,22 +1,23 @@
-From: "asppsa" <asppsa@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jruby: changes to make it possible to use in development environment
-Date: Wed, 19 Jul 2017 06:40:11 +0000
-Message-ID: <27273.c316287636@nixpkgs.nixlore.dev>
-In-Reply-To: <27273@nixpkgs.nixlore.dev>
-References: <27273@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_houdini:_change_sha256,_add_missing_libs,_fix_l?= =?utf-8?q?icense_dir_patch,_fix_=E2=80=A6?=
+Date: Wed, 19 Jul 2017 06:40:32 +0000
+Message-ID: <27480.rc128163909@nixpkgs.nixlore.dev>
+In-Reply-To: <27480.patch.c4ea2d0b4791@nixpkgs.nixlore.dev>
+References: <27480@nixpkgs.nixlore.dev> <27480.patch.c4ea2d0b4791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273#issuecomment-316287636
-X-GitHub-Login: asppsa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27480#discussion_r128163909
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zimbatm, I've just pushed up a revised set of changes.  Differences are:
+> diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+> @@ -50,11 +58,13 @@ stdenv.mkDerivation rec {
+>                        --no-root-check \
+>                        --accept-EULA \
+>                        $out
+> -    sed -i "s|/usr/lib/sesi|${license_dir}|g" $out/houdini/Licensing.opt
+> +    echo -e "localValidatorDir = ${license_dir}\nlicensingMode = localValidator" > $out/houdini/Licensing.opt
 
-- version bump no longer present, as it has already happened via another PR;
-- added the `passthru` attribute, including the libDir as per your suggestion;
-- changed the gem/lib folders to use the `version.libDir` logic from `ruby-version.nix`, inline with what bundler does;
-- added a `devEnv` attribute to passthru, like the one in the MRI package.  This is accomplished by putting the derivation into a `let` clause, and using `overrideAttrs`.
-
-Happy to make any further changes as required.
+Is changing licensing scheme the reason they broke checksums? I am not sure how insightful a request towards support@sidefx.com would be to ask, if they plan to continue this practice in future.
