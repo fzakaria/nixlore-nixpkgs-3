@@ -1,35 +1,38 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "dywedir" <dywedir@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs-all-the-icons-fonts: 2.6.4 -> 3.1.1
-Date: Wed, 19 Jul 2017 08:35:15 +0000
-Message-ID: <27488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs-all-the-icons-fonts: 2.6.4 -> 3.1.1
+Date: Wed, 19 Jul 2017 08:35:16 +0000
+Message-ID: <27488.patch.651748b01615@nixpkgs.nixlore.dev>
+In-Reply-To: <27488@nixpkgs.nixlore.dev>
+References: <27488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27488/commits/651748b016151c544a00c11fc7a274671020d344
 X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27488
-base-commit: 1fef42dde9281810b2627158f18289f2ce528087
+diff --git a/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix b/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix
+index eea190d0a88c..4082d5949a3f 100644
+--- a/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix
++++ b/pkgs/data/fonts/emacs-all-the-icons-fonts/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "emacs-all-the-icons-fonts-${version}";
+-  version = "2.6.4";
++  version = "3.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "domtronn";
+     repo = "all-the-icons.el";
+     rev = version;
+-    sha256 = "0xwj8wyj0ywpy4rcqxz15hkr8jnffn7nrp5fnq56j360v8858q8x";
++    sha256 = "0h8a2jvn2wfi3bqd35scmhm8wh20mlk09sy68m1whi9binzkm8rf";
+   };
+ 
+   installPhase = ''
