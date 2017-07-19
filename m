@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio-preview: 3.0.0.5 -> 3.0.0.6
-Date: Wed, 19 Jul 2017 16:51:46 +0000
-Message-ID: <27501.c316448628@nixpkgs.nixlore.dev>
-In-Reply-To: <27501@nixpkgs.nixlore.dev>
-References: <27501@nixpkgs.nixlore.dev>
+Subject: Unstable channel is severely outdated
+Date: Wed, 19 Jul 2017 17:46:16 +0000
+Message-ID: <27502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27501#issuecomment-316448628
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27502
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+## Issue description
+
+https://nixos.org/channels/nixos-unstable still redirects to a hydra build from july 4th.
+
+### Steps to reproduce
+
+Visit in your browser/use https://nixos.org/channels/nixos-unstable channel. Observe it being fairly outdated.
+
+## Technical details
+
+* System: 17.09pre110213.01c3847b9c
+* Nix version: nix-env (Nix) 1.11.11
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27502
