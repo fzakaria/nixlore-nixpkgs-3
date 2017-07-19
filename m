@@ -1,24 +1,17 @@
 From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mathematica: fix library paths
-Date: Wed, 19 Jul 2017 08:55:39 +0000
-Message-ID: <27440.rc128189666@nixpkgs.nixlore.dev>
-In-Reply-To: <27440.rc127646850@nixpkgs.nixlore.dev>
-References: <27440@nixpkgs.nixlore.dev> <27440.rc127646850@nixpkgs.nixlore.dev>
+Subject: Re: ncurses doesn't add headers under .nix-profile/include
+Date: Wed, 19 Jul 2017 08:58:35 +0000
+Message-ID: <27483.c316319551@nixpkgs.nixlore.dev>
+In-Reply-To: <27483@nixpkgs.nixlore.dev>
+References: <27483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440#discussion_r128189666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27483#issuecomment-316319551
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
->  
->      echo "=== Running MathInstaller ==="
->      ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/Mathematica -silent
-> +
-> +    # Fix library paths
+`ncurses` uses multiple outputs. The headers can be found in `ncurses.dev`.
 
-Can you use `ldd` on all executables and check which ones don't have a correct reference for `zlib`.
-The rpath is fixed for executables in `libexec`, it may be that the executables you modify here need `zlib` instead.
+What are you doing that you are installing headers in a profile? If I am correct that is not supported, and the recommended/supported workflow is to use Nix for building software.
