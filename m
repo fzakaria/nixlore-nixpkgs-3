@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresql: fix nixos tests and add xml support
-Date: Wed, 19 Jul 2017 15:59:50 +0000
-Message-ID: <27405.c316433857@nixpkgs.nixlore.dev>
-In-Reply-To: <27405@nixpkgs.nixlore.dev>
-References: <27405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgcrypt: 1.7.8 -> 1.8.0
+Date: Wed, 19 Jul 2017 16:01:10 +0000
+Message-ID: <27490.merged.1500480070@nixpkgs.nixlore.dev>
+In-Reply-To: <27490@nixpkgs.nixlore.dev>
+References: <27490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27405#issuecomment-316433857
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27490
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK thanks, I will just implement @volth's suggestion for -U postgres, then we can merge it.
+Merged into staging as f68affed0a26f9935d7b8e11af27ac46a0110435.
