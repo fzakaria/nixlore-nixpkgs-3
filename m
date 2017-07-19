@@ -1,33 +1,33 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab: fix archive urls for gitlab service
-Date: Wed, 19 Jul 2017 19:38:19 +0000
-Message-ID: <27507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab: fix archive urls for gitlab service
+Date: Wed, 19 Jul 2017 19:38:20 +0000
+Message-ID: <27507.patch.a03d6116cebc@nixpkgs.nixlore.dev>
+In-Reply-To: <27507@nixpkgs.nixlore.dev>
+References: <27507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27507/commits/a03d6116cebc0bf7f03aa4d200a902c6d8c0abd6
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Accessing an url like https://gitlab.example.org/group/project/repository/archive.tar.gz?ref=master
 requires tar/gzip to be in the path of the gitlab-workhorse service otherwise it fails.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/misc/gitlab.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27507
-base-commit: 3cc46829c74dacd11c7803ab5298e59fbab9e794
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 0ed5a539e7dd..ccc1854d2548 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -439,6 +439,8 @@ in {
+       environment.GITLAB_SHELL_CONFIG_PATH = gitlabEnv.GITLAB_SHELL_CONFIG_PATH;
+       path = with pkgs; [
+         gitAndTools.git
++        gnutar
++        gzip
+         openssh
+         gitlab-workhorse
+       ];
