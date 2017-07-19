@@ -1,92 +1,82 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python.pkgs.aiodns : move to separate expression
-Date: Wed, 19 Jul 2017 11:27:58 +0000
-Message-ID: <27497.patch.5eea07391ea4@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] python.pkgs.alabaster : move to separate expression
+Date: Wed, 19 Jul 2017 11:27:59 +0000
+Message-ID: <27497.patch.9b313484def3@nixpkgs.nixlore.dev>
 In-Reply-To: <27497@nixpkgs.nixlore.dev>
 References: <27497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497/commits/5eea07391ea407b502dcd3b59c7c0f319c29b713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497/commits/9b313484def34616a1d13cce9fa69e8ec6b96e2d
 X-GitHub-Login: wizzup
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aiodns/default.nix         | 30 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 25 +---------------
- 2 files changed, 31 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/development/python-modules/aiodns/default.nix
+ .../python-modules/alabaster/default.nix      | 24 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 21 +---------------
+ 2 files changed, 25 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/development/python-modules/alabaster/default.nix
 
-diff --git a/pkgs/development/python-modules/aiodns/default.nix b/pkgs/development/python-modules/aiodns/default.nix
+diff --git a/pkgs/development/python-modules/alabaster/default.nix b/pkgs/development/python-modules/alabaster/default.nix
 new file mode 100644
-index 000000000000..4265a7488f66
+index 000000000000..69bcaa1fc06e
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiodns/default.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/development/python-modules/alabaster/default.nix
+@@ -0,0 +1,24 @@
 +{ stdenv, buildPythonPackage, fetchPypi
-+, isPy33, isPy26, isPy27, isPyPy, python, pycares, asyncio, trollius }:
++, pygments }:
 +
 +buildPythonPackage rec {
-+  pname = "aiodns";
-+  version = "1.0.1";
++  pname = "alabaster";
++  version = "0.7.7";
 +  name = "${pname}-${version}";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "595b78b8d54115d937cf60d778c02dad76b6f789fd527dab308f99e5601e7f3d";
++    sha256 = "f416a84e0d0ddbc288f6b8f2c276d10b40ca1238562cd9ed5a751292ec647b71";
 +  };
 +
-+  propagatedBuildInputs = with stdenv.lib; [ pycares ] 
-+    ++ optional isPy33 asyncio 
-+    ++ optional (isPy26 || isPy27 || isPyPy) trollius;
++  propagatedBuildInputs = [ pygments ];
 +
-+  checkPhase = ''
-+    ${python.interpreter} tests.py
-+  '';
-+
-+  # 'Could not contact DNS servers'
++  # No tests included
 +  doCheck = false;
 +
 +  meta = with stdenv.lib; {
-+    homepage = http://github.com/saghul/aiodns;
-+    license = licenses.mit;
-+    description = "Simple DNS resolver for asyncio";
++    homepage = https://github.com/bitprophet/alabaster;
++    description = "A Sphinx theme";
++    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2a21ac792ae2..667d747582c9 100644
+index 667d747582c9..031fca0f6ef6 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -278,30 +278,7 @@ in {
+@@ -305,26 +305,7 @@ in {
+     };
+   };
  
-   afew = callPackage ../development/python-modules/afew { };
- 
--  aiodns = buildPythonPackage rec {
--    name = "aiodns-${version}";
--    version = "1.0.1";
+-  alabaster = buildPythonPackage rec {
+-    name = "alabaster-0.7.7";
 -
 -    src = pkgs.fetchurl {
--      url = "mirror://pypi/a/aiodns/${name}.tar.gz";
--      sha256 = "595b78b8d54115d937cf60d778c02dad76b6f789fd527dab308f99e5601e7f3d";
+-      url = "mirror://pypi/a/alabaster/${name}.tar.gz";
+-      sha256 = "f416a84e0d0ddbc288f6b8f2c276d10b40ca1238562cd9ed5a751292ec647b71";
 -    };
 -
--    propagatedBuildInputs = with self; [ pycares ] ++ optional isPy33 asyncio ++ optional (isPy26 || isPy27 || isPyPy) trollius;
+-    propagatedBuildInputs = with self; [ pygments ];
 -
--    checkPhase = ''
--      ${python.interpreter} tests.py
--    '';
--
--    # 'Could not contact DNS servers'
+-    # No tests included
 -    doCheck = false;
 -
 -    meta = {
--      homepage = http://github.com/saghul/aiodns;
--      license = licenses.mit;
--      description = "Simple DNS resolver for asyncio";
+-      homepage = https://github.com/bitprophet/alabaster;
+-      description = "A Sphinx theme";
+-      license = licenses.bsd3;
 -    };
 -  };
-+  aiodns = callPackage ../development/python-modules/aiodns { };
+-
++  alabaster = callPackage ../development/python-modules/alabaster {};
  
-   aiofiles = callPackage ../development/python-modules/aiofiles { };
+   alembic = callPackage ../development/python-modules/alembic {};
  
