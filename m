@@ -1,38 +1,23 @@
-From: "bugworm" <bugworm@zoho.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papirus-icon-theme: 20170616 -> 20170715
-Date: Wed, 19 Jul 2017 11:06:05 +0000
-Message-ID: <27496.patch.fcca44834b4a@nixpkgs.nixlore.dev>
-In-Reply-To: <27496@nixpkgs.nixlore.dev>
-References: <27496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mathematica: fix library paths
+Date: Wed, 19 Jul 2017 11:07:18 +0000
+Message-ID: <27440.rc128216452@nixpkgs.nixlore.dev>
+In-Reply-To: <27440.rc127646850@nixpkgs.nixlore.dev>
+References: <27440@nixpkgs.nixlore.dev> <27440.rc127646850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27496/commits/fcca44834b4ae90a448cee70b4d35fcafc17baf9
-X-GitHub-Login: bugworm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440#discussion_r128216452
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/papirus-icon-theme/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+> @@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
+>  
+>      echo "=== Running MathInstaller ==="
+>      ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/Mathematica -silent
+> +
+> +    # Fix library paths
 
-diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
-index 70bf0186f1cc..082fa29fa9db 100644
---- a/pkgs/data/icons/papirus-icon-theme/default.nix
-+++ b/pkgs/data/icons/papirus-icon-theme/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "papirus-icon-theme-${version}";
--  version = "20170616";
-+  version = "20170715";
- 
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
-     repo = "papirus-icon-theme";
-     rev = "${version}";
--    sha256 = "008nkmxp3f9qqljif3v9ns3a8mflzffv2mm5zgjng9pmdl5x70j4";
-+    sha256 = "0mpmgpjwc7azhypvrlnxaa0c4jc6g7vgy242apxrn8jcv9ndmwyk";
-   };
- 
-   dontBuild = true;
+Note that we have zlib 1.2.11 currently and not 1.2.9. I could imagine issues with using our version instead of the vendored one. From your list it seems pango is vendored already as well.
