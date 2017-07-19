@@ -1,83 +1,54 @@
 From: "Anton Schirg" <anton.schirg@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] houdini: change sha256, add missing libs, fix license dir patch, fix keyboard input
-Date: Wed, 19 Jul 2017 00:37:05 +0000
-Message-ID: <27480.patch.29e88a59c854@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] houdini: 16.0.633 -> 16.0.671
+Date: Wed, 19 Jul 2017 00:37:06 +0000
+Message-ID: <27480.patch.c4ea2d0b4791@nixpkgs.nixlore.dev>
 In-Reply-To: <27480@nixpkgs.nixlore.dev>
 References: <27480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27480/commits/29e88a59c85492e39c303078acb2375c3f2054ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27480/commits/c4ea2d0b47916b1a6676ca313dfa6f78e0d5c2f5
 X-GitHub-Login: antonxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changed sha256 of src file, as this was apparantly changed on the
-website
-
-- Added missing libs: some X libs, alsa, dbus
-
-- Changed patch to $out/houdini/Licensing.opt
-localValidatorDir = ... was commented out in original file
-so sed had no effect
-
-- add export QT_XKB_CONFIG_ROOT
-Without it only modifier keys worked, no text input
 ---
- pkgs/applications/misc/houdini/runtime.nix | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/houdini/default.nix | 3 +--
+ pkgs/applications/misc/houdini/runtime.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
-index bfd53ef835d8..8e89640d7dcd 100644
---- a/pkgs/applications/misc/houdini/runtime.nix
-+++ b/pkgs/applications/misc/houdini/runtime.nix
-@@ -1,4 +1,4 @@
--{ stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, mesa_glu, bc }:
-+{ stdenv, requireFile, zlib, libpng, libSM, libICE, fontconfig, xorg, mesa_glu, alsaLib, dbus, xkeyboardconfig, bc }:
+diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
+index 4e40230108bb..0b679617243d 100644
+--- a/pkgs/applications/misc/houdini/default.nix
++++ b/pkgs/applications/misc/houdini/default.nix
+@@ -1,10 +1,9 @@
+ { zsh, stdenv, callPackage, buildFHSUserEnv, undaemonize }:
  
  let
-   ld_library_path = builtins.concatStringsSep ":" [
-@@ -11,11 +11,19 @@ let
-       xorg.libXext
-       xorg.libX11
-       xorg.libXrender
-+      xorg.libXcursor
-+      xorg.libXfixes
-+      xorg.libXrender
-+      xorg.libXcomposite
-+      xorg.libXdamage
-+      xorg.libXtst
-+      alsaLib
-       fontconfig
-       libSM
-       libICE
-       zlib
-       libpng
-+      dbus
-     ])
-   ];
+-  version = "16.0.633";
+   houdini-runtime = callPackage ./runtime.nix { };
+ in buildFHSUserEnv rec {
+-  name = "houdini-${version}";
++  name = "houdini-${houdini-runtime.version}";
+ 
+   extraBuildCommands = ''
+     mkdir -p $out/usr/lib/sesi
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index 8e89640d7dcd..3a91d27fc48c 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -29,11 +29,11 @@ let
    license_dir = "~/.config/houdini";
-@@ -25,7 +33,7 @@ stdenv.mkDerivation rec {
+ in
+ stdenv.mkDerivation rec {
+-  version = "16.0.633";
++  version = "16.0.671";
    name = "houdini-runtime-${version}";
    src = requireFile rec {
-     name = "houdini-16.0.633-linux_x86_64_gcc4.8.tar.gz";
--    sha256 = "1laxncwgsr4hj53bn4pn9ibv3pkrpliwxlx0558wgnhq42js3wvl";
-+    sha256 = "1wwm3gqmwn7xbm2qrpb4al44kzgswmsvmjndjkbqskwinxqmg9y2";
+-    name = "houdini-16.0.633-linux_x86_64_gcc4.8.tar.gz";
+-    sha256 = "1wwm3gqmwn7xbm2qrpb4al44kzgswmsvmjndjkbqskwinxqmg9y2";
++    name = "houdini-${version}-linux_x86_64_gcc4.8.tar.gz";
++    sha256 = "1d3c1a1128szlgaf3ilw5y20plz5azwp37v0ljawgm80y64hq15r";
      message = ''
        This nix expression requires that ${name} is already part of the store.
        Download it from https://sidefx.com and add it to the nix store with:
-@@ -50,11 +58,13 @@ stdenv.mkDerivation rec {
-                       --no-root-check \
-                       --accept-EULA \
-                       $out
--    sed -i "s|/usr/lib/sesi|${license_dir}|g" $out/houdini/Licensing.opt
-+    echo -e "localValidatorDir = ${license_dir}\nlicensingMode = localValidator" > $out/houdini/Licensing.opt
-     sed -i "s|/usr/lib/sesi|${license_dir}|g" $out/houdini/sbin/sesinetd_safe
-     sed -i "s|/usr/lib/sesi|${license_dir}|g" $out/houdini/sbin/sesinetd.startup
-     echo "export LD_LIBRARY_PATH=${ld_library_path}" >> $out/bin/app_init.sh
-+    echo "export QT_XKB_CONFIG_ROOT="${xkeyboardconfig}/share/X11/xkb"" >> $out/bin/app_init.sh
-     echo "export LD_LIBRARY_PATH=${ld_library_path}" >> $out/houdini/sbin/app_init.sh
-+    echo "export QT_XKB_CONFIG_ROOT="${xkeyboardconfig}/share/X11/xkb"" >> $out/houdini/sbin/app_init.sh
-   '';
-   postFixup = ''
-     INTERPRETER="$(cat "$NIX_CC"/nix-support/dynamic-linker)"
