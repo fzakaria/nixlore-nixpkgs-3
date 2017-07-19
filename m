@@ -1,36 +1,43 @@
-From: "TomSmeets" <TomSmeets@users.noreply.github.com>
+From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] android-studio-preview: 3.0.0.5 -> 3.0.0.6
-Date: Wed, 19 Jul 2017 16:34:17 +0000
-Message-ID: <27501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] android-studio-preview: 3.0.0.5 -> 3.0.0.6
+Date: Wed, 19 Jul 2017 16:34:18 +0000
+Message-ID: <27501.patch.becf96b2ca59@nixpkgs.nixlore.dev>
+In-Reply-To: <27501@nixpkgs.nixlore.dev>
+References: <27501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27501/commits/becf96b2ca59d94830a0de017a8fe9a07193828d
 X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `android-studio-preview` to Canary 7.
-I also set myself as the maintainer of the `preview` channel for `android-studio`.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/android-studio/packages.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27501
-base-commit: b66858582ce71aaa753a8277571e66f541658c90
+diff --git a/pkgs/applications/editors/android-studio/packages.nix b/pkgs/applications/editors/android-studio/packages.nix
+index cf7173934bb4..860f1e53297a 100644
+--- a/pkgs/applications/editors/android-studio/packages.nix
++++ b/pkgs/applications/editors/android-studio/packages.nix
+@@ -27,16 +27,17 @@ in rec {
+ 
+   preview = mkStudio rec {
+     pname = "android-studio-preview";
+-    version = "3.0.0.5";
+-    build = "171.4163606";
++    version = "3.0.0.6";
++    build = "171.4182969";
+ 
+     src = fetchurl {
+       url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/android-studio-ide-${build}-linux.zip";
+-      sha256 = "1gxnpw4jf3iic9d47sjbndpysq8kk8pgnb8l7azkc2rba5cj8skg";
++      sha256 = "0s26k5qr0qg6az77yw2mvnhavwi4aza4ifvd45ljank8aqr6sp5i";
+     };
+ 
+     meta = stable.meta // {
+       homepage = https://developer.android.com/studio/preview/index.html;
++      maintainers = with stdenv.lib.maintainers; [ tomsmeets ];
+     };
+   } {
+     fontsConf = makeFontsConf {
