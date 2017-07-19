@@ -1,15 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] nixpkgs: poor mans doc blocks wip / rfc / etc
-Date: Wed, 19 Jul 2017 13:50:27 +0000
-Message-ID: <27394.c316393788@nixpkgs.nixlore.dev>
-In-Reply-To: <27394@nixpkgs.nixlore.dev>
-References: <27394@nixpkgs.nixlore.dev>
+Subject: Re: staging: fetchurl failures
+Date: Wed, 19 Jul 2017 14:16:48 +0000
+Message-ID: <27406.c316401779@nixpkgs.nixlore.dev>
+In-Reply-To: <27406@nixpkgs.nixlore.dev>
+References: <27406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394#issuecomment-316393788
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27406#issuecomment-316401779
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For today, I think that @grahamc's proposal is a good solution for technical code that needs to stay in sync with the code. When/if the language gets extended the documentation can get refactored.
+I have fixes for some of the other problems in `staging`, but not this.
+
+What is the fastest way to resolve this? The unstable channel is blocked on `master`, which is broken pending a mass-rebuild patch I need from `staging`, i.e. the unstable channel is blocked on `staging`.
