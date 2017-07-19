@@ -1,29 +1,40 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mathematica: fix library paths
-Date: Wed, 19 Jul 2017 03:21:00 +0000
-Message-ID: <27440.rc128145132@nixpkgs.nixlore.dev>
-In-Reply-To: <27440.patch.fb2302e115b5@nixpkgs.nixlore.dev>
-References: <27440@nixpkgs.nixlore.dev> <27440.patch.fb2302e115b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gsoap: 2.8.42 -> 2.8.49
+Date: Wed, 19 Jul 2017 04:01:35 +0000
+Message-ID: <27484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440#discussion_r128145132
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27484
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
-> @@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
->  
->      echo "=== Running MathInstaller ==="
->      ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/Mathematica -silent
-> +
-> +    # Fix library paths
-> +    cd $out/libexec/Mathematica/Executables
-> +    for path in mathematica MathKernel Mathematica WolframKernel wolfram; do
-> +      sed -i -e 's/export LD_LIBRARY_PATH/export LD_LIBRARY_PATH=${builtins.replaceStrings ["/"] ["\\/"] "${zlib}/lib"}:\''${LD_LIBRARY_PATH}/' $path
+###### Motivation for this change
 
-Perhaps
-```
-sed -i -e 's#export LD_LIBRARY_PATH#export LD_LIBRARY_PATH=${zlib}/lib:\''${LD_LIBRARY_PATH}#' $path
-```
+Fixes: CVE-2017-9765
+
+http://blog.senr.io/blog/devils-ivy-flaw-in-widely-used-third-party-code-impacts-millions
+
+@grahamc, are you OK with the other minor changes in this PR going into stable? There are no derivations in ```nixpkgs``` that depend on ```gsoap```.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27484
+base-commit: 41b2c16087a3e402248f78157d2cd7dca1f03ceb
