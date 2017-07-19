@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-generate-config: update default to use grub for UEFI as well
-Date: Sun, 16 Jul 2017 20:42:39 +0000
-Message-ID: <18731.c315635607@nixpkgs.nixlore.dev>
-In-Reply-To: <18731@nixpkgs.nixlore.dev>
-References: <18731@nixpkgs.nixlore.dev>
+Subject: Re: Create TLA+ packages
+Date: Wed, 19 Jul 2017 05:37:36 +0000
+Message-ID: <18640.c316278039@nixpkgs.nixlore.dev>
+In-Reply-To: <18640@nixpkgs.nixlore.dev>
+References: <18640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/18731#issuecomment-315635607
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18640#issuecomment-316278039
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@obadz I'm inclined to close this. Thoughts?
+Are you still planning on contributing this?
