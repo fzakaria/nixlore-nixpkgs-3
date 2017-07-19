@@ -1,15 +1,15 @@
-From: "deepfire" <deepfire@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: No way to have Haskell executable (or test) depend on binary at runtime
-Date: Fri, 14 Jul 2017 22:19:19 +0000
-Message-ID: <17226.c315481428@nixpkgs.nixlore.dev>
-In-Reply-To: <17226@nixpkgs.nixlore.dev>
-References: <17226@nixpkgs.nixlore.dev>
+Subject: Re: git and magit complain about SSL certs
+Date: Wed, 19 Jul 2017 19:20:51 +0000
+Message-ID: <17109.c316489855@nixpkgs.nixlore.dev>
+In-Reply-To: <17109@nixpkgs.nixlore.dev>
+References: <17109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17226#issuecomment-315481428
-X-GitHub-Login: deepfire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/17109#issuecomment-316489855
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-..and now I see your suggestion to go the generic route at https://github.com/NixOS/nixpkgs/pull/18520.
+I haven't seen this in a while, closing.
