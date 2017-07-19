@@ -1,43 +1,38 @@
-From: "jameysharp" <jameysharp@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DBus activation still fails for user installed packages
-Date: Wed, 19 Jul 2017 00:55:33 +0000
-Message-ID: <27481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alock: 20150418 -> 20160713
+Date: Wed, 19 Jul 2017 01:55:24 +0000
+Message-ID: <27482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27481
-X-GitHub-Login: jameysharp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27482
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-I've been trying to test the chrome-gnome-shell native host connector on NixOS 17.03 (see #24283) and I'm finding that my DBus session bus can't find services that are installed in `~/.nix-profile/share`.
+Upgrades `alock` to one commit behind the latest version.
 
-Superficially this seems like issue #23770, but my `/etc/dbus-1/session.conf` does include `<standard_session_servicedirs/>` so I believe I have the fix for that issue already.
+I didn't include the latest revision because it introduces a breaking change; I've opened https://github.com/Arkq/alock/issues/5 to request a remedy, and included a comment linking to this issue in the Nix code.
 
-### Steps to reproduce
+###### Things done
 
-Use `nix-env -i` to install any package where the output includes a `share/dbus-1/services` directory under `~/.nix-profile`. I expected the installed service to appear in the list from this command:
-```
-dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.ListActivatableNames
-```
-I also expected a command like this to return a successful response (either that it started the service or that the service was already running):
-```
-dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.StartServiceByName string:org.gnome.ChromeGnomeShell uint32:0
-```
-Instead I get messages like:
-```
-Error org.freedesktop.DBus.Error.ServiceUnknown: The name org.gnome.ChromeGnomeShell was not provided by any .service files
-```
-My user session instance of `dbus-daemon` had PID 1243, so I took a look at `/proc/1243/environ`, and I don't see `XDG_DATA_DIRS` there. So I'm wondering if perhaps `<standard_session_servicedirs/>` is not having any effect because my user environment hasn't been fully set up before my gdm3 session starts `dbus-daemon`? I'm just using the stock session set up by `nixos/modules/services/x11/display-managers/default.nix`.
-
-## Technical details
-
-* System: NixOS 17.03.1506.b6f05ca54d (Gorilla)
-* Nix version: nix-env (Nix) 1.11.11
-* Nixpkgs version: 17.03.1556.4d1e1d07f9
-* Sandboxing enabled: false
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27481
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27482
+base-commit: e760337a22bc0531e54228e21cfaeede3572f74f
