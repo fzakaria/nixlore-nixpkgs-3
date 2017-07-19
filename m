@@ -1,15 +1,35 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "michaelpj" <michaelpj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnss-sdr: init at 0.0.9 (and patch armadillo's buildInputs)
-Date: Wed, 19 Jul 2017 20:46:13 +0000
-Message-ID: <27505.c316511906@nixpkgs.nixlore.dev>
-In-Reply-To: <27505@nixpkgs.nixlore.dev>
-References: <27505@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Factorio service: fix typo in attribute path
+Date: Wed, 19 Jul 2017 21:15:55 +0000
+Message-ID: <27509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27505#issuecomment-316511906
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27509
+X-GitHub-Login: michaelpj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Afaik openblas should include all lapack routines, so I think we should check why armadillo depends on an extra library for that.
+###### Motivation for this change
+This is just a typo, but it makes it not evaluate if you try and use mods.
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27509
+base-commit: b1189b7a6331bf90e10852037cd0f2e58254245a
