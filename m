@@ -1,37 +1,15 @@
-From: "Jiri Danek" <jdanek@redhat.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] idea-community: 2017.1.5 -> 2017.2
-Date: Wed, 19 Jul 2017 10:02:09 +0000
-Message-ID: <27494.patch.22644615e382@nixpkgs.nixlore.dev>
-In-Reply-To: <27494@nixpkgs.nixlore.dev>
-References: <27494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veracrypt: 1.19 -> 1.21
+Date: Wed, 19 Jul 2017 10:35:20 +0000
+Message-ID: <27492.merged.1500460520@nixpkgs.nixlore.dev>
+In-Reply-To: <27492@nixpkgs.nixlore.dev>
+References: <27492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27494/commits/22644615e3820ed015fa49d78d6299525680e289
-X-GitHub-Login: jirkadanek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27492
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 9bd002137c49..87895fc51136 100644
---- a/pkgs/applications/editors/jetbrains/default.nix
-+++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -265,12 +265,12 @@ in
- 
-   idea-community = buildIdea rec {
-     name = "idea-community-${version}";
--    version = "2017.1.5"; /* updated by script */
-+    version = "2017.2";
-     description = "Integrated Development Environment (IDE) by Jetbrains, community edition";
-     license = stdenv.lib.licenses.asl20;
-     src = fetchurl {
-       url = "https://download.jetbrains.com/idea/ideaIC-${version}.tar.gz";
--      sha256 = "830c662c517e8d0131dc2df150d6f75adb3d8becaf9de96393730b0f4ae6ccf0"; /* updated by script */
-+      sha256 = "0z5abj41f5l9ilznr34lm4fsivrl2yjdxb2kdcis5abij6zl0g3f";
-     };
-     wmClass = "jetbrains-idea-ce";
-     update-channel = "IDEA_Release";
+Merged into master as 0671b8811515abe2b4f941bebd779484e7e648a7.
