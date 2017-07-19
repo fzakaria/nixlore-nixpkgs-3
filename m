@@ -1,15 +1,33 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling TLS via `users.ldap` disables peer checking
-Date: Wed, 19 Jul 2017 19:35:07 +0000
-Message-ID: <27506.c316493371@nixpkgs.nixlore.dev>
-In-Reply-To: <27506@nixpkgs.nixlore.dev>
-References: <27506@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab: fix archive urls for gitlab service
+Date: Wed, 19 Jul 2017 19:38:19 +0000
+Message-ID: <27507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27506#issuecomment-316493371
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27507
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @fpletz @domenkozar
+###### Motivation for this change
+
+Accessing an url like https://gitlab.example.org/group/project/repository/archive.tar.gz?ref=master
+requires tar/gzip to be in the path of the gitlab-workhorse service otherwise it fails.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27507
+base-commit: 3cc46829c74dacd11c7803ab5298e59fbab9e794
