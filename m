@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: add plugins to support importing and updating
-Date: Wed, 19 Jul 2017 01:18:07 +0000
-Message-ID: <26393.merged.1500427087@nixpkgs.nixlore.dev>
-In-Reply-To: <26393@nixpkgs.nixlore.dev>
-References: <26393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aliza: init at 1.29.2
+Date: Wed, 19 Jul 2017 05:58:21 +0000
+Message-ID: <26352.c316280856@nixpkgs.nixlore.dev>
+In-Reply-To: <26352@nixpkgs.nixlore.dev>
+References: <26352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26393
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352#issuecomment-316280856
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e760337a22bc0531e54228e21cfaeede3572f74f.
+ok, please make sure to never delete this version from your drive.
