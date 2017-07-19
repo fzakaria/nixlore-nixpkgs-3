@@ -1,15 +1,15 @@
-From: "joachifm" <joachifm@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_houdini:_change_sha256,_add_missing_libs,_fix_l?= =?utf-8?q?icense_dir_patch,_fix_=E2=80=A6?=
-Date: Wed, 19 Jul 2017 11:39:29 +0000
-Message-ID: <27480.c316358626@nixpkgs.nixlore.dev>
-In-Reply-To: <27480@nixpkgs.nixlore.dev>
-References: <27480@nixpkgs.nixlore.dev>
+Subject: Re: stdenv for nix-shell is broken on master
+Date: Wed, 19 Jul 2017 11:47:37 +0000
+Message-ID: <27493.c316360438@nixpkgs.nixlore.dev>
+In-Reply-To: <27493@nixpkgs.nixlore.dev>
+References: <27493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27480#issuecomment-316358626
-X-GitHub-Login: joachifm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27493#issuecomment-316360438
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Are they serving 671 at the 633 url?
+^ to be real specific, while we fix this out of the box, installing a new version of bash with nix fixes this.
