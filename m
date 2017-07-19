@@ -1,23 +1,15 @@
-From: "copumpkin" <copumpkin@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ttyrec: fix build on Darwin
-Date: Wed, 19 Jul 2017 19:49:19 +0000
-Message-ID: <27500.rc128348369@nixpkgs.nixlore.dev>
-In-Reply-To: <27500.patch.9b8dca00915b@nixpkgs.nixlore.dev>
-References: <27500@nixpkgs.nixlore.dev> <27500.patch.9b8dca00915b@nixpkgs.nixlore.dev>
+Subject: Re: stdenv for nix-shell is broken on master
+Date: Wed, 19 Jul 2017 19:56:57 +0000
+Message-ID: <27493.c316498780@nixpkgs.nixlore.dev>
+In-Reply-To: <27493@nixpkgs.nixlore.dev>
+References: <27493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27500#discussion_r128348369
-X-GitHub-Login: copumpkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27493#issuecomment-316498780
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/ttyrec/default.nix b/pkgs/tools/misc/ttyrec/default.nix
-> @@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
->  
->    patches = [ ./clang-fixes.patch ];
->  
-> -  makeFlags = [ "CFLAGS=-DSVR4" ]
-> +  makeFlags = stdenv.lib.optional buildPlatform.isLinux "CFLAGS=-DSVR4"
-
-Is this really a `buildPlatform` thing? cc @Ericson2314 who knows best 😄
+I can't really think of a reason not to use bash from nixpkgs, nix-shell already knows about [`pkgs.runCommand`](https://github.com/NixOS/nix/blob/0a5a867758285ee07334a44ede336ae75fd51c50/src/nix-build/nix-build.cc#L330).
