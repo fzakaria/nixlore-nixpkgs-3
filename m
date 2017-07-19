@@ -1,43 +1,28 @@
-From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-studio-preview: 3.0.0.5 -> 3.0.0.6
-Date: Wed, 19 Jul 2017 16:34:18 +0000
-Message-ID: <27501.patch.becf96b2ca59@nixpkgs.nixlore.dev>
-In-Reply-To: <27501@nixpkgs.nixlore.dev>
-References: <27501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotsies: init
+Date: Wed, 19 Jul 2017 16:45:36 +0000
+Message-ID: <27317.rc128302177@nixpkgs.nixlore.dev>
+In-Reply-To: <27317.rc126920122@nixpkgs.nixlore.dev>
+References: <27317@nixpkgs.nixlore.dev> <27317.rc126920122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27501/commits/becf96b2ca59d94830a0de017a8fe9a07193828d
-X-GitHub-Login: TomSmeets
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27317#discussion_r128302177
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/data/fonts/dotsies/default.nix b/pkgs/data/fonts/dotsies/default.nix
+> @@ -0,0 +1,63 @@
+> +{ stdenv, fetchurl }:
+> +
+> +stdenv.mkDerivation rec {
+> +  name = "dotsies";
+> +
+> +  regular = fetchurl {
+> +    name = "dotsies-regular";
+> +    url = "http://dotsies.org/Dotsies.ttf";
 
-diff --git a/pkgs/applications/editors/android-studio/packages.nix b/pkgs/applications/editors/android-studio/packages.nix
-index cf7173934bb4..860f1e53297a 100644
---- a/pkgs/applications/editors/android-studio/packages.nix
-+++ b/pkgs/applications/editors/android-studio/packages.nix
-@@ -27,16 +27,17 @@ in rec {
- 
-   preview = mkStudio rec {
-     pname = "android-studio-preview";
--    version = "3.0.0.5";
--    build = "171.4163606";
-+    version = "3.0.0.6";
-+    build = "171.4182969";
- 
-     src = fetchurl {
-       url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/android-studio-ide-${build}-linux.zip";
--      sha256 = "1gxnpw4jf3iic9d47sjbndpysq8kk8pgnb8l7azkc2rba5cj8skg";
-+      sha256 = "0s26k5qr0qg6az77yw2mvnhavwi4aza4ifvd45ljank8aqr6sp5i";
-     };
- 
-     meta = stable.meta // {
-       homepage = https://developer.android.com/studio/preview/index.html;
-+      maintainers = with stdenv.lib.maintainers; [ tomsmeets ];
-     };
-   } {
-     fontsConf = makeFontsConf {
+Unfortunately, the author does'nt answer on [twitter](https://twitter.com/erictapen/status/885264205112377344). There seems to be no activity since 2013.
+
+As I can't ask him wether redistribution is allowed and nixpkgs needs a stable URL, I'll close that issue. If the author by chance answers, I will reopen it.
