@@ -1,15 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jruby: changes to make it possible to use in development environment
-Date: Wed, 19 Jul 2017 08:54:42 +0000
-Message-ID: <27273.merged.1500454482@nixpkgs.nixlore.dev>
-In-Reply-To: <27273@nixpkgs.nixlore.dev>
-References: <27273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mathematica: fix library paths
+Date: Wed, 19 Jul 2017 08:55:39 +0000
+Message-ID: <27440.rc128189666@nixpkgs.nixlore.dev>
+In-Reply-To: <27440.rc127646850@nixpkgs.nixlore.dev>
+References: <27440@nixpkgs.nixlore.dev> <27440.rc127646850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27273
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27440#discussion_r128189666
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4af15b5b4a71760174a4ac8869f42246710af952.
+> diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+> @@ -93,6 +94,12 @@ stdenv.mkDerivation rec {
+>  
+>      echo "=== Running MathInstaller ==="
+>      ./MathInstaller -auto -createdir=y -execdir=$out/bin -targetdir=$out/libexec/Mathematica -silent
+> +
+> +    # Fix library paths
+
+Can you use `ldd` on all executables and check which ones don't have a correct reference for `zlib`.
+The rpath is fixed for executables in `libexec`, it may be that the executables you modify here need `zlib` instead.
