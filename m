@@ -1,76 +1,48 @@
 From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.py: 1.4.31 -> 1.4.34
-Date: Thu, 20 Jul 2017 13:03:48 +0000
-Message-ID: <27518.patch.845737b2fac4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.pytest: 3.0.7 -> 3.1.3
+Date: Thu, 20 Jul 2017 13:03:49 +0000
+Message-ID: <27518.patch.5f6e0ec894c8@nixpkgs.nixlore.dev>
 In-Reply-To: <27518@nixpkgs.nixlore.dev>
 References: <27518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27518/commits/845737b2fac4540262f5944eeade2fbdb99cf880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27518/commits/5f6e0ec894c8fec593b94dc95e5a6772dd21ddf0
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/py/default.nix | 20 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 19 +-----------------
- 2 files changed, 21 insertions(+), 18 deletions(-)
- create mode 100644 pkgs/development/python-modules/py/default.nix
+ pkgs/development/python-modules/pytest/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py/default.nix b/pkgs/development/python-modules/py/default.nix
-new file mode 100644
-index 000000000000..0dc3b6793281
---- /dev/null
-+++ b/pkgs/development/python-modules/py/default.nix
-@@ -0,0 +1,20 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
-+buildPythonPackage rec {
-+  pname = "py";
-+  version = "1.4.34";
-+  name = "${pname}-${version}";
-+
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 402c869c98c9..9277e1d0a143 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -1,6 +1,6 @@
+-{ stdenv, buildPythonPackage, fetchurl, isPy26, argparse, hypothesis, py }:
++{ stdenv, buildPythonPackage, fetchPypi, isPy26, argparse, hypothesis, py, setuptools_scm }:
+ buildPythonPackage rec {
+-  version = "3.0.7";
++  version = "3.1.3";
+   pname = "pytest";
+   name = "${pname}-${version}";
+ 
+@@ -9,12 +9,12 @@ buildPythonPackage rec {
+     rm testing/test_argcomplete.py
+   '';
+ 
+-  src = fetchurl {
+-    url = "mirror://pypi/p/pytest/${name}.tar.gz";
+-    sha256 = "b70696ebd1a5e6b627e7e3ac1365a4bc60aaf3495e843c1e70448966c5224cab";
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "1qyd5z0hv8ymxy84v5vig3vps2fvhcf4bdlksb3r03h549fmhb8g";
-+  };
-+
-+  # Circular dependency on pytest
-+  doCheck = false;
-+
-+  meta = with stdenv.lib; {
-+    description = "Library with cross-python path, ini-parsing, io, code, log facilities";
-+    homepage = http://pylib.readthedocs.org/;
-+    license = licenses.mit;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 64253c4db6e1..a284a6331d92 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17933,24 +17933,7 @@ in {
++    sha256 = "01k2abl6x60ac7wx5k9rw602n1b5r39xix6sjly5c974ywr1hph9";
    };
  
+-  buildInputs = [ hypothesis ];
++  buildInputs = [ hypothesis setuptools_scm ];
+   propagatedBuildInputs = [ py ]
+     ++ (stdenv.lib.optional isPy26 argparse);
  
--  py = buildPythonPackage rec {
--    name = "py-${version}";
--    version = "1.4.31";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/py/${name}.tar.gz";
--      sha256 = "a6501963c725fc2554dabfece8ae9a8fb5e149c0ac0a42fd2b02c5c1c57fc114";
--    };
--
--    # Circular dependency on pytest
--    doCheck = false;
--
--    meta = {
--      description = "Library with cross-python path, ini-parsing, io, code, log facilities";
--      homepage = http://pylib.readthedocs.org/;
--      license = licenses.mit;
--    };
--  };
-+  py = callPackage ../development/python-modules/py { };
- 
- 
-   pyacoustid = buildPythonPackage rec {
