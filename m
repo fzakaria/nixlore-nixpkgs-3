@@ -1,113 +1,44 @@
-From: "Jamey Sharp" <jamey@minilop.net>
+From: "Winnie Quinn" <me@winniequinn.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] gnss-sdr: init at 0.0.9
-Date: Thu, 20 Jul 2017 17:23:02 +0000
-Message-ID: <27525.patch.e1dadc2886ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] vscode: 1.14.0 -> 1.14.2
+Date: Thu, 20 Jul 2017 17:23:03 +0000
+Message-ID: <27525.patch.7701d346ac26@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/e1dadc2886ad8ddfce45dfa4b3a752651489e815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/7701d346ac26981c4675d6b9c6c4efccf0ce573d
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested the resulting build against the sample
-"2013_04_04_GNSS_SIGNAL_at_CTTC_SPAIN" dataset linked from:
-
-http://gnss-sdr.org/my-first-fix/
-
-Many thanks to @knedlsepp for suggestions in #27505 that have
-substantially improved this package!
 ---
- pkgs/applications/misc/gnss-sdr/default.nix | 67 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 2 files changed, 69 insertions(+)
- create mode 100644 pkgs/applications/misc/gnss-sdr/default.nix
+ pkgs/applications/editors/vscode/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/misc/gnss-sdr/default.nix b/pkgs/applications/misc/gnss-sdr/default.nix
-new file mode 100644
-index 000000000000..68b494927915
---- /dev/null
-+++ b/pkgs/applications/misc/gnss-sdr/default.nix
-@@ -0,0 +1,67 @@
-+{ stdenv, fetchFromGitHub
-+, armadillo
-+, boost
-+, cmake
-+, glog
-+, gmock
-+, openssl
-+, google-gflags
-+, gnuradio
-+, orc
-+, pkgconfig
-+, pythonPackages
-+, uhd
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "gnss-sdr-${version}";
-+  version = "0.0.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "gnss-sdr";
-+    repo = "gnss-sdr";
-+    rev = "v${version}";
-+    sha256 = "0gis932ly3vk7d5qvznffp54pkmbw3m6v60mxjfdj5dd3r7vf975";
-+  };
-+
-+  buildInputs = [
-+    armadillo
-+    boost.dev
-+    cmake
-+    glog
-+    gmock
-+    openssl.dev
-+    google-gflags
-+    gnuradio
-+    orc
-+    pkgconfig
-+    pythonPackages.Mako
-+
-+    # UHD support is optional, but gnuradio is built with it, so there's
-+    # nothing to be gained by leaving it out.
-+    uhd
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  cmakeFlags = [
-+    "-DGFlags_ROOT_DIR=${google-gflags}/lib"
-+    "-DGLOG_INCLUDE_DIR=${glog}/include"
-+
-+    # gnss-sdr doesn't truly depend on BLAS or LAPACK, as long as
-+    # armadillo is built using both, so skip checking for them.
-+    "-DBLAS=YES"
-+    "-DLAPACK=YES"
-+
-+    # Similarly, it doesn't actually use gfortran despite checking for
-+    # its presence.
-+    "-DGFORTRAN=YES"
-+  ];
-+
-+  meta = with stdenv.lib; {
-+    description = "An open source Global Navigation Satellite Systems software-defined receiver";
-+    homepage = http://gnss-sdr.org/;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8642d35d1bb7..bda10d54008f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14134,6 +14134,8 @@ with pkgs;
+diff --git a/pkgs/applications/editors/vscode/default.nix b/pkgs/applications/editors/vscode/default.nix
+index e5b7d1c65ee8..18eb1803fd62 100644
+--- a/pkgs/applications/editors/vscode/default.nix
++++ b/pkgs/applications/editors/vscode/default.nix
+@@ -2,7 +2,7 @@
+   makeWrapper, libXScrnSaver, libxkbfile }:
  
-   gksu = callPackage ../applications/misc/gksu { };
+ let
+-  version = "1.14.0";
++  version = "1.14.2";
+   channel = "stable";
  
-+  gnss-sdr = callPackage ../applications/misc/gnss-sdr { };
-+
-   gnuradio = callPackage ../applications/misc/gnuradio {
-     inherit (python2Packages) cheetah lxml matplotlib numpy python pyopengl pyqt4 scipy wxPython pygtk;
-     fftw = fftwFloat;
+   plat = {
+@@ -12,9 +12,9 @@ let
+   }.${stdenv.system};
+ 
+   sha256 = {
+-    "i686-linux" = "04xv9fr11j7k0yfb7aa2sdmq74hh43aarlvx8nxppzbn2k18dgb3";
+-    "x86_64-linux" = "1m252cpj4pck40rxnrbp1wapn5d4grn15x7d3s059xb965kga4k7";
+-    "x86_64-darwin" = "1hwjdrnrhvrmwbq935k4scgw68x817ms89gy471afbhpl65xmp8n";
++    "i686-linux" = "0ladqwgy37imq957mmbdfslaxcnx8gcl9nb1q5p8r91vldvf31zd";
++    "x86_64-linux" = "1nb9n6511v2p1nwcwh6kbpxgydfs66yn7q2nf1rmh42ha5yzqkja";
++    "x86_64-darwin" = "0yk2yd8rzhmsh276xfgywp1gjjkvxypgnjhs8jaxvrgsj7aw1s39";
+   }.${stdenv.system};
+ 
+   archive_fmt = if stdenv.system == "x86_64-darwin" then "zip" else "tar.gz";
