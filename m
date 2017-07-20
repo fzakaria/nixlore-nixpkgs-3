@@ -1,41 +1,51 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] flac123: init at 0.0.12
-Date: Thu, 20 Jul 2017 13:50:43 +0000
-Message-ID: <27520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] flac123: init at 0.0.12
+Date: Thu, 20 Jul 2017 13:50:44 +0000
+Message-ID: <27520.patch.9a7fa62e1b1b@nixpkgs.nixlore.dev>
+In-Reply-To: <27520@nixpkgs.nixlore.dev>
+References: <27520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27520/commits/9a7fa62e1b1b2e0387f26805ffb99bc9c4373917
 X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`flac123` is a command-line FLAC player. I want to use it to play music. It is available as an installable package in many mainstream Unix-like operating systems:
-
-Arch: https://www.archlinux.org/packages/community/x86_64/flac123/
-Gentoo: https://packages.gentoo.org/packages/media-sound/flac123
-FreeBSD: https://svnweb.freebsd.org/ports/head/audio/flac123/
-OpenBSD: http://ports.su/audio/flac123
-
-###### Things done
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/flac123/default.nix | 26 +++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+ create mode 100644 pkgs/applications/audio/flac123/default.nix
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27520
-base-commit: 31437ccf7a1ee6cf1b7ead988f3bd38647b1ff02
+diff --git a/pkgs/applications/audio/flac123/default.nix b/pkgs/applications/audio/flac123/default.nix
+new file mode 100644
+index 000000000000..0f6ad443de20
+--- /dev/null
++++ b/pkgs/applications/audio/flac123/default.nix
+@@ -0,0 +1,26 @@
++{ stdenv, fetchurl, autoconf, automake, flac, libao, libogg, popt }:
++
++stdenv.mkDerivation rec {
++  name = "flac123-${version}";
++  version = "0.0.12";
++
++  src = fetchurl {
++    url = "mirror://sourceforge/flac-tools/${name}-release.tar.gz";
++    sha256 = "0zg4ahkg7v81za518x32wldf42g0rrvlrcqhrg9sv3li9bayyxhr";
++  };
++
++  preConfigure = ''
++    aclocal
++    autoconf
++    automake -a
++  '';
++
++  buildInputs = [ autoconf automake flac libao libogg popt ];
++
++  meta = with stdenv.lib; {
++    homepage = http://flac-tools.sourceforge.net/;
++    description = "A command-line program for playing FLAC audio files";
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
++  };
++}
