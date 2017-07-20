@@ -1,36 +1,45 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/79] x264: unset AS
-Date: Thu, 20 Jul 2017 14:41:10 +0000
-Message-ID: <27522.patch.20321f66d7f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/79] zfs: fix invalid use of substituteInPlace
+Date: Thu, 20 Jul 2017 14:41:11 +0000
+Message-ID: <27522.patch.b21defaf51da@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/20321f66d7f8b434b84d4f3f4cb6353367256bc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/b21defaf51daf002f94bb57bf0f5073b153247db
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commit 093cc00cdd9d8cf31ecce5bc1dd3645c460a1b98 sets the environment variable
-`AS' to the binutils assembler, but x264 needs yasm.
+substituteInPlace was invoked with multiple targets on the command line, which
+is not supported.
 ---
- pkgs/development/libraries/x264/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/os-specific/linux/zfs/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/x264/default.nix b/pkgs/development/libraries/x264/default.nix
-index 6e4dc00b0387..bf32969836ca 100644
---- a/pkgs/development/libraries/x264/default.nix
-+++ b/pkgs/development/libraries/x264/default.nix
-@@ -15,6 +15,11 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "lib" ]; # leaving 52 kB of headers
- 
-+  preConfigure = ''
-+    # `AS' is set to the binutils assembler, but we need yasm
-+    unset AS
-+  '';
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 414f2ba444a2..9e8856fdcdc0 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -44,7 +44,6 @@ let
+         substituteInPlace ./module/zfs/zfs_ctldir.c   --replace "mount -t zfs"            "${utillinux}/bin/mount -t zfs"
+         substituteInPlace ./lib/libzfs/libzfs_mount.c --replace "/bin/umount"             "${utillinux}/bin/umount"
+         substituteInPlace ./lib/libzfs/libzfs_mount.c --replace "/bin/mount"              "${utillinux}/bin/mount"
+-        substituteInPlace ./udev/rules.d/*            --replace "/lib/udev/vdev_id"       "$out/lib/udev/vdev_id"
+         substituteInPlace ./cmd/ztest/ztest.c         --replace "/usr/sbin/ztest"         "$out/sbin/ztest"
+         substituteInPlace ./cmd/ztest/ztest.c         --replace "/usr/sbin/zdb"           "$out/sbin/zdb"
+         substituteInPlace ./config/user-systemd.m4    --replace "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
+@@ -54,6 +53,12 @@ let
+         substituteInPlace ./module/Makefile.in        --replace "/bin/cp"                 "cp"
+         substituteInPlace ./etc/systemd/system/zfs-share.service.in \
+           --replace "@bindir@/rm " "${coreutils}/bin/rm "
 +
-   configureFlags = [ "--enable-shared" ]
-     ++ stdenv.lib.optional (!stdenv.isi686) "--enable-pic"
-     ++ stdenv.lib.optional (enable10bit) "--bit-depth=10";
++        for f in ./udev/rules.d/*
++        do
++          substituteInPlace "$f" --replace "/lib/udev/vdev_id" "$out/lib/udev/vdev_id"
++        done
++
+         ./autogen.sh
+       '';
+ 
