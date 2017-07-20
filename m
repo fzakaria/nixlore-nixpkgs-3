@@ -1,87 +1,37 @@
-From: "Pascal Bach" <pascal.bach@nextrem.ch>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] docker service: add option to do automatic pruning
-Date: Thu, 20 Jul 2017 17:22:24 +0000
-Message-ID: <27525.patch.5332a218c5db@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] libzen: 0.4.34 -> 0.4.35
+Date: Thu, 20 Jul 2017 17:22:25 +0000
+Message-ID: <27525.patch.903ac44fbe89@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/5332a218c5db5976f6eca57b493585f0a1e01bff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/903ac44fbe8998a739f5807ff346e00829eb3e91
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to run the prune job periodically on a machine.
-By default the if enabled the job is run once a week.
-
-The structure is similar to how system.autoUpgrade works.
+No changelog available.
 ---
- nixos/modules/virtualisation/docker.nix | 47 +++++++++++++++++++++++++
- 1 file changed, 47 insertions(+)
+ pkgs/development/libraries/libzen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
-index c26cae06cd1d..25274c440e68 100644
---- a/nixos/modules/virtualisation/docker.nix
-+++ b/nixos/modules/virtualisation/docker.nix
-@@ -94,6 +94,37 @@ in
-             <command>docker</command> daemon.
-           '';
-       };
-+
-+    autoPrune = {
-+      enable = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = ''
-+          Whether to periodically prune Docker resources. If enabled, a systemd timer will run
-+          <literal>docker system prune -f</literal> once a day.
-+        '';
-+      };
-+
-+      flags = mkOption {
-+        type = types.listOf types.str;
-+        default = [];
-+        example = [ "--all" ];
-+        description = ''
-+          Any additional flags passed to <command>docker system prune</command>.
-+        '';
-+      };
-+
-+      dates = mkOption {
-+        default = "weekly";
-+        type = types.str;
-+        description = ''
-+          Specification (in the format described by
-+          <citerefentry><refentrytitle>systemd.time</refentrytitle>
-+          <manvolnum>7</manvolnum></citerefentry>) of the time at
-+          which the prune will occur.
-+        '';
-+      };
-+    };
+diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
+index 5bb3f79f790e..ab473bbe85c1 100644
+--- a/pkgs/development/libraries/libzen/default.nix
++++ b/pkgs/development/libraries/libzen/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.4.34";
++  version = "0.4.35";
+   name = "libzen-${version}";
+   src = fetchurl {
+     url = "https://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
+-    sha256 = "02krmhl6dplidz6h251ajpzzdhzzm0hp0lwwv9rgn55xjgh4yxw3";
++    sha256 = "12a1icgcffgv503ii2k1453kxg5hfly09mf4zjcc80aq8a6rf8by";
    };
  
-   ###### implementation
-@@ -137,6 +168,22 @@ in
-           SocketGroup = "docker";
-         };
-       };
-+
-+
-+      systemd.services.docker-prune = {
-+        description = "Prune docker resources";
-+
-+        restartIfChanged = false;
-+        unitConfig.X-StopOnRemoval = false;
-+
-+        serviceConfig.Type = "oneshot";
-+
-+        script = ''
-+          ${pkgs.docker}/bin/docker system prune -f ${toString cfg.autoPrune.flags}
-+        '';
-+
-+        startAt = optional cfg.autoPrune.enable cfg.autoPrune.dates;
-+      };
-     }
-   ]);
- 
+   nativeBuildInputs = [ autoreconfHook ];
