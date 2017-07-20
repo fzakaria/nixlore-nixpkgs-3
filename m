@@ -1,39 +1,38 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/79] rustRegistry: 2017-06-27 -> 2017-07-17
-Date: Thu, 20 Jul 2017 14:40:45 +0000
-Message-ID: <27522.patch.66af169adb7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/79] qtox: 1.10.2 -> 1.11.0
+Date: Thu, 20 Jul 2017 14:40:46 +0000
+Message-ID: <27522.patch.8b4707798c29@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/66af169adb7ee7c553ba3ec642c86c869c4839c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/8b4707798c2933708ccb5dbfff1573bd82173cd6
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/rust-packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/qtox/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/rust-packages.nix b/pkgs/top-level/rust-packages.nix
-index eb15da9dfdc7..5e280fb91c47 100644
---- a/pkgs/top-level/rust-packages.nix
-+++ b/pkgs/top-level/rust-packages.nix
-@@ -7,13 +7,13 @@
- { stdenv, fetchFromGitHub, git }:
+diff --git a/pkgs/applications/networking/instant-messengers/qtox/default.nix b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+index 2c6cf473f1c4..0594a8944f55 100644
+--- a/pkgs/applications/networking/instant-messengers/qtox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/qtox/default.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation {
--  name = "rustRegistry-2017-06-27";
-+  name = "rustRegistry-2017-07-17";
+ mkDerivation rec {
+   name = "qtox-${version}";
+-  version = "1.10.2";
++  version = "1.11.0";
  
    src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "crates.io-index";
--    rev = "de7301b4aa5a933658ab14dba972cc2cab77da1c";
--    sha256 = "0dyx5n789pkmvk7x876v8rnagzp7xc8r2iysj2b70vcsqdvidnax";
-+    rev = "14f1d497ede721229b23ad1e8b6122f34761f1a6";
-+    sha256 = "1a9aav9yg7ffrilsnzlbaysxgzfzg455jfdh260n9y6wvpnpfvg9";
+     owner  = "tux3";
+     repo   = "qTox";
+     rev    = "v${version}";
+-    sha256 = "0c2633rc9l73q9qs9hybn11hmlqbwsvih3sf6jk1jp4151k5wp1y";
++    sha256 = "0h8v359h1xn2xm6xa9q56mjiw58ap1bpiwx1dxxmphjildxadwck";
    };
-   phases = [ "unpackPhase" "installPhase" ];
-   installPhase = ''
+ 
+   buildInputs = [
