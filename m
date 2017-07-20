@@ -1,19 +1,17 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: macOS Sierra and Haskell "malformed mach-o: load commands size"
-Date: Thu, 20 Jul 2017 13:02:13 +0000
-Message-ID: <22810.c316695914@nixpkgs.nixlore.dev>
+Date: Thu, 20 Jul 2017 13:08:22 +0000
+Message-ID: <22810.c316697470@nixpkgs.nixlore.dev>
 In-Reply-To: <22810@nixpkgs.nixlore.dev>
 References: <22810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22810#issuecomment-316695914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22810#issuecomment-316697470
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know how we could solve this for stack in Nix itself.
+What if we package dyld https://opensource.apple.com/tarballs/dyld/dyld-421.1.tar.gz and patch `#define MAX_MACH_O_HEADER_AND_LOAD_COMMANDS_SIZE (32*1024)`? Nix wins :dagger: 
 
-We have about 300 dependencies, each taking on average about 100 chars for the rpath path, resulting into ~33000 chars, just above the limit.
-
-I think stack will need to handle this similarly as we do in Nix :)
+But this probably means we have to bump our SDK to 10.12
