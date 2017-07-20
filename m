@@ -1,30 +1,32 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@dev.si>
+From: "Justin Wood" <justin.k.wood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] bashInteractive: add a warning not to be renamed/removed
-Date: Thu, 20 Jul 2017 17:22:11 +0000
-Message-ID: <27525.patch.b01e6acf0898@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] elixir: 1.5.0-rc.1 -> 1.5.0-rc.2
+Date: Thu, 20 Jul 2017 17:22:12 +0000
+Message-ID: <27525.patch.e8606bd842cd@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/b01e6acf0898b1723b43cc06b536139053ff74e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/e8606bd842cd1b7f5639c01e3f4ec135078d81fe
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/interpreters/elixir/1.5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3c1fee24106f..ff75fde4d2fc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5052,6 +5052,7 @@ with pkgs;
-     interactive = stdenv.isCygwin; # patch for cygwin requires readline support
-   });
+diff --git a/pkgs/development/interpreters/elixir/1.5.nix b/pkgs/development/interpreters/elixir/1.5.nix
+index add21c15a2d6..0c3c0304a9b4 100644
+--- a/pkgs/development/interpreters/elixir/1.5.nix
++++ b/pkgs/development/interpreters/elixir/1.5.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation }:
  
-+  # WARNING: this attribute is used by nix-shell so it shouldn't be removed/renamed
-   bashInteractive = appendToName "interactive" (callPackage ../shells/bash/4.4.nix {
-     interactive = true;
-   });
+ mkDerivation rec {
+-  version = "1.5.0-rc.1";
+-  sha256 = "1aqbhyzwjqg57f99kwqzxkk4gjaqgwb7nmgpgdp7psa0ly742i9q";
++  version = "1.5.0-rc.2";
++  sha256 = "0wfxsfz1qbb6iapg8j1qskva6j4mccxqvv79xbz08fzzb6n1wvxa";
+   minimumOTPVersion = "18";
+ }
