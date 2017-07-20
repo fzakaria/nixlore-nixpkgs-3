@@ -1,37 +1,40 @@
-From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
+From: "Patrick Callahan" <pxc@cs.arizona.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] pyelftools: 0.23 -> 0.24
-Date: Thu, 20 Jul 2017 17:21:54 +0000
-Message-ID: <27525.patch.356807f6aeb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] ttyrec: fix build on Darwin (#27500)
+Date: Thu, 20 Jul 2017 17:21:55 +0000
+Message-ID: <27525.patch.84e5eda86cde@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/356807f6aeb070e202523802bfe26b3e10a3ef56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/84e5eda86cde80b711598c30c6ea676f4ce5b60d
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+* ttyrec: fix build on Darwin
+
+* ttyrec: remove pointless empty list
 ---
- pkgs/top-level/python-packages.nix | 4 ++--
+ pkgs/tools/misc/ttyrec/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b403205190ee..f8ed854cf69e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18392,12 +18392,12 @@ in {
+diff --git a/pkgs/tools/misc/ttyrec/default.nix b/pkgs/tools/misc/ttyrec/default.nix
+index a836a2a0d0e9..238d2d73d3bb 100644
+--- a/pkgs/tools/misc/ttyrec/default.nix
++++ b/pkgs/tools/misc/ttyrec/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchurl }:
++{ stdenv, fetchurl, buildPlatform }:
  
-   pyelftools = buildPythonPackage rec {
-     pname = "pyelftools";
--    version = "0.23";
-+    version = "0.24";
-     name = "${pname}-${version}";
+ stdenv.mkDerivation rec {
+   name = "ttyrec-${version}";
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
  
-     src = pkgs.fetchurl {
-       url = "mirror://pypi/p/${pname}/${name}.tar.gz";
--      sha256 = "1pi1mdzfffgl5qcz0prsa7hlbriycy7mgagi0fdrp3vf17fslmzw";
-+      sha256 = "17259kf6hwwsmizr5myp9jv3k9g5i3dvmnl8m646pfd5hpb9gpg9";
-     };
+   patches = [ ./clang-fixes.patch ];
  
-     checkPhase = ''
+-  makeFlags = [ "CFLAGS=-DSVR4" ]
++  makeFlags = stdenv.lib.optional buildPlatform.isLinux "CFLAGS=-DSVR4"
+     ++ stdenv.lib.optional stdenv.cc.isClang "CC=clang";
+ 
+   installPhase = ''
