@@ -1,17 +1,17 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "canndrew" <canndrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Cleanup pkgs/top-level/python-packages.nix
-Date: Thu, 20 Jul 2017 06:25:33 +0000
-Message-ID: <27497.c316609083@nixpkgs.nixlore.dev>
-In-Reply-To: <27497@nixpkgs.nixlore.dev>
-References: <27497@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_houdini:_change_sha256,_add_missing_libs,_fix_l?= =?utf-8?q?icense_dir_patch,_fix_=E2=80=A6?=
+Date: Thu, 20 Jul 2017 06:49:04 +0000
+Message-ID: <27480.c316612907@nixpkgs.nixlore.dev>
+In-Reply-To: <27480@nixpkgs.nixlore.dev>
+References: <27480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27497#issuecomment-316609083
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27480#issuecomment-316612907
+X-GitHub-Login: canndrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For python modules, I would love to see automation that fetch metadata from [PyPi](https://pypi.python.org/pypi) directly. 
+> I did download the 633 version from the production builds section
 
-Like `hackage-packages.nix` for Haskell packages that auto-generated.
+Oh, sorry. Weird that the hash changed then :/
