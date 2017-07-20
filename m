@@ -1,31 +1,23 @@
-From: "Christian Albrecht" <christian.albrecht@mayflower.de>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] module sks: remove leftover service dependencies
-Date: Thu, 20 Jul 2017 07:50:46 +0000
-Message-ID: <27515.patch.0d5eeb935b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <27515@nixpkgs.nixlore.dev>
-References: <27515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
+Date: Thu, 20 Jul 2017 07:53:32 +0000
+Message-ID: <27196.rc128446780@nixpkgs.nixlore.dev>
+In-Reply-To: <27196.patch.a39cad9e8ef0@nixpkgs.nixlore.dev>
+References: <27196@nixpkgs.nixlore.dev> <27196.patch.a39cad9e8ef0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27515/commits/0d5eeb935b2b280ccee4e03213109fdf2fac86c2
-X-GitHub-Login: calbrecht
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#discussion_r128446780
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/security/sks.nix | 2 --
- 1 file changed, 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -53,6 +53,8 @@
+>  , coreSetup ? false # Use only core packages to build Setup.hs.
+>  , useCpphs ? false
+>  , hardeningDisable ? lib.optional (ghc.isHaLVM or false) "all"
+> +, hasDataDir ? true
+> +, hasDocDir ? true
 
-diff --git a/nixos/modules/services/security/sks.nix b/nixos/modules/services/security/sks.nix
-index 711f6a6796a6..62308428f326 100644
---- a/nixos/modules/services/security/sks.nix
-+++ b/nixos/modules/services/security/sks.nix
-@@ -63,8 +63,6 @@ in
-       user = config.users.users.sks.name;
-     in {
-       sks-keyserver = {
--        wants = [ "sks-init.service" ];
--        after = [ "sks-init.service" ];
-         wantedBy = [ "multi-user.target" ];
-         preStart = ''
-           mkdir -p ${home}/dump
+What exactly makes a Haskell build have a doc dir? Am I correct in assuming that this equivalent to `doHaddock || extra-doc-files /= []`?
