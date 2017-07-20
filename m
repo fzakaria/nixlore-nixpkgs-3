@@ -1,38 +1,38 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "Andreas Herrmann" <andreash87@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
-Date: Thu, 20 Jul 2017 14:40:00 +0000
-Message-ID: <27522@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/79] llvm_4: Fix debugVersion
+Date: Thu, 20 Jul 2017 14:40:01 +0000
+Message-ID: <27522.patch.1cfed62073a7@nixpkgs.nixlore.dev>
+In-Reply-To: <27522@nixpkgs.nixlore.dev>
+References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/1cfed62073a7c4bd7ea70498041ae3f271977ff3
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Motivation
-
-`staging` is broken.
-
-### Testing
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Previously failed on installation phase
+when `substituteInPlace` could not find the cmake exports file.
 ---
+ pkgs/development/compilers/llvm/4/llvm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The bugfixes in this branch work, but I am not done testing to check that these are *all* the blocking bugs in `staging`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27522
-base-commit: f68affed0a26f9935d7b8e11af27ac46a0110435
+diff --git a/pkgs/development/compilers/llvm/4/llvm.nix b/pkgs/development/compilers/llvm/4/llvm.nix
+index 1a78d672bfef..c859c7b958d8 100644
+--- a/pkgs/development/compilers/llvm/4/llvm.nix
++++ b/pkgs/development/compilers/llvm/4/llvm.nix
+@@ -115,11 +115,11 @@ in stdenv.mkDerivation rec {
+   + stdenv.lib.optionalString (enableSharedLibraries) ''
+     moveToOutput "lib/libLLVM-*" "$lib"
+     moveToOutput "lib/libLLVM.${shlib}" "$lib"
+-    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-release.cmake" \
++    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM-" "$lib/lib/libLLVM-"
+   ''
+   + stdenv.lib.optionalString (stdenv.isDarwin && enableSharedLibraries) ''
+-    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-release.cmake" \
++    substituteInPlace "$out/lib/cmake/llvm/LLVMExports-${if debugVersion then "debug" else "release"}.cmake" \
+       --replace "\''${_IMPORT_PREFIX}/lib/libLLVM.dylib" "$lib/lib/libLLVM.dylib"
+     install_name_tool -id $lib/lib/libLLVM.dylib $lib/lib/libLLVM.dylib
+     install_name_tool -change @rpath/libLLVM.dylib $lib/lib/libLLVM.dylib $out/bin/llvm-config
