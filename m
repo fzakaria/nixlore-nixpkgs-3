@@ -1,45 +1,33 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/79] zfs: fix invalid use of substituteInPlace
-Date: Thu, 20 Jul 2017 14:41:11 +0000
-Message-ID: <27522.patch.b21defaf51da@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/79] grub2: unset CPP
+Date: Thu, 20 Jul 2017 14:41:12 +0000
+Message-ID: <27522.patch.5265d551a96e@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/b21defaf51daf002f94bb57bf0f5073b153247db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/5265d551a96e701387dc767ed62e3cbc9074fe90
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-substituteInPlace was invoked with multiple targets on the command line, which
-is not supported.
+Commit 093cc00cdd9d8cf31ecce5bc1dd3645c460a1b98 sets the environment variable
+`CPP' by default, but this intereferes with dependency calculation.
 ---
- pkgs/os-specific/linux/zfs/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/grub/2.0x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
-index 414f2ba444a2..9e8856fdcdc0 100644
---- a/pkgs/os-specific/linux/zfs/default.nix
-+++ b/pkgs/os-specific/linux/zfs/default.nix
-@@ -44,7 +44,6 @@ let
-         substituteInPlace ./module/zfs/zfs_ctldir.c   --replace "mount -t zfs"            "${utillinux}/bin/mount -t zfs"
-         substituteInPlace ./lib/libzfs/libzfs_mount.c --replace "/bin/umount"             "${utillinux}/bin/umount"
-         substituteInPlace ./lib/libzfs/libzfs_mount.c --replace "/bin/mount"              "${utillinux}/bin/mount"
--        substituteInPlace ./udev/rules.d/*            --replace "/lib/udev/vdev_id"       "$out/lib/udev/vdev_id"
-         substituteInPlace ./cmd/ztest/ztest.c         --replace "/usr/sbin/ztest"         "$out/sbin/ztest"
-         substituteInPlace ./cmd/ztest/ztest.c         --replace "/usr/sbin/zdb"           "$out/sbin/zdb"
-         substituteInPlace ./config/user-systemd.m4    --replace "/usr/lib/modules-load.d" "$out/etc/modules-load.d"
-@@ -54,6 +53,12 @@ let
-         substituteInPlace ./module/Makefile.in        --replace "/bin/cp"                 "cp"
-         substituteInPlace ./etc/systemd/system/zfs-share.service.in \
-           --replace "@bindir@/rm " "${coreutils}/bin/rm "
+diff --git a/pkgs/tools/misc/grub/2.0x.nix b/pkgs/tools/misc/grub/2.0x.nix
+index 2bbeea8133e7..634022e88e02 100644
+--- a/pkgs/tools/misc/grub/2.0x.nix
++++ b/pkgs/tools/misc/grub/2.0x.nix
+@@ -85,6 +85,8 @@ stdenv.mkDerivation rec {
+        # See <http://www.mail-archive.com/qemu-devel@nongnu.org/msg22775.html>.
+        sed -i "tests/util/grub-shell.in" \
+            -e's/qemu-system-i386/qemu-system-x86_64 -nodefaults/g'
 +
-+        for f in ./udev/rules.d/*
-+        do
-+          substituteInPlace "$f" --replace "/lib/udev/vdev_id" "$out/lib/udev/vdev_id"
-+        done
-+
-         ./autogen.sh
-       '';
++      unset CPP # setting CPP intereferes with dependency calculation
+     '';
  
+   prePatch =
