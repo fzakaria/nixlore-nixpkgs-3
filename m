@@ -1,36 +1,76 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] nodejs: 8.1.4 -> 8.2.0
-Date: Thu, 20 Jul 2017 17:22:21 +0000
-Message-ID: <27525.patch.f5951493570d@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] {lib}mediainfo{gui}: 0.7.95 -> 0.7.97
+Date: Thu, 20 Jul 2017 17:22:22 +0000
+Message-ID: <27525.patch.481d4257e57e@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/f5951493570d92b42a4a0427729b2b8e7a61906a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/481d4257e57ef05b4fc3b9e5a9f81bd9bdfe1390
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog available at:
+https://mediaarea.net/MediaInfo/ChangeLog
 ---
- pkgs/development/web/nodejs/v8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/mediainfo-gui/default.nix    | 4 ++--
+ pkgs/applications/misc/mediainfo/default.nix        | 4 ++--
+ pkgs/development/libraries/libmediainfo/default.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-index 49da505e4392..84f4e496070e 100644
---- a/pkgs/development/web/nodejs/v8.nix
-+++ b/pkgs/development/web/nodejs/v8.nix
-@@ -10,11 +10,11 @@ let
-   baseName = if enableNpm then "nodejs" else "nodejs-slim";
- in
-   stdenv.mkDerivation (nodejs // rec {
--    version = "8.1.4";
-+    version = "8.2.0";
-     name = "${baseName}-${version}";
-     src = fetchurl {
-       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
--      sha256 = "00f38bif8f6ws6pcfpfy5cdvanry39l4wb2gzm39qx3rbx28cg58";
-+      sha256 = "10a72gl24kzdhf598wnlpvld1lz175h6l9fsr06bc3k3fr8rgs2c";
-     };
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index 5d7a89060fab..787f97ac1b11 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -2,11 +2,11 @@
+ , desktop_file_utils, libSM, imagemagick }:
  
-     patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+ stdenv.mkDerivation rec {
+-  version = "0.7.95";
++  version = "0.7.97";
+   name = "mediainfo-gui-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "0bil5hsjas585s83j0srxwlplzpw2wny2wklp8az8iayvxmmi20m";
++    sha256 = "10hp23a9hdlqvrhskssd9g15f4n55yq48cmbpjwdqwzfrblj598n";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index a2c521817572..38888b0ebdc6 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, libmediainfo, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.95";
++  version = "0.7.97";
+   name = "mediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "0bil5hsjas585s83j0srxwlplzpw2wny2wklp8az8iayvxmmi20m";
++    sha256 = "10hp23a9hdlqvrhskssd9g15f4n55yq48cmbpjwdqwzfrblj598n";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
+index 09b829695c4c..cc6f5205d92a 100644
+--- a/pkgs/development/libraries/libmediainfo/default.nix
++++ b/pkgs/development/libraries/libmediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.95";
++  version = "0.7.97";
+   name = "libmediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
+-    sha256 = "0snrcashc5c5gcwvfh7sl7z4h523d8vxbfin3gb6g81zv43d2b23";
++    sha256 = "0rpxxbszi7i4hspdzdif9inhlwxdkf0iggaim6682clqb6pv7sld";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
