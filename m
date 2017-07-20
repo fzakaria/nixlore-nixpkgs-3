@@ -1,33 +1,54 @@
-From: "Daiderd Jordan" <daiderd@gmail.com>
+From: "Anton Schirg" <anton.schirg@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] gitlab: fix archive urls for gitlab service
-Date: Thu, 20 Jul 2017 17:21:57 +0000
-Message-ID: <27525.patch.4f2414815a1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] houdini: 16.0.633 -> 16.0.671
+Date: Thu, 20 Jul 2017 17:21:58 +0000
+Message-ID: <27525.patch.17bf6759731f@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/4f2414815a1de1719adb1606dfa08d15c39371fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/17bf6759731fbb089c81076e3313caa55a5d1bad
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accessing an url like https://gitlab.example.org/group/project/repository/archive.tar.gz?ref=master
-requires tar/gzip to be in the path of the gitlab-workhorse service otherwise it fails.
 ---
- nixos/modules/services/misc/gitlab.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/misc/houdini/default.nix | 3 +--
+ pkgs/applications/misc/houdini/runtime.nix | 6 +++---
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index 0ed5a539e7dd..ccc1854d2548 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -439,6 +439,8 @@ in {
-       environment.GITLAB_SHELL_CONFIG_PATH = gitlabEnv.GITLAB_SHELL_CONFIG_PATH;
-       path = with pkgs; [
-         gitAndTools.git
-+        gnutar
-+        gzip
-         openssh
-         gitlab-workhorse
-       ];
+diff --git a/pkgs/applications/misc/houdini/default.nix b/pkgs/applications/misc/houdini/default.nix
+index 4e40230108bb..0b679617243d 100644
+--- a/pkgs/applications/misc/houdini/default.nix
++++ b/pkgs/applications/misc/houdini/default.nix
+@@ -1,10 +1,9 @@
+ { zsh, stdenv, callPackage, buildFHSUserEnv, undaemonize }:
+ 
+ let
+-  version = "16.0.633";
+   houdini-runtime = callPackage ./runtime.nix { };
+ in buildFHSUserEnv rec {
+-  name = "houdini-${version}";
++  name = "houdini-${houdini-runtime.version}";
+ 
+   extraBuildCommands = ''
+     mkdir -p $out/usr/lib/sesi
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+index 8e89640d7dcd..3a91d27fc48c 100644
+--- a/pkgs/applications/misc/houdini/runtime.nix
++++ b/pkgs/applications/misc/houdini/runtime.nix
+@@ -29,11 +29,11 @@ let
+   license_dir = "~/.config/houdini";
+ in
+ stdenv.mkDerivation rec {
+-  version = "16.0.633";
++  version = "16.0.671";
+   name = "houdini-runtime-${version}";
+   src = requireFile rec {
+-    name = "houdini-16.0.633-linux_x86_64_gcc4.8.tar.gz";
+-    sha256 = "1wwm3gqmwn7xbm2qrpb4al44kzgswmsvmjndjkbqskwinxqmg9y2";
++    name = "houdini-${version}-linux_x86_64_gcc4.8.tar.gz";
++    sha256 = "1d3c1a1128szlgaf3ilw5y20plz5azwp37v0ljawgm80y64hq15r";
+     message = ''
+       This nix expression requires that ${name} is already part of the store.
+       Download it from https://sidefx.com and add it to the nix store with:
