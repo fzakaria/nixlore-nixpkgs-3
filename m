@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exhibitor: init at 3.4.9
-Date: Thu, 20 Jul 2017 12:23:25 +0000
-Message-ID: <27508.c316686718@nixpkgs.nixlore.dev>
-In-Reply-To: <27508@nixpkgs.nixlore.dev>
-References: <27508@nixpkgs.nixlore.dev>
+Subject: Re: stdenv for nix-shell is broken on master
+Date: Thu, 20 Jul 2017 12:33:32 +0000
+Message-ID: <27493.c316688913@nixpkgs.nixlore.dev>
+In-Reply-To: <27493@nixpkgs.nixlore.dev>
+References: <27493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27508#issuecomment-316686718
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27493#issuecomment-316688913
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you say this is easy to achieve, that might be a solution.
+Thanks @domenkozar!
