@@ -1,43 +1,37 @@
-From: "Tom Smeets" <Tom.TSmeets@Gmail.com>
+From: =?utf-8?q?Benno_F=C3=BCnfst=C3=BCck?= <benno.fuenfstueck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] android-studio-preview: 3.0.0.5 -> 3.0.0.6
-Date: Thu, 20 Jul 2017 17:21:53 +0000
-Message-ID: <27525.patch.7f146c5fe4e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] pyelftools: 0.23 -> 0.24
+Date: Thu, 20 Jul 2017 17:21:54 +0000
+Message-ID: <27525.patch.356807f6aeb0@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/7f146c5fe4e033862451aa5509acccb1560cde36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/356807f6aeb070e202523802bfe26b3e10a3ef56
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/android-studio/packages.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/top-level/python-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/android-studio/packages.nix b/pkgs/applications/editors/android-studio/packages.nix
-index cf7173934bb4..860f1e53297a 100644
---- a/pkgs/applications/editors/android-studio/packages.nix
-+++ b/pkgs/applications/editors/android-studio/packages.nix
-@@ -27,16 +27,17 @@ in rec {
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b403205190ee..f8ed854cf69e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18392,12 +18392,12 @@ in {
  
-   preview = mkStudio rec {
-     pname = "android-studio-preview";
--    version = "3.0.0.5";
--    build = "171.4163606";
-+    version = "3.0.0.6";
-+    build = "171.4182969";
+   pyelftools = buildPythonPackage rec {
+     pname = "pyelftools";
+-    version = "0.23";
++    version = "0.24";
+     name = "${pname}-${version}";
  
-     src = fetchurl {
-       url = "https://dl.google.com/dl/android/studio/ide-zips/${version}/android-studio-ide-${build}-linux.zip";
--      sha256 = "1gxnpw4jf3iic9d47sjbndpysq8kk8pgnb8l7azkc2rba5cj8skg";
-+      sha256 = "0s26k5qr0qg6az77yw2mvnhavwi4aza4ifvd45ljank8aqr6sp5i";
+     src = pkgs.fetchurl {
+       url = "mirror://pypi/p/${pname}/${name}.tar.gz";
+-      sha256 = "1pi1mdzfffgl5qcz0prsa7hlbriycy7mgagi0fdrp3vf17fslmzw";
++      sha256 = "17259kf6hwwsmizr5myp9jv3k9g5i3dvmnl8m646pfd5hpb9gpg9";
      };
  
-     meta = stable.meta // {
-       homepage = https://developer.android.com/studio/preview/index.html;
-+      maintainers = with stdenv.lib.maintainers; [ tomsmeets ];
-     };
-   } {
-     fontsConf = makeFontsConf {
+     checkPhase = ''
