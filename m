@@ -1,24 +1,36 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "calbrecht" <calbrecht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
-Date: Thu, 20 Jul 2017 07:50:10 +0000
-Message-ID: <27196.rc128446243@nixpkgs.nixlore.dev>
-In-Reply-To: <27196.patch.a39cad9e8ef0@nixpkgs.nixlore.dev>
-References: <27196@nixpkgs.nixlore.dev> <27196.patch.a39cad9e8ef0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] modules sks-keyserver and pgpkeyserver-lite web frontend
+Date: Thu, 20 Jul 2017 07:50:40 +0000
+Message-ID: <27515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#discussion_r128446243
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27515
+X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -53,6 +53,8 @@
->  , coreSetup ? false # Use only core packages to build Setup.hs.
->  , useCpphs ? false
->  , hardeningDisable ? lib.optional (ghc.isHaLVM or false) "all"
-> +, hasDataDir ? true
+###### Motivation for this change
 
-10933 out of 11949 Haskell packages have `hasDataDir = false` since they don't install any data files. Therefore, `false` should be the default -- not `true` -- so that we omit this attribute in 91% of all Haskell Nix expressions.
+Have a running gpg keyserver with webfrontend
 
-0d862e9f09a5fc4bf8414fa405df22f0d7c6984e adds that attribute to the package set for *all* expressions -- regardless of whether it's true or false -- so that we can switch the default in the generic builder easily.
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27515
+base-commit: f90c4be438129b91276b298ab920cf600ddf3c64
