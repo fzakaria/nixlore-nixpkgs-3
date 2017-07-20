@@ -1,26 +1,24 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnss-sdr: init at 0.0.9 (and patch armadillo's buildInputs)
-Date: Thu, 20 Jul 2017 20:19:58 +0000
-Message-ID: <27505.c316818422@nixpkgs.nixlore.dev>
-In-Reply-To: <27505@nixpkgs.nixlore.dev>
-References: <27505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
+Date: Thu, 20 Jul 2017 20:35:18 +0000
+Message-ID: <27522.rc128624091@nixpkgs.nixlore.dev>
+In-Reply-To: <27522.patch.baad4134161e@nixpkgs.nixlore.dev>
+References: <27522@nixpkgs.nixlore.dev> <27522.patch.baad4134161e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27505#issuecomment-316818422
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522#discussion_r128624091
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems armadillo doesn't know about openBLAS's lapack functionality yet. I've filed an issue:
-https://github.com/conradsnicta/armadillo-code/issues/30
-In the meantime we could fix the armadillo build via:
-```
-  cmakeFlags = let
-    libSuff = if stdenv.isDarwin then "dylib" else "so"; 
-  in [ 
-    "-DLAPACK_LIBRARY=${openblasCompat}/lib/libopenblas.${libSuff}"
-    "-DDETECT_HDF5=ON" 
-  ];
-```
-I've created a PR for this: https://github.com/NixOS/nixpkgs/pull/27528
+> diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
+> @@ -34,7 +34,9 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    postFixup = ''
+> -    substituteInPlace $out/bin/{pon,poff,plog} --replace "/usr/sbin" "$out/bin"
+> +    for tgt in pon poff plog; do
+> +      substituteInPlace "$out/bin/$tgt" --replace "/usr/sbin" "$out/bin"
+
+Do you know what the underlying error is here (I'll find it if you don't off-hand)? I didn't intend to change the interface of substituteInPlace so I should fix that rather than this package need be changed.
