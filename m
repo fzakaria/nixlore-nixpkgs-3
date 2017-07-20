@@ -1,29 +1,38 @@
-From: "joelthompson" <joelthompson@users.noreply.github.com>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exhibitor: init at 3.4.9
-Date: Thu, 20 Jul 2017 14:39:07 +0000
-Message-ID: <27508.rc128533881@nixpkgs.nixlore.dev>
-In-Reply-To: <27508.rc128430807@nixpkgs.nixlore.dev>
-References: <27508@nixpkgs.nixlore.dev> <27508.rc128430807@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
+Date: Thu, 20 Jul 2017 14:40:00 +0000
+Message-ID: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27508#discussion_r128533881
-X-GitHub-Login: joelthompson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/exhibitor.nix b/nixos/modules/services/misc/exhibitor.nix
-> @@ -0,0 +1,361 @@
-> [...]
-> +        default = 8080;
-> +        description = ''
-> +          The port for exhibitor to listen on and communicate with other exhibitors.
-> +        '';
-> +      };
-> +      baseDir = mkOption {
-> +        type = types.str;
-> +        default = "/var/exhibitor";
+### Motivation
 
-There is none, as far as I can tell. They just tell you to download it and run it somewhere. See, e.g., [this wiki page](https://github.com/soabase/exhibitor/wiki/Installing):
+`staging` is broken.
 
-> For the standalone version, copy exhibitor-xxx.jar to each server running ZooKeeper server. Use init.d or something similar to enable auto-run of Exhibitor.
+### Testing
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+The bugfixes in this branch work, but I am not done testing to check that these are *all* the blocking bugs in `staging`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27522
+base-commit: f68affed0a26f9935d7b8e11af27ac46a0110435
