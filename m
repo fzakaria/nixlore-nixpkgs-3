@@ -1,36 +1,64 @@
-From: "adisbladis" <adis@blad.is>
+From: "Eric Sagnes" <eric.sagnes@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] c-ares: 1.12.0 -> 1.13.0 for CVE-2017-1000381
-Date: Thu, 20 Jul 2017 17:22:58 +0000
-Message-ID: <27525.patch.b5eae1b03649@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] blackbox: init at 1.20170611
+Date: Thu, 20 Jul 2017 17:22:59 +0000
+Message-ID: <27525.patch.55065ae2e842@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/b5eae1b03649a54fa732bb2ea6606a28209482d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/55065ae2e8421cb62e3fc6e4ce1418e3dd771a12
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/c-ares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../version-management/blackbox/default.nix   | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/version-management/blackbox/default.nix
 
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
-index 482cf9fdfadd..025e11e0755b 100644
---- a/pkgs/development/libraries/c-ares/default.nix
-+++ b/pkgs/development/libraries/c-ares/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "c-ares-1.12.0";
-+  name = "c-ares-1.13.0";
- 
-   src = fetchurl {
-     url = "http://c-ares.haxx.se/download/${name}.tar.gz";
--    sha256 = "1yv5ygkd813glz8hbagykgp1hlb6450chig061hr7pyw7i0gk4l6";
-+    sha256 = "19qxhv9aiw903fr808y77r6l9js0fq9m3gcaqckan9jan7qhixq3";
+diff --git a/pkgs/applications/version-management/blackbox/default.nix b/pkgs/applications/version-management/blackbox/default.nix
+new file mode 100644
+index 000000000000..569606d2fdb6
+--- /dev/null
++++ b/pkgs/applications/version-management/blackbox/default.nix
+@@ -0,0 +1,25 @@
++{ stdenv, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  version = "1.20170611";
++  pname   = "blackbox";
++  name    = "${pname}-${version}";
++
++  src = fetchFromGitHub {
++    owner  = "stackexchange";
++    repo   = pname;
++    rev    = "v${version}";
++    sha256 = "1jnzhlj54c0szw9l9wib07i2375pbm402bx9wagspcmwc0qw43p6";
++  };
++
++  installPhase = ''
++    mkdir -p $out/bin && cp -r bin/* $out/bin
++  '';
++
++  meta = with stdenv.lib; {
++    description = "Safely store secrets in a VCS repo";
++    maintainers = with maintainers; [ ericsagnes ];
++    license     = licenses.mit;
++    platforms   = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 873bb966370c..8642d35d1bb7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13469,6 +13469,8 @@ with pkgs;
+     inherit (gnome2) zenity;
    };
  
-   meta = with stdenv.lib; {
++  blackbox = callPackage ../applications/version-management/blackbox { };
++
+   bleachbit = callPackage ../applications/misc/bleachbit { };
+ 
+   blender = callPackage  ../applications/misc/blender {
