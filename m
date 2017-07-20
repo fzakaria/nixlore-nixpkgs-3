@@ -1,29 +1,36 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: staging: fetchurl failures
-Date: Thu, 20 Jul 2017 12:55:06 +0000
-Message-ID: <27406.c316694059@nixpkgs.nixlore.dev>
-In-Reply-To: <27406@nixpkgs.nixlore.dev>
-References: <27406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.pytest: 3.0.7 -> 3.1.3
+Date: Thu, 20 Jul 2017 13:03:47 +0000
+Message-ID: <27518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27406#issuecomment-316694059
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27518
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have bisected the problem down to
-```
-commit 5d4efb2c816d2143f29cad8153faad1686557b2a
-Author: John Ericson <John.Ericson@Obsidian.Systems>
-Date:   Tue Jul 11 20:23:06 2017 -0400
+###### Motivation for this change
 
-    stdenv-setup: Misc improvements as directed by ShellCheck
-    
-    I took some liberties with the flags-echoing code to make it more
-    concise and correct. Also, a few warnings in findInputs and friends I
-    skipped because I am going to rewrite those anyways.
-    
-    Thanks @grahamc for telling me about this great linter!
-```
-Bisecting this is particularly difficult; you must disable substitutes (`build-use-substitutes = false`) and collect garbage between each run because the results are fixed-output.
+This causes so much rebuild I created this PR for staging.
+
+###### Things done
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27518
+base-commit: f68affed0a26f9935d7b8e11af27ac46a0110435
