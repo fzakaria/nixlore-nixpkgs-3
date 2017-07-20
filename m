@@ -1,34 +1,45 @@
-From: "Cray Elliott" <MP2E@archlinux.us>
+From: "Chris Martin" <ch.martin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] wine: 2.0.1 -> 2.0.2
-Date: Thu, 20 Jul 2017 17:22:28 +0000
-Message-ID: <27525.patch.aa760816cfb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] alock: 20160713 -> 20170720
+Date: Thu, 20 Jul 2017 17:22:29 +0000
+Message-ID: <27525.patch.be0ff621863f@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/aa760816cfb5efca5dfe13f9224377602e4ea916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/be0ff621863f3c27765fa881829090f851586571
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/emulators/wine/sources.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/misc/screensavers/alock/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/misc/emulators/wine/sources.nix b/pkgs/misc/emulators/wine/sources.nix
-index da0f39ac37ea..e92c77462ca9 100644
---- a/pkgs/misc/emulators/wine/sources.nix
-+++ b/pkgs/misc/emulators/wine/sources.nix
-@@ -6,9 +6,9 @@ let fetchurl = args@{url, sha256, ...}:
- in rec {
+diff --git a/pkgs/misc/screensavers/alock/default.nix b/pkgs/misc/screensavers/alock/default.nix
+index 164471d144bf..f05073469b73 100644
+--- a/pkgs/misc/screensavers/alock/default.nix
++++ b/pkgs/misc/screensavers/alock/default.nix
+@@ -2,17 +2,17 @@
+ , libX11, pam, libgcrypt, libXrender, imlib2 }:
  
-   stable = fetchurl rec {
--    version = "2.0.1";
-+    version = "2.0.2";
-     url = "https://dl.winehq.org/wine/source/2.0/wine-${version}.tar.xz";
--    sha256 = "10qm0xxqzvl4y3mhvaxcaacrcs8d5kdz5wf0gbxpmp36wnm4xyvc";
-+    sha256 = "16iwf48cfi39aqyy8131jz4x7lr551c9yc0mnks7g24j77sq867p";
+ stdenv.mkDerivation rec {
+-  date = "20160713";
++  date = "20170720";
+   name = "alock-${date}";
  
-     ## see http://wiki.winehq.org/Gecko
-     gecko32 = fetchurl rec {
+-  # Please consider https://github.com/Arkq/alock/issues/5
+-  # before upgrading past this revision.
+   src = fetchgit {
+     url = https://github.com/Arkq/alock;
+-    rev = "329ac152426639fe3c9e53debfc3f973c2988f50";
+-    sha256 = "078nf2afyqv7hpk5kw50i57anm7qqd8jnczygnwimh2q40bljm7x";
++    rev = "2035e1d4a2293432f5503e82d10f899232eb0f38";
++    sha256 = "1by954fjn0ryqda89zlmq3gclakg3gz7zy1wjrbgw4lzsk538va6";
+   };
+ 
++  PAM_DEFAULT_SERVICE = "login";
++
+   configureFlags = [
+     "--enable-pam"
+     "--enable-hash"
