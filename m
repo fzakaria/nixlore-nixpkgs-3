@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "roblabla" <roblabla@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aliza: init at 1.29.2
-Date: Wed, 19 Jul 2017 06:03:02 +0000
-Message-ID: <26352.merged.1500444182@nixpkgs.nixlore.dev>
-In-Reply-To: <26352@nixpkgs.nixlore.dev>
-References: <26352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cyrus-sasl: Add saslauthd service and LDAP support
+Date: Thu, 20 Jul 2017 11:56:58 +0000
+Message-ID: <26419.c316681315@nixpkgs.nixlore.dev>
+In-Reply-To: <26419@nixpkgs.nixlore.dev>
+References: <26419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26352
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/26419#issuecomment-316681315
+X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 699f8e2f656247311be27201ad297dc6ce6c9379.
+Bump ? It's been more than a month and I haven't received any input on this PR. Anything I need to do to get this merged ?
