@@ -1,64 +1,45 @@
-From: "Eric Sagnes" <eric.sagnes@gmail.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] blackbox: init at 1.20170611
-Date: Thu, 20 Jul 2017 17:22:59 +0000
-Message-ID: <27525.patch.55065ae2e842@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] sauce-connect: 4.4.7 -> 4.4.8
+Date: Thu, 20 Jul 2017 17:23:00 +0000
+Message-ID: <27525.patch.fc9cdf0538c0@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/55065ae2e8421cb62e3fc6e4ce1418e3dd771a12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/fc9cdf0538c0d42532c1e56fd0d440bfca803232
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/blackbox/default.nix   | 25 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/applications/version-management/blackbox/default.nix
+ pkgs/development/tools/sauce-connect/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/blackbox/default.nix b/pkgs/applications/version-management/blackbox/default.nix
-new file mode 100644
-index 000000000000..569606d2fdb6
---- /dev/null
-+++ b/pkgs/applications/version-management/blackbox/default.nix
-@@ -0,0 +1,25 @@
-+{ stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  version = "1.20170611";
-+  pname   = "blackbox";
-+  name    = "${pname}-${version}";
-+
-+  src = fetchFromGitHub {
-+    owner  = "stackexchange";
-+    repo   = pname;
-+    rev    = "v${version}";
-+    sha256 = "1jnzhlj54c0szw9l9wib07i2375pbm402bx9wagspcmwc0qw43p6";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/bin && cp -r bin/* $out/bin
-+  '';
-+
-+  meta = with stdenv.lib; {
-+    description = "Safely store secrets in a VCS repo";
-+    maintainers = with maintainers; [ ericsagnes ];
-+    license     = licenses.mit;
-+    platforms   = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 873bb966370c..8642d35d1bb7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13469,6 +13469,8 @@ with pkgs;
-     inherit (gnome2) zenity;
-   };
+diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
+index d32ea74cf7b4..3caec9a75c15 100644
+--- a/pkgs/development/tools/sauce-connect/default.nix
++++ b/pkgs/development/tools/sauce-connect/default.nix
+@@ -4,18 +4,18 @@ with lib;
  
-+  blackbox = callPackage ../applications/version-management/blackbox { };
-+
-   bleachbit = callPackage ../applications/misc/bleachbit { };
+ stdenv.mkDerivation rec {
+   name = "sauce-connect-${version}";
+-  version = "4.4.7";
++  version = "4.4.8";
  
-   blender = callPackage  ../applications/misc/blender {
+   src = fetchurl (
+     if stdenv.system == "x86_64-linux" then {
+       url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
+-      sha256 = "0n7x9mvv6sww0h77k3d8rms78vah0j48ndsv4vnxq9znwjiglmva";
++      sha256 = "1y6jmz0kdaz1fq9sirwxznzw52if6ypd0dp9mk7dkpipy0bx7pz6";
+     } else if stdenv.system == "i686-linux" then {
+       url = "https://saucelabs.com/downloads/sc-${version}-linux32.tar.gz";
+-      sha256 = "1vwp8iqc5sk5kf7r86dld4767w4sm36hympnh1n2qza57ni7vy0g";
++      sha256 = "13nd2g1z4nvc3fa30xr3jnkqcy3fv4751s7ws4l93p7x6nc4aw1n";
+     } else {
+       url = "https://saucelabs.com/downloads/sc-${version}-osx.zip";
+-      sha256 = "1dwjysj3kjydz096bm5x0s1g3jm4a7y0qkgbsc6bwl44vxz81f66";
++      sha256 = "0f8kcx7qd6bqbd74y6n83lb52zban9k631qkv1vyddvs9pjsxmpg";
+     }
+   );
+ 
