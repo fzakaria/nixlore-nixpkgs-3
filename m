@@ -1,65 +1,36 @@
-From: "Yegor Timoshenko" <yegortimoshenko@gmail.com>
+From: "Mathias Schreck" <schreck.mathias@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] flac123: init at 0.0.12 (#27520)
-Date: Thu, 20 Jul 2017 17:22:20 +0000
-Message-ID: <27525.patch.0ba50796608e@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] nodejs: 8.1.4 -> 8.2.0
+Date: Thu, 20 Jul 2017 17:22:21 +0000
+Message-ID: <27525.patch.f5951493570d@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/0ba50796608e0b9c698d485afb61e2b13c897e9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/f5951493570d92b42a4a0427729b2b8e7a61906a
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* flac123: init at 0.0.12
-
-* flac123: add to all-packages.nix
-
-* flac123: use autoreconfHook
 ---
- pkgs/applications/audio/flac123/default.nix | 21 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/applications/audio/flac123/default.nix
+ pkgs/development/web/nodejs/v8.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/flac123/default.nix b/pkgs/applications/audio/flac123/default.nix
-new file mode 100644
-index 000000000000..f0863bfc50b0
---- /dev/null
-+++ b/pkgs/applications/audio/flac123/default.nix
-@@ -0,0 +1,21 @@
-+{ stdenv, fetchurl, autoreconfHook, flac, libao, libogg, popt }:
-+
-+stdenv.mkDerivation rec {
-+  name = "flac123-${version}";
-+  version = "0.0.12";
-+
-+  src = fetchurl {
-+    url = "mirror://sourceforge/flac-tools/${name}-release.tar.gz";
-+    sha256 = "0zg4ahkg7v81za518x32wldf42g0rrvlrcqhrg9sv3li9bayyxhr";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  buildInputs = [ flac libao libogg popt ];
-+
-+  meta = with stdenv.lib; {
-+    homepage = http://flac-tools.sourceforge.net/;
-+    description = "A command-line program for playing FLAC audio files";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ad16eab89f85..0c9adc8adc33 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1934,6 +1934,8 @@ with pkgs;
+diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
+index 49da505e4392..84f4e496070e 100644
+--- a/pkgs/development/web/nodejs/v8.nix
++++ b/pkgs/development/web/nodejs/v8.nix
+@@ -10,11 +10,11 @@ let
+   baseName = if enableNpm then "nodejs" else "nodejs-slim";
+ in
+   stdenv.mkDerivation (nodejs // rec {
+-    version = "8.1.4";
++    version = "8.2.0";
+     name = "${baseName}-${version}";
+     src = fetchurl {
+       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
+-      sha256 = "00f38bif8f6ws6pcfpfy5cdvanry39l4wb2gzm39qx3rbx28cg58";
++      sha256 = "10a72gl24kzdhf598wnlpvld1lz175h6l9fsr06bc3k3fr8rgs2c";
+     };
  
-   fdk_aac = callPackage ../development/libraries/fdk-aac { };
- 
-+  flac123 = callPackage ../applications/audio/flac123 { };
-+
-   flamegraph = callPackage ../development/tools/flamegraph { };
- 
-   # Awkward historical capitalization for flamegraph. Remove eventually
+     patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
