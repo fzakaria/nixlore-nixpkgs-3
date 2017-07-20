@@ -1,36 +1,32 @@
-From: "ankhers" <ankhers@users.noreply.github.com>
+From: "Justin Wood" <justin.k.wood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] elixir: 1.5.0-rc.1 -> 1.5.0-rc.2
-Date: Thu, 20 Jul 2017 12:15:52 +0000
-Message-ID: <27517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elixir: 1.5.0-rc.1 -> 1.5.0-rc.2
+Date: Thu, 20 Jul 2017 12:15:53 +0000
+Message-ID: <27517.patch.b61f0fe40b7b@nixpkgs.nixlore.dev>
+In-Reply-To: <27517@nixpkgs.nixlore.dev>
+References: <27517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27517/commits/b61f0fe40b7b79222e06a71911793f9f6b3bacae
 X-GitHub-Login: ankhers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New elixir 1.5 rc release
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/elixir/1.5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27517
-base-commit: e8c72a46f5787b499facd24ae5d3aff84b5f2b72
+diff --git a/pkgs/development/interpreters/elixir/1.5.nix b/pkgs/development/interpreters/elixir/1.5.nix
+index add21c15a2d6..0c3c0304a9b4 100644
+--- a/pkgs/development/interpreters/elixir/1.5.nix
++++ b/pkgs/development/interpreters/elixir/1.5.nix
+@@ -1,7 +1,7 @@
+ { mkDerivation }:
+ 
+ mkDerivation rec {
+-  version = "1.5.0-rc.1";
+-  sha256 = "1aqbhyzwjqg57f99kwqzxkk4gjaqgwb7nmgpgdp7psa0ly742i9q";
++  version = "1.5.0-rc.2";
++  sha256 = "0wfxsfz1qbb6iapg8j1qskva6j4mccxqvv79xbz08fzzb6n1wvxa";
+   minimumOTPVersion = "18";
+ }
