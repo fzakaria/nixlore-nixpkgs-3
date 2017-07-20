@@ -1,68 +1,40 @@
-From: "Bill Sun" <billksun@gmail.com>
+From: "hectorj" <hector.jusforgues@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/79] Add cmakeFlags for auto-type and yubikey (#27321)
-Date: Thu, 20 Jul 2017 14:40:48 +0000
-Message-ID: <27522.patch.b4387e7c2f78@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/79] nomad: 0.5.5 -> 0.5.6
+Date: Thu, 20 Jul 2017 14:40:49 +0000
+Message-ID: <27522.patch.d07bf424a91c@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/b4387e7c2f78f7977ddae8ea3e4f5c7d408cf0bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/d07bf424a91c97773706656af591ba32039c2203
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Add cmakeFlags for auto-type and yubikey
-
-* Add libyubikey dependency
-
-* Add auto-type dependencies
-
-* Add new dependencies to buildInputs
-
-* Fix duplication and capitalization in dependencies
-
-* Add yubikey-personalization to dependency and build
-
-* Add release build flag
-
-* Revert "Add release build flag"
-
-This reverts commit afabd63db0ad68348909c67b488787501b7991bb.
 ---
- pkgs/applications/misc/keepassx/community.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/cluster/nomad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-index b88291194eb6..6ae86486b47b 100644
---- a/pkgs/applications/misc/keepassx/community.nix
-+++ b/pkgs/applications/misc/keepassx/community.nix
-@@ -1,5 +1,5 @@
- { stdenv, fetchFromGitHub, fetchpatch,
--  cmake, libgcrypt, zlib, libmicrohttpd, libXtst, qtbase, qttools, libgpgerror, glibcLocales
-+  cmake, libgcrypt, zlib, libmicrohttpd, libXtst, qtbase, qttools, libgpgerror, glibcLocales, libyubikey, yubikey-personalization, libXi, qtx11extras
- , withKeePassHTTP ? true
- }:
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index 1d39534bc16c..ce33fca44759 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -2,7 +2,7 @@
  
-@@ -16,7 +16,11 @@ stdenv.mkDerivation rec {
-     sha256 = "0gg75mjy2p7lyh8nnivmyn7bjp1zyx26zm8s1fak7d2di2r0mnjc";
+ buildGoPackage rec {
+   name = "nomad-${version}";
+-  version = "0.5.5";
++  version = "0.5.6";
+   rev = "v${version}";
+ 
+   goPackagePath = "github.com/hashicorp/nomad";
+@@ -12,7 +12,7 @@ buildGoPackage rec {
+     owner = "hashicorp";
+     repo = "nomad";
+     inherit rev;
+-    sha256 = "17xq88ymm77b6y27l4v49i9hm6yjyrk61rdb2v7nvn8fa4bn6b65";
++    sha256 = "1ivxsrg8s5fcyhngf8wlrqw6j7s2iggbf9xkr8jnd80cxbcpnksl";
    };
  
--  cmakeFlags = [ "-DWITH_GUI_TESTS=ON" ] ++ (optional withKeePassHTTP "-DWITH_XC_HTTP=ON");
-+  cmakeFlags = [ 
-+    "-DWITH_GUI_TESTS=ON" 
-+    "-DWITH_XC_AUTOTYPE=ON"
-+    "-DWITH_XC_YUBIKEY=ON"
-+  ] ++ (optional withKeePassHTTP "-DWITH_XC_HTTP=ON");
- 
-   doCheck = true;
-   checkPhase = ''
-@@ -24,7 +28,7 @@ stdenv.mkDerivation rec {
-     make test ARGS+="-E testgui --output-on-failure"
-   '';
- 
--  buildInputs = [ cmake libgcrypt zlib qtbase qttools libXtst libmicrohttpd libgpgerror glibcLocales ];
-+  buildInputs = [ cmake libgcrypt zlib qtbase qttools libXtst libmicrohttpd libgpgerror glibcLocales libyubikey yubikey-personalization libXi qtx11extras ];
- 
-   meta = {
-     description = "Fork of the keepassX password-manager with additional http-interface to allow browser-integration an use with plugins such as PasslFox (https://github.com/pfn/passifox). See also keepassX2.";
+   meta = with stdenv.lib; {
