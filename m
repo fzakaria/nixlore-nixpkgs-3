@@ -1,82 +1,32 @@
-From: "wisut hantanong" <wizzup@gmail.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python.pkgs.python-uinput : move to separate expression
-Date: Thu, 20 Jul 2017 17:21:45 +0000
-Message-ID: <27525.patch.bdbe2416988f@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python.pkgs.ropper: document test failure on some setups
+Date: Thu, 20 Jul 2017 17:21:46 +0000
+Message-ID: <27525.patch.6f42dcc175d8@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/bdbe2416988f30e89789a2d65911caf901d4dfc4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/6f42dcc175d86f72ec841c1a4b8eb30bce17fdc2
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+cc @bennofs
 ---
- .../python-modules/python-uinput/default.nix  | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 21 +---------------
- 2 files changed, 25 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/python-uinput/default.nix
+ pkgs/development/python-modules/ropper/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/python-uinput/default.nix b/pkgs/development/python-modules/python-uinput/default.nix
-new file mode 100644
-index 000000000000..93b67fe4782e
---- /dev/null
-+++ b/pkgs/development/python-modules/python-uinput/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, udev }:
-+
-+buildPythonPackage rec {
-+  pname = "python-uinput";
-+  version = "0.11.2";
-+  name = "${pname}-${version}";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "033zqiypjz0nigav6vz0s57pbzikvds55mxphrdpkdbpdikjnfcr";
-+  };
-+
-+  buildInputs = [ udev ];
-+
-+  NIX_CFLAGS_LINK = [ "-ludev" ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Pythonic API to Linux uinput kernel module";
-+    homepage = "http://tjjr.fi/sw/python-uinput/";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ abbradar ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3737e6eede79..b872928597ab 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -323,26 +323,7 @@ in {
- 
-   python-gnupg = callPackage ../development/python-modules/python-gnupg {};
- 
--  python-uinput = buildPythonPackage rec {
--    name = "python-uinput-${version}";
--    version = "0.11.2";
--
--    src = pkgs.fetchurl {
--      url = "mirror://pypi/p/python-uinput/${name}.tar.gz";
--      sha256 = "033zqiypjz0nigav6vz0s57pbzikvds55mxphrdpkdbpdikjnfcr";
--    };
--
--    buildInputs = [ pkgs.udev ];
--
--    NIX_CFLAGS_LINK = [ "-ludev" ];
--
--    meta = with stdenv.lib; {
--      description = "Pythonic API to Linux uinput kernel module";
--      homepage = "http://tjjr.fi/sw/python-uinput/";
--      license = licenses.gpl3Plus;
--      maintainers = with maintainers; [ abbradar ];
--    };
--  };
-+  python-uinput = callPackage ../development/python-modules/python-uinput {};
- 
-   python-sybase = buildPythonPackage rec {
-     name = "python-sybase-${version}";
+diff --git a/pkgs/development/python-modules/ropper/default.nix b/pkgs/development/python-modules/ropper/default.nix
+index 37369b8f0bde..c8958f9dd1f0 100644
+--- a/pkgs/development/python-modules/ropper/default.nix
++++ b/pkgs/development/python-modules/ropper/default.nix
+@@ -14,6 +14,8 @@ buildPythonApplication rec {
+     inherit pname version;
+     sha256 = "1676e07947a19df9d17002307a7555c2647a4224d6f2869949e8fc4bd18f2e87";
+   };
++  # XXX tests rely on user-writeable /dev/shm to obtain process locks and return PermissionError otherwise
++  # workaround: sudo chmod 777 /dev/shm
+   checkPhase = ''
+     py.test testcases
+   '';
