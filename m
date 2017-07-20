@@ -1,38 +1,51 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: "k0ral" <koral@mailoo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] nano: 2.8.5 -> 2.8.6
-Date: Thu, 20 Jul 2017 17:22:51 +0000
-Message-ID: <27525.patch.b76fd89489c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] network-manager-l2tp: fix configure step (#27541)
+Date: Thu, 20 Jul 2017 17:22:52 +0000
+Message-ID: <27525.patch.f2d333e1b615@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/b76fd89489c9fc27c57e8b098fea1f57de184e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/f2d333e1b615a426aabc3dd31e67d7c4ff9a0a68
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See http://lists.gnu.org/archive/html/info-gnu/2017-07/msg00007.html
-for release announcement
----
- pkgs/applications/editors/nano/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+* network-manager-l2tp: don't run ./configure twice
 
-diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
-index f3527d85fd7f..d924532eb340 100644
---- a/pkgs/applications/editors/nano/default.nix
-+++ b/pkgs/applications/editors/nano/default.nix
-@@ -20,11 +20,11 @@ let
+* network-manager-l2tp: remove automake/autoconf
+---
+ pkgs/tools/networking/network-manager/l2tp.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/networking/network-manager/l2tp.nix b/pkgs/tools/networking/network-manager/l2tp.nix
+index 6a4f31e5e19f..5d6be9398874 100644
+--- a/pkgs/tools/networking/network-manager/l2tp.nix
++++ b/pkgs/tools/networking/network-manager/l2tp.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchFromGitHub, automake, autoconf, libtool, intltool, pkgconfig
++{ stdenv, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
+ , networkmanager, ppp, xl2tpd, strongswan, libsecret
+ , withGnome ? true, gnome3, networkmanagerapplet }:
  
- in stdenv.mkDerivation rec {
-   name = "nano-${version}";
--  version = "2.8.5";
-+  version = "2.8.6";
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [ networkmanager ppp libsecret ]
+     ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome_keyring networkmanagerapplet ];
  
-   src = fetchurl {
-     url = "mirror://gnu/nano/${name}.tar.xz";
--    sha256 = "1hl9gni3qmblr062a7w6vz16gvxbswgc5c19c923ja0bk48vyhyb";
-+    sha256 = "0xjpm2ka56x5ycrgjh06v110na13xlbm42bs8qibk7g578m9cils";
-   };
+-  nativeBuildInputs = [ automake autoconf libtool intltool pkgconfig ];
++  nativeBuildInputs = [ autoreconfHook libtool intltool pkgconfig ];
  
-   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
+   postPatch = ''
+     sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
+@@ -27,7 +27,9 @@ stdenv.mkDerivation rec {
+       --replace /sbin/xl2tpd ${xl2tpd}/bin/xl2tpd
+   '';
+ 
+-  preConfigure = "./autogen.sh";
++  preConfigure = ''
++    intltoolize -f
++  '';
+ 
+   configureFlags =
+     if withGnome then "--with-gnome" else "--without-gnome";
