@@ -1,76 +1,37 @@
 From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] {lib}mediainfo{gui}: 0.7.95 -> 0.7.97
-Date: Thu, 20 Jul 2017 18:48:35 +0000
-Message-ID: <27526.patch.79fdf7d017a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libzen: 0.4.34 -> 0.4.35
+Date: Thu, 20 Jul 2017 18:48:36 +0000
+Message-ID: <27526.patch.1206f9120a3b@nixpkgs.nixlore.dev>
 In-Reply-To: <27526@nixpkgs.nixlore.dev>
 References: <27526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27526/commits/79fdf7d017a553d85a9835b38235f0ab8ea67d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27526/commits/1206f9120a3b1d763d368daac0b39c503bcd06e6
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog available at:
-https://mediaarea.net/MediaInfo/ChangeLog
+No changelog available.
 ---
- pkgs/applications/misc/mediainfo-gui/default.nix    | 4 ++--
- pkgs/applications/misc/mediainfo/default.nix        | 4 ++--
- pkgs/development/libraries/libmediainfo/default.nix | 4 ++--
- 3 files changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/libzen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
-index 5d7a89060fab..787f97ac1b11 100644
---- a/pkgs/applications/misc/mediainfo-gui/default.nix
-+++ b/pkgs/applications/misc/mediainfo-gui/default.nix
-@@ -2,11 +2,11 @@
- , desktop_file_utils, libSM, imagemagick }:
- 
- stdenv.mkDerivation rec {
--  version = "0.7.95";
-+  version = "0.7.97";
-   name = "mediainfo-gui-${version}";
-   src = fetchurl {
-     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    sha256 = "0bil5hsjas585s83j0srxwlplzpw2wny2wklp8az8iayvxmmi20m";
-+    sha256 = "10hp23a9hdlqvrhskssd9g15f4n55yq48cmbpjwdqwzfrblj598n";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
-index a2c521817572..38888b0ebdc6 100644
---- a/pkgs/applications/misc/mediainfo/default.nix
-+++ b/pkgs/applications/misc/mediainfo/default.nix
+diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
+index 5bb3f79f790e..ab473bbe85c1 100644
+--- a/pkgs/development/libraries/libzen/default.nix
++++ b/pkgs/development/libraries/libzen/default.nix
 @@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, libmediainfo, zlib }:
+ { stdenv, fetchurl, autoreconfHook }:
  
  stdenv.mkDerivation rec {
--  version = "0.7.95";
-+  version = "0.7.97";
-   name = "mediainfo-${version}";
+-  version = "0.4.34";
++  version = "0.4.35";
+   name = "libzen-${version}";
    src = fetchurl {
-     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
--    sha256 = "0bil5hsjas585s83j0srxwlplzpw2wny2wklp8az8iayvxmmi20m";
-+    sha256 = "10hp23a9hdlqvrhskssd9g15f4n55yq48cmbpjwdqwzfrblj598n";
+     url = "https://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
+-    sha256 = "02krmhl6dplidz6h251ajpzzdhzzm0hp0lwwv9rgn55xjgh4yxw3";
++    sha256 = "12a1icgcffgv503ii2k1453kxg5hfly09mf4zjcc80aq8a6rf8by";
    };
  
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
-diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
-index 09b829695c4c..cc6f5205d92a 100644
---- a/pkgs/development/libraries/libmediainfo/default.nix
-+++ b/pkgs/development/libraries/libmediainfo/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, zlib }:
- 
- stdenv.mkDerivation rec {
--  version = "0.7.95";
-+  version = "0.7.97";
-   name = "libmediainfo-${version}";
-   src = fetchurl {
-     url = "http://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
--    sha256 = "0snrcashc5c5gcwvfh7sl7z4h523d8vxbfin3gb6g81zv43d2b23";
-+    sha256 = "0rpxxbszi7i4hspdzdif9inhlwxdkf0iggaim6682clqb6pv7sld";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+   nativeBuildInputs = [ autoreconfHook ];
