@@ -1,35 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "John Wiegley" <johnw@newartisans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/79] corebird: fix video playback
-Date: Thu, 20 Jul 2017 14:40:16 +0000
-Message-ID: <27522.patch.e564f16b7fc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/79] coqPackages.compcert: Recent compcert supports 64-bit architectures
+Date: Thu, 20 Jul 2017 14:40:17 +0000
+Message-ID: <27522.patch.f130ecdd3048@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/e564f16b7fc31462f9819099e99191baf703b38a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/f130ecdd304847fc7c0b182b97f1dfdc0b76a7d6
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Corebird requires gst-plugins-bad compiled with GTK support to play
-videos.
-
-This commit enables the GTK support.
 ---
- pkgs/applications/networking/corebird/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/compcert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/corebird/default.nix b/pkgs/applications/networking/corebird/default.nix
-index 7b67ad235e3a..288c800dd163 100644
---- a/pkgs/applications/networking/corebird/default.nix
-+++ b/pkgs/applications/networking/corebird/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/compilers/compcert/default.nix b/pkgs/development/compilers/compcert/default.nix
+index 8086a9f97495..f519776b6891 100644
+--- a/pkgs/development/compilers/compcert/default.nix
++++ b/pkgs/development/compilers/compcert/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   configurePhase = ''
+     substituteInPlace ./configure --replace '{toolprefix}gcc' '{toolprefix}cc'
+     ./configure -clightgen -prefix $out -toolprefix ${tools}/bin/ '' +
+-    (if stdenv.isDarwin then "ia32-macosx" else "ia32-linux");
++    (if stdenv.isDarwin then "x86_64-macosx" else "x86_64-linux");
  
-   buildInputs = [
-     gtk3 json_glib sqlite libsoup gettext vala_0_32 gnome3.rest gnome3.dconf gnome3.gspell glib_networking
--  ] ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-libav ]);
-+  ] ++ (with gst_all_1; [ gstreamer gst-plugins-base gst-plugins-good (gst-plugins-bad.override { gtkSupport = true; }) gst-libav ]);
+   installTargets = "documentation install";
  
-   meta = {
-     description = "Native Gtk+ Twitter client for the Linux desktop";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+     mkdir -p $lib/share/doc/compcert
+     mv doc/html $lib/share/doc/compcert/
+     mkdir -p $lib/lib/coq/${coq.coq-version}/user-contrib/compcert/
+-    mv backend cfrontend common cparser driver flocq x86 x86_32 lib \
++    mv backend cfrontend common cparser driver flocq x86 x86_64 lib \
+       $lib/lib/coq/${coq.coq-version}/user-contrib/compcert/
+   '';
+ 
