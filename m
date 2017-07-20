@@ -1,74 +1,76 @@
 From: "wisut hantanong" <wizzup@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python.pkgs.ansicolors : move to separate expression
-Date: Thu, 20 Jul 2017 17:21:42 +0000
-Message-ID: <27525.patch.c023aff0939b@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python.pkgs.aniso8601 : move to separate expression
+Date: Thu, 20 Jul 2017 17:21:43 +0000
+Message-ID: <27525.patch.6d3bac38f7f6@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/c023aff0939b59ce7d21fe629a9b04da5af3da42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/6d3bac38f7f678b59615753a0b2a6cc34af2190f
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ansicolors/default.nix     | 19 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 18 +-----------------
- 2 files changed, 20 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/ansicolors/default.nix
+ .../python-modules/aniso8601/default.nix      | 21 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            | 18 +---------------
+ 2 files changed, 22 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/aniso8601/default.nix
 
-diff --git a/pkgs/development/python-modules/ansicolors/default.nix b/pkgs/development/python-modules/ansicolors/default.nix
+diff --git a/pkgs/development/python-modules/aniso8601/default.nix b/pkgs/development/python-modules/aniso8601/default.nix
 new file mode 100644
-index 000000000000..bc0701806544
+index 000000000000..bc49e991b4fa
 --- /dev/null
-+++ b/pkgs/development/python-modules/ansicolors/default.nix
-@@ -0,0 +1,19 @@
-+{ stdenv, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/aniso8601/default.nix
+@@ -0,0 +1,21 @@
++{ stdenv, buildPythonPackage, fetchPypi
++, dateutil }:
 +
 +buildPythonPackage rec {
-+  pname = "ansicolors";
-+  version = "1.0.2";
++  pname = "aniso8601";
++  version = "1.2.0";
 +  name = "${pname}-${version}";
++
++  meta = with stdenv.lib; {
++    description = "Parses ISO 8601 strings.";
++    homepage    = "https://bitbucket.org/nielsenb/aniso8601";
++    license     = licenses.bsd3;
++  };
++
++  propagatedBuildInputs = [ dateutil ];
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "02lmh2fbqcwr98cq13l9ql0fvyad1dcb3ap3c5xq9qwjp45m6r3n";
-+  };
-+
-+  meta = with stdenv.lib; {
-+    homepage = "https://github.com/verigak/colors/";
-+    description = "ANSI colors for Python";
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ copumpkin ];
++    sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb03ce8d3382..d21a9642edf2 100644
+index d21a9642edf2..ab48c47d3b31 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -309,23 +309,7 @@ in {
+@@ -311,23 +311,7 @@ in {
  
-   alembic = callPackage ../development/python-modules/alembic {};
+   ansicolors = callPackage ../development/python-modules/ansicolors {};
  
--  ansicolors = buildPythonPackage rec {
--    name    = "ansicolors-${version}";
--    version = "1.0.2";
--
--    src = self.fetchPypi {
--      pname = "ansicolors";
--      inherit version;
--      sha256 = "02lmh2fbqcwr98cq13l9ql0fvyad1dcb3ap3c5xq9qwjp45m6r3n";
--    };
+-  aniso8601 = buildPythonPackage rec {
+-    name = "aniso8601-${version}";
+-    version = "1.2.0";
 -
 -    meta = {
--      homepage = "https://github.com/verigak/colors/";
--      description = "ANSI colors for Python";
--      license = licenses.isc;
--      maintainers = with maintainers; [ copumpkin ];
+-      description = "Parses ISO 8601 strings.";
+-      homepage    = "https://bitbucket.org/nielsenb/aniso8601";
+-      license     = licenses.bsd3;
+-    };
+-
+-    propagatedBuildInputs = with self; [ dateutil ];
+-
+-    src = pkgs.fetchurl {
+-      url = "mirror://pypi/a/aniso8601/${name}.tar.gz";
+-      sha256 = "502400f82574afa804cc915d83f15c67533d364dcd594f8a6b9d2053f3404dd4";
 -    };
 -  };
-+  ansicolors = callPackage ../development/python-modules/ansicolors {};
++  aniso8601 = callPackage ../development/python-modules/aniso8601 {};
  
-   aniso8601 = buildPythonPackage rec {
-     name = "aniso8601-${version}";
+   asgiref = callPackage ../development/python-modules/asgiref { };
+ 
