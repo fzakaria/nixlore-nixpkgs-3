@@ -1,32 +1,41 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `fetchurl`: fetching package fails without message
-Date: Thu, 20 Jul 2017 13:50:07 +0000
-Message-ID: <27519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] flac123: init at 0.0.12
+Date: Thu, 20 Jul 2017 13:50:43 +0000
+Message-ID: <27520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27519
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27520
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
 
-Staging contains a bump of `python.pkgs.pyparsing` to 2.2.0, 9bb9d93ee77f9b9f6ab37ac0d24a60a6bc5719e5.
- 
-Unfortunately Nix has trouble downloading the source file
-```
-nix-build https://github.com/NixOS/nixpkgs/archive/9bb9d93ee77f9b9f6ab37ac0d24a60a6bc5719e5.tar.gz -A python.pkgs.pyparsing.src --check
-```
-I traced the issue to https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchurl/builder.sh#L33. 
+`flac123` is a command-line FLAC player. I want to use it to play music. It is available as an installable package in many mainstream Unix-like operating systems:
 
-Calling `curl` with the specified arguments myself downloads the file just fine. `wget` works as well. And `nix-prefetch-url` works fine as well. Replacing the constructed url with 
-```
-https://files.pythonhosted.org/packages/3c/ec/a94f8cf7274ea60b5413df054f82a8980523efd712ec55a59e7c3357cf7c/pyparsing-2.2.0.tar.gz
-```` 
-doesn't make a difference.
+Arch: https://www.archlinux.org/packages/community/x86_64/flac123/
+Gentoo: https://packages.gentoo.org/packages/media-sound/flac123
+FreeBSD: https://svnweb.freebsd.org/ports/head/audio/flac123/
+OpenBSD: http://ports.su/audio/flac123
 
-Any clues what is going on here?
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27519
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27520
+base-commit: 31437ccf7a1ee6cf1b7ead988f3bd38647b1ff02
