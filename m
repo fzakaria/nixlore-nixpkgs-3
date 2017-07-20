@@ -1,37 +1,19 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libzen: 0.4.34 -> 0.4.35
-Date: Thu, 20 Jul 2017 18:48:36 +0000
-Message-ID: <27526.patch.1206f9120a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <27526@nixpkgs.nixlore.dev>
-References: <27526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
+Date: Thu, 20 Jul 2017 18:50:50 +0000
+Message-ID: <27522.c316796264@nixpkgs.nixlore.dev>
+In-Reply-To: <27522@nixpkgs.nixlore.dev>
+References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27526/commits/1206f9120a3b1d763d368daac0b39c503bcd06e6
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522#issuecomment-316796264
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No changelog available.
----
- pkgs/development/libraries/libzen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I disagree with the CONTRIBUTOR part. First, I've never used nox myself, so I'm hesistant to make it a hard requirement for other contributors.
 
-diff --git a/pkgs/development/libraries/libzen/default.nix b/pkgs/development/libraries/libzen/default.nix
-index 5bb3f79f790e..ab473bbe85c1 100644
---- a/pkgs/development/libraries/libzen/default.nix
-+++ b/pkgs/development/libraries/libzen/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl, autoreconfHook }:
- 
- stdenv.mkDerivation rec {
--  version = "0.4.34";
-+  version = "0.4.35";
-   name = "libzen-${version}";
-   src = fetchurl {
-     url = "https://mediaarea.net/download/source/libzen/${version}/libzen_${version}.tar.bz2";
--    sha256 = "02krmhl6dplidz6h251ajpzzdhzzm0hp0lwwv9rgn55xjgh4yxw3";
-+    sha256 = "12a1icgcffgv503ii2k1453kxg5hfly09mf4zjcc80aq8a6rf8by";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+I have a fix in staging that has been blocked for days while I clean up someone else's mess. Sweeping changes were made to `stdenv` with--as far as I can tell--no testing. IIUC, `staging` is for building binaries in anticipation of merging into `master`; it's not a dumping ground for half-finished experiments. ATM, you can't build even a simple system off `staging`. You can't even build Nix itself on `staging`!
+
+My radical suggestions will prevent this from happening in the future, but if you don't like them, come up with something better.
