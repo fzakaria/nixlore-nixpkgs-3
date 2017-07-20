@@ -1,35 +1,43 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/79] ppp: fix invalid use of substituteInPlace
-Date: Thu, 20 Jul 2017 14:41:04 +0000
-Message-ID: <27522.patch.baad4134161e@nixpkgs.nixlore.dev>
+Subject: [PATCH 65/79] fetchurl: remove unpaired call to `stopNest'
+Date: Thu, 20 Jul 2017 14:41:05 +0000
+Message-ID: <27522.patch.c25199f6973d@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/baad4134161ea4f61d1f88ec6eb55a8d0b03a974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/c25199f6973dff040a3d248a759636f8b981b02d
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-substituteInPlace was invoked with multiple targets on the command line, which
-is not supported.
----
- pkgs/tools/networking/ppp/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Fixes #27406.
 
-diff --git a/pkgs/tools/networking/ppp/default.nix b/pkgs/tools/networking/ppp/default.nix
-index 90a4b988c3f7..d07770260ff6 100644
---- a/pkgs/tools/networking/ppp/default.nix
-+++ b/pkgs/tools/networking/ppp/default.nix
-@@ -34,7 +34,9 @@ stdenv.mkDerivation rec {
-   '';
+Commit 5d4efb2c816d2143f29cad8153faad1686557b2a added an assertion to `stopNest'
+which requires it be correctly paired with `startNest'. `fetchurl' calls
+`stopNest', but never calls `startNest'; the former calls are removed.
+---
+ pkgs/build-support/fetchurl/builder.sh | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+index c4fd18e46caf..7c2bdf260b4e 100644
+--- a/pkgs/build-support/fetchurl/builder.sh
++++ b/pkgs/build-support/fetchurl/builder.sh
+@@ -39,7 +39,6 @@ tryDownload() {
+           curlexit=$?;
+        fi
+     done
+-    stopNest
+ }
  
-   postFixup = ''
--    substituteInPlace $out/bin/{pon,poff,plog} --replace "/usr/sbin" "$out/bin"
-+    for tgt in pon poff plog; do
-+      substituteInPlace "$out/bin/$tgt" --replace "/usr/sbin" "$out/bin"
-+    done
-   '';
  
-   meta = {
+@@ -51,7 +50,6 @@ finish() {
+     fi
+ 
+     runHook postFetch
+-    stopNest
+     exit 0
+ }
+ 
