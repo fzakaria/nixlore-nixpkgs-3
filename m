@@ -1,87 +1,63 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] pythonPackages.arrow: move to python-modules
-Date: Thu, 20 Jul 2017 17:22:44 +0000
-Message-ID: <27525.patch.4718e01b045d@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] Revert "diffoscope: wrap executable and include tools in PATH"
+Date: Thu, 20 Jul 2017 17:22:45 +0000
+Message-ID: <27525.patch.a40f2efef74d@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/4718e01b045d3441f48535f34effe454c23b6def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/a40f2efef74dfd05e10ca5298ab6c30bcb171500
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/arrow/default.nix          | 27 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            | 23 +---------------
- 2 files changed, 28 insertions(+), 22 deletions(-)
- create mode 100644 pkgs/development/python-modules/arrow/default.nix
+This reverts commit 23ad77b9980fdd7f943da38cd745c4ccfdda15a7.
 
-diff --git a/pkgs/development/python-modules/arrow/default.nix b/pkgs/development/python-modules/arrow/default.nix
-new file mode 100644
-index 000000000000..a85987a95b16
---- /dev/null
-+++ b/pkgs/development/python-modules/arrow/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, buildPythonPackage, fetchPypi
-+, nose, chai, simplejson
-+, dateutil }:
-+
-+buildPythonPackage rec {
-+  name = "${pname}-${version}";
-+  pname = "arrow";
-+  version = "0.10.0";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "08n7q2l69hlainds1byd4lxhwrq7zsw7s640zkqc3bs5jkq0cnc0";
-+  };
-+
-+  checkPhase = ''
-+    nosetests --cover-package=arrow
-+  '';
-+
-+  buildInputs = [ nose chai simplejson ];
-+  propagatedBuildInputs = [ dateutil ];
-+
-+  meta = with stdenv.lib; {
-+    description = "Python library for date manipulation";
-+    license     = "apache";
-+    maintainers = with maintainers; [ thoughtpolice ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 755500de3a51..943b6e75baf6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -763,28 +763,7 @@ in {
-   };
+Double wrapper scripts considered harmful.
+---
+ pkgs/tools/misc/diffoscope/default.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 37af52f55b63..4f0a9ba12c11 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -5,13 +5,7 @@
+ , enableBloat ? false
+ }:
  
+-    # Still missing these tools: enjarify, otool & lipo (maybe OS X only), showttf
+-    # Also these libraries: python3-guestfs
+-    # FIXME: move xxd into a separate package so we don't have to pull in all of vim.
+-let tools = [ acl binutils bzip2 cbfstool cdrkit cpio diffutils e2fsprogs file gettext
+-              gzip libcaca poppler_utils sng sqlite squashfsTools unzip vim xz colordiff
+-            ] ++ lib.optionals enableBloat [ colord fpc ghc gnupg1 jdk mono pdftk ];
+-in python3.pkgs.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "diffoscope";
+   name = "${pname}-${version}";
+   version = "77";
+@@ -32,6 +26,14 @@ in python3.pkgs.buildPythonApplication rec {
+     sed -i setup.py -e "/'rpm-python',/d"
+   '';
  
--  arrow = buildPythonPackage rec {
--    name = "arrow-${version}";
--    version = "0.10.0";
--
--    src = pkgs.fetchurl {
--      url    = "mirror://pypi/a/arrow/${name}.tar.gz";
--      sha256 = "08n7q2l69hlainds1byd4lxhwrq7zsw7s640zkqc3bs5jkq0cnc0";
--    };
--
--    checkPhase = ''
--      nosetests --cover-package=arrow
--    '';
--
--    buildInputs = with self; [ nose chai simplejson ];
--    propagatedBuildInputs = with self; [ dateutil ];
--
--    meta = {
--      description = "Python library for date manipulation";
--      license     = "apache";
--      maintainers = with maintainers; [ thoughtpolice ];
--    };
--  };
-+  arrow = callPackage ../development/python-modules/arrow { };
++  # Still missing these tools: enjarify, otool & lipo (maybe OS X only), showttf
++  # Also these libraries: python3-guestfs
++  # FIXME: move xxd into a separate package so we don't have to pull in all of vim.
++  buildInputs =
++    map lib.getBin ([ acl binutils bzip2 cbfstool cdrkit cpio diffutils e2fsprogs file gettext
++      gzip libcaca poppler_utils sng sqlite squashfsTools unzip vim xz colordiff
++    ] ++ lib.optionals enableBloat [ colord fpc ghc gnupg1 jdk mono pdftk ]);
++
+   pythonPath = with python3.pkgs; [ debian libarchive-c python_magic tlsh rpm ];
  
-   async = buildPythonPackage rec {
-     name = "async-0.6.1";
+   doCheck = false; # Calls 'mknod' in squashfs tests, which needs root
+@@ -39,7 +41,6 @@ in python3.pkgs.buildPythonApplication rec {
+   postInstall = ''
+     mkdir -p $out/share/man/man1
+     ${docutils}/bin/rst2man.py debian/diffoscope.1.rst $out/share/man/man1/diffoscope.1
+-    wrapProgram $out/bin/diffoscope --prefix PATH : ${lib.makeBinPath tools}
+   '';
+ 
+   meta = with stdenv.lib; {
