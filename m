@@ -1,49 +1,34 @@
-From: "Eelco Dolstra" <edolstra@gmail.com>
+From: "Rob Vermaas" <rob.vermaas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 54/79] nix: 1.11.12 -> 1.11.13
-Date: Thu, 20 Jul 2017 14:40:54 +0000
-Message-ID: <27522.patch.17642b5fd00b@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/79] Add file with GCE image locations, similar to ec2-amis.nix. Will be used by nixops.
+Date: Thu, 20 Jul 2017 14:40:55 +0000
+Message-ID: <27522.patch.412bfda4227b@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/17642b5fd00b185f815361189241cd0462518857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/412bfda4227b040bd68b1c54388ce9b16e4eb196
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 9d810ddcc1938a90090fd60f8924f4e83acbeee2)
 ---
- nixos/modules/installer/tools/nix-fallback-paths.nix | 6 +++---
- pkgs/tools/package-management/nix/default.nix        | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ nixos/modules/virtualisation/gce-images.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+ create mode 100644 nixos/modules/virtualisation/gce-images.nix
 
-diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
-index 8703ea1ca54f..4568a20e7789 100644
---- a/nixos/modules/installer/tools/nix-fallback-paths.nix
-+++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
-@@ -1,5 +1,5 @@
- {
--  x86_64-linux = "/nix/store/2y3cn6siixhr7pbsz2grry89jzchkxyd-nix-1.11.12";
--  i686-linux = "/nix/store/sbz8z995lysxja8brnxmw7hgi6ljigrq-nix-1.11.12";
--  x86_64-darwin = "/nix/store/gs2z548x41ah2h8fqnbn87syzazrlsb8-nix-1.11.12";
-+  x86_64-linux = "/nix/store/avwiw7hb1qckag864sc6ixfxr8qmf94w-nix-1.11.13";
-+  i686-linux = "/nix/store/8wv3ms0afw95hzsz4lxzv0nj4w3614z9-nix-1.11.13";
-+  x86_64-darwin = "/nix/store/z21lvakv1l7lhasmv5fvaz8mlzxia8k9-nix-1.11.13";
- }
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 2bcf445bee6c..910dc6de871d 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -152,10 +152,10 @@ in rec {
-   nix = nixStable;
- 
-   nixStable = (common rec {
--    name = "nix-1.11.12";
-+    name = "nix-1.11.13";
-     src = fetchurl {
-       url = "http://nixos.org/releases/nix/${name}/${name}.tar.xz";
--      sha256 = "02e8d85cfc02494fb04c90d8443dfea433639b9f787989b18f54567fd9769dd2";
-+      sha256 = "0913975e262f8069fde6e71a5fae757bb3aef558c51d1711034c525146ea5913";
-     };
-   }) // { perl-bindings = nixStable; };
- 
+diff --git a/nixos/modules/virtualisation/gce-images.nix b/nixos/modules/virtualisation/gce-images.nix
+new file mode 100644
+index 000000000000..8a9bda1b60c2
+--- /dev/null
++++ b/nixos/modules/virtualisation/gce-images.nix
+@@ -0,0 +1,8 @@
++let self = {
++  "14.12" = "gs://nixos-cloud-images/nixos-14.12.471.1f09b77-x86_64-linux.raw.tar.gz";
++  "15.09" = "gs://nixos-cloud-images/nixos-15.09.425.7870f20-x86_64-linux.raw.tar.gz";
++  "16.03" = "gs://nixos-cloud-images/nixos-image-16.03.847.8688c17-x86_64-linux.raw.tar.gz";
++  "17.03" = "gs://nixos-cloud-images/nixos-image-17.03.1082.4aab5c5798-x86_64-linux.raw.tar.gz";
++
++  latest = self."17.03";
++}; in self
