@@ -1,36 +1,30 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] bash-completion: 2.5 -> 2.7
-Date: Thu, 20 Jul 2017 17:22:01 +0000
-Message-ID: <27525.patch.892fda68ed68@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] nixos/ldap: remove tls_checkpeer no when using TLS
+Date: Thu, 20 Jul 2017 17:22:02 +0000
+Message-ID: <27525.patch.82e59aa5202a@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/892fda68ed6821fa1d18039d98bf6b3d368bf670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/82e59aa5202ac10caddd14cd9762e476b48787cd
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/bash-completion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/config/ldap.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/shells/bash-completion/default.nix b/pkgs/shells/bash-completion/default.nix
-index 3ac1ca2172dd..1c1b83d67b95 100644
---- a/pkgs/shells/bash-completion/default.nix
-+++ b/pkgs/shells/bash-completion/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   name = "bash-completion-${version}";
--  version = "2.5";
-+  version = "2.7";
- 
-   src = fetchurl {
-     url = "https://github.com/scop/bash-completion/releases/download/${version}/${name}.tar.xz";
--    sha256 = "1kwmii1z1ljx5i4z702ynsr8jgrq64bj9w9hl3n2aa2kcl659fdh";
-+    sha256 = "07j484vb3k90f4989xh1g1x99g01akrp69p3dml4lza27wnqkfj1";
-   };
- 
-   doCheck = true;
+diff --git a/nixos/modules/config/ldap.nix b/nixos/modules/config/ldap.nix
+index da875d6e4821..710dfdd01af5 100644
+--- a/nixos/modules/config/ldap.nix
++++ b/nixos/modules/config/ldap.nix
+@@ -19,7 +19,6 @@ let
+       bind_policy ${config.users.ldap.bind.policy}
+       ${optionalString config.users.ldap.useTLS ''
+         ssl start_tls
+-        tls_checkpeer no
+       ''}
+       ${optionalString (config.users.ldap.bind.distinguishedName != "") ''
+         binddn ${config.users.ldap.bind.distinguishedName}
