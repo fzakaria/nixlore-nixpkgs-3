@@ -1,57 +1,31 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] nixos tests: run postgresql tests with postgres user
-Date: Thu, 20 Jul 2017 17:21:59 +0000
-Message-ID: <27525.patch.75f7e0038323@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] elastix: change platforms to "linux" from "unix"
+Date: Thu, 20 Jul 2017 17:22:00 +0000
+Message-ID: <27525.patch.c361a335bcf7@nixpkgs.nixlore.dev>
 In-Reply-To: <27525@nixpkgs.nixlore.dev>
 References: <27525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/75f7e0038323390131f387d04fa3ed3cdb2235ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27525/commits/c361a335bcf725d0cc4de9df7fc4ab24c7edf3ee
 X-GitHub-Login: bugworm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/postgresql.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/science/biology/elastix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/postgresql.nix b/nixos/tests/postgresql.nix
-index 54e7ec9ba17b..0ce37b55bb7b 100644
---- a/nixos/tests/postgresql.nix
-+++ b/nixos/tests/postgresql.nix
-@@ -26,24 +26,26 @@ let
-       {
-         services.postgresql.package=postgresql-package;
-         services.postgresql.enable = true;
--        services.postgresql.initialScript = pkgs.writeText "init.sql" ''
--          CREATE USER root WITH SUPERUSER;
--        '';
-       };
- 
-     testScript = ''
-+      sub check_count {
-+        my ($select, $nlines) = @_;
-+        return 'test $(sudo -u postgres psql postgres -tAc "' . $select . '"|wc -l) -eq ' . $nlines;
-+      }
-+
-       $machine->start;
-       $machine->waitForUnit("postgresql");
-       # postgresql should be available just after unit start
--      $machine->succeed("cat ${test-sql} | psql postgres");
-+      $machine->succeed("cat ${test-sql} | sudo -u postgres psql");
-       $machine->shutdown; # make sure that postgresql survive restart (bug #1735)
-       sleep(2);
-       $machine->start;
-       $machine->waitForUnit("postgresql");
--      $machine->fail('test $(psql postgres -tAc "SELECT * FROM sth;"|wc -l) -eq 3');
--      $machine->succeed('test $(psql postgres -tAc "SELECT * FROM sth;"|wc -l) -eq 5');
--      $machine->fail('test $(psql postgres -tAc "SELECT * FROM sth;"|wc -l) -eq 4');
--      $machine->succeed('test $(psql postgres -tAc "SELECT xpath(\'/test/text()\', doc) FROM xmltest;"|wc -l) -eq 1');
-+      $machine->fail(check_count("SELECT * FROM sth;", 3));
-+      $machine->succeed(check_count("SELECT * FROM sth;", 5));
-+      $machine->fail(check_count("SELECT * FROM sth;", 4));
-+      $machine->succeed(check_count("SELECT xpath(\'/test/text()\', doc) FROM xmltest;", 1));
-       $machine->shutdown;
-     '';
- 
+diff --git a/pkgs/development/libraries/science/biology/elastix/default.nix b/pkgs/development/libraries/science/biology/elastix/default.nix
+index 55647713e6ee..06550372ba8a 100644
+--- a/pkgs/development/libraries/science/biology/elastix/default.nix
++++ b/pkgs/development/libraries/science/biology/elastix/default.nix
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+     homepage = http://elastix.isi.uu.nl/;
+     description = "Image registration toolkit based on ITK";
+     maintainers = with maintainers; [ bcdarwin ];
+-    platforms = platforms.unix;
++    platforms = platforms.linux;
+     license = licenses.asl20;
+   };
+ }
