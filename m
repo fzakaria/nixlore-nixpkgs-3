@@ -1,35 +1,76 @@
-From: "devhell" <devhell@users.noreply.github.com>
+From: "devhell" <devhell@mailfresser.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {lib}mediainfo{-gui},libzen: 0.7.95 -> 0.7.97; 0.4.34 -> 0.4.35
-Date: Thu, 20 Jul 2017 18:48:34 +0000
-Message-ID: <27526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] {lib}mediainfo{gui}: 0.7.95 -> 0.7.97
+Date: Thu, 20 Jul 2017 18:48:35 +0000
+Message-ID: <27526.patch.79fdf7d017a5@nixpkgs.nixlore.dev>
+In-Reply-To: <27526@nixpkgs.nixlore.dev>
+References: <27526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27526/commits/79fdf7d017a553d85a9835b38235f0ab8ea67d0e
 X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Regular updates.
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Changelog available at:
+https://mediaarea.net/MediaInfo/ChangeLog
 ---
+ pkgs/applications/misc/mediainfo-gui/default.nix    | 4 ++--
+ pkgs/applications/misc/mediainfo/default.nix        | 4 ++--
+ pkgs/development/libraries/libmediainfo/default.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27526
-base-commit: 934c2b636c97b865a623ac0bac45c1cf8007f0c2
+diff --git a/pkgs/applications/misc/mediainfo-gui/default.nix b/pkgs/applications/misc/mediainfo-gui/default.nix
+index 5d7a89060fab..787f97ac1b11 100644
+--- a/pkgs/applications/misc/mediainfo-gui/default.nix
++++ b/pkgs/applications/misc/mediainfo-gui/default.nix
+@@ -2,11 +2,11 @@
+ , desktop_file_utils, libSM, imagemagick }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.95";
++  version = "0.7.97";
+   name = "mediainfo-gui-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "0bil5hsjas585s83j0srxwlplzpw2wny2wklp8az8iayvxmmi20m";
++    sha256 = "10hp23a9hdlqvrhskssd9g15f4n55yq48cmbpjwdqwzfrblj598n";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+diff --git a/pkgs/applications/misc/mediainfo/default.nix b/pkgs/applications/misc/mediainfo/default.nix
+index a2c521817572..38888b0ebdc6 100644
+--- a/pkgs/applications/misc/mediainfo/default.nix
++++ b/pkgs/applications/misc/mediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, libmediainfo, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.95";
++  version = "0.7.97";
+   name = "mediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/mediainfo/${version}/mediainfo_${version}.tar.xz";
+-    sha256 = "0bil5hsjas585s83j0srxwlplzpw2wny2wklp8az8iayvxmmi20m";
++    sha256 = "10hp23a9hdlqvrhskssd9g15f4n55yq48cmbpjwdqwzfrblj598n";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
+diff --git a/pkgs/development/libraries/libmediainfo/default.nix b/pkgs/development/libraries/libmediainfo/default.nix
+index 09b829695c4c..cc6f5205d92a 100644
+--- a/pkgs/development/libraries/libmediainfo/default.nix
++++ b/pkgs/development/libraries/libmediainfo/default.nix
+@@ -1,11 +1,11 @@
+ { stdenv, fetchurl, autoreconfHook, pkgconfig, libzen, zlib }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "0.7.95";
++  version = "0.7.97";
+   name = "libmediainfo-${version}";
+   src = fetchurl {
+     url = "http://mediaarea.net/download/source/libmediainfo/${version}/libmediainfo_${version}.tar.xz";
+-    sha256 = "0snrcashc5c5gcwvfh7sl7z4h523d8vxbfin3gb6g81zv43d2b23";
++    sha256 = "0rpxxbszi7i4hspdzdif9inhlwxdkf0iggaim6682clqb6pv7sld";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkgconfig ];
