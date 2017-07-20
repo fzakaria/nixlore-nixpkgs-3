@@ -1,41 +1,15 @@
-From: "Josef Kemetmueller" <josef.kemetmueller@gmail.com>
+From: "lukateras" <lukateras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: Make use of openBLAS's built-in LAPACK
-Date: Thu, 20 Jul 2017 20:36:35 +0000
-Message-ID: <27528.patch.6f72708c126d@nixpkgs.nixlore.dev>
-In-Reply-To: <27528@nixpkgs.nixlore.dev>
-References: <27528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flac123: init at 0.0.12
+Date: Thu, 20 Jul 2017 20:46:48 +0000
+Message-ID: <27520.c316824979@nixpkgs.nixlore.dev>
+In-Reply-To: <27520@nixpkgs.nixlore.dev>
+References: <27520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27528/commits/6f72708c126dbdad4edc0dec2d4e77bc20e743d3
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27520#issuecomment-316824979
+X-GitHub-Login: lukateras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though the linked openBLAS contains LAPACK, the functionality was
-not usable due to armadillo needing to link against it explicitly.
----
- pkgs/development/libraries/armadillo/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
-index d5a601f09ba0..514c73f5e0fc 100644
---- a/pkgs/development/libraries/armadillo/default.nix
-+++ b/pkgs/development/libraries/armadillo/default.nix
-@@ -12,9 +12,14 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ cmake ];
-   buildInputs = [ openblasCompat superlu hdf5 ];
- 
--  cmakeFlags = [ "-DDETECT_HDF5=ON" ];
-+  cmakeFlags = let
-+    libSuff = if stdenv.isDarwin then "dylib" else "so";
-+  in [
-+    "-DLAPACK_LIBRARY=${openblasCompat}/lib/libopenblas.${libSuff}"
-+    "-DDETECT_HDF5=ON"
-+  ];
- 
-- patches = [ ./use-unix-config-on-OS-X.patch ];
-+  patches = [ ./use-unix-config-on-OS-X.patch ];
- 
-   meta = with stdenv.lib; {
-     description = "C++ linear algebra library";
+@fpletz Thanks a lot! Will do that next time :-)
