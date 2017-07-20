@@ -1,61 +1,35 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 77/79] nixos/tests/keymap: use SLIM theme from nixos/tests/slim
-Date: Thu, 20 Jul 2017 14:41:17 +0000
-Message-ID: <27522.patch.4b14212914fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 78/79] jam: unset AR
+Date: Thu, 20 Jul 2017 14:41:18 +0000
+Message-ID: <27522.patch.4f88ceff4979@nixpkgs.nixlore.dev>
 In-Reply-To: <27522@nixpkgs.nixlore.dev>
 References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/4b14212914faac8a4d0dd3a6e0ff66cf4a1e1484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522/commits/4f88ceff49792d1e57f8af269400e2b7a74d0db5
 X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Commit 093cc00cdd9d8cf31ecce5bc1dd3645c460a1b98 sets the AR environment variable
+by default, but this causes the jam Makefile to use the wrong command.
 ---
- nixos/tests/keymap.nix | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ pkgs/development/tools/build-managers/jam/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
-index 55a0e7603882..c431c1a34174 100644
---- a/nixos/tests/keymap.nix
-+++ b/nixos/tests/keymap.nix
-@@ -49,6 +49,38 @@ let
-     machine.i18n.consoleKeyMap = mkOverride 900 layout;
-     machine.services.xserver.layout = mkOverride 900 layout;
-     machine.imports = [ ./common/x11.nix extraConfig ];
-+    machine.services.xserver.displayManager.slim = {
-+      enable = true;
-+
-+      # Use a custom theme in order to get best OCR results
-+      theme = pkgs.runCommand "slim-theme-ocr" {
-+        nativeBuildInputs = [ pkgs.imagemagick ];
-+      } ''
-+        mkdir "$out"
-+        convert -size 1x1 xc:white "$out/background.jpg"
-+        convert -size 200x100 xc:white "$out/panel.jpg"
-+        cat > "$out/slim.theme" <<EOF
-+        background_color #ffffff
-+        background_style tile
-+
-+        input_fgcolor #000000
-+        msg_color #000000
-+
-+        session_color #000000
-+        session_font Verdana:size=16:bold
-+
-+        username_msg Username:
-+        username_font Verdana:size=16:bold
-+        username_color #000000
-+        username_x 50%
-+        username_y 40%
-+
-+        password_msg Password:
-+        password_x 50%
-+        password_y 40%
-+        EOF
-+      '';
-+    };
+diff --git a/pkgs/development/tools/build-managers/jam/default.nix b/pkgs/development/tools/build-managers/jam/default.nix
+index c0d152ee7a2f..7314643530e8 100644
+--- a/pkgs/development/tools/build-managers/jam/default.nix
++++ b/pkgs/development/tools/build-managers/jam/default.nix
+@@ -10,6 +10,10 @@ stdenv.mkDerivation rec {
  
-     testScript = ''
-       sub waitCatAndDelete ($) {
+   nativeBuildInputs = [ yacc ];
+ 
++  preConfigure = ''
++    unset AR
++  '';
++
+   buildPhase = ''
+     make jam0
+     ./jam0 -j$NIX_BUILD_CORES -sBINDIR=$out/bin install
