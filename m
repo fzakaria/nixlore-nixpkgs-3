@@ -1,15 +1,15 @@
-From: "lukateras" <lukateras@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flac123: init at 0.0.12
-Date: Thu, 20 Jul 2017 20:46:48 +0000
-Message-ID: <27520.c316824979@nixpkgs.nixlore.dev>
-In-Reply-To: <27520@nixpkgs.nixlore.dev>
-References: <27520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alock: 20160713 -> 20170720
+Date: Thu, 20 Jul 2017 21:30:06 +0000
+Message-ID: <27527.merged.1500586206@nixpkgs.nixlore.dev>
+In-Reply-To: <27527@nixpkgs.nixlore.dev>
+References: <27527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27520#issuecomment-316824979
-X-GitHub-Login: lukateras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27527
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz Thanks a lot! Will do that next time :-)
+Merged into master as 63aa5df737d34fa37e2ae51a884acc26f73b50f8.
