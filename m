@@ -1,15 +1,21 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exhibitor: init at 3.4.9
-Date: Thu, 20 Jul 2017 09:36:47 +0000
-Message-ID: <27508.c316651520@nixpkgs.nixlore.dev>
-In-Reply-To: <27508@nixpkgs.nixlore.dev>
-References: <27508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Harden stdenv in two misc ways
+Date: Thu, 20 Jul 2017 10:54:10 +0000
+Message-ID: <27215.c316668657@nixpkgs.nixlore.dev>
+In-Reply-To: <27215@nixpkgs.nixlore.dev>
+References: <27215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27508#issuecomment-316651520
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27215#issuecomment-316668657
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree a behavior like `buildRustPackage` would be ideal. But this require some tooling we currently don't have in place at the moment, right? That's why I came up with the idea of not storing `project-info.json` in nixpkgs instead as temporal solution. If somebody updates the package it is probably not required to store that file in the same place as the old one. Hence we would not rely on a single person to maintain this package.
+Well, as I wrote:
+
+> AFAIK, stdenv already requires a newer bash than what macOS provides. (I think it's still stuck at 3.2.) So this seems fine to me.
+
+So it was not expected to cause additional breakage on macOS. Also "breaks nix-shell" != "breaking the entire platform".
+
+Such regressions can occur from time to time, that's why we have a stable branch after all. We can easily revert this change.
