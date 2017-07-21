@@ -1,15 +1,35 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "sigma" <sigma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Fri, 21 Jul 2017 18:19:14 +0000
-Message-ID: <27536.c317075481@nixpkgs.nixlore.dev>
-In-Reply-To: <27536@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.16.9 -> 0.16.10
+Date: Fri, 21 Jul 2017 18:56:33 +0000
+Message-ID: <27551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-317075481
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27551
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Ok, back to the weird LTO error now.~~ Fixed. `-lto_library` was not being properly filtered out.
+###### Motivation for this change
+
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27551
+base-commit: 596e279979d3da1c510aa356a97231b1399ec2b8
