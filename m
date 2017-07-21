@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Fri, 21 Jul 2017 13:13:48 +0000
-Message-ID: <27536.c316997456@nixpkgs.nixlore.dev>
-In-Reply-To: <27536@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.arrow: 0.7.0 -> 0.10.0
+Date: Fri, 21 Jul 2017 13:14:45 +0000
+Message-ID: <27524.merged.1500642885@nixpkgs.nixlore.dev>
+In-Reply-To: <27524@nixpkgs.nixlore.dev>
+References: <27524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-316997456
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27524
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shlevy Ah, second inner wrapper with mutual recursion makes a lot of sense—didn't think of that I'll switch.
+Merged into master as d0bcb41d2d5659c8e8cefa8477c8c7c060aa88c7.
