@@ -1,36 +1,19 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "periklis" <periklis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: 8.2.0 -> 8.2.1
-Date: Fri, 21 Jul 2017 08:44:32 +0000
-Message-ID: <27540.patch.176da6c7a9f4@nixpkgs.nixlore.dev>
-In-Reply-To: <27540@nixpkgs.nixlore.dev>
-References: <27540@nixpkgs.nixlore.dev>
+Subject: Re: qtbase-5.9.0 build failing on Darwin
+Date: Fri, 21 Jul 2017 08:48:59 +0000
+Message-ID: <27474.c316943922@nixpkgs.nixlore.dev>
+In-Reply-To: <27474@nixpkgs.nixlore.dev>
+References: <27474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27540/commits/176da6c7a9f4c6a6c6863dd5728e08948e347b28
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27474#issuecomment-316943922
+X-GitHub-Login: periklis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v8.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lukeadams you are welcome to push the sed-lines to a great patch file. Be aware that the lines above constitute only a small part of what is needed to make a great mkspec for mac that works with any qtsubmodule under `/nix/store`. There following are missing parts i noticed the last time i had a chance to work on these:
+- qtwebegine fails to build darwin
+- qtwebkit fails to build on darwin
 
-diff --git a/pkgs/development/web/nodejs/v8.nix b/pkgs/development/web/nodejs/v8.nix
-index 84f4e496070e..593e9d1e5622 100644
---- a/pkgs/development/web/nodejs/v8.nix
-+++ b/pkgs/development/web/nodejs/v8.nix
-@@ -10,11 +10,11 @@ let
-   baseName = if enableNpm then "nodejs" else "nodejs-slim";
- in
-   stdenv.mkDerivation (nodejs // rec {
--    version = "8.2.0";
-+    version = "8.2.1";
-     name = "${baseName}-${version}";
-     src = fetchurl {
-       url = "https://nodejs.org/download/release/v${version}/node-v${version}.tar.xz";
--      sha256 = "10a72gl24kzdhf598wnlpvld1lz175h6l9fsr06bc3k3fr8rgs2c";
-+      sha256 = "12wcmm2g1zlihja41my5r06sla0s6ygvycxds1ryl3jl2j4nvi02";
-     };
- 
-     patches = stdenv.lib.optionals stdenv.isDarwin [ ./no-xcode-v7.patch ];
+The main reason is that the mkspec misses the correct paths to the OpenGL.framework under nix store.
