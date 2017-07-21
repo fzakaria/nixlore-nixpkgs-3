@@ -1,40 +1,35 @@
-From: "Yann Hodique" <hodiquey@vmware.com>
+From: "jonafato" <jonafato@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fzf: 0.16.8 -> 0.16.9
-Date: Fri, 21 Jul 2017 05:54:21 +0000
-Message-ID: <27537.patch.3bb5b83584c7@nixpkgs.nixlore.dev>
-In-Reply-To: <27537@nixpkgs.nixlore.dev>
-References: <27537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nim: 0.16.0 -> 0.17.0
+Date: Fri, 21 Jul 2017 06:18:57 +0000
+Message-ID: <27538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27537/commits/3bb5b83584c716a2d284fd1c0771250a9db0765f
-X-GitHub-Login: sigma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27538
+X-GitHub-Login: jonafato
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fzf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
-index 9d40077e0d68..21f8fa3c2ea5 100644
---- a/pkgs/tools/misc/fzf/default.nix
-+++ b/pkgs/tools/misc/fzf/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoPackage rec {
-   name = "fzf-${version}";
--  version = "0.16.8";
-+  version = "0.16.9";
-   rev = "${version}";
- 
-   goPackagePath = "github.com/junegunn/fzf";
-@@ -11,7 +11,7 @@ buildGoPackage rec {
-     inherit rev;
-     owner = "junegunn";
-     repo = "fzf";
--    sha256 = "0d0fcv07pl2vvj9ql84rmy1kd0zg680chsfapm0iw3vssxqkm9zq";
-+    sha256 = "17jq1g0x7vczng9h0ywdawqr5d2cnm4rzv3y75vfbddsfd28rlgs";
-   };
- 
-   outputs = [ "bin" "out" "man" ];
+
+###### Things done
+
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27538
+base-commit: 90afb0c10fe6f437fca498298747b2bcb6a77d39
