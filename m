@@ -1,198 +1,35 @@
-From: "Sauyon Lee" <s@uyon.co>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] quodlibet: 2.6.3 -> 3.9.1
-Date: Fri, 21 Jul 2017 02:08:31 +0000
-Message-ID: <27530.patch.f0a6fd6ce33f@nixpkgs.nixlore.dev>
-In-Reply-To: <27530@nixpkgs.nixlore.dev>
-References: <27530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kde-frameworks: 5.34 -> 5.36
+Date: Fri, 21 Jul 2017 02:14:40 +0000
+Message-ID: <27531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27530/commits/f0a6fd6ce33fef68a3e1ce3a045f4c7ef5a7bed4
-X-GitHub-Login: sauyon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27531
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/quodlibet/default.nix | 82 +++++++------------
- .../quodlibet/quodlibet-package-plugins.patch | 18 ----
- pkgs/top-level/all-packages.nix               | 31 ++++++-
- 3 files changed, 58 insertions(+), 73 deletions(-)
- delete mode 100644 pkgs/applications/audio/quodlibet/quodlibet-package-plugins.patch
+###### Motivation for this change
+KDE bugfix release
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index 2e6d61b693de..fd328669846f 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -1,64 +1,44 @@
--{ stdenv, fetchurl, python2Packages, intltool
--, gst-python, withGstPlugins ? false, gst-plugins-base ? null
--, gst-plugins-good ? null, gst-plugins-ugly ? null, gst-plugins-bad ? null }:
--
--assert withGstPlugins -> gst-plugins-base != null
--                         || gst-plugins-good != null
--                         || gst-plugins-ugly != null
--                         || gst-plugins-bad != null;
--
--let
--  version = "2.6.3";
--  inherit (python2Packages) buildPythonApplication python mutagen pygtk pygobject2 dbus-python;
--in buildPythonApplication {
--  # call the package quodlibet and just quodlibet
--  name = "quodlibet${stdenv.lib.optionalString (!withGstPlugins) "-without-gst-plugins"}-${version}";
-+{ stdenv, fetchurl, python2Packages, wrapGAppsHook, gettext, intltool, libsoup, gnome3,
-+  tag ? "",
-+  gst_all_1, withGstPlugins ? true,
-+  xineBackend ? false, xineLib,
-+  withDbusPython ? false, withPyInotify ? false, withMusicBrainzNgs ? false, withPahoMqtt ? false,
-+  webkitgtk ? null,
-+  keybinder3 ? null, gtksourceview ? null, libmodplug ? null, kakasi ? null, libappindicator-gtk3 ? null }:
-+
-+let optionals = stdenv.lib.optionals; in
-+python2Packages.buildPythonApplication rec {
-+  name = "quodlibet${tag}-${version}";
-+  version = "3.9.1";
- 
-   # XXX, tests fail
-   doCheck = false;
- 
--  srcs = [
--    (fetchurl {
--      url = "https://bitbucket.org/lazka/quodlibet-files/raw/default/releases/quodlibet-${version}.tar.gz";
--      sha256 = "0ilasi4b0ay8r6v6ba209wsm80fq2nmzigzc5kvphrk71jwypx6z";
--     })
--    (fetchurl {
--      url = "https://bitbucket.org/lazka/quodlibet-files/raw/default/releases/quodlibet-plugins-${version}.tar.gz";
--      sha256 = "1rv08rhdjad8sjhplqsspcf4vkazgkxyshsqmbfbrrk5kvv57ybc";
--     })
--  ];
--
--  preConfigure = ''
--    # TODO: for now don't a apply gdist overrides, will be needed for shipping icons, gtk, etc
--    sed -i /distclass/d setup.py
--  '';
--
--  sourceRoot = "quodlibet-${version}";
--
--  postUnpack = ''
--    # the patch searches for plugins in directory ../plugins
--    # so link the appropriate directory there
--    ln -sf quodlibet-plugins-${version} plugins
--  '';
-+  src = fetchurl {
-+    url = "https://github.com/quodlibet/quodlibet/releases/download/release-${version}/quodlibet-${version}.tar.gz";
-+    sha256 = "d2b42df5d439213973dc97149fddc779a6c90cec389c24baf1c0bdcc39ffe591";
-+  };
- 
--  patches = [ ./quodlibet-package-plugins.patch ];
-+  nativeBuildInputs = [ wrapGAppsHook gettext intltool ];
-+  # ++ (with python2Packages; [ pytest pyflakes pycodestyle polib ]); # test deps
- 
--  buildInputs = stdenv.lib.optionals withGstPlugins [
--    gst-plugins-base gst-plugins-good gst-plugins-ugly gst-plugins-bad
--  ];
-+  buildInputs = [ gnome3.defaultIconTheme libsoup webkitgtk keybinder3 gtksourceview libmodplug libappindicator-gtk3 kakasi ]
-+    ++ (if xineBackend then [ xineLib ] else with gst_all_1;
-+    [ gstreamer gst-plugins-base ] ++ optionals withGstPlugins [ gst-plugins-good gst-plugins-ugly gst-plugins-bad ]);
- 
--  propagatedBuildInputs = [
--    mutagen pygtk pygobject2 dbus-python gst-python intltool
--  ];
-+  propagatedBuildInputs = with python2Packages;
-+    [ pygobject3 pycairo mutagen pygtk gst-python feedparser faulthandler futures ]
-+      ++ optionals withDbusPython [ dbus-python ]
-+      ++ optionals withPyInotify [ pyinotify ]
-+      ++ optionals withMusicBrainzNgs [ musicbrainzngs ]
-+      ++ optionals stdenv.isDarwin [ pyobjc ]
-+      ++ optionals withPahoMqtt [ paho-mqtt ];
- 
--  postInstall = stdenv.lib.optionalString withGstPlugins ''
--    # Wrap quodlibet so it finds the GStreamer plug-ins
--    wrapProgram "$out/bin/quodlibet" --prefix \
--      GST_PLUGIN_SYSTEM_PATH ":" "$GST_PLUGIN_SYSTEM_PATH"                                                     \
--  '';
-+  makeWrapperArgs = optionals (kakasi != null) [ "--prefix PATH : ${kakasi}/bin" ];
- 
-   meta = {
-     description = "GTK+-based audio player written in Python, using the Mutagen tagging library";
-+    license = stdenv.lib.licenses.gpl2;
- 
-     longDescription = ''
-       Quod Libet is a GTK+-based audio player written in Python, using
-@@ -74,7 +54,7 @@ in buildPythonApplication {
-       & internet radio, and all major audio formats.
-     '';
- 
--    maintainers = [ stdenv.lib.maintainers.coroa ];
-+    maintainers = with stdenv.lib.maintainers; [ coroa sauyon ];
-     homepage = https://quodlibet.readthedocs.io/en/latest/;
-   };
- }
-diff --git a/pkgs/applications/audio/quodlibet/quodlibet-package-plugins.patch b/pkgs/applications/audio/quodlibet/quodlibet-package-plugins.patch
-deleted file mode 100644
-index d518f857cf10..000000000000
---- a/pkgs/applications/audio/quodlibet/quodlibet-package-plugins.patch
-+++ /dev/null
-@@ -1,18 +0,0 @@
--diff -Naur quodlibet-2.5.orig/setup.py quodlibet-2.5.new/setup.py
----- quodlibet-2.5.orig/setup.py	2012-12-19 08:47:41.000000000 +0000
--+++ quodlibet-2.5.new/setup.py	2013-04-22 19:27:07.152631051 +0000
--@@ -337,5 +338,14 @@
--                 }
--             }
--         })
--+    else:
--+        from os.path import join
--+
--+        data_files = []
--+        for type in ["playorder", "songsmenu", "editing", "events", "gstreamer"]:
--+            data_files.append((join('quodlibet', 'plugins', type),
--+                               glob.glob(join('..', 'plugins', type, '*.py'))))
--+        setup_kwargs.update({ 'data_files': data_files });
--+
--     setup(**setup_kwargs)
-- 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index eb25d0296c2e..b59cc18754db 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16256,13 +16256,36 @@ with pkgs;
- 
-   quiterss = libsForQt5.callPackage ../applications/networking/newsreaders/quiterss {};
- 
--  quodlibet-without-gst-plugins = callPackage ../applications/audio/quodlibet { };
--
-   quodlibet = callPackage ../applications/audio/quodlibet {
--    withGstPlugins = true;
--    gst-plugins-bad = null;
-+    keybinder3 = null;
-+    libmodplug = null;
-+    kakasi = null;
-+    libappindicator-gtk3 = null;
-+  };
-+
-+  quodlibet-without-gst-plugins = quodlibet.override {
-+    withGstPlugins = false;
-+    tag = "-without-gst-plugins";
-   };
- 
-+  quodlibet-xine = quodlibet.override { xineBackend = true; tag = "-xine"; };
-+
-+  quodlibet-full = callPackage ../applications/audio/quodlibet {
-+    inherit (gnome2) gtksourceview;
-+    withDbusPython = true;
-+    withPyInotify = true;
-+    withMusicBrainzNgs = true;
-+    withPahoMqtt = true;
-+    keybinder3 = keybinder3;
-+    libmodplug = libmodplug;
-+    kakasi = kakasi;
-+    webkitgtk = webkitgtk24x-gtk3;
-+    libappindicator-gtk3 = libappindicator-gtk3;
-+    tag = "-full";
-+  };
-+
-+  quodlibet-xine-full = quodlibet-full.override { xineBackend = true; tag = "-xine-full"; };
-+
-   falkon = libsForQt5.callPackage ../applications/networking/browsers/falkon { };
- 
-   qutebrowser = libsForQt5.callPackage ../applications/networking/browsers/qutebrowser {
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27531
+base-commit: 90afb0c10fe6f437fca498298747b2bcb6a77d39
