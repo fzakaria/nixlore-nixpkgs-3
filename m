@@ -1,37 +1,21 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "ttuegel" <ttuegel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] network-manager-l2tp: remove automake/autoconf
-Date: Fri, 21 Jul 2017 10:49:30 +0000
-Message-ID: <27541.patch.ccadeb396831@nixpkgs.nixlore.dev>
-In-Reply-To: <27541@nixpkgs.nixlore.dev>
-References: <27541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
+Date: Fri, 21 Jul 2017 11:16:25 +0000
+Message-ID: <27522.c316975389@nixpkgs.nixlore.dev>
+In-Reply-To: <27522@nixpkgs.nixlore.dev>
+References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27541/commits/ccadeb396831fd6bf9691f080bfb56aa4c0c1703
-X-GitHub-Login: k0ral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522#issuecomment-316975389
+X-GitHub-Login: ttuegel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/network-manager/l2tp.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> The guidelines in the Nixpkgs manual already state what we expect from contributors so I suggest to extend that part instead.
 
-diff --git a/pkgs/tools/networking/network-manager/l2tp.nix b/pkgs/tools/networking/network-manager/l2tp.nix
-index 451cd02c15a4..5d6be9398874 100644
---- a/pkgs/tools/networking/network-manager/l2tp.nix
-+++ b/pkgs/tools/networking/network-manager/l2tp.nix
-@@ -1,4 +1,4 @@
--{ stdenv, fetchFromGitHub, automake, autoconf, autoreconfHook, libtool, intltool, pkgconfig
-+{ stdenv, fetchFromGitHub, autoreconfHook, libtool, intltool, pkgconfig
- , networkmanager, ppp, xl2tpd, strongswan, libsecret
- , withGnome ? true, gnome3, networkmanagerapplet }:
- 
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ networkmanager ppp libsecret ]
-     ++ stdenv.lib.optionals withGnome [ gnome3.gtk gnome3.libgnome_keyring networkmanagerapplet ];
- 
--  nativeBuildInputs = [ automake autoconf autoreconfHook libtool intltool pkgconfig ];
-+  nativeBuildInputs = [ autoreconfHook libtool intltool pkgconfig ];
- 
-   postPatch = ''
-     sed -i -e 's%"\(/usr/sbin\|/usr/pkg/sbin\|/usr/local/sbin\)/[^"]*",%%g' ./src/nm-l2tp-service.c
+What is the difference between listing a policy in the Nixpkgs manual, listing it in `CONTRIBUTING.md`, and listing it in the PR template? Except for the more detailed instructions about testing `stdenv`, everything I added to `CONTRIBUTING` is already a checkbox in the PR template. Why do we have those boxes if we don't expect people to check them?
+
+> Hopefully in the future we could have CI again for pull requests. Or simply Hydra jobs for those that make (major) changes since not everyone has access to sufficiently powerful machines to build all reverse dependencies.
+
+This is the sort of thing that is nearly universal among other projects the size of Nixpkgs. Until we have a policy about this, and infrastructure to back it up, this kind of problem will continue to make working on Nixpkgs an often miserable experience. ☹️
