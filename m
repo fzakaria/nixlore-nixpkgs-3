@@ -1,42 +1,51 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lvm2: 2.02.140 -> 2.02.173
-Date: Fri, 21 Jul 2017 16:42:16 +0000
-Message-ID: <27548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lvm2: 2.02.140 -> 2.02.173
+Date: Fri, 21 Jul 2017 16:42:17 +0000
+Message-ID: <27548.patch.fbd3f8698af9@nixpkgs.nixlore.dev>
+In-Reply-To: <27548@nixpkgs.nixlore.dev>
+References: <27548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27548/commits/fbd3f8698af976b78bf7e5eae272ae9498c340ce
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This updates the Logical Volume Manager to the most recent version. It has not been updated for around 18 months.
-
-I have tested this update by
- - running the installer.nix tests
- - deploy and reboot on my laptop: lvm on luks partition
- - deploy and reboot on a server: lvm on two partitions on separate disks
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-    `nixos/tests $ nix-build installer.nix -I nixpkgs=$HOME/nixpkgs`
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/lvm2/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27548
-base-commit: 596e279979d3da1c510aa356a97231b1399ec2b8
+diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+index eb4d1ab04238..b7fa8e140e25 100644
+--- a/pkgs/os-specific/linux/lvm2/default.nix
++++ b/pkgs/os-specific/linux/lvm2/default.nix
+@@ -2,7 +2,7 @@
+ , thin-provisioning-tools, enable_dmeventd ? false }:
+ 
+ let
+-  version = "2.02.140";
++  version = "2.02.173";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -10,7 +10,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "ftp://sources.redhat.com/pub/lvm2/releases/LVM2.${version}.tgz";
+-    sha256 = "1jd46diyv7074fw8kxwq7imn4pl76g01d8y7z4scq0lkxf8jmpai";
++    sha256 = "0r4dx87z7ggxmxligdzz43chgfrwn9lyj7vaz63z97h0gs61dfff";
+   };
+ 
+   configureFlags = [
+@@ -27,10 +27,7 @@ stdenv.mkDerivation {
+ 
+   preConfigure =
+     ''
+-      substituteInPlace scripts/lvmdump.sh \
+-        --replace /usr/bin/tr ${coreutils}/bin/tr
+       substituteInPlace scripts/lvm2_activation_generator_systemd_red_hat.c \
+-        --replace /usr/sbin/lvm $out/sbin/lvm \
+         --replace /usr/bin/udevadm ${systemd.udev.bin}/bin/udevadm
+ 
+       sed -i /DEFAULT_SYS_DIR/d Makefile.in
