@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] owncloud-client: 2.3.1 -> 2.3.2
-Date: Fri, 21 Jul 2017 21:33:55 +0000
-Message-ID: <27553.c317117737@nixpkgs.nixlore.dev>
-In-Reply-To: <27553@nixpkgs.nixlore.dev>
-References: <27553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gitlab: 8.17.6 -> 9.4.5
+Date: Fri, 21 Jul 2017 21:52:52 +0000
+Message-ID: <27159.c317121075@nixpkgs.nixlore.dev>
+In-Reply-To: <27159@nixpkgs.nixlore.dev>
+References: <27159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27553#issuecomment-317117737
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27159#issuecomment-317121075
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eval + build all revdeps passed.
+I suggest going directly to [9.3.9](https://about.gitlab.com/2017/07/20/gitlab-9-dot-3-dot-9-released/) as it contains some security fixes.
