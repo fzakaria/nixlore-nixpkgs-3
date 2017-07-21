@@ -1,17 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Fri, 21 Jul 2017 13:01:58 +0000
-Message-ID: <27536.c316994966@nixpkgs.nixlore.dev>
-In-Reply-To: <27536@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] armadillo: Make use of openBLAS's built-in LAPACK
+Date: Fri, 21 Jul 2017 13:02:51 +0000
+Message-ID: <27528.merged.1500642171@nixpkgs.nixlore.dev>
+In-Reply-To: <27528@nixpkgs.nixlore.dev>
+References: <27528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-316994966
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27528
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another approach would be patching Cabal (although I'm not sure how much would break): https://github.com/commercialhaskell/stack/issues/3209#issuecomment-316994488
-
-EDIT: not to discourage this work (thank you John!), I'm still thinking about possible alternatives since it's mostly Haskell that's affected.
+Merged into master as 3954cbb4a5243d5124660b9f29ea01f7f7bf4991.
