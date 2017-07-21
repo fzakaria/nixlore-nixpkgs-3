@@ -1,15 +1,40 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "Yann Hodique" <hodiquey@vmware.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fzf: 0.16.8 -> 0.16.9
+Subject: [PATCH 1/1] fzf: 0.16.8 -> 0.16.9
 Date: Fri, 21 Jul 2017 05:54:21 +0000
-Message-ID: <27537.c316910428@nixpkgs.nixlore.dev>
+Message-ID: <27537.patch.3bb5b83584c7@nixpkgs.nixlore.dev>
 In-Reply-To: <27537@nixpkgs.nixlore.dev>
 References: <27537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27537#issuecomment-316910428
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27537/commits/3bb5b83584c716a2d284fd1c0771250a9db0765f
+X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sigma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @kamilchm, @nhooyr and @mimadrid to be potential reviewers.
+---
+ pkgs/tools/misc/fzf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 9d40077e0d68..21f8fa3c2ea5 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "fzf-${version}";
+-  version = "0.16.8";
++  version = "0.16.9";
+   rev = "${version}";
+ 
+   goPackagePath = "github.com/junegunn/fzf";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "junegunn";
+     repo = "fzf";
+-    sha256 = "0d0fcv07pl2vvj9ql84rmy1kd0zg680chsfapm0iw3vssxqkm9zq";
++    sha256 = "17jq1g0x7vczng9h0ywdawqr5d2cnm4rzv3y75vfbddsfd28rlgs";
+   };
+ 
+   outputs = [ "bin" "out" "man" ];
