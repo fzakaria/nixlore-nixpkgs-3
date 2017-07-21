@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
-Date: Fri, 21 Jul 2017 13:41:20 +0000
-Message-ID: <27536.c317003835@nixpkgs.nixlore.dev>
-In-Reply-To: <27536@nixpkgs.nixlore.dev>
-References: <27536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: wrap executable and include tools in PATH
+Date: Fri, 21 Jul 2017 13:46:43 +0000
+Message-ID: <27534.c317005163@nixpkgs.nixlore.dev>
+In-Reply-To: <27534@nixpkgs.nixlore.dev>
+References: <27534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-317003835
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27534#issuecomment-317005163
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another potential solution is to use https://github.com/haskell/cabal/pull/3979
+ah, right. An alternative would been to use `makeWrapperArgs`
