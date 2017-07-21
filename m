@@ -1,41 +1,63 @@
-From: "KaiHa" <KaiHa@users.noreply.github.com>
+From: "Kai Harries" <kai.harries@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoscope: wrap executable and include tools in PATH
-Date: Fri, 21 Jul 2017 05:03:15 +0000
-Message-ID: <27534@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: wrap executable and include tools in PATH
+Date: Fri, 21 Jul 2017 05:03:16 +0000
+Message-ID: <27534.patch.23ad77b9980f@nixpkgs.nixlore.dev>
+In-Reply-To: <27534@nixpkgs.nixlore.dev>
+References: <27534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27534/commits/23ad77b9980fdd7f943da38cd745c4ccfdda15a7
 X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 diffoscope was looking for the tools it uses during runtime, but the
 tools there neither part of the closure nor were they in the
 PATH. This commit fixes this.
-
-
-###### Things done
-
-Wrapped the diffoscope executable.
-
-- [X] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/diffoscope/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27534
-base-commit: 90afb0c10fe6f437fca498298747b2bcb6a77d39
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 4f0a9ba12c11..37af52f55b63 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -5,7 +5,13 @@
+ , enableBloat ? false
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++    # Still missing these tools: enjarify, otool & lipo (maybe OS X only), showttf
++    # Also these libraries: python3-guestfs
++    # FIXME: move xxd into a separate package so we don't have to pull in all of vim.
++let tools = [ acl binutils bzip2 cbfstool cdrkit cpio diffutils e2fsprogs file gettext
++              gzip libcaca poppler_utils sng sqlite squashfsTools unzip vim xz colordiff
++            ] ++ lib.optionals enableBloat [ colord fpc ghc gnupg1 jdk mono pdftk ];
++in python3.pkgs.buildPythonApplication rec {
+   pname = "diffoscope";
+   name = "${pname}-${version}";
+   version = "77";
+@@ -26,14 +32,6 @@ python3.pkgs.buildPythonApplication rec {
+     sed -i setup.py -e "/'rpm-python',/d"
+   '';
+ 
+-  # Still missing these tools: enjarify, otool & lipo (maybe OS X only), showttf
+-  # Also these libraries: python3-guestfs
+-  # FIXME: move xxd into a separate package so we don't have to pull in all of vim.
+-  buildInputs =
+-    map lib.getBin ([ acl binutils bzip2 cbfstool cdrkit cpio diffutils e2fsprogs file gettext
+-      gzip libcaca poppler_utils sng sqlite squashfsTools unzip vim xz colordiff
+-    ] ++ lib.optionals enableBloat [ colord fpc ghc gnupg1 jdk mono pdftk ]);
+-
+   pythonPath = with python3.pkgs; [ debian libarchive-c python_magic tlsh rpm ];
+ 
+   doCheck = false; # Calls 'mknod' in squashfs tests, which needs root
+@@ -41,6 +39,7 @@ python3.pkgs.buildPythonApplication rec {
+   postInstall = ''
+     mkdir -p $out/share/man/man1
+     ${docutils}/bin/rst2man.py debian/diffoscope.1.rst $out/share/man/man1/diffoscope.1
++    wrapProgram $out/bin/diffoscope --prefix PATH : ${lib.makeBinPath tools}
+   '';
+ 
+   meta = with stdenv.lib; {
