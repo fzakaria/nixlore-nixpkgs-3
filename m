@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.arrow: 0.7.0 -> 0.10.0
-Date: Fri, 21 Jul 2017 13:14:45 +0000
-Message-ID: <27524.merged.1500642885@nixpkgs.nixlore.dev>
-In-Reply-To: <27524@nixpkgs.nixlore.dev>
-References: <27524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] Linking hack for macOS Sierra
+Date: Fri, 21 Jul 2017 13:27:21 +0000
+Message-ID: <27536.c317000529@nixpkgs.nixlore.dev>
+In-Reply-To: <27536@nixpkgs.nixlore.dev>
+References: <27536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27524
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27536#issuecomment-317000529
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0bcb41d2d5659c8e8cefa8477c8c7c060aa88c7.
+@Ericson2314 so @copumpkin proposed to patch GHC linker and upstream the change, which I think makes more sense. This would fix the issue for non-Nix users which is clearly a more general solution (for Haskell, but not for non-Haskell in Nix).
