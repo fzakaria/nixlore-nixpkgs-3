@@ -1,27 +1,17 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exhibitor: init at 3.4.9
-Date: Fri, 21 Jul 2017 16:43:39 +0000
-Message-ID: <27508.rc128807381@nixpkgs.nixlore.dev>
-In-Reply-To: <27508.patch.4b42fc4b8a96@nixpkgs.nixlore.dev>
-References: <27508@nixpkgs.nixlore.dev> <27508.patch.4b42fc4b8a96@nixpkgs.nixlore.dev>
+Subject: Re: Unstable channel is severely outdated
+Date: Fri, 21 Jul 2017 16:49:03 +0000
+Message-ID: <27502.c317052660@nixpkgs.nixlore.dev>
+In-Reply-To: <27502@nixpkgs.nixlore.dev>
+References: <27502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27508#discussion_r128807381
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27502#issuecomment-317052660
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/exhibitor.nix b/nixos/modules/services/misc/exhibitor.nix
-> @@ -0,0 +1,361 @@
-> [...]
-> +      zkConfigRetry = mkOption {
-> +        type = types.submodule {
-> +          options = {
-> +            sleepMs = mkOption {
-> +              type = types.int;
-> +            };
-> +            retryQuantity = mkOption {
-> +              type = types.int;
-
-Description lacking again!
+See here for the broken builds that are blocking a channel update:
+* http://hydra.nixos.org/job/nixos/unstable-small/tested#tabs-constituents
+* http://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents
