@@ -1,15 +1,17 @@
-From: "jonafato" <jonafato@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim: 0.16.0 -> 0.17.0
-Date: Fri, 21 Jul 2017 15:25:13 +0000
-Message-ID: <27538.c317031215@nixpkgs.nixlore.dev>
-In-Reply-To: <27538@nixpkgs.nixlore.dev>
-References: <27538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
+Date: Fri, 21 Jul 2017 15:29:52 +0000
+Message-ID: <27522.c317032397@nixpkgs.nixlore.dev>
+In-Reply-To: <27522@nixpkgs.nixlore.dev>
+References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27538#issuecomment-317031215
-X-GitHub-Login: jonafato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522#issuecomment-317032397
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mic92 The [reasoning](https://github.com/NixOS/nixpkgs/pull/21846#issuecomment-272501534) when the test suite was added seemed to be that it's better to have failing tests than no tests at all. I can investigate the state of tests this PR vs the state of tests in `master` later today, but fixing them will likely take more time.
+> This is the sort of thing that is nearly universal among other projects the size of Nixpkgs.
+
+What projects routinely build tens of thousands of packages whenever some user opens a PR?
