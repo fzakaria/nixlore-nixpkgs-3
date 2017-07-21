@@ -1,16 +1,15 @@
-From: "bricewge" <bricewge@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: frei0r: outdated
-Date: Fri, 21 Jul 2017 21:29:11 +0000
-Message-ID: <27554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owncloud-client: 2.3.1 -> 2.3.2
+Date: Fri, 21 Jul 2017 21:33:21 +0000
+Message-ID: <27553.merged.1500672801@nixpkgs.nixlore.dev>
+In-Reply-To: <27553@nixpkgs.nixlore.dev>
+References: <27553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27554
-X-GitHub-Login: bricewge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27553
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package `frei0r` is outdated, the last availaible version is `1.6.1`: https://files.dyne.org/frei0r/releases/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27554
+Merged into master as 75290adaa91a75cea789ff1b849c005bc23412f3.
