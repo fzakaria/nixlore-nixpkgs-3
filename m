@@ -1,36 +1,41 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "KaiHa" <KaiHa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: stdenv: SHELL being prepended to makeFlags everytime buildPhase is called
-Date: Fri, 21 Jul 2017 03:03:26 +0000
-Message-ID: <27533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: wrap executable and include tools in PATH
+Date: Fri, 21 Jul 2017 05:03:15 +0000
+Message-ID: <27534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27533
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27534
+X-GitHub-Login: KaiHa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-Because of [this line](https://github.com/NixOS/nixpkgs/blob/90afb0c10fe6f437fca498298747b2bcb6a77d39/pkgs/stdenv/generic/setup.sh#L734), everytime `buildPhase` is called, another `SHELL=$SHELL ` is being prepended to `makeFlags`. This should only be done once per sourcing of stdenv.sh.
+###### Motivation for this change
 
-### Steps to reproduce
-In an empty directory:
-```bash
-touch Makefile
-nix-shell -E '(import <nixpkgs>{}).stdenv.mkDerivation { name="x"; }'
+diffoscope was looking for the tools it uses during runtime, but the
+tools there neither part of the closure nor were they in the
+PATH. This commit fixes this.
 
-[nix-shell:~/Test/shell]$ buildPhase
-make flags: SHELL=/nix/store/lpk84rsbha199vm3k54498lqv2jswqj8-bash-4.4-p5/bin/bash    
-[nix-shell:~/Test/shell]$ buildPhase
-make flags: SHELL=/nix/store/lpk84rsbha199vm3k54498lqv2jswqj8-bash-4.4-p5/bin/bash SHELL=/nix/store/lpk84rsbha199vm3k54498lqv2jswqj8-bash-4.4-p5/bin/bash
-```
-### Possible ways to resolve (ordered from best to worst)
-- Adding a function that abstracts the call of `make`, which would take an argument of the phase and handle accordingly while applying the `SHELL`, `-j` flags and such in all cases. Disadvantage: Another function. Advantage: Better abstraction.
-- Moving `makeFlags="SHELL=$SHELL $makeFlags"` out of the function, having it run once per sourcing. Disadvantage: Variable is assigned in all cases, even if make isn't used; [This check for if a Makefile exists should be changed](https://github.com/NixOS/nixpkgs/blob/90afb0c10fe6f437fca498298747b2bcb6a77d39/pkgs/stdenv/generic/setup.sh#L730), because `makeFlags` would never be empty.
-- Adding the argument `SHELL=$SHELL` to every make invocation in all methods that use it. Disadvantage: More bloat to the call of `make`.
-- Making the reassigned `makeFlags` a local variable in all functions that use `make` (`buildPhase`, `checkPhase`, `installPhase` and `installCheckPhase`). Disadvantage: Replicated behaviour.
 
-Or something else?
+###### Things done
+
+Wrapped the diffoscope executable.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27533
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27534
+base-commit: 90afb0c10fe6f437fca498298747b2bcb6a77d39
