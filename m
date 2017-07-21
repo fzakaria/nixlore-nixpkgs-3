@@ -1,15 +1,33 @@
-From: "mention-bot" <mention-bot@users.noreply.github.com>
+From: "vmandela" <vmandela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: wrap executable and include tools in PATH
-Date: Fri, 21 Jul 2017 05:03:17 +0000
-Message-ID: <27534.c316903694@nixpkgs.nixlore.dev>
-In-Reply-To: <27534@nixpkgs.nixlore.dev>
-References: <27534@nixpkgs.nixlore.dev>
+Subject: roaming laptop: network proxy configuration
+Date: Fri, 21 Jul 2017 05:27:10 +0000
+Message-ID: <27535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27534#issuecomment-316903694
-X-GitHub-Login: mention-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27535
+X-GitHub-Login: vmandela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@KaiHa, thanks for your PR! By analyzing the history of the files in this pull request, we identified @FRidh, @dezgeg and @edolstra to be potential reviewers.
+## Issue description
+
+Is there a way to setup nixos to automatically choose the right proxy based on the network it is on? I have nixos installed on my laptop which I use
+
+- on work network which has a proxy
+ - on home network where there is no proxy
+
+I have so far been modifying
+
+    networking.proxy.default
+
+and doing
+
+    nixos-rebuild switch
+
+each time I switch network.
+
+What is the right way to handle changing proxy configuration in nixos?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27535
