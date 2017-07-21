@@ -1,35 +1,40 @@
-From: "sigma" <sigma@users.noreply.github.com>
+From: "Yann Hodique" <hodiquey@vmware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fzf: 0.16.9 -> 0.16.10
-Date: Fri, 21 Jul 2017 18:56:33 +0000
-Message-ID: <27551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fzf: 0.16.9 -> 0.16.10
+Date: Fri, 21 Jul 2017 18:56:34 +0000
+Message-ID: <27551.patch.7759b8c1ca4c@nixpkgs.nixlore.dev>
+In-Reply-To: <27551@nixpkgs.nixlore.dev>
+References: <27551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27551/commits/7759b8c1ca4c2e136b4efb95b5c3c9f188e4c8dd
 X-GitHub-Login: sigma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/fzf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27551
-base-commit: 596e279979d3da1c510aa356a97231b1399ec2b8
+diff --git a/pkgs/tools/misc/fzf/default.nix b/pkgs/tools/misc/fzf/default.nix
+index 21f8fa3c2ea5..916ba99317e8 100644
+--- a/pkgs/tools/misc/fzf/default.nix
++++ b/pkgs/tools/misc/fzf/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoPackage rec {
+   name = "fzf-${version}";
+-  version = "0.16.9";
++  version = "0.16.10";
+   rev = "${version}";
+ 
+   goPackagePath = "github.com/junegunn/fzf";
+@@ -11,7 +11,7 @@ buildGoPackage rec {
+     inherit rev;
+     owner = "junegunn";
+     repo = "fzf";
+-    sha256 = "17jq1g0x7vczng9h0ywdawqr5d2cnm4rzv3y75vfbddsfd28rlgs";
++    sha256 = "0c9c9x2pim5g2jwy6jkdws2s7b1mw2qlnba1q46a1izswm7ljfq7";
+   };
+ 
+   outputs = [ "bin" "out" "man" ];
