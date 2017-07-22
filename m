@@ -1,25 +1,21 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Sat, 22 Jul 2017 17:10:07 +0000
-Message-ID: <27344.rc128900841@nixpkgs.nixlore.dev>
-In-Reply-To: <27344.rc128895585@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev> <27344.rc128895585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Sat, 22 Jul 2017 17:30:22 +0000
+Message-ID: <27319.c317198345@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r128900841
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-317198345
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
-> @@ -12,8 +12,9 @@ stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "bistromath";
->      repo = "gr-ais";
-> -    rev = "1863d1bf8a7709a8dfedb3ddb8e2b99112e7c872";
-> -    sha256 = "1vl3kk8xr2mh5lf31zdld7yzmwywqffffah8iblxdzblgsdwxfl6";
-> +    # Upstream PR: https://github.com/bistromath/gr-ais/commit/8502d0252a2a1a9b8d1a71795eaeb5d820684054
-> +    "rev" = "8502d0252a2a1a9b8d1a71795eaeb5d820684054";
+> If I understand correctly, you are saying that you want to add another fix-point because people doing override out-side of Nixpkgs cannot get their overriden packages used as input of other haskell packages because they are taken out of self, and not whatever overriden set they end-up with?
 
-Yes, version should be the commit date (for unversioned repositories).
+No. When you use `haskellPackages.extend`, it returns the result from *before* `makeOverridable` gets to add its overrides back in. Thus you cannot chain `override` and `extend` arbitrarily, as `extend` will cease your ability to `override`. This incompatibility is inherent in the layered fixed point design. It can only be solved by unifying the concept of `extend` and `override`.
+
+> So I have one question, is it possible or not to make an override in an overlay, and make it used as input of other haskell packages? If not, this is what we should be fixing then.
+
+This is exactly what `extend` currently does. But as I said, this eliminates the ability to use `override`. This PR is the solution to that problem.
