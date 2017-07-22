@@ -1,45 +1,15 @@
-From: "Mathias Schreck" <schreck.mathias@googlemail.com>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sauce-connect: 4.4.7 -> 4.4.8
-Date: Sat, 22 Jul 2017 10:44:09 +0000
-Message-ID: <27561.patch.6589a83a8800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sauce-connect: 4.4.7 -> 4.4.8
+Date: Sat, 22 Jul 2017 10:44:10 +0000
+Message-ID: <27561.c317174946@nixpkgs.nixlore.dev>
 In-Reply-To: <27561@nixpkgs.nixlore.dev>
 References: <27561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27561/commits/6589a83a8800555b981fad69f0354bb0b52f6401
-X-GitHub-Login: lo1tuma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27561#issuecomment-317174946
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/sauce-connect/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/tools/sauce-connect/default.nix b/pkgs/development/tools/sauce-connect/default.nix
-index d32ea74cf7b4..3caec9a75c15 100644
---- a/pkgs/development/tools/sauce-connect/default.nix
-+++ b/pkgs/development/tools/sauce-connect/default.nix
-@@ -4,18 +4,18 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   name = "sauce-connect-${version}";
--  version = "4.4.7";
-+  version = "4.4.8";
- 
-   src = fetchurl (
-     if stdenv.system == "x86_64-linux" then {
-       url = "https://saucelabs.com/downloads/sc-${version}-linux.tar.gz";
--      sha256 = "0n7x9mvv6sww0h77k3d8rms78vah0j48ndsv4vnxq9znwjiglmva";
-+      sha256 = "1y6jmz0kdaz1fq9sirwxznzw52if6ypd0dp9mk7dkpipy0bx7pz6";
-     } else if stdenv.system == "i686-linux" then {
-       url = "https://saucelabs.com/downloads/sc-${version}-linux32.tar.gz";
--      sha256 = "1vwp8iqc5sk5kf7r86dld4767w4sm36hympnh1n2qza57ni7vy0g";
-+      sha256 = "13nd2g1z4nvc3fa30xr3jnkqcy3fv4751s7ws4l93p7x6nc4aw1n";
-     } else {
-       url = "https://saucelabs.com/downloads/sc-${version}-osx.zip";
--      sha256 = "1dwjysj3kjydz096bm5x0s1g3jm4a7y0qkgbsc6bwl44vxz81f66";
-+      sha256 = "0f8kcx7qd6bqbd74y6n83lb52zban9k631qkv1vyddvs9pjsxmpg";
-     }
-   );
- 
+@lo1tuma, thanks for your PR! By analyzing the history of the files in this pull request, we identified @gilligan, @offlinehacker and @singles to be potential reviewers.
