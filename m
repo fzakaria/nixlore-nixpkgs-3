@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] default applications for xserver specified by mime types
-Date: Tue, 20 Jun 2017 15:56:31 +0000
-Message-ID: <5966.closed.1497974191@nixpkgs.nixlore.dev>
-In-Reply-To: <5966@nixpkgs.nixlore.dev>
-References: <5966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Postgis 2.1.4 support
+Date: Sat, 22 Jul 2017 06:42:20 +0000
+Message-ID: <5926.c317160743@nixpkgs.nixlore.dev>
+In-Reply-To: <5926@nixpkgs.nixlore.dev>
+References: <5926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5966
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/5926#issuecomment-317160743
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Currently trying to make this work for darwin. There's actually a typo in `buil{d|t}Inputs`. That's probably why it needs some extra manual `preConfigure` and `NIX_LDFLAGS`.
