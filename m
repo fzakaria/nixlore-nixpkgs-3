@@ -1,23 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add ABC verifier library in addition to the executable.
-Date: Sat, 22 Jul 2017 08:53:46 +0000
-Message-ID: <27198.rc128893045@nixpkgs.nixlore.dev>
-In-Reply-To: <27198.patch.07b2f752ebf8@nixpkgs.nixlore.dev>
-References: <27198@nixpkgs.nixlore.dev> <27198.patch.07b2f752ebf8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] programs.zsh.ohMyZsh: add `package` option to make package overrides on module-base easier
+Date: Sat, 22 Jul 2017 09:00:36 +0000
+Message-ID: <27469.merged.1500714036@nixpkgs.nixlore.dev>
+In-Reply-To: <27469@nixpkgs.nixlore.dev>
+References: <27469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27198#discussion_r128893045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27469
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/logic/abc/libabc.nix b/pkgs/applications/science/logic/abc/libabc.nix
-> @@ -30,6 +30,6 @@ stdenv.mkDerivation rec {
->      homepage    = "https://people.eecs.berkeley.edu/~alanmi/abc/abc.htm";
->      license     = stdenv.lib.licenses.mit;
->      platforms   = stdenv.lib.platforms.unix;
-> -    maintainers = [ stdenv.lib.maintainers.thoughtpolice ];
-> +    maintainers = [ ];
-
-Do you want to maintain this package instead?
+Merged into master as b1bff52a5ccc13ad9cde42dcf9eb876e566ba457.
