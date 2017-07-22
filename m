@@ -1,29 +1,20 @@
-From: "wizzup" <wizzup@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.django_extensions : init at 1.8.1
-Date: Sat, 22 Jul 2017 09:39:03 +0000
-Message-ID: <27378.rc128893719@nixpkgs.nixlore.dev>
-In-Reply-To: <27378.rc128795597@nixpkgs.nixlore.dev>
-References: <27378@nixpkgs.nixlore.dev> <27378.rc128795597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Sat, 22 Jul 2017 09:43:05 +0000
+Message-ID: <27319.c317171350@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27378#discussion_r128893719
-X-GitHub-Login: wizzup
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-317171350
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "${pname}";
-> +    repo = "${pname}";
-> +    rev = "${version}";
-> +    sha256 = "08rd9zswvjb9dixzyd3p3l3hw3wwhqkgyjvid65niybzjl1xdb5h";
-> +  };
-> +
-> +  buildInputs = [ django vobject mock tox pytestcov pytest-django pytest shortuuid];
+@cstrahan
+> As I understand it (and perhaps @ElvishJerricco can correct me if I've got any of this wrong), the idea is that the output is a projection of the usual fixpoint. Now, when you override/extend/overridePackage the set, you're tweaking the underlying fixpoint, and you get a new resulting projection. This allows for a different interface to be exposed to the end user rather than the inner fixpoint.
 
-Thank a lot. I don't really understand build system (`buildInputs`, `propagatedBuildInputs`, `nativeBuildInputs`, etc). I try reading [manual](https://nixos.org/nixpkgs/manual/#handling-dependencies) but doesn't fully get them.
+There is no such thing as outer / inner fix-point, except added in these patches.  The reason why it is added is totally obscure to me.  Making relations between the final set of packages should be done through `self`, which is supposed to take the latest state of the packages.  Adding an additional fix-point on top of `self` does not add any new feature which is not supported by the `self` fix-point already.
 
-Never have any problem with current expression, so I assume I wrote it correctly.
+I do not understand why we need this extra fix-point.  If this work would be rewritten without this extra fix-point then I would more inclined to accept it.
