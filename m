@@ -1,23 +1,23 @@
-From: "hyphon81" <hyphon81@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: qemu.conf doesn't point to UEFI
-Date: Sat, 22 Jul 2017 13:09:17 +0000
-Message-ID: <25209.c317182747@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2017 15:31:37 +0000
+Message-ID: <25209.c317191010@nixpkgs.nixlore.dev>
 In-Reply-To: <25209@nixpkgs.nixlore.dev>
 References: <25209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25209#issuecomment-317182747
-X-GitHub-Login: hyphon81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25209#issuecomment-317191010
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In not modified pkgs, I was failed to boot from iso files(ubuntu 16.04 and CentOS 7) on NixOS.
-I'm using this NixOS version.
-```
-$ nixos-version
-17.03.1556.4d1e1d07f9 (Gorilla)
-```
-Previously, the QEMU virtual machine's video console were black out and nothing to do when I used QEMU with OVMF.
-And I switched edk2 version to newest, then virtual machines are running fine.
-So, it caused by edk2(OVMF)'s version change to run VMs with OVMF. At least, I think this is not wrong...
+@hyphon81: Weird. I'm on NixOS 17.03.git.7b390ba. That's just a few commits later and I don't see anything relevant to that issue in this commit range.
+
+I did this:
+
+virt-manger > File > New Virtual Machine > Select "Local install media (ISO image or CDROM)" > Forward > Select ISO image (Ubuntu 16.04)  > Forward > Forward > Forward > Click "Customize configuration before install"
+
+(The difference between the above steps and OP is that I use "Local install media" instead of "Network boot" and don't deselect "Enable storage". I don't think that should affect the outcome.)
+
+In the "Customize configuration before install" step I'm able to switch between BIOS and UEFI.
