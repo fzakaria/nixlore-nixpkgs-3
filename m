@@ -1,31 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: libxml2 - xsltproc is missing
-Date: Sat, 22 Jul 2017 18:03:34 +0000
-Message-ID: <27569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] C-ares: Fix for CVE-2017-1000381
+Date: Sat, 22 Jul 2017 18:21:31 +0000
+Message-ID: <27558.c317201287@nixpkgs.nixlore.dev>
+In-Reply-To: <27558@nixpkgs.nixlore.dev>
+References: <27558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27569
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27558#issuecomment-317201287
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The `xsltproc` program is missing from the libxml2 package.
-
-### Steps to reproduce
-```
-$ nix-shell -p libxml2
-[nix-shell] $ xsltproc
-bash: xsltproc: command not found
-```
-
-## Technical details
-
-* System: NixOS 17.09.git.90afb0c (Hummingbird)
-* Nix version: 1.11.13
-* Nixpkgs version: 17.09.git.32a351a0aa
-* Sandboxing enabled: build-use-sandbox = true
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/27569
+Unfortunately staging is currently broken but otherwise this should have gone through staging (>13000 rebuilds although some may be from 2fb3cc1e6d0df4b973e22d5b104dcd13716cccca).
