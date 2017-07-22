@@ -1,27 +1,25 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glusterfs service: add support for TLS communication
-Date: Sat, 22 Jul 2017 17:08:42 +0000
-Message-ID: <27340.rc128900814@nixpkgs.nixlore.dev>
-In-Reply-To: <27340.rc128896646@nixpkgs.nixlore.dev>
-References: <27340@nixpkgs.nixlore.dev> <27340.rc128896646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
+Date: Sat, 22 Jul 2017 17:10:07 +0000
+Message-ID: <27344.rc128900841@nixpkgs.nixlore.dev>
+In-Reply-To: <27344.rc128895585@nixpkgs.nixlore.dev>
+References: <27344@nixpkgs.nixlore.dev> <27344.rc128895585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27340#discussion_r128900814
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r128900841
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
-> @@ -5,6 +5,22 @@ with lib;
-> [...]
-> +  else
-> +  ''
-> +    rm -f /var/lib/glusterd/secure-access
-> +  '';
-> +
-> +  restartTriggers = [
-> +    config.environment.etc."ssl/glusterfs.pem".source
-> +    config.environment.etc."ssl/glusterfs.key".source
+> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
+> @@ -12,8 +12,9 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "bistromath";
+>      repo = "gr-ais";
+> -    rev = "1863d1bf8a7709a8dfedb3ddb8e2b99112e7c872";
+> -    sha256 = "1vl3kk8xr2mh5lf31zdld7yzmwywqffffah8iblxdzblgsdwxfl6";
+> +    # Upstream PR: https://github.com/bistromath/gr-ais/commit/8502d0252a2a1a9b8d1a71795eaeb5d820684054
+> +    "rev" = "8502d0252a2a1a9b8d1a71795eaeb5d820684054";
 
-What is a better approach?
+Yes, version should be the commit date (for unversioned repositories).
