@@ -1,15 +1,27 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Sat, 22 Jul 2017 16:50:20 +0000
-Message-ID: <27344.c317195682@nixpkgs.nixlore.dev>
-In-Reply-To: <27344@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glusterfs service: add support for TLS communication
+Date: Sat, 22 Jul 2017 17:08:42 +0000
+Message-ID: <27340.rc128900814@nixpkgs.nixlore.dev>
+In-Reply-To: <27340.rc128896646@nixpkgs.nixlore.dev>
+References: <27340@nixpkgs.nixlore.dev> <27340.rc128896646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#issuecomment-317195682
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27340#discussion_r128900814
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, that one (possibly along with a few others) is intermittent based on the amount of CPU usage since it basically generates large amounts of data and operates on the data stream. Although it didn't fail on my NixOS build, I'm going to go through and disable any tests that may cause non-deterministic behavior.
+> diff --git a/nixos/modules/services/network-filesystems/glusterfs.nix b/nixos/modules/services/network-filesystems/glusterfs.nix
+> @@ -5,6 +5,22 @@ with lib;
+> [...]
+> +  else
+> +  ''
+> +    rm -f /var/lib/glusterd/secure-access
+> +  '';
+> +
+> +  restartTriggers = [
+> +    config.environment.etc."ssl/glusterfs.pem".source
+> +    config.environment.etc."ssl/glusterfs.key".source
+
+What is a better approach?
