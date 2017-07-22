@@ -1,20 +1,15 @@
-From: "lukeadams" <lukeadams@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Fri, 21 Jul 2017 23:21:09 +0000
-Message-ID: <27344.c317133871@nixpkgs.nixlore.dev>
-In-Reply-To: <27344@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/lighttpd: misc improvements
+Date: Sat, 22 Jul 2017 01:40:26 +0000
+Message-ID: <27465.c317145412@nixpkgs.nixlore.dev>
+In-Reply-To: <27465@nixpkgs.nixlore.dev>
+References: <27465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#issuecomment-317133871
-X-GitHub-Login: lukeadams
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27465#issuecomment-317145412
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bjornfor I resolved the stylistic issues (whitespace and commit message related). I've also disabled that specific failing test on Linux. I'm rebuilding on Darwin and NixOS to be sure nothing broke after rebasing against master.
-
-- [x] [MacOS Sierra, Nix multiuser](https://gist.github.com/lukeadams/966d4689e0fb29134829de7a02982c8b)
-- [x] NixOS
-
-Sorry about the extensive reviewing work - I've learned so much from this!
+Yeah, I'd prefer see them continue defaulting to off.
