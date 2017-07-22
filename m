@@ -1,39 +1,32 @@
 From: "adisbladis" <adis@blad.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pythonPackages.zconfig: Add missing build-time only dependencies
-Date: Sat, 22 Jul 2017 02:38:51 +0000
-Message-ID: <27556.patch.0aba4aca9eac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pythonPackages.btrees: Add missing build-time only dependencies
+Date: Sat, 22 Jul 2017 02:38:52 +0000
+Message-ID: <27556.patch.834b76c8c67b@nixpkgs.nixlore.dev>
 In-Reply-To: <27556@nixpkgs.nixlore.dev>
 References: <27556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27556/commits/0aba4aca9eacf772867362990cf62bf8c4db5444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27556/commits/834b76c8c67bb228d6698e8024cf4b5cf830e7d2
 X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zconfig/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/btrees/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/zconfig/default.nix b/pkgs/development/python-modules/zconfig/default.nix
-index aa90bf0ce1a6..5e7c762d03af 100644
---- a/pkgs/development/python-modules/zconfig/default.nix
-+++ b/pkgs/development/python-modules/zconfig/default.nix
-@@ -2,6 +2,8 @@
- , fetchPypi
- , buildPythonPackage
- , zope_testrunner
-+, manuel
-+, docutils
- }:
+diff --git a/pkgs/development/python-modules/btrees/default.nix b/pkgs/development/python-modules/btrees/default.nix
+index 7cb10d96f905..7bfad0d4f5e2 100644
+--- a/pkgs/development/python-modules/btrees/default.nix
++++ b/pkgs/development/python-modules/btrees/default.nix
+@@ -5,7 +5,8 @@ buildPythonPackage rec {
+   version = "4.4.1";
+   name = "${pname}-${version}";
  
- buildPythonPackage rec {
-@@ -16,6 +18,7 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [ persistent zope_interface transaction ];
++  buildInputs = [ transaction ];
++  propagatedBuildInputs = [ persistent zope_interface ];
  
-   patches = [ ./skip-broken-test.patch ];
- 
-+  buildInputs = [ manuel docutils ];
-   propagatedBuildInputs = [ zope_testrunner ];
- 
-   meta = with stdenv.lib; {
+   src = fetchPypi {
+     inherit pname version;
