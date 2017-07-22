@@ -1,15 +1,15 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "joachifm" <joachifm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling TLS via `users.ldap` disables peer checking
-Date: Sat, 22 Jul 2017 15:01:54 +0000
-Message-ID: <27506.c317189254@nixpkgs.nixlore.dev>
-In-Reply-To: <27506@nixpkgs.nixlore.dev>
-References: <27506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
+Date: Sat, 22 Jul 2017 15:21:38 +0000
+Message-ID: <27522.c317190510@nixpkgs.nixlore.dev>
+In-Reply-To: <27522@nixpkgs.nixlore.dev>
+References: <27522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27506#issuecomment-317189254
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522#issuecomment-317190510
+X-GitHub-Login: joachifm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't know much about LDAP, but I think the in the worse case we could assert that the line is not present in the final content of the configuration file.  Still, I don't think we have any failing test case in NixOS at the moment.
+In the short term, can @Ericson2314 and others who wish to work on fundamental features be allotted a jobset(s) on hydra, so that `staging` can return to serve its original purpose? I know there are some such jobsets already but it's not at all transparent how they are allocated.
