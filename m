@@ -1,15 +1,15 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Enabling TLS via `users.ldap` disables peer checking
-Date: Sat, 22 Jul 2017 13:37:47 +0000
-Message-ID: <27506.c317184249@nixpkgs.nixlore.dev>
-In-Reply-To: <27506@nixpkgs.nixlore.dev>
-References: <27506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bochs: 2.6.8 -> 2.6.9
+Date: Sat, 22 Jul 2017 13:43:19 +0000
+Message-ID: <27278.c317184484@nixpkgs.nixlore.dev>
+In-Reply-To: <27278@nixpkgs.nixlore.dev>
+References: <27278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27506#issuecomment-317184249
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27278#issuecomment-317184484
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sure it could be done, @nbp :) I don't know LDAP though. Can you do it?
+Yes, the image is trivial indeed.
