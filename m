@@ -1,13 +1,13 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] glusterfs service: add support for TLS communication
-Date: Sat, 22 Jul 2017 18:23:34 +0000
-Message-ID: <27340.rc128902320@nixpkgs.nixlore.dev>
+Date: Sat, 22 Jul 2017 18:36:24 +0000
+Message-ID: <27340.rc128902590@nixpkgs.nixlore.dev>
 In-Reply-To: <27340.rc128901788@nixpkgs.nixlore.dev>
 References: <27340@nixpkgs.nixlore.dev> <27340.rc128901788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27340#discussion_r128902320
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27340#discussion_r128902590
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  ''
 > +    rm -f /var/lib/glusterd/secure-access
 
-If we don't want to add the keys to the nixstore and don't manipulate the file in `/var/lib/glusterd` then there is actually nothing much this change does. As anyway everything (put keys somewhere, put activation file in `/var`) has to be done outside of nix?
+I think you misunderstood me: I think this PR is good, and that deleting `secure-access` here is OK. You just need to document that behaviour in the option `description`.
+
+Also, having the pubkey in the store is OK, it's just the private key that should be a file path instead.
