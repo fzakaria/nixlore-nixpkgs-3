@@ -1,25 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Gnuradio: Enable Darwin Support
-Date: Sat, 22 Jul 2017 11:54:48 +0000
-Message-ID: <27344.rc128895585@nixpkgs.nixlore.dev>
-In-Reply-To: <27344.patch.03193f542edf@nixpkgs.nixlore.dev>
-References: <27344@nixpkgs.nixlore.dev> <27344.patch.03193f542edf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: Ask for docs
+Date: Sat, 22 Jul 2017 12:46:36 +0000
+Message-ID: <27331.c317181329@nixpkgs.nixlore.dev>
+In-Reply-To: <27331@nixpkgs.nixlore.dev>
+References: <27331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27344#discussion_r128895585
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27331#issuecomment-317181329
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gnuradio-ais/default.nix b/pkgs/applications/misc/gnuradio-ais/default.nix
-> @@ -12,8 +12,9 @@ stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "bistromath";
->      repo = "gr-ais";
-> -    rev = "1863d1bf8a7709a8dfedb3ddb8e2b99112e7c872";
-> -    sha256 = "1vl3kk8xr2mh5lf31zdld7yzmwywqffffah8iblxdzblgsdwxfl6";
-> +    # Upstream PR: https://github.com/bistromath/gr-ais/commit/8502d0252a2a1a9b8d1a71795eaeb5d820684054
-> +    "rev" = "8502d0252a2a1a9b8d1a71795eaeb5d820684054";
-
-Don't forget to update "version" above.
+ I agree, but having a final-moment-checkbox will be good I think. I've seen people worried they can't tick the macos box b/c they don't have it -- they see the tickmarks as obligations. I'll merge this today if nobody replies.
