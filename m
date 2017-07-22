@@ -1,36 +1,15 @@
-From: "adisbladis" <adis@blad.is>
+From: "mention-bot" <mention-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] c-ares: 1.12.0 -> 1.13.0 for CVE-2017-1000381
-Date: Sat, 22 Jul 2017 03:55:01 +0000
-Message-ID: <27558.patch.66976bc6704e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] C-ares: Fix for CVE-2017-1000381
+Date: Sat, 22 Jul 2017 03:55:02 +0000
+Message-ID: <27558.c317152086@nixpkgs.nixlore.dev>
 In-Reply-To: <27558@nixpkgs.nixlore.dev>
 References: <27558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27558/commits/66976bc6704efbe065f77559ab6b391e1300f8c3
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27558#issuecomment-317152086
+X-GitHub-Login: mention-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/c-ares/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/c-ares/default.nix b/pkgs/development/libraries/c-ares/default.nix
-index 482cf9fdfadd..025e11e0755b 100644
---- a/pkgs/development/libraries/c-ares/default.nix
-+++ b/pkgs/development/libraries/c-ares/default.nix
-@@ -1,11 +1,11 @@
- { stdenv, fetchurl }:
- 
- stdenv.mkDerivation rec {
--  name = "c-ares-1.12.0";
-+  name = "c-ares-1.13.0";
- 
-   src = fetchurl {
-     url = "http://c-ares.haxx.se/download/${name}.tar.gz";
--    sha256 = "1yv5ygkd813glz8hbagykgp1hlb6450chig061hr7pyw7i0gk4l6";
-+    sha256 = "19qxhv9aiw903fr808y77r6l9js0fq9m3gcaqckan9jan7qhixq3";
-   };
- 
-   meta = with stdenv.lib; {
+@adisbladis, thanks for your PR! By analyzing the history of the files in this pull request, we identified @grahamc and @wkennington to be potential reviewers.
