@@ -1,17 +1,23 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "vyp" <vyp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mailutils: 2.2 -> 3.2
-Date: Sun, 23 Jul 2017 19:19:41 +0000
-Message-ID: <27580.c317275604@nixpkgs.nixlore.dev>
-In-Reply-To: <27580@nixpkgs.nixlore.dev>
-References: <27580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] setroot: 1.4.4 -> 2.0.1
+Date: Sun, 23 Jul 2017 19:40:54 +0000
+Message-ID: <27564.rc128927770@nixpkgs.nixlore.dev>
+In-Reply-To: <27564.rc128914260@nixpkgs.nixlore.dev>
+References: <27564@nixpkgs.nixlore.dev> <27564.rc128914260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27580#issuecomment-317275604
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27564#discussion_r128927770
+X-GitHub-Login: vyp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails with sandboxing turned on. I'll have a look if I can fix this right away.
+> diff --git a/pkgs/tools/X11/setroot/default.nix b/pkgs/tools/X11/setroot/default.nix
+> @@ -5,14 +5,14 @@
+>  assert enableXinerama -> libXinerama != null;
+>  
+>  stdenv.mkDerivation rec {
+> -  version = "1.4.4";
+> +  version = "2017-01-24";
 
-@Mic92 the patch didn't apply, I added an `excludes` param to `fetchpatch`.
+Updated to point to latest v2.0.1 tag. :)
