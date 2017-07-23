@@ -1,12 +1,12 @@
 From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mailutils: 2.2 -> 3.2
-Date: Sun, 23 Jul 2017 13:32:48 +0000
-Message-ID: <27580.rc128919641@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2017 13:38:37 +0000
+Message-ID: <27580.rc128919770@nixpkgs.nixlore.dev>
 In-Reply-To: <27580.rc128918945@nixpkgs.nixlore.dev>
 References: <27580@nixpkgs.nixlore.dev> <27580.rc128918945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27580#discussion_r128919641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27580#discussion_r128919770
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Add missing files.
 > +    cp ${./readmsg-tests}/* readmsg/tests/
 
-They have always been in the upstream repository, but they are missing from the released archive! I copied this fix from http://data.gpo.zugaina.org/gentoo/net-mail/mailutils/mailutils-3.2.ebuild
+We could use repository snapshot which contains these files: http://git.savannah.gnu.org/cgit/mailutils.git/snapshot/mailutils-release-3.2.tar.gz
