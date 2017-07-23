@@ -1,19 +1,55 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ericsagnes" <ericsagnes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv: SHELL being prepended to makeFlags everytime buildPhase is called
-Date: Sun, 23 Jul 2017 03:34:23 +0000
-Message-ID: <27533.c317226329@nixpkgs.nixlore.dev>
-In-Reply-To: <27533@nixpkgs.nixlore.dev>
-References: <27533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixpkgs: poor mans doc blocks wip / rfc / etc
+Date: Sun, 23 Jul 2017 03:44:15 +0000
+Message-ID: <27394.c317226633@nixpkgs.nixlore.dev>
+In-Reply-To: <27394@nixpkgs.nixlore.dev>
+References: <27394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27533#issuecomment-317226329
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27394#issuecomment-317226633
+X-GitHub-Login: ericsagnes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've implemented an abstraction of `make` [here](https://github.com/Infinisil/nixpkgs/commit/c0b82dd74a5e0e2c51b738639d4647b94f3ec244). A side-effect of how I did it is that now all phases use the same set of make flags, that is a `SHELL=$SHELL` flag, parallel flags, `makeFlags` and makefile flag, some of which were not present in all phases before (notably `distPhase`). Also I changed it so that all make flags are now echoed (I don't know why this wasn't done before).
+For the record, I use a similar approach to #23505 in styx to generate library documentation and automatic tests, so far it works pretty well with no visible performance impact, but styx codebase size is nowhere close to nixpkgs.
 
-I also did an alternative version [here](https://github.com/Infinisil/nixpkgs/commit/afa29c636f6cc8a3734f291fac9f4783b62ff5d2) where I'm using indirect expansion to get a better abstraction. The disadvantage is that if one was to search the source for e.g. `buildFlags` they wouldn't find anything.
+It is still very basic and makes function declarations a lot more verbose, but having generated documentation and tests can really help.
 
-Note that I didn't thoroughly test this change yet (it takes forever to rebuild everything), but `nix-build -A hello` does not error in the first 5 minutes.
+Example of generated docs: https://styx-static.github.io/styx-site/documentation/library.html
+Exemple of a test run (with a voluntary error in the expected result to show interesting output):
+
+```
+57 tests run.
+- 56 success(es).
+- 1 failure(s).
+
+Failures details:
+
+====================
+lib.utils.sortBy, example number 1:
+
+code:
+---
+sortBy "priority" "asc" [ { priority = 5; } { priority = 2; } ]
+---
+
+expected:
+---
+[ {
+  priority = 2;
+} {
+  priority = 3;
+} ]
+---
+
+got:
+---
+[ {
+  priority = 2;
+} {
+  priority = 5;
+} ]
+---
+====================
+```
