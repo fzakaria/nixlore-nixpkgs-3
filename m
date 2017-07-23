@@ -1,60 +1,50 @@
 From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] darwin-CF: use @rpath for library id and add an rpath entry for CF based on NIX_COREFOUNDATION_RPATH
-Date: Sun, 23 Jul 2017 22:23:09 +0000
-Message-ID: <27598.patch.92652b4d79cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] darwin-frameworks: use the system CF when frameworks are used
+Date: Sun, 23 Jul 2017 22:23:10 +0000
+Message-ID: <27598.patch.cc1bfbd9a7f0@nixpkgs.nixlore.dev>
 In-Reply-To: <27598@nixpkgs.nixlore.dev>
 References: <27598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27598/commits/92652b4d79cf09705c011dbf1c38bc871a4011c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27598/commits/cc1bfbd9a7f0fe7f7c4f0dec81990b5ce7d6cff3
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This will get propagated down to other libraries loaded because
+everything in nixpkgs references CF based on an rpath entry.
 ---
- pkgs/build-support/cc-wrapper/ld-wrapper.sh                  | 4 ++++
- pkgs/os-specific/darwin/apple-source-releases/CF/default.nix | 2 +-
- pkgs/stdenv/darwin/default.nix                               | 1 +
- 3 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/os-specific/darwin/apple-sdk/default.nix            | 2 +-
+ .../os-specific/darwin/apple-sdk/framework-setup-hook.sh | 9 +++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/os-specific/darwin/apple-sdk/framework-setup-hook.sh
 
-diff --git a/pkgs/build-support/cc-wrapper/ld-wrapper.sh b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-index a775b6da8237..38712665e432 100644
---- a/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-+++ b/pkgs/build-support/cc-wrapper/ld-wrapper.sh
-@@ -145,6 +145,10 @@ if [ "$NIX_@infixSalt@_DONT_SET_RPATH" != 1 ]; then
-             fi
-         done
-     done
+diff --git a/pkgs/os-specific/darwin/apple-sdk/default.nix b/pkgs/os-specific/darwin/apple-sdk/default.nix
+index 73126ce1f5c1..957b610f3a25 100644
+--- a/pkgs/os-specific/darwin/apple-sdk/default.nix
++++ b/pkgs/os-specific/darwin/apple-sdk/default.nix
+@@ -134,7 +134,7 @@ let
+     propagatedBuildInputs = deps;
+ 
+     # don't use pure CF for dylibs that depend on frameworks
+-    setupHook = ../../../build-support/setup-hooks/fix-darwin-frameworks.sh;
++    setupHook = ./framework-setup-hook.sh;
+ 
+     # allows building the symlink tree
+     __impureHostDeps = [ "/System/Library/Frameworks/${name}.framework" ];
+diff --git a/pkgs/os-specific/darwin/apple-sdk/framework-setup-hook.sh b/pkgs/os-specific/darwin/apple-sdk/framework-setup-hook.sh
+new file mode 100644
+index 000000000000..9d96a4adbaa1
+--- /dev/null
++++ b/pkgs/os-specific/darwin/apple-sdk/framework-setup-hook.sh
+@@ -0,0 +1,9 @@
++# This configures the stdenv to use /System/Library/Frameworks/CoreFoundation.framework
++# instead of the nix version by including the system frameworks path
++# as an rpath entry when creating binaries.
 +
-+    if [ -n "${NIX_COREFOUNDATION_RPATH:-}" ]; then
-+      extraAfter+=(-rpath $NIX_COREFOUNDATION_RPATH)
-+    fi
- fi
- 
- 
-diff --git a/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix b/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix
-index e44966aa84d6..5589d1592f46 100644
---- a/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix
-+++ b/pkgs/os-specific/darwin/apple-source-releases/CF/default.nix
-@@ -18,7 +18,7 @@ appleDerivation {
-       --replace "/usr/sbin/" "" \
-       --replace "/bin/" "" \
-       --replace "INSTALLNAME=/System" "INSTALLNAME=$out" \
--      --replace "install_name_tool -id /System" "install_name_tool -id $out" \
-+      --replace "install_name_tool -id /System/Library/Frameworks" "install_name_tool -id @rpath" \
-       --replace 'chown -RH -f root:wheel $(DSTBASE)/CoreFoundation.framework' "" \
-       --replace 'chmod -RH' 'chmod -R'
- 
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 61b7df195434..6739ce3f5c8f 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -300,6 +300,7 @@ in rec {
-     targetPlatform = localSystem;
- 
-     preHook = commonPreHook + ''
-+      export NIX_COREFOUNDATION_RPATH=${pkgs.darwin.CF}/Library/Frameworks
-       export PATH_LOCALE=${pkgs.darwin.locale}/share/locale
-     '';
- 
++useSystemCoreFoundationFramework () {
++  export NIX_COREFOUNDATION_RPATH=/System/Library/Frameworks
++}
++
++envHooks+=(useSystemCoreFoundationFramework)
