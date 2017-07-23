@@ -1,21 +1,18 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hamster does not start
-Date: Sun, 23 Jul 2017 12:53:32 +0000
-Message-ID: <27498.c317251029@nixpkgs.nixlore.dev>
-In-Reply-To: <27498@nixpkgs.nixlore.dev>
-References: <27498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] linode-api: init at 4.1.1b2
+Date: Sun, 23 Jul 2017 13:20:27 +0000
+Message-ID: <27544.c317252708@nixpkgs.nixlore.dev>
+In-Reply-To: <27544@nixpkgs.nixlore.dev>
+References: <27544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27498#issuecomment-317251029
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27544#issuecomment-317252708
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested it now an got missing dbus service (like in the post above). It can be fixed with this config:
+Please disable check out the reason for failing tests: 
+https://gist.github.com/Mic92/ebca4d7c604dce042e56cf6e02fab766
 
-```
-  services.dbus.packages = with pkgs; [ gnome3.gconf hamster-time-tracker ];
-```
-
-UPDATE: Tested on NixOS 17.03.
+If it turns out that tests cannot be run inside a nix build sandbox due network restriction, you can disable them using `doCheck = false;` with a comment, why we cannot run the tests.
