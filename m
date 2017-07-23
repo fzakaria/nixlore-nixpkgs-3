@@ -1,23 +1,15 @@
-From: "vyp" <vyp@users.noreply.github.com>
+From: "robinp" <robinp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setroot: 1.4.4 -> 2.0.1
-Date: Sun, 23 Jul 2017 19:40:54 +0000
-Message-ID: <27564.rc128927770@nixpkgs.nixlore.dev>
-In-Reply-To: <27564.rc128914260@nixpkgs.nixlore.dev>
-References: <27564@nixpkgs.nixlore.dev> <27564.rc128914260@nixpkgs.nixlore.dev>
+Subject: Re: Package Kythe
+Date: Sun, 23 Jul 2017 19:47:58 +0000
+Message-ID: <27590.c317277198@nixpkgs.nixlore.dev>
+In-Reply-To: <27590@nixpkgs.nixlore.dev>
+References: <27590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27564#discussion_r128927770
-X-GitHub-Login: vyp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27590#issuecomment-317277198
+X-GitHub-Login: robinp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/X11/setroot/default.nix b/pkgs/tools/X11/setroot/default.nix
-> @@ -5,14 +5,14 @@
->  assert enableXinerama -> libXinerama != null;
->  
->  stdenv.mkDerivation rec {
-> -  version = "1.4.4";
-> +  version = "2017-01-24";
-
-Updated to point to latest v2.0.1 tag. :)
++@creachadair FYI. Maybe there's a Nix enthusiast lying around :)
