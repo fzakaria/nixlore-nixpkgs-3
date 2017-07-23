@@ -1,59 +1,50 @@
-From: "Robin Gloster" <mail@glob.in>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] fetchpatch: add excludes param and fix mailutils patch
-Date: Sun, 23 Jul 2017 10:49:40 +0000
-Message-ID: <27580.patch.a203859b0b04@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mailutils: fix sandbox download
+Date: Sun, 23 Jul 2017 10:49:41 +0000
+Message-ID: <27580.patch.f1a2b227c966@nixpkgs.nixlore.dev>
 In-Reply-To: <27580@nixpkgs.nixlore.dev>
 References: <27580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27580/commits/a203859b0b047fbd5de65fdc75a975ab0094c7db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27580/commits/f1a2b227c966c6e9fac445cde3d6b29e434734bb
 X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchpatch/default.nix   | 9 ++++++---
- pkgs/tools/networking/mailutils/default.nix | 3 ++-
- 2 files changed, 8 insertions(+), 4 deletions(-)
+ pkgs/tools/networking/mailutils/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/fetchpatch/default.nix b/pkgs/build-support/fetchpatch/default.nix
-index a6ddf132cd5b..a9bfac320fb8 100644
---- a/pkgs/build-support/fetchpatch/default.nix
-+++ b/pkgs/build-support/fetchpatch/default.nix
-@@ -5,7 +5,7 @@
- # stripLen acts as the -p parameter when applying a patch.
- 
- { lib, fetchurl, patchutils }:
--{ stripLen ? 0, addPrefixes ? false, ... }@args:
-+{ stripLen ? 0, addPrefixes ? false, excludes ? [], ... }@args:
- 
- fetchurl ({
-   postFetch = ''
-@@ -21,7 +21,10 @@ fetchurl ({
-            --addnewprefix=b/ \
-         ''} \
-         --clean "$out" > "$tmpfile"
--    mv "$tmpfile" "$out"
-+    ${patchutils}/bin/filterdiff \
-+      -p1 \
-+      ${builtins.toString (builtins.map (x: "-x ${x}") excludes)} \
-+      "$tmpfile" > "$out"
-     ${args.postFetch or ""}
-   '';
--} // builtins.removeAttrs args ["stripLen" "addPrefixes"])
-+} // builtins.removeAttrs args ["stripLen" "addPrefixes" "excludes"])
 diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-index 9a8937f1d066..f2635e8f8df7 100644
+index f2635e8f8df7..11653a27a98a 100644
 --- a/pkgs/tools/networking/mailutils/default.nix
 +++ b/pkgs/tools/networking/mailutils/default.nix
-@@ -29,7 +29,8 @@ stdenv.mkDerivation rec {
+@@ -1,4 +1,4 @@
+-{ stdenv, fetchgit, fetchpatch
++{ stdenv, fetchgit, fetchpatch, fetchurl
+ , autoconf, automake, bison, dejagnu, flex, gettext, git, libtool, pkgconfig, rsync, wget
+ , gdbm, pam, readline, ncurses, gnutls, guile, texinfo, gnum4, sasl, fribidi, nettools
+ , gss, mysql }:
+@@ -26,6 +26,11 @@ stdenv.mkDerivation rec {
+     gss mysql.lib
+   ];
+ 
++  radius_m4 = fetchurl {
++    url = "https://git.savannah.gnu.org/cgit/radius.git/plain/scripts/radius.m4?id=d91dd0a1c54ed1d88500d6a33795a77b927d7134";
++    sha256 = "18h81flgfdhx093p3pmi6s3793k5n8aa3hfl2axckn2xjml2bxfx";
++  };
++
    patches = [
      (fetchpatch {
        url = "http://git.gnu.org.ua/cgit/mailutils.git/patch/?id=afbb33cf9ff750e93a9a4c1f51a3b62d584f056e";
--      sha256 = "1w72ymxlkqj2y3gqd2r27g79hxw7xa6j790shsg9i5jhhz3vknjx";
-+      sha256 = "0yzkfx3j1zkkb43fhchjqphw4xznbclj39bjzjggv32gppy6d1db";
-+      excludes = [ "NEWS" ];
-     })
-     ./fix-build-mb-len-max.patch
-     ./fix-test-ali-awk.patch
+@@ -43,7 +48,8 @@ stdenv.mkDerivation rec {
+            -e 's/chmod [24]755/chmod 0755/' \
+       */Makefile{.in,.am}
+     git add gnulib
+-    bash -ex bootstrap
++    install -D ${radius_m4} m4/radius.m4
++    bash -ex bootstrap --skip-po
+   '';
+ 
+   configureFlags = [
