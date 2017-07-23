@@ -1,38 +1,32 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zsh auto-completion for packages in environment not working
-Date: Sun, 23 Jul 2017 16:16:59 +0000
-Message-ID: <27587@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jwm: 1594 -> 1600
+Date: Sun, 23 Jul 2017 16:31:51 +0000
+Message-ID: <27588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27587
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27588
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Things done
 
-zsh cannot find completion files for installed packages. This fails because when `programs.zsh.enableCompletion` is set, `autoload -U compinit && compinit` is run before
-```
-for p in ''${(z)NIX_PROFILES}; do
-   fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions)
-done
-```
-### Steps to reproduce
-```
-environment.systemPackages = [ pass ];
-programs.zsh.enableCompletion = true;
-```
-trying to run `pass <tab>` yields the directories but should show the current entries in pass instead.
-running `autoload -U compinit && compinit` in the interactive shell enables completion again.
-There is also no declarative way to have autoload -U compinit run below the inclusion of the installed completions.
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
 
-## Technical details
-
-* System: 17.09.git.74b40c3
-* Nix version: 1.11.11
-* Nixpkgs version: 17.09.git.74b40c3bd3
-* Sandboxing enabled: build-use-sandbox = true
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27587
+GitHub: https://github.com/NixOS/nixpkgs/pull/27588
+base-commit: 407acb80fc0890e62597e170cc00d9e873e37e34
