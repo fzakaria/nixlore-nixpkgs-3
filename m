@@ -1,15 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.14.0 -> 1.14.2
-Date: Sun, 23 Jul 2017 08:43:18 +0000
-Message-ID: <27572.merged.1500799398@nixpkgs.nixlore.dev>
-In-Reply-To: <27572@nixpkgs.nixlore.dev>
-References: <27572@nixpkgs.nixlore.dev>
+Subject: Re: Upgrading spotify to 1.0.59 causes segfault
+Date: Sun, 23 Jul 2017 08:59:49 +0000
+Message-ID: <27560.c317239039@nixpkgs.nixlore.dev>
+In-Reply-To: <27560@nixpkgs.nixlore.dev>
+References: <27560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27572
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27560#issuecomment-317239039
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53281023253de9962d9b99b900690f194719c7c2.
+#15648 does not currently build, so I can't tell if using that instead would work.
+
+The question still remains though: Should Spotify Testing really be the default option in NixOS?
