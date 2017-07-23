@@ -1,18 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linode-api: init at 4.1.1b2
-Date: Sun, 23 Jul 2017 13:20:27 +0000
-Message-ID: <27544.c317252708@nixpkgs.nixlore.dev>
-In-Reply-To: <27544@nixpkgs.nixlore.dev>
-References: <27544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Sun, 23 Jul 2017 13:23:00 +0000
+Message-ID: <27319.c317252855@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27544#issuecomment-317252708
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-317252855
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please disable check out the reason for failing tests: 
-https://gist.github.com/Mic92/ebca4d7c604dce042e56cf6e02fab766
+@ElvishJerricco There is no issue for using `override` in Nixpkgs, only in the Haskell packages because it is using these `extend` functions within Nixpkgs.
 
-If it turns out that tests cannot be run inside a nix build sandbox due network restriction, you can disable them using `doCheck = false;` with a comment, why we cannot run the tests.
+Would it be possible to replace the `extend` from Haskell by the `extend` used by Nixpkgs stages (overlays), thus using the `override` within the Nixpkgs fixpoint, instead of out-side Haskell packages fix-point? Basically making Haskell packages become an overlay within the Nixpkgs fix-point.
