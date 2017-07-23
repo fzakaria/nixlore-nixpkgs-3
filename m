@@ -1,17 +1,17 @@
-From: "hhomar" <hhomar@users.noreply.github.com>
+From: "kingarrrt" <kingarrrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build simple Go program that makes use of C bindings
-Date: Sat, 22 Jul 2017 18:37:35 +0000
-Message-ID: <25959.c317202151@nixpkgs.nixlore.dev>
-In-Reply-To: <25959@nixpkgs.nixlore.dev>
-References: <25959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.setuptools_scm: 1.15.0 -> 1.15.6
+Date: Sun, 23 Jul 2017 10:03:19 +0000
+Message-ID: <25581.c317242126@nixpkgs.nixlore.dev>
+In-Reply-To: <25581@nixpkgs.nixlore.dev>
+References: <25581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/25959#issuecomment-317202151
-X-GitHub-Login: hhomar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/25581#issuecomment-317242126
+X-GitHub-Login: kingarrrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into this problem adding seccomp support to the docker package. It's caused by the -O2 optimization flag which is being added by the fortify hardening flag.
+This is still a problem - comment out the propagatedBuildInputs line and you will see test failures.
 
-A possible fix would be to add hardeningDisable = [ "fortify" ]; to the buildGoPackage.
+Just rebased off master and updated from 15.5.5 to 15.5.6.
