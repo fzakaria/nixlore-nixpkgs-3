@@ -1,28 +1,34 @@
-From: "ttuegel" <ttuegel@users.noreply.github.com>
+From: "orivej" <orivej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ecryptfs: mount: No such file or directory
-Date: Sun, 23 Jul 2017 20:18:52 +0000
-Message-ID: <27574.c317279210@nixpkgs.nixlore.dev>
-In-Reply-To: <27574@nixpkgs.nixlore.dev>
-References: <27574@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mailutils: 2.2 -> 3.2
+Date: Sun, 23 Jul 2017 20:31:17 +0000
+Message-ID: <27595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27574#issuecomment-317279210
-X-GitHub-Login: ttuegel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27595
+X-GitHub-Login: orivej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have reliably bisected the issue down to commit dfebb66f657240e5448a98d9efc90d4c66825274,
-```
-commit dfebb66f657240e5448a98d9efc90d4c66825274 (refs/bisect/bad)
-Author: Jörg Thalheim <joerg@thalheim.io>
-Date:   Tue May 30 08:47:09 2017 +0100
+###### Motivation for this change
 
-    systemd: v232 -> v233
-    
-    Changelog: https://github.com/systemd/systemd/blob/v233/NEWS
-    
-    Upgrade was pretty smooth. One notably change is the new hybrid cgroup
-    mode: https://github.com/systemd/systemd/blob/v233/NEWS#L5 It should
-    provide better compatibility with docker.
-```
+This is a simpler alternative to #27580.
+
+###### Things done
+
+- [x] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27595
+base-commit: 97544a6c38ccccdb69f32af56b2c01bbf37a4d7b
