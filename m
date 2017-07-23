@@ -1,45 +1,38 @@
-From: "Tim Steinbach" <tim@nequissimus.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dpdk: 16.07.2 -> 17.05.1
-Date: Sun, 23 Jul 2017 15:44:27 +0000
-Message-ID: <27586.patch.fe101d0fb7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <27586@nixpkgs.nixlore.dev>
-References: <27586@nixpkgs.nixlore.dev>
+Subject: zsh auto-completion for packages in environment not working
+Date: Sun, 23 Jul 2017 16:16:59 +0000
+Message-ID: <27587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27586/commits/fe101d0fb7c33f8ad28b4c0b3d47d4517c66fc5b
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27587
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dpdk/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Issue description
 
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index cd561df0ec41..47dc42fed5ee 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -4,11 +4,11 @@ assert lib.versionAtLeast kernel.version "3.18";
- 
- stdenv.mkDerivation rec {
-   name = "dpdk-${version}-${kernel.version}";
--  version = "16.07.2";
-+  version = "17.05.1";
- 
-   src = fetchurl {
-     url = "http://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
--    sha256 = "1mzwazmzpq8mvwiham80y6h53qpvjpp76v0d58gz9bfiphbi9876";
-+    sha256 = "1w3nx5cqf8z600bdlbwz7brmdb5yn233qrqvv24kbmmxhbwp7qld";
-   };
- 
-   buildInputs = [ pkgconfig libvirt ];
-@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
-     install -m 0755 -d $out/${RTE_TARGET}/include
-     install -m 0644 ${RTE_TARGET}/include/rte_config.h $out/${RTE_TARGET}/include
- 
--    cp -pr mk scripts $out/
-+    cp -pr mk $out/
- 
-     mkdir -p $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
-     cp ${RTE_TARGET}/kmod/*.ko $kmod/lib/modules/${kernel.modDirVersion}/kernel/drivers/net
+zsh cannot find completion files for installed packages. This fails because when `programs.zsh.enableCompletion` is set, `autoload -U compinit && compinit` is run before
+```
+for p in ''${(z)NIX_PROFILES}; do
+   fpath+=($p/share/zsh/site-functions $p/share/zsh/$ZSH_VERSION/functions $p/share/zsh/vendor-completions)
+done
+```
+### Steps to reproduce
+```
+environment.systemPackages = [ pass ];
+programs.zsh.enableCompletion = true;
+```
+trying to run `pass <tab>` yields the directories but should show the current entries in pass instead.
+running `autoload -U compinit && compinit` in the interactive shell enables completion again.
+There is also no declarative way to have autoload -U compinit run below the inclusion of the installed completions.
+
+## Technical details
+
+* System: 17.09.git.74b40c3
+* Nix version: 1.11.11
+* Nixpkgs version: 17.09.git.74b40c3bd3
+* Sandboxing enabled: build-use-sandbox = true
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27587
