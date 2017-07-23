@@ -1,10 +1,12 @@
-From: "calbrecht" <calbrecht@users.noreply.github.com>
+From: "Christian Albrecht" <christian.albrecht@mayflower.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] module auditd: break ordering cycle on basic.target/start #11864
-Date: Sun, 23 Jul 2017 07:07:21 +0000
-Message-ID: <27577@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] module auditd: unbreak ordering cycle on basic.target/start #11864
+Date: Sun, 23 Jul 2017 07:07:22 +0000
+Message-ID: <27577.patch.056354bb26ca@nixpkgs.nixlore.dev>
+In-Reply-To: <27577@nixpkgs.nixlore.dev>
+References: <27577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27577/commits/056354bb26ca61e370b216e895080742cfd60f36
 X-GitHub-Login: calbrecht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,30 +15,20 @@ Content-Transfer-Encoding: 8bit
 auditd creates an ordering cycle by adding wantedBy = [ "basic.target" ],
 because of this the job job systemd-update-utmp.service/start is deleted.
 
-adding unitConfig.DefaultDependencies = false; to the auditd service breaks the cycle.
-
-###### Motivation for this change
-
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+adding unitConfig.DefaultDependencies = false; to the auditd service unbreaks the cycle.
 ---
+ nixos/modules/security/auditd.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27577
-base-commit: 869bb2e486435254cde1b6696b24a89180024844
+diff --git a/nixos/modules/security/auditd.nix b/nixos/modules/security/auditd.nix
+index 319dce9a6c55..6abac244dac2 100644
+--- a/nixos/modules/security/auditd.nix
++++ b/nixos/modules/security/auditd.nix
+@@ -13,6 +13,7 @@ with lib;
+       unitConfig = {
+         ConditionVirtualization = "!container";
+         ConditionSecurity = [ "audit" ];
++        DefaultDependencies = false;
+       };
+ 
+       path = [ pkgs.audit ];
