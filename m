@@ -1,20 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "alecmev" <alecmev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unstable channel is severely outdated
-Date: Sun, 23 Jul 2017 21:11:34 +0000
-Message-ID: <27502.c317282499@nixpkgs.nixlore.dev>
+Date: Sun, 23 Jul 2017 21:33:32 +0000
+Message-ID: <27502.c317283766@nixpkgs.nixlore.dev>
 In-Reply-To: <27502@nixpkgs.nixlore.dev>
 References: <27502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27502#issuecomment-317282499
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27502#issuecomment-317283766
+X-GitHub-Login: alecmev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc @cleverca22 and me have looked into this a bit today. There is a recurring scenario of the test failing early (before the actual tests even start) with the message `"error: timed out waiting for the VM to connect"`. @cleverca22 was able to reproduce this error very rarely and was able to [narrow it down](https://gist.github.com/cleverca22/25b44f4f4c76aefe8a5e32fb60eaa226) to [this command](https://github.com/NixOS/nixpkgs/blob/26cf940da87e5f1059d90e7bcd63c22f819421b3/nixos/modules/virtualisation/qemu-vm.nix#L399) not terminating. @grahamc restarted the failing jobs and sure enough, almost all of them passed this time. Where previously about 10 failed with this error, now only 3 do. Restarting those would probably get them to pass too.
+@joachifm The channel is *unstable* after all, so it's understandable for it to be unstable, but I have a feeling that there's a non-negligible amount of people using NixOS as a rolling release distro, like myself, and it would be nice if there was a channel we could rely on (unstable fulfills that role well enough, except for the occasional testing accidents).
 
-Unrelated, the keymap tests were occasionally failing, resulting in a `"1 out of 2 tests succeeded"` log. I tested this repeatedly locally and am now estimating the chance of it happening to be about 1 in 12, probably increasing with the machines current load. Restarting the keymap tests made all of them pass.
-Edit: [This is associated with a 60 second timeout and "f" being the last key tested before that](https://github.com/NixOS/nixpkgs/blob/407acb80fc0890e62597e170cc00d9e873e37e34/nixos/tests/keymap.nix#L56-L58).
-
-And lastly, we didn't look into this, the tests for ssdm and plasma5 are failing for some other reason.
+Semi-off-topic: Theoretically, I could be content with a stable channel, but in practice it just meant twice the amount of troubleshooting and maintenance (been on 16.09 for 1-2 months, when I was starting out with Nix, and I kept stumbling into things which were broken/missing on stable, and fixed on unstable, and my `configuration.nix` was borrowing so much from the master, that I just eventually gave up).
