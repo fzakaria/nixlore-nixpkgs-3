@@ -1,27 +1,37 @@
-From: "orivej" <orivej@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mailutils: 2.2 -> 3.2
-Date: Sun, 23 Jul 2017 15:39:03 +0000
-Message-ID: <27580.rc128922640@nixpkgs.nixlore.dev>
-In-Reply-To: <27580.rc128918945@nixpkgs.nixlore.dev>
-References: <27580@nixpkgs.nixlore.dev> <27580.rc128918945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exfat-nofuse: 2017-01-03 -> 2017-06-19
+Date: Sun, 23 Jul 2017 15:43:38 +0000
+Message-ID: <27585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27580#discussion_r128922640
-X-GitHub-Login: orivej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27585
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/mailutils/default.nix b/pkgs/tools/networking/mailutils/default.nix
-> @@ -1,36 +1,58 @@
-> [...]
->  
-> -  buildInputs =
-> -   [ gettext gdbm libtool pam readline ncurses
-> -     gnutls mysql.lib guile texinfo gnum4 sasl fribidi gss nettools ]
-> -   ++ stdenv.lib.optional doCheck dejagnu;
-> +  preCheck = ''
-> +    # Add missing files.
-> +    cp ${./readmsg-tests}/* readmsg/tests/
+###### Motivation for this change
+Update
 
-It turned out to be more involved. Bootstrapping the build requires a git checkout (and wget, and rsync), so I used fetchgit and added additional dependencies to run `./bootstrap`.
+###### Things done
+
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
+
+- [X] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27585
+base-commit: 407acb80fc0890e62597e170cc00d9e873e37e34
