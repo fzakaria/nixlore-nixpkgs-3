@@ -1,17 +1,30 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] Improved makeOverridable
-Date: Sun, 23 Jul 2017 13:23:00 +0000
-Message-ID: <27319.c317252855@nixpkgs.nixlore.dev>
-In-Reply-To: <27319@nixpkgs.nixlore.dev>
-References: <27319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.django_extensions : init at 1.8.1
+Date: Sun, 23 Jul 2017 13:36:20 +0000
+Message-ID: <27378.rc128919707@nixpkgs.nixlore.dev>
+In-Reply-To: <27378.rc128795597@nixpkgs.nixlore.dev>
+References: <27378@nixpkgs.nixlore.dev> <27378.rc128795597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-317252855
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27378#discussion_r128919707
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco There is no issue for using `override` in Nixpkgs, only in the Haskell packages because it is using these `extend` functions within Nixpkgs.
+> diff --git a/pkgs/development/python-modules/django-extensions/default.nix b/pkgs/development/python-modules/django-extensions/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "${pname}";
+> +    repo = "${pname}";
+> +    rev = "${version}";
+> +    sha256 = "08rd9zswvjb9dixzyd3p3l3hw3wwhqkgyjvid65niybzjl1xdb5h";
+> +  };
+> +
+> +  buildInputs = [ django vobject mock tox pytestcov pytest-django pytest shortuuid];
 
-Would it be possible to replace the `extend` from Haskell by the `extend` used by Nixpkgs stages (overlays), thus using the `override` within the Nixpkgs fixpoint, instead of out-side Haskell packages fix-point? Basically making Haskell packages become an overlay within the Nixpkgs fix-point.
+For python they have the following semantics:
+- `propagatedBuildInputs`: all python packages, which should be available for consumers of this package or in other words runtime dependencies
+- `buildInputs`: dependencies only needed to build the package, for python this is most often test dependencies like `mock` and `pytest`.
+- `nativeBuildInputs`: if this package would be cross-compiled, host-native packages like compilers would be included here, however it is not that common for python packages to require them.
