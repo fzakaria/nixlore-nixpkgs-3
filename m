@@ -2,14 +2,14 @@ From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nodePackages.'@captainsafia/legit': init at 2.0.1
 Date: Sun, 23 Jul 2017 07:28:53 +0000
-Message-ID: <23509.c317234966@nixpkgs.nixlore.dev>
+Message-ID: <23509.closed.1500794933@nixpkgs.nixlore.dev>
 In-Reply-To: <23509@nixpkgs.nixlore.dev>
 References: <23509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23509#issuecomment-317234966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/23509
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closing for now. Due to a new package format in `node2nix` this change contains huge merge conflicts and lack of time to work on the issues coming with this change.
+Closed without merging.
