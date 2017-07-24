@@ -1,40 +1,49 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv-setup: Add quotes that don't do anything for consistency.
-Date: Mon, 24 Jul 2017 17:00:08 +0000
-Message-ID: <27614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin stdenv: Ensure libSystem reexports the right libraries
+Date: Mon, 24 Jul 2017 17:00:09 +0000
+Message-ID: <27614.patch.98cff3f44679@nixpkgs.nixlore.dev>
+In-Reply-To: <27614@nixpkgs.nixlore.dev>
+References: <27614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27614/commits/98cff3f44679665ce0d1da474865db10a1de1439
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@vcunat and others rightly point out that it's easier to quote always than learn Bash's idiosyncrasies enough to know when it doesn't make a difference.
-
-This reverts commit 2743078f664ae07c4bed06a96182c6a86bd7fa32, which removes quotes that don't do anything, and then goes further adding even more quotes.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built stdenv on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The logic was made pure for the normal libSystem, but this change never
+made it to the bootstrap tools. Deduplication the logic as the comment
+suggests would have prevented this, but here's a stop-gap until we do
+so.
 ---
+ pkgs/stdenv/darwin/default.nix               | 2 ++
+ pkgs/stdenv/darwin/unpack-bootstrap-tools.sh | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27614
-base-commit: 47821f1cf0cd853d3d3dfea9259e02fea2766327
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index e7ce04b0a148..cac33a1bebb2 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -50,6 +50,8 @@ in rec {
+     args    = [ ./unpack-bootstrap-tools.sh ];
+ 
+     inherit (bootstrapFiles) mkdir bzip2 cpio tarball;
++    reexportedLibrariesFile =
++      ../../os-specific/darwin/apple-source-releases/Libsystem/reexported_libraries;
+ 
+     __sandboxProfile = binShClosure + libSystemProfile;
+   };
+diff --git a/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh b/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh
+index 66c4e9ebeda9..0da80ec5ce56 100644
+--- a/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh
++++ b/pkgs/stdenv/darwin/unpack-bootstrap-tools.sh
+@@ -26,7 +26,7 @@ install_name_tool \
+   $out/lib/system/libsystem_kernel.dylib
+ 
+ # TODO: this logic basically duplicates similar logic in the Libsystem expression. Deduplicate them!
+-libs=$(otool -arch x86_64 -L /usr/lib/libSystem.dylib | tail -n +3 | awk '{ print $1 }')
++libs=$(cat $reexportedLibrariesFile | grep -v '^#')
+ 
+ for i in $libs; do
+   if [ "$i" != "/usr/lib/system/libsystem_kernel.dylib" ] && [ "$i" != "/usr/lib/system/libsystem_c.dylib" ]; then
