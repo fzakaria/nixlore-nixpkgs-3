@@ -1,29 +1,25 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv-setup: Add quotes that don't do anything for consistency.
-Date: Mon, 24 Jul 2017 17:20:13 +0000
-Message-ID: <27614.rc129098739@nixpkgs.nixlore.dev>
-In-Reply-To: <27614.rc129097251@nixpkgs.nixlore.dev>
-References: <27614@nixpkgs.nixlore.dev> <27614.rc129097251@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/setup.sh: undo `local -n` change
+Date: Mon, 24 Jul 2017 17:20:26 +0000
+Message-ID: <27618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27614#discussion_r129098739
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27618
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -182,31 +182,31 @@ _addRpathPrefix() {
-> [...]
->  isELF() {
-> -    local fn=$1
-> +    local fn="$1"
->      local fd
->      local magic
->      exec {fd}< "$fn"
-> -    read -r -n 4 -u $fd magic
-> +    read -r -n 4 -u "$fd" magic
+`local -n` is theoretically better than the eval solution this is adding back, but until we can rely on a particular version of bash in nix-shell, this just breaks too much stuff.
 
-It's a file descriptor, so yes. From the bash manpage:
+See https://github.com/NixOS/nix/commit/c94f3d5575d7af5403274d1e9e2f3c9d72989751 and https://github.com/NixOS/nix/pull/1483 for the better long-term solution.
 
-> Each redirection that may be preceded by a file descriptor number may instead be preceded by a word of the form {varname}.  In this case, for each redirection operator except >&- and <&-, the shell will allocate a file  descriptor  greater than or equal to 10 and assign it to varname.
+###### Motivation for this change
+
+macOS and CentOS (among probably others) have `nix-shell` broken by default right now. Until `nixpkgs-unstable` gets rid of `local -n`, this will cause (and is causing) a ton of pain. I'm doing this directly against master because I want to get a successful Hydra build to bump `nixpkgs-unstable` back to a good state ASAP.
+
+We'll also need to do this to other `local -n` instances on staging
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27618
+base-commit: 1dd6e7dcbc4ea5ac71815e95b050b45c046d7745
