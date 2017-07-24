@@ -1,49 +1,65 @@
-From: "basvandijk" <basvandijk@users.noreply.github.com>
+From: "Shamash2014" <Shamash2014@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hydra fails to build on release-17.03
-Date: Mon, 24 Jul 2017 07:33:09 +0000
-Message-ID: <27606@nixpkgs.nixlore.dev>
+Subject: Broadcom-STA failed to build on linux kernel > 4.9 & nixos 17.03
+Date: Mon, 24 Jul 2017 07:37:49 +0000
+Message-ID: <27607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27606
-X-GitHub-Login: basvandijk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27607
+X-GitHub-Login: Shamash2014
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed that hydra fails to build on the latest `release-17.03` (8d9c8383f921e84eac21d1125cbaee1f3fa97aed):
+## Issue description
+
+Broadcom-sta wifi driver failed to build on linux kernel > 4.9
+
+### Steps to reproduce
+
+Just run `nixos-rebuid switch`, here is detailed stack trace:
 ```
-$ nix-build -A hydra
-...
-Making all in hydra-eval-jobs
-make[3]: Entering directory '/tmp/nix-build-hydra-2017-06-22.drv-0/hydra-803833aba77e1082c14857aa26933fc7fe5ae190-src/src/hydra-eval-jobs'
-g++ -DHAVE_CONFIG_H -I. -I../..    -I/nix/store/avm18zin1yx7h93gw8lq0kazlwl0ip28-boehm-gc-7.6.0-dev/include -I/nix/store/gx58k0g0z3vcqcw9wbg8hdv79rnddhd3-nix-1.12pre5511_c94f3d55-dev/include/nix -g -O2 -std=c++17 -include nix/config.h -c -o hydra-eval-jobs.o hydra-eval-jobs.cc
-hydra-eval-jobs.cc: In function 'void findJobsWrapped(nix::EvalState&, nix::JSONObject&, const AutoArgs&, nix::Value&, const string&)':
-hydra-eval-jobs.cc:111:47: error: cannot convert 'nix::DrvInfo' to 'bool' for argument '3' to 'std::experimental::fundamentals_v1::optional<nix::DrvInfo> nix::getDerivation(nix::EvalState&, nix::Value&, bool)'
-         if (getDerivation(state, v, drv, false)) {
-                                               ^
-hydra-eval-jobs.cc:116:21: error: 'std::__cxx11::string nix::DrvInfo::system' is private within this context
-             if (drv.system == "unknown")
-                     ^~~~~~
-In file included from hydra-eval-jobs.cc:12:0:
-/nix/store/gx58k0g0z3vcqcw9wbg8hdv79rnddhd3-nix-1.12pre5511_c94f3d55-dev/include/nix/get-drvs.hh:21:20: note: declared private here
-     mutable string system;
-                    ^~~~~~
-hydra-eval-jobs.cc:121:37: error: 'std::__cxx11::string nix::DrvInfo::name' is private within this context
-             res.attr("nixName", drv.name);
-                                     ^~~~
-In file included from hydra-eval-jobs.cc:12:0:
-/nix/store/gx58k0g0z3vcqcw9wbg8hdv79rnddhd3-nix-1.12pre5511_c94f3d55-dev/include/nix/get-drvs.hh:20:20: note: declared private here
-     mutable string name;
-                    ^~~~
-hydra-eval-jobs.cc:122:36: error: 'std::__cxx11::string nix::DrvInfo::system' is private within this context
-             res.attr("system", drv.system);
-                                    ^~~~~~
-In file included from hydra-eval-jobs.cc:12:0:
-/nix/store/gx58k0g0z3vcqcw9wbg8hdv79rnddhd3-nix-1.12pre5511_c94f3d55-dev/include/nix/get-drvs.hh:21:20: note: declared private here
-     mutable string system;
-                    ^~~~~~
+make[1]: Entering directory '/nix/store/qidc6n9jvfzz9jik83m2dv88b7zx76yl-linux-4.12.2-dev/lib/modules/4.12.2/build'
+CFG80211 API is prefered for this kernel version
+Using CFG80211 API
+  LD      /tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta/built-in.o
+  CC [M]  /tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta/src/shared/linux_osl.o
+  CC [M]  /tmp/nix-build-virtualbox-modules-5.1.18-4.12.2.drv-0/virtualbox-5.1.18-modsrc/vboxdrv/linux/SUPDrv-linux.o
+  CC [M]  /tmp/nix-build-virtualbox-modules-5.1.18-4.12.2.drv-0/virtualbox-5.1.18-modsrc/vboxdrv/SUPDrv.o
+  CC [M]  /tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta/src/wl/sys/wl_linux.o
+/tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta/src/wl/sys/wl_linux.c: In function 'wl_monitor':
+/tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta/src/wl/sys/wl_linux.c:2920:10: error: 'struct net_device' has no member named 'last_rx'
+  skb->dev->last_rx = jiffies;
+          ^
+make[4]: *** [/nix/store/qidc6n9jvfzz9jik83m2dv88b7zx76yl-linux-4.12.2-dev/lib/modules/4.12.2/source/scripts/Makefile.build:303: /tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta/src/wl/sys/wl_linux.o] Error 1
+make[3]: *** [/nix/store/qidc6n9jvfzz9jik83m2dv88b7zx76yl-linux-4.12.2-dev/lib/modules/4.12.2/source/Makefile:1512: _module_/tmp/nix-build-broadcom-sta-6.30.223.271-4.12.2.drv-0/broadcom-sta] Error 2
+make[2]: *** [Makefile:152: sub-make] Error 2
+make[1]: *** [Makefile:24: __sub-make] Error 2
+make[1]: Leaving directory '/nix/store/qidc6n9jvfzz9jik83m2dv88b7zx76yl-linux-4.12.2-dev/lib/modules/4.12.2/build'
+make: *** [Makefile:161: all] Error 2
 ```
-@edolstra, @zimbatm I guess this is related to the recent `nixUnstable` [upgrade](https://github.com/NixOS/nixpkgs/commit/02cecb3e8da67fb619bbd45d19296d7ddd44c227).
+Hardware configuration line:
+```
+{ config, lib, pkgs, ... }:
+
+{
+  imports =
+    [ <nixpkgs/nixos/modules/installer/scan/not-detected.nix>
+    ];
+
+  boot.initrd.availableKernelModules = [ "xhci_pci" "ehci_pci" "ahci" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
+  boot.kernelModules = [ "kvm-intel" "wl" ];
+  boot.extraModulePackages = [ config.boot.kernelPackages.broadcom_sta ];
+
+  nix.maxJobs = lib.mkDefault 8;
+}
+
+```
+## Technical details
+
+* System: NixOS: `17.03.1584.48ecdcf598 (Gorilla)`
+* Nix version: `nix-env (Nix) 1.11.11`
+* Nixpkgs version: `17.03.1584.48ecdcf598`
+* Sandboxing enabled: true
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27606
+GitHub: https://github.com/NixOS/nixpkgs/issues/27607
