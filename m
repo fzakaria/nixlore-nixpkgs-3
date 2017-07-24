@@ -1,17 +1,17 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Test failures
-Date: Mon, 24 Jul 2017 15:20:11 +0000
-Message-ID: <27605.c317457513@nixpkgs.nixlore.dev>
+Date: Mon, 24 Jul 2017 15:28:14 +0000
+Message-ID: <27605.c317459923@nixpkgs.nixlore.dev>
 In-Reply-To: <27605@nixpkgs.nixlore.dev>
 References: <27605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27605#issuecomment-317457513
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27605#issuecomment-317459923
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you link to the hydra job/jobset you're looking at?
+I believe I was looking at https://hydra.nixos.org/eval/1377783
 
-FWIW it seems the complaints about removing vde1.ctl are normal and happen even when this test succeeds (example: http://hydra.nixos.org/build/54274143).
+If the messages are normal, what is failing the tests? :D
