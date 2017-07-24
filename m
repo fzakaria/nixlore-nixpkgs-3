@@ -1,37 +1,43 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Patrick Callahan" <patrick.callahan@sigfig.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] html-tidy: 5.2.0 -> 5.4.0
-Date: Mon, 24 Jul 2017 16:21:25 +0000
-Message-ID: <27613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] html-tidy: 5.2.0 -> 5.4.0
+Date: Mon, 24 Jul 2017 16:21:26 +0000
+Message-ID: <27613.patch.edef4459f64c@nixpkgs.nixlore.dev>
+In-Reply-To: <27613@nixpkgs.nixlore.dev>
+References: <27613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27613/commits/edef4459f64cdcf68e052f75c71a13661724458e
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new upstream release
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/text/html-tidy/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27613
-base-commit: 1dd6e7dcbc4ea5ac71815e95b050b45c046d7745
+diff --git a/pkgs/tools/text/html-tidy/default.nix b/pkgs/tools/text/html-tidy/default.nix
+index cc3283cf8541..571dd41244b2 100644
+--- a/pkgs/tools/text/html-tidy/default.nix
++++ b/pkgs/tools/text/html-tidy/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "html-tidy-${version}";
+-  version = "5.2.0";
++  version = "5.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "htacg";
+     repo = "tidy-html5";
+     rev = version;
+-    sha256 = "1yxp3kjsxd5zwwn4r5rpyq5ndyylbcnb9pisdyf7dxjqd47z64bc";
++    sha256 = "1q9ag2dh2j636fw9vyz6gg0kiss8p6lvj22h25nqsw0daan57c32";
+   };
+ 
+   nativeBuildInputs = [ cmake libxslt/*manpage*/ ];
+@@ -33,4 +33,3 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ edwtjo ];
+   };
+ }
+-
