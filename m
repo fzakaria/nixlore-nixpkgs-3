@@ -1,36 +1,37 @@
-From: "jfrankenau" <jfrankenau@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gddccontrol from ddccontrol segfaults
-Date: Mon, 24 Jul 2017 15:40:13 +0000
-Message-ID: <27612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] html-tidy: 5.2.0 -> 5.4.0
+Date: Mon, 24 Jul 2017 16:21:25 +0000
+Message-ID: <27613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27612
-X-GitHub-Login: jfrankenau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27613
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+new upstream release
 
-The GUI `gddccontrol` for `ddccontrol` fails to start with the following error:
+###### Things done
 
-```
-gddccontrol: Relink `/nix/store/13frz5shwmjdsbww7zbg0ki9rycx74zh-ddccontrol-0.4.2/lib/libddccontrol.so.0' with `/nix/store/kjwbqnh13dxh6w4pk2gb3ddmhpiaihqg-glibc-2.25/lib/libpthread.so.0' for IFUNC symbol `system'
-/run/user/1000/nix-shell.QtQeI0/rc: line 1: 14838 Segmentation fault      gddccontrol
-```
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
 
-`ddccontrol` itself works fine.
-
-### Steps to reproduce
-
-    nix-shell -p ddccontrol --run "gddccontrol"
-
-## Technical details
-
-* System: NixOS 17.03.1584.48ecdcf598 (Gorilla)
-* Nix version: 1.11.11
-* Nixpkgs version: 17.03.1596.8d9c8383f9
-* Sandboxing enabled: yes
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27612
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27613
+base-commit: 1dd6e7dcbc4ea5ac71815e95b050b45c046d7745
