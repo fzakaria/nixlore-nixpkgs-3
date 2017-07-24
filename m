@@ -1,50 +1,37 @@
-From: "demokritos" <demokritos@users.noreply.github.com>
+From: "therealpxc" <therealpxc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ibus-setup-hangul in ibus-hangul not working
-Date: Mon, 24 Jul 2017 18:14:38 +0000
-Message-ID: <27619@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.yapf: 0.11.0 -> 0.16.3
+Date: Mon, 24 Jul 2017 18:22:29 +0000
+Message-ID: <27620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27619
-X-GitHub-Login: demokritos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27620
+X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-In executing ibus-setup-hangul, got this error message:
-```
-Traceback (most recent call last):
-  File "/nix/store/7mny8v5nq9s5a343imn8r31gmwrj36qc-ibus-hangul-1.5.0/share/ibus-hangul/setup/main.py", line 23, in <module>
-    from gi.repository import GLib
-ImportError: No module named 'gi'
+###### Motivation for this change
+new upstream release (which includes a fix for a bug where `yapf` couldn't handle non-ASCII characters)
 
-```
-### Steps to reproduce
-1. configuration.nix
-```
-  # Select internationalisation properties.
-  i18n = {
-    consoleFont = "Lat2-Terminus16";
-    #consoleKeyMap = "us";
-    defaultLocale = "en_US.UTF-8";
-    consoleUseXkbConfig = true;
-    inputMethod = {
-      enabled = "ibus";
-      ibus = {
-        engines = [ pkgs.ibus-engines.hangul ];
-      };
-    };
-  };
-```
-2. nixos-rebuild switch
-3. run ibus-setup-hangul in a shell
+###### Things done
 
-## Technical details
+Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
 
-* System: NixOS  17.03.1584.48ecdcf598 (Gorilla)
-* Nix version: 1.11.11
-* Nixpkgs version: 17.03.1584.48ecdcf598
-* Sandboxing enabled: build-use-sandbox = false
+- [ ] Tested using sandboxing
+  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
+    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
+    on non-NixOS)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] Linux
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/27619
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/27620
+base-commit: 1dd6e7dcbc4ea5ac71815e95b050b45c046d7745
