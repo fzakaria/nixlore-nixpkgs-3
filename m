@@ -1,35 +1,44 @@
-From: "NickHu" <NickHu@users.noreply.github.com>
+From: "Nick Hu" <me@nickhu.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fix haskellPackages.cuda and some tools dependent on cudatoolkit
-Date: Mon, 24 Jul 2017 17:03:55 +0000
-Message-ID: <27615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fix haskellPackages.cuda and some tools dependent on cudatoolkit
+Date: Mon, 24 Jul 2017 17:03:56 +0000
+Message-ID: <27615.patch.34beeac70b01@nixpkgs.nixlore.dev>
+In-Reply-To: <27615@nixpkgs.nixlore.dev>
+References: <27615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27615/commits/34beeac70b01e23e8c021f26c52202072d3c561b
 X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-haskellPackages.cuda and some other related packages are broken.
-
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-nix.nix         | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27615
-base-commit: 1dd6e7dcbc4ea5ac71815e95b050b45c046d7745
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 7b9dbcdaa792..a0af66ea1829 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -64,8 +64,19 @@ self: super: builtins.intersectAttrs super {
+       "--extra-include-dirs=${pkgs.cudatoolkit}/include"
+     ];
+     preConfigure = ''
+-      unset CC          # unconfuse the haskell-cuda configure script
+-      sed -i -e 's|/usr/local/cuda|${pkgs.cudatoolkit}|g' configure
++      export CUDA_PATH=${pkgs.cudatoolkit}
++    '';
++  });
++
++  nvvm = overrideCabal super.nvvm (drv: {
++    preConfigure = ''
++      export CUDA_PATH=${pkgs.cudatoolkit}
++    '';
++  });
++
++  cufft = overrideCabal super.cufft (drv: {
++    preConfigure = ''
++      export CUDA_PATH=${pkgs.cudatoolkit}
+     '';
+   });
+ 
