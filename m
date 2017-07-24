@@ -1,15 +1,16 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'master' into hyper-haskell
-Date: Mon, 24 Jul 2017 20:07:13 +0000
-Message-ID: <27624.patch.68f691508333@nixpkgs.nixlore.dev>
-In-Reply-To: <27624@nixpkgs.nixlore.dev>
-References: <27624@nixpkgs.nixlore.dev>
+Subject: Re: neovim: terminal command not working
+Date: Mon, 24 Jul 2017 21:11:26 +0000
+Message-ID: <27603.c317556353@nixpkgs.nixlore.dev>
+In-Reply-To: <27603@nixpkgs.nixlore.dev>
+References: <27603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27624/commits/68f691508333a0e718203be8dfeb824d0bebe659
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27603#issuecomment-317556353
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 68f691508333a0e718203be8dfeb824d0bebe659 is a merge and has no patch of its own.]
+I tried both the unstable(01c3847b9c) channel and 17.03 (94941cb) and I can't reproduce it.
+Even after setting the shell to zsh.
