@@ -1,94 +1,32 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildenv: read propagated-user-env-packages line-by-line
-Date: Mon, 24 Jul 2017 00:21:26 +0000
-Message-ID: <27427.c317293040@nixpkgs.nixlore.dev>
-In-Reply-To: <27427@nixpkgs.nixlore.dev>
-References: <27427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] Improved makeOverridable
+Date: Mon, 24 Jul 2017 01:41:50 +0000
+Message-ID: <27319.c317299312@nixpkgs.nixlore.dev>
+In-Reply-To: <27319@nixpkgs.nixlore.dev>
+References: <27319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27427#issuecomment-317293040
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27319#issuecomment-317299312
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not against reverting---it would be more work for me but I have
-> already caused more work and pain than than that from the reversion
-> for many other people.
+> There is no issue for using override in Nixpkgs, only in the Haskell packages because it is using these extend functions within Nixpkgs.
 
-Why? I reverted it locally without any conflicts and no problems since.
+It should be noted that it's *more* than just Haskell packages that support extend: this also applies to Erlang and Kernel packages. For all three of the above, `override` and `extend` don't compose at the moment. It's really unintuitive, tricky behavior and we ought to fix it.
 
-> But I do think the line-based way is ultimately better, which I think
-> everyone agrees.
+I agree with @ElvishJerricco's conclusion that `override` and `extend` need to be unified in such a way that one doesn't clobber the other.
 
-I don't. Why not go all the way to `IFS="\0"` then? Paths can have
-newlines in them too. Since neither space nor newline can be used in
-shebangs I don't see any difference between those two for building
-executable packages with nix. And if I wanted to use `nix-store` as a
-generic storage interface or something I would go for '\0'.
+> There is no such thing as outer / inner fix-point, except added in these patches.
 
-> Insofar that the patches move us one step closer to that, and do not
-> interfere with a revert, I see no issues with merging them once I can
-> test them.
+That's true. However, I'm not convinced that adherence to existing architecture is a persuasive argument against a change set.
 
-I don't understand what you are talking about. I don't see any
-substantial followups in master ATM. All I ask is to revert
-3cb745d5a69018829ac15f7d5a508135f6bda123 because of the
+Here's my thinking:
 
-> pain
+1. The API exposed (the `override`, `extend` and `overridePackage` functions)  isn't controversial; `override` and `extend` should compose. Additionally, `overridePackage` provides a means of extending while *also* referring to the original inputs, which is presently sorely lacking.
+2. It's quite possible that some things could be cleaned-up and/or made simpler, but I haven't seen any concrete suggestions. Assuming we're in agreement on the preceding point, I think we should merge what @ElvishJerricco has developed thus far, and an API compatible refactoring can take place if/when someone has the appropriate insight to do so.
 
-From my point of view it looked like this: an old revision worked
-perfectly, master failed, hundreds commits in between. "Okay, then."
-Debug the package in question until "aha, it doesn't propagate packages
-anymore" discovery (minutes), check history for anything obvious (~half
-an hour), nothing, "Okay, then.", write a simple script that checks that
-the package propagates its deps into `result` (minutes), bisect nixpkgs
-with that script, wait awhile (days), as there was a mass rebuild on
-almost every step, revert the culprit, "Aaaaah, finally.", argue that
-the source of that misery needs to be reverted in master so that other
-people won't need to repeat that (hours).
+If you disagree with either points, @nbp, I'd appreciate your feedback.
 
-> Also, keep in mind for users that *can* update Nix manually, doing so
-> is a more immediate solution than waiting for the channels to catch up
-> to the revert.
-
-Except.
-
-* How do I know that this new silent "behavior" is supposed to be
-  fixed by updating nix?
-
-* What if I use nix provided by my distro and have no idea how to build
-  it myself?
-
-* Is it normal that `nix-env -i <package>` for nix before those two PRs
-  for nix and the same `nix-env -i <package>` after produce completely
-  different environments on the same revision of nixpkgs?
-
-* (Because produced environments don't depend on nix version. Should
-  packages depend on nix version they are build with?)
-
-* How do I know that I should not only update my nix, but also to rebuild
-  all my user environments to get the fix?
-
-My point is: if you want to keep
-3cb745d5a69018829ac15f7d5a508135f6bda123 in master and have everything
-work as it should (without any craziness itemized above) you should
-update `lib/minver.nix` in nixpkgs to require a future nix version.
-This, of course, will break evaluation for everyone until that future
-version comes out. Which strongly suggests that
-3cb745d5a69018829ac15f7d5a508135f6bda123 needs to be reverted for
-everyone now.
-
-I've already spent my time bisecting the problem and reverted its source
-(and will keep reverting any followups until `lib/minver.nix` gets
-updated, because we don't just break things in SLNOS). But you are free
-to do whatever, of course.
-
-In any case, you have to consider that there are some poor nixpkgs users
-struggling with the side effects of that change right now. And some of
-them would feel those effects for quite awhile after everything gets
-"fixed" because nix with 3cb745d5a69018829ac15f7d5a508135f6bda123
-propagates at least some of the problems directly into /nix/store and
-you'll have to --gc and rebuild those environments to fix that. (Which,
-by the way, is another reason to use buildEnv from nixpkgs in nix
-instead of the builtin buildenv, but I digress.)
+I'm all for merging this, and would do so myself, but I would like to first see more approval. In part because I don't want anyone to feel like I'm steamrolling them, and also in part because I'm open to being persuaded away from my present stance on this PR.
