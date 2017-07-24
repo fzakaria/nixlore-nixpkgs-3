@@ -1,15 +1,15 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: apply a patch to fix common gold linker problem
-Date: Mon, 24 Jul 2017 13:55:08 +0000
-Message-ID: <27584.c317429867@nixpkgs.nixlore.dev>
-In-Reply-To: <27584@nixpkgs.nixlore.dev>
-References: <27584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mailutils: 2.2 -> 3.2
+Date: Mon, 24 Jul 2017 13:55:52 +0000
+Message-ID: <27595.c317430096@nixpkgs.nixlore.dev>
+In-Reply-To: <27595@nixpkgs.nixlore.dev>
+References: <27595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27584#issuecomment-317429867
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27595#issuecomment-317430096
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added it to `haskell-updates` in 513df754e164bc67da7f0a88c5aca968b36ab78e. I think this change will make it to `master` within the next 24 hours.
+Here is the failing testcase: https://dl.thalheim.io/Z_TTsDyj594E0QzDXlR7LA/testsuite.log
