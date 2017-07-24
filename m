@@ -1,38 +1,38 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "Will Dietz" <w@wdtz.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haproxy: 1.7.3 -> 1.7.8
-Date: Mon, 24 Jul 2017 18:48:34 +0000
-Message-ID: <27622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haproxy: 1.7.3 -> 1.7.8
+Date: Mon, 24 Jul 2017 18:48:35 +0000
+Message-ID: <27622.patch.269976c45a69@nixpkgs.nixlore.dev>
+In-Reply-To: <27622@nixpkgs.nixlore.dev>
+References: <27622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27622/commits/269976c45a6932811c8f303cff61592d1b02b495
 X-GitHub-Login: dtzWill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update.
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [x] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/haproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27622
-base-commit: 275059c34a07d54366d707c47f436cd3d8517d1e
+diff --git a/pkgs/tools/networking/haproxy/default.nix b/pkgs/tools/networking/haproxy/default.nix
+index dda4452f6448..332edce45cd4 100644
+--- a/pkgs/tools/networking/haproxy/default.nix
++++ b/pkgs/tools/networking/haproxy/default.nix
+@@ -10,13 +10,13 @@ assert usePcre -> pcre != null;
+ stdenv.mkDerivation rec {
+   pname = "haproxy";
+   majorVersion = "1.7";
+-  minorVersion = "3";
++  minorVersion = "8";
+   version = "${majorVersion}.${minorVersion}";
+   name = "${pname}-${version}";
+ 
+   src = fetchurl {
+     url = "http://www.haproxy.org/download/${majorVersion}/src/${name}.tar.gz";
+-    sha256 = "ebb31550a5261091034f1b6ac7f4a8b9d79a8ce2a3ddcd7be5b5eb355c35ba65";
++    sha256 = "0hp1k957idaphhmw4m0x8cdzdw9ga1mzgsnk2m0as86xrqy1b47c";
+   };
+ 
+   buildInputs = [ openssl zlib ]
