@@ -1,37 +1,37 @@
-From: "therealpxc" <therealpxc@users.noreply.github.com>
+From: "Patrick Callahan" <patrick.callahan@sigfig.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.yapf: 0.11.0 -> 0.16.3
-Date: Mon, 24 Jul 2017 18:22:29 +0000
-Message-ID: <27620@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.yapf: 0.11.0 -> 0.16.3
+Date: Mon, 24 Jul 2017 18:22:30 +0000
+Message-ID: <27620.patch.251043e89d5a@nixpkgs.nixlore.dev>
+In-Reply-To: <27620@nixpkgs.nixlore.dev>
+References: <27620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27620/commits/251043e89d5a40db541235e0d15c9d42c43ff0a6
 X-GitHub-Login: therealpxc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new upstream release (which includes a fix for a bug where `yapf` couldn't handle non-ASCII characters)
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/yapf/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27620
-base-commit: 1dd6e7dcbc4ea5ac71815e95b050b45c046d7745
+diff --git a/pkgs/development/python-modules/yapf/default.nix b/pkgs/development/python-modules/yapf/default.nix
+index b7f9d7139278..86ef792a437c 100644
+--- a/pkgs/development/python-modules/yapf/default.nix
++++ b/pkgs/development/python-modules/yapf/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "yapf";
+-  version = "0.11.0";
++  version = "0.16.3";
+   name = "${pname}-${version}";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "14kb9gxw39zhvrijhp066b4bm6bgv35iw56c394y4dyczpha0dij";
++    sha256 = "1qxq41y65saljw0jk5fzinvynr9fhwzqcjsxxs8bn78in073x7a2";
+   };
+ 
+   meta = with stdenv.lib; {
