@@ -1,28 +1,21 @@
-From: "eternaleye" <eternaleye@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: K3b doesn't work
-Date: Thu, 13 Jul 2017 00:56:49 +0000
-Message-ID: <19154.c314939030@nixpkgs.nixlore.dev>
-In-Reply-To: <19154@nixpkgs.nixlore.dev>
-References: <19154@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade default gcc to 6.x
+Date: Mon, 24 Jul 2017 17:14:15 +0000
+Message-ID: <19456.c317491085@nixpkgs.nixlore.dev>
+In-Reply-To: <19456@nixpkgs.nixlore.dev>
+References: <19456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19154#issuecomment-314939030
-X-GitHub-Login: eternaleye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/19456#issuecomment-317491085
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just helped someone work around this; stracing k3b gave the cdrecord command it was running, and invoking that manually produced this:
+FYI, I've changed the nixos/gcc-6 jobset (as well as the nixos/staging jobset) to build on x86_64-linux only. Otherwise evaluation kept barfing with a Boehm out-of-memory error. (No idea why, given that master does evaluate...)
 
-```
-cdrecord: Operation not permitted. rezero unit: scsi sendcmd: fatal error
-CDB:  01 00 00 00 00 00
-cdrecord: Operation not permitted. Cannot send SCSI cmd via ioctl.
-cdrecord: Operation not permitted. Cannot open or use SCSI driver.
-cdrecord: For possible targets try 'cdrecord -scanbus'. Make sure you are root.
-cdrecord: For possible transport specifiers try 'cdrecord dev=help'.
-```
+http://hydra.nixos.org/eval/1378105
 
-Running the command as root _did_ work; reading `man 7 capabilities` implies that `CAP_SYS_ADMIN` grants certain privileged block-device ioctls.
+The last eval (from > a month ago) showed only a handful of major failing dependencies (mostly clucene-core and akonadi, breaking a lot of KDE, and gnome-control-center, breaking some of Gnome). So I think we should fix those and then merge this into staging in a few days. Remaining failures can be dealt with as part of a ZHF push for 17.09.
 
-My personal suggestion would be to add a `CAP_SYS_ADMIN` file capability to the `cdrecord` binary, and make it executable only by the `cdrom` group.
+@fpletz
