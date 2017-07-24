@@ -1,15 +1,15 @@
-From: "dtzWill" <dtzWill@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haproxy: 1.7.3 -> 1.7.8
-Date: Mon, 24 Jul 2017 19:22:24 +0000
-Message-ID: <27622.c317527667@nixpkgs.nixlore.dev>
-In-Reply-To: <27622@nixpkgs.nixlore.dev>
-References: <27622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/setup.sh: undo `local -n` change
+Date: Mon, 24 Jul 2017 19:23:25 +0000
+Message-ID: <27618.c317527949@nixpkgs.nixlore.dev>
+In-Reply-To: <27618@nixpkgs.nixlore.dev>
+References: <27618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27622#issuecomment-317527667
-X-GitHub-Login: dtzWill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27618#issuecomment-317527949
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the kubernetes NixOS test uses haproxy, thought I'd use that as a quick test but it times out before and after this change (and doesn't seem to be executed on Hydra), presumably it's a known problem.
+I'm going to merge this and cancel the rest of the master builds. Should get us a channel update in ~1 day
