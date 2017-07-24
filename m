@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-networkd: Generated network configuration breaks resolved DBus API
-Date: Thu, 20 Jul 2017 18:29:31 +0000
-Message-ID: <18962.c316790713@nixpkgs.nixlore.dev>
-In-Reply-To: <18962@nixpkgs.nixlore.dev>
-References: <18962@nixpkgs.nixlore.dev>
+Subject: Re: GCC has unwanted flags
+Date: Mon, 24 Jul 2017 05:15:01 +0000
+Message-ID: <18995.c317321364@nixpkgs.nixlore.dev>
+In-Reply-To: <18995@nixpkgs.nixlore.dev>
+References: <18995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18962#issuecomment-316790713
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-317321364
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could also manage a black- and/or whitelist like `networking.dhcpcd` does with the options `allowInterfaces` and `denyInterfaces`.
+So, 5 thumbs up on my [last recommendation](https://github.com/NixOS/nixpkgs/issues/18995#issuecomment-301215275). I'll create a PR over the next day or two, and then hopefully we can finally call this resolved.
+
+**If anyone thinks this *isn't* a good solution, please tell me now.**
