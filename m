@@ -1,29 +1,25 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "copumpkin" <copumpkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: pythonPackages.gdal broken on x86_64-darwin
-Date: Mon, 24 Jul 2017 18:29:05 +0000
-Message-ID: <18194.c317513035@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2017 01:57:23 +0000
+Message-ID: <18194.c317605985@nixpkgs.nixlore.dev>
 In-Reply-To: <18194@nixpkgs.nixlore.dev>
 References: <18194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18194#issuecomment-317513035
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/18194#issuecomment-317605985
+X-GitHub-Login: copumpkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@knedlsepp What do you mean by "settings"? Here's some build info:
- * OSX: 10.11.6
- * nix: 1.11.13
- * nixpkgs: 17.09pre111304.5328102325
- * `clang --version`
+@siddharthist it looks like an impurity to me. I see in your configure script output, you have this suspicious line:
+
 ```
-Apple LLVM version 8.0.0 (clang-800.0.42.1)
-Target: x86_64-apple-darwin15.6.0
-Thread model: posix
-InstalledDir: /Library/Developer/CommandLineTools/usr/bin```
+checking for Expat XML Parser headers in /usr/include... found
 ```
 
-And a huge build log: https://gist.github.com/siddharthist/74ccfb272ba32d0122f8ebb7139bf759
+You can then see it passing `-I/usr/include` into all subsequent compiler invocations, which has the effect of bringing a bunch of system headers (often incompatible with the Nix ones as you're seeing) into scope.
 
-Thanks for your quick response and willingness to take a look at this!
+It may not be obvious to you (based on your `clang --version` above), but Nix makes a point of using almost nothing from the host system. That includes system headers, Xcode, the macOS command-line tools, or much else you can think of. We have our own toolchain, headers, libraries, and so on.
+
+For a while we had a working sandbox system on macOS that automatically isolated all builds from the tempting impurities of `/usr` but that broke and nobody's had time to fix it, so for now we generally do our best to encourage packages not to look outside the Nix store, but sometimes they'll try to be clever and poke where we don't want them to. The solution is generally to tell them explicitly where to find the thing they're looking for (e.g., in your case, perhaps passing a `--without-expat` to `configure`) to stop them from poking where they shouldn't.
