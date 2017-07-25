@@ -1,15 +1,15 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 'nixos-rebuild (switch|boot)' doesn't name or date boot entries, or let you do so manually
-Date: Tue, 25 Jul 2017 19:10:38 +0000
-Message-ID: <22031.closed.1501009838@nixpkgs.nixlore.dev>
-In-Reply-To: <22031@nixpkgs.nixlore.dev>
-References: <22031@nixpkgs.nixlore.dev>
+Subject: Re: DockerTools only supports registry API v1, hub.docker.com hasn't supported v1 in over a year
+Date: Tue, 25 Jul 2017 19:29:42 +0000
+Message-ID: <21651.c317846633@nixpkgs.nixlore.dev>
+In-Reply-To: <21651@nixpkgs.nixlore.dev>
+References: <21651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/22031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/21651#issuecomment-317846633
 X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cc @lo1tuma
