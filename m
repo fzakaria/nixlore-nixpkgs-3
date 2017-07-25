@@ -1,38 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "gnidorah" <gnidorah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] openmw-tes3mp: init at 0.6.0
-Date: Tue, 25 Jul 2017 18:39:24 +0000
-Message-ID: <27646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] bullet: 2.83.7 -> 2.86.1
+Date: Tue, 25 Jul 2017 18:39:25 +0000
+Message-ID: <27646.patch.494f2582ff8e@nixpkgs.nixlore.dev>
+In-Reply-To: <27646@nixpkgs.nixlore.dev>
+References: <27646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27646/commits/494f2582ff8e5b5c27258c6e9160e3539a22a781
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Multiplayer for TES3:Morrowind based on OpenMW
-
-###### Things done
-
-Please check what applies. Note that these are not hard requirements but mereley serve as information for reviewers.
-
-- [ ] Tested using sandboxing
-  ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS,
-    or option `build-use-sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file)
-    on non-NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] Linux
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nox --run "nox-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/bullet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/27646
-base-commit: 92031d6e01bd494a6e92d7dee08e7633256657c4
+diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
+index a8d350d9e37d..0c9f0903f148 100644
+--- a/pkgs/development/libraries/bullet/default.nix
++++ b/pkgs/development/libraries/bullet/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   name = "bullet-${version}";
+-  version = "2.83.7";
++  version = "2.86.1";
+ 
+   src = fetchFromGitHub {
+     owner = "bulletphysics";
+     repo = "bullet3";
+     rev = version;
+-    sha256 = "1zz3vs6i5975y9mgb1k1vxrjbf1028v0nc11p646dsvv2vplxx5r";
++    sha256 = "1k81hr5y9rs2nsal6711fal21rxp6h573cpmjjk8x8ji2crqbqlz";
+   };
+ 
+   buildInputs = [ cmake ] ++
