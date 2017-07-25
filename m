@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openmw-tes3mp: init at 0.6.0
-Date: Tue, 25 Jul 2017 18:40:21 +0000
-Message-ID: <27646.c317830758@nixpkgs.nixlore.dev>
-In-Reply-To: <27646@nixpkgs.nixlore.dev>
-References: <27646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin stdenv: Ensure libSystem reexports the right libraries
+Date: Tue, 25 Jul 2017 20:00:38 +0000
+Message-ID: <27645.c317854844@nixpkgs.nixlore.dev>
+In-Reply-To: <27645@nixpkgs.nixlore.dev>
+References: <27645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27646#issuecomment-317830758
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27645#issuecomment-317854844
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/cc @abbradar
+I built it locally.
