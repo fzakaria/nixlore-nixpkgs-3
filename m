@@ -1,15 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "langston-barrett" <langston-barrett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/79] Fixes for various bugs introduced by stdenv update in staging
-Date: Tue, 25 Jul 2017 21:21:31 +0000
-Message-ID: <27522.c317876278@nixpkgs.nixlore.dev>
-In-Reply-To: <27522@nixpkgs.nixlore.dev>
-References: <27522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
+Date: Tue, 25 Jul 2017 21:59:32 +0000
+Message-ID: <27106.c317885498@nixpkgs.nixlore.dev>
+In-Reply-To: <27106@nixpkgs.nixlore.dev>
+References: <27106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27522#issuecomment-317876278
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106#issuecomment-317885498
+X-GitHub-Login: langston-barrett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have hydra perms to make jobs, and @grahamc realized the problem was simply that I had previous disabled my job 😊. We're all good.
+I've rebased again and fixed the build of `sqlobject` by updating `FormEncode`. Putting out fires... 🤕 🔥
+
+There are still some errors in the `nox-review`:
+ * `neutron`: This package is broken and marked as broken, `nox` doesn't skip broken packages 
+ * `cli53`: This package is broken but not marked. For now, I'm ignoring it
+ * `ryu`: marked as broken
+ * maybe more, I'm still working
