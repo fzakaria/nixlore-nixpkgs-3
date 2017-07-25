@@ -1,40 +1,70 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] spdlog: 292bdc5eb492 -> 0.13.0
-Date: Tue, 25 Jul 2017 00:09:59 +0000
-Message-ID: <27629.patch.958cdf37c118@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] backward: init at 1.3
+Date: Tue, 25 Jul 2017 00:10:00 +0000
+Message-ID: <27629.patch.f281cfe76d30@nixpkgs.nixlore.dev>
 In-Reply-To: <27629@nixpkgs.nixlore.dev>
 References: <27629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629/commits/958cdf37c1185447e5b1eecb26a700c78f4aa442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629/commits/f281cfe76d30a3d1aa26c3c168d367900a995b58
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A beautiful stack trace pretty printer for C++
 ---
- pkgs/development/libraries/spdlog/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ .../libraries/backward-cpp/default.nix        | 30 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/libraries/backward-cpp/default.nix
 
-diff --git a/pkgs/development/libraries/spdlog/default.nix b/pkgs/development/libraries/spdlog/default.nix
-index 1c3952e7adfb..a47eabe5d8d5 100644
---- a/pkgs/development/libraries/spdlog/default.nix
-+++ b/pkgs/development/libraries/spdlog/default.nix
-@@ -2,14 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   name = "spdlog-${version}";
--  version = stdenv.lib.strings.substring 0 7 rev;
--  rev = "292bdc5eb4929f183c78d2c67082b715306f81c9";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "gabime";
-     repo = "spdlog";
--    inherit rev;
--    sha256 = "1b6b0c81a8hisaibqlzj5mrk3snrfl8p5sqa056q2f02i62zksbn";
+diff --git a/pkgs/development/libraries/backward-cpp/default.nix b/pkgs/development/libraries/backward-cpp/default.nix
+new file mode 100644
+index 000000000000..42621a1792cc
+--- /dev/null
++++ b/pkgs/development/libraries/backward-cpp/default.nix
+@@ -0,0 +1,30 @@
++{ stdenv, lib, fetchFromGitHub }:
++
++stdenv.mkDerivation rec {
++  name = "backward-${version}";
++  version = "1.3";
++
++  src = fetchFromGitHub {
++    owner = "bombela";
++    repo = "backward-cpp";
 +    rev = "v${version}";
-+    sha256 = "0pfagrkq6afpkl269vbi1fd6ckakzpr5b5cbapb8rr7hgsrilxza";
-   };
++    sha256 = "1nx77qamal53rq8qxsjzax6ljawb345a1v3cqmfwa0hx26srxcln";
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/include
++    cp backward.hpp $out/include
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Beautiful stack trace pretty printer for C++";
++    homepage = "https://github.com/bombela/backward-cpp";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ cstrahan ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6dd9427c2ce0..3a659f97e3d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7469,6 +7469,8 @@ with pkgs;
  
-   buildInputs = [ cmake ];
+   babl = callPackage ../development/libraries/babl { };
+ 
++  backward-cpp = callPackage ../development/libraries/backward-cpp { };
++
+   bctoolbox = callPackage ../development/libraries/bctoolbox {
+     mbedtls = mbedtls_1_3;
+   };
