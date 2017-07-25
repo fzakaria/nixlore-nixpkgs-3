@@ -1,70 +1,94 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] backward: init at 1.3
-Date: Tue, 25 Jul 2017 00:10:00 +0000
-Message-ID: <27629.patch.f281cfe76d30@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] lightstep-tracer-cpp: init at 0.36
+Date: Tue, 25 Jul 2017 00:10:01 +0000
+Message-ID: <27629.patch.cd2b6a94f779@nixpkgs.nixlore.dev>
 In-Reply-To: <27629@nixpkgs.nixlore.dev>
 References: <27629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629/commits/f281cfe76d30a3d1aa26c3c168d367900a995b58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629/commits/cd2b6a94f779f2819b6345bc0718f6a780d84f1b
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A beautiful stack trace pretty printer for C++
----
- .../libraries/backward-cpp/default.nix        | 30 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/libraries/backward-cpp/default.nix
+The LightStep distributed tracing library for C++.
 
-diff --git a/pkgs/development/libraries/backward-cpp/default.nix b/pkgs/development/libraries/backward-cpp/default.nix
+See: http://lightstep.com
+---
+ .../lightstep-tracer-cpp/default.nix          | 52 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+
+diff --git a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
 new file mode 100644
-index 000000000000..42621a1792cc
+index 000000000000..e13796229ce1
 --- /dev/null
-+++ b/pkgs/development/libraries/backward-cpp/default.nix
-@@ -0,0 +1,30 @@
-+{ stdenv, lib, fetchFromGitHub }:
++++ b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+@@ -0,0 +1,52 @@
++{ stdenv, lib, fetchFromGitHub, pkgconfig, protobuf3_2, automake
++, autoreconfHook, zlib
++, enableGrpc ? false
++}:
++
++let
++  # be sure to use the right revision based on the submodule!
++  common =
++    fetchFromGitHub {
++      owner = "lightstep";
++      repo = "lightstep-tracer-common";
++      rev = "fe1f65f4a221746f9fffe8bf544c81d4e1b8aded";
++      sha256 = "1qqpjxfrjmhnhs15nhbfv28fsgzi57vmfabxlzc99j4vl78h5iln";
++    };
++
++in
 +
 +stdenv.mkDerivation rec {
-+  name = "backward-${version}";
-+  version = "1.3";
++  name = "lightstep-tracer-cpp-${version}";
++  version = "0.36";
 +
 +  src = fetchFromGitHub {
-+    owner = "bombela";
-+    repo = "backward-cpp";
-+    rev = "v${version}";
-+    sha256 = "1nx77qamal53rq8qxsjzax6ljawb345a1v3cqmfwa0hx26srxcln";
++    owner = "lightstep";
++    repo = "lightstep-tracer-cpp";
++    rev = "v0_36";
++    sha256 = "1sfj91bn7gw7fga7xawag076c8j9l7kiwhm4x3zh17qhycmaqq16";
 +  };
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/include
-+    cp backward.hpp $out/include
-+
-+    runHook postInstall
++  postUnpack = ''
++    cp -r ${common}/* $sourceRoot/lightstep-tracer-common
 +  '';
 +
++  preConfigure = lib.optionalString (!enableGrpc) ''
++    configureFlagsArray+=("--disable-grpc")
++  '';
++
++  nativeBuildInputs = [
++    pkgconfig automake autoreconfHook
++  ];
++
++  buildInputs = [
++    protobuf3_2 zlib
++  ];
++
 +  meta = with lib; {
-+    description = "Beautiful stack trace pretty printer for C++";
-+    homepage = "https://github.com/bombela/backward-cpp";
++    description = "Distributed tracing system built on top of the OpenTracing standard";
++    homepage = "http://lightstep.com/";
 +    license = licenses.mit;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ cstrahan ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6dd9427c2ce0..3a659f97e3d4 100644
+index 3a659f97e3d4..b3231c9954ef 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -7469,6 +7469,8 @@ with pkgs;
+@@ -9381,6 +9381,8 @@ with pkgs;
  
-   babl = callPackage ../development/libraries/babl { };
+   lightlocker = callPackage ../misc/screensavers/light-locker { };
  
-+  backward-cpp = callPackage ../development/libraries/backward-cpp { };
++  lightstep-tracer-cpp = callPackage ../development/libraries/lightstep-tracer-cpp { };
 +
-   bctoolbox = callPackage ../development/libraries/bctoolbox {
-     mbedtls = mbedtls_1_3;
-   };
+   linenoise = callPackage ../development/libraries/linenoise { };
+ 
+   linenoise-ng = callPackage ../development/libraries/linenoise-ng { };
