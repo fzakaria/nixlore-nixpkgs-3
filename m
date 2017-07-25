@@ -1,23 +1,23 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "cleverca22" <cleverca22@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] linode-api: init at 4.1.1b2
-Date: Tue, 25 Jul 2017 06:43:16 +0000
-Message-ID: <27544.c317645027@nixpkgs.nixlore.dev>
-In-Reply-To: <27544@nixpkgs.nixlore.dev>
-References: <27544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enable split-output builds for all haskellPackages
+Date: Tue, 25 Jul 2017 11:22:11 +0000
+Message-ID: <27196.rc129277631@nixpkgs.nixlore.dev>
+In-Reply-To: <27196.rc128446780@nixpkgs.nixlore.dev>
+References: <27196@nixpkgs.nixlore.dev> <27196.rc128446780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27544#issuecomment-317645027
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27196#discussion_r129277631
+X-GitHub-Login: cleverca22
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good - it appears to me that the module has no tests.
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -53,6 +53,8 @@
+>  , coreSetup ? false # Use only core packages to build Setup.hs.
+>  , useCpphs ? false
+>  , hardeningDisable ? lib.optional (ghc.isHaLVM or false) "all"
+> +, hasDataDir ? true
+> +, hasDocDir ? true
 
-The failures from `unittest` seem to be from where it tries to import each module looking for tests.
-
-I was trying it and:
-1. It can import the module OK when I try with python 2.7, 3.4, 3.6.
-2. I couldn't work out how to get an OAuth token for my Linode account. The option doesn't appear in my Linode settings ... would you have a link to some instructions?
-
-Cheers
+if it installs anything into the directory specified by `--docdir`
