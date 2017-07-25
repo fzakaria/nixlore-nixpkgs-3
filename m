@@ -1,94 +1,65 @@
 From: "Charles Strahan" <charles@cstrahan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] lightstep-tracer-cpp: init at 0.36
-Date: Tue, 25 Jul 2017 00:10:01 +0000
-Message-ID: <27629.patch.cd2b6a94f779@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] rapidjson: init at 1.1.0
+Date: Tue, 25 Jul 2017 00:10:02 +0000
+Message-ID: <27629.patch.4fcc6da88957@nixpkgs.nixlore.dev>
 In-Reply-To: <27629@nixpkgs.nixlore.dev>
 References: <27629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629/commits/cd2b6a94f779f2819b6345bc0718f6a780d84f1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629/commits/4fcc6da88957ca9311f252db95b6355fa3630c72
 X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The LightStep distributed tracing library for C++.
+A fast JSON parser/generator for C++ with both SAX/DOM style API.
 
-See: http://lightstep.com
+See: http://rapidjson.org/
 ---
- .../lightstep-tracer-cpp/default.nix          | 52 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+ .../libraries/rapidjson/default.nix           | 23 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/development/libraries/rapidjson/default.nix
 
-diff --git a/pkgs/development/libraries/lightstep-tracer-cpp/default.nix b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
+diff --git a/pkgs/development/libraries/rapidjson/default.nix b/pkgs/development/libraries/rapidjson/default.nix
 new file mode 100644
-index 000000000000..e13796229ce1
+index 000000000000..5e9a11d42512
 --- /dev/null
-+++ b/pkgs/development/libraries/lightstep-tracer-cpp/default.nix
-@@ -0,0 +1,52 @@
-+{ stdenv, lib, fetchFromGitHub, pkgconfig, protobuf3_2, automake
-+, autoreconfHook, zlib
-+, enableGrpc ? false
-+}:
-+
-+let
-+  # be sure to use the right revision based on the submodule!
-+  common =
-+    fetchFromGitHub {
-+      owner = "lightstep";
-+      repo = "lightstep-tracer-common";
-+      rev = "fe1f65f4a221746f9fffe8bf544c81d4e1b8aded";
-+      sha256 = "1qqpjxfrjmhnhs15nhbfv28fsgzi57vmfabxlzc99j4vl78h5iln";
-+    };
-+
-+in
++++ b/pkgs/development/libraries/rapidjson/default.nix
+@@ -0,0 +1,23 @@
++{ stdenv, lib, fetchFromGitHub, pkgconfig, cmake }:
 +
 +stdenv.mkDerivation rec {
-+  name = "lightstep-tracer-cpp-${version}";
-+  version = "0.36";
++  name = "rapidjson-${version}";
++  version = "1.1.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "lightstep";
-+    repo = "lightstep-tracer-cpp";
-+    rev = "v0_36";
-+    sha256 = "1sfj91bn7gw7fga7xawag076c8j9l7kiwhm4x3zh17qhycmaqq16";
++    owner = "miloyip";
++    repo = "rapidjson";
++    rev = "v${version}";
++    sha256 = "1jixgb8w97l9gdh3inihz7avz7i770gy2j2irvvlyrq3wi41f5ab";
 +  };
 +
-+  postUnpack = ''
-+    cp -r ${common}/* $sourceRoot/lightstep-tracer-common
-+  '';
-+
-+  preConfigure = lib.optionalString (!enableGrpc) ''
-+    configureFlagsArray+=("--disable-grpc")
-+  '';
-+
-+  nativeBuildInputs = [
-+    pkgconfig automake autoreconfHook
-+  ];
-+
-+  buildInputs = [
-+    protobuf3_2 zlib
-+  ];
++  nativeBuildInputs = [ pkgconfig cmake ];
 +
 +  meta = with lib; {
-+    description = "Distributed tracing system built on top of the OpenTracing standard";
-+    homepage = "http://lightstep.com/";
++    description = "Fast JSON parser/generator for C++ with both SAX/DOM style API";
++    homepage = "http://rapidjson.org/";
 +    license = licenses.mit;
 +    platforms = platforms.linux;
 +    maintainers = with maintainers; [ cstrahan ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a659f97e3d4..b3231c9954ef 100644
+index b3231c9954ef..b250b08d2324 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9381,6 +9381,8 @@ with pkgs;
+@@ -10065,6 +10065,8 @@ with pkgs;
  
-   lightlocker = callPackage ../misc/screensavers/light-locker { };
+   rabbitmq-java-client = callPackage ../development/libraries/rabbitmq-java-client {};
  
-+  lightstep-tracer-cpp = callPackage ../development/libraries/lightstep-tracer-cpp { };
++  rapidjson = callPackage ../development/libraries/rapidjson {};
 +
-   linenoise = callPackage ../development/libraries/linenoise { };
+   raul = callPackage ../development/libraries/audio/raul { };
  
-   linenoise-ng = callPackage ../development/libraries/linenoise-ng { };
+   readline = readline6;
