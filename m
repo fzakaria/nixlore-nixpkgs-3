@@ -1,22 +1,47 @@
-From: "georgewhewell" <georgewhewell@users.noreply.github.com>
+From: "vandenoever" <vandenoever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] add libcurl to radarr + sonarr wrappers
-Date: Tue, 25 Jul 2017 11:04:14 +0000
-Message-ID: <27628.rc129274631@nixpkgs.nixlore.dev>
-In-Reply-To: <27628.rc129265482@nixpkgs.nixlore.dev>
-References: <27628@nixpkgs.nixlore.dev> <27628.rc129265482@nixpkgs.nixlore.dev>
+Subject: Docker service does not start
+Date: Tue, 25 Jul 2017 11:28:37 +0000
+Message-ID: <27637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27628#discussion_r129274631
-X-GitHub-Login: georgewhewell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27637
+X-GitHub-Login: vandenoever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
-> @@ -17,6 +17,7 @@ stdenv.mkDerivation rec {
->  
->      makeWrapper "${mono}/bin/mono" $out/bin/Radarr \
->        --add-flags "$out/share/${name}/Radarr.exe" \
-> +      --prefix LD_LIBRARY_PATH ':' "${curl.out}/lib" \
+## Issue description
 
-Thanks- didn't know about `makeLibraryPath`, have updated.
+The docker system service does not start.
+
+### Steps to reproduce
+
+enable dockerd in `/etc/nixos/configuration.nix`:
+```
+  virtualisation.docker.enable = true;
+  virtualisation.docker.enableOnBoot = true;
+```
+
+## Technical details
+
+* System: 17.03.1596.8d9c8383f9 (Gorilla)
+* Nix version: nix-env (Nix) 1.11.11
+* Nixpkgs version: 17.03.1596.8d9c8383f9
+* Sandboxing enabled: yes
+
+```
+$ systemctl status docker
+Jul 25 13:06:30  dockerd[1827]: time="2017-07-25T13:06:30.534340339+02:00" level=warning msg="failed to retrieve docker-runc version: unknown output f
+Jul 25 13:06:30  dockerd[1827]: time="2017-07-25T13:06:30.535121447+02:00" level=warning msg="failed to retrieve docker-init version: unknown output f
+Jul 25 13:06:30  dockerd[1827]: time="2017-07-25T13:06:30.535394749+02:00" level=fatal msg="Error creating cluster component: --live-restore daemon co
+Jul 25 13:06:30  systemd[1]: docker.service: Main process exited, code=exited, status=1/FAILURE
+Jul 25 13:06:30  systemd[1]: Failed to start Docker Application Container Engine.
+Jul 25 13:06:30  systemd[1]: docker.service: Unit entered failed state.
+Jul 25 13:06:30  systemd[1]: docker.service: Failed with result 'exit-code'.
+Jul 25 13:06:30  systemd[1]: docker.service: Start request repeated too quickly.
+Jul 25 13:06:30  systemd[1]: Failed to start Docker Application Container Engine.
+Jul 25 13:06:30  systemd[1]: docker.service: Failed with result 'exit-code'.
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27637
