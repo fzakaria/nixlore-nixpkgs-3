@@ -1,27 +1,50 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Envoy: init at 1.3.0
-Date: Tue, 25 Jul 2017 16:49:19 +0000
-Message-ID: <27629.rc129361580@nixpkgs.nixlore.dev>
-In-Reply-To: <27629.patch.e50f3d37e9c3@nixpkgs.nixlore.dev>
-References: <27629@nixpkgs.nixlore.dev> <27629.patch.e50f3d37e9c3@nixpkgs.nixlore.dev>
+Subject: Re: ld-wrapper incurs 10 second overhead per link for large projects
+Date: Tue, 25 Jul 2017 16:51:52 +0000
+Message-ID: <27609.c317799906@nixpkgs.nixlore.dev>
+In-Reply-To: <27609@nixpkgs.nixlore.dev>
+References: <27609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629#discussion_r129361580
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27609#issuecomment-317799906
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/envoy/default.nix b/pkgs/tools/networking/envoy/default.nix
-> @@ -0,0 +1,301 @@
-> [...]
-> +  # The paths have been fixed up, and the static archives have been replaced
-> +  # with dynamic libraries where presently possible.
-> +  #
-> +  # At the moment, this doesn't _need_ to be a map that we dynamically create a
-> +  # BUILD file from (we could instead just include the contents directly);
-> +  # however, this sets us up to be ready if we (or upstream) decide to split
-> +  # things into multiple bazel repos, instead of one.
-> +  ccTargets = {
+I've pushed another improvement (47821f1cf0cd853d3d3dfea9259e02fea2766327). Hopefully that takes care of the remaining 4 seconds :-)
 
-imho it would be slightly more clear to call this `cc_libraries` since that is what is generated from it
+BTW, to quickly test this, I just copied cc-wrapper to cc-wrapper-new, and applied this patch to all-packages.nix:
+```
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 110b79fce5..ecd5adfe10 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6024,6 +6024,17 @@ with pkgs;
+     inherit libc extraBuildCommands;
+   };
+ 
++  wrapCCWith2 = libc: extraBuildCommands: baseCC: callPackage ../build-support/cc-wrapper-new {
++    nativeTools = stdenv.cc.nativeTools or false;
++    nativeLibc = stdenv.cc.nativeLibc or false;
++    nativePrefix = stdenv.cc.nativePrefix or "";
++    cc = baseCC;
++    dyld = if stdenv.isDarwin then darwin.dyld else null;
++    isGNU = baseCC.isGNU or false;
++    isClang = baseCC.isClang or false;
++    inherit libc extraBuildCommands;
++  };
++
+   ccWrapperFun = callPackage ../build-support/cc-wrapper;
+ 
+   wrapCC = wrapCCWith stdenv.cc.libc "";
+@@ -18671,6 +18682,7 @@ with pkgs;
+   inherit (callPackages ../tools/package-management/nix {
+       storeDir = config.nix.storeDir or "/nix/store";
+       stateDir = config.nix.stateDir or "/nix/var";
++      stdenv = overrideCC stdenv (wrapCCWith2 stdenv.cc.libc "" stdenv.cc.cc);
+       })
+     nix
+     nixStable
+```
+and then tested with `nix-build -A nixUnstable`.
