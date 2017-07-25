@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Bringing up aarch64 target
-Date: Thu, 18 May 2017 19:37:05 +0000
-Message-ID: <13042.closed.1495136225@nixpkgs.nixlore.dev>
-In-Reply-To: <13042@nixpkgs.nixlore.dev>
-References: <13042@nixpkgs.nixlore.dev>
+Subject: Re: kernel: nf_conntrack: table full, dropping packet
+Date: Tue, 25 Jul 2017 20:35:07 +0000
+Message-ID: <12987.c317864019@nixpkgs.nixlore.dev>
+In-Reply-To: <12987@nixpkgs.nixlore.dev>
+References: <12987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/13042
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/12987#issuecomment-317864019
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll have a look at what other distributions are doing. But I think kernel tuning like this should be up to the administrator of the machine.
