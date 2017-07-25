@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "cstrahan" <cstrahan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] Envoy: init at 1.3.0
-Date: Tue, 25 Jul 2017 06:32:49 +0000
-Message-ID: <27629.rc129222059@nixpkgs.nixlore.dev>
-In-Reply-To: <27629.patch.e50f3d37e9c3@nixpkgs.nixlore.dev>
-References: <27629@nixpkgs.nixlore.dev> <27629.patch.e50f3d37e9c3@nixpkgs.nixlore.dev>
+Date: Tue, 25 Jul 2017 06:38:12 +0000
+Message-ID: <27629.rc129222714@nixpkgs.nixlore.dev>
+In-Reply-To: <27629.rc129222059@nixpkgs.nixlore.dev>
+References: <27629@nixpkgs.nixlore.dev> <27629.rc129222059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629#discussion_r129222059
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27629#discussion_r129222714
+X-GitHub-Login: cstrahan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +-          # Security hardening on by default.
 > +-          # Conservative choice; -D_FORTIFY_SOURCE=2 may be unsafe in some cases.
 
-we use _fortify_source=2 right?
+Yeah. Bazel tries to unset that option somewhere, and then `gcc` complains loudly.
+
+At the moment I have `hardeningDisable = "all"` set, but I don't think that's applying (because, IIUC, the `bazel` is clearing the environment) -- the net effect being that I think our hardening is applying any way.
