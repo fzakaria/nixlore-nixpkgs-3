@@ -1,36 +1,56 @@
-From: "Guillaume Maudoux" <guillaume.maudoux@uclouvain.be>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cups-filters: 0.14.0 -> 0.15.0
-Date: Tue, 25 Jul 2017 08:46:54 +0000
-Message-ID: <27631.patch.8f76a93eea96@nixpkgs.nixlore.dev>
-In-Reply-To: <27631@nixpkgs.nixlore.dev>
-References: <27631@nixpkgs.nixlore.dev>
+Subject: Multiple layers docker images don't work
+Date: Tue, 25 Jul 2017 09:19:09 +0000
+Message-ID: <27632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27631/commits/8f76a93eea96f44e8c643f6fbfbe767f4ea1187e
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27632
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/cups/filters.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Issue description
+I created an Docker image with a nix `content` and ubuntu as a base layer. When I run this image, Docker only see the base layers.
 
-diff --git a/pkgs/misc/cups/filters.nix b/pkgs/misc/cups/filters.nix
-index fec0634ba68b..375afcecf70a 100644
---- a/pkgs/misc/cups/filters.nix
-+++ b/pkgs/misc/cups/filters.nix
-@@ -9,11 +9,11 @@ let
- 
- in stdenv.mkDerivation rec {
-   name = "cups-filters-${version}";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchurl {
-     url = "http://openprinting.org/download/cups-filters/${name}.tar.xz";
--    sha256 = "1v553wvr8qdwb1g04if7cw1mfm42vs6xfyg0cvzvbng6yr6jg93s";
-+    sha256 = "0g6jmbzgvsq4dq6jaczr6fslpv3692v8yvvmqgw08sb3aly7kgd3";
-   };
- 
-   nativeBuildInputs = [ pkgconfig makeWrapper ];
+It seems this is because the base image contains an image `config.json` file which is also imported in the created image. In this case, it seems Docker uses this file instead of the `repositories` generated file.
+
+### Steps to reproduce
+Consider the file `multiple-layers.nix`:
+```
+{ pkgs ? import <nixpkgs> {} }:
+
+rec {
+  ubuntu = pkgs.dockerTools.pullImage {
+    imageName = "ubuntu";
+    imageTag = "14.04";
+    sha256 = "01v514h449pmx8rggkpbrfgy3i8yy8dljrkjc5h0fdr870nsvwbg";
+  };
+  bash = pkgs.dockerTools.buildImage {
+    name = "bash";
+    contents = pkgs.bashInteractive;
+  };
+  bashOnUbuntu = pkgs.dockerTools.buildImage {
+    name = "bashOnUbuntu";
+    contents = pkgs.bashInteractive;
+    fromImage = ubuntu;
+  };
+}
+```
+Then, build the image and load it
+```nix-build multiple-layers.nix -A bashOnUbuntu
+    docker load < ./result
+    docker run bashonubuntu ls | grep nix
+```
+The last output is empty while it should show the nix folder.
+
+## Technical details
+
+* System: (NixOS: `nixos-version`, Ubuntu/Fedora: `lsb_release -a`, ...)
+* Nix version: (run `nix-env --version`)
+* Nixpkgs version: (run `nix-instantiate --eval '<nixpkgs>' -A lib.nixpkgsVersion`)
+97544a6c38ccccdb69f32af56b2c01bbf37a4d7b
+* Sandboxing enabled: (run `grep build-use-sandbox /etc/nix/nix.conf`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/27632
