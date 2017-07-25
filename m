@@ -1,21 +1,15 @@
-From: "langston-barrett" <langston-barrett@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] faker: 0.0.4 -> 0.7.17 (and related changes)
-Date: Tue, 25 Jul 2017 21:59:32 +0000
-Message-ID: <27106.c317885498@nixpkgs.nixlore.dev>
-In-Reply-To: <27106@nixpkgs.nixlore.dev>
-References: <27106@nixpkgs.nixlore.dev>
+Subject: Re: get-version-suffix script returns bad version given current tag structure
+Date: Tue, 25 Jul 2017 22:11:20 +0000
+Message-ID: <27226.c317888232@nixpkgs.nixlore.dev>
+In-Reply-To: <27226@nixpkgs.nixlore.dev>
+References: <27226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/27106#issuecomment-317885498
-X-GitHub-Login: langston-barrett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/27226#issuecomment-317888232
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased again and fixed the build of `sqlobject` by updating `FormEncode`. Putting out fires... 🤕 🔥
-
-There are still some errors in the `nox-review`:
- * `neutron`: This package is broken and marked as broken, `nox` doesn't skip broken packages 
- * `cli53`: This package is broken but not marked. For now, I'm ignoring it
- * `ryu`: marked as broken
- * maybe more, I'm still working
+We've just tested merging release-17.03 into master and get the correct description. We will update the documentation when we release 17.09.
