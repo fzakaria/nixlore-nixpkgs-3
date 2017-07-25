@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: propagate dependency on pcre
-Date: Sat, 15 Jul 2017 16:33:40 +0000
-Message-ID: <15046.closed.1500136420@nixpkgs.nixlore.dev>
-In-Reply-To: <15046@nixpkgs.nixlore.dev>
-References: <15046@nixpkgs.nixlore.dev>
+Subject: Re: Mounting /nix/store and updating grub results into unbootable system
+Date: Tue, 25 Jul 2017 20:30:08 +0000
+Message-ID: <14999.c317862710@nixpkgs.nixlore.dev>
+In-Reply-To: <14999@nixpkgs.nixlore.dev>
+References: <14999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/15046
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/14999#issuecomment-317862710
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See https://github.com/NixOS/nix/issues/1336 for the read-writable nix store in root nix-shells.
